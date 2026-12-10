@@ -1,0 +1,165 @@
+{
+  "url": "http://127.0.0.1:57647/landing/",
+  "config": {
+    "tag": "375",
+    "input": {
+      "width": 375,
+      "height": 812,
+      "hasTouch": true,
+      "isMobile": true
+    },
+    "record": false
+  },
+  "console": {
+    "errors": [],
+    "failed": [],
+    "badStatus": []
+  },
+  "story": {
+    "relief": {
+      "durationMs": 532,
+      "distinctPositions": [
+        0,
+        0.1784,
+        0.3081,
+        0.6309,
+        0.65
+      ],
+      "frames": [
+        {
+          "ms": 15,
+          "scroll": 0,
+          "progress": 0,
+          "chapter": "panorama"
+        },
+        {
+          "ms": 32,
+          "scroll": 0,
+          "progress": 0,
+          "chapter": "panorama"
+        },
+        {
+          "ms": 48,
+          "scroll": 748,
+          "progress": 0,
+          "chapter": "panorama"
+        },
+        {
+          "ms": 65,
+          "scroll": 748,
+          "progress": 0.1784,
+          "chapter": "panorama"
+        },
+        {
+          "ms": 215,
+          "scroll": 748,
+          "progress": 0.3081,
+          "chapter": "panorama"
+        },
+        {
+          "ms": 382,
+          "scroll": 748,
+          "progress": 0.6309,
+          "chapter": "permukaan"
+        },
+        {
+          "ms": 532,
+          "scroll": 748,
+          "progress": 0.65,
+          "chapter": "permukaan"
+        }
+      ]
+    },
+    "atlas": {
+      "durationMs": 528,
+      "distinctPositions": [
+        0.65,
+        0.7461,
+        0.8159,
+        0.9946,
+        1
+      ],
+      "frames": [
+        {
+          "ms": 12,
+          "scroll": 748,
+          "progress": 0.65,
+          "chapter": "permukaan"
+        },
+        {
+          "ms": 28,
+          "scroll": 748,
+          "progress": 0.65,
+          "chapter": "permukaan"
+        },
+        {
+          "ms": 45,
+          "scroll": 1496,
+          "progress": 0.65,
+          "chapter": "permukaan"
+        },
+        {
+          "ms": 62,
+          "scroll": 1496,
+          "progress": 0.7461,
+          "chapter": "permukaan"
+        },
+        {
+          "ms": 245,
+          "scroll": 1496,
+          "progress": 0.8159,
+          "chapter": "permukaan"
+        },
+        {
+          "ms": 378,
+          "scroll": 1496,
+          "progress": 0.9946,
+          "chapter": "tujuan"
+        },
+        {
+          "ms": 528,
+          "scroll": 1496,
+          "progress": 1,
+          "chapter": "tujuan"
+        }
+      ]
+    }
+  },
+  "mechanics": {
+    "artifact": {
+      "render": "ready",
+      "triangles": 2360,
+      "canvas": {
+        "width": 338,
+        "height": 210
+      },
+      "poster": {
+        "width": 1200,
+        "src": "/landing/media/expedition-poster.webp"
+      },
+      "glb": [
+        {
+          "transferSize": 168624,
+          "decodedBodySize": 168324
+        }
+      ]
+    },
+    "cards": [
+      "journal",
+      "training",
+      "dialogue",
+      "mission",
+      "passport"
+    ],
+    "directReply": "Penjaga toko masih melayani orang lain. Ucapkan “permisi” untuk menarik perhatiannya.",
+    "greetReply": "Penjaga toko menoleh dan menunjukkan barang yang kamu maksud.",
+    "xp": [
+      "20 XP",
+      "25 XP",
+      "20 XP",
+      "35 XP"
+    ],
+    "currentFocus": "desk-training"
+  },
+  "status": "PASS"
+}

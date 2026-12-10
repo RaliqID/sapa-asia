@@ -1,0 +1,104 @@
+import {
+  Color, DataTexture, Group, LinearFilter, MathUtils, Sprite, SpriteMaterial, SRGBColorSpace,
+} from './vendor/three.module.js';
+
+const cloudForms = [
+  [[0.18, 0.37, 0.15, 0.20], [0.29, 0.48, 0.19, 0.30], [0.44, 0.56, 0.18, 0.36],
+    [0.57, 0.49, 0.18, 0.28], [0.70, 0.51, 0.15, 0.29], [0.81, 0.37, 0.16, 0.21]],
+  [[0.18, 0.50, 0.13, 0.29], [0.32, 0.39, 0.20, 0.24], [0.45, 0.54, 0.17, 0.34],
+    [0.58, 0.62, 0.17, 0.33], [0.73, 0.48, 0.17, 0.28], [0.83, 0.37, 0.14, 0.21]],
+];
+
+const positions = [
+  [-18, -8.6, -11, 16, 4.8, 0.58], [-1, -7.6, -14, 15, 4.6, 0.56], [15, -7.2, -12, 16, 4.2, 0.68],
+  [-16, -6.7, -2, 13, 4.9, 0.75], [12, -5.7, -4, 14, 5.2, 0.62], [17, -5.0, 3, 10, 4.2, 0.71],
+  [-10, -6.0, 5, 14, 4.7, 0.79], [0, -6.8, 8, 17, 4.6, 0.73], [10, -8.2, 7, 15, 4.7, 0.76],
+  [-15, -9.6, 12, 16, 5.6, 0.72], [-5, -10.9, 15, 12, 4.0, 0.66], [12, -9.4, 14, 16, 5.1, 0.70],
+];
+
+function hash(x, y, seed) {
+  let n = Math.imul(x + seed * 131, 374761393) + Math.imul(y + seed * 79, 668265263);
+  n = Math.imul(n ^ (n >>> 13), 1274126177);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+}
+
+function noise(x, y, seed) {
+  const ix = Math.floor(x), iy = Math.floor(y);
+  const fx = MathUtils.smoothstep(x - ix, 0, 1), fy = MathUtils.smoothstep(y - iy, 0, 1);
+  return MathUtils.lerp(
+    MathUtils.lerp(hash(ix, iy, seed), hash(ix + 1, iy, seed), fx),
+    MathUtils.lerp(hash(ix, iy + 1, seed), hash(ix + 1, iy + 1, seed), fx),
+    fy,
+  );
+}
+
+function cloudDensity(x, y, form) {
+  let field = -1;
+  for (const [cx, cy, rx, ry] of form) {
+    field = Math.max(field, 1 - Math.hypot((x - cx) / rx, (y - cy) / ry));
+  }
+  return field;
+}
+
+function makeCloudTexture(form, seed) {
+  const width = 256, height = 128;
+  const bytes = new Uint8Array(width * height * 4);
+  for (let row = 0; row < height; row++) {
+    for (let column = 0; column < width; column++) {
+      const x = column / (width - 1), y = row / (height - 1);
+      const low = noise(x * 12.5, y * 5.5, seed) - 0.5;
+      const high = noise(x * 32, y * 16, seed + 2) - 0.5;
+      const density = cloudDensity(x + low * 0.014, y + high * 0.08, form) + low * 0.23 + high * 0.10;
+      const frame = MathUtils.smoothstep(Math.min(x, 1 - x, y, 1 - y), 0.015, 0.10);
+      const alpha = MathUtils.smoothstep(density, -0.10, 0.40) * frame;
+      const light = MathUtils.clamp(0.04 + y * 1.14 + low * 0.30 + high * 0.19 + density * 0.21, 0, 1);
+      const offset = (row * width + column) * 4;
+      bytes[offset] = MathUtils.lerp(163, 255, light);
+      bytes[offset + 1] = MathUtils.lerp(195, 254, light);
+      bytes[offset + 2] = MathUtils.lerp(214, 250, light);
+      bytes[offset + 3] = alpha * 255;
+    }
+  }
+  const texture = new DataTexture(bytes, width, height);
+  texture.colorSpace = SRGBColorSpace;
+  texture.minFilter = texture.magFilter = LinearFilter;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+export function createCloudBank(centerX, centerZ) {
+  const group = new Group();
+  group.name = 'Clouds beneath Asia';
+  const tint = new Color('#fffdf6');
+  const textures = cloudForms.map((form, index) => makeCloudTexture(form, index + 4));
+  const clouds = positions.map(([x, y, z, width, height, opacity], index) => {
+    const material = new SpriteMaterial({
+      map: textures[index % textures.length],
+      color: tint,
+      opacity,
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    const sprite = new Sprite(material);
+    sprite.position.set(centerX + x, y, centerZ + z);
+    sprite.scale.set(width, height, 1);
+    group.add(sprite);
+    return { sprite, initialX: sprite.position.x, opacity, drift: (index % 4 + 1) * 0.26 };
+  });
+
+  return {
+    group,
+    setProgress(progress) {
+      const dim = 1 - MathUtils.smoothstep(progress, 0.76, 1) * 0.26;
+      for (const { sprite, initialX, opacity, drift } of clouds) {
+        sprite.position.x = initialX + progress * drift;
+        sprite.material.opacity = opacity * dim;
+      }
+    },
+    dispose() {
+      for (const { sprite } of clouds) sprite.material.dispose();
+      for (const texture of textures) texture.dispose();
+    },
+  };
+}

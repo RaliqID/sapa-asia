@@ -1,0 +1,3 @@
+atlas loading while relief texture is delayed 375-loading-atlas-loading.png
+search loading while catalog is delayed 375-loading-search-loading.png
+loading resolves to real 48 countries and ready WebGL true

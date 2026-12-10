@@ -1,0 +1,361 @@
+import { readFile } from 'node:fs/promises';
+import { countrySlug } from './profile/slug.mjs';
+import { createCountryIndex } from './world-country-geometry.mjs';
+
+const catalogueUrl = new URL('../assets/geo/country-catalog.json', import.meta.url);
+const geometryUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.url);
+const editorialUrl = new URL('../assets/profiles/', import.meta.url);
+const readJson = async url => JSON.parse(await readFile(url, 'utf8'));
+const [catalogue, geography] = await Promise.all([readJson(catalogueUrl), readJson(geometryUrl)]);
+const countries = catalogue.countries;
+const countriesBySlug = new Map(countries.map(country => [countrySlug(country.name), country]));
+const countriesById = new Map(countries.map(country => [country.id, country]));
+const geometryById = new Map(geography.features.map(feature => [feature.properties.id, feature.geometry]));
+const countryIndex = createCountryIndex(geography);
+const chapterNames = { tempat: 'Tempat', budaya: 'Budaya', frasa: 'Frasa' };
+const chapterIds = Object.keys(chapterNames);
+const escapeMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+const japan = {
+  summary: 'Susuri jalan pertokoan Asakusa, singgah di kuil Sensō-ji, dan pelajari cara membuka percakapan dengan sopan.',
+  sections: [
+    {
+      id: 'tempat',
+      title: 'Melintasi Asakusa',
+      body: 'Masuk melalui gerbang merah Kaminarimon. Dari sana, jalan pertokoan Nakamise mengarah ke kompleks kuil Sensō-ji. Tokyo Skytree terlihat dari kawasan Taman Sumida di dekat sungai.',
+      sourceUrl: 'https://www.japan.travel/en/destinations/kanto/tokyo/asakusa-and-around/',
+      sourceName: 'Japan National Tourism Organization',
+    },
+    {
+      id: 'budaya',
+      title: 'Berdoa di Sensō-ji',
+      body: 'Kuil Buddha ini dikenal sebagai Asakusa Kannon. Pengelola kuil menjelaskan bahwa pengunjung dapat merapatkan kedua telapak tangan saat berdoa di aula utama. Amati suasana dan beri ruang bagi orang yang sedang beribadah.',
+      sourceUrl: 'https://www.senso-ji.jp/english/',
+      sourceName: 'Panduan resmi Sensō-ji',
+    },
+    {
+      id: 'frasa',
+      title: 'Sapa sebelum bertanya',
+      phrase: { script: 'すみません', reading: 'Sumimasen', meaning: 'Permisi', lang: 'ja', readingLang: 'ja-Latn' },
+      body: 'Ucapkan ini untuk menarik perhatian dengan sopan sebelum mengajukan pertanyaan. Saat mencari arah, mulailah dengan sumimasen, lalu sebutkan tujuanmu.',
+      sourceUrl: 'https://marugoto.jpf.go.jp/assets/docs/about/starter_competences_sample.pdf#page=3',
+      sourceName: 'Marugoto, The Japan Foundation',
+    },
+  ],
+  photos: [
+    {
+      src: '/landing/profile/asakusa.jpg',
+      width: 960,
+      height: 720,
+      alt: 'Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa',
+      caption: 'Gerbang Kaminarimon, Asakusa',
+      author: 'Christophe95',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      modification: 'Ukuran disesuaikan ke lebar 960 px',
+    },
+  ],
+};
+
+const compass = `<svg viewBox="0 0 32 32" width="29" height="29" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="12.2" stroke="currentColor" stroke-width="1.25"/>
+  <path d="M20.9 10.9 18.5 18.5 10.9 20.9 13.5 13.5 20.9 10.9Z" fill="currentColor"/>
+  <circle cx="16" cy="16" r="1.45" fill="var(--sky)"/>
+</svg>`;
+
+function html(value) {
+  return String(value).replace(/[&<>"']/g, character => escapeMap[character]);
+}
+
+function hasText(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function isSource(value) {
+  return typeof value === 'string' && value.startsWith('https://') && URL.canParse(value);
+}
+
+function isEditorialLocation(location, countryId) {
+  const coordinates = location?.coordinates;
+  if (!hasText(location?.name) || !isSource(location?.sourceUrl) || !hasText(location?.sourceName)
+    || !Array.isArray(coordinates) || coordinates.length !== 2) return false;
+  const [longitude, latitude] = coordinates;
+  return coordinates.every(Number.isFinite) && Math.abs(longitude) <= 180 && Math.abs(latitude) <= 90
+    && countryIndex.countryAt(longitude, latitude) === countryId;
+}
+
+function uniqueEntries(entries, identity) {
+  const unique = new Map();
+  for (const entry of entries) {
+    const key = identity(entry);
+    if (!unique.has(key)) unique.set(key, entry);
+  }
+  return [...unique.values()];
+}
+
+function photoSourceKey(photo) {
+  const url = new URL(photo.sourceUrl);
+  url.hash = '';
+  if (url.hostname === 'commons.wikimedia.org' && url.pathname.startsWith('/wiki/File:')) {
+    url.search = '';
+    url.pathname = url.pathname.replaceAll('%20', '_');
+  }
+  return url.href;
+}
+
+function isPhoto(photo, id) {
+  if (!photo || !hasText(photo.src)) return false;
+  const localPhoto = new RegExp(`^/landing/profile/photos/${id}/[a-z0-9]+(?:-[a-z0-9]+)*\\.webp$`);
+  return (localPhoto.test(photo.src) || (id === 'JPN' && photo.src === japan.photos[0].src))
+    && [photo.alt, photo.caption, photo.author, photo.license].every(hasText)
+    && [photo.sourceUrl, photo.licenseUrl].every(isSource)
+    && [photo.width, photo.height].every(value => Number.isSafeInteger(value) && value > 0);
+}
+
+async function readEditorial(id) {
+  try {
+    const data = await readJson(new URL(id + '.json', editorialUrl));
+    return data?.id === id ? data : null;
+  } catch (error) {
+    if (error.code === 'ENOENT' || error instanceof SyntaxError) return null;
+    throw error;
+  }
+}
+
+async function countryEditorial(country) {
+  const { id } = country;
+  const record = await readEditorial(id);
+  const fallback = id === 'JPN' ? japan : {};
+  const summary = hasText(record?.summary) ? record.summary : fallback.summary ?? '';
+  const sourcedFacts = (Array.isArray(record?.facts) ? record.facts : []).filter(fact =>
+    fact && hasText(fact.label) && hasText(fact.value) && isSource(fact.sourceUrl)
+  );
+  const facts = uniqueEntries(sourcedFacts, fact => fact.label.trim().normalize().toLocaleLowerCase('id'));
+  const stories = (Array.isArray(record?.sections) ? record.sections : []).filter(section =>
+    section && chapterIds.includes(section.id) && hasText(section.title) && hasText(section.body)
+    && hasText(section.sourceName) && isSource(section.sourceUrl)
+  );
+  const sections = uniqueEntries([...stories, ...(fallback.sections ?? [])], section => section.id)
+    .sort((first, second) => chapterIds.indexOf(first.id) - chapterIds.indexOf(second.id));
+  const byPhotoPath = uniqueEntries([
+    ...(Array.isArray(record?.photos) ? record.photos : []),
+    ...(fallback.photos ?? []),
+  ].filter(photo => isPhoto(photo, id)), photo => photo.src);
+  const photos = uniqueEntries(byPhotoPath, photoSourceKey).slice(0, 4);
+  const location = isEditorialLocation(record?.location, id) ? record.location : null;
+  return { summary, facts, sections, photos, location };
+}
+
+export async function renderCountryCard(id) {
+  const country = countriesById.get(id);
+  if (!country) return undefined;
+  const { summary, photos } = await countryEditorial(country);
+  return { id, summary, photo: photos[0] ?? null };
+}
+
+function countryMap(country, point) {
+  const geometry = geometryById.get(country.id);
+  if (!geometry) return '<p>Peta belum tersedia.</p>';
+  const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  const points = polygons.flat(2);
+  const xs = points.map(([longitude]) => longitude);
+  const ys = points.map(([, latitude]) => latitude);
+  const west = Math.min(...xs);
+  const east = Math.max(...xs);
+  const south = Math.min(...ys);
+  const north = Math.max(...ys);
+  const centralLatitude = (south + north) / 2;
+  const longitudeScale = Math.cos(centralLatitude * Math.PI / 180);
+  const scale = Math.min(376 / ((east - west) * longitudeScale), 232 / (north - south));
+  const xy = ([longitude, latitude]) => [
+    220 + (longitude - (west + east) / 2) * longitudeScale * scale,
+    150 - (latitude - centralLatitude) * scale,
+  ].map(position => Number(position.toFixed(2)));
+  const outline = polygons.map(rings => rings.map(ring =>
+    `M${ring.map(point => xy(point).join(',')).join('L')}Z`
+  ).join('')).join('');
+  const [pointX, pointY] = xy(point.coordinates);
+
+  return `<svg class="country-map" viewBox="0 0 440 300" role="img" aria-labelledby="profile-map-label">
+    <title id="profile-map-label">Siluet ${html(country.name)} dengan penanda ${html(point.name)}</title>
+    <defs><pattern id="profile-map-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="currentColor" stroke-opacity=".2"/></pattern></defs>
+    <rect width="440" height="300" fill="url(#profile-map-grid)" aria-hidden="true"/>
+    <path class="map-land" d="${outline}" fill-rule="evenodd"/>
+    <g class="map-point"><circle cx="${pointX}" cy="${pointY}" r="7"/><circle cx="${pointX}" cy="${pointY}" r="2.6"/></g>
+    <g class="map-compass" aria-hidden="true"><text x="406" y="32" text-anchor="middle">U</text><path d="M406 63V39m-5 5 5-5 5 5"/></g>
+  </svg>`;
+}
+
+function pageTemplate({ title, back, body }) {
+  return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf5f1">
+  <title>${html(title)} · Sapa Asia</title>
+  <link rel="stylesheet" href="/landing/profile/profile.css">
+</head>
+<body>
+  <a class="skip-link" href="#profil-utama">Lewati ke profil</a>
+  <header class="profile-masthead"><div class="masthead-inner page">
+    <a class="brand" href="/landing/">${compass} Sapa Asia</a>
+    <a class="back-link" href="${html(back)}">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6m-6-6h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Kembali ke atlas
+    </a>
+  </div></header>
+  <main id="profil-utama" class="page" tabindex="-1">${body}</main>
+  <footer class="footer"><div class="page"><a href="/landing/">Sapa Asia</a><span>Atlas dan ekspedisi Asia</span></div></footer>
+</body>
+</html>`;
+}
+
+function photoFigure(photo, placement = 'supporting') {
+  const lead = placement === 'lead';
+  return `<figure class="photo-figure photo-${placement}" data-profile-photo>
+    <img src="${html(photo.src)}" width="${photo.width}" height="${photo.height}" alt="${html(photo.alt)}" ${lead ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>
+    <figcaption>
+      <span class="photo-caption">${html(photo.caption)}</span>
+      <span class="photo-credit"><a href="${html(photo.sourceUrl)}">${html(photo.author)}</a>
+        <span aria-hidden="true">·</span> <a href="${html(photo.licenseUrl)}">${html(photo.license)}</a>${photo.modification ? ' · ' + html(photo.modification) : ''}</span>
+    </figcaption>
+  </figure>`;
+}
+
+function mapSection(country, location, inHero) {
+  const point = location ?? { name: 'titik acuan di atlas', coordinates: country.labelCoordinates };
+  return `<section id="peta" class="map-section${inHero ? ' map-in-hero' : ''}" aria-labelledby="map-title" tabindex="-1">
+    <h2 id="map-title">Orientasi peta</h2>
+    <figure>${countryMap(country, point)}<figcaption>Penanda menunjukkan ${html(point.name)}.</figcaption></figure>
+    <a class="source" href="https://www.naturalearthdata.com/about/terms-of-use/">Peta · Natural Earth</a>
+    ${location ? `<a class="source" href="${html(location.sourceUrl)}">Koordinat · ${html(location.sourceName)}</a>` : ''}
+  </section>`;
+}
+
+function factsSection(facts) {
+  const rows = facts.map(fact => `<div>
+    <dt>${html(fact.label)}</dt>
+    <dd>${html(fact.value)} <a class="fact-source" href="${html(fact.sourceUrl)}" aria-label="Sumber untuk ${html(fact.label)}">Sumber</a></dd>
+  </div>`).join('');
+  return `<section class="country-facts" id="identitas" aria-labelledby="facts-title">
+    <h2 id="facts-title">Identitas negara</h2>
+    <dl>${rows}</dl>
+  </section>`;
+}
+
+function languageAttribute(value) {
+  if (!hasText(value)) return '';
+  try {
+    return ` lang="${new Intl.Locale(value).baseName}"`;
+  } catch (error) {
+    if (error instanceof RangeError) return '';
+    throw error;
+  }
+}
+
+function hasPhraseContent(phrase) {
+  return hasText(phrase?.script) && hasText(phrase?.meaning);
+}
+
+function phraseMarkup(phrase) {
+  if (!hasPhraseContent(phrase)) return '';
+  const reading = hasText(phrase.reading)
+    ? `<strong${languageAttribute(phrase.readingLang)}>${html(phrase.reading)}</strong> · `
+    : '';
+  return `<div class="phrase"><p${languageAttribute(phrase.lang)}>${html(phrase.script)}</p><p>${reading}${html(phrase.meaning)}</p></div>`;
+}
+
+function storySections(sections, storyPhotos, showExpedition) {
+  return `<div class="story-chapters">${sections.map(section => {
+    const photos = storyPhotos.filter(photo => photo.chapter === section.id);
+    return `<section id="${section.id}" class="story-chapter" aria-labelledby="title-${section.id}" tabindex="-1">
+      <p class="chapter-type">${chapterNames[section.id]}</p>
+      <h2 id="title-${section.id}">${html(section.title)}</h2>
+      ${phraseMarkup(section.phrase)}
+      <p class="story-body">${html(section.body)}</p>
+      <a class="source" href="${html(section.sourceUrl)}">Sumber · ${html(section.sourceName)}</a>
+      ${photos.map(photo => photoFigure(photo, 'in-story')).join('')}
+    </section>`;
+  }).join('')}
+  ${showExpedition ? '<a class="expedition-link" href="/landing/#perjalanan">Coba dialog Nara <span aria-hidden="true">↗</span></a>' : ''}
+  </div>`;
+}
+
+function photoGallery(country, photos) {
+  return `<section id="foto" class="photo-gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">${html(country.name)} dalam foto</h2>
+    <div class="photo-sequence">${photos.map(photo => photoFigure(photo)).join('')}</div>
+  </section>`;
+}
+
+function relatedCountries(country) {
+  const related = countries.filter(other => other.region === country.region && other.id !== country.id);
+  const links = related.map(other => `<li><a href="/profil/${countrySlug(other.name)}">${html(other.name)} <span aria-hidden="true">↗</span></a></li>`).join('');
+  return `<section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Jelajahi ${html(country.region)}</h2>
+    <ul>${links}</ul>
+  </section>`;
+}
+
+function sectionNav({ facts, sections, hasGallery }) {
+  const links = [
+    ['peta', 'Peta'],
+    ...(facts.length ? [['identitas', 'Identitas']] : []),
+    ...sections.map(section => [section.id, chapterNames[section.id]]),
+    ...(hasGallery ? [['foto', 'Foto']] : []),
+    ['related-title', 'Satu kawasan'],
+  ].map(([section, title]) => `<li><a href="#${section}">${title}</a></li>`).join('');
+  return `<nav class="section-nav" aria-label="Bagian profil"><ul>${links}</ul></nav>`;
+}
+
+function countryBody(country, { summary, facts, sections, photos, location }) {
+  const [leadPhoto, ...supportingPhotos] = photos;
+  const sectionIds = new Set(sections.map(section => section.id));
+  const storyPhotos = supportingPhotos.filter(photo => sectionIds.has(photo.chapter));
+  const gallery = supportingPhotos.filter(photo => !sectionIds.has(photo.chapter));
+  const phrase = sections.find(section => section.id === 'frasa')?.phrase;
+  const complete = Boolean(summary && facts.length >= 3 && sections.length === chapterIds.length
+    && hasPhraseContent(phrase) && photos.length === 4);
+  const partial = !sections.length
+    ? 'Catatan tempat, budaya, dan frasa masih disusun.'
+    : 'Profil ini masih dilengkapi.';
+  const hasSidebar = Boolean(leadPhoto || facts.length);
+  const hasDetails = hasSidebar || sections.length;
+  const map = mapSection(country, location, !leadPhoto);
+
+  return `<section class="profile-hero${country.name.length > 14 ? ' profile-hero-long' : ''}" data-profile-status="${complete ? 'complete' : 'partial'}" aria-labelledby="country-title">
+    <div class="hero-copy">
+      <p class="region">${html(country.region)}</p>
+      <h1 id="country-title">${html(country.name)}</h1>
+      ${summary ? `<p class="lead">${html(summary)}</p>` : ''}
+      ${complete ? '' : `<p class="profile-status">${partial}</p>`}
+      ${sections.length ? `<a class="profile-entry" href="#${sections[0].id}">Baca cerita <span aria-hidden="true">↓</span></a>` : ''}
+    </div>
+    <div class="profile-portrait">${leadPhoto ? photoFigure(leadPhoto, 'lead') : map}</div>
+  </section>
+  ${sectionNav({ facts, sections, hasGallery: gallery.length > 0 })}
+  ${hasDetails ? `<div class="profile-body${hasSidebar && sections.length ? ' profile-body-split' : ''}">
+    ${hasSidebar ? `<div class="profile-sidebar">${leadPhoto ? map : ''}${facts.length ? factsSection(facts) : ''}</div>` : ''}
+    ${sections.length ? storySections(sections, storyPhotos, country.id === 'JPN') : ''}
+  </div>` : ''}
+  ${gallery.length ? photoGallery(country, gallery) : ''}
+  ${relatedCountries(country)}`;
+}
+
+export async function renderCountryProfile(slug) {
+  const country = countriesBySlug.get(slug);
+  if (!country) {
+    return { status: 404, html: pageTemplate({
+      title: 'Profil tidak ditemukan',
+      back: '/landing/#tujuan',
+      body: '<div class="missing"><h1>Profil tidak ditemukan</h1><p>Cari negara yang ingin kamu kunjungi dari atlas.</p><a class="back-link" href="/landing/#tujuan">Buka atlas</a></div>',
+    }) };
+  }
+  return { status: 200, html: pageTemplate({
+    title: country.name,
+    back: `/landing/?negara=${country.id}#tujuan`,
+    body: countryBody(country, await countryEditorial(country)),
+  }) };
+}

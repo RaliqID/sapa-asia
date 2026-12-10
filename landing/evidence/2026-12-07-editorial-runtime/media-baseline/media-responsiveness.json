@@ -1,0 +1,632 @@
+{
+  "origin": "http://127.0.0.1:20954",
+  "cases": [
+    {
+      "id": "IDN",
+      "width": 375,
+      "height": 812,
+      "photoCount": 4,
+      "photographs": [
+        {
+          "url": "/landing/profile/photos/IDN/borobudur.webp",
+          "natural": [
+            960,
+            600
+          ],
+          "declared": [
+            960,
+            600
+          ],
+          "alt": "Candi Borobudur bertingkat dilihat dari taman",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_View_of_the_temple-01.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/IDN/relief.webp",
+          "natural": [
+            960,
+            624
+          ],
+          "declared": [
+            960,
+            624
+          ],
+          "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Relief_yang_ada_di_candi_Borobudur_Magelang_Jawa_Tengah_Indonesia.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "natural": [
+            850,
+            754
+          ],
+          "declared": [
+            850,
+            754
+          ],
+          "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Batik_Tulis.jpg",
+            "https://creativecommons.org/licenses/by/3.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/IDN/malioboro.webp",
+          "natural": [
+            960,
+            640
+          ],
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Malioboro_Street,_Yogyakarta.JPG",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "innerWidth": 375,
+        "scrollWidth": 375
+      },
+      "profileStatus": "complete",
+      "error": [],
+      "bad": []
+    },
+    {
+      "id": "IDN",
+      "width": 768,
+      "height": 1024,
+      "photoCount": 4,
+      "photographs": [
+        {
+          "url": "/landing/profile/photos/IDN/borobudur.webp",
+          "natural": [
+            960,
+            600
+          ],
+          "declared": [
+            960,
+            600
+          ],
+          "alt": "Candi Borobudur bertingkat dilihat dari taman",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_View_of_the_temple-01.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/IDN/relief.webp",
+          "natural": [
+            960,
+            624
+          ],
+          "declared": [
+            960,
+            624
+          ],
+          "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Relief_yang_ada_di_candi_Borobudur_Magelang_Jawa_Tengah_Indonesia.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "natural": [
+            850,
+            754
+          ],
+          "declared": [
+            850,
+            754
+          ],
+          "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Batik_Tulis.jpg",
+            "https://creativecommons.org/licenses/by/3.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/IDN/malioboro.webp",
+          "natural": [
+            960,
+            640
+          ],
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Malioboro_Street,_Yogyakarta.JPG",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "innerWidth": 768,
+        "scrollWidth": 768
+      },
+      "profileStatus": "complete",
+      "error": [],
+      "bad": []
+    },
+    {
+      "id": "IDN",
+      "width": 1440,
+      "height": 900,
+      "photoCount": 4,
+      "photographs": [
+        {
+          "url": "/landing/profile/photos/IDN/borobudur.webp",
+          "natural": [
+            960,
+            600
+          ],
+          "declared": [
+            960,
+            600
+          ],
+          "alt": "Candi Borobudur bertingkat dilihat dari taman",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_View_of_the_temple-01.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/IDN/relief.webp",
+          "natural": [
+            960,
+            624
+          ],
+          "declared": [
+            960,
+            624
+          ],
+          "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Relief_yang_ada_di_candi_Borobudur_Magelang_Jawa_Tengah_Indonesia.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "natural": [
+            850,
+            754
+          ],
+          "declared": [
+            850,
+            754
+          ],
+          "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Batik_Tulis.jpg",
+            "https://creativecommons.org/licenses/by/3.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/IDN/malioboro.webp",
+          "natural": [
+            960,
+            640
+          ],
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Malioboro_Street,_Yogyakarta.JPG",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440
+      },
+      "profileStatus": "complete",
+      "error": [],
+      "bad": []
+    },
+    {
+      "id": "JPN",
+      "width": 375,
+      "height": 812,
+      "photoCount": 4,
+      "photographs": [
+        {
+          "url": "/landing/profile/asakusa.jpg",
+          "natural": [
+            960,
+            720
+          ],
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/JPN/nakamise.webp",
+          "natural": [
+            960,
+            710
+          ],
+          "declared": [
+            960,
+            710
+          ],
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+            "https://creativecommons.org/licenses/by/2.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/JPN/senso-ji.webp",
+          "natural": [
+            960,
+            720
+          ],
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Aula utama Sensō-ji dilihat dari sisi barat",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/JPN/sumida.webp",
+          "natural": [
+            960,
+            720
+          ],
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        }
+      ],
+      "viewport": {
+        "innerWidth": 375,
+        "scrollWidth": 375
+      },
+      "profileStatus": "complete",
+      "error": [],
+      "bad": []
+    },
+    {
+      "id": "JPN",
+      "width": 768,
+      "height": 1024,
+      "photoCount": 4,
+      "photographs": [
+        {
+          "url": "/landing/profile/asakusa.jpg",
+          "natural": [
+            960,
+            720
+          ],
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/JPN/nakamise.webp",
+          "natural": [
+            960,
+            710
+          ],
+          "declared": [
+            960,
+            710
+          ],
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+            "https://creativecommons.org/licenses/by/2.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/JPN/senso-ji.webp",
+          "natural": [
+            960,
+            720
+          ],
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Aula utama Sensō-ji dilihat dari sisi barat",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/JPN/sumida.webp",
+          "natural": [
+            960,
+            720
+          ],
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        }
+      ],
+      "viewport": {
+        "innerWidth": 768,
+        "scrollWidth": 768
+      },
+      "profileStatus": "complete",
+      "error": [],
+      "bad": []
+    },
+    {
+      "id": "JPN",
+      "width": 1440,
+      "height": 900,
+      "photoCount": 4,
+      "photographs": [
+        {
+          "url": "/landing/profile/asakusa.jpg",
+          "natural": [
+            960,
+            720
+          ],
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/JPN/nakamise.webp",
+          "natural": [
+            960,
+            710
+          ],
+          "declared": [
+            960,
+            710
+          ],
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+            "https://creativecommons.org/licenses/by/2.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/JPN/senso-ji.webp",
+          "natural": [
+            960,
+            720
+          ],
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Aula utama Sensō-ji dilihat dari sisi barat",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/JPN/sumida.webp",
+          "natural": [
+            960,
+            720
+          ],
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440
+      },
+      "profileStatus": "complete",
+      "error": [],
+      "bad": []
+    },
+    {
+      "id": "KOR",
+      "width": 375,
+      "height": 812,
+      "photoCount": 0,
+      "photographs": [],
+      "viewport": {
+        "innerWidth": 375,
+        "scrollWidth": 375
+      },
+      "profileStatus": "partial",
+      "error": [],
+      "bad": []
+    },
+    {
+      "id": "SGP",
+      "width": 375,
+      "height": 812,
+      "photoCount": 1,
+      "photographs": [
+        {
+          "url": "/landing/profile/photos/SGP/botanic-gardens.webp",
+          "natural": [
+            960,
+            720
+          ],
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Paviliun putih Bandstand di tengah pepohonan kebun raya",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Bandstand,_Singapore_Botanic_Gardens_-_20060805.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "innerWidth": 375,
+        "scrollWidth": 375
+      },
+      "profileStatus": "partial",
+      "error": [],
+      "bad": []
+    },
+    {
+      "id": "TUR",
+      "width": 375,
+      "height": 812,
+      "photoCount": 3,
+      "photographs": [
+        {
+          "url": "/landing/profile/photos/TUR/istanbul-galata.webp",
+          "natural": [
+            960,
+            640
+          ],
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Kubah Hagia Sophia dan Masjid Sultan Ahmed terlihat dari Menara Galata",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:View_of_Hagia_Sophia_and_the_Blue_Mosque_from_the_Galata_Tower_(1).jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/TUR/feri-kadikoy.webp",
+          "natural": [
+            960,
+            640
+          ],
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Feri Şehir Hatları jalur Kadıköy melintas di Bosporus",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Sehir_Hatlari_ferry_Kadikoy_on_the_Bosphorus,_Istanbul_-_Tarik_Kaan_Muslu.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "url": "/landing/profile/photos/TUR/kapali-carsi.webp",
+          "natural": [
+            960,
+            640
+          ],
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Gerbang masuk Kapalıçarşı di Istanbul",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Kapal%C4%B1_%C3%87ar%C5%9F%C4%B1.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        }
+      ],
+      "viewport": {
+        "innerWidth": 375,
+        "scrollWidth": 375
+      },
+      "profileStatus": "partial",
+      "error": [],
+      "bad": []
+    },
+    {
+      "id": "JOR",
+      "width": 375,
+      "height": 812,
+      "photoCount": 1,
+      "photographs": [
+        {
+          "url": "/landing/profile/photos/JOR/mansaf-amman.webp",
+          "natural": [
+            750,
+            750
+          ],
+          "declared": [
+            750,
+            750
+          ],
+          "alt": "Mansaf dengan nasi, daging domba, dan taburan kacang",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Mansaf,_the_traditional_dish_of_Jordan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "innerWidth": 375,
+        "scrollWidth": 375
+      },
+      "profileStatus": "partial",
+      "error": [],
+      "bad": []
+    },
+    {
+      "id": "AFG",
+      "width": 375,
+      "height": 812,
+      "photoCount": 0,
+      "photographs": [],
+      "viewport": {
+        "innerWidth": 375,
+        "scrollWidth": 375
+      },
+      "profileStatus": "partial",
+      "error": [],
+      "bad": []
+    }
+  ]
+}

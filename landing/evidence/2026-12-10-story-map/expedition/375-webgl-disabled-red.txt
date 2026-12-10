@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Tampilan 3D tidak tersedia/. Input:
+
+'Menyiapkan benua 3D…'
+
+    at expectText (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:54:10)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:248:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Menyiapkan benua 3D…',
+  expected: /Tampilan 3D tidak tersedia/,
+  operator: 'match',
+  diff: 'simple'
+}

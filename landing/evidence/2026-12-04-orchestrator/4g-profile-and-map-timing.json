@@ -1,0 +1,36 @@
+﻿{
+  "viewport": [
+    375,
+    812
+  ],
+  "conditions": {
+    "cacheDisabled": true,
+    "latencyMs": 100,
+    "downloadBytesPerSec": 500000,
+    "uploadBytesPerSec": 125000
+  },
+  "unit": "one cold navigation per server in Chromium on the same Windows host",
+  "caveat": "Loopback browser throttling and desktop CPU. Physical mobile runtime and repeat-run samples are unverified.",
+  "runs": [
+    {
+      "origin": "http://127.0.0.1:61870",
+      "searchReadyMs": 2503,
+      "mapTransferBytes": 2610079,
+      "mapEncodedBytes": 2609779,
+      "mapDecodedBytes": 2609779,
+      "mapDownloadMs": 5384,
+      "catalogBytes": 12309,
+      "observedMapCompleteSinceNavigationMs": 10532
+    },
+    {
+      "origin": "http://127.0.0.1:29965",
+      "searchReadyMs": 3332,
+      "mapTransferBytes": 959115,
+      "mapEncodedBytes": 958815,
+      "mapDecodedBytes": 2609779,
+      "mapDownloadMs": 2139,
+      "catalogBytes": 12309,
+      "observedMapCompleteSinceNavigationMs": 8648
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "base": "http://127.0.0.1:51807/landing/",
+  "mode": "loading",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "touchEmulation": true,
+  "browser": "159.0.8154.6",
+  "tested": "2026-12-10T14:16:12.135Z",
+  "checks": [
+    {
+      "step": "atlas loading while relief texture is delayed",
+      "evidence": "375-loading-atlas-loading.png"
+    },
+    {
+      "step": "search loading while catalog is delayed",
+      "evidence": "375-loading-search-loading.png"
+    },
+    {
+      "step": "loading resolves to real 48 countries and ready WebGL",
+      "evidence": true
+    }
+  ],
+  "console": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": []
+}

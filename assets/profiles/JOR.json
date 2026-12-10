@@ -1,0 +1,111 @@
+{
+  "id": "JOR",
+  "summary": "Masuk ke Petra melalui celah batu Siq hingga fasad Al-Khazneh terbuka di hadapanmu. Lalu kenali mansaf sebagai hidangan berbagi dan pelajari satu sapaan Arab yang lazim di Yordania.",
+  "location": {
+    "name": "Petra",
+    "coordinates": [
+      35.443333,
+      30.330556
+    ],
+    "sourceUrl": "https://whc.unesco.org/document/218288#page=2",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Amman",
+      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Arab",
+      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Dinar Yordania (JOD)",
+      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari Siq ke muka Al-Khazneh",
+      "body": "Ikuti celah alami Siq menuju Al-Khazneh, monumen yang fasadnya dipahat pada batu di Petra. Kota karavan Nabatea ini menyatukan bangunan pahatan batu dengan sistem pengelolaan air. Perhatikan bahwa jalur dan tebing sama pentingnya dengan fasad untuk memahami letak kota.",
+      "sourceUrl": "https://whc.unesco.org/en/list/326/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Berbagi hidangan mansaf",
+      "body": "Dalam perjamuan di Yordania, mansaf dapat disajikan di atas nampan besar untuk dinikmati bersama. Daging dimasak dalam saus berbahan yoghurt, lalu disajikan dengan nasi dan roti. UNESCO mencatat cara menyiapkan dan menyantapnya sebagai bagian dari kehidupan sosial di Yordania.",
+      "sourceUrl": "https://ich.unesco.org/en/RL/al-mansaf-in-jordan-a-festive-banquet-and-its-cultural-meanings-01849",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Buka percakapan dengan marhaba",
+      "phrase": {
+        "script": "مرحبًا",
+        "reading": "Marhaba",
+        "meaning": "Halo",
+        "lang": "ar"
+      },
+      "body": "Marhaba adalah salah satu sapaan yang digunakan di Yordania. Coba ucapkan sebelum bertanya arah atau memulai percakapan. Ejaan Latin bisa berbeda, jadi gunakan bentuk ini sebagai panduan membaca.",
+      "sourceUrl": "https://international.visitjordan.com/page/16/justthefacts.aspx",
+      "sourceName": "Jordan Tourism Board"
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/JOR/al-khazneh.webp",
+      "alt": "Detail fasad Al-Khazneh pada tebing batu pasir di Petra",
+      "caption": "Al-Khazneh, Petra",
+      "author": "© Vyacheslav Argenberg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/JOR/siq-petra.webp",
+      "alt": "Lapisan batu pasir pada dinding celah Siq di Petra",
+      "caption": "Dinding batu pasir Siq, Petra",
+      "author": "Boris Debic",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Siq_in_Petra.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/JOR/mansaf-amman.webp",
+      "alt": "Mansaf dengan nasi, daging domba, dan taburan kacang",
+      "caption": "Mansaf dengan daging domba dan jameed, Amman",
+      "author": "Jktab",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mansaf,_the_traditional_dish_of_Jordan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 750,
+      "height": 750,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/JOR/amman-dari-citadel.webp",
+      "alt": "Bangunan Amman di perbukitan, terlihat dari Citadel",
+      "caption": "Pemandangan Amman dari Citadel, 2005",
+      "author": "David Bjorgen",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amman.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    }
+  ]
+}

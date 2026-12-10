@@ -1,0 +1,25 @@
+✔ preview negotiates lossless GeoJSON gzip for GET and HEAD (389.3086ms)
+ℹ GeoJSON bytes 2609779 → 958815; SHA-256 701d744ad14f6b441d885684912c1e0172323dce123a4dd429dfc4e653e7119b
+PASS · 48 ID katalog, 48 ID GeoJSON dan 48 slug unik
+PASS · 48 profil HTTP 200 dengan judul, nama, kawasan, siluet dan tautan kembali yang cocok
+PASS · 6 peta bertitik cerita dan 42 titik acuan
+PASS · 48 data pratinjau cocok dengan profil, 17 foto terverifikasi secara HTTP
+CAKUPAN · 4 profil editorial lengkap, 44 parsial
+✔ landing\test\profile.test.mjs (2155.0316ms)
+PASS · 9 geographic fixtures, dateline, polygon hole, outline and terrain interpolation
+✔ landing\test\world-country-geometry.test.mjs (230.1196ms)
+PASS · 8 kasus lintasan kamera
+PASS · katalog negara asli dan pencarian
+PASS · ketukan, geseran, pointer berbeda, dan pembatalan peta
+PASS · kamera atlas gerakan minimal dan tautan kembali negara
+PASS · gerak kamera mengikuti waktu frame, berbalik, dan berhenti pada tiga bab
+✔ landing\test\world.test.mjs (110.208ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2176.8664
+Exit code 0

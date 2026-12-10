@@ -1,0 +1,75 @@
+﻿{
+  "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\landing",
+  "scannedFiles": 3,
+  "flaggedFiles": 1,
+  "totalFindings": 1,
+  "score": 15,
+  "strict": false,
+  "rating": "Mild AI Clichés",
+  "summary": {
+    "RULE_GRADIENT_SLOP": 0,
+    "RULE_GLASSMORPHISM_OVERUSE": 0,
+    "RULE_COPY_SLOP": 1,
+    "RULE_MISSING_STATES": 0,
+    "RULE_DESKTOP_FIXED_WIDTH": 0,
+    "RULE_Z_INDEX_ARMS_RACE": 0
+  },
+  "breakdown": [
+    {
+      "rule": "RULE_GRADIENT_SLOP",
+      "name": "Cliché Purple-Indigo/Cyan Gradient",
+      "penaltyPerHit": 20,
+      "count": 0,
+      "totalPenalty": 0
+    },
+    {
+      "rule": "RULE_GLASSMORPHISM_OVERUSE",
+      "name": "Overused Low-Contrast Glassmorphism",
+      "penaltyPerHit": 15,
+      "count": 0,
+      "totalPenalty": 0
+    },
+    {
+      "rule": "RULE_COPY_SLOP",
+      "name": "AI Marketing Copy Cliché",
+      "penaltyPerHit": 15,
+      "count": 1,
+      "totalPenalty": 15
+    },
+    {
+      "rule": "RULE_MISSING_STATES",
+      "name": "Missing Component Essential States",
+      "penaltyPerHit": 15,
+      "count": 0,
+      "totalPenalty": 0
+    },
+    {
+      "rule": "RULE_DESKTOP_FIXED_WIDTH",
+      "name": "Desktop Hardcoded Fixed Width (>375px)",
+      "penaltyPerHit": 20,
+      "count": 0,
+      "totalPenalty": 0
+    },
+    {
+      "rule": "RULE_Z_INDEX_ARMS_RACE",
+      "name": "Z-Index Arms Race (>=9999)",
+      "penaltyPerHit": 10,
+      "count": 0,
+      "totalPenalty": 0
+    }
+  ],
+  "findings": [
+    {
+      "file": "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\world.html",
+      "line": 281,
+      "rule": "RULE_COPY_SLOP",
+      "penalty": 15,
+      "snippet": "<li><a href=\"https://science.nasa.gov/earth/earth-observatory/blue-marble-next-g",
+      "message": "Buzzword AI marketing klise terdeteksi: \"next-generation\".",
+      "recommendation": "Ganti buzzword \"next-generation\" dengan copy konkret yang menjelaskan value nyata bagi pengguna."
+    }
+  ],
+  "recommendations": [
+    "[RULE_COPY_SLOP] Ganti buzzword \"next-generation\" dengan copy konkret yang menjelaskan value nyata bagi pengguna."
+  ]
+}

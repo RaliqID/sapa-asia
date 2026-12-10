@@ -1,0 +1,164 @@
+{
+  "status": "PASS",
+  "checkedDate": "2026-12-04",
+  "source": {
+    "path": "assets/source/expedition/expedition-desk.blend",
+    "bytes": 2270626,
+    "sha256": "3e1c20630b4a443bc794a33ce561c9cc56c2e720d5242ac55ff750a64cccbc95",
+    "version": "5.2.1 LTS",
+    "scene": "Sapa Asia · Meja Ekspedisi",
+    "objects": 33,
+    "mesh_objects": 25,
+    "triangles": 2192,
+    "groups": [
+      "ExpeditionDesk",
+      "pencil",
+      "journal",
+      "mission",
+      "passport",
+      "stamp"
+    ],
+    "images": [
+      {
+        "name": "Desk texture 0",
+        "dimensions": [
+          1024,
+          640
+        ],
+        "packed": true
+      },
+      {
+        "name": "Desk texture 1",
+        "dimensions": [
+          384,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "Desk texture 2",
+        "dimensions": [
+          384,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "Desk texture 3",
+        "dimensions": [
+          640,
+          450
+        ],
+        "packed": true
+      },
+      {
+        "name": "Desk texture 4",
+        "dimensions": [
+          384,
+          512
+        ],
+        "packed": true
+      }
+    ],
+    "units": "METRIC",
+    "scale_length": 1
+  },
+  "export": {
+    "path": "landing/media/expedition-desk.glb",
+    "bytes": 168324,
+    "sha256": "739efac56f131d1d6c9e703ad1523b66086fb34fba02936a79c6d5376cd70766",
+    "version": "2.0",
+    "generator": "gltfpack 0.25",
+    "coordinateSystem": "glTF Y-up",
+    "units": "metres",
+    "compression": [
+      "EXT_meshopt_compression",
+      "KHR_texture_basisu"
+    ],
+    "meshes": 20,
+    "triangles": 1724,
+    "textures": [
+      {
+        "mime": "image/ktx2",
+        "width": 384,
+        "height": 512,
+        "mipLevels": 10,
+        "embeddedBytes": 19617,
+        "rgba8Bytes": 1048572
+      },
+      {
+        "mime": "image/ktx2",
+        "width": 384,
+        "height": 512,
+        "mipLevels": 10,
+        "embeddedBytes": 17773,
+        "rgba8Bytes": 1048572
+      },
+      {
+        "mime": "image/ktx2",
+        "width": 640,
+        "height": 452,
+        "mipLevels": 10,
+        "embeddedBytes": 23091,
+        "rgba8Bytes": 1542592
+      },
+      {
+        "mime": "image/ktx2",
+        "width": 384,
+        "height": 512,
+        "mipLevels": 10,
+        "embeddedBytes": 9958,
+        "rgba8Bytes": 1048572
+      },
+      {
+        "mime": "image/ktx2",
+        "width": 1024,
+        "height": 640,
+        "mipLevels": 11,
+        "embeddedBytes": 52158,
+        "rgba8Bytes": 3495244
+      }
+    ],
+    "unpackedRGBA8EstimateWithMips": 8183552,
+    "notes": "Estimasi RGBA8 mencakup semua mip tekstur GLB, tanpa shadow map dan framebuffer. Memori GPU sesungguhnya bergantung pada format hasil transkode."
+  },
+  "renders": [
+    {
+      "path": "landing/media/expedition-poster.webp",
+      "bytes": 44842,
+      "sha256": "1647d432f9d960e3659db5de0c97e97657966175d27c813c684da40a198ab6dc",
+      "width": 1200,
+      "height": 750,
+      "source": "Render meja untuk jalur poster dari adegan Three.js asal."
+    },
+    {
+      "path": "landing/media/expedition-route.webp",
+      "bytes": 16966,
+      "sha256": "f026c106b70b7e57790fa8b9344909ec58c24f83da09eed337d157e5fe595b9a",
+      "width": 600,
+      "height": 340,
+      "source": "Render detail objek mission dari GLB produksi oleh Three.js r182. Buku, paspor, dan pensil disembunyikan pada komposisi detail."
+    }
+  ],
+  "provenance": [
+    {
+      "assets": "Meja kayu, jurnal, peta, paspor, pensil, dan tekstur",
+      "origin": "Aset orisinal Sapa Asia. Adegan Three.js asal disimpan ulang ke sumber Blender dengan semua lima tekstur dipaketkan."
+    },
+    {
+      "assets": "Siluet Jepang pada peta misi",
+      "origin": "Fitur JPN dari Natural Earth 5.1.1",
+      "terms": "Domain publik",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+    },
+    {
+      "assets": "GLTFLoader, KTX2Loader, MeshoptDecoder, dan Basis Universal",
+      "terms": "Lihat landing/vendor/expedition-gltf.LICENSES.txt"
+    }
+  ],
+  "browserEvidence": [
+    "landing/evidence/competition-desk/marker-render.json",
+    "landing/evidence/competition-desk/activity-motion-after.json",
+    "landing/evidence/competition-desk/reveal-after.json"
+  ]
+}

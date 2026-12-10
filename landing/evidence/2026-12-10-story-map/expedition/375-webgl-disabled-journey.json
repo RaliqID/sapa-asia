@@ -1,0 +1,84 @@
+{
+  "base": "http://127.0.0.1:51807/landing/",
+  "mode": "webgl-disabled",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "touchEmulation": true,
+  "browser": "159.0.8154.6",
+  "tested": "2026-12-10T14:15:13.744Z",
+  "checks": [
+    {
+      "step": "loading failure leaves usable panorama poster",
+      "evidence": "375-webgl-disabled-atlas-poster.png"
+    },
+    {
+      "step": "keyboard search empty state",
+      "evidence": "375-webgl-disabled-search-empty.png"
+    },
+    {
+      "step": "keyboard search loads the SGP preview and restores originating control",
+      "evidence": true
+    },
+    {
+      "step": "journal opens and changes Tempat/Budaya/Frasa",
+      "evidence": {
+        "render": "poster",
+        "triangles": 0,
+        "posterLoaded": true,
+        "screenshot": "375-webgl-disabled-journey-journal.png"
+      }
+    },
+    {
+      "step": "three next expedition cards open Latihan, Dialog, and Peta Misi",
+      "evidence": true
+    },
+    {
+      "step": "mission answer changes visible response and destination marker",
+      "evidence": {
+        "initialMarker": {
+          "fill": "rgb(247, 239, 220)",
+          "current": null
+        },
+        "directMarker": {
+          "fill": "rgb(247, 239, 220)",
+          "current": null
+        },
+        "greetingMarker": {
+          "fill": "rgb(137, 88, 34)",
+          "current": "step"
+        },
+        "screenshot": "375-webgl-disabled-journey-mission.png"
+      }
+    },
+    {
+      "step": "passport example opens and lists all four XP stages",
+      "evidence": "375-webgl-disabled-journey-passport.png"
+    },
+    {
+      "step": "no horizontal overflow in expedition",
+      "evidence": {
+        "viewport": 375,
+        "scrollWidth": 375
+      }
+    }
+  ],
+  "console": [
+    {
+      "type": "error",
+      "text": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "type": "error",
+      "text": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "type": "error",
+      "text": "THREE.WebGLRenderer: Error creating WebGL context."
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": []
+}

@@ -1,0 +1,13 @@
+loading failure leaves usable panorama poster 375-webgl-disabled-atlas-poster.png
+locator.focus: Error: strict mode violation: getByRole('button', { name: 'Cari negara' }) resolved to 2 elements:
+    1) <button type="button" class="search-link" data-country-open="" aria-haspopup="dialog" aria-label="Cari negara" aria-controls="world-country-search">…</button> aka getByRole('button', { name: 'Cari negara', exact: true })
+    2) <button type="button" class="atlas-search" data-country-open="" aria-haspopup="dialog" aria-controls="world-country-search">…</button> aka getByRole('button', { name: 'Cari negara di atlas' })
+
+Call log:
+  - waiting for getByRole('button', { name: 'Cari negara' })
+
+    at openSearchByKeyboard (C:\Users\raso8\projects\Sapa Asia\landing\qa\journey-browser.mjs:58:16)
+    at checkSearch (C:\Users\raso8\projects\Sapa Asia\landing\qa\journey-browser.mjs:65:9)
+    at C:\Users\raso8\projects\Sapa Asia\landing\qa\journey-browser.mjs:276:11 {
+  log: [ "  - waiting for getByRole('button', { name: 'Cari negara' })" ]
+}

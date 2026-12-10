@@ -1,0 +1,1082 @@
+{
+  "status": "PASS",
+  "scope": "Subset geometri pilihan 48 ekspedisi dalam koordinat geografis [longitude, latitude]. Cakupan mengabaikan fitur kontekstual di luar katalog; peta dasar lengkap perlu geometri tambahan.",
+  "sources": {
+    "classification": {
+      "name": "UN M49",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "tableId": "GeoGroupsENG",
+      "asiaRows": 50,
+      "excludedExpeditions": [
+        "HKG",
+        "MAC"
+      ]
+    },
+    "displayNames": "design/landing-manifest.json, dicocokkan dengan roster docs/arahan/Asia-Explorer-PRD (1).md",
+    "geometry": {
+      "name": "Natural Earth 1:10m Admin 0 – Countries",
+      "version": "5.1.1",
+      "dataUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_10m_admin_0_countries.geojson",
+      "datasetUrl": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "license": "Public domain",
+      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rawSha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "rawBytes": 13287234,
+      "rawFeatureCount": 258,
+      "boundaryPolicy": "Batas de facto bawaan Natural Earth dipertahankan. Katalog mengikuti kebijakan editorial produk dan tidak menyatakan posisi mengenai status wilayah."
+    }
+  },
+  "join": {
+    "rule": "UN M49 ISO alpha-3 == Natural Earth ISO_A3; tepat satu fitur per negara. ISO_A3_EH pada fitur terpilih harus sama dengan ISO_A3, dan UN_A3 harus sama dengan kode M49. ADM0_A3 disimpan sebagai kode sumber.",
+    "cases": [
+      {
+        "id": "PSE",
+        "name": "Palestina",
+        "ISO_A3": "PSE",
+        "ISO_A3_EH": "PSE",
+        "ADM0_A3": "PSX",
+        "UN_A3": "275"
+      },
+      {
+        "id": "KAZ",
+        "name": "Kazakhstan",
+        "ISO_A3": "KAZ",
+        "ISO_A3_EH": "KAZ",
+        "ADM0_A3": "KAZ",
+        "UN_A3": "398",
+        "excludedNearbyFeature": {
+          "name": "Baikonur",
+          "ISO_A3": "-99",
+          "ISO_A3_EH": "KAZ",
+          "ADM0_A3": "KAB",
+          "UN_A3": "-099"
+        }
+      }
+    ]
+  },
+  "totals": {
+    "countries": 48,
+    "regions": {
+      "Asia Tengah": 5,
+      "Asia Timur": 5,
+      "Asia Tenggara": 11,
+      "Asia Selatan": 9,
+      "Asia Barat": 18
+    },
+    "featureCount": 48,
+    "geometryTypes": {
+      "Polygon": 14,
+      "MultiPolygon": 34
+    },
+    "polygons": 1063,
+    "interiorRings": 10,
+    "positionsIncludingClosingDuplicates": 117092,
+    "sourceLabelsInsideGeometry": 48,
+    "bbox": [
+      25.663259,
+      -10.922621,
+      153.985606,
+      55.43455
+    ]
+  },
+  "checks": {
+    "namesAndRegionsMatchDesignAndPRD": true,
+    "fullM49RosterExcludingListedExpeditions": true,
+    "uniqueStableIdsAndSourceFeatures": true,
+    "allPolygonsHaveFiniteCoordinatesAndClosedNondegenerateRings": true,
+    "preservesCoordinatesAndInteriorRingsFromSource": true,
+    "sourceLabelsInsideCountryOutsideHoles": true,
+    "rejectsUnsupportedGeometryUnclosedDegenerateAndOutOfRangeRings": true,
+    "allExteriorRingsCounterclockwiseAndHolesClockwise": true,
+    "allSourceRingsMatchAfterUndoingOnlyWindingReversal": true
+  },
+  "unverified": [
+    "validitas topologi menyeluruh seperti persilangan antarring",
+    "proyeksi, triangulasi, clipping, dan pemilihan pin dalam kamera produksi",
+    "render Blender, GLB, dan anggaran runtime"
+  ],
+  "geometryById": [
+    {
+      "id": "AFG",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 1530,
+      "bounds": [
+        60.486778,
+        29.386605,
+        74.892307,
+        38.473673
+      ],
+      "label": {
+        "coordinates": [
+          66.496586,
+          34.164262
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "SAU",
+      "geometryType": "MultiPolygon",
+      "polygons": 11,
+      "holes": 0,
+      "positions": 2368,
+      "bounds": [
+        34.572765,
+        16.370958,
+        55.637565,
+        32.121348
+      ],
+      "label": {
+        "coordinates": [
+          44.6996,
+          23.806908
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "ARM",
+      "geometryType": "MultiPolygon",
+      "polygons": 2,
+      "holes": 2,
+      "positions": 434,
+      "bounds": [
+        43.436294,
+        38.863701,
+        46.602612,
+        41.290452
+      ],
+      "label": {
+        "coordinates": [
+          44.800564,
+          40.459077
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "AZE",
+      "geometryType": "MultiPolygon",
+      "polygons": 6,
+      "holes": 1,
+      "positions": 957,
+      "bounds": [
+        44.774559,
+        38.392645,
+        50.625743,
+        41.890442
+      ],
+      "label": {
+        "coordinates": [
+          47.210994,
+          40.402387
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "BHR",
+      "geometryType": "MultiPolygon",
+      "polygons": 7,
+      "holes": 0,
+      "positions": 147,
+      "bounds": [
+        50.38053,
+        25.579891,
+        50.819875,
+        26.287439
+      ],
+      "label": {
+        "coordinates": [
+          50.554816,
+          26.055972
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "BGD",
+      "geometryType": "MultiPolygon",
+      "polygons": 22,
+      "holes": 0,
+      "positions": 2280,
+      "bounds": [
+        88.02179,
+        20.738715,
+        92.642851,
+        26.623544
+      ],
+      "label": {
+        "coordinates": [
+          89.684963,
+          24.214956
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "BTN",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 327,
+      "bounds": [
+        88.730067,
+        26.696149,
+        92.088776,
+        28.358399
+      ],
+      "label": {
+        "coordinates": [
+          90.040294,
+          27.536685
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "BRN",
+      "geometryType": "MultiPolygon",
+      "polygons": 2,
+      "holes": 0,
+      "positions": 156,
+      "bounds": [
+        113.99879,
+        4.016681,
+        115.360741,
+        5.057196
+      ],
+      "label": {
+        "coordinates": [
+          114.551943,
+          4.448298
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "CHN",
+      "geometryType": "MultiPolygon",
+      "polygons": 70,
+      "holes": 0,
+      "positions": 14118,
+      "bounds": [
+        73.602256,
+        15.775377,
+        134.772579,
+        53.569444
+      ],
+      "label": {
+        "coordinates": [
+          106.337289,
+          32.498178
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "PHL",
+      "geometryType": "MultiPolygon",
+      "polygons": 97,
+      "holes": 0,
+      "positions": 7406,
+      "bounds": [
+        116.954926,
+        4.655707,
+        126.617686,
+        21.122382
+      ],
+      "label": {
+        "coordinates": [
+          122.465,
+          11.198
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "GEO",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 533,
+      "bounds": [
+        39.985976,
+        41.044111,
+        46.694803,
+        43.575843
+      ],
+      "label": {
+        "coordinates": [
+          43.735724,
+          41.870087
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "IND",
+      "geometryType": "MultiPolygon",
+      "polygons": 35,
+      "holes": 0,
+      "positions": 7737,
+      "bounds": [
+        68.143403,
+        6.745551,
+        97.362253,
+        35.495406
+      ],
+      "label": {
+        "coordinates": [
+          79.358105,
+          22.686852
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "IDN",
+      "geometryType": "MultiPolygon",
+      "polygons": 264,
+      "holes": 0,
+      "positions": 19565,
+      "bounds": [
+        95.012706,
+        -10.922621,
+        140.977627,
+        5.910102
+      ],
+      "label": {
+        "coordinates": [
+          101.892949,
+          -0.954404
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "IRQ",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 841,
+      "bounds": [
+        38.774511,
+        29.063137,
+        48.559255,
+        37.375498
+      ],
+      "label": {
+        "coordinates": [
+          43.26181,
+          33.09403
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "IRN",
+      "geometryType": "MultiPolygon",
+      "polygons": 12,
+      "holes": 0,
+      "positions": 2728,
+      "bounds": [
+        44.014863,
+        25.059408,
+        63.319628,
+        39.771527
+      ],
+      "label": {
+        "coordinates": [
+          54.931495,
+          32.166225
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "ISR",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 471,
+      "bounds": [
+        34.248351,
+        29.489691,
+        35.888073,
+        33.406722
+      ],
+      "label": {
+        "coordinates": [
+          34.847915,
+          30.911148
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "JPN",
+      "geometryType": "MultiPolygon",
+      "polygons": 109,
+      "holes": 0,
+      "positions": 6952,
+      "bounds": [
+        122.938162,
+        24.212104,
+        153.985606,
+        45.520413
+      ],
+      "label": {
+        "coordinates": [
+          138.44217,
+          36.142538
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "KHM",
+      "geometryType": "MultiPolygon",
+      "polygons": 6,
+      "holes": 0,
+      "positions": 1209,
+      "bounds": [
+        102.313424,
+        10.415774,
+        107.610516,
+        14.704582
+      ],
+      "label": {
+        "coordinates": [
+          104.50487,
+          12.647584
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "KAZ",
+      "geometryType": "MultiPolygon",
+      "polygons": 6,
+      "holes": 1,
+      "positions": 4211,
+      "bounds": [
+        46.478279,
+        40.584656,
+        87.323796,
+        55.43455
+      ],
+      "label": {
+        "coordinates": [
+          68.685548,
+          49.054149
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "KGZ",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 3,
+      "positions": 1206,
+      "bounds": [
+        69.226296,
+        39.189237,
+        80.257561,
+        43.261702
+      ],
+      "label": {
+        "coordinates": [
+          74.532637,
+          41.66854
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "KOR",
+      "geometryType": "MultiPolygon",
+      "polygons": 53,
+      "holes": 0,
+      "positions": 3060,
+      "bounds": [
+        124.613617,
+        33.197577,
+        131.862522,
+        38.624335
+      ],
+      "label": {
+        "coordinates": [
+          128.129504,
+          36.384924
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "PRK",
+      "geometryType": "MultiPolygon",
+      "polygons": 10,
+      "holes": 0,
+      "positions": 1782,
+      "bounds": [
+        124.211316,
+        37.675605,
+        130.699962,
+        43.01027
+      ],
+      "label": {
+        "coordinates": [
+          126.444516,
+          39.885252
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "KWT",
+      "geometryType": "MultiPolygon",
+      "polygons": 4,
+      "holes": 0,
+      "positions": 248,
+      "bounds": [
+        46.532436,
+        28.533505,
+        48.432781,
+        30.098216
+      ],
+      "label": {
+        "coordinates": [
+          47.313999,
+          29.413628
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "LAO",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 1761,
+      "bounds": [
+        100.097073,
+        13.915457,
+        107.664363,
+        22.496044
+      ],
+      "label": {
+        "coordinates": [
+          102.533912,
+          19.431821
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "LBN",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 312,
+      "bounds": [
+        35.09962,
+        33.05558,
+        36.604101,
+        34.687548
+      ],
+      "label": {
+        "coordinates": [
+          35.992892,
+          34.133368
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "MDV",
+      "geometryType": "MultiPolygon",
+      "polygons": 176,
+      "holes": 0,
+      "positions": 1454,
+      "bounds": [
+        72.684825,
+        -0.688572,
+        73.753184,
+        7.107245
+      ],
+      "label": {
+        "coordinates": [
+          73.507554,
+          4.174441
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "MYS",
+      "geometryType": "MultiPolygon",
+      "polygons": 17,
+      "holes": 0,
+      "positions": 2550,
+      "bounds": [
+        99.645228,
+        0.85137,
+        119.278087,
+        7.35578
+      ],
+      "label": {
+        "coordinates": [
+          113.83708,
+          2.528667
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "MNG",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 1494,
+      "bounds": [
+        87.735709,
+        41.586145,
+        119.907027,
+        52.129584
+      ],
+      "label": {
+        "coordinates": [
+          104.150405,
+          45.997488
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "MMR",
+      "geometryType": "MultiPolygon",
+      "polygons": 39,
+      "holes": 0,
+      "positions": 4602,
+      "bounds": [
+        92.174973,
+        9.790717,
+        101.173855,
+        28.538466
+      ],
+      "label": {
+        "coordinates": [
+          95.804497,
+          21.573855
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "NPL",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 1021,
+      "bounds": [
+        80.030288,
+        26.343768,
+        88.169067,
+        30.416904
+      ],
+      "label": {
+        "coordinates": [
+          83.639914,
+          28.297925
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "OMN",
+      "geometryType": "MultiPolygon",
+      "polygons": 6,
+      "holes": 1,
+      "positions": 1033,
+      "bounds": [
+        51.978615,
+        16.642401,
+        59.844574,
+        26.385972
+      ],
+      "label": {
+        "coordinates": [
+          57.336553,
+          22.120427
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "PAK",
+      "geometryType": "MultiPolygon",
+      "polygons": 2,
+      "holes": 0,
+      "positions": 2141,
+      "bounds": [
+        60.844379,
+        23.694525,
+        77.048971,
+        37.054484
+      ],
+      "label": {
+        "coordinates": [
+          68.545632,
+          29.328389
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "PSE",
+      "geometryType": "MultiPolygon",
+      "polygons": 2,
+      "holes": 0,
+      "positions": 234,
+      "bounds": [
+        34.200269,
+        31.211449,
+        35.572536,
+        32.54264
+      ],
+      "label": {
+        "coordinates": [
+          35.291341,
+          32.047431
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "QAT",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 241,
+      "bounds": [
+        50.750987,
+        24.559872,
+        51.616547,
+        26.160102
+      ],
+      "label": {
+        "coordinates": [
+          51.143509,
+          25.237383
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "SGP",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 40,
+      "bounds": [
+        103.640391,
+        1.264309,
+        104.003429,
+        1.448635
+      ],
+      "label": {
+        "coordinates": [
+          103.816925,
+          1.366587
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "CYP",
+      "geometryType": "MultiPolygon",
+      "polygons": 4,
+      "holes": 0,
+      "positions": 301,
+      "bounds": [
+        32.271739,
+        34.625019,
+        34.099132,
+        35.187082
+      ],
+      "label": {
+        "coordinates": [
+          33.084182,
+          34.913329
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "LKA",
+      "geometryType": "MultiPolygon",
+      "polygons": 5,
+      "holes": 0,
+      "positions": 871,
+      "bounds": [
+        79.655772,
+        5.923733,
+        81.89031,
+        9.829576
+      ],
+      "label": {
+        "coordinates": [
+          80.704823,
+          7.581097
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "SYR",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 591,
+      "bounds": [
+        35.723399,
+        32.313042,
+        42.377186,
+        37.324906
+      ],
+      "label": {
+        "coordinates": [
+          38.277783,
+          35.006636
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "TJK",
+      "geometryType": "MultiPolygon",
+      "polygons": 3,
+      "holes": 0,
+      "positions": 1257,
+      "bounds": [
+        67.34269,
+        36.678641,
+        75.164125,
+        41.039977
+      ],
+      "label": {
+        "coordinates": [
+          72.587276,
+          38.199835
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "THA",
+      "geometryType": "MultiPolygon",
+      "polygons": 20,
+      "holes": 0,
+      "positions": 3317,
+      "bounds": [
+        97.351401,
+        5.62989,
+        105.650998,
+        20.445006
+      ],
+      "label": {
+        "coordinates": [
+          101.073198,
+          15.45974
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "TLS",
+      "geometryType": "MultiPolygon",
+      "polygons": 3,
+      "holes": 0,
+      "positions": 279,
+      "bounds": [
+        124.03004,
+        -9.501228,
+        127.313243,
+        -8.135024
+      ],
+      "label": {
+        "coordinates": [
+          125.854679,
+          -8.803705
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "TUR",
+      "geometryType": "MultiPolygon",
+      "polygons": 6,
+      "holes": 0,
+      "positions": 3640,
+      "bounds": [
+        25.663259,
+        35.819779,
+        44.806993,
+        42.098782
+      ],
+      "label": {
+        "coordinates": [
+          34.508268,
+          39.345388
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "TKM",
+      "geometryType": "MultiPolygon",
+      "polygons": 3,
+      "holes": 0,
+      "positions": 1664,
+      "bounds": [
+        52.437671,
+        35.140647,
+        66.645782,
+        42.791188
+      ],
+      "label": {
+        "coordinates": [
+          58.676647,
+          39.855246
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "ARE",
+      "geometryType": "MultiPolygon",
+      "polygons": 10,
+      "holes": 1,
+      "positions": 798,
+      "bounds": [
+        51.569347,
+        22.620946,
+        56.383637,
+        26.074792
+      ],
+      "label": {
+        "coordinates": [
+          54.547256,
+          23.466285
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "UZB",
+      "geometryType": "MultiPolygon",
+      "polygons": 3,
+      "holes": 1,
+      "positions": 1666,
+      "bounds": [
+        55.975839,
+        37.185147,
+        73.148641,
+        45.558719
+      ],
+      "label": {
+        "coordinates": [
+          64.005429,
+          41.693603
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "VNM",
+      "geometryType": "MultiPolygon",
+      "polygons": 25,
+      "holes": 0,
+      "positions": 4166,
+      "bounds": [
+        102.118655,
+        8.565579,
+        109.472423,
+        23.366275
+      ],
+      "label": {
+        "coordinates": [
+          105.387292,
+          21.715416
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "YEM",
+      "geometryType": "MultiPolygon",
+      "polygons": 9,
+      "holes": 0,
+      "positions": 1029,
+      "bounds": [
+        42.545746,
+        12.111444,
+        54.540294,
+        18.995638
+      ],
+      "label": {
+        "coordinates": [
+          45.874383,
+          15.328226
+        ],
+        "insidePolygon": true
+      }
+    },
+    {
+      "id": "JOR",
+      "geometryType": "Polygon",
+      "polygons": 1,
+      "holes": 0,
+      "positions": 364,
+      "bounds": [
+        34.949385,
+        29.189951,
+        39.291999,
+        33.371685
+      ],
+      "label": {
+        "coordinates": [
+          36.375991,
+          30.805025
+        ],
+        "insidePolygon": true
+      }
+    }
+  ],
+  "outputFiles": [
+    {
+      "path": "assets/geo/country-catalog.json",
+      "bytes": 12309,
+      "sha256": "4676f8199e6425b40304d45f1e428915f069c58d33df6a55eb49b569edae251e"
+    },
+    {
+      "path": "assets/geo/asia-admin0.geojson",
+      "bytes": 2609779,
+      "sha256": "701d744ad14f6b441d885684912c1e0172323dce123a4dd429dfc4e653e7119b"
+    }
+  ],
+  "geojson": {
+    "standard": "RFC 7946 §3.1.6",
+    "reference": "https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.6",
+    "coordinateSystem": "WGS 84, posisi [longitude, latitude] dalam derajat desimal, tanpa properti crs lama.",
+    "normalization": "Balik urutan posisi pada ring yang orientasinya berbeda dari standar. Nilai koordinat, urutan bagian poligon, dan lokasi lubang dipertahankan.",
+    "sourceRingsReversed": {
+      "exteriors": 1063,
+      "holes": 10
+    }
+  }
+}

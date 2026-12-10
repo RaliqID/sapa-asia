@@ -1,0 +1,138 @@
+[
+  {
+    "id": "KOR",
+    "location": {
+      "name": "Istana Gyeongbokgung, Seoul",
+      "coordinates": [
+        126.977085,
+        37.579898
+      ],
+      "sourceUrl": "https://data.seoul.go.kr/dataList/OA-21256/S/1/datasetView.do",
+      "sourceName": "Seoul Open Data Plaza"
+    },
+    "photos": [
+      {
+        "src": "/landing/profile/photos/KOR/gyeonghoeru.webp",
+        "width": 960,
+        "height": 723,
+        "bytes": 54806,
+        "alt": "Paviliun Gyeonghoeru yang diterangi lampu dan terpantul di kolam pada malam hari",
+        "caption": "Paviliun Gyeonghoeru, kompleks Gyeongbokgung",
+        "author": "Suohros",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyeonghoeru_Pavilion_at_Gyeongbokgung_Palace.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      },
+      {
+        "src": "/landing/profile/photos/KOR/gwanghwamun.webp",
+        "width": 960,
+        "height": 638,
+        "bytes": 75204,
+        "alt": "Gerbang Gwanghwamun di kompleks Istana Gyeongbokgung",
+        "caption": "Gerbang utama Gwanghwamun, Seoul",
+        "author": "Tristan Surtel",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gwanghwamun,_Gyeongbokgung.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+        "chapter": "tempat"
+      },
+      {
+        "src": "/landing/profile/photos/KOR/penjaga-istana.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 86826,
+        "alt": "Penjaga istana berpakaian upacara saat pergantian jaga di Gyeongbokgung",
+        "caption": "Upacara pergantian penjaga Istana Gyeongbokgung",
+        "author": "Stevenliuyi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Guard_Changing_Ceremony_at_Gyeongbokgung.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+        "chapter": "budaya"
+      },
+      {
+        "src": "/landing/profile/photos/KOR/bukchon.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 123960,
+        "alt": "Deretan atap rumah hanok di Bukchon selepas senja",
+        "caption": "Atap rumah hanok di Bukchon, Seoul",
+        "author": "Ken Eckert",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanok_Roofs_at_Night,_Bukcheon_Village,_Seoul.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      }
+    ]
+  },
+  {
+    "id": "JOR",
+    "location": {
+      "name": "Petra",
+      "coordinates": [
+        35.443333,
+        30.330556
+      ],
+      "sourceUrl": "https://whc.unesco.org/document/218288#page=2",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    "photos": [
+      {
+        "src": "/landing/profile/photos/JOR/al-khazneh.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 158252,
+        "alt": "Detail fasad Al-Khazneh pada tebing batu pasir di Petra",
+        "caption": "Al-Khazneh, Petra",
+        "author": "© Vyacheslav Argenberg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      },
+      {
+        "src": "/landing/profile/photos/JOR/siq-petra.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 123016,
+        "alt": "Lapisan batu pasir pada dinding celah Siq di Petra",
+        "caption": "Dinding batu pasir Siq, Petra",
+        "author": "Boris Debic",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Siq_in_Petra.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+        "chapter": "tempat"
+      },
+      {
+        "src": "/landing/profile/photos/JOR/mansaf-amman.webp",
+        "width": 750,
+        "height": 750,
+        "bytes": 139324,
+        "alt": "Mansaf dengan nasi, daging domba, dan taburan kacang",
+        "caption": "Mansaf dengan daging domba dan jameed, Amman",
+        "author": "Jktab",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mansaf,_the_traditional_dish_of_Jordan.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+        "chapter": "budaya"
+      },
+      {
+        "src": "/landing/profile/photos/JOR/amman-dari-citadel.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 120988,
+        "alt": "Bangunan Amman di perbukitan, terlihat dari Citadel",
+        "caption": "Pemandangan Amman dari Citadel, 2005",
+        "author": "David Bjorgen",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amman.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      }
+    ]
+  }
+]

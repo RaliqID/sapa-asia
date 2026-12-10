@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "photos": 4,
+    "publication": "complete",
+    "cards": 2,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "photos": 4,
+    "publication": "complete",
+    "cards": 2,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "touch": true,
+    "photos": 4,
+    "publication": "complete",
+    "cards": 2,
+    "errors": [],
+    "failed": []
+  }
+]

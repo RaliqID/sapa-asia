@@ -1,0 +1,166 @@
+[
+  {
+    "slug": "jepang",
+    "width": 1440,
+    "height": 900,
+    "http": 200,
+    "metrics": {
+      "title": "Jepang",
+      "titleCount": 1,
+      "viewport": 1440,
+      "measuredWidth": 1440,
+      "font": "\"Instrument Serif\", Georgia, \"Times New Roman\", serif",
+      "fontSize": "132.48px",
+      "hero": "grid",
+      "status": "partial",
+      "back": "/landing/?negara=JPN#tujuan",
+      "backHeight": 44,
+      "backTransition": "0s",
+      "mapCount": 1,
+      "photoCount": 1,
+      "currentImages": [
+        [
+          960,
+          "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa"
+        ]
+      ],
+      "loadedFonts": [
+        "Instrument Serif",
+        "DM Sans"
+      ]
+    },
+    "firstFocus": "Lewati ke profil",
+    "skipTarget": "profil-utama",
+    "errors": [],
+    "failures": []
+  },
+  {
+    "slug": "jepang",
+    "width": 768,
+    "height": 1024,
+    "http": 200,
+    "metrics": {
+      "title": "Jepang",
+      "titleCount": 1,
+      "viewport": 768,
+      "measuredWidth": 768,
+      "font": "\"Instrument Serif\", Georgia, \"Times New Roman\", serif",
+      "fontSize": "70.656px",
+      "hero": "grid",
+      "status": "partial",
+      "back": "/landing/?negara=JPN#tujuan",
+      "backHeight": 44,
+      "backTransition": "0s",
+      "mapCount": 1,
+      "photoCount": 1,
+      "currentImages": [
+        [
+          960,
+          "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa"
+        ]
+      ],
+      "loadedFonts": [
+        "Instrument Serif",
+        "DM Sans"
+      ]
+    },
+    "firstFocus": "Lewati ke profil",
+    "skipTarget": "profil-utama",
+    "errors": [],
+    "failures": []
+  },
+  {
+    "slug": "jepang",
+    "width": 375,
+    "height": 812,
+    "http": 200,
+    "metrics": {
+      "title": "Jepang",
+      "titleCount": 1,
+      "viewport": 375,
+      "measuredWidth": 375,
+      "font": "\"Instrument Serif\", Georgia, \"Times New Roman\", serif",
+      "fontSize": "52.5px",
+      "hero": "grid",
+      "status": "partial",
+      "back": "/landing/?negara=JPN#tujuan",
+      "backHeight": 44,
+      "backTransition": "0s",
+      "mapCount": 1,
+      "photoCount": 1,
+      "currentImages": [
+        [
+          960,
+          "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa"
+        ]
+      ],
+      "loadedFonts": [
+        "Instrument Serif",
+        "DM Sans"
+      ]
+    },
+    "firstFocus": "Lewati ke profil",
+    "skipTarget": "profil-utama",
+    "errors": [],
+    "failures": []
+  },
+  {
+    "slug": "brunei-darussalam",
+    "width": 375,
+    "height": 812,
+    "http": 200,
+    "metrics": {
+      "title": "Brunei Darussalam",
+      "titleCount": 1,
+      "viewport": 375,
+      "measuredWidth": 375,
+      "font": "\"Instrument Serif\", Georgia, \"Times New Roman\", serif",
+      "fontSize": "49.6px",
+      "hero": "grid",
+      "status": "partial",
+      "back": "/landing/?negara=BRN#tujuan",
+      "backHeight": 44,
+      "backTransition": "0s",
+      "mapCount": 1,
+      "photoCount": 0,
+      "currentImages": [],
+      "loadedFonts": [
+        "Instrument Serif",
+        "DM Sans"
+      ]
+    },
+    "firstFocus": "Lewati ke profil",
+    "skipTarget": "profil-utama",
+    "errors": [],
+    "failures": []
+  },
+  {
+    "slug": "bukan-negara",
+    "width": 375,
+    "height": 812,
+    "http": 404,
+    "metrics": {
+      "title": "Profil tidak ditemukan",
+      "titleCount": 1,
+      "viewport": 375,
+      "measuredWidth": 375,
+      "font": "\"Instrument Serif\", Georgia, \"Times New Roman\", serif",
+      "fontSize": "48px",
+      "hero": "block",
+      "back": "/landing/#tujuan",
+      "backHeight": 44,
+      "backTransition": "0s",
+      "mapCount": 0,
+      "photoCount": 0,
+      "currentImages": [],
+      "loadedFonts": [
+        "Instrument Serif",
+        "DM Sans"
+      ]
+    },
+    "firstFocus": "Lewati ke profil",
+    "skipTarget": "profil-utama",
+    "errors": [],
+    "failures": []
+  }
+]

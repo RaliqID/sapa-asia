@@ -1,0 +1,22 @@
+{
+    "before":  {
+                   "control":  "complete",
+                   "exitCode":  1,
+                   "outcomes":  {
+                                    "missingStructuredPhrase":  "complete",
+                                    "duplicateOriginalPhoto":  "complete",
+                                    "insufficientDistinctFacts":  "complete"
+                                }
+               },
+    "fixture":  "Turki, salinan uji terisolasi di folder sementara",
+    "testedAt":  "2026-12-07T09:22:01.1622134+07:00",
+    "after":  {
+                  "control":  "complete",
+                  "exitCode":  0,
+                  "outcomes":  {
+                                   "insufficientDistinctFacts":  "partial",
+                                   "missingStructuredPhrase":  "partial",
+                                   "duplicateOriginalPhoto":  "partial"
+                               }
+              }
+}

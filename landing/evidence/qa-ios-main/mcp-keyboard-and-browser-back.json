@@ -1,0 +1,22 @@
+﻿{
+  "mode": "Playwright MCP",
+  "base": "http://127.0.0.1:57647/landing/",
+  "mobile": {
+    "atlasTarget": [
+      32.125,
+      44
+    ],
+    "touchCopy": "Ketuk daratan untuk memilih negara dan membuka profilnya.",
+    "searchFocusRestored": true,
+    "keyboardCard": "Paspor"
+  },
+  "desktop": {
+    "selectedBefore": "http://127.0.0.1:57647/landing/?negara=JPN#tujuan",
+    "selectedAfter": "http://127.0.0.1:57647/landing/?negara=JPN#tujuan",
+    "panelCountry": "Jepang"
+  },
+  "log": {
+    "errors": [],
+    "failed": []
+  }
+}

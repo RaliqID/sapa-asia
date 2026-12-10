@@ -1,0 +1,11 @@
+{
+    "uri":  "http://127.0.0.1:57647/landing/",
+    "httpStatus":  200,
+    "pid":  24164,
+    "workingDirectory":  "C:\\Users\\raso8\\projects\\Sapa Asia",
+    "entry":  "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\preview.mjs",
+    "executable":  "C:\\Program Files\\nodejs\\node.exe",
+    "commandLine":  "\"C:\\Program Files\\nodejs\\node.exe\" --import file:///C:/Users/raso8/AppData/Local/Temp/sapa-asia-preview-trace-2026-12-05.mjs landing/preview.mjs ",
+    "stderrBytes":  0,
+    "checkedAt":  "2026-12-05T10:47:39.1554685+07:00"
+}

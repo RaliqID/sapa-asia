@@ -1,0 +1,112 @@
+{
+  "id": "IDN",
+  "summary": "Telusuri teras batu Borobudur di Magelang, lalu kenali jejak malam dan canting di balik batik tulis Yogyakarta.",
+  "location": {
+    "name": "Candi Borobudur, Magelang",
+    "coordinates": [
+      110.203861,
+      -7.607778
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/592/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Bahasa negara",
+      "value": "Bahasa Indonesia",
+      "sourceUrl": "https://peraturan.bpk.go.id/Download/92288/UUD45_SatuNaskah.pdf#page=26"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Rupiah (IDR)",
+      "sourceUrl": "https://www.bi.go.id/id/rupiah/komunikasi-merawat-rupiah/default.aspx"
+    },
+    {
+      "label": "Warisan dunia",
+      "value": "Kompleks Candi Borobudur, sejak 1991",
+      "sourceUrl": "https://whc.unesco.org/en/list/592/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Mendaki teras Borobudur",
+      "body": "Di Lembah Kedu, Jawa Tengah, teras persegi berundak membawa pandangan ke pelataran melingkar. Amati relief pada dinding lalu bandingkan dengan stupa berlubang di bagian atas. Borobudur, Mendut, dan Pawon tercatat sebagai satu kompleks Warisan Dunia.",
+      "sourceUrl": "https://whc.unesco.org/en/list/592/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Mengikuti jejak canting",
+      "body": "Saat membuat batik tulis, perajin mengalirkan malam panas dari canting ke kain. Malam melindungi bagian tertentu dari pewarna. Dengan mengulang tahap itu, perajin bisa memberi warna berbeda pada satu kain. UNESCO memasukkan batik Indonesia ke daftar warisan budaya takbenda pada 2009.",
+      "sourceUrl": "https://ich.unesco.org/en/RL/indonesian-batik-00170",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa sebelum bertanya",
+      "body": "Sapa penjaga toko atau pemandu saat memulai percakapan di pagi hari. Setelah menyapa, kamu bisa bertanya, “Di mana pintu masuknya?”",
+      "sourceUrl": "https://repositori.kemendikdasmen.go.id/16337/1/Sahabatku%20Indonesia%20Untuk%20Penutur%20Bahasa%20Arab%20Level%20Bipa%201%202017.pdf#page=194",
+      "sourceName": "Sahabatku Indonesia, Badan Bahasa",
+      "phrase": {
+        "script": "Selamat pagi",
+        "reading": "se-la-mat pa-gi",
+        "meaning": "Sapaan di pagi hari",
+        "lang": "id",
+        "readingLang": "id"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/IDN/borobudur.webp",
+      "alt": "Candi Borobudur bertingkat dilihat dari taman",
+      "caption": "Candi Borobudur, Magelang",
+      "author": "Photo by CEphoto, Uwe Aranas",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_View_of_the_temple-01.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 960,
+      "height": 600,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/IDN/relief.webp",
+      "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+      "caption": "Relief Candi Borobudur, Magelang",
+      "author": "PL09Puryono",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Relief_yang_ada_di_candi_Borobudur_Magelang_Jawa_Tengah_Indonesia.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 624,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/IDN/batik-tulis.webp",
+      "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+      "caption": "Demonstrasi batik tulis di Mirota Batik, Yogyakarta",
+      "author": "Gunawan Kartapranata",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Batik_Tulis.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "width": 850,
+      "height": 754,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/IDN/malioboro.webp",
+      "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+      "caption": "Jalan Malioboro, Yogyakarta, 2010",
+      "author": "Gunawan Kartapranata",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malioboro_Street,_Yogyakarta.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    }
+  ]
+}

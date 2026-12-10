@@ -1,0 +1,46 @@
+﻿{
+  "landing": 200,
+  "cursor": [
+    919,
+    474
+  ],
+  "hover": "Jepang",
+  "selected": "Jepang",
+  "region": "Asia Timur",
+  "silhouetteLength": 12119,
+  "profile": 200,
+  "heading": "Jepang",
+  "back": "http://127.0.0.1:61870/landing/?negara=JPN#tujuan",
+  "canvas": {
+    "x": 0,
+    "y": 76,
+    "width": 1440,
+    "height": 824
+  },
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "failed": [
+    [
+      404,
+      "http://127.0.0.1:61870/landing/media/expedition-poster.webp"
+    ],
+    [
+      404,
+      "http://127.0.0.1:61870/landing/media/expedition-poster.webp"
+    ]
+  ],
+  "viewport": [
+    1440,
+    900
+  ],
+  "sceneRevision": "staging: after stage CSS repair, before poster restoration",
+  "evidence": [
+    "r1-no-hover.png",
+    "r1-japan-hover.png",
+    "r1-japan-panel.png",
+    "r1-japan-profile.png",
+    "r1-japan-return.png"
+  ]
+}

@@ -1,0 +1,598 @@
+{
+  "idStandard": "ISO 3166-1 alpha-3",
+  "classification": {
+    "source": "UN M49",
+    "url": "https://unstats.un.org/unsd/methodology/m49/",
+    "excludedExpeditions": [
+      "HKG",
+      "MAC"
+    ]
+  },
+  "labelCoordinates": {
+    "source": "Natural Earth LABEL_X dan LABEL_Y, versi 5.1.1",
+    "order": [
+      "longitude",
+      "latitude"
+    ],
+    "inclusion": "Titik harus berada di bagian dalam salah satu poligon negara dan di luar seluruh lubang poligon tersebut.",
+    "use": "Titik label sumber untuk evaluasi penempatan peta. Uji posisi setelah proyeksi dan penempatan antarmuka masih diperlukan."
+  },
+  "countries": [
+    {
+      "id": "AFG",
+      "name": "Afganistan",
+      "region": "Asia Selatan",
+      "m49": "004",
+      "regionM49": "034",
+      "naturalEarthAdm0A3": "AFG",
+      "labelCoordinates": [
+        66.496586,
+        34.164262
+      ]
+    },
+    {
+      "id": "SAU",
+      "name": "Arab Saudi",
+      "region": "Asia Barat",
+      "m49": "682",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "SAU",
+      "labelCoordinates": [
+        44.6996,
+        23.806908
+      ]
+    },
+    {
+      "id": "ARM",
+      "name": "Armenia",
+      "region": "Asia Barat",
+      "m49": "051",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "ARM",
+      "labelCoordinates": [
+        44.800564,
+        40.459077
+      ]
+    },
+    {
+      "id": "AZE",
+      "name": "Azerbaijan",
+      "region": "Asia Barat",
+      "m49": "031",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "AZE",
+      "labelCoordinates": [
+        47.210994,
+        40.402387
+      ]
+    },
+    {
+      "id": "BHR",
+      "name": "Bahrain",
+      "region": "Asia Barat",
+      "m49": "048",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "BHR",
+      "labelCoordinates": [
+        50.554816,
+        26.055972
+      ]
+    },
+    {
+      "id": "BGD",
+      "name": "Bangladesh",
+      "region": "Asia Selatan",
+      "m49": "050",
+      "regionM49": "034",
+      "naturalEarthAdm0A3": "BGD",
+      "labelCoordinates": [
+        89.684963,
+        24.214956
+      ]
+    },
+    {
+      "id": "BTN",
+      "name": "Bhutan",
+      "region": "Asia Selatan",
+      "m49": "064",
+      "regionM49": "034",
+      "naturalEarthAdm0A3": "BTN",
+      "labelCoordinates": [
+        90.040294,
+        27.536685
+      ]
+    },
+    {
+      "id": "BRN",
+      "name": "Brunei Darussalam",
+      "region": "Asia Tenggara",
+      "m49": "096",
+      "regionM49": "035",
+      "naturalEarthAdm0A3": "BRN",
+      "labelCoordinates": [
+        114.551943,
+        4.448298
+      ]
+    },
+    {
+      "id": "CHN",
+      "name": "China",
+      "region": "Asia Timur",
+      "m49": "156",
+      "regionM49": "030",
+      "naturalEarthAdm0A3": "CHN",
+      "labelCoordinates": [
+        106.337289,
+        32.498178
+      ]
+    },
+    {
+      "id": "PHL",
+      "name": "Filipina",
+      "region": "Asia Tenggara",
+      "m49": "608",
+      "regionM49": "035",
+      "naturalEarthAdm0A3": "PHL",
+      "labelCoordinates": [
+        122.465,
+        11.198
+      ]
+    },
+    {
+      "id": "GEO",
+      "name": "Georgia",
+      "region": "Asia Barat",
+      "m49": "268",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "GEO",
+      "labelCoordinates": [
+        43.735724,
+        41.870087
+      ]
+    },
+    {
+      "id": "IND",
+      "name": "India",
+      "region": "Asia Selatan",
+      "m49": "356",
+      "regionM49": "034",
+      "naturalEarthAdm0A3": "IND",
+      "labelCoordinates": [
+        79.358105,
+        22.686852
+      ]
+    },
+    {
+      "id": "IDN",
+      "name": "Indonesia",
+      "region": "Asia Tenggara",
+      "m49": "360",
+      "regionM49": "035",
+      "naturalEarthAdm0A3": "IDN",
+      "labelCoordinates": [
+        101.892949,
+        -0.954404
+      ]
+    },
+    {
+      "id": "IRQ",
+      "name": "Irak",
+      "region": "Asia Barat",
+      "m49": "368",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "IRQ",
+      "labelCoordinates": [
+        43.26181,
+        33.09403
+      ]
+    },
+    {
+      "id": "IRN",
+      "name": "Iran",
+      "region": "Asia Selatan",
+      "m49": "364",
+      "regionM49": "034",
+      "naturalEarthAdm0A3": "IRN",
+      "labelCoordinates": [
+        54.931495,
+        32.166225
+      ]
+    },
+    {
+      "id": "ISR",
+      "name": "Israel",
+      "region": "Asia Barat",
+      "m49": "376",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "ISR",
+      "labelCoordinates": [
+        34.847915,
+        30.911148
+      ]
+    },
+    {
+      "id": "JPN",
+      "name": "Jepang",
+      "region": "Asia Timur",
+      "m49": "392",
+      "regionM49": "030",
+      "naturalEarthAdm0A3": "JPN",
+      "labelCoordinates": [
+        138.44217,
+        36.142538
+      ]
+    },
+    {
+      "id": "KHM",
+      "name": "Kamboja",
+      "region": "Asia Tenggara",
+      "m49": "116",
+      "regionM49": "035",
+      "naturalEarthAdm0A3": "KHM",
+      "labelCoordinates": [
+        104.50487,
+        12.647584
+      ]
+    },
+    {
+      "id": "KAZ",
+      "name": "Kazakhstan",
+      "region": "Asia Tengah",
+      "m49": "398",
+      "regionM49": "143",
+      "naturalEarthAdm0A3": "KAZ",
+      "labelCoordinates": [
+        68.685548,
+        49.054149
+      ]
+    },
+    {
+      "id": "KGZ",
+      "name": "Kirgizstan",
+      "region": "Asia Tengah",
+      "m49": "417",
+      "regionM49": "143",
+      "naturalEarthAdm0A3": "KGZ",
+      "labelCoordinates": [
+        74.532637,
+        41.66854
+      ]
+    },
+    {
+      "id": "KOR",
+      "name": "Korea Selatan",
+      "region": "Asia Timur",
+      "m49": "410",
+      "regionM49": "030",
+      "naturalEarthAdm0A3": "KOR",
+      "labelCoordinates": [
+        128.129504,
+        36.384924
+      ]
+    },
+    {
+      "id": "PRK",
+      "name": "Korea Utara",
+      "region": "Asia Timur",
+      "m49": "408",
+      "regionM49": "030",
+      "naturalEarthAdm0A3": "PRK",
+      "labelCoordinates": [
+        126.444516,
+        39.885252
+      ]
+    },
+    {
+      "id": "KWT",
+      "name": "Kuwait",
+      "region": "Asia Barat",
+      "m49": "414",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "KWT",
+      "labelCoordinates": [
+        47.313999,
+        29.413628
+      ]
+    },
+    {
+      "id": "LAO",
+      "name": "Laos",
+      "region": "Asia Tenggara",
+      "m49": "418",
+      "regionM49": "035",
+      "naturalEarthAdm0A3": "LAO",
+      "labelCoordinates": [
+        102.533912,
+        19.431821
+      ]
+    },
+    {
+      "id": "LBN",
+      "name": "Lebanon",
+      "region": "Asia Barat",
+      "m49": "422",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "LBN",
+      "labelCoordinates": [
+        35.992892,
+        34.133368
+      ]
+    },
+    {
+      "id": "MDV",
+      "name": "Maladewa",
+      "region": "Asia Selatan",
+      "m49": "462",
+      "regionM49": "034",
+      "naturalEarthAdm0A3": "MDV",
+      "labelCoordinates": [
+        73.507554,
+        4.174441
+      ]
+    },
+    {
+      "id": "MYS",
+      "name": "Malaysia",
+      "region": "Asia Tenggara",
+      "m49": "458",
+      "regionM49": "035",
+      "naturalEarthAdm0A3": "MYS",
+      "labelCoordinates": [
+        113.83708,
+        2.528667
+      ]
+    },
+    {
+      "id": "MNG",
+      "name": "Mongolia",
+      "region": "Asia Timur",
+      "m49": "496",
+      "regionM49": "030",
+      "naturalEarthAdm0A3": "MNG",
+      "labelCoordinates": [
+        104.150405,
+        45.997488
+      ]
+    },
+    {
+      "id": "MMR",
+      "name": "Myanmar",
+      "region": "Asia Tenggara",
+      "m49": "104",
+      "regionM49": "035",
+      "naturalEarthAdm0A3": "MMR",
+      "labelCoordinates": [
+        95.804497,
+        21.573855
+      ]
+    },
+    {
+      "id": "NPL",
+      "name": "Nepal",
+      "region": "Asia Selatan",
+      "m49": "524",
+      "regionM49": "034",
+      "naturalEarthAdm0A3": "NPL",
+      "labelCoordinates": [
+        83.639914,
+        28.297925
+      ]
+    },
+    {
+      "id": "OMN",
+      "name": "Oman",
+      "region": "Asia Barat",
+      "m49": "512",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "OMN",
+      "labelCoordinates": [
+        57.336553,
+        22.120427
+      ]
+    },
+    {
+      "id": "PAK",
+      "name": "Pakistan",
+      "region": "Asia Selatan",
+      "m49": "586",
+      "regionM49": "034",
+      "naturalEarthAdm0A3": "PAK",
+      "labelCoordinates": [
+        68.545632,
+        29.328389
+      ]
+    },
+    {
+      "id": "PSE",
+      "name": "Palestina",
+      "region": "Asia Barat",
+      "m49": "275",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "PSX",
+      "labelCoordinates": [
+        35.291341,
+        32.047431
+      ]
+    },
+    {
+      "id": "QAT",
+      "name": "Qatar",
+      "region": "Asia Barat",
+      "m49": "634",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "QAT",
+      "labelCoordinates": [
+        51.143509,
+        25.237383
+      ]
+    },
+    {
+      "id": "SGP",
+      "name": "Singapura",
+      "region": "Asia Tenggara",
+      "m49": "702",
+      "regionM49": "035",
+      "naturalEarthAdm0A3": "SGP",
+      "labelCoordinates": [
+        103.816925,
+        1.366587
+      ]
+    },
+    {
+      "id": "CYP",
+      "name": "Siprus",
+      "region": "Asia Barat",
+      "m49": "196",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "CYP",
+      "labelCoordinates": [
+        33.084182,
+        34.913329
+      ]
+    },
+    {
+      "id": "LKA",
+      "name": "Sri Lanka",
+      "region": "Asia Selatan",
+      "m49": "144",
+      "regionM49": "034",
+      "naturalEarthAdm0A3": "LKA",
+      "labelCoordinates": [
+        80.704823,
+        7.581097
+      ]
+    },
+    {
+      "id": "SYR",
+      "name": "Suriah",
+      "region": "Asia Barat",
+      "m49": "760",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "SYR",
+      "labelCoordinates": [
+        38.277783,
+        35.006636
+      ]
+    },
+    {
+      "id": "TJK",
+      "name": "Tajikistan",
+      "region": "Asia Tengah",
+      "m49": "762",
+      "regionM49": "143",
+      "naturalEarthAdm0A3": "TJK",
+      "labelCoordinates": [
+        72.587276,
+        38.199835
+      ]
+    },
+    {
+      "id": "THA",
+      "name": "Thailand",
+      "region": "Asia Tenggara",
+      "m49": "764",
+      "regionM49": "035",
+      "naturalEarthAdm0A3": "THA",
+      "labelCoordinates": [
+        101.073198,
+        15.45974
+      ]
+    },
+    {
+      "id": "TLS",
+      "name": "Timor-Leste",
+      "region": "Asia Tenggara",
+      "m49": "626",
+      "regionM49": "035",
+      "naturalEarthAdm0A3": "TLS",
+      "labelCoordinates": [
+        125.854679,
+        -8.803705
+      ]
+    },
+    {
+      "id": "TUR",
+      "name": "Turki",
+      "region": "Asia Barat",
+      "m49": "792",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "TUR",
+      "labelCoordinates": [
+        34.508268,
+        39.345388
+      ]
+    },
+    {
+      "id": "TKM",
+      "name": "Turkmenistan",
+      "region": "Asia Tengah",
+      "m49": "795",
+      "regionM49": "143",
+      "naturalEarthAdm0A3": "TKM",
+      "labelCoordinates": [
+        58.676647,
+        39.855246
+      ]
+    },
+    {
+      "id": "ARE",
+      "name": "Uni Emirat Arab",
+      "region": "Asia Barat",
+      "m49": "784",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "ARE",
+      "labelCoordinates": [
+        54.547256,
+        23.466285
+      ]
+    },
+    {
+      "id": "UZB",
+      "name": "Uzbekistan",
+      "region": "Asia Tengah",
+      "m49": "860",
+      "regionM49": "143",
+      "naturalEarthAdm0A3": "UZB",
+      "labelCoordinates": [
+        64.005429,
+        41.693603
+      ]
+    },
+    {
+      "id": "VNM",
+      "name": "Vietnam",
+      "region": "Asia Tenggara",
+      "m49": "704",
+      "regionM49": "035",
+      "naturalEarthAdm0A3": "VNM",
+      "labelCoordinates": [
+        105.387292,
+        21.715416
+      ]
+    },
+    {
+      "id": "YEM",
+      "name": "Yaman",
+      "region": "Asia Barat",
+      "m49": "887",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "YEM",
+      "labelCoordinates": [
+        45.874383,
+        15.328226
+      ]
+    },
+    {
+      "id": "JOR",
+      "name": "Yordania",
+      "region": "Asia Barat",
+      "m49": "400",
+      "regionM49": "145",
+      "naturalEarthAdm0A3": "JOR",
+      "labelCoordinates": [
+        36.375991,
+        30.805025
+      ]
+    }
+  ]
+}

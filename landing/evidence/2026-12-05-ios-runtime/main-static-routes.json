@@ -1,0 +1,206 @@
+[
+    {
+        "path":  "/landing/",
+        "status":  200,
+        "contentType":  "text/html; charset=utf-8",
+        "contentBytes":  21622
+    },
+    {
+        "path":  "/landing/world.html",
+        "status":  200,
+        "contentType":  "text/html; charset=utf-8",
+        "contentBytes":  21622
+    },
+    {
+        "path":  "/landing/world.css",
+        "status":  200,
+        "contentType":  "text/css; charset=utf-8",
+        "contentBytes":  35026
+    },
+    {
+        "path":  "/landing/world.mjs",
+        "status":  200,
+        "contentType":  "text/javascript; charset=utf-8",
+        "contentBytes":  24424
+    },
+    {
+        "path":  "/landing/world-scene.mjs",
+        "status":  200,
+        "contentType":  "text/javascript; charset=utf-8",
+        "contentBytes":  21376
+    },
+    {
+        "path":  "/landing/world-atmosphere.mjs",
+        "status":  200,
+        "contentType":  "text/javascript; charset=utf-8",
+        "contentBytes":  4136
+    },
+    {
+        "path":  "/landing/world-country-geometry.mjs",
+        "status":  200,
+        "contentType":  "text/javascript; charset=utf-8",
+        "contentBytes":  7064
+    },
+    {
+        "path":  "/landing/expedition-table.mjs",
+        "status":  200,
+        "contentType":  "text/javascript; charset=utf-8",
+        "contentBytes":  10883
+    },
+    {
+        "path":  "/landing/media/expedition-poster.webp",
+        "status":  200,
+        "contentType":  "image/webp",
+        "contentBytes":  44842
+    },
+    {
+        "path":  "/landing/media/expedition-route.webp",
+        "status":  200,
+        "contentType":  "image/webp",
+        "contentBytes":  16966
+    },
+    {
+        "path":  "/landing/media/expedition-desk.glb",
+        "status":  200,
+        "contentType":  "model/gltf-binary",
+        "contentBytes":  168324
+    },
+    {
+        "path":  "/landing/media/fonts/instrument-serif.woff2",
+        "status":  200,
+        "contentType":  "font/woff2",
+        "contentBytes":  21032
+    },
+    {
+        "path":  "/landing/media/fonts/dm-sans.woff2",
+        "status":  200,
+        "contentType":  "font/woff2",
+        "contentBytes":  36932
+    },
+    {
+        "path":  "/landing/profile/slug.mjs",
+        "status":  200,
+        "contentType":  "text/javascript; charset=utf-8",
+        "contentBytes":  181
+    },
+    {
+        "path":  "/landing/profile/profile.css",
+        "status":  200,
+        "contentType":  "text/css; charset=utf-8",
+        "contentBytes":  4633
+    },
+    {
+        "path":  "/landing/profile/asakusa.jpg",
+        "status":  200,
+        "contentType":  "image/jpeg",
+        "contentBytes":  209162
+    },
+    {
+        "path":  "/landing/vendor/asia-relief-cap.mjs",
+        "status":  200,
+        "contentType":  "text/javascript; charset=utf-8",
+        "contentBytes":  79078
+    },
+    {
+        "path":  "/landing/world-elevation.json",
+        "status":  200,
+        "contentType":  "application/json; charset=utf-8",
+        "contentBytes":  148907
+    },
+    {
+        "path":  "/landing/vendor/three.module.js",
+        "status":  200,
+        "contentType":  "text/javascript; charset=utf-8",
+        "contentBytes":  355108
+    },
+    {
+        "path":  "/landing/vendor/three.core.js",
+        "status":  200,
+        "contentType":  "text/javascript; charset=utf-8",
+        "contentBytes":  380922
+    },
+    {
+        "path":  "/landing/vendor/expedition-gltf.mjs",
+        "status":  200,
+        "contentType":  "text/javascript; charset=utf-8",
+        "contentBytes":  127592
+    },
+    {
+        "path":  "/landing/vendor/basis/basis_transcoder.js",
+        "status":  200,
+        "contentType":  "text/javascript; charset=utf-8",
+        "contentBytes":  57529
+    },
+    {
+        "path":  "/landing/vendor/basis/basis_transcoder.wasm",
+        "status":  200,
+        "contentType":  "application/wasm",
+        "contentBytes":  527333
+    },
+    {
+        "path":  "/landing/media/nara.png",
+        "status":  200,
+        "contentType":  "image/png",
+        "contentBytes":  1768199
+    },
+    {
+        "path":  "/landing/media/nara.webp",
+        "status":  200,
+        "contentType":  "image/webp",
+        "contentBytes":  42872
+    },
+    {
+        "path":  "/landing/media/world-poster.png",
+        "status":  200,
+        "contentType":  "image/png",
+        "contentBytes":  900591
+    },
+    {
+        "path":  "/landing/media/world-poster.webp",
+        "status":  200,
+        "contentType":  "image/webp",
+        "contentBytes":  10348
+    },
+    {
+        "path":  "/landing/media/asia-landcover.jpg",
+        "status":  200,
+        "contentType":  "image/jpeg",
+        "contentBytes":  612925
+    },
+    {
+        "path":  "/landing/media/asia-rock.jpg",
+        "status":  200,
+        "contentType":  "image/jpeg",
+        "contentBytes":  272937
+    },
+    {
+        "path":  "/landing/favicon.ico",
+        "status":  204,
+        "contentType":  "",
+        "contentBytes":  0
+    },
+    {
+        "path":  "/favicon.ico",
+        "status":  204,
+        "contentType":  "",
+        "contentBytes":  0
+    },
+    {
+        "path":  "/assets/geo/country-catalog.json",
+        "status":  200,
+        "contentType":  "application/json; charset=utf-8",
+        "contentBytes":  12309
+    },
+    {
+        "path":  "/assets/geo/asia-admin0.geojson",
+        "status":  200,
+        "contentType":  "application/geo+json; charset=utf-8",
+        "contentBytes":  2609779
+    },
+    {
+        "path":  "/assets/geo/asia-context.geojson",
+        "status":  200,
+        "contentType":  "application/geo+json; charset=utf-8",
+        "contentBytes":  70124
+    }
+]

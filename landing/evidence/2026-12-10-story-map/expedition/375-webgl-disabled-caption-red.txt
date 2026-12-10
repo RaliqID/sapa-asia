@@ -1,0 +1,30 @@
+loading failure leaves usable panorama poster 375-webgl-disabled-atlas-poster.png
+keyboard search empty state 375-webgl-disabled-search-empty.png
+keyboard search selects same SGP as atlas pin and restores originating control true
+journal opens and changes Tempat/Budaya/Frasa {
+  render: 'poster',
+  triangles: 0,
+  posterLoaded: true,
+  screenshot: '375-webgl-disabled-journey-journal.png'
+}
+three next expedition cards open Latihan, Dialog, and Peta Misi true
+mission answer changes visible response and destination marker {
+  initialMarker: { fill: 'rgb(247, 239, 220)', current: null },
+  directMarker: { fill: 'rgb(247, 239, 220)', current: null },
+  greetingMarker: { fill: 'rgb(137, 88, 34)', current: 'step' },
+  screenshot: '375-webgl-disabled-journey-mission.png'
+}
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Contoh ekspedisi/. Input:
+
+'CONTOH EKSPEDISI · JEPANG'
+
+    at expectText (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:54:10)
+    at async checkDesk (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:160:3)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:280:5 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'CONTOH EKSPEDISI · JEPANG',
+  expected: /Contoh ekspedisi/,
+  operator: 'match',
+  diff: 'simple'
+}

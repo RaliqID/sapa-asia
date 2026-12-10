@@ -1,0 +1,57 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "touch": false
+  },
+  "fixture": {
+    "tokyo": [
+      919.26,
+      474.42
+    ],
+    "sea": [
+      889.32,
+      453.59
+    ],
+    "cliff": [
+      696,
+      276
+    ],
+    "neighbors": [
+      [
+        "Nepal",
+        624.22,
+        511.59
+      ],
+      [
+        "India",
+        624.38,
+        512.31
+      ]
+    ],
+    "bali": [
+      811.26,
+      737.75
+    ]
+  },
+  "checks": [
+    "Panorama, cliff, atlas rendered with no viewport overflow",
+    "Tokyo hovered and sea/cliff never select a country",
+    "India, Nepal and Bali match their geographic fixtures",
+    "Leaving the canvas clears hover",
+    "Mouse drag leaves country panel closed",
+    "Actual atlas input opened Japan panel and HTTP 200 profile",
+    "Return restores Japan selection and Escape restores canvas focus",
+    "No console errors, failed network requests or HTTP errors"
+  ],
+  "errors": [],
+  "warnings": [
+    "[.WebGL-0x6db4013b0c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x6db4013b0c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x6db4013b0c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x6db4013b0c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "requestFailed": [],
+  "httpErrors": [],
+  "status": "PASS"
+}

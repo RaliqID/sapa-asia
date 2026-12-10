@@ -1,0 +1,15 @@
+{
+    "changedAt":  "2026-12-05T10:51:15.3187339+07:00",
+    "path":  "landing\\world.css",
+    "line":  1337,
+    "action":  "replace-exact-prior-copy",
+    "rationale":  "Specificity resets caption transitions to none under prefers-reduced-motion.",
+    "priorMainSha256":  "833DD45D6D0B58F0A6D115442B674907DCC09A86A7A93C728882B6BDB158D6AE",
+    "stagingSha256":  "1BFA273798822272326EC7D1D4D98720B00C03C96971A9D5E96C239D989F3682",
+    "resultingMainSha256":  "1BFA273798822272326EC7D1D4D98720B00C03C96971A9D5E96C239D989F3682",
+    "servedSha256":  "1BFA273798822272326EC7D1D4D98720B00C03C96971A9D5E96C239D989F3682",
+    "servedUri":  "http://127.0.0.1:57647/landing/world.css",
+    "httpStatus":  200,
+    "rollbackCopy":  "C:\\Users\\raso8\\AppData\\Local\\Temp\\sapa-world-rollback-6b1ed930f9644a17a9d936a4b8cdfaef.css",
+    "rollbackSha256":  "833DD45D6D0B58F0A6D115442B674907DCC09A86A7A93C728882B6BDB158D6AE"
+}

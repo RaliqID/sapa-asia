@@ -1,0 +1,343 @@
+{
+  "url": "http://127.0.0.1:51807/landing/",
+  "browser": "159.0.8154.6",
+  "cases": [
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "touch": true,
+      "land": {
+        "x": 132.63192909837625,
+        "y": 475.72277806174156
+      },
+      "trace": [
+        {
+          "type": "pointerdown",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "touch"
+        },
+        {
+          "type": "pointerdown",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "touch"
+        },
+        {
+          "type": "pointerup",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "touch"
+        },
+        {
+          "type": "pointerup",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "touch"
+        },
+        {
+          "type": "touchend",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": null
+        },
+        {
+          "type": "touchend",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": null
+        },
+        {
+          "type": "mousedown",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": null
+        },
+        {
+          "type": "mousedown",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": null
+        },
+        {
+          "type": "mouseup",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": null
+        },
+        {
+          "type": "mouseup",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": null
+        },
+        {
+          "type": "click",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "touch"
+        },
+        {
+          "type": "focusout",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusout",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "capture",
+          "target": "nara-close",
+          "active": "nara-close",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "bubble",
+          "target": "nara-close",
+          "active": "nara-close",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusout",
+          "phase": "capture",
+          "target": "nara-close",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusout",
+          "phase": "bubble",
+          "target": "nara-close",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "capture",
+          "target": "nara-next",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "bubble",
+          "target": "nara-next",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "click",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": "touch"
+        }
+      ],
+      "active": "nara-next",
+      "title": "Cari negara di atlas",
+      "open": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "touch": false,
+      "land": {
+        "x": 704.116921986551,
+        "y": 535.8524847619929
+      },
+      "trace": [
+        {
+          "type": "pointerdown",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "mouse"
+        },
+        {
+          "type": "pointerdown",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "mouse"
+        },
+        {
+          "type": "mousedown",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": null
+        },
+        {
+          "type": "mousedown",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": null
+        },
+        {
+          "type": "pointerup",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "mouse"
+        },
+        {
+          "type": "pointerup",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "mouse"
+        },
+        {
+          "type": "mouseup",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": null
+        },
+        {
+          "type": "mouseup",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": null
+        },
+        {
+          "type": "click",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "mouse"
+        },
+        {
+          "type": "focusout",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusout",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "capture",
+          "target": "nara-close",
+          "active": "nara-close",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "bubble",
+          "target": "nara-close",
+          "active": "nara-close",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusout",
+          "phase": "capture",
+          "target": "nara-close",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusout",
+          "phase": "bubble",
+          "target": "nara-close",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "capture",
+          "target": "nara-next",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "bubble",
+          "target": "nara-next",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "click",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": "mouse"
+        }
+      ],
+      "active": "nara-next",
+      "title": "Cari negara di atlas",
+      "open": true,
+      "keyboardPass": true
+    }
+  ]
+}

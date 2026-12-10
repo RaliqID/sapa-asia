@@ -1,0 +1,10 @@
+{
+  "loadingShown": true,
+  "staleJapanResponseIgnored": true,
+  "partialCountry": "BRN",
+  "photoFailurePreservedOutlineAndProfile": true,
+  "profileStatus": 200,
+  "returnSelection": "JPN",
+  "escapeFocus": "world-canvas",
+  "errors": []
+}

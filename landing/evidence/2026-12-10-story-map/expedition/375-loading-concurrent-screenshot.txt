@@ -1,0 +1,15 @@
+page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at shot (C:\Users\raso8\projects\Sapa Asia\landing\qa\journey-browser.mjs:43:14)
+    at C:\Users\raso8\projects\Sapa Asia\landing\qa\journey-browser.mjs:244:67 {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ],
+  name: 'Error'
+}

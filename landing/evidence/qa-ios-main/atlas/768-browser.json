@@ -1,0 +1,52 @@
+{
+  "viewport": {
+    "width": 768,
+    "height": 1024,
+    "touch": false
+  },
+  "fixture": {
+    "tokyo": [
+      542.08,
+      533.22
+    ],
+    "sea": [
+      518.95,
+      516.58
+    ],
+    "cliff": [
+      372,
+      376
+    ],
+    "neighbors": [
+      [
+        "Nepal",
+        308.81,
+        562.52
+      ],
+      [
+        "India",
+        308.93,
+        563.09
+      ]
+    ],
+    "bali": [
+      452.85,
+      732.42
+    ]
+  },
+  "checks": [
+    "Panorama, cliff, atlas rendered with no viewport overflow",
+    "Tokyo hovered and sea/cliff never select a country",
+    "India, Nepal and Bali match their geographic fixtures",
+    "Leaving the canvas clears hover",
+    "Mouse drag leaves country panel closed",
+    "Actual atlas input opened Japan panel and HTTP 200 profile",
+    "Return restores Japan selection and Escape restores canvas focus",
+    "No console errors, failed network requests or HTTP errors"
+  ],
+  "errors": [],
+  "warnings": [],
+  "requestFailed": [],
+  "httpErrors": [],
+  "status": "PASS"
+}

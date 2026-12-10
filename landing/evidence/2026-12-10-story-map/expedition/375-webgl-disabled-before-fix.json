@@ -1,0 +1,30 @@
+{
+  "base": "http://127.0.0.1:51807/landing/",
+  "mode": "webgl-disabled",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "touchEmulation": true,
+  "browser": "159.0.8154.6",
+  "tested": "2026-12-10T14:09:36.975Z",
+  "checks": [],
+  "console": [
+    {
+      "type": "error",
+      "text": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "type": "error",
+      "text": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "type": "error",
+      "text": "THREE.WebGLRenderer: Error creating WebGL context."
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "failure": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Tampilan 3D tidak tersedia/. Input:\n\n'Menyiapkan benua 3D…'\n\n    at expectText (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:54:10)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:472:9)\n    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:248:7"
+}

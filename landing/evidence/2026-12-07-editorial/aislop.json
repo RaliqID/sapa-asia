@@ -1,0 +1,233 @@
+﻿{
+  "score": 82,
+  "qualityGate": {
+    "failBelow": 70,
+    "passed": true,
+    "errorCount": 0
+  },
+  "fileCount": 14,
+  "languages": [],
+  "frameworks": [],
+  "counts": {
+    "error": 0,
+    "warning": 11,
+    "fixable": 2,
+    "total": 12
+  },
+  "findingAssessment": {
+    "rows": [
+      {
+        "kind": "style-policy",
+        "label": "style/policy",
+        "count": 11,
+        "errors": 0,
+        "warnings": 11,
+        "info": 0,
+        "fixable": 2
+      },
+      {
+        "kind": "ai-slop-indicator",
+        "label": "AI-slop indicators",
+        "count": 1,
+        "errors": 0,
+        "warnings": 0,
+        "info": 1,
+        "fixable": 0
+      }
+    ],
+    "byKind": {
+      "confirmed-defect": 0,
+      "conservative-security": 0,
+      "style-policy": 11,
+      "ai-slop-indicator": 1
+    },
+    "byConfidence": {
+      "high": 0,
+      "medium": 12,
+      "low": 0
+    }
+  },
+  "findings": [
+    {
+      "file": "expedition-table.mjs",
+      "line": 154,
+      "column": 0,
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "message": "Function too long (max: 80)",
+      "fixable": false,
+      "help": "Consider breaking this function into smaller pieces"
+    },
+    {
+      "file": "preview.mjs",
+      "line": 77,
+      "column": 0,
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "message": "Function too long (max: 80)",
+      "fixable": false,
+      "help": "Consider breaking this function into smaller pieces"
+    },
+    {
+      "file": "world-scene.mjs",
+      "line": 0,
+      "column": 0,
+      "rule": "complexity/file-too-large",
+      "severity": "warning",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "message": "File too large (max: 400)",
+      "fixable": false,
+      "help": "Consider splitting this file into smaller modules"
+    },
+    {
+      "file": "world-scene.mjs",
+      "line": 307,
+      "column": 0,
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "message": "Function too long (max: 80)",
+      "fixable": false,
+      "help": "Consider breaking this function into smaller pieces"
+    },
+    {
+      "file": "world.mjs",
+      "line": 0,
+      "column": 0,
+      "rule": "complexity/file-too-large",
+      "severity": "warning",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "message": "File too large (max: 400)",
+      "fixable": false,
+      "help": "Consider splitting this file into smaller modules"
+    },
+    {
+      "file": "world.mjs",
+      "line": 281,
+      "column": 0,
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "message": "Function too long (max: 80)",
+      "fixable": false,
+      "help": "Consider breaking this function into smaller pieces"
+    },
+    {
+      "file": "world.mjs",
+      "line": 421,
+      "column": 0,
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "message": "Function too long (max: 80)",
+      "fixable": false,
+      "help": "Consider breaking this function into smaller pieces"
+    },
+    {
+      "file": "world.mjs",
+      "line": 556,
+      "column": 0,
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "message": "Function too long (max: 80)",
+      "fixable": false,
+      "help": "Consider breaking this function into smaller pieces"
+    },
+    {
+      "file": "world.mjs",
+      "line": 665,
+      "column": 0,
+      "rule": "complexity/function-too-long",
+      "severity": "warning",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "message": "Function too long (max: 80)",
+      "fixable": false,
+      "help": "Consider breaking this function into smaller pieces"
+    },
+    {
+      "file": "qa/atlas-browser.mjs",
+      "line": 33,
+      "column": 0,
+      "rule": "ai-slop/console-leftover",
+      "severity": "warning",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "message": "console.log/debug/info statement left in production code",
+      "fixable": true,
+      "help": "Remove debugging console statements or replace with a proper logger"
+    },
+    {
+      "file": "qa/journey-browser.mjs",
+      "line": 38,
+      "column": 0,
+      "rule": "ai-slop/console-leftover",
+      "severity": "warning",
+      "assessment": {
+        "kind": "style-policy",
+        "confidence": "medium",
+        "label": "style/policy"
+      },
+      "message": "console.log/debug/info statement left in production code",
+      "fixable": true,
+      "help": "Remove debugging console statements or replace with a proper logger"
+    },
+    {
+      "file": "world.mjs",
+      "line": 383,
+      "column": 0,
+      "rule": "ai-slop/empty-function",
+      "severity": "info",
+      "assessment": {
+        "kind": "ai-slop-indicator",
+        "confidence": "medium",
+        "label": "AI-slop indicators"
+      },
+      "message": "Empty function body — possible stub or unfinished implementation",
+      "fixable": false,
+      "help": "Implement the function body or add a comment explaining why it's empty"
+    }
+  ],
+  "elided": 0
+}

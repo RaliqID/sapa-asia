@@ -1,0 +1,205 @@
+[
+  {
+    "width": 375,
+    "height": 812,
+    "viewport": 375,
+    "bodyWidth": 375,
+    "dialog": {
+      "left": 12,
+      "right": 363,
+      "top": 353.859375,
+      "bottom": 798,
+      "width": 351,
+      "height": 444.140625
+    },
+    "picture": {
+      "left": 28,
+      "right": 347,
+      "top": 441.3125,
+      "bottom": 617.3125,
+      "width": 319,
+      "height": 176
+    },
+    "name": {
+      "left": 28,
+      "right": 227,
+      "top": 391.6875,
+      "bottom": 429.3125,
+      "width": 199,
+      "height": 37.625
+    },
+    "figure": {
+      "left": 239,
+      "right": 304,
+      "top": 369.859375,
+      "bottom": 417.859375,
+      "width": 65,
+      "height": 48
+    },
+    "close": {
+      "left": 312,
+      "right": 356,
+      "top": 360.859375,
+      "bottom": 404.859375,
+      "width": 44,
+      "height": 44
+    },
+    "action": {
+      "left": 28,
+      "right": 347,
+      "top": 736,
+      "bottom": 782,
+      "width": 319,
+      "height": 46
+    },
+    "scrollWidth": 349,
+    "clientWidth": 349,
+    "photoLoaded": 960,
+    "motion": "none",
+    "photoMotion": "none",
+    "profile": 200,
+    "returnSelection": "JPN",
+    "escapeDismissed": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "viewport": 768,
+    "bodyWidth": 768,
+    "dialog": {
+      "left": 331.90625,
+      "right": 731.90625,
+      "top": 535.859375,
+      "bottom": 1010,
+      "width": 400,
+      "height": 474.140625
+    },
+    "picture": {
+      "left": 352.90625,
+      "right": 710.90625,
+      "top": 628.3125,
+      "bottom": 824.3125,
+      "width": 358,
+      "height": 196
+    },
+    "name": {
+      "left": 352.90625,
+      "right": 590.90625,
+      "top": 578.6875,
+      "bottom": 616.3125,
+      "width": 238,
+      "height": 37.625
+    },
+    "figure": {
+      "left": 602.90625,
+      "right": 667.90625,
+      "top": 556.859375,
+      "bottom": 604.859375,
+      "width": 65,
+      "height": 48
+    },
+    "close": {
+      "left": 680.90625,
+      "right": 724.90625,
+      "top": 542.859375,
+      "bottom": 586.859375,
+      "width": 44,
+      "height": 44
+    },
+    "action": {
+      "left": 352.90625,
+      "right": 710.90625,
+      "top": 943,
+      "bottom": 989,
+      "width": 358,
+      "height": 46
+    },
+    "scrollWidth": 398,
+    "clientWidth": 398,
+    "photoLoaded": 960,
+    "motion": "none",
+    "photoMotion": "none",
+    "profile": 200,
+    "returnSelection": "JPN",
+    "escapeDismissed": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "viewport": 1440,
+    "bodyWidth": 1440,
+    "dialog": {
+      "left": 949.28125,
+      "right": 1349.28125,
+      "top": 377.578125,
+      "bottom": 864,
+      "width": 400,
+      "height": 486.421875
+    },
+    "picture": {
+      "left": 970.28125,
+      "right": 1328.28125,
+      "top": 482.3125,
+      "bottom": 678.3125,
+      "width": 358,
+      "height": 196
+    },
+    "name": {
+      "left": 970.28125,
+      "right": 1208.28125,
+      "top": 420.40625,
+      "bottom": 470.3125,
+      "width": 238,
+      "height": 49.90625
+    },
+    "figure": {
+      "left": 1220.28125,
+      "right": 1285.28125,
+      "top": 398.578125,
+      "bottom": 446.578125,
+      "width": 65,
+      "height": 48
+    },
+    "close": {
+      "left": 1298.28125,
+      "right": 1342.28125,
+      "top": 384.578125,
+      "bottom": 428.578125,
+      "width": 44,
+      "height": 44
+    },
+    "action": {
+      "left": 970.28125,
+      "right": 1328.28125,
+      "top": 797,
+      "bottom": 843,
+      "width": 358,
+      "height": 46
+    },
+    "scrollWidth": 398,
+    "clientWidth": 398,
+    "photoLoaded": 960,
+    "motion": "none",
+    "photoMotion": "none",
+    "profile": 200,
+    "returnSelection": "JPN",
+    "escapeDismissed": true,
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 375,
+    "height": 600,
+    "motionDuration": "0.18s",
+    "shortSuccess": "Indonesia",
+    "partial": "Uni Emirat Arab",
+    "loading": true,
+    "induced503": true,
+    "profileLinkInViewport": true,
+    "noHorizontalOverflow": true
+  }
+]

@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+# Binary assets: never diff or convert
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.pdf binary
+*.blend binary
+*.glb binary
+*.wasm binary
+
+# Keep Windows scripts CRLF
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf

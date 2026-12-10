@@ -1,0 +1,215 @@
+{
+  "url": "http://127.0.0.1:51807/landing/",
+  "browser": "159.0.8154.6",
+  "cases": [
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "touch": true,
+      "land": {
+        "x": 132.63192909837625,
+        "y": 475.72277806174156
+      },
+      "trace": [
+        {
+          "type": "pointerdown",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "touch"
+        },
+        {
+          "type": "pointerdown",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "touch"
+        },
+        {
+          "type": "pointerup",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "world-canvas",
+          "open": false,
+          "pointerType": "touch"
+        },
+        {
+          "type": "focusout",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusout",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "capture",
+          "target": "nara-close",
+          "active": "nara-close",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "bubble",
+          "target": "nara-close",
+          "active": "nara-close",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusout",
+          "phase": "capture",
+          "target": "nara-close",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusout",
+          "phase": "bubble",
+          "target": "nara-close",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "capture",
+          "target": "nara-next",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "bubble",
+          "target": "nara-next",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "pointerup",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": "touch"
+        },
+        {
+          "type": "touchend",
+          "phase": "capture",
+          "target": "world-canvas",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "touchend",
+          "phase": "bubble",
+          "target": "world-canvas",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "mousedown",
+          "phase": "capture",
+          "target": "nara-tour",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "mousedown",
+          "phase": "bubble",
+          "target": "nara-tour",
+          "active": "nara-next",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusout",
+          "phase": "capture",
+          "target": "nara-next",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusout",
+          "phase": "bubble",
+          "target": "nara-next",
+          "active": "BODY",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "capture",
+          "target": "nara-tour",
+          "active": "nara-tour",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "phase": "bubble",
+          "target": "nara-tour",
+          "active": "nara-tour",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "mouseup",
+          "phase": "capture",
+          "target": "nara-tour",
+          "active": "nara-tour",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "mouseup",
+          "phase": "bubble",
+          "target": "nara-tour",
+          "active": "nara-tour",
+          "open": true,
+          "pointerType": null
+        },
+        {
+          "type": "click",
+          "phase": "capture",
+          "target": "nara-tour",
+          "active": "nara-tour",
+          "open": true,
+          "pointerType": "touch"
+        },
+        {
+          "type": "click",
+          "phase": "bubble",
+          "target": "nara-tour",
+          "active": "nara-tour",
+          "open": true,
+          "pointerType": "touch"
+        }
+      ],
+      "active": "nara-tour",
+      "title": "Cari negara di atlas",
+      "open": true
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: initial focus at 375\n+ actual - expected\n\n+ 'nara-tour'\n- 'nara-next'\n        ^\n"
+}

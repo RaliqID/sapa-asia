@@ -1,0 +1,42 @@
+✔ preview negotiates lossless GeoJSON gzip for GET and HEAD (238.3333ms)
+ℹ GeoJSON bytes 2609779 → 958815; SHA-256 701d744ad14f6b441d885684912c1e0172323dce123a4dd429dfc4e653e7119b
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: AFG map label must identify titik acuan atlas
+    at verifyMap (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/test/profile.test.mjs:89:10)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/test/profile.test.mjs:203:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+✖ landing\test\profile.test.mjs (368.2136ms)
+PASS · 9 geographic fixtures, dateline, polygon hole, outline and terrain interpolation
+✔ landing\test\world-country-geometry.test.mjs (165.9515ms)
+PASS · 8 kasus lintasan kamera
+PASS · katalog negara asli dan pencarian
+PASS · ketukan, geseran, pointer berbeda, dan pembatalan peta
+PASS · kamera atlas gerakan minimal dan tautan kembali negara
+PASS · gerak kamera mengikuti waktu frame, berbalik, dan berhenti pada tiga bab
+✔ landing\test\world.test.mjs (74.0168ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 385.9962
+
+✖ failing tests:
+
+test at landing\test\profile.test.mjs:1:1
+✖ landing\test\profile.test.mjs (368.2136ms)
+  'test failed'
+Exit code 1

@@ -1,0 +1,32 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: IDN map label must identify Candi Borobudur, Magelang
+    at verifyMap (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/test/profile.test.mjs:89:10)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/test/profile.test.mjs:203:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+✖ landing\test\profile.test.mjs (630.3267ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 638.8689
+
+✖ failing tests:
+
+test at landing\test\profile.test.mjs:1:1
+✖ landing\test\profile.test.mjs (630.3267ms)
+  'test failed'
+Exit code 1

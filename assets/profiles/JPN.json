@@ -1,0 +1,112 @@
+{
+  "id": "JPN",
+  "summary": "Masuki Asakusa lewat Kaminarimon, ikuti jalan pertokoan menuju aula Sensō-ji, lalu lihat Tokyo Skytree dari tepi Sungai Sumida.",
+  "location": {
+    "name": "Kaminarimon, Asakusa",
+    "coordinates": [
+      139.79637,
+      35.71113
+    ],
+    "sourceUrl": "https://mapcarta.com/W173154849",
+    "sourceName": "Mapcarta / OpenStreetMap"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Tokyo",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    },
+    {
+      "label": "Bahasa",
+      "value": "Jepang",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Yen (¥)",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari Kaminarimon ke Sungai Sumida",
+      "body": "Dari gerbang Kaminarimon, jalan pertokoan Nakamise mengarah ke kuil Sensō-ji. Sesudah menjelajahi kompleks kuil, berjalanlah ke Taman Sumida untuk melihat Tokyo Skytree di seberang sungai.",
+      "sourceUrl": "https://www.japan.travel/en/destinations/kanto/tokyo/asakusa-and-around/",
+      "sourceName": "Japan National Tourism Organization"
+    },
+    {
+      "id": "budaya",
+      "title": "Di aula utama Sensō-ji",
+      "body": "Aula utama Sensō-ji didedikasikan untuk Kannon. Menurut panduan kuil, pengunjung yang ingin berdoa di aula dapat merapatkan kedua telapak tangan dalam posisi doa Buddha. Saat berkunjung, beri ruang bagi orang yang sedang beribadah.",
+      "sourceUrl": "https://www.senso-ji.jp/english/",
+      "sourceName": "Panduan resmi Sensō-ji"
+    },
+    {
+      "id": "frasa",
+      "title": "Memulai percakapan dengan sopan",
+      "body": "Ucapkan sumimasen ketika ingin menarik perhatian penjaga toko atau membuka pertanyaan. Dalam contoh Marugoto, seorang pembeli menggunakannya sebelum bertanya letak toilet.",
+      "sourceUrl": "https://marugoto.jpf.go.jp/assets/docs/about/starter_competences_sample.pdf#page=3",
+      "sourceName": "Marugoto, The Japan Foundation",
+      "phrase": {
+        "script": "すみません",
+        "reading": "Sumimasen",
+        "meaning": "Permisi",
+        "lang": "ja",
+        "readingLang": "ja-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/asakusa.jpg",
+      "width": 960,
+      "height": 720,
+      "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+      "caption": "Kaminarimon, gerbang masuk Sensō-ji di Asakusa",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Ukuran disesuaikan ke lebar 960 px"
+    },
+    {
+      "src": "/landing/profile/photos/JPN/nakamise.webp",
+      "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+      "caption": "Pertokoan Nakamise, Asakusa",
+      "author": "Aranril",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "width": 960,
+      "height": 710,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/JPN/senso-ji.webp",
+      "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+      "caption": "Jalur masuk dari sisi barat menuju aula Sensō-ji",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 720,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/JPN/sumida.webp",
+      "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+      "caption": "Sungai Sumida dari Jembatan Komagata",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 720,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    }
+  ]
+}

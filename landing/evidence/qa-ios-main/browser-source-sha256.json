@@ -1,0 +1,27 @@
+﻿[
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "E9C87509558045CE58350A731FB8EDF49794B48BC5DED9111AD8C5E6882F30B3",
+        "Path":  "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\world.html"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "833DD45D6D0B58F0A6D115442B674907DCC09A86A7A93C728882B6BDB158D6AE",
+        "Path":  "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\world.css"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "B67788128172D6D2F64F5C911401E047FF702D068979199F17330DD7DC60B78D",
+        "Path":  "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\world.mjs"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "BE6A9142D4CE7334A069103F7B8F9D5B7B54E66CAF932CC0A5DA3AFBED45BD03",
+        "Path":  "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\world-scene.mjs"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "9747422DB4C46A02492AC7FBB846A1C25DECB1504411CD606DB262D2C169EB46",
+        "Path":  "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\expedition-table.mjs"
+    }
+]

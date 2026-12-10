@@ -1,0 +1,28 @@
+{
+  "result": [
+    {
+      "state": "loading",
+      "status": "PASS",
+      "cta": true
+    },
+    {
+      "state": "error",
+      "status": "PASS",
+      "cta": true,
+      "image": false
+    },
+    {
+      "state": "partial",
+      "status": "PASS",
+      "cta": true,
+      "profile": "Afganistan"
+    }
+  ],
+  "pageErrors": [],
+  "pageStatuses": [
+    {
+      "url": "/landing/profile/data/JPN.json",
+      "status": 503
+    }
+  ]
+}

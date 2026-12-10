@@ -1,0 +1,116 @@
+{
+  "origin": "http://127.0.0.1:51807",
+  "cases": [
+    {
+      "slug": "yordania",
+      "status": 200,
+      "title": "Yordania",
+      "width": 375,
+      "scrollWidth": 375,
+      "mapCaption": "Penanda menunjukkan Petra.",
+      "mapLabel": "Siluet Yordania dengan penanda Petra",
+      "sources": [
+        {
+          "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "label": "Peta · Natural Earth"
+        },
+        {
+          "href": "https://whc.unesco.org/document/218288#page=2",
+          "label": "Koordinat · UNESCO World Heritage Centre"
+        }
+      ],
+      "keyboard": {
+        "hash": "#peta",
+        "id": "peta",
+        "next": "Peta · Natural Earth"
+      },
+      "gallery": [
+        {
+          "src": "/landing/profile/photos/JOR/al-khazneh.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Detail fasad Al-Khazneh pada tebing batu pasir di Petra",
+          "caption": "Al-Khazneh, Petra\n      © Vyacheslav Argenberg\n        · CC BY 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/JOR/siq-petra.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Lapisan batu pasir pada dinding celah Siq di Petra",
+          "caption": "Dinding batu pasir Siq, Petra\n      Boris Debic\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/JOR/mansaf-amman.webp",
+          "width": 750,
+          "height": 750,
+          "alt": "Mansaf dengan nasi, daging domba, dan taburan kacang",
+          "caption": "Mansaf dengan daging domba dan jameed, Amman\n      Jktab\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/JOR/amman-dari-citadel.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Bangunan Amman di perbukitan, terlihat dari Citadel",
+          "caption": "Pemandangan Amman dari Citadel, 2005\n      David Bjorgen\n        · CC BY-SA 3.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        }
+      ]
+    },
+    {
+      "slug": "korea-selatan",
+      "status": 200,
+      "title": "Korea Selatan",
+      "width": 375,
+      "scrollWidth": 375,
+      "mapCaption": "Penanda menunjukkan Istana Gyeongbokgung, Seoul.",
+      "mapLabel": "Siluet Korea Selatan dengan penanda Istana Gyeongbokgung, Seoul",
+      "sources": [
+        {
+          "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "label": "Peta · Natural Earth"
+        },
+        {
+          "href": "https://data.seoul.go.kr/dataList/OA-21256/S/1/datasetView.do",
+          "label": "Koordinat · Seoul Open Data Plaza"
+        }
+      ],
+      "keyboard": {
+        "hash": "#peta",
+        "id": "peta",
+        "next": "Peta · Natural Earth"
+      },
+      "gallery": [
+        {
+          "src": "/landing/profile/photos/KOR/gyeonghoeru.webp",
+          "width": 960,
+          "height": 723,
+          "alt": "Paviliun Gyeonghoeru yang diterangi lampu dan terpantul di kolam pada malam hari",
+          "caption": "Paviliun Gyeonghoeru, kompleks Gyeongbokgung\n      Suohros\n        · CC0 1.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/KOR/gwanghwamun.webp",
+          "width": 960,
+          "height": 638,
+          "alt": "Gerbang Gwanghwamun di kompleks Istana Gyeongbokgung",
+          "caption": "Gerbang utama Gwanghwamun, Seoul\n      Tristan Surtel\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/KOR/penjaga-istana.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Penjaga istana berpakaian upacara saat pergantian jaga di Gyeongbokgung",
+          "caption": "Upacara pergantian penjaga Istana Gyeongbokgung\n      Stevenliuyi\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/KOR/bukchon.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Deretan atap rumah hanok di Bukchon selepas senja",
+          "caption": "Atap rumah hanok di Bukchon, Seoul\n      Ken Eckert\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failed": []
+}

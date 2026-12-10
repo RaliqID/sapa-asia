@@ -1,0 +1,112 @@
+{
+  "url": "http://127.0.0.1:25698/landing/",
+  "chromium": "159.0.8154.6",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "cardsRequested": 1,
+      "details": {
+        "width": 1440,
+        "box": {
+          "x": 965.28125,
+          "y": 394.984375,
+          "width": 384,
+          "height": 469.015625,
+          "top": 394.984375,
+          "right": 1349.28125,
+          "bottom": 864,
+          "left": 965.28125
+        },
+        "contentFits": true,
+        "image": 960,
+        "summary": "Susuri jalan pertokoan Asakusa, singgah di kuil Sensō-ji, dan pelajari cara membuka percakapan dengan sopan.",
+        "cta": {
+          "x": 986.28125,
+          "y": 797,
+          "width": 342,
+          "height": 46,
+          "top": 797,
+          "right": 1328.28125,
+          "bottom": 843,
+          "left": 986.28125
+        }
+      },
+      "errors": [],
+      "failed": [],
+      "focusAfterEscape": "world-canvas"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "touch": false,
+      "cardsRequested": 1,
+      "details": {
+        "width": 768,
+        "box": {
+          "x": 347.90625,
+          "y": 552.234375,
+          "width": 384,
+          "height": 457.765625,
+          "top": 552.234375,
+          "right": 731.90625,
+          "bottom": 1010,
+          "left": 347.90625
+        },
+        "contentFits": true,
+        "image": 960,
+        "summary": "Susuri jalan pertokoan Asakusa, singgah di kuil Sensō-ji, dan pelajari cara membuka percakapan dengan sopan.",
+        "cta": {
+          "x": 368.90625,
+          "y": 943,
+          "width": 342,
+          "height": 46,
+          "top": 943,
+          "right": 710.90625,
+          "bottom": 989,
+          "left": 368.90625
+        }
+      },
+      "errors": [],
+      "failed": [],
+      "focusAfterEscape": "world-canvas"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "touch": true,
+      "cardsRequested": 1,
+      "details": {
+        "width": 375,
+        "box": {
+          "x": 16,
+          "y": 369.859375,
+          "width": 337,
+          "height": 428.140625,
+          "top": 369.859375,
+          "right": 353,
+          "bottom": 798,
+          "left": 16
+        },
+        "contentFits": true,
+        "image": 960,
+        "summary": "Susuri jalan pertokoan Asakusa, singgah di kuil Sensō-ji, dan pelajari cara membuka percakapan dengan sopan.",
+        "cta": {
+          "x": 32,
+          "y": 736,
+          "width": 305,
+          "height": 46,
+          "top": 736,
+          "right": 337,
+          "bottom": 782,
+          "left": 32
+        }
+      },
+      "errors": [],
+      "failed": [],
+      "focusAfterEscape": "world-canvas"
+    }
+  ],
+  "failure": "Continued to profile link despite deliberate editorial response abort"
+}

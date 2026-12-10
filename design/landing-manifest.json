@@ -1,0 +1,1676 @@
+{
+  "title": "Sapa Asia — Product UI v0.1",
+  "scope": "Revised landing only",
+  "status": "LAYOUT_CHECKPOINT_PENDING_REAL_BLENDER_ASSETS",
+  "file": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\Sapa Asia - Product UI v0.1.figcraft",
+  "frames": [
+    {
+      "name": "Desktop / greeting",
+      "width": 1440,
+      "height": 900,
+      "map": {
+        "viewport": 26,
+        "status": 27,
+        "rect": {
+          "x": 176,
+          "y": 192,
+          "w": 1100,
+          "h": 596
+        },
+        "variant": "overview"
+      },
+      "help": {
+        "avatar": 55,
+        "dismiss": 60,
+        "compact": false
+      },
+      "card": null,
+      "m": false,
+      "view": "greeting",
+      "id": 10,
+      "page": 9,
+      "nodes": {
+        "n4": 10,
+        "n5": 11,
+        "n6": 12,
+        "n7": 13,
+        "n8": 14,
+        "n9": 15,
+        "n10": 16,
+        "n11": 17,
+        "n12": 18,
+        "n13": 19,
+        "n14": 20,
+        "n15": 21,
+        "n16": 23,
+        "n17": 24,
+        "n18": 25,
+        "n19": 26,
+        "n20": 27,
+        "n21": 28,
+        "n22": 29,
+        "n23": 30,
+        "n24": 32,
+        "n25": 34,
+        "n26": 36,
+        "n27": 38,
+        "n28": 40,
+        "n29": 41,
+        "n30": 42,
+        "n31": 44,
+        "n32": 46,
+        "n33": 47,
+        "n34": 48,
+        "n35": 50,
+        "n36": 51,
+        "n37": 52,
+        "n38": 54,
+        "n39": 55,
+        "n40": 56,
+        "n41": 57,
+        "n42": 58,
+        "n43": 59,
+        "n44": 60,
+        "n45": 62,
+        "n46": 63
+      },
+      "export": {
+        "bytes": 246695,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Desktop-greeting@2x.png",
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    {
+      "name": "Desktop / compact",
+      "width": 1440,
+      "height": 900,
+      "map": {
+        "viewport": 78,
+        "status": 79,
+        "rect": {
+          "x": 176,
+          "y": 192,
+          "w": 1100,
+          "h": 596
+        },
+        "variant": "overview"
+      },
+      "help": {
+        "button": 100,
+        "compact": true
+      },
+      "card": null,
+      "m": false,
+      "view": "compact",
+      "id": 64,
+      "page": 9,
+      "nodes": {
+        "n47": 64,
+        "n48": 65,
+        "n49": 66,
+        "n50": 67,
+        "n51": 68,
+        "n52": 69,
+        "n53": 70,
+        "n54": 71,
+        "n55": 72,
+        "n56": 73,
+        "n57": 75,
+        "n58": 76,
+        "n59": 77,
+        "n60": 78,
+        "n61": 79,
+        "n62": 80,
+        "n63": 82,
+        "n64": 84,
+        "n65": 86,
+        "n66": 88,
+        "n67": 90,
+        "n68": 92,
+        "n69": 94,
+        "n70": 96,
+        "n71": 98,
+        "n72": 99,
+        "n73": 100,
+        "n74": 102,
+        "n75": 103
+      },
+      "export": {
+        "bytes": 227851,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Desktop-compact@2x.png",
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    {
+      "name": "Desktop / selected",
+      "width": 1440,
+      "height": 900,
+      "map": {
+        "viewport": 118,
+        "status": 119,
+        "rect": {
+          "x": 176,
+          "y": 232,
+          "w": 824,
+          "h": 500
+        },
+        "variant": "selected"
+      },
+      "help": {
+        "button": 140,
+        "compact": true
+      },
+      "card": {
+        "card": 142,
+        "open": 150,
+        "close": 146
+      },
+      "m": false,
+      "view": "selected",
+      "id": 104,
+      "page": 9,
+      "nodes": {
+        "n76": 104,
+        "n77": 105,
+        "n78": 106,
+        "n79": 107,
+        "n80": 108,
+        "n81": 109,
+        "n82": 110,
+        "n83": 111,
+        "n84": 112,
+        "n85": 113,
+        "n86": 115,
+        "n87": 116,
+        "n88": 117,
+        "n89": 118,
+        "n90": 119,
+        "n91": 120,
+        "n92": 122,
+        "n93": 123,
+        "n94": 124,
+        "n95": 126,
+        "n96": 128,
+        "n97": 130,
+        "n98": 132,
+        "n99": 134,
+        "n100": 136,
+        "n101": 138,
+        "n102": 140,
+        "n103": 142,
+        "n104": 143,
+        "n105": 144,
+        "n106": 145,
+        "n107": 146,
+        "n108": 147,
+        "n109": 148,
+        "n110": 149,
+        "n111": 150,
+        "n112": 152
+      },
+      "export": {
+        "bytes": 259253,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Desktop-selected@2x.png",
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    {
+      "name": "Desktop / Search / 48 countries",
+      "width": 1440,
+      "height": 900,
+      "m": false,
+      "close": 169,
+      "empty": false,
+      "id": 153,
+      "page": 9,
+      "nodes": {
+        "n113": 153,
+        "n114": 154,
+        "n115": 155,
+        "n116": 156,
+        "n117": 157,
+        "n118": 158,
+        "n119": 159,
+        "n120": 160,
+        "n121": 161,
+        "n122": 162,
+        "n123": 164,
+        "n124": 165,
+        "n125": 166,
+        "n126": 167,
+        "n127": 168,
+        "n128": 169,
+        "n129": 170,
+        "n130": 171,
+        "n131": 172,
+        "n132": 173,
+        "n133": 174,
+        "n134": 175,
+        "n135": 176,
+        "n136": 177,
+        "n137": 178,
+        "n138": 179,
+        "n139": 180,
+        "n140": 181,
+        "n141": 182,
+        "n142": 183,
+        "n143": 184,
+        "n144": 185,
+        "n145": 186,
+        "n146": 187,
+        "n147": 188,
+        "n148": 189,
+        "n149": 190,
+        "n150": 191,
+        "n151": 192,
+        "n152": 193,
+        "n153": 194,
+        "n154": 195,
+        "n155": 196,
+        "n156": 197,
+        "n157": 198,
+        "n158": 199,
+        "n159": 200,
+        "n160": 201,
+        "n161": 202,
+        "n162": 203,
+        "n163": 204,
+        "n164": 205,
+        "n165": 206,
+        "n166": 207,
+        "n167": 208,
+        "n168": 209,
+        "n169": 210,
+        "n170": 211,
+        "n171": 212,
+        "n172": 213,
+        "n173": 214,
+        "n174": 215,
+        "n175": 216,
+        "n176": 217,
+        "n177": 218,
+        "n178": 219,
+        "n179": 220,
+        "n180": 221,
+        "n181": 222,
+        "n182": 223,
+        "n183": 224,
+        "n184": 225,
+        "n185": 226,
+        "n186": 227,
+        "n187": 228,
+        "n188": 229,
+        "n189": 230,
+        "n190": 231,
+        "n191": 232,
+        "n192": 233,
+        "n193": 234,
+        "n194": 235,
+        "n195": 236,
+        "n196": 237,
+        "n197": 238,
+        "n198": 239,
+        "n199": 240,
+        "n200": 241,
+        "n201": 242,
+        "n202": 243,
+        "n203": 244,
+        "n204": 245,
+        "n205": 246,
+        "n206": 247,
+        "n207": 248,
+        "n208": 249,
+        "n209": 250,
+        "n210": 251,
+        "n211": 252,
+        "n212": 253,
+        "n213": 254,
+        "n214": 255,
+        "n215": 256,
+        "n216": 257,
+        "n217": 258,
+        "n218": 259,
+        "n219": 260,
+        "n220": 261,
+        "n221": 262,
+        "n222": 263,
+        "n223": 264,
+        "n224": 265,
+        "n225": 266,
+        "n226": 267,
+        "n227": 268,
+        "n228": 269,
+        "n229": 270,
+        "n230": 271,
+        "n231": 272,
+        "n232": 273,
+        "n233": 274,
+        "n234": 275,
+        "n235": 276,
+        "n236": 277,
+        "n237": 278,
+        "n238": 279,
+        "n239": 280,
+        "n240": 281,
+        "n241": 282,
+        "n242": 283,
+        "n243": 284,
+        "n244": 285,
+        "n245": 286,
+        "n246": 287,
+        "n247": 288,
+        "n248": 289,
+        "n249": 290,
+        "n250": 291,
+        "n251": 292,
+        "n252": 293,
+        "n253": 294,
+        "n254": 295,
+        "n255": 296,
+        "n256": 297,
+        "n257": 298,
+        "n258": 299,
+        "n259": 300,
+        "n260": 301,
+        "n261": 302,
+        "n262": 303,
+        "n263": 304,
+        "n264": 305,
+        "n265": 306,
+        "n266": 307,
+        "n267": 308,
+        "n268": 309,
+        "n269": 310,
+        "n270": 311,
+        "n271": 312,
+        "n272": 313,
+        "n273": 314,
+        "n274": 315,
+        "n275": 316,
+        "n276": 317,
+        "n277": 318,
+        "n278": 319,
+        "n279": 320,
+        "n280": 321,
+        "n281": 322,
+        "n282": 323,
+        "n283": 324,
+        "n284": 325,
+        "n285": 326,
+        "n286": 327,
+        "n287": 328,
+        "n288": 329,
+        "n289": 330,
+        "n290": 331,
+        "n291": 332,
+        "n292": 333,
+        "n293": 334,
+        "n294": 335,
+        "n295": 336,
+        "n296": 337,
+        "n297": 338,
+        "n298": 339,
+        "n299": 340,
+        "n300": 341,
+        "n301": 342,
+        "n302": 343,
+        "n303": 344,
+        "n304": 345,
+        "n305": 346,
+        "n306": 347,
+        "n307": 348,
+        "n308": 349,
+        "n309": 350,
+        "n310": 351,
+        "n311": 352,
+        "n312": 353,
+        "n313": 354,
+        "n314": 355,
+        "n315": 356,
+        "n316": 357,
+        "n317": 358,
+        "n318": 359,
+        "n319": 360,
+        "n320": 361,
+        "n321": 362,
+        "n322": 363,
+        "n323": 364,
+        "n324": 365,
+        "n325": 366,
+        "n326": 367,
+        "n327": 368,
+        "n328": 369
+      },
+      "export": {
+        "bytes": 254404,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Desktop-Search-48-countries@2x.png",
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    {
+      "name": "Desktop / Search / empty",
+      "width": 1440,
+      "height": 900,
+      "m": false,
+      "close": 386,
+      "empty": true,
+      "id": 370,
+      "page": 9,
+      "nodes": {
+        "n329": 370,
+        "n330": 371,
+        "n331": 372,
+        "n332": 373,
+        "n333": 374,
+        "n334": 375,
+        "n335": 376,
+        "n336": 377,
+        "n337": 378,
+        "n338": 379,
+        "n339": 381,
+        "n340": 382,
+        "n341": 383,
+        "n342": 384,
+        "n343": 385,
+        "n344": 386,
+        "n345": 387,
+        "n346": 388,
+        "n347": 389,
+        "n348": 390,
+        "n349": 391,
+        "n350": 392,
+        "n351": 393,
+        "n352": 394,
+        "n353": 395,
+        "n354": 396,
+        "n355": 397
+      },
+      "export": {
+        "bytes": 219470,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Desktop-Search-empty@2x.png",
+        "width": 2880,
+        "height": 1800
+      }
+    },
+    {
+      "name": "Mobile / greeting",
+      "width": 375,
+      "height": 812,
+      "map": {
+        "viewport": 414,
+        "status": 415,
+        "rect": {
+          "x": 0,
+          "y": 312,
+          "w": 375,
+          "h": 284
+        },
+        "variant": "overview"
+      },
+      "help": {
+        "avatar": 441,
+        "dismiss": 444,
+        "compact": false
+      },
+      "card": null,
+      "m": true,
+      "view": "greeting",
+      "id": 400,
+      "page": 399,
+      "nodes": {
+        "n356": 400,
+        "n357": 401,
+        "n358": 402,
+        "n359": 403,
+        "n360": 404,
+        "n361": 405,
+        "n362": 407,
+        "n363": 408,
+        "n364": 409,
+        "n365": 411,
+        "n366": 412,
+        "n367": 413,
+        "n368": 414,
+        "n369": 415,
+        "n370": 416,
+        "n371": 417,
+        "n372": 418,
+        "n373": 420,
+        "n374": 422,
+        "n375": 424,
+        "n376": 426,
+        "n377": 428,
+        "n378": 430,
+        "n379": 432,
+        "n380": 433,
+        "n381": 434,
+        "n382": 436,
+        "n383": 437,
+        "n384": 438,
+        "n385": 440,
+        "n386": 441,
+        "n387": 442,
+        "n388": 443,
+        "n389": 444,
+        "n390": 446
+      },
+      "export": {
+        "bytes": 135393,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Mobile-greeting@2x.png",
+        "width": 750,
+        "height": 1624
+      }
+    },
+    {
+      "name": "Mobile / compact",
+      "width": 375,
+      "height": 812,
+      "map": {
+        "viewport": 457,
+        "status": 458,
+        "rect": {
+          "x": 0,
+          "y": 312,
+          "w": 375,
+          "h": 284
+        },
+        "variant": "overview"
+      },
+      "help": {
+        "button": 479,
+        "compact": true
+      },
+      "card": null,
+      "m": true,
+      "view": "compact",
+      "id": 447,
+      "page": 399,
+      "nodes": {
+        "n391": 447,
+        "n392": 448,
+        "n393": 449,
+        "n394": 450,
+        "n395": 452,
+        "n396": 454,
+        "n397": 455,
+        "n398": 456,
+        "n399": 457,
+        "n400": 458,
+        "n401": 459,
+        "n402": 461,
+        "n403": 463,
+        "n404": 465,
+        "n405": 467,
+        "n406": 469,
+        "n407": 471,
+        "n408": 473,
+        "n409": 475,
+        "n410": 477,
+        "n411": 478,
+        "n412": 479,
+        "n413": 481
+      },
+      "export": {
+        "bytes": 117126,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Mobile-compact@2x.png",
+        "width": 750,
+        "height": 1624
+      }
+    },
+    {
+      "name": "Mobile / selected",
+      "width": 375,
+      "height": 812,
+      "map": {
+        "viewport": 492,
+        "status": 493,
+        "rect": {
+          "x": 0,
+          "y": 308,
+          "w": 375,
+          "h": 240
+        },
+        "variant": "selected"
+      },
+      "help": null,
+      "card": {
+        "card": 512,
+        "open": 521,
+        "close": 517
+      },
+      "m": true,
+      "view": "selected",
+      "id": 482,
+      "page": 399,
+      "nodes": {
+        "n414": 482,
+        "n415": 483,
+        "n416": 484,
+        "n417": 485,
+        "n418": 487,
+        "n419": 489,
+        "n420": 490,
+        "n421": 491,
+        "n422": 492,
+        "n423": 493,
+        "n424": 494,
+        "n425": 496,
+        "n426": 497,
+        "n427": 498,
+        "n428": 500,
+        "n429": 502,
+        "n430": 504,
+        "n431": 506,
+        "n432": 508,
+        "n433": 510,
+        "n434": 512,
+        "n435": 513,
+        "n436": 514,
+        "n437": 515,
+        "n438": 516,
+        "n439": 517,
+        "n440": 518,
+        "n441": 519,
+        "n442": 520,
+        "n443": 521
+      },
+      "export": {
+        "bytes": 138238,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Mobile-selected@2x.png",
+        "width": 750,
+        "height": 1624
+      }
+    },
+    {
+      "name": "Mobile / Search / 48 countries",
+      "width": 375,
+      "height": 812,
+      "m": true,
+      "close": 533,
+      "empty": false,
+      "id": 523,
+      "page": 399,
+      "nodes": {
+        "n444": 523,
+        "n445": 524,
+        "n446": 525,
+        "n447": 526,
+        "n448": 528,
+        "n449": 530,
+        "n450": 531,
+        "n451": 532,
+        "n452": 533,
+        "n453": 534,
+        "n454": 535,
+        "n455": 536,
+        "n456": 537,
+        "n457": 538,
+        "n458": 539,
+        "n459": 540,
+        "n460": 541,
+        "n461": 542,
+        "n462": 543,
+        "n463": 544,
+        "n464": 545,
+        "n465": 546,
+        "n466": 547,
+        "n467": 548,
+        "n468": 549,
+        "n469": 550,
+        "n470": 551,
+        "n471": 552,
+        "n472": 553,
+        "n473": 554,
+        "n474": 555,
+        "n475": 556,
+        "n476": 557,
+        "n477": 558,
+        "n478": 559,
+        "n479": 560,
+        "n480": 561,
+        "n481": 562,
+        "n482": 563,
+        "n483": 564,
+        "n484": 565,
+        "n485": 566,
+        "n486": 567,
+        "n487": 568,
+        "n488": 569,
+        "n489": 570,
+        "n490": 571,
+        "n491": 572,
+        "n492": 573,
+        "n493": 574,
+        "n494": 575,
+        "n495": 576,
+        "n496": 577,
+        "n497": 578,
+        "n498": 579,
+        "n499": 580,
+        "n500": 581,
+        "n501": 582,
+        "n502": 583,
+        "n503": 584,
+        "n504": 585,
+        "n505": 586,
+        "n506": 587,
+        "n507": 588,
+        "n508": 589,
+        "n509": 590,
+        "n510": 591,
+        "n511": 592,
+        "n512": 593,
+        "n513": 594,
+        "n514": 595,
+        "n515": 596,
+        "n516": 597,
+        "n517": 598,
+        "n518": 599,
+        "n519": 600,
+        "n520": 601,
+        "n521": 602,
+        "n522": 603,
+        "n523": 604,
+        "n524": 605,
+        "n525": 606,
+        "n526": 607,
+        "n527": 608,
+        "n528": 609,
+        "n529": 610,
+        "n530": 611,
+        "n531": 612,
+        "n532": 613,
+        "n533": 614,
+        "n534": 615,
+        "n535": 616,
+        "n536": 617,
+        "n537": 618,
+        "n538": 619,
+        "n539": 620,
+        "n540": 621,
+        "n541": 622,
+        "n542": 623,
+        "n543": 624,
+        "n544": 625,
+        "n545": 626,
+        "n546": 627,
+        "n547": 628,
+        "n548": 629,
+        "n549": 630,
+        "n550": 631,
+        "n551": 632,
+        "n552": 633,
+        "n553": 634,
+        "n554": 635,
+        "n555": 636,
+        "n556": 637,
+        "n557": 638,
+        "n558": 639,
+        "n559": 640,
+        "n560": 641,
+        "n561": 642,
+        "n562": 643,
+        "n563": 644,
+        "n564": 645,
+        "n565": 646,
+        "n566": 647,
+        "n567": 648,
+        "n568": 649,
+        "n569": 650,
+        "n570": 651,
+        "n571": 652,
+        "n572": 653,
+        "n573": 654,
+        "n574": 655,
+        "n575": 656,
+        "n576": 657,
+        "n577": 658,
+        "n578": 659,
+        "n579": 660,
+        "n580": 661,
+        "n581": 662,
+        "n582": 663,
+        "n583": 664,
+        "n584": 665,
+        "n585": 666,
+        "n586": 667,
+        "n587": 668,
+        "n588": 669,
+        "n589": 670,
+        "n590": 671,
+        "n591": 672,
+        "n592": 673,
+        "n593": 674,
+        "n594": 675,
+        "n595": 676,
+        "n596": 677,
+        "n597": 678,
+        "n598": 679,
+        "n599": 680,
+        "n600": 681,
+        "n601": 682,
+        "n602": 683,
+        "n603": 684,
+        "n604": 685,
+        "n605": 686,
+        "n606": 687,
+        "n607": 688,
+        "n608": 689,
+        "n609": 690,
+        "n610": 691,
+        "n611": 692,
+        "n612": 693,
+        "n613": 694,
+        "n614": 695,
+        "n615": 696,
+        "n616": 697,
+        "n617": 698,
+        "n618": 699,
+        "n619": 700,
+        "n620": 701,
+        "n621": 702,
+        "n622": 703,
+        "n623": 704,
+        "n624": 705,
+        "n625": 706,
+        "n626": 707,
+        "n627": 708,
+        "n628": 709,
+        "n629": 710,
+        "n630": 711,
+        "n631": 712,
+        "n632": 713,
+        "n633": 714,
+        "n634": 715,
+        "n635": 716,
+        "n636": 717,
+        "n637": 718,
+        "n638": 719,
+        "n639": 720,
+        "n640": 721,
+        "n641": 722,
+        "n642": 723,
+        "n643": 724,
+        "n644": 725,
+        "n645": 726,
+        "n646": 727,
+        "n647": 728,
+        "n648": 729,
+        "n649": 730,
+        "n650": 731,
+        "n651": 732,
+        "n652": 733
+      },
+      "export": {
+        "bytes": 141378,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Mobile-Search-48-countries@2x.png",
+        "width": 750,
+        "height": 1624
+      }
+    },
+    {
+      "name": "Mobile / Search / empty",
+      "width": 375,
+      "height": 812,
+      "m": true,
+      "close": 744,
+      "empty": true,
+      "id": 734,
+      "page": 399,
+      "nodes": {
+        "n653": 734,
+        "n654": 735,
+        "n655": 736,
+        "n656": 737,
+        "n657": 739,
+        "n658": 741,
+        "n659": 742,
+        "n660": 743,
+        "n661": 744,
+        "n662": 745,
+        "n663": 746,
+        "n664": 747,
+        "n665": 748,
+        "n666": 749,
+        "n667": 750,
+        "n668": 751,
+        "n669": 752,
+        "n670": 753
+      },
+      "export": {
+        "bytes": 106761,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Mobile-Search-empty@2x.png",
+        "width": 750,
+        "height": 1624
+      }
+    }
+  ],
+  "states": [
+    {
+      "name": "Loading",
+      "width": 400,
+      "height": 320,
+      "action": 762,
+      "id": 756,
+      "page": 755,
+      "nodes": {
+        "n671": 756,
+        "n672": 757,
+        "n673": 758,
+        "n674": 759,
+        "n675": 760,
+        "n676": 761,
+        "n677": 762
+      },
+      "export": {
+        "bytes": 57939,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Loading@2x.png",
+        "width": 800,
+        "height": 640
+      }
+    },
+    {
+      "name": "3D failed",
+      "width": 400,
+      "height": 320,
+      "action": 768,
+      "id": 764,
+      "page": 755,
+      "nodes": {
+        "n678": 764,
+        "n679": 765,
+        "n680": 766,
+        "n681": 767,
+        "n682": 768
+      },
+      "export": {
+        "bytes": 58023,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\3D-failed@2x.png",
+        "width": 800,
+        "height": 640
+      }
+    },
+    {
+      "name": "Partial",
+      "width": 400,
+      "height": 320,
+      "action": 774,
+      "id": 770,
+      "page": 755,
+      "nodes": {
+        "n683": 770,
+        "n684": 771,
+        "n685": 772,
+        "n686": 773,
+        "n687": 774
+      },
+      "export": {
+        "bytes": 63367,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Partial@2x.png",
+        "width": 800,
+        "height": 640
+      }
+    },
+    {
+      "name": "Success",
+      "width": 400,
+      "height": 320,
+      "action": 780,
+      "id": 776,
+      "page": 755,
+      "nodes": {
+        "n688": 776,
+        "n689": 777,
+        "n690": 778,
+        "n691": 779,
+        "n692": 780
+      },
+      "export": {
+        "bytes": 65946,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Success@2x.png",
+        "width": 800,
+        "height": 640
+      }
+    },
+    {
+      "name": "Reduced motion",
+      "width": 400,
+      "height": 320,
+      "action": 786,
+      "id": 782,
+      "page": 755,
+      "nodes": {
+        "n693": 782,
+        "n694": 783,
+        "n695": 784,
+        "n696": 785,
+        "n697": 786
+      },
+      "export": {
+        "bytes": 67263,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Reduced-motion@2x.png",
+        "width": 800,
+        "height": 640
+      }
+    },
+    {
+      "name": "Focus return",
+      "width": 400,
+      "height": 320,
+      "action": 792,
+      "id": 788,
+      "page": 755,
+      "nodes": {
+        "n698": 788,
+        "n699": 789,
+        "n700": 790,
+        "n701": 791,
+        "n702": 792
+      },
+      "export": {
+        "bytes": 69484,
+        "format": "png",
+        "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\exports\\Focus-return@2x.png",
+        "width": 800,
+        "height": 640
+      }
+    }
+  ],
+  "components": [
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "128"
+      ],
+      "id": 19,
+      "instances": 5,
+      "label": "paper",
+      "name": "Button / 128/paper",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "136"
+      ],
+      "id": 28,
+      "instances": 14,
+      "label": "dark",
+      "name": "Button / 136/dark",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "48"
+      ],
+      "id": 40,
+      "instances": 12,
+      "label": "dark",
+      "name": "Button / 48/dark",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "88"
+      ],
+      "id": 46,
+      "instances": 3,
+      "label": "dark",
+      "name": "Button / 88/dark",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "176"
+      ],
+      "id": 50,
+      "instances": 3,
+      "label": "dark",
+      "name": "Button / 176/dark",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "96"
+      ],
+      "id": 58,
+      "instances": 2,
+      "label": "paper",
+      "name": "Button / 96/paper",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "208"
+      ],
+      "id": 98,
+      "instances": 2,
+      "label": "dark",
+      "name": "Button / 208/dark",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "136"
+      ],
+      "id": 122,
+      "instances": 1,
+      "label": "amber",
+      "name": "Button / 136/amber",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "296"
+      ],
+      "id": 148,
+      "instances": 1,
+      "label": "amber",
+      "name": "Button / 296/amber",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "672"
+      ],
+      "id": 395,
+      "instances": 1,
+      "label": "amber",
+      "name": "Button / 672/amber",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "120"
+      ],
+      "id": 403,
+      "instances": 5,
+      "label": "dark",
+      "name": "Button / 120/dark",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "75"
+      ],
+      "id": 407,
+      "instances": 5,
+      "label": "paper",
+      "name": "Button / 75/paper",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "110"
+      ],
+      "id": 416,
+      "instances": 14,
+      "label": "dark",
+      "name": "Button / 110/dark",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "72"
+      ],
+      "id": 432,
+      "instances": 3,
+      "label": "dark",
+      "name": "Button / 72/dark",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "144"
+      ],
+      "id": 436,
+      "instances": 2,
+      "label": "dark",
+      "name": "Button / 144/dark",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "184"
+      ],
+      "id": 477,
+      "instances": 1,
+      "label": "dark",
+      "name": "Button / 184/dark",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "110"
+      ],
+      "id": 496,
+      "instances": 1,
+      "label": "amber",
+      "name": "Button / 110/amber",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "327"
+      ],
+      "id": 519,
+      "instances": 2,
+      "label": "amber",
+      "name": "Button / 327/amber",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · States and storyboard",
+        "Map state"
+      ],
+      "id": 756,
+      "instances": 0,
+      "label": "Loading",
+      "name": "Map state / Loading",
+      "page": 755,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · Components",
+        "Reusable buttons and semantic tokens",
+        "Button",
+        "352"
+      ],
+      "id": 760,
+      "instances": 6,
+      "label": "amber",
+      "name": "Button / 352/amber",
+      "page": 5,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · States and storyboard",
+        "Map state"
+      ],
+      "id": 764,
+      "instances": 0,
+      "label": "3D failed",
+      "name": "Map state / 3D failed",
+      "page": 755,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · States and storyboard",
+        "Map state"
+      ],
+      "id": 770,
+      "instances": 0,
+      "label": "Partial",
+      "name": "Map state / Partial",
+      "page": 755,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · States and storyboard",
+        "Map state"
+      ],
+      "id": 776,
+      "instances": 0,
+      "label": "Success",
+      "name": "Map state / Success",
+      "page": 755,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · States and storyboard",
+        "Map state"
+      ],
+      "id": 782,
+      "instances": 0,
+      "label": "Reduced motion",
+      "name": "Map state / Reduced motion",
+      "page": 755,
+      "type": "COMPONENT"
+    },
+    {
+      "folder": [
+        "Landing · States and storyboard",
+        "Map state"
+      ],
+      "id": 788,
+      "instances": 0,
+      "label": "Focus return",
+      "name": "Map state / Focus return",
+      "page": 755,
+      "type": "COMPONENT"
+    }
+  ],
+  "assets": [],
+  "links": [],
+  "countries": [
+    {
+      "name": "Afganistan",
+      "region": "Asia Selatan"
+    },
+    {
+      "name": "Arab Saudi",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Armenia",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Azerbaijan",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Bahrain",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Bangladesh",
+      "region": "Asia Selatan"
+    },
+    {
+      "name": "Bhutan",
+      "region": "Asia Selatan"
+    },
+    {
+      "name": "Brunei Darussalam",
+      "region": "Asia Tenggara"
+    },
+    {
+      "name": "China",
+      "region": "Asia Timur"
+    },
+    {
+      "name": "Filipina",
+      "region": "Asia Tenggara"
+    },
+    {
+      "name": "Georgia",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "India",
+      "region": "Asia Selatan"
+    },
+    {
+      "name": "Indonesia",
+      "region": "Asia Tenggara"
+    },
+    {
+      "name": "Irak",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Iran",
+      "region": "Asia Selatan"
+    },
+    {
+      "name": "Israel",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Jepang",
+      "region": "Asia Timur"
+    },
+    {
+      "name": "Kamboja",
+      "region": "Asia Tenggara"
+    },
+    {
+      "name": "Kazakhstan",
+      "region": "Asia Tengah"
+    },
+    {
+      "name": "Kirgizstan",
+      "region": "Asia Tengah"
+    },
+    {
+      "name": "Korea Selatan",
+      "region": "Asia Timur"
+    },
+    {
+      "name": "Korea Utara",
+      "region": "Asia Timur"
+    },
+    {
+      "name": "Kuwait",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Laos",
+      "region": "Asia Tenggara"
+    },
+    {
+      "name": "Lebanon",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Maladewa",
+      "region": "Asia Selatan"
+    },
+    {
+      "name": "Malaysia",
+      "region": "Asia Tenggara"
+    },
+    {
+      "name": "Mongolia",
+      "region": "Asia Timur"
+    },
+    {
+      "name": "Myanmar",
+      "region": "Asia Tenggara"
+    },
+    {
+      "name": "Nepal",
+      "region": "Asia Selatan"
+    },
+    {
+      "name": "Oman",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Pakistan",
+      "region": "Asia Selatan"
+    },
+    {
+      "name": "Palestina",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Qatar",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Singapura",
+      "region": "Asia Tenggara"
+    },
+    {
+      "name": "Siprus",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Sri Lanka",
+      "region": "Asia Selatan"
+    },
+    {
+      "name": "Suriah",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Tajikistan",
+      "region": "Asia Tengah"
+    },
+    {
+      "name": "Thailand",
+      "region": "Asia Tenggara"
+    },
+    {
+      "name": "Timor-Leste",
+      "region": "Asia Tenggara"
+    },
+    {
+      "name": "Turki",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Turkmenistan",
+      "region": "Asia Tengah"
+    },
+    {
+      "name": "Uni Emirat Arab",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Uzbekistan",
+      "region": "Asia Tengah"
+    },
+    {
+      "name": "Vietnam",
+      "region": "Asia Tenggara"
+    },
+    {
+      "name": "Yaman",
+      "region": "Asia Barat"
+    },
+    {
+      "name": "Yordania",
+      "region": "Asia Barat"
+    }
+  ],
+  "tokens": {
+    "sea": "#172238",
+    "raised": "#24354C",
+    "border": "#697D92",
+    "paper": "#F7F1E6",
+    "ink": "#202735",
+    "muted": "#B8C7D8",
+    "amber": "#E8B45B",
+    "white": "#FFFDF8",
+    "lightMuted": "#566273",
+    "error": "#F2B7A8",
+    "success": "#B7D7BB"
+  },
+  "fonts": {
+    "display": "Playfair Display",
+    "body": "Lato"
+  },
+  "pages": {
+    "Landing · Components": 5,
+    "Landing · Desktop": 9,
+    "Landing · Mobile": 399,
+    "Landing · States and storyboard": 755
+  },
+  "notes": {
+    "futureProfile": "Future only: name, region, visual, Mulai ekspedisi; section nav Sekilas · Tempat · Budaya · Frasa · Sumber. Public, preserve intent.",
+    "runtime": "No Three.js or application code implemented. Picking, gestures, keyboard focus and search are design contracts, not tested behaviour."
+  },
+  "originalPages": [
+    {
+      "id": 1,
+      "name": "00 · Foundations"
+    }
+  ],
+  "activePage": 755,
+  "library": 6,
+  "save": {
+    "bytes": 38566,
+    "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\Sapa Asia - Product UI v0.1.figcraft"
+  },
+  "fontCheck": {
+    "families": []
+  }
+}

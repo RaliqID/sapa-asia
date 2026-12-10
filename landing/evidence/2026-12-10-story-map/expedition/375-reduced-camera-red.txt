@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'0.6500' !== '0.0000'
+
+    at file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:273:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '0.6500',
+  expected: '0.0000',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

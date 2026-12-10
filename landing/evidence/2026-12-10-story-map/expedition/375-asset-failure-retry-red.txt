@@ -1,0 +1,16 @@
+loading failure leaves usable panorama poster 375-asset-failure-atlas-poster.png
+catalog failure has recovery status 375-asset-failure-search-error.png
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /48 negara ditemukan/. Input:
+
+'Memuat katalog negara…'
+
+    at expectText (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:54:10)
+    at async checkSearch (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:66:3)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:276:5 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Memuat katalog negara…',
+  expected: /48 negara ditemukan/,
+  operator: 'match',
+  diff: 'simple'
+}

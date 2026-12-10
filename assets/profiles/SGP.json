@@ -1,0 +1,111 @@
+{
+  "id": "SGP",
+  "summary": "Mulai dari paviliun bersejarah di Singapore Botanic Gardens, lalu duduk di meja makan bersama di pusat jajanan Maxwell.",
+  "location": {
+    "name": "Singapore Botanic Gardens",
+    "coordinates": [
+      103.816111,
+      1.315278
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1483/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Bahasa resmi",
+      "value": "Melayu, Mandarin, Tamil, dan Inggris",
+      "sourceUrl": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-&ViewType=Within"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Dolar Singapura (SGD)",
+      "sourceUrl": "https://sso.agc.gov.sg/Act/CA1967?ProvIds=pr11-"
+    },
+    {
+      "label": "Warisan dunia",
+      "value": "Singapore Botanic Gardens, sejak 2015",
+      "sourceUrl": "https://whc.unesco.org/en/list/1483/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Singgah di Bandstand",
+      "body": "Di Singapore Botanic Gardens, paviliun segi delapan yang dikenal sebagai Bandstand berdiri di tengah hamparan rumput. Bangunan dari 1930 ini mempertahankan bentuk aslinya. Lanjutkan menyusuri jalur taman menuju Swan Lake untuk melihat lanskap bagian Tanglin.",
+      "sourceUrl": "https://sbg.nparks.gov.sg/attractions/heritage-trees-and-landscapes/",
+      "sourceName": "Singapore Botanic Gardens, NParks"
+    },
+    {
+      "id": "budaya",
+      "title": "Makan di hawker centre",
+      "body": "Kios-kios di hawker centre berbagi ruang makan. Di Maxwell Food Centre, orang bisa memesan dari penjual berbeda lalu duduk di area yang sama. Tradisi ini tumbuh dari budaya makanan jalanan Singapura dan masuk daftar warisan budaya takbenda UNESCO pada 2020.",
+      "sourceUrl": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih setelah memesan",
+      "body": "Gunakan “terima kasih” dalam bahasa Melayu setelah menerima pesanan atau bantuan. Dalam contoh sapaan dari National Heritage Board, frasa ini juga mengakhiri jawaban “Khabar baik, terima kasih.”",
+      "sourceUrl": "https://www.nhb.gov.sg/~/media/nhb/files/sharedhtml/whos_your_neighbour.pdf?la=en#page=13",
+      "sourceName": "Who’s Your Neighbour?, National Heritage Board",
+      "phrase": {
+        "script": "Terima kasih",
+        "reading": "te-ri-ma ka-sih",
+        "meaning": "Ungkapan syukur setelah dibantu",
+        "lang": "ms",
+        "readingLang": "ms"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/SGP/botanic-gardens.webp",
+      "alt": "Paviliun putih Bandstand di tengah pepohonan kebun raya",
+      "caption": "Bandstand, Singapore Botanic Gardens",
+      "author": "Calvin Teo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bandstand,_Singapore_Botanic_Gardens_-_20060805.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/SGP/marina-bay.webp",
+      "alt": "Patung Merlion dan gedung-gedung pusat bisnis pada malam hari",
+      "caption": "Marina Bay dari arah Merlion Park",
+      "author": "Shahinmusthafa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SingaporeMarina.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 602,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/SGP/maxwell.webp",
+      "alt": "Deretan kios dan meja makan di dalam Maxwell Food Centre",
+      "caption": "Ruang makan Maxwell Food Centre, Chinatown",
+      "author": "Bahnfrend",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maxwell_Food_Centre,_2024_(06).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/SGP/chinatown-ruko.webp",
+      "alt": "Deretan ruko berfasad warna-warni di Chinatown dengan gedung tinggi di belakang",
+      "caption": "Ruko di kawasan Chinatown, Singapura",
+      "author": "Kueline Seria",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ChinatownSG.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 832,
+      "height": 468,
+      "modification": "Ukuran disesuaikan ke lebar 832 px dan dikonversi ke WebP"
+    }
+  ]
+}

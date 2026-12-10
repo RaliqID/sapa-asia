@@ -1,0 +1,98 @@
+{
+  "base": "http://127.0.0.1:51807/landing/",
+  "mode": "normal",
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "touchEmulation": true,
+  "browser": "159.0.8154.6",
+  "tested": "2026-12-10T14:15:33.773Z",
+  "checks": [
+    {
+      "step": "Nara land-only tour, Oke, focus restore, reload persistence",
+      "evidence": {
+        "land": {
+          "x": 270.0829748012461,
+          "y": 595.6351351019101
+        },
+        "screenshot": "768-normal-nara-tour.png"
+      }
+    },
+    {
+      "step": "keyboard search empty state",
+      "evidence": "768-normal-search-empty.png"
+    },
+    {
+      "step": "keyboard search loads the SGP preview and restores originating control",
+      "evidence": true
+    },
+    {
+      "step": "journal opens and changes Tempat/Budaya/Frasa",
+      "evidence": {
+        "render": "ready",
+        "triangles": 2360,
+        "posterLoaded": true,
+        "screenshot": "768-normal-journey-journal.png"
+      }
+    },
+    {
+      "step": "three next expedition cards open Latihan, Dialog, and Peta Misi",
+      "evidence": true
+    },
+    {
+      "step": "mission answer changes visible response and destination marker",
+      "evidence": {
+        "initialMarker": {
+          "fill": "rgb(247, 239, 220)",
+          "current": null
+        },
+        "directMarker": {
+          "fill": "rgb(247, 239, 220)",
+          "current": null
+        },
+        "greetingMarker": {
+          "fill": "rgb(137, 88, 34)",
+          "current": "step"
+        },
+        "screenshot": "768-normal-journey-mission.png"
+      }
+    },
+    {
+      "step": "passport example opens and lists all four XP stages",
+      "evidence": "768-normal-journey-passport.png"
+    },
+    {
+      "step": "no horizontal overflow in expedition",
+      "evidence": {
+        "viewport": 768,
+        "scrollWidth": 768
+      }
+    },
+    {
+      "step": "partial profile identifies country and content availability",
+      "evidence": "768-normal-profile-partial.png"
+    }
+  ],
+  "console": [
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x5ffc013f1200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x5ffc013f1200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x5ffc013f1200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x5ffc026e6e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": []
+}

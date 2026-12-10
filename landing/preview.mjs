@@ -1,0 +1,190 @@
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
+import { gzip } from 'node:zlib';
+
+const host = '127.0.0.1';
+const compress = promisify(gzip);
+const profileCardPath = /^\/landing\/profile\/data\/([A-Z]{3})\.json$/;
+const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp)$/;
+const routes = new Map([
+  ['/landing/', ['world.html', 'text/html; charset=utf-8']],
+  ['/landing/world.html', ['world.html', 'text/html; charset=utf-8']],
+  ['/landing/world.css', ['world.css', 'text/css; charset=utf-8']],
+  ['/landing/world.mjs', ['world.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/world-scene.mjs', ['world-scene.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/world-atmosphere.mjs', ['world-atmosphere.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/world-country-geometry.mjs', ['world-country-geometry.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/expedition-table.mjs', ['expedition-table.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/media/expedition-poster.webp', ['media/expedition-poster.webp', 'image/webp']],
+  ['/landing/media/expedition-route.webp', ['media/expedition-route.webp', 'image/webp']],
+  ['/landing/media/expedition-desk.glb', ['media/expedition-desk.glb', 'model/gltf-binary']],
+  ['/landing/media/fonts/instrument-serif.woff2', ['media/fonts/instrument-serif.woff2', 'font/woff2']],
+  ['/landing/media/fonts/dm-sans.woff2', ['media/fonts/dm-sans.woff2', 'font/woff2']],
+  ['/landing/profile/slug.mjs', ['profile/slug.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/profile/profile.css', ['profile/profile.css', 'text/css; charset=utf-8']],
+  ['/landing/profile/asakusa.jpg', ['profile/asakusa.jpg', 'image/jpeg']],
+  ['/landing/vendor/asia-relief-cap.mjs', ['vendor/asia-relief-cap.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/world-elevation.json', ['world-elevation.json', 'application/json; charset=utf-8']],
+  ['/landing/vendor/three.module.js', ['vendor/three.module.js', 'text/javascript; charset=utf-8']],
+  ['/landing/vendor/three.core.js', ['vendor/three.core.js', 'text/javascript; charset=utf-8']],
+  ['/landing/vendor/expedition-gltf.mjs', ['vendor/expedition-gltf.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/vendor/basis/basis_transcoder.js', ['vendor/basis/basis_transcoder.js', 'text/javascript; charset=utf-8']],
+  ['/landing/vendor/basis/basis_transcoder.wasm', ['vendor/basis/basis_transcoder.wasm', 'application/wasm']],
+  ['/landing/media/nara.png', ['media/nara.png', 'image/png']],
+  ['/landing/media/nara.webp', ['media/nara.webp', 'image/webp']],
+  ['/landing/media/world-poster.png', ['media/world-poster.png', 'image/png']],
+  ['/landing/media/world-poster.webp', ['media/world-poster.webp', 'image/webp']],
+  ['/landing/media/asia-landcover.jpg', ['media/asia-landcover.jpg', 'image/jpeg']],
+  ['/landing/media/asia-rock.jpg', ['media/asia-rock.jpg', 'image/jpeg']],
+  ['/landing/favicon.ico', ['favicon.ico', 'image/x-icon']],
+  ['/favicon.ico', ['favicon.ico', 'image/x-icon']],
+  ['/assets/geo/country-catalog.json', ['../assets/geo/country-catalog.json', 'application/json; charset=utf-8']],
+  ['/assets/geo/asia-admin0.geojson', ['../assets/geo/asia-admin0.geojson', 'application/geo+json; charset=utf-8']],
+  ['/assets/geo/asia-context.geojson', ['../assets/geo/asia-context.geojson', 'application/geo+json; charset=utf-8']],
+]);
+
+function atlasEncoding(header = '') {
+  const weights = new Map();
+  for (const entry of header.toLowerCase().split(',')) {
+    const [coding, weight] = entry.trim().split(/\s*;\s*/, 2);
+    const quality = weight === undefined ? 1 : Number(/^q=(0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/.exec(weight)?.[1] ?? 0);
+    weights.set(coding, Math.min(quality, weights.get(coding) ?? 1));
+  }
+
+  const wildcard = weights.get('*');
+  const gzipQuality = weights.get('gzip') ?? wildcard ?? 0;
+  const identity = weights.get('identity');
+  if (gzipQuality > 0 && gzipQuality >= (identity ?? 0)) return 'gzip';
+  return (identity ?? (wildcard === 0 ? 0 : 1)) > 0 ? 'identity' : null;
+}
+
+function listen(server, port) {
+  return new Promise((resolve, reject) => {
+    const onError = (error) => {
+      server.off('listening', onListening);
+      reject(error);
+    };
+    const onListening = () => {
+      server.off('error', onError);
+      resolve();
+    };
+    server.once('error', onError).once('listening', onListening).listen(port, host);
+  });
+}
+
+export async function startPreviewServer({ port = 0 } = {}) {
+  const preferred = Number(port);
+  if (!Number.isInteger(preferred) || preferred < 0 || preferred > 65535) {
+    throw new RangeError('PORT harus berupa bilangan bulat antara 0 dan 65535.');
+  }
+
+  const server = createServer(async (request, response) => {
+    response.setHeader('Cache-Control', 'no-store');
+    response.setHeader('X-Content-Type-Options', 'nosniff');
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      response.writeHead(405, { Allow: 'GET, HEAD' }).end();
+      return;
+    }
+
+    const pathname = request.url?.split('?', 1)[0];
+    if (pathname === '/' || pathname === '/landing' || pathname === '/landing/index.html') {
+      response.writeHead(302, { Location: '/landing/' }).end();
+      return;
+    }
+
+    if (pathname === '/profil' || pathname?.startsWith('/profil/')) {
+      const slug = /^\/profil\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(pathname)?.[1] ?? '';
+      try {
+        const { renderCountryProfile } = await import('./profile.mjs');
+        const { status, html } = await renderCountryProfile(slug);
+        response.writeHead(status, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Content-Length': Buffer.byteLength(html),
+        });
+        response.end(request.method === 'HEAD' ? undefined : html);
+      } catch {
+        response.writeHead(500).end();
+      }
+      return;
+    }
+
+    const cardId = profileCardPath.exec(pathname)?.[1];
+    if (cardId) {
+      try {
+        const { renderCountryCard } = await import('./profile.mjs');
+        const card = await renderCountryCard(cardId);
+        if (!card) {
+          response.writeHead(404).end();
+          return;
+        }
+        const body = JSON.stringify(card);
+        response.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Content-Length': Buffer.byteLength(body),
+        });
+        response.end(request.method === 'HEAD' ? undefined : body);
+      } catch {
+        response.writeHead(500).end();
+      }
+      return;
+    }
+
+    const photo = profilePhotoPath.exec(pathname)?.[1];
+    const route = photo ? [photo, 'image/webp'] : routes.get(pathname);
+    if (!route) {
+      response.writeHead(404).end();
+      return;
+    }
+
+    const [file, contentType] = route;
+    let encoding = 'identity';
+    if (pathname === '/assets/geo/asia-admin0.geojson') {
+      response.setHeader('Vary', 'Accept-Encoding');
+      encoding = atlasEncoding(request.headers['accept-encoding']);
+      if (!encoding) {
+        response.writeHead(406).end();
+        return;
+      }
+    }
+
+    try {
+      let body = await readFile(new URL(file, import.meta.url));
+      if (encoding === 'gzip') {
+        body = await compress(body, { level: 4 });
+        response.setHeader('Content-Encoding', 'gzip');
+      }
+      response.writeHead(200, { 'Content-Type': contentType, 'Content-Length': body.length });
+      response.end(request.method === 'HEAD' ? undefined : body);
+    } catch (error) {
+      if (error.code === 'ENOENT') {
+        response.writeHead(file === 'favicon.ico' ? 204 : 404).end();
+      } else {
+        response.writeHead(500).end();
+      }
+    }
+  });
+
+  for (let portToTry = preferred; portToTry <= Math.min(preferred + 9, 65535); portToTry++) {
+    try {
+      await listen(server, portToTry);
+      break;
+    } catch (error) {
+      if (error.code !== 'EADDRINUSE') throw error;
+    }
+  }
+  if (!server.listening) await listen(server, 0);
+
+  const url = 'http://' + host + ':' + server.address().port + '/landing/';
+  const close = () => new Promise((resolve, reject) => {
+    server.close((error) => error ? reject(error) : resolve());
+  });
+  return { server, url, close };
+}
+
+const cli = globalThis.process;
+if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
+  const { url } = await startPreviewServer({ port: cli.env.PORT ?? 0 });
+  cli.stdout.write(url + '\n');
+}

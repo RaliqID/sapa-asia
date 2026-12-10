@@ -1,0 +1,200 @@
+{
+  "url": "http://127.0.0.1:32358/profil/jepang",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "stats": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "status": "complete",
+        "ratios": {
+          "h1": 13.56,
+          ".lead": 6.63,
+          ".photo-credit": 6.63,
+          ".region": 6.41
+        },
+        "images": [
+          {
+            "src": "/landing/profile/asakusa.jpg",
+            "width": 960,
+            "height": 720,
+            "loading": "auto",
+            "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ]
+          },
+          {
+            "src": "/landing/profile/photos/JPN/nakamise.webp",
+            "width": 960,
+            "height": 710,
+            "loading": "lazy",
+            "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+              "https://creativecommons.org/licenses/by/2.0"
+            ]
+          },
+          {
+            "src": "/landing/profile/photos/JPN/senso-ji.webp",
+            "width": 960,
+            "height": 720,
+            "loading": "lazy",
+            "alt": "Aula utama Sensō-ji dilihat dari sisi barat",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+              "https://creativecommons.org/licenses/by-sa/4.0"
+            ]
+          },
+          {
+            "src": "/landing/profile/photos/JPN/sumida.webp",
+            "width": 960,
+            "height": 720,
+            "loading": "lazy",
+            "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+              "https://creativecommons.org/licenses/by-sa/4.0"
+            ]
+          }
+        ],
+        "facts": 3,
+        "back": "/landing/?negara=JPN#tujuan"
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "stats": {
+        "width": 768,
+        "scrollWidth": 768,
+        "status": "complete",
+        "ratios": {
+          "h1": 13.56,
+          ".lead": 6.63,
+          ".photo-credit": 6.63,
+          ".region": 6.41
+        },
+        "images": [
+          {
+            "src": "/landing/profile/asakusa.jpg",
+            "width": 960,
+            "height": 720,
+            "loading": "auto",
+            "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ]
+          },
+          {
+            "src": "/landing/profile/photos/JPN/nakamise.webp",
+            "width": 960,
+            "height": 710,
+            "loading": "lazy",
+            "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+              "https://creativecommons.org/licenses/by/2.0"
+            ]
+          },
+          {
+            "src": "/landing/profile/photos/JPN/senso-ji.webp",
+            "width": 960,
+            "height": 720,
+            "loading": "lazy",
+            "alt": "Aula utama Sensō-ji dilihat dari sisi barat",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+              "https://creativecommons.org/licenses/by-sa/4.0"
+            ]
+          },
+          {
+            "src": "/landing/profile/photos/JPN/sumida.webp",
+            "width": 960,
+            "height": 720,
+            "loading": "lazy",
+            "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+              "https://creativecommons.org/licenses/by-sa/4.0"
+            ]
+          }
+        ],
+        "facts": 3,
+        "back": "/landing/?negara=JPN#tujuan"
+      },
+      "errors": [],
+      "failed": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "stats": {
+        "width": 375,
+        "scrollWidth": 375,
+        "status": "complete",
+        "ratios": {
+          "h1": 13.56,
+          ".lead": 6.63,
+          ".photo-credit": 6.63,
+          ".region": 6.41
+        },
+        "images": [
+          {
+            "src": "/landing/profile/asakusa.jpg",
+            "width": 960,
+            "height": 720,
+            "loading": "auto",
+            "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ]
+          },
+          {
+            "src": "/landing/profile/photos/JPN/nakamise.webp",
+            "width": 960,
+            "height": 710,
+            "loading": "lazy",
+            "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+              "https://creativecommons.org/licenses/by/2.0"
+            ]
+          },
+          {
+            "src": "/landing/profile/photos/JPN/senso-ji.webp",
+            "width": 960,
+            "height": 720,
+            "loading": "lazy",
+            "alt": "Aula utama Sensō-ji dilihat dari sisi barat",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+              "https://creativecommons.org/licenses/by-sa/4.0"
+            ]
+          },
+          {
+            "src": "/landing/profile/photos/JPN/sumida.webp",
+            "width": 960,
+            "height": 720,
+            "loading": "lazy",
+            "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+            "links": [
+              "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+              "https://creativecommons.org/licenses/by-sa/4.0"
+            ]
+          }
+        ],
+        "facts": 3,
+        "back": "/landing/?negara=JPN#tujuan"
+      },
+      "errors": [],
+      "failed": []
+    }
+  ]
+}

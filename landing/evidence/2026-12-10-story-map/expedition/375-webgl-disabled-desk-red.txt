@@ -1,0 +1,15 @@
+loading failure leaves usable panorama poster 375-webgl-disabled-atlas-poster.png
+keyboard search empty state 375-webgl-disabled-search-empty.png
+keyboard search selects same SGP as atlas pin and restores originating control true
+locator.tap: Error: strict mode violation: locator('label[for="desk-journal"]') resolved to 2 elements:
+    1) <label for="desk-journal" class="expedition-hotspot hotspot-journal">…</label> aka locator('#expedition-scene').getByText('Jurnal')
+    2) <label for="desk-journal" class="expedition-card expedition-card--journal">…</label> aka getByText('JurnalKenali Asakusa ↗')
+
+Call log:
+  - waiting for locator('label[for="desk-journal"]')
+
+    at activate (C:\Users\raso8\projects\Sapa Asia\landing\qa\journey-browser.mjs:48:28)
+    at checkDesk (C:\Users\raso8\projects\Sapa Asia\landing\qa\journey-browser.mjs:107:9)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/journey-browser.mjs:277:5 {
+  log: [ `  - waiting for locator('label[for="desk-journal"]')` ]
+}

@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-07",
+  "results": [
+    {
+      "width": 375,
+      "height": 812,
+      "entryStyles": {
+        "height": 44,
+        "transition": "0s"
+      },
+      "focus": "tempat",
+      "photoEvidence": [
+        {
+          "src": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "loading": null
+        },
+        {
+          "src": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "loading": "lazy"
+        },
+        {
+          "src": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "loading": "lazy"
+        },
+        {
+          "src": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "loading": "lazy"
+        }
+      ],
+      "errors": [],
+      "failedRequests": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "entryStyles": {
+        "height": 44,
+        "transition": "0.15s"
+      },
+      "focus": "tempat",
+      "photoEvidence": [
+        {
+          "src": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "loading": null
+        },
+        {
+          "src": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "loading": "lazy"
+        },
+        {
+          "src": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "loading": "lazy"
+        },
+        {
+          "src": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "loading": "lazy"
+        }
+      ],
+      "errors": [],
+      "failedRequests": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "entryStyles": {
+        "height": 44,
+        "transition": "0.15s"
+      },
+      "focus": "tempat",
+      "photoEvidence": [
+        {
+          "src": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "loading": null
+        },
+        {
+          "src": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "loading": "lazy"
+        },
+        {
+          "src": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "loading": "lazy"
+        },
+        {
+          "src": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "loading": "lazy"
+        }
+      ],
+      "errors": [],
+      "failedRequests": []
+    }
+  ],
+  "partial": 200,
+  "missing": 404
+}

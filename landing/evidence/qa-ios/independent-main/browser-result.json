@@ -1,0 +1,53 @@
+{
+  "origin": "http://127.0.0.1:57647",
+  "metrics": [
+    {
+      "width": 1440,
+      "height": 900,
+      "keyTarget": "Cari negara di atlas",
+      "detail": "Mampir ke toko",
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1440,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "triangles": 2360,
+        "cards": [
+          "Jurnal",
+          "Latihan",
+          "Dialog",
+          "Rute Nara",
+          "Paspor"
+        ]
+      },
+      "errors": [],
+      "network": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "keyTarget": "Cari negara di atlas",
+      "detail": "Mampir ke toko",
+      "dimensions": {
+        "viewport": 375,
+        "document": 375,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "triangles": 2360,
+        "cards": [
+          "Jurnal",
+          "Latihan",
+          "Dialog",
+          "Rute Nara",
+          "Paspor"
+        ]
+      },
+      "errors": [],
+      "network": []
+    }
+  ]
+}

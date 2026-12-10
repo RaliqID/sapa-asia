@@ -1,0 +1,193 @@
+{
+    "verifiedAt":  "2026-12-07T09:23:52.9290121+07:00",
+    "runtime":  {
+                    "checkedAt":  "2026-12-07T09:21:37.1206196+07:00",
+                    "previewUrl":  "http://127.0.0.1:26552/landing/",
+                    "cwd":  "C:\\Users\\raso8\\projects\\Sapa Asia",
+                    "processId":  10000,
+                    "commandLine":  "\"C:\\Program Files\\nodejs\\node.exe\" landing/preview.mjs ",
+                    "node":  "v24.18.0",
+                    "httpStatus":  200,
+                    "stderrBytes":  0,
+                    "projectVerifyScript":  false
+                },
+    "profileRoutesHttp200":  48,
+    "unknownProfileStatus":  404,
+    "completeCountryIds":  [
+                               "IDN",
+                               "JPN",
+                               "TUR"
+                           ],
+    "editorialComplete":  3,
+    "editorialPartial":  45,
+    "verifiedPhotos":  16,
+    "atlasViewports":  [
+                           {
+                               "width":  1440,
+                               "height":  900,
+                               "touch":  false,
+                               "profileStatus":  "complete"
+                           },
+                           {
+                               "width":  768,
+                               "height":  1024,
+                               "touch":  false,
+                               "profileStatus":  "complete"
+                           },
+                           {
+                               "width":  375,
+                               "height":  812,
+                               "touch":  true,
+                               "profileStatus":  "complete"
+                           }
+                       ],
+    "mediaBrowserCases":  13,
+    "fileHashes":  [
+                       {
+                           "path":  "assets/profiles/IDN.json",
+                           "sha256":  "8F319D1626A85DEBBB47B5E7CC87FE2D0CD11C38EEDC370D4C0161A6959AAE0D",
+                           "bytes":  4534
+                       },
+                       {
+                           "path":  "assets/profiles/JOR.json",
+                           "sha256":  "5055DADA682F35A4C7DED53D9FF1EB3378C4D59B97A856375340761AFC33101F",
+                           "bytes":  2837
+                       },
+                       {
+                           "path":  "assets/profiles/JPN.json",
+                           "sha256":  "C51A796A2961B18FE1ECCCE4F1264A36990C94C7A40FCC7862EB45D082C09E18",
+                           "bytes":  4320
+                       },
+                       {
+                           "path":  "assets/profiles/KOR.json",
+                           "sha256":  "00D1D8CE8A85A0F3005F70EE8DBC77575179C447DCAF2A2D6B4B4FDDAAE1F893",
+                           "bytes":  2398
+                       },
+                       {
+                           "path":  "assets/profiles/SGP.json",
+                           "sha256":  "EE0CFC71F5FB0B570A9DB8A0F01AFE090D74E4F64DDB7EB83D0FF53178AFC913",
+                           "bytes":  4118
+                       },
+                       {
+                           "path":  "assets/profiles/TUR.json",
+                           "sha256":  "A5EABCF13B8A75B68884A163A3CBD6C8707B5029AC5E4176EB6A3554607E1201",
+                           "bytes":  4831
+                       },
+                       {
+                           "path":  "landing/preview.mjs",
+                           "sha256":  "A9083097B82E89917FD310A0D11D4D4AF239367EF19AD3E05DFC849DC7384552",
+                           "bytes":  8516
+                       },
+                       {
+                           "path":  "landing/profile.mjs",
+                           "sha256":  "DD76553188EDE7AC4E2471E7C59C49E40B6E06CA86D663BD128FBD142E18656D",
+                           "bytes":  16922
+                       },
+                       {
+                           "path":  "landing/profile/asakusa.jpg",
+                           "sha256":  "F02808A0F4A3536C11354E0EF4DCFB5D7BB5A85B89E29ED7CA0BCE8854026BA1",
+                           "bytes":  209162
+                       },
+                       {
+                           "path":  "landing/profile/photos/IDN/batik-tulis.webp",
+                           "sha256":  "7F51DC9CAAC0A4FC4AE1742E5FD1D80B9465480EC0E261CF8810AEA0265F96B5",
+                           "bytes":  112170
+                       },
+                       {
+                           "path":  "landing/profile/photos/IDN/borobudur.webp",
+                           "sha256":  "5C3FC2123B069887A13DB897278237578A29B93DC5E9266CB8A194F4F7CCA4A7",
+                           "bytes":  179900
+                       },
+                       {
+                           "path":  "landing/profile/photos/IDN/malioboro.webp",
+                           "sha256":  "A6A65AFAFF26AA42A79543182F546859B5EB7538B84037A449FC98D8934473AB",
+                           "bytes":  112624
+                       },
+                       {
+                           "path":  "landing/profile/photos/IDN/relief.webp",
+                           "sha256":  "FC44A4ABADB2FA3ADD7AD7C6CA7ABFD6514A22A0A3AD45BF832BC7C2A76B060A",
+                           "bytes":  111648
+                       },
+                       {
+                           "path":  "landing/profile/photos/JOR/mansaf-amman.webp",
+                           "sha256":  "94837A97C45B6E52273B11C7EFCC7899BAAC4B6077C797D0BBD671A8F55C1A01",
+                           "bytes":  139324
+                       },
+                       {
+                           "path":  "landing/profile/photos/JPN/nakamise.webp",
+                           "sha256":  "13957928720433F5974DCD9083310A88B35147BAA0D55308A168FB029C445A7B",
+                           "bytes":  124270
+                       },
+                       {
+                           "path":  "landing/profile/photos/JPN/senso-ji.webp",
+                           "sha256":  "9904A3260CB8A73BDCE5C577281057D2DC995BAB1298BBB1B2E9587B4D8DE875",
+                           "bytes":  121012
+                       },
+                       {
+                           "path":  "landing/profile/photos/JPN/sumida.webp",
+                           "sha256":  "ACAF6AB434E72384E60F08CB380A40230C2B99C856D12216F7CA4681732E9981",
+                           "bytes":  105106
+                       },
+                       {
+                           "path":  "landing/profile/photos/SGP/botanic-gardens.webp",
+                           "sha256":  "8BE4E6EAC727F82F4EAE052094BDC5E8F486218795389284327F209B302B7DF1",
+                           "bytes":  136164
+                       },
+                       {
+                           "path":  "landing/profile/photos/SGP/marina-bay.webp",
+                           "sha256":  "01C0501E5F84C7C14FBF632D7E166F3428DED1EF05AEF21873775E819505BFA8",
+                           "bytes":  108820
+                       },
+                       {
+                           "path":  "landing/profile/photos/SGP/maxwell.webp",
+                           "sha256":  "7507F197F62CFC7D84C0B780AE4539BE82C644B5E5D8B31BE14E68AD078B5722",
+                           "bytes":  119804
+                       },
+                       {
+                           "path":  "landing/profile/photos/TUR/feri-kadikoy.webp",
+                           "sha256":  "B4CA0A572682D85D07F765F99AF9BB9B5AAD9C3B2A5BB1BB704F3F526E25CAC3",
+                           "bytes":  143124
+                       },
+                       {
+                           "path":  "landing/profile/photos/TUR/istanbul-galata.webp",
+                           "sha256":  "721B613012E375F3FECB12851F74CAF5B3DAF0AD26406AB397132DA58587FDFD",
+                           "bytes":  115094
+                       },
+                       {
+                           "path":  "landing/profile/photos/TUR/kapali-carsi.webp",
+                           "sha256":  "86FA7F0E2D427DF011A13B5489788A42169420CD720848971268FCD08E602F24",
+                           "bytes":  119552
+                       },
+                       {
+                           "path":  "landing/profile/photos/TUR/masjid-sultan-ahmed.webp",
+                           "sha256":  "395B748C7BDD6F51435EFABCF28E0D49FD5E43481034CBA829A9023150BF4468",
+                           "bytes":  117076
+                       },
+                       {
+                           "path":  "landing/profile/profile.css",
+                           "sha256":  "C403606F9C66813922C9A5B3A411B558ADD773211A78FF6A08219BFC934DE78D",
+                           "bytes":  11005
+                       },
+                       {
+                           "path":  "landing/test/profile.test.mjs",
+                           "sha256":  "0511A34098F4F79A195B0409B2DC8EEA6C7777916D3C20E0A15ADB46485FEE80",
+                           "bytes":  10651
+                       },
+                       {
+                           "path":  "landing/world.css",
+                           "sha256":  "C484CCF9D5CF1763835514F35A7688108F7F511C054CBC66D2AE822BA4376B34",
+                           "bytes":  37107
+                       },
+                       {
+                           "path":  "landing/world.html",
+                           "sha256":  "EB6C4FD5EA73C6CF5110C9DEE581F39FE1EE75475B57E66F7B2BC3C41335FB35",
+                           "bytes":  22116
+                       },
+                       {
+                           "path":  "landing/world.mjs",
+                           "sha256":  "00E402DD978981DFFB993C6E2F1607501289A92C30F8F31621DD512B6928A2F2",
+                           "bytes":  27251
+                       }
+                   ],
+    "startupRecovery":  "The first Start-Process call received System.Object[] from multiple node paths. Selecting the first application Source made it a string and the subsequent process bound an ephemeral loopback port."
+}

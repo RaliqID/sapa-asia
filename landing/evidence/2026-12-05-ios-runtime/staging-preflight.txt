@@ -1,0 +1,6 @@
+﻿Captured: 2026-12-05T10:44:56.1555981+07:00
+Node: v24.18.0
+Command: node landing/preview.mjs
+URL: http://127.0.0.1:24981/landing/
+GET /landing/: HTTP 200
+Prior process at :65063: curl exit 7, Could not connect to server

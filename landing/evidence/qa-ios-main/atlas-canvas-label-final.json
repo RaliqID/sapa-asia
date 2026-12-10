@@ -1,0 +1,32 @@
+{
+  "label": "Daratan Asia dalam 3D. Di panorama, tekan Enter atau Spasi untuk membuka tur Nara. Pilih Cari negara untuk menelusuri atlas dengan keyboard.",
+  "panoramaKeyboardOpenedTour": true,
+  "atlasFocus": "Cari negara di atlas",
+  "focusPath": [
+    {
+      "text": "",
+      "pin": "BHR"
+    },
+    {
+      "text": "",
+      "pin": "BRN"
+    },
+    {
+      "text": "",
+      "pin": "MDV"
+    },
+    {
+      "text": "",
+      "pin": "PSE"
+    },
+    {
+      "text": "",
+      "pin": "SGP"
+    },
+    {
+      "text": "Cari negara di atlas"
+    }
+  ],
+  "atlasKeyboardOpenedSearch": true,
+  "errors": []
+}

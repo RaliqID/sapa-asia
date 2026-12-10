@@ -1,0 +1,407 @@
+{
+  "origin": "http://127.0.0.1:51807",
+  "cases": [
+    {
+      "slug": "indonesia",
+      "status": 200,
+      "title": "Indonesia",
+      "width": 375,
+      "scrollWidth": 375,
+      "mapCaption": "Penanda menunjukkan Candi Borobudur, Magelang.",
+      "mapLabel": "Siluet Indonesia dengan penanda Candi Borobudur, Magelang",
+      "sources": [
+        {
+          "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "label": "Peta · Natural Earth"
+        },
+        {
+          "href": "https://whc.unesco.org/en/list/592/maps/",
+          "label": "Koordinat · UNESCO World Heritage Centre"
+        }
+      ],
+      "keyboard": {
+        "hash": "#peta",
+        "id": "peta",
+        "next": "Peta · Natural Earth"
+      },
+      "gallery": [
+        {
+          "src": "/landing/profile/photos/IDN/borobudur.webp",
+          "width": 960,
+          "height": 600,
+          "alt": "Candi Borobudur bertingkat dilihat dari taman",
+          "caption": "Candi Borobudur, Magelang\n      Photo by CEphoto, Uwe Aranas\n        · CC BY-SA 3.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/IDN/relief.webp",
+          "width": 960,
+          "height": 624,
+          "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+          "caption": "Relief Candi Borobudur, Magelang\n      PL09Puryono\n        · CC0 1.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "width": 850,
+          "height": 754,
+          "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+          "caption": "Demonstrasi batik tulis di Mirota Batik, Yogyakarta\n      Gunawan Kartapranata\n        · CC BY 3.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/IDN/malioboro.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+          "caption": "Jalan Malioboro, Yogyakarta, 2010\n      Gunawan Kartapranata\n        · CC BY-SA 3.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        }
+      ]
+    },
+    {
+      "slug": "jepang",
+      "status": 200,
+      "title": "Jepang",
+      "width": 768,
+      "scrollWidth": 768,
+      "mapCaption": "Penanda menunjukkan Kaminarimon, Asakusa.",
+      "mapLabel": "Siluet Jepang dengan penanda Kaminarimon, Asakusa",
+      "sources": [
+        {
+          "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "label": "Peta · Natural Earth"
+        },
+        {
+          "href": "https://mapcarta.com/W173154849",
+          "label": "Koordinat · Mapcarta / OpenStreetMap"
+        }
+      ],
+      "keyboard": {
+        "hash": "#peta",
+        "id": "peta",
+        "next": "Peta · Natural Earth"
+      },
+      "gallery": [
+        {
+          "src": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "caption": "Kaminarimon, gerbang masuk Sensō-ji di Asakusa\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan ke lebar 960 px"
+        },
+        {
+          "src": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "caption": "Pertokoan Nakamise, Asakusa\n      Aranril\n        · CC BY 2.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+          "caption": "Jalur masuk dari sisi barat menuju aula Sensō-ji\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "caption": "Sungai Sumida dari Jembatan Komagata\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        }
+      ]
+    },
+    {
+      "slug": "indonesia",
+      "status": 200,
+      "title": "Indonesia",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "mapCaption": "Penanda menunjukkan Candi Borobudur, Magelang.",
+      "mapLabel": "Siluet Indonesia dengan penanda Candi Borobudur, Magelang",
+      "sources": [
+        {
+          "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "label": "Peta · Natural Earth"
+        },
+        {
+          "href": "https://whc.unesco.org/en/list/592/maps/",
+          "label": "Koordinat · UNESCO World Heritage Centre"
+        }
+      ],
+      "keyboard": {
+        "hash": "#peta",
+        "id": "peta",
+        "next": "Peta · Natural Earth"
+      },
+      "gallery": [
+        {
+          "src": "/landing/profile/photos/IDN/borobudur.webp",
+          "width": 960,
+          "height": 600,
+          "alt": "Candi Borobudur bertingkat dilihat dari taman",
+          "caption": "Candi Borobudur, Magelang\n      Photo by CEphoto, Uwe Aranas\n        · CC BY-SA 3.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/IDN/relief.webp",
+          "width": 960,
+          "height": 624,
+          "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+          "caption": "Relief Candi Borobudur, Magelang\n      PL09Puryono\n        · CC0 1.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "width": 850,
+          "height": 754,
+          "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+          "caption": "Demonstrasi batik tulis di Mirota Batik, Yogyakarta\n      Gunawan Kartapranata\n        · CC BY 3.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/IDN/malioboro.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+          "caption": "Jalan Malioboro, Yogyakarta, 2010\n      Gunawan Kartapranata\n        · CC BY-SA 3.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        }
+      ]
+    },
+    {
+      "slug": "singapura",
+      "status": 200,
+      "title": "Singapura",
+      "width": 375,
+      "scrollWidth": 375,
+      "mapCaption": "Penanda menunjukkan Singapore Botanic Gardens.",
+      "mapLabel": "Siluet Singapura dengan penanda Singapore Botanic Gardens",
+      "sources": [
+        {
+          "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "label": "Peta · Natural Earth"
+        },
+        {
+          "href": "https://whc.unesco.org/en/list/1483/maps/",
+          "label": "Koordinat · UNESCO World Heritage Centre"
+        }
+      ],
+      "keyboard": {
+        "hash": "#peta",
+        "id": "peta",
+        "next": "Peta · Natural Earth"
+      },
+      "gallery": [
+        {
+          "src": "/landing/profile/photos/SGP/botanic-gardens.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Paviliun putih Bandstand di tengah pepohonan kebun raya",
+          "caption": "Bandstand, Singapore Botanic Gardens\n      Calvin Teo\n        · CC BY-SA 3.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/SGP/maxwell.webp",
+          "width": 960,
+          "height": 540,
+          "alt": "Deretan kios dan meja makan di dalam Maxwell Food Centre",
+          "caption": "Ruang makan Maxwell Food Centre, Chinatown\n      Bahnfrend\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/SGP/marina-bay.webp",
+          "width": 960,
+          "height": 602,
+          "alt": "Patung Merlion dan gedung-gedung pusat bisnis pada malam hari",
+          "caption": "Marina Bay dari arah Merlion Park\n      Shahinmusthafa\n        · CC BY 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/SGP/chinatown-ruko.webp",
+          "width": 832,
+          "height": 468,
+          "alt": "Deretan ruko berfasad warna-warni di Chinatown dengan gedung tinggi di belakang",
+          "caption": "Ruko di kawasan Chinatown, Singapura\n      Kueline Seria\n        · CC BY-SA 4.0 · Ukuran disesuaikan ke lebar 832 px dan dikonversi ke WebP"
+        }
+      ]
+    },
+    {
+      "slug": "afganistan",
+      "status": 200,
+      "title": "Afganistan",
+      "width": 375,
+      "scrollWidth": 375,
+      "mapCaption": "Penanda menunjukkan titik acuan di atlas.",
+      "mapLabel": "Siluet Afganistan dengan penanda titik acuan di atlas",
+      "sources": [
+        {
+          "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "label": "Peta · Natural Earth"
+        }
+      ],
+      "keyboard": {
+        "hash": "#peta",
+        "id": "peta",
+        "next": "Peta · Natural Earth"
+      },
+      "gallery": []
+    },
+    {
+      "slug": "yordania",
+      "status": 200,
+      "title": "Yordania",
+      "width": 375,
+      "scrollWidth": 375,
+      "mapCaption": "Penanda menunjukkan Petra.",
+      "mapLabel": "Siluet Yordania dengan penanda Petra",
+      "sources": [
+        {
+          "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "label": "Peta · Natural Earth"
+        },
+        {
+          "href": "https://whc.unesco.org/document/218288#page=2",
+          "label": "Koordinat · UNESCO World Heritage Centre"
+        }
+      ],
+      "keyboard": {
+        "hash": "#peta",
+        "id": "peta",
+        "next": "Peta · Natural Earth"
+      },
+      "gallery": [
+        {
+          "src": "/landing/profile/photos/JOR/al-khazneh.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Detail fasad Al-Khazneh pada tebing batu pasir di Petra",
+          "caption": "Al-Khazneh, Petra\n      © Vyacheslav Argenberg\n        · CC BY 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/JOR/siq-petra.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Lapisan batu pasir pada dinding celah Siq di Petra",
+          "caption": "Dinding batu pasir Siq, Petra\n      Boris Debic\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/JOR/mansaf-amman.webp",
+          "width": 750,
+          "height": 750,
+          "alt": "Mansaf dengan nasi, daging domba, dan taburan kacang",
+          "caption": "Mansaf dengan daging domba dan jameed, Amman\n      Jktab\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/JOR/amman-dari-citadel.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Bangunan Amman di perbukitan, terlihat dari Citadel",
+          "caption": "Pemandangan Amman dari Citadel, 2005\n      David Bjorgen\n        · CC BY-SA 3.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        }
+      ]
+    },
+    {
+      "slug": "korea-selatan",
+      "status": 200,
+      "title": "Korea Selatan",
+      "width": 375,
+      "scrollWidth": 375,
+      "mapCaption": "Penanda menunjukkan Istana Gyeongbokgung, Seoul.",
+      "mapLabel": "Siluet Korea Selatan dengan penanda Istana Gyeongbokgung, Seoul",
+      "sources": [
+        {
+          "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "label": "Peta · Natural Earth"
+        },
+        {
+          "href": "https://data.seoul.go.kr/dataList/OA-21256/S/1/datasetView.do",
+          "label": "Koordinat · Seoul Open Data Plaza"
+        }
+      ],
+      "keyboard": {
+        "hash": "#peta",
+        "id": "peta",
+        "next": "Peta · Natural Earth"
+      },
+      "gallery": [
+        {
+          "src": "/landing/profile/photos/KOR/gyeonghoeru.webp",
+          "width": 960,
+          "height": 723,
+          "alt": "Paviliun Gyeonghoeru yang diterangi lampu dan terpantul di kolam pada malam hari",
+          "caption": "Paviliun Gyeonghoeru, kompleks Gyeongbokgung\n      Suohros\n        · CC0 1.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/KOR/gwanghwamun.webp",
+          "width": 960,
+          "height": 638,
+          "alt": "Gerbang Gwanghwamun di kompleks Istana Gyeongbokgung",
+          "caption": "Gerbang utama Gwanghwamun, Seoul\n      Tristan Surtel\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/KOR/penjaga-istana.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Penjaga istana berpakaian upacara saat pergantian jaga di Gyeongbokgung",
+          "caption": "Upacara pergantian penjaga Istana Gyeongbokgung\n      Stevenliuyi\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/KOR/bukchon.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Deretan atap rumah hanok di Bukchon selepas senja",
+          "caption": "Atap rumah hanok di Bukchon, Seoul\n      Ken Eckert\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        }
+      ]
+    },
+    {
+      "slug": "turki",
+      "status": 200,
+      "title": "Turki",
+      "width": 768,
+      "scrollWidth": 768,
+      "mapCaption": "Penanda menunjukkan Sultanahmet, Istanbul.",
+      "mapLabel": "Siluet Turki dengan penanda Sultanahmet, Istanbul",
+      "sources": [
+        {
+          "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "label": "Peta · Natural Earth"
+        },
+        {
+          "href": "https://whc.unesco.org/en/list/0356/maps/",
+          "label": "Koordinat · UNESCO World Heritage Centre"
+        }
+      ],
+      "keyboard": {
+        "hash": "#peta",
+        "id": "peta",
+        "next": "Peta · Natural Earth"
+      },
+      "gallery": [
+        {
+          "src": "/landing/profile/photos/TUR/feri-kadikoy.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Feri Şehir Hatları jalur Kadıköy melintas di Bosporus",
+          "caption": "Feri jalur Kadıköy di Bosporus, Istanbul\n      Tarik Kaan Muslu\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/TUR/istanbul-galata.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Kubah Hagia Sophia dan Masjid Sultan Ahmed terlihat dari Menara Galata",
+          "caption": "Siluet semenanjung bersejarah Istanbul dari Menara Galata\n      © José Luiz Bernardes Ribeiro\n        · CC BY-SA 3.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/TUR/kapali-carsi.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Gerbang masuk Kapalıçarşı di Istanbul",
+          "caption": "Pintu masuk Grand Bazaar, Istanbul\n      Pamukova Haber\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "src": "/landing/profile/photos/TUR/masjid-sultan-ahmed.webp",
+          "width": 960,
+          "height": 768,
+          "alt": "Halaman Masjid Sultan Ahmed dikelilingi arkade berkubah",
+          "caption": "Halaman Masjid Sultan Ahmed, Sultanahmet\n      Edal Anton Lefterov\n        · CC BY-SA 3.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failed": []
+}

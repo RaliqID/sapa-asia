@@ -1,0 +1,443 @@
+{
+  "initial": [
+    {
+      "active": true,
+      "dirty": false,
+      "id": 1,
+      "index": 0,
+      "name": "Untitled"
+    }
+  ],
+  "open": {
+    "document": {
+      "colorProfile": "srgb",
+      "currentPage": 1,
+      "dirty": false,
+      "history": {
+        "redo": 0,
+        "undo": []
+      },
+      "id": 2,
+      "images": 0,
+      "kind": "design",
+      "name": "Sapa Asia — Product UI v0.1",
+      "pages": [
+        {
+          "background": "#F5F5F5",
+          "children": [
+            {
+              "absoluteBounds": {
+                "height": 960,
+                "width": 1440,
+                "x": 0,
+                "y": 0
+              },
+              "childCount": 2,
+              "clip": true,
+              "fills": [
+                {
+                  "color": "#F7F1E6",
+                  "type": "solid"
+                }
+              ],
+              "height": 960,
+              "id": 2,
+              "name": "Foundations / Design contract",
+              "type": "FRAME",
+              "width": 1440,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "id": 1,
+          "name": "00 · Foundations",
+          "type": "PAGE"
+        }
+      ],
+      "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\Sapa Asia - Product UI v0.1.figcraft",
+      "selection": [],
+      "styles": [],
+      "textEdit": null,
+      "variables": 0
+    },
+    "opened": {
+      "index": 1,
+      "repairs": [],
+      "summary": {
+        "images": 0,
+        "layers": 3,
+        "name": "Sapa Asia — Product UI v0.1",
+        "pages": 1
+      }
+    }
+  },
+  "inspect": {
+    "colorProfile": "srgb",
+    "currentPage": 1,
+    "dirty": false,
+    "history": {
+      "redo": 0,
+      "undo": []
+    },
+    "id": 2,
+    "images": 0,
+    "kind": "design",
+    "name": "Sapa Asia — Product UI v0.1",
+    "pages": [
+      {
+        "background": "#F5F5F5",
+        "children": [
+          {
+            "absoluteBounds": {
+              "height": 960,
+              "width": 1440,
+              "x": 0,
+              "y": 0
+            },
+            "children": [
+              {
+                "absoluteBounds": {
+                  "height": 64,
+                  "width": 1200,
+                  "x": 64,
+                  "y": 64
+                },
+                "characters": "Sapa Asia",
+                "constraints": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "fills": [
+                  {
+                    "color": "#202735",
+                    "type": "solid"
+                  }
+                ],
+                "fontFamily": "Georgia",
+                "fontSize": 56,
+                "fontStyle": "Regular",
+                "height": 64,
+                "id": 3,
+                "letterSpacing": "0%",
+                "lineHeight": "Auto",
+                "name": "Sapa Asia",
+                "sizing": {
+                  "horizontal": "fixed",
+                  "vertical": "hug"
+                },
+                "textAlign": "left",
+                "textAutoResize": "height",
+                "type": "TEXT",
+                "width": 1200,
+                "x": 64,
+                "y": 64
+              },
+              {
+                "absoluteBounds": {
+                  "height": 60,
+                  "width": 1100,
+                  "x": 64,
+                  "y": 160
+                },
+                "characters": "Atlas editorial · Product UI v0.1\nKonsep desain. Konten contoh belum ditinjau.",
+                "constraints": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "fills": [
+                  {
+                    "color": "#202735",
+                    "type": "solid"
+                  }
+                ],
+                "fontFamily": "Segoe UI",
+                "fontSize": 20,
+                "fontStyle": "Regular",
+                "height": 60,
+                "id": 4,
+                "letterSpacing": "0%",
+                "lineHeight": "150%",
+                "name": "Atlas editorial · Product UI v0.1",
+                "sizing": {
+                  "horizontal": "fixed",
+                  "vertical": "hug"
+                },
+                "textAlign": "left",
+                "textAutoResize": "height",
+                "type": "TEXT",
+                "width": 1100,
+                "x": 64,
+                "y": 160
+              }
+            ],
+            "clip": true,
+            "fills": [
+              {
+                "color": "#F7F1E6",
+                "type": "solid"
+              }
+            ],
+            "height": 960,
+            "id": 2,
+            "name": "Foundations / Design contract",
+            "type": "FRAME",
+            "width": 1440,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "id": 1,
+        "name": "00 · Foundations",
+        "type": "PAGE"
+      }
+    ],
+    "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\design\\Sapa Asia - Product UI v0.1.figcraft",
+    "selection": [],
+    "styles": [],
+    "textEdit": null,
+    "variables": 0
+  },
+  "image.place": {
+    "text": "2 commands (id — label [menu] (shortcut) params; * = undoable):\nimage.place* — Place image {data (base64) | path, x?, y?, width?, height?, parent?, name? (default Image), target? (an existing layer: the image is added on top of its fills instead of making a layer), mode? (fill|fit|crop|tile)} → {id, image, width, height, imageProfile (its embedded colour profile; null: taken as sRGB)}\nfile.placeImage* — Place image [File] (Shift+Cmd+K) {path | data, x?, y?, width?, height?, parent?, name?, target?, mode? (as image.place)}\n",
+    "raw": {
+      "content": [
+        {
+          "text": "2 commands (id — label [menu] (shortcut) params; * = undoable):\nimage.place* — Place image {data (base64) | path, x?, y?, width?, height?, parent?, name? (default Image), target? (an existing layer: the image is added on top of its fills instead of making a layer), mode? (fill|fit|crop|tile)} → {id, image, width, height, imageProfile (its embedded colour profile; null: taken as sRGB)}\nfile.placeImage* — Place image [File] (Shift+Cmd+K) {path | data, x?, y?, width?, height?, parent?, name?, target?, mode? (as image.place)}\n",
+          "type": "text"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "component.": {
+    "text": "21 commands (id — label [menu] (shortcut) params; * = undoable):\ncomponent.create* — Create component [Object] (Alt+Cmd+K) {ids?}  (one frame/group becomes a component; several layers are wrapped in one)\ncomponent.createMultiple* — Create multiple components [Object] {ids?}\ncomponent.combineVariants* — Combine as variants [Object] {ids? (main components; none already a variant, a library copy or inside an instance)}  (wraps them in a new component set; names without `=` become \"Property 1=Default\", \"Property 1=VariantN\")\ncomponent.addVariant* — Add variant {id? (component set, variant, or a main component not in a set yet: it becomes a set of itself and the new variant), property?, value?}  (duplicates the variant; `property`=`value` names the new one)\ncomponent.exposeInstance* — Expose nested instance {id? (an instance inside a main component), exposed? (default true)} — its properties then show on the main's instances\ncomponent.makeSlot* — Make slot {id? (a frame inside a main component), name? (the slot property's name; the frame's by default), preferred? [component or set ids]}  (its instances take any content there)\ncomponent.removeSlot* — Remove slot {id? (a slot frame of a main component)}  (instances lose their own content in it)\ncomponent.hideWhenPublishing* — Hide when publishing [Libraries] {ids? (components, sets or layers in them; default the selection), on? (default: toggle, hiding unless all are hidden)}  keeps them out of the library this file publishes, the way a name starting with `.` or `_` does: hiding puts a `.` before the name, showing takes the leading `.` and `_` away → {ids, hidden}\ncomponent.detach* — Detach instance [Object] (Alt+Cmd+B) {ids?}\ncomponent.resetInstance* — Reset all changes [Object] {ids?}\ncomponent.resetOverride* — Reset override {id?, group? (fills|strokes|effects|opacity|visible|name|corners|characters|textStyle|padding|gap|alignment|grids|exports|interactions|size|position|modes|component|props|slot; all when omitted)}\ncomponent.goToMain — Go to main component [Object] (Ctrl+Alt+Shift+K) {id?}  selects the instance's main component; a library component's main is in its library file, which opens in a tab (or comes to the front) with the main selected. Returns {id} (the main in the file now shown), and `index` (the tab) when it went to a library file\ncomponent.pushChanges* — Push changes to main component [Object] {id?}\ncomponent.restoreMain* — Restore main component [Object] {id?}  (an instance whose main was deleted becomes the main again, in its place)\ncomponent.addProperty* — Add component property {id? (component, set, or a layer inside a component: it gets bound), name, type: boolean|text|instanceSwap|variant|slot, default? (boolean: the bound layer's visibility in the main; without it, the layer's current visibility), layer? (node bound to it; a frame for slots), preferred? (instance swap and slot properties: component or set ids offered first)}\ncomponent.editProperty* — Edit component property {id? (component or set), name, newName?, default? (variant properties: that variant takes the top-left place; boolean: the main's bound layers show or hide to match), value? + newValue? (rename a variant value), index? (variant properties: move to this place; the variants' names follow), preferred? (instance swap and slot properties: component or set ids offered first)}\ncomponent.deleteProperty* — Delete component property {id? (component or set), name}\ncomponent.bindProperty* — Bind layer to property {layer?, property (null/\"\" unbinds), field?: visible|characters|mainComponent|slot}\ncomponent.properties — Component properties {id? (component, set or instance)}\ncomponent.list — List components {} → [{id, name, type, page, instances, folder (the Assets panel's folders: page, frames, slash names), label, library?}]\ncomponent.playground — Component playground {id? (an instance, a component or a component set; default the selection), properties? {name: value} (variant, boolean, text and instance-swap properties, as instance.setProperties takes them), language? css|html|react|leptos|vue|swiftui|compose|arkui|flutter (default react), path? (write the preview there as a PNG), scale? (the PNG's, default 2)} → {component, properties: [{name, type, options?, value}], language, code, width, height, path?}  the component with those property values, tried on a copy: its code and its look. Nothing in the document changes\n",
+    "raw": {
+      "content": [
+        {
+          "text": "21 commands (id — label [menu] (shortcut) params; * = undoable):\ncomponent.create* — Create component [Object] (Alt+Cmd+K) {ids?}  (one frame/group becomes a component; several layers are wrapped in one)\ncomponent.createMultiple* — Create multiple components [Object] {ids?}\ncomponent.combineVariants* — Combine as variants [Object] {ids? (main components; none already a variant, a library copy or inside an instance)}  (wraps them in a new component set; names without `=` become \"Property 1=Default\", \"Property 1=VariantN\")\ncomponent.addVariant* — Add variant {id? (component set, variant, or a main component not in a set yet: it becomes a set of itself and the new variant), property?, value?}  (duplicates the variant; `property`=`value` names the new one)\ncomponent.exposeInstance* — Expose nested instance {id? (an instance inside a main component), exposed? (default true)} — its properties then show on the main's instances\ncomponent.makeSlot* — Make slot {id? (a frame inside a main component), name? (the slot property's name; the frame's by default), preferred? [component or set ids]}  (its instances take any content there)\ncomponent.removeSlot* — Remove slot {id? (a slot frame of a main component)}  (instances lose their own content in it)\ncomponent.hideWhenPublishing* — Hide when publishing [Libraries] {ids? (components, sets or layers in them; default the selection), on? (default: toggle, hiding unless all are hidden)}  keeps them out of the library this file publishes, the way a name starting with `.` or `_` does: hiding puts a `.` before the name, showing takes the leading `.` and `_` away → {ids, hidden}\ncomponent.detach* — Detach instance [Object] (Alt+Cmd+B) {ids?}\ncomponent.resetInstance* — Reset all changes [Object] {ids?}\ncomponent.resetOverride* — Reset override {id?, group? (fills|strokes|effects|opacity|visible|name|corners|characters|textStyle|padding|gap|alignment|grids|exports|interactions|size|position|modes|component|props|slot; all when omitted)}\ncomponent.goToMain — Go to main component [Object] (Ctrl+Alt+Shift+K) {id?}  selects the instance's main component; a library component's main is in its library file, which opens in a tab (or comes to the front) with the main selected. Returns {id} (the main in the file now shown), and `index` (the tab) when it went to a library file\ncomponent.pushChanges* — Push changes to main component [Object] {id?}\ncomponent.restoreMain* — Restore main component [Object] {id?}  (an instance whose main was deleted becomes the main again, in its place)\ncomponent.addProperty* — Add component property {id? (component, set, or a layer inside a component: it gets bound), name, type: boolean|text|instanceSwap|variant|slot, default? (boolean: the bound layer's visibility in the main; without it, the layer's current visibility), layer? (node bound to it; a frame for slots), preferred? (instance swap and slot properties: component or set ids offered first)}\ncomponent.editProperty* — Edit component property {id? (component or set), name, newName?, default? (variant properties: that variant takes the top-left place; boolean: the main's bound layers show or hide to match), value? + newValue? (rename a variant value), index? (variant properties: move to this place; the variants' names follow), preferred? (instance swap and slot properties: component or set ids offered first)}\ncomponent.deleteProperty* — Delete component property {id? (component or set), name}\ncomponent.bindProperty* — Bind layer to property {layer?, property (null/\"\" unbinds), field?: visible|characters|mainComponent|slot}\ncomponent.properties — Component properties {id? (component, set or instance)}\ncomponent.list — List components {} → [{id, name, type, page, instances, folder (the Assets panel's folders: page, frames, slash names), label, library?}]\ncomponent.playground — Component playground {id? (an instance, a component or a component set; default the selection), properties? {name: value} (variant, boolean, text and instance-swap properties, as instance.setProperties takes them), language? css|html|react|leptos|vue|swiftui|compose|arkui|flutter (default react), path? (write the preview there as a PNG), scale? (the PNG's, default 2)} → {component, properties: [{name, type, options?, value}], language, code, width, height, path?}  the component with those property values, tried on a copy: its code and its look. Nothing in the document changes\n",
+          "type": "text"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "variable.": {
+    "text": "22 commands (id — label [menu] (shortcut) params; * = undoable):\nvariable.createCollection* — Create variable collection {name, modes? [names]}\nvariable.addMode* — Add mode {collection, name, from? (mode id or name to duplicate; default: the default mode)}\nvariable.create* — Create variable {collection, name, type: color|number|string|boolean, value (default mode) | values {modeName: value}, description?}  a value may also be {alias: variable} (same type); a colour value may also be {alpha: {variable, opacity 0..1}} (that variable's colour with its alpha replaced by the opacity) or {mix: {from, to, t}} (operands {variable: variable} or {literal: colour}; t is 0..1, 0 gives from and 1 to; blended per channel over the stored values, in the document's colour profile, including alpha; converting the profile keeps a mix's ends exact and moves its colours in between slightly), each alone in its object\nvariable.set* — Set variable value {variable, mode? (name or id; default first), value | {alias: variable} (same type, no loops) | {alpha} | {mix} (colour variables; shapes as in variable.create; no loops)}\nvariable.delete* — Delete variable {variable} (bound layers keep their values; variables aliasing it take its values; colour calculations reading it keep the colour they show)\nvariable.bind* — Bind variable {ids?, field (fill|stroke (first paint)|fills/<i>/color|strokes/<i>/color|fills/<i>/stops/<j>/color (gradient stops)|effects/<i>/<offsetX|offsetY|radius|startRadius|spread|color|lightAngle|lightIntensity|refraction|depth|dispersion|splay> (glass: `radius` is its frost; intensity, refraction, dispersion and splay in percent)|layoutGrids/<i>/<size|count|gutter|offset>|componentProperties/<name> (instances: boolean/text properties; variant properties take string variables naming a value)|width|height|opacity (percent)|cornerRadius|gap|paddingHorizontal|characters|visible|fontSize…; list indices bottom first), variable (null unbinds)}\nvariable.setMode* — Set variable mode {ids? (frames/page), collection, mode (id or name; null: Auto, inherited from the parent)}\nvariable.list — List variables {}\nvariable.update* — Edit variable {variable, name?, description?, scopes? ([scope ids]; null or [\"ALL_SCOPES\"] = every supported property, [] = hidden from pickers), hiddenFromPublishing? (left out when the file is published as a library), codeSyntax? {WEB?, iOS?, ANDROID?: name code uses (\"\" clears)}}\nvariable.duplicate* — Duplicate variable {variable} → {id}\nvariable.renameMode* — Rename mode {collection, mode, name}\nvariable.removeMode* — Delete mode {collection, mode} (a collection keeps at least one mode)\nvariable.moveMode* — Move mode {collection, mode, to (index; 0 = the default mode, layers on Auto follow it)}\nvariable.renameCollection* — Rename collection {collection, name}\nvariable.deleteCollection* — Delete collection {collection} (with its variables; bound layers keep their values; variables elsewhere aliasing them take their values and colour calculations reading them keep the colour they show)\nvariable.resetOverride* — Reset variable override {variable (a variable of an extended collection inherited from the collection it extends), mode? (id or name; every overridden mode when omitted)}  the value follows the inherited one again\nvariable.extendCollection* — Extend collection {collection (id or name of a collection of this file), name? (default \"<name> (extended)\")}  → {id}: a collection with its modes and variables that follows its edits (an extended collection can be extended again); override their values per mode with variable.set (variable.resetOverride goes back to the inherited value)\nvariable.export — Export variables {collections? [ids or names; default every collection of this file, not library copies], format? (json (default): the local variables JSON that variable.import reads, colour calculations as the colour they show in each mode with other collections in their default modes | css: custom properties, the default mode on :root and each other mode on [data-<collection>=\"<mode>\"], colour calculations as the colour they show in that mode with other collections in their default modes; numbers in px unless layers or scopes use them as opacity or font weight | tailwind: a Tailwind CSS v4 stylesheet, the default mode as an @theme block named the way inspect.code's tailwind utilities read them: --color-*, --radius-*, --text-*, --spacing-*, --font-*, unique per file; each other mode as in css; colour calculations as the colour they show in that mode, other collections in their default modes) | dart: a Dart file for Flutter, a class of constants per collection and mode (Color, double, String, bool), aliases and colour calculations resolved), path? (write it there)}  → {text}, or {path} when written\nvariable.import* — Import variables {variables (the local variables JSON, as variable.export writes it: an object, JSON text or a path to a regular file of at most 256 MiB; `variableCollections` and `variables` under `meta` or at the top level)}  collections join this file's collection of the same name (values by mode name; new modes and variables are added, a variable of another type is skipped), others are added  → {collections (added), variables (added), updated, warnings (also when it holds no variables, or fewer than its collections list)}\nlibrary.importVariable* — Import library variable {library, variable (id or name of a published variable)}  → {variable (local, read-only linked copy to use with variable.bind, or as an alias in variable.set)}\nlibrary.bindVariable* — Bind library variable {library, variable (id or name of a published variable), field (as variable.bind), ids?}  copies the variable in (linked, read-only) and binds it\nlibrary.extendCollection* — Extend library collection {library, collection (id or name of a published collection), name? (default \"<name> (extended)\")}  → {id}: a collection of this file with the library collection's modes and variables (they follow its updates); override their values per mode with variable.set (variable.resetOverride goes back to the inherited value) and add variables of its own\n",
+    "raw": {
+      "content": [
+        {
+          "text": "22 commands (id — label [menu] (shortcut) params; * = undoable):\nvariable.createCollection* — Create variable collection {name, modes? [names]}\nvariable.addMode* — Add mode {collection, name, from? (mode id or name to duplicate; default: the default mode)}\nvariable.create* — Create variable {collection, name, type: color|number|string|boolean, value (default mode) | values {modeName: value}, description?}  a value may also be {alias: variable} (same type); a colour value may also be {alpha: {variable, opacity 0..1}} (that variable's colour with its alpha replaced by the opacity) or {mix: {from, to, t}} (operands {variable: variable} or {literal: colour}; t is 0..1, 0 gives from and 1 to; blended per channel over the stored values, in the document's colour profile, including alpha; converting the profile keeps a mix's ends exact and moves its colours in between slightly), each alone in its object\nvariable.set* — Set variable value {variable, mode? (name or id; default first), value | {alias: variable} (same type, no loops) | {alpha} | {mix} (colour variables; shapes as in variable.create; no loops)}\nvariable.delete* — Delete variable {variable} (bound layers keep their values; variables aliasing it take its values; colour calculations reading it keep the colour they show)\nvariable.bind* — Bind variable {ids?, field (fill|stroke (first paint)|fills/<i>/color|strokes/<i>/color|fills/<i>/stops/<j>/color (gradient stops)|effects/<i>/<offsetX|offsetY|radius|startRadius|spread|color|lightAngle|lightIntensity|refraction|depth|dispersion|splay> (glass: `radius` is its frost; intensity, refraction, dispersion and splay in percent)|layoutGrids/<i>/<size|count|gutter|offset>|componentProperties/<name> (instances: boolean/text properties; variant properties take string variables naming a value)|width|height|opacity (percent)|cornerRadius|gap|paddingHorizontal|characters|visible|fontSize…; list indices bottom first), variable (null unbinds)}\nvariable.setMode* — Set variable mode {ids? (frames/page), collection, mode (id or name; null: Auto, inherited from the parent)}\nvariable.list — List variables {}\nvariable.update* — Edit variable {variable, name?, description?, scopes? ([scope ids]; null or [\"ALL_SCOPES\"] = every supported property, [] = hidden from pickers), hiddenFromPublishing? (left out when the file is published as a library), codeSyntax? {WEB?, iOS?, ANDROID?: name code uses (\"\" clears)}}\nvariable.duplicate* — Duplicate variable {variable} → {id}\nvariable.renameMode* — Rename mode {collection, mode, name}\nvariable.removeMode* — Delete mode {collection, mode} (a collection keeps at least one mode)\nvariable.moveMode* — Move mode {collection, mode, to (index; 0 = the default mode, layers on Auto follow it)}\nvariable.renameCollection* — Rename collection {collection, name}\nvariable.deleteCollection* — Delete collection {collection} (with its variables; bound layers keep their values; variables elsewhere aliasing them take their values and colour calculations reading them keep the colour they show)\nvariable.resetOverride* — Reset variable override {variable (a variable of an extended collection inherited from the collection it extends), mode? (id or name; every overridden mode when omitted)}  the value follows the inherited one again\nvariable.extendCollection* — Extend collection {collection (id or name of a collection of this file), name? (default \"<name> (extended)\")}  → {id}: a collection with its modes and variables that follows its edits (an extended collection can be extended again); override their values per mode with variable.set (variable.resetOverride goes back to the inherited value)\nvariable.export — Export variables {collections? [ids or names; default every collection of this file, not library copies], format? (json (default): the local variables JSON that variable.import reads, colour calculations as the colour they show in each mode with other collections in their default modes | css: custom properties, the default mode on :root and each other mode on [data-<collection>=\"<mode>\"], colour calculations as the colour they show in that mode with other collections in their default modes; numbers in px unless layers or scopes use them as opacity or font weight | tailwind: a Tailwind CSS v4 stylesheet, the default mode as an @theme block named the way inspect.code's tailwind utilities read them: --color-*, --radius-*, --text-*, --spacing-*, --font-*, unique per file; each other mode as in css; colour calculations as the colour they show in that mode, other collections in their default modes) | dart: a Dart file for Flutter, a class of constants per collection and mode (Color, double, String, bool), aliases and colour calculations resolved), path? (write it there)}  → {text}, or {path} when written\nvariable.import* — Import variables {variables (the local variables JSON, as variable.export writes it: an object, JSON text or a path to a regular file of at most 256 MiB; `variableCollections` and `variables` under `meta` or at the top level)}  collections join this file's collection of the same name (values by mode name; new modes and variables are added, a variable of another type is skipped), others are added  → {collections (added), variables (added), updated, warnings (also when it holds no variables, or fewer than its collections list)}\nlibrary.importVariable* — Import library variable {library, variable (id or name of a published variable)}  → {variable (local, read-only linked copy to use with variable.bind, or as an alias in variable.set)}\nlibrary.bindVariable* — Bind library variable {library, variable (id or name of a published variable), field (as variable.bind), ids?}  copies the variable in (linked, read-only) and binds it\nlibrary.extendCollection* — Extend library collection {library, collection (id or name of a published collection), name? (default \"<name> (extended)\")}  → {id}: a collection of this file with the library collection's modes and variables (they follow its updates); override their values per mode with variable.set (variable.resetOverride goes back to the inherited value) and add variables of its own\n",
+          "type": "text"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "instance.": {
+    "text": "11 commands (id — label [menu] (shortcut) params; * = undoable):\ninstance.create* — Create instance {component (component or set: its default variant), x?, y?, parent?}\ninstance.place* — Place instance {component, x, y (page point: the instance is centred there, inside the frame under it; auto layout frames insert by position)}\ninstance.exposed — Exposed nested instances {id? (instance)} → the nested instance copies whose properties it exposes\ninstance.slotInsert* — Insert into slot {id? (a slot inside an instance, or the instance with `slot`), slot? (slot property name), component, index? (child index; on top when omitted), replace? (clear the slot first)}\ninstance.resetSlot* — Reset slot {id? (a slot inside an instance, or the instance with `slot`), slot?}  (back to the main's default content)\ninstance.swap* — Swap instance {ids?, component}\ninstance.swapAt* — Swap instance at point {component (component or set: its default variant), x, y (page point)}  swaps the instance there (preferring one showing the same component set; Alt-drop from the Assets panel); only text layers keep their overrides (by matching names)\ninstance.setProperties* — Set instance properties {ids?, properties {name: value}} (variant properties switch variants)\nlibrary.swapAt* — Swap instance to library component {library, component (id or name of a published component, set or variant), x, y (page point)}  copies the component in and swaps the instance there to it (as instance.swapAt)\nlibrary.import* — Import library component {library, component}  → {component (local, read-only main to instantiate with instance.create)}\ncomponent.playground — Component playground {id? (an instance, a component or a component set; default the selection), properties? {name: value} (variant, boolean, text and instance-swap properties, as instance.setProperties takes them), language? css|html|react|leptos|vue|swiftui|compose|arkui|flutter (default react), path? (write the preview there as a PNG), scale? (the PNG's, default 2)} → {component, properties: [{name, type, options?, value}], language, code, width, height, path?}  the component with those property values, tried on a copy: its code and its look. Nothing in the document changes\n",
+    "raw": {
+      "content": [
+        {
+          "text": "11 commands (id — label [menu] (shortcut) params; * = undoable):\ninstance.create* — Create instance {component (component or set: its default variant), x?, y?, parent?}\ninstance.place* — Place instance {component, x, y (page point: the instance is centred there, inside the frame under it; auto layout frames insert by position)}\ninstance.exposed — Exposed nested instances {id? (instance)} → the nested instance copies whose properties it exposes\ninstance.slotInsert* — Insert into slot {id? (a slot inside an instance, or the instance with `slot`), slot? (slot property name), component, index? (child index; on top when omitted), replace? (clear the slot first)}\ninstance.resetSlot* — Reset slot {id? (a slot inside an instance, or the instance with `slot`), slot?}  (back to the main's default content)\ninstance.swap* — Swap instance {ids?, component}\ninstance.swapAt* — Swap instance at point {component (component or set: its default variant), x, y (page point)}  swaps the instance there (preferring one showing the same component set; Alt-drop from the Assets panel); only text layers keep their overrides (by matching names)\ninstance.setProperties* — Set instance properties {ids?, properties {name: value}} (variant properties switch variants)\nlibrary.swapAt* — Swap instance to library component {library, component (id or name of a published component, set or variant), x, y (page point)}  copies the component in and swaps the instance there to it (as instance.swapAt)\nlibrary.import* — Import library component {library, component}  → {component (local, read-only main to instantiate with instance.create)}\ncomponent.playground — Component playground {id? (an instance, a component or a component set; default the selection), properties? {name: value} (variant, boolean, text and instance-swap properties, as instance.setProperties takes them), language? css|html|react|leptos|vue|swiftui|compose|arkui|flutter (default react), path? (write the preview there as a PNG), scale? (the PNG's, default 2)} → {component, properties: [{name, type, options?, value}], language, code, width, height, path?}  the component with those property values, tried on a copy: its code and its look. Nothing in the document changes\n",
+          "type": "text"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "proto.": {
+    "text": "21 commands (id — label [menu] (shortcut) params; * = undoable):\nproto.interaction.add* — Add interaction {id?, trigger? {type: onClick|onHover|onPress|onDrag|mouseEnter|mouseLeave|mouseDown|mouseUp|afterDelay {ms}|keyPress {key (a key or a combination: Shift+K, Ctrl+Alt+Delete; or a controller button: Gamepad A|B|X|Y|LB|RB|LT|RT|View|Menu|LS|RS|Up|Down|Left|Right|Home)}}, action {type: navigate {preserveScroll?}|back|scrollTo {offset? [x, y] (where the layer ends up from the top-left)}|openOverlay {position?, anchor? screen|triggerInside|triggerOutside (default screen; the trigger ones measure the position preset on the layer that opens the overlay: outside puts top presets above it and bottom presets below it, edges lined up), offset? [x, y] (position manual: the overlay's top-left from the top-left of the layer that opens it; without it, right below that layer), close_on_outside? (default true), background?}|swapOverlay|closeOverlay|openUrl {url, openInNewTab? (default true; false opens it in place of the prototype where the viewer's tab can go there: the web build)}|changeTo|setVariable {variable, value | expression (text, e.g. \"count + 1\")}|setVariableMode {collection, mode}|conditional {blocks [{condition? | expression? (text, e.g. \"count >= 3\"), actions}]}, dest?}, actions? [..], dest? (without action: a click-navigate to it), transition? {type: instant|dissolve|smartAnimate|moveIn|moveOut|push|slideIn|slideOut, direction?: left|right|top|bottom}, durationMs? | duration_ms?, easing? linear|easeIn|easeOut|easeInOut|easeInBack|easeOutBack|easeInOutBack|gentle|quick|bouncy|slow|{customBezier {x1, y1, x2, y2}}|{customSpring {mass, stiffness, damping}}, delayMs? | delay_ms? (mouse enter, leave, down and up: how long after the gesture the actions run, up to 600000)} — or {id, dest} for a click-navigate. Returns {index}\nproto.interaction.clear* — Remove all interactions {ids?}\nproto.interaction.remove* — Remove interaction {id?, index}\nproto.interaction.set* — Edit interaction {id?, index, interaction? {..} (replaces it whole), trigger?, action? (first action), actions?, transition?, durationMs? | duration_ms?, easing?, delayMs? | delay_ms?}  patch fields on top of the current interaction (or of interaction)\nproto.flow.add* — Add flow starting point {start? (top-level frame id; default selection), name?}\nproto.flow.rename* — Rename flow {start, name?, description?}\nproto.flow.remove* — Remove flow {start}\nproto.settings* — Prototype settings {device? (a device name, \"Custom size\" or \"None\"; any case; another name is refused with the list), background?, rotation? portrait|landscape (or 0|90; phones and tablets turn), color? (one of the device's colours by name), width?, height? (the custom size's screen, 1–10000 points; picks \"Custom size\"), responsive? bool (frames resize to the screen and their constraints and auto layout respond)} → the page's settings after the call (none given: reads them)\nproto.present — Present (Alt+Cmd+Enter) {start? (frame id; default: the selected frame, else the first flow, else the first frame)}\nproto.preview — Open prototype preview (Shift+Space) {start? (frame id; default as proto.present)}  a floating preview pane over the canvas that follows edits live\nproto.closePreview — Close prototype preview {}\nproto.presentOptions — Presentation options {scale? fit|fitWidth|fill|actual, deviceFrame? bool, hotspotHints? bool, inspect? bool, hideUi? bool}  how the presenter sizes the prototype (Fit scales down to fit, Fit width fills the width, Fill covers the window, Actual shows it at 100%), whether it draws the device, whether a click where nothing reacts flashes the hotspots (on by default), whether the Inspect panel shows the properties of the layer under the pointer, and whether the bars are hidden (Hide UI: the prototype alone; Cmd/Ctrl+\\ shows them again); kept for later presentations\nproto.linkNotice — Notice before leaving for a link {show? (default true; false skips it)}  whether a presented prototype's Open link the viewer clicked (or fired by a key) first says that it leaves the prototype, with Open link and Cancel (a link a delay or hover fired always does); kept with the preferences → {shown}\nproto.action.add* — Add prototype action {id?, index (interaction), path? (where it goes: [n] appends to an interaction with n actions, [i, b, j] inside block b of the conditional i; default: after the last action), action {type: …, as proto.interaction.add; setVariable takes `expression` text, conditional blocks take `expression` or `condition`}} → {path}\nproto.action.set* — Edit prototype action {id?, index, path [action, block, action, …], action {…}}  replaces the action there\nproto.action.remove* — Remove prototype action {id?, index, path}  (an interaction keeps at least one action: remove the interaction instead)\nproto.action.move* — Reorder prototype action {id?, index, path, to (its new index in the same list)} → {path}\nproto.conditional.addBlock* — Add else if / else {id?, index, path (a conditional action), else? bool (add the else block; default: an else if before it), expression? (text, e.g. \"count >= 3\") | condition? (expression JSON); default condition: the first variable equal to its value} → {block}\nproto.conditional.setCondition* — Edit condition {id?, index, path (a conditional action), block, expression (text) | condition (expression JSON)}  the condition must give true or false\nproto.conditional.removeBlock* — Remove if / else if / else {id?, index, path (a conditional action), block}  removing the if when only an else (or nothing) is left removes the whole conditional action → {removedAction}\nproto.evaluate — Evaluate prototype expression {expression (text, e.g. \"count + 1\", \"accent[Dark]\", \"mode(Theme) == 'Dark'\") | expr (expression JSON), id? (the layer it runs on: variables resolve in its modes; default: the document's default modes)} → {value, type, text}  without changing anything\n",
+    "raw": {
+      "content": [
+        {
+          "text": "21 commands (id — label [menu] (shortcut) params; * = undoable):\nproto.interaction.add* — Add interaction {id?, trigger? {type: onClick|onHover|onPress|onDrag|mouseEnter|mouseLeave|mouseDown|mouseUp|afterDelay {ms}|keyPress {key (a key or a combination: Shift+K, Ctrl+Alt+Delete; or a controller button: Gamepad A|B|X|Y|LB|RB|LT|RT|View|Menu|LS|RS|Up|Down|Left|Right|Home)}}, action {type: navigate {preserveScroll?}|back|scrollTo {offset? [x, y] (where the layer ends up from the top-left)}|openOverlay {position?, anchor? screen|triggerInside|triggerOutside (default screen; the trigger ones measure the position preset on the layer that opens the overlay: outside puts top presets above it and bottom presets below it, edges lined up), offset? [x, y] (position manual: the overlay's top-left from the top-left of the layer that opens it; without it, right below that layer), close_on_outside? (default true), background?}|swapOverlay|closeOverlay|openUrl {url, openInNewTab? (default true; false opens it in place of the prototype where the viewer's tab can go there: the web build)}|changeTo|setVariable {variable, value | expression (text, e.g. \"count + 1\")}|setVariableMode {collection, mode}|conditional {blocks [{condition? | expression? (text, e.g. \"count >= 3\"), actions}]}, dest?}, actions? [..], dest? (without action: a click-navigate to it), transition? {type: instant|dissolve|smartAnimate|moveIn|moveOut|push|slideIn|slideOut, direction?: left|right|top|bottom}, durationMs? | duration_ms?, easing? linear|easeIn|easeOut|easeInOut|easeInBack|easeOutBack|easeInOutBack|gentle|quick|bouncy|slow|{customBezier {x1, y1, x2, y2}}|{customSpring {mass, stiffness, damping}}, delayMs? | delay_ms? (mouse enter, leave, down and up: how long after the gesture the actions run, up to 600000)} — or {id, dest} for a click-navigate. Returns {index}\nproto.interaction.clear* — Remove all interactions {ids?}\nproto.interaction.remove* — Remove interaction {id?, index}\nproto.interaction.set* — Edit interaction {id?, index, interaction? {..} (replaces it whole), trigger?, action? (first action), actions?, transition?, durationMs? | duration_ms?, easing?, delayMs? | delay_ms?}  patch fields on top of the current interaction (or of interaction)\nproto.flow.add* — Add flow starting point {start? (top-level frame id; default selection), name?}\nproto.flow.rename* — Rename flow {start, name?, description?}\nproto.flow.remove* — Remove flow {start}\nproto.settings* — Prototype settings {device? (a device name, \"Custom size\" or \"None\"; any case; another name is refused with the list), background?, rotation? portrait|landscape (or 0|90; phones and tablets turn), color? (one of the device's colours by name), width?, height? (the custom size's screen, 1–10000 points; picks \"Custom size\"), responsive? bool (frames resize to the screen and their constraints and auto layout respond)} → the page's settings after the call (none given: reads them)\nproto.present — Present (Alt+Cmd+Enter) {start? (frame id; default: the selected frame, else the first flow, else the first frame)}\nproto.preview — Open prototype preview (Shift+Space) {start? (frame id; default as proto.present)}  a floating preview pane over the canvas that follows edits live\nproto.closePreview — Close prototype preview {}\nproto.presentOptions — Presentation options {scale? fit|fitWidth|fill|actual, deviceFrame? bool, hotspotHints? bool, inspect? bool, hideUi? bool}  how the presenter sizes the prototype (Fit scales down to fit, Fit width fills the width, Fill covers the window, Actual shows it at 100%), whether it draws the device, whether a click where nothing reacts flashes the hotspots (on by default), whether the Inspect panel shows the properties of the layer under the pointer, and whether the bars are hidden (Hide UI: the prototype alone; Cmd/Ctrl+\\ shows them again); kept for later presentations\nproto.linkNotice — Notice before leaving for a link {show? (default true; false skips it)}  whether a presented prototype's Open link the viewer clicked (or fired by a key) first says that it leaves the prototype, with Open link and Cancel (a link a delay or hover fired always does); kept with the preferences → {shown}\nproto.action.add* — Add prototype action {id?, index (interaction), path? (where it goes: [n] appends to an interaction with n actions, [i, b, j] inside block b of the conditional i; default: after the last action), action {type: …, as proto.interaction.add; setVariable takes `expression` text, conditional blocks take `expression` or `condition`}} → {path}\nproto.action.set* — Edit prototype action {id?, index, path [action, block, action, …], action {…}}  replaces the action there\nproto.action.remove* — Remove prototype action {id?, index, path}  (an interaction keeps at least one action: remove the interaction instead)\nproto.action.move* — Reorder prototype action {id?, index, path, to (its new index in the same list)} → {path}\nproto.conditional.addBlock* — Add else if / else {id?, index, path (a conditional action), else? bool (add the else block; default: an else if before it), expression? (text, e.g. \"count >= 3\") | condition? (expression JSON); default condition: the first variable equal to its value} → {block}\nproto.conditional.setCondition* — Edit condition {id?, index, path (a conditional action), block, expression (text) | condition (expression JSON)}  the condition must give true or false\nproto.conditional.removeBlock* — Remove if / else if / else {id?, index, path (a conditional action), block}  removing the if when only an else (or nothing) is left removes the whole conditional action → {removedAction}\nproto.evaluate — Evaluate prototype expression {expression (text, e.g. \"count + 1\", \"accent[Dark]\", \"mode(Theme) == 'Dark'\") | expr (expression JSON), id? (the layer it runs on: variables resolve in its modes; default: the document's default modes)} → {value, type, text}  without changing anything\n",
+          "type": "text"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "page.": {
+    "text": "8 commands (id — label [menu] (shortcut) params; * = undoable):\npage.add* — Add page {name?} (a name starting with a hyphen adds a divider)\npage.select — Go to page {id | index}\npage.rename* — Rename page {id?, name} (an empty page named with a leading hyphen becomes a divider)\npage.delete* — Delete page {id?}\npage.duplicate* — Duplicate page {id?}\npage.move* — Move page {id?, index}\npage.setBackground* — Page background {id?, color}\npage.list — List pages {}\n",
+    "raw": {
+      "content": [
+        {
+          "text": "8 commands (id — label [menu] (shortcut) params; * = undoable):\npage.add* — Add page {name?} (a name starting with a hyphen adds a divider)\npage.select — Go to page {id | index}\npage.rename* — Rename page {id?, name} (an empty page named with a leading hyphen becomes a divider)\npage.delete* — Delete page {id?}\npage.duplicate* — Duplicate page {id?}\npage.move* — Move page {id?, index}\npage.setBackground* — Page background {id?, color}\npage.list — List pages {}\n",
+          "type": "text"
+        }
+      ],
+      "isError": false
+    }
+  },
+  "fonts": [
+    "Anton",
+    "Arial",
+    "Bahnschrift",
+    "Bebas Neue",
+    "BIZ UDMincho",
+    "BIZ UDPGothic",
+    "Bodoni Bd BT",
+    "Bodoni Bk BT",
+    "Book Antiqua",
+    "Bookman Old Style",
+    "Bookshelf Symbol 7",
+    "Caladea",
+    "Calibri",
+    "Cambria",
+    "Cambria Math",
+    "Candara",
+    "Carlito",
+    "Cascadia Code",
+    "Cascadia Mono",
+    "Century",
+    "Century Gothic",
+    "Century725 Cn BT",
+    "Century751 BT",
+    "Century751 No2 BT",
+    "Century751 SeBd BT",
+    "Clarendon Blk BT",
+    "Clarendon BT",
+    "Clarendon Lt BT",
+    "Comic Sans MS",
+    "Consolas",
+    "Constantia",
+    "Corbel",
+    "Courier New",
+    "DeVinne Txt BT",
+    "Dubai",
+    "Ebrima",
+    "Embassy BT",
+    "EngraversGothic BT",
+    "Exotc350 Bd BT",
+    "Exotc350 DmBd BT",
+    "Franklin Gothic Medium",
+    "Freehand521 BT",
+    "Futura Bk BT",
+    "Futura Md BT",
+    "Gabriola",
+    "Gadugi",
+    "Garamond",
+    "Geometr212 BkCn BT",
+    "Geometr415 Blk BT",
+    "Geometr706 BlkCn BT",
+    "Georgia",
+    "GeoSlab703 Md BT",
+    "GeoSlab703 MdCn BT",
+    "Humanst521 BT",
+    "Humanst521 Lt BT",
+    "Humnst777 Blk BT",
+    "Humnst777 BlkCn BT",
+    "Humnst777 BT",
+    "Humnst777 Cn BT",
+    "Humnst777 Lt BT",
+    "Impact",
+    "Ink Free",
+    "Inter",
+    "Javanese Text",
+    "Kaufmann BT",
+    "Lato",
+    "Leelawadee",
+    "Leelawadee UI",
+    "Liberation Mono",
+    "Liberation Sans",
+    "Liberation Serif",
+    "Lucida Console",
+    "Lucida Sans Unicode",
+    "Malgun Gothic",
+    "Marlett",
+    "Merriweather",
+    "Microsoft Himalaya",
+    "Microsoft JhengHei",
+    "Microsoft JhengHei UI",
+    "Microsoft New Tai Lue",
+    "Microsoft PhagsPa",
+    "Microsoft Sans Serif",
+    "Microsoft Tai Le",
+    "Microsoft Uighur",
+    "Microsoft YaHei",
+    "Microsoft YaHei UI",
+    "Microsoft Yi Baiti",
+    "MingLiU-ExtB",
+    "MingLiU_HKSCS-ExtB",
+    "MingLiU_MSCS-ExtB",
+    "Mongolian Baiti",
+    "Monotype Corsiva",
+    "Montserrat",
+    "MS Gothic",
+    "MS PGothic",
+    "MS Reference Sans Serif",
+    "MS Reference Specialty",
+    "MS UI Gothic",
+    "MT Extra",
+    "MV Boli",
+    "Myanmar Text",
+    "NanumGothic",
+    "News701 BT",
+    "News706 BT",
+    "NewsGoth BT",
+    "NewsGoth Lt BT",
+    "Nirmala Text",
+    "Nirmala UI",
+    "Noto Sans Arabic",
+    "Noto Sans Devanagari",
+    "Noto Sans Georgian",
+    "Noto Sans Hebrew",
+    "Noto Sans Symbols",
+    "Noto Sans Symbols 2",
+    "Noto Sans Thai",
+    "NSimSun",
+    "Nunito Sans",
+    "OCR-A BT",
+    "OCR-B 10 BT",
+    "Open Sans",
+    "Palatino Linotype",
+    "Playfair Display",
+    "PMingLiU-ExtB",
+    "Poppins",
+    "Roboto",
+    "Sans Serif Collection",
+    "Schadow BT",
+    "Segoe Fluent Icons",
+    "Segoe MDL2 Assets",
+    "Segoe Print",
+    "Segoe Script",
+    "Segoe UI",
+    "Segoe UI Emoji",
+    "Segoe UI Historic",
+    "Segoe UI Symbol",
+    "Segoe UI Variable",
+    "Shippori Mincho",
+    "SimSun",
+    "SimSun-ExtB",
+    "SimSun-ExtG",
+    "Sitka",
+    "Square721 BT",
+    "Square721 Cn BT",
+    "Swis721 Blk BT",
+    "Swis721 BlkCn BT",
+    "Swis721 BT",
+    "Swis721 Cn BT",
+    "Swis721 Hv BT",
+    "Swis721 Lt BT",
+    "Swis721 LtEx BT",
+    "Swis721 WGL4 BT",
+    "Sylfaen",
+    "Symbol",
+    "Tahoma",
+    "Times New Roman",
+    "Trebuchet MS",
+    "TypoUpright BT",
+    "Verdana",
+    "Webdings",
+    "Wingdings",
+    "Wingdings 2",
+    "Wingdings 3",
+    "Yu Gothic",
+    "Yu Gothic UI",
+    "ZWAdobeF"
+  ],
+  "disk": {
+    "bytes": 8427,
+    "header": "PK"
+  }
+}

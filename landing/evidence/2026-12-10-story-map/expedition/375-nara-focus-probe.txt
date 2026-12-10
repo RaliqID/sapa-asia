@@ -1,0 +1,7 @@
+focus trace {"events":[{"type":"pointerup","target":"world-canvas","active":"BODY","open":false,"t":3149},{"type":"touchend","target":"world-canvas","active":"BODY","open":false,"t":3150},{"type":"focusin","target":"world-canvas","active":"world-canvas","open":false,"t":3154},{"type":"click","target":"world-canvas","active":"world-canvas","open":false,"t":3155},{"type":"pointerup","target":"world-canvas","active":"world-canvas","open":false,"t":3169},{"type":"focusout","target":"world-canvas","active":"BODY","open":true,"t":3188},{"type":"focusin","target":"nara-close","active":"nara-close","open":true,"t":3194},{"type":"focusout","target":"nara-close","active":"BODY","open":true,"t":3195},{"type":"focusin","target":"nara-next","active":"nara-next","open":true,"t":3195},{"type":"touchend","target":"world-canvas","active":"nara-next","open":true,"t":3195},{"type":"focusout","target":"nara-next","active":"BODY","open":true,"t":3202},{"type":"focusin","target":"nara-tour","active":"nara-tour","open":true,"t":3202},{"type":"click","target":"nara-tour","active":"nara-tour","open":true,"t":3211}],"active":"nara-tour","matches":false,"open":true,"viewport":375}
+page.waitForFunction: Timeout 1000ms exceeded.
+    at checkTour (C:\Users\raso8\AppData\Local\Temp\sapa-nara-focus-probe.mjs:206:14)
+    at async file:///C:/Users/raso8/AppData/Local/Temp/sapa-nara-focus-probe.mjs:277:28 {
+  log: [],
+  name: 'TimeoutError'
+}

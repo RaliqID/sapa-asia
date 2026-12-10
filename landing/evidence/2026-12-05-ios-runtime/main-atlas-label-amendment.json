@@ -1,0 +1,15 @@
+{
+    "changedAt":  "2026-12-05T10:52:54.7657939+07:00",
+    "path":  "landing\\world.html",
+    "line":  44,
+    "action":  "replace-exact-prior-copy",
+    "rationale":  "Canvas accessible name clarifies Nara interaction in panorama and country search for the atlas.",
+    "priorMainSha256":  "E9C87509558045CE58350A731FB8EDF49794B48BC5DED9111AD8C5E6882F30B3",
+    "stagingSha256":  "39A432EF5BC71B891835A525D47C86EBFB8744E9DA03310B8E9291A8F5694858",
+    "resultingMainSha256":  "39A432EF5BC71B891835A525D47C86EBFB8744E9DA03310B8E9291A8F5694858",
+    "servedSha256":  "39A432EF5BC71B891835A525D47C86EBFB8744E9DA03310B8E9291A8F5694858",
+    "servedUri":  "http://127.0.0.1:57647/landing/",
+    "httpStatus":  200,
+    "rollbackCopy":  "C:\\Users\\raso8\\AppData\\Local\\Temp\\sapa-world-rollback-fada42239da548d991d4418a87dda58a.html",
+    "rollbackSha256":  "E9C87509558045CE58350A731FB8EDF49794B48BC5DED9111AD8C5E6882F30B3"
+}

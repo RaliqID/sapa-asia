@@ -1,0 +1,34 @@
+{
+  "viewport": {
+    "width": 375,
+    "height": 812,
+    "touch": true
+  },
+  "fixture": {
+    "tokyo": [
+      264.43,
+      432.76
+    ],
+    "sea": [
+      253.42,
+      424.6
+    ],
+    "cliff": [
+      288,
+      386
+    ]
+  },
+  "checks": [
+    "Panorama, cliff, atlas rendered with no viewport overflow",
+    "Touch swipe leaves country panel closed",
+    "Actual atlas input opened Japan panel and HTTP 200 profile",
+    "Return restores Japan selection and Escape restores canvas focus",
+    "Singapore touch pin is at least 44×44 and selects Singapore",
+    "No console errors, failed network requests or HTTP errors"
+  ],
+  "errors": [],
+  "warnings": [],
+  "requestFailed": [],
+  "httpErrors": [],
+  "status": "PASS"
+}

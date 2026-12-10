@@ -1,0 +1,20 @@
+﻿[
+  {
+    "prefersReducedMotion": false,
+    "headline": "Di kaki Himalaya",
+    "duration": "0.18s, 0.18s, 0s",
+    "delay": "0.1s, 0.1s, 0.1s",
+    "progress": "0.6500",
+    "cssSha": "1bfa273798822272326ec7d1d4d98720b00c03c96971a9d5e96c239d989f3682",
+    "errors": []
+  },
+  {
+    "prefersReducedMotion": true,
+    "headline": "Di kaki Himalaya",
+    "duration": "0s",
+    "delay": "0s",
+    "progress": "0.6500",
+    "cssSha": "1bfa273798822272326ec7d1d4d98720b00c03c96971a9d5e96c239d989f3682",
+    "errors": []
+  }
+]

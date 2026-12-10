@@ -1,0 +1,922 @@
+{
+  "base": "http://127.0.0.1:51807",
+  "results": [
+    {
+      "id": "IDN",
+      "slug": "indonesia",
+      "width": 375,
+      "height": 812,
+      "focus": "peta",
+      "p": [
+        156.27,
+        191.77
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Candi Borobudur, Magelang.",
+      "documentWidth": 375,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/IDN/borobudur.webp",
+          "width": 960,
+          "height": 600,
+          "declaredWidth": 328,
+          "alt": "Candi Borobudur bertingkat dilihat dari taman",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/IDN/relief.webp",
+          "width": 960,
+          "height": 624,
+          "declaredWidth": 328,
+          "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "width": 850,
+          "height": 754,
+          "declaredWidth": 328,
+          "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/IDN/malioboro.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 328,
+          "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "IDN",
+      "slug": "indonesia",
+      "width": 768,
+      "height": 1024,
+      "focus": "peta",
+      "p": [
+        156.27,
+        191.77
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Candi Borobudur, Magelang.",
+      "documentWidth": 768,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/IDN/borobudur.webp",
+          "width": 960,
+          "height": 600,
+          "declaredWidth": 368,
+          "alt": "Candi Borobudur bertingkat dilihat dari taman",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/IDN/relief.webp",
+          "width": 960,
+          "height": 624,
+          "declaredWidth": 388,
+          "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "width": 850,
+          "height": 754,
+          "declaredWidth": 388,
+          "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/IDN/malioboro.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 544,
+          "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "IDN",
+      "slug": "indonesia",
+      "width": 1440,
+      "height": 900,
+      "focus": "peta",
+      "p": [
+        156.27,
+        191.77
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Candi Borobudur, Magelang.",
+      "documentWidth": 1440,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/IDN/borobudur.webp",
+          "width": 960,
+          "height": 600,
+          "declaredWidth": 690,
+          "alt": "Candi Borobudur bertingkat dilihat dari taman",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/IDN/relief.webp",
+          "width": 960,
+          "height": 624,
+          "declaredWidth": 544,
+          "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "width": 850,
+          "height": 754,
+          "declaredWidth": 544,
+          "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/IDN/malioboro.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 544,
+          "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "JPN",
+      "slug": "jepang",
+      "width": 375,
+      "height": 812,
+      "focus": "peta",
+      "p": [
+        231.92,
+        140.8
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Kaminarimon, Asakusa.",
+      "documentWidth": 375,
+      "photos": [
+        {
+          "src": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 328,
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "declaredWidth": 328,
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 328,
+          "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 328,
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "JPN",
+      "slug": "jepang",
+      "width": 768,
+      "height": 1024,
+      "focus": "peta",
+      "p": [
+        231.92,
+        140.8
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Kaminarimon, Asakusa.",
+      "documentWidth": 768,
+      "photos": [
+        {
+          "src": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 368,
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "declaredWidth": 388,
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 388,
+          "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 544,
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "JPN",
+      "slug": "jepang",
+      "width": 1440,
+      "height": 900,
+      "focus": "peta",
+      "p": [
+        231.92,
+        140.8
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Kaminarimon, Asakusa.",
+      "documentWidth": 1440,
+      "photos": [
+        {
+          "src": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 690,
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "declaredWidth": 544,
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 544,
+          "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 544,
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "SGP",
+      "slug": "singapura",
+      "width": 375,
+      "height": 812,
+      "focus": "peta",
+      "p": [
+        213.99,
+        192.68
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Singapore Botanic Gardens.",
+      "documentWidth": 375,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/SGP/botanic-gardens.webp",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 328,
+          "alt": "Paviliun putih Bandstand di tengah pepohonan kebun raya",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/SGP/maxwell.webp",
+          "width": 960,
+          "height": 540,
+          "declaredWidth": 328,
+          "alt": "Deretan kios dan meja makan di dalam Maxwell Food Centre",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/SGP/marina-bay.webp",
+          "width": 960,
+          "height": 602,
+          "declaredWidth": 328,
+          "alt": "Patung Merlion dan gedung-gedung pusat bisnis pada malam hari",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/SGP/chinatown-ruko.webp",
+          "width": 832,
+          "height": 468,
+          "declaredWidth": 328,
+          "alt": "Deretan ruko berfasad warna-warni di Chinatown dengan gedung tinggi di belakang",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "SGP",
+      "slug": "singapura",
+      "width": 768,
+      "height": 1024,
+      "focus": "peta",
+      "p": [
+        213.99,
+        192.68
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Singapore Botanic Gardens.",
+      "documentWidth": 768,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/SGP/botanic-gardens.webp",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 368,
+          "alt": "Paviliun putih Bandstand di tengah pepohonan kebun raya",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/SGP/maxwell.webp",
+          "width": 960,
+          "height": 540,
+          "declaredWidth": 388,
+          "alt": "Deretan kios dan meja makan di dalam Maxwell Food Centre",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/SGP/marina-bay.webp",
+          "width": 960,
+          "height": 602,
+          "declaredWidth": 326,
+          "alt": "Patung Merlion dan gedung-gedung pusat bisnis pada malam hari",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/SGP/chinatown-ruko.webp",
+          "width": 832,
+          "height": 468,
+          "declaredWidth": 326,
+          "alt": "Deretan ruko berfasad warna-warni di Chinatown dengan gedung tinggi di belakang",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "SGP",
+      "slug": "singapura",
+      "width": 1440,
+      "height": 900,
+      "focus": "peta",
+      "p": [
+        213.99,
+        192.68
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Singapore Botanic Gardens.",
+      "documentWidth": 1440,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/SGP/botanic-gardens.webp",
+          "width": 960,
+          "height": 720,
+          "declaredWidth": 690,
+          "alt": "Paviliun putih Bandstand di tengah pepohonan kebun raya",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/SGP/maxwell.webp",
+          "width": 960,
+          "height": 540,
+          "declaredWidth": 544,
+          "alt": "Deretan kios dan meja makan di dalam Maxwell Food Centre",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/SGP/marina-bay.webp",
+          "width": 960,
+          "height": 602,
+          "declaredWidth": 613,
+          "alt": "Patung Merlion dan gedung-gedung pusat bisnis pada malam hari",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/SGP/chinatown-ruko.webp",
+          "width": 832,
+          "height": 468,
+          "declaredWidth": 613,
+          "alt": "Deretan ruko berfasad warna-warni di Chinatown dengan gedung tinggi di belakang",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "JOR",
+      "slug": "yordania",
+      "width": 375,
+      "height": 812,
+      "focus": "peta",
+      "p": [
+        140.47,
+        202.72
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Petra.",
+      "documentWidth": 375,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/JOR/al-khazneh.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 328,
+          "alt": "Detail fasad Al-Khazneh pada tebing batu pasir di Petra",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JOR/siq-petra.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 328,
+          "alt": "Lapisan batu pasir pada dinding celah Siq di Petra",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JOR/mansaf-amman.webp",
+          "width": 750,
+          "height": 750,
+          "declaredWidth": 328,
+          "alt": "Mansaf dengan nasi, daging domba, dan taburan kacang",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JOR/amman-dari-citadel.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 328,
+          "alt": "Bangunan Amman di perbukitan, terlihat dari Citadel",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "JOR",
+      "slug": "yordania",
+      "width": 768,
+      "height": 1024,
+      "focus": "peta",
+      "p": [
+        140.47,
+        202.72
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Petra.",
+      "documentWidth": 768,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/JOR/al-khazneh.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 368,
+          "alt": "Detail fasad Al-Khazneh pada tebing batu pasir di Petra",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JOR/siq-petra.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 388,
+          "alt": "Lapisan batu pasir pada dinding celah Siq di Petra",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JOR/mansaf-amman.webp",
+          "width": 750,
+          "height": 750,
+          "declaredWidth": 388,
+          "alt": "Mansaf dengan nasi, daging domba, dan taburan kacang",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JOR/amman-dari-citadel.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 544,
+          "alt": "Bangunan Amman di perbukitan, terlihat dari Citadel",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "JOR",
+      "slug": "yordania",
+      "width": 1440,
+      "height": 900,
+      "focus": "peta",
+      "p": [
+        140.47,
+        202.72
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Petra.",
+      "documentWidth": 1440,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/JOR/al-khazneh.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 690,
+          "alt": "Detail fasad Al-Khazneh pada tebing batu pasir di Petra",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JOR/siq-petra.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 544,
+          "alt": "Lapisan batu pasir pada dinding celah Siq di Petra",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JOR/mansaf-amman.webp",
+          "width": 750,
+          "height": 750,
+          "declaredWidth": 544,
+          "alt": "Mansaf dengan nasi, daging domba, dan taburan kacang",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/JOR/amman-dari-citadel.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 544,
+          "alt": "Bangunan Amman di perbukitan, terlihat dari Citadel",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "TUR",
+      "slug": "turki",
+      "width": 375,
+      "height": 812,
+      "focus": "peta",
+      "p": [
+        97.21,
+        98.24
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Sultanahmet, Istanbul.",
+      "documentWidth": 375,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/TUR/feri-kadikoy.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 328,
+          "alt": "Feri Şehir Hatları jalur Kadıköy melintas di Bosporus",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/TUR/istanbul-galata.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 328,
+          "alt": "Kubah Hagia Sophia dan Masjid Sultan Ahmed terlihat dari Menara Galata",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/TUR/kapali-carsi.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 328,
+          "alt": "Gerbang masuk Kapalıçarşı di Istanbul",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/TUR/masjid-sultan-ahmed.webp",
+          "width": 960,
+          "height": 768,
+          "declaredWidth": 328,
+          "alt": "Halaman Masjid Sultan Ahmed dikelilingi arkade berkubah",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "TUR",
+      "slug": "turki",
+      "width": 768,
+      "height": 1024,
+      "focus": "peta",
+      "p": [
+        97.21,
+        98.24
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Sultanahmet, Istanbul.",
+      "documentWidth": 768,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/TUR/feri-kadikoy.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 368,
+          "alt": "Feri Şehir Hatları jalur Kadıköy melintas di Bosporus",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/TUR/istanbul-galata.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 388,
+          "alt": "Kubah Hagia Sophia dan Masjid Sultan Ahmed terlihat dari Menara Galata",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/TUR/kapali-carsi.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 388,
+          "alt": "Gerbang masuk Kapalıçarşı di Istanbul",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/TUR/masjid-sultan-ahmed.webp",
+          "width": 960,
+          "height": 768,
+          "declaredWidth": 544,
+          "alt": "Halaman Masjid Sultan Ahmed dikelilingi arkade berkubah",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "TUR",
+      "slug": "turki",
+      "width": 1440,
+      "height": 900,
+      "focus": "peta",
+      "p": [
+        97.21,
+        98.24
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Sultanahmet, Istanbul.",
+      "documentWidth": 1440,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/TUR/feri-kadikoy.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 690,
+          "alt": "Feri Şehir Hatları jalur Kadıköy melintas di Bosporus",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/TUR/istanbul-galata.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 544,
+          "alt": "Kubah Hagia Sophia dan Masjid Sultan Ahmed terlihat dari Menara Galata",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/TUR/kapali-carsi.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 544,
+          "alt": "Gerbang masuk Kapalıçarşı di Istanbul",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/TUR/masjid-sultan-ahmed.webp",
+          "width": 960,
+          "height": 768,
+          "declaredWidth": 544,
+          "alt": "Halaman Masjid Sultan Ahmed dikelilingi arkade berkubah",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "KOR",
+      "slug": "korea-selatan",
+      "width": 375,
+      "height": 812,
+      "focus": "peta",
+      "p": [
+        176.34,
+        78.65
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Istana Gyeongbokgung, Seoul.",
+      "documentWidth": 375,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/KOR/gyeonghoeru.webp",
+          "width": 960,
+          "height": 723,
+          "declaredWidth": 328,
+          "alt": "Paviliun Gyeonghoeru yang diterangi lampu dan terpantul di kolam pada malam hari",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/KOR/gwanghwamun.webp",
+          "width": 960,
+          "height": 638,
+          "declaredWidth": 328,
+          "alt": "Gerbang Gwanghwamun di kompleks Istana Gyeongbokgung",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/KOR/penjaga-istana.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 328,
+          "alt": "Penjaga istana berpakaian upacara saat pergantian jaga di Gyeongbokgung",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/KOR/bukchon.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 328,
+          "alt": "Deretan atap rumah hanok di Bukchon selepas senja",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "KOR",
+      "slug": "korea-selatan",
+      "width": 768,
+      "height": 1024,
+      "focus": "peta",
+      "p": [
+        176.34,
+        78.65
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Istana Gyeongbokgung, Seoul.",
+      "documentWidth": 768,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/KOR/gyeonghoeru.webp",
+          "width": 960,
+          "height": 723,
+          "declaredWidth": 368,
+          "alt": "Paviliun Gyeonghoeru yang diterangi lampu dan terpantul di kolam pada malam hari",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/KOR/gwanghwamun.webp",
+          "width": 960,
+          "height": 638,
+          "declaredWidth": 388,
+          "alt": "Gerbang Gwanghwamun di kompleks Istana Gyeongbokgung",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/KOR/penjaga-istana.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 388,
+          "alt": "Penjaga istana berpakaian upacara saat pergantian jaga di Gyeongbokgung",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/KOR/bukchon.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 544,
+          "alt": "Deretan atap rumah hanok di Bukchon selepas senja",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "KOR",
+      "slug": "korea-selatan",
+      "width": 1440,
+      "height": 900,
+      "focus": "peta",
+      "p": [
+        176.34,
+        78.65
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan Istana Gyeongbokgung, Seoul.",
+      "documentWidth": 1440,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/KOR/gyeonghoeru.webp",
+          "width": 960,
+          "height": 723,
+          "declaredWidth": 690,
+          "alt": "Paviliun Gyeonghoeru yang diterangi lampu dan terpantul di kolam pada malam hari",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/KOR/gwanghwamun.webp",
+          "width": 960,
+          "height": 638,
+          "declaredWidth": 544,
+          "alt": "Gerbang Gwanghwamun di kompleks Istana Gyeongbokgung",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/KOR/penjaga-istana.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 544,
+          "alt": "Penjaga istana berpakaian upacara saat pergantian jaga di Gyeongbokgung",
+          "credits": 2
+        },
+        {
+          "src": "/landing/profile/photos/KOR/bukchon.webp",
+          "width": 960,
+          "height": 640,
+          "declaredWidth": 544,
+          "alt": "Deretan atap rumah hanok di Bukchon selepas senja",
+          "credits": 2
+        }
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "id": "AFG",
+      "slug": "afganistan",
+      "width": 375,
+      "height": 812,
+      "focus": "peta",
+      "p": [
+        194.73,
+        144.02
+      ],
+      "inCountry": true,
+      "caption": "Penanda menunjukkan titik acuan di atlas.",
+      "documentWidth": 375,
+      "photos": [],
+      "errors": [],
+      "bad": []
+    }
+  ]
+}

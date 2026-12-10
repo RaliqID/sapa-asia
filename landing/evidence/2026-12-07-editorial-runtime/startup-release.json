@@ -1,0 +1,11 @@
+{
+    "checkedAt":  "2026-12-07T09:21:37.1206196+07:00",
+    "previewUrl":  "http://127.0.0.1:26552/landing/",
+    "cwd":  "C:\\Users\\raso8\\projects\\Sapa Asia",
+    "processId":  10000,
+    "commandLine":  "\"C:\\Program Files\\nodejs\\node.exe\" landing/preview.mjs ",
+    "node":  "v24.18.0",
+    "httpStatus":  200,
+    "stderrBytes":  0,
+    "projectVerifyScript":  false
+}

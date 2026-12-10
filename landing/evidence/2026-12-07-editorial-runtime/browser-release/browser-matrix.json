@@ -1,0 +1,200 @@
+{
+  "origin": "http://127.0.0.1:26552",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "id": "JPN",
+      "touch": false,
+      "hoverOnly": true,
+      "photos": [
+        {
+          "source": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "caption": "Kaminarimon, gerbang masuk Sensō-ji di Asakusa\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan ke lebar 960 px",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "caption": "Pertokoan Nakamise, Asakusa\n      Aranril\n        · CC BY 2.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+            "https://creativecommons.org/licenses/by/2.0"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+          "caption": "Jalur masuk dari sisi barat menuju aula Sensō-ji\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "caption": "Sungai Sumida dari Jembatan Komagata\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "scroll": 1440,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ]
+      },
+      "profileStatus": "complete",
+      "errors": [],
+      "failures": [],
+      "returnUrl": "http://127.0.0.1:26552/landing/#tujuan"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "id": "JPN",
+      "touch": false,
+      "hoverOnly": true,
+      "photos": [
+        {
+          "source": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "caption": "Kaminarimon, gerbang masuk Sensō-ji di Asakusa\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan ke lebar 960 px",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "caption": "Pertokoan Nakamise, Asakusa\n      Aranril\n        · CC BY 2.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+            "https://creativecommons.org/licenses/by/2.0"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+          "caption": "Jalur masuk dari sisi barat menuju aula Sensō-ji\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "caption": "Sungai Sumida dari Jembatan Komagata\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 768,
+        "scroll": 768,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ]
+      },
+      "profileStatus": "complete",
+      "errors": [],
+      "failures": [],
+      "returnUrl": "http://127.0.0.1:26552/landing/#tujuan"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "id": "JPN",
+      "touch": true,
+      "hoverOnly": false,
+      "photos": [
+        {
+          "source": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "caption": "Kaminarimon, gerbang masuk Sensō-ji di Asakusa\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan ke lebar 960 px",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "caption": "Pertokoan Nakamise, Asakusa\n      Aranril\n        · CC BY 2.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+            "https://creativecommons.org/licenses/by/2.0"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+          "caption": "Jalur masuk dari sisi barat menuju aula Sensō-ji\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "caption": "Sungai Sumida dari Jembatan Komagata\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 375,
+        "scroll": 375,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ]
+      },
+      "profileStatus": "complete",
+      "errors": [],
+      "failures": [],
+      "returnUrl": "http://127.0.0.1:26552/landing/#tujuan"
+    }
+  ]
+}

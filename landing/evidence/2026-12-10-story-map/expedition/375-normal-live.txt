@@ -1,0 +1,22 @@
+Nara land-only tour, Oke, focus restore, reload persistence {
+  land: { x: 132.63192909837625, y: 475.72277806174156 },
+  screenshot: '375-normal-nara-tour.png'
+}
+keyboard search empty state 375-normal-search-empty.png
+keyboard search loads the SGP preview and restores originating control true
+journal opens and changes Tempat/Budaya/Frasa {
+  render: 'ready',
+  triangles: 2360,
+  posterLoaded: true,
+  screenshot: '375-normal-journey-journal.png'
+}
+three next expedition cards open Latihan, Dialog, and Peta Misi true
+mission answer changes visible response and destination marker {
+  initialMarker: { fill: 'rgb(247, 239, 220)', current: null },
+  directMarker: { fill: 'rgb(247, 239, 220)', current: null },
+  greetingMarker: { fill: 'rgb(137, 88, 34)', current: 'step' },
+  screenshot: '375-normal-journey-mission.png'
+}
+passport example opens and lists all four XP stages 375-normal-journey-passport.png
+no horizontal overflow in expedition { viewport: 375, scrollWidth: 375 }
+partial profile identifies country and content availability 375-normal-profile-partial.png

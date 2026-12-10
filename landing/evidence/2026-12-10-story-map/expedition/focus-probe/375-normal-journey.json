@@ -1,0 +1,37 @@
+{
+  "base": "http://127.0.0.1:51807/landing/",
+  "mode": "normal",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "touchEmulation": true,
+  "browser": "159.0.8154.6",
+  "tested": "2026-12-10T14:10:55.864Z",
+  "checks": [],
+  "console": [
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x166401392400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x166401392400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x166401392400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:51807/assets/geo/asia-admin0.geojson",
+      "error": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    }
+  ],
+  "badResponses": [],
+  "failure": "page.waitForFunction: Timeout 1000ms exceeded.\n    at checkTour (C:\\Users\\raso8\\AppData\\Local\\Temp\\sapa-nara-focus-probe.mjs:206:14)\n    at async file:///C:/Users/raso8/AppData/Local/Temp/sapa-nara-focus-probe.mjs:277:28"
+}

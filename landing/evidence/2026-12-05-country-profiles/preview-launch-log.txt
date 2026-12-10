@@ -1,0 +1,10 @@
+Initial preview http://127.0.0.1:57647/landing/ refused the connection.
+The detached PowerShell launch was rejected by the terminal policy.
+
+Working directory: C:\Users\raso8\projects\Sapa Asia
+Command: node ./landing/preview.mjs
+Node: v24.18.0
+Terminal session: 73416
+Ready URL: http://127.0.0.1:32358/landing/
+HTTP HEAD /landing/profile/data/JPN.json: 200 application/json; charset=utf-8
+HTTP HEAD /profil/jepang: 200 text/html; charset=utf-8

@@ -1,0 +1,111 @@
+{
+  "id": "TUR",
+  "summary": "Di Istanbul, kubah dan menara semenanjung bersejarah terlihat dari seberang perairan. Ikuti jalur dari Menara Galata ke Sultanahmet dan Kapalıçarşı, lalu siapkan sapaan singkat dalam bahasa Turki.",
+  "location": {
+    "name": "Sultanahmet, Istanbul",
+    "coordinates": [
+      28.983333,
+      41.008333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/0356/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Ankara",
+      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Turki",
+      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Lira Turki (TRY)",
+      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Istanbul dari seberang perairan",
+      "body": "Mulailah dengan melihat siluet semenanjung dari Menara Galata. Kubah Hagia Sophia dan menara Masjid Sultan Ahmed menandai kawasan tua yang diakui UNESCO karena warisan arsitektur Bizantium dan Ottoman. Dari perairan Bosporus, feri memberi sudut pandang lain terhadap kota di antara benua Eropa dan Asia.",
+      "sourceUrl": "https://whc.unesco.org/en/list/356",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Dari halaman masjid ke pasar tertutup",
+      "body": "Di Sultanahmet, Masjid Sultan Ahmed masih digunakan untuk beribadah. Perhatikan pola kubah dari halamannya, ikuti arahan petugas, dan beri ruang bagi jemaah. Di semenanjung yang sama, Kapalıçarşı menghubungkan lorong-lorong beratap dengan deretan toko yang masih aktif.",
+      "sourceUrl": "https://goturkiye.com/routes/2-day-itinerary-istanbul-historic-peninsula",
+      "sourceName": "Go Türkiye"
+    },
+    {
+      "id": "frasa",
+      "title": "Sapa sebelum bertanya",
+      "phrase": {
+        "script": "Merhaba",
+        "reading": "",
+        "meaning": "Halo",
+        "lang": "tr"
+      },
+      "body": "Mulai dengan merhaba saat menyapa dengan bahasa Turki, misalnya sebelum bertanya arah menuju bazar. Setelah orang menyambut sapaanmu, sebutkan tempat yang ingin kamu cari.",
+      "sourceUrl": "https://dictionary.cambridge.org/us/dictionary/english-turkish/hello",
+      "sourceName": "Cambridge Dictionary"
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/TUR/feri-kadikoy.webp",
+      "alt": "Feri Şehir Hatları jalur Kadıköy melintas di Bosporus",
+      "caption": "Feri jalur Kadıköy di Bosporus, Istanbul",
+      "author": "Tarik Kaan Muslu",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sehir_Hatlari_ferry_Kadikoy_on_the_Bosphorus,_Istanbul_-_Tarik_Kaan_Muslu.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 640,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/TUR/istanbul-galata.webp",
+      "alt": "Kubah Hagia Sophia dan Masjid Sultan Ahmed terlihat dari Menara Galata",
+      "caption": "Siluet semenanjung bersejarah Istanbul dari Menara Galata",
+      "author": "© José Luiz Bernardes Ribeiro",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Hagia_Sophia_and_the_Blue_Mosque_from_the_Galata_Tower_(1).jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 960,
+      "height": 640,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/TUR/masjid-sultan-ahmed.webp",
+      "alt": "Halaman Masjid Sultan Ahmed dikelilingi arkade berkubah",
+      "caption": "Halaman Masjid Sultan Ahmed, Sultanahmet",
+      "author": "Edal Anton Lefterov",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SultanAhmetMosqueCourtyard.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 768,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/TUR/kapali-carsi.webp",
+      "alt": "Gerbang masuk Kapalıçarşı di Istanbul",
+      "caption": "Pintu masuk Grand Bazaar, Istanbul",
+      "author": "Pamukova Haber",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kapal%C4%B1_%C3%87ar%C5%9F%C4%B1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 640,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "budaya"
+    }
+  ]
+}

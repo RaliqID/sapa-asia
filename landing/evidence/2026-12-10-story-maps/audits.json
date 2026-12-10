@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-10",
+  "scope": "C:/Users/raso8/projects/Sapa Asia/landing",
+  "aislop": {
+    "score": 82,
+    "qualityGate": {
+      "failBelow": 70,
+      "passed": true,
+      "errorCount": 0
+    },
+    "fileCount": 14,
+    "languages": [],
+    "frameworks": [],
+    "counts": {
+      "error": 0,
+      "warning": 11,
+      "fixable": 2,
+      "total": 12
+    },
+    "findingAssessment": {
+      "rows": [
+        {
+          "kind": "style-policy",
+          "label": "style/policy",
+          "count": 11,
+          "errors": 0,
+          "warnings": 11,
+          "info": 0,
+          "fixable": 2
+        },
+        {
+          "kind": "ai-slop-indicator",
+          "label": "AI-slop indicators",
+          "count": 1,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "fixable": 0
+        }
+      ],
+      "byKind": {
+        "confirmed-defect": 0,
+        "conservative-security": 0,
+        "style-policy": 11,
+        "ai-slop-indicator": 1
+      },
+      "byConfidence": {
+        "high": 0,
+        "medium": 12,
+        "low": 0
+      }
+    },
+    "findings": [
+      {
+        "file": "expedition-table.mjs",
+        "line": 154,
+        "column": 0,
+        "rule": "complexity/function-too-long",
+        "severity": "warning",
+        "assessment": {
+          "kind": "style-policy",
+          "confidence": "medium",
+          "label": "style/policy"
+        },
+        "message": "Function too long (max: 80)",
+        "fixable": false,
+        "help": "Consider breaking this function into smaller pieces"
+      },
+      {
+        "file": "preview.mjs",
+        "line": 77,
+        "column": 0,
+        "rule": "complexity/function-too-long",
+        "severity": "warning",
+        "assessment": {
+          "kind": "style-policy",
+          "confidence": "medium",
+          "label": "style/policy"
+        },
+        "message": "Function too long (max: 80)",
+        "fixable": false,
+        "help": "Consider breaking this function into smaller pieces"
+      },
+      {
+        "file": "world-scene.mjs",
+        "line": 0,
+        "column": 0,
+        "rule": "complexity/file-too-large",
+        "severity": "warning",
+        "assessment": {
+          "kind": "style-policy",
+          "confidence": "medium",
+          "label": "style/policy"
+        },
+        "message": "File too large (max: 400)",
+        "fixable": false,
+        "help": "Consider splitting this file into smaller modules"
+      },
+      {
+        "file": "world-scene.mjs",
+        "line": 307,
+        "column": 0,
+        "rule": "complexity/function-too-long",
+        "severity": "warning",
+        "assessment": {
+          "kind": "style-policy",
+          "confidence": "medium",
+          "label": "style/policy"
+        },
+        "message": "Function too long (max: 80)",
+        "fixable": false,
+        "help": "Consider breaking this function into smaller pieces"
+      },
+      {
+        "file": "world.mjs",
+        "line": 0,
+        "column": 0,
+        "rule": "complexity/file-too-large",
+        "severity": "warning",
+        "assessment": {
+          "kind": "style-policy",
+          "confidence": "medium",
+          "label": "style/policy"
+        },
+        "message": "File too large (max: 400)",
+        "fixable": false,
+        "help": "Consider splitting this file into smaller modules"
+      },
+      {
+        "file": "world.mjs",
+        "line": 281,
+        "column": 0,
+        "rule": "complexity/function-too-long",
+        "severity": "warning",
+        "assessment": {
+          "kind": "style-policy",
+          "confidence": "medium",
+          "label": "style/policy"
+        },
+        "message": "Function too long (max: 80)",
+        "fixable": false,
+        "help": "Consider breaking this function into smaller pieces"
+      },
+      {
+        "file": "world.mjs",
+        "line": 421,
+        "column": 0,
+        "rule": "complexity/function-too-long",
+        "severity": "warning",
+        "assessment": {
+          "kind": "style-policy",
+          "confidence": "medium",
+          "label": "style/policy"
+        },
+        "message": "Function too long (max: 80)",
+        "fixable": false,
+        "help": "Consider breaking this function into smaller pieces"
+      },
+      {
+        "file": "world.mjs",
+        "line": 568,
+        "column": 0,
+        "rule": "complexity/function-too-long",
+        "severity": "warning",
+        "assessment": {
+          "kind": "style-policy",
+          "confidence": "medium",
+          "label": "style/policy"
+        },
+        "message": "Function too long (max: 80)",
+        "fixable": false,
+        "help": "Consider breaking this function into smaller pieces"
+      },
+      {
+        "file": "world.mjs",
+        "line": 677,
+        "column": 0,
+        "rule": "complexity/function-too-long",
+        "severity": "warning",
+        "assessment": {
+          "kind": "style-policy",
+          "confidence": "medium",
+          "label": "style/policy"
+        },
+        "message": "Function too long (max: 80)",
+        "fixable": false,
+        "help": "Consider breaking this function into smaller pieces"
+      },
+      {
+        "file": "qa/atlas-browser.mjs",
+        "line": 33,
+        "column": 0,
+        "rule": "ai-slop/console-leftover",
+        "severity": "warning",
+        "assessment": {
+          "kind": "style-policy",
+          "confidence": "medium",
+          "label": "style/policy"
+        },
+        "message": "console.log/debug/info statement left in production code",
+        "fixable": true,
+        "help": "Remove debugging console statements or replace with a proper logger"
+      },
+      {
+        "file": "qa/journey-browser.mjs",
+        "line": 38,
+        "column": 0,
+        "rule": "ai-slop/console-leftover",
+        "severity": "warning",
+        "assessment": {
+          "kind": "style-policy",
+          "confidence": "medium",
+          "label": "style/policy"
+        },
+        "message": "console.log/debug/info statement left in production code",
+        "fixable": true,
+        "help": "Remove debugging console statements or replace with a proper logger"
+      },
+      {
+        "file": "world.mjs",
+        "line": 383,
+        "column": 0,
+        "rule": "ai-slop/empty-function",
+        "severity": "info",
+        "assessment": {
+          "kind": "ai-slop-indicator",
+          "confidence": "medium",
+          "label": "AI-slop indicators"
+        },
+        "message": "Empty function body — possible stub or unfinished implementation",
+        "fixable": false,
+        "help": "Implement the function body or add a comment explaining why it's empty"
+      }
+    ],
+    "elided": 0
+  },
+  "uislop": {
+    "path": "C:\\Users\\raso8\\projects\\Sapa Asia\\landing",
+    "scannedFiles": 3,
+    "flaggedFiles": 1,
+    "totalFindings": 1,
+    "score": 15,
+    "strict": false,
+    "rating": "Mild AI Clichés",
+    "summary": {
+      "RULE_GRADIENT_SLOP": 0,
+      "RULE_GLASSMORPHISM_OVERUSE": 0,
+      "RULE_COPY_SLOP": 1,
+      "RULE_MISSING_STATES": 0,
+      "RULE_DESKTOP_FIXED_WIDTH": 0,
+      "RULE_Z_INDEX_ARMS_RACE": 0
+    },
+    "breakdown": [
+      {
+        "rule": "RULE_GRADIENT_SLOP",
+        "name": "Cliché Purple-Indigo/Cyan Gradient",
+        "penaltyPerHit": 20,
+        "count": 0,
+        "totalPenalty": 0
+      },
+      {
+        "rule": "RULE_GLASSMORPHISM_OVERUSE",
+        "name": "Overused Low-Contrast Glassmorphism",
+        "penaltyPerHit": 15,
+        "count": 0,
+        "totalPenalty": 0
+      },
+      {
+        "rule": "RULE_COPY_SLOP",
+        "name": "AI Marketing Copy Cliché",
+        "penaltyPerHit": 15,
+        "count": 1,
+        "totalPenalty": 15
+      },
+      {
+        "rule": "RULE_MISSING_STATES",
+        "name": "Missing Component Essential States",
+        "penaltyPerHit": 15,
+        "count": 0,
+        "totalPenalty": 0
+      },
+      {
+        "rule": "RULE_DESKTOP_FIXED_WIDTH",
+        "name": "Desktop Hardcoded Fixed Width (>375px)",
+        "penaltyPerHit": 20,
+        "count": 0,
+        "totalPenalty": 0
+      },
+      {
+        "rule": "RULE_Z_INDEX_ARMS_RACE",
+        "name": "Z-Index Arms Race (>=9999)",
+        "penaltyPerHit": 10,
+        "count": 0,
+        "totalPenalty": 0
+      }
+    ],
+    "findings": [
+      {
+        "file": "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\world.html",
+        "line": 281,
+        "rule": "RULE_COPY_SLOP",
+        "penalty": 15,
+        "snippet": "<li><a href=\"https://science.nasa.gov/earth/earth-observatory/blue-marble-next-g",
+        "message": "Buzzword AI marketing klise terdeteksi: \"next-generation\".",
+        "recommendation": "Ganti buzzword \"next-generation\" dengan copy konkret yang menjelaskan value nyata bagi pengguna."
+      }
+    ],
+    "recommendations": [
+      "[RULE_COPY_SLOP] Ganti buzzword \"next-generation\" dengan copy konkret yang menjelaskan value nyata bagi pengguna."
+    ]
+  }
+}

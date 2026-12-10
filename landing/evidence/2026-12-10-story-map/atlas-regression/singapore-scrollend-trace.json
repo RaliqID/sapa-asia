@@ -1,0 +1,106 @@
+[
+  {
+    "candidate": "before",
+    "evidence": {
+      "pinBefore": {
+        "scrollY": 1496,
+        "pinTop": 482.171875,
+        "pinLeft": 171.765625,
+        "target": "SGP"
+      },
+      "pinResult": {
+        "name": "Jepang",
+        "panelOpen": false,
+        "scrollY": 1496,
+        "url": "http://127.0.0.1:51807/landing/#tujuan",
+        "trace": [
+          {
+            "type": "pointerdown",
+            "scrollY": 1496,
+            "target": "SGP",
+            "x": 193.75999450683594,
+            "y": 504.1700134277344,
+            "progress": "1.0000"
+          },
+          {
+            "type": "touchstart",
+            "scrollY": 1496,
+            "target": "SGP",
+            "progress": "1.0000"
+          },
+          {
+            "type": "pointerup",
+            "scrollY": 1496,
+            "target": "SGP",
+            "x": 193.75999450683594,
+            "y": 504.1700134277344,
+            "progress": "1.0000"
+          },
+          {
+            "type": "touchend",
+            "scrollY": 1496,
+            "target": "SGP",
+            "progress": "1.0000"
+          },
+          {
+            "type": "scrollend",
+            "scrollY": 1496,
+            "progress": "1.0000"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "candidate": "final",
+    "evidence": {
+      "pinBefore": {
+        "scrollY": 1496,
+        "pinTop": 482.171875,
+        "pinLeft": 171.765625,
+        "target": "SGP"
+      },
+      "pinResult": {
+        "name": "Jepang",
+        "panelOpen": false,
+        "scrollY": 1496,
+        "url": "http://127.0.0.1:51807/landing/#tujuan",
+        "trace": [
+          {
+            "type": "pointerdown",
+            "scrollY": 1496,
+            "target": "SGP",
+            "x": 193.75999450683594,
+            "y": 504.1700134277344,
+            "progress": "1.0000"
+          },
+          {
+            "type": "touchstart",
+            "scrollY": 1496,
+            "target": "SGP",
+            "progress": "1.0000"
+          },
+          {
+            "type": "pointerup",
+            "scrollY": 1496,
+            "target": "SGP",
+            "x": 193.75999450683594,
+            "y": 504.1700134277344,
+            "progress": "1.0000"
+          },
+          {
+            "type": "touchend",
+            "scrollY": 1496,
+            "target": "SGP",
+            "progress": "1.0000"
+          },
+          {
+            "type": "scrollend",
+            "scrollY": 1496,
+            "progress": "1.0000"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,302 @@
+{
+  "origin": "http://127.0.0.1:26552",
+  "cases": [
+    {
+      "slug": "jepang",
+      "width": 375,
+      "height": 812,
+      "photos": [
+        {
+          "src": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+            "https://creativecommons.org/licenses/by/2.0"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        }
+      ],
+      "inlinePlace": true,
+      "dimensions": {
+        "window": 375,
+        "document": 375
+      },
+      "errors": [],
+      "bad": []
+    },
+    {
+      "slug": "indonesia",
+      "width": 375,
+      "height": 812,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/IDN/borobudur.webp",
+          "width": 960,
+          "height": 600,
+          "alt": "Candi Borobudur bertingkat dilihat dari taman",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_View_of_the_temple-01.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IDN/relief.webp",
+          "width": 960,
+          "height": 624,
+          "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Relief_yang_ada_di_candi_Borobudur_Magelang_Jawa_Tengah_Indonesia.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "width": 850,
+          "height": 754,
+          "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Batik_Tulis.jpg",
+            "https://creativecommons.org/licenses/by/3.0"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IDN/malioboro.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Malioboro_Street,_Yogyakarta.JPG",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        }
+      ],
+      "inlinePlace": true,
+      "dimensions": {
+        "window": 375,
+        "document": 375
+      },
+      "errors": [],
+      "bad": []
+    },
+    {
+      "slug": "indonesia",
+      "width": 1440,
+      "height": 900,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/IDN/borobudur.webp",
+          "width": 960,
+          "height": 600,
+          "alt": "Candi Borobudur bertingkat dilihat dari taman",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_View_of_the_temple-01.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IDN/relief.webp",
+          "width": 960,
+          "height": 624,
+          "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Relief_yang_ada_di_candi_Borobudur_Magelang_Jawa_Tengah_Indonesia.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "width": 850,
+          "height": 754,
+          "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Batik_Tulis.jpg",
+            "https://creativecommons.org/licenses/by/3.0"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IDN/malioboro.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Malioboro_Street,_Yogyakarta.JPG",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        }
+      ],
+      "inlinePlace": true,
+      "dimensions": {
+        "window": 1440,
+        "document": 1440
+      },
+      "errors": [],
+      "bad": []
+    },
+    {
+      "slug": "turki",
+      "width": 1440,
+      "height": 900,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/TUR/feri-kadikoy.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Feri Şehir Hatları jalur Kadıköy melintas di Bosporus",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Sehir_Hatlari_ferry_Kadikoy_on_the_Bosphorus,_Istanbul_-_Tarik_Kaan_Muslu.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/TUR/istanbul-galata.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Kubah Hagia Sophia dan Masjid Sultan Ahmed terlihat dari Menara Galata",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:View_of_Hagia_Sophia_and_the_Blue_Mosque_from_the_Galata_Tower_(1).jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/TUR/kapali-carsi.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Gerbang masuk Kapalıçarşı di Istanbul",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Kapal%C4%B1_%C3%87ar%C5%9F%C4%B1.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/TUR/masjid-sultan-ahmed.webp",
+          "width": 960,
+          "height": 768,
+          "alt": "Halaman Masjid Sultan Ahmed dikelilingi arkade berkubah",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:SultanAhmetMosqueCourtyard.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        }
+      ],
+      "inlinePlace": true,
+      "dimensions": {
+        "window": 1440,
+        "document": 1440
+      },
+      "errors": [],
+      "bad": []
+    },
+    {
+      "slug": "singapura",
+      "width": 375,
+      "height": 600,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/SGP/botanic-gardens.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Paviliun putih Bandstand di tengah pepohonan kebun raya",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Bandstand,_Singapore_Botanic_Gardens_-_20060805.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/SGP/maxwell.webp",
+          "width": 960,
+          "height": 540,
+          "alt": "Deretan kios dan meja makan di dalam Maxwell Food Centre",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Maxwell_Food_Centre,_2024_(06).jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/SGP/marina-bay.webp",
+          "width": 960,
+          "height": 602,
+          "alt": "Patung Merlion dan gedung-gedung pusat bisnis pada malam hari",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:SingaporeMarina.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        }
+      ],
+      "inlinePlace": false,
+      "dimensions": {
+        "window": 375,
+        "document": 375
+      },
+      "errors": [],
+      "bad": []
+    },
+    {
+      "slug": "yordania",
+      "width": 375,
+      "height": 812,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/JOR/mansaf-amman.webp",
+          "width": 750,
+          "height": 750,
+          "alt": "Mansaf dengan nasi, daging domba, dan taburan kacang",
+          "links": [
+            "https://commons.wikimedia.org/wiki/File:Mansaf,_the_traditional_dish_of_Jordan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "inlinePlace": false,
+      "dimensions": {
+        "window": 375,
+        "document": 375
+      },
+      "errors": [],
+      "bad": []
+    },
+    {
+      "slug": "korea-selatan",
+      "width": 375,
+      "height": 812,
+      "photos": [],
+      "inlinePlace": false,
+      "dimensions": {
+        "window": 375,
+        "document": 375
+      },
+      "errors": [],
+      "bad": []
+    }
+  ]
+}

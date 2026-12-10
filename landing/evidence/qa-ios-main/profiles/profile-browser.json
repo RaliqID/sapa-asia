@@ -1,0 +1,70 @@
+{
+  "base": "http://127.0.0.1:57647/",
+  "browser": "Chromium via Playwright",
+  "results": [
+    {
+      "url": "http://127.0.0.1:57647/profil/jepang",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "title": "Jepang · Sapa Asia",
+      "layout": {
+        "viewport": 375,
+        "content": 375,
+        "image": 960,
+        "map": true
+      },
+      "errors": [],
+      "failed": [],
+      "screenshot": "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\evidence\\qa-ios-main\\profiles\\profile-jepang-375.png"
+    },
+    {
+      "url": "http://127.0.0.1:57647/profil/jepang",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "title": "Jepang · Sapa Asia",
+      "layout": {
+        "viewport": 768,
+        "content": 768,
+        "image": 960,
+        "map": true
+      },
+      "errors": [],
+      "failed": [],
+      "screenshot": "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\evidence\\qa-ios-main\\profiles\\profile-jepang-768.png"
+    },
+    {
+      "url": "http://127.0.0.1:57647/profil/jepang",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "title": "Jepang · Sapa Asia",
+      "layout": {
+        "viewport": 1440,
+        "content": 1440,
+        "image": 960,
+        "map": true
+      },
+      "errors": [],
+      "failed": [],
+      "screenshot": "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\evidence\\qa-ios-main\\profiles\\profile-jepang-1440.png"
+    },
+    {
+      "url": "http://127.0.0.1:57647/profil/indonesia",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "title": "Indonesia · Sapa Asia",
+      "layout": {
+        "viewport": 375,
+        "content": 375,
+        "image": null,
+        "map": true
+      },
+      "errors": [],
+      "failed": [],
+      "screenshot": "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\evidence\\qa-ios-main\\profiles\\profile-indonesia-375.png"
+    }
+  ]
+}

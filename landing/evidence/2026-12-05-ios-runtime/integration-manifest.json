@@ -1,0 +1,566 @@
+{
+    "capturedAt":  "2026-12-05T10:46:43.0230121+07:00",
+    "staging":  "C:\\Users\\raso8\\AppData\\Local\\Temp\\Sapa-Asia-review-cR9FQf",
+    "project":  "C:\\Users\\raso8\\projects\\Sapa Asia",
+    "sections":  [
+                     "Preview route map and profile dynamic import",
+                     "Vendor licenses",
+                     "Integrated Node test modules",
+                     "Planning and provenance",
+                     "Run evidence"
+                 ],
+    "omitted":  [
+                    "Historical screenshots under staging landing/evidence",
+                    "Detached prototype landing/index.html + styles.css + app.mjs + test/app.test.mjs",
+                    "Unreferenced world-terrain.json",
+                    "Uncompressed atlas texture originals under staging assets/source/revision-materials"
+                ],
+    "rollback":  "Manifest action=copy marks new files; existing paths with matching prior SHA-256 are retained and content collisions stop the copy.",
+    "files":  [
+                  {
+                      "path":  "assets\\geo\\asia-admin0.geojson",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  2609779,
+                      "stagingSha256":  "701D744AD14F6B441D885684912C1E0172323DCE123A4DD429DFC4E653E7119B",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "701D744AD14F6B441D885684912C1E0172323DCE123A4DD429DFC4E653E7119B"
+                  },
+                  {
+                      "path":  "assets\\geo\\asia-context.geojson",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  70124,
+                      "stagingSha256":  "315EBE3D830AA3F422091A15B5B5A93B52043E21AF887DB83CE5F94F9E335ECB",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "315EBE3D830AA3F422091A15B5B5A93B52043E21AF887DB83CE5F94F9E335ECB"
+                  },
+                  {
+                      "path":  "assets\\geo\\country-catalog.json",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  12309,
+                      "stagingSha256":  "4676F8199E6425B40304D45F1E428915F069C58D33DF6A55EB49B569EDAE251E",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "4676F8199E6425B40304D45F1E428915F069C58D33DF6A55EB49B569EDAE251E"
+                  },
+                  {
+                      "path":  "assets\\reports\\atlas-geo-validation.json",
+                      "reason":  "Provenans geografi dan tekstur atlas",
+                      "bytes":  21898,
+                      "stagingSha256":  "7F6E22754B589DFE25E5AE71D5D6F4326051A0B178B22BA8C3B2D250F5D8A608",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "7F6E22754B589DFE25E5AE71D5D6F4326051A0B178B22BA8C3B2D250F5D8A608"
+                  },
+                  {
+                      "path":  "assets\\reports\\expedition-validation.json",
+                      "reason":  "Dependensi impor, lisensi, atau bukti tambahan dari lane pemilik",
+                      "bytes":  4304,
+                      "stagingSha256":  "200BB2AD1CA939A16E621EDEB0835F1AA75DD6CDBE952D5D1B72F4F24A019F98",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "200BB2AD1CA939A16E621EDEB0835F1AA75DD6CDBE952D5D1B72F4F24A019F98"
+                  },
+                  {
+                      "path":  "assets\\reports\\world-elevation-validation.json",
+                      "reason":  "Provenans geografi dan tekstur atlas",
+                      "bytes":  18659,
+                      "stagingSha256":  "ECC00E4A88A4C36F695F058EFA71DA5000383BD985F33A88ABEBECD3F5F0D88A",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "ECC00E4A88A4C36F695F058EFA71DA5000383BD985F33A88ABEBECD3F5F0D88A"
+                  },
+                  {
+                      "path":  "assets\\source\\expedition\\expedition-desk.blend",
+                      "reason":  "Dependensi impor, lisensi, atau bukti tambahan dari lane pemilik",
+                      "bytes":  2270626,
+                      "stagingSha256":  "3E1C20630B4A443BC794A33CE561C9CC56C2E720D5242AC55FF750A64CCCBC95",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "3E1C20630B4A443BC794A33CE561C9CC56C2E720D5242AC55FF750A64CCCBC95"
+                  },
+                  {
+                      "path":  "landing\\evidence\\2026-12-04-orchestrator\\4g-profile-and-map-timing.json",
+                      "reason":  "Dependensi impor, lisensi, atau bukti tambahan dari lane pemilik",
+                      "bytes":  995,
+                      "stagingSha256":  "A8177B1C88DE0D6E3FEC759FC42411EE9486A9122B0F5FF3734DF2B16C283D68",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "A8177B1C88DE0D6E3FEC759FC42411EE9486A9122B0F5FF3734DF2B16C283D68"
+                  },
+                  {
+                      "path":  "landing\\evidence\\2026-12-04-orchestrator\\r1-mcp-result.json",
+                      "reason":  "Dependensi impor, lisensi, atau bukti tambahan dari lane pemilik",
+                      "bytes":  1008,
+                      "stagingSha256":  "8AF8C9CED061F2D6073E8150A795338D203561D84B4770CC02AF387B55554EFC",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "8AF8C9CED061F2D6073E8150A795338D203561D84B4770CC02AF387B55554EFC"
+                  },
+                  {
+                      "path":  "landing\\evidence\\2026-12-05-ios-runtime\\staging-dependencies.txt",
+                      "reason":  "Bukti preflight dan pengujian staging",
+                      "bytes":  402,
+                      "stagingSha256":  "32A6A248A57094E7152AA676FDF6E803CCDD6A533DBAFA2C081DF9815A9BDE79",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "32A6A248A57094E7152AA676FDF6E803CCDD6A533DBAFA2C081DF9815A9BDE79"
+                  },
+                  {
+                      "path":  "landing\\evidence\\2026-12-05-ios-runtime\\staging-node-check.txt",
+                      "reason":  "Bukti preflight dan pengujian staging",
+                      "bytes":  2316,
+                      "stagingSha256":  "752B176109C291E9FD010F8A4690F77D46CE38404FC81EF596C38052789EDC58",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "752B176109C291E9FD010F8A4690F77D46CE38404FC81EF596C38052789EDC58"
+                  },
+                  {
+                      "path":  "landing\\evidence\\2026-12-05-ios-runtime\\staging-preflight.txt",
+                      "reason":  "Bukti preflight dan pengujian staging",
+                      "bytes":  229,
+                      "stagingSha256":  "B1C3DA359754684C271ED6205C9002844E593BAA7837D8B1FE971EF2C84C385C",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "B1C3DA359754684C271ED6205C9002844E593BAA7837D8B1FE971EF2C84C385C"
+                  },
+                  {
+                      "path":  "landing\\evidence\\2026-12-05-ios-runtime\\staging-profile-routes.json",
+                      "reason":  "Bukti preflight dan pengujian staging",
+                      "bytes":  16937,
+                      "stagingSha256":  "344FDCE9DE856C431981937ED226EA668DD8614AAD82F4048C9CDF8C25E4A3D5",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "344FDCE9DE856C431981937ED226EA668DD8614AAD82F4048C9CDF8C25E4A3D5"
+                  },
+                  {
+                      "path":  "landing\\evidence\\2026-12-05-ios-runtime\\staging-static-routes.json",
+                      "reason":  "Bukti preflight dan pengujian staging",
+                      "bytes":  5870,
+                      "stagingSha256":  "69FFE510F90CDC59A908276933A96A6AAC5E4CDB4F059F44A4C9A286EF731967",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "69FFE510F90CDC59A908276933A96A6AAC5E4CDB4F059F44A4C9A286EF731967"
+                  },
+                  {
+                      "path":  "landing\\evidence\\frontend-r1\\offscreen-atlas.txt",
+                      "reason":  "Dependensi impor, lisensi, atau bukti tambahan dari lane pemilik",
+                      "bytes":  286,
+                      "stagingSha256":  "660D12D6DE561E6EC96BCF531C0157AD2A27225D7B7E2C69A9707BD3DDDBF527",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "660D12D6DE561E6EC96BCF531C0157AD2A27225D7B7E2C69A9707BD3DDDBF527"
+                  },
+                  {
+                      "path":  "landing\\expedition-table.mjs",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  10883,
+                      "stagingSha256":  "9747422DB4C46A02492AC7FBB846A1C25DECB1504411CD606DB262D2C169EB46",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "9747422DB4C46A02492AC7FBB846A1C25DECB1504411CD606DB262D2C169EB46"
+                  },
+                  {
+                      "path":  "landing\\media\\asia-landcover.jpg",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  612925,
+                      "stagingSha256":  "D23EB745CF444B566B96789B4DCEA5F762B765DD96D7A7DFF6829816971EB57D",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "D23EB745CF444B566B96789B4DCEA5F762B765DD96D7A7DFF6829816971EB57D"
+                  },
+                  {
+                      "path":  "landing\\media\\asia-rock.jpg",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  272937,
+                      "stagingSha256":  "68F749FD06ECBD0648F20E738BD306DFE3EA588DCAB810C899A0578CF90E0603",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "68F749FD06ECBD0648F20E738BD306DFE3EA588DCAB810C899A0578CF90E0603"
+                  },
+                  {
+                      "path":  "landing\\media\\expedition-desk.glb",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  168324,
+                      "stagingSha256":  "739EFAC56F131D1D6C9E703AD1523B66086FB34FBA02936A79C6D5376CD70766",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "739EFAC56F131D1D6C9E703AD1523B66086FB34FBA02936A79C6D5376CD70766"
+                  },
+                  {
+                      "path":  "landing\\media\\expedition-poster.webp",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  44842,
+                      "stagingSha256":  "1647D432F9D960E3659DB5DE0C97E97657966175D27C813C684DA40A198AB6DC",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "1647D432F9D960E3659DB5DE0C97E97657966175D27C813C684DA40A198AB6DC"
+                  },
+                  {
+                      "path":  "landing\\media\\expedition-route.webp",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  16966,
+                      "stagingSha256":  "F026C106B70B7E57790FA8B9344909EC58C24F83DA09EED337D157E5FE595B9A",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "F026C106B70B7E57790FA8B9344909EC58C24F83DA09EED337D157E5FE595B9A"
+                  },
+                  {
+                      "path":  "landing\\media\\fonts\\dm-sans.woff2",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  36932,
+                      "stagingSha256":  "9FEA608A947E67020C33CAD9A6FE3D60C54119DFB8CFF87768A8117A15ED7543",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "9FEA608A947E67020C33CAD9A6FE3D60C54119DFB8CFF87768A8117A15ED7543"
+                  },
+                  {
+                      "path":  "landing\\media\\fonts\\dm-sans-OFL.txt",
+                      "reason":  "Dependensi impor, lisensi, atau bukti tambahan dari lane pemilik",
+                      "bytes":  4482,
+                      "stagingSha256":  "9AF36190332437F5ECD09974DE43C1F7C77A310A996CDD8CEB25628B458840E1",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "9AF36190332437F5ECD09974DE43C1F7C77A310A996CDD8CEB25628B458840E1"
+                  },
+                  {
+                      "path":  "landing\\media\\fonts\\instrument-serif.woff2",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  21032,
+                      "stagingSha256":  "5EB09B5AC0E28B67C2F041C8BA6D244604CA0C0980D65912AB2D47FED84DDC31",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "5EB09B5AC0E28B67C2F041C8BA6D244604CA0C0980D65912AB2D47FED84DDC31"
+                  },
+                  {
+                      "path":  "landing\\media\\fonts\\instrument-serif-OFL.txt",
+                      "reason":  "Dependensi impor, lisensi, atau bukti tambahan dari lane pemilik",
+                      "bytes":  4405,
+                      "stagingSha256":  "129ED7618959716959F2941FDD5B49E0AD6E6C1D78726761786A00253D865521",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "129ED7618959716959F2941FDD5B49E0AD6E6C1D78726761786A00253D865521"
+                  },
+                  {
+                      "path":  "landing\\media\\nara.png",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  1768199,
+                      "stagingSha256":  "81728BF57EBB1E6CDED79183C136740112B2785D2FC05D9F4AA7695DA59FD3EC",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "81728BF57EBB1E6CDED79183C136740112B2785D2FC05D9F4AA7695DA59FD3EC"
+                  },
+                  {
+                      "path":  "landing\\media\\nara.webp",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  42872,
+                      "stagingSha256":  "259E04DBA763DFBCFB19AA0873D67A0244FFF9719C7D996F5D770C514EBEB775",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "259E04DBA763DFBCFB19AA0873D67A0244FFF9719C7D996F5D770C514EBEB775"
+                  },
+                  {
+                      "path":  "landing\\media\\world-poster.png",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  900591,
+                      "stagingSha256":  "00B85463A26BF222CBE661868CCEDEE675810069FFE678CF84819A55DFACEBDC",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "00B85463A26BF222CBE661868CCEDEE675810069FFE678CF84819A55DFACEBDC"
+                  },
+                  {
+                      "path":  "landing\\media\\world-poster.webp",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  10348,
+                      "stagingSha256":  "77E181E95EFBDC0676F8F99D18F0AD808712053395079207AD7BB7F5DF2AA5AC",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "77E181E95EFBDC0676F8F99D18F0AD808712053395079207AD7BB7F5DF2AA5AC"
+                  },
+                  {
+                      "path":  "landing\\preview.mjs",
+                      "reason":  "Titik masuk preview Node",
+                      "bytes":  7601,
+                      "stagingSha256":  "520E1126B0170B0548449AFBD0D80ECC04606417F882904DB9D990FC50969FCF",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "520E1126B0170B0548449AFBD0D80ECC04606417F882904DB9D990FC50969FCF"
+                  },
+                  {
+                      "path":  "landing\\profile.mjs",
+                      "reason":  "Impor dinamis rute profil",
+                      "bytes":  8822,
+                      "stagingSha256":  "0942ED73179FC45F79C8C4999F5D4FA7FF4C083465DC22FCCA79F4EA3A59B5C2",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "0942ED73179FC45F79C8C4999F5D4FA7FF4C083465DC22FCCA79F4EA3A59B5C2"
+                  },
+                  {
+                      "path":  "landing\\profile\\asakusa.jpg",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  209162,
+                      "stagingSha256":  "F02808A0F4A3536C11354E0EF4DCFB5D7BB5A85B89E29ED7CA0BCE8854026BA1",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "F02808A0F4A3536C11354E0EF4DCFB5D7BB5A85B89E29ED7CA0BCE8854026BA1"
+                  },
+                  {
+                      "path":  "landing\\profile\\profile.css",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  4633,
+                      "stagingSha256":  "C14FCC9286CED80D4ADDCDBFD500497AD5D68E46FCFF5859D3DF2AAC488506BD",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "C14FCC9286CED80D4ADDCDBFD500497AD5D68E46FCFF5859D3DF2AAC488506BD"
+                  },
+                  {
+                      "path":  "landing\\profile\\slug.mjs",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  181,
+                      "stagingSha256":  "281812E566E1DEDE10CCDE8A2975E9928B831BCAB9AD410904F51112CBFFCC22",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "281812E566E1DEDE10CCDE8A2975E9928B831BCAB9AD410904F51112CBFFCC22"
+                  },
+                  {
+                      "path":  "landing\\qa\\atlas-browser.mjs",
+                      "reason":  "Dependensi impor, lisensi, atau bukti tambahan dari lane pemilik",
+                      "bytes":  14086,
+                      "stagingSha256":  "B818215EEFB4C8238CBE2D903CA88BC0D52190FBF5912F8516ACEE4688582BB8",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "B818215EEFB4C8238CBE2D903CA88BC0D52190FBF5912F8516ACEE4688582BB8"
+                  },
+                  {
+                      "path":  "landing\\qa\\journey-browser.mjs",
+                      "reason":  "Dependensi impor, lisensi, atau bukti tambahan dari lane pemilik",
+                      "bytes":  15193,
+                      "stagingSha256":  "A8B59F0518465D180C60012CBE75C417BFF89EDA45F8E2EA0910229F6CB44CC1",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "A8B59F0518465D180C60012CBE75C417BFF89EDA45F8E2EA0910229F6CB44CC1"
+                  },
+                  {
+                      "path":  "landing\\test\\preview.test.mjs",
+                      "reason":  "Tes landing dan profil yang terintegrasi",
+                      "bytes":  3527,
+                      "stagingSha256":  "92FBB32D0A73EA51A8C70658593DA485CA7D6DB1552404C65E17E33C2A9F16C6",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "92FBB32D0A73EA51A8C70658593DA485CA7D6DB1552404C65E17E33C2A9F16C6"
+                  },
+                  {
+                      "path":  "landing\\test\\profile.test.mjs",
+                      "reason":  "Tes landing dan profil yang terintegrasi",
+                      "bytes":  4546,
+                      "stagingSha256":  "51C879128605AED04ED6559366501885F8DE46F089ECBEE6461589A9407C1771",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "51C879128605AED04ED6559366501885F8DE46F089ECBEE6461589A9407C1771"
+                  },
+                  {
+                      "path":  "landing\\test\\world.test.mjs",
+                      "reason":  "Tes landing dan profil yang terintegrasi",
+                      "bytes":  3930,
+                      "stagingSha256":  "3319C3DC6113EBA99E1A5F616932EE2D401EEBF1707DF81C993169096116F4DC",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "3319C3DC6113EBA99E1A5F616932EE2D401EEBF1707DF81C993169096116F4DC"
+                  },
+                  {
+                      "path":  "landing\\test\\world-country-geometry.test.mjs",
+                      "reason":  "Tes landing dan profil yang terintegrasi",
+                      "bytes":  2053,
+                      "stagingSha256":  "C7F3BC03238EA58025E78D092F0FA512F8AB5997CF08033436BFE32C2B6033C5",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "C7F3BC03238EA58025E78D092F0FA512F8AB5997CF08033436BFE32C2B6033C5"
+                  },
+                  {
+                      "path":  "landing\\vendor\\asia-relief-cap.mjs",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  79078,
+                      "stagingSha256":  "58D2D2C88DA0AECCD1517D6E357A0420B1D6091CB29BE64617B347449D95CAAD",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "58D2D2C88DA0AECCD1517D6E357A0420B1D6091CB29BE64617B347449D95CAAD"
+                  },
+                  {
+                      "path":  "landing\\vendor\\basis\\basis_transcoder.js",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  57529,
+                      "stagingSha256":  "8478B5B6D6B74E7D3082B89F6417321D8D1DC0307F2B30D4484BB11B441696A1",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "8478B5B6D6B74E7D3082B89F6417321D8D1DC0307F2B30D4484BB11B441696A1"
+                  },
+                  {
+                      "path":  "landing\\vendor\\basis\\basis_transcoder.wasm",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  527333,
+                      "stagingSha256":  "6CF17DC889352C42E9ACF8897107978D127005FE3386C36A0E3845E27967630A",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "6CF17DC889352C42E9ACF8897107978D127005FE3386C36A0E3845E27967630A"
+                  },
+                  {
+                      "path":  "landing\\vendor\\expedition-gltf.LICENSES.txt",
+                      "reason":  "Dependensi impor, lisensi, atau bukti tambahan dari lane pemilik",
+                      "bytes":  18960,
+                      "stagingSha256":  "A51D0DCA01E73C780BB0D3192F4BD64C19B6CD18E7A1C4BAE1D0592CA60154B4",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "A51D0DCA01E73C780BB0D3192F4BD64C19B6CD18E7A1C4BAE1D0592CA60154B4"
+                  },
+                  {
+                      "path":  "landing\\vendor\\expedition-gltf.mjs",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  127592,
+                      "stagingSha256":  "FA301792394A4C1B8227C0DA05955BC80362A184A6056B74D6DFE965F3F51206",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "FA301792394A4C1B8227C0DA05955BC80362A184A6056B74D6DFE965F3F51206"
+                  },
+                  {
+                      "path":  "landing\\vendor\\LICENSE",
+                      "reason":  "Lisensi vendor Three.js",
+                      "bytes":  1081,
+                      "stagingSha256":  "BFE119EA4FD413F5F7CA3FCD63ADB0C4A073ED39DAA2FE7D3E6B769E21272601",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "BFE119EA4FD413F5F7CA3FCD63ADB0C4A073ED39DAA2FE7D3E6B769E21272601"
+                  },
+                  {
+                      "path":  "landing\\vendor\\three.core.js",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  380922,
+                      "stagingSha256":  "E5A824C8EC97EE44AEB8CE0AB64664E1DD1777DF9D0AB2345B35F9941A9FCF33",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "E5A824C8EC97EE44AEB8CE0AB64664E1DD1777DF9D0AB2345B35F9941A9FCF33"
+                  },
+                  {
+                      "path":  "landing\\vendor\\three.module.js",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  355108,
+                      "stagingSha256":  "7B0043CC2D025F09AAF4EF05C3361AC83A202862C6A71063977B4A356F56D10F",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "7B0043CC2D025F09AAF4EF05C3361AC83A202862C6A71063977B4A356F56D10F"
+                  },
+                  {
+                      "path":  "landing\\world.css",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  35026,
+                      "stagingSha256":  "1BFA273798822272326EC7D1D4D98720B00C03C96971A9D5E96C239D989F3682",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "1BFA273798822272326EC7D1D4D98720B00C03C96971A9D5E96C239D989F3682"
+                  },
+                  {
+                      "path":  "landing\\world.html",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  21622,
+                      "stagingSha256":  "39A432EF5BC71B891835A525D47C86EBFB8744E9DA03310B8E9291A8F5694858",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "39A432EF5BC71B891835A525D47C86EBFB8744E9DA03310B8E9291A8F5694858"
+                  },
+                  {
+                      "path":  "landing\\world.mjs",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  24424,
+                      "stagingSha256":  "B67788128172D6D2F64F5C911401E047FF702D068979199F17330DD7DC60B78D",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "B67788128172D6D2F64F5C911401E047FF702D068979199F17330DD7DC60B78D"
+                  },
+                  {
+                      "path":  "landing\\world-atmosphere.mjs",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  4136,
+                      "stagingSha256":  "CA3400AA9649412B5C9F942EA384518D7FD2C6464D466743ECBC7F8AC980124B",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "CA3400AA9649412B5C9F942EA384518D7FD2C6464D466743ECBC7F8AC980124B"
+                  },
+                  {
+                      "path":  "landing\\world-country-geometry.mjs",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  7064,
+                      "stagingSha256":  "A79D1A331F54322FBA2DD6A1E9ADA4B4F2636A194D85F4642906FDCCEB757DF5",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "A79D1A331F54322FBA2DD6A1E9ADA4B4F2636A194D85F4642906FDCCEB757DF5"
+                  },
+                  {
+                      "path":  "landing\\world-elevation.json",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  148907,
+                      "stagingSha256":  "C3E1410D1E4DEE804A0999B433598C1661DE44BCA2E7C9027AB143965ECDCE60",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "C3E1410D1E4DEE804A0999B433598C1661DE44BCA2E7C9027AB143965ECDCE60"
+                  },
+                  {
+                      "path":  "landing\\world-scene.mjs",
+                      "reason":  "Rute lokal preview",
+                      "bytes":  21376,
+                      "stagingSha256":  "BE6A9142D4CE7334A069103F7B8F9D5B7B54E66CAF932CC0A5DA3AFBED45BD03",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "BE6A9142D4CE7334A069103F7B8F9D5B7B54E66CAF932CC0A5DA3AFBED45BD03"
+                  },
+                  {
+                      "path":  "LANDING-PLAN.md",
+                      "reason":  "Dokumen koordinasi kandidat",
+                      "bytes":  6465,
+                      "stagingSha256":  "DDF0E751CC3807C153E38E028552E252C224655D76CFC2B9917C4187DD6F2C62",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "DDF0E751CC3807C153E38E028552E252C224655D76CFC2B9917C4187DD6F2C62"
+                  },
+                  {
+                      "path":  "LANDING-ROADMAP.md",
+                      "reason":  "Dokumen koordinasi kandidat",
+                      "bytes":  4605,
+                      "stagingSha256":  "B3D67DD87F02926869849F70399FB80CE704D0E579EFAD25DFCD1969A8C8CDC9",
+                      "priorMainSha256":  null,
+                      "action":  "copy",
+                      "resultingMainSha256":  "B3D67DD87F02926869849F70399FB80CE704D0E579EFAD25DFCD1969A8C8CDC9"
+                  }
+              ],
+    "amendments":  [
+                       {
+                           "changedAt":  "2026-12-05T10:51:15.3187339+07:00",
+                           "path":  "landing\\world.css",
+                           "line":  1337,
+                           "action":  "replace-exact-prior-copy",
+                           "rationale":  "Specificity resets caption transitions to none under prefers-reduced-motion.",
+                           "priorMainSha256":  "833DD45D6D0B58F0A6D115442B674907DCC09A86A7A93C728882B6BDB158D6AE",
+                           "stagingSha256":  "1BFA273798822272326EC7D1D4D98720B00C03C96971A9D5E96C239D989F3682",
+                           "resultingMainSha256":  "1BFA273798822272326EC7D1D4D98720B00C03C96971A9D5E96C239D989F3682",
+                           "servedSha256":  "1BFA273798822272326EC7D1D4D98720B00C03C96971A9D5E96C239D989F3682",
+                           "servedUri":  "http://127.0.0.1:57647/landing/world.css",
+                           "httpStatus":  200,
+                           "rollbackCopy":  "C:\\Users\\raso8\\AppData\\Local\\Temp\\sapa-world-rollback-6b1ed930f9644a17a9d936a4b8cdfaef.css",
+                           "rollbackSha256":  "833DD45D6D0B58F0A6D115442B674907DCC09A86A7A93C728882B6BDB158D6AE"
+                       },
+                       {
+                           "changedAt":  "2026-12-05T10:52:54.7657939+07:00",
+                           "path":  "landing\\world.html",
+                           "line":  44,
+                           "action":  "replace-exact-prior-copy",
+                           "rationale":  "Canvas accessible name clarifies Nara interaction in panorama and country search for the atlas.",
+                           "priorMainSha256":  "E9C87509558045CE58350A731FB8EDF49794B48BC5DED9111AD8C5E6882F30B3",
+                           "stagingSha256":  "39A432EF5BC71B891835A525D47C86EBFB8744E9DA03310B8E9291A8F5694858",
+                           "resultingMainSha256":  "39A432EF5BC71B891835A525D47C86EBFB8744E9DA03310B8E9291A8F5694858",
+                           "servedSha256":  "39A432EF5BC71B891835A525D47C86EBFB8744E9DA03310B8E9291A8F5694858",
+                           "servedUri":  "http://127.0.0.1:57647/landing/",
+                           "httpStatus":  200,
+                           "rollbackCopy":  "C:\\Users\\raso8\\AppData\\Local\\Temp\\sapa-world-rollback-fada42239da548d991d4418a87dda58a.html",
+                           "rollbackSha256":  "E9C87509558045CE58350A731FB8EDF49794B48BC5DED9111AD8C5E6882F30B3"
+                       }
+                   ]
+}

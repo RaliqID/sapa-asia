@@ -1,0 +1,67 @@
+{
+  "url": "http://127.0.0.1:57647/landing/",
+  "config": {
+    "tag": "375-asset-error",
+    "input": {
+      "width": 375,
+      "height": 812,
+      "hasTouch": true,
+      "isMobile": true
+    },
+    "missingAssets": true
+  },
+  "console": {
+    "errors": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "failed": [],
+    "badStatus": [
+      [
+        "http://127.0.0.1:57647/assets/geo/asia-admin0.geojson",
+        503
+      ],
+      [
+        "http://127.0.0.1:57647/landing/media/expedition-desk.glb",
+        503
+      ]
+    ]
+  },
+  "mechanics": {
+    "artifact": {
+      "render": "poster",
+      "triangles": 0,
+      "canvas": {
+        "width": 300,
+        "height": 150
+      },
+      "poster": {
+        "width": 1200,
+        "src": "/landing/media/expedition-poster.webp"
+      },
+      "glb": [
+        {
+          "transferSize": 300,
+          "decodedBodySize": 0
+        }
+      ]
+    },
+    "cards": [
+      "journal",
+      "training",
+      "dialogue",
+      "mission",
+      "passport"
+    ],
+    "directReply": "Penjaga toko masih melayani orang lain. Ucapkan “permisi” untuk menarik perhatiannya.",
+    "greetReply": "Penjaga toko menoleh dan menunjukkan barang yang kamu maksud.",
+    "xp": [
+      "20 XP",
+      "25 XP",
+      "20 XP",
+      "35 XP"
+    ],
+    "currentFocus": "desk-training"
+  },
+  "status": "PASS"
+}
