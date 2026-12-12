@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1f6ef">
+  <meta name="theme-color" content="#17342b">
   <meta name="description" content="Jelajahi bentang alam Asia di atlas 3D, buka profil negara, dan coba perjalanan belajar bersama Nara.">
   <title>Asia di Atas Awan · Sapa Asia</title>
   <link rel="stylesheet" href="./world.css">
   <script type="module" src="./world.mjs"></script>
-  <script type="module" src="./expedition-table.mjs"></script>
+  <script type="module" src="./showcase-desk.mjs"></script>
+  <script type="module" src="./profile/phrase-audio.mjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#tujuan">Langsung ke atlas</a>
@@ -18,13 +19,13 @@
         <svg viewBox="0 0 32 32" width="29" height="29" fill="none" aria-hidden="true">
           <circle cx="16" cy="16" r="12.2" stroke="currentColor" stroke-width="1.25"/>
           <path d="M20.9 10.9 18.5 18.5 10.9 20.9 13.5 13.5 20.9 10.9Z" fill="currentColor"/>
-          <circle cx="16" cy="16" r="1.45" fill="#edf4ee"/>
+          <circle cx="16" cy="16" r="1.45" fill="#17342b"/>
         </svg>
         Sapa Asia
       </a>
       <nav class="site-nav" aria-label="Navigasi utama">
         <a class="nav-link" href="#tujuan">Atlas</a>
-        <a class="nav-link" href="#perjalanan">Perjalanan</a>
+        <a class="nav-link" href="#perjalanan">Cara Belajar</a>
         <button class="search-link" type="button" data-country-open aria-haspopup="dialog" aria-controls="world-country-search" aria-label="Cari negara">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
           <circle cx="10.75" cy="10.75" r="5.75"/>
@@ -32,6 +33,7 @@
         </svg>
           <span class="search-link-text">Cari negara</span>
         </button>
+        <a id="nav-auth-link" class="nav-auth-link" href="/masuk">Masuk</a>
       </nav>
     </div>
   </header>
@@ -40,40 +42,75 @@
     <div id="world-story" class="world-story">
       <div id="world-stage" class="world-stage" data-world-state="loading">
         <div class="world-viewport">
-          <img id="world-poster" data-src="./media/world-poster.webp" alt="" hidden>
+          <img id="world-poster" src="./media/world-poster.webp" data-src="./media/world-poster.webp" alt="" width="576" height="330" fetchpriority="high" hidden>
           <canvas id="world-canvas" tabindex="0" aria-label="Daratan Asia dalam 3D. Di panorama, tekan Enter atau Spasi untuk membuka tur Nara. Pilih Cari negara untuk menelusuri atlas dengan keyboard."></canvas>
           <div id="country-pins" class="country-pins" hidden></div>
         </div>
 
         <div class="chapter-captions">
           <div class="chapter-caption chapter-caption--panorama">
-            <p class="chapter-label">Panorama</p>
-            <h1 id="world-title">Asia di atas awan</h1>
-            <p>Susuri pegunungan dan kepulauan Asia. Pilih satu negara untuk memulai perjalananmu.</p>
-            <a class="chapter-link" href="#permukaan">
-              Susuri daratan
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 4v15m-5-5 5 5 5-5"/>
-              </svg>
-            </a>
+            <p class="chapter-label"><span class="chapter-num">01</span> Panorama Asia</p>
+            <h1 id="world-title">Asia di atas <em>awan</em></h1>
+            <p>Kenali 48 negara di lima kawasan Asia, telusuri budaya setempat, dan pelajari frasa sehari-hari bersama Nara.</p>
+            <div class="chapter-actions">
+              <a class="chapter-cta" href="#tujuan">Pilih negara di atlas</a>
+              <a class="chapter-link" href="#permukaan">
+                Susuri lereng Himalaya
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v15m-5-5 5 5 5-5"/>
+                </svg>
+              </a>
+            </div>
+            <p class="hero-scope">
+              <span>48 negara</span>
+              <span class="scope-sep" aria-hidden="true">·</span>
+              <span>5 kawasan</span>
+              <span class="scope-sep" aria-hidden="true">·</span>
+              <span>Atlas 3D &amp; profil publik</span>
+            </p>
           </div>
+          <aside id="nara-greeter" class="nara-greeter" aria-label="Sapaan Nara">
+            <button id="nara-greeter-open" class="nara-greeter-card" type="button" aria-controls="nara-tour">
+              <img class="nara-greeter-avatar" src="./media/nara.webp" alt="Nara, pemandu Sapa Asia" width="396" height="433">
+              <span class="nara-greeter-copy">
+                <strong class="nara-greeter-name">Halo, aku Nara!</strong>
+                <span class="nara-greeter-text">Ikuti tur 4 tahap langsung keliling Asia 3D.</span>
+              </span>
+            </button>
+            <button id="nara-greeter-dismiss" class="nara-greeter-dismiss" type="button" aria-label="Kecilkan sapaan Nara">×</button>
+            <button id="nara-greeter-pill" class="nara-greeter-pill" type="button" aria-controls="nara-tour" hidden>
+              <img src="./media/nara.webp" alt="" width="396" height="433" aria-hidden="true">
+              <span>Panduan Nara</span>
+            </button>
+          </aside>
           <div class="chapter-caption chapter-caption--relief">
-            <p class="chapter-label">Bentang alam</p>
+            <p class="chapter-label"><span class="chapter-num">02</span> Bentang alam</p>
             <h2 id="surface-title">Di kaki Himalaya</h2>
             <p>Dari dekat, relief memperlihatkan punggung pegunungan, lereng, dan dataran di bawahnya.</p>
             <a class="chapter-link" href="#tujuan">
-              Lihat atlas
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              Lihat atlas negara
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 4v15m-5-5 5 5 5-5"/>
               </svg>
             </a>
           </div>
           <div class="chapter-caption chapter-caption--atlas">
-            <p class="chapter-label">Atlas negara</p>
+            <p class="chapter-label"><span class="chapter-num">03</span> Atlas negara</p>
             <h2 id="destinations-title">Ke mana dulu?</h2>
             <p class="atlas-map-copy">Arahkan kursor untuk melihat batas. Pilih negara untuk membuka panel dan profilnya.</p>
             <p class="atlas-touch-copy">Ketuk daratan untuk memilih negara dan membuka profilnya.</p>
             <p class="atlas-search-copy">Cari negara untuk membuka panel dan profilnya.</p>
+          </div>
+        </div>
+        <div class="stage-hud">
+          <div class="hud-chapter" aria-hidden="true">
+            <span class="hud-counter"><strong id="hud-chapter-index">01</strong><span class="hud-total">/ 04</span></span>
+            <span class="hud-track"><span id="hud-progress-fill" class="hud-progress-fill"></span></span>
+            <span id="hud-chapter-name" class="hud-chapter-name">Panorama</span>
+          </div>
+          <div class="hud-telemetry">
+            <span id="hud-coords" class="hud-coords" aria-hidden="true">28° LU · 94° BT</span>
+            <a class="hud-jump" href="#perjalanan">04 · Meja Ekspedisi</a>
           </div>
         </div>
         <p id="world-status" class="world-status" role="status">Menyiapkan benua 3D…</p>
@@ -100,170 +137,65 @@
       <div class="journey-inner">
         <header class="journey-intro">
           <div>
-            <p class="journey-note">Contoh ekspedisi · Jepang</p>
-            <h2 id="journey-title">Meja Ekspedisi Nara</h2>
+            <p class="journey-note"><span class="chapter-num">04</span> Cara Belajar Bersama Nara</p>
+            <h2 id="journey-title">Intip Meja Ekspedisi 3D</h2>
           </div>
-          <p>Mulai dari Asakusa, Tokyo. Buka catatan Nara, latih satu frasa, lalu pakai frasa itu untuk menyelesaikan misi.</p>
+          <div class="journey-intro-aside">
+            <p>Setelah mengenal 48 negara di atlas, masuk ke Dashboard akun untuk memainkan Meja Ekspedisi 3D penuh, mengumpulkan XP, dan mengecap stempel Paspor Asia.</p>
+          </div>
         </header>
 
-        <section id="pos-ekspedisi" class="expedition" aria-label="Coba Meja Ekspedisi">
+        <section id="pos-ekspedisi" class="expedition" aria-label="Pratinjau Meja Ekspedisi">
           <div class="expedition-grid">
-            <fieldset id="expedition-scene" class="expedition-scene" data-desk-render="loading">
-              <legend class="sr-only">Aktivitas di Meja Ekspedisi</legend>
+            <div id="expedition-scene" class="expedition-scene" role="group" aria-label="Pratinjau Meja Ekspedisi 3D" data-desk-render="loading">
               <img id="expedition-poster" src="./media/expedition-poster.webp" alt="" width="1200" height="750" loading="lazy">
-              <canvas id="expedition-canvas" aria-hidden="true"></canvas>
-              <input class="sr-only" type="radio" id="desk-journal" name="desk-activity" value="journal" aria-label="Jurnal" data-desk-activity aria-controls="desk-read" checked>
-              <input class="sr-only" type="radio" id="desk-training" name="desk-activity" value="training" aria-label="Latihan" data-desk-activity aria-controls="desk-train">
-              <input class="sr-only" type="radio" id="desk-dialogue" name="desk-activity" value="dialogue" aria-label="Dialog" data-desk-activity aria-controls="desk-dialogue-content">
-              <input class="sr-only" type="radio" id="desk-mission" name="desk-activity" value="mission" aria-label="Peta misi" data-desk-activity aria-controls="desk-route">
-              <input class="sr-only" type="radio" id="desk-passport" name="desk-activity" value="passport" aria-label="Paspor" data-desk-activity aria-controls="desk-stamp">
-              <div class="expedition-hotspots">
-                <label class="expedition-hotspot hotspot-journal" for="desk-journal"><span aria-hidden="true"></span>Jurnal</label>
-                <label class="expedition-hotspot hotspot-mission" for="desk-mission"><span aria-hidden="true"></span>Peta misi</label>
-                <label class="expedition-hotspot hotspot-passport" for="desk-passport"><span aria-hidden="true"></span>Paspor</label>
+              <canvas id="expedition-canvas" aria-label="Pratinjau meja ekspedisi 3D. Klik Jurnal, Peta misi, atau Paspor untuk melihat penjelasan tiap fitur."></canvas>
+              <div class="desk-canvas-bar">
+                <button id="desk-overview-btn" class="desk-view-btn" type="button" aria-pressed="true">Fokus objek aktif</button>
+                <span id="desk-hover-badge" class="desk-hover-badge" aria-live="polite">Klik objek 3D untuk pratinjau</span>
               </div>
-            </fieldset>
-
-
-            <div class="expedition-deck">
-              <label class="expedition-card expedition-card--journal" for="desk-journal">
-                <img class="card-photo" src="./profile/asakusa.jpg" alt="" width="960" height="720" loading="lazy">
-                <span class="expedition-card-copy">
-                  <strong>Jurnal</strong><span>Kenali Asakusa</span>
-                </span>
-                <span class="card-action" aria-hidden="true">↗</span>
-              </label>
-
-              <label class="expedition-card expedition-card--training" for="desk-training">
-                <span class="card-language" lang="ja" aria-hidden="true">すみません</span>
-                <span class="expedition-card-copy">
-                  <strong>Latihan</strong><span>Uji ingatanmu</span>
-                </span>
-                <span class="card-action" aria-hidden="true">↗</span>
-              </label>
-
-              <label class="expedition-card expedition-card--dialogue" for="desk-dialogue">
-                <img class="card-nara" src="./media/nara.webp" alt="" width="396" height="433" loading="lazy">
-                <span class="expedition-card-copy">
-                  <strong>Dialog</strong><span>Sapa penjaga toko</span>
-                </span>
-                <span class="card-action" aria-hidden="true">↗</span>
-              </label>
-
-              <label class="expedition-card expedition-card--mission" for="desk-mission">
-                <img class="card-map" src="./media/expedition-route.webp" alt="" width="600" height="340" loading="lazy">
-                <span class="expedition-card-copy">
-                  <strong>Rute Nara</strong><span>Cari jalan ke stasiun</span>
-                </span>
-                <span class="card-action" aria-hidden="true">↗</span>
-              </label>
-
-              <label class="expedition-card expedition-card--passport" for="desk-passport">
-                <span class="card-stamp" lang="ja" aria-hidden="true">日本</span>
-                <span class="expedition-card-copy">
-                  <strong>Paspor</strong><span>Lihat stempel dan aturan XP</span>
-                </span>
-                <span class="card-action" aria-hidden="true">↗</span>
-              </label>
+              <div class="expedition-hotspots">
+                <button class="expedition-hotspot hotspot-journal" type="button" data-hotspot="journal" data-active="true"><span aria-hidden="true"></span>Jurnal</button>
+                <button class="expedition-hotspot hotspot-mission" type="button" data-hotspot="mission"><span aria-hidden="true"></span>Peta misi</button>
+                <button class="expedition-hotspot hotspot-passport" type="button" data-hotspot="passport"><span aria-hidden="true"></span>Paspor</button>
+              </div>
             </div>
 
-            <div class="expedition-reading">
-              <section id="desk-read" class="desk-page" aria-labelledby="desk-read-title">
-                <h3 id="desk-read-title">Jurnal perjalanan</h3>
-                <p class="desk-lead">Sebelum memulai misi, buka catatan tentang tempat, kebiasaan setempat, dan ungkapan yang bisa dipakai.</p>
-                <fieldset class="journal-pages">
-                  <legend class="sr-only">Halaman jurnal</legend>
-                  <input class="sr-only" type="radio" name="journal-page" value="tempat" id="journal-place" aria-controls="journal-place-page" checked>
-                  <input class="sr-only" type="radio" name="journal-page" value="budaya" id="journal-culture" aria-controls="journal-culture-page">
-                  <input class="sr-only" type="radio" name="journal-page" value="frasa" id="journal-phrase" aria-controls="journal-phrase-page">
-                  <div class="journal-index">
-                    <label for="journal-place">Tempat</label>
-                    <label for="journal-culture">Budaya</label>
-                    <label for="journal-phrase">Frasa</label>
-                  </div>
-                  <div id="journal-place-page" class="journal-entry">
-                    <h4>Asakusa, Tokyo</h4>
-                    <p>Mulai perjalanan di Asakusa. Tugas pertamamu adalah mencari arah ke stasiun.</p>
-                  </div>
-                  <div id="journal-culture-page" class="journal-entry">
-                    <h4>Sebelum meminta tolong</h4>
-                    <p>Saat menghampiri orang yang belum dikenal, buka percakapan dengan sapaan yang sopan.</p>
-                  </div>
-                  <div id="journal-phrase-page" class="journal-entry">
-                    <h4><span lang="ja">すみません</span> · <i>Sumimasen</i></h4>
-                    <p>Artinya “permisi” dalam konteks ini. Pakai untuk menarik perhatian seseorang sebelum bertanya.</p>
-                  </div>
-                </fieldset>
-              </section>
+            <div id="showcase-panel" class="expedition-reading showcase-panel">
+              <div class="desk-step-nav" role="group" aria-label="Pilih pilar belajar untuk pratinjau">
+                <button type="button" class="desk-step-tab" data-showcase-tab="journal" aria-pressed="true">Jurnal &amp; Frasa</button>
+                <button type="button" class="desk-step-tab" data-showcase-tab="mission" aria-pressed="false">Dialog &amp; Rute</button>
+                <button type="button" class="desk-step-tab" data-showcase-tab="passport" aria-pressed="false">Paspor 3D</button>
+              </div>
 
-              <section id="desk-train" class="desk-page" aria-labelledby="desk-training-title">
-                <h3 id="desk-training-title">Latihan frasa</h3>
-                <p class="desk-lead">Pilih ungkapan untuk meminta perhatian sebelum bertanya.</p>
-                <fieldset class="nara-example practice-example">
-                  <legend>Manakah yang berarti “permisi”?</legend>
-                  <label><input type="radio" name="desk-practice" value="correct"> <span><span lang="ja">すみません</span> · <i>Sumimasen</i></span></label>
-                  <label><input type="radio" name="desk-practice" value="retry"> <span><span lang="ja">ありがとう</span> · <i>Arigatō</i></span></label>
-                  <p class="nara-example-response" role="status">
-                    <span class="practice-correct">Tepat. Gunakan <i>sumimasen</i> untuk membuka pertanyaan dengan sopan.</span>
-                    <span class="practice-retry"><i>Arigatō</i> berarti “terima kasih”. Coba pilihan yang lain.</span>
-                  </p>
-                </fieldset>
-              </section>
+              <div class="showcase-body">
+                <p id="showcase-eyebrow" class="showcase-eyebrow">Pilar 01 · Jurnal &amp; Susun Frasa</p>
+                <h3 id="showcase-title">Kenali budaya lalu susun kalimat sopan</h3>
+                <p id="showcase-body" class="desk-lead">Mulai setiap destinasi dengan membaca catatan tempat, etika lokal, dan frasa penting. Lanjutkan ke mini-game susun ubin kata berurutan dengan audio pengucapan asli.</p>
 
-              <section id="desk-dialogue-content" class="desk-page" aria-labelledby="desk-dialogue-title">
-                <h3 id="desk-dialogue-title">Mampir ke toko</h3>
-                <p class="desk-lead">Coba sapa penjaga toko sebelum bertanya tentang barang yang kamu cari.</p>
-                <fieldset class="nara-example shop-example">
-                  <legend>Bagaimana kamu membuka percakapan?</legend>
-                  <label><input type="radio" name="desk-shop" value="greet"> “Permisi, boleh saya lihat yang ini?”</label>
-                  <label><input type="radio" name="desk-shop" value="direct"> “Yang itu berapa?”</label>
-                  <p class="nara-example-response" role="status">
-                    <span class="shop-greet">Penjaga toko menoleh dan menunjukkan barang yang kamu maksud.</span>
-                    <span class="shop-direct">Penjaga toko masih melayani orang lain. Ucapkan “permisi” untuk menarik perhatiannya.</span>
-                  </p>
-                </fieldset>
-              </section>
+                <ul id="showcase-highlights" class="showcase-highlights">
+                  <li>Catatan tempat &amp; etika bersumber</li>
+                  <li>Audio pengucapan penutur asli</li>
+                  <li>Mini-game tebak &amp; susun frasa (+45 XP)</li>
+                </ul>
 
-              <section id="desk-route" class="desk-page" aria-labelledby="desk-route-title">
-                <h3 id="desk-route-title">Rute Nara</h3>
-                <p class="desk-lead">Bantu Nara mendapat petunjuk ke stasiun. Pilihanmu menentukan ke mana penanda bergerak.</p>
-                <fieldset class="nara-example">
-                  <legend>Coba dialog di Asakusa</legend>
-                  <ol class="mission-steps" aria-label="Perjalanan ke stasiun">
-                    <li>Asakusa</li><li class="mission-current" aria-current="step">Tanya arah</li><li class="mission-target">Stasiun</li>
-                  </ol>
-                  <div class="nara-example-scene">
-                    <img src="./media/nara.webp" alt="" width="396" height="433" loading="lazy">
-                    <p>Bagaimana kamu membuka percakapan saat ingin bertanya arah ke stasiun?</p>
-                  </div>
-                  <label><input type="radio" name="nara-example" value="sapaan"> “Permisi, boleh tanya?”</label>
-                  <label><input type="radio" name="nara-example" value="langsung"> “Stasiun sebelah mana?”</label>
-                  <p class="nara-example-response" role="status">
-                    <span class="nara-reply-greeting">Nara mendapat petunjuk dan bisa lanjut ke stasiun.</span>
-                    <span class="nara-reply-direct">Kamu sudah menyebut tujuan. Coba sapa orangnya dulu sebelum meminta bantuan.</span>
-                  </p>
-                </fieldset>
-              </section>
+                <div id="showcase-audio-sample" class="showcase-audio-sample" data-speak-scope>
+                  <button class="phrase-audio-btn" type="button" data-speak-text="すみません" data-speak-lang="ja-JP" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+                      <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                      <path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>
+                    </svg>
+                    <span data-speak-label>Coba dengar: すみません (Sumimasen)</span>
+                  </button>
+                  <span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span>
+                </div>
 
-              <section id="desk-stamp" class="desk-page" aria-labelledby="desk-stamp-title">
-                <h3 id="desk-stamp-title">Paspor ekspedisi</h3>
-                <p class="desk-lead">Di Pos Ekspedisi, empat kegiatan di satu negara melengkapi satu stempel Paspor.</p>
-                <details class="passport-example">
-                  <summary>Buka contoh stempel</summary>
-                  <div class="passport-open">
-                    <div class="passport-stamp" aria-label="Contoh stempel perjalanan Jepang">
-                      <span lang="ja">日本</span><strong>Jepang</strong><small>Contoh stempel</small>
-                    </div>
-                    <dl class="passport-xp">
-                      <div><dt>Jurnal</dt><dd>20 XP</dd></div>
-                      <div><dt>Latihan</dt><dd>25 XP</dd></div>
-                      <div><dt>Dialog</dt><dd>20 XP</dd></div>
-                      <div><dt>Rute Nara</dt><dd>35 XP</dd></div>
-                    </dl>
-                  </div>
-                  <p>Contoh ini tidak menambahkan XP atau stempel ke Paspor.</p>
-                </details>
-              </section>
+                <div class="showcase-cta-row">
+                  <a id="showcase-cta-primary" class="showcase-cta-primary" href="/masuk">Masuk &amp; Mulai Ekspedisi →</a>
+                  <a id="showcase-cta-demo" class="showcase-cta-secondary" href="/masuk?mode=daftar">Daftar akun gratis</a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -279,35 +211,43 @@
       <summary>Sumber visual</summary>
       <ul>
         <li><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/#july">Blue Marble, Juli 2004 · NASA Earth Observatory</a></li>
-        <li><a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth v5.1.1</a></li>
+        <li><a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/">Natural Earth I 50m Shaded Relief · Public Domain</a></li>
+        <li><a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth v5.1.1 (Batas negara)</a></li>
         <li><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a></li>
-        <li><a href="https://polyhaven.com/a/rock_3">Rock 3 · Poly Haven</a></li>
         <li><a href="https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg">Kaminarimon, Asakusa · Christophe95, CC BY-SA 4.0</a></li>
       </ul>
     </details>
     <a href="#panorama">Kembali ke panorama</a>
   </footer>
 
-  <dialog id="nara-tour" class="world-dialog tutorial-dialog" aria-labelledby="nara-title" aria-describedby="nara-copy">
-    <button id="nara-close" class="dialog-close" type="button" aria-label="Tutup panduan Nara">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
-    </button>
-    <div class="tutorial-interior">
-      <img class="tutorial-portrait" data-tutorial-portrait src="./media/nara.webp" alt="Nara" width="396" height="433" loading="lazy">
-      <div class="tutorial-content">
-        <div class="tutorial-bubble">
-          <p class="tutorial-name">Nara <span id="nara-step"></span></p>
-          <h2 id="nara-title">Kenalan dengan Nara</h2>
-          <p id="nara-copy"></p>
-        </div>
-        <div class="dialog-actions">
-          <a id="nara-journey" class="nara-journey" href="#perjalanan" hidden>Lihat alur ekspedisi</a>
-          <button id="nara-back" class="dialog-action" type="button" disabled>Kembali</button>
-          <button id="nara-next" class="dialog-action dialog-primary" type="button">Lanjut</button>
+  <aside id="nara-tour" class="nara-guide" role="region" aria-labelledby="nara-title" aria-describedby="nara-copy" hidden>
+    <div class="nara-guide-head">
+      <div class="nara-guide-id">
+        <img class="nara-guide-avatar" src="./media/nara.webp" alt="Nara" width="396" height="433">
+        <div>
+          <p class="nara-guide-name">Nara · Pemandu Langsung</p>
+          <p id="nara-step" class="nara-guide-step">Tahap 1 dari 4</p>
         </div>
       </div>
+      <div id="nara-dots" class="nara-guide-dots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <button id="nara-close" class="dialog-close" type="button" aria-label="Tutup panduan Nara">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+      </button>
     </div>
-  </dialog>
+    <div class="nara-guide-body">
+      <h2 id="nara-title">Kenalan dengan Nara</h2>
+      <p id="nara-copy"></p>
+    </div>
+    <div class="nara-guide-actions">
+      <button id="nara-try" class="nara-try-btn" type="button" hidden>Intip profil Indonesia</button>
+      <div class="nara-guide-nav">
+        <button id="nara-back" class="dialog-action" type="button" disabled>Kembali</button>
+        <button id="nara-next" class="dialog-action dialog-primary" type="button">Terbang ke Himalaya →</button>
+      </div>
+    </div>
+  </aside>
 
   <dialog id="world-country-search" class="world-dialog country-dialog" aria-labelledby="world-country-title">
     <div class="country-heading">
@@ -316,7 +256,17 @@
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
       </button>
     </div>
-    <input id="world-country-input" class="country-input" type="search" aria-label="Nama negara" placeholder="Nama negara" autocomplete="off" autofocus>
+    <label class="country-input-label" for="world-country-input">Nama negara atau kawasan</label>
+    <input id="world-country-input" class="country-input" type="search" placeholder="Contoh: Jepang, Asia Tenggara" autocomplete="off" autofocus>
+    <div id="world-country-filters" class="country-filters" role="group" aria-label="Saring daftar negara">
+      <button type="button" class="country-filter" data-filter="all" aria-pressed="true">Semua</button>
+      <button type="button" class="country-filter" data-filter="complete" aria-pressed="false">Profil lengkap</button>
+      <button type="button" class="country-filter" data-filter="Asia Tenggara" aria-pressed="false">Asia Tenggara</button>
+      <button type="button" class="country-filter" data-filter="Asia Timur" aria-pressed="false">Asia Timur</button>
+      <button type="button" class="country-filter" data-filter="Asia Selatan" aria-pressed="false">Asia Selatan</button>
+      <button type="button" class="country-filter" data-filter="Asia Tengah" aria-pressed="false">Asia Tengah</button>
+      <button type="button" class="country-filter" data-filter="Asia Barat" aria-pressed="false">Asia Barat</button>
+    </div>
     <p id="world-country-status" class="country-status" role="status">Memuat daftar negara…</p>
     <ul id="world-country-results" class="country-results" aria-label="Daftar negara"></ul>
   </dialog>
@@ -326,7 +276,10 @@
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
     </button>
     <div class="country-preview-heading">
-      <p id="country-preview-region" class="country-preview-region"></p>
+      <div class="country-preview-meta">
+        <p id="country-preview-region" class="country-preview-region"></p>
+        <span id="country-preview-badge" class="country-preview-badge" hidden></span>
+      </div>
       <h2 id="country-preview-name"></h2>
     </div>
     <div class="country-preview-media">

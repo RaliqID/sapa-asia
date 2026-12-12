@@ -61,7 +61,7 @@ const japan = {
 const compass = `<svg viewBox="0 0 32 32" width="29" height="29" fill="none" aria-hidden="true">
   <circle cx="16" cy="16" r="12.2" stroke="currentColor" stroke-width="1.25"/>
   <path d="M20.9 10.9 18.5 18.5 10.9 20.9 13.5 13.5 20.9 10.9Z" fill="currentColor"/>
-  <circle cx="16" cy="16" r="1.45" fill="var(--sky)"/>
+  <circle cx="16" cy="16" r="1.45" fill="#17342b"/>
 </svg>`;
 
 function html(value) {
@@ -147,11 +147,34 @@ async function countryEditorial(country) {
   return { summary, facts, sections, photos, location };
 }
 
+function isCompleteEditorial({ summary, facts, sections, photos }) {
+  const phrase = sections.find(section => section.id === 'frasa')?.phrase;
+  return Boolean(summary && facts.length >= 3 && sections.length === chapterIds.length
+    && hasPhraseContent(phrase) && photos.length === 4);
+}
+
+async function getCompleteIds() {
+  const entries = await Promise.all(countries.map(async country => (
+    isCompleteEditorial(await countryEditorial(country)) ? country.id : null
+  )));
+  return new Set(entries.filter(Boolean));
+}
+
+export async function renderProfileIndex() {
+  const complete = [...(await getCompleteIds())];
+  return { total: countries.length, completeCount: complete.length, completeIds: complete };
+}
+
 export async function renderCountryCard(id) {
   const country = countriesById.get(id);
   if (!country) return undefined;
-  const { summary, photos } = await countryEditorial(country);
-  return { id, summary, photo: photos[0] ?? null };
+  const editorial = await countryEditorial(country);
+  return {
+    id,
+    summary: editorial.summary,
+    photo: editorial.photos[0] ?? null,
+    complete: isCompleteEditorial(editorial),
+  };
 }
 
 function countryMap(country, point) {
@@ -193,9 +216,10 @@ function pageTemplate({ title, back, body }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf5f1">
+  <meta name="theme-color" content="#17342b">
   <title>${html(title)} · Sapa Asia</title>
   <link rel="stylesheet" href="/landing/profile/profile.css">
+  <script type="module" src="/landing/profile/phrase-audio.mjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#profil-utama">Lewati ke profil</a>
@@ -264,10 +288,13 @@ function phraseMarkup(phrase) {
   const reading = hasText(phrase.reading)
     ? `<strong${languageAttribute(phrase.readingLang)}>${html(phrase.reading)}</strong> · `
     : '';
-  return `<div class="phrase"><p${languageAttribute(phrase.lang)}>${html(phrase.script)}</p><p>${reading}${html(phrase.meaning)}</p></div>`;
+  const speakLang = hasText(phrase.lang) ? phrase.lang : 'id';
+  return `<div class="phrase" data-speak-scope><p${languageAttribute(phrase.lang)}>${html(phrase.script)}</p><p>${reading}${html(phrase.meaning)}</p><div class="phrase-audio-row"><button class="phrase-audio-btn" type="button" data-speak-text="${html(phrase.script)}" data-speak-lang="${html(speakLang)}" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span data-speak-label>Dengar pengucapan</span></button><span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span></div></div>`;
 }
 
-function storySections(sections, storyPhotos, showExpedition) {
+function storySections(sections, storyPhotos, country) {
+  const expeditionIds = new Set(['JPN', 'IDN', 'KOR']);
+  const hasExpedition = expeditionIds.has(country.id);
   return `<div class="story-chapters">${sections.map(section => {
     const photos = storyPhotos.filter(photo => photo.chapter === section.id);
     return `<section id="${section.id}" class="story-chapter" aria-labelledby="title-${section.id}" tabindex="-1">
@@ -279,7 +306,7 @@ function storySections(sections, storyPhotos, showExpedition) {
       ${photos.map(photo => photoFigure(photo, 'in-story')).join('')}
     </section>`;
   }).join('')}
-  ${showExpedition ? '<a class="expedition-link" href="/landing/#perjalanan">Coba dialog Nara <span aria-hidden="true">↗</span></a>' : ''}
+  ${hasExpedition ? `<a class="expedition-link" href="/dashboard?negara=${country.id}">Mulai ekspedisi ${html(country.name)} <span aria-hidden="true">↗</span></a>` : ''}
   </div>`;
 }
 
@@ -290,9 +317,12 @@ function photoGallery(country, photos) {
   </section>`;
 }
 
-function relatedCountries(country) {
+function relatedCountries(country, completeIds) {
   const related = countries.filter(other => other.region === country.region && other.id !== country.id);
-  const links = related.map(other => `<li><a href="/profil/${countrySlug(other.name)}">${html(other.name)} <span aria-hidden="true">↗</span></a></li>`).join('');
+  const links = related.map(other => {
+    const badge = completeIds.has(other.id) ? '<em class="related-badge">Lengkap</em>' : '';
+    return `<li><a href="/profil/${countrySlug(other.name)}"><span class="related-name">${html(other.name)}${badge}</span> <span aria-hidden="true">↗</span></a></li>`;
+  }).join('');
   return `<section class="related" aria-labelledby="related-title">
     <h2 id="related-title">Jelajahi ${html(country.region)}</h2>
     <ul>${links}</ul>
@@ -310,14 +340,29 @@ function sectionNav({ facts, sections, hasGallery }) {
   return `<nav class="section-nav" aria-label="Bagian profil"><ul>${links}</ul></nav>`;
 }
 
-function countryBody(country, { summary, facts, sections, photos, location }) {
+function partialGuide(country, completeIds) {
+  const sameRegion = countries.filter(other => other.region === country.region && completeIds.has(other.id));
+  const picks = sameRegion.length
+    ? sameRegion
+    : countries.filter(other => completeIds.has(other.id)).slice(0, 4);
+  if (!picks.length) return '';
+  const heading = sameRegion.length
+    ? `Profil lengkap di ${country.region}`
+    : 'Jelajahi profil lengkap di Asia';
+  const links = picks.map(other => `<a class="partial-chip" href="/profil/${countrySlug(other.name)}">${html(other.name)}</a>`).join('');
+  return `<div class="partial-guide">
+    <p class="partial-guide-title">${html(heading)}</p>
+    <div class="partial-guide-links">${links}<a class="partial-chip partial-chip--desk" href="/landing/#perjalanan">Meja Ekspedisi Nara</a></div>
+  </div>`;
+}
+
+function countryBody(country, editorial, completeIds) {
+  const { summary, facts, sections, photos, location } = editorial;
   const [leadPhoto, ...supportingPhotos] = photos;
   const sectionIds = new Set(sections.map(section => section.id));
   const storyPhotos = supportingPhotos.filter(photo => sectionIds.has(photo.chapter));
   const gallery = supportingPhotos.filter(photo => !sectionIds.has(photo.chapter));
-  const phrase = sections.find(section => section.id === 'frasa')?.phrase;
-  const complete = Boolean(summary && facts.length >= 3 && sections.length === chapterIds.length
-    && hasPhraseContent(phrase) && photos.length === 4);
+  const complete = isCompleteEditorial(editorial);
   const partial = !sections.length
     ? 'Catatan tempat, budaya, dan frasa masih disusun.'
     : 'Profil ini masih dilengkapi.';
@@ -330,7 +375,7 @@ function countryBody(country, { summary, facts, sections, photos, location }) {
       <p class="region">${html(country.region)}</p>
       <h1 id="country-title">${html(country.name)}</h1>
       ${summary ? `<p class="lead">${html(summary)}</p>` : ''}
-      ${complete ? '' : `<p class="profile-status">${partial}</p>`}
+      ${complete ? '' : `<p class="profile-status">${partial}</p>${partialGuide(country, completeIds)}`}
       ${sections.length ? `<a class="profile-entry" href="#${sections[0].id}">Baca cerita <span aria-hidden="true">↓</span></a>` : ''}
     </div>
     <div class="profile-portrait">${leadPhoto ? photoFigure(leadPhoto, 'lead') : map}</div>
@@ -338,10 +383,10 @@ function countryBody(country, { summary, facts, sections, photos, location }) {
   ${sectionNav({ facts, sections, hasGallery: gallery.length > 0 })}
   ${hasDetails ? `<div class="profile-body${hasSidebar && sections.length ? ' profile-body-split' : ''}">
     ${hasSidebar ? `<div class="profile-sidebar">${leadPhoto ? map : ''}${facts.length ? factsSection(facts) : ''}</div>` : ''}
-    ${sections.length ? storySections(sections, storyPhotos, country.id === 'JPN') : ''}
+    ${sections.length ? storySections(sections, storyPhotos, country) : ''}
   </div>` : ''}
   ${gallery.length ? photoGallery(country, gallery) : ''}
-  ${relatedCountries(country)}`;
+  ${relatedCountries(country, completeIds)}`;
 }
 
 export async function renderCountryProfile(slug) {
@@ -353,9 +398,10 @@ export async function renderCountryProfile(slug) {
       body: '<div class="missing"><h1>Profil tidak ditemukan</h1><p>Cari negara yang ingin kamu kunjungi dari atlas.</p><a class="back-link" href="/landing/#tujuan">Buka atlas</a></div>',
     }) };
   }
+  const [editorial, completeIds] = await Promise.all([countryEditorial(country), getCompleteIds()]);
   return { status: 200, html: pageTemplate({
     title: country.name,
     back: `/landing/?negara=${country.id}#tujuan`,
-    body: countryBody(country, await countryEditorial(country)),
+    body: countryBody(country, editorial, completeIds),
   }) };
 }

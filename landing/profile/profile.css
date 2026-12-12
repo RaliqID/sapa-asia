@@ -18,6 +18,11 @@
   color-scheme: light;
   --paper: #fbf8ed;
   --sky: #edf5f1;
+  --header-bg: #17342b;
+  --header-hover: #21483c;
+  --header-ink: #faf4e4;
+  --header-border: #8aa69a;
+  --amber: #ebad57;
   --ink: #172e27;
   --muted: #455e53;
   --line: #c5cfc1;
@@ -65,9 +70,19 @@ a:hover { text-decoration-thickness: .13em; }
   position: sticky;
   inset-block-start: 0;
   z-index: 2;
-  background: var(--sky);
-  border-block-end: 1px solid var(--line);
+  color: var(--header-ink);
+  background: var(--header-bg);
+  border-block-end: 1px solid rgb(250 244 228 / .14);
 }
+
+@supports (backdrop-filter: blur(12px)) {
+  .profile-masthead {
+    background: rgb(23 52 43 / .94);
+    backdrop-filter: blur(12px);
+  }
+}
+
+.profile-masthead a:focus-visible { outline-color: var(--amber); }
 
 .masthead-inner {
   min-height: var(--header-height);
@@ -86,7 +101,9 @@ a:hover { text-decoration-thickness: .13em; }
 }
 
 .brand {
+  color: var(--header-ink);
   font: 400 1.8rem / 1 var(--display);
+  letter-spacing: -.02em;
   white-space: nowrap;
 }
 
@@ -97,10 +114,22 @@ a:hover { text-decoration-thickness: .13em; }
   padding-inline: .85rem 1.05rem;
   font-size: .88rem;
   font-weight: 650;
-  transition: transform 150ms ease-out;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
 }
 
-.back-link:is(:hover, :focus-visible) {
+.profile-masthead .back-link {
+  border-color: var(--header-border);
+  border-radius: 8px;
+  color: var(--header-ink);
+  background: var(--header-hover);
+}
+
+.profile-masthead .back-link:is(:hover, :focus-visible) {
+  background: #295547;
+  border-color: var(--amber);
+}
+
+.missing .back-link:is(:hover, :focus-visible) {
   background: var(--mount);
   border-color: var(--accent);
 }
@@ -350,6 +379,45 @@ figcaption {
   line-height: 1.3;
 }
 
+.phrase-audio-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem .9rem;
+  margin-block-start: .7rem;
+}
+
+.phrase-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-block-size: 40px;
+  padding: .35rem .8rem;
+  border: 1px solid #527063;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--paper);
+  font: 650 .84rem / 1 var(--body);
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.phrase-audio-btn:hover {
+  background: var(--mount);
+  border-color: var(--ink);
+}
+
+.phrase-audio-btn[aria-pressed="true"] {
+  color: var(--header-ink);
+  background: var(--header-bg);
+  border-color: var(--header-bg);
+}
+
+.phrase-audio-status {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
 .photo-gallery {
   padding-block: clamp(1.6rem, 4vw, 3.2rem) clamp(2rem, 5vw, 4.5rem);
   border-block-start: 1px solid var(--line);
@@ -389,6 +457,75 @@ figcaption {
 }
 
 .related a span { color: var(--accent); }
+.related-name {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--ink) !important;
+}
+.related-badge {
+  display: inline-block;
+  padding: .1rem .45rem;
+  border-radius: 999px;
+  color: #17342b;
+  background: #d8e9e0;
+  font-style: normal;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.partial-guide {
+  margin-block-start: 1.25rem;
+  padding: .95rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--sky);
+  max-width: 34rem;
+}
+
+.partial-guide-title {
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 700;
+  margin-block-end: .65rem;
+}
+
+.partial-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.partial-chip {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding: .3rem .8rem;
+  border: 1px solid #527063;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: .86rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.partial-chip:is(:hover, :focus-visible) {
+  background: var(--mount);
+  border-color: var(--ink);
+}
+
+.partial-chip--desk {
+  color: var(--header-ink);
+  background: var(--header-bg);
+  border-color: var(--header-bg);
+}
+
+.partial-chip--desk:is(:hover, :focus-visible) {
+  background: var(--header-hover);
+  border-color: var(--header-hover);
+}
 .footer { border-block-start: 1px solid var(--line); background: var(--sky); }
 .footer .page {
   min-height: 4.25rem;

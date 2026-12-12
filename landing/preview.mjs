@@ -11,18 +11,30 @@ const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[
 const routes = new Map([
   ['/landing/', ['world.html', 'text/html; charset=utf-8']],
   ['/landing/world.html', ['world.html', 'text/html; charset=utf-8']],
+  ['/masuk', ['auth.html', 'text/html; charset=utf-8']],
+  ['/masuk/', ['auth.html', 'text/html; charset=utf-8']],
+  ['/dashboard', ['dashboard.html', 'text/html; charset=utf-8']],
+  ['/dashboard/', ['dashboard.html', 'text/html; charset=utf-8']],
   ['/landing/world.css', ['world.css', 'text/css; charset=utf-8']],
+  ['/landing/auth.css', ['auth.css', 'text/css; charset=utf-8']],
+  ['/landing/dashboard.css', ['dashboard.css', 'text/css; charset=utf-8']],
   ['/landing/world.mjs', ['world.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/auth.mjs', ['auth.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/auth-config.mjs', ['auth-config.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/auth-page.mjs', ['auth-page.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/showcase-desk.mjs', ['showcase-desk.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-scene.mjs', ['world-scene.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-atmosphere.mjs', ['world-atmosphere.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-country-geometry.mjs', ['world-country-geometry.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-table.mjs', ['expedition-table.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/expedition-data.mjs', ['expedition-data.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/media/expedition-poster.webp', ['media/expedition-poster.webp', 'image/webp']],
   ['/landing/media/expedition-route.webp', ['media/expedition-route.webp', 'image/webp']],
   ['/landing/media/expedition-desk.glb', ['media/expedition-desk.glb', 'model/gltf-binary']],
   ['/landing/media/fonts/instrument-serif.woff2', ['media/fonts/instrument-serif.woff2', 'font/woff2']],
   ['/landing/media/fonts/dm-sans.woff2', ['media/fonts/dm-sans.woff2', 'font/woff2']],
   ['/landing/profile/slug.mjs', ['profile/slug.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/profile/phrase-audio.mjs', ['profile/phrase-audio.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/profile/profile.css', ['profile/profile.css', 'text/css; charset=utf-8']],
   ['/landing/profile/asakusa.jpg', ['profile/asakusa.jpg', 'image/jpeg']],
   ['/landing/vendor/asia-relief-cap.mjs', ['vendor/asia-relief-cap.mjs', 'text/javascript; charset=utf-8']],
@@ -37,6 +49,7 @@ const routes = new Map([
   ['/landing/media/world-poster.png', ['media/world-poster.png', 'image/png']],
   ['/landing/media/world-poster.webp', ['media/world-poster.webp', 'image/webp']],
   ['/landing/media/asia-landcover.jpg', ['media/asia-landcover.jpg', 'image/jpeg']],
+  ['/landing/media/asia-natural-earth.webp', ['media/asia-natural-earth.webp', 'image/webp']],
   ['/landing/media/asia-rock.jpg', ['media/asia-rock.jpg', 'image/jpeg']],
   ['/landing/favicon.ico', ['favicon.ico', 'image/x-icon']],
   ['/favicon.ico', ['favicon.ico', 'image/x-icon']],
@@ -58,6 +71,38 @@ function atlasEncoding(header = '') {
   const identity = weights.get('identity');
   if (gzipQuality > 0 && gzipQuality >= (identity ?? 0)) return 'gzip';
   return (identity ?? (wildcard === 0 ? 0 : 1)) > 0 ? 'identity' : null;
+}
+
+function parseEnvValue(source, key) {
+  for (const rawLine of source.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eq = line.indexOf('=');
+    if (eq <= 0) continue;
+    if (line.slice(0, eq).trim() !== key) continue;
+    return line.slice(eq + 1).trim().replace(/^['"]|['"]$/g, '');
+  }
+  return '';
+}
+
+async function resolveGoogleClientId() {
+  const fromEnv = String(globalThis.process?.env?.GOOGLE_CLIENT_ID ?? '').trim();
+  if (fromEnv) return fromEnv;
+  try {
+    const dotEnv = await readFile(new URL('../.env', import.meta.url), 'utf8');
+    return parseEnvValue(dotEnv, 'GOOGLE_CLIENT_ID');
+  } catch {
+    return '';
+  }
+}
+
+function injectGoogleClientId(html, clientId) {
+  if (!clientId) return html;
+  const escaped = clientId.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return html.replace(
+    /<meta\s+name="google-client-id"\s+content="[^"]*">/i,
+    `<meta name="google-client-id" content="${escaped}">`,
+  );
 }
 
 function listen(server, port) {
@@ -110,6 +155,21 @@ export async function startPreviewServer({ port = 0 } = {}) {
       return;
     }
 
+    if (pathname === '/landing/profile/index.json') {
+      try {
+        const { renderProfileIndex } = await import('./profile.mjs');
+        const body = JSON.stringify(await renderProfileIndex());
+        response.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Content-Length': Buffer.byteLength(body),
+        });
+        response.end(request.method === 'HEAD' ? undefined : body);
+      } catch {
+        response.writeHead(500).end();
+      }
+      return;
+    }
+
     const cardId = profileCardPath.exec(pathname)?.[1];
     if (cardId) {
       try {
@@ -151,6 +211,12 @@ export async function startPreviewServer({ port = 0 } = {}) {
 
     try {
       let body = await readFile(new URL(file, import.meta.url));
+      if (file === 'auth.html') {
+        const googleClientId = await resolveGoogleClientId();
+        if (googleClientId) {
+          body = Buffer.from(injectGoogleClientId(body.toString('utf8'), googleClientId), 'utf8');
+        }
+      }
       if (encoding === 'gzip') {
         body = await compress(body, { level: 4 });
         response.setHeader('Content-Encoding', 'gzip');
