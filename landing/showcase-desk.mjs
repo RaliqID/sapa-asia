@@ -3,25 +3,19 @@ import { getCurrentUser } from './auth.mjs';
 
 const showcaseItems = {
   journal: {
-    eyebrow: 'Pilar 01 · Jurnal & Susun Frasa',
-    title: 'Kenali budaya lalu susun kalimat sopan',
-    body: 'Mulai setiap destinasi dengan membaca catatan tempat, etika lokal, dan frasa penting. Lanjutkan ke mini-game susun ubin kata berurutan dengan audio pengucapan asli.',
-    highlights: ['Catatan tempat & etika bersumber', 'Audio pengucapan penutur asli', 'Mini-game tebak & susun frasa (+45 XP)'],
-    showAudio: true,
+    eyebrow: '01 · Jurnal Budaya & Bahasa',
+    title: 'Catatan tempat, etika lokal, dan frasa penting',
+    body: 'Setiap destinasi dibuka lewat catatan visual tentang tempat bersejarah, kebiasaan sopan santun setempat, dan ungkapan harian bersumber yang siap dipraktikkan di Dashboard.',
   },
   mission: {
-    eyebrow: 'Pilar 02 · Dialog & Rute Nara',
-    title: 'Praktik percakapan dan gerakkan pin 3D',
-    body: 'Berlatih percakapan dua giliran dengan warga lokal seperti penjaga toko atau perajin batik, lalu pandu Nara melewati 3 pos peta 3D hingga tiba di tujuan.',
-    highlights: ['Simulasi chat interaktif 2 giliran', 'Misi 3 pos sinkron pin emas 3D', 'Tersedia untuk Jepang, Indonesia & Korea (+55 XP)'],
-    showAudio: false,
+    eyebrow: '02 · Peta Misi & Dialog Nara',
+    title: 'Simulasi percakapan dan penjelajahan rute 3D',
+    body: 'Di dalam Dashboard, kamu akan berdialog dengan warga lokal dan memandu Nara melintasi titik-titik peta 3D untuk mengenal kehidupan sehari-hari tiap kota.',
   },
   passport: {
-    eyebrow: 'Pilar 03 · Paspor & Stempel Kayu 3D',
-    title: 'Kumpulkan 100 XP dan cap stempel Paspor',
-    body: 'Setiap negara yang tuntas 100 XP membuka aksi Cap Stempel 3D di atas meja kayu. Progres XP, tingkat penjelajah, dan koleksi stempel tersimpan otomatis ke akunmu.',
-    highlights: ['Animasi stempel kayu 3D nyata', 'Koleksi stempel per negara di Paspor', 'Tersimpan otomatis di Dashboard akun'],
-    showAudio: false,
+    eyebrow: '03 · Paspor & Stempel Kayu 3D',
+    title: 'Rekam jejak perjalananmu di Paspor Asia',
+    body: 'Setiap negara yang selesai dijelajahi membuka cap stempel kayu 3D di atas meja. Koleksi stempel dan progres belajarmu tersimpan rapi di akunmu.',
   },
 };
 
@@ -45,8 +39,6 @@ function mountShowcaseDesk() {
   const eyebrow = document.getElementById('showcase-eyebrow');
   const title = document.getElementById('showcase-title');
   const body = document.getElementById('showcase-body');
-  const list = document.getElementById('showcase-highlights');
-  const audioBox = document.getElementById('showcase-audio-sample');
   const overviewBtn = document.getElementById('desk-overview-btn');
   const hoverBadge = document.getElementById('desk-hover-badge');
 
@@ -70,14 +62,6 @@ function mountShowcaseDesk() {
     if (eyebrow) eyebrow.textContent = item.eyebrow;
     if (title) title.textContent = item.title;
     if (body) body.textContent = item.body;
-    if (list) {
-      list.replaceChildren(...item.highlights.map(text => {
-        const li = document.createElement('li');
-        li.textContent = text;
-        return li;
-      }));
-    }
-    if (audioBox) audioBox.hidden = !item.showAudio;
     for (const tab of panel.querySelectorAll('[data-showcase-tab]')) {
       tab.setAttribute('aria-pressed', String(tab.dataset.showcaseTab === active));
     }

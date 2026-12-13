@@ -7,11 +7,49 @@
   <meta name="description" content="Jelajahi bentang alam Asia di atlas 3D, buka profil negara, dan coba perjalanan belajar bersama Nara.">
   <title>Asia di Atas Awan · Sapa Asia</title>
   <link rel="stylesheet" href="./world.css">
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var force = p.get('intro') === '1';
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem('sapa-asia.intro.seen') === '1'; } catch {}
+      if (!force && (reduced || seen || (location.hash && location.hash !== '#panorama'))) {
+        document.documentElement.classList.add('skip-cloud-intro');
+      }
+    })();
+  </script>
   <script type="module" src="./world.mjs"></script>
   <script type="module" src="./showcase-desk.mjs"></script>
-  <script type="module" src="./profile/phrase-audio.mjs"></script>
+  <script type="module" src="./landing-interactive.mjs"></script>
 </head>
 <body>
+  <div id="cloud-opening" class="cloud-opening" aria-hidden="true">
+    <div class="cloud-opening-backdrop"></div>
+    <div id="cloud-field-back" class="cloud-field cloud-field--back"></div>
+
+    <div class="cloud-opening-center">
+      <p class="cloud-kicker">48 NEGARA · 5 KAWASAN ASIA</p>
+      <div class="cloud-wordmark">
+        <svg viewBox="0 0 32 32" width="34" height="34" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="12.2" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M20.9 10.9 18.5 18.5 10.9 20.9 13.5 13.5 20.9 10.9Z" fill="currentColor"/>
+          <circle cx="16" cy="16" r="1.45" fill="#f5faf7"/>
+        </svg>
+        <span>Sapa Asia</span>
+      </div>
+      <p class="cloud-tagline">Asia di atas awan</p>
+    </div>
+
+    <div class="cloud-nara-peek">
+      <img src="./media/nara.webp" alt="" width="396" height="433">
+    </div>
+
+    <div id="cloud-field-front" class="cloud-field cloud-field--front"></div>
+
+    <button id="cloud-skip-btn" class="cloud-skip-btn" type="button">Lewati</button>
+  </div>
+
   <a class="skip-link" href="#tujuan">Langsung ke atlas</a>
   <header class="site-header">
     <div class="site-header-inner">
@@ -25,7 +63,8 @@
       </a>
       <nav class="site-nav" aria-label="Navigasi utama">
         <a class="nav-link" href="#tujuan">Atlas</a>
-        <a class="nav-link" href="#perjalanan">Cara Belajar</a>
+        <a class="nav-link" href="#cara-kerja">Cara Kerja</a>
+        <a class="nav-link" href="#perjalanan">Meja 3D</a>
         <button class="search-link" type="button" data-country-open aria-haspopup="dialog" aria-controls="world-country-search" aria-label="Cari negara">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
           <circle cx="10.75" cy="10.75" r="5.75"/>
@@ -110,7 +149,7 @@
           </div>
           <div class="hud-telemetry">
             <span id="hud-coords" class="hud-coords" aria-hidden="true">28° LU · 94° BT</span>
-            <a class="hud-jump" href="#perjalanan">04 · Meja Ekspedisi</a>
+            <a class="hud-jump" href="#cara-kerja">04 · Cara Kerja</a>
           </div>
         </div>
         <p id="world-status" class="world-status" role="status">Menyiapkan benua 3D…</p>
@@ -133,15 +172,269 @@
     </div>
     <div id="country-hover" class="country-hover" aria-hidden="true" hidden></div>
 
-    <section id="perjalanan" class="journey" aria-labelledby="journey-title" tabindex="-1">
+    <div id="journey-thread-wrap" class="journey-thread-wrap">
+      <svg id="journey-thread-svg" class="journey-thread-svg" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="thread-glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <path id="thread-track" class="thread-track" fill="none" stroke-linecap="round"/>
+        <path id="thread-halo" class="thread-halo" fill="none" stroke-linecap="round" filter="url(#thread-glow)"/>
+        <path id="thread-active" class="thread-active" fill="none" stroke-linecap="round"/>
+        <g id="thread-trail-dot" class="thread-trail-dot">
+          <circle r="11" fill="none" stroke-width="1.35" opacity="0.55"/>
+          <circle r="2.8" cy="-16"/>
+        </g>
+        <g id="thread-head" class="thread-head" filter="url(#thread-glow)">
+          <rect x="-8.5" y="-8.5" width="17" height="17" rx="3.5" transform="rotate(45)"/>
+        </g>
+      </svg>
+
+      <section id="kisah" class="statement-section" aria-labelledby="statement-title">
+        <div class="statement-inner">
+          <p class="statement-eyebrow">Jejak Ekspedisi · Dari Peta ke Pengalaman</p>
+          <h2 id="statement-title" class="statement-reveal" data-scroll-reveal>Mengenal Asia seharusnya tidak terasa seperti menghafal peta yang bisu.</h2>
+          <p class="statement-sub">Dari atlas 3D di atas awan sampai ruang ekspedisi pribadi bersama Nara, semua dirancang agar kamu mengenal geografi, budaya, dan bahasa Asia secara alami.</p>
+          <div class="statement-chips" aria-label="Cakupan nyata Sapa Asia">
+            <span>48 Negara Asia</span>
+            <span>5 Kawasan</span>
+            <span>Profil Budaya Bersumber</span>
+            <span>Ruang Ekspedisi 3D</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="cara-kerja" class="how-section" aria-labelledby="how-title">
+        <div class="how-ornaments" aria-hidden="true">
+          <svg class="how-ornament how-ornament--compass" viewBox="0 0 260 260" fill="none">
+            <circle cx="130" cy="130" r="118" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>
+            <circle cx="130" cy="130" r="88" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+            <circle cx="130" cy="130" r="46" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+            <path d="M130 6 L142 118 L254 130 L142 142 L130 254 L118 142 L6 130 L118 118 Z" stroke="currentColor" stroke-width="1.15" opacity="0.5"/>
+            <path d="M46 46 L122 122 M214 46 L138 122 M214 214 L138 138 M46 214 L122 138" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+            <circle cx="130" cy="130" r="7" fill="currentColor" opacity="0.65"/>
+          </svg>
+          <svg class="how-ornament how-ornament--contour" viewBox="0 0 280 420" fill="none">
+            <path d="M276 28 C194 42 152 104 166 178 C180 252 110 302 152 388" stroke="currentColor" stroke-width="1.2" opacity="0.52"/>
+            <path d="M278 62 C210 76 178 128 192 188 C206 248 146 296 184 374" stroke="currentColor" stroke-width="1.1" opacity="0.42"/>
+            <path d="M278 100 C228 112 206 154 218 202 C230 250 184 290 216 356" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+            <path d="M278 142 C244 152 232 184 242 218 C252 252 222 282 246 334" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity="0.35"/>
+            <circle cx="166" cy="178" r="4" fill="currentColor" opacity="0.6"/>
+            <circle cx="184" cy="306" r="3" fill="currentColor" opacity="0.48"/>
+          </svg>
+          <svg class="how-ornament how-ornament--botanical" viewBox="0 0 240 340" fill="none">
+            <path d="M18 332 C42 244 74 164 146 72" stroke="currentColor" stroke-width="1.4" opacity="0.55"/>
+            <path d="M46 254 C92 238 128 242 156 260 C124 274 84 274 46 254 Z" stroke="currentColor" stroke-width="1.15" opacity="0.46"/>
+            <path d="M68 206 C116 182 158 182 190 198 C154 218 110 222 68 206 Z" stroke="currentColor" stroke-width="1.15" opacity="0.5"/>
+            <path d="M92 158 C134 128 172 124 202 136 C168 160 130 168 92 158 Z" stroke="currentColor" stroke-width="1.15" opacity="0.46"/>
+            <path d="M116 114 C148 82 178 74 202 82 C176 106 146 118 116 114 Z" stroke="currentColor" stroke-width="1.1" opacity="0.42"/>
+            <path d="M64 218 C36 196 18 168 12 138 C38 154 56 184 64 218 Z" stroke="currentColor" stroke-width="1.1" opacity="0.38"/>
+            <path d="M88 166 C66 138 56 108 58 76 C80 100 90 132 88 166 Z" stroke="currentColor" stroke-width="1.1" opacity="0.38"/>
+          </svg>
+        </div>
+
+        <div class="how-inner">
+          <header class="how-header">
+            <p class="section-eyebrow"><span class="chapter-num">04</span> Cara Kerja Sapa Asia</p>
+            <h2 id="how-title">Dari mengenal peta sampai percaya diri menyapa</h2>
+            <p class="how-lead">Alur pengenalan yang tertata agar kamu memahami lanskap, budaya, dan bahasa Asia tahap demi tahap sebelum masuk ke ruang latihan.</p>
+          </header>
+
+          <ol class="how-pillars" aria-label="Tiga langkah utama Sapa Asia">
+            <li class="how-pillar" data-tone="gold">
+              <span class="how-pillar-num">01</span>
+              <h3>Jelajahi Atlas 3D</h3>
+              <p>Putar benua Asia di atas awan, perhatikan batas 48 negara, lalu pilih destinasi yang paling menarik perhatianmu.</p>
+            </li>
+            <li class="how-pillar" data-tone="copper">
+              <span class="how-pillar-num">02</span>
+              <h3>Kenali Budaya &amp; Bahasa</h3>
+              <p>Buka profil publik tiap negara untuk melihat cerita tempat ikonik, etika setempat, dan sapaan bersumber.</p>
+            </li>
+            <li class="how-pillar" data-tone="teal">
+              <span class="how-pillar-num">03</span>
+              <h3>Praktik di Ruang Ekspedisi</h3>
+              <p>Masuk ke Dashboard untuk menggunakan Meja Ekspedisi 3D bersama Nara, berlatih dialog, dan mengecap Paspor.</p>
+            </li>
+          </ol>
+
+          <div id="how-roadmap" class="how-roadmap" aria-label="Peta perjalanan empat tahap Sapa Asia">
+            <svg id="how-scurve-svg" class="how-scurve-svg" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="how-scurve-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#faf4e4"/>
+                  <stop offset="50%" stop-color="#f2bd6b"/>
+                  <stop offset="100%" stop-color="#84d2bc"/>
+                </linearGradient>
+                <filter id="how-scurve-glow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <path id="how-scurve-track" class="how-scurve-track" fill="none" stroke-linecap="round"/>
+              <path id="how-scurve-halo" class="how-scurve-halo" fill="none" stroke-linecap="round" filter="url(#how-scurve-glow)"/>
+              <path id="how-scurve-active" class="how-scurve-active" fill="none" stroke-linecap="round"/>
+              <g id="how-scurve-head" class="how-scurve-head" filter="url(#how-scurve-glow)">
+                <circle r="7.5"/>
+                <circle r="13" fill="none" stroke-width="1.4" opacity="0.5"/>
+              </g>
+            </svg>
+
+            <ol class="how-steps">
+              <li class="how-step" data-side="right" data-step-index="0">
+                <article class="how-card" data-surface="pine">
+                  <div class="how-card-head">
+                    <p class="how-card-kicker">1 · FONDASI</p>
+                    <span class="how-card-tag">UN M49 · 5 Kawasan</span>
+                  </div>
+                  <h3>48 Negara &amp; 5 Kawasan Asia</h3>
+                  <p>Batas geografis UN M49 lengkap dengan relief ketinggian asli dari kepulauan Nusantara hingga Asia Barat.</p>
+                  <a class="how-card-link" href="#tujuan">Lihat Atlas 3D ↑</a>
+                </article>
+              </li>
+              <li class="how-step" data-side="left" data-step-index="1">
+                <article class="how-card" data-surface="parchment">
+                  <div class="how-card-head">
+                    <p class="how-card-kicker">2 · KONTEKS</p>
+                    <span class="how-card-tag">Profil Publik</span>
+                  </div>
+                  <h3>Tempat Ikonik, Etika &amp; Sapaan Asli</h3>
+                  <p>Setiap halaman profil negara menyajikan cerita lokasi bersejarah, sopan santun setempat, dan frasa pembuka yang dapat langsung kamu kenal.</p>
+                  <div class="how-card-specimens" aria-label="Contoh sapaan dari profil Sapa Asia">
+                    <span>Selamat pagi</span>
+                    <span>すみません</span>
+                    <span>감사합니다</span>
+                  </div>
+                  <a class="how-card-link" href="/profil/indonesia">Lihat Contoh Profil Indonesia →</a>
+                </article>
+              </li>
+              <li class="how-step" data-side="right" data-step-index="2">
+                <article class="how-card" data-surface="teal">
+                  <div class="how-card-head">
+                    <p class="how-card-kicker">3 · PRAKTIK</p>
+                    <span class="how-card-tag">Ruang Akun</span>
+                  </div>
+                  <h3>Meja Ekspedisi 3D di Dashboard</h3>
+                  <p>Ruang belajar pribadi tempat kamu membuka Jurnal, menyusuri Peta Misi bersama Nara, dan mencoba percakapan sehari-hari.</p>
+                  <div class="how-card-specimens" aria-label="Tiga objek Meja Ekspedisi">
+                    <span>Jurnal</span>
+                    <span>Peta Misi</span>
+                    <span>Paspor</span>
+                  </div>
+                  <a class="how-card-link" href="#perjalanan">Lihat Pratinjau Meja ↓</a>
+                </article>
+              </li>
+              <li class="how-step" data-side="left" data-step-index="3">
+                <article class="how-card" data-surface="bronze">
+                  <div class="how-card-head">
+                    <p class="how-card-kicker">4 · KOLEKSI</p>
+                    <span class="how-card-tag">Arsip Ekspedisi</span>
+                  </div>
+                  <h3>Stempel Paspor Asia 3D</h3>
+                  <p>Setiap destinasi yang dituntaskan di Dashboard memberi stempel kayu resmi di Paspor ekspedisimu sebagai arsip perjalanan.</p>
+                  <a class="how-card-link" href="/masuk">Masuk ke Dashboard →</a>
+                </article>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="anatomi-asia" class="fly-section" aria-labelledby="fly-section-title" data-fly-state="loading" data-fly-stop-id="asia-tenggara">
+        <div class="fly-sticky">
+          <canvas id="anatomy-canvas" class="fly-canvas" aria-label="Ekspedisi kamera 3D menyusuri lima kawasan Asia saat halaman digulir."></canvas>
+          <div id="fly-pins" class="fly-pins" aria-hidden="true"></div>
+          <div class="fly-vignette" aria-hidden="true"></div>
+
+          <div class="fly-ui">
+            <header class="fly-topbar">
+              <div class="fly-topbar-left">
+                <p class="section-eyebrow"><span class="chapter-num">05</span> 5 Kawasan Asia</p>
+                <p class="fly-topbar-sub">48 negara dalam 5 wilayah geografis</p>
+                <h2 id="fly-section-title" class="fly-sr-only">Mengenal lima kawasan Asia melalui kamera 3D dan foto budaya</h2>
+              </div>
+              <span id="fly-coords" class="fly-coords">4° LS · 110° BT</span>
+            </header>
+
+            <article id="fly-card" class="fly-card" aria-live="polite">
+              <div class="fly-card-head">
+                <div>
+                  <p class="fly-card-kicker"><span id="fly-step-badge">01 / 05</span> · <span id="fly-count">11 negara</span></p>
+                  <h3 id="fly-region">Asia Tenggara</h3>
+                </div>
+                <span id="fly-greeting-pill" class="fly-greeting-text">Selamat pagi</span>
+              </div>
+
+              <div id="fly-visual" class="fly-visual" data-kind="photo">
+                <figure class="fly-hero-figure">
+                  <img id="fly-photo" src="/landing/profile/photos/IDN/borobudur.webp" alt="Candi Borobudur di Magelang, Indonesia" width="640" height="400" loading="lazy">
+                  <figcaption class="fly-hero-caption">
+                    <span id="fly-photo-title">Candi Borobudur · Magelang</span>
+                    <span id="fly-photo-index" class="fly-photo-index">1 / 3</span>
+                  </figcaption>
+                </figure>
+
+                <div id="fly-thumbs" class="fly-thumbs" role="group" aria-label="Pilih foto unik kawasan">
+                  <button type="button" class="fly-thumb" data-photo-idx="0" aria-pressed="true" aria-label="Foto 1: Candi Borobudur">
+                    <img src="/landing/profile/photos/IDN/borobudur.webp" alt="" width="160" height="100" loading="lazy">
+                  </button>
+                  <button type="button" class="fly-thumb" data-photo-idx="1" aria-pressed="false" aria-label="Foto 2: Canting Batik Tulis">
+                    <img src="/landing/profile/photos/IDN/batik-tulis.webp" alt="" width="160" height="100" loading="lazy">
+                  </button>
+                  <button type="button" class="fly-thumb" data-photo-idx="2" aria-pressed="false" aria-label="Foto 3: Taman Marina Bay">
+                    <img src="/landing/profile/photos/SGP/marina-bay.webp" alt="" width="160" height="100" loading="lazy">
+                  </button>
+                </div>
+
+                <div id="fly-plate" class="fly-plate" hidden>
+                  <svg id="fly-plate-svg" viewBox="0 0 280 110" width="280" height="110" fill="none" aria-hidden="true">
+                    <path id="fly-plate-path" d="M12 92 L78 44 L126 68 L178 20 L268 92" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M12 92 L268 92" stroke="currentColor" stroke-width="1" opacity="0.28"/>
+                  </svg>
+                  <p id="fly-plate-label" class="fly-plate-label">Punggung Himalaya · 8.848 m</p>
+                  <p id="fly-plate-countries" class="fly-plate-countries">Nepal · India · Bhutan · Sri Lanka · Maladewa · Bangladesh</p>
+                </div>
+              </div>
+
+              <div class="fly-card-footer">
+                <p id="fly-copy" class="fly-copy">Gugusan pulau khatulistiwa dan semenanjung maritim di jalur rempah.</p>
+                <a id="fly-profile-link" class="fly-profile-link" href="/profil/indonesia">Profil Indonesia →</a>
+              </div>
+            </article>
+
+            <nav class="fly-nav" aria-label="Pilih salah satu dari lima kawasan Asia">
+              <div class="fly-progress-track" aria-hidden="true">
+                <span id="fly-progress-fill" class="fly-progress-fill"></span>
+              </div>
+              <div class="fly-nav-pills" role="group" aria-label="Lima kawasan Asia">
+                <button type="button" class="fly-pill" data-fly-stop="0" aria-pressed="true"><span class="fly-pill-num">01</span> Asia Tenggara <small>11</small></button>
+                <button type="button" class="fly-pill" data-fly-stop="1" aria-pressed="false"><span class="fly-pill-num">02</span> Asia Timur <small>5</small></button>
+                <button type="button" class="fly-pill" data-fly-stop="2" aria-pressed="false"><span class="fly-pill-num">03</span> Asia Selatan <small>9</small></button>
+                <button type="button" class="fly-pill" data-fly-stop="3" aria-pressed="false"><span class="fly-pill-num">04</span> Asia Tengah <small>5</small></button>
+                <button type="button" class="fly-pill" data-fly-stop="4" aria-pressed="false"><span class="fly-pill-num">05</span> Asia Barat <small>18</small></button>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <section id="perjalanan" class="journey" aria-labelledby="journey-title" tabindex="-1">
       <div class="journey-inner">
         <header class="journey-intro">
           <div>
-            <p class="journey-note"><span class="chapter-num">04</span> Cara Belajar Bersama Nara</p>
-            <h2 id="journey-title">Intip Meja Ekspedisi 3D</h2>
+            <p class="journey-note"><span class="chapter-num">06</span> Ruang Belajar di Dashboard</p>
+            <h2 id="journey-title">Meja Ekspedisi 3D</h2>
           </div>
           <div class="journey-intro-aside">
-            <p>Setelah mengenal 48 negara di atlas, masuk ke Dashboard akun untuk memainkan Meja Ekspedisi 3D penuh, mengumpulkan XP, dan mengecap stempel Paspor Asia.</p>
+            <p>Semua aktivitas belajar, latihan bahasa, dan koleksi stempel Paspor tersedia rapi di Dashboard akunmu. Klik objek 3D di meja untuk melihat pratinjaunya.</p>
           </div>
         </header>
 
@@ -149,7 +442,7 @@
           <div class="expedition-grid">
             <div id="expedition-scene" class="expedition-scene" role="group" aria-label="Pratinjau Meja Ekspedisi 3D" data-desk-render="loading">
               <img id="expedition-poster" src="./media/expedition-poster.webp" alt="" width="1200" height="750" loading="lazy">
-              <canvas id="expedition-canvas" aria-label="Pratinjau meja ekspedisi 3D. Klik Jurnal, Peta misi, atau Paspor untuk melihat penjelasan tiap fitur."></canvas>
+              <canvas id="expedition-canvas" aria-label="Pratinjau meja ekspedisi 3D. Klik Jurnal, Peta misi, atau Paspor untuk melihat pengenalan tiap fitur."></canvas>
               <div class="desk-canvas-bar">
                 <button id="desk-overview-btn" class="desk-view-btn" type="button" aria-pressed="true">Fokus objek aktif</button>
                 <span id="desk-hover-badge" class="desk-hover-badge" aria-live="polite">Klik objek 3D untuk pratinjau</span>
@@ -162,37 +455,19 @@
             </div>
 
             <div id="showcase-panel" class="expedition-reading showcase-panel">
-              <div class="desk-step-nav" role="group" aria-label="Pilih pilar belajar untuk pratinjau">
-                <button type="button" class="desk-step-tab" data-showcase-tab="journal" aria-pressed="true">Jurnal &amp; Frasa</button>
-                <button type="button" class="desk-step-tab" data-showcase-tab="mission" aria-pressed="false">Dialog &amp; Rute</button>
-                <button type="button" class="desk-step-tab" data-showcase-tab="passport" aria-pressed="false">Paspor 3D</button>
+              <div class="desk-step-nav" role="group" aria-label="Pilih objek meja untuk dikenali">
+                <button type="button" class="desk-step-tab" data-showcase-tab="journal" aria-pressed="true">Jurnal</button>
+                <button type="button" class="desk-step-tab" data-showcase-tab="mission" aria-pressed="false">Peta Misi</button>
+                <button type="button" class="desk-step-tab" data-showcase-tab="passport" aria-pressed="false">Paspor</button>
               </div>
 
               <div class="showcase-body">
-                <p id="showcase-eyebrow" class="showcase-eyebrow">Pilar 01 · Jurnal &amp; Susun Frasa</p>
-                <h3 id="showcase-title">Kenali budaya lalu susun kalimat sopan</h3>
-                <p id="showcase-body" class="desk-lead">Mulai setiap destinasi dengan membaca catatan tempat, etika lokal, dan frasa penting. Lanjutkan ke mini-game susun ubin kata berurutan dengan audio pengucapan asli.</p>
-
-                <ul id="showcase-highlights" class="showcase-highlights">
-                  <li>Catatan tempat &amp; etika bersumber</li>
-                  <li>Audio pengucapan penutur asli</li>
-                  <li>Mini-game tebak &amp; susun frasa (+45 XP)</li>
-                </ul>
-
-                <div id="showcase-audio-sample" class="showcase-audio-sample" data-speak-scope>
-                  <button class="phrase-audio-btn" type="button" data-speak-text="すみません" data-speak-lang="ja-JP" aria-pressed="false">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
-                      <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-                      <path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>
-                    </svg>
-                    <span data-speak-label>Coba dengar: すみません (Sumimasen)</span>
-                  </button>
-                  <span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span>
-                </div>
+                <p id="showcase-eyebrow" class="showcase-eyebrow">01 · Jurnal Budaya &amp; Bahasa</p>
+                <h3 id="showcase-title">Catatan tempat, etika lokal, dan frasa penting</h3>
+                <p id="showcase-body" class="desk-lead">Setiap destinasi dibuka lewat catatan visual tentang tempat bersejarah, kebiasaan sopan santun setempat, dan ungkapan harian bersumber yang siap dipraktikkan di Dashboard.</p>
 
                 <div class="showcase-cta-row">
-                  <a id="showcase-cta-primary" class="showcase-cta-primary" href="/masuk">Masuk &amp; Mulai Ekspedisi →</a>
+                  <a id="showcase-cta-primary" class="showcase-cta-primary" href="/masuk">Buka di Dashboard →</a>
                   <a id="showcase-cta-demo" class="showcase-cta-secondary" href="/masuk?mode=daftar">Daftar akun gratis</a>
                 </div>
               </div>
@@ -203,6 +478,29 @@
         <a class="journey-return" href="#tujuan">Kembali ke atlas <span aria-hidden="true">↑</span></a>
       </div>
     </section>
+
+    <section id="mulai" class="boarding-section" aria-labelledby="boarding-title">
+      <div class="boarding-pass">
+        <div class="boarding-main">
+          <p class="boarding-eyebrow">TIKET EKSPEDISI SAPA ASIA · 48 NEGARA · 5 KAWASAN</p>
+          <h2 id="boarding-title">Siap mengecap stempel Paspor pertamamu?</h2>
+          <p class="boarding-holder-line">Pemegang Tiket: <strong id="boarding-holder">Penjelajah Baru</strong></p>
+          <div class="boarding-actions">
+            <a id="boarding-primary-cta" class="boarding-cta-primary" href="/masuk">Masuk / Daftar (Google &amp; Email) →</a>
+            <button id="boarding-demo-cta" class="boarding-cta-demo" type="button">Langsung Main (Akun Demo 1 Klik)</button>
+          </div>
+        </div>
+        <div class="boarding-stub">
+          <img class="boarding-nara" src="./media/nara.webp" alt="Nara siap memandu ekspedisi" width="396" height="433" loading="lazy">
+          <button id="boarding-stamp-preview" class="boarding-stamp" type="button" aria-label="Coba tekan stempel Paspor Sapa Asia">
+            <span>アジア</span>
+            <strong>SAPA ASIA</strong>
+            <small>TEKAN UNTUK CAP</small>
+          </button>
+        </div>
+      </div>
+    </section>
+    </div>
   </main>
 
   <footer class="site-footer">

@@ -91,7 +91,7 @@ const tourSteps = [
     guidePos: 'top-right',
     title: 'Pilih 1 dari 48 negara Asia',
     copy: 'Lihat Indonesia yang sedang kusorot garis amber di peta 3D! Arahkan kursor atau klik negara mana saja, atau pakai tombol Cari negara yang bersinar di kanan bawah.',
-    nextLabel: 'Lanjut ke Meja Ekspedisi →',
+    nextLabel: 'Lanjut ke Meja Ekspedisi 3D →',
     spotlight: '.atlas-search',
     highlightCountry: 'IDN',
     tryCountry: 'IDN',
@@ -99,8 +99,8 @@ const tourSteps = [
   {
     sectionId: 'perjalanan',
     guidePos: 'bottom-right',
-    title: 'Intip Meja Ekspedisi 3D',
-    copy: 'Klik benda 3D di meja untuk melihat pratinjau cara belajar kami. Kalau sudah siap main penuh, klik Masuk untuk membuka Dashboard, mengumpulkan XP, dan mengecap stempel Paspor!',
+    title: 'Kenali Meja Ekspedisi 3D',
+    copy: 'Klik objek 3D di meja untuk melihat gambaran ruang belajarmu. Saat siap mulai belajar penuh, klik Masuk atau Akun Demo untuk membuka Dashboard!',
     nextLabel: 'Selesai Tur',
     spotlight: '#expedition-scene',
     highlightCountry: null,
@@ -952,6 +952,7 @@ function startStory() {
       poster.hidden = false;
       stage.dataset.worldState = 'poster';
     }
+    window.dispatchEvent(new CustomEvent('sapa:world-ready'));
   }
 
   canvas.addEventListener('webglcontextlost', event => {
@@ -989,6 +990,7 @@ function startStory() {
       if (poster) poster.hidden = true;
       stage.setAttribute('aria-busy', 'false');
       status.hidden = true;
+      window.dispatchEvent(new CustomEvent('sapa:world-ready'));
     } catch {
       await showFallback();
     }

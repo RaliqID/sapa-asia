@@ -17,6 +17,8 @@ const landingFiles = [
   'auth-config.mjs',
   'auth-page.mjs',
   'showcase-desk.mjs',
+  'landing-interactive.mjs',
+  'anatomy-flythrough.mjs',
   'world-scene.mjs',
   'world-atmosphere.mjs',
   'world-country-geometry.mjs',

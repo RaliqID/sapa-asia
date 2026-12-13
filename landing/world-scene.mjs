@@ -5,7 +5,7 @@ import {
   ShapeUtils, SRGBColorSpace, TextureLoader, Vector2, Vector3, WebGLRenderer,
 } from './vendor/three.module.js';
 import { coastSignature, terrainCaps } from './vendor/asia-relief-cap.mjs';
-import { createCloudBank } from './world-atmosphere.mjs';
+import { createCloudBank, createExpeditionPlane } from './world-atmosphere.mjs';
 import { countrySilhouette, createCountryIndex, createSurfaceSampler, unwrapLongitude } from './world-country-geometry.mjs';
 
 const countriesUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.url);
@@ -361,15 +361,36 @@ float pNoise(vec2 p) {
   material.customProgramCacheKey = () => 'sapa-asia-plinth-detail-v1';
 }
 
+export function projectAsiaCoords(longitude, latitude) {
+  return project([longitude, latitude]);
+}
+
+let sharedTerrainPromise = null;
+
+export function getSharedAsiaTerrainData() {
+  if (!sharedTerrainPromise) {
+    sharedTerrainPromise = readTerrain().then(data => {
+      const elevation = sourceElevation(data);
+      const modelHeight = (longitude, latitude) => 0.16 + Math.max(0, elevation(longitude, latitude)) * 0.00038;
+      return {
+        data,
+        elevation,
+        modelHeight,
+        surfaceHref: surfaceUrl.href,
+        buildTerrain: () => terrainGeometry(data.islands, modelHeight, elevation, data.bounds),
+      };
+    });
+  }
+  return sharedTerrainPromise;
+}
+
 export async function mountWorld(canvas) {
   const loader = new TextureLoader();
-  const [data, asiaMap] = await Promise.all([
-    readTerrain(), loader.loadAsync(surfaceUrl.href),
+  const [shared, asiaMap] = await Promise.all([
+    getSharedAsiaTerrainData(), loader.loadAsync(surfaceUrl.href),
   ]);
-  const elevation = sourceElevation(data);
-  // Preserve the source elevations for interaction; amplify only the visual relief.
-  const modelHeight = (longitude, latitude) => 0.16 + Math.max(0, elevation(longitude, latitude)) * 0.00038;
-  const terrain = terrainGeometry(data.islands, modelHeight, elevation, data.bounds);
+  const { data, elevation, modelHeight } = shared;
+  const terrain = shared.buildTerrain();
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
@@ -432,7 +453,8 @@ export async function mountWorld(canvas) {
   const drift = new Vector2();
   const pickable = [surface, base];
   const cloudBank = createCloudBank(bCenterX, bCenterZ);
-  scene.add(cloudBank.group);
+  const expeditionPlane = createExpeditionPlane(bCenterX, bCenterZ);
+  scene.add(cloudBank.group, expeditionPlane.group);
   const sampleSurface = createSurfaceSampler(terrain.land.getAttribute('position'), terrain.land.index);
   const allBordersMaterial = new LineBasicMaterial({
     color: '#17342b',
@@ -538,11 +560,56 @@ export async function mountWorld(canvas) {
     camera.position.y += drift.y * parallax * 0.46;
     camera.lookAt(focus);
     cloudBank.setProgress(progress);
+    expeditionPlane.setProgress(progress);
     if (allBordersGeometry) {
       allBordersMaterial.opacity = MathUtils.lerp(0.24, 0.44, MathUtils.smoothstep(progress, 0.72, 1));
     }
     renderer.render(scene, camera);
   }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let planeVisible = true;
+  let planeRaf = 0;
+  let lastPlaneNow = 0;
+
+  function tickPlane(now) {
+    planeRaf = 0;
+    if (disposed || !planeVisible || reducedMotion.matches) return;
+    const dt = lastPlaneNow ? Math.min(0.06, Math.max(0.008, (now - lastPlaneNow) / 1000)) : 0.016;
+    lastPlaneNow = now;
+    expeditionPlane.update(dt);
+    render();
+    planeRaf = requestAnimationFrame(tickPlane);
+  }
+
+  function startPlaneLoop() {
+    if (!disposed && planeVisible && !reducedMotion.matches && !planeRaf) {
+      lastPlaneNow = 0;
+      planeRaf = requestAnimationFrame(tickPlane);
+    }
+  }
+
+  const planeObserver = new IntersectionObserver(
+    (entries) => {
+      planeVisible = entries.some((e) => e.isIntersecting);
+      if (planeVisible) {
+        startPlaneLoop();
+      } else if (planeRaf) {
+        cancelAnimationFrame(planeRaf);
+        planeRaf = 0;
+      }
+    },
+    { rootMargin: '120px 0px' },
+  );
+  planeObserver.observe(canvas);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches && planeRaf) {
+      cancelAnimationFrame(planeRaf);
+      planeRaf = 0;
+    } else {
+      startPlaneLoop();
+    }
+  });
 
   function resize() {
     if (disposed) return;
@@ -554,6 +621,7 @@ export async function mountWorld(canvas) {
 
   resize();
   render();
+  startPlaneLoop();
   return {
     setProgress(value, offsetX = 0, offsetY = 0) {
       progress = MathUtils.clamp(value, 0, 1);
@@ -609,7 +677,10 @@ export async function mountWorld(canvas) {
       allBordersGeometry?.dispose();
       emptyBorders.dispose();
       allBordersMaterial.dispose();
+      if (planeRaf) cancelAnimationFrame(planeRaf);
+      planeObserver.disconnect();
       cloudBank.dispose();
+      expeditionPlane.dispose();
       terrain.land.dispose();
       terrain.rock.dispose();
       surfaceMaterial.dispose();
