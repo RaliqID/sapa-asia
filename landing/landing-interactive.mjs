@@ -110,12 +110,22 @@ function mountExpeditionThread() {
     return d;
   }
 
+  function offsetTopWithin(el, ancestor) {
+    let y = 0;
+    let cur = el;
+    while (cur && cur !== ancestor && cur instanceof HTMLElement) {
+      y += cur.offsetTop;
+      cur = cur.offsetParent;
+    }
+    return y;
+  }
+
   function layout() {
     const rect = wrap.getBoundingClientRect();
     const w = Math.max(320, Math.round(rect.width));
     const fullH = Math.max(400, Math.round(wrap.offsetHeight));
     const roadmapTop = roadmapEl
-      ? Math.max(240, Math.round(roadmapEl.getBoundingClientRect().top - rect.top + 14))
+      ? Math.max(240, Math.round(offsetTopWithin(roadmapEl, wrap) + 14))
       : fullH;
     threadHeight = Math.min(fullH, roadmapTop);
 
@@ -133,7 +143,7 @@ function mountExpeditionThread() {
     active.style.strokeDasharray = `${totalLen} ${totalLen}`;
     halo.style.strokeDasharray = `${totalLen} ${totalLen}`;
 
-    darkSplitY = darkSection ? darkSection.offsetTop : threadHeight * 0.52;
+    darkSplitY = darkSection ? offsetTopWithin(darkSection, wrap) : threadHeight * 0.52;
     setGradientStops(activeGrad, threadHeight, darkSplitY, '#17342b', '#faf4e4');
     setGradientStops(trackGrad, threadHeight, darkSplitY, 'rgba(23, 52, 43, 0.16)', 'rgba(250, 244, 228, 0.16)');
     setGradientStops(haloGrad, threadHeight, darkSplitY, 'rgba(235, 173, 87, 0.35)', 'rgba(250, 244, 228, 0.42)');
@@ -551,16 +561,33 @@ function mountCloudOpening() {
 }
 
 function mountHowRoadmap() {
+  const howSection = document.getElementById('cara-kerja');
   const host = document.getElementById('how-roadmap');
   const svg = document.getElementById('how-scurve-svg');
   const track = document.getElementById('how-scurve-track');
   const halo = document.getElementById('how-scurve-halo');
   const active = document.getElementById('how-scurve-active');
   const head = document.getElementById('how-scurve-head');
+  const exitGate = document.getElementById('how-exit-gate');
   if (!host || !svg || !track || !halo || !active || !head) return;
 
   const steps = Array.from(host.querySelectorAll('.how-step'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let cachedHeaderH = 76;
+
+  function syncHowStickyTop() {
+    cachedHeaderH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64;
+    if (!howSection) return;
+    if (reducedMotion.matches) {
+      howSection.style.removeProperty('--how-sticky-top');
+      return;
+    }
+    const vh = window.innerHeight || 800;
+    const h = howSection.offsetHeight;
+    const stickyTop = Math.min(cachedHeaderH, vh - h);
+    howSection.style.setProperty('--how-sticky-top', `${Math.round(stickyTop)}px`);
+  }
 
   let totalLen = 1;
   let stepRatios = steps.map((_, i) => (i + 0.35) / Math.max(1, steps.length));
@@ -573,13 +600,18 @@ function mountHowRoadmap() {
     const hostRect = host.getBoundingClientRect();
     const ys = steps.map((el) => {
       const r = el.getBoundingClientRect();
-      return clamp(r.top - hostRect.top + r.height * 0.44, 36, Math.max(40, h - 36));
+      return clamp(r.top - hostRect.top + r.height * 0.44, 36, Math.max(40, h - 90));
     });
+
+    const gateNode = exitGate?.querySelector('.how-gate-node');
+    const gateY = gateNode
+      ? clamp(gateNode.getBoundingClientRect().top - hostRect.top + gateNode.offsetHeight * 0.5, 60, h - 10)
+      : Math.max(60, h - 14);
 
     if (isNarrow) {
       const x = 18;
       const startY = 12;
-      const endY = Math.max(startY + 40, h - 18);
+      const endY = Math.max(startY + 40, gateY - 40);
       stepRatios = ys.map((y) => clamp((y - startY) / Math.max(1, endY - startY), 0.05, 0.96));
       return `M ${x} ${startY} L ${x} ${endY}`;
     }
@@ -591,7 +623,7 @@ function mountHowRoadmap() {
       const side = steps[i].dataset.side === 'right' ? 1 : -1;
       pts.push([cx + side * swing, y]);
     });
-    pts.push([cx, Math.max(60, h - 14)]);
+    pts.push([cx, gateY]);
 
     let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
     for (let i = 0; i < pts.length - 1; i++) {
@@ -601,11 +633,12 @@ function mountHowRoadmap() {
       d += ` C ${p0[0].toFixed(1)} ${midY.toFixed(1)}, ${p1[0].toFixed(1)} ${midY.toFixed(1)}, ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;
     }
 
-    stepRatios = ys.map((y) => clamp((y - 12) / Math.max(1, h - 26), 0.06, 0.94));
+    stepRatios = ys.map((y) => clamp((y - 12) / Math.max(1, gateY - 12), 0.06, 0.9));
     return d;
   }
 
   function layout() {
+    syncHowStickyTop();
     const rect = host.getBoundingClientRect();
     const w = Math.max(280, Math.round(rect.width));
     const h = Math.max(260, Math.round(host.offsetHeight));
@@ -633,10 +666,10 @@ function mountHowRoadmap() {
     halo.style.strokeDashoffset = String(offset);
 
     if (p <= 0.01 || reducedMotion.matches) {
-      head.style.opacity = reducedMotion.matches ? '0' : '0';
+      head.style.opacity = '0';
     } else {
       const pt = active.getPointAtLength(drawLen);
-      head.style.opacity = '1';
+      head.style.opacity = p >= 0.992 ? '0.9' : '1';
       head.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
     }
 
@@ -646,23 +679,41 @@ function mountHowRoadmap() {
     });
   }
 
+  const flySectionEl = document.getElementById('anatomi-asia');
+
   function computeTarget() {
     if (reducedMotion.matches) return 1;
     const rect = host.getBoundingClientRect();
     const vh = window.innerHeight || 800;
-    const lead = vh * 0.62;
-    return clamp((lead - rect.top) / Math.max(1, rect.height), 0, 1);
+    const startLead = vh * 0.62;
+    const span = Math.max(1, rect.height - vh * 0.36);
+    const base = clamp((startLead - rect.top) / span, 0, 1);
+
+    // Final 12% glides smoothly right into the center of the golden exit gate during the weighted hold
+    let gateCharge = 0;
+    if (flySectionEl) {
+      const stageH = Math.max(320, vh - cachedHeaderH);
+      const holdPx = Math.max(1, stageH * 0.56);
+      gateCharge = clamp((cachedHeaderH - flySectionEl.getBoundingClientRect().top) / holdPx, 0, 1);
+    }
+    return clamp(base * 0.88 + gateCharge * 0.12, 0, 1);
   }
 
-  function tick() {
+  let lastTickNow = 0;
+
+  function tick(now) {
     rafId = 0;
+    const dt = lastTickNow ? Math.min(0.08, Math.max(0.008, (now - lastTickNow) / 1000)) : 0.016;
+    lastTickNow = now;
     const diff = targetProgress - currentProgress;
     if (Math.abs(diff) < 0.0006) {
       currentProgress = targetProgress;
       render(currentProgress);
+      lastTickNow = 0;
       return;
     }
-    currentProgress += diff * 0.16;
+    const alpha = 1 - Math.exp(-dt * 11);
+    currentProgress += diff * alpha;
     render(currentProgress);
     rafId = requestAnimationFrame(tick);
   }
@@ -682,6 +733,7 @@ function mountHowRoadmap() {
     onScroll();
   });
   ro.observe(host);
+  if (howSection) ro.observe(howSection);
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', () => { layout(); onScroll(); }, { passive: true });
@@ -796,7 +848,8 @@ function mountSmoothScroll() {
 
     event.preventDefault();
     if (!rafId) currentY = window.scrollY;
-    const step = clamp(dy * 1.05, -280, 280);
+    const damping = clamp(Number(window.__sapaScrollDamping ?? 1), 0.32, 1);
+    const step = clamp(dy * 1.05 * damping, -280, 280);
     targetY = clamp(targetY + step, 0, maxScrollY());
     if (!rafId) {
       lastNow = 0;
@@ -815,7 +868,10 @@ function mountSmoothScroll() {
 
     event.preventDefault();
     const marginTop = parseFloat(getComputedStyle(targetEl).scrollMarginTop) || 0;
-    const destTop = window.scrollY + targetEl.getBoundingClientRect().top - marginTop;
+    let destTop = window.scrollY + targetEl.getBoundingClientRect().top - marginTop;
+    if (hash === '#anatomi-asia' && typeof window.__sapaFlyRevealOffset === 'function') {
+      destTop += window.__sapaFlyRevealOffset();
+    }
     smoothScrollTo(destTop);
     if (location.hash !== hash) {
       try {

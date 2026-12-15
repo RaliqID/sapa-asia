@@ -147,10 +147,6 @@
             <span class="hud-track"><span id="hud-progress-fill" class="hud-progress-fill"></span></span>
             <span id="hud-chapter-name" class="hud-chapter-name">Panorama</span>
           </div>
-          <div class="hud-telemetry">
-            <span id="hud-coords" class="hud-coords" aria-hidden="true">28° LU · 94° BT</span>
-            <a class="hud-jump" href="#cara-kerja">04 · Cara Kerja</a>
-          </div>
         </div>
         <p id="world-status" class="world-status" role="status">Menyiapkan benua 3D…</p>
         <noscript><p class="no-script">Aktifkan JavaScript untuk membuka lanskap dan daftar negara.</p></noscript>
@@ -184,13 +180,13 @@
           </filter>
         </defs>
         <path id="thread-track" class="thread-track" fill="none" stroke-linecap="round"/>
-        <path id="thread-halo" class="thread-halo" fill="none" stroke-linecap="round" filter="url(#thread-glow)"/>
+        <path id="thread-halo" class="thread-halo" fill="none" stroke-linecap="round"/>
         <path id="thread-active" class="thread-active" fill="none" stroke-linecap="round"/>
         <g id="thread-trail-dot" class="thread-trail-dot">
           <circle r="11" fill="none" stroke-width="1.35" opacity="0.55"/>
           <circle r="2.8" cy="-16"/>
         </g>
-        <g id="thread-head" class="thread-head" filter="url(#thread-glow)">
+        <g id="thread-head" class="thread-head">
           <rect x="-8.5" y="-8.5" width="17" height="17" rx="3.5" transform="rotate(45)"/>
         </g>
       </svg>
@@ -209,6 +205,7 @@
         </div>
       </section>
 
+      <div class="chapter04-05-stage">
       <section id="cara-kerja" class="how-section" aria-labelledby="how-title">
         <div class="how-ornaments" aria-hidden="true">
           <svg class="how-ornament how-ornament--compass" viewBox="0 0 260 260" fill="none">
@@ -280,9 +277,9 @@
                 </filter>
               </defs>
               <path id="how-scurve-track" class="how-scurve-track" fill="none" stroke-linecap="round"/>
-              <path id="how-scurve-halo" class="how-scurve-halo" fill="none" stroke-linecap="round" filter="url(#how-scurve-glow)"/>
+              <path id="how-scurve-halo" class="how-scurve-halo" fill="none" stroke-linecap="round"/>
               <path id="how-scurve-active" class="how-scurve-active" fill="none" stroke-linecap="round"/>
-              <g id="how-scurve-head" class="how-scurve-head" filter="url(#how-scurve-glow)">
+              <g id="how-scurve-head" class="how-scurve-head">
                 <circle r="7.5"/>
                 <circle r="13" fill="none" stroke-width="1.4" opacity="0.5"/>
               </g>
@@ -344,6 +341,17 @@
                 </article>
               </li>
             </ol>
+
+            <div id="how-exit-gate" class="how-exit-gate" aria-hidden="true">
+              <div class="how-gate-node">
+                <svg class="how-gate-ring" viewBox="0 0 56 56" width="56" height="56" fill="none">
+                  <circle cx="28" cy="28" r="24" stroke="rgba(250,244,228,0.18)" stroke-width="2"/>
+                  <circle id="how-gate-progress" cx="28" cy="28" r="24" stroke="#f2bd6b" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 28 28)"/>
+                </svg>
+                <span class="how-gate-arrow">↓</span>
+              </div>
+              <p id="how-gate-caption" class="how-gate-caption">Gulir terus untuk membuka 5 Kawasan Asia</p>
+            </div>
           </div>
         </div>
       </section>
@@ -425,59 +433,95 @@
           </div>
         </div>
       </section>
+      </div>
 
-      <section id="perjalanan" class="journey" aria-labelledby="journey-title" tabindex="-1">
-      <div class="journey-inner">
-        <header class="journey-intro">
-          <div>
-            <p class="journey-note"><span class="chapter-num">06</span> Ruang Belajar di Dashboard</p>
-            <h2 id="journey-title">Meja Ekspedisi 3D</h2>
+      <section id="perjalanan" class="desk-cinema" aria-labelledby="journey-title" tabindex="-1">
+        <div class="desk-cinema-sticky">
+          <div id="expedition-scene" class="desk-cinema-stage" role="group" aria-label="Tur Sinematik Meja Ekspedisi 3D" data-desk-render="loading">
+            <img id="expedition-poster" src="./media/expedition-poster.webp" alt="" width="1200" height="750" loading="lazy">
+            <canvas id="expedition-canvas" aria-label="Meja Ekspedisi 3D interaktif. Gulir atau klik Jurnal, Peta misi, dan Paspor untuk melihat tiap fitur."></canvas>
+            <div class="desk-cinema-vignette" aria-hidden="true"></div>
+            <div class="expedition-hotspots">
+              <button class="expedition-hotspot hotspot-journal" type="button" data-hotspot="journal" data-active="false"><span aria-hidden="true"></span>Jurnal</button>
+              <button class="expedition-hotspot hotspot-mission" type="button" data-hotspot="mission" data-active="false"><span aria-hidden="true"></span>Peta misi</button>
+              <button class="expedition-hotspot hotspot-passport" type="button" data-hotspot="passport" data-active="false"><span aria-hidden="true"></span>Paspor</button>
+            </div>
           </div>
-          <div class="journey-intro-aside">
-            <p>Semua aktivitas belajar, latihan bahasa, dan koleksi stempel Paspor tersedia rapi di Dashboard akunmu. Klik objek 3D di meja untuk melihat pratinjaunya.</p>
-          </div>
-        </header>
 
-        <section id="pos-ekspedisi" class="expedition" aria-label="Pratinjau Meja Ekspedisi">
-          <div class="expedition-grid">
-            <div id="expedition-scene" class="expedition-scene" role="group" aria-label="Pratinjau Meja Ekspedisi 3D" data-desk-render="loading">
-              <img id="expedition-poster" src="./media/expedition-poster.webp" alt="" width="1200" height="750" loading="lazy">
-              <canvas id="expedition-canvas" aria-label="Pratinjau meja ekspedisi 3D. Klik Jurnal, Peta misi, atau Paspor untuk melihat pengenalan tiap fitur."></canvas>
-              <div class="desk-canvas-bar">
-                <button id="desk-overview-btn" class="desk-view-btn" type="button" aria-pressed="true">Fokus objek aktif</button>
-                <span id="desk-hover-badge" class="desk-hover-badge" aria-live="polite">Klik objek 3D untuk pratinjau</span>
+          <div class="desk-cinema-ui">
+            <header class="desk-cinema-top">
+              <div class="desk-cinema-brand">
+                <span class="fly-kicker"><span class="chapter-num">06</span> Ruang Belajar di Dashboard</span>
+                <span class="fly-topbar-sub">Tur langsung di atas Meja Ekspedisi 3D</span>
               </div>
-              <div class="expedition-hotspots">
-                <button class="expedition-hotspot hotspot-journal" type="button" data-hotspot="journal" data-active="true"><span aria-hidden="true"></span>Jurnal</button>
-                <button class="expedition-hotspot hotspot-mission" type="button" data-hotspot="mission"><span aria-hidden="true"></span>Peta misi</button>
-                <button class="expedition-hotspot hotspot-passport" type="button" data-hotspot="passport"><span aria-hidden="true"></span>Paspor</button>
-              </div>
+              <span id="desk-hover-badge" class="desk-cinema-hint" aria-live="polite">Gulir atau klik objek 3D di meja</span>
+            </header>
+
+            <div id="desk-intro-banner" class="desk-intro-banner" data-visible="true">
+              <h2 id="journey-title">Meja Ekspedisi 3D</h2>
+              <p>Semua ruang belajar di Dashboard tersedia di atas satu meja kerja. Gulir ke bawah untuk menyusuri Jurnal budaya, Peta Misi Nara, hingga cap stempel kayu Paspor 3D.</p>
             </div>
 
-            <div id="showcase-panel" class="expedition-reading showcase-panel">
-              <div class="desk-step-nav" role="group" aria-label="Pilih objek meja untuk dikenali">
-                <button type="button" class="desk-step-tab" data-showcase-tab="journal" aria-pressed="true">Jurnal</button>
-                <button type="button" class="desk-step-tab" data-showcase-tab="mission" aria-pressed="false">Peta Misi</button>
-                <button type="button" class="desk-step-tab" data-showcase-tab="passport" aria-pressed="false">Paspor</button>
-              </div>
+            <aside id="showcase-panel" class="desk-story-card" data-act="overview" aria-live="polite">
+              <p id="showcase-eyebrow" class="desk-story-eyebrow">01 / 03 · Jurnal Budaya &amp; Bahasa</p>
+              <h3 id="showcase-title">Catatan tempat, etika lokal, dan frasa penting</h3>
+              <p id="showcase-body" class="desk-story-copy">Setiap destinasi dibuka lewat catatan visual tentang tempat bersejarah, kebiasaan sopan santun setempat, dan ungkapan harian bersumber yang siap dipraktikkan di Dashboard.</p>
 
-              <div class="showcase-body">
-                <p id="showcase-eyebrow" class="showcase-eyebrow">01 · Jurnal Budaya &amp; Bahasa</p>
-                <h3 id="showcase-title">Catatan tempat, etika lokal, dan frasa penting</h3>
-                <p id="showcase-body" class="desk-lead">Setiap destinasi dibuka lewat catatan visual tentang tempat bersejarah, kebiasaan sopan santun setempat, dan ungkapan harian bersumber yang siap dipraktikkan di Dashboard.</p>
+              <div class="showcase-artifacts" aria-label="Cuplikan visual fitur Dashboard">
+                <div class="desk-art desk-art--journal" data-artifact="journal">
+                  <img src="/landing/profile/photos/JPN/nakamise.webp" alt="Lorong Nakamise di Asakusa, Tokyo" width="240" height="160" loading="lazy">
+                  <div class="desk-art-copy">
+                    <span class="desk-art-kicker">Contoh halaman · Jepang</span>
+                    <strong>すみません</strong>
+                    <small>Sumimasen · Permisi sopan sebelum bertanya</small>
+                  </div>
+                </div>
 
-                <div class="showcase-cta-row">
-                  <a id="showcase-cta-primary" class="showcase-cta-primary" href="/masuk">Buka di Dashboard →</a>
-                  <a id="showcase-cta-demo" class="showcase-cta-secondary" href="/masuk?mode=daftar">Daftar akun gratis</a>
+                <div class="desk-art desk-art--mission" data-artifact="mission" hidden>
+                  <div class="desk-art-head">
+                    <img src="./media/nara.webp" alt="Nara memandu rute ekspedisi" width="396" height="433" loading="lazy">
+                    <div>
+                      <span class="desk-art-kicker">Pemandu rute · Asakusa</span>
+                      <strong>Pin emas bergerak mengikuti dialogmu</strong>
+                    </div>
+                  </div>
+                  <ol class="desk-route-steps">
+                    <li data-route-step="0" data-active="true"><span>1</span> Kaminarimon</li>
+                    <li data-route-step="1"><span>2</span> Tanya arah</li>
+                    <li data-route-step="2"><span>3</span> Stasiun Asakusa</li>
+                  </ol>
+                </div>
+
+                <div class="desk-art desk-art--passport" data-artifact="passport" hidden>
+                  <div class="desk-art-stamps" aria-label="Contoh stempel Paspor Asia">
+                    <div class="desk-art-seal"><span>日本</span><small>Jepang</small></div>
+                    <div class="desk-art-seal"><span>ID</span><small>Indonesia</small></div>
+                    <div class="desk-art-seal"><span>한국</span><small>Korea</small></div>
+                  </div>
+                  <button id="desk-restamp-btn" class="desk-restamp-btn" type="button">Tekan ulang stempel kayu 3D ↻</button>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
 
-        <a class="journey-return" href="#tujuan">Kembali ke atlas <span aria-hidden="true">↑</span></a>
-      </div>
-    </section>
+              <div class="desk-story-actions">
+                <a id="showcase-cta-primary" class="desk-cta-primary" href="/masuk">Buka di Dashboard →</a>
+                <a id="showcase-cta-demo" class="desk-cta-secondary" href="/masuk?mode=daftar">Daftar gratis</a>
+              </div>
+            </aside>
+
+            <nav class="desk-cinema-nav" aria-label="Tur objek Meja Ekspedisi 3D">
+              <div class="desk-progress-track" aria-hidden="true">
+                <div id="desk-progress-fill" class="desk-progress-fill"></div>
+              </div>
+              <div class="desk-nav-pills">
+                <button type="button" class="desk-nav-pill" data-desk-act="overview" aria-pressed="true"><span class="desk-pill-num">00</span> Seluruh Meja</button>
+                <button type="button" class="desk-nav-pill" data-desk-act="journal" aria-pressed="false"><span class="desk-pill-num">01</span> Jurnal</button>
+                <button type="button" class="desk-nav-pill" data-desk-act="mission" aria-pressed="false"><span class="desk-pill-num">02</span> Peta Misi</button>
+                <button type="button" class="desk-nav-pill" data-desk-act="passport" aria-pressed="false"><span class="desk-pill-num">03</span> Paspor 3D</button>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </section>
 
     <section id="mulai" class="boarding-section" aria-labelledby="boarding-title">
       <div class="boarding-pass">
@@ -513,6 +557,12 @@
         <li><a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth v5.1.1 (Batas negara)</a></li>
         <li><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a></li>
         <li><a href="https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg">Kaminarimon, Asakusa · Christophe95, CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg">Taj Mahal, Agra · Yann / Jim Carter, CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:8,848m_Everest_8,516m_Lhotse_Himalaya_Mountain_Flights_Nepal_-_panoramio_(1).jpg">Everest &amp; Lhotse, Nepal · Hiroki Ogawa, CC BY 3.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Bhutan-Paro-136-Taktshang-Tigernest-gje.jpg">Paro Taktsang, Bhutan · Gerd Eichmann, CC BY-SA 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Registan_-_Gusjer.jpg">Registan, Samarkand · Gustavo Jeronimo, CC BY 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Big_Almaty_Lake_(Bolshaya_Almatinka)_in_June.jpg">Big Almaty Lake, Kazakhstan · Public Domain</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Issyk-Kul,_Kyrgyzstan_(6019934565).jpg">Issyk-Kul &amp; Tian Shan, Kirgizstan · Thomas Depenbusch, CC BY 2.0</a></li>
       </ul>
     </details>
     <a href="#panorama">Kembali ke panorama</a>

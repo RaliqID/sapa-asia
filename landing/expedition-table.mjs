@@ -81,7 +81,28 @@ function disposeScene(scene) {
   for (const texture of textures) texture.dispose();
 }
 
-function lightStage({ Color, DirectionalLight, HemisphereLight }, scene) {
+function lightStage({ Color, DirectionalLight, FogExp2, HemisphereLight, PointLight }, scene, cinema = false) {
+  if (cinema) {
+    scene.background = new Color('#1e1610');
+    scene.fog = new FogExp2('#1e1610', 0.032);
+    scene.add(new HemisphereLight('#ffe7c2', '#3a2c22', 1.35));
+    const sun = new DirectionalLight('#ffebd0', 2.15);
+    sun.position.set(-5.4, 9.2, -2.6);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.left = sun.shadow.camera.bottom = -8.5;
+    sun.shadow.camera.right = sun.shadow.camera.top = 8.5;
+    sun.shadow.normalBias = 0.018;
+    sun.shadow.bias = -0.00013;
+    scene.add(sun);
+    const rim = new DirectionalLight('#8cd6be', 0.52);
+    rim.position.set(6.5, 4.5, 7.5);
+    scene.add(rim);
+    const lamp = new PointLight('#ffd38a', 22, 22, 1.35);
+    lamp.position.set(0, 4.9, 1.4);
+    scene.add(lamp);
+    return lamp;
+  }
   scene.background = new Color('#9e6f49');
   scene.add(new HemisphereLight('#fff2da', '#8e6f4d', 2.25));
   const sun = new DirectionalLight('#fff1d4', 3.0);
@@ -96,6 +117,7 @@ function lightStage({ Color, DirectionalLight, HemisphereLight }, scene) {
   const rim = new DirectionalLight('#e6f4ec', 0.45);
   rim.position.set(6, 5, 7);
   scene.add(rim);
+  return null;
 }
 
 async function loadDeskModel(renderer) {
@@ -145,17 +167,18 @@ function createMissionMarker({ Mesh, MeshStandardMaterial, MeshBasicMaterial, Sp
   return { mesh, halo, anchors };
 }
 
-export async function createExpeditionView(host, canvas) {
+export async function createExpeditionView(host, canvas, options = {}) {
+  const cinema = Boolean(options?.cinema);
   const context = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' });
   if (!context) throw new Error('WebGL 2 unavailable');
   const three = await import('./vendor/three.module.js');
   const {
-    ACESFilmicToneMapping, PerspectiveCamera, PCFShadowMap, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
+    ACESFilmicToneMapping, DoubleSide, Group, Mesh, MeshBasicMaterial, PerspectiveCamera, PCFShadowMap, Raycaster, RingGeometry, Scene, Vector2, Vector3, WebGLRenderer,
   } = three;
 
   const renderer = new WebGLRenderer({ canvas, context });
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = cinema ? 1.06 : 1.02;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
 
@@ -166,7 +189,10 @@ export async function createExpeditionView(host, canvas) {
     // Blender source uses metres; scene layout uses decimetres.
     model.scale.setScalar(10);
     const woodMesh = model.getObjectByName('wood');
-    if (woodMesh) woodMesh.scale.set(2.2, 1, 2.8);
+    if (woodMesh) {
+      if (cinema) woodMesh.scale.set(4.2, 1, 4.4);
+      else woodMesh.scale.set(2.2, 1, 2.8);
+    }
     scene.updateMatrixWorld(true);
 
     const activities = activityNames.map(name => {
@@ -197,10 +223,32 @@ export async function createExpeditionView(host, canvas) {
       object.receiveShadow = true;
     });
 
-    lightStage(three, scene);
+    const lampLight = lightStage(three, scene, cinema);
     const { mesh: marker, halo, anchors } = createMissionMarker(three, model, model.getObjectByName('mission'));
 
-    const camera = new PerspectiveCamera(34, 16 / 9, 0.1, 70);
+    // Golden stamp-impact ripple ring over the passport cover (cinema mode)
+    let stampRipple = null;
+    if (cinema) {
+      const passportGroup = model.getObjectByName('passport');
+      if (passportGroup) {
+        stampRipple = new Group();
+        const ringMat = new MeshBasicMaterial({
+          color: '#f2bd6b',
+          transparent: true,
+          opacity: 0,
+          side: DoubleSide,
+          depthWrite: false,
+        });
+        const ringMesh = new Mesh(new RingGeometry(0.18, 0.27, 32), ringMat);
+        ringMesh.rotation.x = -Math.PI / 2;
+        stampRipple.add(ringMesh);
+        stampRipple.position.set(0, 0.24, 0);
+        stampRipple.userData.mat = ringMat;
+        passportGroup.add(stampRipple);
+      }
+    }
+
+    const camera = new PerspectiveCamera(cinema ? 32 : 34, 16 / 9, 0.1, 75);
     const currentPos = new Vector3(...cameraPresets.overview.pos);
     const currentLook = new Vector3(...cameraPresets.overview.look);
     const targetPos = currentPos.clone();
@@ -217,6 +265,7 @@ export async function createExpeditionView(host, canvas) {
     let aimX = 0;
     let aimY = 0;
     let stampAnim = -1; // -1 inactive, 0..1 active
+    let rippleTime = -1;
 
     function sampleMissionPosition(t, out) {
       const clamped = Math.max(0, Math.min(2, t));
@@ -233,7 +282,7 @@ export async function createExpeditionView(host, canvas) {
         const rawY = 50 - projected.y * 50;
         const pill = host.querySelector(`[data-hotspot="${name}"]`);
         const inFrame = rawX >= 14 && rawX <= 86 && rawY >= 20 && rawY <= 86;
-        const visibleInZoom = overviewMode || name === activeModel;
+        const visibleInZoom = cinema ? overviewMode : (overviewMode || name === activeModel);
         if (pill) pill.hidden = !(inFrame && visibleInZoom);
         host.style.setProperty('--desk-' + name + '-x', Math.max(12, Math.min(88, rawX)).toFixed(2) + '%');
         host.style.setProperty('--desk-' + name + '-y', Math.max(20, Math.min(86, rawY)).toFixed(2) + '%');
@@ -286,10 +335,10 @@ export async function createExpeditionView(host, canvas) {
         if (width < 1 || height < 1) return;
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(1.75, window.devicePixelRatio || 1));
+        renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
         renderer.setSize(width, height, false);
       },
-      setTargets({ activity, missionStep, overview, hover, pointerAim }) {
+      setTargets({ activity, missionStep, overview, hover, pointerAim, customCamera }) {
         activeModel = activityModels.get(activity) ?? activity ?? 'journal';
         targetMission = Math.max(0, Math.min(2, Number(missionStep) || 0));
         overviewMode = Boolean(overview);
@@ -298,9 +347,11 @@ export async function createExpeditionView(host, canvas) {
           aimX = pointerAim.x;
           aimY = pointerAim.y;
         }
-        const preset = cameraPresets[overviewMode ? 'overview' : (activeModel in cameraPresets ? activeModel : 'overview')];
-        targetPos.set(preset.pos[0] + aimX * 0.42, preset.pos[1] - aimY * 0.22, preset.pos[2] + aimY * 0.28);
-        targetLook.set(preset.look[0] + aimX * 0.12, preset.look[1], preset.look[2] + aimY * 0.08);
+        const preset = customCamera ?? cameraPresets[overviewMode ? 'overview' : (activeModel in cameraPresets ? activeModel : 'overview')];
+        const aimScaleX = cinema ? 0.56 : 0.42;
+        const aimScaleY = cinema ? 0.28 : 0.22;
+        targetPos.set(preset.pos[0] + aimX * aimScaleX, preset.pos[1] - aimY * aimScaleY, preset.pos[2] + aimY * 0.3);
+        targetLook.set(preset.look[0] + aimX * 0.14, preset.look[1], preset.look[2] + aimY * 0.08);
       },
       triggerStamp() {
         stampAnim = 0;
@@ -367,10 +418,36 @@ export async function createExpeditionView(host, canvas) {
         }
 
         if (stampAnim >= 0) {
+          const prevAnim = stampAnim;
           stampAnim = reducedMotion ? 1 : Math.min(1, stampAnim + dt / 1.05);
           applyStampAnim(stampAnim);
+          if (prevAnim < 0.47 && stampAnim >= 0.47 && stampRipple) {
+            rippleTime = 0;
+          }
           if (stampAnim >= 1) stampAnim = -1;
           else needsMore = true;
+        }
+
+        if (stampRipple && rippleTime >= 0) {
+          rippleTime += dt / 0.85;
+          const k = Math.min(1, rippleTime);
+          const scale = 0.7 + k * 2.1;
+          stampRipple.scale.set(scale, 1, scale);
+          stampRipple.userData.mat.opacity = (1 - k) * 0.85;
+          if (rippleTime >= 1) {
+            rippleTime = -1;
+            stampRipple.userData.mat.opacity = 0;
+          } else {
+            needsMore = true;
+          }
+        }
+
+        if (lampLight) {
+          lampLight.position.x += (currentLook.x - lampLight.position.x) * smooth;
+          lampLight.position.z += ((currentLook.z + 1.2) - lampLight.position.z) * smooth;
+          if (!reducedMotion) {
+            lampLight.intensity = 21 + Math.sin(nowSec * 1.4) * 1.2;
+          }
         }
 
         camera.updateMatrixWorld();

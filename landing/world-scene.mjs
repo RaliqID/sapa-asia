@@ -5,7 +5,7 @@ import {
   ShapeUtils, SRGBColorSpace, TextureLoader, Vector2, Vector3, WebGLRenderer,
 } from './vendor/three.module.js';
 import { coastSignature, terrainCaps } from './vendor/asia-relief-cap.mjs';
-import { createCloudBank, createExpeditionPlane } from './world-atmosphere.mjs';
+import { createCloudBank, createExpeditionPlane, createPropellerAudio } from './world-atmosphere.mjs';
 import { countrySilhouette, createCountryIndex, createSurfaceSampler, unwrapLongitude } from './world-country-geometry.mjs';
 
 const countriesUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.url);
@@ -454,6 +454,9 @@ export async function mountWorld(canvas) {
   const pickable = [surface, base];
   const cloudBank = createCloudBank(bCenterX, bCenterZ);
   const expeditionPlane = createExpeditionPlane(bCenterX, bCenterZ);
+  const planeAudio = createPropellerAudio();
+  const planePos = new Vector3();
+  const planeNdc = new Vector3();
   scene.add(cloudBank.group, expeditionPlane.group);
   const sampleSurface = createSurfaceSampler(terrain.land.getAttribute('position'), terrain.land.index);
   const allBordersMaterial = new LineBasicMaterial({
@@ -568,9 +571,65 @@ export async function mountWorld(canvas) {
   }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const audioBtn = document.getElementById('plane-audio-btn');
+  const audioLabel = audioBtn?.querySelector('.hud-audio-label');
   let planeVisible = true;
   let planeRaf = 0;
   let lastPlaneNow = 0;
+
+  function syncAudioButton() {
+    if (!audioBtn) return;
+    const on = planeAudio.isActive();
+    audioBtn.setAttribute('aria-pressed', String(on));
+    audioBtn.setAttribute('aria-label', on ? 'Matikan suara baling-baling pesawat' : 'Nyalakan suara baling-baling pesawat');
+    if (audioLabel) audioLabel.textContent = on ? 'Suara aktif' : 'Suara pesawat';
+  }
+
+  function updatePlaneAudioSpatial() {
+    if (!planeAudio.isActive()) return;
+    expeditionPlane.getPosition(planePos);
+    planeNdc.copy(planePos).project(camera);
+    const dist = camera.position.distanceTo(planePos);
+    const proximity = MathUtils.clamp(1 - (dist - 16) / 36, 0.15, 1);
+    const scrollFade = 1 - MathUtils.smoothstep(progress, 0.78, 1) * 0.72;
+    const visibleFactor = planeVisible && !document.hidden ? scrollFade : 0;
+    planeAudio.updateSpatial({
+      pan: planeNdc.x * 0.82,
+      proximity,
+      visibleFactor,
+    });
+  }
+
+  audioBtn?.addEventListener('click', async () => {
+    if (planeAudio.isActive()) {
+      planeAudio.disable(true);
+    } else {
+      await planeAudio.enable(true);
+      updatePlaneAudioSpatial();
+    }
+    syncAudioButton();
+  });
+
+  // Unlock soft propeller hum automatically on the visitor's first interaction over the hero
+  function unlockAudioOnGesture() {
+    if (disposed || reducedMotion.matches || planeAudio.isUserMuted() || !planeVisible) return;
+    planeAudio.enable(false).then((started) => {
+      if (started) {
+        updatePlaneAudioSpatial();
+        window.removeEventListener('pointerdown', unlockAudioOnGesture);
+        window.removeEventListener('keydown', unlockAudioOnGesture);
+        window.removeEventListener('wheel', unlockAudioOnGesture);
+      }
+    });
+  }
+  window.addEventListener('pointerdown', unlockAudioOnGesture, { passive: true });
+  window.addEventListener('keydown', unlockAudioOnGesture, { passive: true });
+  window.addEventListener('wheel', unlockAudioOnGesture, { passive: true });
+
+  function onVisibilityChange() {
+    updatePlaneAudioSpatial();
+  }
+  document.addEventListener('visibilitychange', onVisibilityChange);
 
   function tickPlane(now) {
     planeRaf = 0;
@@ -579,6 +638,7 @@ export async function mountWorld(canvas) {
     lastPlaneNow = now;
     expeditionPlane.update(dt);
     render();
+    updatePlaneAudioSpatial();
     planeRaf = requestAnimationFrame(tickPlane);
   }
 
@@ -594,18 +654,26 @@ export async function mountWorld(canvas) {
       planeVisible = entries.some((e) => e.isIntersecting);
       if (planeVisible) {
         startPlaneLoop();
-      } else if (planeRaf) {
-        cancelAnimationFrame(planeRaf);
-        planeRaf = 0;
+        updatePlaneAudioSpatial();
+      } else {
+        if (planeRaf) {
+          cancelAnimationFrame(planeRaf);
+          planeRaf = 0;
+        }
+        planeAudio.updateSpatial({ visibleFactor: 0 });
       }
     },
-    { rootMargin: '120px 0px' },
+    { rootMargin: '0px' },
   );
   planeObserver.observe(canvas);
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches && planeRaf) {
-      cancelAnimationFrame(planeRaf);
-      planeRaf = 0;
+    if (reducedMotion.matches) {
+      if (planeRaf) {
+        cancelAnimationFrame(planeRaf);
+        planeRaf = 0;
+      }
+      planeAudio.disable(false);
+      syncAudioButton();
     } else {
       startPlaneLoop();
     }
@@ -615,7 +683,7 @@ export async function mountWorld(canvas) {
     if (disposed) return;
     width = Math.max(1, canvas.clientWidth);
     height = Math.max(1, canvas.clientHeight);
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
     renderer.setSize(width, height, false);
   }
 
@@ -679,8 +747,13 @@ export async function mountWorld(canvas) {
       allBordersMaterial.dispose();
       if (planeRaf) cancelAnimationFrame(planeRaf);
       planeObserver.disconnect();
+      window.removeEventListener('pointerdown', unlockAudioOnGesture);
+      window.removeEventListener('keydown', unlockAudioOnGesture);
+      window.removeEventListener('wheel', unlockAudioOnGesture);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       cloudBank.dispose();
       expeditionPlane.dispose();
+      planeAudio.dispose();
       terrain.land.dispose();
       terrain.rock.dispose();
       surfaceMaterial.dispose();

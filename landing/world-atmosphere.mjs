@@ -1,9 +1,8 @@
 import {
-  BoxGeometry, BufferGeometry, CapsuleGeometry, CatmullRomCurve3, CircleGeometry, Color,
-  ConeGeometry, CylinderGeometry, DataTexture, DoubleSide, Float32BufferAttribute, Group,
-  Line, LineBasicMaterial, LinearFilter, MathUtils, Matrix4, Mesh, MeshBasicMaterial,
-  MeshStandardMaterial, Quaternion, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace,
-  Vector3,
+  BoxGeometry, CapsuleGeometry, CatmullRomCurve3, CircleGeometry, Color, ConeGeometry,
+  CylinderGeometry, DataTexture, DoubleSide, Group, LinearFilter, MathUtils, Matrix4, Mesh,
+  MeshBasicMaterial, MeshStandardMaterial, Quaternion, SphereGeometry, Sprite, SpriteMaterial,
+  SRGBColorSpace, Vector3,
 } from './vendor/three.module.js';
 
 const cloudForms = [
@@ -112,255 +111,474 @@ export function createCloudBank(centerX, centerZ) {
   };
 }
 
+export function createPropellerAudio() {
+  let ctx = null;
+  let masterGain = null;
+  let panner = null;
+  let engineOsc1 = null;
+  let engineOsc2 = null;
+  let engineFilter = null;
+  let noiseFilter = null;
+  let lfoOsc = null;
+  let running = false;
+  let desiredOn = false;
+  let userMuted = false;
+
+  function ensureGraph() {
+    if (ctx) return true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return false;
+    try {
+      ctx = new AudioCtx();
+
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0.0001;
+
+      panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      if (panner) {
+        masterGain.connect(panner);
+        panner.connect(ctx.destination);
+      } else {
+        masterGain.connect(ctx.destination);
+      }
+
+      // Layer 1: Warm vintage piston engine oscillators (low fundamental + 5th harmonic)
+      const chopGain = ctx.createGain();
+      chopGain.gain.value = 0.68;
+
+      engineFilter = ctx.createBiquadFilter();
+      engineFilter.type = 'lowpass';
+      engineFilter.frequency.value = 215;
+      engineFilter.Q.value = 2.0;
+
+      engineOsc1 = ctx.createOscillator();
+      engineOsc1.type = 'sawtooth';
+      engineOsc1.frequency.value = 54;
+      const g1 = ctx.createGain();
+      g1.gain.value = 0.34;
+      engineOsc1.connect(g1);
+      g1.connect(engineFilter);
+
+      engineOsc2 = ctx.createOscillator();
+      engineOsc2.type = 'triangle';
+      engineOsc2.frequency.value = 81;
+      const g2 = ctx.createGain();
+      g2.gain.value = 0.24;
+      engineOsc2.connect(g2);
+      g2.connect(engineFilter);
+
+      engineFilter.connect(chopGain);
+
+      // Layer 2: 3-blade propeller rhythmic amplitude modulation (~19 Hz chop)
+      lfoOsc = ctx.createOscillator();
+      lfoOsc.type = 'sine';
+      lfoOsc.frequency.value = 19.2;
+      const lfoDepth = ctx.createGain();
+      lfoDepth.gain.value = 0.28;
+      lfoOsc.connect(lfoDepth);
+      lfoDepth.connect(chopGain.gain);
+
+      chopGain.connect(masterGain);
+
+      // Layer 3: Soft propwash airflow noise
+      const bufferSize = Math.floor(ctx.sampleRate * 1.5);
+      const noiseBuf = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const out = noiseBuf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        last = (last + 0.06 * white) / 1.06;
+        out[i] = last * 2.4;
+      }
+      const noiseSrc = ctx.createBufferSource();
+      noiseSrc.buffer = noiseBuf;
+      noiseSrc.loop = true;
+
+      noiseFilter = ctx.createBiquadFilter();
+      noiseFilter.type = 'bandpass';
+      noiseFilter.frequency.value = 340;
+      noiseFilter.Q.value = 1.1;
+
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.value = 0.14;
+
+      noiseSrc.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(chopGain);
+
+      engineOsc1.start();
+      engineOsc2.start();
+      lfoOsc.start();
+      noiseSrc.start();
+      running = true;
+      return true;
+    } catch {
+      ctx = null;
+      return false;
+    }
+  }
+
+  function applyGain(targetVol, nowSec) {
+    if (!ctx || !masterGain) return;
+    const clamped = MathUtils.clamp(targetVol, 0.0001, 0.14);
+    masterGain.gain.setTargetAtTime(clamped, nowSec, 0.14);
+  }
+
+  return {
+    async enable(explicit = false) {
+      if (explicit) userMuted = false;
+      if (userMuted) return false;
+      if (!ensureGraph()) return false;
+      if (ctx.state === 'suspended') {
+        try {
+          await ctx.resume();
+        } catch {
+          return false;
+        }
+      }
+      desiredOn = true;
+      applyGain(0.08, ctx.currentTime);
+      return true;
+    },
+    disable(explicit = false) {
+      if (explicit) userMuted = true;
+      desiredOn = false;
+      if (ctx && masterGain) {
+        applyGain(0.0001, ctx.currentTime);
+      }
+    },
+    isActive() {
+      return desiredOn && running && ctx?.state === 'running';
+    },
+    isUserMuted() {
+      return userMuted;
+    },
+    updateSpatial({ pan = 0, proximity = 0.65, visibleFactor = 1 }) {
+      if (!ctx || !masterGain || !running) return;
+      const now = ctx.currentTime;
+      if (!desiredOn || visibleFactor <= 0.02 || ctx.state !== 'running') {
+        masterGain.gain.setTargetAtTime(0.0001, now, 0.12);
+        return;
+      }
+      const vol = (0.042 + proximity * 0.068) * visibleFactor;
+      masterGain.gain.setTargetAtTime(vol, now, 0.09);
+      if (panner) {
+        panner.pan.setTargetAtTime(MathUtils.clamp(pan, -0.82, 0.82), now, 0.08);
+      }
+      // Subtle Doppler pitch & filter shift as plane swoops closer
+      const pitchShift = 0.94 + proximity * 0.14;
+      engineOsc1.frequency.setTargetAtTime(54 * pitchShift, now, 0.12);
+      engineOsc2.frequency.setTargetAtTime(81 * pitchShift, now, 0.12);
+      engineFilter.frequency.setTargetAtTime(175 + proximity * 115, now, 0.12);
+      noiseFilter.frequency.setTargetAtTime(280 + proximity * 160, now, 0.12);
+    },
+    dispose() {
+      desiredOn = false;
+      running = false;
+      if (ctx) {
+        ctx.close().catch(() => {});
+        ctx = null;
+      }
+    },
+  };
+}
+
+function makeSmokePuffTexture() {
+  const size = 64;
+  const bytes = new Uint8Array(size * size * 4);
+  const lobes = [
+    [0.5, 0.5, 0.34, 1.0],
+    [0.37, 0.46, 0.24, 0.78],
+    [0.63, 0.47, 0.24, 0.76],
+    [0.48, 0.36, 0.23, 0.74],
+    [0.53, 0.62, 0.23, 0.72],
+  ];
+  for (let row = 0; row < size; row++) {
+    for (let col = 0; col < size; col++) {
+      const x = col / (size - 1);
+      const y = row / (size - 1);
+      let d = 0;
+      for (const [cx, cy, r, w] of lobes) {
+        const dist = Math.hypot(x - cx, y - cy) / r;
+        if (dist < 1) d = Math.max(d, (1 - dist * dist) * w);
+      }
+      const alpha = MathUtils.smoothstep(d, 0.04, 0.85);
+      const shade = MathUtils.lerp(0.88, 1.0, MathUtils.clamp(y * 0.6 + d * 0.5, 0, 1));
+      const idx = (row * size + col) * 4;
+      bytes[idx] = Math.round(255 * shade);
+      bytes[idx + 1] = Math.round(252 * shade);
+      bytes[idx + 2] = Math.round(244 * shade);
+      bytes[idx + 3] = Math.round(alpha * 255);
+    }
+  }
+  const tex = new DataTexture(bytes, size, size);
+  tex.colorSpace = SRGBColorSpace;
+  tex.minFilter = tex.magFilter = LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 export function createExpeditionPlane(centerX, centerZ) {
   const group = new Group();
-  group.name = 'Sapa Asia Expedition Propeller Plane';
+  group.name = 'Sapa Asia Red Propeller Plane';
 
   const geometries = [];
   const materials = [];
   const trackGeo = (g) => { geometries.push(g); return g; };
   const trackMat = (m) => { materials.push(m); return m; };
 
+  // Classic Expedition Crimson Red livery with vintage cream stripes & brass accents
+  const redMat = trackMat(new MeshStandardMaterial({ color: '#c4312b', roughness: 0.3, metalness: 0.12 }));
+  const redDeepMat = trackMat(new MeshStandardMaterial({ color: '#8f1f1b', roughness: 0.36, metalness: 0.16 }));
   const creamMat = trackMat(new MeshStandardMaterial({ color: '#fbf5e6', roughness: 0.34, metalness: 0.06 }));
-  const forestMat = trackMat(new MeshStandardMaterial({ color: '#17342b', roughness: 0.38, metalness: 0.14 }));
-  const amberMat = trackMat(new MeshStandardMaterial({ color: '#ebad57', roughness: 0.3, metalness: 0.24 }));
-  const brassMat = trackMat(new MeshStandardMaterial({ color: '#d4963a', roughness: 0.24, metalness: 0.55 }));
-  const glassMat = trackMat(new MeshStandardMaterial({ color: '#162d2a', roughness: 0.12, metalness: 0.48 }));
-  const darkMetalMat = trackMat(new MeshStandardMaterial({ color: '#1d2422', roughness: 0.46, metalness: 0.42 }));
-  const tireMat = trackMat(new MeshStandardMaterial({ color: '#1a1e1d', roughness: 0.88, metalness: 0.04 }));
+  const brassMat = trackMat(new MeshStandardMaterial({ color: '#e2a342', roughness: 0.24, metalness: 0.55 }));
+  const glassMat = trackMat(new MeshStandardMaterial({ color: '#16282a', roughness: 0.12, metalness: 0.5 }));
+  const darkMetalMat = trackMat(new MeshStandardMaterial({ color: '#1b2220', roughness: 0.44, metalness: 0.42 }));
+  const tireMat = trackMat(new MeshStandardMaterial({ color: '#191d1c', roughness: 0.88, metalness: 0.04 }));
   const propBlurMat = trackMat(new MeshBasicMaterial({
-    color: '#fffdf7', transparent: true, opacity: 0.22, side: DoubleSide, depthWrite: false,
+    color: '#fffdf7', transparent: true, opacity: 0.24, side: DoubleSide, depthWrite: false,
   }));
-  const portLightMat = trackMat(new MeshBasicMaterial({ color: '#e65040' }));
-  const starboardLightMat = trackMat(new MeshBasicMaterial({ color: '#39c77b' }));
+  const portLightMat = trackMat(new MeshBasicMaterial({ color: '#ff4e3e' }));
+  const starboardLightMat = trackMat(new MeshBasicMaterial({ color: '#39d17f' }));
 
   const plane = new Group();
-  plane.scale.setScalar(1.04);
+  plane.scale.setScalar(1.08);
 
-  // 1. Main Cabin Fuselage (boxy-rounded bush plane cabin + tapered rear boom)
-  const cabinBody = new Mesh(trackGeo(new BoxGeometry(0.32, 0.3, 0.72)), creamMat);
+  // 1. Main Cabin Fuselage (rich crimson red + vintage cream stripe)
+  const cabinBody = new Mesh(trackGeo(new BoxGeometry(0.33, 0.31, 0.74)), redMat);
   cabinBody.position.set(0, 0.02, 0.06);
   cabinBody.castShadow = true;
   plane.add(cabinBody);
 
-  // Rounded cabin roof fairing
-  const cabinRoof = new Mesh(trackGeo(new CylinderGeometry(0.16, 0.16, 0.72, 16)), creamMat);
+  const cabinRoof = new Mesh(trackGeo(new CylinderGeometry(0.165, 0.165, 0.74, 16)), redMat);
   cabinRoof.rotation.x = Math.PI / 2;
   cabinRoof.scale.set(1, 1, 0.58);
-  cabinRoof.position.set(0, 0.14, 0.06);
+  cabinRoof.position.set(0, 0.145, 0.06);
   plane.add(cabinRoof);
 
-  // Tapered rear fuselage boom
-  const rearBoom = new Mesh(trackGeo(new CylinderGeometry(0.065, 0.16, 0.92, 14)), creamMat);
+  const rearBoom = new Mesh(trackGeo(new CylinderGeometry(0.066, 0.162, 0.94, 14)), redMat);
   rearBoom.rotation.x = -Math.PI / 2;
   rearBoom.scale.set(0.95, 1, 1.06);
-  rearBoom.position.set(0, 0.02, -0.74);
+  rearBoom.position.set(0, 0.02, -0.75);
   rearBoom.castShadow = true;
   plane.add(rearBoom);
 
-  // Forest-green forward engine cowling + rounded intake nose
-  const cowling = new Mesh(trackGeo(new CylinderGeometry(0.125, 0.165, 0.4, 16)), forestMat);
+  // Deep crimson forward engine cowling + dark radial intake grille
+  const cowling = new Mesh(trackGeo(new CylinderGeometry(0.128, 0.168, 0.42, 16)), redDeepMat);
   cowling.rotation.x = Math.PI / 2;
-  cowling.position.set(0, 0.005, 0.6);
+  cowling.position.set(0, 0.005, 0.61);
   cowling.castShadow = true;
   plane.add(cowling);
 
-  const noseGrill = new Mesh(trackGeo(new CylinderGeometry(0.118, 0.125, 0.06, 16)), darkMetalMat);
+  const cowlingRing = new Mesh(trackGeo(new CylinderGeometry(0.169, 0.169, 0.055, 16)), creamMat);
+  cowlingRing.rotation.x = Math.PI / 2;
+  cowlingRing.position.set(0, 0.005, 0.43);
+  plane.add(cowlingRing);
+
+  const noseGrill = new Mesh(trackGeo(new CylinderGeometry(0.12, 0.128, 0.06, 16)), darkMetalMat);
   noseGrill.rotation.x = Math.PI / 2;
-  noseGrill.position.set(0, 0.005, 0.81);
+  noseGrill.position.set(0, 0.005, 0.82);
   plane.add(noseGrill);
 
-  // Twin side exhaust stubs on cowling
-  const exhaustGeo = trackGeo(new CylinderGeometry(0.018, 0.018, 0.16, 8));
+  // Twin side exhaust pipes
+  const exhaustGeo = trackGeo(new CylinderGeometry(0.019, 0.019, 0.17, 8));
   for (const side of [-1, 1]) {
     const pipe = new Mesh(exhaustGeo, darkMetalMat);
     pipe.rotation.z = side * 0.45;
     pipe.rotation.x = Math.PI / 2 - 0.18;
-    pipe.position.set(side * 0.15, -0.075, 0.56);
+    pipe.position.set(side * 0.155, -0.075, 0.57);
     plane.add(pipe);
   }
 
-  // Dual livery stripes running along both sides of fuselage
-  const sideStripeGeo = trackGeo(new BoxGeometry(0.335, 0.042, 0.74));
-  const amberStripe = new Mesh(sideStripeGeo, amberMat);
-  amberStripe.position.set(0, -0.035, 0.05);
-  plane.add(amberStripe);
+  // Vintage cream racing stripes along both sides of red fuselage
+  const sideStripe = new Mesh(trackGeo(new BoxGeometry(0.345, 0.048, 0.76)), creamMat);
+  sideStripe.position.set(0, -0.032, 0.05);
+  plane.add(sideStripe);
 
-  const boomStripe = new Mesh(trackGeo(new CylinderGeometry(0.072, 0.165, 0.86, 12)), amberMat);
+  const boomStripe = new Mesh(trackGeo(new CylinderGeometry(0.074, 0.168, 0.88, 12)), creamMat);
   boomStripe.rotation.x = -Math.PI / 2;
-  boomStripe.scale.set(1.01, 1, 0.24);
-  boomStripe.position.set(0, -0.02, -0.71);
+  boomStripe.scale.set(1.01, 1, 0.25);
+  boomStripe.position.set(0, -0.02, -0.72);
   plane.add(boomStripe);
 
   // 2. Panoramic Cockpit Windshield & 3 Side Cabin Windows per side
-  const windshield = new Mesh(trackGeo(new BoxGeometry(0.285, 0.15, 0.18)), glassMat);
-  windshield.position.set(0, 0.13, 0.39);
+  const windshield = new Mesh(trackGeo(new BoxGeometry(0.29, 0.155, 0.18)), glassMat);
+  windshield.position.set(0, 0.132, 0.39);
   windshield.rotation.x = -0.52;
   plane.add(windshield);
 
-  const windowGeo = trackGeo(new BoxGeometry(0.336, 0.11, 0.145));
+  const windowGeo = trackGeo(new BoxGeometry(0.346, 0.112, 0.148));
   for (const zPos of [0.22, 0.03, -0.15]) {
     const pane = new Mesh(windowGeo, glassMat);
-    pane.position.set(0, 0.075, zPos);
+    pane.position.set(0, 0.078, zPos);
     plane.add(pane);
   }
 
   // 3. Spinning 3-Blade Propeller Assembly + Motion Blur Disc
   const propHub = new Group();
-  propHub.position.set(0, 0.005, 0.86);
+  propHub.position.set(0, 0.005, 0.87);
 
-  const spinner = new Mesh(trackGeo(new ConeGeometry(0.068, 0.18, 16)), brassMat);
+  const spinner = new Mesh(trackGeo(new ConeGeometry(0.07, 0.19, 16)), brassMat);
   spinner.rotation.x = Math.PI / 2;
-  spinner.position.z = 0.06;
+  spinner.position.z = 0.065;
   propHub.add(spinner);
 
-  const bladeGeo = trackGeo(new BoxGeometry(0.052, 0.36, 0.016));
-  const bladeTipGeo = trackGeo(new BoxGeometry(0.048, 0.075, 0.018));
+  const bladeGeo = trackGeo(new BoxGeometry(0.056, 0.38, 0.017));
+  const bladeTipGeo = trackGeo(new BoxGeometry(0.052, 0.08, 0.019));
   for (let b = 0; b < 3; b++) {
     const bladePivot = new Group();
     bladePivot.rotation.z = (b * Math.PI * 2) / 3;
     const blade = new Mesh(bladeGeo, darkMetalMat);
-    blade.position.y = 0.2;
+    blade.position.y = 0.21;
     blade.rotation.y = 0.24;
-    const tip = new Mesh(bladeTipGeo, amberMat);
-    tip.position.y = 0.37;
+    const tip = new Mesh(bladeTipGeo, brassMat);
+    tip.position.y = 0.39;
     tip.rotation.y = 0.24;
     bladePivot.add(blade, tip);
     propHub.add(bladePivot);
   }
 
-  const propDisc = new Mesh(trackGeo(new CircleGeometry(0.41, 24)), propBlurMat);
+  const propDisc = new Mesh(trackGeo(new CircleGeometry(0.43, 24)), propBlurMat);
   propDisc.position.z = 0.01;
   propHub.add(propDisc);
   plane.add(propHub);
 
-  // 4. High-Mounted Expedition Main Wing + Flaps + Wingtips + Nav Lights + V-Struts
-  const mainWing = new Mesh(trackGeo(new BoxGeometry(2.38, 0.058, 0.44)), creamMat);
-  mainWing.position.set(0, 0.225, 0.1);
+  // 4. High-Mounted Crimson Main Wing + Cream Racing Bands + Flaps + Wingtips + V-Struts
+  const mainWing = new Mesh(trackGeo(new BoxGeometry(2.44, 0.06, 0.45)), redMat);
+  mainWing.position.set(0, 0.23, 0.1);
   mainWing.castShadow = true;
   plane.add(mainWing);
 
-  // Wing top amber expedition band & dark forest trailing-edge flaps
-  const wingStripe = new Mesh(trackGeo(new BoxGeometry(2.36, 0.062, 0.085)), forestMat);
-  wingStripe.position.set(0, 0.226, -0.085);
-  plane.add(wingStripe);
+  // Trailing-edge flaps in deep crimson & two cream roundel/band stripes on wings
+  const wingFlap = new Mesh(trackGeo(new BoxGeometry(2.42, 0.063, 0.085)), redDeepMat);
+  wingFlap.position.set(0, 0.231, -0.09);
+  plane.add(wingFlap);
 
-  const wingTipGeo = trackGeo(new CapsuleGeometry(0.036, 0.36, 6, 10));
-  const navLightGeo = trackGeo(new SphereGeometry(0.032, 10, 8));
-  const strutGeo = trackGeo(new CylinderGeometry(0.016, 0.016, 0.68, 8));
+  const wingBandGeo = trackGeo(new BoxGeometry(0.14, 0.065, 0.455));
+  const wingTipGeo = trackGeo(new CapsuleGeometry(0.038, 0.37, 6, 10));
+  const navLightGeo = trackGeo(new SphereGeometry(0.034, 10, 8));
+  const strutGeo = trackGeo(new CylinderGeometry(0.017, 0.017, 0.7, 8));
 
   for (const side of [-1, 1]) {
-    // Rounded amber wingtip fairings
-    const fairing = new Mesh(wingTipGeo, amberMat);
+    const band = new Mesh(wingBandGeo, creamMat);
+    band.position.set(side * 0.78, 0.232, 0.1);
+    plane.add(band);
+
+    const fairing = new Mesh(wingTipGeo, creamMat);
     fairing.rotation.x = Math.PI / 2;
-    fairing.position.set(side * 1.2, 0.225, 0.1);
+    fairing.position.set(side * 1.23, 0.23, 0.1);
     plane.add(fairing);
 
-    // Wingtip navigation light (red left / green right)
     const navLight = new Mesh(navLightGeo, side < 0 ? portLightMat : starboardLightMat);
-    navLight.position.set(side * 1.24, 0.228, 0.2);
+    navLight.position.set(side * 1.27, 0.234, 0.2);
     plane.add(navLight);
 
-    // Diagonal classic bush-plane wing strut (fuselage bottom -> mid wing)
-    const strut = new Mesh(strutGeo, forestMat);
-    strut.position.set(side * 0.43, 0.05, 0.12);
+    const strut = new Mesh(strutGeo, darkMetalMat);
+    strut.position.set(side * 0.44, 0.052, 0.12);
     strut.rotation.z = side * -1.04;
     plane.add(strut);
 
-    // Secondary rear strut brace
-    const rearStrut = new Mesh(strutGeo, forestMat);
+    const rearStrut = new Mesh(strutGeo, darkMetalMat);
     rearStrut.scale.set(0.78, 0.94, 0.78);
-    rearStrut.position.set(side * 0.41, 0.05, -0.02);
+    rearStrut.position.set(side * 0.42, 0.052, -0.02);
     rearStrut.rotation.z = side * -1.04;
     plane.add(rearStrut);
   }
 
-  // 5. Classic Empennage (Forest Vertical Fin + Amber Rudder + Cream Stabilizer)
-  const verticalFin = new Mesh(trackGeo(new BoxGeometry(0.044, 0.44, 0.34)), forestMat);
-  verticalFin.position.set(0, 0.24, -1.04);
+  // 5. Classic Empennage (Crimson Vertical Fin + Cream Rudder Stripe + Red Stabilizer)
+  const verticalFin = new Mesh(trackGeo(new BoxGeometry(0.046, 0.46, 0.35)), redMat);
+  verticalFin.position.set(0, 0.245, -1.05);
   verticalFin.rotation.x = -0.24;
   verticalFin.castShadow = true;
   plane.add(verticalFin);
 
-  const rudderTip = new Mesh(trackGeo(new BoxGeometry(0.05, 0.11, 0.3)), amberMat);
-  rudderTip.position.set(0, 0.37, -1.08);
+  const rudderTip = new Mesh(trackGeo(new BoxGeometry(0.052, 0.11, 0.31)), creamMat);
+  rudderTip.position.set(0, 0.38, -1.09);
   rudderTip.rotation.x = -0.24;
   plane.add(rudderTip);
 
-  const horizStab = new Mesh(trackGeo(new BoxGeometry(0.84, 0.036, 0.24)), creamMat);
-  horizStab.position.set(0, 0.075, -1.06);
+  const horizStab = new Mesh(trackGeo(new BoxGeometry(0.86, 0.038, 0.24)), redMat);
+  horizStab.position.set(0, 0.075, -1.07);
   horizStab.castShadow = true;
   plane.add(horizStab);
 
-  const elevatorEdge = new Mesh(trackGeo(new BoxGeometry(0.82, 0.038, 0.055)), forestMat);
-  elevatorEdge.position.set(0, 0.075, -1.16);
+  const elevatorEdge = new Mesh(trackGeo(new BoxGeometry(0.84, 0.04, 0.055)), creamMat);
+  elevatorEdge.position.set(0, 0.075, -1.17);
   plane.add(elevatorEdge);
 
-  // 6. Fixed Bush Landing Gear (angled struts + chunky tundra tires + tailwheel)
-  const gearLegGeo = trackGeo(new CylinderGeometry(0.018, 0.018, 0.36, 8));
-  const tireGeo = trackGeo(new CylinderGeometry(0.092, 0.092, 0.068, 16));
-  const hubGeo = trackGeo(new CylinderGeometry(0.042, 0.042, 0.074, 12));
+  // 6. Fixed Bush Landing Gear (angled struts + chunky tundra tires + brass hubs + tailwheel)
+  const gearLegGeo = trackGeo(new CylinderGeometry(0.019, 0.019, 0.37, 8));
+  const tireGeo = trackGeo(new CylinderGeometry(0.096, 0.096, 0.072, 16));
+  const hubGeo = trackGeo(new CylinderGeometry(0.045, 0.045, 0.078, 12));
 
   for (const side of [-1, 1]) {
-    const leg = new Mesh(gearLegGeo, forestMat);
-    leg.position.set(side * 0.2, -0.18, 0.24);
+    const leg = new Mesh(gearLegGeo, darkMetalMat);
+    leg.position.set(side * 0.2, -0.185, 0.24);
     leg.rotation.z = side * 0.48;
     plane.add(leg);
 
     const tire = new Mesh(tireGeo, tireMat);
     tire.rotation.z = Math.PI / 2;
-    tire.position.set(side * 0.3, -0.31, 0.26);
+    tire.position.set(side * 0.31, -0.32, 0.26);
     plane.add(tire);
 
     const wheelHub = new Mesh(hubGeo, brassMat);
     wheelHub.rotation.z = Math.PI / 2;
-    wheelHub.position.set(side * 0.3, -0.31, 0.26);
+    wheelHub.position.set(side * 0.31, -0.32, 0.26);
     plane.add(wheelHub);
   }
 
-  const tailWheel = new Mesh(trackGeo(new CylinderGeometry(0.038, 0.038, 0.032, 12)), tireMat);
+  const tailWheel = new Mesh(trackGeo(new CylinderGeometry(0.04, 0.04, 0.034, 12)), tireMat);
   tailWheel.rotation.z = Math.PI / 2;
-  tailWheel.position.set(0, -0.075, -1.14);
+  tailWheel.position.set(0, -0.075, -1.16);
   plane.add(tailWheel);
 
   group.add(plane);
 
-  // Sweeping high-altitude closed flight path gliding serenely above Asia & clouds
+  // Wide full-sky closed loop starting right in the LEFT open sky beside the Hero headline!
   const flightCurve = new CatmullRomCurve3(
     [
-      new Vector3(centerX - 1.5, 6.2, centerZ + 5.2),
-      new Vector3(centerX + 5.6, 5.8, centerZ + 6.8),
-      new Vector3(centerX + 10.8, 6.4, centerZ + 0.6),
-      new Vector3(centerX + 5.2, 7.0, centerZ - 6.0),
-      new Vector3(centerX - 4.8, 6.8, centerZ - 5.0),
-      new Vector3(centerX - 10.2, 6.0, centerZ + 0.8),
+      new Vector3(centerX - 11.4, 6.3, centerZ - 0.8),  // Start: LEFT open sky beside "Asia di atas awan"
+      new Vector3(centerX - 16.2, 5.7, centerZ + 4.8),  // Sweeping across lower-LEFT clouds
+      new Vector3(centerX - 6.2, 5.7, centerZ + 7.2),   // Gliding past Arabia & Indian Ocean
+      new Vector3(centerX + 5.8, 5.8, centerZ + 6.2),   // Nusantara / South China Sea (right)
+      new Vector3(centerX + 9.8, 6.3, centerZ + 0.0),   // Japan / East Asia (far right)
+      new Vector3(centerX + 2.2, 6.9, centerZ - 5.8),   // North Asia
+      new Vector3(centerX - 6.0, 6.8, centerZ - 4.6),   // Central/West Asia returning to left sky
     ],
     true,
     'centripetal',
     0.5,
   );
 
-  // Twin subtle air-wake trails streaming behind both wingtips
-  const TRAIL_POINTS = 40;
-  const TRAIL_SPAN = 0.1;
-  const contrailMat = trackMat(new LineBasicMaterial({
-    color: '#ffffff',
-    transparent: true,
-    opacity: 0.44,
-    depthWrite: false,
-  }));
-
-  function makeTrail() {
-    const geo = trackGeo(new BufferGeometry());
-    geo.setAttribute('position', new Float32BufferAttribute(new Float32Array(TRAIL_POINTS * 3), 3));
-    const line = new Line(geo, contrailMat);
-    line.frustumCulled = false;
-    group.add(line);
-    return { geo, line };
+  // Billowing fluffy 3D exhaust smoke puffs trailing behind the propeller plane
+  const PUFF_COUNT = 36;
+  const PUFF_LIFE = 2.6;
+  const PUFF_INTERVAL = 0.072;
+  const puffTexture = makeSmokePuffTexture();
+  const puffTint = new Color('#fffdf6');
+  const puffs = [];
+  for (let i = 0; i < PUFF_COUNT; i++) {
+    const mat = trackMat(new SpriteMaterial({
+      map: puffTexture,
+      color: puffTint,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      toneMapped: false,
+    }));
+    const sprite = new Sprite(mat);
+    sprite.visible = false;
+    group.add(sprite);
+    puffs.push({
+      sprite,
+      mat,
+      age: PUFF_LIFE + 1,
+      vel: new Vector3(),
+      baseScale: 0.24,
+      maxScale: 1.05,
+    });
   }
-
-  const trailLeft = makeTrail();
-  const trailRight = makeTrail();
 
   const pos = new Vector3();
   const tangent = new Vector3();
@@ -372,12 +590,56 @@ export function createExpeditionPlane(centerX, centerZ) {
   const targetQuat = new Quaternion();
   const rollQuat = new Quaternion();
   const zAxis = new Vector3(0, 0, 1);
-  const trailSample = new Vector3();
-  const trailTang = new Vector3();
-  const trailSide = new Vector3();
+  const emitPos = new Vector3();
+  const emitTang = new Vector3();
+  const emitSide = new Vector3();
 
-  let phase = 0.04;
+  let phase = 0.0;
   let propAngle = 0;
+  let emitTimer = 0;
+  let nextPuffIdx = 0;
+  let trailFade = 1;
+
+  function spawnPuffAt(origin, dir, initialAge = 0) {
+    const puff = puffs[nextPuffIdx];
+    nextPuffIdx = (nextPuffIdx + 1) % PUFF_COUNT;
+    const jitter = (nextPuffIdx % 5 - 2) * 0.032;
+    emitSide.crossVectors(dir, upVec).normalize();
+
+    puff.age = initialAge;
+    puff.baseScale = 0.26 + (nextPuffIdx % 3) * 0.04;
+    puff.maxScale = 0.98 + (nextPuffIdx % 4) * 0.14;
+    puff.vel.set(
+      -dir.x * 0.28 + emitSide.x * jitter * 4,
+      0.16 + (nextPuffIdx % 3) * 0.04,
+      -dir.z * 0.28 + emitSide.z * jitter * 4,
+    );
+
+    // Emit just behind the tail/exhaust with organic drift already applied if pre-seeded
+    puff.sprite.position.set(
+      origin.x - dir.x * 1.15 + emitSide.x * jitter + puff.vel.x * initialAge,
+      origin.y - 0.04 + puff.vel.y * initialAge,
+      origin.z - dir.z * 1.15 + emitSide.z * jitter + puff.vel.z * initialAge,
+    );
+    puff.sprite.visible = true;
+    applyPuffVisual(puff);
+  }
+
+  function applyPuffVisual(puff) {
+    if (puff.age >= PUFF_LIFE) {
+      puff.sprite.visible = false;
+      puff.mat.opacity = 0;
+      return;
+    }
+    const t = puff.age / PUFF_LIFE;
+    const easeGrow = 1 - Math.pow(1 - t, 2.2);
+    const scale = MathUtils.lerp(puff.baseScale, puff.maxScale, easeGrow);
+    const fadeIn = MathUtils.smoothstep(t, 0, 0.09);
+    const fadeOut = 1 - MathUtils.smoothstep(t, 0.18, 1);
+    puff.sprite.scale.set(scale, scale * 0.88, 1);
+    puff.mat.opacity = 0.78 * fadeIn * fadeOut * trailFade;
+    puff.sprite.visible = puff.mat.opacity > 0.01;
+  }
 
   function updateTransform(t) {
     const u = ((t % 1) + 1) % 1;
@@ -386,7 +648,7 @@ export function createExpeditionPlane(centerX, centerZ) {
     flightCurve.getTangentAt((u + 0.015) % 1, nextTangent).normalize();
 
     crossVec.crossVectors(tangent, nextTangent);
-    const bank = MathUtils.clamp(crossVec.y * 16, -0.5, 0.5);
+    const bank = MathUtils.clamp(crossVec.y * 15, -0.54, 0.54);
 
     plane.position.copy(pos);
     lookTarget.copy(pos).add(tangent);
@@ -396,43 +658,59 @@ export function createExpeditionPlane(centerX, centerZ) {
     plane.quaternion.copy(targetQuat).multiply(rollQuat);
 
     propHub.rotation.z = propAngle;
+  }
 
-    const leftArr = trailLeft.geo.attributes.position.array;
-    const rightArr = trailRight.geo.attributes.position.array;
-    for (let i = 0; i < TRAIL_POINTS; i++) {
-      const frac = i / (TRAIL_POINTS - 1);
-      const su = ((u - frac * TRAIL_SPAN) % 1 + 1) % 1;
-      flightCurve.getPointAt(su, trailSample);
-      flightCurve.getTangentAt(su, trailTang).normalize();
-      trailSide.crossVectors(trailTang, upVec).normalize();
-      const spread = 1.18 + frac * 0.2;
-      const lift = 0.22 - frac * 0.14;
-      const idx = i * 3;
-      leftArr[idx] = trailSample.x - trailSide.x * spread;
-      leftArr[idx + 1] = trailSample.y + lift;
-      leftArr[idx + 2] = trailSample.z - trailSide.z * spread;
-      rightArr[idx] = trailSample.x + trailSide.x * spread;
-      rightArr[idx + 1] = trailSample.y + lift;
-      rightArr[idx + 2] = trailSample.z + trailSide.z * spread;
+  // Pre-seed initial smoke puff ribbon so frame 1 already shows fluffy exhaust trail
+  function seedInitialPuffs() {
+    for (let i = PUFF_COUNT - 1; i >= 1; i--) {
+      const age = i * PUFF_INTERVAL;
+      if (age >= PUFF_LIFE) continue;
+      const pastPhase = ((phase - age * 0.036) % 1 + 1) % 1;
+      flightCurve.getPointAt(pastPhase, emitPos);
+      flightCurve.getTangentAt(pastPhase, emitTang).normalize();
+      spawnPuffAt(emitPos, emitTang, age);
     }
-    trailLeft.geo.attributes.position.needsUpdate = true;
-    trailRight.geo.attributes.position.needsUpdate = true;
   }
 
   updateTransform(phase);
+  seedInitialPuffs();
 
   return {
     group,
-    update(dt) {
-      phase = (phase + dt * 0.022) % 1;
-      propAngle = (propAngle + dt * 34) % (Math.PI * 2);
+    getPosition(target) {
+      return target.copy(plane.position);
+    },
+    setPhase(u) {
+      phase = ((u % 1) + 1) % 1;
       updateTransform(phase);
     },
+    update(dt) {
+      phase = (phase + dt * 0.036) % 1;
+      propAngle = (propAngle + dt * 38) % (Math.PI * 2);
+      updateTransform(phase);
+
+      for (const puff of puffs) {
+        if (puff.age < PUFF_LIFE) {
+          puff.age += dt;
+          puff.sprite.position.addScaledVector(puff.vel, dt);
+          applyPuffVisual(puff);
+        }
+      }
+
+      emitTimer += dt;
+      while (emitTimer >= PUFF_INTERVAL) {
+        emitTimer -= PUFF_INTERVAL;
+        spawnPuffAt(pos, tangent, 0);
+      }
+    },
     setProgress(progress) {
-      const fade = 1 - MathUtils.smoothstep(progress, 0.72, 0.96) * 0.45;
-      contrailMat.opacity = 0.44 * fade;
+      trailFade = 1 - MathUtils.smoothstep(progress, 0.72, 0.96) * 0.55;
+      for (const puff of puffs) {
+        if (puff.age < PUFF_LIFE) applyPuffVisual(puff);
+      }
     },
     dispose() {
+      puffTexture.dispose();
       for (const g of geometries) g.dispose();
       for (const m of materials) m.dispose();
     },

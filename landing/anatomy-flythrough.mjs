@@ -72,10 +72,11 @@ const FLY_STOPS = [
     copy: 'Punggung pegunungan Himalaya yang menaungi lembah sungai dan aksara kuno.',
     profileHref: '/profil/nepal',
     profileLabel: 'Profil Nepal →',
-    photos: null,
-    platePath: 'M12 92 L78 44 L126 68 L178 20 L268 92',
-    plateLabel: 'Punggung Himalaya · 8.848 m',
-    plateCountries: 'Nepal · India · Bhutan · Sri Lanka · Maladewa · Bangladesh · Pakistan · Iran · Afganistan',
+    photos: [
+      { src: '/landing/media/regions/himalaya-nepal.jpg', title: 'Puncak Everest & Lhotse · Nepal' },
+      { src: '/landing/media/regions/taj-mahal.jpg', title: 'Taj Mahal · Agra, India' },
+      { src: '/landing/media/regions/paro-bhutan.jpg', title: 'Biara Paro Taktsang · Bhutan' },
+    ],
     lon: 85.3,
     lat: 27.8,
     eyeOffset: [1.3, 3.1, 4.65],
@@ -98,10 +99,11 @@ const FLY_STOPS = [
     copy: 'Stepa luas dan kota persinggahan Jalur Sutra di jantung daratan Eurasia.',
     profileHref: '/profil/uzbekistan',
     profileLabel: 'Profil Uzbekistan →',
-    photos: null,
-    platePath: 'M16 78 Q78 36 140 62 T264 42',
-    plateLabel: 'Koridor Jalur Sutra & Stepa',
-    plateCountries: 'Kazakhstan · Uzbekistan · Kirgizstan · Tajikistan · Turkmenistan',
+    photos: [
+      { src: '/landing/media/regions/registan-uzbekistan.jpg', title: 'Alun-Alun Registan · Samarkand, Uzbekistan' },
+      { src: '/landing/media/regions/almaty-kazakhstan.jpg', title: 'Danau Big Almaty · Kazakhstan' },
+      { src: '/landing/media/regions/tianshan-kyrgyzstan.jpg', title: 'Danau Issyk-Kul & Tian Shan · Kirgizstan' },
+    ],
     lon: 66.8,
     lat: 42.5,
     eyeOffset: [1.1, 3.65, 5.1],
@@ -254,6 +256,12 @@ export function mountAnatomyFlythrough() {
   const canvas = document.getElementById('anatomy-canvas');
   if (!section || !canvas) return;
 
+  const stickyEl = section.querySelector('.fly-sticky');
+  const exitGate = document.getElementById('how-exit-gate');
+  const gateProgressCircle = document.getElementById('how-gate-progress');
+  const gateCaptionEl = document.getElementById('how-gate-caption');
+  const GATE_CIRCUMFERENCE = 150.8;
+
   const pinsHost = document.getElementById('fly-pins');
   const stepEl = document.getElementById('fly-step-badge');
   const countEl = document.getElementById('fly-count');
@@ -283,8 +291,28 @@ export function mountAnatomyFlythrough() {
   let smoothProgress = 0;
   let mounted = false;
   let visible = false;
+  let sheetVisible = false;
+  let cachedHeaderH = 76;
+  let cachedCardRight = 460;
+  let cachedCardTop = 360;
   let rafId = 0;
   let sceneState = null;
+
+  function refreshCachedMetrics() {
+    cachedHeaderH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64;
+    if (cardEl && canvas) {
+      const cRect = canvas.getBoundingClientRect();
+      const cardRect = cardEl.getBoundingClientRect();
+      if (cardRect.width > 0) {
+        cachedCardRight = Math.max(0, cardRect.right - cRect.left);
+        cachedCardTop = Math.max(110, cardRect.top - cRect.top);
+      }
+    }
+    for (const rec of pinRecords) {
+      rec.halfW = (rec.el.offsetWidth || 140) * 0.5;
+      rec.pinH = rec.el.offsetHeight || 28;
+    }
+  }
 
   const pinRecords = [];
   if (pinsHost) {
@@ -307,7 +335,7 @@ export function mountAnatomyFlythrough() {
 
         el.append(dot, script, place);
         pinsHost.appendChild(el);
-        pinRecords.push({ el, stopIdx, pin, worldPos: new Vector3() });
+        pinRecords.push({ el, stopIdx, pin, worldPos: new Vector3(), halfW: 70, pinH: 28 });
       });
     });
   }
@@ -405,21 +433,109 @@ export function mountAnatomyFlythrough() {
     }
   }
 
-  function computeScrollProgress() {
+  function getStageMetrics() {
     const rect = section.getBoundingClientRect();
     const vh = window.innerHeight || 800;
-    const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64;
-    const travel = Math.max(1, rect.height - (vh - headerH));
-    return MathUtils.clamp((headerH - rect.top) / travel, 0, 1);
+    const headerH = cachedHeaderH;
+    const stageH = Math.max(320, vh - headerH);
+    const totalTravel = Math.max(1, rect.height - stageH);
+    if (reducedMotion.matches) {
+      return { rect, headerH, stageH, totalTravel, holdPx: 0, revealEndPx: 0, flySpan: totalTravel };
+    }
+    const holdPx = Math.round(stageH * 0.56);
+    const revealEndPx = Math.round(holdPx + stageH * 0.94);
+    const flySpan = Math.max(1, totalTravel - revealEndPx);
+    return { rect, headerH, stageH, totalTravel, holdPx, revealEndPx, flySpan };
+  }
+
+  window.__sapaFlyRevealOffset = () => getStageMetrics().revealEndPx;
+
+  let lastRiseKey = '';
+  let lastCaption = '';
+
+  function applyCurtainReveal(metrics) {
+    const raw = metrics.headerH - metrics.rect.top;
+    if (reducedMotion.matches) {
+      window.__sapaScrollDamping = 1;
+      sheetVisible = true;
+      stickyEl?.style.setProperty('--fly-rise', '0%');
+      stickyEl?.style.setProperty('--fly-sheet-radius', '0px');
+      section.dataset.revealed = 'true';
+      section.dataset.settled = 'true';
+      return MathUtils.clamp(raw / metrics.totalTravel, 0, 1);
+    }
+
+    const chargeT = metrics.holdPx > 0 ? MathUtils.clamp(raw / metrics.holdPx, 0, 1) : 1;
+    window.__sapaGateCharge = chargeT;
+    const riseSpan = Math.max(1, metrics.revealEndPx - metrics.holdPx);
+    const riseLinear = MathUtils.clamp((raw - metrics.holdPx) / riseSpan, 0, 1);
+    const riseEased = smoothstep(riseLinear);
+
+    if (raw > -24 && raw < metrics.holdPx) {
+      window.__sapaScrollDamping = 0.42;
+    } else if (raw >= metrics.holdPx && raw < metrics.revealEndPx) {
+      window.__sapaScrollDamping = MathUtils.lerp(0.55, 1, riseLinear);
+    } else {
+      window.__sapaScrollDamping = 1;
+    }
+
+    if (gateProgressCircle) {
+      gateProgressCircle.style.strokeDashoffset = (GATE_CIRCUMFERENCE * (1 - chargeT)).toFixed(1);
+    }
+    if (exitGate) {
+      const charging = String(raw > 4 && riseLinear < 0.12);
+      if (exitGate.dataset.charging !== charging) exitGate.dataset.charging = charging;
+    }
+    if (gateCaptionEl) {
+      const nextCap = chargeT >= 0.85
+        ? 'Membuka 5 Kawasan Asia…'
+        : chargeT > 0.08
+          ? 'Terus gulir ke bawah…'
+          : 'Gulir terus untuk membuka 5 Kawasan Asia';
+      if (nextCap !== lastCaption) {
+        lastCaption = nextCap;
+        gateCaptionEl.textContent = nextCap;
+      }
+    }
+
+    const risePercent = (1 - riseEased) * 102;
+    const sheetRadius = Math.round((1 - riseEased) * 26);
+    const riseKey = `${risePercent.toFixed(2)}|${sheetRadius}`;
+    if (stickyEl && riseKey !== lastRiseKey) {
+      lastRiseKey = riseKey;
+      stickyEl.style.setProperty('--fly-rise', `${risePercent.toFixed(2)}%`);
+      stickyEl.style.setProperty('--fly-sheet-radius', `${sheetRadius}px`);
+    }
+
+    const nowRevealed = riseLinear > 0.004;
+    if (nowRevealed && !sheetVisible) {
+      sheetVisible = true;
+      refreshCachedMetrics();
+      sceneState?.renderAt(smoothProgress, performance.now());
+    } else if (!nowRevealed && sheetVisible) {
+      sheetVisible = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    const revStr = String(riseLinear > 0.06);
+    const setStr = String(riseLinear >= 0.985);
+    if (section.dataset.revealed !== revStr) section.dataset.revealed = revStr;
+    if (section.dataset.settled !== setStr) section.dataset.settled = setStr;
+
+    return MathUtils.clamp((raw - metrics.revealEndPx) / metrics.flySpan, 0, 1);
+  }
+
+  function computeScrollProgress() {
+    return applyCurtainReveal(getStageMetrics());
   }
 
   function scrollToStop(index) {
-    const rect = section.getBoundingClientRect();
-    const vh = window.innerHeight || 800;
-    const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64;
-    const travel = Math.max(1, rect.height - (vh - headerH));
+    const m = getStageMetrics();
     const ratio = index / Math.max(1, FLY_STOPS.length - 1);
-    const destTop = window.scrollY + rect.top - headerH + ratio * travel;
+    const destTop = window.scrollY + m.rect.top - m.headerH + m.revealEndPx + ratio * m.flySpan;
     if (!reducedMotion.matches && typeof window.__sapaSmoothScrollTo === 'function') {
       window.__sapaSmoothScrollTo(destTop);
       return;
@@ -552,10 +668,11 @@ export function mountAnatomyFlythrough() {
         const rect = canvas.getBoundingClientRect();
         viewW = Math.max(1, Math.round(rect.width));
         viewH = Math.max(1, Math.round(rect.height));
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(viewW, viewH, false);
         camera.aspect = viewW / viewH;
         camera.updateProjectionMatrix();
+        refreshCachedMetrics();
       }
 
       const ro = new ResizeObserver(() => {
@@ -568,38 +685,31 @@ export function mountAnatomyFlythrough() {
       function updateProjectedPins(scaled) {
         if (!pinRecords.length) return;
         const isNarrow = viewW < 760;
-        const canvasRect = canvas.getBoundingClientRect();
-        const cardRect = cardEl ? cardEl.getBoundingClientRect() : null;
-        const cardRightLocal = cardRect ? Math.max(0, cardRect.right - canvasRect.left) : Math.min(viewW * 0.42, 480);
-        const cardTopLocal = cardRect ? Math.max(110, cardRect.top - canvasRect.top) : viewH * 0.46;
-
-        const safeLeft = isNarrow ? 12 : cardRightLocal + 16;
+        const safeLeft = isNarrow ? 12 : cachedCardRight + 16;
         const safeRight = viewW - 12;
         const safeTop = isNarrow ? 54 : 64;
-        const safeBottom = isNarrow ? cardTopLocal - 10 : viewH - 84;
+        const safeBottom = isNarrow ? cachedCardTop - 10 : viewH - 84;
 
         for (const rec of pinRecords) {
           const dist = Math.abs(scaled - rec.stopIdx);
           if (dist > 0.7) {
-            rec.el.style.opacity = '0';
+            if (rec.el.style.opacity !== '0') rec.el.style.opacity = '0';
             continue;
           }
 
           proj.copy(rec.worldPos).project(camera);
           if (proj.z < -1 || proj.z > 1) {
-            rec.el.style.opacity = '0';
+            if (rec.el.style.opacity !== '0') rec.el.style.opacity = '0';
             continue;
           }
 
           const sx = (proj.x * 0.5 + 0.5) * viewW;
           const sy = (-proj.y * 0.5 + 0.5) * viewH;
-          const halfW = (rec.el.offsetWidth || 140) * 0.5;
-          const pinH = rec.el.offsetHeight || 28;
 
           const inSafeZone =
-            sx - halfW >= safeLeft &&
-            sx + halfW <= safeRight &&
-            sy - pinH >= safeTop &&
+            sx - rec.halfW >= safeLeft &&
+            sx + rec.halfW <= safeRight &&
+            sy - rec.pinH >= safeTop &&
             sy <= safeBottom;
           const fade = MathUtils.clamp(1 - dist / 0.7, 0, 1);
           const opacity = inSafeZone ? fade * (rec.pin.primary ? 1 : 0.85) : 0;
@@ -691,14 +801,14 @@ export function mountAnatomyFlythrough() {
 
   function frame(now) {
     rafId = 0;
-    if (!visible) return;
+    if (!visible || !sheetVisible) return;
     const dt = lastNow ? Math.min(0.08, Math.max(0.008, (now - lastNow) / 1000)) : 0.016;
     lastNow = now;
     const diff = targetProgress - smoothProgress;
     if (reducedMotion.matches) {
       smoothProgress = targetProgress;
     } else {
-      const alpha = 1 - Math.exp(-dt * 8.5);
+      const alpha = 1 - Math.exp(-dt * 14);
       smoothProgress += diff * alpha;
       if (Math.abs(diff) < 0.0004) smoothProgress = targetProgress;
     }
@@ -711,13 +821,16 @@ export function mountAnatomyFlythrough() {
     updateCard(nearestIdx, smoothProgress);
     sceneState?.renderAt(smoothProgress, now);
 
-    if (!reducedMotion.matches || Math.abs(targetProgress - smoothProgress) > 0.0005) {
+    // Only keep RAF running while camera is actively moving (or gentle drift when settled), never while hidden!
+    if (Math.abs(targetProgress - smoothProgress) > 0.0005) {
       rafId = requestAnimationFrame(frame);
+    } else {
+      lastNow = 0;
     }
   }
 
   function scheduleLoop() {
-    if (!rafId && visible) rafId = requestAnimationFrame(frame);
+    if (!rafId && visible && sheetVisible) rafId = requestAnimationFrame(frame);
   }
 
   function onScroll() {
@@ -738,7 +851,7 @@ export function mountAnatomyFlythrough() {
         preloadObserver.disconnect();
       }
     },
-    { rootMargin: '650px 0px' },
+    { rootMargin: '320px 0px' },
   );
   preloadObserver.observe(section);
 
@@ -754,15 +867,29 @@ export function mountAnatomyFlythrough() {
         rafId = 0;
       }
     },
-    { rootMargin: '120px 0px' },
+    { rootMargin: '0px' },
   );
   activeObserver.observe(section);
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    refreshCachedMetrics();
+    onScroll();
+  }, { passive: true });
   reducedMotion.addEventListener('change', onScroll);
 
+  refreshCachedMetrics();
   targetProgress = computeScrollProgress();
   smoothProgress = targetProgress;
   updateCard(0, targetProgress);
+
+  if (location.hash === '#anatomi-asia' && !reducedMotion.matches) {
+    requestAnimationFrame(() => {
+      const m = getStageMetrics();
+      if (m.headerH - m.rect.top < m.revealEndPx) {
+        window.scrollTo({ top: window.scrollY + m.rect.top - m.headerH + m.revealEndPx, behavior: 'instant' });
+        onScroll();
+      }
+    });
+  }
 }
