@@ -1,0 +1,111 @@
+{
+  "id": "KGZ",
+  "summary": "Di Osh, gunung Sulaiman-Too menjulang di atas kota yang tumbuh di persimpangan Jalur Sutra. Lihat bagaimana jalur dan tempat suci mengikuti bentuk lerengnya, lalu kenali motif pada karpet shyrdak.",
+  "location": {
+    "name": "Gunung Sulaiman-Too, Osh",
+    "coordinates": [
+      72.7827778,
+      40.5311111
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1230/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Bishkek",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+    },
+    {
+      "label": "Bahasa negara",
+      "value": "Kirgiz",
+      "sourceUrl": "https://egov.kg/en/about-country"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Som Kirgizstan (KGS)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Gunung suci di tengah Osh",
+      "body": "Dari lereng Sulaiman-Too, permukiman Osh terlihat membentang hingga Lembah Fergana. Jalur di gunung menghubungkan tempat pemujaan serta lokasi gambar yang dipahat pada batu. UNESCO mencatat bahwa tradisi yang berkaitan dengan gunung ini telah berkembang selama berabad-abad, dengan praktik yang kemudian berbaur dengan tradisi Islam.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1230/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Mengenali pola pada shyrdak",
+      "body": "Shyrdak adalah karpet dari wol yang dipadatkan menjadi kain tebal. Di sebuah rumah di Kyzyl-Jar, pola merah, jingga, dan biru kehijauan terlihat saling mengisi. Pembuatan karpet melibatkan kerja bersama. Perajin yang berpengalaman mengajarkan pilihan warna, bentuk, dan teknik kepada generasi berikutnya.",
+      "sourceUrl": "https://ich.unesco.org/doc/src/2003_Convention-USL-2012%2B2013-EN.pdf#page=40",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Satu sapaan sopan di Osh",
+      "phrase": {
+        "script": "Саламатсызбы?",
+        "meaning": "Halo, dalam bentuk sopan",
+        "lang": "ky-Cyrl"
+      },
+      "body": "Saat memulai percakapan di bazar, sapa satu orang dengan “Саламатсызбы?”. Materi bahasa Kirgiz dari Peace Corps memakai bentuk ini saat menyapa orang yang belum dikenal atau orang yang lebih tua. Mereka dapat membalas dengan ungkapan yang sama.",
+      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/kyrgyzrepublic/KY_Kyrgyz_Language_Lessons.pdf#page=3",
+      "sourceName": "Basic Language Lessons for Kyrgyz, Peace Corps"
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/KGZ/museum.webp",
+      "alt": "Lereng batu Sulaiman-Too menjulang di atas fasad melengkung museum gua",
+      "caption": "Lereng Sulaiman-Too dan museum arkeologi, Osh",
+      "author": "Adam Harangozó",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Historical_and_Archaeological_Museum_Complex_Sulayman_in_Osh.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi 960 px dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/KGZ/osh-view.webp",
+      "alt": "Pemandangan Kota Osh dan Masjid Sulaiman-Too dari lereng gunung",
+      "caption": "Kota Osh dilihat dari Sulaiman-Too",
+      "author": "Radosław Botev / Fundacja Nomos",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osh_from_Sulaiman_Too_mountain_with_view_to_Sulaiman-Too_Mosque_Kyrgyzstan.jpg",
+      "license": "CC BY 3.0 PL",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/KGZ/shyrdak.webp",
+      "alt": "Karpet shyrdak bermotif berulang dengan warna merah, jingga, biru kehijauan, dan krem",
+      "caption": "Shyrdak di sebuah rumah di Kyzyl-Jar, Distrik Aksy",
+      "author": "Firespeaker",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 820,
+      "height": 615,
+      "modification": "Diperkecil ke lebar 820 px dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/KGZ/jayma.webp",
+      "alt": "Manekin berpakaian warna-warni tersusun di dekat deretan stan Bazar Jayma",
+      "caption": "Deretan pakaian di Bazar Jayma, Osh",
+      "author": "Bgag",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jayma_Bazaar,_Osh.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 820,
+      "height": 543,
+      "modification": "Diperkecil ke lebar 820 px dan dikonversi ke WebP",
+      "chapter": "frasa"
+    }
+  ]
+}

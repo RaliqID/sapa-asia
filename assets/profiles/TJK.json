@@ -1,0 +1,113 @@
+{
+  "id": "TJK",
+  "summary": "Di Lembah Zarafshan, atap pelindung menaungi sisa bangunan Sarazm, salah satu permukiman awal Asia Tengah. Ikuti kisahnya hingga meja makan bersama dan pasar Panjakent, tempat satu sapaan Tajik bisa membuka percakapan.",
+  "location": {
+    "name": "Panjakent, Lembah Zarafshan",
+    "coordinates": [
+      67.614146,
+      39.496169
+    ],
+    "sourceUrl": "https://open.unep.org/docs/gef/PIR/3211_PIR_UNEP_2024_Tajikistan_IMP_BS.pdf#page=38",
+    "sourceName": "United Nations Environment Programme"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Dushanbe",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tj.html"
+    },
+    {
+      "label": "Bahasa negara",
+      "value": "Tajik",
+      "sourceUrl": "https://www.mfa.tj/en/main/view/70/constitution-of-the-republic-of-tajikistan"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Somoni (TJS)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tj.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Membaca jejak Sarazm",
+      "body": "Sisa dinding tanah di bawah atap pelindung memperlihatkan susunan ruang yang pernah dihuni di Sarazm. UNESCO menempatkan perkembangan permukiman ini dari milenium keempat hingga akhir milenium ketiga SM dan mencatat pertukaran yang menjangkau wilayah jauh di luar lembah. Salah satu benda yang ditemukan di Sarazm ialah segel silinder dengan gambar hewan sejenis sapi.",
+      "sourceUrl": "https://whc.unesco.org/en/decisions/2635/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Oshi palav untuk makan bersama",
+      "body": "Oshi palav memadukan nasi, sayuran, daging, dan bumbu. Hidangan ini dapat dimakan sehari-hari, disiapkan untuk acara bersama dan perayaan. Di Tajikistan, pengetahuan memasaknya diteruskan dalam keluarga dan dari juru masak berpengalaman kepada muridnya.",
+      "sourceUrl": "https://ich.unesco.org/en/Decisions/11.COM/10.b.33",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Membuka percakapan di pasar",
+      "phrase": {
+        "script": "Салом!",
+        "reading": "Salom!",
+        "meaning": "Halo!",
+        "lang": "tg-Cyrl",
+        "readingLang": "tg-Latn"
+      },
+      "body": "Ucapkan «Салом!» sebelum bertanya kepada pedagang di Panjakent. The Talking Tajik Phrasebook menuliskan sapaan ini dalam aksara Kiril dan menyertakan rekaman supaya pembaca bisa mendengar pelafalannya.",
+      "sourceUrl": "https://folkways.today/tajik-talking-phrasebook/",
+      "sourceName": "The Talking Tajik Phrasebook, Folkways"
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/TJK/sarazm-lead.webp",
+      "alt": "Sisa dinding tanah hasil penggalian di bawah atap pelindung berangka logam",
+      "caption": "Penggalian di situs Sarazm, Lembah Zarafshan",
+      "author": "Zack Knowles",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/TJK/sarazm-pottery.webp",
+      "alt": "Segel silinder dari batu dan hasil cetaknya yang menampilkan seekor hewan bertanduk",
+      "caption": "Segel silinder dan hasil cetak bermotif hewan dari Sarazm",
+      "author": "© Marie-Lan Nguyen / Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cylinder_seal_cow_MNAT_SZM211.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/TJK/tajik-osh.webp",
+      "alt": "Seorang juru masak menyiapkan hidangan nasi di dekat piring berisi plov",
+      "caption": "Juru masak menyiapkan plov Tajik",
+      "author": "Brian Harrington Spier",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tajik_plov.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 1320,
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/TJK/panjakent-market.webp",
+      "alt": "Pengunjung dan gerobak sayur di depan deretan kios pasar",
+      "caption": "Pasar kota Panjakent, 2018",
+      "author": "Шухрат Саъдиев",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_Market_in_Panjakent_1.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 923,
+      "height": 768,
+      "modification": "Dikonversi ke WebP tanpa perubahan dimensi",
+      "chapter": "frasa"
+    }
+  ]
+}

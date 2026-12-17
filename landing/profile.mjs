@@ -228,9 +228,14 @@ function mapSection(country, location, inHero) {
   const point = location ?? { name: 'titik acuan di atlas', coordinates: country.labelCoordinates };
   return `<section id="peta" class="map-section${inHero ? ' map-in-hero' : ''}" aria-labelledby="map-title" tabindex="-1">
     <h2 id="map-title">Orientasi peta</h2>
-    <figure>${countryMap(country, point)}<figcaption>Penanda menunjukkan ${html(point.name)}.</figcaption></figure>
-    <a class="source" href="https://www.naturalearthdata.com/about/terms-of-use/">Peta · Natural Earth</a>
-    ${location ? `<a class="source" href="${html(location.sourceUrl)}">Koordinat · ${html(location.sourceName)}</a>` : ''}
+    <figure class="map-figure">
+      ${countryMap(country, point)}
+      <figcaption>Penanda menunjukkan ${html(point.name)}.</figcaption>
+    </figure>
+    <div class="map-sources">
+      <a class="source" href="https://www.naturalearthdata.com/about/terms-of-use/">Peta · Natural Earth</a>
+      ${location ? `<a class="source" href="${html(location.sourceUrl)}">Koordinat · ${html(location.sourceName)}</a>` : ''}
+    </div>
   </section>`;
 }
 
@@ -239,7 +244,7 @@ function factsSection(facts) {
     <dt>${html(fact.label)}</dt>
     <dd>${html(fact.value)} <a class="fact-source" href="${html(fact.sourceUrl)}" aria-label="Sumber untuk ${html(fact.label)}">Sumber</a></dd>
   </div>`).join('');
-  return `<section class="country-facts" id="identitas" aria-labelledby="facts-title">
+  return `<section class="country-facts" id="identitas" aria-labelledby="facts-title" tabindex="-1">
     <h2 id="facts-title">Identitas negara</h2>
     <dl>${rows}</dl>
   </section>`;
@@ -271,12 +276,14 @@ function storySections(sections, storyPhotos, showExpedition) {
   return `<div class="story-chapters">${sections.map(section => {
     const photos = storyPhotos.filter(photo => photo.chapter === section.id);
     return `<section id="${section.id}" class="story-chapter" aria-labelledby="title-${section.id}" tabindex="-1">
-      <p class="chapter-type">${chapterNames[section.id]}</p>
-      <h2 id="title-${section.id}">${html(section.title)}</h2>
-      ${phraseMarkup(section.phrase)}
-      <p class="story-body">${html(section.body)}</p>
-      <a class="source" href="${html(section.sourceUrl)}">Sumber · ${html(section.sourceName)}</a>
-      ${photos.map(photo => photoFigure(photo, 'in-story')).join('')}
+      <div class="chapter-copy">
+        <p class="chapter-type">${chapterNames[section.id]}</p>
+        <h2 id="title-${section.id}">${html(section.title)}</h2>
+        ${phraseMarkup(section.phrase)}
+        <p class="story-body">${html(section.body)}</p>
+        <a class="source" href="${html(section.sourceUrl)}">Sumber · ${html(section.sourceName)}</a>
+      </div>
+      ${photos.length ? `<div class="chapter-photos">${photos.map(photo => photoFigure(photo, 'in-story')).join('')}</div>` : ''}
     </section>`;
   }).join('')}
   ${showExpedition ? '<a class="expedition-link" href="/landing/#perjalanan">Coba dialog Nara <span aria-hidden="true">↗</span></a>' : ''}
@@ -284,7 +291,7 @@ function storySections(sections, storyPhotos, showExpedition) {
 }
 
 function photoGallery(country, photos) {
-  return `<section id="foto" class="photo-gallery" aria-labelledby="gallery-title">
+  return `<section id="foto" class="photo-gallery" aria-labelledby="gallery-title" tabindex="-1">
     <h2 id="gallery-title">${html(country.name)} dalam foto</h2>
     <div class="photo-sequence">${photos.map(photo => photoFigure(photo)).join('')}</div>
   </section>`;
@@ -294,7 +301,7 @@ function relatedCountries(country) {
   const related = countries.filter(other => other.region === country.region && other.id !== country.id);
   const links = related.map(other => `<li><a href="/profil/${countrySlug(other.name)}">${html(other.name)} <span aria-hidden="true">↗</span></a></li>`).join('');
   return `<section class="related" aria-labelledby="related-title">
-    <h2 id="related-title">Jelajahi ${html(country.region)}</h2>
+    <h2 id="related-title" tabindex="-1">Jelajahi ${html(country.region)}</h2>
     <ul>${links}</ul>
   </section>`;
 }
@@ -323,25 +330,33 @@ function countryBody(country, { summary, facts, sections, photos, location }) {
     : 'Profil ini masih dilengkapi.';
   const hasSidebar = Boolean(leadPhoto || facts.length);
   const hasDetails = hasSidebar || sections.length;
+  const overviewOnly = !hasDetails;
   const map = mapSection(country, location, !leadPhoto);
+  const nav = sectionNav({ facts, sections, hasGallery: gallery.length > 0 });
+  const related = relatedCountries(country);
+  const longTitle = country.name.length > 14 || /\S{12,}/u.test(country.name);
 
-  return `<section class="profile-hero${country.name.length > 14 ? ' profile-hero-long' : ''}" data-profile-status="${complete ? 'complete' : 'partial'}" aria-labelledby="country-title">
+  return `<section class="profile-hero${longTitle ? ' profile-hero-long' : ''}${overviewOnly ? ' profile-hero-overview' : ''}" data-profile-status="${complete ? 'complete' : 'partial'}" aria-labelledby="country-title">
     <div class="hero-copy">
       <p class="region">${html(country.region)}</p>
       <h1 id="country-title">${html(country.name)}</h1>
       ${summary ? `<p class="lead">${html(summary)}</p>` : ''}
       ${complete ? '' : `<p class="profile-status">${partial}</p>`}
       ${sections.length ? `<a class="profile-entry" href="#${sections[0].id}">Baca cerita <span aria-hidden="true">↓</span></a>` : ''}
+      ${overviewOnly ? nav : ''}
     </div>
     <div class="profile-portrait">${leadPhoto ? photoFigure(leadPhoto, 'lead') : map}</div>
+    ${overviewOnly ? related : ''}
   </section>
-  ${sectionNav({ facts, sections, hasGallery: gallery.length > 0 })}
-  ${hasDetails ? `<div class="profile-body${hasSidebar && sections.length ? ' profile-body-split' : ''}">
+  ${overviewOnly ? '' : nav}
+  ${hasDetails ? `<div class="profile-body">
     ${hasSidebar ? `<div class="profile-sidebar">${leadPhoto ? map : ''}${facts.length ? factsSection(facts) : ''}</div>` : ''}
     ${sections.length ? storySections(sections, storyPhotos, country.id === 'JPN') : ''}
   </div>` : ''}
-  ${gallery.length ? photoGallery(country, gallery) : ''}
-  ${relatedCountries(country)}`;
+  ${overviewOnly ? '' : `<div class="profile-tail${gallery.length === 1 ? ' profile-tail-single' : ''}">
+    ${gallery.length ? photoGallery(country, gallery) : ''}
+    ${related}
+  </div>`}`;
 }
 
 export async function renderCountryProfile(slug) {

@@ -1,0 +1,112 @@
+{
+  "id": "GEO",
+  "summary": "Dari bukit Jvari, lihat dua sungai bertemu di Mtskheta sebelum turun ke Katedral Svetitskhoveli. Kenali qvevri, tempayan tanah liat untuk fermentasi, lalu coba sapaan Georgia di pasar Tbilisi.",
+  "location": {
+    "name": "Katedral Svetitskhoveli, Mtskheta",
+    "coordinates": [
+      44.7209444,
+      41.8428333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/708/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Tbilisi",
+      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Georgia. Bahasa Abkhaz juga resmi di Republik Otonom Abkhazia menurut Konstitusi Georgia.",
+      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Lari (GEL)",
+      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari pertemuan sungai ke Svetitskhoveli",
+      "body": "Dari bukit Jvari, aliran Aragvi bertemu Mtkvari di tepi Mtskheta. Pemandangan ini membantu membaca letak gereja dan permukiman di lembah. Turunlah ke Svetitskhoveli untuk mengamati fasad batu dan menaranya. Katedral, Gereja Jvari, dan kompleks Samtavro membentuk satu kawasan warisan dunia.",
+      "sourceUrl": "https://whc.unesco.org/en/list/708/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Fermentasi dalam tempayan qvevri",
+      "body": "Qvevri berbentuk bulat memanjang dengan mulut yang lebih sempit. Dalam metode fermentasi tradisional, sari anggur beserta kulit, biji, dan tangkainya dimasukkan ke tempayan. Wadah ditutup dan dibenamkan di tanah selama fermentasi. Pengetahuan membuat serta menggunakan qvevri diteruskan di dalam keluarga dan komunitas.",
+      "sourceUrl": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Satu sapaan di pasar Tbilisi",
+      "phrase": {
+        "script": "გამარჯობა",
+        "reading": "Gamarjoba",
+        "meaning": "Halo",
+        "lang": "ka"
+      },
+      "body": "Mulailah percakapan dengan penjual menggunakan “Gamarjoba”. Panduan pariwisata Georgia memakai sapaan ini untuk menyapa orang pada waktu apa pun.",
+      "sourceUrl": "https://georgia.travel/coming-to-georgia/useful-phrases",
+      "sourceName": "Georgia Travel"
+    }
+  ],
+  "photos": [
+    {
+      "alt": "Dua aliran sungai bertemu di samping permukiman Mtskheta yang dikelilingi perbukitan",
+      "caption": "Pertemuan Sungai Aragvi dan Mtkvari dari bukit Jvari",
+      "author": "BRUTE",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Jvari_monastery.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "src": "/landing/profile/photos/GEO/jvari.webp",
+      "width": 960,
+      "height": 720,
+      "modification": "Lebar 960 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Katedral batu berkubah kerucut berdiri di tengah halaman terbuka",
+      "caption": "Katedral Svetitskhoveli, Mtskheta",
+      "author": "© Vyacheslav Argenberg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mtskheta,_Svetitskhoveli_Cathedral,_Georgia.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/GEO/sveti.webp",
+      "width": 900,
+      "height": 598,
+      "modification": "Lebar 900 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Dua tempayan tanah liat berbentuk lonjong terbaring di halaman rumput",
+      "caption": "Tempayan qvevri dari tanah liat",
+      "author": "Levan Totosashvili",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georgian_Kvevri.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/GEO/qvevri.webp",
+      "width": 810,
+      "height": 540,
+      "modification": "Lebar 810 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Pengunjung berjalan di antara stan pasar beratap terpal dan payung berwarna",
+      "caption": "Pasar terbuka di Tbilisi",
+      "author": "DAVID HOLT",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Market_Tbilisi.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "chapter": "frasa",
+      "src": "/landing/profile/photos/GEO/tbilisi.webp",
+      "width": 900,
+      "height": 675,
+      "modification": "Lebar 900 px, dikonversi ke WebP"
+    }
+  ]
+}

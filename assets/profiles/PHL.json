@@ -1,0 +1,110 @@
+{
+  "id": "PHL",
+  "summary": "Susuri rumah dagang tua Vigan, dari jalan berbatu Calle Crisologo sampai bengkel guci burnay di Pagburnayan.",
+  "location": {
+    "name": "Kota Bersejarah Vigan",
+    "coordinates": [
+      120.3875,
+      17.575
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/502/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Manila",
+      "sourceUrl": "https://boi.gov.ph/wp-content/uploads/2026/02/Doing-Business-in-the-Philippines-2026.pdf#page=24"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Filipino dan Inggris",
+      "sourceUrl": "https://officialgazette.gov.ph/constitutions/1987-constitution/"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Peso Filipina (PHP)",
+      "sourceUrl": "https://boi.gov.ph/wp-content/uploads/2026/02/Doing-Business-in-the-Philippines-2026.pdf#page=24"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Baca rumah Vigan dari jalan",
+      "body": "Dari Calle Crisologo, perhatikan rumah-rumah tua yang menghadap jalan. Banyak di antaranya dibangun untuk berdagang di lantai dasar dan tinggal di lantai atas. Kisi jalan dan bentuk rumah memperlihatkan pertemuan perencanaan kolonial Spanyol dengan teknik bangunan Asia. Di Plaza Salcedo, ruang terbuka memberi pandangan ke pusat kota dan katedral.",
+      "sourceUrl": "https://whc.unesco.org/en/list/502/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Guci burnay di atas roda putar",
+      "body": "Perajin Pagburnayan membentuk guci burnay dari tanah liat. Di bengkel, gerak tangan mengarahkan tanah liat ketika roda berputar. National Museum of the Philippines mencatat bahwa pengetahuan pembuatan guci batu dibawa oleh pendatang Tionghoa dan diteruskan kepada perajin setempat di Vigan.",
+      "sourceUrl": "https://www.nationalmuseum.gov.ph/2022/02/01/18444/",
+      "sourceName": "National Museum of the Philippines"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih setelah dibantu",
+      "body": "Ucapkan salamat kepada orang yang menunjukkan jalan atau menjelaskan cara membuat guci. Panduan Boy Scouts of the Philippines juga memberi contoh Salamat sa tulong mo, yang berarti terima kasih atas bantuanmu.",
+      "sourceUrl": "https://scouts.gov.ph/wp-content/uploads/2025/05/Jamboree_Bulletin_No.2.02.pdf#page=10",
+      "sourceName": "Boy Scouts of the Philippines",
+      "phrase": {
+        "script": "Salamat!",
+        "meaning": "Terima kasih!",
+        "lang": "fil"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/PHL/calle-crisologo.webp",
+      "alt": "Kereta kuda dan pejalan kaki di antara deretan rumah tua dan pertokoan",
+      "caption": "Calle Crisologo, Vigan",
+      "author": "lumoplank",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/PHL/plaza-salcedo.webp",
+      "alt": "Obelisk di tepi kolam Plaza Salcedo dengan fasad putih katedral di belakangnya",
+      "caption": "Plaza Salcedo dan Katedral Vigan",
+      "author": "Jesstine Co",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plaza_Salcedo_Vigan_Church.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 539,
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/PHL/burnay.webp",
+      "alt": "Perajin membentuk tanah liat pada roda putar di tengah deretan guci",
+      "caption": "Pembuatan guci burnay di Pagburnayan, Vigan",
+      "author": "Ranieljosecastaneda",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burnayan_Pottery_making_of_Vigan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 624,
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/PHL/bantay.webp",
+      "alt": "Menara bata di ujung tangga batu dengan semak berbunga di kedua sisi",
+      "caption": "Menara lonceng Bantay, Ilocos Sur",
+      "author": "Jsinglador",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bantay_Belfry_and_Watchtower.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 636,
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP"
+    }
+  ]
+}

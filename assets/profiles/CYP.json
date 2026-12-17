@@ -1,0 +1,112 @@
+{
+  "id": "CYP",
+  "summary": "Dari reruntuhan Kato Paphos di pesisir barat Siprus, ikuti motif mosaik Romawi di Rumah Dionysos. Kenali pola renda Lefkara dan coba sapaan pagi berbahasa Yunani di kampung itu.",
+  "location": {
+    "name": "Suaka Afrodit di Kouklia (Palaipaphos)",
+    "coordinates": [
+      32.5733333,
+      34.7086111
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/79/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Nikosia",
+      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+    },
+    {
+      "label": "Bahasa resmi Republik Siprus",
+      "value": "Yunani dan Turki",
+      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+    },
+    {
+      "label": "Mata uang Republik Siprus",
+      "value": "Euro (EUR)",
+      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Membaca lantai mosaik Kato Paphos",
+      "body": "Di balik dinding dan kolom yang tersisa di Kato Paphos, lantai mosaik menunjukkan bagaimana vila Romawi dihias. Perhatikan bidang bergambar pada Rumah Dionysos. Di sana, bingkai berpola menyatukan panel yang mengangkat mitologi, panen anggur, dan perburuan.",
+      "sourceUrl": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/pafos-paphos-mosaics/",
+      "sourceName": "Visit Cyprus"
+    },
+    {
+      "id": "budaya",
+      "title": "Menyulam pola renda Lefkara",
+      "body": "Renda Lefkara dibuat dengan tangan, antara lain dengan menarik benang untuk membentuk tepian, memotong bagian kain, dan mengisi pola dengan sulaman. Motif geometris tampak jelas dari susunan bidang terbuka dan benang padat. Tradisi pembuatan renda ini tercatat setidaknya sejak abad ke-14.",
+      "sourceUrl": "https://ich.unesco.org/doc/src/ITH-09-4.COM-CONF.209-13-Rev.2-EN.pdf#page=48",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Mengucapkan selamat pagi di Lefkara",
+      "phrase": {
+        "script": "Καλημέρα",
+        "reading": "Kalimera",
+        "meaning": "Selamat pagi",
+        "lang": "el"
+      },
+      "body": "Ketika berjumpa dengan orang di gang Lefkara pada pagi hari, kamu bisa menyapa dengan “Kalimera”. Panduan frasa untuk Siprus mencatat kalimera sebagai sapaan pagi dalam bahasa Yunani.",
+      "sourceUrl": "https://visit-cy.com/guides/useful-greek-phrases-for-your-cyprus-trip",
+      "sourceName": "Panduan frasa Visit-CY"
+    }
+  ],
+  "photos": [
+    {
+      "alt": "Deretan kolom batu tampak di balik dinding reruntuhan dengan laut di kejauhan",
+      "caption": "Reruntuhan di taman arkeologi Kato Paphos",
+      "author": "Nikodem Nijaki",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Archaeological_Park_Paphos_Cyprus_08.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "src": "/landing/profile/photos/CYP/paphos.webp",
+      "width": 960,
+      "height": 496,
+      "modification": "Lebar 960 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Panel mosaik lantai bergambar wajah dan benda-benda dipisahkan bingkai geometris",
+      "caption": "Mosaik Empat Musim di Rumah Dionysos, Paphos",
+      "author": "Punteador",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paphos_%E2%80%93_House_of_Dionysos,_Four_Seasons_mosaic.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/CYP/mosaic.webp",
+      "width": 728,
+      "height": 546,
+      "modification": "Lebar 728 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Renda putih bermotif geometris bertumpuk dengan kain sulaman berwarna",
+      "caption": "Detail renda dan sulaman Lefkara",
+      "author": "Cyprus Tourism CH",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lefkara_lace.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/CYP/lace.webp",
+      "width": 729,
+      "height": 486,
+      "modification": "Lebar 729 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Gang berbatu dinaungi lengkungan dengan pot-pot bunga merah di kedua sisi",
+      "caption": "Gang di Pano Lefkara",
+      "author": "Serhio Magpie",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bystreet_in_Pano_Lefkara.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "chapter": "frasa",
+      "src": "/landing/profile/photos/CYP/lefkara.webp",
+      "width": 514,
+      "height": 775,
+      "modification": "Lebar 514 px, dikonversi ke WebP"
+    }
+  ]
+}

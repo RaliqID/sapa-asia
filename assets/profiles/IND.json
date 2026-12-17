@@ -1,0 +1,109 @@
+{
+  "id": "IND",
+  "summary": "Lihat Taj Mahal dari balik lengkung batu merah di Agra. Kenali motif bunga pada marmer, lalu lihat kubahnya kembali dari taman di seberang Sungai Yamuna.",
+  "location": {
+    "name": "Taj Mahal, Agra",
+    "coordinates": [78.04222, 27.17417],
+    "sourceUrl": "https://whc.unesco.org/en/list/252/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "New Delhi",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/in.html"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Rupee India (INR)",
+      "sourceUrl": "https://www.rbi.org.in/scripts/FAQView.aspx?Id=136"
+    },
+    {
+      "label": "Warisan dunia",
+      "value": "Taj Mahal, sejak 1983",
+      "sourceUrl": "https://whc.unesco.org/en/list/252/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Menyeberang ke Mehtab Bagh",
+      "body": "Taman Mehtab Bagh berada tepat di seberang Taj Mahal, di tepi kiri Sungai Yamuna. Poros taman sejajar dengan bangunan makam. Ikuti jalur taman untuk melihat bagaimana pepohonan membingkai kubah dan menara dari seberang sungai.",
+      "sourceUrl": "https://agra.nic.in/tourist-place/mehtab-bagh/",
+      "sourceName": "Pemerintah Distrik Agra"
+    },
+    {
+      "id": "budaya",
+      "title": "Membaca motif pada marmer",
+      "body": "Amati sulur gelap dan kelopak merah pada panel Taj Mahal. Motif tatah batu pada bangunan ini menginspirasi perajin Agra. Dalam katalog Akshara, dua perajin setempat menerapkan teknik itu pada kotak batu. Salah satunya memakai kulit mutiara untuk membentuk sebuah huruf Urdu pada tutup kotak.",
+      "sourceUrl": "https://www.indiaculture.gov.in/sites/default/files/pdf/Sustain_The_Craft_Idiom_16012024.pdf#page=68",
+      "sourceName": "Katalog Akshara, Kementerian Kebudayaan India"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa ketika bertemu pemandu",
+      "body": "Ucapkan namaste saat bertemu pemandu atau membuka percakapan di loket. Dalam bahasa Hindi, sapaan ini juga bisa dipakai ketika berpamitan.",
+      "sourceUrl": "https://chdpublication.education.gov.in/ebook/syllabus/Hindi_Certificate_Course-2019/lesson/Hindi%20Certificate%20Course%20Lessons-05-08.pdf#page=5",
+      "sourceName": "Central Hindi Directorate, Kementerian Pendidikan India",
+      "phrase": {
+        "script": "नमस्ते",
+        "reading": "Namaste",
+        "meaning": "Halo atau salam perpisahan",
+        "lang": "hi",
+        "readingLang": "hi-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/IND/taj-mahal-lengkung.webp",
+      "alt": "Kubah putih Taj Mahal tampak dari balik deretan lengkung batu merah",
+      "caption": "Taj Mahal dari balik lengkung batu merah, Agra",
+      "author": "Rohit Sharma",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Taj_Mahal,_Agra.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 622,
+      "modification": "Berkas turunan 960 px dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/IND/mehtab-bagh.webp",
+      "alt": "Kubah dan menara Taj Mahal tampak di balik pagar serta pepohonan taman",
+      "caption": "Pemandangan Taj Mahal dari Mehtab Bagh",
+      "author": "RaviR",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_view_of_Tajmahal_from_Mehtab_Bagh.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 655,
+      "modification": "Berkas turunan 960 px dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/IND/tatah-batu.webp",
+      "alt": "Sulur gelap dan bunga merah dari tatahan batu pada panel marmer putih",
+      "caption": "Detail tatah batu pada marmer Taj Mahal",
+      "author": "Const.crist",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_flower_details.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan 960 px dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/IND/benteng-agra.webp",
+      "alt": "Pengunjung berjalan menuju gerbang di antara menara Benteng Agra",
+      "caption": "Gerbang Amar Singh, Benteng Agra",
+      "author": "Haris",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agra_Fort_Amar_Singh_Gate.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Berkas turunan 960 px dikonversi ke WebP"
+    }
+  ]
+}

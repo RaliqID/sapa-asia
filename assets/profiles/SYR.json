@@ -1,0 +1,112 @@
+{
+  "id": "SYR",
+  "summary": "Lihat lengkung di halaman Masjid Umayyah untuk membaca arsitektur kota tua Damaskus. Kenali pula keterampilan perajin membentuk kaca bekas dengan tiupan.",
+  "location": {
+    "name": "Kota Tua Damaskus",
+    "coordinates": [
+      36.3097222,
+      33.5108333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/20/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Damaskus",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/sy.html"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Pound Suriah (SYP)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/sy.html"
+    },
+    {
+      "label": "Warisan dunia",
+      "value": "Kota Tua Damaskus, sejak 1979",
+      "sourceUrl": "https://whc.unesco.org/en/list/20"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Halaman di pusat kota tua",
+      "body": "Serambi berlengkung Masjid Umayyah mengitari pelataran terbuka. UNESCO menempatkan masjid abad kedelapan itu sebagai salah satu bangunan penting kota tua. Lingkungan sekitarnya juga menyimpan jejak kota Romawi dan jaringan jalan dari berbagai masa.",
+      "sourceUrl": "https://whc.unesco.org/en/list/20",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Membentuk kaca dengan tiupan",
+      "body": "Perajin memanaskan pecahan kaca hingga meleleh, lalu mengambilnya dengan pipa logam. Tiupan melalui pipa membentuk rongga, sementara alat membantu membentuk permukaan luar. Gelas, vas, dan lampu dapat dihias dengan motif yang digambar atau diukir. UNESCO mencatat kerajinan ini sebagai warisan yang memerlukan pelindungan mendesak.",
+      "sourceUrl": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih setelah bertanya",
+      "body": "Jika seseorang menjelaskan cara membaca motif atau menunjukkan arah di pasar, gunakan shukran sebagai ucapan terima kasih. Panduan untuk pendidik Vancouver memasangkan tulisan Arab itu dengan arti dan cara membacanya.",
+      "sourceUrl": "https://media.vsb.bc.ca/docs/758c406d-7f21-4a8f-b7f7-b94cc559a502_Syrian%20Refugees%20-%20A%20Guide%20for%20Educators%20%28PowerPoint%20Without%20Sound%20-%20June%2028%29_1.pdf#page=31",
+      "sourceName": "Vancouver School Board",
+      "phrase": {
+        "script": "شكراً",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar-SY"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "alt": "Lengkung bertingkat dan tiang mengitari halaman luas berlantai batu",
+      "caption": "Halaman Masjid Umayyah, Damaskus",
+      "author": "© Vyacheslav Argenberg / www.vascoplanet.com",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Umayyad_Mosque,_Courtyard,_Damascus,_Syria.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "src": "/landing/profile/photos/SYR/umayyad.webp",
+      "width": 960,
+      "height": 720,
+      "modification": "Lebar 960 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Serambi lengkung dan tanaman berbunga di halaman berpola batu",
+      "caption": "Halaman Istana Azm, Kota Tua Damaskus",
+      "author": "Bassel Khabbaz",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Azm_Palace_-_Damascus,_Syria.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/SYR/azem.webp",
+      "width": 810,
+      "height": 810,
+      "modification": "Lebar 810 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Seorang perajin meniup pipa logam dengan kaca berpijar di ujungnya",
+      "caption": "Perajin meniup kaca di Damaskus",
+      "author": "Tmnadili",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Damascene_glass_blower_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/SYR/glassblower.webp",
+      "width": 900,
+      "height": 675,
+      "modification": "Lebar 900 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Dua orang mendorong muatan berbungkus putih melewati lorong pasar",
+      "caption": "Aktivitas di Souk al-Hamidiyah, Damaskus",
+      "author": "Martijn.Munneke",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Souq_al-Hamidiyya_(2957712899).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "chapter": "frasa",
+      "src": "/landing/profile/photos/SYR/syria-souk.webp",
+      "width": 330,
+      "height": 247,
+      "modification": "Lebar 330 px, dikonversi ke WebP"
+    }
+  ]
+}

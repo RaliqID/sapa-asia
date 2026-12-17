@@ -1,0 +1,112 @@
+{
+  "id": "ARE",
+  "summary": "Di Oasis Al Ain, jalur teduh menyusuri kebun kurma. Ikuti saluran falaj untuk melihat bagaimana air dibagi di antara petak kebun.",
+  "location": {
+    "name": "Oasis Al Ain",
+    "coordinates": [
+      55.7669667,
+      24.2174278
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1343/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Abu Dhabi",
+      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Arab",
+      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Dirham Uni Emirat Arab (AED)",
+      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Ikuti jalur di bawah palem",
+      "body": "Oasis Al Ain berada di tengah kota, tetapi jalurnya dinaungi tajuk palem kurma. Dari jalan yang dibatasi tembok rendah, perhatikan petak kebun di baliknya. Oasis ini adalah salah satu komponen situs warisan dunia Al Ain.",
+      "sourceUrl": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/free-things-to-do-al-ain",
+      "sourceName": "Experience Abu Dhabi"
+    },
+    {
+      "id": "budaya",
+      "title": "Membagi air di kebun",
+      "body": "Lihat saluran sempit di sela palem. Sistem yang dikenal sebagai aflaj mengalirkan air dari sumber lewat gravitasi. Warisan yang dicatat UNESCO mencakup keterampilan membangun dan merawat saluran, serta aturan membagi giliran air di antara para petani.",
+      "sourceUrl": "https://ich.unesco.org/en/RL/al-aflaj-traditional-irrigation-network-system-in-the-uae-oral-traditions-knowledge-and-skills-of-construction-maintenance-and-equitable-water-distribution-01577",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih setelah dibantu",
+      "body": "Saat seseorang menunjukkan jalur melintasi oasis atau menjelaskan fungsi saluran air, ucapkan “shukran”. Dalam bahasa Arab, kata ini berarti terima kasih.",
+      "sourceUrl": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
+      "sourceName": "University of California, Davis · Arabic Without Walls",
+      "phrase": {
+        "script": "شكرًا",
+        "meaning": "Terima kasih",
+        "lang": "ar",
+        "reading": "Shukran",
+        "readingLang": "ar-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/ARE/al-ain-irrigation.webp",
+      "author": "Okhtyartist",
+      "license": "CC BY-SA 4.0",
+      "caption": "Palem kurma di Oasis Al Ain",
+      "alt": "Rumpun palem kurma dan air di sela petak kebun Oasis Al Ain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Date_palm_tree_irrigation.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 840,
+      "height": 630,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/ARE/al-ain-palm.webp",
+      "author": "traveljunction",
+      "license": "CC BY-SA 2.0",
+      "caption": "Jalur kebun kurma di Oasis Al Ain",
+      "alt": "Kendaraan di jalur sempit dengan tembok kebun dan daun palem di kedua sisinya",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Date_farm_in_the_Al_Ain_Oasis,_United_Arab_Emirates_(16428891009).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 680,
+      "height": 455,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/ARE/al-ain-falaj.webp",
+      "author": "Sarkar.abhik",
+      "license": "CC BY-SA 4.0",
+      "caption": "Saluran falaj di Oasis Al Ain",
+      "alt": "Saluran irigasi lurus di antara palem dan rumput",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Falaj_irrigation_system_at_Al_Ain_Oasis.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 472,
+      "height": 840,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/ARE/al-ain-fort.webp",
+      "author": "Kaulike2b",
+      "license": "CC BY-SA 4.0",
+      "caption": "Benteng Al Jahili, Al Ain",
+      "alt": "Menara Benteng Al Jahili berwarna tanah di balik pepohonan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Jahili_Fort_20180228_123016_HDR.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    }
+  ]
+}

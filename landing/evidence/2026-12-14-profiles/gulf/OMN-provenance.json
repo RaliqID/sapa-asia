@@ -1,0 +1,131 @@
+{
+  "id": "OMN",
+  "location": {
+    "name": "Benteng Bahla",
+    "coordinates": [
+      57.3011111,
+      22.9641694
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/0433/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Muscat",
+      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Arab",
+      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Rial Oman (OMR)",
+      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari dasar batu ke menara tanah",
+      "body": "Dari lereng Bahla terlihat bagaimana benteng menghadap permukiman dan rumpun palem. Dinding dan menaranya memakai bata tanah yang tidak dibakar, dengan batu sebagai fondasi. UNESCO menelusuri kemakmuran oasis ini ke masa Banu Nebhan, yang menjadikan Bahla ibu kota mereka.",
+      "sourceUrl": "https://whc.unesco.org/en/list/433/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Gerabah dari bengkel Bahla",
+      "body": "Di Bahla, kerja dengan tanah liat berlanjut di luar dinding benteng. Gerabah merupakan bagian penting dari riwayat kota, dan pembuatnya masih berkarya di bengkel setempat. Foto arsip tahun 2001 memperlihatkan sebuah wadah besar di area bengkel di bawah palem.",
+      "sourceUrl": "https://visitoman.om/en/destination/bahla-6/bahla",
+      "sourceName": "Visit Oman"
+    },
+    {
+      "id": "frasa",
+      "title": "Buka percakapan di pasar",
+      "body": "Ketika bertemu seseorang di pasar Bahla, mulailah dengan “marhaban”, sapaan bahasa Arab yang berarti “halo”. Pakai sapaan ini sebelum bertanya tentang gerabah atau meminta izin melihat lebih dekat.",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceName": "University of Montana, Arabic Section",
+      "phrase": {
+        "script": "مرحبًا",
+        "meaning": "Halo",
+        "lang": "ar",
+        "reading": "Marhaban",
+        "readingLang": "ar-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/OMN/bahla-town.webp",
+      "author": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "caption": "Oasis Bahla dan perbukitan di belakangnya",
+      "alt": "Permukiman dan benteng di tengah palem Bahla dengan pegunungan di latar belakang",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Bahla.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "View of Bahla.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/View_of_Bahla.jpg/960px-View_of_Bahla.jpg",
+      "sourceSha256": "ecb9e24908535991c0bf7280e3dd3569c6de6d424f7a6d21a61fec8b69090eb4",
+      "sha256": "3d75fb6e839e6f08fb5bf100cbd8cca48bb7e58a637644ec6d37edbb0d8cc264",
+      "bytes": 169204
+    },
+    {
+      "src": "/landing/profile/photos/OMN/bahla-fort.webp",
+      "author": "Fabio Achilli",
+      "license": "CC BY 2.0",
+      "caption": "Dinding dan menara Benteng Bahla",
+      "alt": "Menara benteng berwarna tanah, dinding batu dan bendera Oman di halaman",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahla_Fort_-_Oman.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 506,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Bahla Fort - Oman.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Bahla_Fort_-_Oman.jpg/960px-Bahla_Fort_-_Oman.jpg",
+      "sourceSha256": "d9a4550f95aca76fdd9d00f6ddc131921ef5759e5c5bd9b757f26c8ca033533f",
+      "sha256": "05ae46227233d5f38e5b59410752a8dbabfdae64cec906a42e1c0fb9a53b557d",
+      "bytes": 108112
+    },
+    {
+      "src": "/landing/profile/photos/OMN/bahla-pottery.webp",
+      "author": "Bernhard Dunst",
+      "license": "CC BY-SA 4.0",
+      "caption": "Gerabah di Bahla, Februari 2001",
+      "alt": "Wadah tanah liat besar di depan bangunan bengkel dan palem Bahla",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunst_Oman_scan0509.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 626,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Dunst Oman scan0509.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Dunst_Oman_scan0509.jpg/960px-Dunst_Oman_scan0509.jpg",
+      "sourceSha256": "bd209e0ee87f71ca8de7fc4c0aabcc160299a677ed32eee5b911721b8edd326e",
+      "sha256": "c240fdc037eb5cc2e369a4984b33cde1e9983f3f56d9a722487fd7007e9bbc48",
+      "bytes": 114318
+    },
+    {
+      "src": "/landing/profile/photos/OMN/bahla-oasis.webp",
+      "author": "Matthew Smith (mms2712)",
+      "license": "CC BY 2.0",
+      "caption": "Pemandangan dari Benteng Bahla",
+      "alt": "Bangunan dari tanah di lereng dengan rumpun palem dan permukiman di kejauhan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_view_from_Bahla_Fort_1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 576,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "The view from Bahla Fort 1.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/The_view_from_Bahla_Fort_1.jpg/960px-The_view_from_Bahla_Fort_1.jpg",
+      "sourceSha256": "6802201761cf97998f469255a6a2e266df58f827062935a4966652f0441919cc",
+      "sha256": "2566cae96682d48cad86d236ef2f6430a59e1207f3afc8a1a83f296457c1cfd3",
+      "bytes": 113132
+    }
+  ]
+}

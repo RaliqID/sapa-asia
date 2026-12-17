@@ -1,0 +1,111 @@
+{
+  "id": "PSE",
+  "summary": "Ikuti lapisan sejarah Yerikho di Tell es-Sultan, dari tembok batu hingga gundukan yang berdekatan dengan mata air ‘Ain es-Sultan. Lalu kenali ragam sulaman Palestina lewat thob mini yang dikaitkan dengan kawasan Betlehem.",
+  "location": {
+    "name": "Yerikho Kuno / Tell es-Sultan",
+    "coordinates": [
+      35.4440555556,
+      31.8713055556
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1687/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Bahasa resmi menurut Undang-Undang Dasar",
+      "value": "Arab",
+      "sourceUrl": "https://tscc.pna.ps/en/pages?id=palestinian_basic_law"
+    },
+    {
+      "label": "Warisan Dunia",
+      "value": "Yerikho Kuno / Tell es-Sultan, tercatat sejak 2023",
+      "sourceUrl": "https://whc.unesco.org/en/list/1687"
+    },
+    {
+      "label": "Warisan budaya takbenda",
+      "value": "Seni sulam Palestina, tercatat sejak 2021",
+      "sourceUrl": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722?RL=01722"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Membaca lapisan batu di Tell es-Sultan",
+      "body": "Di barat laut Yerikho masa kini, gundukan Tell es-Sultan menyimpan sisa permukiman dari berbagai masa. Tembok, parit, dan menara menunjukkan bahwa masyarakat telah bermukim di sini sejak zaman Neolitik. Mata air ‘Ain es-Sultan di samping gundukan memasok air bagi penduduk selama ribuan tahun. Foto penggalian tahun 1930-an merekam salah satu bagian situs sebelum penelitian arkeologi berikutnya.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1687",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Mengenal sulam tatreez lewat thob",
+      "body": "Pada thob, pakaian panjang bersulam, motif dapat menyimpan petunjuk tentang tempat asal dan kehidupan pemakainya. The Met menyimpan thob al-malek mini abad ke-19 yang diperkirakan berasal dari kawasan Betlehem. Garis-garis pada kainnya membingkai hiasan di bagian dada. Amati bagaimana warna dan bentuk jahitan membedakan panel itu dari bidang di sekitarnya.",
+      "sourceUrl": "https://www.metmuseum.org/de/perspectives/tatreez-in-time",
+      "sourceName": "The Metropolitan Museum of Art"
+    },
+    {
+      "id": "frasa",
+      "title": "Terima kasih setelah mendengar penjelasan",
+      "body": "Saat seseorang menjelaskan motif sulaman atau menunjukkan bagian situs pada peta, ucapkan shukran. Panduan bahasa An-Najah National University mencatat شكراً sebagai ungkapan terima kasih dalam bahasa Arab.",
+      "sourceUrl": "https://www-cdn.najah.edu/media/filer_public/1f/89/1f89463b-6b57-4eec-bbd6-8011c2dc89cc/guidebook_2022.pdf#page=10",
+      "sourceName": "An-Najah National University",
+      "phrase": {
+        "script": "شكراً",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar-PS"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "alt": "Tembok dari susunan batu di depan gundukan tanah dengan langit biru",
+      "caption": "Tembok Zaman Perunggu di Tell es-Sultan, Yerikho",
+      "author": "Reinhard Dietrich",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg",
+      "license": "Domain publik (dilepas oleh fotografer)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg#Licensing",
+      "src": "/landing/profile/photos/PSE/tell-es-sultan.webp",
+      "width": 960,
+      "height": 720,
+      "modification": "Dikonversi ke WebP tanpa perubahan ukuran"
+    },
+    {
+      "alt": "Sepasang foto hitam-putih menunjukkan galian, susunan batu, dan pegunungan di belakangnya",
+      "caption": "Arsip penggalian Yerikho Kuno, 1934–1939",
+      "author": "American Colony (Jerusalem), Photo Department / Library of Congress",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg",
+      "license": "Domain publik di AS",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg#Licensing",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/PSE/penggalian-yerikho-1930an.webp",
+      "width": 960,
+      "height": 705,
+      "modification": "Ukuran disesuaikan menjadi 960 × 705 px dan dikonversi ke WebP"
+    },
+    {
+      "alt": "Pakaian mini berlengan panjang dengan kain bergaris dan panel sulam merah dan kuning di dada",
+      "caption": "Thob al-malek mini abad ke-19, dikaitkan dengan kawasan Betlehem. Koleksi The Met, hadiah Laila Costan-Conner (1952).",
+      "author": "The Metropolitan Museum of Art",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/86125",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/PSE/thob-mini-betlehem.webp",
+      "width": 917,
+      "height": 960,
+      "modification": "Ukuran disesuaikan menjadi 917 × 960 px dan dikonversi ke WebP"
+    },
+    {
+      "alt": "Foto udara hitam-putih dengan gundukan arkeologi di depan dan permukiman serta lahan terbuka di kejauhan",
+      "caption": "Tell es-Sultan dilihat dari udara, 1931",
+      "author": "Matson Collection / Library of Congress",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Air_views_of_Palestine._Air_route_following_the_old_Jerusalem-Jericho_Road._Mound_of_ancient_Jericho._Looking_southward,_modern_Jericho_in_distance_LOC_matpc.22117.jpg",
+      "license": "Domain publik di AS",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Air_views_of_Palestine._Air_route_following_the_old_Jerusalem-Jericho_Road._Mound_of_ancient_Jericho._Looking_southward,_modern_Jericho_in_distance_LOC_matpc.22117.jpg#Licensing",
+      "src": "/landing/profile/photos/PSE/yerikho-dari-udara-1931.webp",
+      "width": 960,
+      "height": 641,
+      "modification": "Dikonversi ke WebP tanpa perubahan ukuran"
+    }
+  ]
+}

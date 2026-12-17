@@ -1,0 +1,90 @@
+{
+  "id": "LBN",
+  "location": {
+    "name": "Kota Byblos (Jbeil)",
+    "coordinates": [
+      35.648056,
+      34.121111
+    ],
+    "sourceUrl": "https://geographic.org/geographic_names/name.php?c=lebanon&fid=3650&uni=-1162966",
+    "sourceName": "NGA Geographic Names, melalui Geographic.org"
+  },
+  "sources": {
+    "facts": [
+      {
+        "label": "Ibu kota",
+        "value": "Beirut",
+        "sourceUrl": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/"
+      },
+      {
+        "label": "Bahasa resmi",
+        "value": "Arab",
+        "sourceUrl": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/"
+      },
+      {
+        "label": "Mata uang",
+        "value": "Pound Lebanon (LBP)",
+        "sourceUrl": "https://data.un.org/legacy/en/iso/lb.html"
+      }
+    ],
+    "sections": [
+      {
+        "id": "tempat",
+        "sourceUrl": "https://www.imarabe.org/sites/default/files/2025-06/photographing-lebanon-s-heritage-visitor-s-guide.pdf#page=18",
+        "sourceName": "Institut du monde arabe"
+      },
+      {
+        "id": "budaya",
+        "sourceUrl": "https://ich.unesco.org/en/RL/al-manouche-an-emblematic-culinary-practice-in-lebanon-02000",
+        "sourceName": "UNESCO Intangible Cultural Heritage"
+      },
+      {
+        "id": "frasa",
+        "sourceUrl": "https://www.lebanesearabicinstitute.com/hello-in-lebanese-arabic/",
+        "sourceName": "Lebanese Arabic Institute"
+      }
+    ]
+  },
+  "photos": [
+    {
+      "src": "/landing/profile/photos/LBN/byblos-port.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:The_harbor_in_the_old_city_of_Byblos,_Lebanon.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": "© Vyacheslav Argenberg / www.vascoplanet.com",
+      "width": 960,
+      "height": 720,
+      "bytes": 160890,
+      "sha256": "30c524bf31335f4dfbee29195c5abb11ee1a54aa0a3d8a5a014670026a6f037d"
+    },
+    {
+      "src": "/landing/profile/photos/LBN/byblos-castle.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Byblos_Castle,_Byblos,_Lebanon.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": "© Vyacheslav Argenberg / www.vascoplanet.com",
+      "width": 809,
+      "height": 607,
+      "bytes": 121570,
+      "sha256": "339704ccfd8a3c23a8461ea0467beb7703fd839a6eb85363ac5ba9b0d6b82097"
+    },
+    {
+      "src": "/landing/profile/photos/LBN/manakish.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Manakish_Za%27atar.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "creator": "myahya",
+      "width": 900,
+      "height": 675,
+      "bytes": 120704,
+      "sha256": "9a315e22451163946a79c3d35b53a1e06b4eb5c730fdcb2e2d0c824634a62ccf"
+    },
+    {
+      "src": "/landing/profile/photos/LBN/souk-old.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:ByblosOldSouk.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "creator": "Elgaard",
+      "width": 900,
+      "height": 600,
+      "bytes": 119250,
+      "sha256": "bed3fd987037f5675d2c1fa05ab8af89978b643e37807d05bc432da5a3d1f773"
+    }
+  ]
+}

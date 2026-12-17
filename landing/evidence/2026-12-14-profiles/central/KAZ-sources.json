@@ -1,0 +1,97 @@
+{
+  "location": {
+    "name": "Mausoleum Khoja Ahmed Yasawi, Turkistan",
+    "coordinates": [
+      68.2710556,
+      43.2976944
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1103/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "factSources": [
+    {
+      "label": "Ibu kota",
+      "value": "Astana",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+    },
+    {
+      "label": "Bahasa negara",
+      "value": "Kazakh",
+      "sourceUrl": "https://www.akorda.kz/en/republic_of_kazakhstan/kazakhstan"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Tenge Kazakhstan (KZT)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+    }
+  ],
+  "id": "KAZ",
+  "date": "2026-12-14",
+  "files": [
+    {
+      "local": "/landing/profile/photos/KAZ/yasawi.webp",
+      "fetchedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan%2C_Kazakhstan.jpg/960px-Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan%2C_Kazakhstan.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg",
+      "creator": "Petar Milošević",
+      "license": "CC BY-SA 4.0",
+      "width": 960,
+      "height": 614,
+      "bytes": 151410,
+      "sha256": "4930D7886CD97F13AD1B1F60B7E93375B6520EB693707DCD5D99A3F86F57AEBE"
+    },
+    {
+      "local": "/landing/profile/photos/KAZ/bannai.webp",
+      "fetchedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Banna%27i_tiling_technique.jpg/500px-Banna%27i_tiling_technique.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Banna%27i_tiling_technique.jpg",
+      "creator": "Yuriy75",
+      "license": "CC BY-SA 3.0",
+      "width": 500,
+      "height": 642,
+      "bytes": 116072,
+      "sha256": "C631F0C7989DB8C74BF8AC65F060D8E6BEC76EBEE2DF67490693924AC499A03A"
+    },
+    {
+      "local": "/landing/profile/photos/KAZ/ensemble.webp",
+      "fetchedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Performance_of_a_Kazakh_folk_music_ensemble.jpg/960px-Performance_of_a_Kazakh_folk_music_ensemble.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Performance_of_a_Kazakh_folk_music_ensemble.jpg",
+      "creator": "Graphique38",
+      "license": "CC BY 4.0",
+      "width": 960,
+      "height": 540,
+      "bytes": 121384,
+      "sha256": "AA73F8C674154932EA54492AB2ECE3538A5570A7A35A1378F0F8D2146B314844"
+    },
+    {
+      "local": "/landing/profile/photos/KAZ/mosque.webp",
+      "fetchedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Hilvet_Mosque_01.jpg/960px-Hilvet_Mosque_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hilvet_Mosque_01.jpg",
+      "creator": "Davide Mauro",
+      "license": "CC BY-SA 4.0",
+      "width": 960,
+      "height": 720,
+      "bytes": 113974,
+      "sha256": "D6F806C72A5ACD0ADFC3D67F8F7D19037D0F55EF7AE225AD9CC813A306775C97"
+    }
+  ],
+  "nativeScriptSource": "https://portal.mtdi.kz/storage/media-files/1232/%D2%9A%D0%B0%D0%B7%D0%B0%D2%9B%20%D1%82%D1%96%D0%BB%D1%96%20%D0%901-2024.pdf#page=7",
+  "downloadFailure": "Initial direct command got five 429 responses; exact documented derivative links later returned JPEG successfully",
+  "pixelCheck": "Pillow decoded all 4 files; contact sheet manually inspected",
+  "locationSourceDMS": "N43 17 51.7 E68 16 15.8",
+  "sectionSources": [
+    {
+      "id": "tempat",
+      "sourceUrl": "https://whc.unesco.org/en/list/1103/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "sourceUrl": "https://ich.unesco.org/en/d%C3%A9cisions/9.COM/10.23",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "sourceUrl": "https://kazakhstan.travel/en/publications/memo-to-the-tourist",
+      "sourceName": "Kazakhstan Travel"
+    }
+  ]
+}

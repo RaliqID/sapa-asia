@@ -1,0 +1,56 @@
+{
+  "endpoint": "http://127.0.0.1:31173/profil/afganistan",
+  "browser": "159.0.8154.6",
+  "copiedRendererInputs": [
+    "landing/profile.mjs",
+    "landing/profile/slug.mjs",
+    "landing/world-country-geometry.mjs",
+    "assets/geo/country-catalog.json",
+    "assets/geo/asia-admin0.geojson"
+  ],
+  "authoredProfiles": 0,
+  "cases": [
+    {
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "variant": "partial",
+      "photos": 0,
+      "backHref": "/landing/?negara=AFG#tujuan",
+      "layout": {
+        "viewport": 375,
+        "page": 375
+      },
+      "errors": [],
+      "screenshot": "afganistan-partial-375.png"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "variant": "partial",
+      "photos": 0,
+      "backHref": "/landing/?negara=AFG#tujuan",
+      "layout": {
+        "viewport": 768,
+        "page": 768
+      },
+      "errors": [],
+      "screenshot": "afganistan-partial-768.png"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "variant": "partial",
+      "photos": 0,
+      "backHref": "/landing/?negara=AFG#tujuan",
+      "layout": {
+        "viewport": 1440,
+        "page": 1440
+      },
+      "errors": [],
+      "screenshot": "afganistan-partial-1440.png"
+    }
+  ]
+}

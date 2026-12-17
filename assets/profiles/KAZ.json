@@ -1,0 +1,112 @@
+{
+  "id": "KAZ",
+  "summary": "Di Turkistan, kubah biru dan susunan bata berwarna menandai Mausoleum Khoja Ahmed Yasawi. Dari arsitektur zaman Timur, beralihlah ke petikan dombra dan pelajari sapaan Kazakh yang sopan.",
+  "location": {
+    "name": "Mausoleum Khoja Ahmed Yasawi, Turkistan",
+    "coordinates": [
+      68.2710556,
+      43.2976944
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1103/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Astana",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+    },
+    {
+      "label": "Bahasa negara",
+      "value": "Kazakh",
+      "sourceUrl": "https://www.akorda.kz/en/republic_of_kazakhstan/kazakhstan"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Tenge Kazakhstan (KZT)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Membaca pola bata di Turkistan",
+      "body": "Mausoleum ini dibangun pada masa Timur, antara 1389 dan 1405. Pekerjaan berhenti sebelum seluruh bangunan selesai. Dekati fasad dan bandingkan permukaan bata pucat dengan susunan bata berlapis glasir yang membentuk pola geometris. Bagian yang belum selesai membantu peneliti membaca cara bangunan itu dikerjakan.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1103/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Menyimak cerita dari dua senar",
+      "body": "Dombra adalah alat musik petik berleher panjang dengan dua senar. Dombra kuy merujuk pada komposisi pendek untuk satu pemain. Karya-karya ini bisa membawa suasana hati, kenangan, dan cerita. Pada pertemuan sosial, permainan dombra sering disertai kisah atau legenda.",
+      "sourceUrl": "https://ich.unesco.org/en/d%C3%A9cisions/9.COM/10.23",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa sebelum bertanya",
+      "phrase": {
+        "script": "Сәлеметсіз бе!",
+        "reading": "Salemetsiz be!",
+        "readingLang": "kk-Latn",
+        "meaning": "Halo!",
+        "lang": "kk-Cyrl"
+      },
+      "body": "Mulai dengan “Сәлеметсіз бе!” saat menyapa seseorang yang baru kamu temui. Panduan Kazakhstan Travel mencantumkannya sebagai padanan “halo”. Kamu bisa memakainya sebelum bertanya arah atau meminta bantuan kepada petugas.",
+      "sourceUrl": "https://kazakhstan.travel/en/publications/memo-to-the-tourist",
+      "sourceName": "Kazakhstan Travel"
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/KAZ/yasawi.webp",
+      "alt": "Dinding bermotif geometris dan kubah pirus Mausoleum Khoja Ahmed Yasawi di bawah langit biru",
+      "caption": "Mausoleum Khoja Ahmed Yasawi, Turkistan",
+      "author": "Petar Milošević",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 614,
+      "modification": "Versi 960 px dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/KAZ/bannai.webp",
+      "alt": "Detail susunan bata krem dan bata berlapis glasir biru yang membentuk pola geometris",
+      "caption": "Detail teknik bannā’i pada Mausoleum Khoja Ahmed Yasawi",
+      "author": "Yuriy75",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banna%27i_tiling_technique.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 500,
+      "height": 642,
+      "modification": "Versi 500 px dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/KAZ/ensemble.webp",
+      "alt": "Seorang penyanyi berdiri di depan kelompok pemusik yang memainkan instrumen tradisional di atas panggung merah",
+      "caption": "Pertunjukan ansambel musik rakyat Kazakh, Pavlodar",
+      "author": "Graphique38",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Performance_of_a_Kazakh_folk_music_ensemble.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/KAZ/mosque.webp",
+      "alt": "Tiang kayu menopang atap ruang berdinding bata di Masjid Hilvet",
+      "caption": "Ruang berkolom kayu di Masjid Hilvet, Turkistan",
+      "author": "Davide Mauro",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hilvet_Mosque_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px dikonversi ke WebP"
+    }
+  ]
+}

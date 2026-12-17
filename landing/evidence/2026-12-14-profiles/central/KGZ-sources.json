@@ -1,0 +1,95 @@
+{
+  "id": "KGZ",
+  "sectionSources": [
+    {
+      "id": "tempat",
+      "sourceUrl": "https://whc.unesco.org/en/list/1230/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "sourceUrl": "https://ich.unesco.org/doc/src/2003_Convention-USL-2012%2B2013-EN.pdf#page=40",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/kyrgyzrepublic/KY_Kyrgyz_Language_Lessons.pdf#page=3",
+      "sourceName": "Basic Language Lessons for Kyrgyz, Peace Corps"
+    }
+  ],
+  "locationSourceDMS": "N40 31 52 E72 46 58",
+  "factSources": [
+    {
+      "label": "Ibu kota",
+      "value": "Bishkek",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+    },
+    {
+      "label": "Bahasa negara",
+      "value": "Kirgiz",
+      "sourceUrl": "https://egov.kg/en/about-country"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Som Kirgizstan (KGS)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+    }
+  ],
+  "pixelCheck": "Pillow decoded all 4 files; contact sheet manually inspected",
+  "date": "2026-12-14",
+  "files": [
+    {
+      "local": "/landing/profile/photos/KGZ/museum.webp",
+      "fetchedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/National_Historical_and_Archaeological_Museum_Complex_Sulayman_in_Osh.jpg/960px-National_Historical_and_Archaeological_Museum_Complex_Sulayman_in_Osh.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:National_Historical_and_Archaeological_Museum_Complex_Sulayman_in_Osh.jpg",
+      "creator": "Adam Harangozó",
+      "license": "CC BY-SA 4.0",
+      "width": 960,
+      "height": 640,
+      "bytes": 177040,
+      "sha256": "9F3D1624C50BBF226A64A6D3FAC5338BA83BFC00C1DF3A4F91BCC52879457964"
+    },
+    {
+      "local": "/landing/profile/photos/KGZ/osh-view.webp",
+      "fetchedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Osh_from_Sulaiman_Too_mountain_with_view_to_Sulaiman-Too_Mosque_Kyrgyzstan.jpg/960px-Osh_from_Sulaiman_Too_mountain_with_view_to_Sulaiman-Too_Mosque_Kyrgyzstan.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Osh_from_Sulaiman_Too_mountain_with_view_to_Sulaiman-Too_Mosque_Kyrgyzstan.jpg",
+      "creator": "Radosław Botev / Fundacja Nomos",
+      "license": "CC BY 3.0 PL",
+      "width": 960,
+      "height": 720,
+      "bytes": 122224,
+      "sha256": "B9F8A00FF3D467FCFCBC439A95F1EA800E42A4A0E942627AA591126492C04F2C"
+    },
+    {
+      "local": "/landing/profile/photos/KGZ/shyrdak.webp",
+      "fetchedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Shyrdak_on_floor.jpg/960px-Shyrdak_on_floor.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg",
+      "creator": "Firespeaker",
+      "license": "CC BY-SA 3.0",
+      "width": 820,
+      "height": 615,
+      "bytes": 121948,
+      "sha256": "8C8DEA39E50E9C1DBD8F9260B49387F5609B2F706A782679B48794A67105FE2A"
+    },
+    {
+      "local": "/landing/profile/photos/KGZ/jayma.webp",
+      "fetchedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Jayma_Bazaar%2C_Osh.jpg/960px-Jayma_Bazaar%2C_Osh.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jayma_Bazaar,_Osh.jpg",
+      "creator": "Bgag",
+      "license": "CC0 1.0",
+      "width": 820,
+      "height": 543,
+      "bytes": 122136,
+      "sha256": "1A3BCE59B993012C2FC36FD4A7A0E78090B09BAE22E3BC26F86751BC96EED016"
+    }
+  ],
+  "location": {
+    "name": "Gunung Sulaiman-Too, Osh",
+    "coordinates": [
+      72.7827778,
+      40.5311111
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1230/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  }
+}

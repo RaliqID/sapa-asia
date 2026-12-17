@@ -1,0 +1,112 @@
+{
+  "id": "BGD",
+  "summary": "Lihat susunan teras Vihara Somapura di Paharpur dari udara. Turun ke pelatarannya untuk mengamati bagaimana relief bunga, burung, dan sosok manusia menghiasi dinding bata.",
+  "location": {
+    "name": "Vihara Somapura, Paharpur",
+    "coordinates": [
+      88.9833333333,
+      25.0333333333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/322/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Dhaka",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bd.html"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Taka (BDT)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bd.html"
+    },
+    {
+      "label": "Warisan dunia",
+      "value": "Reruntuhan Vihara Buddha di Paharpur",
+      "sourceUrl": "https://whc.unesco.org/en/list/322/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Membaca denah Vihara Somapura",
+      "body": "Kompleks di Paharpur, Distrik Naogaon, berpusat pada bangunan bata bertingkat. Dari foto udara, empat lengan bangunan membentuk denah menyerupai salib. Di sekeliling pelataran yang luas, deretan bekas bilik biara mengikuti sisi kompleks.",
+      "sourceUrl": "https://whc.unesco.org/en/list/322/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Bunga dan burung di dinding bata",
+      "body": "Di bagian bawah dinding, panel terakota membentuk deretan gambar. Amati bagaimana bentuk kelopak dan lengkung leher burung masih terbaca pada permukaan tanah liat bakar. UNESCO mencatat relief terakota sebagai salah satu ciri arsitektur Paharpur.",
+      "sourceUrl": "https://whc.unesco.org/document/200182#page=1",
+      "sourceName": "Program World Heritage Volunteers UNESCO"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih setelah bertanya",
+      "body": "Dalam bahasa Bangla, dhonnobad berarti terima kasih. Pakai setelah seseorang menunjukkan arah atau membantu menjelaskan sebuah relief.",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo152038/pdf/GOVPUB-D301-PURL-gpo152038.pdf#page=78",
+      "sourceName": "Bangladesh Culture Guide, Air Force Culture and Language Center",
+      "phrase": {
+        "script": "ধন্যবাদ",
+        "reading": "Dhonnobad",
+        "meaning": "Terima kasih",
+        "lang": "bn-BD",
+        "readingLang": "bn-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/BGD/paharpur-dari-udara.webp",
+      "alt": "Reruntuhan bata membentuk pola salib dengan beberapa teras yang terlihat dari udara.",
+      "caption": "Vihara Somapura di Paharpur dilihat dari udara",
+      "author": "Md. Ahsanul Haque Nayem",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Somapura_Mahavihara.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 646,
+      "modification": "Format diubah menjadi WebP"
+    },
+    {
+      "src": "/landing/profile/photos/BGD/teras-paharpur.webp",
+      "alt": "Undakan bata merah dan sisa bangunan utama di tengah pelataran berumput.",
+      "caption": "Teras bangunan utama Vihara Somapura",
+      "author": "Huzaifa Al Mesbah",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sompur_Mahavihara_(Paharpur).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Format diubah menjadi WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/BGD/relief-bunga-burung.webp",
+      "alt": "Dua relief tanah liat menampilkan bunga dengan kelopak besar dan seekor burung.",
+      "caption": "Relief bunga dan burung dari Paharpur",
+      "author": "Farhana Azad",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paharpur_Terracotta_by_Farhana_2.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 645,
+      "modification": "Format diubah menjadi WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/BGD/deretan-panel-paharpur.webp",
+      "alt": "Deretan panel terakota merah menempel di bagian bawah dinding bata.",
+      "caption": "Deretan panel terakota di dinding Vihara Somapura",
+      "author": "Roydibakar87",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_panel_of_Pala_dynasty_terracotta_plaques.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Format diubah menjadi WebP"
+    }
+  ]
+}

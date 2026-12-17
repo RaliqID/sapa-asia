@@ -1,0 +1,120 @@
+{
+  "profile": "/profil/malaysia",
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Kuala Lumpur. Pusat administrasi federal berada di Putrajaya.",
+      "sourceUrl": "https://www.kln.gov.my/web/fin_helsinki/post/federal-territory-day-hari-wilayah-persekutuan"
+    },
+    {
+      "label": "Bahasa nasional",
+      "value": "Bahasa Melayu",
+      "sourceUrl": "https://jac.gov.my/sites/default/files/documents/Federal%20Constitution.pdf#page=123"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Ringgit Malaysia (MYR)",
+      "sourceUrl": "https://www.bnm.gov.my/currency"
+    }
+  ],
+  "acquisition": "landing/evidence/2026-12-11-asean/malaysia/media.json",
+  "id": "MYS",
+  "museumOriginal": "https://www.flickr.com/photos/mikecogh/35694323721/",
+  "origin": "http://127.0.0.1:1397",
+  "files": [
+    {
+      "asset": "/landing/profile/photos/MYS/dataran-merah.webp",
+      "bytes": 161928,
+      "dimensions": [
+        936,
+        712
+      ],
+      "sha256": "58da37466b5cfac68c91ef7b86f1041f39356d3435188819896bbe3881d54c68",
+      "author": "Jerine Lay dan MrPanyGoff (karya turunan)",
+      "source": "https://commons.wikimedia.org/wiki/File:Dutch_Square_-_Malacca.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "modification": "File dikonversi ke WebP"
+    },
+    {
+      "asset": "/landing/profile/photos/MYS/sungai-melaka.webp",
+      "bytes": 122648,
+      "dimensions": [
+        960,
+        540
+      ],
+      "sha256": "3c17907b9282781e6436acf5f9aa96861327eb0858570919397404ed3bce0378",
+      "author": "Atlasmotor",
+      "source": "https://commons.wikimedia.org/wiki/File:Melaka_River.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    },
+    {
+      "asset": "/landing/profile/photos/MYS/museum-baba-nyonya.webp",
+      "bytes": 122598,
+      "dimensions": [
+        960,
+        744
+      ],
+      "sha256": "4a02b30fe1c0bf646bd3634cb5f9483344fc7e7d41b9c9e94100f5f0e1eaa96c",
+      "author": "Michael Coghlan",
+      "source": "https://commons.wikimedia.org/wiki/File:Inside_the_Baba_and_Nyonya_Heritage_Museum.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    },
+    {
+      "asset": "/landing/profile/photos/MYS/jonker-walk.webp",
+      "bytes": 124886,
+      "dimensions": [
+        960,
+        720
+      ],
+      "sha256": "a45d26279d3a6f7dc6716102fd61cfa52a828b36d813f6740b342109ef22eb35",
+      "author": "Ente75",
+      "source": "https://commons.wikimedia.org/wiki/File:Jonker_Walk.JPG",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modification": "Versi 960 px dikonversi ke WebP"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari Dataran Merah ke Sungai Melaka",
+      "body": "Di Dataran Merah, Stadthuys dan Christ Church memperlihatkan jejak masa pemerintahan Belanda. Dari dataran itu, turun ke tepi Sungai Melaka untuk melihat jalur air yang membelah bekas kota dagang. UNESCO mencatat Melaka bersama George Town sebagai situs warisan dunia pada 2008.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1223/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Melihat rumah keluarga Chan",
+      "body": "Baba & Nyonya Heritage Museum menempati tiga rumah deret yang dibeli keluarga Chan pada 1861. Empat generasi tinggal di sana sebelum rumah itu dibuka sebagai museum pada 1985. Lewat panel pintu berukir dan perabot yang dipamerkan, pengunjung bisa melihat bagaimana satu keluarga Peranakan menata rumahnya.",
+      "sourceUrl": "https://www.babanyonyamuseum.com/a-house-museum/",
+      "sourceName": "Baba & Nyonya Heritage Museum"
+    },
+    {
+      "id": "frasa",
+      "title": "Menanyakan kabar dalam bahasa Melayu",
+      "body": "Gunakan “Apa khabar?” saat menyapa seseorang dan ingin menanyakan keadaannya. Dewan Bahasa dan Pustaka memberi contoh “Hai, apa khabar?” dan menjelaskan bahwa ungkapan itu bisa dipakai sebagai sapaan.",
+      "sourceUrl": "https://prpm.dbp.gov.my/Cari1?d=175768&keyword=khabar",
+      "sourceName": "Dewan Bahasa dan Pustaka Malaysia",
+      "phrase": {
+        "script": "Apa khabar?",
+        "meaning": "Apa kabar?",
+        "lang": "ms"
+      }
+    }
+  ],
+  "location": {
+    "name": "Kota Bersejarah Melaka",
+    "coordinates": [
+      102.2625,
+      2.1916667
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1223/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "SourceAvailability": "The government language portal returned HTTP 403 in direct CLI; the verified Article 152 Federal Constitution PDF returned 200 and replaces it. The UNESCO map returned 403 in direct CLI but rendered from the browser research tool and coordinates were verified against its property table."
+}

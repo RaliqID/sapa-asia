@@ -1,0 +1,111 @@
+{
+  "id": "TKM",
+  "summary": "Ikuti jejak kota-kota oasis di Merv lewat dinding tanah Great Kyz Kala dan kubah makam Sultan Sanjar. Dari sana, bandingkan geometri arsitekturnya dengan pola tenun pada karpet Turkmen di Ashgabat.",
+  "location": {
+    "name": "Pusat bersejarah Oasis Merv",
+    "coordinates": [
+      62.17489167,
+      37.66483056
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/886/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Ashgabat",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
+    },
+    {
+      "label": "Bahasa negara",
+      "value": "Turkmen",
+      "sourceUrl": "https://www.mfa.gov.tm/en/articles/2"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Manat Turkmenistan (TMT)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Merv, kota demi kota",
+      "body": "Oasis Merv menyimpan beberapa kota dari masa yang berbeda. Di Sultan Kala, makam Sultan Sanjar yang berkubah menjadi penanda masa Seljuk. Di Great Kyz Kala, deretan lekuk vertikal masih tampak pada dinding tanah yang tinggi. Kedua bangunan membantu membayangkan betapa beragamnya arsitektur di satu oasis.",
+      "sourceUrl": "https://whc.unesco.org/document/154517",
+      "sourceName": "Evaluasi ICOMOS, UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Pola berulang pada karpet Turkmen",
+      "body": "Pada karpet di Museum Karpet Ashgabat, motif kecil berulang di dalam bingkai yang lebih besar. Perajin menerapkan susunan geometris dengan benang wol berwarna, memakai alat tenun horizontal atau vertikal. Karpet dapat menjadi alas, hiasan dinding, atau bagian dari upacara keluarga, dan keterampilan menenunnya diwariskan dalam keluarga.",
+      "sourceUrl": "https://ich.unesco.org/en/Decisions/14.COM/10.b.39",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa di sela deretan karpet",
+      "phrase": {
+        "script": "Salam!",
+        "meaning": "Halo!",
+        "lang": "tk-Latn"
+      },
+      "body": "Ucapkan «Salam!» untuk membuka percakapan. Dalam contoh dialog Peace Corps, dua orang saling menyapa, memperkenalkan diri, lalu menanyakan kabar.",
+      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/turkmenistan/TK_Turkmen_Language_Lessons.pdf#page=4",
+      "sourceName": "Introduction to the Turkmen Language, Peace Corps"
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/TKM/merv-lead.webp",
+      "alt": "Makam persegi panjang Sultan Sanjar dengan kubah besar di atasnya",
+      "caption": "Makam Sultan Sanjar di Sultan Kala, Merv",
+      "author": "Peretz Partensky",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sultan_Sanjar_mausoleum.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/TKM/merv-fort.webp",
+      "alt": "Dinding tanah Great Kyz Kala dengan lekuk-lekuk vertikal",
+      "caption": "Sisi bangunan Great Kyz Kala, Merv, 2019",
+      "author": "Dr. Alexey Yakovlev",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greater_Kyz_Kala,_Merv,_Turkmenistan_2019_02.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/TKM/turkmen-carpet.webp",
+      "alt": "Karpet merah besar dengan deret motif melingkar dan bingkai berpola",
+      "caption": "Karpet Turkmen di Museum Karpet Ashgabat",
+      "author": "John Pavelka",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_(42327961882).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 750,
+      "height": 500,
+      "modification": "Diperkecil ke lebar 750 px dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/TKM/turkmen-bazaar.webp",
+      "alt": "Pembeli berjalan di samping deretan karpet merah yang dibentangkan di luar kios",
+      "caption": "Lapak karpet di Bazar Tolkuchka, Ashgabat",
+      "author": "David Stanley",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tolkuchka_Bazaar_in_Ashgabat.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Diperkecil ke lebar 960 px dan dikonversi ke WebP",
+      "chapter": "frasa"
+    }
+  ]
+}

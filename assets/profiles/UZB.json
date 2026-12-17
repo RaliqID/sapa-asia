@@ -1,0 +1,111 @@
+{
+  "id": "UZB",
+  "summary": "Di Samarkand, halaman Registan dibingkai fasad madrasah berlapis ubin. Lanjutkan ke Masjid Bibi-Khanym, kenali tradisi berbagi palov, lalu coba satu sapaan Uzbek di Bazar Siyob.",
+  "location": {
+    "name": "Kawasan bersejarah Samarkand",
+    "coordinates": [
+      66.9666667,
+      39.65
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/603/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Tashkent",
+      "sourceUrl": "https://constitution.uz/en/clause"
+    },
+    {
+      "label": "Bahasa negara",
+      "value": "Uzbek",
+      "sourceUrl": "https://constitution.uz/en/clause"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Soum",
+      "sourceUrl": "https://constitution.uz/en/clause"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari Registan ke Bibi-Khanym",
+      "body": "Mulai di lapangan Registan, tempat fasad madrasah menghadap ruang terbuka yang sama. Ubin keramik bermotif membungkus permukaan bangunan yang awalnya dibangun dengan bata tanah. Saat beralih ke halaman Masjid Bibi-Khanym, perhatikan kubah biru yang terlihat di atas dinding tinggi.",
+      "sourceUrl": "https://whc.unesco.org/en/list/603",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Palov sebagai suguhan bersama",
+      "body": "Palov memadukan nasi, daging, rempah, dan sayuran. Di Uzbekistan, hidangan ini dinikmati sehari-hari dan juga disajikan untuk menyambut tamu atau merayakan pernikahan. Cara menyiapkan dan menyajikannya diteruskan dalam keluarga maupun lewat hubungan antara juru masak dan muridnya.",
+      "sourceUrl": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa sebelum membeli roti",
+      "phrase": {
+        "script": "Assalomu alaykum",
+        "meaning": "Salam sejahtera untuk Anda",
+        "lang": "uz-Latn"
+      },
+      "body": "Di stan roti Bazar Siyob, coba buka percakapan dengan “Assalomu alaykum” sebelum bertanya harga. Panduan Samarkand menjelaskannya sebagai sapaan tradisional yang dapat dipakai seperti “halo”.",
+      "sourceUrl": "https://43session.unesco.uz/samarkand2025/files/guidebook_compressed.pdf#page=71",
+      "sourceName": "Panduan Samarkand, Konferensi Umum UNESCO ke-43"
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/UZB/registan.webp",
+      "alt": "Fasad madrasah berornamen ubin menghadap lapangan Registan di Samarkand",
+      "caption": "Lapangan Registan, Samarkand",
+      "author": "Benjamin Goetzinger",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Registan_square,_Samarkand,_Uzbekistan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi 960 px, dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/UZB/bibi-khanym.webp",
+      "alt": "Kubah biru dan dinding bata mengelilingi halaman Masjid Bibi-Khanym",
+      "caption": "Halaman Masjid Bibi-Khanym, Samarkand",
+      "author": "Bgag",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque,_Samarkand.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 526,
+      "modification": "Versi 960 px, dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/UZB/palov-samarkand.webp",
+      "alt": "Piring-piring palov Samarkand berisi nasi, potongan daging, dan irisan wortel",
+      "caption": "Palov gaya Samarkand",
+      "author": "Farsizabon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samarkand_palov.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 640,
+      "height": 480,
+      "modification": "Dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/UZB/bazar-siyob.webp",
+      "alt": "Penjual roti melayani pembeli di antara tumpukan roti bundar di Bazar Siyob",
+      "caption": "Stan roti Samarkand di Bazar Siyob",
+      "author": "Yoshi Canopus",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samarkand_naan_at_Siyob_Bazaar.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 800,
+      "height": 629,
+      "modification": "Diperkecil ke lebar 800 px dan dikonversi ke WebP",
+      "chapter": "frasa"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "LKA",
+  "facts": [
+    {
+      "label": "Ibu kota legislatif",
+      "value": "Sri Jayewardenepura Kotte",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/lk.html"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Rupee Sri Lanka (LKR)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/lk.html"
+    },
+    {
+      "label": "Warisan dunia",
+      "value": "Kota Tua dan Benteng Galle, sejak 1988",
+      "sourceUrl": "https://whc.unesco.org/en/list/451/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Menyusuri benteng di tepi karang",
+      "body": "Kota tua Galle berdiri di semenanjung kecil berbatu di pesisir barat daya. Dari dinding benteng, lihat bagaimana garis pantai membentuk tikungan jalur pejalan kaki. Mercusuar menandai ujung jalur di dekat laut.",
+      "sourceUrl": "https://whc.unesco.org/document/180038#page=3",
+      "sourceName": "Laporan konservasi Sri Lanka untuk UNESCO"
+    },
+    {
+      "id": "budaya",
+      "title": "Beranda di balik dinding benteng",
+      "body": "Kisi jalan Galle mengikuti pola pembagian blok dari masa Belanda. UNESCO mencatat bahwa rancangan kota Eropa di sini berinteraksi dengan tradisi bangunan Asia Selatan. Perhatikan rumah-rumah yang menghadap jalan serta sela teduh di depan pintu.",
+      "sourceUrl": "https://whc.unesco.org/en/list/451/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "frasa",
+      "title": "Sapaan di pintu masuk",
+      "body": "Ucapkan Ayubowan saat menyapa dalam bahasa Sinhala. Kamus Departemen Bahasa Resmi Sri Lanka mencatat bahwa ungkapan sambutan ini juga menyampaikan harapan agar orang yang disapa berumur panjang.",
+      "sourceUrl": "https://languagesdept.gov.lk/web/images/PDF/2020/Trilingual_Dictionary.pdf#page=57",
+      "sourceName": "Departemen Bahasa Resmi Sri Lanka",
+      "phrase": {
+        "script": "ආයුබෝවන්",
+        "reading": "Ayubowan",
+        "meaning": "Semoga panjang umur",
+        "lang": "si",
+        "readingLang": "si-Latn"
+      }
+    }
+  ],
+  "location": {
+    "name": "Kota Galle",
+    "coordinates": [
+      80.2172444,
+      6.0324611
+    ],
+    "sourceUrl": "https://ungegn.un.org/dashboard/cities/details?id=3161",
+    "sourceName": "UNGEGN · Survey Department Sri Lanka"
+  },
+  "photos": [
+    {
+      "src": "/landing/profile/photos/LKA/pesisir-galle.webp",
+      "alt": "Benteng dan jalur rumput menghadap batu karang di air biru",
+      "caption": "Dinding Benteng Galle dan pesisir berbatu",
+      "author": "Eleleleven from Bielefeld, Deutschland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Festung_Galle_(25608031820).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "width": 960,
+      "height": 375,
+      "modification": "Ukuran disesuaikan, dikonversi ke WebP",
+      "bytes": 102464,
+      "sha256": "c8b2ff2fd3cdb9dcad899e33bbbe4a8d7e1a45ed755bbcbe6d1cb92ac0ce1e85",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/1/17/Festung_Galle_%2825608031820%29.jpg",
+      "title": "File:Festung Galle (25608031820).jpg",
+      "original_size": [
+        1920,
+        749
+      ],
+      "original_bytes": 1565230
+    },
+    {
+      "src": "/landing/profile/photos/LKA/mercusuar-galle.webp",
+      "alt": "Menara mercusuar di dekat dinding batu dan pohon palem",
+      "caption": "Mercusuar Galle",
+      "author": "shankar s. from Dubai, united arab emirates",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galle_Fort_Lighthouse_(7567621712).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "width": 720,
+      "height": 960,
+      "modification": "Ukuran disesuaikan, dikonversi ke WebP",
+      "chapter": "tempat",
+      "bytes": 106326,
+      "sha256": "37705867ab736bd4e14b1f61000e5de64b57cb1cb3a85a32edeab63870d6cd49",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Galle_Fort_Lighthouse_%287567621712%29.jpg",
+      "title": "File:Galle Fort Lighthouse (7567621712).jpg",
+      "original_size": [
+        2736,
+        3648
+      ],
+      "original_bytes": 2782332
+    },
+    {
+      "src": "/landing/profile/photos/LKA/beranda-galle.webp",
+      "alt": "Deretan tiang putih di depan daun jendela kayu dan teras rumah",
+      "caption": "Beranda rumah di kota tua Galle",
+      "author": "Jérôme Decq from Boulogne-Billancourt, France",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ades_de_Galle_(8412667594).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "width": 960,
+      "height": 642,
+      "modification": "Versi sumber dikonversi ke WebP",
+      "chapter": "budaya",
+      "bytes": 96338,
+      "sha256": "f2ca62a40973b4dbcd20dddf36599b9ed770d95102b26f4e84338e0897c99619",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Fa%C3%A7ades_de_Galle_%288412667594%29.jpg/960px-Fa%C3%A7ades_de_Galle_%288412667594%29.jpg",
+      "title": "File:Façades de Galle (8412667594).jpg",
+      "original_size": [
+        960,
+        642
+      ],
+      "original_bytes": 134115
+    },
+    {
+      "src": "/landing/profile/photos/LKA/groote-kerk.webp",
+      "alt": "Fasad gereja putih terlihat di belakang bangunan beratap genteng",
+      "caption": "Gereja Groote Kerk, Galle",
+      "author": "Francisco Anzola from United States",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galle-_Groote_Kerk_(32095847627).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "width": 960,
+      "height": 638,
+      "modification": "Versi sumber dikonversi ke WebP",
+      "bytes": 120844,
+      "sha256": "42bba6853e87c5520ea706caeef298ac694794a95851466a24d7bc6232968829",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Galle-_Groote_Kerk_%2832095847627%29.jpg/960px-Galle-_Groote_Kerk_%2832095847627%29.jpg",
+      "title": "File:Galle- Groote Kerk (32095847627).jpg",
+      "original_size": [
+        960,
+        638
+      ],
+      "original_bytes": 207105
+    }
+  ]
+}

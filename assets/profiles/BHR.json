@@ -1,0 +1,113 @@
+{
+  "id": "BHR",
+  "summary": "Lihat benteng di atas situs pelabuhan Dilmun, lalu dekati segel-segel kecil yang dipamerkan di Museum Nasional Bahrain.",
+  "location": {
+    "name": "Qal’at al-Bahrain",
+    "coordinates": [
+      50.5183306,
+      26.2344417
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1192/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Manama",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Arab",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Dinar Bahrain (BHD)",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Benteng di atas lapisan kota",
+      "body": "Di Qal’at al-Bahrain, benteng Portugis berdiri di atas gundukan yang terbentuk dari banyak lapisan hunian. Sisa dinding rendah di area penggalian memperlihatkan bagian kota yang lebih tua. UNESCO mengaitkan situs ini dengan ibu kota dan pelabuhan kuno Dilmun.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1192",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Detail kecil pada segel Dilmun",
+      "body": "Kunjungi Hall of Dilmun di Museum Nasional Bahrain. Koleksinya mencakup segel cap, hasil penggalian permukiman Saar, dan gerabah Dilmun. Segel-segel kecil mengundang pengunjung untuk melihat motifnya dari dekat setelah membaca sejarah pelabuhan dari sisa bangunan.",
+      "sourceUrl": "https://culture.gov.bh/en/authority/cultural_sites/BahrainNationalMuseum/HallofDilmun/",
+      "sourceName": "Bahrain Authority for Culture and Antiquities"
+    },
+    {
+      "id": "frasa",
+      "title": "Sapaan pagi sebelum masuk museum",
+      "body": "Saat menyapa petugas museum di pagi hari, “ṣabāḥ al-khayr” berarti “selamat pagi”. Ungkapan ini bisa dipakai sebelum bertanya di mana ruang pamer Dilmun.",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceName": "University of Montana, Arabic Section",
+      "phrase": {
+        "script": "صباح الخير",
+        "meaning": "Selamat pagi",
+        "lang": "ar",
+        "reading": "Ṣabāḥ al-khayr",
+        "readingLang": "ar-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-fort-exterior.webp",
+      "author": "Shmyg",
+      "license": "CC BY-SA 3.0",
+      "caption": "Dinding luar Qal’at al-Bahrain",
+      "alt": "Menara batu bundar di atas dinding benteng dengan langit biru",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_Bahrain.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-ruins.webp",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "caption": "Sisa dinding di situs Qal’at al-Bahrain",
+      "alt": "Dinding batu rendah dan bidang penggalian di bawah benteng",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manama_Qal%27at_al-Bahrain_Ruins_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 840,
+      "height": 527,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-seals.webp",
+      "author": "Ciacho5",
+      "license": "CC BY-SA 3.0",
+      "caption": "Segel Dilmun di Museum Nasional Bahrain",
+      "alt": "Segel kecil berbentuk bulat dan persegi disusun dalam lemari pajang",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seals_from_Dilmun_A112.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 491,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-museum.webp",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "caption": "Halaman depan Museum Nasional Bahrain, Manama",
+      "alt": "Pilar dan panel persegi pada sisi gedung museum menghadap halaman terbuka",
+      "chapter": "frasa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manama_Bahrain_National_Museum_Exterior_Vorplatz_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 435,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    }
+  ]
+}

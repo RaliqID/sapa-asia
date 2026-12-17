@@ -1,0 +1,110 @@
+{
+  "summary": "Ikuti liku Mekong dari bukit Phou Si, amati atap bertingkat Wat Xieng Thong, dan kenali persembahan pagi para umat Buddha di Luang Prabang.",
+  "location": {
+    "name": "Kota Luang Prabang",
+    "coordinates": [
+      102.13333,
+      19.88889
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/479/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Vientiane",
+      "sourceUrl": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Lao",
+      "sourceUrl": "https://www.laocensus.gov.la/pdf/LAOS%20ITU-ITTLLDC%20Seminar%202023.pdf#page=3"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Kip Laos (LAK)",
+      "sourceUrl": "https://kpl.gov.la/asean2024/en/pages/entering-laos.aspx"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari bukit Phou Si ke Wat Xieng Thong",
+      "body": "Dari bukit Phou Si, ikuti alur Mekong yang membatasi kota tua. Di Wat Xieng Thong, perhatikan atap bertingkat yang menurun hampir sampai ke tanah. Bekas istana kerajaan dan halaman berpaviliunnya memberi sudut pandang lain tentang pusat sejarah Luang Prabang.",
+      "sourceUrl": "https://www.tourismlaos.org/northern-provinces/louangphabang-province/",
+      "sourceName": "Tourism Laos"
+    },
+    {
+      "id": "budaya",
+      "title": "Persembahan pagi di Luang Prabang",
+      "body": "Pada pagi hari, umat setempat mempersembahkan nasi ketan, buah atau makanan sederhana kepada para biksu. Tourism Laos menjelaskan bahwa tak bat merupakan praktik keagamaan. Bila mengamati dari tepi jalan, beri ruang kepada peserta dan hindari mengganggu barisan.",
+      "sourceUrl": "https://www.tourismlaos.org/northern-provinces/louangphabang-province/",
+      "sourceName": "Tourism Laos"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa dalam bahasa Lao",
+      "body": "Coba sapaan ini saat memasuki kedai atau bertemu pemandu. Pusat Laboratorium dan Epidemiologi Nasional Laos membukanya sebagai salam dalam laman kontak berbahasa Lao.",
+      "sourceUrl": "https://ncle.gov.la/%E0%BA%95%E0%BA%B4%E0%BA%94%E0%BA%95%E0%BB%8D%E0%BB%88",
+      "sourceName": "Pusat Laboratorium dan Epidemiologi Nasional Laos",
+      "phrase": {
+        "script": "ສະບາຍດີ",
+        "meaning": "Halo",
+        "lang": "lo"
+      }
+    }
+  ],
+  "id": "LAO",
+  "photos": [
+    {
+      "src": "/landing/profile/photos/LAO/mekong-phou-si.webp",
+      "alt": "Permukiman Luang Prabang menghadap sungai dan perbukitan yang diselimuti kabut",
+      "caption": "Mekong saat matahari terbit, dilihat dari Phou Si",
+      "author": "Basile Morin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mountains_clouds_Mekong_and_dwellings_from_Mount_Phou_Si_at_sunrise_in_Luang_Prabang_Laos.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/LAO/wat-xieng-thong.webp",
+      "alt": "Atap candi bertingkat menaungi pintu dan pilar berornamen",
+      "caption": "Wat Xieng Thong, Luang Prabang",
+      "author": "Basile Morin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 571,
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/LAO/tak-bat.webp",
+      "alt": "Barisan biksu berjubah jingga menerima persembahan dari warga di tepi jalan",
+      "caption": "Persembahan pagi di Luang Prabang",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alms_giving_ceremony_in_Luang_Prabang_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 700,
+      "height": 525,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/LAO/haw-kham.webp",
+      "alt": "Tangga putih menuju paviliun depan berornamen emas di bawah atap lancip",
+      "caption": "Paviliun di kompleks bekas istana Haw Kham",
+      "author": "Romain Pontida",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haw_Kham_(former_royal_palace)%2C_Luang_Prabang%2C_Laos_(10226523273).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP"
+    }
+  ]
+}

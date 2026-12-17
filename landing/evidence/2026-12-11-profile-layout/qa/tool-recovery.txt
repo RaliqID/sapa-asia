@@ -1,0 +1,3 @@
+Before capture, Playwright MCP returned:
+Error: Browser is already in use for C:\Users\raso8\AppData\Local\ms-playwright-mcp\mcp-chrome-ceaddc1, use --isolated to run multiple instances of the same browser
+Recovered by launching an independent Chromium instance through the installed Playwright Node package. The actual HTTP preview was unchanged.

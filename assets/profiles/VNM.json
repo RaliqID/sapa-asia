@@ -1,0 +1,107 @@
+{
+  "id": "VNM",
+  "summary": "Susuri tepian kota tua Hội An menuju Chùa Cầu, jembatan beratap di atas saluran air. Saat malam, lampion mewarnai deretan rumah toko.",
+  "location": {
+    "name": "Kota tua Hội An, Đà Nẵng",
+    "coordinates": [108.3333333, 15.8833333],
+    "sourceUrl": "https://whc.unesco.org/en/list/948/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Hanoi",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=269"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Vietnam",
+      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6a3a740deaee00074150f25f/Vietnam_Toponymic_Factfile.pdf#page=1"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Đồng (VND)",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=269"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Jembatan beratap Chùa Cầu",
+      "body": "Chùa Cầu melintasi saluran air di kota tua Hội An. Jembatan ini dibuka kembali pada Agustus 2024 setelah dipugar. Dari tepi saluran, perhatikan atap genteng dan lengkungan batu di bawah jembatan.",
+      "sourceUrl": "https://hoianheritage.danang.gov.vn/en/specialised-exchanges/research-exchange/information-on-the-restoration-results-of-the-japanese-covered-bridge-hoi-an-12.html",
+      "sourceName": "Pusat Pelestarian Warisan Budaya Hội An"
+    },
+    {
+      "id": "budaya",
+      "title": "Lampion pada malam festival",
+      "body": "Saat festival lampion bulanan di Hội An, sebagian penerangan listrik dikurangi sehingga cahaya lampion lebih terlihat. Di toko kota tua, lampion bermotif bunga dan sulur digantung berdekatan dalam berbagai bentuk.",
+      "sourceUrl": "https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/",
+      "sourceName": "Vietnam National Authority of Tourism"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih saat bertanya arah",
+      "body": "Ucapkan cảm ơn setelah seseorang menunjukkan jalan ke Chùa Cầu atau membantu memilih lampion.",
+      "sourceUrl": "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers/",
+      "sourceName": "Vietnam National Authority of Tourism",
+      "phrase": {
+        "script": "Cảm ơn",
+        "meaning": "Terima kasih",
+        "lang": "vi"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/VNM/thu-bon.webp",
+      "alt": "Deretan rumah beratap genteng dan pepohonan memantul di permukaan air",
+      "caption": "Tepian Hội An dari Jembatan Hồng Lãnh",
+      "author": "© Steffen Schmitz (Carschten) / Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 558,
+      "modification": "Versi 960 px dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/VNM/chua-cau.webp",
+      "alt": "Jembatan beratap genteng di atas saluran yang dikelilingi dinding batu dan bangunan kuning",
+      "caption": "Chùa Cầu setelah pemugaran 2024",
+      "author": "Chainwit.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_03.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 848,
+      "height": 636,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/VNM/toko-lampion.webp",
+      "alt": "Lampion menyala dengan warna dan motif berbeda tergantung rapat di sebuah toko",
+      "caption": "Toko lampion saat festival bulan purnama di Hội An",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lantern_Shop_in_Hoi_An_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 768,
+      "height": 576,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/VNM/hoi-an-malam.webp",
+      "alt": "Cahaya lampion dan papan kedai memantul di air di depan deretan bangunan pada malam hari",
+      "caption": "Kedai di kota tua Hội An pada malam hari",
+      "author": "Alexkom000",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-12-20_Hoi_An_Old_Town_at_night_1.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi 960 px dikonversi ke WebP"
+    }
+  ]
+}

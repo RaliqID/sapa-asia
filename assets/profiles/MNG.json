@@ -1,0 +1,109 @@
+{
+  "id": "MNG",
+  "summary": "Ikuti kelokan Sungai Orkhon di antara padang rumput, lalu amati atap dan dinding Biara Erdene Zuu. Di Ulaanbaatar, dengarkan morin khuur, alat musik gesek dengan ukiran kepala kuda di ujung lehernya.",
+  "location": {
+    "name": "Lanskap Budaya Lembah Orkhon",
+    "coordinates": [102.6784819, 47.4792139],
+    "sourceUrl": "https://whc.unesco.org/en/list/1081/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Ulaanbaatar",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mn.html"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Mongolia",
+      "sourceUrl": "https://investmongolia.gov.mn/regional-logistics-hub/"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Tugrik (MNT)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mn.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Jejak Karakorum di Lembah Orkhon",
+      "body": "Peninggalan Karakorum, ibu kota Kekaisaran Mongol pada abad ke-13 dan ke-14, berada di Lembah Orkhon. Di dekat situs kota lama berdiri Erdene Zuu, biara Buddha Mongolia tertua yang masih bertahan. Pemandangan dari luar memperlihatkan kompleks biara sebagai deretan bangunan dan dinding di tengah padang rumput yang terbuka.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1081/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Dua dawai dan kepala kuda",
+      "body": "Morin khuur dimainkan dengan penggesek dan memiliki dua dawai. Bagian yang mudah dikenali ialah ukiran kepala kuda di ujung lehernya. UNESCO mencatat peran alat ini dalam keseharian dan upacara masyarakat penggembala Mongolia. Di foto, para pemain muda membawakan musiknya di Monumen Zaisan, Ulaanbaatar.",
+      "sourceUrl": "https://ich.unesco.org/en/RL/traditional-music-of-the-morin-khuur-00068?RL=00068&lang=en",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Sapaan untuk pertemuan pertama",
+      "body": "Gunakan “Сайн байна уу?” ketika menyapa orang yang baru Anda temui atau ketika membuka pertemuan resmi. Frasa ini dapat disampaikan seperti “halo” atau “apa kabar?” dalam bahasa Indonesia.",
+      "phrase": {
+        "script": "Сайн байна уу?",
+        "reading": "Sain bainuu?",
+        "meaning": "Halo, apa kabar?",
+        "lang": "mn-Cyrl",
+        "readingLang": "mn-Latn"
+      },
+      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/mongolia/MN_Mongolian_Language_Lessons.pdf#page=5",
+      "sourceName": "Peace Corps Mongolia, Basic Mongolian Expressions"
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/MNG/lembah-orkhon.webp",
+      "alt": "Sungai berkelok di antara tebing dan padang rumput Lembah Orkhon",
+      "caption": "Lembah Orkhon, Mongolia tengah",
+      "author": "Jonashtand",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:202408_Orkhon_Valley_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi 960 px, dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/MNG/kuil-lavrin.webp",
+      "alt": "Fasad putih Kuil Lavrin dengan hiasan bundar keemasan di atas pintu",
+      "caption": "Kuil Lavrin di kompleks Biara Erdene Zuu",
+      "author": "Brücke-Osteuropa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erdene_Zuu_1.JPG",
+      "license": "Domain publik menurut pernyataan fotografer",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Erdene_Zuu_1.JPG#Licensing",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px, dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/MNG/morin-khuur.webp",
+      "alt": "Sekelompok pemain muda memainkan morin khuur dengan latar kota Ulaanbaatar",
+      "caption": "Pertunjukan morin khuur di Monumen Zaisan, Ulaanbaatar",
+      "author": "Quintin Soloviev",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morin_Khuur_performance_in_Ulaanbaatar.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 800,
+      "height": 533,
+      "modification": "Diperkecil dari 960 ke 800 px dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/MNG/biara-erdene-zuu.webp",
+      "alt": "Tembok persegi kompleks Biara Erdene Zuu di tengah padang rumput",
+      "caption": "Kompleks Biara Erdene Zuu dan lanskap di sekitarnya",
+      "author": "Vidor",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ErdeneZuuMonasteryMongolia.JPG",
+      "license": "Domain publik menurut pernyataan fotografer",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:ErdeneZuuMonasteryMongolia.JPG#Licensing",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px, dikonversi ke WebP"
+    }
+  ]
+}

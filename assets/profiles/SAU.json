@@ -1,0 +1,112 @@
+{
+  "id": "SAU",
+  "summary": "Mulai dari rumah bertingkat di Al-Balad, Jeddah. Perhatikan roshan dan ukiran kayu yang masih membentuk wajah bekas kota pelabuhan Laut Merah ini.",
+  "location": {
+    "name": "Kawasan bersejarah Jeddah (Al-Balad)",
+    "coordinates": [
+      39.1875,
+      21.4838889
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1361/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Riyadh",
+      "sourceUrl": "https://my.gov.sa/en/content/139"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Arab",
+      "sourceUrl": "https://my.gov.sa/en/content/139"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Riyal Saudi (SAR)",
+      "sourceUrl": "https://my.gov.sa/en/content/139"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Menilik rumah dagang Al-Balad",
+      "body": "Kawasan bersejarah Jeddah menyimpan jejak kota pelabuhan yang menyambut jamaah menuju Makkah dari laut. Di lorong Al-Balad, rumah bertingkat berdiri di antara pasar dan lapangan kecil. Rumah Nassif memperlihatkan bentuk hunian tradisional Hijaz.",
+      "sourceUrl": "https://www.visitsaudi.com/content/dam/documents/full-saudi-winter-guide.pdf#page=23",
+      "sourceName": "Saudi Tourism Authority"
+    },
+    {
+      "id": "budaya",
+      "title": "Ukiran kayu di rumah bertingkat",
+      "body": "Roshan adalah jendela kayu besar yang menjorok dari fasad rumah bertingkat Al-Balad. UNESCO menempatkan ukiran kayu dan teknik ventilasi rumah ini dalam tradisi arsitektur kota-kota Laut Merah. Perhatikan juga detail ukiran pintu yang berbeda dari jendela di atasnya.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1361/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "frasa",
+      "title": "Salam sebelum bertanya arah",
+      "body": "Saat hendak bertanya jalan di Al-Balad, Anda bisa mulai dengan “as-salāmu ʿalaykum”. Ungkapan ini merupakan salam formal. Jawaban yang lazim ialah “wa ʿalaykumu s-salām”, doa damai yang ditujukan kembali kepada pemberi salam.",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceName": "University of Montana, Arabic Section",
+      "phrase": {
+        "script": "السَّلَامُ عَلَيْكُمْ",
+        "meaning": "Semoga damai menyertai Anda",
+        "lang": "ar",
+        "reading": "As-salāmu ʿalaykum",
+        "readingLang": "ar-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/SAU/jeddah-hero.webp",
+      "author": "Fawaz alsharif",
+      "license": "CC BY-SA 4.0",
+      "caption": "Fasad rumah Al-Balad, Jeddah",
+      "alt": "Rumah bertingkat putih dengan jendela kayu hijau dan gerobak beroda di depannya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Historical_Jeddah.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 641,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/SAU/jeddah-naseef.webp",
+      "author": "Cyb3r",
+      "license": "Domain publik",
+      "caption": "Rumah Nassif, Jeddah, 1998",
+      "alt": "Rumah bertingkat bercat putih dengan barisan jendela gelap dan atap menjorok",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nassif_house_Jeddah.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 651,
+      "height": 960,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/SAU/jeddah-house.webp",
+      "author": "Nouf Kinani",
+      "license": "CC BY 2.0",
+      "caption": "Jendela kayu di sebuah rumah Jeddah lama",
+      "alt": "Barisan panel dan jendela kayu berukir menutup bagian depan rumah",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Building_in_Old_Jeddah_(3278277272).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/SAU/jeddah-door.webp",
+      "author": "Richard Mortel",
+      "license": "CC BY 2.0",
+      "caption": "Pintu kayu berukir di Jeddah lama",
+      "alt": "Pintu kayu ganda dengan ukiran geometris dan panel berbentuk lengkung di atasnya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elaborately_carved_wooden_door,_old_Jeddah,_Saudi_Arabia_(2)_(50702743003).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 631,
+      "height": 960,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+    }
+  ]
+}

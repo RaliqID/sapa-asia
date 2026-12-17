@@ -1,0 +1,7623 @@
+{
+  "phase": "after",
+  "origin": "http://127.0.0.1:9422",
+  "browser": "159.0.8154.6",
+  "count": 480,
+  "widths": [
+    320,
+    375,
+    730,
+    731,
+    768,
+    980,
+    1024,
+    1440,
+    1570,
+    1800
+  ],
+  "wraps": [],
+  "overflow": [],
+  "errors": [],
+  "rows": [
+    {
+      "id": "AFG",
+      "width": 320,
+      "heading": "Afganistan",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Afganistan",
+          "lines": 1,
+          "textWidth": 174.45
+        }
+      ]
+    },
+    {
+      "id": "AFG",
+      "width": 375,
+      "heading": "Afganistan",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Afganistan",
+          "lines": 1,
+          "textWidth": 178.88
+        }
+      ]
+    },
+    {
+      "id": "AFG",
+      "width": 730,
+      "heading": "Afganistan",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Afganistan",
+          "lines": 1,
+          "textWidth": 321.63
+        }
+      ]
+    },
+    {
+      "id": "AFG",
+      "width": 731,
+      "heading": "Afganistan",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Afganistan",
+          "lines": 1,
+          "textWidth": 206.7
+        }
+      ]
+    },
+    {
+      "id": "AFG",
+      "width": 768,
+      "heading": "Afganistan",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Afganistan",
+          "lines": 1,
+          "textWidth": 217.17
+        }
+      ]
+    },
+    {
+      "id": "AFG",
+      "width": 980,
+      "heading": "Afganistan",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Afganistan",
+          "lines": 1,
+          "textWidth": 277.09
+        }
+      ]
+    },
+    {
+      "id": "AFG",
+      "width": 1024,
+      "heading": "Afganistan",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Afganistan",
+          "lines": 1,
+          "textWidth": 289.56
+        }
+      ]
+    },
+    {
+      "id": "AFG",
+      "width": 1440,
+      "heading": "Afganistan",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Afganistan",
+          "lines": 1,
+          "textWidth": 407.22
+        }
+      ]
+    },
+    {
+      "id": "AFG",
+      "width": 1570,
+      "heading": "Afganistan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Afganistan",
+          "lines": 1,
+          "textWidth": 419.75
+        }
+      ]
+    },
+    {
+      "id": "AFG",
+      "width": 1800,
+      "heading": "Afganistan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Afganistan",
+          "lines": 1,
+          "textWidth": 419.75
+        }
+      ]
+    },
+    {
+      "id": "SAU",
+      "width": 320,
+      "heading": "Arab Saudi",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 77.17
+        },
+        {
+          "word": "Saudi",
+          "lines": 1,
+          "textWidth": 93.45
+        }
+      ]
+    },
+    {
+      "id": "SAU",
+      "width": 375,
+      "heading": "Arab Saudi",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 79.13
+        },
+        {
+          "word": "Saudi",
+          "lines": 1,
+          "textWidth": 95.83
+        }
+      ]
+    },
+    {
+      "id": "SAU",
+      "width": 730,
+      "heading": "Arab Saudi",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 142.27
+        },
+        {
+          "word": "Saudi",
+          "lines": 1,
+          "textWidth": 172.3
+        }
+      ]
+    },
+    {
+      "id": "SAU",
+      "width": 731,
+      "heading": "Arab Saudi",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 91.44
+        },
+        {
+          "word": "Saudi",
+          "lines": 1,
+          "textWidth": 110.73
+        }
+      ]
+    },
+    {
+      "id": "SAU",
+      "width": 768,
+      "heading": "Arab Saudi",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 96.06
+        },
+        {
+          "word": "Saudi",
+          "lines": 1,
+          "textWidth": 116.34
+        }
+      ]
+    },
+    {
+      "id": "SAU",
+      "width": 980,
+      "heading": "Arab Saudi",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 122.58
+        },
+        {
+          "word": "Saudi",
+          "lines": 1,
+          "textWidth": 148.44
+        }
+      ]
+    },
+    {
+      "id": "SAU",
+      "width": 1024,
+      "heading": "Arab Saudi",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 128.09
+        },
+        {
+          "word": "Saudi",
+          "lines": 1,
+          "textWidth": 155.13
+        }
+      ]
+    },
+    {
+      "id": "SAU",
+      "width": 1440,
+      "heading": "Arab Saudi",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 180.13
+        },
+        {
+          "word": "Saudi",
+          "lines": 1,
+          "textWidth": 218.14
+        }
+      ]
+    },
+    {
+      "id": "SAU",
+      "width": 1570,
+      "heading": "Arab Saudi",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 185.67
+        },
+        {
+          "word": "Saudi",
+          "lines": 1,
+          "textWidth": 224.86
+        }
+      ]
+    },
+    {
+      "id": "SAU",
+      "width": 1800,
+      "heading": "Arab Saudi",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 185.67
+        },
+        {
+          "word": "Saudi",
+          "lines": 1,
+          "textWidth": 224.86
+        }
+      ]
+    },
+    {
+      "id": "ARM",
+      "width": 320,
+      "heading": "Armenia",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Armenia",
+          "lines": 1,
+          "textWidth": 141.58
+        }
+      ]
+    },
+    {
+      "id": "ARM",
+      "width": 375,
+      "heading": "Armenia",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Armenia",
+          "lines": 1,
+          "textWidth": 145.17
+        }
+      ]
+    },
+    {
+      "id": "ARM",
+      "width": 730,
+      "heading": "Armenia",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Armenia",
+          "lines": 1,
+          "textWidth": 261.03
+        }
+      ]
+    },
+    {
+      "id": "ARM",
+      "width": 731,
+      "heading": "Armenia",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Armenia",
+          "lines": 1,
+          "textWidth": 167.77
+        }
+      ]
+    },
+    {
+      "id": "ARM",
+      "width": 768,
+      "heading": "Armenia",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Armenia",
+          "lines": 1,
+          "textWidth": 176.25
+        }
+      ]
+    },
+    {
+      "id": "ARM",
+      "width": 980,
+      "heading": "Armenia",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Armenia",
+          "lines": 1,
+          "textWidth": 224.89
+        }
+      ]
+    },
+    {
+      "id": "ARM",
+      "width": 1024,
+      "heading": "Armenia",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Armenia",
+          "lines": 1,
+          "textWidth": 235
+        }
+      ]
+    },
+    {
+      "id": "ARM",
+      "width": 1440,
+      "heading": "Armenia",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Armenia",
+          "lines": 1,
+          "textWidth": 330.48
+        }
+      ]
+    },
+    {
+      "id": "ARM",
+      "width": 1570,
+      "heading": "Armenia",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Armenia",
+          "lines": 1,
+          "textWidth": 340.66
+        }
+      ]
+    },
+    {
+      "id": "ARM",
+      "width": 1800,
+      "heading": "Armenia",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Armenia",
+          "lines": 1,
+          "textWidth": 340.66
+        }
+      ]
+    },
+    {
+      "id": "AZE",
+      "width": 320,
+      "heading": "Azerbaijan",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Azerbaijan",
+          "lines": 1,
+          "textWidth": 174.19
+        }
+      ]
+    },
+    {
+      "id": "AZE",
+      "width": 375,
+      "heading": "Azerbaijan",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Azerbaijan",
+          "lines": 1,
+          "textWidth": 178.61
+        }
+      ]
+    },
+    {
+      "id": "AZE",
+      "width": 730,
+      "heading": "Azerbaijan",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Azerbaijan",
+          "lines": 1,
+          "textWidth": 321.16
+        }
+      ]
+    },
+    {
+      "id": "AZE",
+      "width": 731,
+      "heading": "Azerbaijan",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Azerbaijan",
+          "lines": 1,
+          "textWidth": 206.41
+        }
+      ]
+    },
+    {
+      "id": "AZE",
+      "width": 768,
+      "heading": "Azerbaijan",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Azerbaijan",
+          "lines": 1,
+          "textWidth": 216.84
+        }
+      ]
+    },
+    {
+      "id": "AZE",
+      "width": 980,
+      "heading": "Azerbaijan",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Azerbaijan",
+          "lines": 1,
+          "textWidth": 276.69
+        }
+      ]
+    },
+    {
+      "id": "AZE",
+      "width": 1024,
+      "heading": "Azerbaijan",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Azerbaijan",
+          "lines": 1,
+          "textWidth": 289.14
+        }
+      ]
+    },
+    {
+      "id": "AZE",
+      "width": 1440,
+      "heading": "Azerbaijan",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Azerbaijan",
+          "lines": 1,
+          "textWidth": 406.61
+        }
+      ]
+    },
+    {
+      "id": "AZE",
+      "width": 1570,
+      "heading": "Azerbaijan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Azerbaijan",
+          "lines": 1,
+          "textWidth": 419.14
+        }
+      ]
+    },
+    {
+      "id": "AZE",
+      "width": 1800,
+      "heading": "Azerbaijan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Azerbaijan",
+          "lines": 1,
+          "textWidth": 419.14
+        }
+      ]
+    },
+    {
+      "id": "BHR",
+      "width": 320,
+      "heading": "Bahrain",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bahrain",
+          "lines": 1,
+          "textWidth": 132
+        }
+      ]
+    },
+    {
+      "id": "BHR",
+      "width": 375,
+      "heading": "Bahrain",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bahrain",
+          "lines": 1,
+          "textWidth": 135.36
+        }
+      ]
+    },
+    {
+      "id": "BHR",
+      "width": 730,
+      "heading": "Bahrain",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bahrain",
+          "lines": 1,
+          "textWidth": 243.38
+        }
+      ]
+    },
+    {
+      "id": "BHR",
+      "width": 731,
+      "heading": "Bahrain",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bahrain",
+          "lines": 1,
+          "textWidth": 156.42
+        }
+      ]
+    },
+    {
+      "id": "BHR",
+      "width": 768,
+      "heading": "Bahrain",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bahrain",
+          "lines": 1,
+          "textWidth": 164.33
+        }
+      ]
+    },
+    {
+      "id": "BHR",
+      "width": 980,
+      "heading": "Bahrain",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bahrain",
+          "lines": 1,
+          "textWidth": 209.67
+        }
+      ]
+    },
+    {
+      "id": "BHR",
+      "width": 1024,
+      "heading": "Bahrain",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bahrain",
+          "lines": 1,
+          "textWidth": 219.11
+        }
+      ]
+    },
+    {
+      "id": "BHR",
+      "width": 1440,
+      "heading": "Bahrain",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bahrain",
+          "lines": 1,
+          "textWidth": 308.13
+        }
+      ]
+    },
+    {
+      "id": "BHR",
+      "width": 1570,
+      "heading": "Bahrain",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bahrain",
+          "lines": 1,
+          "textWidth": 317.63
+        }
+      ]
+    },
+    {
+      "id": "BHR",
+      "width": 1800,
+      "heading": "Bahrain",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bahrain",
+          "lines": 1,
+          "textWidth": 317.63
+        }
+      ]
+    },
+    {
+      "id": "BGD",
+      "width": 320,
+      "heading": "Bangladesh",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bangladesh",
+          "lines": 1,
+          "textWidth": 190.88
+        }
+      ]
+    },
+    {
+      "id": "BGD",
+      "width": 375,
+      "heading": "Bangladesh",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bangladesh",
+          "lines": 1,
+          "textWidth": 195.73
+        }
+      ]
+    },
+    {
+      "id": "BGD",
+      "width": 730,
+      "heading": "Bangladesh",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bangladesh",
+          "lines": 1,
+          "textWidth": 351.94
+        }
+      ]
+    },
+    {
+      "id": "BGD",
+      "width": 731,
+      "heading": "Bangladesh",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bangladesh",
+          "lines": 1,
+          "textWidth": 226.19
+        }
+      ]
+    },
+    {
+      "id": "BGD",
+      "width": 768,
+      "heading": "Bangladesh",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bangladesh",
+          "lines": 1,
+          "textWidth": 237.63
+        }
+      ]
+    },
+    {
+      "id": "BGD",
+      "width": 980,
+      "heading": "Bangladesh",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bangladesh",
+          "lines": 1,
+          "textWidth": 303.2
+        }
+      ]
+    },
+    {
+      "id": "BGD",
+      "width": 1024,
+      "heading": "Bangladesh",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bangladesh",
+          "lines": 1,
+          "textWidth": 316.84
+        }
+      ]
+    },
+    {
+      "id": "BGD",
+      "width": 1440,
+      "heading": "Bangladesh",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bangladesh",
+          "lines": 1,
+          "textWidth": 445.58
+        }
+      ]
+    },
+    {
+      "id": "BGD",
+      "width": 1570,
+      "heading": "Bangladesh",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bangladesh",
+          "lines": 1,
+          "textWidth": 459.3
+        }
+      ]
+    },
+    {
+      "id": "BGD",
+      "width": 1800,
+      "heading": "Bangladesh",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bangladesh",
+          "lines": 1,
+          "textWidth": 459.3
+        }
+      ]
+    },
+    {
+      "id": "BTN",
+      "width": 320,
+      "heading": "Bhutan",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bhutan",
+          "lines": 1,
+          "textWidth": 122.48
+        }
+      ]
+    },
+    {
+      "id": "BTN",
+      "width": 375,
+      "heading": "Bhutan",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bhutan",
+          "lines": 1,
+          "textWidth": 125.59
+        }
+      ]
+    },
+    {
+      "id": "BTN",
+      "width": 730,
+      "heading": "Bhutan",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bhutan",
+          "lines": 1,
+          "textWidth": 225.81
+        }
+      ]
+    },
+    {
+      "id": "BTN",
+      "width": 731,
+      "heading": "Bhutan",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bhutan",
+          "lines": 1,
+          "textWidth": 145.13
+        }
+      ]
+    },
+    {
+      "id": "BTN",
+      "width": 768,
+      "heading": "Bhutan",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bhutan",
+          "lines": 1,
+          "textWidth": 152.47
+        }
+      ]
+    },
+    {
+      "id": "BTN",
+      "width": 980,
+      "heading": "Bhutan",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bhutan",
+          "lines": 1,
+          "textWidth": 194.55
+        }
+      ]
+    },
+    {
+      "id": "BTN",
+      "width": 1024,
+      "heading": "Bhutan",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bhutan",
+          "lines": 1,
+          "textWidth": 203.3
+        }
+      ]
+    },
+    {
+      "id": "BTN",
+      "width": 1440,
+      "heading": "Bhutan",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bhutan",
+          "lines": 1,
+          "textWidth": 285.91
+        }
+      ]
+    },
+    {
+      "id": "BTN",
+      "width": 1570,
+      "heading": "Bhutan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bhutan",
+          "lines": 1,
+          "textWidth": 294.7
+        }
+      ]
+    },
+    {
+      "id": "BTN",
+      "width": 1800,
+      "heading": "Bhutan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Bhutan",
+          "lines": 1,
+          "textWidth": 294.7
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "width": 320,
+      "heading": "Brunei Darussalam",
+      "font": "49.6px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Brunei",
+          "lines": 1,
+          "textWidth": 107.14
+        },
+        {
+          "word": "Darussalam",
+          "lines": 1,
+          "textWidth": 188.94
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "width": 375,
+      "heading": "Brunei Darussalam",
+      "font": "49.6px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Brunei",
+          "lines": 1,
+          "textWidth": 107.14
+        },
+        {
+          "word": "Darussalam",
+          "lines": 1,
+          "textWidth": 188.94
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "width": 730,
+      "heading": "Brunei Darussalam",
+      "font": "83.95px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Brunei",
+          "lines": 1,
+          "textWidth": 181.34
+        },
+        {
+          "word": "Darussalam",
+          "lines": 1,
+          "textWidth": 319.78
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "width": 731,
+      "heading": "Brunei Darussalam",
+      "font": "51.2px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Brunei",
+          "lines": 1,
+          "textWidth": 110.59
+        },
+        {
+          "word": "Darussalam",
+          "lines": 1,
+          "textWidth": 195.03
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "width": 768,
+      "heading": "Brunei Darussalam",
+      "font": "51.2px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Brunei",
+          "lines": 1,
+          "textWidth": 110.59
+        },
+        {
+          "word": "Darussalam",
+          "lines": 1,
+          "textWidth": 195.03
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "width": 980,
+      "heading": "Brunei Darussalam",
+      "font": "64.68px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Brunei",
+          "lines": 1,
+          "textWidth": 139.72
+        },
+        {
+          "word": "Darussalam",
+          "lines": 1,
+          "textWidth": 246.38
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "width": 1024,
+      "heading": "Brunei Darussalam",
+      "font": "67.584px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Brunei",
+          "lines": 1,
+          "textWidth": 145.98
+        },
+        {
+          "word": "Darussalam",
+          "lines": 1,
+          "textWidth": 257.42
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "width": 1440,
+      "heading": "Brunei Darussalam",
+      "font": "95.04px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Brunei",
+          "lines": 1,
+          "textWidth": 205.3
+        },
+        {
+          "word": "Darussalam",
+          "lines": 1,
+          "textWidth": 362.02
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "width": 1570,
+      "heading": "Brunei Darussalam",
+      "font": "101.6px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Brunei",
+          "lines": 1,
+          "textWidth": 219.47
+        },
+        {
+          "word": "Darussalam",
+          "lines": 1,
+          "textWidth": 387
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "width": 1800,
+      "heading": "Brunei Darussalam",
+      "font": "101.6px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Brunei",
+          "lines": 1,
+          "textWidth": 219.47
+        },
+        {
+          "word": "Darussalam",
+          "lines": 1,
+          "textWidth": 387
+        }
+      ]
+    },
+    {
+      "id": "CHN",
+      "width": 320,
+      "heading": "China",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "China",
+          "lines": 1,
+          "textWidth": 98.67
+        }
+      ]
+    },
+    {
+      "id": "CHN",
+      "width": 375,
+      "heading": "China",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "China",
+          "lines": 1,
+          "textWidth": 101.17
+        }
+      ]
+    },
+    {
+      "id": "CHN",
+      "width": 730,
+      "heading": "China",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "China",
+          "lines": 1,
+          "textWidth": 181.92
+        }
+      ]
+    },
+    {
+      "id": "CHN",
+      "width": 731,
+      "heading": "China",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "China",
+          "lines": 1,
+          "textWidth": 116.92
+        }
+      ]
+    },
+    {
+      "id": "CHN",
+      "width": 768,
+      "heading": "China",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "China",
+          "lines": 1,
+          "textWidth": 122.83
+        }
+      ]
+    },
+    {
+      "id": "CHN",
+      "width": 980,
+      "heading": "China",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "China",
+          "lines": 1,
+          "textWidth": 156.73
+        }
+      ]
+    },
+    {
+      "id": "CHN",
+      "width": 1024,
+      "heading": "China",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "China",
+          "lines": 1,
+          "textWidth": 163.78
+        }
+      ]
+    },
+    {
+      "id": "CHN",
+      "width": 1440,
+      "heading": "China",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "China",
+          "lines": 1,
+          "textWidth": 230.33
+        }
+      ]
+    },
+    {
+      "id": "CHN",
+      "width": 1570,
+      "heading": "China",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "China",
+          "lines": 1,
+          "textWidth": 237.42
+        }
+      ]
+    },
+    {
+      "id": "CHN",
+      "width": 1800,
+      "heading": "China",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "China",
+          "lines": 1,
+          "textWidth": 237.42
+        }
+      ]
+    },
+    {
+      "id": "PHL",
+      "width": 320,
+      "heading": "Filipina",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Filipina",
+          "lines": 1,
+          "textWidth": 123.61
+        }
+      ]
+    },
+    {
+      "id": "PHL",
+      "width": 375,
+      "heading": "Filipina",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Filipina",
+          "lines": 1,
+          "textWidth": 126.75
+        }
+      ]
+    },
+    {
+      "id": "PHL",
+      "width": 730,
+      "heading": "Filipina",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Filipina",
+          "lines": 1,
+          "textWidth": 227.89
+        }
+      ]
+    },
+    {
+      "id": "PHL",
+      "width": 731,
+      "heading": "Filipina",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Filipina",
+          "lines": 1,
+          "textWidth": 146.47
+        }
+      ]
+    },
+    {
+      "id": "PHL",
+      "width": 768,
+      "heading": "Filipina",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Filipina",
+          "lines": 1,
+          "textWidth": 153.88
+        }
+      ]
+    },
+    {
+      "id": "PHL",
+      "width": 980,
+      "heading": "Filipina",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Filipina",
+          "lines": 1,
+          "textWidth": 196.34
+        }
+      ]
+    },
+    {
+      "id": "PHL",
+      "width": 1024,
+      "heading": "Filipina",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Filipina",
+          "lines": 1,
+          "textWidth": 205.17
+        }
+      ]
+    },
+    {
+      "id": "PHL",
+      "width": 1440,
+      "heading": "Filipina",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Filipina",
+          "lines": 1,
+          "textWidth": 288.53
+        }
+      ]
+    },
+    {
+      "id": "PHL",
+      "width": 1570,
+      "heading": "Filipina",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Filipina",
+          "lines": 1,
+          "textWidth": 297.41
+        }
+      ]
+    },
+    {
+      "id": "PHL",
+      "width": 1800,
+      "heading": "Filipina",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Filipina",
+          "lines": 1,
+          "textWidth": 297.41
+        }
+      ]
+    },
+    {
+      "id": "GEO",
+      "width": 320,
+      "heading": "Georgia",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Georgia",
+          "lines": 1,
+          "textWidth": 125.3
+        }
+      ]
+    },
+    {
+      "id": "GEO",
+      "width": 375,
+      "heading": "Georgia",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Georgia",
+          "lines": 1,
+          "textWidth": 128.47
+        }
+      ]
+    },
+    {
+      "id": "GEO",
+      "width": 730,
+      "heading": "Georgia",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Georgia",
+          "lines": 1,
+          "textWidth": 231
+        }
+      ]
+    },
+    {
+      "id": "GEO",
+      "width": 731,
+      "heading": "Georgia",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Georgia",
+          "lines": 1,
+          "textWidth": 148.47
+        }
+      ]
+    },
+    {
+      "id": "GEO",
+      "width": 768,
+      "heading": "Georgia",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Georgia",
+          "lines": 1,
+          "textWidth": 155.98
+        }
+      ]
+    },
+    {
+      "id": "GEO",
+      "width": 980,
+      "heading": "Georgia",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Georgia",
+          "lines": 1,
+          "textWidth": 199.02
+        }
+      ]
+    },
+    {
+      "id": "GEO",
+      "width": 1024,
+      "heading": "Georgia",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Georgia",
+          "lines": 1,
+          "textWidth": 207.98
+        }
+      ]
+    },
+    {
+      "id": "GEO",
+      "width": 1440,
+      "heading": "Georgia",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Georgia",
+          "lines": 1,
+          "textWidth": 292.47
+        }
+      ]
+    },
+    {
+      "id": "GEO",
+      "width": 1570,
+      "heading": "Georgia",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Georgia",
+          "lines": 1,
+          "textWidth": 301.48
+        }
+      ]
+    },
+    {
+      "id": "GEO",
+      "width": 1800,
+      "heading": "Georgia",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Georgia",
+          "lines": 1,
+          "textWidth": 301.48
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "width": 320,
+      "heading": "India",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "India",
+          "lines": 1,
+          "textWidth": 86.17
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "width": 375,
+      "heading": "India",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "India",
+          "lines": 1,
+          "textWidth": 88.36
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "width": 730,
+      "heading": "India",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "India",
+          "lines": 1,
+          "textWidth": 158.89
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "width": 731,
+      "heading": "India",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "India",
+          "lines": 1,
+          "textWidth": 102.11
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "width": 768,
+      "heading": "India",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "India",
+          "lines": 1,
+          "textWidth": 107.28
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "width": 980,
+      "heading": "India",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "India",
+          "lines": 1,
+          "textWidth": 136.89
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "width": 1024,
+      "heading": "India",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "India",
+          "lines": 1,
+          "textWidth": 143.05
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "width": 1440,
+      "heading": "India",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "India",
+          "lines": 1,
+          "textWidth": 201.16
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "width": 1570,
+      "heading": "India",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "India",
+          "lines": 1,
+          "textWidth": 207.36
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "width": 1800,
+      "heading": "India",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "India",
+          "lines": 1,
+          "textWidth": 207.36
+        }
+      ]
+    },
+    {
+      "id": "IDN",
+      "width": 320,
+      "heading": "Indonesia",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Indonesia",
+          "lines": 1,
+          "textWidth": 160.36
+        }
+      ]
+    },
+    {
+      "id": "IDN",
+      "width": 375,
+      "heading": "Indonesia",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Indonesia",
+          "lines": 1,
+          "textWidth": 164.44
+        }
+      ]
+    },
+    {
+      "id": "IDN",
+      "width": 730,
+      "heading": "Indonesia",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Indonesia",
+          "lines": 1,
+          "textWidth": 295.67
+        }
+      ]
+    },
+    {
+      "id": "IDN",
+      "width": 731,
+      "heading": "Indonesia",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Indonesia",
+          "lines": 1,
+          "textWidth": 190.03
+        }
+      ]
+    },
+    {
+      "id": "IDN",
+      "width": 768,
+      "heading": "Indonesia",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Indonesia",
+          "lines": 1,
+          "textWidth": 199.64
+        }
+      ]
+    },
+    {
+      "id": "IDN",
+      "width": 980,
+      "heading": "Indonesia",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Indonesia",
+          "lines": 1,
+          "textWidth": 254.73
+        }
+      ]
+    },
+    {
+      "id": "IDN",
+      "width": 1024,
+      "heading": "Indonesia",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Indonesia",
+          "lines": 1,
+          "textWidth": 266.2
+        }
+      ]
+    },
+    {
+      "id": "IDN",
+      "width": 1440,
+      "heading": "Indonesia",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Indonesia",
+          "lines": 1,
+          "textWidth": 374.34
+        }
+      ]
+    },
+    {
+      "id": "IDN",
+      "width": 1570,
+      "heading": "Indonesia",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Indonesia",
+          "lines": 1,
+          "textWidth": 385.88
+        }
+      ]
+    },
+    {
+      "id": "IDN",
+      "width": 1800,
+      "heading": "Indonesia",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Indonesia",
+          "lines": 1,
+          "textWidth": 385.88
+        }
+      ]
+    },
+    {
+      "id": "IRQ",
+      "width": 320,
+      "heading": "Irak",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Irak",
+          "lines": 1,
+          "textWidth": 66.92
+        }
+      ]
+    },
+    {
+      "id": "IRQ",
+      "width": 375,
+      "heading": "Irak",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Irak",
+          "lines": 1,
+          "textWidth": 68.63
+        }
+      ]
+    },
+    {
+      "id": "IRQ",
+      "width": 730,
+      "heading": "Irak",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Irak",
+          "lines": 1,
+          "textWidth": 123.39
+        }
+      ]
+    },
+    {
+      "id": "IRQ",
+      "width": 731,
+      "heading": "Irak",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Irak",
+          "lines": 1,
+          "textWidth": 79.3
+        }
+      ]
+    },
+    {
+      "id": "IRQ",
+      "width": 768,
+      "heading": "Irak",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Irak",
+          "lines": 1,
+          "textWidth": 83.31
+        }
+      ]
+    },
+    {
+      "id": "IRQ",
+      "width": 980,
+      "heading": "Irak",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Irak",
+          "lines": 1,
+          "textWidth": 106.31
+        }
+      ]
+    },
+    {
+      "id": "IRQ",
+      "width": 1024,
+      "heading": "Irak",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Irak",
+          "lines": 1,
+          "textWidth": 111.09
+        }
+      ]
+    },
+    {
+      "id": "IRQ",
+      "width": 1440,
+      "heading": "Irak",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Irak",
+          "lines": 1,
+          "textWidth": 156.22
+        }
+      ]
+    },
+    {
+      "id": "IRQ",
+      "width": 1570,
+      "heading": "Irak",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Irak",
+          "lines": 1,
+          "textWidth": 161.03
+        }
+      ]
+    },
+    {
+      "id": "IRQ",
+      "width": 1800,
+      "heading": "Irak",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Irak",
+          "lines": 1,
+          "textWidth": 161.03
+        }
+      ]
+    },
+    {
+      "id": "IRN",
+      "width": 320,
+      "heading": "Iran",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Iran",
+          "lines": 1,
+          "textWidth": 67.91
+        }
+      ]
+    },
+    {
+      "id": "IRN",
+      "width": 375,
+      "heading": "Iran",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Iran",
+          "lines": 1,
+          "textWidth": 69.63
+        }
+      ]
+    },
+    {
+      "id": "IRN",
+      "width": 730,
+      "heading": "Iran",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Iran",
+          "lines": 1,
+          "textWidth": 125.19
+        }
+      ]
+    },
+    {
+      "id": "IRN",
+      "width": 731,
+      "heading": "Iran",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Iran",
+          "lines": 1,
+          "textWidth": 80.45
+        }
+      ]
+    },
+    {
+      "id": "IRN",
+      "width": 768,
+      "heading": "Iran",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Iran",
+          "lines": 1,
+          "textWidth": 84.53
+        }
+      ]
+    },
+    {
+      "id": "IRN",
+      "width": 980,
+      "heading": "Iran",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Iran",
+          "lines": 1,
+          "textWidth": 107.84
+        }
+      ]
+    },
+    {
+      "id": "IRN",
+      "width": 1024,
+      "heading": "Iran",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Iran",
+          "lines": 1,
+          "textWidth": 112.7
+        }
+      ]
+    },
+    {
+      "id": "IRN",
+      "width": 1440,
+      "heading": "Iran",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Iran",
+          "lines": 1,
+          "textWidth": 158.48
+        }
+      ]
+    },
+    {
+      "id": "IRN",
+      "width": 1570,
+      "heading": "Iran",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Iran",
+          "lines": 1,
+          "textWidth": 163.38
+        }
+      ]
+    },
+    {
+      "id": "IRN",
+      "width": 1800,
+      "heading": "Iran",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Iran",
+          "lines": 1,
+          "textWidth": 163.38
+        }
+      ]
+    },
+    {
+      "id": "ISR",
+      "width": 320,
+      "heading": "Israel",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Israel",
+          "lines": 1,
+          "textWidth": 86.08
+        }
+      ]
+    },
+    {
+      "id": "ISR",
+      "width": 375,
+      "heading": "Israel",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Israel",
+          "lines": 1,
+          "textWidth": 88.27
+        }
+      ]
+    },
+    {
+      "id": "ISR",
+      "width": 730,
+      "heading": "Israel",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Israel",
+          "lines": 1,
+          "textWidth": 158.69
+        }
+      ]
+    },
+    {
+      "id": "ISR",
+      "width": 731,
+      "heading": "Israel",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Israel",
+          "lines": 1,
+          "textWidth": 102
+        }
+      ]
+    },
+    {
+      "id": "ISR",
+      "width": 768,
+      "heading": "Israel",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Israel",
+          "lines": 1,
+          "textWidth": 107.16
+        }
+      ]
+    },
+    {
+      "id": "ISR",
+      "width": 980,
+      "heading": "Israel",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Israel",
+          "lines": 1,
+          "textWidth": 136.72
+        }
+      ]
+    },
+    {
+      "id": "ISR",
+      "width": 1024,
+      "heading": "Israel",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Israel",
+          "lines": 1,
+          "textWidth": 142.88
+        }
+      ]
+    },
+    {
+      "id": "ISR",
+      "width": 1440,
+      "heading": "Israel",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Israel",
+          "lines": 1,
+          "textWidth": 200.92
+        }
+      ]
+    },
+    {
+      "id": "ISR",
+      "width": 1570,
+      "heading": "Israel",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Israel",
+          "lines": 1,
+          "textWidth": 207.11
+        }
+      ]
+    },
+    {
+      "id": "ISR",
+      "width": 1800,
+      "heading": "Israel",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Israel",
+          "lines": 1,
+          "textWidth": 207.11
+        }
+      ]
+    },
+    {
+      "id": "JPN",
+      "width": 320,
+      "heading": "Jepang",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Jepang",
+          "lines": 1,
+          "textWidth": 110.66
+        }
+      ]
+    },
+    {
+      "id": "JPN",
+      "width": 375,
+      "heading": "Jepang",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Jepang",
+          "lines": 1,
+          "textWidth": 113.45
+        }
+      ]
+    },
+    {
+      "id": "JPN",
+      "width": 730,
+      "heading": "Jepang",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Jepang",
+          "lines": 1,
+          "textWidth": 204
+        }
+      ]
+    },
+    {
+      "id": "JPN",
+      "width": 731,
+      "heading": "Jepang",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Jepang",
+          "lines": 1,
+          "textWidth": 131.11
+        }
+      ]
+    },
+    {
+      "id": "JPN",
+      "width": 768,
+      "heading": "Jepang",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Jepang",
+          "lines": 1,
+          "textWidth": 137.75
+        }
+      ]
+    },
+    {
+      "id": "JPN",
+      "width": 980,
+      "heading": "Jepang",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Jepang",
+          "lines": 1,
+          "textWidth": 175.77
+        }
+      ]
+    },
+    {
+      "id": "JPN",
+      "width": 1024,
+      "heading": "Jepang",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Jepang",
+          "lines": 1,
+          "textWidth": 183.67
+        }
+      ]
+    },
+    {
+      "id": "JPN",
+      "width": 1440,
+      "heading": "Jepang",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Jepang",
+          "lines": 1,
+          "textWidth": 258.3
+        }
+      ]
+    },
+    {
+      "id": "JPN",
+      "width": 1570,
+      "heading": "Jepang",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Jepang",
+          "lines": 1,
+          "textWidth": 266.25
+        }
+      ]
+    },
+    {
+      "id": "JPN",
+      "width": 1800,
+      "heading": "Jepang",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Jepang",
+          "lines": 1,
+          "textWidth": 266.25
+        }
+      ]
+    },
+    {
+      "id": "KHM",
+      "width": 320,
+      "heading": "Kamboja",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kamboja",
+          "lines": 1,
+          "textWidth": 148.64
+        }
+      ]
+    },
+    {
+      "id": "KHM",
+      "width": 375,
+      "heading": "Kamboja",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kamboja",
+          "lines": 1,
+          "textWidth": 152.42
+        }
+      ]
+    },
+    {
+      "id": "KHM",
+      "width": 730,
+      "heading": "Kamboja",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kamboja",
+          "lines": 1,
+          "textWidth": 274.05
+        }
+      ]
+    },
+    {
+      "id": "KHM",
+      "width": 731,
+      "heading": "Kamboja",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kamboja",
+          "lines": 1,
+          "textWidth": 176.13
+        }
+      ]
+    },
+    {
+      "id": "KHM",
+      "width": 768,
+      "heading": "Kamboja",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kamboja",
+          "lines": 1,
+          "textWidth": 185.05
+        }
+      ]
+    },
+    {
+      "id": "KHM",
+      "width": 980,
+      "heading": "Kamboja",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kamboja",
+          "lines": 1,
+          "textWidth": 236.11
+        }
+      ]
+    },
+    {
+      "id": "KHM",
+      "width": 1024,
+      "heading": "Kamboja",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kamboja",
+          "lines": 1,
+          "textWidth": 246.73
+        }
+      ]
+    },
+    {
+      "id": "KHM",
+      "width": 1440,
+      "heading": "Kamboja",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kamboja",
+          "lines": 1,
+          "textWidth": 346.97
+        }
+      ]
+    },
+    {
+      "id": "KHM",
+      "width": 1570,
+      "heading": "Kamboja",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kamboja",
+          "lines": 1,
+          "textWidth": 357.66
+        }
+      ]
+    },
+    {
+      "id": "KHM",
+      "width": 1800,
+      "heading": "Kamboja",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kamboja",
+          "lines": 1,
+          "textWidth": 357.66
+        }
+      ]
+    },
+    {
+      "id": "KAZ",
+      "width": 320,
+      "heading": "Kazakhstan",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kazakhstan",
+          "lines": 1,
+          "textWidth": 192.63
+        }
+      ]
+    },
+    {
+      "id": "KAZ",
+      "width": 375,
+      "heading": "Kazakhstan",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kazakhstan",
+          "lines": 1,
+          "textWidth": 197.52
+        }
+      ]
+    },
+    {
+      "id": "KAZ",
+      "width": 730,
+      "heading": "Kazakhstan",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kazakhstan",
+          "lines": 1,
+          "textWidth": 355.14
+        }
+      ]
+    },
+    {
+      "id": "KAZ",
+      "width": 731,
+      "heading": "Kazakhstan",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kazakhstan",
+          "lines": 1,
+          "textWidth": 228.25
+        }
+      ]
+    },
+    {
+      "id": "KAZ",
+      "width": 768,
+      "heading": "Kazakhstan",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kazakhstan",
+          "lines": 1,
+          "textWidth": 239.8
+        }
+      ]
+    },
+    {
+      "id": "KAZ",
+      "width": 980,
+      "heading": "Kazakhstan",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kazakhstan",
+          "lines": 1,
+          "textWidth": 305.97
+        }
+      ]
+    },
+    {
+      "id": "KAZ",
+      "width": 1024,
+      "heading": "Kazakhstan",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kazakhstan",
+          "lines": 1,
+          "textWidth": 319.73
+        }
+      ]
+    },
+    {
+      "id": "KAZ",
+      "width": 1440,
+      "heading": "Kazakhstan",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kazakhstan",
+          "lines": 1,
+          "textWidth": 449.64
+        }
+      ]
+    },
+    {
+      "id": "KAZ",
+      "width": 1570,
+      "heading": "Kazakhstan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kazakhstan",
+          "lines": 1,
+          "textWidth": 463.48
+        }
+      ]
+    },
+    {
+      "id": "KAZ",
+      "width": 1800,
+      "heading": "Kazakhstan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kazakhstan",
+          "lines": 1,
+          "textWidth": 463.48
+        }
+      ]
+    },
+    {
+      "id": "KGZ",
+      "width": 320,
+      "heading": "Kirgizstan",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kirgizstan",
+          "lines": 1,
+          "textWidth": 162.56
+        }
+      ]
+    },
+    {
+      "id": "KGZ",
+      "width": 375,
+      "heading": "Kirgizstan",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kirgizstan",
+          "lines": 1,
+          "textWidth": 166.7
+        }
+      ]
+    },
+    {
+      "id": "KGZ",
+      "width": 730,
+      "heading": "Kirgizstan",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kirgizstan",
+          "lines": 1,
+          "textWidth": 299.73
+        }
+      ]
+    },
+    {
+      "id": "KGZ",
+      "width": 731,
+      "heading": "Kirgizstan",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kirgizstan",
+          "lines": 1,
+          "textWidth": 192.64
+        }
+      ]
+    },
+    {
+      "id": "KGZ",
+      "width": 768,
+      "heading": "Kirgizstan",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kirgizstan",
+          "lines": 1,
+          "textWidth": 202.38
+        }
+      ]
+    },
+    {
+      "id": "KGZ",
+      "width": 980,
+      "heading": "Kirgizstan",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kirgizstan",
+          "lines": 1,
+          "textWidth": 258.23
+        }
+      ]
+    },
+    {
+      "id": "KGZ",
+      "width": 1024,
+      "heading": "Kirgizstan",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kirgizstan",
+          "lines": 1,
+          "textWidth": 269.84
+        }
+      ]
+    },
+    {
+      "id": "KGZ",
+      "width": 1440,
+      "heading": "Kirgizstan",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kirgizstan",
+          "lines": 1,
+          "textWidth": 379.48
+        }
+      ]
+    },
+    {
+      "id": "KGZ",
+      "width": 1570,
+      "heading": "Kirgizstan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kirgizstan",
+          "lines": 1,
+          "textWidth": 391.17
+        }
+      ]
+    },
+    {
+      "id": "KGZ",
+      "width": 1800,
+      "heading": "Kirgizstan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kirgizstan",
+          "lines": 1,
+          "textWidth": 391.17
+        }
+      ]
+    },
+    {
+      "id": "KOR",
+      "width": 320,
+      "heading": "Korea Selatan",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 94.38
+        },
+        {
+          "word": "Selatan",
+          "lines": 1,
+          "textWidth": 119.94
+        }
+      ]
+    },
+    {
+      "id": "KOR",
+      "width": 375,
+      "heading": "Korea Selatan",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 96.77
+        },
+        {
+          "word": "Selatan",
+          "lines": 1,
+          "textWidth": 122.97
+        }
+      ]
+    },
+    {
+      "id": "KOR",
+      "width": 730,
+      "heading": "Korea Selatan",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 173.98
+        },
+        {
+          "word": "Selatan",
+          "lines": 1,
+          "textWidth": 221.11
+        }
+      ]
+    },
+    {
+      "id": "KOR",
+      "width": 731,
+      "heading": "Korea Selatan",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 111.83
+        },
+        {
+          "word": "Selatan",
+          "lines": 1,
+          "textWidth": 142.11
+        }
+      ]
+    },
+    {
+      "id": "KOR",
+      "width": 768,
+      "heading": "Korea Selatan",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 117.48
+        },
+        {
+          "word": "Selatan",
+          "lines": 1,
+          "textWidth": 149.3
+        }
+      ]
+    },
+    {
+      "id": "KOR",
+      "width": 980,
+      "heading": "Korea Selatan",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 149.89
+        },
+        {
+          "word": "Selatan",
+          "lines": 1,
+          "textWidth": 190.48
+        }
+      ]
+    },
+    {
+      "id": "KOR",
+      "width": 1024,
+      "heading": "Korea Selatan",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 156.64
+        },
+        {
+          "word": "Selatan",
+          "lines": 1,
+          "textWidth": 199.06
+        }
+      ]
+    },
+    {
+      "id": "KOR",
+      "width": 1440,
+      "heading": "Korea Selatan",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 220.28
+        },
+        {
+          "word": "Selatan",
+          "lines": 1,
+          "textWidth": 279.92
+        }
+      ]
+    },
+    {
+      "id": "KOR",
+      "width": 1570,
+      "heading": "Korea Selatan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 227.06
+        },
+        {
+          "word": "Selatan",
+          "lines": 1,
+          "textWidth": 288.55
+        }
+      ]
+    },
+    {
+      "id": "KOR",
+      "width": 1800,
+      "heading": "Korea Selatan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 227.06
+        },
+        {
+          "word": "Selatan",
+          "lines": 1,
+          "textWidth": 288.55
+        }
+      ]
+    },
+    {
+      "id": "PRK",
+      "width": 320,
+      "heading": "Korea Utara",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 94.38
+        },
+        {
+          "word": "Utara",
+          "lines": 1,
+          "textWidth": 91.05
+        }
+      ]
+    },
+    {
+      "id": "PRK",
+      "width": 375,
+      "heading": "Korea Utara",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 96.77
+        },
+        {
+          "word": "Utara",
+          "lines": 1,
+          "textWidth": 93.36
+        }
+      ]
+    },
+    {
+      "id": "PRK",
+      "width": 730,
+      "heading": "Korea Utara",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 173.98
+        },
+        {
+          "word": "Utara",
+          "lines": 1,
+          "textWidth": 167.86
+        }
+      ]
+    },
+    {
+      "id": "PRK",
+      "width": 731,
+      "heading": "Korea Utara",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 111.83
+        },
+        {
+          "word": "Utara",
+          "lines": 1,
+          "textWidth": 107.89
+        }
+      ]
+    },
+    {
+      "id": "PRK",
+      "width": 768,
+      "heading": "Korea Utara",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 117.48
+        },
+        {
+          "word": "Utara",
+          "lines": 1,
+          "textWidth": 113.34
+        }
+      ]
+    },
+    {
+      "id": "PRK",
+      "width": 980,
+      "heading": "Korea Utara",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 149.89
+        },
+        {
+          "word": "Utara",
+          "lines": 1,
+          "textWidth": 144.61
+        }
+      ]
+    },
+    {
+      "id": "PRK",
+      "width": 1024,
+      "heading": "Korea Utara",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 156.64
+        },
+        {
+          "word": "Utara",
+          "lines": 1,
+          "textWidth": 151.13
+        }
+      ]
+    },
+    {
+      "id": "PRK",
+      "width": 1440,
+      "heading": "Korea Utara",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 220.28
+        },
+        {
+          "word": "Utara",
+          "lines": 1,
+          "textWidth": 212.52
+        }
+      ]
+    },
+    {
+      "id": "PRK",
+      "width": 1570,
+      "heading": "Korea Utara",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 227.06
+        },
+        {
+          "word": "Utara",
+          "lines": 1,
+          "textWidth": 219.06
+        }
+      ]
+    },
+    {
+      "id": "PRK",
+      "width": 1800,
+      "heading": "Korea Utara",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Korea",
+          "lines": 1,
+          "textWidth": 227.06
+        },
+        {
+          "word": "Utara",
+          "lines": 1,
+          "textWidth": 219.06
+        }
+      ]
+    },
+    {
+      "id": "KWT",
+      "width": 320,
+      "heading": "Kuwait",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kuwait",
+          "lines": 1,
+          "textWidth": 115.41
+        }
+      ]
+    },
+    {
+      "id": "KWT",
+      "width": 375,
+      "heading": "Kuwait",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kuwait",
+          "lines": 1,
+          "textWidth": 118.34
+        }
+      ]
+    },
+    {
+      "id": "KWT",
+      "width": 730,
+      "heading": "Kuwait",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kuwait",
+          "lines": 1,
+          "textWidth": 212.78
+        }
+      ]
+    },
+    {
+      "id": "KWT",
+      "width": 731,
+      "heading": "Kuwait",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kuwait",
+          "lines": 1,
+          "textWidth": 136.75
+        }
+      ]
+    },
+    {
+      "id": "KWT",
+      "width": 768,
+      "heading": "Kuwait",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kuwait",
+          "lines": 1,
+          "textWidth": 143.67
+        }
+      ]
+    },
+    {
+      "id": "KWT",
+      "width": 980,
+      "heading": "Kuwait",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kuwait",
+          "lines": 1,
+          "textWidth": 183.33
+        }
+      ]
+    },
+    {
+      "id": "KWT",
+      "width": 1024,
+      "heading": "Kuwait",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kuwait",
+          "lines": 1,
+          "textWidth": 191.58
+        }
+      ]
+    },
+    {
+      "id": "KWT",
+      "width": 1440,
+      "heading": "Kuwait",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kuwait",
+          "lines": 1,
+          "textWidth": 269.41
+        }
+      ]
+    },
+    {
+      "id": "KWT",
+      "width": 1570,
+      "heading": "Kuwait",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kuwait",
+          "lines": 1,
+          "textWidth": 277.7
+        }
+      ]
+    },
+    {
+      "id": "KWT",
+      "width": 1800,
+      "heading": "Kuwait",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Kuwait",
+          "lines": 1,
+          "textWidth": 277.7
+        }
+      ]
+    },
+    {
+      "id": "LAO",
+      "width": 320,
+      "heading": "Laos",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Laos",
+          "lines": 1,
+          "textWidth": 73.53
+        }
+      ]
+    },
+    {
+      "id": "LAO",
+      "width": 375,
+      "heading": "Laos",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Laos",
+          "lines": 1,
+          "textWidth": 75.39
+        }
+      ]
+    },
+    {
+      "id": "LAO",
+      "width": 730,
+      "heading": "Laos",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Laos",
+          "lines": 1,
+          "textWidth": 135.56
+        }
+      ]
+    },
+    {
+      "id": "LAO",
+      "width": 731,
+      "heading": "Laos",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Laos",
+          "lines": 1,
+          "textWidth": 87.13
+        }
+      ]
+    },
+    {
+      "id": "LAO",
+      "width": 768,
+      "heading": "Laos",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Laos",
+          "lines": 1,
+          "textWidth": 91.53
+        }
+      ]
+    },
+    {
+      "id": "LAO",
+      "width": 980,
+      "heading": "Laos",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Laos",
+          "lines": 1,
+          "textWidth": 116.8
+        }
+      ]
+    },
+    {
+      "id": "LAO",
+      "width": 1024,
+      "heading": "Laos",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Laos",
+          "lines": 1,
+          "textWidth": 122.05
+        }
+      ]
+    },
+    {
+      "id": "LAO",
+      "width": 1440,
+      "heading": "Laos",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Laos",
+          "lines": 1,
+          "textWidth": 171.64
+        }
+      ]
+    },
+    {
+      "id": "LAO",
+      "width": 1570,
+      "heading": "Laos",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Laos",
+          "lines": 1,
+          "textWidth": 176.92
+        }
+      ]
+    },
+    {
+      "id": "LAO",
+      "width": 1800,
+      "heading": "Laos",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Laos",
+          "lines": 1,
+          "textWidth": 176.92
+        }
+      ]
+    },
+    {
+      "id": "LBN",
+      "width": 320,
+      "heading": "Lebanon",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Lebanon",
+          "lines": 1,
+          "textWidth": 143.22
+        }
+      ]
+    },
+    {
+      "id": "LBN",
+      "width": 375,
+      "heading": "Lebanon",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Lebanon",
+          "lines": 1,
+          "textWidth": 146.84
+        }
+      ]
+    },
+    {
+      "id": "LBN",
+      "width": 730,
+      "heading": "Lebanon",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Lebanon",
+          "lines": 1,
+          "textWidth": 264.05
+        }
+      ]
+    },
+    {
+      "id": "LBN",
+      "width": 731,
+      "heading": "Lebanon",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Lebanon",
+          "lines": 1,
+          "textWidth": 169.7
+        }
+      ]
+    },
+    {
+      "id": "LBN",
+      "width": 768,
+      "heading": "Lebanon",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Lebanon",
+          "lines": 1,
+          "textWidth": 178.28
+        }
+      ]
+    },
+    {
+      "id": "LBN",
+      "width": 980,
+      "heading": "Lebanon",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Lebanon",
+          "lines": 1,
+          "textWidth": 227.48
+        }
+      ]
+    },
+    {
+      "id": "LBN",
+      "width": 1024,
+      "heading": "Lebanon",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Lebanon",
+          "lines": 1,
+          "textWidth": 237.72
+        }
+      ]
+    },
+    {
+      "id": "LBN",
+      "width": 1440,
+      "heading": "Lebanon",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Lebanon",
+          "lines": 1,
+          "textWidth": 334.31
+        }
+      ]
+    },
+    {
+      "id": "LBN",
+      "width": 1570,
+      "heading": "Lebanon",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Lebanon",
+          "lines": 1,
+          "textWidth": 344.59
+        }
+      ]
+    },
+    {
+      "id": "LBN",
+      "width": 1800,
+      "heading": "Lebanon",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Lebanon",
+          "lines": 1,
+          "textWidth": 344.59
+        }
+      ]
+    },
+    {
+      "id": "MDV",
+      "width": 320,
+      "heading": "Maladewa",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Maladewa",
+          "lines": 1,
+          "textWidth": 168.72
+        }
+      ]
+    },
+    {
+      "id": "MDV",
+      "width": 375,
+      "heading": "Maladewa",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Maladewa",
+          "lines": 1,
+          "textWidth": 173
+        }
+      ]
+    },
+    {
+      "id": "MDV",
+      "width": 730,
+      "heading": "Maladewa",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Maladewa",
+          "lines": 1,
+          "textWidth": 311.06
+        }
+      ]
+    },
+    {
+      "id": "MDV",
+      "width": 731,
+      "heading": "Maladewa",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Maladewa",
+          "lines": 1,
+          "textWidth": 199.92
+        }
+      ]
+    },
+    {
+      "id": "MDV",
+      "width": 768,
+      "heading": "Maladewa",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Maladewa",
+          "lines": 1,
+          "textWidth": 210.03
+        }
+      ]
+    },
+    {
+      "id": "MDV",
+      "width": 980,
+      "heading": "Maladewa",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Maladewa",
+          "lines": 1,
+          "textWidth": 267.98
+        }
+      ]
+    },
+    {
+      "id": "MDV",
+      "width": 1024,
+      "heading": "Maladewa",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Maladewa",
+          "lines": 1,
+          "textWidth": 280.05
+        }
+      ]
+    },
+    {
+      "id": "MDV",
+      "width": 1440,
+      "heading": "Maladewa",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Maladewa",
+          "lines": 1,
+          "textWidth": 393.83
+        }
+      ]
+    },
+    {
+      "id": "MDV",
+      "width": 1570,
+      "heading": "Maladewa",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Maladewa",
+          "lines": 1,
+          "textWidth": 405.95
+        }
+      ]
+    },
+    {
+      "id": "MDV",
+      "width": 1800,
+      "heading": "Maladewa",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Maladewa",
+          "lines": 1,
+          "textWidth": 405.95
+        }
+      ]
+    },
+    {
+      "id": "MYS",
+      "width": 320,
+      "heading": "Malaysia",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Malaysia",
+          "lines": 1,
+          "textWidth": 143.38
+        }
+      ]
+    },
+    {
+      "id": "MYS",
+      "width": 375,
+      "heading": "Malaysia",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Malaysia",
+          "lines": 1,
+          "textWidth": 147.02
+        }
+      ]
+    },
+    {
+      "id": "MYS",
+      "width": 730,
+      "heading": "Malaysia",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Malaysia",
+          "lines": 1,
+          "textWidth": 264.33
+        }
+      ]
+    },
+    {
+      "id": "MYS",
+      "width": 731,
+      "heading": "Malaysia",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Malaysia",
+          "lines": 1,
+          "textWidth": 169.89
+        }
+      ]
+    },
+    {
+      "id": "MYS",
+      "width": 768,
+      "heading": "Malaysia",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Malaysia",
+          "lines": 1,
+          "textWidth": 178.48
+        }
+      ]
+    },
+    {
+      "id": "MYS",
+      "width": 980,
+      "heading": "Malaysia",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Malaysia",
+          "lines": 1,
+          "textWidth": 227.73
+        }
+      ]
+    },
+    {
+      "id": "MYS",
+      "width": 1024,
+      "heading": "Malaysia",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Malaysia",
+          "lines": 1,
+          "textWidth": 237.98
+        }
+      ]
+    },
+    {
+      "id": "MYS",
+      "width": 1440,
+      "heading": "Malaysia",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Malaysia",
+          "lines": 1,
+          "textWidth": 334.66
+        }
+      ]
+    },
+    {
+      "id": "MYS",
+      "width": 1570,
+      "heading": "Malaysia",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Malaysia",
+          "lines": 1,
+          "textWidth": 344.97
+        }
+      ]
+    },
+    {
+      "id": "MYS",
+      "width": 1800,
+      "heading": "Malaysia",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Malaysia",
+          "lines": 1,
+          "textWidth": 344.97
+        }
+      ]
+    },
+    {
+      "id": "MNG",
+      "width": 320,
+      "heading": "Mongolia",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Mongolia",
+          "lines": 1,
+          "textWidth": 153.66
+        }
+      ]
+    },
+    {
+      "id": "MNG",
+      "width": 375,
+      "heading": "Mongolia",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Mongolia",
+          "lines": 1,
+          "textWidth": 157.56
+        }
+      ]
+    },
+    {
+      "id": "MNG",
+      "width": 730,
+      "heading": "Mongolia",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Mongolia",
+          "lines": 1,
+          "textWidth": 283.3
+        }
+      ]
+    },
+    {
+      "id": "MNG",
+      "width": 731,
+      "heading": "Mongolia",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Mongolia",
+          "lines": 1,
+          "textWidth": 182.08
+        }
+      ]
+    },
+    {
+      "id": "MNG",
+      "width": 768,
+      "heading": "Mongolia",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Mongolia",
+          "lines": 1,
+          "textWidth": 191.3
+        }
+      ]
+    },
+    {
+      "id": "MNG",
+      "width": 980,
+      "heading": "Mongolia",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Mongolia",
+          "lines": 1,
+          "textWidth": 244.08
+        }
+      ]
+    },
+    {
+      "id": "MNG",
+      "width": 1024,
+      "heading": "Mongolia",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Mongolia",
+          "lines": 1,
+          "textWidth": 255.06
+        }
+      ]
+    },
+    {
+      "id": "MNG",
+      "width": 1440,
+      "heading": "Mongolia",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Mongolia",
+          "lines": 1,
+          "textWidth": 358.69
+        }
+      ]
+    },
+    {
+      "id": "MNG",
+      "width": 1570,
+      "heading": "Mongolia",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Mongolia",
+          "lines": 1,
+          "textWidth": 369.73
+        }
+      ]
+    },
+    {
+      "id": "MNG",
+      "width": 1800,
+      "heading": "Mongolia",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Mongolia",
+          "lines": 1,
+          "textWidth": 369.73
+        }
+      ]
+    },
+    {
+      "id": "MMR",
+      "width": 320,
+      "heading": "Myanmar",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Myanmar",
+          "lines": 1,
+          "textWidth": 161.75
+        }
+      ]
+    },
+    {
+      "id": "MMR",
+      "width": 375,
+      "heading": "Myanmar",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Myanmar",
+          "lines": 1,
+          "textWidth": 165.86
+        }
+      ]
+    },
+    {
+      "id": "MMR",
+      "width": 730,
+      "heading": "Myanmar",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Myanmar",
+          "lines": 1,
+          "textWidth": 298.22
+        }
+      ]
+    },
+    {
+      "id": "MMR",
+      "width": 731,
+      "heading": "Myanmar",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Myanmar",
+          "lines": 1,
+          "textWidth": 191.66
+        }
+      ]
+    },
+    {
+      "id": "MMR",
+      "width": 768,
+      "heading": "Myanmar",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Myanmar",
+          "lines": 1,
+          "textWidth": 201.36
+        }
+      ]
+    },
+    {
+      "id": "MMR",
+      "width": 980,
+      "heading": "Myanmar",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Myanmar",
+          "lines": 1,
+          "textWidth": 256.92
+        }
+      ]
+    },
+    {
+      "id": "MMR",
+      "width": 1024,
+      "heading": "Myanmar",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Myanmar",
+          "lines": 1,
+          "textWidth": 268.48
+        }
+      ]
+    },
+    {
+      "id": "MMR",
+      "width": 1440,
+      "heading": "Myanmar",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Myanmar",
+          "lines": 1,
+          "textWidth": 377.58
+        }
+      ]
+    },
+    {
+      "id": "MMR",
+      "width": 1570,
+      "heading": "Myanmar",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Myanmar",
+          "lines": 1,
+          "textWidth": 389.2
+        }
+      ]
+    },
+    {
+      "id": "MMR",
+      "width": 1800,
+      "heading": "Myanmar",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Myanmar",
+          "lines": 1,
+          "textWidth": 389.2
+        }
+      ]
+    },
+    {
+      "id": "NPL",
+      "width": 320,
+      "heading": "Nepal",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Nepal",
+          "lines": 1,
+          "textWidth": 93.45
+        }
+      ]
+    },
+    {
+      "id": "NPL",
+      "width": 375,
+      "heading": "Nepal",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Nepal",
+          "lines": 1,
+          "textWidth": 95.83
+        }
+      ]
+    },
+    {
+      "id": "NPL",
+      "width": 730,
+      "heading": "Nepal",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Nepal",
+          "lines": 1,
+          "textWidth": 172.28
+        }
+      ]
+    },
+    {
+      "id": "NPL",
+      "width": 731,
+      "heading": "Nepal",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Nepal",
+          "lines": 1,
+          "textWidth": 110.73
+        }
+      ]
+    },
+    {
+      "id": "NPL",
+      "width": 768,
+      "heading": "Nepal",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Nepal",
+          "lines": 1,
+          "textWidth": 116.33
+        }
+      ]
+    },
+    {
+      "id": "NPL",
+      "width": 980,
+      "heading": "Nepal",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Nepal",
+          "lines": 1,
+          "textWidth": 148.44
+        }
+      ]
+    },
+    {
+      "id": "NPL",
+      "width": 1024,
+      "heading": "Nepal",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Nepal",
+          "lines": 1,
+          "textWidth": 155.11
+        }
+      ]
+    },
+    {
+      "id": "NPL",
+      "width": 1440,
+      "heading": "Nepal",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Nepal",
+          "lines": 1,
+          "textWidth": 218.13
+        }
+      ]
+    },
+    {
+      "id": "NPL",
+      "width": 1570,
+      "heading": "Nepal",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Nepal",
+          "lines": 1,
+          "textWidth": 224.84
+        }
+      ]
+    },
+    {
+      "id": "NPL",
+      "width": 1800,
+      "heading": "Nepal",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Nepal",
+          "lines": 1,
+          "textWidth": 224.84
+        }
+      ]
+    },
+    {
+      "id": "OMN",
+      "width": 320,
+      "heading": "Oman",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Oman",
+          "lines": 1,
+          "textWidth": 103.48
+        }
+      ]
+    },
+    {
+      "id": "OMN",
+      "width": 375,
+      "heading": "Oman",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Oman",
+          "lines": 1,
+          "textWidth": 106.11
+        }
+      ]
+    },
+    {
+      "id": "OMN",
+      "width": 730,
+      "heading": "Oman",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Oman",
+          "lines": 1,
+          "textWidth": 190.8
+        }
+      ]
+    },
+    {
+      "id": "OMN",
+      "width": 731,
+      "heading": "Oman",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Oman",
+          "lines": 1,
+          "textWidth": 122.63
+        }
+      ]
+    },
+    {
+      "id": "OMN",
+      "width": 768,
+      "heading": "Oman",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Oman",
+          "lines": 1,
+          "textWidth": 128.83
+        }
+      ]
+    },
+    {
+      "id": "OMN",
+      "width": 980,
+      "heading": "Oman",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Oman",
+          "lines": 1,
+          "textWidth": 164.38
+        }
+      ]
+    },
+    {
+      "id": "OMN",
+      "width": 1024,
+      "heading": "Oman",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Oman",
+          "lines": 1,
+          "textWidth": 171.77
+        }
+      ]
+    },
+    {
+      "id": "OMN",
+      "width": 1440,
+      "heading": "Oman",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Oman",
+          "lines": 1,
+          "textWidth": 241.56
+        }
+      ]
+    },
+    {
+      "id": "OMN",
+      "width": 1570,
+      "heading": "Oman",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Oman",
+          "lines": 1,
+          "textWidth": 249
+        }
+      ]
+    },
+    {
+      "id": "OMN",
+      "width": 1800,
+      "heading": "Oman",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Oman",
+          "lines": 1,
+          "textWidth": 249
+        }
+      ]
+    },
+    {
+      "id": "PAK",
+      "width": 320,
+      "heading": "Pakistan",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Pakistan",
+          "lines": 1,
+          "textWidth": 141.27
+        }
+      ]
+    },
+    {
+      "id": "PAK",
+      "width": 375,
+      "heading": "Pakistan",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Pakistan",
+          "lines": 1,
+          "textWidth": 144.86
+        }
+      ]
+    },
+    {
+      "id": "PAK",
+      "width": 730,
+      "heading": "Pakistan",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Pakistan",
+          "lines": 1,
+          "textWidth": 260.45
+        }
+      ]
+    },
+    {
+      "id": "PAK",
+      "width": 731,
+      "heading": "Pakistan",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Pakistan",
+          "lines": 1,
+          "textWidth": 167.39
+        }
+      ]
+    },
+    {
+      "id": "PAK",
+      "width": 768,
+      "heading": "Pakistan",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Pakistan",
+          "lines": 1,
+          "textWidth": 175.86
+        }
+      ]
+    },
+    {
+      "id": "PAK",
+      "width": 980,
+      "heading": "Pakistan",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Pakistan",
+          "lines": 1,
+          "textWidth": 224.39
+        }
+      ]
+    },
+    {
+      "id": "PAK",
+      "width": 1024,
+      "heading": "Pakistan",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Pakistan",
+          "lines": 1,
+          "textWidth": 234.5
+        }
+      ]
+    },
+    {
+      "id": "PAK",
+      "width": 1440,
+      "heading": "Pakistan",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Pakistan",
+          "lines": 1,
+          "textWidth": 329.77
+        }
+      ]
+    },
+    {
+      "id": "PAK",
+      "width": 1570,
+      "heading": "Pakistan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Pakistan",
+          "lines": 1,
+          "textWidth": 339.92
+        }
+      ]
+    },
+    {
+      "id": "PAK",
+      "width": 1800,
+      "heading": "Pakistan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Pakistan",
+          "lines": 1,
+          "textWidth": 339.92
+        }
+      ]
+    },
+    {
+      "id": "PSE",
+      "width": 320,
+      "heading": "Palestina",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Palestina",
+          "lines": 1,
+          "textWidth": 147.36
+        }
+      ]
+    },
+    {
+      "id": "PSE",
+      "width": 375,
+      "heading": "Palestina",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Palestina",
+          "lines": 1,
+          "textWidth": 151.11
+        }
+      ]
+    },
+    {
+      "id": "PSE",
+      "width": 730,
+      "heading": "Palestina",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Palestina",
+          "lines": 1,
+          "textWidth": 271.69
+        }
+      ]
+    },
+    {
+      "id": "PSE",
+      "width": 731,
+      "heading": "Palestina",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Palestina",
+          "lines": 1,
+          "textWidth": 174.61
+        }
+      ]
+    },
+    {
+      "id": "PSE",
+      "width": 768,
+      "heading": "Palestina",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Palestina",
+          "lines": 1,
+          "textWidth": 183.45
+        }
+      ]
+    },
+    {
+      "id": "PSE",
+      "width": 980,
+      "heading": "Palestina",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Palestina",
+          "lines": 1,
+          "textWidth": 234.08
+        }
+      ]
+    },
+    {
+      "id": "PSE",
+      "width": 1024,
+      "heading": "Palestina",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Palestina",
+          "lines": 1,
+          "textWidth": 244.61
+        }
+      ]
+    },
+    {
+      "id": "PSE",
+      "width": 1440,
+      "heading": "Palestina",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Palestina",
+          "lines": 1,
+          "textWidth": 343.98
+        }
+      ]
+    },
+    {
+      "id": "PSE",
+      "width": 1570,
+      "heading": "Palestina",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Palestina",
+          "lines": 1,
+          "textWidth": 354.58
+        }
+      ]
+    },
+    {
+      "id": "PSE",
+      "width": 1800,
+      "heading": "Palestina",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Palestina",
+          "lines": 1,
+          "textWidth": 354.58
+        }
+      ]
+    },
+    {
+      "id": "QAT",
+      "width": 320,
+      "heading": "Qatar",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Qatar",
+          "lines": 1,
+          "textWidth": 91.86
+        }
+      ]
+    },
+    {
+      "id": "QAT",
+      "width": 375,
+      "heading": "Qatar",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Qatar",
+          "lines": 1,
+          "textWidth": 94.19
+        }
+      ]
+    },
+    {
+      "id": "QAT",
+      "width": 730,
+      "heading": "Qatar",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Qatar",
+          "lines": 1,
+          "textWidth": 169.36
+        }
+      ]
+    },
+    {
+      "id": "QAT",
+      "width": 731,
+      "heading": "Qatar",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Qatar",
+          "lines": 1,
+          "textWidth": 108.84
+        }
+      ]
+    },
+    {
+      "id": "QAT",
+      "width": 768,
+      "heading": "Qatar",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Qatar",
+          "lines": 1,
+          "textWidth": 114.36
+        }
+      ]
+    },
+    {
+      "id": "QAT",
+      "width": 980,
+      "heading": "Qatar",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Qatar",
+          "lines": 1,
+          "textWidth": 145.91
+        }
+      ]
+    },
+    {
+      "id": "QAT",
+      "width": 1024,
+      "heading": "Qatar",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Qatar",
+          "lines": 1,
+          "textWidth": 152.48
+        }
+      ]
+    },
+    {
+      "id": "QAT",
+      "width": 1440,
+      "heading": "Qatar",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Qatar",
+          "lines": 1,
+          "textWidth": 214.42
+        }
+      ]
+    },
+    {
+      "id": "QAT",
+      "width": 1570,
+      "heading": "Qatar",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Qatar",
+          "lines": 1,
+          "textWidth": 221.03
+        }
+      ]
+    },
+    {
+      "id": "QAT",
+      "width": 1800,
+      "heading": "Qatar",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Qatar",
+          "lines": 1,
+          "textWidth": 221.03
+        }
+      ]
+    },
+    {
+      "id": "SGP",
+      "width": 320,
+      "heading": "Singapura",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Singapura",
+          "lines": 1,
+          "textWidth": 168
+        }
+      ]
+    },
+    {
+      "id": "SGP",
+      "width": 375,
+      "heading": "Singapura",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Singapura",
+          "lines": 1,
+          "textWidth": 172.27
+        }
+      ]
+    },
+    {
+      "id": "SGP",
+      "width": 730,
+      "heading": "Singapura",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Singapura",
+          "lines": 1,
+          "textWidth": 309.73
+        }
+      ]
+    },
+    {
+      "id": "SGP",
+      "width": 731,
+      "heading": "Singapura",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Singapura",
+          "lines": 1,
+          "textWidth": 199.06
+        }
+      ]
+    },
+    {
+      "id": "SGP",
+      "width": 768,
+      "heading": "Singapura",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Singapura",
+          "lines": 1,
+          "textWidth": 209.14
+        }
+      ]
+    },
+    {
+      "id": "SGP",
+      "width": 980,
+      "heading": "Singapura",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Singapura",
+          "lines": 1,
+          "textWidth": 266.84
+        }
+      ]
+    },
+    {
+      "id": "SGP",
+      "width": 1024,
+      "heading": "Singapura",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Singapura",
+          "lines": 1,
+          "textWidth": 278.86
+        }
+      ]
+    },
+    {
+      "id": "SGP",
+      "width": 1440,
+      "heading": "Singapura",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Singapura",
+          "lines": 1,
+          "textWidth": 392.16
+        }
+      ]
+    },
+    {
+      "id": "SGP",
+      "width": 1570,
+      "heading": "Singapura",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Singapura",
+          "lines": 1,
+          "textWidth": 404.23
+        }
+      ]
+    },
+    {
+      "id": "SGP",
+      "width": 1800,
+      "heading": "Singapura",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Singapura",
+          "lines": 1,
+          "textWidth": 404.23
+        }
+      ]
+    },
+    {
+      "id": "CYP",
+      "width": 320,
+      "heading": "Siprus",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Siprus",
+          "lines": 1,
+          "textWidth": 103.23
+        }
+      ]
+    },
+    {
+      "id": "CYP",
+      "width": 375,
+      "heading": "Siprus",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Siprus",
+          "lines": 1,
+          "textWidth": 105.84
+        }
+      ]
+    },
+    {
+      "id": "CYP",
+      "width": 730,
+      "heading": "Siprus",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Siprus",
+          "lines": 1,
+          "textWidth": 190.31
+        }
+      ]
+    },
+    {
+      "id": "CYP",
+      "width": 731,
+      "heading": "Siprus",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Siprus",
+          "lines": 1,
+          "textWidth": 122.31
+        }
+      ]
+    },
+    {
+      "id": "CYP",
+      "width": 768,
+      "heading": "Siprus",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Siprus",
+          "lines": 1,
+          "textWidth": 128.5
+        }
+      ]
+    },
+    {
+      "id": "CYP",
+      "width": 980,
+      "heading": "Siprus",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Siprus",
+          "lines": 1,
+          "textWidth": 163.97
+        }
+      ]
+    },
+    {
+      "id": "CYP",
+      "width": 1024,
+      "heading": "Siprus",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Siprus",
+          "lines": 1,
+          "textWidth": 171.34
+        }
+      ]
+    },
+    {
+      "id": "CYP",
+      "width": 1440,
+      "heading": "Siprus",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Siprus",
+          "lines": 1,
+          "textWidth": 240.95
+        }
+      ]
+    },
+    {
+      "id": "CYP",
+      "width": 1570,
+      "heading": "Siprus",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Siprus",
+          "lines": 1,
+          "textWidth": 248.38
+        }
+      ]
+    },
+    {
+      "id": "CYP",
+      "width": 1800,
+      "heading": "Siprus",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Siprus",
+          "lines": 1,
+          "textWidth": 248.38
+        }
+      ]
+    },
+    {
+      "id": "LKA",
+      "width": 320,
+      "heading": "Sri Lanka",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Sri",
+          "lines": 1,
+          "textWidth": 45.02
+        },
+        {
+          "word": "Lanka",
+          "lines": 1,
+          "textWidth": 101.86
+        }
+      ]
+    },
+    {
+      "id": "LKA",
+      "width": 375,
+      "heading": "Sri Lanka",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Sri",
+          "lines": 1,
+          "textWidth": 46.16
+        },
+        {
+          "word": "Lanka",
+          "lines": 1,
+          "textWidth": 104.44
+        }
+      ]
+    },
+    {
+      "id": "LKA",
+      "width": 730,
+      "heading": "Sri Lanka",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Sri",
+          "lines": 1,
+          "textWidth": 82.98
+        },
+        {
+          "word": "Lanka",
+          "lines": 1,
+          "textWidth": 187.78
+        }
+      ]
+    },
+    {
+      "id": "LKA",
+      "width": 731,
+      "heading": "Sri Lanka",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Sri",
+          "lines": 1,
+          "textWidth": 53.34
+        },
+        {
+          "word": "Lanka",
+          "lines": 1,
+          "textWidth": 120.69
+        }
+      ]
+    },
+    {
+      "id": "LKA",
+      "width": 768,
+      "heading": "Sri Lanka",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Sri",
+          "lines": 1,
+          "textWidth": 56.03
+        },
+        {
+          "word": "Lanka",
+          "lines": 1,
+          "textWidth": 126.8
+        }
+      ]
+    },
+    {
+      "id": "LKA",
+      "width": 980,
+      "heading": "Sri Lanka",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Sri",
+          "lines": 1,
+          "textWidth": 71.5
+        },
+        {
+          "word": "Lanka",
+          "lines": 1,
+          "textWidth": 161.78
+        }
+      ]
+    },
+    {
+      "id": "LKA",
+      "width": 1024,
+      "heading": "Sri Lanka",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Sri",
+          "lines": 1,
+          "textWidth": 74.72
+        },
+        {
+          "word": "Lanka",
+          "lines": 1,
+          "textWidth": 169.06
+        }
+      ]
+    },
+    {
+      "id": "LKA",
+      "width": 1440,
+      "heading": "Sri Lanka",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Sri",
+          "lines": 1,
+          "textWidth": 105.06
+        },
+        {
+          "word": "Lanka",
+          "lines": 1,
+          "textWidth": 237.73
+        }
+      ]
+    },
+    {
+      "id": "LKA",
+      "width": 1570,
+      "heading": "Sri Lanka",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Sri",
+          "lines": 1,
+          "textWidth": 108.3
+        },
+        {
+          "word": "Lanka",
+          "lines": 1,
+          "textWidth": 245.06
+        }
+      ]
+    },
+    {
+      "id": "LKA",
+      "width": 1800,
+      "heading": "Sri Lanka",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Sri",
+          "lines": 1,
+          "textWidth": 108.3
+        },
+        {
+          "word": "Lanka",
+          "lines": 1,
+          "textWidth": 245.06
+        }
+      ]
+    },
+    {
+      "id": "SYR",
+      "width": 320,
+      "heading": "Suriah",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Suriah",
+          "lines": 1,
+          "textWidth": 108.81
+        }
+      ]
+    },
+    {
+      "id": "SYR",
+      "width": 375,
+      "heading": "Suriah",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Suriah",
+          "lines": 1,
+          "textWidth": 111.58
+        }
+      ]
+    },
+    {
+      "id": "SYR",
+      "width": 730,
+      "heading": "Suriah",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Suriah",
+          "lines": 1,
+          "textWidth": 200.61
+        }
+      ]
+    },
+    {
+      "id": "SYR",
+      "width": 731,
+      "heading": "Suriah",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Suriah",
+          "lines": 1,
+          "textWidth": 128.94
+        }
+      ]
+    },
+    {
+      "id": "SYR",
+      "width": 768,
+      "heading": "Suriah",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Suriah",
+          "lines": 1,
+          "textWidth": 135.45
+        }
+      ]
+    },
+    {
+      "id": "SYR",
+      "width": 980,
+      "heading": "Suriah",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Suriah",
+          "lines": 1,
+          "textWidth": 172.83
+        }
+      ]
+    },
+    {
+      "id": "SYR",
+      "width": 1024,
+      "heading": "Suriah",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Suriah",
+          "lines": 1,
+          "textWidth": 180.61
+        }
+      ]
+    },
+    {
+      "id": "SYR",
+      "width": 1440,
+      "heading": "Suriah",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Suriah",
+          "lines": 1,
+          "textWidth": 253.98
+        }
+      ]
+    },
+    {
+      "id": "SYR",
+      "width": 1570,
+      "heading": "Suriah",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Suriah",
+          "lines": 1,
+          "textWidth": 261.81
+        }
+      ]
+    },
+    {
+      "id": "SYR",
+      "width": 1800,
+      "heading": "Suriah",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Suriah",
+          "lines": 1,
+          "textWidth": 261.81
+        }
+      ]
+    },
+    {
+      "id": "TJK",
+      "width": 320,
+      "heading": "Tajikistan",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Tajikistan",
+          "lines": 1,
+          "textWidth": 158.52
+        }
+      ]
+    },
+    {
+      "id": "TJK",
+      "width": 375,
+      "heading": "Tajikistan",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Tajikistan",
+          "lines": 1,
+          "textWidth": 162.55
+        }
+      ]
+    },
+    {
+      "id": "TJK",
+      "width": 730,
+      "heading": "Tajikistan",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Tajikistan",
+          "lines": 1,
+          "textWidth": 292.27
+        }
+      ]
+    },
+    {
+      "id": "TJK",
+      "width": 731,
+      "heading": "Tajikistan",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Tajikistan",
+          "lines": 1,
+          "textWidth": 187.84
+        }
+      ]
+    },
+    {
+      "id": "TJK",
+      "width": 768,
+      "heading": "Tajikistan",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Tajikistan",
+          "lines": 1,
+          "textWidth": 197.34
+        }
+      ]
+    },
+    {
+      "id": "TJK",
+      "width": 980,
+      "heading": "Tajikistan",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Tajikistan",
+          "lines": 1,
+          "textWidth": 251.8
+        }
+      ]
+    },
+    {
+      "id": "TJK",
+      "width": 1024,
+      "heading": "Tajikistan",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Tajikistan",
+          "lines": 1,
+          "textWidth": 263.14
+        }
+      ]
+    },
+    {
+      "id": "TJK",
+      "width": 1440,
+      "heading": "Tajikistan",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Tajikistan",
+          "lines": 1,
+          "textWidth": 370.05
+        }
+      ]
+    },
+    {
+      "id": "TJK",
+      "width": 1570,
+      "heading": "Tajikistan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Tajikistan",
+          "lines": 1,
+          "textWidth": 381.44
+        }
+      ]
+    },
+    {
+      "id": "TJK",
+      "width": 1800,
+      "heading": "Tajikistan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Tajikistan",
+          "lines": 1,
+          "textWidth": 381.44
+        }
+      ]
+    },
+    {
+      "id": "THA",
+      "width": 320,
+      "heading": "Thailand",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Thailand",
+          "lines": 1,
+          "textWidth": 149.25
+        }
+      ]
+    },
+    {
+      "id": "THA",
+      "width": 375,
+      "heading": "Thailand",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Thailand",
+          "lines": 1,
+          "textWidth": 153.05
+        }
+      ]
+    },
+    {
+      "id": "THA",
+      "width": 730,
+      "heading": "Thailand",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Thailand",
+          "lines": 1,
+          "textWidth": 275.19
+        }
+      ]
+    },
+    {
+      "id": "THA",
+      "width": 731,
+      "heading": "Thailand",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Thailand",
+          "lines": 1,
+          "textWidth": 176.86
+        }
+      ]
+    },
+    {
+      "id": "THA",
+      "width": 768,
+      "heading": "Thailand",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Thailand",
+          "lines": 1,
+          "textWidth": 185.81
+        }
+      ]
+    },
+    {
+      "id": "THA",
+      "width": 980,
+      "heading": "Thailand",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Thailand",
+          "lines": 1,
+          "textWidth": 237.08
+        }
+      ]
+    },
+    {
+      "id": "THA",
+      "width": 1024,
+      "heading": "Thailand",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Thailand",
+          "lines": 1,
+          "textWidth": 247.75
+        }
+      ]
+    },
+    {
+      "id": "THA",
+      "width": 1440,
+      "heading": "Thailand",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Thailand",
+          "lines": 1,
+          "textWidth": 348.41
+        }
+      ]
+    },
+    {
+      "id": "THA",
+      "width": 1570,
+      "heading": "Thailand",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Thailand",
+          "lines": 1,
+          "textWidth": 359.14
+        }
+      ]
+    },
+    {
+      "id": "THA",
+      "width": 1800,
+      "heading": "Thailand",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Thailand",
+          "lines": 1,
+          "textWidth": 359.14
+        }
+      ]
+    },
+    {
+      "id": "TLS",
+      "width": 320,
+      "heading": "Timor-Leste",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Timor",
+          "lines": 1,
+          "textWidth": 100.92
+        },
+        {
+          "word": "Leste",
+          "lines": 1,
+          "textWidth": 80.66
+        }
+      ]
+    },
+    {
+      "id": "TLS",
+      "width": 375,
+      "heading": "Timor-Leste",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Timor",
+          "lines": 1,
+          "textWidth": 103.48
+        },
+        {
+          "word": "Leste",
+          "lines": 1,
+          "textWidth": 82.7
+        }
+      ]
+    },
+    {
+      "id": "TLS",
+      "width": 730,
+      "heading": "Timor-Leste",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Timor",
+          "lines": 1,
+          "textWidth": 186.06
+        },
+        {
+          "word": "Leste",
+          "lines": 1,
+          "textWidth": 148.7
+        }
+      ]
+    },
+    {
+      "id": "TLS",
+      "width": 731,
+      "heading": "Timor-Leste",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Timor",
+          "lines": 1,
+          "textWidth": 119.59
+        },
+        {
+          "word": "Leste",
+          "lines": 1,
+          "textWidth": 95.56
+        }
+      ]
+    },
+    {
+      "id": "TLS",
+      "width": 768,
+      "heading": "Timor-Leste",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Timor",
+          "lines": 1,
+          "textWidth": 125.64
+        },
+        {
+          "word": "Leste",
+          "lines": 1,
+          "textWidth": 100.41
+        }
+      ]
+    },
+    {
+      "id": "TLS",
+      "width": 980,
+      "heading": "Timor-Leste",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Timor",
+          "lines": 1,
+          "textWidth": 160.31
+        },
+        {
+          "word": "Leste",
+          "lines": 1,
+          "textWidth": 128.11
+        }
+      ]
+    },
+    {
+      "id": "TLS",
+      "width": 1024,
+      "heading": "Timor-Leste",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Timor",
+          "lines": 1,
+          "textWidth": 167.52
+        },
+        {
+          "word": "Leste",
+          "lines": 1,
+          "textWidth": 133.88
+        }
+      ]
+    },
+    {
+      "id": "TLS",
+      "width": 1440,
+      "heading": "Timor-Leste",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Timor",
+          "lines": 1,
+          "textWidth": 235.58
+        },
+        {
+          "word": "Leste",
+          "lines": 1,
+          "textWidth": 188.27
+        }
+      ]
+    },
+    {
+      "id": "TLS",
+      "width": 1570,
+      "heading": "Timor-Leste",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Timor",
+          "lines": 1,
+          "textWidth": 242.83
+        },
+        {
+          "word": "Leste",
+          "lines": 1,
+          "textWidth": 194.05
+        }
+      ]
+    },
+    {
+      "id": "TLS",
+      "width": 1800,
+      "heading": "Timor-Leste",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Timor",
+          "lines": 1,
+          "textWidth": 242.83
+        },
+        {
+          "word": "Leste",
+          "lines": 1,
+          "textWidth": 194.05
+        }
+      ]
+    },
+    {
+      "id": "TUR",
+      "width": 320,
+      "heading": "Turki",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turki",
+          "lines": 1,
+          "textWidth": 89
+        }
+      ]
+    },
+    {
+      "id": "TUR",
+      "width": 375,
+      "heading": "Turki",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turki",
+          "lines": 1,
+          "textWidth": 91.25
+        }
+      ]
+    },
+    {
+      "id": "TUR",
+      "width": 730,
+      "heading": "Turki",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turki",
+          "lines": 1,
+          "textWidth": 164.08
+        }
+      ]
+    },
+    {
+      "id": "TUR",
+      "width": 731,
+      "heading": "Turki",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turki",
+          "lines": 1,
+          "textWidth": 105.45
+        }
+      ]
+    },
+    {
+      "id": "TUR",
+      "width": 768,
+      "heading": "Turki",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turki",
+          "lines": 1,
+          "textWidth": 110.78
+        }
+      ]
+    },
+    {
+      "id": "TUR",
+      "width": 980,
+      "heading": "Turki",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turki",
+          "lines": 1,
+          "textWidth": 141.36
+        }
+      ]
+    },
+    {
+      "id": "TUR",
+      "width": 1024,
+      "heading": "Turki",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turki",
+          "lines": 1,
+          "textWidth": 147.72
+        }
+      ]
+    },
+    {
+      "id": "TUR",
+      "width": 1440,
+      "heading": "Turki",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turki",
+          "lines": 1,
+          "textWidth": 207.73
+        }
+      ]
+    },
+    {
+      "id": "TUR",
+      "width": 1570,
+      "heading": "Turki",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turki",
+          "lines": 1,
+          "textWidth": 214.13
+        }
+      ]
+    },
+    {
+      "id": "TUR",
+      "width": 1800,
+      "heading": "Turki",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turki",
+          "lines": 1,
+          "textWidth": 214.13
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "width": 320,
+      "heading": "Turkmenistan",
+      "font": "49.6px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turkmenistan",
+          "lines": 1,
+          "textWidth": 225.39
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "width": 375,
+      "heading": "Turkmenistan",
+      "font": "49.6px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turkmenistan",
+          "lines": 1,
+          "textWidth": 225.39
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "width": 730,
+      "heading": "Turkmenistan",
+      "font": "83.95px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turkmenistan",
+          "lines": 1,
+          "textWidth": 381.47
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "width": 731,
+      "heading": "Turkmenistan",
+      "font": "51.2px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turkmenistan",
+          "lines": 1,
+          "textWidth": 232.66
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "width": 768,
+      "heading": "Turkmenistan",
+      "font": "51.2px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turkmenistan",
+          "lines": 1,
+          "textWidth": 232.66
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "width": 980,
+      "heading": "Turkmenistan",
+      "font": "64.68px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turkmenistan",
+          "lines": 1,
+          "textWidth": 293.91
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "width": 1024,
+      "heading": "Turkmenistan",
+      "font": "67.584px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turkmenistan",
+          "lines": 1,
+          "textWidth": 307.09
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "width": 1440,
+      "heading": "Turkmenistan",
+      "font": "95.04px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turkmenistan",
+          "lines": 1,
+          "textWidth": 431.88
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "width": 1570,
+      "heading": "Turkmenistan",
+      "font": "101.6px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turkmenistan",
+          "lines": 1,
+          "textWidth": 461.67
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "width": 1800,
+      "heading": "Turkmenistan",
+      "font": "101.6px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Turkmenistan",
+          "lines": 1,
+          "textWidth": 461.67
+        }
+      ]
+    },
+    {
+      "id": "ARE",
+      "width": 320,
+      "heading": "Uni Emirat Arab",
+      "font": "49.6px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uni",
+          "lines": 1,
+          "textWidth": 56.95
+        },
+        {
+          "word": "Emirat",
+          "lines": 1,
+          "textWidth": 108.84
+        },
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 74.75
+        }
+      ]
+    },
+    {
+      "id": "ARE",
+      "width": 375,
+      "heading": "Uni Emirat Arab",
+      "font": "49.6px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uni",
+          "lines": 1,
+          "textWidth": 56.95
+        },
+        {
+          "word": "Emirat",
+          "lines": 1,
+          "textWidth": 108.84
+        },
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 74.75
+        }
+      ]
+    },
+    {
+      "id": "ARE",
+      "width": 730,
+      "heading": "Uni Emirat Arab",
+      "font": "83.95px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uni",
+          "lines": 1,
+          "textWidth": 96.38
+        },
+        {
+          "word": "Emirat",
+          "lines": 1,
+          "textWidth": 184.2
+        },
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 126.53
+        }
+      ]
+    },
+    {
+      "id": "ARE",
+      "width": 731,
+      "heading": "Uni Emirat Arab",
+      "font": "51.2px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uni",
+          "lines": 1,
+          "textWidth": 58.78
+        },
+        {
+          "word": "Emirat",
+          "lines": 1,
+          "textWidth": 112.34
+        },
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 77.17
+        }
+      ]
+    },
+    {
+      "id": "ARE",
+      "width": 768,
+      "heading": "Uni Emirat Arab",
+      "font": "51.2px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uni",
+          "lines": 1,
+          "textWidth": 58.78
+        },
+        {
+          "word": "Emirat",
+          "lines": 1,
+          "textWidth": 112.34
+        },
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 77.17
+        }
+      ]
+    },
+    {
+      "id": "ARE",
+      "width": 980,
+      "heading": "Uni Emirat Arab",
+      "font": "64.68px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uni",
+          "lines": 1,
+          "textWidth": 74.27
+        },
+        {
+          "word": "Emirat",
+          "lines": 1,
+          "textWidth": 141.92
+        },
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 97.48
+        }
+      ]
+    },
+    {
+      "id": "ARE",
+      "width": 1024,
+      "heading": "Uni Emirat Arab",
+      "font": "67.584px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uni",
+          "lines": 1,
+          "textWidth": 77.59
+        },
+        {
+          "word": "Emirat",
+          "lines": 1,
+          "textWidth": 148.28
+        },
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 101.84
+        }
+      ]
+    },
+    {
+      "id": "ARE",
+      "width": 1440,
+      "heading": "Uni Emirat Arab",
+      "font": "95.04px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uni",
+          "lines": 1,
+          "textWidth": 109.11
+        },
+        {
+          "word": "Emirat",
+          "lines": 1,
+          "textWidth": 208.55
+        },
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 143.23
+        }
+      ]
+    },
+    {
+      "id": "ARE",
+      "width": 1570,
+      "heading": "Uni Emirat Arab",
+      "font": "101.6px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uni",
+          "lines": 1,
+          "textWidth": 116.64
+        },
+        {
+          "word": "Emirat",
+          "lines": 1,
+          "textWidth": 222.92
+        },
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 153.13
+        }
+      ]
+    },
+    {
+      "id": "ARE",
+      "width": 1800,
+      "heading": "Uni Emirat Arab",
+      "font": "101.6px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uni",
+          "lines": 1,
+          "textWidth": 116.64
+        },
+        {
+          "word": "Emirat",
+          "lines": 1,
+          "textWidth": 222.92
+        },
+        {
+          "word": "Arab",
+          "lines": 1,
+          "textWidth": 153.13
+        }
+      ]
+    },
+    {
+      "id": "UZB",
+      "width": 320,
+      "heading": "Uzbekistan",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uzbekistan",
+          "lines": 1,
+          "textWidth": 181
+        }
+      ]
+    },
+    {
+      "id": "UZB",
+      "width": 375,
+      "heading": "Uzbekistan",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uzbekistan",
+          "lines": 1,
+          "textWidth": 185.59
+        }
+      ]
+    },
+    {
+      "id": "UZB",
+      "width": 730,
+      "heading": "Uzbekistan",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uzbekistan",
+          "lines": 1,
+          "textWidth": 333.72
+        }
+      ]
+    },
+    {
+      "id": "UZB",
+      "width": 731,
+      "heading": "Uzbekistan",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uzbekistan",
+          "lines": 1,
+          "textWidth": 214.47
+        }
+      ]
+    },
+    {
+      "id": "UZB",
+      "width": 768,
+      "heading": "Uzbekistan",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uzbekistan",
+          "lines": 1,
+          "textWidth": 225.33
+        }
+      ]
+    },
+    {
+      "id": "UZB",
+      "width": 980,
+      "heading": "Uzbekistan",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uzbekistan",
+          "lines": 1,
+          "textWidth": 287.5
+        }
+      ]
+    },
+    {
+      "id": "UZB",
+      "width": 1024,
+      "heading": "Uzbekistan",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uzbekistan",
+          "lines": 1,
+          "textWidth": 300.45
+        }
+      ]
+    },
+    {
+      "id": "UZB",
+      "width": 1440,
+      "heading": "Uzbekistan",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uzbekistan",
+          "lines": 1,
+          "textWidth": 422.52
+        }
+      ]
+    },
+    {
+      "id": "UZB",
+      "width": 1570,
+      "heading": "Uzbekistan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uzbekistan",
+          "lines": 1,
+          "textWidth": 435.52
+        }
+      ]
+    },
+    {
+      "id": "UZB",
+      "width": 1800,
+      "heading": "Uzbekistan",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Uzbekistan",
+          "lines": 1,
+          "textWidth": 435.52
+        }
+      ]
+    },
+    {
+      "id": "VNM",
+      "width": 320,
+      "heading": "Vietnam",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Vietnam",
+          "lines": 1,
+          "textWidth": 137.33
+        }
+      ]
+    },
+    {
+      "id": "VNM",
+      "width": 375,
+      "heading": "Vietnam",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Vietnam",
+          "lines": 1,
+          "textWidth": 140.81
+        }
+      ]
+    },
+    {
+      "id": "VNM",
+      "width": 730,
+      "heading": "Vietnam",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Vietnam",
+          "lines": 1,
+          "textWidth": 253.19
+        }
+      ]
+    },
+    {
+      "id": "VNM",
+      "width": 731,
+      "heading": "Vietnam",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Vietnam",
+          "lines": 1,
+          "textWidth": 162.72
+        }
+      ]
+    },
+    {
+      "id": "VNM",
+      "width": 768,
+      "heading": "Vietnam",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Vietnam",
+          "lines": 1,
+          "textWidth": 170.95
+        }
+      ]
+    },
+    {
+      "id": "VNM",
+      "width": 980,
+      "heading": "Vietnam",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Vietnam",
+          "lines": 1,
+          "textWidth": 218.14
+        }
+      ]
+    },
+    {
+      "id": "VNM",
+      "width": 1024,
+      "heading": "Vietnam",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Vietnam",
+          "lines": 1,
+          "textWidth": 227.95
+        }
+      ]
+    },
+    {
+      "id": "VNM",
+      "width": 1440,
+      "heading": "Vietnam",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Vietnam",
+          "lines": 1,
+          "textWidth": 320.56
+        }
+      ]
+    },
+    {
+      "id": "VNM",
+      "width": 1570,
+      "heading": "Vietnam",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Vietnam",
+          "lines": 1,
+          "textWidth": 330.44
+        }
+      ]
+    },
+    {
+      "id": "VNM",
+      "width": 1800,
+      "heading": "Vietnam",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Vietnam",
+          "lines": 1,
+          "textWidth": 330.44
+        }
+      ]
+    },
+    {
+      "id": "YEM",
+      "width": 320,
+      "heading": "Yaman",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yaman",
+          "lines": 1,
+          "textWidth": 115.52
+        }
+      ]
+    },
+    {
+      "id": "YEM",
+      "width": 375,
+      "heading": "Yaman",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yaman",
+          "lines": 1,
+          "textWidth": 118.45
+        }
+      ]
+    },
+    {
+      "id": "YEM",
+      "width": 730,
+      "heading": "Yaman",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yaman",
+          "lines": 1,
+          "textWidth": 212.97
+        }
+      ]
+    },
+    {
+      "id": "YEM",
+      "width": 731,
+      "heading": "Yaman",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yaman",
+          "lines": 1,
+          "textWidth": 136.88
+        }
+      ]
+    },
+    {
+      "id": "YEM",
+      "width": 768,
+      "heading": "Yaman",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yaman",
+          "lines": 1,
+          "textWidth": 143.81
+        }
+      ]
+    },
+    {
+      "id": "YEM",
+      "width": 980,
+      "heading": "Yaman",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yaman",
+          "lines": 1,
+          "textWidth": 183.48
+        }
+      ]
+    },
+    {
+      "id": "YEM",
+      "width": 1024,
+      "heading": "Yaman",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yaman",
+          "lines": 1,
+          "textWidth": 191.75
+        }
+      ]
+    },
+    {
+      "id": "YEM",
+      "width": 1440,
+      "heading": "Yaman",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yaman",
+          "lines": 1,
+          "textWidth": 269.64
+        }
+      ]
+    },
+    {
+      "id": "YEM",
+      "width": 1570,
+      "heading": "Yaman",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yaman",
+          "lines": 1,
+          "textWidth": 277.95
+        }
+      ]
+    },
+    {
+      "id": "YEM",
+      "width": 1800,
+      "heading": "Yaman",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yaman",
+          "lines": 1,
+          "textWidth": 277.95
+        }
+      ]
+    },
+    {
+      "id": "JOR",
+      "width": 320,
+      "heading": "Yordania",
+      "font": "51.2px",
+      "headingWidth": 279.67,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yordania",
+          "lines": 1,
+          "textWidth": 147.92
+        }
+      ]
+    },
+    {
+      "id": "JOR",
+      "width": 375,
+      "heading": "Yordania",
+      "font": "52.5px",
+      "headingWidth": 327.75,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yordania",
+          "lines": 1,
+          "textWidth": 151.69
+        }
+      ]
+    },
+    {
+      "id": "JOR",
+      "width": 730,
+      "heading": "Yordania",
+      "font": "94.4px",
+      "headingWidth": 638.02,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yordania",
+          "lines": 1,
+          "textWidth": 272.73
+        }
+      ]
+    },
+    {
+      "id": "JOR",
+      "width": 731,
+      "heading": "Yordania",
+      "font": "60.673px",
+      "headingWidth": 263.08,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yordania",
+          "lines": 1,
+          "textWidth": 175.28
+        }
+      ]
+    },
+    {
+      "id": "JOR",
+      "width": 768,
+      "heading": "Yordania",
+      "font": "63.744px",
+      "headingWidth": 276.41,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yordania",
+          "lines": 1,
+          "textWidth": 184.16
+        }
+      ]
+    },
+    {
+      "id": "JOR",
+      "width": 980,
+      "heading": "Yordania",
+      "font": "81.34px",
+      "headingWidth": 352.7,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yordania",
+          "lines": 1,
+          "textWidth": 234.97
+        }
+      ]
+    },
+    {
+      "id": "JOR",
+      "width": 1024,
+      "heading": "Yordania",
+      "font": "84.992px",
+      "headingWidth": 368.55,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yordania",
+          "lines": 1,
+          "textWidth": 245.55
+        }
+      ]
+    },
+    {
+      "id": "JOR",
+      "width": 1440,
+      "heading": "Yordania",
+      "font": "119.52px",
+      "headingWidth": 518.27,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yordania",
+          "lines": 1,
+          "textWidth": 345.3
+        }
+      ]
+    },
+    {
+      "id": "JOR",
+      "width": 1570,
+      "heading": "Yordania",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yordania",
+          "lines": 1,
+          "textWidth": 355.94
+        }
+      ]
+    },
+    {
+      "id": "JOR",
+      "width": 1800,
+      "heading": "Yordania",
+      "font": "123.2px",
+      "headingWidth": 546.95,
+      "overflow": false,
+      "words": [
+        {
+          "word": "Yordania",
+          "lines": 1,
+          "textWidth": 355.94
+        }
+      ]
+    }
+  ]
+}

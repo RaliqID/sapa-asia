@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "file": "landing/profile/photos/THA/wat-phra-si-sanphet.webp",
+      "derivative": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Wat_Phra_Si_Sanphet_Ayutthaya%2C_Thailand.jpg/960px-Wat_Phra_Si_Sanphet_Ayutthaya%2C_Thailand.jpg",
+      "downloadReceipt": "200|image/jpeg|137808",
+      "sourceSha256": "192b5d8fda0fbc21411ba9ad92dd680e440834a1d81796f21d4c4282218ba2f5",
+      "sha256": "2144ace348d15e5bde6b460fb629d16a1f4b483b956f549be66f456a8fe3d4b5",
+      "dimensions": [
+        960,
+        641
+      ],
+      "bytes": 117430,
+      "quality": 89,
+      "maximumBytes": 180000
+    },
+    {
+      "file": "landing/profile/photos/THA/wat-mahathat.webp",
+      "derivative": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Stone_Buddha_covered_in_tree_roots.jpg/960px-Stone_Buddha_covered_in_tree_roots.jpg",
+      "downloadReceipt": "200|image/jpeg|232358",
+      "sourceSha256": "1d159979236c25f63bc03f7f4532a821dfcde958235b2ad6421e827775ad8783",
+      "sha256": "ce04f2ce478960d1ae60736fbedc8871ad4654af6bb088c768382d8bfdb83382",
+      "dimensions": [
+        840,
+        560
+      ],
+      "bytes": 116942,
+      "quality": 77,
+      "maximumBytes": 125000
+    },
+    {
+      "file": "landing/profile/photos/THA/songkran-ayutthaya.webp",
+      "derivative": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Songkran_1_-_Ayutthaya.jpg/960px-Songkran_1_-_Ayutthaya.jpg",
+      "downloadReceipt": "200|image/jpeg|298431",
+      "sourceSha256": "a8da778698ef88b617dbd997f530b23457d3ee32d4b6814bcfe0dbe3ece9f980",
+      "sha256": "149bba8519de225e22c25f26d4f7b6aa0b6dc3038996d36fe96d34eebe82d8e6",
+      "dimensions": [
+        768,
+        512
+      ],
+      "bytes": 122712,
+      "quality": 74,
+      "maximumBytes": 125000
+    },
+    {
+      "file": "landing/profile/photos/THA/wat-chaiwatthanaram.webp",
+      "derivative": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Wat_Chaiwatthanaram%2C_Ayutthaya%2C_Thailand.jpg/960px-Wat_Chaiwatthanaram%2C_Ayutthaya%2C_Thailand.jpg",
+      "downloadReceipt": "200|image/jpeg|148816",
+      "sourceSha256": "f22dcfde6916833fd4cc5e2f57141bf34949ef153b3d4b6bc96d1bfe4ca09575",
+      "sha256": "22287ccbed77a5fef351bd5b914cf85158e17b12efa86361e654f983046db65e",
+      "dimensions": [
+        960,
+        595
+      ],
+      "bytes": 123046,
+      "quality": 86,
+      "maximumBytes": 125000
+    }
+  ],
+  "notes": [
+    "Direct Wikimedia upload attempts returned 429 for Mahathat and Songkran. The 960px derivatives from the Wikimedia thumbnail server returned HTTP 200.",
+    "The first 960px Mahathat and 840px Songkran WebP encodes exceeded 125000 bytes at quality 71. The JPEGs were downsampled without cropping to meet the byte budgets."
+  ]
+}

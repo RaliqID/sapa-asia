@@ -305,12 +305,23 @@ try {
     record('no horizontal overflow in expedition', overflows);
 
     if (mode === 'normal') {
-      const partial = await page.goto(new URL('/profil/afganistan', base).href);
-      assert.equal(partial.status(), 200);
+      const profile = await page.goto(new URL('/profil/afganistan', base).href);
+      assert.equal(profile.status(), 200);
       await expectText(page.getByRole('heading', { level: 1 }), /^Afganistan$/);
-      assert.equal(await page.locator('[data-profile-status]').getAttribute('data-profile-status'), 'partial');
-      await expectText(page.locator('.profile-status'), /belum|masih|disiapkan/i);
-      record('partial profile identifies country and content availability', await shot('profile-partial'));
+      assert.equal(await page.locator('[data-profile-status]').getAttribute('data-profile-status'), 'complete');
+      const photos = page.locator('figure[data-profile-photo] img');
+      assert.equal(await photos.count(), 4);
+      const sources = new Set();
+      for (const photo of await photos.all()) {
+        await photo.scrollIntoViewIfNeeded();
+        sources.add(await photo.evaluate(async image => {
+          await image.decode();
+          return image.currentSrc;
+        }));
+      }
+      assert.equal(sources.size, 4);
+      await page.getByRole('heading', { level: 1 }).scrollIntoViewIfNeeded();
+      record('complete Afghanistan profile loads four distinct photographs', await shot('profile-complete'));
     }
   }
   assert.equal(report.pageErrors.length, 0);

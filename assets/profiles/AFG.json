@@ -1,0 +1,112 @@
+{
+  "id": "AFG",
+  "summary": "Ladang, tebing, dan pegunungan Hindu Kush membingkai Lembah Bamiyan. Foto arsip mural dan ceruk pada tebing memperlihatkan bagaimana seniman bekerja dengan batu dan warna.",
+  "location": {
+    "name": "Tebing Bamiyan",
+    "coordinates": [
+      67.8252472,
+      34.8469417
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/208/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Kabul",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Afghani (AFN)",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43"
+    },
+    {
+      "label": "Warisan dunia",
+      "value": "Lanskap budaya Lembah Bamiyan, sejak 2003",
+      "sourceUrl": "https://whc.unesco.org/en/list/208"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Ceruk pada tebing Bamiyan",
+      "body": "Dua ceruk besar masih terlihat di tebing setelah patung Buddha di dalamnya dihancurkan pada 2001. Di sekitar ceruk terdapat rangkaian gua yang pernah menjadi biara dan tempat ibadah. Tebing ini merupakan salah satu bagian dari lanskap budaya yang juga mencakup peninggalan benteng di lembah.",
+      "sourceUrl": "https://whc.unesco.org/en/list/208",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Warna di dinding gua",
+      "body": "Sebagian gua Bamiyan dihias dengan lukisan dinding bertema keagamaan. Kajian konservasi UNESCO dan peneliti Jepang menemukan minyak pengering pada sejumlah sampel dari kelompok lukisan sekitar pertengahan abad ketujuh. Foto arsip ceruk timur merekam detail mural di atas patung sebelum kehancuran 2001.",
+      "sourceUrl": "https://whc.unesco.org/document/222817#page=69",
+      "sourceName": "The Future of the Bamiyan Buddha Statues, UNESCO"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih dalam bahasa Dari",
+      "body": "Tashakor berarti terima kasih. Ucapkan setelah seseorang membantu, misalnya ketika mereka menjelaskan isi foto arsip atau menunjukkan tempat pada peta.",
+      "sourceUrl": "https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf#page=9",
+      "sourceName": "Dari Phrasebook for Refugee Assistance, Indiana University",
+      "phrase": {
+        "script": "تشکر",
+        "reading": "Tashakor",
+        "meaning": "Terima kasih",
+        "lang": "prs",
+        "readingLang": "prs-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/AFG/afg-valley.webp",
+      "author": "Wendy Tanner",
+      "license": "CC BY 2.0",
+      "caption": "Lembah Bamiyan dari ceruk Buddha, foto arsip 1974",
+      "alt": "Ladang, deretan pohon, dan permukiman di Lembah Bamiyan dengan pegunungan bersalju di kejauhan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 649,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/AFG/afg-niche.webp",
+      "author": "JialiangGao (peace-on-earth.org)",
+      "license": "CC BY-SA 4.0",
+      "caption": "Ceruk Buddha barat, Bamiyan, 2025",
+      "alt": "Perancah memenuhi ceruk tinggi yang dipahat pada tebing batu",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Western_Buddha_Niche_Bamyan.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 740,
+      "height": 555,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/AFG/afg-mural.webp",
+      "author": "Françoise Foliot",
+      "license": "CC BY-SA 4.0",
+      "caption": "Mural di atas patung Buddha timur, foto arsip 1975",
+      "alt": "Lukisan berwarna pada lengkung ceruk di atas pahatan lipatan jubah patung Buddha",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mural_of_the_Sun_God_riding_his_golden_chariot,_over_the_head_of_the_smaller_38_meter_Eastern_Buddha.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 691,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/AFG/afg-fort.webp",
+      "author": "EFarid",
+      "license": "CC BY-SA 4.0",
+      "caption": "Reruntuhan benteng Shahr-e Gholghola, Bamiyan",
+      "alt": "Sisa menara dan dinding benteng di atas lereng menghadap lahan pertanian",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:14-_Gholghola_Wall.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 840,
+      "height": 560,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+    }
+  ]
+}

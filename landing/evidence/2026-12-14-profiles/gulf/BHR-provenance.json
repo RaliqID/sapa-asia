@@ -1,0 +1,132 @@
+{
+  "id": "BHR",
+  "location": {
+    "name": "Qal’at al-Bahrain",
+    "coordinates": [
+      50.5183306,
+      26.2344417
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1192/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Manama",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Arab",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Dinar Bahrain (BHD)",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Benteng di atas lapisan kota",
+      "body": "Di Qal’at al-Bahrain, benteng Portugis berdiri di atas gundukan yang terbentuk dari banyak lapisan hunian. Sisa dinding rendah di area penggalian memperlihatkan bagian kota yang lebih tua. UNESCO mengaitkan situs ini dengan ibu kota dan pelabuhan kuno Dilmun.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1192",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Detail kecil pada segel Dilmun",
+      "body": "Kunjungi Hall of Dilmun di Museum Nasional Bahrain. Koleksinya mencakup segel cap, hasil penggalian permukiman Saar, dan gerabah Dilmun. Segel-segel kecil mengundang pengunjung untuk melihat motifnya dari dekat setelah membaca sejarah pelabuhan dari sisa bangunan.",
+      "sourceUrl": "https://culture.gov.bh/en/authority/cultural_sites/BahrainNationalMuseum/HallofDilmun/",
+      "sourceName": "Bahrain Authority for Culture and Antiquities"
+    },
+    {
+      "id": "frasa",
+      "title": "Sapaan pagi sebelum masuk museum",
+      "body": "Saat menyapa petugas museum di pagi hari, “ṣabāḥ al-khayr” berarti “selamat pagi”. Ungkapan ini bisa dipakai sebelum bertanya di mana ruang pamer Dilmun.",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceName": "University of Montana, Arabic Section",
+      "phrase": {
+        "script": "صباح الخير",
+        "meaning": "Selamat pagi",
+        "lang": "ar",
+        "reading": "Ṣabāḥ al-khayr",
+        "readingLang": "ar-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-fort-exterior.webp",
+      "author": "Shmyg",
+      "license": "CC BY-SA 3.0",
+      "caption": "Dinding luar Qal’at al-Bahrain",
+      "alt": "Menara batu bundar di atas dinding benteng dengan langit biru",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_Bahrain.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Fort Bahrain.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Fort_Bahrain.jpg/960px-Fort_Bahrain.jpg",
+      "sourceSha256": "a1544c79186dd2062c14d7ffe9294b445b8ba260fe81622cd29c95c085ed47d1",
+      "sha256": "48a881f3e5fed2a6beea3bf1c8db35b1caf443d2b14e41d13bef1ceded1bfb74",
+      "bytes": 108008
+    },
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-ruins.webp",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "caption": "Sisa dinding di situs Qal’at al-Bahrain",
+      "alt": "Dinding batu rendah dan bidang penggalian di bawah benteng",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manama_Qal%27at_al-Bahrain_Ruins_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 840,
+      "height": 527,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "commonsFilename": "Manama Qal'at al-Bahrain Ruins 01.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Manama_Qal%27at_al-Bahrain_Ruins_01.jpg/960px-Manama_Qal%27at_al-Bahrain_Ruins_01.jpg",
+      "sourceSha256": "df4350566a77905a14292cfed5b7e1c802cc5b19d44e5bf62913c7b1f8a692f7",
+      "sha256": "9dc5e785b9ba48ef963a8196fa7db04f80946eecba4f1dbbbe6a51bd38dd5ea8",
+      "bytes": 121148
+    },
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-seals.webp",
+      "author": "Ciacho5",
+      "license": "CC BY-SA 3.0",
+      "caption": "Segel Dilmun di Museum Nasional Bahrain",
+      "alt": "Segel kecil berbentuk bulat dan persegi disusun dalam lemari pajang",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seals_from_Dilmun_A112.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 491,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Seals from Dilmun A112.JPG",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Seals_from_Dilmun_A112.JPG/960px-Seals_from_Dilmun_A112.JPG",
+      "sourceSha256": "11786e3f1a661b306ffdabcf670c4c45768e2247550794d154da46d511c6f37d",
+      "sha256": "be84b966a4d8a5217dd29b1ae86d84977bcf2aeeba5b4932ed068e1932c9db6f",
+      "bytes": 42798
+    },
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-museum.webp",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "caption": "Halaman depan Museum Nasional Bahrain, Manama",
+      "alt": "Pilar dan panel persegi pada sisi gedung museum menghadap halaman terbuka",
+      "chapter": "frasa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manama_Bahrain_National_Museum_Exterior_Vorplatz_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 435,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Manama Bahrain National Museum Exterior Vorplatz 01.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Manama_Bahrain_National_Museum_Exterior_Vorplatz_01.jpg/960px-Manama_Bahrain_National_Museum_Exterior_Vorplatz_01.jpg",
+      "sourceSha256": "26c6e8f75cdead335aed6870a525c6beaa4a4adc7995c4321a6e386878375cfd",
+      "sha256": "9403688359d453c6f46c2dfa7b2e4c0ba2ab1dc83620bd313225ae2f51d0ad74",
+      "bytes": 117404
+    }
+  ]
+}

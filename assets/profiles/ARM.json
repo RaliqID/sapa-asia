@@ -1,0 +1,112 @@
+{
+  "id": "ARM",
+  "summary": "Di Lembah Azat, tebing menaungi Biara Geghard yang sebagian ruangnya dipahat langsung dari batu. Lihat bagaimana lavash dibuat dalam tungku tanah liat, lalu coba sapaan Armenia saat berjumpa dengan penjual di Yerevan.",
+  "location": {
+    "name": "Biara Geghard dan Lembah Azat Hulu",
+    "coordinates": [
+      44.818525,
+      40.1404389
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/0960/maps",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Yerevan",
+      "sourceUrl": "https://www.mfa.am/en/overview"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Armenia (Hayeren)",
+      "sourceUrl": "https://www.mfa.am/en/overview"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Dram (AMD)",
+      "sourceUrl": "https://www.mfa.am/en/overview"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Memasuki ruang batu di Geghard",
+      "body": "Mulailah dari halaman biara untuk melihat atap kerucut, tembok batu, dan tebing Lembah Azat di belakangnya. Sejumlah gereja dan makam di Geghard dipahat langsung pada batu. Ruang dan lorong yang dipahat itu berdampingan dengan bangunan dari susunan batu di luar tebing.",
+      "sourceUrl": "https://whc.unesco.org/en/list/0960/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Membentangkan lavash di atas tonir",
+      "body": "Adonan lavash ditipiskan, dibentangkan di atas bantalan, lalu ditempelkan ke dinding tungku tanah liat. Persiapan dan pemanggangan tradisional dilakukan bersama. Roti pipih yang sudah matang dapat digulung bersama keju, sayuran hijau, atau daging.",
+      "sourceUrl": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa penjual di Yerevan",
+      "phrase": {
+        "script": "Բարև ձեզ",
+        "reading": "Barev dzez",
+        "meaning": "Halo",
+        "lang": "hy"
+      },
+      "body": "Saat mendekati stan buah kering di pasar Yerevan, ucapkan “Barev dzez” untuk membuka percakapan sebelum bertanya harga. Panduan inArmenia mencantumkan frasa ini sebagai padanan “halo”.",
+      "sourceUrl": "https://inarmenia.am/en/phrasebook",
+      "sourceName": "Buku frasa inArmenia"
+    }
+  ],
+  "photos": [
+    {
+      "alt": "Biara batu beratap kerucut berada di antara pepohonan dan tebing batu",
+      "caption": "Biara Geghard di Lembah Azat",
+      "author": "© Vyacheslav Argenberg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geghard_Monastery_2,_Armenia.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "src": "/landing/profile/photos/ARM/geghard.webp",
+      "width": 864,
+      "height": 574,
+      "modification": "Lebar 864 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Altar diterangi lampu kuning di balik deretan lengkung batu",
+      "caption": "Bagian dalam gereja di Biara Geghard",
+      "author": "Cédric Chapuis",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geghard,_churches_interior.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/ARM/interior.webp",
+      "width": 900,
+      "height": 600,
+      "modification": "Lebar 900 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Api menyala di dasar tungku tanah liat bundar yang ditanam di lantai",
+      "caption": "Tonir, tungku tradisional untuk memanggang lavash",
+      "author": "Valen1988",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D4%B1%D5%BE%D5%A1%D5%B6%D5%A4%D5%A1%D5%AF%D5%A1%D5%B6_%D5%B0%D5%A1%D6%81%D5%AB_%D5%BA%D5%A1%D5%BF%D6%80%D5%A1%D5%BD%D5%BF%D5%B8%D6%82%D5%B4%D5%A8_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/ARM/lavash.webp",
+      "width": 900,
+      "height": 675,
+      "modification": "Lebar 900 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Penjual berdiri di belakang meja buah kering dan deretan untaian makanan yang digantung",
+      "caption": "Stan buah kering di Pasar GUM, Yerevan",
+      "author": "Armineaghayan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dried_fruits_in_Gum_Market,_Yerevan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapter": "frasa",
+      "src": "/landing/profile/photos/ARM/market.webp",
+      "width": 900,
+      "height": 675,
+      "modification": "Lebar 900 px, dikonversi ke WebP"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "IRQ",
+  "summary": "Di Babilon, jejak jalan upacara dan replika Gerbang Ishtar memberi bentuk pada kota kuno. Di Baghdad, aroma masgouf memperkenalkan cara memasak ikan dari Sungai Tigris.",
+  "location": {
+    "name": "Situs arkeologi Babilon",
+    "coordinates": [
+      44.4208333,
+      32.5419694
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/278/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Baghdad",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Dinar Irak (IQD)",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144"
+    },
+    {
+      "label": "Bahasa resmi nasional",
+      "value": "Arab dan Kurdi",
+      "sourceUrl": "https://iq.parliament.iq/en/wp-content/uploads/sites/3/2024/04/Constitution-of-the-Republic-of-Iraq.pdf#page=4"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari jalan upacara ke Gerbang Ishtar",
+      "body": "Jalan upacara merupakan salah satu sumbu utama Babilon. Pada zaman Babilonia Baru, dinding di sepanjang jalur itu dihiasi relief singa dari bata berglasir. Replika Gerbang Ishtar di situs arkeologi memperlihatkan warna biru dan relief binatang yang menjadi ciri gerbang tersebut.",
+      "sourceUrl": "https://whc.unesco.org/document/166322#page=81",
+      "sourceName": "Dokumen nominasi Babilon, UNESCO"
+    },
+    {
+      "id": "budaya",
+      "title": "Masgouf dari tepian Tigris",
+      "body": "Masgouf dibuat dengan membelah ikan air tawar dan memanggangnya perlahan di dekat bara. Cara mengolah ikan ini dikenal di Baghdad, terutama di tepian Sungai Tigris. Lemon dan tomat dapat ditambahkan saat hidangan disajikan.",
+      "sourceUrl": "https://fieldsupport.dliflc.edu/products/iraqi/ir_co/iraqi.pdf#page=53",
+      "sourceName": "Iraqi Cultural Orientation, Defense Language Institute"
+    },
+    {
+      "id": "frasa",
+      "title": "Mulai dengan marhaba",
+      "body": "Gunakan marhaba ketika membuka percakapan santai dalam bahasa Arab Irak. Panduan ungkapan Irak mencatat kata ini sebagai sapaan informal yang berarti halo.",
+      "sourceUrl": "https://files.eric.ed.gov/fulltext/ED386522.pdf#page=40",
+      "sourceName": "Some Iraqi Expressions, ERIC",
+      "phrase": {
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Halo",
+        "lang": "ar-IQ",
+        "readingLang": "ar-Latn-IQ"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/IRQ/irq-gate2.webp",
+      "author": "MohammadHuzam",
+      "license": "CC BY-SA 4.0",
+      "caption": "Bagian dalam replika Gerbang Ishtar, Babilon, 2016",
+      "alt": "Dinding bata biru dengan relief binatang mengapit lengkung gerbang",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Replicas_of_the_Ishtar_Gate_in_Babylon_2016_2.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 663,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/IRQ/irq-road.webp",
+      "author": "MohammadHuzam",
+      "license": "CC BY-SA 4.0",
+      "caption": "Jalan upacara di Babilon, 2016",
+      "alt": "Dinding bata berwarna pasir dan gerbang lengkung di tepi jalur",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Processional_Way_in_2016,_Babylon.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/IRQ/irq-fish.webp",
+      "author": "David Stanley",
+      "license": "CC BY 2.0",
+      "caption": "Ikan masgouf dipanggang mengelilingi bara",
+      "alt": "Ikan yang dibelah disandarkan mengitari bara api pada panggangan bundar",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masgouf_(30364994954).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/IRQ/irq-tigris.webp",
+      "author": "Synaps commons",
+      "license": "CC BY-SA 4.0",
+      "caption": "Sungai Tigris dari Jembatan Shuhada, Baghdad",
+      "alt": "Perahu berderet di tepi Tigris dengan gedung Baghdad di kedua sisi sungai",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_in_Baghdad,_Iraq.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    }
+  ]
+}

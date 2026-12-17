@@ -32,6 +32,20 @@ Konten yang belum melewati kriteria ditandai parsial. Jumlah rute HTTP 200, juml
 | P3 · Katalog | Kurasi profil satu negara per pemeriksaan dan terbitkan dalam kelompok kawasan. | Asia Timur 5, Asia Tenggara 11, Asia Selatan 9, Asia Tengah 5, Asia Barat 18. Setiap negara lulus daftar standar sebelum dihitung lengkap. |
 | P4 · Regresi | Ulangi pengujian profil, foto, dan atlas dari proyek utama. | 48 rute cocok ID, rute asing 404, tanpa permintaan gagal saat jalur normal, serta bukti keadaan memuat, gagal dan parsial. |
 
+## Pelaksanaan untuk lima kawasan Asia
+
+Katalog selesai pada 17 Desember 2026. Pemeriksaan akhir mencatat 48 profil lengkap, 48 penanda bersumber, dan 192 foto unik. [Laporan verifikasi per kawasan](landing/evidence/2026-12-17-release/region-coverage-final.json)
+
+Lengkapi profil percontohan di setiap kawasan agar pengalaman dapat dicoba dari seluruh wilayah atlas. Setelah itu, lanjutkan per negara sampai semua daftar kawasan tuntas. Profil parsial tetap tercatat menurut ID dan kawasan. Cakupan sebuah kawasan dinyatakan lengkap setelah semua negaranya memenuhi standar editorial dan lulus pemeriksaan browser.
+
+| Kawasan | Jumlah profil dalam katalog | Urutan kerja |
+| --- | ---: | --- |
+| Asia Selatan | 9 | Mulai dari India. Lanjutkan Nepal, Bhutan, Bangladesh, Sri Lanka, Maladewa, Pakistan, Iran, dan Afganistan. |
+| Asia Barat | 18 | Gunakan Turki dan Yordania sebagai profil percontohan. Lanjutkan kelompok Teluk, Kaukasus, Mediterania timur, serta Irak dan Yaman. Periksa sumber penamaan dan batas geografis per profil. |
+| Asia Tenggara | 11 | Lanjutkan Malaysia, Thailand, dan Vietnam setelah Indonesia dan Singapura. Berikutnya Filipina, Brunei Darussalam, Kamboja, Laos, Myanmar, dan Timor-Leste. |
+| Asia Timur | 5 | Lanjutkan China, Mongolia, dan Korea Utara setelah Jepang dan Korea Selatan. |
+| Asia Tengah | 5 | Mulai dari Uzbekistan. Lanjutkan Kazakhstan, Kirgizstan, Tajikistan, dan Turkmenistan. |
+
 ## Implementasi
 
 - Simpan setiap rekaman di `assets/profiles/{ID}.json`. Gunakan isi yang sama untuk profil dan ringkasan panel. Profil lama tetap bisa dibuka selama kurasi berlangsung.
@@ -48,6 +62,14 @@ Tempatkan foto yang menjelaskan sebuah cerita langsung di bagian tersebut. Rekam
 Susun setiap halaman berdasarkan tempat yang benar-benar diceritakan. Profil Jepang bergerak dari Kaminarimon ke Nakamise, Sensō-ji, dan Sungai Sumida. Profil Indonesia menghubungkan teras Borobudur dengan detail relief, lalu memperlihatkan cara perajin memakai canting. Ritme foto dan paragraf mengambil arahan dari penempatan foto dalam liputan editorial dan urutan tempat dalam panduan destinasi. [National Geographic](https://www.nationalgeographic.com/travel/article/autumn-leaf-peeping-season-kyoto) · [JNTO](https://www.japan.travel/en/destinations/kanto/tokyo/asakusa-and-around/) · [W3C tentang alt foto informatif](https://www.w3.org/WAI/tutorials/images/informative/)
 
 Simpan metadata lisensi pada rekaman negara dan periksa foto aktual sebelum terbit. Jika sumber membatasi unduhan, catat kegagalannya dan pertahankan status parsial. Pengganti harus menunjukkan lokasi atau subjek yang relevan dengan narasi, memiliki lisensi yang dapat diperiksa, dan lolos pemeriksaan piksel serta dimensi dari URL lokal.
+
+## Tata letak profil · 11 Desember 2026
+
+Profil lengkap membuka dengan nama, ringkasan, dan foto utama. Peta dan fakta ditempatkan dalam satu bagian orientasi, sehingga cerita dapat memakai lebar halaman. Pada layar lebar, satu foto tampil di samping narasi. Dua atau tiga foto tampil sejajar di bawah narasi. Bab tanpa foto memakai lebar baca yang nyaman. Pada ponsel, narasi dibaca sebelum foto dan kreditnya.
+
+Satu foto galeri dapat diletakkan sejajar dengan tautan negara sekawasan. Profil yang masih berisi identitas dan peta memakai pembuka ringkas, menampilkan batas cakupan editorial, dan menyediakan tautan negara sekawasan. Pengunjung tetap dapat kembali ke pilihan yang sama di atlas.
+
+Gerbang visual mencakup perbandingan sebelum dan sesudah di 375, 768, dan 1440 px. Periksa profil lengkap, profil parsial, serta nama negara panjang. Pastikan lebar, urutan baca, fokus tautan bagian, empat foto, keterangan, dan kredit sesuai pada ukuran tersebut.
 
 ## Referensi desain dan verifikasi
 

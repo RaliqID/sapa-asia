@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-14",
+  "coordinateDMS": "E126 33 23.342 N37 58 18.408",
+  "media": [
+    {
+      "src": "/landing/profile/photos/PRK/kota-kaesong.webp",
+      "alt": "Atap rumah rendah, pepohonan, dan perbukitan di Kaesong",
+      "caption": "Pemandangan Kaesong, 2014",
+      "author": "David Clayton Ellsworth",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaesong_view.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Kaesong_view.jpg/960px-Kaesong_view.jpg",
+      "verifiedOriginal": {
+        "name": "prk-city-lead",
+        "status": "200",
+        "exact": true,
+        "sourceHash": "E068C8BBD1CB03C6B47F1C83C4D46275831E74113B2D6E0DC9884CF93E71E0D7"
+      }
+    },
+    {
+      "src": "/landing/profile/photos/PRK/gerbang-namdae.webp",
+      "alt": "Gerbang batu dengan paviliun beratap melengkung dan pesepeda di jalan",
+      "caption": "Gerbang Namdae, Kaesong, 2010",
+      "author": "David Stanley",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nam_Gate_in_Kaesong_(5063812320).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "chapter": "tempat",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Nam_Gate_in_Kaesong_%285063812320%29.jpg/960px-Nam_Gate_in_Kaesong_%285063812320%29.jpg",
+      "verifiedOriginal": {
+        "name": "prk-gate",
+        "status": "200",
+        "exact": true,
+        "sourceHash": "C91D389EED5CF1CE78BA96FA4A74E7EDEE810A2E27A5A04A5D30F7925029BCA2"
+      }
+    },
+    {
+      "src": "/landing/profile/photos/PRK/raengmyon.webp",
+      "alt": "Semangkuk mi dingin berkuah dengan irisan daging dan hiasan",
+      "caption": "Raengmyon di Pyongyang, 2019",
+      "author": "Jan Engelhardt",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Food_from_North_Korea_-_09_-_Pyongyang_Cold_Noodles.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "chapter": "budaya",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Food_from_North_Korea_-_09_-_Pyongyang_Cold_Noodles.jpg/960px-Food_from_North_Korea_-_09_-_Pyongyang_Cold_Noodles.jpg",
+      "verifiedOriginal": {
+        "name": "prk-dish2",
+        "status": "200",
+        "exact": true,
+        "sourceHash": "8607DC08903378C0037D06C37559F8C347CEA76899B8440317E1BE0E8717B768"
+      }
+    },
+    {
+      "src": "/landing/profile/photos/PRK/jembatan-sonjuk.webp",
+      "alt": "Jembatan batu berpagar rendah melintasi aliran sempit dengan pepohonan di belakang",
+      "caption": "Jembatan Sonjuk, Kaesong, 2012",
+      "author": "David Clayton Ellsworth",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sonjuk_bridge_in_Kaesong,_North_Korea.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 800,
+      "height": 600,
+      "modification": "Versi 800 px dikonversi ke WebP",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Sonjuk_bridge_in_Kaesong%2C_North_Korea.jpg",
+      "verifiedOriginal": {
+        "name": "prk-sonjuk",
+        "status": "200",
+        "exact": true,
+        "sourceHash": "065DF86FFABE4EF5FDA81A641BEA25B214D757121B0D075104BBAC66DDE44ECC"
+      }
+    }
+  ]
+}

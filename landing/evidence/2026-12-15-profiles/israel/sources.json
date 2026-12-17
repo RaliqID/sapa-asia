@@ -1,0 +1,127 @@
+{
+  "id": "ISR",
+  "location": {
+    "name": "Benteng Masada",
+    "coordinates": [
+      35.3536111111,
+      31.3155555556
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1040/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Mata uang",
+      "value": "Shekel baru Israel (ILS)",
+      "sourceUrl": "https://www.boi.org.il/en/economic-roles/banknotes-and-coins/"
+    },
+    {
+      "label": "Bahasa negara",
+      "value": "Ibrani (bahasa Arab berstatus khusus)",
+      "sourceUrl": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawNationState.pdf#page=2"
+    },
+    {
+      "label": "Warisan Dunia",
+      "value": "Masada (sejak 2001)",
+      "sourceUrl": "https://whc.unesco.org/en/list/1040/"
+    }
+  ],
+  "sectionSources": [
+    {
+      "id": "tempat",
+      "url": "https://en.parks.org.il/article/the-plateau-2/"
+    },
+    {
+      "id": "budaya",
+      "url": "https://en.parks.org.il/trip/journey-through-history-at-masada/"
+    },
+    {
+      "id": "frasa",
+      "url": "https://www.fsi-language-courses.org/languages/Hebrew/Basic/Fsi-HebrewBasicCourse-StudentText.pdf#page=38"
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/ISR/masada.webp",
+      "width": 800,
+      "height": 531,
+      "alt": "Dataran batu dengan reruntuhan di puncaknya, dikelilingi tebing dan lereng gurun.",
+      "caption": "Dataran tinggi Masada dari udara",
+      "author": "israeltourism",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Masada_-_israeltourism.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "modification": "Dimensi keluaran 800 × 531 piksel dan dikonversi ke WebP.",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Aerial_view_of_Masada_-_israeltourism.jpg",
+      "sourceDimensions": [
+        800,
+        531
+      ],
+      "sourceSha256": "12be48f750171c22e01ddbabfc6e3320c4b00275ef428b441b15e1e72ff35f27",
+      "outputSha256": "93cacf5bb9153f8f67a17d9304767a8dd6377345d6474048780db50f9a383ee1",
+      "outputBytes": 58470
+    },
+    {
+      "src": "/landing/profile/photos/ISR/istana-utara.webp",
+      "width": 960,
+      "height": 639,
+      "alt": "Sisa bangunan dan dinding penahan dari batu mengikuti beberapa tingkat tebing.",
+      "caption": "Teras Istana Utara Masada di lereng tebing",
+      "author": "Godot13",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ISR-2013-Aerial-Masada-Northern_Palace_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Dimensi keluaran 960 × 639 piksel dan dikonversi ke WebP.",
+      "chapter": "tempat",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/ISR-2013-Aerial-Masada-Northern_Palace_01.jpg/960px-ISR-2013-Aerial-Masada-Northern_Palace_01.jpg",
+      "sourceDimensions": [
+        960,
+        639
+      ],
+      "sourceSha256": "752166a64c961e8f6195314c17db60ac426f6972adcaa2b01acd8ceaadaeb6fd",
+      "outputSha256": "66d651f743de0f9f30b290e0e10ed5b2c61e97a101e66f131b79da50325f6b96",
+      "outputBytes": 122940
+    },
+    {
+      "src": "/landing/profile/photos/ISR/waduk-batu.webp",
+      "width": 768,
+      "height": 1024,
+      "alt": "Dinding batu kasar di ruang waduk dengan cahaya masuk dari bukaan di atas.",
+      "caption": "Bagian dalam waduk yang dipahat di Masada",
+      "author": "Rachel Lyra Hospodar",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masada_cistern_(425812100).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "modification": "Dimensi keluaran 768 × 1024 piksel dan dikonversi ke WebP.",
+      "chapter": "budaya",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Masada_cistern_%28425812100%29.jpg/960px-Masada_cistern_%28425812100%29.jpg",
+      "sourceDimensions": [
+        960,
+        1280
+      ],
+      "sourceSha256": "2c5d8967fecb0401b606d77065dfd859b4bcdc295e217e47fa1e46410b1cc98e",
+      "outputSha256": "1c6aa6418c46c5d70e1e5186544ef0d2f2df88c8e7fbbe4cb6f4439271dd1f42",
+      "outputBytes": 108688
+    },
+    {
+      "src": "/landing/profile/photos/ISR/gudang-masada.webp",
+      "width": 960,
+      "height": 602,
+      "alt": "Reruntuhan dinding gudang batu berjajar di dataran tinggi. Laut Mati tampak di kejauhan.",
+      "caption": "Deretan gudang Masada dengan Laut Mati di kejauhan",
+      "author": "Tiia Monto",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masada_storehouses.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Dimensi keluaran 960 × 602 piksel dan dikonversi ke WebP.",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Masada_storehouses.jpg/960px-Masada_storehouses.jpg",
+      "sourceDimensions": [
+        960,
+        602
+      ],
+      "sourceSha256": "0f300e1ec8682369a618d93247bdabe29748768dcc70e9ef45c010065fe1c222",
+      "outputSha256": "c1888ce0345b0694fef13673bbc8a230068338c247b059bd2804519da5a2de85",
+      "outputBytes": 121404
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "origin": "http://127.0.0.1:42997",
+  "browser": "159.0.8154.6",
+  "routes": [
+    {
+      "status": 404,
+      "heading": "Profil tidak ditemukan"
+    },
+    {
+      "status": 200,
+      "heading": "Jepang"
+    }
+  ],
+  "photo": {
+    "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+    "width": 0,
+    "complete": true
+  },
+  "return": {
+    "url": "http://127.0.0.1:42997/landing/?negara=JPN#tujuan",
+    "country": "Jepang"
+  },
+  "failed": [
+    {
+      "url": "http://127.0.0.1:42997/landing/profile/asakusa.jpg",
+      "code": "net::ERR_FAILED"
+    }
+  ],
+  "pageErrors": [],
+  "httpErrors": [
+    {
+      "url": "http://127.0.0.1:42997/profil/sapa-no-such-country",
+      "status": 404
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: net::ERR_FAILED"
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "profiles": [
+    {
+      "id": "TJK",
+      "location": {
+        "name": "Panjakent, Lembah Zarafshan",
+        "coordinates": [
+          67.614146,
+          39.496169
+        ],
+        "sourceUrl": "https://open.unep.org/docs/gef/PIR/3211_PIR_UNEP_2024_Tajikistan_IMP_BS.pdf#page=38",
+        "sourceName": "United Nations Environment Programme"
+      },
+      "facts": [
+        {
+          "label": "Ibu kota",
+          "value": "Dushanbe",
+          "sourceUrl": "https://data.un.org/legacy/en/iso/tj.html"
+        },
+        {
+          "label": "Bahasa negara",
+          "value": "Tajik",
+          "sourceUrl": "https://www.mfa.tj/en/main/view/70/constitution-of-the-republic-of-tajikistan"
+        },
+        {
+          "label": "Mata uang",
+          "value": "Somoni (TJS)",
+          "sourceUrl": "https://data.un.org/legacy/en/iso/tj.html"
+        }
+      ],
+      "chapterSources": {
+        "tempat": "https://whc.unesco.org/en/decisions/2635/",
+        "budaya": "https://ich.unesco.org/en/Decisions/11.COM/10.b.33",
+        "frasa": "https://folkways.today/tajik-talking-phrasebook/"
+      },
+      "photos": [
+        {
+          "path": "/landing/profile/photos/TJK/sarazm-lead.webp",
+          "commonsFile": "https://commons.wikimedia.org/wiki/File:Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg",
+          "retrievedDerivative": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg/960px-Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg",
+          "originalSha256": "b733e9628174008164e40e18534c998975e24e20f2a009f001643b114adc0f19",
+          "originalDimensions": [
+            960,
+            720
+          ],
+          "credit": "Zack Knowles",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": "Versi 960 px dikonversi ke WebP",
+          "bytes": 165896,
+          "dimensions": [
+            960,
+            720
+          ],
+          "sha256": "cdbdb8e9369ca3155ffe31dc8662483f159407355e6d4113035a6643619fafab",
+          "priorDownloadResponses": [
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg/960px-Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg"
+            ],
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg/1280px-Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg"
+            ],
+            [
+              "429",
+              "https://upload.wikimedia.org/wikipedia/commons/3/3a/Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg"
+            ],
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg/330px-Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg"
+            ]
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TJK/sarazm-pottery.webp",
+          "commonsFile": "https://commons.wikimedia.org/wiki/File:Cylinder_seal_cow_MNAT_SZM211.jpg",
+          "retrievedDerivative": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cylinder_seal_cow_MNAT_SZM211.jpg/960px-Cylinder_seal_cow_MNAT_SZM211.jpg",
+          "originalSha256": "4600fd1c93a6c032d6039ccda6a65232448648351ab665348a0eb60ea6b00967",
+          "originalDimensions": [
+            960,
+            540
+          ],
+          "credit": "© Marie-Lan Nguyen / Wikimedia Commons",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Versi 960 px dikonversi ke WebP",
+          "bytes": 70446,
+          "dimensions": [
+            960,
+            540
+          ],
+          "sha256": "657eadaaabaab9f52d7791d4c26eecd957594047c050df464b41e23180a0cca0",
+          "priorDownloadResponses": [
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cylinder_seal_cow_MNAT_SZM211.jpg/960px-Cylinder_seal_cow_MNAT_SZM211.jpg"
+            ],
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cylinder_seal_cow_MNAT_SZM211.jpg/1280px-Cylinder_seal_cow_MNAT_SZM211.jpg"
+            ],
+            [
+              "429",
+              "https://upload.wikimedia.org/wikipedia/commons/e/e7/Cylinder_seal_cow_MNAT_SZM211.jpg"
+            ],
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cylinder_seal_cow_MNAT_SZM211.jpg/330px-Cylinder_seal_cow_MNAT_SZM211.jpg"
+            ]
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TJK/tajik-osh.webp",
+          "commonsFile": "https://commons.wikimedia.org/wiki/File:Tajik_plov.jpg",
+          "retrievedDerivative": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Tajik_plov.jpg/960px-Tajik_plov.jpg",
+          "originalSha256": "f32acda14b72776e8da7517461c0358d58cb4e0ee4ec3e5dedfb405576b92a10",
+          "originalDimensions": [
+            960,
+            1320
+          ],
+          "credit": "Brian Harrington Spier",
+          "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "changes": "Versi 960 px dikonversi ke WebP",
+          "bytes": 122298,
+          "dimensions": [
+            960,
+            1320
+          ],
+          "sha256": "21ccd6e1d06c029272740c7b751358436d31009556096b81232198bf957f98a1",
+          "priorDownloadResponses": []
+        },
+        {
+          "path": "/landing/profile/photos/TJK/panjakent-market.webp",
+          "commonsFile": "https://commons.wikimedia.org/wiki/File:City_Market_in_Panjakent_1.jpg",
+          "retrievedDerivative": "https://upload.wikimedia.org/wikipedia/commons/4/4d/City_Market_in_Panjakent_1.jpg",
+          "originalSha256": "35c5d2dbca31c2476c9c817276d786f46f4dc151c3e6d522d9feed6eb3a8dd6f",
+          "originalDimensions": [
+            923,
+            768
+          ],
+          "credit": "Шухрат Саъдиев",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "changes": "Dikonversi ke WebP tanpa perubahan dimensi",
+          "bytes": 93988,
+          "dimensions": [
+            923,
+            768
+          ],
+          "sha256": "1b78c0f07361a4c8c7018de5c473b39d884b7e0803b61828ebc7e7cbf3c7f338",
+          "priorDownloadResponses": [
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/City_Market_in_Panjakent_1.jpg/960px-City_Market_in_Panjakent_1.jpg"
+            ],
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/City_Market_in_Panjakent_1.jpg/1280px-City_Market_in_Panjakent_1.jpg"
+            ],
+            [
+              "400",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/City_Market_in_Panjakent_1.jpg/800px-City_Market_in_Panjakent_1.jpg"
+            ],
+            [
+              "429",
+              "https://upload.wikimedia.org/wikipedia/commons/4/4d/City_Market_in_Panjakent_1.jpg"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "location": {
+        "name": "Pusat bersejarah Oasis Merv",
+        "coordinates": [
+          62.17489167,
+          37.66483056
+        ],
+        "sourceUrl": "https://whc.unesco.org/en/list/886/maps/",
+        "sourceName": "UNESCO World Heritage Centre"
+      },
+      "facts": [
+        {
+          "label": "Ibu kota",
+          "value": "Ashgabat",
+          "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
+        },
+        {
+          "label": "Bahasa negara",
+          "value": "Turkmen",
+          "sourceUrl": "https://www.mfa.gov.tm/en/articles/2"
+        },
+        {
+          "label": "Mata uang",
+          "value": "Manat Turkmenistan (TMT)",
+          "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
+        }
+      ],
+      "chapterSources": {
+        "tempat": "https://whc.unesco.org/document/154517",
+        "budaya": "https://ich.unesco.org/en/Decisions/14.COM/10.b.39",
+        "frasa": "https://files.peacecorps.gov/multimedia/audio/languagelessons/turkmenistan/TK_Turkmen_Language_Lessons.pdf#page=4"
+      },
+      "photos": [
+        {
+          "path": "/landing/profile/photos/TKM/merv-lead.webp",
+          "commonsFile": "https://commons.wikimedia.org/wiki/File:Sultan_Sanjar_mausoleum.jpg",
+          "retrievedDerivative": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Sultan_Sanjar_mausoleum.jpg/960px-Sultan_Sanjar_mausoleum.jpg",
+          "originalSha256": "510106ed5b255baf1eeab2a79574a2eb9de4c08037eaef735ea26418cfc4cd84",
+          "originalDimensions": [
+            960,
+            720
+          ],
+          "credit": "Peretz Partensky",
+          "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "changes": "Versi 960 px dikonversi ke WebP",
+          "bytes": 149576,
+          "dimensions": [
+            960,
+            720
+          ],
+          "sha256": "1ba761172940c2a6208877c3cc23904bb1c970bb79718cadfdcbc8a294a10f6a",
+          "priorDownloadResponses": [
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Sultan_Sanjar_mausoleum.jpg/960px-Sultan_Sanjar_mausoleum.jpg"
+            ],
+            [
+              "429",
+              "https://upload.wikimedia.org/wikipedia/commons/d/df/Sultan_Sanjar_mausoleum.jpg"
+            ],
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Sultan_Sanjar_mausoleum.jpg/330px-Sultan_Sanjar_mausoleum.jpg"
+            ]
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/merv-fort.webp",
+          "commonsFile": "https://commons.wikimedia.org/wiki/File:Greater_Kyz_Kala,_Merv,_Turkmenistan_2019_02.jpg",
+          "retrievedDerivative": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Greater_Kyz_Kala%2C_Merv%2C_Turkmenistan_2019_02.jpg/960px-Greater_Kyz_Kala%2C_Merv%2C_Turkmenistan_2019_02.jpg",
+          "originalSha256": "8e9ebec4bfd522e53ebaf54b8a0f54e3017e2f2563718da9e54979b42749b7a7",
+          "originalDimensions": [
+            960,
+            720
+          ],
+          "credit": "Dr. Alexey Yakovlev",
+          "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "changes": "Versi 960 px dikonversi ke WebP",
+          "bytes": 123234,
+          "dimensions": [
+            960,
+            720
+          ],
+          "sha256": "308ec239b367e20d2367408867c7e6952f87c1188931d9933c49b5564a11528b",
+          "priorDownloadResponses": [
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Greater_Kyz_Kala%2C_Merv%2C_Turkmenistan_2019_02.jpg/960px-Greater_Kyz_Kala%2C_Merv%2C_Turkmenistan_2019_02.jpg"
+            ],
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Greater_Kyz_Kala%2C_Merv%2C_Turkmenistan_2019_02.jpg/1280px-Greater_Kyz_Kala%2C_Merv%2C_Turkmenistan_2019_02.jpg"
+            ],
+            [
+              "429",
+              "https://upload.wikimedia.org/wikipedia/commons/b/b5/Greater_Kyz_Kala%2C_Merv%2C_Turkmenistan_2019_02.jpg"
+            ],
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Greater_Kyz_Kala%2C_Merv%2C_Turkmenistan_2019_02.jpg/330px-Greater_Kyz_Kala%2C_Merv%2C_Turkmenistan_2019_02.jpg"
+            ]
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/turkmen-carpet.webp",
+          "commonsFile": "https://commons.wikimedia.org/wiki/File:Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_(42327961882).jpg",
+          "retrievedDerivative": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_%2842327961882%29.jpg/960px-Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_%2842327961882%29.jpg",
+          "originalSha256": "c018f8040dc64f1a94494562747a830a42cd592590013f72234c9fe1e7010667",
+          "originalDimensions": [
+            960,
+            640
+          ],
+          "credit": "John Pavelka",
+          "license": "https://creativecommons.org/licenses/by/2.0/",
+          "changes": "Diperkecil ke lebar 750 px dan dikonversi ke WebP",
+          "bytes": 119974,
+          "dimensions": [
+            750,
+            500
+          ],
+          "sha256": "199e02f6598cddfc8246cdfd8ddc1e461815e2ac69deb33e2c490737ee3795a6",
+          "priorDownloadResponses": [
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_%2842327961882%29.jpg/960px-Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_%2842327961882%29.jpg"
+            ],
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_%2842327961882%29.jpg/1280px-Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_%2842327961882%29.jpg"
+            ],
+            [
+              "400",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_%2842327961882%29.jpg/800px-Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_%2842327961882%29.jpg"
+            ],
+            [
+              "429",
+              "https://upload.wikimedia.org/wikipedia/commons/d/d0/Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_%2842327961882%29.jpg"
+            ]
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/turkmen-bazaar.webp",
+          "commonsFile": "https://commons.wikimedia.org/wiki/File:Tolkuchka_Bazaar_in_Ashgabat.jpg",
+          "retrievedDerivative": "https://upload.wikimedia.org/wikipedia/commons/4/49/Tolkuchka_Bazaar_in_Ashgabat.jpg",
+          "originalSha256": "36b853c38848a7be73c4d4347818520c9014e983e33721ee63ef2e8c2f572481",
+          "originalDimensions": [
+            1024,
+            768
+          ],
+          "credit": "David Stanley",
+          "license": "https://creativecommons.org/licenses/by/2.0/",
+          "changes": "Diperkecil ke lebar 960 px dan dikonversi ke WebP",
+          "bytes": 106198,
+          "dimensions": [
+            960,
+            720
+          ],
+          "sha256": "03012f5d227de8aadd8f9362eedbe38f6c0129fb353b708f6aa8912d749225d5",
+          "priorDownloadResponses": [
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Tolkuchka_Bazaar_in_Ashgabat.jpg/960px-Tolkuchka_Bazaar_in_Ashgabat.jpg"
+            ],
+            [
+              "429",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Tolkuchka_Bazaar_in_Ashgabat.jpg/1280px-Tolkuchka_Bazaar_in_Ashgabat.jpg"
+            ],
+            [
+              "400",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Tolkuchka_Bazaar_in_Ashgabat.jpg/800px-Tolkuchka_Bazaar_in_Ashgabat.jpg"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "markerDecisions": {
+    "TJK": "The UNESCO map point for Sarazm (67.45872222, 39.50788889) resolves as UZB against the simplified atlas GeoJSON. Marker uses the actual UNEP Panjakent point (67.614146, 39.496169), which resolves as TJK. The Sarazm chapter cites UNESCO separately.",
+    "TKM": "Converted UNESCO coordinates N37 39 53.39 E62 10 29.61 for mapped element 886-001, Historic urban centre of the Merv oasis, to decimal degrees; the atlas resolves TKM."
+  }
+}

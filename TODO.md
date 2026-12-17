@@ -1,6 +1,6 @@
 # TODO — Sapa Asia · Landing interaktif
 
-Pembaruan 10 Desember 2026. **PASS untuk alur atlas ke profil dan enam profil percontohan.** Kurasi editorial 48 negara masih **INCOMPLETE**. [Preview lokal](http://127.0.0.1:51807/landing/) · [Konsep visual](PLAN.md#konsep-lomba--dari-langit-ke-meja-nara) · [Roadmap profil](COUNTRY-PROFILE-PLAN.md)
+Pembaruan 17 Desember 2026. Katalog negara **PASS**, dengan **48 profil lengkap, 0 parsial, 48 penanda bersumber, dan 192 foto unik**. [Preview lokal](http://127.0.0.1:12837/landing/) · [Konsep visual](PLAN.md#konsep-lomba--dari-langit-ke-meja-nara) · [Roadmap profil](COUNTRY-PROFILE-PLAN.md)
 
 Jalankan `node landing/preview.mjs` dari folder proyek utama untuk menyalakan kembali preview. Gunakan URL loopback yang dicetak Node.
 
@@ -50,6 +50,67 @@ Jalankan `node landing/preview.mjs` dari folder proyek utama untuk menyalakan ke
 - Pada uji sentuh 375 px, browser mengarahkan klik ke dialog Nara yang baru dibuka dan memindahkan fokus dari Lanjut ke dialog. Tur kini menunggu klik setelah ketukan yang valid. Chromium mengonfirmasi fokus Lanjut untuk sentuh, mouse, dan keyboard. [Rekaman sebelum](landing/evidence/2026-12-10-story-map/expedition/nara-focus-red.json) · [Rekaman sesudah](landing/evidence/2026-12-10-story-map/expedition/nara-focus-green.json)
 - Aislop 82/100 pada skala kualitas dengan 0 error. UIslop 15/100 dari judul pada kredit NASA. Gerbang `scripts/verify.ps1` BLOCKED karena berkas absen. Safari iPhone fisik serta waktu muat di jaringan seluler masih UNVERIFIED. [Audit terbaru](landing/evidence/2026-12-10-story-maps/audits.json)
 - Prioritas berikutnya adalah kurasi Asia Tenggara per negara. Mulai dari Malaysia, Thailand, dan Vietnam untuk memperluas demo kawasan dengan standar sumber dan empat foto yang sama.
+
+### Susunan profil negara · 11 Desember 2026
+
+| Tugas | Status | Bukti |
+| --- | --- | --- |
+| Profil lengkap | PASS | Peta dan fakta dikelompokkan sebelum cerita. Di desktop, foto bab berdampingan dengan teks dan satu foto galeri dapat berbagi baris dengan tautan kawasan. Di Jepang 1440 px, kolom kosong sepanjang 1.129 px hilang, lebar area cerita naik dari 727 ke 1.259 px, dan tinggi halaman turun dari 3.681 ke 3.271 px. [Sebelum](landing/evidence/2026-12-11-profile-layout/qa/before/jepang-1440.png) · [Sesudah](landing/evidence/2026-12-11-profile-layout/qa/after/jepang-1440.png) |
+| Profil parsial | PASS | Nama, status konten, peta, dan tautan kawasan tersusun tanpa slot foto kosong. Profil Afganistan 375 px turun dari 1.192 ke 960 px. [Sebelum](landing/evidence/2026-12-11-profile-layout/qa/before/afganistan-375.png) · [Sesudah](landing/evidence/2026-12-11-profile-layout/qa/after/afganistan-375.png) |
+| Browser responsif | PASS | Enam profil lengkap dan Afganistan diuji pada 375/768/1440 px. Korea Selatan dan Uni Emirat Arab ditambahkan pada 320 px. Foto, kredit, fokus keyboard, dan keadaan galat diuji. Jepang dibuka langsung dari mesh lalu kembali ke pilihan yang sama. [Matriks profil](landing/evidence/2026-12-11-profile-layout/qa/after/matrix.json) · [Alur Jepang](landing/evidence/2026-12-11-profile-layout/qa/after/atlas-return/browser-matrix.json) · [Keadaan gagal](landing/evidence/2026-12-11-profile-layout/qa/after/failure-states.json) |
+| Runtime dan data | PASS | `node landing/preview.mjs` dan `node --test landing/test/*.test.mjs` dijalankan dari proyek utama. Empat suite lulus, exit 0. Seluruh 48 profil HTTP 200. Rute asing HTTP 404. Enam profil lengkap, 42 parsial, dan 24 foto lolos tes HTTP. [Log Node](landing/evidence/2026-12-11-profile-layout/node-tests.txt) · [Hasil rute](landing/evidence/2026-12-11-profile-layout/profile-routes.json) |
+| Audit dan batasan | PASS untuk audit statis | Aislop kualitas 82/100 dan 0 error. UIslop stylesheet profil 0/100 pada mode ketat. Gerbang `scripts/verify.ps1` BLOCKED karena berkas absen. Safari iPhone fisik masih UNVERIFIED. [Audit](landing/evidence/2026-12-11-profile-layout/audits.json) |
+
+- Halaman lebih ringkas secara keseluruhan. Peta dan fakta membuat awal cerita Jepang bergeser ke bawah pada tablet dan desktop. Pintasan Baca cerita tetap langsung memindahkan fokus ke bab pertama. [Perbandingan tinggi](landing/evidence/2026-12-11-profile-layout/qa/comparison.json)
+- Review menguji dua dan tiga foto di satu bab dengan data uji sementara. Foto berjajar di layar lebar dan tersusun satu kolom pada 375 px. Latar di bawah footer profil pendek kini meneruskan warna footer sampai ujung layar.
+- Uji awal ke port 51807 ditolak karena preview lama sudah berhenti. Preview baru dijalankan dari proyek utama. Browser MCP sempat terkunci, lalu bukti visual diambil dengan Chromium melalui Playwright. [Catatan pemulihan browser](landing/evidence/2026-12-11-profile-layout/qa/tool-recovery.txt)
+
+### Profil negara per kawasan · 12 Desember 2026
+
+| Kawasan | Lengkap | Parsial | Profil lengkap |
+| --- | ---: | ---: | --- |
+| Asia Timur | 2/5 | 3 | Jepang dan Korea Selatan |
+| Asia Tenggara | 5/11 | 6 | Indonesia, Singapura, Malaysia, Thailand, dan Vietnam |
+| Asia Selatan | 1/9 | 8 | India |
+| Asia Tengah | 1/5 | 4 | Uzbekistan |
+| Asia Barat | 2/18 | 16 | Yordania dan Turki |
+
+- **PASS** untuk lima profil tambahan. Malaysia, Thailand, Vietnam, India, dan Uzbekistan memiliki tiga fakta, tiga bab, penanda bersumber, serta masing-masing empat foto dengan kredit dan lisensi. [Keadaan 48 rute](landing/evidence/2026-12-12-asia/profile-routes.json) · [Cakupan per kawasan dan hash 20 foto baru](landing/evidence/2026-12-12-asia/region-coverage.json)
+- **PASS** untuk `node --test landing/test/*.test.mjs`, empat suite dan exit 0. Semua 48 profil HTTP 200, rute asing HTTP 404, 44 foto termuat lewat HTTP. [Log Node](landing/evidence/2026-12-12-asia/node-live.txt)
+- **PASS** untuk 24 uji profil pada Chromium di 375, 768, dan 1440 px dengan foto terdekode, fokus keyboard, serta nol overflow atau galat alur normal. Pilih Thailand, India, dan Uzbekistan langsung pada mesh, buka profil, lalu kembali ke ID yang sama. [Matriks profil](landing/evidence/2026-12-12-asia/browser/matrix.json) · [Matriks atlas](landing/evidence/2026-12-12-asia/atlas/browser-matrix.json)
+- **PASS** untuk audit statis landing. Aislop mencatat kualitas 82/100 dan 0 error. UIslop mencatat 15/100 pada URL kredit NASA. Gerbang `scripts/verify.ps1` **BLOCKED** karena berkas absen. Safari iPhone fisik **UNVERIFIED**. [Audit](landing/evidence/2026-12-12-asia/audits.json)
+- Sesi 11 Desember berhenti sebelum penulisan tiga profil Asia Tenggara. Kandidat foto diteruskan dari berkas yang sudah ada. Sebagian sumber unduhan menolak HTTP 429 dan diambil dari turunan resmi atau sumber asli fotografer. URL preview lama port 37048 menolak koneksi pada 12 Desember. Preview baru berjalan melalui `node landing/preview.mjs` di port 1397. [Sumber Malaysia](landing/evidence/2026-12-12-asia/malaysia/sources.json) · [Sumber Thailand](landing/evidence/2026-12-12-asia/thailand/photos.json) · [Sumber Vietnam](landing/evidence/2026-12-12-asia/vietnam/provenance.json)
+- Review independen memeriksa sumber dan lisensi. Kredit foto Hội An mempertahankan atribusi fotografer, sedangkan keterangan lokasinya memakai nama jembatan. Tautan fakta Vietnam yang mengembalikan HTTP 502 diganti dengan publikasi resmi yang aktif. Sapaan Uzbek memakai ejaan yang tercantum di panduan Samarkand.
+- **INCOMPLETE** untuk 37 profil parsial. Prioritas berikutnya adalah menuntaskan pasangan Nepal di Asia Selatan dan Kazakhstan di Asia Tengah sambil memperluas Asia Barat, yang masih memiliki 16 profil parsial. Rincian negara tersisa tercatat pada laporan kawasan.
+
+### Penyelesaian katalog 48 profil · 14 Desember 2026
+
+- Baseline preview baru mencatat **11 lengkap**, 37 parsial, dan 44 foto. Percobaan memakai port 1397 ditolak dan server proyek utama dibuka kembali di port 46401. [Baseline Node](landing/evidence/2026-12-14-profiles/node-before.txt)
+- **PASS** untuk China, Filipina, Oman, Armenia, Nepal, dan Kazakhstan. Empat suite Node mencatat **17 lengkap**, 31 parsial, 68 foto, dan satu rute asing HTTP 404. Keenam profil baru lulus 18 kasus Chromium pada 375, 768, dan 1440 px dengan foto terdekode, navigasi keyboard, serta nol overflow atau galat alur normal. [Log Node](landing/evidence/2026-12-14-profiles/node-checkpoint-17.txt) · [Matriks browser](landing/evidence/2026-12-14-profiles/first-six-browser/matrix.json)
+- Pemeriksaan saat penulisan paralel menemukan satu foto China sempat merespons HTTP 404. Keempat foto ditulis dan seluruh suite lulus pada pemeriksaan berikutnya. Simpan foto pada jalur akhir terlebih dahulu, lalu simpan rekaman JSON yang merujuknya.
+- Target **48 profil lengkap dan 192 foto** masih aktif. Jumlah lengkap berasal dari respons profil dan pengujian aset. Daftar negara yang selesai dan yang parsial tersedia di laporan rute. [Hasil per rute](landing/evidence/2026-12-14-profiles/profile-routes-checkpoint-17.json)
+
+#### Uji ulang dan perbaikan data
+
+- Preview port 46401 berhenti. Preview dari proyek utama kembali berjalan pada port 62384. Uji pertama menemukan titik Kato Paphos di luar bentuk pesisir GeoJSON dan satu foto Bangladesh tidak ditampilkan karena tautan lisensi memakai HTTP. [Log tes awal](landing/evidence/2026-12-14-profiles/node-resumed.txt)
+- Titik Siprus kini menunjuk Suaka Afrodit di Kouklia, komponen Palaipaphos pada situs UNESCO yang sama. Tautan lisensi foto Bangladesh kini memakai HTTPS dengan lisensi yang sama. Uji 375/768/1440 px berhasil mendekode semua foto Bangladesh, Brunei Darussalam, Korea Utara, dan Iran. [Peta UNESCO Paphos](https://whc.unesco.org/en/list/79/maps) · [Uji browser](landing/evidence/2026-12-14-profiles/browser-fixes-and-resume.json)
+- **PASS** pada hitungan **32 lengkap**, 16 parsial, 128 foto, 48 rute HTTP 200 dan satu 404. Empat suite Node exit 0. [Log Node](landing/evidence/2026-12-14-profiles/node-checkpoint-32.txt) · [Rincian per negara](landing/evidence/2026-12-14-profiles/profile-routes-checkpoint-32.json)
+
+### Penutupan katalog · 17 Desember 2026
+
+| Pemeriksaan | Hasil | Bukti |
+| --- | --- | --- |
+| Cakupan editorial | PASS | 48 lengkap, 0 parsial, 48 penanda di poligon yang tepat, 192 foto unik. Seluruh negara setiap kawasan tercakup. [Laporan kawasan dan hash](landing/evidence/2026-12-17-release/region-coverage-final.json) |
+| Runtime dan HTTP | PASS | Preview proyek utama berjalan melalui `node landing/preview.mjs`. Empat suite pada `node --test landing/test/*.test.mjs` keluar dengan kode 0. Ada 48 rute HTTP 200, padanan 48 panel atlas, dan HTTP 404 untuk rute asing. Tes profil mengharuskan seluruh negara lengkap dengan penanda bersumber. [Log Node](landing/evidence/2026-12-17-release/node-final.txt) · [Laporan rute](landing/evidence/2026-12-17-release/profile-routes-final.json) |
+| Browser | PASS | Chromium 159.0.8154.6 memeriksa 144 kombinasi profil pada 375, 768, dan 1440 px. Sebanyak 576 dekode berasal dari 192 foto unik. Tidak ada overflow horizontal, galat konsol atau halaman, permintaan gagal, atau respons HTTP gagal pada alur normal. [Matriks browser](landing/evidence/2026-12-17-release/browser-final.json) |
+| Jepang dari atlas | PASS | Uji ulang dari mesh pada 1440 dan 768 px menampilkan nama saat hover. Screenshot memperlihatkan batas Jepang. Klik atau tap membuka panel, profil memuat empat foto, dan tautan kembali membuka panel Jepang. Tap diuji pada 375 px dengan emulasi sentuh. [Matriks](landing/evidence/2026-12-17-release/japan-mesh/browser-matrix.json) · [Batas saat hover](landing/evidence/2026-12-17-release/japan-mesh/1440-hover.png) · [Panel](landing/evidence/2026-12-17-release/japan-mesh/768-preview.png) · [Profil](landing/evidence/2026-12-17-release/japan-mesh/375-profile.png) |
+| Judul responsif | PASS | Turkmenistan memakai varian judul ringkas. Uji 48 judul pada 10 lebar menghasilkan nol kata terpotong di tengah. [Pengukuran judul](landing/evidence/2026-12-16-catalog/title-layout/after.json) · [Turkmenistan 768 px](landing/evidence/2026-12-16-catalog/title-layout/after-turkmenistan-768.png) |
+| Atlas dan Meja Ekspedisi | PASS | Pilih Pakistan dan Turkmenistan dengan mouse serta Yaman dengan sentuh emulasi, lalu kembali ke ID yang sama. Jurnal, Peta Misi, Paspor, dan poster fallback diuji. Profil parsial juga diuji dari renderer asli dengan data editorial yang disengaja absen. [Alur mesh](landing/evidence/2026-12-16-catalog/atlas-qa/final-profile-mesh/browser-matrix.json) · [Meja di 375 px](landing/evidence/2026-12-16-catalog/journey/after/375-normal-journey.json) · [Fallback WebGL](landing/evidence/2026-12-16-catalog/atlas-qa/375-webgl-disabled-journey.json) · [Profil parsial](landing/evidence/2026-12-16-catalog/journey/partial-fixture/partial-fixture.json) |
+| Audit statis | PASS | Aislop kualitas 82/100 dengan 0 error dan UIslop 15/100 pada URL kredit NASA. [Audit](landing/evidence/2026-12-17-release/audits.json) |
+
+- Review akhir menyelaraskan konteks sapaan Turkmenistan, tingkat kepastian atribusi thob Betlehem, keterangan domain publik citra Kuwait, dan rujukan Pakistan serta Yaman. [Peace Corps](https://files.peacecorps.gov/multimedia/audio/languagelessons/turkmenistan/TK_Turkmen_Language_Lessons.pdf#page=4) · [The Met](https://www.metmuseum.org/art/collection/search/86125) · [Citra Failaka](https://commons.wikimedia.org/wiki/File:Failaka_Island,_Kuwait_(ASTER).jpg#Licensing) · [UNESCO Lahore](https://whc.unesco.org/en/list/171/) · [Konstitusi Yaman, UNODC](https://sherloc.unodc.org/cld/uploads/res/document/a/Constitution_of_The_Republic_of_Yemen_2001.pdf#page=2)
+- Uji lama Meja Ekspedisi gagal karena masih mengharapkan Afganistan parsial. Uji terbaru memeriksa Afganistan lengkap dan empat foto terdekode. Pemeriksaan status parsial dipindahkan ke data uji terisolasi. [Sebelum](landing/evidence/2026-12-16-catalog/journey/before/journey.log) · [Sesudah](landing/evidence/2026-12-16-catalog/journey/after/journey.log)
+- Safari iPhone fisik masih **UNVERIFIED**. `scripts/verify.ps1` belum tersedia. Laporan ukuran mencatat dua foto lama di atas anggaran yang dipakai untuk aset baru. [Audit ukuran foto](landing/evidence/2026-12-17-release/region-coverage-final.json)
 
 ---
 

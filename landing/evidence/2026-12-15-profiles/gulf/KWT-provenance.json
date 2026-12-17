@@ -1,0 +1,130 @@
+{
+  "id": "KWT",
+  "location": {
+    "name": "Pulau Failaka",
+    "coordinates": [
+      48.3333333,
+      29.4333333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/tentativelists/6800/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Kota Kuwait",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=155"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Arab",
+      "sourceUrl": "https://e.gov.kw/sites/kgoEnglish/Forms/DastoorKuwaity.pdf#page=17"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Dinar Kuwait (KWD)",
+      "sourceUrl": "https://www.cbk.gov.kw/en/banknotes-and-coins/banknotes/introduction"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Garis pondasi di Pulau Failaka",
+      "body": "Dari atas, dinding rendah di situs Failaka terlihat seperti kisi. Pulau ini memiliki sejumlah kawasan penggalian dengan rentang masa yang berbeda. Di ujung barat laut, Al-Khidr diduga pernah menjadi pelabuhan Zaman Perunggu. Situs lain di pulau ini menyimpan fondasi permukiman dan tempat ibadah dari periode yang berbeda.",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6800/",
+      "sourceName": "Daftar Tentatif UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Benda kecil yang menyeberangi Teluk",
+      "body": "Tembikar yang berasal dari luar pulau membantu arkeolog menelusuri hubungan Failaka dengan kawasan lain. Di Tell Khazneh, penggalian menemukan koin perak yang dikaitkan dengan Aleksander Agung dan raja Makedonia lainnya. Benda-benda itu memberi petunjuk tentang peredaran barang dan rupa benda sehari-hari pada masa lalu.",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6800/",
+      "sourceName": "Daftar Tentatif UNESCO World Heritage Centre"
+    },
+    {
+      "id": "frasa",
+      "title": "Membuka percakapan dengan salam",
+      "body": "Sapa orang yang baru ditemui dengan “as-salāmu ʿalaykum”. Artinya “semoga damai menyertaimu”. Jawaban yang biasa dipasangkan dengan salam ini ialah “wa ʿalaykumu s-salām”.",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceName": "University of Montana, Arabic Section",
+      "phrase": {
+        "script": "السَّلَامُ عَلَيْكُمْ",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "Semoga damai menyertaimu",
+        "lang": "ar",
+        "readingLang": "ar-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/KWT/failaka-hero.webp",
+      "author": "Kishore R Sudarsan",
+      "license": "CC BY-SA 4.0",
+      "caption": "Lanskap penggalian di Pulau Failaka",
+      "alt": "Dinding batu membentuk petak penggalian di tanah kering, dengan beberapa pengunjung di kejauhan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Archeological_site_of_Failaka,Kuwait.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 721,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Archeological site of Failaka,Kuwait.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Archeological_site_of_Failaka,Kuwait.jpg/960px-Archeological_site_of_Failaka,Kuwait.jpg",
+      "sourceSha256": "9121ea2759a70455efd843b1a224c27a61e410071d82cd7d74ad8167ff2d0a5d",
+      "sha256": "4c63d13609271f7a4c1f7efd88d353de1facfc55913d942c843b6de46ff967f9",
+      "bytes": 167332
+    },
+    {
+      "src": "/landing/profile/photos/KWT/failaka-detail.webp",
+      "author": "Yacoup almahdi",
+      "license": "CC BY-SA 4.0",
+      "caption": "Deretan pondasi di Failaka",
+      "alt": "Dinding batu rendah terlihat bertingkat di bawah langit biru",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_archaeological_sites_on_Failaka_Island_-_1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 714,
+      "height": 960,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "commonsFilename": "Ancient archaeological sites on Failaka Island - 1.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Ancient_archaeological_sites_on_Failaka_Island_-_1.jpg/960px-Ancient_archaeological_sites_on_Failaka_Island_-_1.jpg",
+      "sourceSha256": "cfba205754e5dfb4fbac5efd2a842a87b5dbea2a2d3e18f5192278ab60b5c913",
+      "sha256": "c3edd1074d6c1f2d1c8bc09d43ee9fc8274cc704de78769ca705703c9fd40730",
+      "bytes": 108336
+    },
+    {
+      "src": "/landing/profile/photos/KWT/failaka-aerial.webp",
+      "author": "Ghasem bavi",
+      "license": "CC BY-SA 4.0",
+      "caption": "Detail batu berukir di kawasan penggalian Failaka",
+      "alt": "Foto hitam putih menampilkan batu berukir dengan pecahan arsitektur di sekitarnya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Archaeological_sites_in_Failaka_Island.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Archaeological sites in Failaka Island.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Archaeological_sites_in_Failaka_Island.jpg/960px-Archaeological_sites_in_Failaka_Island.jpg",
+      "sourceSha256": "69bad141c41ab0600ba978365b5f4b12c550ceb4a23bb0caff4af3e3cb97a64f",
+      "sha256": "0fbcd316b474f260bfa9339436e2a668c337bb26eaf6418c3579cf65655a1bb5",
+      "bytes": 118954
+    },
+    {
+      "src": "/landing/profile/photos/KWT/failaka-satellite.webp",
+      "author": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+      "license": "Domain publik",
+      "caption": "Pulau Failaka dari citra satelit ASTER, 2012",
+      "alt": "Siluet pulau berwarna terang tampak di tengah perairan biru gelap",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Failaka_Island,_Kuwait_(ASTER).jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 960,
+      "height": 631,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Failaka Island, Kuwait (ASTER).jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Failaka_Island,_Kuwait_(ASTER).jpg/960px-Failaka_Island,_Kuwait_(ASTER).jpg",
+      "sourceSha256": "337c852a8a10572b45eaa8e1b65c9425fc4e35d78937e249d1f349368f0ccc85",
+      "sha256": "05c2a86d279f17aff74e5c142b8bc524857290358297b3ded7dead63aa8671c6",
+      "bytes": 45500
+    }
+  ]
+}

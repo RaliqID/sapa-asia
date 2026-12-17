@@ -1,0 +1,96 @@
+{
+  "id": "PSE",
+  "map": {
+    "name": "Yerikho Kuno / Tell es-Sultan",
+    "coordinates": [
+      35.4440555556,
+      31.8713055556
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1687/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "media": [
+    {
+      "alt": "Tembok dari susunan batu di depan gundukan tanah dengan langit biru",
+      "caption": "Tembok Zaman Perunggu di Tell es-Sultan, Yerikho",
+      "author": "Reinhard Dietrich",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg",
+      "license": "Domain publik (dilepas oleh fotografer)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg#Licensing",
+      "src": "/landing/profile/photos/PSE/tell-es-sultan.webp",
+      "width": 960,
+      "height": 720,
+      "modification": "Dikonversi ke WebP tanpa perubahan ukuran",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Tell_es-Sultan.jpg/960px-Tell_es-Sultan.jpg",
+      "sourceSize": [
+        960,
+        720
+      ],
+      "inputSha256": "c34f5b2fde9ef7f4da423f1426eed992c9971d5ed02907d3a5a0b267c1d5f2d2",
+      "bytes": 176046,
+      "sha256": "adc215554a65dee516044801e369875f8d0e85cd71cf46adf07b2a15e637b120"
+    },
+    {
+      "alt": "Sepasang foto hitam-putih menunjukkan galian, susunan batu, dan pegunungan di belakangnya",
+      "caption": "Arsip penggalian Yerikho Kuno, 1934–1939",
+      "author": "American Colony (Jerusalem), Photo Department / Library of Congress",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg",
+      "license": "Domain publik di AS",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg#Licensing",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/PSE/penggalian-yerikho-1930an.webp",
+      "width": 960,
+      "height": 705,
+      "modification": "Ukuran disesuaikan menjadi 960 × 705 px dan dikonversi ke WebP",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg/1280px-Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+      "sourceSize": [
+        1280,
+        940
+      ],
+      "inputSha256": "f693d1403be540d90c094427c78e0f1729e52ca19f1bb46ffb43e9fec708a96c",
+      "bytes": 113252,
+      "sha256": "034a873f77c467656f8b34e3b4ff1a5b48a24162b610e069f22b363d298fb1c4"
+    },
+    {
+      "alt": "Pakaian mini berlengan panjang dengan kain bergaris dan panel sulam merah dan kuning di dada",
+      "caption": "Thob al-malek mini abad ke-19, kawasan Betlehem. Koleksi The Met, hadiah Laila Costan-Conner (1952).",
+      "author": "The Metropolitan Museum of Art",
+      "sourceUrl": "https://www.metmuseum.org/art/collection/search/86125",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/PSE/thob-mini-betlehem.webp",
+      "width": 917,
+      "height": 960,
+      "modification": "Ukuran disesuaikan menjadi 917 × 960 px dan dikonversi ke WebP",
+      "downloadUrl": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/86125/313162/main-image",
+      "sourceSize": [
+        1146,
+        1200
+      ],
+      "inputSha256": "2e6204de5049821ae5f4b2f8e111030e59b8e8223c2b8c67644469c1aef97619",
+      "bytes": 115770,
+      "sha256": "87127ecb111f6265dda515ee5d7a1dd730928c81f50c1f35f457180272baf683"
+    },
+    {
+      "alt": "Foto udara hitam-putih dengan gundukan arkeologi di depan dan permukiman serta lahan terbuka di kejauhan",
+      "caption": "Tell es-Sultan dilihat dari udara, 1931",
+      "author": "Matson Collection / Library of Congress",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Air_views_of_Palestine._Air_route_following_the_old_Jerusalem-Jericho_Road._Mound_of_ancient_Jericho._Looking_southward,_modern_Jericho_in_distance_LOC_matpc.22117.jpg",
+      "license": "Domain publik di AS",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Air_views_of_Palestine._Air_route_following_the_old_Jerusalem-Jericho_Road._Mound_of_ancient_Jericho._Looking_southward,_modern_Jericho_in_distance_LOC_matpc.22117.jpg#Licensing",
+      "src": "/landing/profile/photos/PSE/yerikho-dari-udara-1931.webp",
+      "width": 960,
+      "height": 641,
+      "modification": "Dikonversi ke WebP tanpa perubahan ukuran",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Air_views_of_Palestine._Air_route_following_the_old_Jerusalem-Jericho_Road._Mound_of_ancient_Jericho._Looking_southward%2C_modern_Jericho_in_distance_LOC_matpc.22117.jpg/960px-thumbnail.jpg",
+      "sourceSize": [
+        960,
+        641
+      ],
+      "inputSha256": "816591d8981f498af9b0bcb8b15be4d078955e24b9f2d47f128bc8d1b272e6d7",
+      "bytes": 124488,
+      "sha256": "0782615ff9ab98a53b0a9d85837fc884925920c533251ebed40312f836f648b8"
+    }
+  ]
+}

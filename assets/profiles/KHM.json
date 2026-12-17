@@ -1,0 +1,110 @@
+{
+  "id": "KHM",
+  "summary": "Dari kolam Angkor Wat ke wajah batu Bayon, ikuti jejak peradaban Khmer melalui tata ruang candi dan relief kehidupan sehari-hari.",
+  "location": {
+    "name": "Angkor",
+    "coordinates": [
+      103.8677778,
+      13.4388889
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/668/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Phnom Penh",
+      "sourceUrl": "https://pressocm.gov.kh/en/archives/9539"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Khmer",
+      "sourceUrl": "https://pressocm.gov.kh/en/archives/9539"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Riel (KHR)",
+      "sourceUrl": "https://www.mfaic.gov.kh/files/uploads/KBYZAKKJE8X7/Economic%20Diplomacy%20Dashboard%202023.pdf#page=6"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari Angkor Wat ke wajah batu Bayon",
+      "body": "Angkor Wat berada di sebelah selatan Angkor Thom dan memiliki pintu masuk utama yang menghadap barat. Di Bayon, candi yang dibangun pada masa Jayavarman VII, perhatikan wajah-wajah tersenyum yang dipahat pada menara. Akar pohon yang menjulur di atas bangunan Ta Prohm memperlihatkan sisi lain dari kawasan Angkor.",
+      "sourceUrl": "https://apsaraauthority.gov.kh/international-cooperation/world-heritage-committee/",
+      "sourceName": "APSARA National Authority"
+    },
+    {
+      "id": "budaya",
+      "title": "Membaca keseharian lewat relief Bayon",
+      "body": "Berhenti di galeri Bayon dan amati figur kecil yang memenuhi panel batu. Di samping adegan peperangan dan upacara, relief menggambarkan kegiatan sehari-hari masyarakat Khmer pada zaman Angkor. Perhatikan cara pemahat menempatkan beberapa kegiatan dalam satu rangkaian dinding.",
+      "sourceUrl": "https://apsaraauthority.gov.kh/2024/08/31/the-bas-reliefs-at-bayon-temple/",
+      "sourceName": "APSARA National Authority"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih dalam bahasa Khmer",
+      "body": "Gunakan ungkapan ini setelah pemandu menjelaskan sebuah relief atau seseorang menunjukkan arah. Panduan kosakata yang dihimpun di perpustakaan Kementerian Pertanian Kamboja memasangkannya dengan terima kasih.",
+      "sourceUrl": "https://elibrary.maff.gov.kh/assets/files/books/e7f17db443315864f19cffa6ebfd0f511547025098.pdf#page=5",
+      "sourceName": "Perpustakaan Kementerian Pertanian, Kehutanan, dan Perikanan Kamboja",
+      "phrase": {
+        "script": "អរគុណ",
+        "meaning": "Terima kasih",
+        "lang": "km"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/KHM/angkor-wat.webp",
+      "alt": "Deretan menara Angkor Wat dan pohon palem terpantul di kolam",
+      "caption": "Angkor Wat, Siem Reap",
+      "author": "Satdeep Gill",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 641,
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/KHM/bayon.webp",
+      "alt": "Bagian wajah pada menara Bayon dipahat dari susunan balok batu",
+      "caption": "Wajah batu pada menara Bayon",
+      "author": "Scorewith German",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bayon_Temple%2C_Siem_Reap%2C_Angkor_Area%2C_Cambodia_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/KHM/relief-bayon.webp",
+      "alt": "Figur yang duduk dipahat pada dinding batu dengan ornamen di sisinya",
+      "caption": "Detail relief di Bayon, Angkor Thom",
+      "author": "Dudva",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bas_relief_in_Bayon%2C_Angkor_(4).JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 700,
+      "height": 525,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/KHM/ta-prohm.webp",
+      "alt": "Akar pohon menjulur di permukaan dinding dan di antara menara batu",
+      "caption": "Akar pohon di kompleks Ta Prohm",
+      "author": "RobAbroad",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ta_Prohm_Roots.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 700,
+      "height": 467,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    }
+  ]
+}

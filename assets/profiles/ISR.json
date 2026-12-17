@@ -1,0 +1,112 @@
+{
+  "id": "ISR",
+  "summary": "Lihat bagaimana Istana Utara Masada bertumpu pada teras-teras batu di atas gurun. Telusuri pula cara benteng itu menyimpan air hujan di lerengnya.",
+  "location": {
+    "name": "Benteng Masada",
+    "coordinates": [
+      35.3536111111,
+      31.3155555556
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1040/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Mata uang",
+      "value": "Shekel baru Israel (ILS)",
+      "sourceUrl": "https://www.boi.org.il/en/economic-roles/banknotes-and-coins/"
+    },
+    {
+      "label": "Bahasa negara",
+      "value": "Ibrani (bahasa Arab berstatus khusus)",
+      "sourceUrl": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawNationState.pdf#page=2"
+    },
+    {
+      "label": "Warisan Dunia",
+      "value": "Masada (sejak 2001)",
+      "sourceUrl": "https://whc.unesco.org/en/list/1040/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Tiga teras di tepi tebing",
+      "body": "Masada berdiri di dataran tinggi gurun yang menghadap Laut Mati. Di sisi utaranya, Istana Utara Herodes dibangun di atas tiga teras batu dengan ketinggian berbeda. Dinding penahan menyangga susunan itu, sementara lantai ruang di teras atas dihiasi mosaik geometris.",
+      "sourceUrl": "https://en.parks.org.il/article/the-plateau-2/",
+      "sourceName": "Israel Nature and Parks Authority"
+    },
+    {
+      "id": "budaya",
+      "title": "Menadah hujan di tengah gurun",
+      "body": "Di lereng barat Masada, dua belas waduk besar dipahat ke dalam batu. Saluran mengalirkan air hujan ke waduk-waduk itu. Persediaannya menopang kehidupan di benteng dan pembangunan pada masa Herodes.",
+      "sourceUrl": "https://en.parks.org.il/trip/journey-through-history-at-masada/",
+      "sourceName": "Israel Nature and Parks Authority"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih dalam bahasa Ibrani",
+      "body": "Saat seseorang menjawab pertanyaanmu atau menunjukkan arah, ucapkan toda raba. Frasa ini berarti terima kasih banyak.",
+      "sourceUrl": "https://www.fsi-language-courses.org/languages/Hebrew/Basic/Fsi-HebrewBasicCourse-StudentText.pdf#page=38",
+      "sourceName": "Foreign Service Institute, Hebrew Basic Course",
+      "phrase": {
+        "script": "תודה רבה",
+        "reading": "Toda raba",
+        "meaning": "Terima kasih banyak",
+        "lang": "he",
+        "readingLang": "he-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/ISR/masada.webp",
+      "width": 800,
+      "height": 531,
+      "alt": "Dataran batu dengan reruntuhan di puncaknya, dikelilingi tebing dan lereng gurun.",
+      "caption": "Dataran tinggi Masada dari udara",
+      "author": "israeltourism",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Masada_-_israeltourism.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "modification": "Dimensi keluaran 800 × 531 piksel dan dikonversi ke WebP."
+    },
+    {
+      "src": "/landing/profile/photos/ISR/istana-utara.webp",
+      "width": 960,
+      "height": 639,
+      "alt": "Sisa bangunan dan dinding penahan dari batu mengikuti beberapa tingkat tebing.",
+      "caption": "Teras Istana Utara Masada di lereng tebing",
+      "author": "Godot13",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ISR-2013-Aerial-Masada-Northern_Palace_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Dimensi keluaran 960 × 639 piksel dan dikonversi ke WebP.",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/ISR/waduk-batu.webp",
+      "width": 768,
+      "height": 1024,
+      "alt": "Dinding batu kasar di ruang waduk dengan cahaya masuk dari bukaan di atas.",
+      "caption": "Bagian dalam waduk yang dipahat di Masada",
+      "author": "Rachel Lyra Hospodar",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masada_cistern_(425812100).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "modification": "Dimensi keluaran 768 × 1024 piksel dan dikonversi ke WebP.",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/ISR/gudang-masada.webp",
+      "width": 960,
+      "height": 602,
+      "alt": "Reruntuhan dinding gudang batu berjajar di dataran tinggi. Laut Mati tampak di kejauhan.",
+      "caption": "Deretan gudang Masada dengan Laut Mati di kejauhan",
+      "author": "Tiia Monto",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masada_storehouses.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Dimensi keluaran 960 × 602 piksel dan dikonversi ke WebP."
+    }
+  ]
+}

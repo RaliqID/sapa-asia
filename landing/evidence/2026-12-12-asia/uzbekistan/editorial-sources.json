@@ -1,0 +1,128 @@
+{
+  "countryId": "UZB",
+  "observedInClientDate": "2026-12-12",
+  "profile": "/profil/uzbekistan",
+  "location": {
+    "reference": "603rev-002 (Medieval Timurid and European Cities)",
+    "rawCoordinates": "N39 38 60, E66 58 0",
+    "decimalCoordinates": [
+      66.9666667,
+      39.65
+    ],
+    "source": "https://whc.unesco.org/en/list/603/maps/"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Tashkent",
+      "sourceUrl": "https://constitution.uz/en/clause",
+      "constitutionArticle": 6
+    },
+    {
+      "label": "Bahasa negara",
+      "value": "Uzbek",
+      "sourceUrl": "https://constitution.uz/en/clause",
+      "constitutionArticle": 4
+    },
+    {
+      "label": "Mata uang",
+      "value": "Soum",
+      "sourceUrl": "https://constitution.uz/en/clause",
+      "constitutionArticle": 150
+    }
+  ],
+  "editorialSources": [
+    {
+      "section": "tempat",
+      "source": "https://whc.unesco.org/en/list/603"
+    },
+    {
+      "section": "budaya",
+      "source": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166"
+    },
+    {
+      "section": "frasa",
+      "source": "https://43session.unesco.uz/samarkand2025/files/guidebook_compressed.pdf#page=71"
+    }
+  ],
+  "additionalSources": [
+    {
+      "supports": "Letak Bazar Siyob di sebelah Masjid Bibi-Khanym dan roti Samarkand",
+      "url": "https://uzbekistan.travel/en/i/samarkand/"
+    }
+  ],
+  "photos": [
+    {
+      "file": "landing/profile/photos/UZB/registan.webp",
+      "from": "registan",
+      "width": 960,
+      "height": 640,
+      "bytes": 111620,
+      "sha256": "8f0d611fd8df1dccfe9465ce6b788c28bee064c02669c62cb9a17464c1d94526",
+      "inputBytes": 145584,
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Registan_square,_Samarkand,_Uzbekistan.jpg/960px-Registan_square,_Samarkand,_Uzbekistan.jpg",
+      "downloadStatus": 200,
+      "credit": "Benjamin Goetzinger",
+      "source": "https://commons.wikimedia.org/wiki/File:Registan_square,_Samarkand,_Uzbekistan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "landing/profile/photos/UZB/bibi-khanym.webp",
+      "from": "mosque",
+      "width": 960,
+      "height": 526,
+      "bytes": 123128,
+      "sha256": "0d7eb2f9b5f4524e15710a226aa1efc99bfa4b21f2a31be1b38590e29fb64df6",
+      "inputBytes": 190351,
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bibi-Khanym_Mosque,_Samarkand.jpg/960px-Bibi-Khanym_Mosque,_Samarkand.jpg",
+      "downloadStatus": 200,
+      "credit": "Bgag",
+      "source": "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque,_Samarkand.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "landing/profile/photos/UZB/palov-samarkand.webp",
+      "from": "palov",
+      "width": 640,
+      "height": 480,
+      "bytes": 94314,
+      "sha256": "fa088ccbc21dea721273a7490c4d013ccbf6ce7eda20c3efbca3d91aefecd116",
+      "inputBytes": 229620,
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Samarkand_palov.jpg",
+      "downloadStatus": 200,
+      "credit": "Farsizabon",
+      "source": "https://commons.wikimedia.org/wiki/File:Samarkand_palov.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "landing/profile/photos/UZB/bazar-siyob.webp",
+      "from": "bread",
+      "width": 800,
+      "height": 629,
+      "bytes": 111314,
+      "sha256": "a43886a5278588560096b843190368a09fc6f7af92d10c4b880e391e32b07b6f",
+      "inputBytes": 264738,
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Samarkand_naan_at_Siyob_Bazaar.jpg/960px-Samarkand_naan_at_Siyob_Bazaar.jpg",
+      "downloadStatus": 200,
+      "credit": "Yoshi Canopus",
+      "source": "https://commons.wikimedia.org/wiki/File:Samarkand_naan_at_Siyob_Bazaar.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "recovery": [
+    {
+      "attempt": "WebP 960 × 755 for Bazar Siyob",
+      "outcome": "Hasil pengodean awal melampaui anggaran 125.000 byte.",
+      "resolution": "Lebar 800 px menghasilkan WebP dengan ukuran 111.314 byte."
+    },
+    {
+      "attempt": "Playwright import from Windows drive path",
+      "outcome": "ERR_UNSUPPORTED_ESM_URL_SCHEME",
+      "resolution": "Import dari file:/// berhasil."
+    }
+  ]
+}

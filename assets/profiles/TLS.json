@@ -1,0 +1,110 @@
+{
+  "id": "TLS",
+  "summary": "Dari patung Cristo Rei yang menghadap teluk hingga kios Pasar Tais, Dili mempertemukan lanskap pesisir dan tradisi menenun.",
+  "location": {
+    "name": "Pasar Tais, Dili",
+    "coordinates": [
+      125.57003,
+      -8.55507
+    ],
+    "sourceUrl": "https://mapcarta.com/W169377633",
+    "sourceName": "Mapcarta, data OpenStreetMap"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Dili",
+      "sourceUrl": "https://asean.org/timor-leste/"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Tetun dan Portugis",
+      "sourceUrl": "https://timor-leste.gov.tl/?lang=en&p=547"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Dolar Amerika Serikat (USD)",
+      "sourceUrl": "https://timor-leste.gov.tl/?lang=en&p=547"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Cristo Rei di ujung Tanjung Fatucama",
+      "body": "Patung Cristo Rei berdiri di atas bola dunia di ujung sebuah tanjung di timur pusat Dili. Jalur bertangga menuju patung melewati perhentian Jalan Salib. Dari ketinggian, bentuk teluk dan pantai di kedua sisi tanjung terlihat lebih jelas.",
+      "sourceUrl": "https://timorleste.tl/destinations/cristo-rei",
+      "sourceName": "Kementerian Pariwisata dan Lingkungan Timor-Leste"
+    },
+    {
+      "id": "budaya",
+      "title": "Membaca motif kain tais",
+      "body": "Tais adalah kain tenun tangan yang dipakai dalam upacara, busana dan dekorasi. Pola dan warnanya dapat berbeda antarkelompok, sehingga kain juga menjadi penanda identitas. Di Pasar Tais, foto kios dan alat tenun memperlihatkan dua sisi kerajinan yang sama: kain diperdagangkan, sementara keterampilan menenunnya diwariskan.",
+      "sourceUrl": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688",
+      "sourceName": "UNESCO Warisan Budaya Takbenda"
+    },
+    {
+      "id": "frasa",
+      "title": "Salam pagi dalam bahasa Tetun",
+      "body": "Sapa penjual atau orang yang baru ditemui pada pagi hari dengan bondia. Panduan bahasa Tetun dari Kedutaan Filipina di Dili mencantumkannya sebagai salam pagi.",
+      "sourceUrl": "https://dilipe.dfa.gov.ph/images/2017/EmbNews/Jan/30/NLJan-Jun2016.pdf#page=29",
+      "sourceName": "Kedutaan Filipina di Dili, buletin Pithaya",
+      "phrase": {
+        "script": "Bondia",
+        "meaning": "Selamat pagi",
+        "lang": "tet"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/TLS/cristo-rei.webp",
+      "alt": "Patung Cristo Rei tampak dari belakang dengan permukaan teluk dan kapal di kejauhan",
+      "caption": "Cristo Rei di Tanjung Fatucama, Dili",
+      "author": "Naval Surface Warriors",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cristo_Rei_of_Dili%2C_Timor-Leste.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 686,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/TLS/areia-branca.webp",
+      "alt": "Lengkung pantai berpasir terang dan perbukitan hijau di tepi perairan biru",
+      "caption": "Pesisir Areia Branca, Dili",
+      "author": "Philip Nalangan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Areia_Branca_Dili_Timor_Leste_2.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 700,
+      "height": 465,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/TLS/menenun-tais.webp",
+      "alt": "Seorang penenun memegang kain bergaris merah di depan deretan kain bermotif",
+      "caption": "Penenun tais di Dili, 2011",
+      "author": "molly+",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tais_weaving.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 612,
+      "height": 820,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/TLS/pasar-tais.webp",
+      "alt": "Deretan pintu kios dan atap Pasar Tais yang menghadap jalan",
+      "caption": "Pasar Tais, Dili, 2023",
+      "author": "Bahnfrend",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tais_Market%2C_Dili%2C_2023_%2801%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 539,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    }
+  ]
+}

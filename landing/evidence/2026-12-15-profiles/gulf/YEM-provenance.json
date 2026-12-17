@@ -1,0 +1,131 @@
+{
+  "id": "YEM",
+  "location": {
+    "name": "Kota Tua Sana’a",
+    "coordinates": [
+      44.2080556,
+      15.3555556
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/0385/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Bahasa resmi",
+      "value": "Arab",
+      "sourceUrl": "https://moj.gov.ye/LawsMD/35#page=3"
+    },
+    {
+      "label": "Warisan alam",
+      "value": "Kepulauan Socotra, tercatat sejak 2008",
+      "sourceUrl": "https://whc.unesco.org/en/list/1263/"
+    },
+    {
+      "label": "Warisan budaya",
+      "value": "Kota Tua Sana’a, tercatat sejak 1986",
+      "sourceUrl": "https://whc.unesco.org/en/list/385/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Rumah yang menjulang dari gang",
+      "body": "Di Kota Tua Sana’a, rumah bertingkat rapat mengapit gang dan pasar. UNESCO mencatat rumah menara berbahan tanah padat sebagai salah satu ciri kawasan. Dalam foto arsip pasar dekat Bab al-Yaman, perhatikan bagaimana fasad yang tinggi membingkai jalur yang dilewati orang di bawahnya.",
+      "sourceUrl": "https://whc.unesco.org/en/list/385/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Cahaya dari jendela qamariya",
+      "body": "Pada rumah tua di Sana’a, bukaan setengah lingkaran di atas jendela membantu menerangi ruangan. Bentuk lama memakai lempeng alabaster tembus cahaya. Pada variasi berkaca warna, potongan kaca kecil disusun dalam kisi berpola. Dilihat dari dalam, perpaduan warna dan bentuknya tampak saat cahaya menembus kaca.",
+      "sourceUrl": "https://folkculturebh.org/en/index.php?id=1134&issue=54&page=article",
+      "sourceName": "Folk Culture, Bahrain"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa pada pagi hari",
+      "body": "Sapaan bahasa Arab “ṣabāḥ al-khayr” berarti “selamat pagi”. Ucapkan ketika membuka percakapan pada pagi hari, misalnya sebelum bertanya kepada penjual tentang barang yang dipajang.",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceName": "University of Montana, Arabic Section",
+      "phrase": {
+        "script": "صَبَاحُ الْخَيْرِ",
+        "reading": "Ṣabāḥ al-khayr",
+        "meaning": "Selamat pagi",
+        "lang": "ar",
+        "readingLang": "ar-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/YEM/sanaa-rooftops.webp",
+      "author": "Jtamad",
+      "license": "CC BY-SA 4.0",
+      "caption": "Atap rumah menara di Kota Tua Sana’a, 2009",
+      "alt": "Deretan rumah menara berwarna tanah dengan pola putih pada fasad dan atap di bawah langit biru",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:OldtownSanaa.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "OldtownSanaa.JPG",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/OldtownSanaa.JPG/960px-OldtownSanaa.JPG",
+      "sourceSha256": "8acb6e56b61fc97f075e15fba7943bea4f4253e4e6c21d37593e22f6bac4eb5a",
+      "sha256": "64d5bab0b2271602edc9732269950ed3458b2ab0e439682ccace684f6ab2f127",
+      "bytes": 163434
+    },
+    {
+      "src": "/landing/profile/photos/YEM/sanaa-gate.webp",
+      "author": "Okansoyluturk",
+      "license": "CC BY-SA 4.0",
+      "caption": "Gang pasar di kawasan Bab al-Yaman, Sana’a, 2010",
+      "alt": "Pejalan kaki melalui gang di antara kios dan rumah bertingkat berfasad putih",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bab_al-Yaman_-_Yemen_-_Sana%27a.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Bab al-Yaman - Yemen - Sana'a.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Bab_al-Yaman_-_Yemen_-_Sana'a.jpg/960px-Bab_al-Yaman_-_Yemen_-_Sana'a.jpg",
+      "sourceSha256": "c97f2334ae139d780efc90d20642aa501a9180744adb2dcf9930f36f9074be96",
+      "sha256": "95d6fe028fecd503c436dc67c22e609b4c0d8f7b1ea8b3594c0d29e129a504fc",
+      "bytes": 122046
+    },
+    {
+      "src": "/landing/profile/photos/YEM/sanaa-window.webp",
+      "author": "Rod Waddington",
+      "license": "CC BY-SA 2.0",
+      "caption": "Detail jendela kaca warna di Sana’a",
+      "alt": "Cahaya menembus potongan kaca biru, kuning, merah dan putih dalam bingkai berpola",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanaa_Window,_Yemen_(10716059805).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 500,
+      "height": 749,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Sanaa Window, Yemen (10716059805).jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Sanaa_Window,_Yemen_(10716059805).jpg/500px-Sanaa_Window,_Yemen_(10716059805).jpg",
+      "sourceSha256": "7520f3e119bd5f71e5972c9dfe16ddb8812f62a99090393237861c73bef72b44",
+      "sha256": "4006c9df60b120bd86ea517f15dc7690a551790757e978862bf7b3ae1eedb8e8",
+      "bytes": 31332
+    },
+    {
+      "src": "/landing/profile/photos/YEM/sanaa-market.webp",
+      "author": "Rod Waddington",
+      "license": "CC BY-SA 2.0",
+      "caption": "Pasar Kota Tua Sana’a, 2013",
+      "alt": "Barang warna-warni bergantung di sisi jalan pasar yang basah dengan pembeli dan penjual di antaranya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_City_Market,_Sanaa_(10035332343).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 740,
+      "height": 494,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "commonsFilename": "Old City Market, Sanaa (10035332343).jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Old_City_Market,_Sanaa_(10035332343).jpg/960px-Old_City_Market,_Sanaa_(10035332343).jpg",
+      "sourceSha256": "ec910bf3f849f72fe31fc1ae84be798e6d38c5c8fb0431ac1a0b975c78cfe56f",
+      "sha256": "ac95689e03ac55028f5bf36d402ee3f6b03d960d73e5b4d499bdd496cf683396",
+      "bytes": 111660
+    }
+  ]
+}

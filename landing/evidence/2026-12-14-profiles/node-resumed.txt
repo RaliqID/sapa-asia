@@ -1,0 +1,41 @@
+✔ preview negotiates lossless GeoJSON gzip for GET and HEAD (286.6846ms)
+ℹ GeoJSON bytes 2609779 → 958815; SHA-256 701d744ad14f6b441d885684912c1e0172323dce123a4dd429dfc4e653e7119b
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: CYP map label must identify Situs arkeologi Kato Paphos
+    at verifyMap (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/test/profile.test.mjs:90:10)
+    at file:///C:/Users/raso8/projects/Sapa%20Asia/landing/test/profile.test.mjs:241:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+✖ landing\test\profile.test.mjs (3130.9354ms)
+PASS · 9 geographic fixtures, dateline, polygon hole, outline and terrain interpolation
+✔ landing\test\world-country-geometry.test.mjs (258.464ms)
+PASS · 8 kasus lintasan kamera
+PASS · katalog negara asli dan pencarian
+PASS · ketukan, geseran, pointer berbeda, dan pembatalan peta
+PASS · kamera atlas gerakan minimal dan tautan kembali negara
+PASS · gerak kamera mengikuti waktu frame, berbalik, dan berhenti pada tiga bab
+✔ landing\test\world.test.mjs (118.3661ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3162.3106
+
+✖ failing tests:
+
+test at landing\test\profile.test.mjs:1:1
+✖ landing\test\profile.test.mjs (3130.9354ms)
+  'test failed'

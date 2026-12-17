@@ -1,0 +1,110 @@
+{
+  "id": "BRN",
+  "summary": "Naik teksi air di Sungai Brunei, amati rumah panggung di Kampong Ayer, dan kenali kegiatan perajin dari galeri di tepi sungai.",
+  "location": {
+    "name": "Galeri Kebudayaan dan Pelancongan Kampong Ayer",
+    "coordinates": [
+      114.9445023,
+      4.8841431
+    ],
+    "sourceUrl": "https://www.bruneitourism.com/places/kampong-ayer-cultural-and-tourism-gallery/",
+    "sourceName": "Brunei Tourism, peta galeri"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Bandar Seri Begawan",
+      "sourceUrl": "https://www.mof.gov.bn/wp-content/uploads/2025/10/BDSYB.pdf#page=17"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Bahasa Melayu",
+      "sourceUrl": "https://www.mof.gov.bn/wp-content/uploads/2025/10/BDSYB.pdf#page=17"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Dolar Brunei (BND)",
+      "sourceUrl": "https://www.bdcb.gov.bn/currency/security-features"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Menyeberang ke Kampong Ayer",
+      "body": "Teksi air membawa penumpang melintasi Sungai Brunei. Dari perahu terlihat permukiman yang berdiri di atas tiang, dengan jalan kayu dan jembatan yang menghubungkan bangunan. Di sisi Kampong Ayer, galeri kebudayaan dan pelancongan menjadi tempat untuk mengenal sejarah permukiman.",
+      "sourceUrl": "https://www.bruneitourism.com/places/kampong-ayer/",
+      "sourceName": "Brunei Tourism"
+    },
+    {
+      "id": "budaya",
+      "title": "Kerajinan di galeri tepian sungai",
+      "body": "Galeri merawat cerita kampung air melalui benda pamer, kerajinan dan kisah kehidupan sehari-hari. Perhatikan foto alat tenun untuk melihat bagaimana benang dibentangkan di depan perajin. Pelestarian kegiatan kerajinan setempat termasuk tujuan yang dicatat oleh Departemen Pengembangan Pariwisata Brunei.",
+      "sourceUrl": "https://www.tourism.gov.bn/v2-11-kactg/",
+      "sourceName": "Departemen Pengembangan Pariwisata Brunei"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih setelah menyeberang",
+      "body": "Saat turun dari teksi air atau seusai mendapat penjelasan di galeri, gunakan ungkapan ini. Mini Guide Brunei Tourism mencantumkannya sebagai padanan “thank you” dalam bahasa Melayu.",
+      "sourceUrl": "https://www.bruneitourism.com/wp-content/uploads/2025/03/Mini-Guide-Brochure_English.pdf#page=2",
+      "sourceName": "Mini Guide Brunei Tourism",
+      "phrase": {
+        "script": "Terima kasih",
+        "meaning": "Terima kasih",
+        "lang": "ms"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/BRN/kampong-ayer.webp",
+      "alt": "Rumah-rumah panggung Kampong Ayer dengan kubah emas di kejauhan",
+      "caption": "Kampong Ayer, Bandar Seri Begawan",
+      "author": "Bernard Spragg. NZ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bandar_Seri_Begawan_water_village_%288112159906%29.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 576,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/BRN/teksi-air.webp",
+      "alt": "Tiga perahu beratap di sungai dengan bangunan Kampong Ayer di seberangnya",
+      "caption": "Teksi air di Sungai Brunei",
+      "author": "Yu Chu Chin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kampong_Ayer%2C_Brunei_in_January_2026_%28DSCF1416%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/BRN/perajin.webp",
+      "alt": "Seorang perajin duduk di depan alat tenun kayu dengan benang ungu",
+      "caption": "Perajin di Galeri Kampong Ayer, 2009",
+      "author": "e_chaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Handicraft_making_at_the_Kampong_Ayer_Cultural_and_Tourism_Gallery.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/BRN/galeri.webp",
+      "alt": "Galeri kayu bertiang dan menara pandang di tepi sungai",
+      "caption": "Galeri Kebudayaan dan Pelancongan Kampong Ayer, 2023",
+      "author": "Pangalau",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kampong_Ayer_17_December_2023_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    }
+  ]
+}

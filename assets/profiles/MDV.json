@@ -1,0 +1,112 @@
+{
+  "id": "MDV",
+  "summary": "Lihat padatnya Malé dari atas, lalu perhatikan balok karang dan ukiran kayu di Hukuru Miskiy. Masjid di ibu kota ini menyimpan jejak teknik bangunan kepulauan Maladewa.",
+  "location": {
+    "name": "Hukuru Miskiy, Malé",
+    "coordinates": [
+      73.51237777777777,
+      4.177997222222222
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/tentativelists/5812/",
+    "sourceName": "Daftar Tentatif UNESCO"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Malé",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mv.html"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Rufiyaa (MVR)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mv.html"
+    },
+    {
+      "label": "Situs budaya",
+      "value": "Hukuru Miskiy termasuk nominasi tentatif masjid batu karang Maladewa",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5812/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari jalan Malé ke Hukuru Miskiy",
+      "body": "Hukuru Miskiy berada di Henveiru, Malé. Kenali bangunannya dari atap bertingkat dan dinding batu karang. Di kota yang rapat, kompleks bersejarah ini memberi kesempatan untuk memperhatikan detail bangunan dari dekat.",
+      "sourceUrl": "https://visitmaldives.com/index.php/en/experience/hirigaa-the-coral-stone-heritage-of-the-maldives",
+      "sourceName": "Visit Maldives"
+    },
+    {
+      "id": "budaya",
+      "title": "Balok karang dan panel kayu",
+      "body": "Dokumen nominasi menjelaskan bagaimana balok karang dipotong, dikeringkan, lalu dirangkai saling mengunci. Para perajin juga memakai kayu sebagai bahan bangunan dan hiasan. Pada foto arsip, alur ukiran memberi tekstur pada panel kayu masjid.",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5812/",
+      "sourceName": "Daftar Tentatif UNESCO"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih setelah dibantu",
+      "body": "Ucapkan Shukuriyaa setelah menerima bantuan atau informasi. Panduan resmi Maladewa mencantumkannya sebagai ungkapan terima kasih dalam bahasa Dhivehi.",
+      "sourceUrl": "https://www.jp.mdvmission.gov.mv/images/Visit-Maldives/destination-guide-2025-english.pdf#page=53",
+      "sourceName": "Panduan Destinasi Maladewa",
+      "phrase": {
+        "script": "ޝުކުރިއްޔާ",
+        "reading": "Shukuriyaa",
+        "meaning": "Terima kasih",
+        "lang": "dv",
+        "readingLang": "dv-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/MDV/udara-male.webp",
+      "alt": "Bangunan rapat di pesisir kota, bersebelahan dengan dermaga dan air biru",
+      "caption": "Malé dari udara",
+      "author": "Ibrahim Asad",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male_City_Aerial,_The_Capital_city_of_Maldives_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "width": 960,
+      "height": 636,
+      "modification": "Versi sumber dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/MDV/hukuru-miskiy.webp",
+      "alt": "Dinding batu karang terukir di bawah atap bertingkat",
+      "caption": "Masjid Hukuru Miskiy, Malé",
+      "author": "Zairon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male%27_Hukuru_Miskiy_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 561,
+      "modification": "Versi sumber dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/MDV/panel-kayu.webp",
+      "alt": "Panel kayu berlekuk dengan ukiran dan relief tulisan",
+      "caption": "Ukiran kayu Hukuru Miskiy, 1981",
+      "author": "Xavier Romero-Frias",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Friday_mosque_Male_woodcarving1981.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 283,
+      "height": 488,
+      "modification": "Versi sumber dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/MDV/sultan-park.webp",
+      "alt": "Patung lengkung putih di halaman rumput yang dikelilingi pepohonan",
+      "caption": "Sultan Park, Malé",
+      "author": "Zairon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male%27_Sultan_Park_04.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 698,
+      "height": 523,
+      "modification": "Ukuran disesuaikan, dikonversi ke WebP"
+    }
+  ]
+}

@@ -1,0 +1,881 @@
+{
+  "origin": "http://127.0.0.1:62384",
+  "results": [
+    {
+      "id": "BGD",
+      "name": "Bangladesh",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3817,
+      "title": "Bangladesh",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/BGD/paharpur-dari-udara.webp",
+          "width": 960,
+          "height": 646,
+          "declared": [
+            960,
+            646
+          ],
+          "alt": "Reruntuhan bata membentuk pola salib dengan beberapa teras yang terlihat dari udara.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Somapura_Mahavihara.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BGD/teras-paharpur.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Undakan bata merah dan sisa bangunan utama di tengah pelataran berumput.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sompur_Mahavihara_(Paharpur).jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BGD/relief-bunga-burung.webp",
+          "width": 960,
+          "height": 645,
+          "declared": [
+            960,
+            645
+          ],
+          "alt": "Dua relief tanah liat menampilkan bunga dengan kelopak besar dan seekor burung.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Paharpur_Terracotta_by_Farhana_2.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BGD/deretan-panel-paharpur.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Deretan panel terakota merah menempel di bagian bawah dinding bata.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:A_panel_of_Pala_dynasty_terracotta_plaques.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=BGD#tujuan"
+    },
+    {
+      "id": "BRN",
+      "name": "Brunei Darussalam",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3936,
+      "title": "Brunei Darussalam",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/BRN/kampong-ayer.webp",
+          "width": 960,
+          "height": 576,
+          "declared": [
+            960,
+            576
+          ],
+          "alt": "Rumah-rumah panggung Kampong Ayer dengan kubah emas di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bandar_Seri_Begawan_water_village_%288112159906%29.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BRN/teksi-air.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Tiga perahu beratap di sungai dengan bangunan Kampong Ayer di seberangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kampong_Ayer%2C_Brunei_in_January_2026_%28DSCF1416%29.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BRN/perajin.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Seorang perajin duduk di depan alat tenun kayu dengan benang ungu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Handicraft_making_at_the_Kampong_Ayer_Cultural_and_Tourism_Gallery.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BRN/galeri.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Galeri kayu bertiang dan menara pandang di tepi sungai",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kampong_Ayer_17_December_2023_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=BRN#tujuan"
+    },
+    {
+      "id": "IRN",
+      "name": "Iran",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3786,
+      "title": "Iran",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/IRN/irn-sunset.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Siluet gerbang dan tiang batu Persepolis di depan langit jingga",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Persepolis_sunset.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-apadana.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Tangga dan dinding berelief di bawah pelindung beratap pada sisi timur Apadana",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:The_monumental_eastern_stairway_of_the_Apadana_adorned_with_registers_of_relief_sculpture_(32836019247).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-haft.webp",
+          "width": 555,
+          "height": 740,
+          "declared": [
+            555,
+            740
+          ],
+          "alt": "Tunas hijau, lilin, dan buku terbuka tersusun di atas kain dengan latar karpet",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Haft_Sin_on_the_occasion_of_Eid_in_Iran.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-pillars.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tiga tiang batu berdiri di atas teras Persepolis dengan perbukitan di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Columns_in_Persepolis.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=IRN#tujuan"
+    },
+    {
+      "id": "PRK",
+      "name": "Korea Utara",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3769,
+      "title": "Korea Utara",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PRK/kota-kaesong.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Atap rumah rendah, pepohonan, dan perbukitan di Kaesong",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kaesong_view.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PRK/gerbang-namdae.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Gerbang batu dengan paviliun beratap melengkung dan pesepeda di jalan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Nam_Gate_in_Kaesong_(5063812320).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PRK/raengmyon.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Semangkuk mi dingin berkuah dengan irisan daging dan hiasan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Food_from_North_Korea_-_09_-_Pyongyang_Cold_Noodles.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PRK/jembatan-sonjuk.webp",
+          "width": 800,
+          "height": 600,
+          "declared": [
+            800,
+            600
+          ],
+          "alt": "Jembatan batu berpagar rendah melintasi aliran sempit dengan pepohonan di belakang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sonjuk_bridge_in_Kaesong,_North_Korea.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PRK#tujuan"
+    },
+    {
+      "id": "BGD",
+      "name": "Bangladesh",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2740,
+      "title": "Bangladesh",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/BGD/paharpur-dari-udara.webp",
+          "width": 960,
+          "height": 646,
+          "declared": [
+            960,
+            646
+          ],
+          "alt": "Reruntuhan bata membentuk pola salib dengan beberapa teras yang terlihat dari udara.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Somapura_Mahavihara.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BGD/teras-paharpur.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Undakan bata merah dan sisa bangunan utama di tengah pelataran berumput.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sompur_Mahavihara_(Paharpur).jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BGD/relief-bunga-burung.webp",
+          "width": 960,
+          "height": 645,
+          "declared": [
+            960,
+            645
+          ],
+          "alt": "Dua relief tanah liat menampilkan bunga dengan kelopak besar dan seekor burung.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Paharpur_Terracotta_by_Farhana_2.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BGD/deretan-panel-paharpur.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Deretan panel terakota merah menempel di bagian bawah dinding bata.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:A_panel_of_Pala_dynasty_terracotta_plaques.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=BGD#tujuan"
+    },
+    {
+      "id": "BRN",
+      "name": "Brunei Darussalam",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2907,
+      "title": "Brunei Darussalam",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/BRN/kampong-ayer.webp",
+          "width": 960,
+          "height": 576,
+          "declared": [
+            960,
+            576
+          ],
+          "alt": "Rumah-rumah panggung Kampong Ayer dengan kubah emas di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bandar_Seri_Begawan_water_village_%288112159906%29.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BRN/teksi-air.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Tiga perahu beratap di sungai dengan bangunan Kampong Ayer di seberangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kampong_Ayer%2C_Brunei_in_January_2026_%28DSCF1416%29.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BRN/perajin.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Seorang perajin duduk di depan alat tenun kayu dengan benang ungu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Handicraft_making_at_the_Kampong_Ayer_Cultural_and_Tourism_Gallery.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BRN/galeri.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Galeri kayu bertiang dan menara pandang di tepi sungai",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kampong_Ayer_17_December_2023_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=BRN#tujuan"
+    },
+    {
+      "id": "IRN",
+      "name": "Iran",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2676,
+      "title": "Iran",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/IRN/irn-sunset.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Siluet gerbang dan tiang batu Persepolis di depan langit jingga",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Persepolis_sunset.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-apadana.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Tangga dan dinding berelief di bawah pelindung beratap pada sisi timur Apadana",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:The_monumental_eastern_stairway_of_the_Apadana_adorned_with_registers_of_relief_sculpture_(32836019247).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-haft.webp",
+          "width": 555,
+          "height": 740,
+          "declared": [
+            555,
+            740
+          ],
+          "alt": "Tunas hijau, lilin, dan buku terbuka tersusun di atas kain dengan latar karpet",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Haft_Sin_on_the_occasion_of_Eid_in_Iran.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-pillars.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tiga tiang batu berdiri di atas teras Persepolis dengan perbukitan di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Columns_in_Persepolis.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=IRN#tujuan"
+    },
+    {
+      "id": "PRK",
+      "name": "Korea Utara",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2774,
+      "title": "Korea Utara",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PRK/kota-kaesong.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Atap rumah rendah, pepohonan, dan perbukitan di Kaesong",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kaesong_view.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PRK/gerbang-namdae.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Gerbang batu dengan paviliun beratap melengkung dan pesepeda di jalan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Nam_Gate_in_Kaesong_(5063812320).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PRK/raengmyon.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Semangkuk mi dingin berkuah dengan irisan daging dan hiasan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Food_from_North_Korea_-_09_-_Pyongyang_Cold_Noodles.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PRK/jembatan-sonjuk.webp",
+          "width": 800,
+          "height": 600,
+          "declared": [
+            800,
+            600
+          ],
+          "alt": "Jembatan batu berpagar rendah melintasi aliran sempit dengan pepohonan di belakang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sonjuk_bridge_in_Kaesong,_North_Korea.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PRK#tujuan"
+    },
+    {
+      "id": "BGD",
+      "name": "Bangladesh",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3164,
+      "title": "Bangladesh",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/BGD/paharpur-dari-udara.webp",
+          "width": 960,
+          "height": 646,
+          "declared": [
+            960,
+            646
+          ],
+          "alt": "Reruntuhan bata membentuk pola salib dengan beberapa teras yang terlihat dari udara.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Somapura_Mahavihara.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BGD/teras-paharpur.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Undakan bata merah dan sisa bangunan utama di tengah pelataran berumput.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sompur_Mahavihara_(Paharpur).jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BGD/relief-bunga-burung.webp",
+          "width": 960,
+          "height": 645,
+          "declared": [
+            960,
+            645
+          ],
+          "alt": "Dua relief tanah liat menampilkan bunga dengan kelopak besar dan seekor burung.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Paharpur_Terracotta_by_Farhana_2.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BGD/deretan-panel-paharpur.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Deretan panel terakota merah menempel di bagian bawah dinding bata.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:A_panel_of_Pala_dynasty_terracotta_plaques.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=BGD#tujuan"
+    },
+    {
+      "id": "BRN",
+      "name": "Brunei Darussalam",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3204,
+      "title": "Brunei Darussalam",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/BRN/kampong-ayer.webp",
+          "width": 960,
+          "height": 576,
+          "declared": [
+            960,
+            576
+          ],
+          "alt": "Rumah-rumah panggung Kampong Ayer dengan kubah emas di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bandar_Seri_Begawan_water_village_%288112159906%29.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BRN/teksi-air.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Tiga perahu beratap di sungai dengan bangunan Kampong Ayer di seberangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kampong_Ayer%2C_Brunei_in_January_2026_%28DSCF1416%29.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BRN/perajin.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Seorang perajin duduk di depan alat tenun kayu dengan benang ungu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Handicraft_making_at_the_Kampong_Ayer_Cultural_and_Tourism_Gallery.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/BRN/galeri.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Galeri kayu bertiang dan menara pandang di tepi sungai",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kampong_Ayer_17_December_2023_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=BRN#tujuan"
+    },
+    {
+      "id": "IRN",
+      "name": "Iran",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3143,
+      "title": "Iran",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/IRN/irn-sunset.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Siluet gerbang dan tiang batu Persepolis di depan langit jingga",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Persepolis_sunset.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-apadana.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Tangga dan dinding berelief di bawah pelindung beratap pada sisi timur Apadana",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:The_monumental_eastern_stairway_of_the_Apadana_adorned_with_registers_of_relief_sculpture_(32836019247).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-haft.webp",
+          "width": 555,
+          "height": 740,
+          "declared": [
+            555,
+            740
+          ],
+          "alt": "Tunas hijau, lilin, dan buku terbuka tersusun di atas kain dengan latar karpet",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Haft_Sin_on_the_occasion_of_Eid_in_Iran.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-pillars.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tiga tiang batu berdiri di atas teras Persepolis dengan perbukitan di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Columns_in_Persepolis.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=IRN#tujuan"
+    },
+    {
+      "id": "PRK",
+      "name": "Korea Utara",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3143,
+      "title": "Korea Utara",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PRK/kota-kaesong.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Atap rumah rendah, pepohonan, dan perbukitan di Kaesong",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kaesong_view.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PRK/gerbang-namdae.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Gerbang batu dengan paviliun beratap melengkung dan pesepeda di jalan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Nam_Gate_in_Kaesong_(5063812320).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PRK/raengmyon.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Semangkuk mi dingin berkuah dengan irisan daging dan hiasan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Food_from_North_Korea_-_09_-_Pyongyang_Cold_Noodles.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PRK/jembatan-sonjuk.webp",
+          "width": 800,
+          "height": 600,
+          "declared": [
+            800,
+            600
+          ],
+          "alt": "Jembatan batu berpagar rendah melintasi aliran sempit dengan pepohonan di belakang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sonjuk_bridge_in_Kaesong,_North_Korea.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PRK#tujuan"
+    }
+  ]
+}

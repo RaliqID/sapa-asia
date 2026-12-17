@@ -1,0 +1,71 @@
+{
+  "id": "NPL",
+  "location": {
+    "name": "Hanuman Dhoka Durbar Square, Kathmandu",
+    "coordinates": [
+      85.3083333333,
+      27.7038888889
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/121/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "orthography": "https://pressbooks.bccampus.ca/nepali/chapter/chapter-2-unit-1-key-vocabulary/",
+  "photos": [
+    {
+      "commonsPageId": 82542271,
+      "local": "/landing/profile/photos/NPL/durbar-kathmandu.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square,_Kathmandu,_Nepal.jpg",
+      "author": "Bikash Darai",
+      "license": "CC BY-SA 4.0",
+      "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dimensions": [
+        1280,
+        853
+      ],
+      "bytes": 147210,
+      "sha256": "7e0b3f537efc1984ff89e86149eb992a0912f6e9522b23136af85ed85792fa99"
+    },
+    {
+      "commonsPageId": 62948869,
+      "local": "/landing/profile/photos/NPL/kumari-ghar.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kumari_Ghar,_Kathmandu_Durbar_Square.jpg",
+      "author": "Faj2323",
+      "license": "CC BY-SA 4.0",
+      "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dimensions": [
+        1280,
+        960
+      ],
+      "bytes": 120274,
+      "sha256": "ef96db1361a5bc9f030f3527918ed4f95fcaa60f46f650abb3f986423dab51d3"
+    },
+    {
+      "commonsPageId": 25605780,
+      "local": "/landing/profile/photos/NPL/indra-jatra.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:In_all_its_hues_-_The_Indra_Jatra_-_Flickr_-_askmeaks.jpg",
+      "author": "Abhishek Singh",
+      "license": "CC BY-SA 2.0",
+      "rights": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "dimensions": [
+        960,
+        638
+      ],
+      "bytes": 110360,
+      "sha256": "05c0c894ef277f77461377b11cffc1317ae2c5a1c71635e45acceb7f2715b971"
+    },
+    {
+      "commonsPageId": 200557427,
+      "local": "/landing/profile/photos/NPL/detail-atap-durbar.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square_-_2026.jpg",
+      "author": "Jeena Maharjan",
+      "license": "CC BY-SA 4.0",
+      "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dimensions": [
+        682,
+        1200
+      ],
+      "bytes": 113116,
+      "sha256": "4d5d8334ed8a6c26f1e988b827fb006ed4f6a962a9526ed7f49a93192835f8b4"
+    }
+  ]
+}

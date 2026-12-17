@@ -1,0 +1,110 @@
+{
+  "id": "PRK",
+  "summary": "Kenali Kaesong lewat Gerbang Namdae dan Jembatan Sonjuk, dua bagian dari peninggalan zaman Koryo. Lalu lihat bagaimana semangkuk raengmyon dingin disajikan di Pyongyang.",
+  "location": {
+    "name": "Gerbang Namdae, Kaesong",
+    "coordinates": [
+      126.5564839,
+      37.97178
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1278/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Pyongyang",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Won Korea Utara (KPW)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html"
+    },
+    {
+      "label": "Warisan Dunia",
+      "value": "Monumen dan Situs Bersejarah Kaesong, sejak 2013",
+      "sourceUrl": "https://whc.unesco.org/en/list/1278"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dua penanda kota lama Kaesong",
+      "body": "Gerbang Namdae pernah menjadi pintu utama di sisi selatan tembok dalam Kaesong. Di kompleks warisan yang sama terdapat Jembatan Sonjuk dan monumen batu yang memperingati pejabat Koryo, Jong Mong Ju. Dua bangunan ini menyimpan jejak sejarah yang berbeda dalam satu kota.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1278",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Raengmyon dalam mangkuk kuningan",
+      "body": "Mi dingin Pyongyang dibuat terutama dari soba. Menurut UNESCO, penyajiannya dapat memakai kaldu daging dingin atau cairan kimchi lobak, dengan pelengkap seperti daging, sayuran, dan buah. Hidangan ini disantap sehari-hari dan juga hadir dalam pertemuan keluarga atau perayaan.",
+      "sourceUrl": "https://ich.unesco.org/en/Decisions/17.com/7.b.6",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Sapaan resmi saat berkenalan",
+      "body": "안녕하십니까? adalah sapaan bahasa Korea dalam ragam formal. Dalam dialog latihan, dua orang yang baru berjumpa dapat mengucapkan sapaan yang sama sebagai pembuka percakapan.",
+      "sourceUrl": "https://web.mit.edu/pennjam/korean/college_korean/lesson_01.pdf#page=4",
+      "sourceName": "College Korean, materi pelajaran di MIT",
+      "phrase": {
+        "script": "안녕하십니까?",
+        "meaning": "Halo dalam ragam formal",
+        "lang": "ko"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/PRK/kota-kaesong.webp",
+      "alt": "Atap rumah rendah, pepohonan, dan perbukitan di Kaesong",
+      "caption": "Pemandangan Kaesong, 2014",
+      "author": "David Clayton Ellsworth",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaesong_view.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/PRK/gerbang-namdae.webp",
+      "alt": "Gerbang batu dengan paviliun beratap melengkung dan pesepeda di jalan",
+      "caption": "Gerbang Namdae, Kaesong, 2010",
+      "author": "David Stanley",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nam_Gate_in_Kaesong_(5063812320).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/PRK/raengmyon.webp",
+      "alt": "Semangkuk mi dingin berkuah dengan irisan daging dan hiasan",
+      "caption": "Raengmyon di Pyongyang, 2019",
+      "author": "Jan Engelhardt",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Food_from_North_Korea_-_09_-_Pyongyang_Cold_Noodles.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/PRK/jembatan-sonjuk.webp",
+      "alt": "Jembatan batu berpagar rendah melintasi aliran sempit dengan pepohonan di belakang",
+      "caption": "Jembatan Sonjuk, Kaesong, 2012",
+      "author": "David Clayton Ellsworth",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sonjuk_bridge_in_Kaesong,_North_Korea.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 800,
+      "height": 600,
+      "modification": "Versi 800 px dikonversi ke WebP"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "BTN",
+  "summary": "Ikuti jembatan kayu menuju Punakha Dzong, benteng Bhutan di pertemuan dua sungai. Di balik dinding putihnya, lihat bagaimana pelataran dan kuil berbagi ruang dengan pusat pemerintahan distrik.",
+  "location": {
+    "name": "Punakha Dzong",
+    "coordinates": [
+      89.8772222222,
+      27.5911111111
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/tentativelists/5695/",
+    "sourceName": "Daftar Tentatif UNESCO"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Thimphu",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bt.html"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Ngultrum (BTN)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bt.html"
+    },
+    {
+      "label": "Situs budaya",
+      "value": "Punakha Dzong tercantum dalam Daftar Tentatif UNESCO",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5695/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Menyeberangi Mo Chhu",
+      "body": "Punakha Dzong berdiri di dekat pertemuan Pho Chhu dan Mo Chhu. Dari seberang sungai, dinding benteng tampak menyusuri tepi air. Jembatan kayu beratap di atas Mo Chhu mengarah ke kompleks benteng.",
+      "sourceUrl": "https://bhutan.travel/journal/editorial/why-bhutan-is-an-all-year-round-destination",
+      "sourceName": "Bhutan Travel"
+    },
+    {
+      "id": "budaya",
+      "title": "Pelataran benteng dan ruang ibadah",
+      "body": "Dalam arsitektur dzong Bhutan, bangunan mengelilingi pelataran berlapis batu. Di pelataran bagian dalam, menara utse menaungi ruang ibadah. Catatan Bhutan untuk Daftar Tentatif UNESCO menjelaskan bahwa kompleks Punakha dan empat dzong lain juga menampung kantor distrik serta tempat tinggal komunitas biarawan.",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5695/",
+      "sourceName": "Daftar Tentatif UNESCO"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa ketika baru tiba",
+      "body": "Kuzü zangpo adalah sapaan dalam bahasa Dzongkha. Buku frasa Dzongkha mencontohkannya saat seseorang baru tiba dan hendak menanyakan penginapan.",
+      "sourceUrl": "https://www.dzongkha.gov.bt/uploads/files/publications/phrasebook_text_final_d4a21539ba1c7e3afdc3518fe56262e0.pdf#page=119",
+      "sourceName": "Dzongkha Development Commission",
+      "phrase": {
+        "script": "ཀུ་ཟུ་བཟང་པོ།",
+        "reading": "kuzü zangpo",
+        "meaning": "Halo",
+        "lang": "dz",
+        "readingLang": "dz-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/BTN/punakha-dzong.webp",
+      "alt": "Benteng berdinding putih dengan atap bertingkat berada di tepi sungai, di depan lereng hijau.",
+      "caption": "Punakha Dzong di tepi sungai",
+      "author": "Steve Evans",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 639,
+      "modification": "Format diubah menjadi WebP"
+    },
+    {
+      "src": "/landing/profile/photos/BTN/jembatan-mo-chhu.webp",
+      "alt": "Jembatan kayu beratap membentang dari menara putih di atas Sungai Mo Chhu.",
+      "caption": "Jembatan menuju Punakha Dzong di atas Mo Chhu",
+      "author": "Richard Weil",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge_over_the_Mo_Chhu_to_Punakha_dzong.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 638,
+      "modification": "Format diubah menjadi WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/BTN/pintu-punakha.webp",
+      "alt": "Pintu ganda berwarna emas berada di bawah lis kayu berukir warna-warni.",
+      "caption": "Detail pintu di Punakha Dzong",
+      "author": "Bernard Gagnon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong,_Bhutan_22_-_Door.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 697,
+      "height": 960,
+      "modification": "Ukuran disesuaikan, format diubah menjadi WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/BTN/punakha-dari-jembatan.webp",
+      "alt": "Pilar dan pagar kayu jembatan membingkai dinding benteng dan pepohonan berbunga.",
+      "caption": "Punakha Dzong dilihat dari jembatan beratap",
+      "author": "RadioFreeBarton",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong,_Bhutan.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 638,
+      "modification": "Format diubah menjadi WebP"
+    }
+  ]
+}

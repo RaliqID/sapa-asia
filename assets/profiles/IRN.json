@@ -1,0 +1,112 @@
+{
+  "id": "IRN",
+  "summary": "Siluet Persepolis memperkenalkan teras istana Persia kuno. Baca jejak upacara di relief Apadana, lalu kenali susunan haft-sin yang menyambut Nowruz di Iran.",
+  "location": {
+    "name": "Persepolis",
+    "coordinates": [
+      52.89028,
+      29.93444
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/114/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Teheran",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=143"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Persia (Farsi)",
+      "sourceUrl": "https://media.unesco.org/sites/default/files/webform/r2e002/1682115803c420149d27837b1a5aebdb50cdcc67.pdf#page=12"
+    },
+    {
+      "label": "Warisan dunia",
+      "value": "Persepolis, sejak 1979",
+      "sourceUrl": "https://whc.unesco.org/en/list/114"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Upacara yang terpahat di Apadana",
+      "body": "Darius I mulai membangun Persepolis pada 518 SM. Istana, aula, dan gerbang berdiri di atas teras yang sama. Di tangga timur Apadana, barisan tokoh pada relief mengarahkan pandangan dari dasar tangga menuju aula penerimaan.",
+      "sourceUrl": "https://whc.unesco.org/en/list/114",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Tujuh unsur di meja haft-sin",
+      "body": "Menjelang Nowruz, keluarga di Iran menyiapkan haft-sin. Nama susunan ini merujuk pada tujuh unsur yang berawalan huruf sin dalam bahasa Persia. Di antaranya ada sabzeh atau tunas hijau dan sir atau bawang putih. Keluarga dapat menambahkan unsur lain seperti cermin dan lilin.",
+      "sourceUrl": "https://ich.unesco.org/doc/src/30758.pdf#page=6",
+      "sourceName": "Inventaris Warisan Budaya Takbenda Iran, UNESCO"
+    },
+    {
+      "id": "frasa",
+      "title": "Sapaan pertama dalam bahasa Persia",
+      "body": "Salam berarti halo. Gunakan sapaan singkat ini ketika membuka percakapan dalam bahasa Persia, misalnya sebelum bertanya tentang relief atau koleksi museum.",
+      "sourceUrl": "https://openbooks.lib.msu.edu/persian/open/download?type=pdf#page=78",
+      "sourceName": "Basic Persian, Michigan State University Libraries",
+      "phrase": {
+        "script": "سلام",
+        "reading": "Salam",
+        "meaning": "Halo",
+        "lang": "fa",
+        "readingLang": "fa-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/IRN/irn-sunset.webp",
+      "author": "Bockomet",
+      "license": "CC BY-SA 4.0",
+      "caption": "Persepolis saat matahari terbenam",
+      "alt": "Siluet gerbang dan tiang batu Persepolis di depan langit jingga",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Persepolis_sunset.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 641,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/IRN/irn-apadana.webp",
+      "author": "Carole Raddato",
+      "license": "CC BY-SA 2.0",
+      "caption": "Tangga timur Apadana, Persepolis",
+      "alt": "Tangga dan dinding berelief di bawah pelindung beratap pada sisi timur Apadana",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_monumental_eastern_stairway_of_the_Apadana_adorned_with_registers_of_relief_sculpture_(32836019247).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 636,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/IRN/irn-haft.webp",
+      "author": "Z.sadeghi7",
+      "license": "CC BY-SA 4.0",
+      "caption": "Susunan haft-sin di Iran, 2019",
+      "alt": "Tunas hijau, lilin, dan buku terbuka tersusun di atas kain dengan latar karpet",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haft_Sin_on_the_occasion_of_Eid_in_Iran.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 555,
+      "height": 740,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/IRN/irn-pillars.webp",
+      "author": "Giorgio Montersino",
+      "license": "CC BY-SA 2.0",
+      "caption": "Tiang-tiang Persepolis",
+      "alt": "Tiga tiang batu berdiri di atas teras Persepolis dengan perbukitan di belakangnya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Columns_in_Persepolis.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan dikonversi ke WebP"
+    }
+  ]
+}

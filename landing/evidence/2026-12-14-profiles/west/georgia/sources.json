@@ -1,0 +1,90 @@
+{
+  "id": "GEO",
+  "location": {
+    "name": "Katedral Svetitskhoveli, Mtskheta",
+    "coordinates": [
+      44.7209444,
+      41.8428333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/708/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "sources": {
+    "facts": [
+      {
+        "label": "Ibu kota",
+        "value": "Tbilisi",
+        "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+      },
+      {
+        "label": "Bahasa resmi",
+        "value": "Georgia. Bahasa Abkhaz juga resmi di Republik Otonom Abkhazia menurut Konstitusi Georgia.",
+        "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+      },
+      {
+        "label": "Mata uang",
+        "value": "Lari (GEL)",
+        "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+      }
+    ],
+    "sections": [
+      {
+        "id": "tempat",
+        "sourceUrl": "https://whc.unesco.org/en/list/708/",
+        "sourceName": "UNESCO World Heritage Centre"
+      },
+      {
+        "id": "budaya",
+        "sourceUrl": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870",
+        "sourceName": "UNESCO Intangible Cultural Heritage"
+      },
+      {
+        "id": "frasa",
+        "sourceUrl": "https://georgia.travel/coming-to-georgia/useful-phrases",
+        "sourceName": "Georgia Travel"
+      }
+    ]
+  },
+  "photos": [
+    {
+      "src": "/landing/profile/photos/GEO/jvari.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:View_from_Jvari_monastery.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "creator": "BRUTE",
+      "width": 960,
+      "height": 720,
+      "bytes": 117432,
+      "sha256": "b5e14df7d65a2356adbd16748fd1134bf5332d2488bc5ed72f03bf7fa9b898ea"
+    },
+    {
+      "src": "/landing/profile/photos/GEO/sveti.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mtskheta,_Svetitskhoveli_Cathedral,_Georgia.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": "© Vyacheslav Argenberg",
+      "width": 900,
+      "height": 598,
+      "bytes": 97728,
+      "sha256": "61aa9e80aadbadc344e0239152148ddd98e6d9338f9bb24490490d0aeb01402c"
+    },
+    {
+      "src": "/landing/profile/photos/GEO/qvevri.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Georgian_Kvevri.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "creator": "Levan Totosashvili",
+      "width": 810,
+      "height": 540,
+      "bytes": 123838,
+      "sha256": "4f200042bdfc4a7e1ede4baba563cbd0282b15014c75cd2ef35a4ac9f78692d1"
+    },
+    {
+      "src": "/landing/profile/photos/GEO/tbilisi.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Market_Tbilisi.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "creator": "DAVID HOLT",
+      "width": 900,
+      "height": 675,
+      "bytes": 119766,
+      "sha256": "e9c9e31ba788befd05d2ea117921fbb9ee0af341342e3359408de1cce3c7dd2c"
+    }
+  ]
+}

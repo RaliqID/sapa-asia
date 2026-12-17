@@ -1,0 +1,129 @@
+{
+  "id": "AZE",
+  "location": {
+    "name": "Kota Bertembok Baku",
+    "coordinates": [
+      49.8333333,
+      40.3666667
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/958/maps",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Baku",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Azerbaijani",
+      "sourceUrl": "https://azerbaijan.travel/useful-vocabulary"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Manat Azerbaijan (AZN)",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Menara dan istana di kota bertembok",
+      "body": "Mulailah dari Menara Qız Qalası. UNESCO menempatkan menara yang tampak sekarang pada abad ke-12 dan mencatat adanya struktur yang lebih tua di bawahnya. Di bagian lain kota bertembok, kompleks Istana Shirvanshah dari abad ke-15 mempertemukan halaman, gerbang, dan bangunan batu. Perhatikan lekuk dinding menara lalu bandingkan dengan deret lengkung istana.",
+      "sourceUrl": "https://whc.unesco.org/en/list/958/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Membedakan simpul dan silang benang",
+      "body": "Karpet Azerbaijan memakai ragam pola yang khas di wilayah pembuatannya. Untuk permukaan berbulu, penenun membuat simpul di sekeliling benang lungsin. Untuk permukaan rata, pola dibangun dengan menyilangkan benang. Coba perhatikan perbedaan tekstur itu ketika melihat koleksi karpet Baku.",
+      "sourceUrl": "https://ich.unesco.org/en/RL/traditional-art-of-azerbaijani-carpet-weaving-in-the-republic-of-azerbaijan-00389",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa di awal percakapan",
+      "body": "Ucapan “Salam” berarti “halo” dalam bahasa Azerbaijan. Pakai saat mulai berbicara dengan penjaga museum atau ketika menyapa seseorang sebelum meminta petunjuk jalan.",
+      "sourceUrl": "https://azerbaijan.travel/useful-vocabulary",
+      "sourceName": "Azerbaijan Tourism Board",
+      "phrase": {
+        "script": "Salam",
+        "meaning": "Halo",
+        "lang": "az"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/AZE/baku-tower.webp",
+      "author": "farizabasov",
+      "license": "CC BY-SA 3.0",
+      "caption": "Menara Qız Qalası, Baku",
+      "alt": "Dinding batu bundar Menara Qız Qalası terlihat dari bawah dan diterangi cahaya hangat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maiden_Tower_(Baku,Azerbaijan).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Maiden Tower (Baku,Azerbaijan).jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Maiden_Tower_(Baku,Azerbaijan).jpg/960px-Maiden_Tower_(Baku,Azerbaijan).jpg",
+      "sourceSha256": "404f71454079e3cd9b088170359e9f52f87fb3ef731ba031b2bf534733905014",
+      "sha256": "2ce78a31d15d8cc4d8f20fdae85d6fa98dd0094229bbf05f407a667a10056837",
+      "bytes": 178960
+    },
+    {
+      "src": "/landing/profile/photos/AZE/baku-palace.webp",
+      "author": "Frokor",
+      "license": "CC BY-SA 3.0",
+      "caption": "Kompleks Istana Shirvanshah",
+      "alt": "Jalan setapak di depan kompleks istana batu dengan lengkung, kubah, dan menara di sisi taman",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_the_Shirvanshahs_-_outside.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 612,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Palace of the Shirvanshahs - outside.JPG",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Palace_of_the_Shirvanshahs_-_outside.JPG/960px-Palace_of_the_Shirvanshahs_-_outside.JPG",
+      "sourceSha256": "9e9f4f326076dafb41f9ac6f929531eb55b85f63b3eefebd844bcce0ab998626",
+      "sha256": "97fb2beeaaeef1715b380f7f8951333bc916422dcf35f49e6884251021c07c0e",
+      "bytes": 113866
+    },
+    {
+      "src": "/landing/profile/photos/AZE/baku-carpets.webp",
+      "author": "Interfase",
+      "license": "CC BY-SA 4.0",
+      "caption": "Karpet dalam koleksi museum di Baku",
+      "alt": "Karpet warna tanah dan merah dengan motif berulang dipajang miring di ruang museum",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Azerbaijani_carpets_in_Museum_of_Azerbaijani_carpet.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 500,
+      "height": 750,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Azerbaijani carpets in Museum of Azerbaijani carpet.JPG",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Azerbaijani_carpets_in_Museum_of_Azerbaijani_carpet.JPG/500px-Azerbaijani_carpets_in_Museum_of_Azerbaijani_carpet.JPG",
+      "sourceSha256": "60f311b263aedefb00c9a89bbe2bb003946e53eda2201469aff3dab0d06f106a",
+      "sha256": "736fcbebf1a65c70e591e014e47477e1908c708707413d1b902398c05e01fb88",
+      "bytes": 72328
+    },
+    {
+      "src": "/landing/profile/photos/AZE/baku-rooftops.webp",
+      "author": "Самый древний",
+      "license": "Domain publik",
+      "caption": "Atap Kota Tua Baku dari Menara Qız Qalası, 2009",
+      "alt": "Atap batu Kota Tua terlihat di bawah; gedung yang lebih tinggi dan sebuah menara tampak di kejauhan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_city_baku_azerbaijan7.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Old city baku azerbaijan7.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Old_city_baku_azerbaijan7.jpg/960px-Old_city_baku_azerbaijan7.jpg",
+      "sourceSha256": "304b2f95a5240a6793f2c7202ea8a4b5a64792aa24ff9403f07dbf17d9306d5e",
+      "sha256": "aeef4473c77cbcdfec6dfc90132639db43cecd1669d396a771512aecc950f9b0",
+      "bytes": 120908
+    }
+  ]
+}

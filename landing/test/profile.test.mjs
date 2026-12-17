@@ -305,6 +305,8 @@ try {
   report.editorialComplete = complete;
   report.editorialPartial = routes.length - complete;
   report.editorialPhotos = routes.reduce((count, route) => count + route.photos.length, 0);
+  assert.equal(complete, countries.length, 'All catalogue countries must have complete editorial profiles');
+  assert.equal(editorialMaps, countries.length, 'Every country profile must render its sourced map marker');
   if (process.env.SAPA_PROFILE_EVIDENCE) {
     await writeFile(process.env.SAPA_PROFILE_EVIDENCE, JSON.stringify(report, null, 2) + '\n');
   }

@@ -1,0 +1,109 @@
+{
+  "id": "CHN",
+  "summary": "Dari singa perunggu di Gerbang Harmoni Tertinggi hingga atap Kota Terlarang yang terlihat dari Bukit Jingshan, telusuri bagian dari poros bersejarah Beijing. Kenali pula cara gestur dan rias wajah membantu bercerita dalam opera Beijing.",
+  "location": {
+    "name": "Istana Kekaisaran Ming dan Qing di Beijing",
+    "coordinates": [116.39715, 39.9171167],
+    "sourceUrl": "https://whc.unesco.org/en/list/439/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Beijing",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html"
+    },
+    {
+      "label": "Bahasa Mandarin baku",
+      "value": "Putonghua",
+      "sourceUrl": "https://ng.china-embassy.gov.cn/eng/jrzg/ff/"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Renminbi, dengan satuan yuan (CNY)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Kota Terlarang dari gerbang hingga bukit",
+      "body": "Gerbang Harmoni Tertinggi membuka halaman luar Kota Terlarang. Di belakangnya, tiga balairung utama tersusun pada bagian selatan kompleks istana. Dari Bukit Jingshan, deretan atap Kota Terlarang tampak memanjang ke arah selatan. Bukit, istana, dan Kuil Langit termasuk bangunan dan lanskap dalam poros bersejarah Beijing.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1714",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Gestur dan rias dalam opera Beijing",
+      "body": "Opera Beijing menggabungkan nyanyian, dialog, akting, dan seni bela diri. Perlengkapan panggungnya biasanya sedikit, sehingga gerak tangan dan kaki menjadi penanda penting dalam adegan. Saat mengamati pemain, perhatikan corak rias wajah dan kostumnya. Keduanya membantu penonton mengenali karakter yang sedang dimainkan.",
+      "sourceUrl": "https://ich.unesco.org/en/decisions/5.COM/6.7",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa dengan ni hao",
+      "body": "Dalam bahasa Mandarin, ucapkan “nǐ hǎo” ketika menyapa seseorang yang baru ditemui. Jika orang itu menyapa dengan frasa yang sama, Anda bisa membalas “nǐ hǎo”.",
+      "phrase": {
+        "script": "你好",
+        "reading": "Nǐ hǎo",
+        "meaning": "Halo",
+        "lang": "zh-Hans",
+        "readingLang": "zh-Latn"
+      },
+      "sourceUrl": "https://in.china-embassy.gov.cn/xwfw/zgxw/201903/P020210622222995519913.pdf#page=67",
+      "sourceName": "Learn Everyday Chinese, Kedutaan Besar China"
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/CHN/gerbang-harmoni.webp",
+      "alt": "Patung singa perunggu di atas alas batu di depan gerbang beratap kuning",
+      "caption": "Singa perunggu di depan Gerbang Harmoni Tertinggi, Kota Terlarang",
+      "author": "xiquinhosilva",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gate_of_Supreme_Harmony_at_the_Forbidden_City.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi 960 px, dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/CHN/kota-terlarang.webp",
+      "alt": "Deretan atap Kota Terlarang terlihat dari balik pepohonan Bukit Jingshan",
+      "caption": "Kota Terlarang terlihat dari Bukit Jingshan, Beijing",
+      "author": "CNHowey",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Forbidden_City_(20240627).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 754,
+      "modification": "Versi 960 px, dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/CHN/opera-beijing.webp",
+      "alt": "Dua pemain opera Beijing berkostum sulam dan mengenakan hiasan kepala",
+      "caption": "Tokoh Wang Baochuan dalam pertunjukan opera Beijing",
+      "author": "Smartneddy",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_opera06.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 500,
+      "height": 667,
+      "modification": "Versi 500 px, dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/CHN/kuil-langit.webp",
+      "alt": "Balairung bundar dengan tiga tingkat atap di atas teras batu putih",
+      "caption": "Balairung Doa Panen Baik di Kuil Langit, Beijing",
+      "author": "Saad Akhtar",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:TempleofHeaven-HallofPrayer.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 712,
+      "modification": "Versi 960 px, dikonversi ke WebP"
+    }
+  ]
+}

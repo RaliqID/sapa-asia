@@ -1,0 +1,74 @@
+{
+  "id": "BGD",
+  "location": {
+    "name": "Vihara Somapura, Paharpur",
+    "coordinates": [
+      88.9833333333,
+      25.0333333333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/322/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "photos": [
+    {
+      "commonsPageId": 124643839,
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Aerial_view_of_Somapura_Mahavihara.jpg/960px-Aerial_view_of_Somapura_Mahavihara.jpg",
+      "local": "/landing/profile/photos/BGD/paharpur-dari-udara.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Somapura_Mahavihara.jpg",
+      "author": "Md. Ahsanul Haque Nayem",
+      "license": "CC BY-SA 4.0",
+      "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dimensions": [
+        960,
+        646
+      ],
+      "bytes": 167274,
+      "sha256": "7f57dd14a348102587423a00fdfa9e91eb9f66094619af467ce38c2c1af8c3e4"
+    },
+    {
+      "commonsPageId": 139412572,
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Sompur_Mahavihara_%28Paharpur%29.jpg/960px-Sompur_Mahavihara_%28Paharpur%29.jpg",
+      "local": "/landing/profile/photos/BGD/teras-paharpur.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sompur_Mahavihara_(Paharpur).jpg",
+      "author": "Huzaifa Al Mesbah",
+      "license": "CC BY-SA 4.0",
+      "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dimensions": [
+        960,
+        720
+      ],
+      "bytes": 113802,
+      "sha256": "7f806f3304613c140a84596b9741737d90b3d69d5c58635243b684d2849aacbd"
+    },
+    {
+      "commonsPageId": 3641016,
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Paharpur_Terracotta_by_Farhana_2.jpg/960px-Paharpur_Terracotta_by_Farhana_2.jpg",
+      "local": "/landing/profile/photos/BGD/relief-bunga-burung.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Paharpur_Terracotta_by_Farhana_2.jpg",
+      "author": "Farhana Azad",
+      "license": "CC BY-SA 3.0",
+      "rights": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "dimensions": [
+        960,
+        645
+      ],
+      "bytes": 116518,
+      "sha256": "e3b6b2b8867f7553534dc46f9d22628471ce0331753b493c5dc7d396e1f5a9c0"
+    },
+    {
+      "commonsPageId": 62429093,
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/A_panel_of_Pala_dynasty_terracotta_plaques.jpg/960px-A_panel_of_Pala_dynasty_terracotta_plaques.jpg",
+      "local": "/landing/profile/photos/BGD/deretan-panel-paharpur.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:A_panel_of_Pala_dynasty_terracotta_plaques.jpg",
+      "author": "Roydibakar87",
+      "license": "CC BY-SA 4.0",
+      "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dimensions": [
+        960,
+        720
+      ],
+      "bytes": 119322,
+      "sha256": "baa411e18be7998732486fd7e3b34aed02ef87e7eb279ce97e67d7479b2668bf"
+    }
+  ]
+}

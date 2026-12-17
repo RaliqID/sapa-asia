@@ -1,0 +1,93 @@
+{
+  "country": "IND",
+  "location": {
+    "name": "Taj Mahal, Agra",
+    "coordinates": [
+      78.04222,
+      27.17417
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/252/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "authoring": "Visual verification of downloaded previews and finished profile. The published WebPs preserve the licenses of the specific files below.",
+  "photos": [
+    {
+      "src": "/landing/profile/photos/IND/taj-mahal-lengkung.webp",
+      "alt": "Kubah putih Taj Mahal tampak dari balik deretan lengkung batu merah",
+      "caption": "Taj Mahal dari balik lengkung batu merah, Agra",
+      "author": "Rohit Sharma",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Taj_Mahal,_Agra.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 622,
+      "modification": "Berkas turunan 960 px dikonversi ke WebP",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/View_of_Taj_Mahal,_Agra.jpg/960px-View_of_Taj_Mahal,_Agra.jpg",
+      "downloadHttpStatus": 200,
+      "downloadBytes": 150245,
+      "bytes": 116158,
+      "budgetBytes": 180000,
+      "quality": 85,
+      "sha256": "33ce54f48c05a389e94af7d57b9b3cf125462a9a8ee875094af100e4340ea43d"
+    },
+    {
+      "src": "/landing/profile/photos/IND/mehtab-bagh.webp",
+      "alt": "Kubah dan menara Taj Mahal tampak di balik pagar serta pepohonan taman",
+      "caption": "Pemandangan Taj Mahal dari Mehtab Bagh",
+      "author": "RaviR",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_view_of_Tajmahal_from_Mehtab_Bagh.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 655,
+      "modification": "Berkas turunan 960 px dikonversi ke WebP",
+      "chapter": "tempat",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/A_view_of_Tajmahal_from_Mehtab_Bagh.jpg/960px-A_view_of_Tajmahal_from_Mehtab_Bagh.jpg",
+      "downloadHttpStatus": 200,
+      "downloadBytes": 180445,
+      "bytes": 115078,
+      "budgetBytes": 125000,
+      "quality": 79,
+      "sha256": "4e85f445f31fb6edaaaeb91b5bf57889c6cfac98ee906f11ed63d85b3af5cedd"
+    },
+    {
+      "src": "/landing/profile/photos/IND/tatah-batu.webp",
+      "alt": "Sulur gelap dan bunga merah dari tatahan batu pada panel marmer putih",
+      "caption": "Detail tatah batu pada marmer Taj Mahal",
+      "author": "Const.crist",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_flower_details.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan 960 px dikonversi ke WebP",
+      "chapter": "budaya",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Taj_Mahal_flower_details.jpg/960px-Taj_Mahal_flower_details.jpg",
+      "downloadHttpStatus": 200,
+      "downloadBytes": 156672,
+      "bytes": 97726,
+      "budgetBytes": 125000,
+      "quality": 85,
+      "sha256": "9e8838d04b4e0b9f9634710b3e96a8cfc8ec22bb7d97fce7611fa5fb3ca8cc8d"
+    },
+    {
+      "src": "/landing/profile/photos/IND/benteng-agra.webp",
+      "alt": "Pengunjung berjalan menuju gerbang di antara menara Benteng Agra",
+      "caption": "Gerbang Amar Singh, Benteng Agra",
+      "author": "Haris",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agra_Fort_Amar_Singh_Gate.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Berkas turunan 960 px dikonversi ke WebP",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Agra_Fort_Amar_Singh_Gate.jpg/960px-Agra_Fort_Amar_Singh_Gate.jpg",
+      "downloadHttpStatus": 200,
+      "downloadBytes": 193934,
+      "bytes": 121040,
+      "budgetBytes": 125000,
+      "quality": 76,
+      "sha256": "1146d141d5743aec8efc24047c532a384fa6cf0b0882ceb8b19ba48317bc6fb8"
+    }
+  ]
+}

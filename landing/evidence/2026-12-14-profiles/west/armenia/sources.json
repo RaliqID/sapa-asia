@@ -1,0 +1,90 @@
+{
+  "id": "ARM",
+  "location": {
+    "name": "Biara Geghard dan Lembah Azat Hulu",
+    "coordinates": [
+      44.818525,
+      40.1404389
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/0960/maps",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "sources": {
+    "facts": [
+      {
+        "label": "Ibu kota",
+        "value": "Yerevan",
+        "sourceUrl": "https://www.mfa.am/en/overview"
+      },
+      {
+        "label": "Bahasa resmi",
+        "value": "Armenia (Hayeren)",
+        "sourceUrl": "https://www.mfa.am/en/overview"
+      },
+      {
+        "label": "Mata uang",
+        "value": "Dram (AMD)",
+        "sourceUrl": "https://www.mfa.am/en/overview"
+      }
+    ],
+    "sections": [
+      {
+        "id": "tempat",
+        "sourceUrl": "https://whc.unesco.org/en/list/0960/",
+        "sourceName": "UNESCO World Heritage Centre"
+      },
+      {
+        "id": "budaya",
+        "sourceUrl": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985",
+        "sourceName": "UNESCO Intangible Cultural Heritage"
+      },
+      {
+        "id": "frasa",
+        "sourceUrl": "https://inarmenia.am/en/phrasebook",
+        "sourceName": "Buku frasa inArmenia"
+      }
+    ]
+  },
+  "photos": [
+    {
+      "src": "/landing/profile/photos/ARM/geghard.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Geghard_Monastery_2,_Armenia.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": "© Vyacheslav Argenberg",
+      "width": 864,
+      "height": 574,
+      "bytes": 179248,
+      "sha256": "bd615d0cb98f0c12a44f554f6d7eb84554ab6d7ef412e9785e712b75a1163db9"
+    },
+    {
+      "src": "/landing/profile/photos/ARM/interior.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Geghard,_churches_interior.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "creator": "Cédric Chapuis",
+      "width": 900,
+      "height": 600,
+      "bytes": 93388,
+      "sha256": "c51cca286717ee2bba0d2ec6289973c3663096ec8b6525562ea30dbf5f840d31"
+    },
+    {
+      "src": "/landing/profile/photos/ARM/lavash.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:%D4%B1%D5%BE%D5%A1%D5%B6%D5%A4%D5%A1%D5%AF%D5%A1%D5%B6_%D5%B0%D5%A1%D6%81%D5%AB_%D5%BA%D5%A1%D5%BF%D6%80%D5%A1%D5%BD%D5%BF%D5%B8%D6%82%D5%B4%D5%A8_01.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "creator": "Valen1988",
+      "width": 900,
+      "height": 675,
+      "bytes": 123694,
+      "sha256": "9a343009fd5f656212578bc3bb4a8e7fd4b67361b95cd7407e2beef9281bc339"
+    },
+    {
+      "src": "/landing/profile/photos/ARM/market.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dried_fruits_in_Gum_Market,_Yerevan.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "creator": "Armineaghayan",
+      "width": 900,
+      "height": 675,
+      "bytes": 121704,
+      "sha256": "f6ab1b93133aea189b999ed252c1e136885ebdce3cdcf66ba21af3653621fd4e"
+    }
+  ]
+}

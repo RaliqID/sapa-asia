@@ -1,0 +1,74 @@
+{
+  "id": "BTN",
+  "location": {
+    "name": "Punakha Dzong",
+    "coordinates": [
+      89.8772222222,
+      27.5911111111
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/tentativelists/5695/",
+    "sourceName": "Daftar Tentatif UNESCO"
+  },
+  "photos": [
+    {
+      "commonsPageId": 1399774,
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Punakha_Dzong.jpg/960px-Punakha_Dzong.jpg",
+      "local": "/landing/profile/photos/BTN/punakha-dzong.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong.jpg",
+      "author": "Steve Evans",
+      "license": "CC BY 2.0",
+      "rights": "https://creativecommons.org/licenses/by/2.0/",
+      "dimensions": [
+        960,
+        639
+      ],
+      "bytes": 97118,
+      "sha256": "3ffeb8cf81038439b7751f57523f50cac4a1ed6f1121a6f98a01ceaae5a30a43"
+    },
+    {
+      "commonsPageId": 23580721,
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Bridge_over_the_Mo_Chhu_to_Punakha_dzong.jpg/960px-Bridge_over_the_Mo_Chhu_to_Punakha_dzong.jpg",
+      "local": "/landing/profile/photos/BTN/jembatan-mo-chhu.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bridge_over_the_Mo_Chhu_to_Punakha_dzong.jpg",
+      "author": "Richard Weil",
+      "license": "CC BY-SA 2.0",
+      "rights": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "dimensions": [
+        960,
+        638
+      ],
+      "bytes": 122266,
+      "sha256": "e4896f43ed4dc27ab1917e9d6b058e662307f5bfbfb1d2447e7d500c8ba60061"
+    },
+    {
+      "commonsPageId": 72141123,
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Punakha_Dzong%2C_Bhutan_22_-_Door.jpg/960px-Punakha_Dzong%2C_Bhutan_22_-_Door.jpg",
+      "local": "/landing/profile/photos/BTN/pintu-punakha.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong,_Bhutan_22_-_Door.jpg",
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 4.0",
+      "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dimensions": [
+        697,
+        960
+      ],
+      "bytes": 123672,
+      "sha256": "6f2e71b5e61837bb78dd1d603b022da217c8a2e237b1d3af3fcbcf200d6cb34a"
+    },
+    {
+      "commonsPageId": 9916283,
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Punakha_Dzong%2C_Bhutan.jpg/960px-Punakha_Dzong%2C_Bhutan.jpg",
+      "local": "/landing/profile/photos/BTN/punakha-dari-jembatan.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong,_Bhutan.jpg",
+      "author": "RadioFreeBarton",
+      "license": "CC BY 2.0",
+      "rights": "https://creativecommons.org/licenses/by/2.0/",
+      "dimensions": [
+        960,
+        638
+      ],
+      "bytes": 116760,
+      "sha256": "5510dda0a48e2c23d2db5ba49af610799607c0c3d9bb4644acca22477da9c784"
+    }
+  ]
+}

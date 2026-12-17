@@ -1,0 +1,112 @@
+{
+  "id": "NPL",
+  "summary": "Mulai dari alun-alun Durbar di Kathmandu. Lihat ukiran kayu di rumah Kumari, lalu kenali perayaan Indra Jatra yang membawa kereta hias ke jalan-jalan kota lama.",
+  "location": {
+    "name": "Hanuman Dhoka Durbar Square, Kathmandu",
+    "coordinates": [
+      85.3083333333,
+      27.7038888889
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/121/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Kathmandu",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/np.html"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Rupee Nepal (NPR)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/np.html"
+    },
+    {
+      "label": "Warisan dunia",
+      "value": "Lembah Kathmandu mencakup tujuh zona monumen",
+      "sourceUrl": "https://whc.unesco.org/en/list/121/maps/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari Hanuman Dhoka ke Kumari Ghar",
+      "body": "Alun-alun Durbar di Basantapur mempertemukan pelataran istana Hanuman Dhoka, kuil, dan Kumari Ghar. Rumah Kumari berdiri di sisi selatan alun-alun. Perhatikan jendela kayu berukir di atas dinding bata, lalu bandingkan dengan atap bertingkat di sekitar pelataran istana.",
+      "sourceUrl": "https://trade.ntb.gov.np/tourist-destination/around-kathmandu/",
+      "sourceName": "Nepal Tourism Board"
+    },
+    {
+      "id": "budaya",
+      "title": "Kereta Indra Jatra di kota lama",
+      "body": "Perayaan Indra Jatra berlangsung delapan hari dan merupakan bagian dari kehidupan komunitas Newar di Lembah Kathmandu. Di Basantapur, upacara dimulai dengan mendirikan tiang kayu. Selama perayaan, kereta Kumari melewati jalan-jalan kota lama. Penari bertopeng Lakhay juga tampil dengan iringan genderang.",
+      "sourceUrl": "https://ntb.gov.np/en/indra-jatra",
+      "sourceName": "Nepal Tourism Board"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa saat bertemu tuan rumah",
+      "body": "Saat bertemu tuan rumah, ucapkan namaste sambil merapatkan kedua telapak tangan. Nepal Tourism Board mencatat gerakan ini sebagai bagian dari sapaan di Nepal.",
+      "sourceUrl": "https://trade.ntb.gov.np/travel-essentials/cultural-etiquette/",
+      "sourceName": "Nepal Tourism Board",
+      "phrase": {
+        "script": "नमस्ते",
+        "reading": "Namaste",
+        "meaning": "Salam atau halo",
+        "lang": "ne",
+        "readingLang": "ne-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/NPL/durbar-kathmandu.webp",
+      "alt": "Bangunan bata beratap bertingkat menghadap pejalan kaki di alun-alun.",
+      "caption": "Alun-alun Durbar, Kathmandu",
+      "author": "Bikash Darai",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square,_Kathmandu,_Nepal.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1280,
+      "height": 853,
+      "modification": "Ukuran disesuaikan, format diubah menjadi WebP"
+    },
+    {
+      "src": "/landing/profile/photos/NPL/kumari-ghar.webp",
+      "alt": "Pelataran dengan bangunan bata, balkon kayu dan tiang penyangga.",
+      "caption": "Pelataran Kumari Ghar di Kathmandu pada 2016",
+      "author": "Faj2323",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kumari_Ghar,_Kathmandu_Durbar_Square.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1280,
+      "height": 960,
+      "modification": "Ukuran disesuaikan, format diubah menjadi WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/NPL/indra-jatra.webp",
+      "alt": "Orang-orang mengerumuni kereta berhias untaian bunga jingga.",
+      "caption": "Kereta berhias untuk Indra Jatra, Kathmandu",
+      "author": "Abhishek Singh",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_all_its_hues_-_The_Indra_Jatra_-_Flickr_-_askmeaks.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 638,
+      "modification": "Format diubah menjadi WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/NPL/detail-atap-durbar.webp",
+      "alt": "Bagian atas bangunan bata dengan atap bertingkat dan penyangga kayu.",
+      "caption": "Detail atap di alun-alun Durbar, Kathmandu",
+      "author": "Jeena Maharjan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square_-_2026.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 682,
+      "height": 1200,
+      "modification": "Ukuran disesuaikan, format diubah menjadi WebP"
+    }
+  ]
+}

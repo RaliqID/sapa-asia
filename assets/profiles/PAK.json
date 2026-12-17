@@ -1,0 +1,112 @@
+{
+  "id": "PAK",
+  "summary": "Lihat Gerbang Alamgiri dari balik lengkung paviliun. Di Benteng Lahore, panel hias menutupi fasad, sementara di Taman Shalamar, kolam dan teras membentuk susunan taman Mughal.",
+  "location": {
+    "name": "Benteng Lahore",
+    "coordinates": [
+      74.31540277777778,
+      31.588383333333333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/171/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Islamabad",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/pk.html"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Rupee Pakistan (PKR)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/pk.html"
+    },
+    {
+      "label": "Warisan dunia",
+      "value": "Benteng Lahore dan Taman Shalamar, sejak 1981",
+      "sourceUrl": "https://whc.unesco.org/en/list/171"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari pelataran benteng ke kolam Shalamar",
+      "body": "Benteng Lahore dan Taman Shalamar adalah dua kompleks kerajaan Mughal di kota yang sama. Di benteng, pelataran luas memberi ruang untuk mengamati deretan tiang dan lengkung pada bangunan. Sekitar tujuh kilometer dari benteng, Taman Shalamar menata kolam, air mancur, dan paviliun di tiga teras.",
+      "sourceUrl": "https://whc.unesco.org/en/list/171/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Mengamati panel hias di dinding",
+      "body": "Panel berlekuk di Picture Wall tersusun pada tiga tingkat. Amati pola yang membingkai lengkung pada setiap panel. Pembangunan dinding dimulai pada masa Jahangir dan selesai pada masa Shah Jahan, dua penguasa Mughal.",
+      "sourceUrl": "https://walledcitylahore.gop.pk/picture-wall/",
+      "sourceName": "Punjab Walled Cities and Heritage Areas Authority"
+    },
+    {
+      "id": "frasa",
+      "title": "Berterima kasih setelah mendapat petunjuk",
+      "body": "Ucapkan shukriya setelah seseorang menunjukkan arah atau membantu menjelaskan sebuah bangunan. Dalam bahasa Urdu, ungkapan ini berarti terima kasih.",
+      "sourceUrl": "https://www.rekhtadictionary.com/meaning-of-shukriya?lang=ur",
+      "sourceName": "Rekhta Dictionary",
+      "phrase": {
+        "script": "شکریہ",
+        "reading": "Shukriya",
+        "meaning": "Terima kasih",
+        "lang": "ur",
+        "readingLang": "ur-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/PAK/gerbang-alamgiri.webp",
+      "alt": "Gerbang benteng terlihat di balik tiga lengkung paviliun",
+      "caption": "Gerbang Alamgiri dilihat dari Hazuri Bagh, Lahore",
+      "author": "Muhammad Umair Mirza",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alamgiri_Gate_of_Lahore_Fort_from_Huzuri_Bagh,_Lahore.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 562,
+      "modification": "Versi sumber dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/PAK/taman-shalamar.webp",
+      "alt": "Kolam dan deretan kepala air mancur terlihat dari balik lengkung paviliun",
+      "caption": "Kolam Taman Shalamar, Lahore",
+      "author": "Farhaj124",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shalimar_Garden_Lahore.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi sumber dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/PAK/picture-wall.webp",
+      "alt": "Fasad Benteng Lahore dengan tiga deret panel berlekuk dan pola berwarna",
+      "caption": "Picture Wall, Benteng Lahore",
+      "author": "Azhar",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lahore_Fort%27s_Picture_Wall.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi sumber dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/PAK/pelataran-benteng.webp",
+      "alt": "Di seberang pelataran terbuka, sebuah bangunan tua memiliki deretan lengkung dan paviliun kecil di atas atap",
+      "caption": "Bangunan di pelataran Diwan-e-Aam, Benteng Lahore",
+      "author": "Guilhem Vellut from Annecy, France",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dewan-e-Aam_@_Shahi_Qila_(Lahore_Fort)_@_Lahore_(15272900457).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi sumber dikonversi ke WebP"
+    }
+  ]
+}

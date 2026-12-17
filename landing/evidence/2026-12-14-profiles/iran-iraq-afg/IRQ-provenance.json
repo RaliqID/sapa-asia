@@ -1,0 +1,131 @@
+{
+  "id": "IRQ",
+  "location": {
+    "name": "Situs arkeologi Babilon",
+    "coordinates": [
+      44.4208333,
+      32.5419694
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/278/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Baghdad",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Dinar Irak (IQD)",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144"
+    },
+    {
+      "label": "Bahasa resmi nasional",
+      "value": "Arab dan Kurdi",
+      "sourceUrl": "https://iq.parliament.iq/en/wp-content/uploads/sites/3/2024/04/Constitution-of-the-Republic-of-Iraq.pdf#page=4"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari jalan upacara ke Gerbang Ishtar",
+      "body": "Jalan upacara merupakan salah satu sumbu utama Babilon. Pada zaman Babilonia Baru, dinding di sepanjang jalur itu dihiasi relief singa dari bata berglasir. Replika Gerbang Ishtar di situs arkeologi memperlihatkan warna biru dan relief binatang yang menjadi ciri gerbang tersebut.",
+      "sourceUrl": "https://whc.unesco.org/document/166322#page=81",
+      "sourceName": "Dokumen nominasi Babilon, UNESCO"
+    },
+    {
+      "id": "budaya",
+      "title": "Masgouf dari tepian Tigris",
+      "body": "Masgouf dibuat dengan membelah ikan air tawar dan memanggangnya perlahan di dekat bara. Cara mengolah ikan ini dikenal di Baghdad, terutama di tepian Sungai Tigris. Lemon dan tomat dapat ditambahkan saat hidangan disajikan.",
+      "sourceUrl": "https://fieldsupport.dliflc.edu/products/iraqi/ir_co/iraqi.pdf#page=53",
+      "sourceName": "Iraqi Cultural Orientation, Defense Language Institute"
+    },
+    {
+      "id": "frasa",
+      "title": "Mulai dengan marhaba",
+      "body": "Gunakan marhaba ketika membuka percakapan santai dalam bahasa Arab Irak. Panduan ungkapan Irak mencatat kata ini sebagai sapaan informal yang berarti halo.",
+      "sourceUrl": "https://files.eric.ed.gov/fulltext/ED386522.pdf#page=40",
+      "sourceName": "Some Iraqi Expressions, ERIC",
+      "phrase": {
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Halo",
+        "lang": "ar-IQ",
+        "readingLang": "ar-Latn-IQ"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/IRQ/irq-gate2.webp",
+      "author": "MohammadHuzam",
+      "license": "CC BY-SA 4.0",
+      "caption": "Bagian dalam replika Gerbang Ishtar, Babilon, 2016",
+      "alt": "Dinding bata biru dengan relief binatang mengapit lengkung gerbang",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Replicas_of_the_Ishtar_Gate_in_Babylon_2016_2.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 663,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Replicas of the Ishtar Gate in Babylon 2016 2.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Replicas_of_the_Ishtar_Gate_in_Babylon_2016_2.jpg/960px-Replicas_of_the_Ishtar_Gate_in_Babylon_2016_2.jpg",
+      "sourceSha256": "592204d25a8d4b9030ed393a93d22308b21fd2ca0705f2523f78f7cb0eb57ad3",
+      "sha256": "eecc316928549a419a80484f399a01641ace5884e48d4a7b33e514c20cd81846",
+      "bytes": 172868
+    },
+    {
+      "src": "/landing/profile/photos/IRQ/irq-road.webp",
+      "author": "MohammadHuzam",
+      "license": "CC BY-SA 4.0",
+      "caption": "Jalan upacara di Babilon, 2016",
+      "alt": "Dinding bata berwarna pasir dan gerbang lengkung di tepi jalur",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Processional_Way_in_2016,_Babylon.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Processional Way in 2016, Babylon.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Processional_Way_in_2016,_Babylon.jpg/960px-Processional_Way_in_2016,_Babylon.jpg",
+      "sourceSha256": "787e839aa2b8fe84b0f3a4f4b059ac650166bbbc73bab77a5f2180ec05c3c09f",
+      "sha256": "3b4ad794c2584a1c390bc049a495aa640848a0fde54c73e06be54eb7b5a93c4d",
+      "bytes": 107974
+    },
+    {
+      "src": "/landing/profile/photos/IRQ/irq-fish.webp",
+      "author": "David Stanley",
+      "license": "CC BY 2.0",
+      "caption": "Ikan masgouf dipanggang mengelilingi bara",
+      "alt": "Ikan yang dibelah disandarkan mengitari bara api pada panggangan bundar",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masgouf_(30364994954).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Masgouf (30364994954).jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Masgouf_(30364994954).jpg/960px-Masgouf_(30364994954).jpg",
+      "sourceSha256": "886933067df8729ac802b85ec26fdba9511c50f569d5020723b7e8c1a124dd20",
+      "sha256": "5d39eb7e754b8ec65bc3cc1a5cd40faa34fc68d3c81404957cf06840a584ece7",
+      "bytes": 105236
+    },
+    {
+      "src": "/landing/profile/photos/IRQ/irq-tigris.webp",
+      "author": "Synaps commons",
+      "license": "CC BY-SA 4.0",
+      "caption": "Sungai Tigris dari Jembatan Shuhada, Baghdad",
+      "alt": "Perahu berderet di tepi Tigris dengan gedung Baghdad di kedua sisi sungai",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_in_Baghdad,_Iraq.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Sunset in Baghdad, Iraq.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Sunset_in_Baghdad,_Iraq.jpg/960px-Sunset_in_Baghdad,_Iraq.jpg",
+      "sourceSha256": "8e4eb8605b17915b317655e5ff8662141f33771f2f81390b31307a65be06e253",
+      "sha256": "bc9812a2f7a055ee957f14966fe3042bc1d6abb00a6741f3764a10d05c038f26",
+      "bytes": 118908
+    }
+  ]
+}

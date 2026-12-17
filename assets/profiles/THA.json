@@ -1,0 +1,112 @@
+{
+  "id": "THA",
+  "summary": "Telusuri stupa Ayutthaya dan kepala arca Buddha di sela akar pohon, lalu kenali makna air dalam perayaan Songkran.",
+  "location": {
+    "name": "Kota Bersejarah Ayutthaya",
+    "coordinates": [
+      100.56056,
+      14.34778
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/576/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Bangkok",
+      "sourceUrl": "https://thailand.go.th/page/capital-city"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Bahasa Thai",
+      "sourceUrl": "https://tica-thaigov.mfa.go.th/en/content/40485-about-thailand"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Baht (THB)",
+      "sourceUrl": "https://www.boi.go.th/index.php?language=en&page=demographic"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari stupa kerajaan ke Wat Mahathat",
+      "body": "Di Wat Phra Si Sanphet, tiga stupa berbentuk lonceng berdiri di atas pelataran bekas kompleks istana. Stupa itu menyimpan abu raja-raja Ayutthaya. Di Wat Mahathat, lihat kepala arca Buddha yang dilingkari akar pohon. Di seberang Sungai Chao Phraya dari pulau bersejarah itu, menara utama Wat Chaiwatthanaram menjulang di antara menara-menara yang lebih kecil.",
+      "sourceUrl": "https://www.tourismthailand.org/Articles/nine-temples-in-ayutthaya-exotic-pilgrimage-in-the-historical-city",
+      "sourceName": "Tourism Authority of Thailand"
+    },
+    {
+      "id": "budaya",
+      "title": "Air dan doa dalam Songkran",
+      "body": "Pada pertengahan April, keluarga berkumpul untuk menyambut tahun baru tradisional Thailand. Sebagian peserta menuangkan air ke tangan orang yang lebih tua sambil memohon restu. Di ruang publik, orang juga saling memercikkan air sebagai bagian dari perayaan. UNESCO mencatat Songkran sebagai warisan budaya takbenda pada 2023.",
+      "sourceUrl": "https://ichcourier.unesco-ichcap.org/board.es?act=view&bid=A102&list_no=697&mid=a10501000000",
+      "sourceName": "ICH Courier, UNESCO ICHCAP"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyapa dalam bahasa Thai",
+      "body": "Coba ucapkan sapaan ini saat bertemu pemandu atau menyapa petugas sebelum bertanya. Panduan Thailand Foundation mencantumkan dua bentuk sopan, dengan partikel khrap atau kha di akhir.",
+      "sourceUrl": "https://www.thailandfoundation.or.th/wp-content/uploads/2025/05/5-Demographics-of-Thailand.pdf#page=15",
+      "sourceName": "Thailand Foundation",
+      "phrase": {
+        "script": "สวัสดีครับ / สวัสดีค่ะ",
+        "reading": "Sawasdee krub / Sawasdee kha",
+        "meaning": "Halo, sapaan sopan",
+        "lang": "th",
+        "readingLang": "th-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/THA/wat-phra-si-sanphet.webp",
+      "alt": "Dua stupa batu Wat Phra Si Sanphet dilihat dari bawah dengan latar langit biru",
+      "caption": "Stupa Wat Phra Si Sanphet, Ayutthaya, 2018",
+      "author": "Ananyut Maneechan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Phra_Si_Sanphet_Ayutthaya,_Thailand.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 641,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/THA/wat-mahathat.webp",
+      "alt": "Kepala arca Buddha dari batu di antara akar-akar pohon",
+      "caption": "Kepala arca Buddha di Wat Mahathat, Ayutthaya, 2013",
+      "author": "Mufaddal Abdul Hussain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stone_Buddha_covered_in_tree_roots.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 840,
+      "height": 560,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/THA/songkran-ayutthaya.webp",
+      "alt": "Kerumunan peserta Songkran saling memercikkan air di sekitar kendaraan dan tenda",
+      "caption": "Percikan air saat Songkran di Ayutthaya, 13 April 2013",
+      "author": "JJ Harrison",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Songkran_1_-_Ayutthaya.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 768,
+      "height": 512,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/THA/wat-chaiwatthanaram.webp",
+      "alt": "Menara utama Wat Chaiwatthanaram diterangi lampu di antara menara-menara yang lebih kecil",
+      "caption": "Wat Chaiwatthanaram saat senja, tepi Sungai Chao Phraya, 2018",
+      "author": "Stefan Fussan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram,_Ayutthaya,_Thailand.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 595,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+    }
+  ]
+}

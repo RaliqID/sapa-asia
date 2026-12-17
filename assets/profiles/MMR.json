@@ -1,0 +1,110 @@
+{
+  "id": "MMR",
+  "summary": "Di dataran Bagan, menara candi tampak di sela pepohonan. Kenali lanskap suci di tikungan Ayeyarwady dan cara perajin setempat membentuk benda lak.",
+  "location": {
+    "name": "Bagan, komponen utama kawasan warisan",
+    "coordinates": [
+      94.884438889,
+      21.148888889
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1588/maps/",
+    "sourceName": "UNESCO World Heritage Centre, komponen 1588-001"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Nay Pyi Taw",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mm.html"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Bahasa Myanmar (Birma)",
+      "sourceUrl": "https://icj-web.leman.un-icc.cloud/sites/default/files/case-related/178/178-20230824-wri-01-00-en.pdf#page=41"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Kyat (MMK)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mm.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Candi-candi di tikungan Ayeyarwady",
+      "body": "Bagan terbentang di dataran tengah Myanmar pada tikungan Sungai Ayeyarwady. UNESCO mencatat bahwa praktik keagamaan Buddhis mendorong pembangunan candi di kawasan ini, yang mencapai puncaknya pada abad ke-13. Foto Candi Ananda memperlihatkan bagaimana menaranya terlihat dari kejauhan, sementara panorama dataran menunjukkan monumen yang tersebar di antara pepohonan.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1588/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Dari bilah bambu ke wadah berlapis lak",
+      "body": "Salah satu kerajinan Bagan memakai bilah bambu sebagai dasar benda berlapis lak. Pembentukan dan penghalusan dasar dilakukan sebelum pelapisan, dan hasilnya mencakup antara lain kotak sirih serta mangkuk derma. Foto bengkel U Ba Nyein memperlihatkan perajin mengerjakan wadah kecil berwarna gelap dengan tangan.",
+      "sourceUrl": "https://mdn.gov.mm/en/bagan-lacquerware-draws-strong-interest-travelers",
+      "sourceName": "Myanmar Digital News"
+    },
+    {
+      "id": "frasa",
+      "title": "Sapaan formal dalam bahasa Myanmar",
+      "body": "Dalam materi bahasa Myanmar dari Northern Illinois University, mingâlaba diperkenalkan sebagai sapaan formal tanpa batas waktu tertentu dalam sehari. Gunakan frasa ini sebagai pembuka saat memperkenalkan diri dalam situasi resmi.",
+      "sourceUrl": "https://seasite.niu.edu/Burmese/Beginning/Blesson_1/glossary1/Gretting.htm",
+      "sourceName": "SEAsite, Northern Illinois University",
+      "phrase": {
+        "script": "မင်္ဂလာပါ",
+        "meaning": "Halo, dalam sapaan formal",
+        "lang": "my"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/MMR/dataran-bagan.webp",
+      "alt": "Candi dan stupa kecokelatan tersebar di dataran hijau yang diterangi matahari rendah",
+      "caption": "Dataran Bagan menjelang matahari terbenam",
+      "author": "© Vyacheslav Argenberg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Bagan%2C_Myanmar%2C_Bagan_plains_at_sunset.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/MMR/candi-ananda.webp",
+      "alt": "Menara berlapis dan puncak emas Candi Ananda terlihat di atas pepohonan",
+      "caption": "Candi Ananda dari Minochantha",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ananda_Temple_from_Minochantha.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/MMR/pernis-bagan.webp",
+      "alt": "Dua perajin duduk dan mengerjakan wadah lak gelap dengan tangan",
+      "caption": "Pengerjaan wadah lak di bengkel U Ba Nyein, New Bagan, 2006",
+      "author": "Gerd Eichmann",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_Bagan-U_Ba_Nyein-Lacquerware-36-2006-gje.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 700,
+      "height": 516,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/MMR/paya-shwezigon.webp",
+      "alt": "Stupa Shwezigon berwarna emas dan pelataran yang mengitarinya",
+      "caption": "Pagoda Shwezigon, Bagan, 2006",
+      "author": "Gerd Eichmann",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shwezigon-Bagan-Myanmar-02-gje.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    }
+  ]
+}

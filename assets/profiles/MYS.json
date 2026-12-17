@@ -1,0 +1,110 @@
+{
+  "id": "MYS",
+  "summary": "Di Melaka, telusuri jejak kota pelabuhan dari Dataran Merah ke tepi sungai, lalu masuk ke rumah keluarga Peranakan di Jalan Tun Tan Cheng Lock.",
+  "location": {
+    "name": "Kota Bersejarah Melaka",
+    "coordinates": [
+      102.2625,
+      2.1916667
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1223/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Kuala Lumpur. Pusat administrasi federal berada di Putrajaya.",
+      "sourceUrl": "https://www.kln.gov.my/web/fin_helsinki/post/federal-territory-day-hari-wilayah-persekutuan"
+    },
+    {
+      "label": "Bahasa nasional",
+      "value": "Bahasa Melayu",
+      "sourceUrl": "https://jac.gov.my/sites/default/files/documents/Federal%20Constitution.pdf#page=123"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Ringgit Malaysia (MYR)",
+      "sourceUrl": "https://www.bnm.gov.my/currency"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari Dataran Merah ke Sungai Melaka",
+      "body": "Di Dataran Merah, Stadthuys dan Christ Church memperlihatkan jejak masa pemerintahan Belanda. Dari dataran itu, turun ke tepi Sungai Melaka untuk melihat jalur air yang membelah bekas kota dagang. UNESCO mencatat Melaka bersama George Town sebagai situs warisan dunia pada 2008.",
+      "sourceUrl": "https://whc.unesco.org/en/list/1223/",
+      "sourceName": "UNESCO World Heritage Centre"
+    },
+    {
+      "id": "budaya",
+      "title": "Melihat rumah keluarga Chan",
+      "body": "Baba & Nyonya Heritage Museum menempati tiga rumah deret yang dibeli keluarga Chan pada 1861. Empat generasi tinggal di sana sebelum rumah itu dibuka sebagai museum pada 1985. Lewat panel pintu berukir dan perabot yang dipamerkan, pengunjung bisa melihat bagaimana satu keluarga Peranakan menata rumahnya.",
+      "sourceUrl": "https://www.babanyonyamuseum.com/a-house-museum/",
+      "sourceName": "Baba & Nyonya Heritage Museum"
+    },
+    {
+      "id": "frasa",
+      "title": "Menanyakan kabar dalam bahasa Melayu",
+      "body": "Gunakan “Apa khabar?” saat menyapa seseorang dan ingin menanyakan keadaannya. Dewan Bahasa dan Pustaka memberi contoh “Hai, apa khabar?” dan menjelaskan bahwa ungkapan itu bisa dipakai sebagai sapaan.",
+      "sourceUrl": "https://prpm.dbp.gov.my/Cari1?d=175768&keyword=khabar",
+      "sourceName": "Dewan Bahasa dan Pustaka Malaysia",
+      "phrase": {
+        "script": "Apa khabar?",
+        "meaning": "Apa kabar?",
+        "lang": "ms"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/MYS/dataran-merah.webp",
+      "alt": "Menara jam merah di antara Christ Church dan Stadthuys di Dataran Merah",
+      "caption": "Dataran Merah, Melaka",
+      "author": "Jerine Lay dan MrPanyGoff (karya turunan)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dutch_Square_-_Malacca.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 936,
+      "height": 712,
+      "modification": "File dikonversi ke WebP"
+    },
+    {
+      "src": "/landing/profile/photos/MYS/sungai-melaka.webp",
+      "alt": "Jalur pejalan kaki di tepian Sungai Melaka yang mengarah ke jembatan",
+      "caption": "Jalur tepi Sungai Melaka",
+      "author": "Atlasmotor",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melaka_River.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/MYS/museum-baba-nyonya.webp",
+      "alt": "Panel pintu kayu berukir dengan tirai merah mengapit pandangan ke ruang dalam museum",
+      "caption": "Interior Baba & Nyonya Heritage Museum, Melaka",
+      "author": "Michael Coghlan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_the_Baba_and_Nyonya_Heritage_Museum.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 744,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/MYS/jonker-walk.webp",
+      "alt": "Pengunjung berjalan di antara kios dan ruko yang diterangi lampu pada malam hari",
+      "caption": "Jonker Walk pada malam hari, Melaka",
+      "author": "Ente75",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jonker_Walk.JPG",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi 960 px dikonversi ke WebP"
+    }
+  ]
+}

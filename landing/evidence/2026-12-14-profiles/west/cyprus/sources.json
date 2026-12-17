@@ -1,0 +1,90 @@
+{
+  "id": "CYP",
+  "location": {
+    "name": "Situs arkeologi Kato Paphos",
+    "coordinates": [
+      32.4055556,
+      34.7583333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/79/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "sources": {
+    "facts": [
+      {
+        "label": "Ibu kota",
+        "value": "Nikosia",
+        "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+      },
+      {
+        "label": "Bahasa resmi Republik Siprus",
+        "value": "Yunani dan Turki",
+        "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+      },
+      {
+        "label": "Mata uang Republik Siprus",
+        "value": "Euro (EUR)",
+        "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+      }
+    ],
+    "sections": [
+      {
+        "id": "tempat",
+        "sourceUrl": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/pafos-paphos-mosaics/",
+        "sourceName": "Visit Cyprus"
+      },
+      {
+        "id": "budaya",
+        "sourceUrl": "https://ich.unesco.org/doc/src/ITH-09-4.COM-CONF.209-13-Rev.2-EN.pdf#page=48",
+        "sourceName": "UNESCO Intangible Cultural Heritage"
+      },
+      {
+        "id": "frasa",
+        "sourceUrl": "https://visit-cy.com/guides/useful-greek-phrases-for-your-cyprus-trip",
+        "sourceName": "Panduan frasa Visit-CY"
+      }
+    ]
+  },
+  "photos": [
+    {
+      "src": "/landing/profile/photos/CYP/paphos.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Archaeological_Park_Paphos_Cyprus_08.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "creator": "Nikodem Nijaki",
+      "width": 960,
+      "height": 496,
+      "bytes": 169544,
+      "sha256": "41398c6f16f5424d72766d45a7f86327a875298d6206a000b97155089f4310e8"
+    },
+    {
+      "src": "/landing/profile/photos/CYP/mosaic.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Paphos_%E2%80%93_House_of_Dionysos,_Four_Seasons_mosaic.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "creator": "Punteador",
+      "width": 728,
+      "height": 546,
+      "bytes": 123430,
+      "sha256": "ebab034f755fbd89ac5f232d3fb173db8ab7e0d272a6f738a593522b445243c6"
+    },
+    {
+      "src": "/landing/profile/photos/CYP/lace.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lefkara_lace.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "creator": "Cyprus Tourism CH",
+      "width": 729,
+      "height": 486,
+      "bytes": 122222,
+      "sha256": "1f68262412c0c6fc045a4885f98384debfb28612190f85f9d0e86e0a4bacca01"
+    },
+    {
+      "src": "/landing/profile/photos/CYP/lefkara.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bystreet_in_Pano_Lefkara.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": "Serhio Magpie",
+      "width": 514,
+      "height": 775,
+      "bytes": 124968,
+      "sha256": "0cc0cdd6a36a15f2cb2852d59f2d9957c7723a04406d523782fe8b4c562a3f5d"
+    }
+  ]
+}

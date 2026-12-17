@@ -1,0 +1,268 @@
+{
+  "base": "http://127.0.0.1:1397",
+  "editorialComplete": 11,
+  "editorialPartial": 37,
+  "photos": 44,
+  "regions": [
+    {
+      "region": "Asia Timur",
+      "countries": 5,
+      "complete": 2,
+      "partial": 3,
+      "completeIds": [
+        "JPN",
+        "KOR"
+      ],
+      "partialIds": [
+        "CHN",
+        "PRK",
+        "MNG"
+      ]
+    },
+    {
+      "region": "Asia Tenggara",
+      "countries": 11,
+      "complete": 5,
+      "partial": 6,
+      "completeIds": [
+        "IDN",
+        "MYS",
+        "SGP",
+        "THA",
+        "VNM"
+      ],
+      "partialIds": [
+        "BRN",
+        "PHL",
+        "KHM",
+        "LAO",
+        "MMR",
+        "TLS"
+      ]
+    },
+    {
+      "region": "Asia Selatan",
+      "countries": 9,
+      "complete": 1,
+      "partial": 8,
+      "completeIds": [
+        "IND"
+      ],
+      "partialIds": [
+        "AFG",
+        "BGD",
+        "BTN",
+        "IRN",
+        "MDV",
+        "NPL",
+        "PAK",
+        "LKA"
+      ]
+    },
+    {
+      "region": "Asia Tengah",
+      "countries": 5,
+      "complete": 1,
+      "partial": 4,
+      "completeIds": [
+        "UZB"
+      ],
+      "partialIds": [
+        "KAZ",
+        "KGZ",
+        "TJK",
+        "TKM"
+      ]
+    },
+    {
+      "region": "Asia Barat",
+      "countries": 18,
+      "complete": 2,
+      "partial": 16,
+      "completeIds": [
+        "TUR",
+        "JOR"
+      ],
+      "partialIds": [
+        "SAU",
+        "ARM",
+        "AZE",
+        "BHR",
+        "GEO",
+        "IRQ",
+        "ISR",
+        "KWT",
+        "LBN",
+        "OMN",
+        "PSE",
+        "QAT",
+        "CYP",
+        "SYR",
+        "ARE",
+        "YEM"
+      ]
+    }
+  ],
+  "newPhotos": [
+    {
+      "id": "IND",
+      "asset": "/landing/profile/photos/IND/taj-mahal-lengkung.webp",
+      "bytes": 116158,
+      "sha256": "33CE54F48C05A389E94AF7D57B9B3CF125462A9A8EE875094AF100E4340EA43D",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Taj_Mahal,_Agra.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "IND",
+      "asset": "/landing/profile/photos/IND/mehtab-bagh.webp",
+      "bytes": 115078,
+      "sha256": "4E85F445F31FB6EDAAAEB91B5BF57889C6CFAC98EE906F11ED63D85B3AF5CEDD",
+      "source": "https://commons.wikimedia.org/wiki/File:A_view_of_Tajmahal_from_Mehtab_Bagh.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "IND",
+      "asset": "/landing/profile/photos/IND/tatah-batu.webp",
+      "bytes": 97726,
+      "sha256": "9E8838D04B4E0B9F9634710B3E96A8CFC8EC22BB7D97FCE7611FA5FB3CA8CC8D",
+      "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_flower_details.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "id": "IND",
+      "asset": "/landing/profile/photos/IND/benteng-agra.webp",
+      "bytes": 121040,
+      "sha256": "1146D141D5743AEC8EFC24047C532A384FA6CF0B0882CEB8B19BA48317BC6FB8",
+      "source": "https://commons.wikimedia.org/wiki/File:Agra_Fort_Amar_Singh_Gate.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "MYS",
+      "asset": "/landing/profile/photos/MYS/dataran-merah.webp",
+      "bytes": 161928,
+      "sha256": "58DA37466B5CFAC68C91EF7B86F1041F39356D3435188819896BBE3881D54C68",
+      "source": "https://commons.wikimedia.org/wiki/File:Dutch_Square_-_Malacca.jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "id": "MYS",
+      "asset": "/landing/profile/photos/MYS/sungai-melaka.webp",
+      "bytes": 122648,
+      "sha256": "3C17907B9282781E6436ACF5F9AA96861327EB0858570919397404ED3BCE0378",
+      "source": "https://commons.wikimedia.org/wiki/File:Melaka_River.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "MYS",
+      "asset": "/landing/profile/photos/MYS/museum-baba-nyonya.webp",
+      "bytes": 122598,
+      "sha256": "4A02B30FE1C0BF646BD3634CB5F9483344FC7E7D41B9C9E94100F5F0E1EAA96C",
+      "source": "https://commons.wikimedia.org/wiki/File:Inside_the_Baba_and_Nyonya_Heritage_Museum.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "id": "MYS",
+      "asset": "/landing/profile/photos/MYS/jonker-walk.webp",
+      "bytes": 124886,
+      "sha256": "A45D26279D3A6F7DC6716102FD61CFA52A828B36D813F6740B342109EF22EB35",
+      "source": "https://commons.wikimedia.org/wiki/File:Jonker_Walk.JPG",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "THA",
+      "asset": "/landing/profile/photos/THA/wat-phra-si-sanphet.webp",
+      "bytes": 117430,
+      "sha256": "2144ACE348D15E5BDE6B460FB629D16A1F4B483B956F549BE66F456A8FE3D4B5",
+      "source": "https://commons.wikimedia.org/wiki/File:Wat_Phra_Si_Sanphet_Ayutthaya,_Thailand.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "THA",
+      "asset": "/landing/profile/photos/THA/wat-mahathat.webp",
+      "bytes": 116942,
+      "sha256": "CE04F2CE478960D1AE60736FBEDC8871AD4654AF6BB088C768382D8BFDB83382",
+      "source": "https://commons.wikimedia.org/wiki/File:Stone_Buddha_covered_in_tree_roots.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "id": "THA",
+      "asset": "/landing/profile/photos/THA/songkran-ayutthaya.webp",
+      "bytes": 122712,
+      "sha256": "149BBA8519DE225E22C25F26D4F7B6AA0B6DC3038996D36FE96D34EEBE82D8E6",
+      "source": "https://commons.wikimedia.org/wiki/File:Songkran_1_-_Ayutthaya.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "id": "THA",
+      "asset": "/landing/profile/photos/THA/wat-chaiwatthanaram.webp",
+      "bytes": 123046,
+      "sha256": "22287CCBED77A5FEF351BD5B914CF85158E17B12EFA86361E654F983046DB65E",
+      "source": "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram,_Ayutthaya,_Thailand.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "id": "UZB",
+      "asset": "/landing/profile/photos/UZB/registan.webp",
+      "bytes": 111620,
+      "sha256": "8F0D611FD8DF1DCCFE9465CE6B788C28BEE064C02669C62CB9A17464C1D94526",
+      "source": "https://commons.wikimedia.org/wiki/File:Registan_square,_Samarkand,_Uzbekistan.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "UZB",
+      "asset": "/landing/profile/photos/UZB/bibi-khanym.webp",
+      "bytes": 123128,
+      "sha256": "0D7EB2F9B5F4524E15710A226AA1EFC99BFA4B21F2A31BE1B38590E29FB64DF6",
+      "source": "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque,_Samarkand.jpg",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "UZB",
+      "asset": "/landing/profile/photos/UZB/palov-samarkand.webp",
+      "bytes": 94314,
+      "sha256": "FA088CCBC21DEA721273A7490C4D013CCBF6CE7EDA20C3EFBCA3D91AEFECD116",
+      "source": "https://commons.wikimedia.org/wiki/File:Samarkand_palov.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "UZB",
+      "asset": "/landing/profile/photos/UZB/bazar-siyob.webp",
+      "bytes": 111314,
+      "sha256": "A43886A5278588560096B843190368A09FC6F7AF92D10C4B880E391E32B07B6F",
+      "source": "https://commons.wikimedia.org/wiki/File:Samarkand_naan_at_Siyob_Bazaar.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "id": "VNM",
+      "asset": "/landing/profile/photos/VNM/thu-bon.webp",
+      "bytes": 105772,
+      "sha256": "BF0F23A3F9FC331EDE9532C228FB49C445E321E8020F485828932988AF91D3A4",
+      "source": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-01.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "VNM",
+      "asset": "/landing/profile/photos/VNM/chua-cau.webp",
+      "bytes": 117290,
+      "sha256": "A77B031A321D44F1613BBAC4E47485CFE5CB723636897589800889001F1D87DA",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_03.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "VNM",
+      "asset": "/landing/profile/photos/VNM/toko-lampion.webp",
+      "bytes": 105042,
+      "sha256": "C43629FB16BDBA1146E90364AD470F85C027F3D733DB9003861F0E602AEC4FBE",
+      "source": "https://commons.wikimedia.org/wiki/File:Lantern_Shop_in_Hoi_An_1.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "VNM",
+      "asset": "/landing/profile/photos/VNM/hoi-an-malam.webp",
+      "bytes": 113262,
+      "sha256": "68291DEF94BDFD98E6FE62D0DEA795C7891F7C0E6664C3CFCF62E0F3D8C9BB41",
+      "source": "https://commons.wikimedia.org/wiki/File:2024-12-20_Hoi_An_Old_Town_at_night_1.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}

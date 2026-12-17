@@ -1,0 +1,90 @@
+{
+  "id": "SYR",
+  "location": {
+    "name": "Kota Tua Damaskus",
+    "coordinates": [
+      36.3097222,
+      33.5108333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/20/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "sources": {
+    "facts": [
+      {
+        "label": "Ibu kota",
+        "value": "Damaskus",
+        "sourceUrl": "https://data.un.org/legacy/en/iso/sy.html"
+      },
+      {
+        "label": "Mata uang",
+        "value": "Pound Suriah (SYP)",
+        "sourceUrl": "https://data.un.org/legacy/en/iso/sy.html"
+      },
+      {
+        "label": "Warisan dunia",
+        "value": "Kota Tua Damaskus, sejak 1979",
+        "sourceUrl": "https://whc.unesco.org/en/list/20"
+      }
+    ],
+    "sections": [
+      {
+        "id": "tempat",
+        "sourceUrl": "https://whc.unesco.org/en/list/20",
+        "sourceName": "UNESCO World Heritage Centre"
+      },
+      {
+        "id": "budaya",
+        "sourceUrl": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956",
+        "sourceName": "UNESCO Intangible Cultural Heritage"
+      },
+      {
+        "id": "frasa",
+        "sourceUrl": "https://media.vsb.bc.ca/docs/758c406d-7f21-4a8f-b7f7-b94cc559a502_Syrian%20Refugees%20-%20A%20Guide%20for%20Educators%20%28PowerPoint%20Without%20Sound%20-%20June%2028%29_1.pdf#page=31",
+        "sourceName": "Vancouver School Board"
+      }
+    ]
+  },
+  "photos": [
+    {
+      "src": "/landing/profile/photos/SYR/umayyad.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Umayyad_Mosque,_Courtyard,_Damascus,_Syria.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": "© Vyacheslav Argenberg / www.vascoplanet.com",
+      "width": 960,
+      "height": 720,
+      "bytes": 120266,
+      "sha256": "f3060450fa76a1b7867848376968cc0f4059dfaf36a087f1f6ae9e91e72cd05a"
+    },
+    {
+      "src": "/landing/profile/photos/SYR/azem.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Azm_Palace_-_Damascus,_Syria.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "creator": "Bassel Khabbaz",
+      "width": 810,
+      "height": 810,
+      "bytes": 122450,
+      "sha256": "4e60a4b2ecf2e0fdc60291342cf96df190cd89701cb409d9590483964056f2b7"
+    },
+    {
+      "src": "/landing/profile/photos/SYR/glassblower.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Damascene_glass_blower_01.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "creator": "Tmnadili",
+      "width": 900,
+      "height": 675,
+      "bytes": 115856,
+      "sha256": "083e0635a8893217d5ad366630296689e08ce27d919344c2fd28a25e6f7c4131"
+    },
+    {
+      "src": "/landing/profile/photos/SYR/syria-souk.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Souq_al-Hamidiyya_(2957712899).jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "creator": "Martijn.Munneke",
+      "width": 330,
+      "height": 247,
+      "bytes": 20258,
+      "sha256": "0b8a6d9f9a456033f4a4abb03091952529835befd40871f6a47aaba298bd9954"
+    }
+  ]
+}

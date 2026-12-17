@@ -1,0 +1,132 @@
+{
+  "id": "QAT",
+  "location": {
+    "name": "Situs arkeologi Al Zubarah",
+    "coordinates": [
+      51.0297222,
+      25.9780556
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1402/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Doha",
+      "sourceUrl": "https://mofa.gov.qa/en/state-of-qatar/Key-Facts-and-Information/general-information"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Arab",
+      "sourceUrl": "https://mofa.gov.qa/en/state-of-qatar/Key-Facts-and-Information/general-information"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Riyal Qatar (QAR)",
+      "sourceUrl": "https://mofa.gov.qa/en/state-of-qatar/Key-Facts-and-Information/general-information"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Membaca jejak kota pesisir",
+      "body": "Mulai dari Benteng Al Zubarah, lalu lihat sisa kota yang terbentang dari benteng ke pantai. Dinding rendah dan ruang-ruang terbuka memberi petunjuk tentang susunan permukiman pesisir. Situs arkeologi ini menyimpan jejak kota perdagangan yang berkembang pada abad ke-18.",
+      "sourceUrl": "https://qm.org.qa/en/visit/heritage-sites/al-zubarah/",
+      "sourceName": "Qatar Museums"
+    },
+    {
+      "id": "budaya",
+      "title": "Jejak para penyelam mutiara",
+      "body": "Pada abad ke-18, penyelaman mutiara menjadi bagian dari perdagangan Al Zubarah. Arkeolog memakai benda temuan untuk menjelaskan hubungan antara kehidupan sehari-hari dan pertukaran barang di pelabuhan. Foto dhow di Corniche, Doha, menunjukkan bentuk perahu kayu yang dapat dilihat di kawasan pesisir Qatar.",
+      "sourceUrl": "https://qm.org.qa/en/visit/heritage-sites/al-zubarah/",
+      "sourceName": "Qatar Museums"
+    },
+    {
+      "id": "frasa",
+      "title": "Menyambut teman bertemu di pasar",
+      "body": "Saat menyambut teman yang datang ke Souq Waqif, gunakan “ahlan wa sahlan”. Ungkapan Arab ini dapat berarti “halo” atau “selamat datang”.",
+      "sourceUrl": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
+      "sourceName": "University of California, Davis · Arabic Without Walls",
+      "phrase": {
+        "script": "أهلًا وسهلًا",
+        "meaning": "Halo atau selamat datang",
+        "lang": "ar",
+        "reading": "Ahlan wa sahlan",
+        "readingLang": "ar-Latn"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/QAT/zubarah-fort.webp",
+      "author": "Ray4287",
+      "license": "CC BY-SA 4.0",
+      "caption": "Benteng Al Zubarah, Qatar",
+      "alt": "Benteng berwarna pasir dengan menara bundar dan bendera Qatar di lahan terbuka",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Zubarah_Fort.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Al Zubarah Fort.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Al_Zubarah_Fort.jpg/960px-Al_Zubarah_Fort.jpg",
+      "sourceSha256": "ba61e4a074d2d522b82316c50f9f0692c3c763ed1d604efb225d2ebeaed82c4a",
+      "sha256": "e8de4c8e1c6f502c34b2ae472aa330bab796949e1eb6d68d3d56462dd702ff93",
+      "bytes": 94362
+    },
+    {
+      "src": "/landing/profile/photos/QAT/zubarah-ruins.webp",
+      "author": "Vincent van Zeijst",
+      "license": "CC BY-SA 3.0",
+      "caption": "Reruntuhan Al Zubarah yang dipugar sebagian",
+      "alt": "Dinding batu rendah dari sejumlah ruang di situs arkeologi Al Zubarah",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qatar,_Zubarah_(10),_ruined_city.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 840,
+      "height": 630,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "commonsFilename": "Qatar, Zubarah (10), ruined city.JPG",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Qatar,_Zubarah_(10),_ruined_city.JPG/960px-Qatar,_Zubarah_(10),_ruined_city.JPG",
+      "sourceSha256": "da7de25b573219a6e07a3d9a7d5316bb32d0409be3498fd6af37b13114551436",
+      "sha256": "2829e0b5709808d6ef44315dbf8356ff1c797b25454d8871562627c42b56780c",
+      "bytes": 116008
+    },
+    {
+      "src": "/landing/profile/photos/QAT/qatar-dhow.webp",
+      "author": "StellarD",
+      "license": "CC BY-SA 4.0",
+      "caption": "Dhow di hadapan gedung West Bay, Doha",
+      "alt": "Perahu dhow kayu di perairan Corniche dengan gedung tinggi Doha di belakang",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corniche_Doha_Qatar.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 632,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Corniche Doha Qatar.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Corniche_Doha_Qatar.jpg/960px-Corniche_Doha_Qatar.jpg",
+      "sourceSha256": "06961c8c5978f133f1e0e0108194234fc8dfeb9162e850bc09248c22fd4c2a9a",
+      "sha256": "09a6b6b8a654a258a048666bca5c3d6667efab2ba2b927d78ac2cf9df24e289b",
+      "bytes": 115054
+    },
+    {
+      "src": "/landing/profile/photos/QAT/qatar-souq.webp",
+      "author": "Arifdoha",
+      "license": "CC BY-SA 4.0",
+      "caption": "Jalur pejalan kaki di Souq Waqif, Doha",
+      "alt": "Pejalan kaki di antara teras kedai dan bangunan pasar Souq Waqif",
+      "chapter": "frasa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Souq_Waqif1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "commonsFilename": "Souq Waqif1.jpg",
+      "retrievedFrom": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Souq_Waqif1.jpg/960px-Souq_Waqif1.jpg",
+      "sourceSha256": "7b808a0c74d6710eaff04162e6e05bb955bcaf53aa103a485dcf9b6b9975639e",
+      "sha256": "aba35ffbcc9fe4c189f0e6244c0fa36c8253d2901f64be6f545a36fefb21a2d3",
+      "bytes": 116820
+    }
+  ]
+}

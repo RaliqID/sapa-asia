@@ -1,0 +1,112 @@
+{
+  "id": "LBN",
+  "summary": "Baca sejarah Byblos dari pelabuhan, tembok benteng, dan lorong pasar tuanya. Kenali man’ouché, roti pipih yang lekat dengan sarapan di Lebanon.",
+  "location": {
+    "name": "Kota Byblos (Jbeil)",
+    "coordinates": [
+      35.648056,
+      34.121111
+    ],
+    "sourceUrl": "https://geographic.org/geographic_names/name.php?c=lebanon&fid=3650&uni=-1162966",
+    "sourceName": "NGA Geographic Names, melalui Geographic.org"
+  },
+  "facts": [
+    {
+      "label": "Ibu kota",
+      "value": "Beirut",
+      "sourceUrl": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/"
+    },
+    {
+      "label": "Bahasa resmi",
+      "value": "Arab",
+      "sourceUrl": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/"
+    },
+    {
+      "label": "Mata uang",
+      "value": "Pound Lebanon (LBP)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/lb.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Dari pelabuhan ke tembok benteng",
+      "body": "Pelabuhan Byblos tumbuh di tepi tanjung berbatu. Letaknya di pantai memudahkan pengiriman kayu aras dari pegunungan Lebanon. Di atas pelabuhan, benteng dari masa Perang Salib menjadi salah satu lapisan sejarah kota, bersama sisa permukiman purba dan bangunan Romawi.",
+      "sourceUrl": "https://www.imarabe.org/sites/default/files/2025-06/photographing-lebanon-s-heritage-visitor-s-guide.pdf#page=18",
+      "sourceName": "Institut du monde arabe"
+    },
+    {
+      "id": "budaya",
+      "title": "Roti pipih man’ouché",
+      "body": "Salah satu sarapan Lebanon adalah man’ouché, roti pipih yang dibuat di rumah atau toko roti. Versi za’atar diolesi campuran timi, sumak, biji wijen, garam, dan minyak zaitun. Di toko roti, pelanggan dapat memesan pelengkap seperti labneh, tomat, dan mentimun.",
+      "sourceUrl": "https://ich.unesco.org/en/RL/al-manouche-an-emblematic-culinary-practice-in-lebanon-02000",
+      "sourceName": "UNESCO Intangible Cultural Heritage"
+    },
+    {
+      "id": "frasa",
+      "title": "Membuka percakapan di pasar",
+      "body": "Gunakan marhaba sebagai sapaan saat bertemu penjual atau pemandu. Lebanese Arabic Institute mencatatnya sebagai salah satu sapaan yang cocok untuk kebanyakan percakapan sehari-hari.",
+      "sourceUrl": "https://www.lebanesearabicinstitute.com/hello-in-lebanese-arabic/",
+      "sourceName": "Lebanese Arabic Institute",
+      "phrase": {
+        "script": "مَرْحَبا",
+        "reading": "Marhabā",
+        "meaning": "Halo",
+        "lang": "ar-LB"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "alt": "Perahu berjajar di teluk kecil dengan bangunan batu dan pepohonan di tepinya",
+      "caption": "Pelabuhan tua Byblos",
+      "author": "© Vyacheslav Argenberg / www.vascoplanet.com",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_harbor_in_the_old_city_of_Byblos,_Lebanon.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "src": "/landing/profile/photos/LBN/byblos-port.webp",
+      "width": 960,
+      "height": 720,
+      "modification": "Lebar 960 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Tembok dan menara batu benteng di samping jalan berbatu",
+      "caption": "Benteng Byblos",
+      "author": "© Vyacheslav Argenberg / www.vascoplanet.com",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Byblos_Castle,_Byblos,_Lebanon.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/LBN/byblos-castle.webp",
+      "width": 809,
+      "height": 607,
+      "modification": "Lebar 809 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Roti pipih bertabur bumbu gelap tersaji dalam wadah di meja",
+      "caption": "Manakish dengan bumbu za’atar",
+      "author": "myahya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manakish_Za%27atar.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/LBN/manakish.webp",
+      "width": 900,
+      "height": 675,
+      "modification": "Lebar 900 px, dikonversi ke WebP"
+    },
+    {
+      "alt": "Pejalan kaki melewati toko dan dagangan di lorong batu",
+      "caption": "Pasar tua Byblos",
+      "author": "Elgaard",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ByblosOldSouk.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "chapter": "frasa",
+      "src": "/landing/profile/photos/LBN/souk-old.webp",
+      "width": 900,
+      "height": 600,
+      "modification": "Lebar 900 px, dikonversi ke WebP"
+    }
+  ]
+}
