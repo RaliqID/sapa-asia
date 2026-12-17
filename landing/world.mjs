@@ -437,7 +437,7 @@ async function loadPreviewImage(photo, id) {
   }
 }
 
-function setupCountryPreview(canvas, getScene, signal) {
+function setupCountryPreview(canvas, getScene, signal, onClose) {
   const [dialog, name, region, profile, close, photoSlot, credit, photoSource, photoLicense, summary, status] = [
     'country-preview', 'country-preview-name', 'country-preview-region',
     'country-preview-profile', 'country-preview-close',
@@ -527,6 +527,9 @@ function setupCountryPreview(canvas, getScene, signal) {
   }
 
   close.addEventListener('click', () => dialog.close(), { signal });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  }, { signal });
   signal.addEventListener('abort', () => request?.abort(), { once: true });
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
@@ -535,6 +538,9 @@ function setupCountryPreview(canvas, getScene, signal) {
     selected = undefined;
     save(null);
     getScene()?.setActiveCountry?.(null);
+    getScene()?.focusCountry?.(null);
+    document.getElementById('world-story')?.removeAttribute('data-country-selected');
+    onClose?.();
     const search = document.querySelector('[data-country-open]');
     const restore = [opener, canvas, search].find(element =>
       element?.isConnected && !element.closest('[hidden]'));
@@ -587,7 +593,6 @@ function setupCountryPins(canvas, selectCountry, signal) {
 
 function setupAtlasControls(canvas, getScene, openNara, signal) {
   const tooltip = document.getElementById('country-hover');
-  const preview = setupCountryPreview(canvas, getScene, signal);
   let countries;
   let pending;
   let atlas = false;
@@ -597,6 +602,10 @@ function setupAtlasControls(canvas, getScene, openNara, signal) {
   let cursor;
   let hoverFrame;
   let hoveredId = null;
+  let drawPins = () => {};
+  const preview = setupCountryPreview(canvas, getScene, signal, () => {
+    window.setTimeout(() => drawPins(atlas && !preview?.selectedId(), countries, getScene()), 520);
+  });
 
   function loadCountries() {
     if (!pending) {
@@ -661,10 +670,14 @@ function setupAtlasControls(canvas, getScene, openNara, signal) {
     if (!atlas) document.getElementById('tujuan')?.scrollIntoView({ block: 'start' });
     preview.save(country.id);
     preview.show(country, origin);
-    getScene()?.setActiveCountry?.(country.id);
+    const scene = getScene();
+    document.getElementById('world-story')?.setAttribute('data-country-selected', 'true');
+    scene?.setActiveCountry?.(country.id);
+    scene?.focusCountry?.(country.id);
+    drawPins(false, countries, scene);
   }
 
-  const drawPins = setupCountryPins(canvas, selectCountry, signal);
+  drawPins = setupCountryPins(canvas, selectCountry, signal);
   setupCountrySearch(loadCountries, selectCountry, clearHover, signal);
 
   canvas.addEventListener('pointerdown', event => {
@@ -741,11 +754,14 @@ function setupAtlasControls(canvas, getScene, openNara, signal) {
       clearHover();
       const scene = getScene();
       const selected = preview?.selectedId();
-      if (selected) {
+      if (selected && atlas) {
         preview.syncShape();
         scene?.setActiveCountry?.(selected);
+        scene?.focusCountry?.(selected);
+      } else if (!atlas) {
+        scene?.focusCountry?.(null);
       }
-      drawPins(atlas, countries, scene);
+      drawPins(atlas && !selected, countries, scene);
     },
   };
 }

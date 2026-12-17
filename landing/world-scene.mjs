@@ -483,8 +483,16 @@ export async function mountWorld(canvas) {
   scene.add(outline);
   const emptyOutline = outline.geometry;
   let activeCountry = null;
+  let focusedCountry = null;
   let countries = null;
   let progress = 0, width = 1, height = 1, disposed = false;
+  let zoomBlend = 0;
+  let zoomHasTarget = false;
+  const zoomTargetFocus = new Vector3();
+  const zoomTargetEye = new Vector3();
+  const zoomCurrentFocus = new Vector3();
+  const zoomCurrentEye = new Vector3();
+  const countryBoxCache = new Map();
   const pendingCountries = new AbortController();
   const countriesReady = fetch(countriesUrl, { signal: pendingCountries.signal })
     .then(response => {
@@ -496,6 +504,7 @@ export async function mountWorld(canvas) {
       if (disposed) return false;
       countries = createCountryIndex(data);
       updateOutline();
+      if (focusedCountry) computeCountryFocus(focusedCountry);
       setTimeout(() => {
         if (disposed) return;
         allBordersGeometry = buildAllCountryBorders(data, sampleSurface);
@@ -506,6 +515,53 @@ export async function mountWorld(canvas) {
       return true;
     })
     .catch(() => false);
+
+  function getCountryBox(id) {
+    if (!countries || !id) return null;
+    if (countryBoxCache.has(id)) return countryBoxCache.get(id);
+    const rings = countries.ringsFor(id);
+    if (!rings.length) return null;
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const ring of rings) {
+      for (const coord of ring) {
+        const [x, z] = project(coord);
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (z < minZ) minZ = z;
+        if (z > maxZ) maxZ = z;
+      }
+    }
+    if (!Number.isFinite(minX)) return null;
+    const cx = (minX + maxX) * 0.5;
+    const cz = (minZ + maxZ) * 0.5;
+    const cy = sampleSurface(cx, cz) ?? 0.25;
+    const spanX = maxX - minX;
+    const spanZ = maxZ - minZ;
+    const box = { cx, cy, cz, spanX, spanZ };
+    countryBoxCache.set(id, box);
+    return box;
+  }
+
+  function computeCountryFocus(id) {
+    const box = getCountryBox(id);
+    if (!box) return false;
+    const span = Math.max(box.spanX, box.spanZ * 1.15);
+    const dist = MathUtils.clamp(span * 2.05 + 4.8, 5.6, 21.5);
+    zoomTargetFocus.set(box.cx, box.cy, box.cz);
+    zoomTargetEye.set(box.cx, box.cy + dist * 0.88, box.cz + dist * 0.74);
+    if (!zoomHasTarget) {
+      zoomCurrentFocus.copy(zoomTargetFocus);
+      zoomCurrentEye.copy(zoomTargetEye);
+      zoomHasTarget = true;
+    }
+    if (reducedMotion.matches) {
+      zoomCurrentFocus.copy(zoomTargetFocus);
+      zoomCurrentEye.copy(zoomTargetEye);
+      zoomBlend = 1;
+      render();
+    }
+    return true;
+  }
 
   function updateOutline() {
     outline.visible = false;
@@ -552,15 +608,28 @@ export async function mountWorld(canvas) {
     const intro = 1 - MathUtils.smoothstep(progress, 0.07, 0.34);
     const parallax = 1 - MathUtils.smoothstep(progress, 0.42, 0.65);
     const desktop = MathUtils.smoothstep(width, 760, 1280);
-    const frameX = width * (0.145 * desktop * intro + 0.012 * drift.x * parallax);
-    const frameY = height * (0.095 * intro + 0.008 * drift.y * parallax);
-    camera.setViewOffset(width, height, -frameX, -frameY, width, height);
-    scene.fog.near = 38 * portraitFit;
-    scene.fog.far = 102 * portraitFit;
+    const countryZoom = zoomHasTarget ? zoomBlend : 0;
+    const zoomPortraitFit = MathUtils.lerp(1, Math.max(1, 0.95 / aspect), countryZoom);
+    const effectiveFit = MathUtils.lerp(portraitFit, zoomPortraitFit, countryZoom);
     relative.copy(camera.position).sub(focus).multiplyScalar(portraitFit);
     camera.position.copy(focus).add(relative);
     camera.position.x += drift.x * parallax * 0.85;
     camera.position.y += drift.y * parallax * 0.46;
+
+    if (countryZoom > 0.0005) {
+      const zt = countryZoom * countryZoom * (3 - 2 * countryZoom);
+      next.copy(zoomCurrentEye).sub(zoomCurrentFocus).multiplyScalar(zoomPortraitFit).add(zoomCurrentFocus);
+      camera.position.lerp(next, zt);
+      focus.lerp(zoomCurrentFocus, zt);
+    }
+
+    const frameX = width * (0.145 * desktop * intro + 0.012 * drift.x * parallax);
+    const frameY = height * (0.095 * intro + 0.008 * drift.y * parallax);
+    const zoomShiftX = width * 0.145 * desktop * countryZoom;
+    const zoomShiftY = height * 0.155 * (1 - desktop) * countryZoom;
+    camera.setViewOffset(width, height, -frameX + zoomShiftX, -frameY + zoomShiftY, width, height);
+    scene.fog.near = 38 * effectiveFit;
+    scene.fog.far = 102 * effectiveFit;
     camera.lookAt(focus);
     cloudBank.setProgress(progress);
     expeditionPlane.setProgress(progress);
@@ -631,12 +700,27 @@ export async function mountWorld(canvas) {
   }
   document.addEventListener('visibilitychange', onVisibilityChange);
 
+  function stepCountryZoom(dt) {
+    const targetBlend = focusedCountry && zoomHasTarget ? 1 : 0;
+    const k = 1 - Math.exp(-dt * 5.8);
+    if (zoomHasTarget) {
+      zoomCurrentFocus.lerp(zoomTargetFocus, k);
+      zoomCurrentEye.lerp(zoomTargetEye, k);
+    }
+    zoomBlend += (targetBlend - zoomBlend) * k;
+    if (Math.abs(targetBlend - zoomBlend) < 0.001) {
+      zoomBlend = targetBlend;
+      if (zoomBlend === 0 && !focusedCountry) zoomHasTarget = false;
+    }
+  }
+
   function tickPlane(now) {
     planeRaf = 0;
     if (disposed || !planeVisible || reducedMotion.matches) return;
     const dt = lastPlaneNow ? Math.min(0.06, Math.max(0.008, (now - lastPlaneNow) / 1000)) : 0.016;
     lastPlaneNow = now;
     expeditionPlane.update(dt);
+    stepCountryZoom(dt);
     render();
     updatePlaneAudioSpatial();
     planeRaf = requestAnimationFrame(tickPlane);
@@ -718,6 +802,20 @@ export async function mountWorld(canvas) {
       activeCountry = id;
       updateOutline();
       render();
+    },
+    focusCountry(id) {
+      if (disposed) return;
+      const nextId = id || null;
+      if (focusedCountry === nextId && (nextId === null || zoomHasTarget)) return;
+      focusedCountry = nextId;
+      if (focusedCountry) {
+        computeCountryFocus(focusedCountry);
+      } else if (reducedMotion.matches) {
+        zoomBlend = 0;
+        zoomHasTarget = false;
+        render();
+      }
+      startPlaneLoop();
     },
     getCountrySilhouette(id) {
       if (!countries || disposed) return '';

@@ -29,7 +29,6 @@
     <div id="cloud-field-back" class="cloud-field cloud-field--back"></div>
 
     <div class="cloud-opening-center">
-      <p class="cloud-kicker">48 NEGARA · 5 KAWASAN ASIA</p>
       <div class="cloud-wordmark">
         <svg viewBox="0 0 32 32" width="34" height="34" fill="none" aria-hidden="true">
           <circle cx="16" cy="16" r="12.2" stroke="currentColor" stroke-width="1.3"/>
@@ -88,25 +87,15 @@
 
         <div class="chapter-captions">
           <div class="chapter-caption chapter-caption--panorama">
-            <p class="chapter-label"><span class="chapter-num">01</span> Panorama Asia</p>
-            <h1 id="world-title">Asia di atas <em>awan</em></h1>
-            <p>Kenali 48 negara di lima kawasan Asia, telusuri budaya setempat, dan pelajari frasa sehari-hari bersama Nara.</p>
-            <div class="chapter-actions">
-              <a class="chapter-cta" href="#tujuan">Pilih negara di atlas</a>
-              <a class="chapter-link" href="#permukaan">
-                Susuri lereng Himalaya
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 4v15m-5-5 5 5 5-5"/>
-                </svg>
-              </a>
-            </div>
-            <p class="hero-scope">
-              <span>48 negara</span>
-              <span class="scope-sep" aria-hidden="true">·</span>
-              <span>5 kawasan</span>
-              <span class="scope-sep" aria-hidden="true">·</span>
-              <span>Atlas 3D &amp; profil publik</span>
-            </p>
+            <p class="chapter-label">Panorama</p>
+            <h1 id="world-title">Asia di atas awan</h1>
+            <p>Susuri pegunungan dan kepulauan Asia. Pilih satu negara untuk memulai perjalananmu.</p>
+            <a class="chapter-link" href="#permukaan">
+              Susuri daratan
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v15m-5-5 5 5 5-5"/>
+              </svg>
+            </a>
           </div>
           <aside id="nara-greeter" class="nara-greeter" aria-label="Sapaan Nara">
             <button id="nara-greeter-open" class="nara-greeter-card" type="button" aria-controls="nara-tour">
@@ -123,29 +112,22 @@
             </button>
           </aside>
           <div class="chapter-caption chapter-caption--relief">
-            <p class="chapter-label"><span class="chapter-num">02</span> Bentang alam</p>
+            <p class="chapter-label">Bentang alam</p>
             <h2 id="surface-title">Di kaki Himalaya</h2>
             <p>Dari dekat, relief memperlihatkan punggung pegunungan, lereng, dan dataran di bawahnya.</p>
             <a class="chapter-link" href="#tujuan">
-              Lihat atlas negara
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              Lihat atlas
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 4v15m-5-5 5 5 5-5"/>
               </svg>
             </a>
           </div>
           <div class="chapter-caption chapter-caption--atlas">
-            <p class="chapter-label"><span class="chapter-num">03</span> Atlas negara</p>
+            <p class="chapter-label">Atlas negara</p>
             <h2 id="destinations-title">Ke mana dulu?</h2>
             <p class="atlas-map-copy">Arahkan kursor untuk melihat batas. Pilih negara untuk membuka panel dan profilnya.</p>
             <p class="atlas-touch-copy">Ketuk daratan untuk memilih negara dan membuka profilnya.</p>
             <p class="atlas-search-copy">Cari negara untuk membuka panel dan profilnya.</p>
-          </div>
-        </div>
-        <div class="stage-hud">
-          <div class="hud-chapter" aria-hidden="true">
-            <span class="hud-counter"><strong id="hud-chapter-index">01</strong><span class="hud-total">/ 04</span></span>
-            <span class="hud-track"><span id="hud-progress-fill" class="hud-progress-fill"></span></span>
-            <span id="hud-chapter-name" class="hud-chapter-name">Panorama</span>
           </div>
         </div>
         <p id="world-status" class="world-status" role="status">Menyiapkan benua 3D…</p>
@@ -170,15 +152,6 @@
 
     <div id="journey-thread-wrap" class="journey-thread-wrap">
       <svg id="journey-thread-svg" class="journey-thread-svg" aria-hidden="true" focusable="false">
-        <defs>
-          <filter id="thread-glow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="5" result="blur"/>
-            <feMerge>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-        </defs>
         <path id="thread-track" class="thread-track" fill="none" stroke-linecap="round"/>
         <path id="thread-halo" class="thread-halo" fill="none" stroke-linecap="round"/>
         <path id="thread-active" class="thread-active" fill="none" stroke-linecap="round"/>
@@ -193,15 +166,9 @@
 
       <section id="kisah" class="statement-section" aria-labelledby="statement-title">
         <div class="statement-inner">
-          <p class="statement-eyebrow">Jejak Ekspedisi · Dari Peta ke Pengalaman</p>
+          <p class="statement-eyebrow">Jejak Ekspedisi</p>
           <h2 id="statement-title" class="statement-reveal" data-scroll-reveal>Mengenal Asia seharusnya tidak terasa seperti menghafal peta yang bisu.</h2>
           <p class="statement-sub">Dari atlas 3D di atas awan sampai ruang ekspedisi pribadi bersama Nara, semua dirancang agar kamu mengenal geografi, budaya, dan bahasa Asia secara alami.</p>
-          <div class="statement-chips" aria-label="Cakupan nyata Sapa Asia">
-            <span>48 Negara Asia</span>
-            <span>5 Kawasan</span>
-            <span>Profil Budaya Bersumber</span>
-            <span>Ruang Ekspedisi 3D</span>
-          </div>
         </div>
       </section>
 
@@ -237,23 +204,23 @@
 
         <div class="how-inner">
           <header class="how-header">
-            <p class="section-eyebrow"><span class="chapter-num">04</span> Cara Kerja Sapa Asia</p>
+            <p class="section-eyebrow">Cara Kerja</p>
             <h2 id="how-title">Dari mengenal peta sampai percaya diri menyapa</h2>
             <p class="how-lead">Alur pengenalan yang tertata agar kamu memahami lanskap, budaya, dan bahasa Asia tahap demi tahap sebelum masuk ke ruang latihan.</p>
           </header>
 
           <ol class="how-pillars" aria-label="Tiga langkah utama Sapa Asia">
-            <li class="how-pillar" data-tone="gold">
+            <li class="how-pillar">
               <span class="how-pillar-num">01</span>
               <h3>Jelajahi Atlas 3D</h3>
               <p>Putar benua Asia di atas awan, perhatikan batas 48 negara, lalu pilih destinasi yang paling menarik perhatianmu.</p>
             </li>
-            <li class="how-pillar" data-tone="copper">
+            <li class="how-pillar">
               <span class="how-pillar-num">02</span>
               <h3>Kenali Budaya &amp; Bahasa</h3>
               <p>Buka profil publik tiap negara untuk melihat cerita tempat ikonik, etika setempat, dan sapaan bersumber.</p>
             </li>
-            <li class="how-pillar" data-tone="teal">
+            <li class="how-pillar">
               <span class="how-pillar-num">03</span>
               <h3>Praktik di Ruang Ekspedisi</h3>
               <p>Masuk ke Dashboard untuk menggunakan Meja Ekspedisi 3D bersama Nara, berlatih dialog, dan mengecap Paspor.</p>
@@ -268,13 +235,6 @@
                   <stop offset="50%" stop-color="#f2bd6b"/>
                   <stop offset="100%" stop-color="#84d2bc"/>
                 </linearGradient>
-                <filter id="how-scurve-glow" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="5" result="blur"/>
-                  <feMerge>
-                    <feMergeNode in="blur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
               </defs>
               <path id="how-scurve-track" class="how-scurve-track" fill="none" stroke-linecap="round"/>
               <path id="how-scurve-halo" class="how-scurve-halo" fill="none" stroke-linecap="round"/>
@@ -288,10 +248,7 @@
             <ol class="how-steps">
               <li class="how-step" data-side="right" data-step-index="0">
                 <article class="how-card" data-surface="pine">
-                  <div class="how-card-head">
-                    <p class="how-card-kicker">1 · FONDASI</p>
-                    <span class="how-card-tag">UN M49 · 5 Kawasan</span>
-                  </div>
+                  <p class="how-card-kicker">1 · FONDASI</p>
                   <h3>48 Negara &amp; 5 Kawasan Asia</h3>
                   <p>Batas geografis UN M49 lengkap dengan relief ketinggian asli dari kepulauan Nusantara hingga Asia Barat.</p>
                   <a class="how-card-link" href="#tujuan">Lihat Atlas 3D ↑</a>
@@ -299,10 +256,7 @@
               </li>
               <li class="how-step" data-side="left" data-step-index="1">
                 <article class="how-card" data-surface="parchment">
-                  <div class="how-card-head">
-                    <p class="how-card-kicker">2 · KONTEKS</p>
-                    <span class="how-card-tag">Profil Publik</span>
-                  </div>
+                  <p class="how-card-kicker">2 · KONTEKS</p>
                   <h3>Tempat Ikonik, Etika &amp; Sapaan Asli</h3>
                   <p>Setiap halaman profil negara menyajikan cerita lokasi bersejarah, sopan santun setempat, dan frasa pembuka yang dapat langsung kamu kenal.</p>
                   <div class="how-card-specimens" aria-label="Contoh sapaan dari profil Sapa Asia">
@@ -315,26 +269,15 @@
               </li>
               <li class="how-step" data-side="right" data-step-index="2">
                 <article class="how-card" data-surface="teal">
-                  <div class="how-card-head">
-                    <p class="how-card-kicker">3 · PRAKTIK</p>
-                    <span class="how-card-tag">Ruang Akun</span>
-                  </div>
+                  <p class="how-card-kicker">3 · PRAKTIK</p>
                   <h3>Meja Ekspedisi 3D di Dashboard</h3>
                   <p>Ruang belajar pribadi tempat kamu membuka Jurnal, menyusuri Peta Misi bersama Nara, dan mencoba percakapan sehari-hari.</p>
-                  <div class="how-card-specimens" aria-label="Tiga objek Meja Ekspedisi">
-                    <span>Jurnal</span>
-                    <span>Peta Misi</span>
-                    <span>Paspor</span>
-                  </div>
                   <a class="how-card-link" href="#perjalanan">Lihat Pratinjau Meja ↓</a>
                 </article>
               </li>
               <li class="how-step" data-side="left" data-step-index="3">
                 <article class="how-card" data-surface="bronze">
-                  <div class="how-card-head">
-                    <p class="how-card-kicker">4 · KOLEKSI</p>
-                    <span class="how-card-tag">Arsip Ekspedisi</span>
-                  </div>
+                  <p class="how-card-kicker">4 · KOLEKSI</p>
                   <h3>Stempel Paspor Asia 3D</h3>
                   <p>Setiap destinasi yang dituntaskan di Dashboard memberi stempel kayu resmi di Paspor ekspedisimu sebagai arsip perjalanan.</p>
                   <a class="how-card-link" href="/masuk">Masuk ke Dashboard →</a>
@@ -365,7 +308,7 @@
           <div class="fly-ui">
             <header class="fly-topbar">
               <div class="fly-topbar-left">
-                <p class="section-eyebrow"><span class="chapter-num">05</span> 5 Kawasan Asia</p>
+                <p class="section-eyebrow">5 Kawasan Asia</p>
                 <p class="fly-topbar-sub">48 negara dalam 5 wilayah geografis</p>
                 <h2 id="fly-section-title" class="fly-sr-only">Mengenal lima kawasan Asia melalui kamera 3D dan foto budaya</h2>
               </div>
@@ -451,7 +394,7 @@
           <div class="desk-cinema-ui">
             <header class="desk-cinema-top">
               <div class="desk-cinema-brand">
-                <span class="fly-kicker"><span class="chapter-num">06</span> Ruang Belajar di Dashboard</span>
+                <span class="section-eyebrow">Ruang Belajar di Dashboard</span>
                 <span class="fly-topbar-sub">Tur langsung di atas Meja Ekspedisi 3D</span>
               </div>
               <span id="desk-hover-badge" class="desk-cinema-hint" aria-live="polite">Gulir atau klik objek 3D di meja</span>
@@ -504,7 +447,6 @@
 
               <div class="desk-story-actions">
                 <a id="showcase-cta-primary" class="desk-cta-primary" href="/masuk">Buka di Dashboard →</a>
-                <a id="showcase-cta-demo" class="desk-cta-secondary" href="/masuk?mode=daftar">Daftar gratis</a>
               </div>
             </aside>
 
@@ -513,10 +455,10 @@
                 <div id="desk-progress-fill" class="desk-progress-fill"></div>
               </div>
               <div class="desk-nav-pills">
-                <button type="button" class="desk-nav-pill" data-desk-act="overview" aria-pressed="true"><span class="desk-pill-num">00</span> Seluruh Meja</button>
-                <button type="button" class="desk-nav-pill" data-desk-act="journal" aria-pressed="false"><span class="desk-pill-num">01</span> Jurnal</button>
-                <button type="button" class="desk-nav-pill" data-desk-act="mission" aria-pressed="false"><span class="desk-pill-num">02</span> Peta Misi</button>
-                <button type="button" class="desk-nav-pill" data-desk-act="passport" aria-pressed="false"><span class="desk-pill-num">03</span> Paspor 3D</button>
+                <button type="button" class="desk-nav-pill" data-desk-act="overview" aria-pressed="true">Seluruh Meja</button>
+                <button type="button" class="desk-nav-pill" data-desk-act="journal" aria-pressed="false">Jurnal</button>
+                <button type="button" class="desk-nav-pill" data-desk-act="mission" aria-pressed="false">Peta Misi</button>
+                <button type="button" class="desk-nav-pill" data-desk-act="passport" aria-pressed="false">Paspor 3D</button>
               </div>
             </nav>
           </div>
@@ -526,12 +468,12 @@
     <section id="mulai" class="boarding-section" aria-labelledby="boarding-title">
       <div class="boarding-pass">
         <div class="boarding-main">
-          <p class="boarding-eyebrow">TIKET EKSPEDISI SAPA ASIA · 48 NEGARA · 5 KAWASAN</p>
+          <p class="boarding-eyebrow">TIKET EKSPEDISI SAPA ASIA</p>
           <h2 id="boarding-title">Siap mengecap stempel Paspor pertamamu?</h2>
           <p class="boarding-holder-line">Pemegang Tiket: <strong id="boarding-holder">Penjelajah Baru</strong></p>
           <div class="boarding-actions">
-            <a id="boarding-primary-cta" class="boarding-cta-primary" href="/masuk">Masuk / Daftar (Google &amp; Email) →</a>
-            <button id="boarding-demo-cta" class="boarding-cta-demo" type="button">Langsung Main (Akun Demo 1 Klik)</button>
+            <a id="boarding-primary-cta" class="boarding-cta-primary" href="/masuk">Masuk ke Dashboard →</a>
+            <button id="boarding-demo-cta" class="boarding-cta-demo" type="button">Coba akun demo</button>
           </div>
         </div>
         <div class="boarding-stub">
