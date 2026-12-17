@@ -1,7 +1,9 @@
 import { GOOGLE_CLIENT_ID } from './auth-config.mjs';
 
 const USERS_KEY = 'sapa-asia.users.v1';
-const SESSION_KEY = 'sapa-asia.session.v1';
+const LEGACY_SESSION_KEY = 'sapa-asia.session.v1';
+const SESSION_KEY = 'sapa-asia.session.v2';
+const DEMO_SESSION_KEY = 'sapa-asia.demo-session.v2';
 const EXPEDITION_PREFIX = 'sapa-asia.expedition.user.';
 const GOOGLE_GSI_SRC = 'https://accounts.google.com/gsi/client';
 
@@ -12,6 +14,13 @@ const DEMO_USER = {
   avatar: '',
   provider: 'demo',
   demo: true,
+};
+
+const SAMPLE_ACCOUNT = {
+  id: 'sample-raka',
+  name: 'Raka Pratama',
+  email: 'nara@sapaasia.id',
+  password: 'sapaasia123',
 };
 
 let googleScriptPromise = null;
@@ -143,8 +152,38 @@ export function loadGoogleIdentityScript() {
   return googleScriptPromise;
 }
 
+function readSessionStorage(key, fallback) {
+  try {
+    if (typeof sessionStorage === 'undefined') return readStorage(key, fallback);
+    const raw = sessionStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeSessionStorage(key, value) {
+  try {
+    if (typeof sessionStorage === 'undefined') return writeStorage(key, value);
+    sessionStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function removeSessionStorage(key) {
+  try {
+    if (typeof sessionStorage === 'undefined') removeStorage(key);
+    else sessionStorage.removeItem(key);
+  } catch {
+    // Ignore storage cleanup errors.
+  }
+}
+
 export function getCurrentUser() {
-  const session = readStorage(SESSION_KEY, null);
+  removeStorage(LEGACY_SESSION_KEY);
+  const session = readStorage(SESSION_KEY, null) ?? readSessionStorage(DEMO_SESSION_KEY, null);
   if (!session || typeof session.id !== 'string' || typeof session.name !== 'string') return null;
   return {
     id: session.id,
@@ -172,8 +211,8 @@ export async function register({ name, email, password }) {
   }
 
   const users = readStorage(USERS_KEY, []);
-  if (users.some(user => user.email === cleanEmail) || cleanEmail === DEMO_USER.email) {
-    return { ok: false, error: 'Email ini sudah terdaftar. Silakan masuk di tab Masuk.' };
+  if (users.some(user => user.email === cleanEmail) || cleanEmail === DEMO_USER.email || cleanEmail === SAMPLE_ACCOUNT.email) {
+    return { ok: false, error: 'Email ini sudah terdaftar. Silakan masuk di halaman Masuk.' };
   }
 
   const user = {
@@ -212,7 +251,23 @@ export async function login({ email, password }) {
   }
 
   const users = readStorage(USERS_KEY, []);
-  const found = users.find(user => user.email === cleanEmail);
+  let found = users.find(user => user.email === cleanEmail);
+  if (!found && cleanEmail === SAMPLE_ACCOUNT.email) {
+    if (cleanPass !== SAMPLE_ACCOUNT.password) {
+      return { ok: false, error: 'Kata sandi belum cocok. Coba periksa kembali.' };
+    }
+    found = {
+      id: SAMPLE_ACCOUNT.id,
+      name: SAMPLE_ACCOUNT.name,
+      email: SAMPLE_ACCOUNT.email,
+      avatar: '',
+      provider: 'local',
+      passHash: await hashSecret(SAMPLE_ACCOUNT.password),
+      createdAt: new Date().toISOString(),
+    };
+    users.push(found);
+    writeStorage(USERS_KEY, users);
+  }
   if (!found) {
     return { ok: false, error: 'Akun belum ditemukan. Daftar dulu, pakai Google, atau coba Akun Demo.' };
   }
@@ -277,12 +332,16 @@ export function loginWithGoogleCredential(credential) {
 }
 
 export function loginDemo() {
-  writeStorage(SESSION_KEY, DEMO_USER);
+  removeStorage(SESSION_KEY);
+  removeStorage(LEGACY_SESSION_KEY);
+  writeSessionStorage(DEMO_SESSION_KEY, DEMO_USER);
   return { ok: true, user: { ...DEMO_USER } };
 }
 
 export function logout() {
   removeStorage(SESSION_KEY);
+  removeStorage(LEGACY_SESSION_KEY);
+  removeSessionStorage(DEMO_SESSION_KEY);
   try {
     globalThis.google?.accounts?.id?.disableAutoSelect?.();
   } catch {

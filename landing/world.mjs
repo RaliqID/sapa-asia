@@ -1,5 +1,14 @@
 import { countrySlug } from './profile/slug.mjs';
-import { getCurrentUser } from './auth.mjs';
+import { getCurrentUser, logout } from './auth.mjs';
+
+if (typeof window !== 'undefined' && typeof location !== 'undefined') {
+  const bootUrl = new URL(location.href);
+  if (bootUrl.searchParams.get('logout') === '1') {
+    logout();
+    bootUrl.searchParams.delete('logout');
+    history.replaceState(history.state, '', bootUrl);
+  }
+}
 
 const naraPreference = 'sapa-asia:nara-tour:v1';
 
@@ -909,7 +918,7 @@ function startStory() {
   const currentUser = getCurrentUser();
   if (navAuthLink && currentUser) {
     navAuthLink.href = '/dashboard';
-    navAuthLink.textContent = `Dashboard · ${currentUser.name}`;
+    navAuthLink.textContent = 'Dashboard →';
   }
   const story = document.getElementById('world-story');
   const stage = document.getElementById('world-stage');

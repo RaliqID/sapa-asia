@@ -72,6 +72,15 @@ test('Google Identity Services JWT decoding, validation, and account login', asy
   assert.equal(reg.ok, true);
   assert.equal(getCurrentUser()?.provider, 'local');
 
+  // Built-in sample account works out of the box with email + password
+  logout();
+  const sampleWrong = await login({ email: 'nara@sapaasia.id', password: 'salah' });
+  assert.equal(sampleWrong.ok, false);
+  const sampleOk = await login({ email: 'nara@sapaasia.id', password: 'sapaasia123' });
+  assert.equal(sampleOk.ok, true);
+  assert.equal(getCurrentUser()?.email, 'nara@sapaasia.id');
+  assert.equal(getCurrentUser()?.demo, false);
+
   const demo = loginDemo();
   assert.equal(demo.ok, true);
   assert.equal(getCurrentUser()?.demo, true);
