@@ -22,6 +22,7 @@ const routes = new Map([
   ['/landing/auth.mjs', ['auth.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/auth-config.mjs', ['auth-config.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/auth-page.mjs', ['auth-page.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-app.mjs', ['dashboard-app.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/showcase-desk.mjs', ['showcase-desk.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/landing-interactive.mjs', ['landing-interactive.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/anatomy-flythrough.mjs', ['anatomy-flythrough.mjs', 'text/javascript; charset=utf-8']],

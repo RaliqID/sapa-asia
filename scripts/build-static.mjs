@@ -16,6 +16,7 @@ const landingFiles = [
   'auth.mjs',
   'auth-config.mjs',
   'auth-page.mjs',
+  'dashboard-app.mjs',
   'showcase-desk.mjs',
   'landing-interactive.mjs',
   'anatomy-flythrough.mjs',

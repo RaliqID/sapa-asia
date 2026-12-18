@@ -384,7 +384,8 @@ export function getSharedAsiaTerrainData() {
   return sharedTerrainPromise;
 }
 
-export async function mountWorld(canvas) {
+export async function mountWorld(canvas, options = {}) {
+  const mutePlane = Boolean(options?.mutePlane);
   const loader = new TextureLoader();
   const [shared, asiaMap] = await Promise.all([
     getSharedAsiaTerrainData(), loader.loadAsync(surfaceUrl.href),
@@ -681,7 +682,7 @@ export async function mountWorld(canvas) {
 
   // Unlock soft propeller hum automatically on the visitor's first interaction over the hero
   function unlockAudioOnGesture() {
-    if (disposed || reducedMotion.matches || planeAudio.isUserMuted() || !planeVisible) return;
+    if (mutePlane || disposed || reducedMotion.matches || planeAudio.isUserMuted() || !planeVisible) return;
     planeAudio.enable(false).then((started) => {
       if (started) {
         updatePlaneAudioSpatial();
