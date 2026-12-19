@@ -1,0 +1,889 @@
+/* ============================================================================
+   SAPA ASIA · JAPAN DEEP-DIVE SUB-PAGES (/profil/jepang/jelajah|budaya|bahasa)
+   Visual-First High-Contrast Comfort · Elevated Surfaces · Zero Textbook Walls
+   ============================================================================ */
+
+.jpt-left-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jpt-room-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(16 14 18 / .72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 248 236 / .16);
+}
+.jpt-room-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: rgb(250 243 230 / .78);
+  font: 600 .75rem / 1 var(--body);
+  letter-spacing: .03em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s ease, background-color .2s ease;
+}
+.jpt-room-link:hover { color: #ffffff; }
+.jpt-room-link.is-active {
+  background: var(--jp-vermilion);
+  color: #fffaf0;
+}
+
+/* Sub-page Full-Bleed Hero */
+.jpt-hero {
+  position: relative;
+  min-height: 70svh;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(104px, 13vh, 140px) clamp(24px, 6.5vw, 108px) clamp(52px, 7vh, 84px);
+  overflow: hidden;
+  isolation: isolate;
+  color: #fffbf2;
+}
+.jpt-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #121013;
+}
+.jpt-hero-media img {
+  width: 100%;
+  height: 114%;
+  object-fit: cover;
+  object-position: center 44%;
+  display: block;
+  transform: translate3d(0, 0, 0) scale(1.03);
+  will-change: transform;
+  transition: filter .8s ease;
+}
+body.world-jpn[data-jp-mood="morning"] .jpt-hero-media img {
+  filter: brightness(.72) contrast(1.04) saturate(1.04);
+}
+body.world-jpn[data-jp-mood="dusk"] .jpt-hero-media img {
+  filter: brightness(.56) sepia(.22) saturate(1.18) contrast(1.08);
+}
+body.world-jpn[data-jp-mood="night"] .jpt-hero-media img {
+  filter: brightness(.38) hue-rotate(185deg) saturate(.74) contrast(1.16);
+}
+.jpt-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.jpt-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(3rem, 6.2vw, 5.2rem);
+  font-weight: 400;
+  line-height: .96;
+  letter-spacing: -.02em;
+  color: #fffcf5;
+}
+.jpt-hero-lead {
+  margin: 0;
+  font-family: var(--body);
+  font-size: clamp(1.02rem, 1.35vw, 1.16rem);
+  line-height: 1.65;
+  color: rgb(255 250 240 / .9);
+  max-width: 42rem;
+}
+
+/* Main Editorial Flow Container */
+.jpt-container {
+  width: min(100% - 2 * clamp(24px, 6.5vw, 108px), 78rem);
+  margin-inline: auto;
+  padding-block: clamp(48px, 6.5vw, 88px) clamp(48px, 6vw, 84px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 7.5vw, 96px);
+}
+.jpt-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.jpt-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 44rem;
+}
+.jpt-kicker {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--jp-gold);
+}
+/* DM Sans crisp readable section headings (NO cramped serif!) */
+.jpt-section h2 {
+  margin: 0;
+  font-family: var(--body);
+  font-size: clamp(1.7rem, 3.1vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.024em;
+  color: var(--jp-ink);
+}
+.jpt-lead-copy {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--jp-muted);
+}
+
+/* ---------------- PAGE 1: JELAJAH (Visual Walk + Timeline + Gallery) ---------------- */
+.jpt-walk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: 22px;
+  align-items: start;
+}
+.jpt-walk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.jpt-walk-row {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--jp-rule);
+  background: var(--jp-surface);
+  color: var(--jp-ink);
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.jpt-walk-row:hover {
+  transform: translateX(4px);
+  border-color: var(--jp-rule-strong);
+  background: var(--jp-surface-2);
+}
+.jpt-walk-row.is-active {
+  border-color: var(--jp-gold);
+  background: var(--jp-surface-2);
+}
+.jpt-walk-num {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--jp-gold);
+}
+.jpt-walk-title {
+  font-family: var(--body);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--jp-ink);
+}
+.jpt-walk-time {
+  font-size: .78rem;
+  color: var(--jp-muted);
+  font-variant-numeric: tabular-nums;
+}
+.jpt-walk-stage {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.jpt-walk-stage .jp-photo-frame {
+  border-radius: 12px;
+}
+.jpt-walk-stage .jp-photo-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  animation: jp-soft-in .38s ease;
+}
+.jpt-walk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--jp-gold);
+}
+.jpt-walk-stage h3 {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -.016em;
+  color: var(--jp-ink);
+}
+.jpt-walk-stage p {
+  margin: 0;
+  font-size: .98rem;
+  line-height: 1.66;
+  color: var(--jp-muted);
+}
+.jpt-walk-tip {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--jp-surface-2);
+  border-left: 3px solid var(--jp-gold);
+  font-size: .9rem;
+  color: var(--jp-ink);
+}
+
+/* Elevated 4-Card Visual Timeline with Photos */
+.jpt-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.jpt-tl-item {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.jpt-tl-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--jp-gold);
+}
+.jpt-tl-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #141114;
+}
+.jpt-tl-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jpt-tl-item:hover .jpt-tl-photo img { transform: scale(1.05); }
+.jpt-tl-year-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgb(16 14 18 / .82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 248 236 / .22);
+  font-family: var(--display);
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--jp-gold);
+}
+.jpt-tl-body {
+  padding: 18px 22px 22px;
+}
+.jpt-tl-body h3 {
+  margin: 0 0 6px;
+  font-family: var(--body);
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: var(--jp-ink);
+}
+.jpt-tl-body p {
+  margin: 0;
+  font-size: .94rem;
+  line-height: 1.62;
+  color: var(--jp-muted);
+}
+
+/* Photo Gallery Grid */
+.jpt-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.jpt-gal-card {
+  margin: 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  cursor: zoom-in;
+  transition: border-color .25s ease, transform .25s ease;
+}
+.jpt-gal-card:hover {
+  border-color: var(--jp-gold);
+  transform: translateY(-3px);
+}
+.jpt-gal-card .jp-photo-frame { border-radius: 10px; }
+.jpt-gal-card .jp-photo-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jpt-gal-card:hover .jp-photo-frame img { transform: scale(1.04); }
+.jpt-gal-card figcaption {
+  padding: 12px 4px 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: .82rem;
+  color: var(--jp-muted);
+}
+.jpt-gal-card strong { color: var(--jp-ink); font-weight: 700; }
+
+/* ---------------- PAGE 2: BUDAYA (Tactile Washi Omikuji + Ojigi + Do/Don't + Food) ---------------- */
+.jpt-omikuji-stage {
+  padding: clamp(20px, 3vw, 30px);
+  border-radius: 18px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px 32px;
+  align-items: center;
+}
+.jpt-omikuji-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.jpt-omikuji-visual img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--jp-rule-strong);
+}
+.jpt-omikuji-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.jpt-omikuji-stick {
+  font-family: var(--display);
+  font-size: 2.3rem;
+  line-height: 1;
+  color: var(--jp-gold);
+}
+/* Real Tactile Ivory Washi Paper Slip (Super Crisp & Authentic!) */
+.jpt-omikuji-result {
+  padding: 24px 26px;
+  border-radius: 12px;
+  background: #f7f1e3;
+  color: #1a1816;
+  border-left: 5px solid #c2362a;
+  box-shadow: 0 14px 32px -18px rgb(0 0 0 / .6);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: jp-soft-in .35s ease;
+}
+.jpt-omikuji-result h3 {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #b82d22;
+}
+.jpt-omikuji-result p {
+  margin: 0;
+  font-size: .98rem;
+  line-height: 1.65;
+  color: #2c2926;
+}
+.jpt-omikuji-note {
+  font-size: .84rem;
+  font-weight: 600;
+  color: #6b5324;
+}
+
+/* Interactive Ojigi Angle Lab */
+.jpt-ojigi-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.jpt-tab-btn {
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--jp-rule-strong);
+  background: var(--jp-surface);
+  color: var(--jp-ink);
+  font: 600 .84rem / 1 var(--body);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.jpt-tab-btn:hover { border-color: var(--jp-gold); }
+.jpt-tab-btn.is-active {
+  background: var(--jp-vermilion);
+  border-color: var(--jp-vermilion);
+  color: #fffaf0;
+}
+.jpt-ojigi-panel {
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 18px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px 36px;
+  align-items: center;
+}
+.jpt-ojigi-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.jpt-ojigi-art {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--jp-rule-strong);
+  display: block;
+}
+.jpt-ojigi-dial {
+  position: relative;
+  width: 100%;
+  height: 104px;
+  border-left: 2px solid var(--jp-rule-strong);
+  border-bottom: 2px solid var(--jp-rule-strong);
+  display: flex;
+  align-items: flex-end;
+  padding: 10px 14px;
+}
+.jpt-ojigi-beam {
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 3px;
+  height: 86px;
+  background: var(--jp-vermilion);
+  border-radius: 999px;
+  transform-origin: bottom center;
+  transition: transform .55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jpt-ojigi-beam::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -4.5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--jp-gold);
+}
+.jpt-ojigi-readout {
+  margin-left: auto;
+  font-family: var(--display);
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--jp-gold);
+}
+.jpt-ojigi-details h3 {
+  margin: 0 0 8px;
+  font-family: var(--body);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--jp-ink);
+}
+.jpt-ojigi-details p {
+  margin: 0 0 16px;
+  font-size: .98rem;
+  line-height: 1.65;
+  color: var(--jp-muted);
+}
+.jpt-ojigi-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.jpt-ojigi-specs > div {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--jp-surface-2);
+}
+.jpt-ojigi-specs small {
+  display: block;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--jp-gold);
+  margin-bottom: 4px;
+}
+.jpt-ojigi-specs span {
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--jp-ink);
+}
+
+/* Dynamic Location Visual Banner for Do & Don't and Phrase Studio */
+.jpt-scene-banner {
+  position: relative;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--jp-rule-strong);
+  background: #141114;
+  height: 210px;
+}
+.jpt-scene-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.72) contrast(1.06);
+  animation: jp-soft-in .4s ease;
+}
+.jpt-scene-banner-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 22px 16px;
+  background: linear-gradient(180deg, transparent, rgb(12 10 13 / .9));
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.jpt-scene-banner-cap strong {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fffcf5;
+}
+.jpt-scene-banner-cap span {
+  font-size: .82rem;
+  color: var(--jp-gold);
+}
+
+/* Visual Do vs Don't Elevated Cards */
+.jpt-dodont-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.jpt-dodont-col {
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+}
+.jpt-dodont-col--do { border-top: 3px solid #63b57d; }
+.jpt-dodont-col--dont { border-top: 3px solid var(--jp-vermilion); }
+.jpt-dodont-col h3 {
+  margin: 0 0 16px;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.jpt-dodont-col--do h3 { color: #83d99d; }
+.jpt-dodont-col--dont h3 { color: #f27566; }
+.jpt-dodont-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.jpt-dodont-col li {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--jp-surface-2);
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--jp-ink);
+}
+.jpt-dodont-col li small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  font-size: .86rem;
+  line-height: 1.52;
+  color: var(--jp-muted);
+}
+
+/* Culinary Elevated Photo Cards */
+.jpt-food-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.jpt-food-item {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.jpt-food-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--jp-gold);
+}
+.jpt-food-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #141114;
+}
+.jpt-food-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jpt-food-item:hover .jpt-food-photo img { transform: scale(1.05); }
+.jpt-food-body {
+  padding: 18px 22px 22px;
+}
+.jpt-food-jp {
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--jp-gold);
+  letter-spacing: .1em;
+}
+.jpt-food-item h3 {
+  margin: 5px 0 8px;
+  font-family: var(--body);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--jp-ink);
+}
+.jpt-food-item p {
+  margin: 0;
+  font-size: .94rem;
+  line-height: 1.6;
+  color: var(--jp-muted);
+}
+
+/* ---------------- PAGE 3: BAHASA (Elevated Phrase Cards + Roleplay + Goshuin) ---------------- */
+.jpt-phrase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.jpt-phrase-row {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 28px;
+  align-items: center;
+  transition: border-color .2s ease;
+}
+.jpt-phrase-row:hover { border-color: var(--jp-rule-strong); }
+.jpt-phrase-script {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--jp-ink);
+  margin-bottom: 4px;
+}
+.jpt-phrase-reading {
+  font-size: .96rem;
+  font-weight: 700;
+  color: var(--jp-gold);
+}
+.jpt-phrase-meaning {
+  font-size: .94rem;
+  line-height: 1.55;
+  color: var(--jp-muted);
+  margin-top: 4px;
+}
+.jpt-phrase-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jpt-speak-btn {
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--jp-vermilion);
+  color: #fffaf0;
+  font: 700 .8rem / 1 var(--body);
+  cursor: pointer;
+  transition: opacity .2s ease;
+}
+.jpt-speak-btn:hover { opacity: .88; }
+
+/* Interactive Roleplay Card (Crisp DM Sans, Zero Cramped Serif!) */
+.jpt-roleplay-wrap {
+  padding: clamp(24px, 3.4vw, 36px);
+  border-radius: 18px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.jpt-rp-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--jp-gold);
+}
+.jpt-rp-prompt {
+  margin: 0;
+  font-family: var(--body);
+  font-size: clamp(1.22rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--jp-ink);
+  max-width: 54ch;
+}
+.jpt-rp-header-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.jpt-rp-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--jp-rule-strong);
+  display: block;
+}
+@media (max-width: 760px) {
+  .jpt-rp-header-grid { grid-template-columns: 1fr; }
+}
+
+.jpt-rp-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.jpt-rp-opt {
+  padding: 18px 20px;
+  border: 1px solid var(--jp-rule-strong);
+  border-radius: 12px;
+  background: var(--jp-surface-2);
+  color: var(--jp-ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color .2s ease, transform .18s ease, background-color .2s ease;
+}
+.jpt-rp-opt:hover {
+  border-color: var(--jp-gold);
+  transform: translateY(-2px);
+}
+.jpt-rp-opt.is-right {
+  border-color: #63b57d;
+  background: rgb(99 181 125 / .16);
+}
+.jpt-rp-opt.is-wrong {
+  border-color: var(--jp-vermilion);
+  background: rgb(224 79 61 / .16);
+}
+.jpt-rp-opt strong { font-size: 1.08rem; font-weight: 700; color: var(--jp-ink); }
+.jpt-rp-opt span { font-size: .86rem; color: var(--jp-muted); }
+.jpt-rp-feedback {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--jp-surface-2);
+  border-left: 3px solid var(--jp-gold);
+  font-size: .95rem;
+  line-height: 1.62;
+  color: var(--jp-ink);
+  animation: jp-soft-in .3s ease;
+}
+
+/* Bottom Inter-Room Pager */
+.jpt-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.jpt-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  text-decoration: none;
+  color: var(--jp-ink);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.jpt-pager-link:hover {
+  border-color: var(--jp-gold);
+  transform: translateY(-2px);
+}
+.jpt-pager-link--next { text-align: right; }
+.jpt-pager-link small {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--jp-gold);
+}
+.jpt-pager-link strong {
+  font-family: var(--body);
+  font-size: 1.22rem;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .jpt-walk-grid,
+  .jpt-timeline,
+  .jpt-gallery-grid,
+  .jpt-omikuji-stage,
+  .jpt-ojigi-panel,
+  .jpt-ojigi-specs,
+  .jpt-dodont-grid,
+  .jpt-food-grid,
+  .jpt-phrase-row,
+  .jpt-rp-options,
+  .jpt-pager {
+    grid-template-columns: 1fr;
+  }
+  .jpt-room-switcher { display: none; }
+}

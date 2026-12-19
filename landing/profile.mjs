@@ -210,7 +210,7 @@ function countryMap(country, point) {
   </svg>`;
 }
 
-function pageTemplate({ title, back, body }) {
+function pageTemplate({ title, back, body, extraHead = '' }) {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -219,7 +219,7 @@ function pageTemplate({ title, back, body }) {
   <meta name="theme-color" content="#17342b">
   <title>${html(title)} · Sapa Asia</title>
   <link rel="stylesheet" href="/landing/profile/profile.css">
-  <script type="module" src="/landing/profile/phrase-audio.mjs"></script>
+  <script type="module" src="/landing/profile/phrase-audio.mjs"></script>${extraHead}
 </head>
 <body>
   <a class="skip-link" href="#profil-utama">Lewati ke profil</a>
@@ -399,9 +399,13 @@ export async function renderCountryProfile(slug) {
     }) };
   }
   const [editorial, completeIds] = await Promise.all([countryEditorial(country), getCompleteIds()]);
+  const extraHead = country.id === 'JPN'
+    ? '\n  <link rel="stylesheet" href="/landing/profile/japan-world.css">\n  <script type="module" src="/landing/profile/japan-world.mjs"></script>'
+    : '';
   return { status: 200, html: pageTemplate({
     title: country.name,
     back: `/landing/?negara=${country.id}#tujuan`,
     body: countryBody(country, editorial, completeIds),
+    extraHead,
   }) };
 }

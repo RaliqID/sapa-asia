@@ -892,14 +892,16 @@ export async function mountWorld(canvas, options = {}) {
     if (audioLabel) audioLabel.textContent = on ? 'Suara aktif' : 'Suara pesawat';
   }
 
+  let externalAudioMuted = false;
+
   function updatePlaneAudioSpatial() {
     if (!planeAudio.isActive()) return;
     expeditionPlane.getPosition(planePos);
     planeNdc.copy(planePos).project(camera);
     const dist = camera.position.distanceTo(planePos);
-    const proximity = MathUtils.clamp(1 - (dist - 16) / 36, 0.15, 1);
-    const scrollFade = 1 - MathUtils.smoothstep(progress, 0.78, 1) * 0.72;
-    const visibleFactor = planeVisible && !document.hidden ? scrollFade : 0;
+    const proximity = MathUtils.clamp(1 - (dist - 14) / 38, 0.22, 1);
+    const scrollFade = interactiveOrbit ? 0.92 : (1 - MathUtils.smoothstep(progress, 0.78, 1) * 0.72);
+    const visibleFactor = planeVisible && !document.hidden && !externalAudioMuted ? scrollFade : 0;
     planeAudio.updateSpatial({
       pan: planeNdc.x * 0.82,
       proximity,
@@ -917,12 +919,13 @@ export async function mountWorld(canvas, options = {}) {
     syncAudioButton();
   });
 
-  // Unlock soft propeller hum automatically on the visitor's first interaction over the hero
+  // Unlock soft propeller hum automatically on the visitor's first interaction over the hero/atlas
   function unlockAudioOnGesture() {
-    if (mutePlane || disposed || reducedMotion.matches || planeAudio.isUserMuted() || !planeVisible) return;
+    if (mutePlane || disposed || reducedMotion.matches || planeAudio.isUserMuted() || !planeVisible || externalAudioMuted) return;
     planeAudio.enable(false).then((started) => {
       if (started) {
         updatePlaneAudioSpatial();
+        syncAudioButton();
         window.removeEventListener('pointerdown', unlockAudioOnGesture);
         window.removeEventListener('keydown', unlockAudioOnGesture);
         window.removeEventListener('wheel', unlockAudioOnGesture);
@@ -952,7 +955,8 @@ export async function mountWorld(canvas, options = {}) {
     }
 
     if (interactiveOrbit) {
-      const ok = 1 - Math.exp(-dt * 9.5);
+      // Smooth, weighty fluid-head inertia when orbiting/zooming the continent
+      const ok = 1 - Math.exp(-dt * 5.2);
       orbitYaw += (orbitYawTarget - orbitYaw) * ok;
       orbitPitch += (orbitPitchTarget - orbitPitch) * ok;
       orbitZoom += (orbitZoomTarget - orbitZoom) * ok;
@@ -972,7 +976,7 @@ export async function mountWorld(canvas, options = {}) {
     let prevPinchMidY = 0;
 
     function applyPanDelta(dx, dy) {
-      const panScale = 0.026 * MathUtils.clamp(orbitZoomTarget, 0.3, 1.15);
+      const panScale = 0.017 * MathUtils.clamp(orbitZoomTarget, 0.3, 1.15);
       const yaw = orbitYawTarget;
       const cosY = Math.cos(yaw);
       const sinY = Math.sin(yaw);
@@ -1029,9 +1033,11 @@ export async function mountWorld(canvas, options = {}) {
       if (dragMode === 'pan') {
         applyPanDelta(dx, dy);
       } else if (dragMode === 'orbit') {
-        orbitYawTarget -= dx * 0.0056;
+        // Deliberate, weighty diorama rotation (less twitchy when zoomed in too)
+        const zoomSense = MathUtils.lerp(0.68, 1.0, MathUtils.clamp(orbitZoomTarget, 0.25, 1.0));
+        orbitYawTarget -= dx * 0.0024 * zoomSense;
         // Clamp pitch offset so camera stays strictly above the clouds & cliffs (18deg..69deg)
-        orbitPitchTarget = MathUtils.clamp(orbitPitchTarget - dy * 0.0044, -0.44, 0.46);
+        orbitPitchTarget = MathUtils.clamp(orbitPitchTarget - dy * 0.0020 * zoomSense, -0.44, 0.46);
       }
       if (reducedMotion.matches) {
         orbitYaw = orbitYawTarget;
@@ -1061,7 +1067,7 @@ export async function mountWorld(canvas, options = {}) {
       if (disposed) return;
       e.preventDefault();
       const delta = MathUtils.clamp(e.deltaY, -180, 180);
-      const factor = Math.exp(delta * 0.00125);
+      const factor = Math.exp(delta * 0.00085);
       const minZ = focusedCountry ? 0.45 : 0.24;
       const maxZ = focusedCountry ? 1.55 : 1.18;
       orbitZoomTarget = MathUtils.clamp(orbitZoomTarget * factor, minZ, maxZ);
@@ -1202,9 +1208,8 @@ export async function mountWorld(canvas, options = {}) {
       const nextId = id || null;
       if (focusedCountry === nextId && (nextId === null || zoomHasTarget)) return;
       focusedCountry = nextId;
-      if (interactiveOrbit) {
-        orbitYawTarget = 0;
-        orbitPitchTarget = 0;
+      if (interactiveOrbit && focusedCountry) {
+        // Preserve the user's current yaw & pitch so zoom flies straight in from their current angle!
         orbitZoomTarget = 1;
         orbitPanTarget.set(0, 0);
         notifyOrbitIfChanged();
@@ -1225,6 +1230,10 @@ export async function mountWorld(canvas, options = {}) {
     },
     resetOrbit,
     isOrbitModified,
+    setAudioPaused(paused) {
+      externalAudioMuted = Boolean(paused);
+      updatePlaneAudioSpatial();
+    },
     getCountrySilhouette(id) {
       if (!countries || disposed) return '';
       if (!silhouetteCache.has(id)) silhouetteCache.set(id, countrySilhouette(countries.ringsFor(id), project));

@@ -8,6 +8,7 @@ const host = '127.0.0.1';
 const compress = promisify(gzip);
 const profileCardPath = /^\/landing\/profile\/data\/([A-Z]{3})\.json$/;
 const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp)$/;
+const countryPhotoPath = /^\/landing\/(media\/countries\/[A-Z]{3}\.webp)$/;
 const routes = new Map([
   ['/landing/', ['world.html', 'text/html; charset=utf-8']],
   ['/landing/world.html', ['world.html', 'text/html; charset=utf-8']],
@@ -32,6 +33,7 @@ const routes = new Map([
   ['/landing/world-country-geometry.mjs', ['world-country-geometry.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-table.mjs', ['expedition-table.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-data.mjs', ['expedition-data.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/asia-facts.mjs', ['asia-facts.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/media/expedition-poster.webp', ['media/expedition-poster.webp', 'image/webp']],
   ['/landing/media/expedition-route.webp', ['media/expedition-route.webp', 'image/webp']],
   ['/landing/media/expedition-desk.glb', ['media/expedition-desk.glb', 'model/gltf-binary']],
@@ -40,6 +42,10 @@ const routes = new Map([
   ['/landing/profile/slug.mjs', ['profile/slug.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/profile/phrase-audio.mjs', ['profile/phrase-audio.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/profile/profile.css', ['profile/profile.css', 'text/css; charset=utf-8']],
+  ['/landing/profile/japan-world.css', ['profile/japan-world.css', 'text/css; charset=utf-8']],
+  ['/landing/profile/japan-world.mjs', ['profile/japan-world.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/profile/japan-topic.css', ['profile/japan-topic.css', 'text/css; charset=utf-8']],
+  ['/landing/profile/japan-topic-app.mjs', ['profile/japan-topic-app.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/profile/asakusa.jpg', ['profile/asakusa.jpg', 'image/jpeg']],
   ['/landing/vendor/asia-relief-cap.mjs', ['vendor/asia-relief-cap.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-elevation.json', ['world-elevation.json', 'application/json; charset=utf-8']],
@@ -55,12 +61,12 @@ const routes = new Map([
   ['/landing/media/asia-landcover.jpg', ['media/asia-landcover.jpg', 'image/jpeg']],
   ['/landing/media/asia-natural-earth.webp', ['media/asia-natural-earth.webp', 'image/webp']],
   ['/landing/media/asia-rock.jpg', ['media/asia-rock.jpg', 'image/jpeg']],
-  ['/landing/media/regions/taj-mahal.jpg', ['media/regions/taj-mahal.jpg', 'image/jpeg']],
-  ['/landing/media/regions/himalaya-nepal.jpg', ['media/regions/himalaya-nepal.jpg', 'image/jpeg']],
-  ['/landing/media/regions/paro-bhutan.jpg', ['media/regions/paro-bhutan.jpg', 'image/jpeg']],
-  ['/landing/media/regions/registan-uzbekistan.jpg', ['media/regions/registan-uzbekistan.jpg', 'image/jpeg']],
-  ['/landing/media/regions/almaty-kazakhstan.jpg', ['media/regions/almaty-kazakhstan.jpg', 'image/jpeg']],
-  ['/landing/media/regions/tianshan-kyrgyzstan.jpg', ['media/regions/tianshan-kyrgyzstan.jpg', 'image/jpeg']],
+  ['/landing/media/regions/taj-mahal.webp', ['media/regions/taj-mahal.webp', 'image/webp']],
+  ['/landing/media/regions/himalaya-nepal.webp', ['media/regions/himalaya-nepal.webp', 'image/webp']],
+  ['/landing/media/regions/paro-bhutan.webp', ['media/regions/paro-bhutan.webp', 'image/webp']],
+  ['/landing/media/regions/registan-uzbekistan.webp', ['media/regions/registan-uzbekistan.webp', 'image/webp']],
+  ['/landing/media/regions/almaty-kazakhstan.webp', ['media/regions/almaty-kazakhstan.webp', 'image/webp']],
+  ['/landing/media/regions/tianshan-kyrgyzstan.webp', ['media/regions/tianshan-kyrgyzstan.webp', 'image/webp']],
   ['/landing/favicon.ico', ['favicon.ico', 'image/x-icon']],
   ['/favicon.ico', ['favicon.ico', 'image/x-icon']],
   ['/assets/geo/country-catalog.json', ['../assets/geo/country-catalog.json', 'application/json; charset=utf-8']],
@@ -150,6 +156,24 @@ export async function startPreviewServer({ port = 0 } = {}) {
     }
 
     if (pathname === '/profil' || pathname?.startsWith('/profil/')) {
+      const jpTopic = /^\/profil\/jepang\/(jelajah|budaya|bahasa)\/?$/.exec(pathname)?.[1];
+      if (jpTopic) {
+        try {
+          const { renderJapanTopicPage } = await import('./profile/japan-topics.mjs');
+          const rendered = renderJapanTopicPage(jpTopic);
+          if (rendered) {
+            response.writeHead(rendered.status, {
+              'Content-Type': 'text/html; charset=utf-8',
+              'Content-Length': Buffer.byteLength(rendered.html),
+            });
+            response.end(request.method === 'HEAD' ? undefined : rendered.html);
+            return;
+          }
+        } catch {
+          response.writeHead(500).end();
+          return;
+        }
+      }
       const slug = /^\/profil\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(pathname)?.[1] ?? '';
       try {
         const { renderCountryProfile } = await import('./profile.mjs');
@@ -202,7 +226,10 @@ export async function startPreviewServer({ port = 0 } = {}) {
     }
 
     const photo = profilePhotoPath.exec(pathname)?.[1];
-    const route = photo ? [photo, 'image/webp'] : routes.get(pathname);
+    const countryPhoto = countryPhotoPath.exec(pathname)?.[1];
+    const route = photo
+      ? [photo, 'image/webp']
+      : (countryPhoto ? [countryPhoto, 'image/webp'] : routes.get(pathname));
     if (!route) {
       response.writeHead(404).end();
       return;

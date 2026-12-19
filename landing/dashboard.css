@@ -792,7 +792,8 @@ button, input { font: inherit; color: inherit; }
   box-shadow: var(--shadow-md);
   transition: background-color .16s ease, border-color .16s ease, color .16s ease;
 }
-.clean-view-btn:hover {
+.clean-view-btn:hover,
+.clean-view-btn[aria-pressed="true"] {
   background: #1b3b30;
   border-color: var(--brass);
   color: var(--brass);
@@ -1063,7 +1064,7 @@ button, input { font: inherit; color: inherit; }
   right: 18px;
   bottom: 18px;
   width: min(432px, calc(100vw - 36px));
-  z-index: 20;
+  z-index: 26;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -1073,7 +1074,7 @@ button, input { font: inherit; color: inherit; }
 
 .atlas-inspector.is-country-open {
   width: min(388px, calc(100vw - 36px));
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 /* Compact Floating Next-Mission Dock (Does NOT cut off the 3D Asia Map!) */
@@ -1207,10 +1208,17 @@ button, input { font: inherit; color: inherit; }
 
 .inspector-photo-wrap {
   position: relative;
-  aspect-ratio: 16 / 9;
+  height: 228px;
   background: #132a22;
   overflow: hidden;
   flex-shrink: 0;
+}
+.inspector-photo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(14 31 25 / .28) 0%, transparent 42%, rgb(14 31 25 / .46) 100%);
 }
 .inspector-photo-wrap img {
   width: 100%;
@@ -1222,6 +1230,7 @@ button, input { font: inherit; color: inherit; }
   position: absolute;
   top: 10px;
   right: 10px;
+  z-index: 2;
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -1236,6 +1245,7 @@ button, input { font: inherit; color: inherit; }
   position: absolute;
   left: 12px;
   bottom: 10px;
+  z-index: 2;
   padding: 4px 10px;
   border-radius: 999px;
   background: rgb(19 42 34 / .9);
@@ -1246,11 +1256,162 @@ button, input { font: inherit; color: inherit; }
   text-transform: uppercase;
 }
 
-.inspector-body {
-  padding: 16px 18px 18px;
+.inspector-visit-pill {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .22);
+  background: rgb(19 42 34 / .84);
+  color: #e4efe9;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+/* Cartographic Emerald-Brass Map Plate Header for 42 Non-Photo Countries */
+.inspector-plate {
+  position: relative;
+  height: 122px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 52% 48%, rgb(41 92 73 / .72) 0%, #163329 58%, #0e221b 100%);
+  border-bottom: 1px solid var(--line);
+}
+.inspector-plate-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .22;
+  background-image:
+    linear-gradient(to right, rgb(234 179 84 / .36) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(234 179 84 / .36) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.inspector-plate-svg {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  height: 76%;
+  overflow: visible;
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / .34));
+}
+.inspector-plate-svg path {
+  fill: rgb(234 179 84 / .24);
+  stroke: #f3c874;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.inspector-plate-iso {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgb(234 179 84 / .65);
+}
+
+.inspector-meta-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.meta-fact-pill {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 1px;
+  min-width: 0;
+}
+.meta-fact-pill small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.meta-fact-pill strong {
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inspector-etiquette {
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--brass-border);
+  background: var(--brass-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.etiquette-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass-text);
+}
+.inspector-etiquette p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #3e2e16;
+  line-height: 1.45;
+}
+
+.inspector-neighbors {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.neighbors-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.neighbors-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.neighbor-chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.neighbor-chip:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.inspector-body {
+  padding: 13px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
 
 .inspector-head {

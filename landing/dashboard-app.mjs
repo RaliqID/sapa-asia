@@ -1,4 +1,5 @@
 import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
+import { ASIA_FACTS, getCountryPhoto } from './asia-facts.mjs';
 import {
   changeLocalPassword,
   getCurrentUser,
@@ -276,11 +277,12 @@ function loadExtras(userId) {
     return {
       savedPhrases: Array.isArray(raw.savedPhrases) ? raw.savedPhrases : [],
       masteredCards: Array.isArray(raw.masteredCards) ? raw.masteredCards : [],
+      visitedCountries: Array.isArray(raw.visitedCountries) ? raw.visitedCountries : [],
       bestStreak: Number(raw.bestStreak) || 0,
       drillCorrect: Number(raw.drillCorrect) || 0,
     };
   } catch {
-    return { savedPhrases: [], masteredCards: [], bestStreak: 0, drillCorrect: 0 };
+    return { savedPhrases: [], masteredCards: [], visitedCountries: [], bestStreak: 0, drillCorrect: 0 };
   }
 }
 
@@ -458,7 +460,7 @@ function bootDashboard() {
     for (const c of expeditionCountries) {
       if (progress[c.id]?.journal) set.add(c.id);
     }
-    return [...set].filter(id => id in FEATURED_LAB);
+    return [...set].filter(id => id in FEATURED_LAB || id in ASIA_FACTS);
   }
 
   // ================================================================
@@ -469,82 +471,10 @@ function bootDashboard() {
   let pinRafId = 0;
   let arrivalPlayed = false;
 
-  function renderAtlasPinsDom() {
-    if (!atlasPinsLayer) return;
-    atlasPinsLayer.innerHTML = DRILL_ITEMS.map(item => {
-      const expEntry = progress[item.id];
-      const isFlagship = Boolean(expEntry);
-      const isDone = Boolean(expEntry?.stamped);
-      const badge = isFlagship ? (isDone ? '✓' : `${countCountryDone(expEntry)}/4`) : '';
-      return `
-        <button
-          type="button"
-          class="map-pin${isFlagship ? '' : ' map-pin--audio'}${isDone ? ' is-done' : ''}"
-          data-map-pin="${item.id}"
-          aria-label="Zoom ke ${escapeHtml(item.name)} di Peta 3D"
-        >
-          <span class="map-pin-dot" aria-hidden="true"></span>
-          <span>${escapeHtml(item.name)}</span>
-          ${badge ? `<span class="map-pin-badge">${escapeHtml(badge)}</span>` : ''}
-        </button>
-      `;
-    }).join('');
-
-    atlasPinsLayer.querySelectorAll('[data-map-pin]').forEach(btn => {
-      btn.addEventListener('click', event => {
-        event.stopPropagation();
-        void selectMapCountry(btn.dataset.mapPin);
-      });
-    });
-  }
-
-  function updatePinPositions() {
-    if (!world3D || !atlasPinsLayer || state.view !== 'atlas') return;
-    const showPins = prefs.showMapPins && !state.selectedMapId && !state.cleanView;
-    atlasPinsLayer.hidden = !showPins;
-    if (!showPins) return;
-    const stageRect = atlasStage.getBoundingClientRect();
-    const buttons = atlasPinsLayer.querySelectorAll('[data-map-pin]');
-    for (const btn of buttons) {
-      const item = FEATURED_LAB[btn.dataset.mapPin];
-      if (!item?.coords) continue;
-      const pt = world3D.projectCountryPoint(item.coords[0], item.coords[1]);
-      if (!pt) {
-        btn.style.opacity = '0';
-        btn.style.pointerEvents = 'none';
-        continue;
-      }
-      const [ox, oy] = item.pinOffset || [0, 0];
-      let x = pt.x - stageRect.left + ox;
-      const y = pt.y - stageRect.top + oy;
-      const rightLimit = stageRect.width - 24 - btn.offsetWidth * 0.5;
-      if (x > rightLimit) x = rightLimit;
-      const inside = x > 20 && y > 20 && y < stageRect.height - 20;
-      btn.style.opacity = inside ? '1' : '0';
-      btn.style.pointerEvents = inside ? 'auto' : 'none';
-      btn.style.transform = `translate3d(${(x - btn.offsetWidth * 0.5).toFixed(1)}px, ${(y - btn.offsetHeight - 6).toFixed(1)}px, 0)`;
-    }
-  }
-
-  function stopPinLoop() {
-    if (pinRafId) {
-      cancelAnimationFrame(pinRafId);
-      pinRafId = 0;
-    }
-  }
-
-  function startPinLoop() {
-    if (pinRafId || !world3D || state.view !== 'atlas') return;
-    const loop = () => {
-      pinRafId = 0;
-      if (!world3D || state.view !== 'atlas') return;
-      updatePinPositions();
-      if (!state.selectedMapId) {
-        pinRafId = requestAnimationFrame(loop);
-      }
-    };
-    pinRafId = requestAnimationFrame(loop);
-  }
+  function renderAtlasPinsDom() {}
+  function updatePinPositions() {}
+  function stopPinLoop() {}
+  function startPinLoop() {}
 
   async function ensureAtlas3D() {
     if (world3D) {
@@ -562,7 +492,7 @@ function bootDashboard() {
     worldInitPromise = (async () => {
       try {
         world3D = await mountWorld(atlasCanvas, {
-          mutePlane: true,
+          mutePlane: false,
           interactiveOrbit: true,
           onOrbitChange: () => renderAtlasHud(),
         });
@@ -642,6 +572,10 @@ function bootDashboard() {
     }
   });
 
+  atlasInspector?.addEventListener('pointerenter', () => {
+    if (atlasHoverTip) atlasHoverTip.hidden = true;
+  });
+
   atlasCanvas.addEventListener('pointerleave', () => {
     state.hoveredMapId = null;
     atlasCanvas.classList.remove('is-hovering');
@@ -663,6 +597,7 @@ function bootDashboard() {
   async function selectMapCountry(countryId) {
     state.selectedMapId = countryId || null;
     state.regionListOpen = false;
+    if (atlasHoverTip) atlasHoverTip.hidden = true;
     if (state.view !== 'atlas') setView('atlas');
     world3D?.setActiveCountry(state.selectedMapId);
     world3D?.focusCountry(state.selectedMapId);
@@ -978,32 +913,68 @@ function bootDashboard() {
     }
     if (state.selectedMapId !== countryId) return;
 
-    const photoSrc = cardData?.photo?.src || lab?.photo || '';
-    const photoAlt = cardData?.photo?.alt || cat.name;
-    const summary = cardData?.summary
-      || `${cat.name} berada di kawasan ${cat.region}. Buka profil lengkapnya untuk melihat peta detail, posisi geografis, dan catatan kawasan.`;
+    const fact = ASIA_FACTS[countryId] || null;
+    if (!extras.visitedCountries.includes(countryId)) {
+      extras.visitedCountries = [...extras.visitedCountries, countryId];
+      persistExtras();
+    }
+    const visitedCount = extras.visitedCountries.length;
+    const totalAtlas = state.catalog.length || 48;
+
+    const photoSrc = cardData?.photo?.src || lab?.photo || getCountryPhoto(countryId);
+    const photoAlt = cardData?.photo?.alt || `Pemandangan ikonik ${cat.name}`;
+    const silhouettePath = !photoSrc ? (world3D?.getCountrySilhouette?.(countryId) || '') : '';
+    const greeting = lab || fact;
+    const summary = cardData?.summary || fact?.summary
+      || `${cat.name} berada di kawasan ${cat.region}.`;
+    const etiquette = lab?.etiquette || fact?.etiquette || '';
+    const capital = fact?.capital || '';
+    const language = fact?.language || '';
     const saved = extras.savedPhrases.includes(countryId);
     const coords = Array.isArray(cat.labelCoordinates)
       ? `${Math.abs(cat.labelCoordinates[1]).toFixed(1)}° ${cat.labelCoordinates[1] >= 0 ? 'LU' : 'LS'} · ${Math.abs(cat.labelCoordinates[0]).toFixed(1)}° BT`
       : '';
+    const neighborIds = (fact?.neighbors || [])
+      .filter(id => id !== countryId && state.catalogById.has(id))
+      .slice(0, 3);
 
     atlasInspector.innerHTML = `
       <div class="inspector-card">
         ${photoSrc ? `
           <div class="inspector-photo-wrap">
-            <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(photoAlt)}">
+            <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(photoAlt)}" decoding="async">
             <span class="inspector-photo-badge">${escapeHtml(cat.region)}</span>
+            <span class="inspector-visit-pill">Atlas ${visitedCount}/${totalAtlas}</span>
             <button type="button" class="inspector-close-btn" id="insp-close-btn" aria-label="Reset zoom peta">&#10005;</button>
           </div>
-        ` : ''}
+        ` : `
+          <div class="inspector-plate">
+            <div class="inspector-plate-grid" aria-hidden="true"></div>
+            ${silhouettePath ? `
+              <svg class="inspector-plate-svg" viewBox="0 0 160 100" aria-hidden="true">
+                <path d="${silhouettePath}" />
+              </svg>
+            ` : ''}
+            <span class="inspector-plate-iso" aria-hidden="true">${escapeHtml(countryId)}</span>
+            <span class="inspector-photo-badge">${escapeHtml(cat.region)}</span>
+            <span class="inspector-visit-pill">Atlas ${visitedCount}/${totalAtlas}</span>
+            <button type="button" class="inspector-close-btn" id="insp-close-btn" aria-label="Reset zoom peta">&#10005;</button>
+          </div>
+        `}
         <div class="inspector-body">
           <div class="inspector-head">
             <div>
               <h1 class="inspector-title">${escapeHtml(cat.name)}</h1>
-              <p class="inspector-sub">${escapeHtml(cat.region)}${coords ? ` · ${escapeHtml(coords)}` : ''}</p>
+              <p class="inspector-sub">${coords ? escapeHtml(coords) : escapeHtml(cat.region)}</p>
             </div>
-            ${!photoSrc ? `<button type="button" class="cta-secondary" style="padding:5px 10px;" id="insp-close-btn" aria-label="Reset zoom">&#10005;</button>` : ''}
           </div>
+
+          ${(capital || language) ? `
+            <div class="inspector-meta-pills">
+              ${capital ? `<span class="meta-fact-pill"><small>Ibu Kota</small><strong>${escapeHtml(capital)}</strong></span>` : ''}
+              ${language ? `<span class="meta-fact-pill"><small>Bahasa</small><strong>${escapeHtml(language)}</strong></span>` : ''}
+            </div>
+          ` : ''}
 
           ${entry ? `
             <div class="mini-mission-dots">
@@ -1016,17 +987,10 @@ function bootDashboard() {
 
           <p class="inspector-desc">${escapeHtml(summary)}</p>
 
-          ${lab ? `
-            <div class="audio-hero-card">
-              <div>
-                <span class="audio-hero-label">Sapaan Lokal</span>
-                <strong class="audio-hero-script" style="font-size:24px;">${escapeHtml(lab.script)}</strong>
-                <span class="audio-hero-reading">${escapeHtml(lab.reading)} · “${escapeHtml(lab.meaning)}”</span>
-              </div>
-              <button type="button" class="audio-play-btn" id="insp-speak-btn">
-                ${SPEAKER_ICON}
-                <span>Dengar</span>
-              </button>
+          ${etiquette ? `
+            <div class="inspector-etiquette">
+              <span class="etiquette-kicker">Etika Lokal</span>
+              <p>${escapeHtml(etiquette)}</p>
             </div>
           ` : ''}
 
@@ -1035,36 +999,38 @@ function bootDashboard() {
               <button type="button" class="cta-primary" id="insp-open-desk">
                 ${entry?.stamped ? 'Ulangi Misi di Meja 3D' : 'Mainkan Misi di Meja 3D'} &#8594;
               </button>
+              <a class="cta-secondary" href="${escapeHtml(slugHref)}">
+                Buka Profil Lengkap ${escapeHtml(cat.name)} &#8599;
+              </a>
             ` : `
               <a class="cta-primary" href="${escapeHtml(slugHref)}">
                 Buka Profil Lengkap ${escapeHtml(cat.name)} &#8599;
               </a>
             `}
-            <div class="inspector-actions-row">
-              ${lab ? `
-                <button type="button" class="cta-secondary" id="insp-save-phrase">
-                  ${saved ? '✓ Tersimpan' : '+ Simpan Frasa'}
-                </button>
-              ` : ''}
-              ${exp ? `
-                <a class="cta-secondary" href="${escapeHtml(slugHref)}">Profil &#8599;</a>
-              ` : `
-                <button type="button" class="cta-secondary" id="insp-go-practice">Latihan 6 Bahasa</button>
-              `}
-            </div>
           </div>
+
+          ${neighborIds.length ? `
+            <div class="inspector-neighbors">
+              <span class="neighbors-label">Jelajah sekitar</span>
+              <div class="neighbors-row">
+                ${neighborIds.map(nid => {
+                  const nc = state.catalogById.get(nid);
+                  return `<button type="button" class="neighbor-chip" data-jump-neighbor="${nid}">${escapeHtml(nc?.name || nid)} &#8594;</button>`;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
         </div>
       </div>
     `;
 
     document.getElementById('insp-close-btn')?.addEventListener('click', () => void selectMapCountry(null));
     document.getElementById('insp-speak-btn')?.addEventListener('click', event => {
-      if (lab) speak(lab.script, lab.lang, event.currentTarget);
+      if (greeting) speak(greeting.script, greeting.lang, event.currentTarget);
     });
     document.getElementById('insp-open-desk')?.addEventListener('click', () => {
       setView('desk', { countryId });
     });
-    document.getElementById('insp-go-practice')?.addEventListener('click', () => setView('practice'));
     document.getElementById('insp-save-phrase')?.addEventListener('click', () => {
       if (extras.savedPhrases.includes(countryId)) {
         extras.savedPhrases = extras.savedPhrases.filter(id => id !== countryId);
@@ -1074,6 +1040,9 @@ function bootDashboard() {
       persistExtras();
       renderTopStats();
       void renderAtlasInspector();
+    });
+    atlasInspector.querySelectorAll('[data-jump-neighbor]').forEach(btn => {
+      btn.addEventListener('click', () => void selectMapCountry(btn.dataset.jumpNeighbor));
     });
   }
 
@@ -2016,12 +1985,14 @@ function bootDashboard() {
           ${savedIds.length ? `
             <div class="phrase-list">
               ${savedIds.map(id => {
-                const lab = FEATURED_LAB[id];
+                const lab = FEATURED_LAB[id] || ASIA_FACTS[id];
+                const cname = lab?.name || state.catalogById.get(id)?.name || id;
+                if (!lab) return '';
                 return `
                   <div class="phrase-item">
                     <div class="phrase-item-copy">
                       <strong>${escapeHtml(lab.script)} <span style="font-weight:600;color:var(--mint);font-size:13px;">${escapeHtml(lab.reading)}</span></strong>
-                      <span>${escapeHtml(lab.name)} · “${escapeHtml(lab.meaning)}”</span>
+                      <span>${escapeHtml(cname)} · “${escapeHtml(lab.meaning)}”</span>
                     </div>
                     <button type="button" class="audio-mini-btn" data-vault-speak="${escapeHtml(lab.script)}" data-vault-lang="${escapeHtml(lab.lang)}" aria-label="Putar ${escapeHtml(lab.reading)}">${SPEAKER_ICON}</button>
                   </div>
@@ -2205,18 +2176,21 @@ function bootDashboard() {
 
     if (viewName === 'atlas') {
       stopDeskLoop();
+      world3D?.setAudioPaused?.(false);
       renderAtlasHud();
       void renderAtlasInspector();
       if (!shouldAnimate) requestAnimationFrame(() => void ensureAtlas3D());
     } else if (viewName === 'desk') {
       if (state.cleanView) setCleanView(false);
       stopPinLoop();
+      world3D?.setAudioPaused?.(true);
       renderDeskView();
       if (!shouldAnimate) requestAnimationFrame(() => void ensureDesk3D());
     } else {
       if (state.cleanView) setCleanView(false);
       stopPinLoop();
       stopDeskLoop();
+      world3D?.setAudioPaused?.(true);
       renderPracticeView();
     }
     renderTopStats();
@@ -2437,13 +2411,6 @@ function bootDashboard() {
 
         <div class="toggle-row">
           <div class="toggle-copy">
-            <strong>Pin Negara di Peta 3D</strong>
-          </div>
-          <button type="button" class="switch-btn" role="switch" aria-checked="${prefs.showMapPins ? 'true' : 'false'}" data-pref-toggle="showMapPins" aria-label="Pin Negara di Peta 3D"></button>
-        </div>
-
-        <div class="toggle-row">
-          <div class="toggle-copy">
             <strong>Panduan Singkat Nara</strong>
           </div>
           <button type="button" class="switch-btn" role="switch" aria-checked="${prefs.showNaraGuide ? 'true' : 'false'}" data-pref-toggle="showNaraGuide" aria-label="Panduan Singkat Nara"></button>
@@ -2573,6 +2540,7 @@ function bootDashboard() {
       }
       extras.savedPhrases = [];
       extras.masteredCards = [];
+      extras.visitedCountries = [];
       extras.bestStreak = 0;
       extras.drillCorrect = 0;
       state.drillStreak = 0;
