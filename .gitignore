@@ -30,3 +30,9 @@ build/
 tmp/
 temp/
 *.tmp
+
+# Local AI skills & tooling
+.agents/
+anti-slop/
+.antislop-pixel/
+skills-lock.json

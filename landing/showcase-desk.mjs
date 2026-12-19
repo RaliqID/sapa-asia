@@ -1,0 +1,408 @@
+import { createExpeditionView } from './expedition-table.mjs';
+import { getCurrentUser } from './auth.mjs';
+
+const showcaseItems = {
+  journal: {
+    eyebrow: '01 / 03 · Jurnal Budaya & Bahasa',
+    title: 'Catatan tempat, etika lokal, dan frasa penting',
+    body: 'Setiap destinasi dibuka lewat catatan visual tentang tempat bersejarah, kebiasaan sopan santun setempat, dan ungkapan harian bersumber yang siap dipraktikkan di Dashboard.',
+  },
+  mission: {
+    eyebrow: '02 / 03 · Peta Misi & Dialog Nara',
+    title: 'Simulasi percakapan dan penjelajahan rute 3D',
+    body: 'Di dalam Dashboard, kamu akan berdialog dengan warga lokal dan memandu Nara melintasi titik-titik peta 3D untuk mengenal kehidupan sehari-hari tiap kota.',
+  },
+  passport: {
+    eyebrow: '03 / 03 · Paspor & Stempel Kayu 3D',
+    title: 'Rekam jejak perjalananmu di Paspor Asia',
+    body: 'Setiap negara yang selesai dijelajahi membuka cap stempel kayu 3D di atas meja. Koleksi stempel dan progres belajarmu tersimpan rapi di akunmu.',
+  },
+};
+
+const actScrollTargets = {
+  overview: 0.02,
+  journal: 0.34,
+  mission: 0.63,
+  passport: 0.90,
+};
+
+const desktopKeyframes = [
+  { p: 0.00, pos: [0, 9.2, 10.2], look: [0, 0.05, 0.25] },
+  { p: 0.14, pos: [0, 8.9, 9.8], look: [0, 0.05, 0.25] },
+  { p: 0.34, pos: [-1.45, 5.15, 5.15], look: [-2.15, 0.12, 0.18] },
+  { p: 0.44, pos: [-1.25, 5.15, 5.15], look: [-2.05, 0.12, 0.18] },
+  { p: 0.62, pos: [1.55, 4.9, 5.15], look: [1.15, 0.14, -0.05] },
+  { p: 0.72, pos: [1.65, 4.9, 5.15], look: [1.22, 0.14, -0.05] },
+  { p: 0.88, pos: [5.15, 5.1, 5.15], look: [4.75, 0.18, 0.12] },
+  { p: 1.00, pos: [5.15, 5.1, 5.15], look: [4.75, 0.18, 0.12] },
+];
+
+const mobileKeyframes = [
+  { p: 0.00, pos: [0, 10.6, 11.4], look: [0, 0.05, 0.95] },
+  { p: 0.14, pos: [0, 10.2, 11.0], look: [0, 0.05, 0.95] },
+  { p: 0.34, pos: [-2.85, 6.2, 6.2], look: [-3.05, 0.12, 1.15] },
+  { p: 0.44, pos: [-2.85, 6.2, 6.2], look: [-3.05, 0.12, 1.15] },
+  { p: 0.62, pos: [0.18, 6.0, 6.1], look: [0.18, 0.14, 0.95] },
+  { p: 0.72, pos: [0.18, 6.0, 6.1], look: [0.18, 0.14, 0.95] },
+  { p: 0.88, pos: [3.85, 6.0, 6.1], look: [3.85, 0.18, 1.05] },
+  { p: 1.00, pos: [3.85, 6.0, 6.1], look: [3.85, 0.18, 1.05] },
+];
+
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+function smoothstep(t) {
+  const c = clamp(t, 0, 1);
+  return c * c * (3 - 2 * c);
+}
+
+function sampleKeyframes(frames, p) {
+  if (p <= frames[0].p) return { pos: frames[0].pos, look: frames[0].look };
+  for (let i = 0; i < frames.length - 1; i++) {
+    const a = frames[i];
+    const b = frames[i + 1];
+    if (p <= b.p) {
+      const span = Math.max(0.0001, b.p - a.p);
+      const t = smoothstep((p - a.p) / span);
+      return {
+        pos: [
+          a.pos[0] + (b.pos[0] - a.pos[0]) * t,
+          a.pos[1] + (b.pos[1] - a.pos[1]) * t,
+          a.pos[2] + (b.pos[2] - a.pos[2]) * t,
+        ],
+        look: [
+          a.look[0] + (b.look[0] - a.look[0]) * t,
+          a.look[1] + (b.look[1] - a.look[1]) * t,
+          a.look[2] + (b.look[2] - a.look[2]) * t,
+        ],
+      };
+    }
+  }
+  const last = frames[frames.length - 1];
+  return { pos: last.pos, look: last.look };
+}
+
+function actFromProgress(p) {
+  if (p < 0.18) return 'overview';
+  if (p < 0.47) return 'journal';
+  if (p < 0.75) return 'mission';
+  return 'passport';
+}
+
+function mountShowcaseDesk() {
+  const section = document.getElementById('perjalanan');
+  const host = document.getElementById('expedition-scene');
+  const canvas = document.getElementById('expedition-canvas');
+  const panel = document.getElementById('showcase-panel');
+  if (!section || !host || !canvas || !panel) return;
+
+  const user = getCurrentUser();
+  const ctaPrimary = document.getElementById('showcase-cta-primary');
+  const ctaDemo = document.getElementById('showcase-cta-demo');
+  if (user) {
+    if (ctaPrimary) {
+      ctaPrimary.href = '/dashboard';
+      ctaPrimary.textContent = `Buka Dashboard (${user.name}) →`;
+    }
+    if (ctaDemo) ctaDemo.hidden = true;
+  }
+
+  const introBanner = document.getElementById('desk-intro-banner');
+  const eyebrow = document.getElementById('showcase-eyebrow');
+  const title = document.getElementById('showcase-title');
+  const body = document.getElementById('showcase-body');
+  const hoverBadge = document.getElementById('desk-hover-badge');
+  const progressFill = document.getElementById('desk-progress-fill');
+  const restampBtn = document.getElementById('desk-restamp-btn');
+  const navPills = [...section.querySelectorAll('[data-desk-act]')];
+  const artifacts = [...panel.querySelectorAll('[data-artifact]')];
+  const routeSteps = [...panel.querySelectorAll('[data-route-step]')];
+  const hotspots = [...host.querySelectorAll('[data-hotspot]')];
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  let scrollProgress = 0;
+  let currentAct = 'overview';
+  let activeDetail = 'journal';
+  let activeRouteIdx = 0;
+  let hovered3D = null;
+  let pointerAim = { x: 0, y: 0 };
+  let view;
+  let visible = false;
+  let pending = false;
+  let fallback = false;
+  let rafId = 0;
+  let lastTick = 0;
+  let cachedHeaderH = 68;
+
+  function readHeaderH() {
+    const h = document.querySelector('.site-header');
+    cachedHeaderH = h ? h.offsetHeight : 68;
+  }
+  readHeaderH();
+
+  function renderUI(act, p) {
+    if (progressFill) {
+      progressFill.style.transform = `scaleX(${clamp(0.04 + p * 0.96, 0.04, 1).toFixed(4)})`;
+    }
+
+    if (act === 'mission') {
+      const sub = clamp((p - 0.49) / 0.22, 0, 1);
+      const stepIdx = sub < 0.34 ? 0 : (sub < 0.7 ? 1 : 2);
+      if (stepIdx !== activeRouteIdx) {
+        activeRouteIdx = stepIdx;
+        for (const li of routeSteps) {
+          li.dataset.active = String(Number(li.dataset.routeStep) === stepIdx);
+        }
+      }
+    }
+
+    if (act === currentAct) return;
+    const prevAct = currentAct;
+    currentAct = act;
+
+    if (introBanner) {
+      introBanner.dataset.visible = String(act === 'overview');
+    }
+    panel.dataset.act = act;
+
+    if (act !== 'overview' && act in showcaseItems) {
+      activeDetail = act;
+      const item = showcaseItems[act];
+      if (eyebrow) eyebrow.textContent = item.eyebrow;
+      if (title) title.textContent = item.title;
+      if (body) body.textContent = item.body;
+      for (const art of artifacts) {
+        art.hidden = art.dataset.artifact !== act;
+      }
+    }
+
+    for (const pill of navPills) {
+      pill.setAttribute('aria-pressed', String(pill.dataset.deskAct === act));
+    }
+    for (const hs of hotspots) {
+      hs.dataset.active = String(hs.dataset.hotspot === act);
+    }
+
+    if (act === 'passport' && prevAct !== 'passport') {
+      view?.triggerStamp?.();
+      ensureLoop();
+    }
+  }
+
+  function sync3D() {
+    if (!view) return;
+    const frames = window.innerWidth <= 760 ? mobileKeyframes : desktopKeyframes;
+    const customCamera = sampleKeyframes(frames, scrollProgress);
+    const missionStep = currentAct === 'mission'
+      ? clamp((scrollProgress - 0.49) / 0.22, 0, 1) * 2
+      : (currentAct === 'passport' ? 2 : 0);
+
+    view.setTargets({
+      activity: activeDetail,
+      missionStep,
+      overview: currentAct === 'overview',
+      hover: hovered3D,
+      pointerAim,
+      customCamera,
+    });
+    ensureLoop();
+  }
+
+  function updateFromScroll() {
+    const rect = section.getBoundingClientRect();
+    const travel = Math.max(1, section.offsetHeight - (window.innerHeight - cachedHeaderH));
+    scrollProgress = clamp((cachedHeaderH - rect.top) / travel, 0, 1);
+    const nextAct = actFromProgress(scrollProgress);
+    renderUI(nextAct, scrollProgress);
+    sync3D();
+  }
+
+  function scrollToAct(act) {
+    const targetP = actScrollTargets[act];
+    if (targetP === undefined) return;
+    const travel = Math.max(1, section.offsetHeight - (window.innerHeight - cachedHeaderH));
+    const secTop = section.getBoundingClientRect().top + window.scrollY;
+    const targetY = Math.max(0, secTop - cachedHeaderH + targetP * travel);
+    window.scrollTo({ top: targetY, behavior: motion.matches ? 'auto' : 'smooth' });
+    if (act === 'passport') {
+      window.setTimeout(() => {
+        view?.triggerStamp?.();
+        ensureLoop();
+      }, motion.matches ? 20 : 380);
+    }
+  }
+
+  function tick(now) {
+    rafId = 0;
+    if (!visible || !view) return;
+    const dt = lastTick ? Math.min(0.05, (now - lastTick) / 1000) : 0.016;
+    lastTick = now;
+    const keepGoing = view.step(dt, motion.matches, now / 1000);
+    host.dataset.deskRender = 'ready';
+    if (keepGoing && visible) rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureLoop() {
+    if (!visible || !view || rafId) return;
+    lastTick = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  section.addEventListener('click', event => {
+    const pill = event.target.closest('[data-desk-act]');
+    if (pill) {
+      scrollToAct(pill.dataset.deskAct);
+      return;
+    }
+    const hs = event.target.closest('[data-hotspot]');
+    if (hs) {
+      scrollToAct(hs.dataset.hotspot);
+    }
+  }, { signal });
+
+  restampBtn?.addEventListener('click', () => {
+    view?.triggerStamp?.();
+    ensureLoop();
+  }, { signal });
+
+  const labels = {
+    journal: 'Klik 3D: Fokus ke Jurnal',
+    mission: 'Klik 3D: Fokus ke Peta Misi',
+    passport: 'Klik 3D: Fokus ke Paspor',
+    stamp: 'Klik 3D: Tekan Stempel Kayu',
+  };
+
+  canvas.addEventListener('pointermove', event => {
+    if (!view || event.pointerType === 'touch') return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      pointerAim = {
+        x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        y: ((event.clientY - rect.top) / rect.height) * 2 - 1,
+      };
+    }
+    const hit = view.pickObject(event.clientX, event.clientY);
+    hovered3D = hit;
+    canvas.style.cursor = hit ? 'pointer' : 'grab';
+    if (hoverBadge) hoverBadge.textContent = hit ? labels[hit] : 'Gulir atau klik objek 3D di meja';
+    sync3D();
+  }, { signal });
+
+  canvas.addEventListener('pointerleave', () => {
+    hovered3D = null;
+    pointerAim = { x: 0, y: 0 };
+    canvas.style.cursor = '';
+    if (hoverBadge) hoverBadge.textContent = 'Gulir atau klik objek 3D di meja';
+    sync3D();
+  }, { signal });
+
+  canvas.addEventListener('click', event => {
+    if (!view) return;
+    const hit = view.pickObject(event.clientX, event.clientY);
+    if (!hit) return;
+    if (hit === 'stamp') {
+      if (currentAct === 'passport') {
+        view.triggerStamp();
+        ensureLoop();
+      } else {
+        scrollToAct('passport');
+      }
+      return;
+    }
+    scrollToAct(hit);
+  }, { signal });
+
+  let scrollScheduled = false;
+  function onScroll() {
+    if (!visible || scrollScheduled) return;
+    scrollScheduled = true;
+    requestAnimationFrame(() => {
+      scrollScheduled = false;
+      updateFromScroll();
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true, signal });
+  window.addEventListener('resize', () => {
+    readHeaderH();
+    if (visible) updateFromScroll();
+  }, { passive: true, signal });
+
+  function release() {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    view?.dispose();
+    view = undefined;
+  }
+
+  function showPoster() {
+    fallback = true;
+    release();
+    host.dataset.deskRender = 'poster';
+  }
+
+  async function reveal(entry) {
+    visible = entry.isIntersecting;
+    if (!visible) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      return;
+    }
+    updateFromScroll();
+    if (fallback) return;
+    if (view) {
+      view.resize();
+      sync3D();
+      return;
+    }
+    if (pending) return;
+    pending = true;
+    try {
+      const mounted = await createExpeditionView(host, canvas, { cinema: true });
+      if (signal.aborted || fallback) {
+        mounted.dispose();
+        return;
+      }
+      view = mounted;
+      view.resize();
+      updateFromScroll();
+    } catch {
+      if (!signal.aborted) showPoster();
+    } finally {
+      pending = false;
+    }
+  }
+
+  const sizeObserver = new ResizeObserver(() => {
+    if (!view || !visible) return;
+    view.resize();
+    sync3D();
+  });
+  sizeObserver.observe(host);
+  const intersection = new IntersectionObserver(([entry]) => void reveal(entry), {
+    rootMargin: '120px 0px',
+  });
+  intersection.observe(section);
+
+  motion.addEventListener('change', () => sync3D(), { signal });
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    showPoster();
+  }, { signal });
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) return;
+    controller.abort();
+    sizeObserver.disconnect();
+    intersection.disconnect();
+    release();
+  }, { signal });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', mountShowcaseDesk, { once: true });
+} else {
+  mountShowcaseDesk();
+}
