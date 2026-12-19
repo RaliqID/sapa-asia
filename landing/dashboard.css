@@ -385,6 +385,273 @@ button, input { font: inherit; color: inherit; }
 .atlas-stage[data-atlas-state="loading"] .atlas-poster,
 .atlas-stage[data-atlas-state="poster"] .atlas-poster { opacity: 1; }
 
+/* Live 3D-Projected Destination Pins Right Over Asia */
+.atlas-pins-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.map-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 999px;
+  border: 1.5px solid rgb(255 255 255 / .92);
+  background: rgb(19 42 34 / .92);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgb(12 28 22 / .32);
+  transform: translate3d(-999px, -999px, 0);
+  transition: background-color .16s ease, border-color .16s ease, opacity .2s ease;
+}
+.map-pin:hover {
+  background: #1d4437;
+  border-color: var(--brass);
+  z-index: 3;
+}
+.map-pin--audio {
+  background: rgb(255 255 255 / .95);
+  color: var(--ink);
+  border-color: var(--line-strong);
+  font-size: 11px;
+  padding: 4px 9px 4px 6px;
+}
+.map-pin--audio:hover {
+  background: #ffffff;
+  border-color: var(--accent);
+}
+.map-pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 0 3px rgb(234 179 84 / .28);
+  flex-shrink: 0;
+}
+.map-pin.is-done .map-pin-dot {
+  background: #4cd4a3;
+  box-shadow: 0 0 0 3px rgb(76 212 163 / .28);
+}
+.map-pin--audio .map-pin-dot {
+  background: var(--mint);
+  box-shadow: none;
+}
+.map-pin-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--brass);
+}
+.map-pin.is-done .map-pin-badge { color: #8be2c5; }
+
+/* Personal Explorer Greeting Pill (Top-Left) */
+.explorer-welcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 9px;
+  border-radius: 999px;
+  background: var(--chrome-soft);
+  color: #ffffff;
+  border: 1px solid rgb(255 255 255 / .14);
+  box-shadow: var(--shadow-md);
+}
+.explorer-rank-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgb(234 179 84 / .18);
+  border: 1px solid rgb(234 179 84 / .55);
+  color: var(--brass);
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.explorer-welcome-text {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 12.5px;
+}
+.explorer-welcome-text strong { color: #ffffff; font-weight: 700; }
+.explorer-welcome-text span { color: var(--brass); font-size: 11.5px; font-weight: 600; }
+
+/* Papan Ekspedisi Harian (Right Command Card on Initial Dashboard Entry) */
+.command-head {
+  padding: 16px 18px 14px;
+  background: linear-gradient(135deg, #132a22 0%, #1b3d31 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.command-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.command-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.command-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.04;
+  color: #ffffff;
+}
+.command-xp-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .16);
+  overflow: hidden;
+}
+.command-xp-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4cd4a3, #eab354);
+  transition: width .35s ease;
+}
+.command-xp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #cfe0d9;
+}
+
+.quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.quest-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+.quest-row:hover { border-color: var(--accent); background: #ffffff; }
+.quest-row.is-done {
+  border-color: var(--mint-border);
+  background: var(--mint-bg);
+}
+.quest-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+.quest-row.is-done .quest-check {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #ffffff;
+}
+.quest-label {
+  flex: 1;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.quest-row.is-done .quest-label {
+  color: var(--mint);
+}
+.quest-progress {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.quest-row.is-done .quest-progress { color: var(--mint); }
+
+.mission-route-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mission-route-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .16s ease, transform .14s ease;
+}
+.mission-route-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.mission-route-thumb {
+  width: 48px;
+  height: 36px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.mission-route-copy {
+  flex: 1;
+  min-width: 0;
+}
+.mission-route-copy strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.mission-route-copy small {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.section-micro-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 2px 0 -4px;
+}
+
 .atlas-hover-tip {
   position: fixed;
   z-index: 35;
@@ -400,7 +667,7 @@ button, input { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
-/* Top-Left Region Filter Bar & Popover Country List */
+/* Top-Left Region Filter Bar + Clean Full View Trigger */
 .atlas-top-hud {
   position: absolute;
   top: 16px;
@@ -410,7 +677,85 @@ button, input { font: inherit; color: inherit; }
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  max-width: calc(100% - 440px);
+  max-width: calc(100% - 36px);
+  transition: opacity .28s ease, transform .28s ease;
+}
+
+.atlas-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.clean-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .16);
+  background: var(--chrome-soft);
+  color: #f4f7f5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.clean-view-btn:hover {
+  background: #1b3b30;
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.clean-exit-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .22);
+  background: rgb(19 42 34 / .76);
+  color: #f4f7f5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgb(0 0 0 / .24);
+  opacity: .52;
+  transition: opacity .2s ease, background-color .18s ease, border-color .18s ease;
+}
+.clean-exit-btn:hover,
+.clean-exit-btn:focus-visible {
+  opacity: 1;
+  background: #132a22;
+  border-color: var(--brass);
+}
+
+/* ================================================================
+   CLEAN 3D FULL VIEW MODE (100vw x 100svh, ZERO UI CLUTTER)
+   ================================================================ */
+.dash-shell.is-clean-view {
+  grid-template-rows: 1fr;
+}
+.dash-shell.is-clean-view .dash-topbar {
+  display: none;
+}
+.dash-shell.is-clean-view .atlas-stage {
+  min-height: 100svh;
+}
+.dash-shell.is-clean-view .atlas-top-hud,
+.dash-shell.is-clean-view .atlas-bottom-hud,
+.dash-shell.is-clean-view .atlas-inspector,
+.dash-shell.is-clean-view .atlas-pins-layer {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 .region-bar {
@@ -488,7 +833,7 @@ button, input { font: inherit; color: inherit; }
 .region-country-btn:hover { background: var(--surface-raised); }
 .region-country-btn.is-selected { background: var(--mint-bg); color: var(--mint); }
 
-/* Bottom-Left Nara Contextual Guide + Flagship Quick Dock */
+/* Bottom-Left Compact Nara Contextual Cue */
 .atlas-bottom-hud {
   position: absolute;
   left: 18px;
@@ -497,25 +842,25 @@ button, input { font: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 9px;
-  max-width: calc(100% - 440px);
+  gap: 8px;
+  max-width: min(460px, calc(100% - 420px));
+  transition: opacity .28s ease;
 }
 
 .atlas-nara-pill {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 9px 13px 9px 10px;
-  border-radius: 14px;
+  gap: 10px;
+  padding: 8px 13px 8px 9px;
+  border-radius: 999px;
   background: var(--chrome-soft);
   color: #f4f7f5;
   border: 1px solid rgb(255 255 255 / .14);
   box-shadow: var(--shadow-lg);
-  max-width: 560px;
 }
 .atlas-nara-pill img {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   object-fit: cover;
   object-position: top center;
@@ -525,20 +870,21 @@ button, input { font: inherit; color: inherit; }
 .atlas-nara-copy {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 0;
   min-width: 0;
 }
 .atlas-nara-copy strong {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--brass);
+  line-height: 1.2;
 }
 .atlas-nara-copy span {
-  font-size: 12.5px;
+  font-size: 12px;
   color: #eef5f2;
-  line-height: 1.38;
+  line-height: 1.32;
 }
 
 .atlas-reset-btn {
@@ -555,56 +901,142 @@ button, input { font: inherit; color: inherit; }
 }
 .atlas-reset-btn:hover { background: var(--brass); color: var(--brass-ink); }
 
-.atlas-quick-dock {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.dock-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: rgb(255 255 255 / .95);
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: transform .14s ease, border-color .16s ease, background-color .16s ease;
-}
-.dock-chip:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
-}
-.dock-chip.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-.dock-chip-meta {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--mint);
-}
-.dock-chip.is-active .dock-chip-meta { color: var(--brass); }
-
-/* Right Floating Interactive Country Mission Card */
+/* Right Floating Area: Compact Bottom-Right Dock when idle; Full Country Card when zoomed */
 .atlas-inspector {
   position: absolute;
   top: 16px;
   right: 18px;
   bottom: 18px;
-  width: min(392px, calc(100vw - 36px));
+  width: min(432px, calc(100vw - 36px));
   z-index: 20;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: flex-end;
   pointer-events: none;
+  transition: opacity .28s ease;
 }
+
+.atlas-inspector.is-country-open {
+  width: min(388px, calc(100vw - 36px));
+  justify-content: flex-start;
+}
+
+/* Compact Floating Next-Mission Dock (Does NOT cut off the 3D Asia Map!) */
+.mission-mini-dock {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.quest-popover {
+  padding: 13px 14px;
+  border-radius: 15px;
+  border: 1px solid var(--line-strong);
+  background: rgb(255 255 255 / .97);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quest-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mission-dock-bar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px 9px 9px;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: rgb(255 255 255 / .96);
+  box-shadow: var(--shadow-lg);
+}
+
+.mission-dock-thumb {
+  width: 52px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.mission-dock-copy {
+  flex: 1;
+  min-width: 0;
+}
+.mission-dock-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.mission-dock-title {
+  display: block;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mission-dock-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.mission-dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dock-quest-btn {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dock-quest-btn:hover,
+.dock-quest-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.dock-play-btn {
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dock-play-btn:hover { background: var(--accent-hover); }
 
 .inspector-card {
   pointer-events: auto;
@@ -1376,6 +1808,15 @@ button, input { font: inherit; color: inherit; }
     flex-direction: column;
     background: var(--bg);
   }
+  .dash-shell.is-clean-view .atlas-stage {
+    min-height: 100svh;
+  }
+  .dash-shell.is-clean-view .atlas-canvas,
+  .dash-shell.is-clean-view .atlas-poster {
+    position: fixed;
+    inset: 0;
+    height: 100svh;
+  }
   .atlas-canvas,
   .atlas-poster {
     position: relative;
@@ -1383,6 +1824,10 @@ button, input { font: inherit; color: inherit; }
     flex-shrink: 0;
   }
   .atlas-poster { position: absolute; top: 0; left: 0; right: 0; height: 300px; }
+  .atlas-pins-layer {
+    height: 300px;
+    bottom: auto;
+  }
   .atlas-top-hud {
     position: relative;
     top: auto;
@@ -1390,14 +1835,23 @@ button, input { font: inherit; color: inherit; }
     max-width: none;
     padding: 10px 14px 0;
   }
-  .region-bar {
+  .atlas-top-row {
     width: 100%;
+    flex-wrap: nowrap;
+  }
+  .region-bar {
+    flex: 1;
+    min-width: 0;
     border-radius: 14px;
     overflow-x: auto;
     flex-wrap: nowrap;
     scrollbar-width: none;
   }
   .region-bar::-webkit-scrollbar { display: none; }
+  .atlas-nara-pill {
+    border-radius: 14px;
+    width: 100%;
+  }
   .atlas-inspector {
     position: relative;
     top: auto;
@@ -1430,6 +1884,9 @@ button, input { font: inherit; color: inherit; }
 
 @media (max-width: 520px) {
   .mode-pill { display: none; }
+  .mission-dock-bar { flex-wrap: wrap; }
+  .mission-dock-actions { width: 100%; }
+  .mission-dock-actions > * { flex: 1; text-align: center; }
   .badge-grid,
   .passport-grid,
   .route-stepper { grid-template-columns: 1fr; }

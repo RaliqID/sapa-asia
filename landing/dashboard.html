@@ -87,30 +87,42 @@
             height="1000"
             decoding="async"
           >
+          <!-- Live Interactive Destination Pins Projected Directly onto 3D Asia -->
+          <div class="atlas-pins-layer" id="atlas-pins-layer" aria-label="Pin tujuan utama di peta 3D"></div>
           <div class="atlas-hover-tip" id="atlas-hover-tip" hidden></div>
 
-          <!-- Top-Left Floating Region Filter & Compact Country Drawer -->
+          <!-- Top-Left Floating Region Filter + Clean 3D Full View Trigger -->
           <div class="atlas-top-hud">
-            <div class="region-bar" id="atlas-region-bar" role="group" aria-label="Filter 5 kawasan Asia"></div>
+            <div class="atlas-top-row">
+              <div class="region-bar" id="atlas-region-bar" role="group" aria-label="Filter 5 kawasan Asia"></div>
+              <button type="button" class="clean-view-btn" id="atlas-clean-view-btn" aria-pressed="false" title="Lihat Peta 3D bersih tanpa UI (F)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                <span>Mode Bersih</span>
+              </button>
+            </div>
             <div class="region-list-popover" id="atlas-region-list" hidden aria-label="Daftar negara di kawasan"></div>
           </div>
 
-          <!-- Bottom-Left Floating Nara Contextual Guide + Flagship 3D Mission Dock -->
+          <!-- Minimal Exit Pill (ONLY visible in Clean 3D Full View) -->
+          <button type="button" class="clean-exit-btn" id="atlas-clean-exit-btn" hidden aria-label="Keluar dari Mode Bersih 3D">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></svg>
+            <span>Tampilkan UI · Esc</span>
+          </button>
+
+          <!-- Bottom-Left Minimal Nara Contextual Cue -->
           <div class="atlas-bottom-hud">
             <div class="atlas-nara-pill" id="atlas-nara-pill" role="status" aria-live="polite">
-              <img src="/landing/media/nara.webp" alt="Nara" width="34" height="34">
+              <img src="/landing/media/nara.webp" alt="Nara" width="32" height="32">
               <div class="atlas-nara-copy">
                 <strong id="atlas-nara-kicker">Nara · Peta 3D 48 Negara</strong>
-                <span id="atlas-nara-text">Klik negara mana pun di peta 3D atau pilih tujuan di bawah untuk zoom &amp; mulai belajar.</span>
+                <span id="atlas-nara-text">Klik negara atau pin di Peta 3D untuk zoom &amp; mulai belajar.</span>
               </div>
               <button type="button" class="atlas-reset-btn" id="atlas-reset-zoom" hidden>Reset Peta</button>
             </div>
-
-            <div class="atlas-quick-dock" id="atlas-quick-dock" aria-label="Akses cepat negara unggulan"></div>
           </div>
 
-          <!-- Right Floating Interactive Country Mission Card -->
-          <aside class="atlas-inspector" id="atlas-inspector" aria-label="Panel negara terpilih"></aside>
+          <!-- Right Floating Inspector (Compact Dock at bottom-right when idle; Country Card when zoomed) -->
+          <aside class="atlas-inspector" id="atlas-inspector" aria-label="Panel misi dan negara terpilih"></aside>
         </div>
       </section>
 

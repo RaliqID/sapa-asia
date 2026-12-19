@@ -23,6 +23,8 @@ const FEATURED_LAB = {
     name: 'Jepang',
     region: 'Asia Timur',
     city: 'Asakusa, Tokyo',
+    coords: [138.4, 36.2],
+    pinOffset: [26, 10],
     photo: '/landing/profile/asakusa.jpg',
     script: 'すみません',
     reading: 'Sumimasen',
@@ -35,6 +37,8 @@ const FEATURED_LAB = {
     name: 'Indonesia',
     region: 'Asia Tenggara',
     city: 'Borobudur & Yogyakarta',
+    coords: [113.9, -2.5],
+    pinOffset: [22, 16],
     photo: '/landing/profile/photos/IDN/borobudur.webp',
     script: 'Selamat pagi',
     reading: 'Se-la-mat pa-gi',
@@ -47,6 +51,8 @@ const FEATURED_LAB = {
     name: 'Korea Selatan',
     region: 'Asia Timur',
     city: 'Gyeongbokgung, Seoul',
+    coords: [127.8, 36.4],
+    pinOffset: [-34, -18],
     photo: '/landing/profile/photos/KOR/gyeonghoeru.webp',
     script: '감사합니다',
     reading: 'Gamsahamnida',
@@ -59,6 +65,8 @@ const FEATURED_LAB = {
     name: 'Singapura',
     region: 'Asia Tenggara',
     city: 'Botanic Gardens & Maxwell',
+    coords: [103.8, 1.35],
+    pinOffset: [-22, -12],
     photo: '/landing/profile/photos/SGP/botanic-gardens.webp',
     script: 'Terima kasih',
     reading: 'Te-ri-ma ka-sih',
@@ -71,6 +79,8 @@ const FEATURED_LAB = {
     name: 'Turki',
     region: 'Asia Barat',
     city: 'Istanbul & Selat Bosporus',
+    coords: [35.2, 39.0],
+    pinOffset: [0, -10],
     photo: '/landing/profile/photos/TUR/feri-kadikoy.webp',
     script: 'Merhaba',
     reading: 'Mer-ha-ba',
@@ -83,6 +93,8 @@ const FEATURED_LAB = {
     name: 'Yordania',
     region: 'Asia Barat',
     city: 'Petra & Siq',
+    coords: [36.5, 31.2],
+    pinOffset: [-4, 14],
     photo: '/landing/profile/photos/JOR/al-khazneh.webp',
     script: 'أهلاً وسهلاً',
     reading: 'Ahlan wa sahlan',
@@ -91,6 +103,13 @@ const FEATURED_LAB = {
     etiquette: 'Keramahan tuan rumah dijunjung tinggi di Yordania; menerima secangkir teh mint atau kopi kapulaga adalah tanda hormat.',
   },
 };
+
+function getExplorerRank(totalXp, stampedCount) {
+  if (stampedCount >= 3 || totalXp >= 300) return { title: 'Duta Budaya Asia', level: 4, nextXp: 300 };
+  if (totalXp >= 150) return { title: 'Navigator Asia', level: 3, nextXp: 300 };
+  if (totalXp >= 50) return { title: 'Penjelajah Kawasan', level: 2, nextXp: 150 };
+  return { title: 'Perintis Asia', level: 1, nextXp: 50 };
+}
 
 const DRILL_ITEMS = Object.values(FEATURED_LAB);
 
@@ -264,13 +283,15 @@ function bootDashboard() {
   // Atlas 3D refs
   const atlasStage = document.getElementById('atlas-stage');
   const atlasCanvas = document.getElementById('atlas-canvas');
+  const atlasPinsLayer = document.getElementById('atlas-pins-layer');
   const atlasHoverTip = document.getElementById('atlas-hover-tip');
   const atlasRegionBar = document.getElementById('atlas-region-bar');
   const atlasRegionList = document.getElementById('atlas-region-list');
+  const atlasCleanBtn = document.getElementById('atlas-clean-view-btn');
+  const atlasCleanExitBtn = document.getElementById('atlas-clean-exit-btn');
   const atlasNaraKicker = document.getElementById('atlas-nara-kicker');
   const atlasNaraText = document.getElementById('atlas-nara-text');
   const atlasResetZoom = document.getElementById('atlas-reset-zoom');
-  const atlasQuickDock = document.getElementById('atlas-quick-dock');
   const atlasInspector = document.getElementById('atlas-inspector');
 
   // Meja 3D refs
@@ -326,6 +347,8 @@ function bootDashboard() {
     cardCache: new Map(),
     activeRegion: 'Semua',
     regionListOpen: false,
+    cleanView: false,
+    questsOpen: false,
     selectedMapId: null, // null = panorama overview, or ISO3 like 'JPN'/'TUR'/'IND'
     hoveredMapId: null,
     // Meja 3D state
@@ -366,10 +389,89 @@ function bootDashboard() {
   }
 
   // ================================================================
-  // LIVE 3D ASIA CONTINENT MAP (world-scene.mjs)
+  // LIVE 3D ASIA CONTINENT MAP (world-scene.mjs) + PROJECTED PINS
   // ================================================================
   let world3D = null;
   let worldInitPromise = null;
+  let pinRafId = 0;
+  let arrivalPlayed = false;
+
+  function renderAtlasPinsDom() {
+    if (!atlasPinsLayer) return;
+    atlasPinsLayer.innerHTML = DRILL_ITEMS.map(item => {
+      const expEntry = progress[item.id];
+      const isFlagship = Boolean(expEntry);
+      const isDone = Boolean(expEntry?.stamped);
+      const badge = isFlagship ? (isDone ? '✓' : `${countCountryDone(expEntry)}/4`) : '';
+      return `
+        <button
+          type="button"
+          class="map-pin${isFlagship ? '' : ' map-pin--audio'}${isDone ? ' is-done' : ''}"
+          data-map-pin="${item.id}"
+          aria-label="Zoom ke ${escapeHtml(item.name)} di Peta 3D"
+        >
+          <span class="map-pin-dot" aria-hidden="true"></span>
+          <span>${escapeHtml(item.name)}</span>
+          ${badge ? `<span class="map-pin-badge">${escapeHtml(badge)}</span>` : ''}
+        </button>
+      `;
+    }).join('');
+
+    atlasPinsLayer.querySelectorAll('[data-map-pin]').forEach(btn => {
+      btn.addEventListener('click', event => {
+        event.stopPropagation();
+        void selectMapCountry(btn.dataset.mapPin);
+      });
+    });
+  }
+
+  function updatePinPositions() {
+    if (!world3D || !atlasPinsLayer || state.view !== 'atlas') return;
+    const showPins = !state.selectedMapId && !state.cleanView;
+    atlasPinsLayer.hidden = !showPins;
+    if (!showPins) return;
+    const stageRect = atlasStage.getBoundingClientRect();
+    const buttons = atlasPinsLayer.querySelectorAll('[data-map-pin]');
+    for (const btn of buttons) {
+      const item = FEATURED_LAB[btn.dataset.mapPin];
+      if (!item?.coords) continue;
+      const pt = world3D.projectCountryPoint(item.coords[0], item.coords[1]);
+      if (!pt) {
+        btn.style.opacity = '0';
+        btn.style.pointerEvents = 'none';
+        continue;
+      }
+      const [ox, oy] = item.pinOffset || [0, 0];
+      let x = pt.x - stageRect.left + ox;
+      const y = pt.y - stageRect.top + oy;
+      const rightLimit = stageRect.width - 24 - btn.offsetWidth * 0.5;
+      if (x > rightLimit) x = rightLimit;
+      const inside = x > 20 && y > 20 && y < stageRect.height - 20;
+      btn.style.opacity = inside ? '1' : '0';
+      btn.style.pointerEvents = inside ? 'auto' : 'none';
+      btn.style.transform = `translate3d(${(x - btn.offsetWidth * 0.5).toFixed(1)}px, ${(y - btn.offsetHeight - 6).toFixed(1)}px, 0)`;
+    }
+  }
+
+  function stopPinLoop() {
+    if (pinRafId) {
+      cancelAnimationFrame(pinRafId);
+      pinRafId = 0;
+    }
+  }
+
+  function startPinLoop() {
+    if (pinRafId || !world3D || state.view !== 'atlas') return;
+    const loop = () => {
+      pinRafId = 0;
+      if (!world3D || state.view !== 'atlas') return;
+      updatePinPositions();
+      if (!state.selectedMapId) {
+        pinRafId = requestAnimationFrame(loop);
+      }
+    };
+    pinRafId = requestAnimationFrame(loop);
+  }
 
   async function ensureAtlas3D() {
     if (world3D) {
@@ -379,6 +481,8 @@ function bootDashboard() {
         world3D.setActiveCountry(state.selectedMapId);
         world3D.focusCountry(state.selectedMapId);
       }
+      updatePinPositions();
+      startPinLoop();
       return;
     }
     if (worldInitPromise) return worldInitPromise;
@@ -386,13 +490,39 @@ function bootDashboard() {
       try {
         world3D = await mountWorld(atlasCanvas, { mutePlane: true });
         world3D.resize();
-        world3D.setProgress(1);
         atlasStage.dataset.atlasState = 'ready';
+
+        // Smooth cinematic arrival glide into full 3D Asia view
+        if (!arrivalPlayed && !motion.matches && !state.selectedMapId) {
+          arrivalPlayed = true;
+          const start = performance.now();
+          const duration = 850;
+          await new Promise(resolve => {
+            function glide(now) {
+              const t = Math.min(1, (now - start) / duration);
+              const eased = 1 - (1 - t) ** 3;
+              world3D.setProgress(0.84 + 0.16 * eased);
+              updatePinPositions();
+              if (t < 1 && state.view === 'atlas' && !state.selectedMapId) {
+                requestAnimationFrame(glide);
+              } else {
+                world3D.setProgress(1);
+                resolve();
+              }
+            }
+            requestAnimationFrame(glide);
+          });
+        } else {
+          world3D.setProgress(1);
+        }
+
         await world3D.countriesReady;
         if (state.selectedMapId) {
           world3D.setActiveCountry(state.selectedMapId);
           world3D.focusCountry(state.selectedMapId);
         }
+        updatePinPositions();
+        startPinLoop();
       } catch {
         atlasStage.dataset.atlasState = 'poster';
       }
@@ -420,7 +550,7 @@ function bootDashboard() {
     atlasCanvas.classList.toggle('is-hovering', Boolean(hitId));
     world3D.setActiveCountry(hitId || state.selectedMapId || null);
 
-    if (hitId && atlasHoverTip) {
+    if (hitId && atlasHoverTip && !state.cleanView) {
       const c = state.catalogById.get(hitId);
       atlasHoverTip.textContent = c ? `${c.name} · ${c.region}` : hitId;
       atlasHoverTip.style.left = `${event.clientX}px`;
@@ -456,17 +586,45 @@ function bootDashboard() {
     world3D?.setActiveCountry(state.selectedMapId);
     world3D?.focusCountry(state.selectedMapId);
     renderAtlasHud();
+    updatePinPositions();
+    if (!state.selectedMapId) startPinLoop();
     await renderAtlasInspector();
   }
+
+  function setCleanView(enabled) {
+    state.cleanView = Boolean(enabled);
+    appShell.classList.toggle('is-clean-view', state.cleanView);
+    if (atlasCleanBtn) atlasCleanBtn.setAttribute('aria-pressed', state.cleanView ? 'true' : 'false');
+    if (atlasCleanExitBtn) atlasCleanExitBtn.hidden = !state.cleanView;
+    if (atlasHoverTip && state.cleanView) atlasHoverTip.hidden = true;
+    if (state.cleanView) {
+      state.regionListOpen = false;
+      state.questsOpen = false;
+    }
+    updatePinPositions();
+    requestAnimationFrame(() => {
+      if (world3D && state.view === 'atlas') {
+        world3D.resize();
+        world3D.setProgress(1);
+        updatePinPositions();
+        if (!state.selectedMapId && !state.cleanView) startPinLoop();
+      }
+    });
+  }
+
+  atlasCleanBtn?.addEventListener('click', () => setCleanView(true));
+  atlasCleanExitBtn?.addEventListener('click', () => setCleanView(false));
 
   atlasResetZoom?.addEventListener('click', () => {
     void selectMapCountry(null);
   });
 
   // ================================================================
-  // ATLAS 3D HUD: REGION FILTER, NARA PILL, QUICK DOCK & INSPECTOR
+  // ATLAS 3D HUD: REGION FILTER, NARA PILL & FLOATING INSPECTOR
   // ================================================================
   function renderAtlasHud() {
+    renderAtlasPinsDom();
+
     // Region Filter Bar
     if (atlasRegionBar) {
       atlasRegionBar.innerHTML = REGIONS.map(reg => {
@@ -550,97 +708,104 @@ function bootDashboard() {
           ? `${selCountry.name} punya Misi Meja 3D penuh! Putar sapaan atau langsung tekan Mainkan Misi di Meja 3D.`
           : `Kamu sedang melihat ${selCountry.name} (${selCountry.region}). Klik negara lain di peta 3D atau Reset Peta.`;
       } else {
-        atlasNaraKicker.textContent = 'Nara · Peta 3D 48 Negara Asia';
-        atlasNaraText.textContent = 'Klik langsung negara mana pun di peta 3D, ketik di kotak cari atas (/), atau pilih negara unggulan di bawah.';
+        atlasNaraKicker.textContent = 'Nara · Peta 3D 48 Negara';
+        atlasNaraText.textContent = 'Klik pin atau wilayah negara di peta 3D untuk zoom, atau tekan F untuk Mode Bersih.';
       }
-    }
-
-    // Quick-Jump Flagship Chips (Zooms 3D Map Directly!)
-    if (atlasQuickDock) {
-      atlasQuickDock.innerHTML = DRILL_ITEMS.map(item => {
-        const expEntry = progress[item.id];
-        const meta = expEntry
-          ? (expEntry.stamped ? '✓ Tercap' : `${countCountryDone(expEntry)}/4`)
-          : 'Audio';
-        const active = state.selectedMapId === item.id;
-        return `
-          <button type="button" class="dock-chip${active ? ' is-active' : ''}" data-dock-country="${item.id}">
-            <span>${escapeHtml(item.name)}</span>
-            <span class="dock-chip-meta">${escapeHtml(meta)}</span>
-          </button>
-        `;
-      }).join('');
-
-      atlasQuickDock.querySelectorAll('[data-dock-country]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.dockCountry;
-          void selectMapCountry(state.selectedMapId === id ? null : id);
-        });
-      });
     }
   }
 
   async function renderAtlasInspector() {
     if (!atlasInspector) return;
+    atlasInspector.classList.toggle('is-country-open', Boolean(state.selectedMapId));
 
-    // Default overview card when no country zoomed yet -> guides straight into active mission OR map click
+    // When NO country is selected -> keep the 3D Asia Map 100% open & unobstructed!
+    // Only show a compact floating Next-Mission Dock at the bottom-right (+ expandable Daily Quests).
     if (!state.selectedMapId) {
       const nextCountry = expeditionCountries.find(c => !progress[c.id]?.stamped) || expeditionCountries[0];
       const entry = progress[nextCountry.id];
       const nextStageId = firstUnfinishedStage(entry);
       const nextStage = STAGES.find(s => s.id === nextStageId) || STAGES[0];
-      const done = countCountryDone(entry);
+      const totalXp = computeTotalXp(progress);
+      const savedCount = getSavedPhraseIds().length;
+
+      const quests = [
+        {
+          id: 'q-desk',
+          label: 'Selesaikan 1 tahap di Meja Misi 3D',
+          done: totalXp >= 20,
+          prog: totalXp >= 20 ? '1/1' : '0/1',
+          action: () => setView('desk', { countryId: nextCountry.id, stageId: nextStageId }),
+        },
+        {
+          id: 'q-drill',
+          label: 'Jawab 3 soal Latihan Kilat Audio',
+          done: extras.drillCorrect >= 3,
+          prog: `${Math.min(3, extras.drillCorrect)}/3`,
+          action: () => setView('practice'),
+        },
+        {
+          id: 'q-phrase',
+          label: 'Simpan 1 frasa negara dari Peta 3D',
+          done: savedCount >= 1,
+          prog: savedCount >= 1 ? '1/1' : '0/1',
+          action: () => void selectMapCountry('TUR'),
+        },
+      ];
+      const doneQuests = quests.filter(q => q.done).length;
 
       atlasInspector.innerHTML = `
-        <div class="inspector-card">
-          <div class="inspector-photo-wrap">
-            <img src="${escapeHtml(nextCountry.photo)}" alt="${escapeHtml(nextCountry.photoAlt)}">
-            <span class="inspector-photo-badge">Misi Aktif · ${escapeHtml(nextCountry.name)}</span>
-          </div>
-          <div class="inspector-body">
-            <div class="inspector-head">
-              <div>
-                <h1 class="inspector-title">${escapeHtml(nextStage.label)}</h1>
-                <p class="inspector-sub">${escapeHtml(nextCountry.city)} · ${done} dari 4 misi selesai</p>
+        <div class="mission-mini-dock">
+          ${state.questsOpen ? `
+            <div class="quest-popover" role="region" aria-label="Target harian ekspedisi">
+              <div class="quest-popover-head">
+                <span>Target Hari Ini · ${doneQuests}/3</span>
+                <button type="button" class="region-list-close" id="dock-close-quests" aria-label="Tutup target">&#10005;</button>
               </div>
-              <span class="tag tag--brass">${computeTotalXp(progress)} XP</span>
+              <div class="quest-list">
+                ${quests.map(q => `
+                  <button type="button" class="quest-row${q.done ? ' is-done' : ''}" data-quest-id="${q.id}">
+                    <span class="quest-check" aria-hidden="true">${q.done ? '✓' : ''}</span>
+                    <span class="quest-label">${escapeHtml(q.label)}</span>
+                    <span class="quest-progress">${escapeHtml(q.prog)}</span>
+                  </button>
+                `).join('')}
+              </div>
             </div>
+          ` : ''}
 
-            <div class="mini-mission-dots" aria-label="Progres misi ${escapeHtml(nextCountry.name)}">
-              <span class="mini-dot${entry.journal ? ' is-done' : ''}">1 Dengar</span>
-              <span class="mini-dot${entry.training ? ' is-done' : ''}">2 Susun</span>
-              <span class="mini-dot${entry.dialogue ? ' is-done' : ''}">3 Dialog</span>
-              <span class="mini-dot${entry.mission ? ' is-done' : ''}">4 Rute</span>
+          <div class="mission-dock-bar">
+            <img class="mission-dock-thumb" src="${escapeHtml(nextCountry.photo)}" alt="${escapeHtml(nextCountry.name)}">
+            <div class="mission-dock-copy">
+              <span class="mission-dock-kicker">Misi · ${escapeHtml(nextCountry.name)}</span>
+              <strong class="mission-dock-title">${escapeHtml(nextStage.label)}</strong>
+              <span class="mission-dock-sub">${countCountryDone(entry)}/4 tahap selesai</span>
             </div>
-
-            <p class="inspector-desc">
-              Klik negara mana pun di Peta 3D sebelah kiri untuk zoom wilayahnya, atau langsung lanjutkan misi interaktifmu di Meja 3D.
-            </p>
-
-            <div class="inspector-actions">
-              <button type="button" class="cta-primary" id="insp-launch-active">
-                Mainkan di Meja Misi 3D &#8594;
+            <div class="mission-dock-actions">
+              <button type="button" class="dock-quest-btn" id="dock-toggle-quests" aria-expanded="${state.questsOpen ? 'true' : 'false'}">
+                Target ${doneQuests}/3
               </button>
-              <div class="inspector-actions-row">
-                <button type="button" class="cta-secondary" id="insp-zoom-active">
-                  Zoom ${escapeHtml(nextCountry.name)}
-                </button>
-                <button type="button" class="cta-secondary" data-nav-jump="practice">
-                  Latihan 6 Bahasa
-                </button>
-              </div>
+              <button type="button" class="dock-play-btn" id="insp-launch-active">
+                Mulai &#8594;
+              </button>
             </div>
           </div>
         </div>
       `;
 
+      document.getElementById('dock-toggle-quests')?.addEventListener('click', () => {
+        state.questsOpen = !state.questsOpen;
+        void renderAtlasInspector();
+      });
+      document.getElementById('dock-close-quests')?.addEventListener('click', () => {
+        state.questsOpen = false;
+        void renderAtlasInspector();
+      });
+      quests.forEach(q => {
+        atlasInspector.querySelector(`[data-quest-id="${q.id}"]`)?.addEventListener('click', q.action);
+      });
       document.getElementById('insp-launch-active')?.addEventListener('click', () => {
         setView('desk', { countryId: nextCountry.id, stageId: nextStageId });
       });
-      document.getElementById('insp-zoom-active')?.addEventListener('click', () => {
-        void selectMapCountry(nextCountry.id);
-      });
-      atlasInspector.querySelector('[data-nav-jump="practice"]')?.addEventListener('click', () => setView('practice'));
       return;
     }
 
@@ -1826,9 +1991,13 @@ function bootDashboard() {
       void renderAtlasInspector();
       requestAnimationFrame(() => void ensureAtlas3D());
     } else if (viewName === 'desk') {
+      if (state.cleanView) setCleanView(false);
+      stopPinLoop();
       renderDeskView();
       requestAnimationFrame(() => void ensureDesk3D());
     } else {
+      if (state.cleanView) setCleanView(false);
+      stopPinLoop();
       stopDeskLoop();
       renderPracticeView();
     }
@@ -1847,12 +2016,24 @@ function bootDashboard() {
 
     if (event.key === '/' && !isTyping) {
       event.preventDefault();
+      if (state.cleanView) setCleanView(false);
       globalSearchInput?.focus();
       return;
     }
-    if (event.key === 'Escape' && state.view === 'atlas' && state.selectedMapId) {
-      void selectMapCountry(null);
+    if ((event.key === 'f' || event.key === 'F') && !isTyping && state.view === 'atlas') {
+      event.preventDefault();
+      setCleanView(!state.cleanView);
       return;
+    }
+    if (event.key === 'Escape' && state.view === 'atlas') {
+      if (state.cleanView) {
+        setCleanView(false);
+        return;
+      }
+      if (state.selectedMapId) {
+        void selectMapCountry(null);
+        return;
+      }
     }
     if (isTyping) return;
 
