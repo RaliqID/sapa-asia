@@ -64,15 +64,16 @@
           <strong id="topbar-xp-value">0 / 300 XP</strong>
         </button>
 
-        <div class="topbar-user">
+        <button type="button" class="topbar-user-btn" id="studio-profile-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Buka profil dan opsi akun">
           <span class="topbar-user-avatar" id="studio-user-avatar" aria-hidden="true">N</span>
           <span class="topbar-user-name" id="studio-user-name">Penjelajah</span>
-          <button type="button" class="topbar-logout" id="studio-logout-btn">Keluar</button>
-        </div>
+          <svg class="topbar-user-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
       </div>
     </header>
 
     <main class="dash-main" id="app-main" tabindex="-1">
+      <div class="whip-veil" id="dash-whip-veil" aria-hidden="true"></div>
       <!-- ============================================================
            MODE 1: PETA 3D ASIA INTERAKTIF (DEFAULT HOME!)
            ============================================================ -->
@@ -210,6 +211,18 @@
       <section class="dash-view dash-view--practice" id="view-practice" data-view-panel="practice" hidden aria-label="Latihan Kilat dan Paspor Asia"></section>
     </main>
   </div>
+
+  <!-- Slide-Over User Profile & Options Studio -->
+  <div class="profile-backdrop" id="profile-drawer-backdrop" hidden></div>
+  <aside class="profile-drawer" id="profile-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="profile-drawer-title">
+    <div class="profile-drawer-head" id="profile-drawer-head"></div>
+    <nav class="profile-tabs" id="profile-tabs" role="tablist" aria-label="Menu profil dan opsi">
+      <button type="button" class="profile-tab is-active" role="tab" aria-selected="true" data-profile-tab="profile">Profil</button>
+      <button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile-tab="prefs">Preferensi</button>
+      <button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile-tab="account">Akun &amp; Data</button>
+    </nav>
+    <div class="profile-drawer-body" id="profile-drawer-body"></div>
+  </aside>
 
   <script type="module" src="/landing/dashboard-app.mjs"></script>
 </body>

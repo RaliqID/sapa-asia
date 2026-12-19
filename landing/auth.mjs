@@ -371,3 +371,48 @@ export function saveUserExpedition(userId, state) {
   const storageKey = EXPEDITION_PREFIX + (userId || 'guest');
   writeStorage(storageKey, state);
 }
+
+export function updateCurrentUserProfile({ name } = {}) {
+  const current = getCurrentUser();
+  if (!current) return { ok: false, error: 'Sesi akun tidak ditemukan.' };
+  const cleanName = String(name ?? '').trim();
+  if (cleanName.length < 2) {
+    return { ok: false, error: 'Nama panggilan minimal 2 karakter.' };
+  }
+  const updated = { ...current, name: cleanName };
+  if (current.demo) {
+    writeSessionStorage(DEMO_SESSION_KEY, updated);
+  } else {
+    writeStorage(SESSION_KEY, updated);
+    const users = readStorage(USERS_KEY, []);
+    const idx = users.findIndex(u => u.id === current.id || u.email === current.email);
+    if (idx >= 0) {
+      users[idx] = { ...users[idx], name: cleanName };
+      writeStorage(USERS_KEY, users);
+    }
+  }
+  return { ok: true, user: updated };
+}
+
+export async function changeLocalPassword({ currentPassword, newPassword } = {}) {
+  const current = getCurrentUser();
+  if (!current || current.demo || current.provider === 'google') {
+    return { ok: false, error: 'Ubah kata sandi hanya tersedia untuk akun email lokal.' };
+  }
+  const oldPass = String(currentPassword ?? '');
+  const nextPass = String(newPassword ?? '');
+  if (!oldPass) return { ok: false, error: 'Masukkan kata sandi saat ini terlebih dulu.' };
+  if (nextPass.length < 6) return { ok: false, error: 'Kata sandi baru minimal 6 karakter.' };
+
+  const users = readStorage(USERS_KEY, []);
+  const idx = users.findIndex(u => u.id === current.id || u.email === current.email);
+  if (idx < 0) return { ok: false, error: 'Data akun lokal tidak ditemukan.' };
+
+  const oldHash = await hashSecret(oldPass);
+  if (users[idx].passHash && users[idx].passHash !== oldHash) {
+    return { ok: false, error: 'Kata sandi saat ini belum cocok.' };
+  }
+  users[idx] = { ...users[idx], passHash: await hashSecret(nextPass) };
+  writeStorage(USERS_KEY, users);
+  return { ok: true };
+}

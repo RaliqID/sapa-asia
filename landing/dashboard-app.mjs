@@ -1,5 +1,12 @@
 import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
-import { getCurrentUser, loadUserExpedition, logout, saveUserExpedition } from './auth.mjs';
+import {
+  changeLocalPassword,
+  getCurrentUser,
+  loadUserExpedition,
+  logout,
+  saveUserExpedition,
+  updateCurrentUserProfile,
+} from './auth.mjs';
 import { createExpeditionView } from './expedition-table.mjs';
 import { mountWorld } from './world-scene.mjs';
 import { countrySlug } from './profile/slug.mjs';
@@ -186,34 +193,76 @@ function getCameraForStage(stageId, overview) {
     : { pos: [5.45, 5.25, 4.9], look: [4.82, 0.18, -0.48] };
 }
 
-let audioModulePromise = null;
-async function speakPhrase(text, lang, button = null) {
-  if (!text) return;
+const AVATAR_TONES = {
+  brass: { label: 'Emas', bg: '#eab354', ink: '#12261f' },
+  emerald: { label: 'Zamrud', bg: '#2aa377', ink: '#ffffff' },
+  terracotta: { label: 'Terakota', bg: '#d96c45', ink: '#ffffff' },
+  ocean: { label: 'Samudra', bg: '#4b8cc7', ink: '#ffffff' },
+};
+
+const DEFAULT_PREFS = {
+  bio: '',
+  avatarTone: 'brass',
+  favoriteRegion: 'Asia Timur',
+  dailyGoal: 2,
+  showMapPins: true,
+  showNaraGuide: true,
+  deskLighting: 'day', // 'day' | 'studio'
+  startCleanView: false,
+  defaultTab: 'atlas', // 'atlas' | 'desk' | 'practice'
+  audioRate: 0.94,
+  autoSpeak: true,
+  keyboardShortcuts: true,
+};
+
+function loadUserPrefs(userId) {
+  const key = 'sapa-asia.dashboard.prefs.v1.' + (userId || 'guest');
   try {
-    if (!audioModulePromise) audioModulePromise = import('./profile/phrase-audio.mjs');
-    const mod = await audioModulePromise;
-    if (typeof mod.speakPhrase === 'function') {
-      if (button) button.classList.add('is-speaking');
-      mod.speakPhrase(text, lang, {
-        onEnd() { button?.classList.remove('is-speaking'); },
-        onError() { button?.classList.remove('is-speaking'); },
-      });
-      window.setTimeout(() => button?.classList.remove('is-speaking'), 2400);
-      return;
-    }
+    const raw = JSON.parse(localStorage.getItem(key) || '{}') || {};
+    return {
+      ...DEFAULT_PREFS,
+      ...raw,
+      avatarTone: raw.avatarTone in AVATAR_TONES ? raw.avatarTone : DEFAULT_PREFS.avatarTone,
+      dailyGoal: [1, 2, 3].includes(Number(raw.dailyGoal)) ? Number(raw.dailyGoal) : DEFAULT_PREFS.dailyGoal,
+      deskLighting: raw.deskLighting === 'studio' ? 'studio' : 'day',
+      defaultTab: ['atlas', 'desk', 'practice'].includes(raw.defaultTab) ? raw.defaultTab : 'atlas',
+      audioRate: [0.78, 0.94, 1.08].includes(Number(raw.audioRate)) ? Number(raw.audioRate) : 0.94,
+    };
   } catch {
-    // Fallback below
+    return { ...DEFAULT_PREFS };
   }
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+}
+
+function saveUserPrefs(userId, prefs) {
+  const key = 'sapa-asia.dashboard.prefs.v1.' + (userId || 'guest');
+  try {
+    localStorage.setItem(key, JSON.stringify(prefs));
+  } catch {
+    // Ignore storage quota issues
+  }
+}
+
+function speakPhrase(text, lang, button = null, rate = 0.94) {
+  if (!text) return;
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
     try {
-      window.speechSynthesis.cancel();
+      const synth = window.speechSynthesis;
+      synth.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = lang || 'id-ID';
-      utter.rate = 0.92;
+      utter.rate = Number(rate) || 0.94;
+      const voices = synth.getVoices?.() || [];
+      const exact = utter.lang.toLowerCase();
+      const base = exact.split('-')[0];
+      const match = voices.find(v => v.lang?.toLowerCase() === exact)
+        ?? voices.find(v => v.lang?.toLowerCase().startsWith(base + '-'))
+        ?? voices.find(v => v.lang?.toLowerCase() === base);
+      if (match) utter.voice = match;
       if (button) button.classList.add('is-speaking');
       utter.onend = () => button?.classList.remove('is-speaking');
       utter.onerror = () => button?.classList.remove('is-speaking');
-      window.speechSynthesis.speak(utter);
+      synth.speak(utter);
+      window.setTimeout(() => button?.classList.remove('is-speaking'), 2800);
     } catch {
       button?.classList.remove('is-speaking');
     }
@@ -270,15 +319,21 @@ function bootDashboard() {
     practice: document.getElementById('view-practice'),
   };
 
-  // Topbar refs
+  // Topbar & Profile Drawer refs
+  const profileTriggerBtn = document.getElementById('studio-profile-btn');
   const userAvatar = document.getElementById('studio-user-avatar');
   const userName = document.getElementById('studio-user-name');
-  const logoutBtn = document.getElementById('studio-logout-btn');
   const topbarXpValue = document.getElementById('topbar-xp-value');
   const navDeskCount = document.getElementById('nav-desk-count');
   const navPhraseCount = document.getElementById('nav-phrase-count');
   const globalSearchInput = document.getElementById('global-search-input');
   const globalSearchResults = document.getElementById('global-search-results');
+
+  const profileBackdrop = document.getElementById('profile-drawer-backdrop');
+  const profileDrawer = document.getElementById('profile-drawer');
+  const profileDrawerHead = document.getElementById('profile-drawer-head');
+  const profileTabsNav = document.getElementById('profile-tabs');
+  const profileDrawerBody = document.getElementById('profile-drawer-body');
 
   // Atlas 3D refs
   const atlasStage = document.getElementById('atlas-stage');
@@ -289,6 +344,7 @@ function bootDashboard() {
   const atlasRegionList = document.getElementById('atlas-region-list');
   const atlasCleanBtn = document.getElementById('atlas-clean-view-btn');
   const atlasCleanExitBtn = document.getElementById('atlas-clean-exit-btn');
+  const atlasNaraPill = document.getElementById('atlas-nara-pill');
   const atlasNaraKicker = document.getElementById('atlas-nara-kicker');
   const atlasNaraText = document.getElementById('atlas-nara-text');
   const atlasResetZoom = document.getElementById('atlas-reset-zoom');
@@ -317,18 +373,26 @@ function bootDashboard() {
 
   if (!appShell || !atlasStage || !atlasCanvas) return;
 
-  const displayName = user.name || 'Penjelajah';
-  if (userName) userName.textContent = displayName;
-  if (userAvatar) userAvatar.textContent = displayName.trim().charAt(0).toUpperCase() || 'N';
-  logoutBtn?.addEventListener('click', () => {
-    logout();
-    window.location.assign('/masuk');
-  });
+  let currentUser = { ...user };
+  let displayName = currentUser.name || 'Penjelajah';
+  const prefs = loadUserPrefs(currentUser.id);
+
+  function syncUserIdentityChrome() {
+    displayName = currentUser.name || 'Penjelajah';
+    const tone = AVATAR_TONES[prefs.avatarTone] || AVATAR_TONES.brass;
+    if (userName) userName.textContent = displayName;
+    if (userAvatar) {
+      userAvatar.textContent = displayName.trim().charAt(0).toUpperCase() || 'N';
+      userAvatar.style.background = tone.bg;
+      userAvatar.style.color = tone.ink;
+    }
+  }
+  syncUserIdentityChrome();
 
   const progress = normalizeProgress(
-    loadUserExpedition(user.id, expeditionCountries.map(c => c.id)),
+    loadUserExpedition(currentUser.id, expeditionCountries.map(c => c.id)),
   );
-  const extras = loadExtras(user.id);
+  const extras = loadExtras(currentUser.id);
 
   const params = new URLSearchParams(window.location.search);
   const reqCountry = params.get('negara')?.toUpperCase();
@@ -336,10 +400,16 @@ function bootDashboard() {
   const initialCountry = expeditionCountriesById.has(reqCountry) ? reqCountry : expeditionCountries[0].id;
   const initialView = ['atlas', 'desk', 'practice'].includes(reqView)
     ? reqView
-    : (expeditionCountriesById.has(reqCountry) ? 'desk' : 'atlas');
+    : (expeditionCountriesById.has(reqCountry) ? 'desk' : prefs.defaultTab);
 
   const state = {
     view: initialView,
+    // Profile drawer state
+    profileOpen: false,
+    profileTab: 'profile', // 'profile' | 'prefs' | 'account'
+    profileFeedback: null,
+    passwordFeedback: null,
+    confirmReset: false,
     // 48-country catalog & Atlas 3D state
     catalog: [],
     catalogById: new Map(),
@@ -347,7 +417,7 @@ function bootDashboard() {
     cardCache: new Map(),
     activeRegion: 'Semua',
     regionListOpen: false,
-    cleanView: false,
+    cleanView: Boolean(prefs.startCleanView && initialView === 'atlas'),
     questsOpen: false,
     selectedMapId: null, // null = panorama overview, or ISO3 like 'JPN'/'TUR'/'IND'
     hoveredMapId: null,
@@ -371,8 +441,12 @@ function bootDashboard() {
     cardFlipped: false,
   };
 
-  function persistProgress() { saveUserExpedition(user.id, progress); }
-  function persistExtras() { saveExtras(user.id, extras); }
+  function persistProgress() { saveUserExpedition(currentUser.id, progress); }
+  function persistExtras() { saveExtras(currentUser.id, extras); }
+  function persistPrefs() { saveUserPrefs(currentUser.id, prefs); }
+  function speak(text, lang, button = null) {
+    speakPhrase(text, lang, button, prefs.audioRate);
+  }
   function currentCountry() { return expeditionCountriesById.get(state.countryId) || expeditionCountries[0]; }
   function currentEntry() { return progress[state.countryId]; }
   function currentStageMeta() { return STAGES.find(s => s.id === state.stageId) || STAGES[0]; }
@@ -427,7 +501,7 @@ function bootDashboard() {
 
   function updatePinPositions() {
     if (!world3D || !atlasPinsLayer || state.view !== 'atlas') return;
-    const showPins = !state.selectedMapId && !state.cleanView;
+    const showPins = prefs.showMapPins && !state.selectedMapId && !state.cleanView;
     atlasPinsLayer.hidden = !showPins;
     if (!showPins) return;
     const stageRect = atlasStage.getBoundingClientRect();
@@ -619,45 +693,102 @@ function bootDashboard() {
     void selectMapCountry(null);
   });
 
+  // Reusable GPU sliding-pill indicator helper (used for Region Bar + Top 3-Mode Nav)
+  function syncSlidingThumb(container, activeEl, thumbClass, instant = false) {
+    if (!container || !activeEl) return;
+    let thumb = container.querySelector(`.${thumbClass}`);
+    if (!thumb) {
+      thumb = document.createElement('span');
+      thumb.className = thumbClass;
+      thumb.setAttribute('aria-hidden', 'true');
+      container.prepend(thumb);
+    }
+    const left = activeEl.offsetLeft;
+    const width = activeEl.offsetWidth;
+    if (width < 1) return;
+    if (instant || motion.matches) {
+      thumb.style.transition = 'none';
+      thumb.style.width = `${width}px`;
+      thumb.style.transform = `translate3d(${left}px, 0, 0)`;
+      thumb.classList.add('is-ready');
+      void thumb.offsetWidth;
+      thumb.style.transition = '';
+    } else {
+      thumb.style.width = `${width}px`;
+      thumb.style.transform = `translate3d(${left}px, 0, 0)`;
+      thumb.classList.add('is-ready');
+    }
+  }
+
+  const modeNavEl = document.getElementById('app-nav');
+  let modeThumbInited = false;
+  function syncModeNavThumb(instant = false) {
+    const activeBtn = modeNavEl?.querySelector('.mode-btn.is-active');
+    if (!activeBtn) return;
+    syncSlidingThumb(modeNavEl, activeBtn, 'mode-nav-thumb', instant || !modeThumbInited);
+    modeThumbInited = true;
+  }
+
+  let regionBarBuilt = false;
+  let regionThumbInited = false;
+  function syncRegionBarThumb(instant = false) {
+    const activeBtn = atlasRegionBar?.querySelector('.region-pill.is-active');
+    if (!activeBtn) return;
+    syncSlidingThumb(atlasRegionBar, activeBtn, 'region-pill-thumb', instant || !regionThumbInited);
+    regionThumbInited = true;
+  }
+
+  window.addEventListener('resize', () => {
+    syncModeNavThumb(true);
+    syncRegionBarThumb(true);
+  });
+
   // ================================================================
   // ATLAS 3D HUD: REGION FILTER, NARA PILL & FLOATING INSPECTOR
   // ================================================================
   function renderAtlasHud() {
     renderAtlasPinsDom();
 
-    // Region Filter Bar
+    // Region Filter Bar (built once so the active pill thumb slides smoothly!)
     if (atlasRegionBar) {
-      atlasRegionBar.innerHTML = REGIONS.map(reg => {
-        const active = state.activeRegion === reg;
-        const count = reg === 'Semua'
-          ? (state.catalog.length || 48)
-          : state.catalog.filter(c => c.region === reg).length;
-        return `
-          <button type="button" class="region-pill${active ? ' is-active' : ''}" data-atlas-region="${escapeHtml(reg)}">
-            ${escapeHtml(reg)}${reg === 'Semua' ? ` (${count})` : ''}
+      if (!regionBarBuilt) {
+        regionBarBuilt = true;
+        atlasRegionBar.innerHTML = REGIONS.map(reg => `
+          <button type="button" class="region-pill" data-atlas-region="${escapeHtml(reg)}">
+            ${escapeHtml(reg)}
           </button>
-        `;
-      }).join('');
+        `).join('');
 
-      atlasRegionBar.querySelectorAll('[data-atlas-region]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const reg = btn.dataset.atlasRegion;
-          if (reg === 'Semua') {
-            state.activeRegion = 'Semua';
-            state.regionListOpen = false;
-            if (state.selectedMapId) {
-              void selectMapCountry(null);
-              return;
+        atlasRegionBar.querySelectorAll('[data-atlas-region]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const reg = btn.dataset.atlasRegion;
+            if (reg === 'Semua') {
+              state.activeRegion = 'Semua';
+              state.regionListOpen = false;
+              if (state.selectedMapId) {
+                void selectMapCountry(null);
+                return;
+              }
+            } else if (state.activeRegion === reg && state.regionListOpen) {
+              state.regionListOpen = false;
+            } else {
+              state.activeRegion = reg;
+              state.regionListOpen = true;
             }
-          } else if (state.activeRegion === reg && state.regionListOpen) {
-            state.regionListOpen = false;
-          } else {
-            state.activeRegion = reg;
-            state.regionListOpen = true;
-          }
-          renderAtlasHud();
+            renderAtlasHud();
+          });
         });
+      }
+
+      const totalCount = state.catalog.length || 48;
+      atlasRegionBar.querySelectorAll('[data-atlas-region]').forEach(btn => {
+        const reg = btn.dataset.atlasRegion;
+        const active = state.activeRegion === reg;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (reg === 'Semua') btn.textContent = `Semua (${totalCount})`;
       });
+      requestAnimationFrame(() => syncRegionBarThumb(false));
     }
 
     // Compact Region Country Popover
@@ -697,8 +828,9 @@ function bootDashboard() {
       }
     }
 
-    // Bottom-left Contextual Nara Pill
+    // Bottom-left Contextual Nara Pill (respects prefs.showNaraGuide, always visible when zoomed so Reset Peta is reachable)
     const selCountry = state.selectedMapId ? state.catalogById.get(state.selectedMapId) : null;
+    if (atlasNaraPill) atlasNaraPill.hidden = !prefs.showNaraGuide && !state.selectedMapId;
     if (atlasResetZoom) atlasResetZoom.hidden = !state.selectedMapId;
     if (atlasNaraKicker && atlasNaraText) {
       if (selCountry) {
@@ -728,12 +860,14 @@ function bootDashboard() {
       const totalXp = computeTotalXp(progress);
       const savedCount = getSavedPhraseIds().length;
 
+      const goalMissions = prefs.dailyGoal;
+      const doneMissionsTotal = expeditionCountries.reduce((sum, c) => sum + countCountryDone(progress[c.id]), 0);
       const quests = [
         {
           id: 'q-desk',
-          label: 'Selesaikan 1 tahap di Meja Misi 3D',
-          done: totalXp >= 20,
-          prog: totalXp >= 20 ? '1/1' : '0/1',
+          label: `Selesaikan ${goalMissions} tahap di Meja Misi 3D`,
+          done: doneMissionsTotal >= goalMissions,
+          prog: `${Math.min(goalMissions, doneMissionsTotal)}/${goalMissions}`,
           action: () => setView('desk', { countryId: nextCountry.id, stageId: nextStageId }),
         },
         {
@@ -912,7 +1046,7 @@ function bootDashboard() {
 
     document.getElementById('insp-close-btn')?.addEventListener('click', () => void selectMapCountry(null));
     document.getElementById('insp-speak-btn')?.addEventListener('click', event => {
-      if (lab) void speakPhrase(lab.script, lab.lang, event.currentTarget);
+      if (lab) speak(lab.script, lab.lang, event.currentTarget);
     });
     document.getElementById('insp-open-desk')?.addEventListener('click', () => {
       setView('desk', { countryId });
@@ -1000,6 +1134,7 @@ function bootDashboard() {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let deskView3D = null;
   let deskInitPromise = null;
+  let deskActiveLighting = null;
   let deskRafId = 0;
   let hoveredDeskTarget = null;
   const pointerAim = { x: 0, y: 0 };
@@ -1043,15 +1178,23 @@ function bootDashboard() {
   }
 
   async function ensureDesk3D() {
-    if (deskView3D) {
+    if (deskView3D && deskActiveLighting === prefs.deskLighting) {
       deskView3D.resize();
       syncDesk3D();
       return;
     }
+    if (deskView3D && deskActiveLighting !== prefs.deskLighting) {
+      stopDeskLoop();
+      deskView3D.dispose?.();
+      deskView3D = null;
+      deskInitPromise = null;
+    }
     if (deskInitPromise) return deskInitPromise;
+    const requestedLighting = prefs.deskLighting;
     deskInitPromise = (async () => {
       try {
-        deskView3D = await createExpeditionView(stageHost, deskCanvas, { cinema: false });
+        deskView3D = await createExpeditionView(stageHost, deskCanvas, { cinema: requestedLighting === 'studio' });
+        deskActiveLighting = requestedLighting;
         deskView3D.resize();
         stageHost.dataset.deskState = 'ready';
         if (state.view === 'desk') syncDesk3D();
@@ -1332,17 +1475,17 @@ function bootDashboard() {
       `;
 
       document.getElementById('listen-main-audio')?.addEventListener('click', event => {
-        void speakPhrase(journal.phraseScript, journal.phraseLang, event.currentTarget);
+        speak(journal.phraseScript, journal.phraseLang, event.currentTarget);
       });
       stageBody.querySelectorAll('[data-speak-text]').forEach(btn => {
-        btn.addEventListener('click', () => void speakPhrase(btn.dataset.speakText, btn.dataset.speakLang, btn));
+        btn.addEventListener('click', () => speak(btn.dataset.speakText, btn.dataset.speakLang, btn));
       });
       stageBody.querySelectorAll('[data-listen-opt]').forEach(btn => {
         btn.addEventListener('click', () => {
           const opt = round1.options.find(o => o.id === btn.dataset.listenOpt);
           if (!opt) return;
           state.listenPick[country.id] = { optionId: opt.id, correct: opt.correct, feedback: opt.feedback };
-          void speakPhrase(opt.script, opt.lang);
+          if (prefs.autoSpeak) speak(opt.script, opt.lang);
           if (opt.correct && !entry.journal) {
             entry.journal = true;
             persistProgress();
@@ -1400,7 +1543,7 @@ function bootDashboard() {
       `;
 
       document.getElementById('build-target-audio')?.addEventListener('click', event => {
-        void speakPhrase(round2.speakText, round2.speakLang, event.currentTarget);
+        speak(round2.speakText, round2.speakLang, event.currentTarget);
       });
       stageBody.querySelectorAll('[data-add-tile]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1432,7 +1575,7 @@ function bootDashboard() {
             persistProgress();
           }
           state.buildFeedback[country.id] = { kind: 'success', text: `Sempurna! “${round2.speakText}” artinya ${round2.meaning.toLowerCase()}.` };
-          void speakPhrase(round2.speakText, round2.speakLang);
+          if (prefs.autoSpeak) speak(round2.speakText, round2.speakLang);
         } else {
           state.buildFeedback[country.id] = { kind: 'wrong', text: `Urutan belum tepat. Petunjuk: mulai dengan “${round2.answerOrder[0]}”.` };
         }
@@ -1888,7 +2031,7 @@ function bootDashboard() {
 
     if (isQuiz) {
       document.getElementById('drill-speak-btn')?.addEventListener('click', event => {
-        void speakPhrase(q.target.script, q.target.lang, event.currentTarget);
+        speak(q.target.script, q.target.lang, event.currentTarget);
       });
       host.querySelectorAll('[data-drill-opt]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1920,7 +2063,7 @@ function bootDashboard() {
         renderPracticeView();
       });
       document.getElementById('card-speak-btn')?.addEventListener('click', event => {
-        void speakPhrase(card.script, card.lang, event.currentTarget);
+        speak(card.script, card.lang, event.currentTarget);
       });
       document.getElementById('card-master-btn')?.addEventListener('click', () => {
         if (extras.masteredCards.includes(card.id)) extras.masteredCards = extras.masteredCards.filter(id => id !== card.id);
@@ -1945,7 +2088,7 @@ function bootDashboard() {
       btn.addEventListener('click', () => setView('desk', { countryId: btn.dataset.vaultCountry }));
     });
     host.querySelectorAll('[data-vault-speak]').forEach(btn => {
-      btn.addEventListener('click', () => void speakPhrase(btn.dataset.vaultSpeak, btn.dataset.vaultLang, btn));
+      btn.addEventListener('click', () => speak(btn.dataset.vaultSpeak, btn.dataset.vaultLang, btn));
     });
   }
 
@@ -1960,14 +2103,63 @@ function bootDashboard() {
     if (navPhraseCount) navPhraseCount.textContent = String(getSavedPhraseIds().length);
   }
 
+  const dashMainEl = document.getElementById('app-main');
+  const whipVeilEl = document.getElementById('dash-whip-veil');
+  const VIEW_ORDER = ['atlas', 'desk', 'practice'];
+  let activeViewAnims = [];
+  let viewTransitionTimer = 0;
+  let modeThumbAnim = null;
+  let hasMountedInitialView = false;
+
+  function animateModeThumbWhip() {
+    const thumb = modeNavEl?.querySelector('.mode-nav-thumb');
+    if (!thumb || motion.matches) return;
+    try { modeThumbAnim?.cancel(); } catch {}
+    thumb.classList.add('is-whipping');
+    modeThumbAnim = thumb.animate([
+      { filter: 'blur(0px)' },
+      { filter: 'blur(3.2px)', offset: 0.32 },
+      { filter: 'blur(0px)' },
+    ], { duration: 480, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    modeThumbAnim.onfinish = () => thumb.classList.remove('is-whipping');
+    modeThumbAnim.oncancel = () => thumb.classList.remove('is-whipping');
+  }
+
+  function cancelViewTransitions() {
+    if (viewTransitionTimer) {
+      clearTimeout(viewTransitionTimer);
+      viewTransitionTimer = 0;
+    }
+    for (const anim of activeViewAnims) {
+      try { anim.cancel(); } catch {}
+    }
+    activeViewAnims = [];
+    dashMainEl?.classList.remove('is-transitioning');
+    if (whipVeilEl) {
+      whipVeilEl.style.opacity = '0';
+      whipVeilEl.style.transform = '';
+    }
+    for (const [key, panel] of Object.entries(viewPanels)) {
+      if (!panel) continue;
+      panel.classList.remove('is-leaving', 'is-entering');
+      panel.style.transform = '';
+      panel.style.opacity = '';
+      panel.style.filter = '';
+      panel.hidden = key !== state.view;
+    }
+  }
+
   function setView(viewName, options = {}) {
     if (!viewPanels[viewName]) return;
+    const prevView = state.view;
+    const shouldAnimate = hasMountedInitialView && prevView !== viewName && !motion.matches;
+    const dir = VIEW_ORDER.indexOf(viewName) >= VIEW_ORDER.indexOf(prevView) ? 1 : -1;
+
+    cancelViewTransitions();
+
     state.view = viewName;
     appShell.dataset.view = viewName;
-
-    for (const [key, panel] of Object.entries(viewPanels)) {
-      if (panel) panel.hidden = key !== viewName;
-    }
+    hasMountedInitialView = true;
 
     document.querySelectorAll('#app-nav [data-nav-view]').forEach(btn => {
       const active = btn.dataset.navView === viewName;
@@ -1975,6 +2167,7 @@ function bootDashboard() {
       if (active) btn.setAttribute('aria-current', 'page');
       else btn.removeAttribute('aria-current');
     });
+    requestAnimationFrame(() => syncModeNavThumb(false));
 
     if (options.countryId && expeditionCountriesById.has(options.countryId)) {
       state.countryId = options.countryId;
@@ -1985,16 +2178,28 @@ function bootDashboard() {
       state.overview = false;
     }
 
+    const prevPanel = viewPanels[prevView];
+    const nextPanel = viewPanels[viewName];
+
+    for (const [key, panel] of Object.entries(viewPanels)) {
+      if (!panel) continue;
+      if (shouldAnimate && (key === prevView || key === viewName)) {
+        panel.hidden = false;
+      } else {
+        panel.hidden = key !== viewName;
+      }
+    }
+
     if (viewName === 'atlas') {
       stopDeskLoop();
       renderAtlasHud();
       void renderAtlasInspector();
-      requestAnimationFrame(() => void ensureAtlas3D());
+      if (!shouldAnimate) requestAnimationFrame(() => void ensureAtlas3D());
     } else if (viewName === 'desk') {
       if (state.cleanView) setCleanView(false);
       stopPinLoop();
       renderDeskView();
-      requestAnimationFrame(() => void ensureDesk3D());
+      if (!shouldAnimate) requestAnimationFrame(() => void ensureDesk3D());
     } else {
       if (state.cleanView) setCleanView(false);
       stopPinLoop();
@@ -2002,17 +2207,560 @@ function bootDashboard() {
       renderPracticeView();
     }
     renderTopStats();
+
+    if (shouldAnimate && prevPanel && nextPanel) {
+      const duration = 640;
+      const whipEase = 'cubic-bezier(0.16, 1, 0.3, 1)';
+      const pullOutEase = 'cubic-bezier(0.45, 0, 0.85, 0.25)';
+
+      dashMainEl?.classList.add('is-transitioning');
+      prevPanel.classList.add('is-leaving');
+      nextPanel.classList.add('is-entering');
+      animateModeThumbWhip();
+
+      // Outgoing page gets physically yanked sideways with skew lean & motion blur
+      const outAnim = prevPanel.animate([
+        {
+          opacity: 1,
+          transform: 'translate3d(0, 0, 0) scale(1) skewX(0deg)',
+          filter: 'blur(0px) brightness(1)',
+        },
+        {
+          opacity: 0.9,
+          transform: `translate3d(${dir * -28}%, 0, 0) scale(0.93) skewX(${dir * -6}deg)`,
+          filter: 'blur(14px) brightness(0.92)',
+          offset: 0.36,
+        },
+        {
+          opacity: 0,
+          transform: `translate3d(${dir * -92}%, 0, 0) scale(0.85) skewX(${dir * -9}deg)`,
+          filter: 'blur(24px) brightness(0.8)',
+        },
+      ], { duration: 500, easing: pullOutEase, fill: 'forwards' });
+
+      // Incoming page whips in from off-screen with unmistakable blur drag, then snaps razor-sharp
+      const inAnim = nextPanel.animate([
+        {
+          opacity: 0.25,
+          transform: `translate3d(${dir * 92}%, 0, 0) scale(0.88) skewX(${dir * 9}deg)`,
+          filter: 'blur(26px) brightness(1.06)',
+        },
+        {
+          opacity: 0.95,
+          transform: `translate3d(${dir * 22}%, 0, 0) scale(0.96) skewX(${dir * 4.5}deg)`,
+          filter: 'blur(14px) brightness(1.02)',
+          offset: 0.34,
+        },
+        {
+          opacity: 1,
+          transform: `translate3d(${dir * 3}%, 0, 0) scale(0.994) skewX(${dir * 1}deg)`,
+          filter: 'blur(3px) brightness(1)',
+          offset: 0.7,
+        },
+        {
+          opacity: 1,
+          transform: 'translate3d(0, 0, 0) scale(1) skewX(0deg)',
+          filter: 'blur(0px) brightness(1)',
+        },
+      ], { duration, easing: whipEase, fill: 'forwards' });
+
+      // Luminous directional speed-wind veil whipping across the viewport
+      const anims = [outAnim, inAnim];
+      if (whipVeilEl) {
+        const veilAnim = whipVeilEl.animate([
+          { opacity: 0, transform: `translate3d(${dir * 85}%, 0, 0) skewX(${dir * -16}deg)` },
+          { opacity: 1, transform: `translate3d(${dir * 6}%, 0, 0) skewX(${dir * -16}deg)`, offset: 0.32 },
+          { opacity: 0, transform: `translate3d(${dir * -85}%, 0, 0) skewX(${dir * -16}deg)` },
+        ], { duration: 560, easing: whipEase, fill: 'forwards' });
+        anims.push(veilAnim);
+      }
+
+      activeViewAnims = anims;
+
+      const finish = () => {
+        if (state.view !== viewName) return;
+        cancelViewTransitions();
+        if (viewName === 'atlas') {
+          void ensureAtlas3D();
+        } else if (viewName === 'desk') {
+          void ensureDesk3D();
+        }
+      };
+      inAnim.onfinish = finish;
+      viewTransitionTimer = window.setTimeout(finish, duration + 140);
+    }
   }
 
   document.querySelectorAll('[data-nav-view]').forEach(btn => {
     btn.addEventListener('click', () => setView(btn.dataset.navView));
   });
 
+  // ================================================================
+  // USER PROFILE & OPTIONS STUDIO (SLIDE-OVER DRAWER)
+  // ================================================================
+  function openProfileDrawer(tab = 'profile') {
+    if (!profileDrawer || !profileBackdrop) return;
+    state.profileOpen = true;
+    state.profileTab = tab;
+    state.profileFeedback = null;
+    state.passwordFeedback = null;
+    state.confirmReset = false;
+    profileBackdrop.hidden = false;
+    profileDrawer.hidden = false;
+    profileTriggerBtn?.setAttribute('aria-expanded', 'true');
+    renderProfileDrawer();
+  }
+
+  function closeProfileDrawer() {
+    state.profileOpen = false;
+    state.confirmReset = false;
+    if (profileBackdrop) profileBackdrop.hidden = true;
+    if (profileDrawer) profileDrawer.hidden = true;
+    profileTriggerBtn?.setAttribute('aria-expanded', 'false');
+  }
+
+  profileTriggerBtn?.addEventListener('click', () => {
+    if (state.profileOpen) closeProfileDrawer();
+    else openProfileDrawer(state.profileTab || 'profile');
+  });
+  profileBackdrop?.addEventListener('click', closeProfileDrawer);
+
+  profileTabsNav?.querySelectorAll('[data-profile-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.profileTab = btn.dataset.profileTab;
+      state.profileFeedback = null;
+      state.passwordFeedback = null;
+      state.confirmReset = false;
+      renderProfileDrawer();
+    });
+  });
+
+  function renderProfileDrawer() {
+    if (!state.profileOpen || !profileDrawerHead || !profileDrawerBody) return;
+
+    const totalXp = computeTotalXp(progress);
+    const stampedCount = expeditionCountries.filter(c => progress[c.id]?.stamped).length;
+    const rank = getExplorerRank(totalXp, stampedCount);
+    const tone = AVATAR_TONES[prefs.avatarTone] || AVATAR_TONES.brass;
+    const providerLabel = currentUser.demo
+      ? 'Sesi Demo'
+      : (currentUser.provider === 'google' ? 'Akun Google' : 'Akun Email');
+
+    profileTabsNav?.querySelectorAll('[data-profile-tab]').forEach(btn => {
+      const active = btn.dataset.profileTab === state.profileTab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    profileDrawerHead.innerHTML = `
+      <div class="profile-head-row">
+        <div class="profile-identity">
+          <span class="profile-big-avatar" style="background:${tone.bg};color:${tone.ink};" aria-hidden="true">
+            ${escapeHtml(displayName.trim().charAt(0).toUpperCase() || 'N')}
+          </span>
+          <div class="profile-id-copy">
+            <h2 class="profile-id-title" id="profile-drawer-title">${escapeHtml(displayName)}</h2>
+            <p class="profile-id-meta">${escapeHtml(currentUser.email || '')} · ${escapeHtml(providerLabel)}</p>
+            ${prefs.bio ? `<p class="profile-id-bio">${escapeHtml(prefs.bio)}</p>` : ''}
+          </div>
+        </div>
+        <button type="button" class="profile-close-btn" id="profile-close-btn" aria-label="Tutup panel profil">&#10005;</button>
+      </div>
+
+      <div class="profile-kpi-strip">
+        <div class="profile-kpi"><span>Peringkat</span><strong>Lv.${rank.level}</strong></div>
+        <div class="profile-kpi"><span>Total XP</span><strong>${totalXp} XP</strong></div>
+        <div class="profile-kpi"><span>Stempel</span><strong>${stampedCount} / 3</strong></div>
+      </div>
+    `;
+
+    document.getElementById('profile-close-btn')?.addEventListener('click', closeProfileDrawer);
+
+    // TAB 1: PROFIL & IDENTITAS
+    if (state.profileTab === 'profile') {
+      profileDrawerBody.innerHTML = `
+        <form id="profile-identity-form" class="pref-group">
+          <h3 class="pref-group-title">Identitas Penjelajah</h3>
+
+          <div class="pref-field">
+            <label for="pref-name">Nama panggilan</label>
+            <input id="pref-name" class="pref-input" type="text" maxlength="40" value="${escapeHtml(displayName)}" required>
+          </div>
+
+          <div class="pref-field">
+            <label for="pref-bio">Catatan / Bio singkat</label>
+            <input id="pref-bio" class="pref-input" type="text" maxlength="90" placeholder="Contoh: Suka bahasa & kuliner Asia Timur" value="${escapeHtml(prefs.bio)}">
+          </div>
+
+          <div class="pref-field">
+            <label>Warna lencana avatar</label>
+            <div class="swatch-row">
+              ${Object.entries(AVATAR_TONES).map(([key, t]) => `
+                <button type="button" class="swatch-btn${prefs.avatarTone === key ? ' is-active' : ''}" data-avatar-tone="${key}">
+                  <span class="swatch-dot" style="background:${t.bg};" aria-hidden="true"></span>
+                  <span>${escapeHtml(t.label)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pref-field">
+            <label for="pref-region">Kawasan favorit</label>
+            <select id="pref-region" class="pref-select">
+              ${REGIONS.filter(r => r !== 'Semua').map(r => `
+                <option value="${escapeHtml(r)}"${prefs.favoriteRegion === r ? ' selected' : ''}>${escapeHtml(r)}</option>
+              `).join('')}
+            </select>
+          </div>
+
+          <div class="pref-field">
+            <label>Target harian Meja Misi 3D</label>
+            <div class="seg-row">
+              ${[
+                { val: 1, label: 'Santai (1)' },
+                { val: 2, label: 'Rutin (2)' },
+                { val: 3, label: 'Intensif (3)' },
+              ].map(g => `
+                <button type="button" class="seg-btn${prefs.dailyGoal === g.val ? ' is-active' : ''}" data-daily-goal="${g.val}">
+                  ${escapeHtml(g.label)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${state.profileFeedback ? `
+            <div class="feedback-banner ${state.profileFeedback.ok ? 'is-success' : 'is-wrong'}">
+              ${escapeHtml(state.profileFeedback.text)}
+            </div>
+          ` : ''}
+
+          <div class="stage-action-row">
+            <button type="submit" class="cta-primary">Simpan Profil</button>
+            <button type="button" class="cta-secondary" id="pref-jump-fav-region">Lihat ${escapeHtml(prefs.favoriteRegion)} &#8594;</button>
+          </div>
+        </form>
+      `;
+
+      profileDrawerBody.querySelectorAll('[data-avatar-tone]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          prefs.avatarTone = btn.dataset.avatarTone;
+          persistPrefs();
+          syncUserIdentityChrome();
+          renderProfileDrawer();
+        });
+      });
+
+      profileDrawerBody.querySelectorAll('[data-daily-goal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          prefs.dailyGoal = Number(btn.dataset.dailyGoal);
+          persistPrefs();
+          if (state.view === 'atlas') void renderAtlasInspector();
+          renderProfileDrawer();
+        });
+      });
+
+      document.getElementById('pref-jump-fav-region')?.addEventListener('click', () => {
+        state.activeRegion = prefs.favoriteRegion;
+        state.regionListOpen = true;
+        closeProfileDrawer();
+        if (state.view !== 'atlas') setView('atlas');
+        else renderAtlasHud();
+      });
+
+      document.getElementById('profile-identity-form')?.addEventListener('submit', event => {
+        event.preventDefault();
+        const nextName = document.getElementById('pref-name')?.value?.trim() || '';
+        const nextBio = document.getElementById('pref-bio')?.value?.trim() || '';
+        const nextRegion = document.getElementById('pref-region')?.value || prefs.favoriteRegion;
+
+        const res = updateCurrentUserProfile({ name: nextName });
+        if (!res.ok) {
+          state.profileFeedback = { ok: false, text: res.error };
+          renderProfileDrawer();
+          return;
+        }
+        currentUser = res.user;
+        prefs.bio = nextBio;
+        prefs.favoriteRegion = nextRegion;
+        persistPrefs();
+        syncUserIdentityChrome();
+        state.profileFeedback = { ok: true, text: 'Profil & target harian berhasil disimpan.' };
+        if (state.view === 'atlas') void renderAtlasInspector();
+        renderProfileDrawer();
+      });
+      return;
+    }
+
+    // TAB 2: PREFERENSI (100% REAL & LIVE CONTROLS)
+    if (state.profileTab === 'prefs') {
+      const renderToggle = (key, title, desc) => `
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>${escapeHtml(title)}</strong>
+            <small>${escapeHtml(desc)}</small>
+          </div>
+          <button type="button" class="switch-btn" role="switch" aria-checked="${prefs[key] ? 'true' : 'false'}" data-pref-toggle="${key}" aria-label="${escapeHtml(title)}"></button>
+        </div>
+      `;
+
+      profileDrawerBody.innerHTML = `
+        <div class="pref-group">
+          <h3 class="pref-group-title">Peta &amp; Visual 3D</h3>
+          ${renderToggle('showMapPins', 'Pin Negara di Peta 3D', 'Tampilkan 6 pin tujuan mengambang di atas Benua Asia.')}
+          ${renderToggle('showNaraGuide', 'Pil Panduan Nara', 'Tampilkan petunjuk singkat Nara di pojok kiri bawah peta.')}
+          ${renderToggle('startCleanView', 'Masuk Langsung Mode Bersih', 'Buka dashboard langsung ke tampilan 3D penuh tanpa UI.')}
+
+          <div class="pref-field">
+            <label>Pencahayaan Meja Misi 3D</label>
+            <div class="seg-row seg-row--2">
+              <button type="button" class="seg-btn${prefs.deskLighting === 'day' ? ' is-active' : ''}" data-pref-lighting="day">Siang Hangat</button>
+              <button type="button" class="seg-btn${prefs.deskLighting === 'studio' ? ' is-active' : ''}" data-pref-lighting="studio">Studio Malam</button>
+            </div>
+          </div>
+
+          <div class="pref-field">
+            <label>Tab Awal Saat Membuka Dashboard</label>
+            <div class="seg-row">
+              <button type="button" class="seg-btn${prefs.defaultTab === 'atlas' ? ' is-active' : ''}" data-pref-tab="atlas">Peta 3D</button>
+              <button type="button" class="seg-btn${prefs.defaultTab === 'desk' ? ' is-active' : ''}" data-pref-tab="desk">Meja 3D</button>
+              <button type="button" class="seg-btn${prefs.defaultTab === 'practice' ? ' is-active' : ''}" data-pref-tab="practice">Latihan</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pref-group">
+          <h3 class="pref-group-title">Audio &amp; Kontrol Belajar</h3>
+
+          <div class="pref-field">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <label>Kecepatan Suara Sapaan</label>
+              <button type="button" class="cta-secondary" style="padding:4px 10px;font-size:11.5px;" id="pref-test-audio">
+                ${SPEAKER_ICON} Uji Suara
+              </button>
+            </div>
+            <div class="seg-row">
+              <button type="button" class="seg-btn${prefs.audioRate === 0.78 ? ' is-active' : ''}" data-pref-rate="0.78">Lambat</button>
+              <button type="button" class="seg-btn${prefs.audioRate === 0.94 ? ' is-active' : ''}" data-pref-rate="0.94">Normal</button>
+              <button type="button" class="seg-btn${prefs.audioRate === 1.08 ? ' is-active' : ''}" data-pref-rate="1.08">Cepat</button>
+            </div>
+          </div>
+
+          ${renderToggle('autoSpeak', 'Audio Otomatis Saat Memilih', 'Putar pelafalan otomatis saat memilih jawaban di Meja 3D.')}
+          ${renderToggle('keyboardShortcuts', 'Pintasan Keyboard', 'Aktifkan tombol / cari, F mode bersih, Spasi audio, dan 1-3 pilih.')}
+        </div>
+      `;
+
+      profileDrawerBody.querySelectorAll('[data-pref-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.prefToggle;
+          prefs[key] = !prefs[key];
+          persistPrefs();
+          if (key === 'showMapPins') {
+            updatePinPositions();
+            if (prefs.showMapPins && !state.selectedMapId && !state.cleanView) startPinLoop();
+          } else if (key === 'showNaraGuide') {
+            renderAtlasHud();
+          }
+          renderProfileDrawer();
+        });
+      });
+
+      profileDrawerBody.querySelectorAll('[data-pref-lighting]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          prefs.deskLighting = btn.dataset.prefLighting;
+          persistPrefs();
+          if (state.view === 'desk') void ensureDesk3D();
+          renderProfileDrawer();
+        });
+      });
+
+      profileDrawerBody.querySelectorAll('[data-pref-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          prefs.defaultTab = btn.dataset.prefTab;
+          persistPrefs();
+          renderProfileDrawer();
+        });
+      });
+
+      profileDrawerBody.querySelectorAll('[data-pref-rate]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          prefs.audioRate = Number(btn.dataset.prefRate);
+          persistPrefs();
+          renderProfileDrawer();
+        });
+      });
+
+      document.getElementById('pref-test-audio')?.addEventListener('click', event => {
+        speak('すみません', 'ja-JP', event.currentTarget);
+      });
+      return;
+    }
+
+    // TAB 3: AKUN & DATA
+    const isLocalEmail = !currentUser.demo && currentUser.provider !== 'google';
+    profileDrawerBody.innerHTML = `
+      <div class="pref-group">
+        <h3 class="pref-group-title">Data &amp; Cadangan</h3>
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>Ekspor Progres Belajar (JSON)</strong>
+            <small>Unduh salinan profil, XP, stempel Paspor, dan buku frasamu.</small>
+          </div>
+          <button type="button" class="cta-secondary" id="account-export-btn" style="padding:7px 12px;font-size:12px;">Unduh JSON</button>
+        </div>
+
+        <div class="stage-action-row">
+          <a class="cta-secondary" href="/landing/" style="flex:1;">Buka Beranda Sapa Asia</a>
+          <a class="cta-secondary" href="/masuk?logout=1" style="flex:1;">Ganti Akun</a>
+        </div>
+      </div>
+
+      ${isLocalEmail ? `
+        <form id="account-password-form" class="pref-group">
+          <h3 class="pref-group-title">Keamanan · Ubah Kata Sandi</h3>
+          <div class="pref-field">
+            <label for="pass-current">Kata sandi saat ini</label>
+            <input id="pass-current" class="pref-input" type="password" autocomplete="current-password" placeholder="Masukkan sandi lama" required>
+          </div>
+          <div class="pref-field">
+            <label for="pass-new">Kata sandi baru</label>
+            <input id="pass-new" class="pref-input" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required>
+          </div>
+          ${state.passwordFeedback ? `
+            <div class="feedback-banner ${state.passwordFeedback.ok ? 'is-success' : 'is-wrong'}">
+              ${escapeHtml(state.passwordFeedback.text)}
+            </div>
+          ` : ''}
+          <button type="submit" class="cta-secondary">Perbarui Kata Sandi</button>
+        </form>
+      ` : `
+        <div class="feedback-banner">
+          ${currentUser.demo
+            ? 'Kamu sedang memakai Sesi Demo sementara. Daftar akun gratis di halaman Masuk untuk menyimpan progres lintas sesi.'
+            : 'Akun ini terhubung lewat Google. Pengaturan kata sandi dikelola langsung oleh akun Google milikmu.'}
+        </div>
+      `}
+
+      <div class="danger-zone">
+        <strong>Reset Progres Ekspedisi</strong>
+        <p>Menghapus seluruh XP, stempel Paspor, rekor Latihan Kilat, dan buku frasa akun ini di peramban ini.</p>
+        ${!state.confirmReset ? `
+          <button type="button" class="cta-secondary" id="account-reset-ask" style="border-color:var(--danger-border);color:var(--danger);">
+            Reset Semua Progres...
+          </button>
+        ` : `
+          <div class="stage-action-row">
+            <button type="button" class="cta-danger" id="account-reset-confirm" style="flex:1;">Ya, Hapus Progres</button>
+            <button type="button" class="cta-secondary" id="account-reset-cancel">Batal</button>
+          </div>
+        `}
+      </div>
+
+      <button type="button" class="cta-danger" id="account-logout-btn">
+        Keluar dari Akun
+      </button>
+    `;
+
+    document.getElementById('account-export-btn')?.addEventListener('click', () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        account: { name: displayName, email: currentUser.email, provider: providerLabel },
+        rank: getExplorerRank(totalXp, stampedCount),
+        totalXp,
+        expedition: progress,
+        extras,
+        preferences: prefs,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sapa-asia-${displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'progres'}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('account-password-form')?.addEventListener('submit', async event => {
+      event.preventDefault();
+      const currentPassword = document.getElementById('pass-current')?.value || '';
+      const newPassword = document.getElementById('pass-new')?.value || '';
+      const res = await changeLocalPassword({ currentPassword, newPassword });
+      state.passwordFeedback = res.ok
+        ? { ok: true, text: 'Kata sandi akun berhasil diperbarui.' }
+        : { ok: false, text: res.error };
+      renderProfileDrawer();
+    });
+
+    document.getElementById('account-reset-ask')?.addEventListener('click', () => {
+      state.confirmReset = true;
+      renderProfileDrawer();
+    });
+    document.getElementById('account-reset-cancel')?.addEventListener('click', () => {
+      state.confirmReset = false;
+      renderProfileDrawer();
+    });
+    document.getElementById('account-reset-confirm')?.addEventListener('click', () => {
+      for (const c of expeditionCountries) {
+        progress[c.id] = { journal: false, training: false, dialogue: false, mission: false, missionStep: 0, stamped: false };
+      }
+      extras.savedPhrases = [];
+      extras.masteredCards = [];
+      extras.bestStreak = 0;
+      extras.drillCorrect = 0;
+      state.drillStreak = 0;
+      state.listenPick = {};
+      state.buildTiles = {};
+      state.buildFeedback = {};
+      state.dialogueTurn = {};
+      state.dialogueLog = {};
+      state.routeFeedback = {};
+      state.confirmReset = false;
+      persistProgress();
+      persistExtras();
+      renderTopStats();
+      if (state.view === 'atlas') {
+        renderAtlasHud();
+        void renderAtlasInspector();
+      } else if (state.view === 'desk') {
+        renderDeskView();
+        syncDesk3D();
+      } else {
+        renderPracticeView();
+      }
+      renderProfileDrawer();
+    });
+
+    document.getElementById('account-logout-btn')?.addEventListener('click', () => {
+      logout();
+      window.location.assign('/masuk');
+    });
+  }
+
   // Global keyboard shortcuts
   window.addEventListener('keydown', event => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const tag = event.target?.tagName;
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+    if (event.key === 'Escape') {
+      if (state.profileOpen) {
+        closeProfileDrawer();
+        return;
+      }
+      if (state.view === 'atlas') {
+        if (state.cleanView) {
+          setCleanView(false);
+          return;
+        }
+        if (state.selectedMapId) {
+          void selectMapCountry(null);
+          return;
+        }
+      }
+      return;
+    }
+
+    if (!prefs.keyboardShortcuts || state.profileOpen) return;
 
     if (event.key === '/' && !isTyping) {
       event.preventDefault();
@@ -2024,16 +2772,6 @@ function bootDashboard() {
       event.preventDefault();
       setCleanView(!state.cleanView);
       return;
-    }
-    if (event.key === 'Escape' && state.view === 'atlas') {
-      if (state.cleanView) {
-        setCleanView(false);
-        return;
-      }
-      if (state.selectedMapId) {
-        void selectMapCountry(null);
-        return;
-      }
     }
     if (isTyping) return;
 
@@ -2095,6 +2833,11 @@ function bootDashboard() {
 
   renderTopStats();
   setView(state.view);
+  if (state.cleanView && state.view === 'atlas') setCleanView(true);
+  document.fonts?.ready?.then(() => {
+    syncModeNavThumb(true);
+    syncRegionBarThumb(true);
+  });
   void loadCatalog();
 }
 
