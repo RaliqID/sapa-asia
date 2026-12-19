@@ -332,7 +332,6 @@ function bootDashboard() {
   const profileBackdrop = document.getElementById('profile-drawer-backdrop');
   const profileDrawer = document.getElementById('profile-drawer');
   const profileDrawerHead = document.getElementById('profile-drawer-head');
-  const profileTabsNav = document.getElementById('profile-tabs');
   const profileDrawerBody = document.getElementById('profile-drawer-body');
 
   // Atlas 3D refs
@@ -562,7 +561,11 @@ function bootDashboard() {
     if (worldInitPromise) return worldInitPromise;
     worldInitPromise = (async () => {
       try {
-        world3D = await mountWorld(atlasCanvas, { mutePlane: true });
+        world3D = await mountWorld(atlasCanvas, {
+          mutePlane: true,
+          interactiveOrbit: true,
+          onOrbitChange: () => renderAtlasHud(),
+        });
         world3D.resize();
         atlasStage.dataset.atlasState = 'ready';
 
@@ -619,6 +622,10 @@ function bootDashboard() {
 
   atlasCanvas.addEventListener('pointermove', event => {
     if (!world3D || state.view !== 'atlas') return;
+    if (atlasCanvas.classList.contains('is-dragging')) {
+      if (atlasHoverTip) atlasHoverTip.hidden = true;
+      return;
+    }
     const hitId = world3D.pickCountry(event.clientX, event.clientY);
     state.hoveredMapId = hitId;
     atlasCanvas.classList.toggle('is-hovering', Boolean(hitId));
@@ -690,7 +697,12 @@ function bootDashboard() {
   atlasCleanExitBtn?.addEventListener('click', () => setCleanView(false));
 
   atlasResetZoom?.addEventListener('click', () => {
-    void selectMapCountry(null);
+    world3D?.resetOrbit(false);
+    if (state.selectedMapId) {
+      void selectMapCountry(null);
+    } else {
+      renderAtlasHud();
+    }
   });
 
   // Reusable GPU sliding-pill indicator helper (used for Region Bar + Top 3-Mode Nav)
@@ -828,20 +840,21 @@ function bootDashboard() {
       }
     }
 
-    // Bottom-left Contextual Nara Pill (respects prefs.showNaraGuide, always visible when zoomed so Reset Peta is reachable)
+    // Bottom-left Contextual Nara Pill (respects prefs.showNaraGuide, always visible when zoomed/orbited so Reset Peta is reachable)
     const selCountry = state.selectedMapId ? state.catalogById.get(state.selectedMapId) : null;
-    if (atlasNaraPill) atlasNaraPill.hidden = !prefs.showNaraGuide && !state.selectedMapId;
-    if (atlasResetZoom) atlasResetZoom.hidden = !state.selectedMapId;
+    const orbitMoved = Boolean(world3D?.isOrbitModified?.());
+    if (atlasNaraPill) atlasNaraPill.hidden = !prefs.showNaraGuide && !state.selectedMapId && !orbitMoved;
+    if (atlasResetZoom) atlasResetZoom.hidden = !state.selectedMapId && !orbitMoved;
     if (atlasNaraKicker && atlasNaraText) {
       if (selCountry) {
         const hasMission = expeditionCountriesById.has(selCountry.id);
         atlasNaraKicker.textContent = `Fokus 3D · ${selCountry.name}`;
         atlasNaraText.textContent = hasMission
-          ? `${selCountry.name} punya Misi Meja 3D penuh! Putar sapaan atau langsung tekan Mainkan Misi di Meja 3D.`
-          : `Kamu sedang melihat ${selCountry.name} (${selCountry.region}). Klik negara lain di peta 3D atau Reset Peta.`;
+          ? `${selCountry.name} punya Misi Meja 3D penuh! Seret untuk putar sudut, atau tekan Mainkan Misi.`
+          : `Kamu sedang melihat ${selCountry.name} (${selCountry.region}). Seret untuk putar, scroll untuk zoom, atau Reset Peta.`;
       } else {
         atlasNaraKicker.textContent = 'Nara · Peta 3D 48 Negara';
-        atlasNaraText.textContent = 'Klik pin atau wilayah negara di peta 3D untuk zoom, atau tekan F untuk Mode Bersih.';
+        atlasNaraText.textContent = 'Seret untuk putar 3D · scroll untuk zoom · klik kanan untuk geser · klik negara untuk detail.';
       }
     }
   }
@@ -2209,69 +2222,73 @@ function bootDashboard() {
     renderTopStats();
 
     if (shouldAnimate && prevPanel && nextPanel) {
-      const duration = 640;
-      const whipEase = 'cubic-bezier(0.16, 1, 0.3, 1)';
-      const pullOutEase = 'cubic-bezier(0.45, 0, 0.85, 0.25)';
+      // Opsi A: Camera Dive / Depth Zoom Portal (Sky Peta 3D <-> Desk Meja 3D <-> Close-Up Paspor)
+      const divingIn = dir > 0;
+      const duration = 620;
+      const focusEase = 'cubic-bezier(0.16, 1, 0.3, 1)';
+      const exitEase = 'cubic-bezier(0.4, 0, 0.75, 0.25)';
 
       dashMainEl?.classList.add('is-transitioning');
       prevPanel.classList.add('is-leaving');
       nextPanel.classList.add('is-entering');
       animateModeThumbWhip();
 
-      // Outgoing page gets physically yanked sideways with skew lean & motion blur
+      // Outgoing layer: zooms toward camera when diving deeper, or recedes downward when pulling back up
       const outAnim = prevPanel.animate([
         {
           opacity: 1,
-          transform: 'translate3d(0, 0, 0) scale(1) skewX(0deg)',
+          transform: 'translate3d(0, 0, 0) scale(1)',
           filter: 'blur(0px) brightness(1)',
         },
         {
-          opacity: 0.9,
-          transform: `translate3d(${dir * -28}%, 0, 0) scale(0.93) skewX(${dir * -6}deg)`,
-          filter: 'blur(14px) brightness(0.92)',
-          offset: 0.36,
+          opacity: 0.72,
+          transform: divingIn
+            ? 'translate3d(0, -0.8%, 0) scale(1.07)'
+            : 'translate3d(0, 1.2%, 0) scale(0.93)',
+          filter: 'blur(6px) brightness(0.94)',
+          offset: 0.44,
         },
         {
           opacity: 0,
-          transform: `translate3d(${dir * -92}%, 0, 0) scale(0.85) skewX(${dir * -9}deg)`,
-          filter: 'blur(24px) brightness(0.8)',
+          transform: divingIn
+            ? 'translate3d(0, -1.8%, 0) scale(1.18)'
+            : 'translate3d(0, 2.8%, 0) scale(0.84)',
+          filter: 'blur(15px) brightness(0.86)',
         },
-      ], { duration: 500, easing: pullOutEase, fill: 'forwards' });
+      ], { duration: 430, easing: exitEase, fill: 'forwards' });
 
-      // Incoming page whips in from off-screen with unmistakable blur drag, then snaps razor-sharp
+      // Incoming layer: emerges up from depth when diving deeper, or pulls back wide when ascending
       const inAnim = nextPanel.animate([
         {
-          opacity: 0.25,
-          transform: `translate3d(${dir * 92}%, 0, 0) scale(0.88) skewX(${dir * 9}deg)`,
-          filter: 'blur(26px) brightness(1.06)',
+          opacity: 0,
+          transform: divingIn
+            ? 'translate3d(0, 2.6%, 0) scale(0.86)'
+            : 'translate3d(0, -1.8%, 0) scale(1.16)',
+          filter: 'blur(18px) brightness(1.06)',
         },
         {
-          opacity: 0.95,
-          transform: `translate3d(${dir * 22}%, 0, 0) scale(0.96) skewX(${dir * 4.5}deg)`,
-          filter: 'blur(14px) brightness(1.02)',
-          offset: 0.34,
+          opacity: 0.96,
+          transform: divingIn
+            ? 'translate3d(0, 0.5%, 0) scale(0.972)'
+            : 'translate3d(0, -0.4%, 0) scale(1.028)',
+          filter: 'blur(5px) brightness(1.01)',
+          offset: 0.42,
         },
         {
           opacity: 1,
-          transform: `translate3d(${dir * 3}%, 0, 0) scale(0.994) skewX(${dir * 1}deg)`,
-          filter: 'blur(3px) brightness(1)',
-          offset: 0.7,
-        },
-        {
-          opacity: 1,
-          transform: 'translate3d(0, 0, 0) scale(1) skewX(0deg)',
+          transform: 'translate3d(0, 0, 0) scale(1)',
           filter: 'blur(0px) brightness(1)',
         },
-      ], { duration, easing: whipEase, fill: 'forwards' });
+      ], { duration, easing: focusEase, fill: 'forwards' });
 
-      // Luminous directional speed-wind veil whipping across the viewport
+      // Subtle radial depth-of-field aperture pulse bridging the optical dive
       const anims = [outAnim, inAnim];
       if (whipVeilEl) {
         const veilAnim = whipVeilEl.animate([
-          { opacity: 0, transform: `translate3d(${dir * 85}%, 0, 0) skewX(${dir * -16}deg)` },
-          { opacity: 1, transform: `translate3d(${dir * 6}%, 0, 0) skewX(${dir * -16}deg)`, offset: 0.32 },
-          { opacity: 0, transform: `translate3d(${dir * -85}%, 0, 0) skewX(${dir * -16}deg)` },
-        ], { duration: 560, easing: whipEase, fill: 'forwards' });
+          { opacity: 0, transform: divingIn ? 'scale(0.82)' : 'scale(1.32)' },
+          { opacity: 0.72, transform: 'scale(1.02)', offset: 0.34 },
+          { opacity: 0, transform: divingIn ? 'scale(1.36)' : 'scale(0.84)' },
+        ], { duration: 520, easing: focusEase, fill: 'forwards' });
         anims.push(veilAnim);
       }
 
@@ -2296,12 +2313,11 @@ function bootDashboard() {
   });
 
   // ================================================================
-  // USER PROFILE & OPTIONS STUDIO (SLIDE-OVER DRAWER)
+  // CLEAN EXPLORER PROFILE DRAWER (SINGLE FOCUSED PANEL - ZERO BLOAT)
   // ================================================================
-  function openProfileDrawer(tab = 'profile') {
+  function openProfileDrawer() {
     if (!profileDrawer || !profileBackdrop) return;
     state.profileOpen = true;
-    state.profileTab = tab;
     state.profileFeedback = null;
     state.passwordFeedback = null;
     state.confirmReset = false;
@@ -2321,19 +2337,9 @@ function bootDashboard() {
 
   profileTriggerBtn?.addEventListener('click', () => {
     if (state.profileOpen) closeProfileDrawer();
-    else openProfileDrawer(state.profileTab || 'profile');
+    else openProfileDrawer();
   });
   profileBackdrop?.addEventListener('click', closeProfileDrawer);
-
-  profileTabsNav?.querySelectorAll('[data-profile-tab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.profileTab = btn.dataset.profileTab;
-      state.profileFeedback = null;
-      state.passwordFeedback = null;
-      state.confirmReset = false;
-      renderProfileDrawer();
-    });
-  });
 
   function renderProfileDrawer() {
     if (!state.profileOpen || !profileDrawerHead || !profileDrawerBody) return;
@@ -2345,12 +2351,7 @@ function bootDashboard() {
     const providerLabel = currentUser.demo
       ? 'Sesi Demo'
       : (currentUser.provider === 'google' ? 'Akun Google' : 'Akun Email');
-
-    profileTabsNav?.querySelectorAll('[data-profile-tab]').forEach(btn => {
-      const active = btn.dataset.profileTab === state.profileTab;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
+    const isLocalEmail = !currentUser.demo && currentUser.provider !== 'google';
 
     profileDrawerHead.innerHTML = `
       <div class="profile-head-row">
@@ -2361,7 +2362,6 @@ function bootDashboard() {
           <div class="profile-id-copy">
             <h2 class="profile-id-title" id="profile-drawer-title">${escapeHtml(displayName)}</h2>
             <p class="profile-id-meta">${escapeHtml(currentUser.email || '')} · ${escapeHtml(providerLabel)}</p>
-            ${prefs.bio ? `<p class="profile-id-bio">${escapeHtml(prefs.bio)}</p>` : ''}
           </div>
         </div>
         <button type="button" class="profile-close-btn" id="profile-close-btn" aria-label="Tutup panel profil">&#10005;</button>
@@ -2376,308 +2376,176 @@ function bootDashboard() {
 
     document.getElementById('profile-close-btn')?.addEventListener('click', closeProfileDrawer);
 
-    // TAB 1: PROFIL & IDENTITAS
-    if (state.profileTab === 'profile') {
-      profileDrawerBody.innerHTML = `
-        <form id="profile-identity-form" class="pref-group">
-          <h3 class="pref-group-title">Identitas Penjelajah</h3>
-
-          <div class="pref-field">
-            <label for="pref-name">Nama panggilan</label>
-            <input id="pref-name" class="pref-input" type="text" maxlength="40" value="${escapeHtml(displayName)}" required>
-          </div>
-
-          <div class="pref-field">
-            <label for="pref-bio">Catatan / Bio singkat</label>
-            <input id="pref-bio" class="pref-input" type="text" maxlength="90" placeholder="Contoh: Suka bahasa & kuliner Asia Timur" value="${escapeHtml(prefs.bio)}">
-          </div>
-
-          <div class="pref-field">
-            <label>Warna lencana avatar</label>
-            <div class="swatch-row">
-              ${Object.entries(AVATAR_TONES).map(([key, t]) => `
-                <button type="button" class="swatch-btn${prefs.avatarTone === key ? ' is-active' : ''}" data-avatar-tone="${key}">
-                  <span class="swatch-dot" style="background:${t.bg};" aria-hidden="true"></span>
-                  <span>${escapeHtml(t.label)}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="pref-field">
-            <label for="pref-region">Kawasan favorit</label>
-            <select id="pref-region" class="pref-select">
-              ${REGIONS.filter(r => r !== 'Semua').map(r => `
-                <option value="${escapeHtml(r)}"${prefs.favoriteRegion === r ? ' selected' : ''}>${escapeHtml(r)}</option>
-              `).join('')}
-            </select>
-          </div>
-
-          <div class="pref-field">
-            <label>Target harian Meja Misi 3D</label>
-            <div class="seg-row">
-              ${[
-                { val: 1, label: 'Santai (1)' },
-                { val: 2, label: 'Rutin (2)' },
-                { val: 3, label: 'Intensif (3)' },
-              ].map(g => `
-                <button type="button" class="seg-btn${prefs.dailyGoal === g.val ? ' is-active' : ''}" data-daily-goal="${g.val}">
-                  ${escapeHtml(g.label)}
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          ${state.profileFeedback ? `
-            <div class="feedback-banner ${state.profileFeedback.ok ? 'is-success' : 'is-wrong'}">
-              ${escapeHtml(state.profileFeedback.text)}
-            </div>
-          ` : ''}
-
-          <div class="stage-action-row">
-            <button type="submit" class="cta-primary">Simpan Profil</button>
-            <button type="button" class="cta-secondary" id="pref-jump-fav-region">Lihat ${escapeHtml(prefs.favoriteRegion)} &#8594;</button>
-          </div>
-        </form>
-      `;
-
-      profileDrawerBody.querySelectorAll('[data-avatar-tone]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          prefs.avatarTone = btn.dataset.avatarTone;
-          persistPrefs();
-          syncUserIdentityChrome();
-          renderProfileDrawer();
-        });
-      });
-
-      profileDrawerBody.querySelectorAll('[data-daily-goal]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          prefs.dailyGoal = Number(btn.dataset.dailyGoal);
-          persistPrefs();
-          if (state.view === 'atlas') void renderAtlasInspector();
-          renderProfileDrawer();
-        });
-      });
-
-      document.getElementById('pref-jump-fav-region')?.addEventListener('click', () => {
-        state.activeRegion = prefs.favoriteRegion;
-        state.regionListOpen = true;
-        closeProfileDrawer();
-        if (state.view !== 'atlas') setView('atlas');
-        else renderAtlasHud();
-      });
-
-      document.getElementById('profile-identity-form')?.addEventListener('submit', event => {
-        event.preventDefault();
-        const nextName = document.getElementById('pref-name')?.value?.trim() || '';
-        const nextBio = document.getElementById('pref-bio')?.value?.trim() || '';
-        const nextRegion = document.getElementById('pref-region')?.value || prefs.favoriteRegion;
-
-        const res = updateCurrentUserProfile({ name: nextName });
-        if (!res.ok) {
-          state.profileFeedback = { ok: false, text: res.error };
-          renderProfileDrawer();
-          return;
-        }
-        currentUser = res.user;
-        prefs.bio = nextBio;
-        prefs.favoriteRegion = nextRegion;
-        persistPrefs();
-        syncUserIdentityChrome();
-        state.profileFeedback = { ok: true, text: 'Profil & target harian berhasil disimpan.' };
-        if (state.view === 'atlas') void renderAtlasInspector();
-        renderProfileDrawer();
-      });
-      return;
-    }
-
-    // TAB 2: PREFERENSI (100% REAL & LIVE CONTROLS)
-    if (state.profileTab === 'prefs') {
-      const renderToggle = (key, title, desc) => `
-        <div class="toggle-row">
-          <div class="toggle-copy">
-            <strong>${escapeHtml(title)}</strong>
-            <small>${escapeHtml(desc)}</small>
-          </div>
-          <button type="button" class="switch-btn" role="switch" aria-checked="${prefs[key] ? 'true' : 'false'}" data-pref-toggle="${key}" aria-label="${escapeHtml(title)}"></button>
-        </div>
-      `;
-
-      profileDrawerBody.innerHTML = `
-        <div class="pref-group">
-          <h3 class="pref-group-title">Peta &amp; Visual 3D</h3>
-          ${renderToggle('showMapPins', 'Pin Negara di Peta 3D', 'Tampilkan 6 pin tujuan mengambang di atas Benua Asia.')}
-          ${renderToggle('showNaraGuide', 'Pil Panduan Nara', 'Tampilkan petunjuk singkat Nara di pojok kiri bawah peta.')}
-          ${renderToggle('startCleanView', 'Masuk Langsung Mode Bersih', 'Buka dashboard langsung ke tampilan 3D penuh tanpa UI.')}
-
-          <div class="pref-field">
-            <label>Pencahayaan Meja Misi 3D</label>
-            <div class="seg-row seg-row--2">
-              <button type="button" class="seg-btn${prefs.deskLighting === 'day' ? ' is-active' : ''}" data-pref-lighting="day">Siang Hangat</button>
-              <button type="button" class="seg-btn${prefs.deskLighting === 'studio' ? ' is-active' : ''}" data-pref-lighting="studio">Studio Malam</button>
-            </div>
-          </div>
-
-          <div class="pref-field">
-            <label>Tab Awal Saat Membuka Dashboard</label>
-            <div class="seg-row">
-              <button type="button" class="seg-btn${prefs.defaultTab === 'atlas' ? ' is-active' : ''}" data-pref-tab="atlas">Peta 3D</button>
-              <button type="button" class="seg-btn${prefs.defaultTab === 'desk' ? ' is-active' : ''}" data-pref-tab="desk">Meja 3D</button>
-              <button type="button" class="seg-btn${prefs.defaultTab === 'practice' ? ' is-active' : ''}" data-pref-tab="practice">Latihan</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="pref-group">
-          <h3 class="pref-group-title">Audio &amp; Kontrol Belajar</h3>
-
-          <div class="pref-field">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <label>Kecepatan Suara Sapaan</label>
-              <button type="button" class="cta-secondary" style="padding:4px 10px;font-size:11.5px;" id="pref-test-audio">
-                ${SPEAKER_ICON} Uji Suara
-              </button>
-            </div>
-            <div class="seg-row">
-              <button type="button" class="seg-btn${prefs.audioRate === 0.78 ? ' is-active' : ''}" data-pref-rate="0.78">Lambat</button>
-              <button type="button" class="seg-btn${prefs.audioRate === 0.94 ? ' is-active' : ''}" data-pref-rate="0.94">Normal</button>
-              <button type="button" class="seg-btn${prefs.audioRate === 1.08 ? ' is-active' : ''}" data-pref-rate="1.08">Cepat</button>
-            </div>
-          </div>
-
-          ${renderToggle('autoSpeak', 'Audio Otomatis Saat Memilih', 'Putar pelafalan otomatis saat memilih jawaban di Meja 3D.')}
-          ${renderToggle('keyboardShortcuts', 'Pintasan Keyboard', 'Aktifkan tombol / cari, F mode bersih, Spasi audio, dan 1-3 pilih.')}
-        </div>
-      `;
-
-      profileDrawerBody.querySelectorAll('[data-pref-toggle]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.prefToggle;
-          prefs[key] = !prefs[key];
-          persistPrefs();
-          if (key === 'showMapPins') {
-            updatePinPositions();
-            if (prefs.showMapPins && !state.selectedMapId && !state.cleanView) startPinLoop();
-          } else if (key === 'showNaraGuide') {
-            renderAtlasHud();
-          }
-          renderProfileDrawer();
-        });
-      });
-
-      profileDrawerBody.querySelectorAll('[data-pref-lighting]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          prefs.deskLighting = btn.dataset.prefLighting;
-          persistPrefs();
-          if (state.view === 'desk') void ensureDesk3D();
-          renderProfileDrawer();
-        });
-      });
-
-      profileDrawerBody.querySelectorAll('[data-pref-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          prefs.defaultTab = btn.dataset.prefTab;
-          persistPrefs();
-          renderProfileDrawer();
-        });
-      });
-
-      profileDrawerBody.querySelectorAll('[data-pref-rate]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          prefs.audioRate = Number(btn.dataset.prefRate);
-          persistPrefs();
-          renderProfileDrawer();
-        });
-      });
-
-      document.getElementById('pref-test-audio')?.addEventListener('click', event => {
-        speak('すみません', 'ja-JP', event.currentTarget);
-      });
-      return;
-    }
-
-    // TAB 3: AKUN & DATA
-    const isLocalEmail = !currentUser.demo && currentUser.provider !== 'google';
     profileDrawerBody.innerHTML = `
-      <div class="pref-group">
-        <h3 class="pref-group-title">Data &amp; Cadangan</h3>
-        <div class="toggle-row">
-          <div class="toggle-copy">
-            <strong>Ekspor Progres Belajar (JSON)</strong>
-            <small>Unduh salinan profil, XP, stempel Paspor, dan buku frasamu.</small>
+      <form id="profile-identity-form" class="pref-group">
+        <h3 class="pref-group-title">Profil</h3>
+        <div class="pref-field">
+          <label for="pref-name">Nama panggilan</label>
+          <div class="pref-inline-row">
+            <input id="pref-name" class="pref-input" type="text" maxlength="40" value="${escapeHtml(displayName)}" required>
+            <button type="submit" class="cta-primary" style="padding:0 16px;height:40px;">Simpan</button>
           </div>
-          <button type="button" class="cta-secondary" id="account-export-btn" style="padding:7px 12px;font-size:12px;">Unduh JSON</button>
         </div>
 
-        <div class="stage-action-row">
-          <a class="cta-secondary" href="/landing/" style="flex:1;">Buka Beranda Sapa Asia</a>
-          <a class="cta-secondary" href="/masuk?logout=1" style="flex:1;">Ganti Akun</a>
+        <div class="avatar-color-row">
+          <span style="font-size:12.5px;font-weight:700;color:var(--ink);">Warna avatar</span>
+          <div class="avatar-dots">
+            ${Object.entries(AVATAR_TONES).map(([key, t]) => `
+              <button
+                type="button"
+                class="avatar-dot-btn${prefs.avatarTone === key ? ' is-active' : ''}"
+                data-avatar-tone="${key}"
+                style="background:${t.bg};"
+                title="${escapeHtml(t.label)}"
+                aria-label="Warna avatar ${escapeHtml(t.label)}"
+              ></button>
+            `).join('')}
+          </div>
+        </div>
+
+        ${state.profileFeedback ? `
+          <div class="feedback-banner ${state.profileFeedback.ok ? 'is-success' : 'is-wrong'}">
+            ${escapeHtml(state.profileFeedback.text)}
+          </div>
+        ` : ''}
+      </form>
+
+      <div class="pref-group">
+        <h3 class="pref-group-title">Pengaturan</h3>
+
+        <div class="pref-field">
+          <label>Suasana Meja Misi 3D</label>
+          <div class="seg-row seg-row--2">
+            <button type="button" class="seg-btn${prefs.deskLighting === 'day' ? ' is-active' : ''}" data-pref-lighting="day">Siang Hangat</button>
+            <button type="button" class="seg-btn${prefs.deskLighting === 'studio' ? ' is-active' : ''}" data-pref-lighting="studio">Studio Malam</button>
+          </div>
+        </div>
+
+        <div class="pref-field">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <label>Kecepatan Suara Sapaan</label>
+            <button type="button" class="cta-secondary" style="padding:4px 10px;font-size:11.5px;" id="pref-test-audio">
+              ${SPEAKER_ICON} Uji
+            </button>
+          </div>
+          <div class="seg-row">
+            <button type="button" class="seg-btn${prefs.audioRate === 0.78 ? ' is-active' : ''}" data-pref-rate="0.78">Lambat</button>
+            <button type="button" class="seg-btn${prefs.audioRate === 0.94 ? ' is-active' : ''}" data-pref-rate="0.94">Normal</button>
+            <button type="button" class="seg-btn${prefs.audioRate === 1.08 ? ' is-active' : ''}" data-pref-rate="1.08">Cepat</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>Pin Negara di Peta 3D</strong>
+          </div>
+          <button type="button" class="switch-btn" role="switch" aria-checked="${prefs.showMapPins ? 'true' : 'false'}" data-pref-toggle="showMapPins" aria-label="Pin Negara di Peta 3D"></button>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>Panduan Singkat Nara</strong>
+          </div>
+          <button type="button" class="switch-btn" role="switch" aria-checked="${prefs.showNaraGuide ? 'true' : 'false'}" data-pref-toggle="showNaraGuide" aria-label="Panduan Singkat Nara"></button>
         </div>
       </div>
 
       ${isLocalEmail ? `
-        <form id="account-password-form" class="pref-group">
-          <h3 class="pref-group-title">Keamanan · Ubah Kata Sandi</h3>
-          <div class="pref-field">
-            <label for="pass-current">Kata sandi saat ini</label>
-            <input id="pass-current" class="pref-input" type="password" autocomplete="current-password" placeholder="Masukkan sandi lama" required>
-          </div>
-          <div class="pref-field">
-            <label for="pass-new">Kata sandi baru</label>
-            <input id="pass-new" class="pref-input" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required>
-          </div>
-          ${state.passwordFeedback ? `
-            <div class="feedback-banner ${state.passwordFeedback.ok ? 'is-success' : 'is-wrong'}">
-              ${escapeHtml(state.passwordFeedback.text)}
-            </div>
-          ` : ''}
-          <button type="submit" class="cta-secondary">Perbarui Kata Sandi</button>
-        </form>
-      ` : `
-        <div class="feedback-banner">
-          ${currentUser.demo
-            ? 'Kamu sedang memakai Sesi Demo sementara. Daftar akun gratis di halaman Masuk untuk menyimpan progres lintas sesi.'
-            : 'Akun ini terhubung lewat Google. Pengaturan kata sandi dikelola langsung oleh akun Google milikmu.'}
-        </div>
-      `}
+        <details class="profile-details"${state.passwordFeedback ? ' open' : ''}>
+          <summary>Ubah Kata Sandi</summary>
+          <form id="account-password-form" class="profile-details-form">
+            <input id="pass-current" class="pref-input" type="password" autocomplete="current-password" placeholder="Kata sandi saat ini" required>
+            <input id="pass-new" class="pref-input" type="password" autocomplete="new-password" placeholder="Kata sandi baru (min. 6 karakter)" required>
+            ${state.passwordFeedback ? `
+              <div class="feedback-banner ${state.passwordFeedback.ok ? 'is-success' : 'is-wrong'}">
+                ${escapeHtml(state.passwordFeedback.text)}
+              </div>
+            ` : ''}
+            <button type="submit" class="cta-secondary">Perbarui Kata Sandi</button>
+          </form>
+        </details>
+      ` : ''}
 
-      <div class="danger-zone">
-        <strong>Reset Progres Ekspedisi</strong>
-        <p>Menghapus seluruh XP, stempel Paspor, rekor Latihan Kilat, dan buku frasa akun ini di peramban ini.</p>
-        ${!state.confirmReset ? `
-          <button type="button" class="cta-secondary" id="account-reset-ask" style="border-color:var(--danger-border);color:var(--danger);">
-            Reset Semua Progres...
-          </button>
+      <div class="profile-footer-stack">
+        ${state.confirmReset ? `
+          <div class="danger-zone">
+            <strong>Hapus semua XP &amp; stempel Paspor?</strong>
+            <div class="stage-action-row">
+              <button type="button" class="cta-danger" id="account-reset-confirm" style="flex:1;">Ya, Reset</button>
+              <button type="button" class="cta-secondary" id="account-reset-cancel">Batal</button>
+            </div>
+          </div>
         ` : `
-          <div class="stage-action-row">
-            <button type="button" class="cta-danger" id="account-reset-confirm" style="flex:1;">Ya, Hapus Progres</button>
-            <button type="button" class="cta-secondary" id="account-reset-cancel">Batal</button>
+          <div class="profile-sub-actions">
+            <a class="profile-text-btn" href="/landing/">&#8592; Beranda Sapa Asia</a>
+            <button type="button" class="profile-text-btn is-danger" id="account-reset-ask">Reset Progres</button>
           </div>
         `}
-      </div>
 
-      <button type="button" class="cta-danger" id="account-logout-btn">
-        Keluar dari Akun
-      </button>
+        <button type="button" class="cta-danger" id="account-logout-btn">
+          Keluar dari Akun
+        </button>
+      </div>
     `;
 
-    document.getElementById('account-export-btn')?.addEventListener('click', () => {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        account: { name: displayName, email: currentUser.email, provider: providerLabel },
-        rank: getExplorerRank(totalXp, stampedCount),
-        totalXp,
-        expedition: progress,
-        extras,
-        preferences: prefs,
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `sapa-asia-${displayName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'progres'}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+    profileDrawerBody.querySelectorAll('[data-avatar-tone]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        prefs.avatarTone = btn.dataset.avatarTone;
+        persistPrefs();
+        syncUserIdentityChrome();
+        renderProfileDrawer();
+      });
+    });
+
+    document.getElementById('profile-identity-form')?.addEventListener('submit', event => {
+      event.preventDefault();
+      const nextName = document.getElementById('pref-name')?.value?.trim() || '';
+      const res = updateCurrentUserProfile({ name: nextName });
+      if (!res.ok) {
+        state.profileFeedback = { ok: false, text: res.error };
+        renderProfileDrawer();
+        return;
+      }
+      currentUser = res.user;
+      syncUserIdentityChrome();
+      state.profileFeedback = { ok: true, text: 'Nama berhasil disimpan.' };
+      renderProfileDrawer();
+    });
+
+    profileDrawerBody.querySelectorAll('[data-pref-lighting]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        prefs.deskLighting = btn.dataset.prefLighting;
+        persistPrefs();
+        if (state.view === 'desk') void ensureDesk3D();
+        renderProfileDrawer();
+      });
+    });
+
+    profileDrawerBody.querySelectorAll('[data-pref-rate]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        prefs.audioRate = Number(btn.dataset.prefRate);
+        persistPrefs();
+        renderProfileDrawer();
+      });
+    });
+
+    document.getElementById('pref-test-audio')?.addEventListener('click', event => {
+      speak('すみません', 'ja-JP', event.currentTarget);
+    });
+
+    profileDrawerBody.querySelectorAll('[data-pref-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.prefToggle;
+        prefs[key] = !prefs[key];
+        persistPrefs();
+        if (key === 'showMapPins') {
+          updatePinPositions();
+          if (prefs.showMapPins && !state.selectedMapId && !state.cleanView) startPinLoop();
+        } else if (key === 'showNaraGuide') {
+          renderAtlasHud();
+        }
+        renderProfileDrawer();
+      });
     });
 
     document.getElementById('account-password-form')?.addEventListener('submit', async event => {
@@ -2686,7 +2554,7 @@ function bootDashboard() {
       const newPassword = document.getElementById('pass-new')?.value || '';
       const res = await changeLocalPassword({ currentPassword, newPassword });
       state.passwordFeedback = res.ok
-        ? { ok: true, text: 'Kata sandi akun berhasil diperbarui.' }
+        ? { ok: true, text: 'Kata sandi diperbarui.' }
         : { ok: false, text: res.error };
       renderProfileDrawer();
     });

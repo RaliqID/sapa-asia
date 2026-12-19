@@ -402,20 +402,17 @@ button, input { font: inherit; color: inherit; }
 .whip-veil {
   display: none;
   position: absolute;
-  inset: 0 -30%;
+  inset: 0;
   z-index: 30;
   pointer-events: none;
   opacity: 0;
   background:
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      rgb(18 42 34 / .18) 18%,
-      rgb(245 242 234 / .42) 45%,
-      rgb(234 179 84 / .34) 52%,
-      rgb(245 242 234 / .24) 59%,
-      rgb(18 42 34 / .2) 78%,
-      transparent 100%
+    radial-gradient(
+      circle at 50% 48%,
+      rgb(234 179 84 / .18) 0%,
+      rgb(245 242 234 / .12) 26%,
+      rgb(19 42 34 / .24) 68%,
+      rgb(12 28 22 / .48) 100%
     );
   will-change: transform, opacity;
 }
@@ -464,8 +461,9 @@ button, input { font: inherit; color: inherit; }
   height: 100%;
   display: block;
 }
-.atlas-canvas { cursor: grab; }
+.atlas-canvas { cursor: grab; touch-action: none; }
 .atlas-canvas.is-hovering { cursor: pointer; }
+.atlas-canvas.is-dragging { cursor: grabbing !important; }
 .atlas-poster {
   object-fit: cover;
   opacity: 0;
@@ -1942,13 +1940,13 @@ button, input { font: inherit; color: inherit; }
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(468px, 100vw);
+  width: min(396px, 100vw);
   z-index: 75;
   background: #ffffff;
   border-left: 1px solid var(--line-strong);
   box-shadow: -20px 0 60px rgb(12 28 22 / .24);
   display: grid;
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto 1fr;
   overflow: hidden;
 }
 
@@ -2053,39 +2051,103 @@ button, input { font: inherit; color: inherit; }
   font-variant-numeric: tabular-nums;
 }
 
-.profile-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 8px 14px;
-  background: var(--surface-raised);
-  border-bottom: 1px solid var(--line);
-}
-.profile-tab {
-  padding: 8px 10px;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--ink-2);
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.profile-tab:hover { color: var(--ink); background: rgb(18 38 31 / .05); }
-.profile-tab.is-active {
-  background: #ffffff;
-  border-color: var(--line-strong);
-  color: var(--ink);
-  box-shadow: 0 2px 6px rgb(18 38 31 / .06);
-}
-
 .profile-drawer-body {
-  padding: 18px 20px 26px;
+  padding: 18px 20px 24px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
+
+.pref-inline-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pref-inline-row .pref-input { flex: 1; min-width: 0; }
+
+.avatar-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.avatar-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.avatar-dot-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.avatar-dot-btn:hover { transform: scale(1.08); }
+.avatar-dot-btn.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.profile-details {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  padding: 10px 13px;
+}
+.profile-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.profile-details summary::-webkit-details-marker { display: none; }
+.profile-details summary::after {
+  content: "+";
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+.profile-details[open] summary::after { content: "−"; }
+.profile-details-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.profile-footer-stack {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.profile-sub-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.profile-text-btn {
+  border: 0;
+  background: transparent;
+  padding: 4px 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.profile-text-btn:hover { color: var(--ink); text-decoration: underline; }
+.profile-text-btn.is-danger { color: var(--danger); }
 
 .pref-group {
   display: flex;

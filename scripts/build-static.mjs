@@ -22,6 +22,7 @@ const landingFiles = [
   'anatomy-flythrough.mjs',
   'world-scene.mjs',
   'world-atmosphere.mjs',
+  'world-ecosystem.mjs',
   'world-country-geometry.mjs',
   'expedition-table.mjs',
   'expedition-data.mjs',

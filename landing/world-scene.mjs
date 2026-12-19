@@ -7,6 +7,7 @@ import {
 } from './vendor/three.module.js';
 import { coastSignature, terrainCaps } from './vendor/asia-relief-cap.mjs';
 import { createCloudBank, createExpeditionPlane, createPropellerAudio } from './world-atmosphere.mjs';
+import { createLivingEcosystem } from './world-ecosystem.mjs';
 import { countrySilhouette, createCountryIndex, createSurfaceSampler, unwrapLongitude } from './world-country-geometry.mjs';
 
 const countriesUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.url);
@@ -387,6 +388,8 @@ export function getSharedAsiaTerrainData() {
 
 export async function mountWorld(canvas, options = {}) {
   const mutePlane = Boolean(options?.mutePlane);
+  const interactiveOrbit = Boolean(options?.interactiveOrbit);
+  const onOrbitChange = typeof options?.onOrbitChange === 'function' ? options.onOrbitChange : null;
   const loader = new TextureLoader();
   const [shared, asiaMap] = await Promise.all([
     getSharedAsiaTerrainData(), loader.loadAsync(surfaceUrl.href),
@@ -461,6 +464,13 @@ export async function mountWorld(canvas, options = {}) {
   const planeNdc = new Vector3();
   scene.add(cloudBank.group, expeditionPlane.group);
   const sampleSurface = createSurfaceSampler(terrain.land.getAttribute('position'), terrain.land.index);
+  const ecosystem = createLivingEcosystem({
+    project,
+    sampleSurface,
+    modelHeight,
+    bounds: terrain.bounds,
+  });
+  scene.add(ecosystem.group);
   const allBordersMaterial = new LineBasicMaterial({
     color: '#17342b',
     transparent: true,
@@ -584,6 +594,55 @@ export async function mountWorld(canvas, options = {}) {
   const zoomTargetEye = new Vector3();
   const zoomCurrentFocus = new Vector3();
   const zoomCurrentEye = new Vector3();
+
+  // Bounded 3D Diorama Orbit, Pan & Zoom state (enabled in Dashboard Atlas via interactiveOrbit)
+  let orbitYaw = 0;
+  let orbitYawTarget = 0;
+  let orbitPitch = 0;
+  let orbitPitchTarget = 0;
+  let orbitZoom = 1;
+  let orbitZoomTarget = 1;
+  const orbitPan = new Vector2(0, 0);
+  const orbitPanTarget = new Vector2(0, 0);
+  let lastOrbitModified = false;
+  const panLimitX = (bEast - bWest) * 0.42;
+  const panLimitZ = (bNorth - bSouth) * 0.42;
+  const MIN_POLAR = MathUtils.degToRad(18);
+  const MAX_POLAR = MathUtils.degToRad(69);
+
+  function isOrbitModified() {
+    return (
+      Math.abs(orbitYawTarget) > 0.015
+      || Math.abs(orbitPitchTarget) > 0.015
+      || Math.abs(orbitZoomTarget - 1) > 0.025
+      || orbitPanTarget.lengthSq() > 0.04
+    );
+  }
+
+  function notifyOrbitIfChanged() {
+    if (!onOrbitChange) return;
+    const mod = isOrbitModified();
+    if (mod !== lastOrbitModified) {
+      lastOrbitModified = mod;
+      onOrbitChange(mod);
+    }
+  }
+
+  function resetOrbit(immediate = false) {
+    orbitYawTarget = 0;
+    orbitPitchTarget = 0;
+    orbitZoomTarget = 1;
+    orbitPanTarget.set(0, 0);
+    if (immediate || reducedMotion.matches) {
+      orbitYaw = 0;
+      orbitPitch = 0;
+      orbitZoom = 1;
+      orbitPan.set(0, 0);
+    }
+    notifyOrbitIfChanged();
+    render();
+    startPlaneLoop();
+  }
   const countryBoxCache = new Map();
   const pendingCountries = new AbortController();
   const countriesReady = fetch(countriesUrl, { signal: pendingCountries.signal })
@@ -779,16 +838,39 @@ export async function mountWorld(canvas, options = {}) {
       focus.lerp(zoomCurrentFocus, zt);
     }
 
+    if (interactiveOrbit) {
+      const panWeight = 1 - countryZoom;
+      focus.x += orbitPan.x * panWeight;
+      focus.z += orbitPan.y * panWeight;
+      relative.copy(camera.position).sub(focus);
+      const baseRadius = Math.max(0.5, relative.length());
+      const basePolar = Math.acos(MathUtils.clamp(relative.y / baseRadius, -1, 1));
+      const baseAzimuth = Math.atan2(relative.x, relative.z);
+      const polar = MathUtils.clamp(basePolar + orbitPitch, MIN_POLAR, MAX_POLAR);
+      const azimuth = baseAzimuth + orbitYaw;
+      const minRadius = MathUtils.lerp(4.6, 2.6, countryZoom);
+      const maxRadius = MathUtils.lerp(overviewDist * 1.18, overviewDist * 0.82, countryZoom);
+      const radius = MathUtils.clamp(baseRadius * orbitZoom, minRadius, maxRadius);
+      camera.position.set(
+        focus.x + radius * Math.sin(polar) * Math.sin(azimuth),
+        focus.y + radius * Math.cos(polar),
+        focus.z + radius * Math.sin(polar) * Math.cos(azimuth),
+      );
+    }
+
     const frameX = width * (0.145 * desktop * intro + 0.012 * drift.x * parallax);
     const frameY = height * (0.095 * intro + 0.008 * drift.y * parallax);
     const zoomShiftX = width * 0.145 * desktop * countryZoom;
     const zoomShiftY = height * 0.155 * (1 - desktop) * countryZoom;
     camera.setViewOffset(width, height, -frameX + zoomShiftX, -frameY + zoomShiftY, width, height);
-    scene.fog.near = 38 * effectiveFit;
-    scene.fog.far = 102 * effectiveFit;
+    const orbitFogScale = interactiveOrbit ? MathUtils.clamp(orbitZoom, 0.55, 1.25) : 1;
+    scene.fog.near = 38 * effectiveFit * orbitFogScale;
+    scene.fog.far = 102 * effectiveFit * orbitFogScale;
     camera.lookAt(focus);
     cloudBank.setProgress(progress);
     expeditionPlane.setProgress(progress);
+    const visualZoom = MathUtils.clamp(Math.max(countryZoom, interactiveOrbit ? (1 - orbitZoom) * 1.1 : 0), 0, 1);
+    ecosystem.setContext({ progress, countryZoom: visualZoom });
     if (allBordersGeometry) {
       allBordersMaterial.opacity = MathUtils.lerp(0.24, 0.44, MathUtils.smoothstep(progress, 0.72, 1));
     }
@@ -868,6 +950,154 @@ export async function mountWorld(canvas, options = {}) {
       zoomBlend = targetBlend;
       if (zoomBlend === 0 && !focusedCountry) zoomHasTarget = false;
     }
+
+    if (interactiveOrbit) {
+      const ok = 1 - Math.exp(-dt * 9.5);
+      orbitYaw += (orbitYawTarget - orbitYaw) * ok;
+      orbitPitch += (orbitPitchTarget - orbitPitch) * ok;
+      orbitZoom += (orbitZoomTarget - orbitZoom) * ok;
+      orbitPan.lerp(orbitPanTarget, ok);
+    }
+  }
+
+  // Interactive Pointer / Touch / Wheel Bounded Diorama Controls (Dashboard Atlas only)
+  const orbitCleanups = [];
+  if (interactiveOrbit) {
+    const activePointers = new Map();
+    let dragMode = null; // 'orbit' | 'pan' | 'pinch'
+    let prevX = 0;
+    let prevY = 0;
+    let prevPinchDist = 0;
+    let prevPinchMidX = 0;
+    let prevPinchMidY = 0;
+
+    function applyPanDelta(dx, dy) {
+      const panScale = 0.026 * MathUtils.clamp(orbitZoomTarget, 0.3, 1.15);
+      const yaw = orbitYawTarget;
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      // Screen-aligned horizontal pan projected onto XZ continent plane
+      const worldDx = (-dx * cosY - dy * sinY) * panScale;
+      const worldDz = (dx * sinY - dy * cosY) * panScale;
+      orbitPanTarget.x = MathUtils.clamp(orbitPanTarget.x + worldDx, -panLimitX, panLimitX);
+      orbitPanTarget.y = MathUtils.clamp(orbitPanTarget.y + worldDz, -panLimitZ, panLimitZ);
+    }
+
+    function onPointerDown(e) {
+      if (disposed) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { canvas.setPointerCapture(e.pointerId); } catch {}
+      if (activePointers.size === 1) {
+        dragMode = (e.button === 2 || e.button === 1 || e.shiftKey) ? 'pan' : 'orbit';
+        prevX = e.clientX;
+        prevY = e.clientY;
+        canvas.classList.add('is-dragging');
+      } else if (activePointers.size === 2) {
+        dragMode = 'pinch';
+        const pts = [...activePointers.values()];
+        prevPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        prevPinchMidX = (pts[0].x + pts[1].x) * 0.5;
+        prevPinchMidY = (pts[0].y + pts[1].y) * 0.5;
+      }
+    }
+
+    function onPointerMove(e) {
+      if (disposed || !activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (dragMode === 'pinch' && activePointers.size >= 2) {
+        const pts = [...activePointers.values()];
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        const midX = (pts[0].x + pts[1].x) * 0.5;
+        const midY = (pts[0].y + pts[1].y) * 0.5;
+        const ratio = prevPinchDist / dist;
+        const minZ = focusedCountry ? 0.45 : 0.24;
+        const maxZ = focusedCountry ? 1.55 : 1.18;
+        orbitZoomTarget = MathUtils.clamp(orbitZoomTarget * ratio, minZ, maxZ);
+        applyPanDelta(midX - prevPinchMidX, midY - prevPinchMidY);
+        prevPinchDist = dist;
+        prevPinchMidX = midX;
+        prevPinchMidY = midY;
+        notifyOrbitIfChanged();
+        startPlaneLoop();
+        return;
+      }
+
+      const dx = e.clientX - prevX;
+      const dy = e.clientY - prevY;
+      prevX = e.clientX;
+      prevY = e.clientY;
+      if (dragMode === 'pan') {
+        applyPanDelta(dx, dy);
+      } else if (dragMode === 'orbit') {
+        orbitYawTarget -= dx * 0.0056;
+        // Clamp pitch offset so camera stays strictly above the clouds & cliffs (18deg..69deg)
+        orbitPitchTarget = MathUtils.clamp(orbitPitchTarget - dy * 0.0044, -0.44, 0.46);
+      }
+      if (reducedMotion.matches) {
+        orbitYaw = orbitYawTarget;
+        orbitPitch = orbitPitchTarget;
+        orbitPan.copy(orbitPanTarget);
+        render();
+      }
+      notifyOrbitIfChanged();
+      startPlaneLoop();
+    }
+
+    function onPointerUp(e) {
+      activePointers.delete(e.pointerId);
+      try { canvas.releasePointerCapture(e.pointerId); } catch {}
+      if (activePointers.size === 0) {
+        dragMode = null;
+        canvas.classList.remove('is-dragging');
+      } else if (activePointers.size === 1) {
+        const pt = [...activePointers.values()][0];
+        dragMode = 'orbit';
+        prevX = pt.x;
+        prevY = pt.y;
+      }
+    }
+
+    function onWheel(e) {
+      if (disposed) return;
+      e.preventDefault();
+      const delta = MathUtils.clamp(e.deltaY, -180, 180);
+      const factor = Math.exp(delta * 0.00125);
+      const minZ = focusedCountry ? 0.45 : 0.24;
+      const maxZ = focusedCountry ? 1.55 : 1.18;
+      orbitZoomTarget = MathUtils.clamp(orbitZoomTarget * factor, minZ, maxZ);
+      if (reducedMotion.matches) {
+        orbitZoom = orbitZoomTarget;
+        render();
+      }
+      notifyOrbitIfChanged();
+      startPlaneLoop();
+    }
+
+    function onContextMenu(e) {
+      e.preventDefault();
+    }
+
+    function onDblClick() {
+      if (isOrbitModified()) resetOrbit(false);
+    }
+
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerUp);
+    canvas.addEventListener('wheel', onWheel, { passive: false });
+    canvas.addEventListener('contextmenu', onContextMenu);
+    canvas.addEventListener('dblclick', onDblClick);
+
+    orbitCleanups.push(() => {
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointerup', onPointerUp);
+      canvas.removeEventListener('pointercancel', onPointerUp);
+      canvas.removeEventListener('wheel', onWheel);
+      canvas.removeEventListener('contextmenu', onContextMenu);
+      canvas.removeEventListener('dblclick', onDblClick);
+    });
   }
 
   function tickPlane(now) {
@@ -876,6 +1106,7 @@ export async function mountWorld(canvas, options = {}) {
     const dt = lastPlaneNow ? Math.min(0.06, Math.max(0.008, (now - lastPlaneNow) / 1000)) : 0.016;
     lastPlaneNow = now;
     expeditionPlane.update(dt);
+    ecosystem.update(dt);
     stepCountryZoom(dt);
     if (focusBeacon.visible) {
       const pulse = (now * 0.0014) % 1;
@@ -971,6 +1202,13 @@ export async function mountWorld(canvas, options = {}) {
       const nextId = id || null;
       if (focusedCountry === nextId && (nextId === null || zoomHasTarget)) return;
       focusedCountry = nextId;
+      if (interactiveOrbit) {
+        orbitYawTarget = 0;
+        orbitPitchTarget = 0;
+        orbitZoomTarget = 1;
+        orbitPanTarget.set(0, 0);
+        notifyOrbitIfChanged();
+      }
       if (focusedCountry) {
         computeCountryFocus(focusedCountry);
       } else {
@@ -985,6 +1223,8 @@ export async function mountWorld(canvas, options = {}) {
       render();
       startPlaneLoop();
     },
+    resetOrbit,
+    isOrbitModified,
     getCountrySilhouette(id) {
       if (!countries || disposed) return '';
       if (!silhouetteCache.has(id)) silhouetteCache.set(id, countrySilhouette(countries.ringsFor(id), project));
@@ -1024,12 +1264,14 @@ export async function mountWorld(canvas, options = {}) {
       allBordersMaterial.dispose();
       if (planeRaf) cancelAnimationFrame(planeRaf);
       planeObserver.disconnect();
+      for (const cleanup of orbitCleanups) cleanup();
       window.removeEventListener('pointerdown', unlockAudioOnGesture);
       window.removeEventListener('keydown', unlockAudioOnGesture);
       window.removeEventListener('wheel', unlockAudioOnGesture);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       cloudBank.dispose();
       expeditionPlane.dispose();
+      ecosystem.dispose();
       planeAudio.dispose();
       terrain.land.dispose();
       terrain.rock.dispose();

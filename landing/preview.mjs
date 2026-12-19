@@ -28,6 +28,7 @@ const routes = new Map([
   ['/landing/anatomy-flythrough.mjs', ['anatomy-flythrough.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-scene.mjs', ['world-scene.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-atmosphere.mjs', ['world-atmosphere.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/world-ecosystem.mjs', ['world-ecosystem.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-country-geometry.mjs', ['world-country-geometry.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-table.mjs', ['expedition-table.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-data.mjs', ['expedition-data.mjs', 'text/javascript; charset=utf-8']],
