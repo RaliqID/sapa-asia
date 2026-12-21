@@ -1,0 +1,6 @@
+{
+  "delayedPeak": "Map stays active after delayed peak is decoded",
+  "stampFailure": "Wave fallback, stage 4 readable",
+  "retry": "Stamp decoded on retry",
+  "pageErrors": []
+}

@@ -1,0 +1,92 @@
+{
+  "id": "mobile",
+  "width": 375,
+  "height": 812,
+  "touch": true,
+  "browser": "159.0.8154.6",
+  "target": "http://127.0.0.1:39845/landing/",
+  "checks": {
+    "hero": {
+      "stage": "ready",
+      "filename": "375-mobile-hero.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "guide-1": {
+      "id": "guide-step-1",
+      "title": "Tentukan tujuanmu.",
+      "photos": [
+        "/landing/media/expedition-atlas.webp"
+      ],
+      "filename": "375-mobile-how-step1.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "guide-2": {
+      "id": "guide-step-2",
+      "title": "Singgah di Asakusa.",
+      "photos": [
+        "/landing/profile/photos/JPN/nakamise.webp"
+      ],
+      "filename": "375-mobile-how-step2.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "guide-3": {
+      "id": "guide-step-3",
+      "title": "Tanya arah bersama Nara.",
+      "photos": [
+        "/landing/media/expedition-route.webp"
+      ],
+      "filename": "375-mobile-how-step3.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "guide-4": {
+      "id": "guide-step-4",
+      "title": "Simpan jejakmu.",
+      "photos": [
+        "/landing/media/expedition-poster.webp"
+      ],
+      "sampleStamp": true,
+      "filename": "375-mobile-how-step4.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "guide-to-desk": "Practice CTA reaches the expedition desk",
+    "desk-overview": {
+      "deskState": "ready",
+      "filename": "375-mobile-meja.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "desk-tabs": [
+      "journal",
+      "mission",
+      "passport",
+      "overview"
+    ]
+  },
+  "faults": [],
+  "warnings": [],
+  "unexpectedFaults": [],
+  "status": "PASS"
+}

@@ -28,11 +28,13 @@ function inspectPhotos(markup) {
   return [...markup.matchAll(/<figure\b[^>]*\bdata-profile-photo[^>]*>[\s\S]*?<\/figure>/g)].map(([figure]) => {
     const [, src, width, height, alt] = figure.match(/<img src="([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]+)"/) ?? [];
     const [source, license] = [...figure.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
+    const modification = decode(figure.match(/<\/a> · ([^<]+)<\/span>/)?.[1]);
     return {
       src, width: Number(width), height: Number(height), alt: decode(alt),
       caption: decode(figure.match(/class="photo-caption">([^<]+)</)?.[1]),
       sourceUrl: decode(source?.[1]), author: decode(source?.[2]),
       licenseUrl: decode(license?.[1]), license: decode(license?.[2]),
+      ...(modification ? { modification } : {}),
       deferred: figure.includes('loading="lazy"'),
     };
   });
@@ -252,6 +254,15 @@ try {
     const previewCard = await json('/landing/profile/data/' + country.id + '.json');
     assert.equal(previewCard.id, country.id, result.path);
     assert.equal(previewCard.summary, result.summary, result.path);
+    assert.ok(Array.isArray(previewCard.photos), 'Galeri pratinjau tidak tersedia: ' + result.path);
+    assert.equal(previewCard.photos.length, result.photos.length, result.path);
+    assert.deepEqual(previewCard.photos[0] ?? null, previewCard.photo, result.path);
+    const previewPhotos = new Map(previewCard.photos.map(photo => [photo.src, photo]));
+    for (const { deferred, ...metadata } of result.photos) {
+      const cardPhoto = previewPhotos.get(metadata.src);
+      assert.ok(cardPhoto, metadata.src);
+      for (const [key, value] of Object.entries(metadata)) assert.equal(cardPhoto[key], value, metadata.src);
+    }
     const [leadPhoto] = result.photos;
     if (leadPhoto) {
       const { deferred, ...metadata } = leadPhoto;
@@ -315,6 +326,7 @@ try {
   console.log('PASS · ' + editorialMaps + ' peta bertitik cerita dan ' + report.fallbackMaps + ' titik acuan');
   console.log('PASS · peta Jepang memakai titik acuan saat lokasi hilang atau di luar Jepang');
   console.log('PASS · 48 data pratinjau cocok dengan profil, ' + report.editorialPhotos + ' foto terverifikasi secara HTTP');
+  console.log('PASS · Metadata galeri panel cocok dengan ' + report.editorialPhotos + ' foto dari ' + routes.length + ' profil');
   console.log('CAKUPAN · ' + complete + ' profil editorial lengkap, ' + report.editorialPartial + ' parsial');
 } finally {
   await preview?.close();

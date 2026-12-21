@@ -1,0 +1,235 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "name": "desktop",
+    "url": "http://127.0.0.1:10396/landing/",
+    "checks": {
+      "intro auto-hide": {
+        "msFromNavigation": 5570,
+        "visibleMs": 4430
+      },
+      "hero": {
+        "headline": "Asia\ndi atas awan",
+        "state": "ready",
+        "filename": "1440-desktop-hero.png",
+        "bounds": {
+          "viewport": 1440,
+          "root": 1440,
+          "body": 1440
+        }
+      },
+      "nara": "completed steps 1–4 and persisted completion",
+      "relief": {
+        "filename": "1440-desktop-relief.png",
+        "bounds": {
+          "viewport": 1440,
+          "root": 1440,
+          "body": 1440
+        }
+      },
+      "atlas": {
+        "filename": "1440-desktop-atlas.png",
+        "bounds": {
+          "viewport": 1440,
+          "root": 1440,
+          "body": 1440
+        }
+      },
+      "empty search": {
+        "filename": "1440-desktop-search-empty.png",
+        "bounds": {
+          "viewport": 1440,
+          "root": 1440,
+          "body": 1440
+        }
+      },
+      "search and escape": "48 countries, empty state, Japan result, restored focus"
+    },
+    "faults": [],
+    "warnings": [
+      "[.WebGL-0x145c00628400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x145c00628400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x145c00628400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x145c00628400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "browser": "159.0.8154.6",
+    "error": "TimeoutError: locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#country-hover:not([hidden])') to be visible\u001b[22m\n",
+    "status": "FAILED"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "name": "tablet",
+    "touch": true,
+    "url": "http://127.0.0.1:10396/landing/",
+    "checks": {
+      "intro auto-hide": {
+        "msFromNavigation": 1266,
+        "visibleMs": 1056
+      },
+      "hero": {
+        "headline": "Asia\ndi atas awan",
+        "state": "ready",
+        "filename": "768-tablet-hero.png",
+        "bounds": {
+          "viewport": 768,
+          "root": 768,
+          "body": 768
+        }
+      },
+      "nara": "completed steps 1–4 and persisted completion"
+    },
+    "faults": [],
+    "warnings": [
+      "[.WebGL-0x431c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x431c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x431c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x431c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "browser": "159.0.8154.6",
+    "error": "TimeoutError: locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#world-story[data-world-chapter=\"panorama\"]')\u001b[22m\n",
+    "status": "FAILED"
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "name": "mobile",
+    "touch": true,
+    "url": "http://127.0.0.1:10396/landing/",
+    "checks": {
+      "intro auto-hide": {
+        "msFromNavigation": 2752,
+        "visibleMs": 2499
+      },
+      "hero": {
+        "headline": "Asia\ndi atas awan",
+        "state": "ready",
+        "filename": "375-mobile-hero.png",
+        "bounds": {
+          "viewport": 375,
+          "root": 375,
+          "body": 375
+        }
+      },
+      "nara": "completed steps 1–4 and persisted completion",
+      "relief": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "faults": [],
+    "warnings": [
+      "[.WebGL-0x4d9c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x4d9c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x4d9c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x4d9c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "browser": "159.0.8154.6",
+    "error": "TimeoutError: locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#world-story[data-world-chapter=\"tujuan\"]')\u001b[22m\n",
+    "status": "FAILED"
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "name": "reduced",
+    "reduced": true,
+    "url": "http://127.0.0.1:10396/landing/",
+    "checks": {
+      "intro auto-hide": {
+        "msFromNavigation": 251,
+        "visibleMs": 0
+      },
+      "hero": {
+        "headline": "Asia\ndi atas awan",
+        "state": "ready",
+        "filename": "375-reduced-hero.png",
+        "bounds": {
+          "viewport": 375,
+          "root": 375,
+          "body": 375
+        }
+      },
+      "nara": "completed steps 1–4 and persisted completion",
+      "relief": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      },
+      "atlas": {
+        "filename": "375-reduced-atlas.png",
+        "bounds": {
+          "viewport": 375,
+          "root": 375,
+          "body": 375
+        }
+      },
+      "empty search": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      },
+      "search and escape": "48 countries, empty state, Japan result, restored focus"
+    },
+    "faults": [],
+    "warnings": [
+      "[.WebGL-0x6ecc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x6ecc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x6ecc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x6ecc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "browser": "159.0.8154.6",
+    "error": "AssertionError [ERR_ASSERTION]: No visible Cara Kerja navigation",
+    "status": "FAILED"
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "name": "no-webgl",
+    "noGl": true,
+    "reduced": true,
+    "url": "http://127.0.0.1:10396/landing/",
+    "checks": {
+      "intro auto-hide": {
+        "msFromNavigation": 260,
+        "visibleMs": 0
+      },
+      "hero": {
+        "headline": "Asia\ndi atas awan",
+        "state": "poster",
+        "filename": "375-no-webgl-hero.png",
+        "bounds": {
+          "viewport": 375,
+          "root": 375,
+          "body": 375
+        }
+      },
+      "nara": "completed steps 1–4 and persisted completion"
+    },
+    "faults": [
+      {
+        "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+      },
+      {
+        "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+      },
+      {
+        "console": "THREE.WebGLRenderer: Error creating WebGL context."
+      },
+      {
+        "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+      },
+      {
+        "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+      },
+      {
+        "console": "THREE.WebGLRenderer: Error creating WebGL context."
+      }
+    ],
+    "warnings": [],
+    "browser": "159.0.8154.6",
+    "error": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.chapter-caption--panorama a[href=\"#permukaan\"]:visible').first()\u001b[22m\n",
+    "status": "FAILED"
+  }
+]

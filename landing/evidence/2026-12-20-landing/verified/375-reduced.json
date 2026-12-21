@@ -1,0 +1,59 @@
+{
+  "id": "reduced",
+  "width": 375,
+  "height": 812,
+  "touch": true,
+  "reduce": true,
+  "browser": "159.0.8154.6",
+  "target": "http://127.0.0.1:39845/landing/",
+  "checks": {
+    "hero": {
+      "stage": "ready",
+      "filename": "375-reduced-hero.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "guide-1": {
+      "id": "guide-step-1",
+      "title": "Tentukan tujuanmu.",
+      "photos": [
+        "/landing/media/expedition-atlas.webp"
+      ],
+      "filename": "375-reduced-how-step1.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "guide-2": {
+      "id": "guide-step-2",
+      "title": "Singgah di Asakusa.",
+      "photos": [
+        "/landing/profile/photos/JPN/nakamise.webp"
+      ]
+    },
+    "guide-3": {
+      "id": "guide-step-3",
+      "title": "Tanya arah bersama Nara.",
+      "photos": [
+        "/landing/media/expedition-route.webp"
+      ]
+    },
+    "guide-4": {
+      "id": "guide-step-4",
+      "title": "Simpan jejakmu.",
+      "photos": [
+        "/landing/media/expedition-poster.webp"
+      ],
+      "sampleStamp": true
+    }
+  },
+  "faults": [],
+  "warnings": [],
+  "unexpectedFaults": [],
+  "status": "PASS"
+}

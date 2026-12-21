@@ -1,0 +1,215 @@
+{
+  "origin": "http://127.0.0.1:2624",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "id": "PAK",
+      "touch": false,
+      "hoverOnly": true,
+      "photos": [
+        {
+          "source": "/landing/profile/photos/PAK/gerbang-alamgiri.webp",
+          "width": 960,
+          "height": 562,
+          "alt": "Gerbang benteng terlihat di balik tiga lengkung paviliun",
+          "caption": "Gerbang Alamgiri dilihat dari Hazuri Bagh, Lahore\n      Muhammad Umair Mirza\n        · CC BY-SA 4.0 · Versi sumber dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Alamgiri_Gate_of_Lahore_Fort_from_Huzuri_Bagh,_Lahore.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/PAK/taman-shalamar.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Kolam dan deretan kepala air mancur terlihat dari balik lengkung paviliun",
+          "caption": "Kolam Taman Shalamar, Lahore\n      Farhaj124\n        · CC BY-SA 4.0 · Versi sumber dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Shalimar_Garden_Lahore.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/PAK/picture-wall.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Fasad Benteng Lahore dengan tiga deret panel berlekuk dan pola berwarna",
+          "caption": "Picture Wall, Benteng Lahore\n      Azhar\n        · CC BY-SA 4.0 · Versi sumber dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Lahore_Fort%27s_Picture_Wall.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/PAK/pelataran-benteng.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Di seberang pelataran terbuka, sebuah bangunan tua memiliki deretan lengkung dan paviliun kecil di atas atap",
+          "caption": "Bangunan di pelataran Diwan-e-Aam, Benteng Lahore\n      Guilhem Vellut from Annecy, France\n        · CC BY 2.0 · Versi sumber dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Dewan-e-Aam_@_Shahi_Qila_(Lahore_Fort)_@_Lahore_(15272900457).jpg",
+            "https://creativecommons.org/licenses/by/2.0"
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "scroll": 1440,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ]
+      },
+      "profileStatus": "complete",
+      "errors": [],
+      "failures": [],
+      "point": [
+        579.2396292851657,
+        494.92471946301123
+      ],
+      "restoredUrl": "http://127.0.0.1:2624/landing/?negara=PAK#tujuan",
+      "returnUrl": "http://127.0.0.1:2624/landing/#tujuan"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "id": "TKM",
+      "touch": false,
+      "hoverOnly": true,
+      "photos": [
+        {
+          "source": "/landing/profile/photos/TKM/merv-lead.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Makam persegi panjang Sultan Sanjar dengan kubah besar di atasnya",
+          "caption": "Makam Sultan Sanjar di Sultan Kala, Merv\n      Peretz Partensky\n        · CC BY-SA 2.0 · Versi 960 px dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Sultan_Sanjar_mausoleum.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/TKM/merv-fort.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Dinding tanah Great Kyz Kala dengan lekuk-lekuk vertikal",
+          "caption": "Sisi bangunan Great Kyz Kala, Merv, 2019\n      Dr. Alexey Yakovlev\n        · CC BY-SA 2.0 · Versi 960 px dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Greater_Kyz_Kala,_Merv,_Turkmenistan_2019_02.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/TKM/turkmen-carpet.webp",
+          "width": 750,
+          "height": 500,
+          "alt": "Karpet merah besar dengan deret motif melingkar dan bingkai berpola",
+          "caption": "Karpet Turkmen di Museum Karpet Ashgabat\n      John Pavelka\n        · CC BY 2.0 · Diperkecil ke lebar 750 px dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_(42327961882).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/TKM/turkmen-bazaar.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Pembeli berjalan di samping deretan karpet merah yang dibentangkan di luar kios",
+          "caption": "Lapak karpet di Bazar Tolkuchka, Ashgabat\n      David Stanley\n        · CC BY 2.0 · Diperkecil ke lebar 960 px dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Tolkuchka_Bazaar_in_Ashgabat.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 768,
+        "scroll": 768,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ]
+      },
+      "profileStatus": "complete",
+      "errors": [],
+      "failures": [],
+      "point": [
+        228.55709558231672,
+        524.4581404893723
+      ],
+      "restoredUrl": "http://127.0.0.1:2624/landing/?negara=TKM#tujuan",
+      "returnUrl": "http://127.0.0.1:2624/landing/#tujuan"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "id": "YEM",
+      "touch": true,
+      "hoverOnly": false,
+      "photos": [
+        {
+          "source": "/landing/profile/photos/YEM/sanaa-rooftops.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Deretan rumah menara berwarna tanah dengan pola putih pada fasad dan atap di bawah langit biru",
+          "caption": "Atap rumah menara di Kota Tua Sana’a, 2009\n      Jtamad\n        · CC BY-SA 4.0 · Berkas turunan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:OldtownSanaa.JPG",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/YEM/sanaa-gate.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Pejalan kaki melalui gang di antara kios dan rumah bertingkat berfasad putih",
+          "caption": "Gang pasar di kawasan Bab al-Yaman, Sana’a, 2010\n      Okansoyluturk\n        · CC BY-SA 4.0 · Berkas turunan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Bab_al-Yaman_-_Yemen_-_Sana%27a.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/YEM/sanaa-window.webp",
+          "width": 500,
+          "height": 749,
+          "alt": "Cahaya menembus potongan kaca biru, kuning, merah dan putih dalam bingkai berpola",
+          "caption": "Detail jendela kaca warna di Sana’a\n      Rod Waddington\n        · CC BY-SA 2.0 · Berkas turunan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Sanaa_Window,_Yemen_(10716059805).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/YEM/sanaa-market.webp",
+          "width": 740,
+          "height": 494,
+          "alt": "Barang warna-warni bergantung di sisi jalan pasar yang basah dengan pembeli dan penjual di antaranya",
+          "caption": "Pasar Kota Tua Sana’a, 2013\n      Rod Waddington\n        · CC BY-SA 2.0 · Berkas turunan diperkecil dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Old_City_Market,_Sanaa_(10035332343).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 375,
+        "scroll": 375,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ]
+      },
+      "profileStatus": "complete",
+      "errors": [],
+      "failures": [],
+      "point": [
+        63.38628638558763,
+        470.14786630056375
+      ],
+      "restoredUrl": "http://127.0.0.1:2624/landing/?negara=YEM#tujuan",
+      "returnUrl": "http://127.0.0.1:2624/landing/#tujuan"
+    }
+  ]
+}

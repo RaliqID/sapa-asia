@@ -1,0 +1,42 @@
+{
+  "ui": [
+    {
+      "file": "world.html",
+      "score": 15,
+      "findings": [
+        {
+          "line": 483,
+          "rule": "RULE_COPY_SLOP",
+          "message": "Buzzword AI marketing klise terdeteksi: \"next-generation\"."
+        }
+      ]
+    },
+    {
+      "file": "world.css",
+      "score": 0,
+      "findings": []
+    }
+  ],
+  "code": {
+    "path": "landing",
+    "score": 60,
+    "fileCount": 26,
+    "qualityGate": {
+      "failBelow": 70,
+      "passed": false,
+      "errorCount": 1
+    },
+    "counts": {
+      "error": 1,
+      "warning": 62,
+      "fixable": 10,
+      "total": 65
+    },
+    "error": {
+      "file": "auth.mjs",
+      "line": 23,
+      "rule": "security/hardcoded-secret",
+      "context": "Kata sandi akun contoh. Berkas tidak diubah pada revisi ini."
+    }
+  }
+}

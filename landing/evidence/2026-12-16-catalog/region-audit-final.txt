@@ -1,0 +1,10 @@
+
+region        complete total
+------        -------- -----
+Asia Barat          18    18
+Asia Selatan         9     9
+Asia Tengah          5     5
+Asia Tenggara       11    11
+Asia Timur           5     5
+
+48 complete, 192 unique photographs, 48 named locations

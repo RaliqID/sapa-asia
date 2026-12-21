@@ -1,0 +1,5 @@
+SGP pointer cancellation keeps panel closed
+Vertical swipe starting on SGP scrolls without opening a panel
+SGP tap immediately after swipe opens once and Escape restores pin focus
+SGP keyboard Enter opens once and Escape restores pin focus
+{"browser":"159.0.8154.6","viewport":{"width":375,"height":812},"sgRequests":2,"faults":[],"trace":[{"type":"pointerdown","pointerType":"touch","detail":0},{"type":"pointercancel","pointerType":"touch","detail":0},{"type":"pointerdown","pointerType":"touch","detail":0},{"type":"pointercancel","pointerType":"touch","detail":0},{"type":"pointerdown","pointerType":"touch","detail":0},{"type":"pointerup","pointerType":"touch","detail":0},{"type":"click","pointerType":"","detail":0}]}

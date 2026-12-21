@@ -1,0 +1,47 @@
+[
+  {
+    "file": "Mountains clouds Mekong and dwellings from Mount Phou Si at sunrise in Luang Prabang Laos.jpg",
+    "slug": "mekong-phou-si",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "lead": true,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Mountains_clouds_Mekong_and_dwellings_from_Mount_Phou_Si_at_sunrise_in_Luang_Prabang_Laos.jpg/960px-Mountains_clouds_Mekong_and_dwellings_from_Mount_Phou_Si_at_sunrise_in_Luang_Prabang_Laos.jpg",
+    "width": 960,
+    "height": 540,
+    "bytes": 87632,
+    "sha256": "e4b20ebe01c1107fd9faf63cdfc741ef7084e413ac1310eac99209f90bc9eb3a"
+  },
+  {
+    "file": "Temple Wat Xieng Thong - Luang Prabang - Laos.jpg",
+    "slug": "wat-xieng-thong",
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg/960px-Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg",
+    "width": 960,
+    "height": 571,
+    "bytes": 122394,
+    "sha256": "c7aedb1fcf84785b533af98f6e28c7976282d17072c2d2285051fcfdc3a11d7e"
+  },
+  {
+    "file": "Alms giving ceremony in Luang Prabang 1.jpg",
+    "slug": "tak-bat",
+    "author": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Alms_giving_ceremony_in_Luang_Prabang_1.jpg/960px-Alms_giving_ceremony_in_Luang_Prabang_1.jpg",
+    "width": 700,
+    "height": 525,
+    "bytes": 66994,
+    "sha256": "fd17593766deccc91ffea2e91938fd734b1ee4dc41ea11a060a88a737fc2fa99"
+  },
+  {
+    "file": "Haw Kham (former royal palace), Luang Prabang, Laos (10226523273).jpg",
+    "slug": "haw-kham",
+    "author": "Romain Pontida",
+    "license": "CC BY-SA 2.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Haw_Kham_%28former_royal_palace%29%2C_Luang_Prabang%2C_Laos_%2810226523273%29.jpg/960px-Haw_Kham_%28former_royal_palace%29%2C_Luang_Prabang%2C_Laos_%2810226523273%29.jpg",
+    "width": 960,
+    "height": 720,
+    "bytes": 117748,
+    "sha256": "e602d40a9d2e41ffce713c79f5a0c767dc7215edc66151eb7b20ca80f9f03487"
+  }
+]

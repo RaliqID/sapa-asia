@@ -1,0 +1,53 @@
+{
+  "width": 375,
+  "height": 812,
+  "name": "reduced",
+  "reduced": true,
+  "url": "http://127.0.0.1:10396/landing/",
+  "checks": {
+    "intro auto-hide": {
+      "msFromNavigation": 251,
+      "visibleMs": 0
+    },
+    "hero": {
+      "headline": "Asia\ndi atas awan",
+      "state": "ready",
+      "filename": "375-reduced-hero.png",
+      "bounds": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "nara": "completed steps 1–4 and persisted completion",
+    "relief": {
+      "viewport": 375,
+      "root": 375,
+      "body": 375
+    },
+    "atlas": {
+      "filename": "375-reduced-atlas.png",
+      "bounds": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "empty search": {
+      "viewport": 375,
+      "root": 375,
+      "body": 375
+    },
+    "search and escape": "48 countries, empty state, Japan result, restored focus"
+  },
+  "faults": [],
+  "warnings": [
+    "[.WebGL-0x6ecc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x6ecc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x6ecc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x6ecc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "browser": "159.0.8154.6",
+  "error": "AssertionError [ERR_ASSERTION]: No visible Cara Kerja navigation",
+  "status": "FAILED"
+}

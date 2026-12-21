@@ -1,0 +1,19 @@
+375 PASS 
+667 PASS 
+768 FAILED AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ ''
+- 'nara-greeter-open'
+
+    at checkWidth (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-browser.mjs:164:12)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-browser.mjs:228:52
+320 FAILED AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ ''
+- 'nara-greeter-open'
+
+    at checkWidth (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-browser.mjs:164:12)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-browser.mjs:228:52
+1440 PASS 

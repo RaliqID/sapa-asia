@@ -1,0 +1,332 @@
+{
+  "files": [
+    {
+      "asset": "landing/profile/photos/MYS/dataran-merah.webp",
+      "sourceSlug": "dataran-alternatif",
+      "bytes": 161928,
+      "maxBytes": 180000,
+      "originalSize": [
+        936,
+        712
+      ],
+      "dimensions": [
+        936,
+        712
+      ],
+      "quality": 88,
+      "sha256": "58da37466b5cfac68c91ef7b86f1041f39356d3435188819896bbe3881d54c68"
+    },
+    {
+      "asset": "landing/profile/photos/MYS/sungai-melaka.webp",
+      "sourceSlug": "sungai-foto-udara",
+      "bytes": 122648,
+      "maxBytes": 125000,
+      "originalSize": [
+        5312,
+        2988
+      ],
+      "dimensions": [
+        960,
+        540
+      ],
+      "quality": 87,
+      "sha256": "3c17907b9282781e6436acf5f9aa96861327eb0858570919397404ed3bce0378"
+    },
+    {
+      "asset": "landing/profile/photos/MYS/museum-baba-nyonya.webp",
+      "sourceSlug": "museum-coghlan",
+      "bytes": 122598,
+      "maxBytes": 125000,
+      "originalSize": [
+        1024,
+        794
+      ],
+      "dimensions": [
+        960,
+        744
+      ],
+      "quality": 77,
+      "sha256": "4a02b30fe1c0bf646bd3634cb5f9483344fc7e7d41b9c9e94100f5f0e1eaa96c"
+    },
+    {
+      "asset": "landing/profile/photos/MYS/jonker-walk.webp",
+      "sourceSlug": "jonker-walk",
+      "bytes": 124886,
+      "maxBytes": 125000,
+      "originalSize": [
+        960,
+        720
+      ],
+      "dimensions": [
+        960,
+        720
+      ],
+      "quality": 82,
+      "sha256": "a45d26279d3a6f7dc6716102fd61cfa52a828b36d813f6740b342109ef22eb35"
+    }
+  ],
+  "downloads": {
+    "download": [
+      {
+        "slug": "dataran-merah",
+        "file": "Melaka,_Malaysia_-_Dutch_Square_or_Red_Square,_March_2023.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Melaka%2C_Malaysia_-_Dutch_Square_or_Red_Square%2C_March_2023.jpg",
+            "status": 200,
+            "type": "image/jpeg"
+          }
+        ],
+        "bytes": 1573465
+      },
+      {
+        "slug": "dataran-alternatif",
+        "file": "Dutch_Square_-_Malacca.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Dutch_Square_-_Malacca.jpg",
+            "status": 200,
+            "type": "image/jpeg"
+          }
+        ],
+        "bytes": 616422
+      },
+      {
+        "slug": "sungai-ruko",
+        "file": "Malacca_Malaysia_Pittoresque-houses-along-Sungai-Melaka-01.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Malacca_Malaysia_Pittoresque-houses-along-Sungai-Melaka-01.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Malacca_Malaysia_Pittoresque-houses-along-Sungai-Melaka-01.jpg/960px-Malacca_Malaysia_Pittoresque-houses-along-Sungai-Melaka-01.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "slug": "sungai-foto-udara",
+        "file": "Melaka_River.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Melaka_River.jpg",
+            "status": 200,
+            "type": "image/jpeg"
+          }
+        ],
+        "bytes": 6276048
+      },
+      {
+        "slug": "museum-luar",
+        "file": "Baba_and_Nyonya_House_Museum_Exterior.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Baba_and_Nyonya_House_Museum_Exterior.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Baba_and_Nyonya_House_Museum_Exterior.jpg/960px-Baba_and_Nyonya_House_Museum_Exterior.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "slug": "museum-dalam",
+        "file": "Inside_the_Baba_and_Nyonya_Heritage_Museum.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Inside_the_Baba_and_Nyonya_Heritage_Museum.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Inside_the_Baba_and_Nyonya_Heritage_Museum.jpg/960px-Inside_the_Baba_and_Nyonya_Heritage_Museum.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "slug": "jonker",
+        "file": "Jonker_Street(Curio's_and_antiques')Melaka.JPG",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Jonker_Street(Curio's_and_antiques')Melaka.JPG",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Jonker_Street(Curio's_and_antiques')Melaka.JPG/960px-Jonker_Street(Curio's_and_antiques')Melaka.JPG",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      }
+    ],
+    "download-alternates": [
+      {
+        "slug": "museum-chongkian",
+        "file": "Baba_Nyonya_Heritage_Museum.JPG",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Baba_Nyonya_Heritage_Museum.JPG",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Baba_Nyonya_Heritage_Museum.JPG/960px-Baba_Nyonya_Heritage_Museum.JPG",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "slug": "museum-hall",
+        "file": "Baba_Nyonya_Heritage_Museum_-_Reception_Hall.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Baba_Nyonya_Heritage_Museum_-_Reception_Hall.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Baba_Nyonya_Heritage_Museum_-_Reception_Hall.jpg/960px-Baba_Nyonya_Heritage_Museum_-_Reception_Hall.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "slug": "museum-interior-azul",
+        "file": "Baba_and_Nyonya_House_Museum_Interior.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Baba_and_Nyonya_House_Museum_Interior.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Baba_and_Nyonya_House_Museum_Interior.jpg/960px-Baba_and_Nyonya_House_Museum_Interior.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "slug": "jonker-night",
+        "file": "Jonker_street_malacca.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Jonker_street_malacca.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Jonker_street_malacca.jpg/960px-Jonker_street_malacca.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "slug": "jonker-night-2",
+        "file": "Jonker_street_malacca_2.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Jonker_street_malacca_2.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Jonker_street_malacca_2.jpg/960px-Jonker_street_malacca_2.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "slug": "jonker-walk",
+        "file": "Jonker_Walk.JPG",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Jonker_Walk.JPG",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jonker_Walk.JPG/960px-Jonker_Walk.JPG",
+            "status": 200,
+            "type": "image/jpeg"
+          }
+        ],
+        "bytes": 196434
+      },
+      {
+        "slug": "jonker-shophouse",
+        "file": "Malacca_Jonker_Street_1.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Malacca_Jonker_Street_1.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Malacca_Jonker_Street_1.jpg/960px-Malacca_Jonker_Street_1.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "slug": "jonker-night-2024",
+        "file": "Jonker_Street_Night_Market_in_Melaka,_Malaysia_-_53899340002.jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Jonker_Street_Night_Market_in_Melaka%2C_Malaysia_-_53899340002.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Jonker_Street_Night_Market_in_Melaka%2C_Malaysia_-_53899340002.jpg/960px-Jonker_Street_Night_Market_in_Melaka%2C_Malaysia_-_53899340002.jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      },
+      {
+        "slug": "jonker-geographer",
+        "file": "Jonker_Street,_Malacca_(2430183039).jpg",
+        "attempts": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Jonker_Street%2C_Malacca_(2430183039).jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Jonker_Street%2C_Malacca_(2430183039).jpg/960px-Jonker_Street%2C_Malacca_(2430183039).jpg",
+            "status": 429,
+            "type": "text/html; charset=utf-8"
+          }
+        ]
+      }
+    ],
+    "flickr": [
+      {
+        "url": "https://www.flickr.com/photos/mikecogh/35694323721/",
+        "status": 200,
+        "bytes": 485977,
+        "image": "https://live.staticflickr.com/4208/35694323721_2edd45da60_b.jpg"
+      },
+      {
+        "url": "https://live.staticflickr.com/4208/35694323721_2edd45da60_b.jpg",
+        "status": 200,
+        "bytes": 261809
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "url": "http://127.0.0.1:39845/landing/",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "browser": "159.0.8154.6",
+  "expectedWebGLFailure": true,
+  "faults": [],
+  "activeElement": {
+    "matchesHeaderSearch": true,
+    "tag": "BUTTON",
+    "className": "search-link"
+  },
+  "status": "PASS"
+}

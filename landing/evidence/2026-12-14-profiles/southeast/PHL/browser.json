@@ -1,0 +1,224 @@
+{
+  "origin": "http://127.0.0.1:46401",
+  "results": [
+    {
+      "id": "PHL",
+      "name": "Filipina",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3840,
+      "title": "Filipina",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PHL/calle-crisologo.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Kereta kuda dan pejalan kaki di antara deretan rumah tua dan pertokoan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/plaza-salcedo.webp",
+          "width": 960,
+          "height": 539,
+          "declared": [
+            960,
+            539
+          ],
+          "alt": "Obelisk di tepi kolam Plaza Salcedo dengan fasad putih katedral di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Plaza_Salcedo_Vigan_Church.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/burnay.webp",
+          "width": 960,
+          "height": 624,
+          "declared": [
+            960,
+            624
+          ],
+          "alt": "Perajin membentuk tanah liat pada roda putar di tengah deretan guci",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Burnayan_Pottery_making_of_Vigan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/bantay.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Menara bata di ujung tangga batu dengan semak berbunga di kedua sisi",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bantay_Belfry_and_Watchtower.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PHL#tujuan"
+    },
+    {
+      "id": "PHL",
+      "name": "Filipina",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2871,
+      "title": "Filipina",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PHL/calle-crisologo.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Kereta kuda dan pejalan kaki di antara deretan rumah tua dan pertokoan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/plaza-salcedo.webp",
+          "width": 960,
+          "height": 539,
+          "declared": [
+            960,
+            539
+          ],
+          "alt": "Obelisk di tepi kolam Plaza Salcedo dengan fasad putih katedral di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Plaza_Salcedo_Vigan_Church.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/burnay.webp",
+          "width": 960,
+          "height": 624,
+          "declared": [
+            960,
+            624
+          ],
+          "alt": "Perajin membentuk tanah liat pada roda putar di tengah deretan guci",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Burnayan_Pottery_making_of_Vigan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/bantay.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Menara bata di ujung tangga batu dengan semak berbunga di kedua sisi",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bantay_Belfry_and_Watchtower.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PHL#tujuan"
+    },
+    {
+      "id": "PHL",
+      "name": "Filipina",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3189,
+      "title": "Filipina",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PHL/calle-crisologo.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Kereta kuda dan pejalan kaki di antara deretan rumah tua dan pertokoan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/plaza-salcedo.webp",
+          "width": 960,
+          "height": 539,
+          "declared": [
+            960,
+            539
+          ],
+          "alt": "Obelisk di tepi kolam Plaza Salcedo dengan fasad putih katedral di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Plaza_Salcedo_Vigan_Church.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/burnay.webp",
+          "width": 960,
+          "height": 624,
+          "declared": [
+            960,
+            624
+          ],
+          "alt": "Perajin membentuk tanah liat pada roda putar di tengah deretan guci",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Burnayan_Pottery_making_of_Vigan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/bantay.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Menara bata di ujung tangga batu dengan semak berbunga di kedua sisi",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bantay_Belfry_and_Watchtower.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PHL#tujuan"
+    }
+  ]
+}

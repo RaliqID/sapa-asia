@@ -1,0 +1,163 @@
+{
+  "origin": "http://127.0.0.1:1397",
+  "browser": "159.0.8154.6",
+  "panel": {
+    "status": 200,
+    "id": "VNM",
+    "summary": "Susuri tepian kota tua Hội An menuju Chùa Cầu, jembatan beratap di atas saluran air. Saat malam, lampion mewarnai deretan rumah toko.",
+    "photo": "/landing/profile/photos/VNM/thu-bon.webp",
+    "caption": "Tepian Hội An dari Jembatan Hồng Lãnh"
+  },
+  "results": [
+    {
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "state": "complete",
+      "facts": [
+        "Ibu kota",
+        "Bahasa resmi",
+        "Mata uang"
+      ],
+      "map": "Kota tua Hội An, Đà Nẵng",
+      "back": "/landing/?negara=VNM#tujuan",
+      "phrase": "Cảm ơn",
+      "overflow": false,
+      "images": [
+        {
+          "width": 960,
+          "height": 558,
+          "alt": "Deretan rumah beratap genteng dan pepohonan memantul di permukaan air",
+          "source": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-01.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": "Tepian Hội An dari Jembatan Hồng Lãnh\n      © Steffen Schmitz (Carschten) / Wikimedia Commons\n        · CC BY-SA 4.0 · Versi 960 px dikonversi ke WebP"
+        },
+        {
+          "width": 848,
+          "height": 636,
+          "alt": "Jembatan beratap genteng di atas saluran yang dikelilingi dinding batu dan bangunan kuning",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_03.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "caption": "Chùa Cầu setelah pemugaran 2024\n      Chainwit.\n        · CC BY 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "width": 768,
+          "height": 576,
+          "alt": "Lampion menyala dengan warna dan motif berbeda tergantung rapat di sebuah toko",
+          "source": "https://commons.wikimedia.org/wiki/File:Lantern_Shop_in_Hoi_An_1.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": "Toko lampion saat festival bulan purnama di Hội An\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "width": 960,
+          "height": 640,
+          "alt": "Cahaya lampion dan papan kedai memantul di air di depan deretan bangunan pada malam hari",
+          "source": "https://commons.wikimedia.org/wiki/File:2024-12-20_Hoi_An_Old_Town_at_night_1.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "caption": "Kedai di kota tua Hội An pada malam hari\n      Alexkom000\n        · CC BY 4.0 · Versi 960 px dikonversi ke WebP"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "status": 200,
+      "state": "complete",
+      "facts": [
+        "Ibu kota",
+        "Bahasa resmi",
+        "Mata uang"
+      ],
+      "map": "Kota tua Hội An, Đà Nẵng",
+      "back": "/landing/?negara=VNM#tujuan",
+      "phrase": "Cảm ơn",
+      "overflow": false,
+      "images": [
+        {
+          "width": 960,
+          "height": 558,
+          "alt": "Deretan rumah beratap genteng dan pepohonan memantul di permukaan air",
+          "source": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-01.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": "Tepian Hội An dari Jembatan Hồng Lãnh\n      © Steffen Schmitz (Carschten) / Wikimedia Commons\n        · CC BY-SA 4.0 · Versi 960 px dikonversi ke WebP"
+        },
+        {
+          "width": 848,
+          "height": 636,
+          "alt": "Jembatan beratap genteng di atas saluran yang dikelilingi dinding batu dan bangunan kuning",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_03.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "caption": "Chùa Cầu setelah pemugaran 2024\n      Chainwit.\n        · CC BY 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "width": 768,
+          "height": 576,
+          "alt": "Lampion menyala dengan warna dan motif berbeda tergantung rapat di sebuah toko",
+          "source": "https://commons.wikimedia.org/wiki/File:Lantern_Shop_in_Hoi_An_1.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": "Toko lampion saat festival bulan purnama di Hội An\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "width": 960,
+          "height": 640,
+          "alt": "Cahaya lampion dan papan kedai memantul di air di depan deretan bangunan pada malam hari",
+          "source": "https://commons.wikimedia.org/wiki/File:2024-12-20_Hoi_An_Old_Town_at_night_1.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "caption": "Kedai di kota tua Hội An pada malam hari\n      Alexkom000\n        · CC BY 4.0 · Versi 960 px dikonversi ke WebP"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "state": "complete",
+      "facts": [
+        "Ibu kota",
+        "Bahasa resmi",
+        "Mata uang"
+      ],
+      "map": "Kota tua Hội An, Đà Nẵng",
+      "back": "/landing/?negara=VNM#tujuan",
+      "phrase": "Cảm ơn",
+      "overflow": false,
+      "images": [
+        {
+          "width": 960,
+          "height": 558,
+          "alt": "Deretan rumah beratap genteng dan pepohonan memantul di permukaan air",
+          "source": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-01.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": "Tepian Hội An dari Jembatan Hồng Lãnh\n      © Steffen Schmitz (Carschten) / Wikimedia Commons\n        · CC BY-SA 4.0 · Versi 960 px dikonversi ke WebP"
+        },
+        {
+          "width": 848,
+          "height": 636,
+          "alt": "Jembatan beratap genteng di atas saluran yang dikelilingi dinding batu dan bangunan kuning",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_03.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "caption": "Chùa Cầu setelah pemugaran 2024\n      Chainwit.\n        · CC BY 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "width": 768,
+          "height": 576,
+          "alt": "Lampion menyala dengan warna dan motif berbeda tergantung rapat di sebuah toko",
+          "source": "https://commons.wikimedia.org/wiki/File:Lantern_Shop_in_Hoi_An_1.jpg",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": "Toko lampion saat festival bulan purnama di Hội An\n      Christophe95\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP"
+        },
+        {
+          "width": 960,
+          "height": 640,
+          "alt": "Cahaya lampion dan papan kedai memantul di air di depan deretan bangunan pada malam hari",
+          "source": "https://commons.wikimedia.org/wiki/File:2024-12-20_Hoi_An_Old_Town_at_night_1.jpg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "caption": "Kedai di kota tua Hội An pada malam hari\n      Alexkom000\n        · CC BY 4.0 · Versi 960 px dikonversi ke WebP"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

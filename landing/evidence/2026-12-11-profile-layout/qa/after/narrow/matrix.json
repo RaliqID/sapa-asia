@@ -1,0 +1,500 @@
+{
+  "origin": "http://127.0.0.1:42997",
+  "captured": "2026-12-11T00:47:49.695Z",
+  "browser": "159.0.8154.6",
+  "rows": [
+    {
+      "slug": "korea-selatan",
+      "width": 320,
+      "height": 700,
+      "http": 200,
+      "capturedCssHash": null,
+      "layout": {
+        "pageWidth": 320,
+        "viewport": 320,
+        "documentHeight": 3846,
+        "header": {
+          "top": 0,
+          "bottom": 61,
+          "left": 0,
+          "right": 320,
+          "width": 320,
+          "height": 61
+        },
+        "hero": {
+          "top": 61,
+          "bottom": 708,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 647
+        },
+        "heroCopy": {
+          "top": 85,
+          "bottom": 372,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 287
+        },
+        "region": {
+          "top": 85,
+          "bottom": 105,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 20
+        },
+        "heroLast": {
+          "top": 328,
+          "bottom": 372,
+          "left": 20,
+          "right": 125,
+          "width": 105,
+          "height": 44
+        },
+        "leadPhoto": {
+          "top": 392,
+          "bottom": 601,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 210
+        },
+        "portrait": {
+          "top": 392,
+          "bottom": 688,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 297
+        },
+        "nav": {
+          "top": 708,
+          "bottom": 807,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 100
+        },
+        "navAnchors": [
+          {
+            "label": "Peta",
+            "target": "#peta",
+            "rectangle": {
+              "top": 713,
+              "bottom": 757,
+              "left": 20,
+              "right": 51,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Identitas",
+            "target": "#identitas",
+            "rectangle": {
+              "top": 713,
+              "bottom": 757,
+              "left": 66,
+              "right": 128,
+              "width": 63,
+              "height": 44
+            }
+          },
+          {
+            "label": "Tempat",
+            "target": "#tempat",
+            "rectangle": {
+              "top": 713,
+              "bottom": 757,
+              "left": 143,
+              "right": 196,
+              "width": 53,
+              "height": 44
+            }
+          },
+          {
+            "label": "Budaya",
+            "target": "#budaya",
+            "rectangle": {
+              "top": 713,
+              "bottom": 757,
+              "left": 210,
+              "right": 262,
+              "width": 52,
+              "height": 44
+            }
+          },
+          {
+            "label": "Frasa",
+            "target": "#frasa",
+            "rectangle": {
+              "top": 758,
+              "bottom": 802,
+              "left": 20,
+              "right": 58,
+              "width": 38,
+              "height": 44
+            }
+          },
+          {
+            "label": "Foto",
+            "target": "#foto",
+            "rectangle": {
+              "top": 758,
+              "bottom": 802,
+              "left": 73,
+              "right": 103,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Satu kawasan",
+            "target": "#related-title",
+            "rectangle": {
+              "top": 758,
+              "bottom": 802,
+              "left": 118,
+              "right": 213,
+              "width": 96,
+              "height": 44
+            }
+          }
+        ],
+        "body": {
+          "top": 807,
+          "bottom": 3133,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 2325
+        },
+        "sidebar": {
+          "top": 827,
+          "bottom": 1348,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 520
+        },
+        "map": {
+          "top": 827,
+          "bottom": 1161,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 334
+        },
+        "facts": {
+          "top": 1181,
+          "bottom": 1348,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 166
+        },
+        "story": {
+          "top": 1368,
+          "bottom": 3113,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 1745
+        },
+        "storyOne": {
+          "top": 1369,
+          "bottom": 2005,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 636
+        },
+        "gallery": {
+          "top": 3133,
+          "bottom": 3506,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 374
+        },
+        "galleryPhoto": {
+          "top": 3208,
+          "bottom": 3485,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 277
+        },
+        "related": {
+          "top": 3506,
+          "bottom": 3777,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 270
+        },
+        "footer": {
+          "top": 3777,
+          "bottom": 3846,
+          "left": 0,
+          "right": 320,
+          "width": 320,
+          "height": 69
+        },
+        "footerBackground": "rgb(237, 245, 241)",
+        "rootBackground": "rgb(237, 245, 241)",
+        "bodyBackground": "rgb(251, 248, 237)",
+        "bodyBottom": 3846,
+        "mapPoint": {
+          "inside": true,
+          "name": "Siluet Korea Selatan dengan penanda Istana Gyeongbokgung, Seoul"
+        },
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:42997/landing/profile/photos/KOR/gyeonghoeru.webp",
+            "w": 960,
+            "h": 723,
+            "alt": "Paviliun Gyeonghoeru yang diterangi lampu dan terpantul di kolam pada malam hari",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:42997/landing/profile/photos/KOR/gwanghwamun.webp",
+            "w": 960,
+            "h": 638,
+            "alt": "Gerbang Gwanghwamun di kompleks Istana Gyeongbokgung",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:42997/landing/profile/photos/KOR/penjaga-istana.webp",
+            "w": 960,
+            "h": 640,
+            "alt": "Penjaga istana berpakaian upacara saat pergantian jaga di Gyeongbokgung",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:42997/landing/profile/photos/KOR/bukchon.webp",
+            "w": 960,
+            "h": 640,
+            "alt": "Deretan atap rumah hanok di Bukchon selepas senja",
+            "credits": 2
+          }
+        ],
+        "title": "Korea Selatan",
+        "status": "complete"
+      },
+      "navigation": [
+        {
+          "hash": "#peta",
+          "focus": "peta",
+          "position": 79.125,
+          "headerHeight": 61
+        },
+        {
+          "hash": "#identitas",
+          "focus": "identitas",
+          "position": 79.09375,
+          "headerHeight": 61
+        },
+        {
+          "hash": "#tempat",
+          "focus": "tempat",
+          "position": 79.515625,
+          "headerHeight": 61
+        },
+        {
+          "hash": "#budaya",
+          "focus": "budaya",
+          "position": 78.6875,
+          "headerHeight": 61
+        },
+        {
+          "hash": "#frasa",
+          "focus": "frasa",
+          "position": 78.78125,
+          "headerHeight": 61
+        },
+        {
+          "hash": "#foto",
+          "focus": "foto",
+          "position": 79.546875,
+          "headerHeight": 61
+        },
+        {
+          "hash": "#related-title",
+          "focus": "related-title",
+          "position": 382.8125,
+          "headerHeight": 61
+        }
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    },
+    {
+      "slug": "uni-emirat-arab",
+      "width": 320,
+      "height": 700,
+      "http": 200,
+      "capturedCssHash": null,
+      "layout": {
+        "pageWidth": 320,
+        "viewport": 320,
+        "documentHeight": 1546,
+        "header": {
+          "top": 0,
+          "bottom": 61,
+          "left": 0,
+          "right": 320,
+          "width": 320,
+          "height": 61
+        },
+        "hero": {
+          "top": 61,
+          "bottom": 1477,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 1416
+        },
+        "heroCopy": {
+          "top": 85,
+          "bottom": 266,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 181
+        },
+        "region": {
+          "top": 85,
+          "bottom": 105,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 20
+        },
+        "heroLast": {
+          "top": 221,
+          "bottom": 266,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 45
+        },
+        "leadPhoto": null,
+        "portrait": {
+          "top": 282,
+          "bottom": 596,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 314
+        },
+        "nav": {
+          "top": 221,
+          "bottom": 266,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 45
+        },
+        "navAnchors": [
+          {
+            "label": "Peta",
+            "target": "#peta",
+            "rectangle": {
+              "top": 222,
+              "bottom": 266,
+              "left": 20,
+              "right": 51,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Satu kawasan",
+            "target": "#related-title",
+            "rectangle": {
+              "top": 222,
+              "bottom": 266,
+              "left": 66,
+              "right": 162,
+              "width": 96,
+              "height": 44
+            }
+          }
+        ],
+        "body": null,
+        "sidebar": null,
+        "map": {
+          "top": 282,
+          "bottom": 596,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 314
+        },
+        "facts": null,
+        "story": null,
+        "storyOne": null,
+        "gallery": null,
+        "galleryPhoto": null,
+        "related": {
+          "top": 612,
+          "bottom": 1458,
+          "left": 20,
+          "right": 300,
+          "width": 280,
+          "height": 846
+        },
+        "footer": {
+          "top": 1477,
+          "bottom": 1546,
+          "left": 0,
+          "right": 320,
+          "width": 320,
+          "height": 69
+        },
+        "footerBackground": "rgb(237, 245, 241)",
+        "rootBackground": "rgb(237, 245, 241)",
+        "bodyBackground": "rgb(251, 248, 237)",
+        "bodyBottom": 1546,
+        "mapPoint": {
+          "inside": true,
+          "name": "Siluet Uni Emirat Arab dengan penanda titik acuan di atlas"
+        },
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "photos": [],
+        "title": "Uni Emirat Arab",
+        "status": "partial"
+      },
+      "navigation": [
+        {
+          "hash": "#peta",
+          "focus": "peta",
+          "position": 79.34375,
+          "headerHeight": 61
+        },
+        {
+          "hash": "#related-title",
+          "focus": "related-title",
+          "position": 78.859375,
+          "headerHeight": 61
+        }
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    }
+  ]
+}

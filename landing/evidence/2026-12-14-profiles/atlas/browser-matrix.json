@@ -1,0 +1,215 @@
+{
+  "origin": "http://127.0.0.1:46401",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "id": "CHN",
+      "touch": false,
+      "hoverOnly": true,
+      "photos": [
+        {
+          "source": "/landing/profile/photos/CHN/gerbang-harmoni.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Patung singa perunggu di atas alas batu di depan gerbang beratap kuning",
+          "caption": "Singa perunggu di depan Gerbang Harmoni Tertinggi, Kota Terlarang\n      xiquinhosilva\n        · CC BY 2.0 · Versi 960 px, dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Gate_of_Supreme_Harmony_at_the_Forbidden_City.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/CHN/kota-terlarang.webp",
+          "width": 960,
+          "height": 754,
+          "alt": "Deretan atap Kota Terlarang terlihat dari balik pepohonan Bukit Jingshan",
+          "caption": "Kota Terlarang terlihat dari Bukit Jingshan, Beijing\n      CNHowey\n        · CC BY-SA 4.0 · Versi 960 px, dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Forbidden_City_(20240627).jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/CHN/opera-beijing.webp",
+          "width": 500,
+          "height": 667,
+          "alt": "Dua pemain opera Beijing berkostum sulam dan mengenakan hiasan kepala",
+          "caption": "Tokoh Wang Baochuan dalam pertunjukan opera Beijing\n      Smartneddy\n        · CC BY-SA 3.0 · Versi 500 px, dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Beijing_opera06.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/CHN/kuil-langit.webp",
+          "width": 960,
+          "height": 712,
+          "alt": "Balairung bundar dengan tiga tingkat atap di atas teras batu putih",
+          "caption": "Balairung Doa Panen Baik di Kuil Langit, Beijing\n      Saad Akhtar\n        · CC BY 2.0 · Versi 960 px, dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:TempleofHeaven-HallofPrayer.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "scroll": 1440,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ]
+      },
+      "profileStatus": "complete",
+      "errors": [],
+      "failures": [],
+      "point": [
+        797.4161400246663,
+        451.7225198152405
+      ],
+      "restoredUrl": "http://127.0.0.1:46401/landing/?negara=CHN#tujuan",
+      "returnUrl": "http://127.0.0.1:46401/landing/#tujuan"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "id": "PHL",
+      "touch": false,
+      "hoverOnly": true,
+      "photos": [
+        {
+          "source": "/landing/profile/photos/PHL/calle-crisologo.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Kereta kuda dan pejalan kaki di antara deretan rumah tua dan pertokoan",
+          "caption": "Calle Crisologo, Vigan\n      lumoplank\n        · CC0 1.0 · Versi 960 piksel dari sumber dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/PHL/plaza-salcedo.webp",
+          "width": 960,
+          "height": 539,
+          "alt": "Obelisk di tepi kolam Plaza Salcedo dengan fasad putih katedral di belakangnya",
+          "caption": "Plaza Salcedo dan Katedral Vigan\n      Jesstine Co\n        · CC BY-SA 4.0 · Versi 960 piksel dari sumber dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Plaza_Salcedo_Vigan_Church.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/PHL/burnay.webp",
+          "width": 960,
+          "height": 624,
+          "alt": "Perajin membentuk tanah liat pada roda putar di tengah deretan guci",
+          "caption": "Pembuatan guci burnay di Pagburnayan, Vigan\n      Ranieljosecastaneda\n        · CC BY-SA 4.0 · Versi 960 piksel dari sumber dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Burnayan_Pottery_making_of_Vigan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/PHL/bantay.webp",
+          "width": 960,
+          "height": 636,
+          "alt": "Menara bata di ujung tangga batu dengan semak berbunga di kedua sisi",
+          "caption": "Menara lonceng Bantay, Ilocos Sur\n      Jsinglador\n        · CC BY-SA 4.0 · Versi 960 piksel dari sumber dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Bantay_Belfry_and_Watchtower.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 768,
+        "scroll": 768,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ]
+      },
+      "profileStatus": "complete",
+      "errors": [],
+      "failures": [],
+      "point": [
+        471.2573569639388,
+        610.1915384356561
+      ],
+      "restoredUrl": "http://127.0.0.1:46401/landing/?negara=PHL#tujuan",
+      "returnUrl": "http://127.0.0.1:46401/landing/#tujuan"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "id": "KAZ",
+      "touch": true,
+      "hoverOnly": false,
+      "photos": [
+        {
+          "source": "/landing/profile/photos/KAZ/yasawi.webp",
+          "width": 960,
+          "height": 614,
+          "alt": "Dinding bermotif geometris dan kubah pirus Mausoleum Khoja Ahmed Yasawi di bawah langit biru",
+          "caption": "Mausoleum Khoja Ahmed Yasawi, Turkistan\n      Petar Milošević\n        · CC BY-SA 4.0 · Versi 960 px dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/KAZ/bannai.webp",
+          "width": 500,
+          "height": 642,
+          "alt": "Detail susunan bata krem dan bata berlapis glasir biru yang membentuk pola geometris",
+          "caption": "Detail teknik bannā’i pada Mausoleum Khoja Ahmed Yasawi\n      Yuriy75\n        · CC BY-SA 3.0 · Versi 500 px dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Banna%27i_tiling_technique.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/KAZ/ensemble.webp",
+          "width": 960,
+          "height": 540,
+          "alt": "Seorang penyanyi berdiri di depan kelompok pemusik yang memainkan instrumen tradisional di atas panggung merah",
+          "caption": "Pertunjukan ansambel musik rakyat Kazakh, Pavlodar\n      Graphique38\n        · CC BY 4.0 · Versi 960 px dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Performance_of_a_Kazakh_folk_music_ensemble.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/KAZ/mosque.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Tiang kayu menopang atap ruang berdinding bata di Masjid Hilvet",
+          "caption": "Ruang berkolom kayu di Masjid Hilvet, Turkistan\n      Davide Mauro\n        · CC BY-SA 4.0 · Versi 960 px dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Hilvet_Mosque_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 375,
+        "scroll": 375,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ]
+      },
+      "profileStatus": "complete",
+      "errors": [],
+      "failures": [],
+      "point": [
+        126.09107462573009,
+        417.3380240085319
+      ],
+      "restoredUrl": "http://127.0.0.1:46401/landing/?negara=KAZ#tujuan",
+      "returnUrl": "http://127.0.0.1:46401/landing/#tujuan"
+    }
+  ]
+}

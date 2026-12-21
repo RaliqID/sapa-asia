@@ -1,0 +1,22 @@
+1440-desktop hero {"stage":"ready","filename":"1440-desktop-hero.jpg","actual":{"viewport":1440,"root":1440,"body":1440}}
+1440-desktop country-search "48 actual entries, empty query result, Escape focus, Japan panel and profile route"
+1440-desktop guide-1 {"id":"guide-step-1","title":"Tentukan tujuanmu.","photos":["/landing/media/expedition-atlas.webp"],"filename":"1440-desktop-how-step1.jpg","actual":{"viewport":1440,"root":1440,"body":1440}}
+1440-desktop guide-2 {"id":"guide-step-2","title":"Singgah di Asakusa.","photos":["/landing/profile/photos/JPN/nakamise.webp"],"filename":"1440-desktop-how-step2.jpg","actual":{"viewport":1440,"root":1440,"body":1440}}
+1440-desktop guide-keyboard "ArrowRight, End, Home select and keep focus"
+1440-desktop guide-audio ["Memutar pengucapan (ja-JP)…"]
+1440-desktop guide-3 {"id":"guide-step-3","title":"Tanya arah bersama Nara.","photos":["/landing/media/expedition-route.webp"],"filename":"1440-desktop-how-step3.jpg","actual":{"viewport":1440,"root":1440,"body":1440}}
+1440-desktop guide-4 {"id":"guide-step-4","title":"Simpan jejakmu.","photos":["/landing/media/expedition-poster.webp"],"sampleStamp":true,"filename":"1440-desktop-how-step4.jpg","actual":{"viewport":1440,"root":1440,"body":1440}}
+1440-desktop guide-to-profile "Japan profile HTTP 200 with local Japan photos, Back restores Asakusa step"
+1440-desktop regions {"flyState":"ready","regions":["Asia Tenggara","Asia Timur","Asia Selatan","Asia Tengah","Asia Barat"],"filename":"1440-desktop-kawasan.jpg","actual":{"viewport":1440,"root":1440,"body":1440}}
+1440-desktop desk-overview {"deskState":"ready","filename":"1440-desktop-meja.jpg","actual":{"viewport":1440,"root":1440,"body":1440}}
+1440-desktop desk-tabs ["journal","mission","passport","overview"]
+375-fallback hero {"stage":"poster","filename":"375-fallback-hero.jpg","actual":{"viewport":375,"root":375,"body":375}}
+375-fallback fallback-search "48 actual entries available from hero fallback action"
+375-fallback guide-1 {"id":"guide-step-1","title":"Tentukan tujuanmu.","photos":["/landing/media/expedition-atlas.webp"],"filename":"375-fallback-how-step1.jpg","actual":{"viewport":375,"root":375,"body":375}}
+375-fallback guide-2 {"id":"guide-step-2","title":"Singgah di Asakusa.","photos":["/landing/profile/photos/JPN/nakamise.webp"]}
+375-fallback guide-3 {"id":"guide-step-3","title":"Tanya arah bersama Nara.","photos":["/landing/media/expedition-route.webp"]}
+375-fallback guide-4 {"id":"guide-step-4","title":"Simpan jejakmu.","photos":["/landing/media/expedition-poster.webp"],"sampleStamp":true}
+375-fallback regions {"flyState":"fallback","regions":["Asia Tenggara","Asia Timur","Asia Selatan","Asia Tengah","Asia Barat"],"filename":"375-fallback-kawasan.jpg","actual":{"viewport":375,"root":375,"body":375}}
+375-fallback guide-to-desk "Practice CTA reaches the expedition desk"
+375-fallback desk-overview {"deskState":"poster","filename":"375-fallback-meja.jpg","actual":{"viewport":375,"root":375,"body":375}}
+375-fallback desk-tabs ["journal","mission","passport","overview"]

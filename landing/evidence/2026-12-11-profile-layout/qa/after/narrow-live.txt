@@ -1,0 +1,2 @@
+{"slug":"korea-selatan","width":320,"http":200,"height":3846,"photoCount":4,"coverTop":392,"coverBottom":688,"copyBottom":372,"factsBottom":1348,"storyBottom":3113,"galleryPhotoWidth":280,"galleryWidth":280,"errors":0}
+{"slug":"uni-emirat-arab","width":320,"http":200,"height":1546,"photoCount":0,"coverTop":282,"coverBottom":596,"copyBottom":266,"errors":0}

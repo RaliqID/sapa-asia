@@ -1,0 +1,1 @@
+PASS · Israel at 375, 768 and 1440 px: HTTP 200, four decoded photos, no overflow, clean console, keyboard anchor and ISR return link

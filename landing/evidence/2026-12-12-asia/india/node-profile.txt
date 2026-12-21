@@ -1,0 +1,15 @@
+PASS · 48 ID katalog, 48 ID GeoJSON dan 48 slug unik
+PASS · 48 profil HTTP 200 dengan judul, nama, kawasan, siluet dan tautan kembali yang cocok
+PASS · 11 peta bertitik cerita dan 37 titik acuan
+PASS · peta Jepang memakai titik acuan saat lokasi hilang atau di luar Jepang
+PASS · 48 data pratinjau cocok dengan profil, 44 foto terverifikasi secara HTTP
+CAKUPAN · 11 profil editorial lengkap, 37 parsial
+✔ landing\test\profile.test.mjs (2415.9755ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2424.3928

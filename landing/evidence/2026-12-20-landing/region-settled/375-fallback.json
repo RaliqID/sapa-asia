@@ -1,0 +1,112 @@
+{
+  "id": "fallback",
+  "width": 375,
+  "height": 812,
+  "touch": true,
+  "reduce": true,
+  "noWebGL": true,
+  "browser": "159.0.8154.6",
+  "target": "http://127.0.0.1:14916/landing/",
+  "checks": {
+    "hero": {
+      "stage": "poster",
+      "filename": "375-fallback-hero.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "fallback-search": "48 actual entries available from hero fallback action",
+    "guide-1": {
+      "id": "guide-step-1",
+      "title": "Tentukan tujuanmu.",
+      "photos": [
+        "/landing/media/expedition-atlas.webp"
+      ],
+      "filename": "375-fallback-how-step1.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "guide-2": {
+      "id": "guide-step-2",
+      "title": "Singgah di Asakusa.",
+      "photos": [
+        "/landing/profile/photos/JPN/nakamise.webp"
+      ]
+    },
+    "guide-3": {
+      "id": "guide-step-3",
+      "title": "Tanya arah bersama Nara.",
+      "photos": [
+        "/landing/media/expedition-route.webp"
+      ]
+    },
+    "guide-4": {
+      "id": "guide-step-4",
+      "title": "Simpan jejakmu.",
+      "photos": [
+        "/landing/media/expedition-poster.webp"
+      ],
+      "sampleStamp": true
+    },
+    "regions": {
+      "flyState": "fallback",
+      "regions": [
+        "Asia Tenggara",
+        "Asia Timur",
+        "Asia Selatan",
+        "Asia Tengah",
+        "Asia Barat"
+      ],
+      "filename": "375-fallback-kawasan.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "guide-to-desk": "Practice CTA reaches the expedition desk",
+    "desk-overview": {
+      "deskState": "poster",
+      "filename": "375-fallback-meja.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "desk-tabs": [
+      "journal",
+      "mission",
+      "passport",
+      "overview"
+    ]
+  },
+  "faults": [
+    {
+      "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "console": "THREE.WebGLRenderer: Error creating WebGL context."
+    },
+    {
+      "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "console": "THREE.WebGLRenderer: Error creating WebGL context."
+    }
+  ],
+  "warnings": [],
+  "unexpectedFaults": [],
+  "status": "PASS"
+}

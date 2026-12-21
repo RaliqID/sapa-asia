@@ -1,0 +1,49 @@
+{
+  "width": 375,
+  "height": 812,
+  "name": "no-webgl",
+  "noGl": true,
+  "reduced": true,
+  "url": "http://127.0.0.1:10396/landing/",
+  "checks": {
+    "intro auto-hide": {
+      "msFromNavigation": 260,
+      "visibleMs": 0
+    },
+    "hero": {
+      "headline": "Asia\ndi atas awan",
+      "state": "poster",
+      "filename": "375-no-webgl-hero.png",
+      "bounds": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "nara": "completed steps 1–4 and persisted completion"
+  },
+  "faults": [
+    {
+      "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "console": "THREE.WebGLRenderer: Error creating WebGL context."
+    },
+    {
+      "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "console": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch"
+    },
+    {
+      "console": "THREE.WebGLRenderer: Error creating WebGL context."
+    }
+  ],
+  "warnings": [],
+  "browser": "159.0.8154.6",
+  "error": "TimeoutError: locator.click: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.chapter-caption--panorama a[href=\"#permukaan\"]:visible').first()\u001b[22m\n",
+  "status": "FAILED"
+}

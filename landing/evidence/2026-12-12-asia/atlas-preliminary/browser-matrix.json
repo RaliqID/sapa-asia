@@ -1,0 +1,145 @@
+{
+  "origin": "http://127.0.0.1:1397",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "id": "THA",
+      "touch": false,
+      "hoverOnly": true,
+      "photos": [
+        {
+          "source": "/landing/profile/photos/THA/wat-phra-si-sanphet.webp",
+          "width": 960,
+          "height": 641,
+          "alt": "Dua stupa batu Wat Phra Si Sanphet dilihat dari bawah dengan latar langit biru",
+          "caption": "Stupa Wat Phra Si Sanphet, Ayutthaya, 2018\n      Ananyut Maneechan\n        · CC BY-SA 4.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Wat_Phra_Si_Sanphet_Ayutthaya,_Thailand.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/THA/wat-mahathat.webp",
+          "width": 840,
+          "height": 560,
+          "alt": "Kepala arca Buddha dari batu di antara akar-akar pohon",
+          "caption": "Kepala arca Buddha di Wat Mahathat, Ayutthaya, 2013\n      Mufaddal Abdul Hussain\n        · CC BY-SA 3.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Stone_Buddha_covered_in_tree_roots.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/THA/songkran-ayutthaya.webp",
+          "width": 768,
+          "height": 512,
+          "alt": "Kerumunan peserta Songkran saling memercikkan air di sekitar kendaraan dan tenda",
+          "caption": "Percikan air saat Songkran di Ayutthaya, 13 April 2013\n      JJ Harrison\n        · CC BY-SA 3.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Songkran_1_-_Ayutthaya.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/THA/wat-chaiwatthanaram.webp",
+          "width": 960,
+          "height": 595,
+          "alt": "Menara utama Wat Chaiwatthanaram diterangi lampu di antara menara-menara yang lebih kecil",
+          "caption": "Wat Chaiwatthanaram saat senja, tepi Sungai Chao Phraya, 2018\n      Stefan Fussan\n        · CC BY-SA 2.0 · Ukuran disesuaikan dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram,_Ayutthaya,_Thailand.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "scroll": 1440,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ]
+      },
+      "profileStatus": "complete",
+      "errors": [],
+      "failures": [],
+      "point": [
+        717.3825937091956,
+        591.4004374631812
+      ],
+      "restoredUrl": "http://127.0.0.1:1397/landing/?negara=THA#tujuan",
+      "returnUrl": "http://127.0.0.1:1397/landing/#tujuan"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "id": "UZB",
+      "touch": true,
+      "hoverOnly": false,
+      "photos": [
+        {
+          "source": "/landing/profile/photos/UZB/registan.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Fasad madrasah berornamen ubin menghadap lapangan Registan di Samarkand",
+          "caption": "Lapangan Registan, Samarkand\n      Benjamin Goetzinger\n        · CC BY-SA 4.0 · Versi 960 px, dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Registan_square,_Samarkand,_Uzbekistan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/UZB/bibi-khanym.webp",
+          "width": 960,
+          "height": 526,
+          "alt": "Kubah biru dan dinding bata mengelilingi halaman Masjid Bibi-Khanym",
+          "caption": "Halaman Masjid Bibi-Khanym, Samarkand\n      Bgag\n        · CC0 1.0 · Versi 960 px, dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque,_Samarkand.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/UZB/palov-samarkand.webp",
+          "width": 640,
+          "height": 480,
+          "alt": "Piring-piring palov Samarkand berisi nasi, potongan daging, dan irisan wortel",
+          "caption": "Palov gaya Samarkand\n      Farsizabon\n        · CC BY-SA 4.0 · Dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Samarkand_palov.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "source": "/landing/profile/photos/UZB/bazar-siyob.webp",
+          "width": 800,
+          "height": 629,
+          "alt": "Penjual roti melayani pembeli di antara tumpukan roti bundar di Bazar Siyob",
+          "caption": "Stan roti Samarkand di Bazar Siyob\n      Yoshi Canopus\n        · CC BY-SA 3.0 · Diperkecil ke lebar 800 px dan dikonversi ke WebP",
+          "creditLinks": [
+            "https://commons.wikimedia.org/wiki/File:Samarkand_naan_at_Siyob_Bazaar.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        }
+      ],
+      "viewport": {
+        "width": 375,
+        "scroll": 375,
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ]
+      },
+      "profileStatus": "complete",
+      "errors": [],
+      "failures": [],
+      "point": [
+        121.74529064313349,
+        421.2986121332565
+      ],
+      "restoredUrl": "http://127.0.0.1:1397/landing/?negara=UZB#tujuan",
+      "returnUrl": "http://127.0.0.1:1397/landing/#tujuan"
+    }
+  ]
+}

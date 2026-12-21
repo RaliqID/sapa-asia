@@ -1,0 +1,72 @@
+{
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "url": "http://127.0.0.1:45638/landing/",
+  "browser": "159.0.8154.6",
+  "touch": true,
+  "status": "PASS",
+  "checks": {
+    "hero": {
+      "src": "/landing/media/nara-wave.webp",
+      "width": 106,
+      "paintedTop": 71.9375,
+      "paintedBottom": 171.805419921875,
+      "bubbleTop": 167.390625,
+      "bubbleBottom": 226.375,
+      "viewportHeight": 1024,
+      "documentWidth": 768,
+      "viewportWidth": 768
+    },
+    "step1": {
+      "src": "/landing/media/nara-wave.webp",
+      "width": 142,
+      "paintedTop": 77.5625,
+      "paintedBottom": 211.34521484375,
+      "bubbleTop": 207.46875,
+      "bubbleBottom": 452.5,
+      "viewportHeight": 1024,
+      "documentWidth": 768,
+      "viewportWidth": 768
+    },
+    "step2": {
+      "src": "/landing/media/nara-peak.webp",
+      "width": 142,
+      "paintedTop": 635.0625,
+      "paintedBottom": 768.84521484375,
+      "bubbleTop": 764.96875,
+      "bubbleBottom": 1010,
+      "viewportHeight": 1024,
+      "documentWidth": 768,
+      "viewportWidth": 768
+    },
+    "step3": {
+      "src": "/landing/media/nara-map.webp",
+      "width": 142,
+      "paintedTop": 77.5625,
+      "paintedBottom": 213.46875,
+      "bubbleTop": 207.46875,
+      "bubbleBottom": 504.5,
+      "viewportHeight": 1024,
+      "documentWidth": 768,
+      "viewportWidth": 768
+    },
+    "nestedCountryPreview": "Indonesia opens and returns focus to the tour on Escape",
+    "step4": {
+      "src": "/landing/media/nara-stamp.webp",
+      "width": 142,
+      "paintedTop": 635.0625,
+      "paintedBottom": 766.7216796875,
+      "bubbleTop": 764.96875,
+      "bubbleBottom": 1010,
+      "viewportHeight": 1024,
+      "documentWidth": 768,
+      "viewportWidth": 768
+    },
+    "completed": "Focus moves to the expedition and completion is stored",
+    "replay": "Completed state survives reload and manual replay opens stage 1"
+  },
+  "errors": [],
+  "failedRequests": []
+}

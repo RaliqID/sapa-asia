@@ -1,0 +1,22 @@
+[
+  {
+    "reducedMotion": false,
+    "beforeReload": 2,
+    "afterReload": 2,
+    "atlas": {
+      "actualY": 1921,
+      "intendedY": 1920
+    },
+    "errors": []
+  },
+  {
+    "reducedMotion": true,
+    "beforeReload": 2,
+    "afterReload": 2,
+    "atlas": {
+      "actualY": 1920,
+      "intendedY": 1920
+    },
+    "errors": []
+  }
+]

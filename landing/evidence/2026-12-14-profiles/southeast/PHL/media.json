@@ -1,0 +1,58 @@
+[
+  {
+    "file": "Calle Crisologo, Vigan City - Vigan2184.jpg",
+    "slug": "calle-crisologo",
+    "author": "lumoplank",
+    "license": "CC0 1.0",
+    "lead": true,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg/960px-Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg",
+    "width": 960,
+    "height": 640,
+    "bytes": 179974,
+    "sha256": "69267c05d28d14196e314143494b5462cc14eb5409c5cd3ea89233d21e779986"
+  },
+  {
+    "file": "Plaza Salcedo Vigan Church.jpg",
+    "slug": "plaza-salcedo",
+    "author": "Jesstine Co",
+    "license": "CC BY-SA 4.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Plaza_Salcedo_Vigan_Church.jpg/960px-Plaza_Salcedo_Vigan_Church.jpg",
+    "width": 960,
+    "height": 539,
+    "bytes": 98510,
+    "sha256": "f3a5cf00c1d3850663902c58a94cdde921cdbfee03d5b8cf55a6103c11e36d90"
+  },
+  {
+    "file": "Burnayan Pottery making of Vigan.jpg",
+    "slug": "burnay",
+    "author": "Ranieljosecastaneda",
+    "license": "CC BY-SA 4.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Burnayan_Pottery_making_of_Vigan.jpg/960px-Burnayan_Pottery_making_of_Vigan.jpg",
+    "width": 960,
+    "height": 624,
+    "bytes": 120178,
+    "sha256": "6e17fa0f213b93116647f572fbeab9da420d7bcc67352b4b8cde987b0599e998"
+  },
+  {
+    "file": "Bantay Belfry and Watchtower.jpg",
+    "slug": "bantay",
+    "author": "Jsinglador",
+    "license": "CC BY-SA 4.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Bantay_Belfry_and_Watchtower.jpg/960px-Bantay_Belfry_and_Watchtower.jpg",
+    "width": 960,
+    "height": 636,
+    "bytes": 115050,
+    "sha256": "d576664a38c491b1eccc91d3386d40c45e8ac9b6d1b7df84584356c2611bcb4a"
+  },
+  {
+    "file": "Plaza Salcedo in Vigan City.JPG",
+    "slug": "plaza-salcedo-senja",
+    "author": "Irvin Parco Sto. Tomas",
+    "license": "CC BY-SA 4.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Plaza_Salcedo_in_Vigan_City.JPG/960px-Plaza_Salcedo_in_Vigan_City.JPG",
+    "width": 960,
+    "height": 640,
+    "bytes": 109760,
+    "sha256": "0098f9bc16eef5fde18ad82fe8ed4597e95431ef2ecd12bd2e9c877d2c3c7768"
+  }
+]

@@ -3,19 +3,19 @@ import { getCurrentUser } from './auth.mjs';
 
 const showcaseItems = {
   journal: {
-    eyebrow: '01 / 03 · Jurnal Budaya & Bahasa',
-    title: 'Catatan tempat, etika lokal, dan frasa penting',
-    body: 'Setiap destinasi dibuka lewat catatan visual tentang tempat bersejarah, kebiasaan sopan santun setempat, dan ungkapan harian bersumber yang siap dipraktikkan di Dashboard.',
+    eyebrow: 'Jurnal',
+    title: 'Sebuah sapaan di Asakusa',
+    body: 'Kenali lorong Nakamise dan coba ucapkan “sumimasen” sebelum menghampiri penjaga toko.',
   },
   mission: {
-    eyebrow: '02 / 03 · Peta Misi & Dialog Nara',
-    title: 'Simulasi percakapan dan penjelajahan rute 3D',
-    body: 'Di dalam Dashboard, kamu akan berdialog dengan warga lokal dan memandu Nara melintasi titik-titik peta 3D untuk mengenal kehidupan sehari-hari tiap kota.',
+    eyebrow: 'Peta Misi',
+    title: 'Ke Stasiun Asakusa bersama Nara',
+    body: 'Mulai di Kaminarimon, lalu gunakan “sumimasen” saat bertanya arah ke stasiun.',
   },
   passport: {
-    eyebrow: '03 / 03 · Paspor & Stempel Kayu 3D',
-    title: 'Rekam jejak perjalananmu di Paspor Asia',
-    body: 'Setiap negara yang selesai dijelajahi membuka cap stempel kayu 3D di atas meja. Koleksi stempel dan progres belajarmu tersimpan rapi di akunmu.',
+    eyebrow: 'Paspor',
+    title: 'Stempel dari perjalananmu',
+    body: 'Di ruang belajar, selesaikan empat kegiatan ekspedisi untuk membuka stempel negara tujuanmu.',
   },
 };
 
@@ -38,8 +38,8 @@ const desktopKeyframes = [
 ];
 
 const mobileKeyframes = [
-  { p: 0.00, pos: [0, 10.6, 11.4], look: [0, 0.05, 0.95] },
-  { p: 0.14, pos: [0, 10.2, 11.0], look: [0, 0.05, 0.95] },
+  { p: 0.00, pos: [0, 13.3, 8.3], look: [0, 0.05, 0.95] },
+  { p: 0.14, pos: [0, 12.8, 8.0], look: [0, 0.05, 0.95] },
   { p: 0.34, pos: [-2.85, 6.2, 6.2], look: [-3.05, 0.12, 1.15] },
   { p: 0.44, pos: [-2.85, 6.2, 6.2], look: [-3.05, 0.12, 1.15] },
   { p: 0.62, pos: [0.18, 6.0, 6.1], look: [0.18, 0.14, 0.95] },
@@ -90,6 +90,20 @@ function actFromProgress(p) {
   return 'passport';
 }
 
+function deskCamera(progress, aspect) {
+  if (aspect >= 1.35) return sampleKeyframes(desktopKeyframes, progress);
+  const camera = sampleKeyframes(mobileKeyframes, progress);
+  const detailBlend = smoothstep((progress - 0.14) / (0.34 - 0.14));
+  const fittedAspect = 1.43 - detailBlend * 0.34;
+  const zoom = Math.min(1, aspect / fittedAspect);
+  const lift = (1 - zoom) * (1.3 + detailBlend * 1.25);
+  return {
+    pos: [camera.pos[0], camera.pos[1], camera.pos[2] + lift],
+    look: [camera.look[0], camera.look[1], camera.look[2] + lift],
+    zoom,
+  };
+}
+
 function mountShowcaseDesk() {
   const section = document.getElementById('perjalanan');
   const host = document.getElementById('expedition-scene');
@@ -119,6 +133,8 @@ function mountShowcaseDesk() {
   const artifacts = [...panel.querySelectorAll('[data-artifact]')];
   const routeSteps = [...panel.querySelectorAll('[data-route-step]')];
   const hotspots = [...host.querySelectorAll('[data-hotspot]')];
+  panel.inert = true;
+  if (restampBtn) restampBtn.disabled = true;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const controller = new AbortController();
@@ -168,6 +184,7 @@ function mountShowcaseDesk() {
       introBanner.dataset.visible = String(act === 'overview');
     }
     panel.dataset.act = act;
+    panel.inert = act === 'overview';
 
     if (act !== 'overview' && act in showcaseItems) {
       activeDetail = act;
@@ -195,8 +212,8 @@ function mountShowcaseDesk() {
 
   function sync3D() {
     if (!view) return;
-    const frames = window.innerWidth <= 760 ? mobileKeyframes : desktopKeyframes;
-    const customCamera = sampleKeyframes(frames, scrollProgress);
+    const aspect = Math.max(1, canvas.clientWidth) / Math.max(1, canvas.clientHeight);
+    const customCamera = deskCamera(scrollProgress, aspect);
     const missionStep = currentAct === 'mission'
       ? clamp((scrollProgress - 0.49) / 0.22, 0, 1) * 2
       : (currentAct === 'passport' ? 2 : 0);
@@ -228,12 +245,6 @@ function mountShowcaseDesk() {
     const secTop = section.getBoundingClientRect().top + window.scrollY;
     const targetY = Math.max(0, secTop - cachedHeaderH + targetP * travel);
     window.scrollTo({ top: targetY, behavior: motion.matches ? 'auto' : 'smooth' });
-    if (act === 'passport') {
-      window.setTimeout(() => {
-        view?.triggerStamp?.();
-        ensureLoop();
-      }, motion.matches ? 20 : 380);
-    }
   }
 
   function tick(now) {
@@ -342,6 +353,8 @@ function mountShowcaseDesk() {
     fallback = true;
     release();
     host.dataset.deskRender = 'poster';
+    for (const hotspot of hotspots) hotspot.hidden = true;
+    if (restampBtn) restampBtn.hidden = true;
   }
 
   async function reveal(entry) {
@@ -366,9 +379,12 @@ function mountShowcaseDesk() {
         mounted.dispose();
         return;
       }
+      const passportWasOpen = currentAct === 'passport';
       view = mounted;
       view.resize();
       updateFromScroll();
+      if (passportWasOpen && currentAct === 'passport') view.triggerStamp();
+      if (restampBtn) restampBtn.disabled = false;
     } catch {
       if (!signal.aborted) showPoster();
     } finally {

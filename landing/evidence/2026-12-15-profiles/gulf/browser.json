@@ -1,0 +1,443 @@
+{
+  "origin": "http://127.0.0.1:15979",
+  "results": [
+    {
+      "id": "KWT",
+      "name": "Kuwait",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 4206,
+      "title": "Kuwait",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/KWT/failaka-hero.webp",
+          "width": 960,
+          "height": 721,
+          "declared": [
+            960,
+            721
+          ],
+          "alt": "Dinding batu membentuk petak penggalian di tanah kering, dengan beberapa pengunjung di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Archeological_site_of_Failaka,Kuwait.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KWT/failaka-detail.webp",
+          "width": 714,
+          "height": 960,
+          "declared": [
+            714,
+            960
+          ],
+          "alt": "Dinding batu rendah terlihat bertingkat di bawah langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Ancient_archaeological_sites_on_Failaka_Island_-_1.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KWT/failaka-aerial.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Foto hitam putih menampilkan batu berukir dengan pecahan arsitektur di sekitarnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Archaeological_sites_in_Failaka_Island.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KWT/failaka-satellite.webp",
+          "width": 960,
+          "height": 631,
+          "declared": [
+            960,
+            631
+          ],
+          "alt": "Siluet pulau berwarna terang tampak di tengah perairan biru gelap",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Failaka_Island,_Kuwait_(ASTER).jpg",
+            "https://creativecommons.org/publicdomain/mark/1.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=KWT#tujuan"
+    },
+    {
+      "id": "YEM",
+      "name": "Yaman",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 4041,
+      "title": "Yaman",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-rooftops.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Deretan rumah menara berwarna tanah dengan pola putih pada fasad dan atap di bawah langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:OldtownSanaa.JPG",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-gate.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Pejalan kaki melalui gang di antara kios dan rumah bertingkat berfasad putih",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bab_al-Yaman_-_Yemen_-_Sana%27a.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-window.webp",
+          "width": 500,
+          "height": 749,
+          "declared": [
+            500,
+            749
+          ],
+          "alt": "Cahaya menembus potongan kaca biru, kuning, merah dan putih dalam bingkai berpola",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sanaa_Window,_Yemen_(10716059805).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-market.webp",
+          "width": 740,
+          "height": 494,
+          "declared": [
+            740,
+            494
+          ],
+          "alt": "Barang warna-warni bergantung di sisi jalan pasar yang basah dengan pembeli dan penjual di antaranya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Old_City_Market,_Sanaa_(10035332343).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=YEM#tujuan"
+    },
+    {
+      "id": "KWT",
+      "name": "Kuwait",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2681,
+      "title": "Kuwait",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/KWT/failaka-hero.webp",
+          "width": 960,
+          "height": 721,
+          "declared": [
+            960,
+            721
+          ],
+          "alt": "Dinding batu membentuk petak penggalian di tanah kering, dengan beberapa pengunjung di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Archeological_site_of_Failaka,Kuwait.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KWT/failaka-detail.webp",
+          "width": 714,
+          "height": 960,
+          "declared": [
+            714,
+            960
+          ],
+          "alt": "Dinding batu rendah terlihat bertingkat di bawah langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Ancient_archaeological_sites_on_Failaka_Island_-_1.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KWT/failaka-aerial.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Foto hitam putih menampilkan batu berukir dengan pecahan arsitektur di sekitarnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Archaeological_sites_in_Failaka_Island.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KWT/failaka-satellite.webp",
+          "width": 960,
+          "height": 631,
+          "declared": [
+            960,
+            631
+          ],
+          "alt": "Siluet pulau berwarna terang tampak di tengah perairan biru gelap",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Failaka_Island,_Kuwait_(ASTER).jpg",
+            "https://creativecommons.org/publicdomain/mark/1.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=KWT#tujuan"
+    },
+    {
+      "id": "YEM",
+      "name": "Yaman",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2946,
+      "title": "Yaman",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-rooftops.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Deretan rumah menara berwarna tanah dengan pola putih pada fasad dan atap di bawah langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:OldtownSanaa.JPG",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-gate.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Pejalan kaki melalui gang di antara kios dan rumah bertingkat berfasad putih",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bab_al-Yaman_-_Yemen_-_Sana%27a.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-window.webp",
+          "width": 500,
+          "height": 749,
+          "declared": [
+            500,
+            749
+          ],
+          "alt": "Cahaya menembus potongan kaca biru, kuning, merah dan putih dalam bingkai berpola",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sanaa_Window,_Yemen_(10716059805).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-market.webp",
+          "width": 740,
+          "height": 494,
+          "declared": [
+            740,
+            494
+          ],
+          "alt": "Barang warna-warni bergantung di sisi jalan pasar yang basah dengan pembeli dan penjual di antaranya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Old_City_Market,_Sanaa_(10035332343).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=YEM#tujuan"
+    },
+    {
+      "id": "KWT",
+      "name": "Kuwait",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3195,
+      "title": "Kuwait",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/KWT/failaka-hero.webp",
+          "width": 960,
+          "height": 721,
+          "declared": [
+            960,
+            721
+          ],
+          "alt": "Dinding batu membentuk petak penggalian di tanah kering, dengan beberapa pengunjung di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Archeological_site_of_Failaka,Kuwait.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KWT/failaka-detail.webp",
+          "width": 714,
+          "height": 960,
+          "declared": [
+            714,
+            960
+          ],
+          "alt": "Dinding batu rendah terlihat bertingkat di bawah langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Ancient_archaeological_sites_on_Failaka_Island_-_1.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KWT/failaka-aerial.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Foto hitam putih menampilkan batu berukir dengan pecahan arsitektur di sekitarnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Archaeological_sites_in_Failaka_Island.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KWT/failaka-satellite.webp",
+          "width": 960,
+          "height": 631,
+          "declared": [
+            960,
+            631
+          ],
+          "alt": "Siluet pulau berwarna terang tampak di tengah perairan biru gelap",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Failaka_Island,_Kuwait_(ASTER).jpg",
+            "https://creativecommons.org/publicdomain/mark/1.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=KWT#tujuan"
+    },
+    {
+      "id": "YEM",
+      "name": "Yaman",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3105,
+      "title": "Yaman",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-rooftops.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Deretan rumah menara berwarna tanah dengan pola putih pada fasad dan atap di bawah langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:OldtownSanaa.JPG",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-gate.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Pejalan kaki melalui gang di antara kios dan rumah bertingkat berfasad putih",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bab_al-Yaman_-_Yemen_-_Sana%27a.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-window.webp",
+          "width": 500,
+          "height": 749,
+          "declared": [
+            500,
+            749
+          ],
+          "alt": "Cahaya menembus potongan kaca biru, kuning, merah dan putih dalam bingkai berpola",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sanaa_Window,_Yemen_(10716059805).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/YEM/sanaa-market.webp",
+          "width": 740,
+          "height": 494,
+          "declared": [
+            740,
+            494
+          ],
+          "alt": "Barang warna-warni bergantung di sisi jalan pasar yang basah dengan pembeli dan penjual di antaranya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Old_City_Market,_Sanaa_(10035332343).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=YEM#tujuan"
+    }
+  ]
+}

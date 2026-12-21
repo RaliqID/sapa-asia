@@ -1,0 +1,224 @@
+{
+  "origin": "http://127.0.0.1:15979",
+  "results": [
+    {
+      "id": "PSE",
+      "name": "Palestina",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 4376,
+      "title": "Palestina",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PSE/tell-es-sultan.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tembok dari susunan batu di depan gundukan tanah dengan langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg",
+            "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg#Licensing"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PSE/penggalian-yerikho-1930an.webp",
+          "width": 960,
+          "height": 705,
+          "declared": [
+            960,
+            705
+          ],
+          "alt": "Sepasang foto hitam-putih menunjukkan galian, susunan batu, dan pegunungan di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg",
+            "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg#Licensing"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PSE/thob-mini-betlehem.webp",
+          "width": 917,
+          "height": 960,
+          "declared": [
+            917,
+            960
+          ],
+          "alt": "Pakaian mini berlengan panjang dengan kain bergaris dan panel sulam merah dan kuning di dada",
+          "credits": [
+            "https://www.metmuseum.org/art/collection/search/86125",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PSE/yerikho-dari-udara-1931.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Foto udara hitam-putih dengan gundukan arkeologi di depan dan permukiman serta lahan terbuka di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Air_views_of_Palestine._Air_route_following_the_old_Jerusalem-Jericho_Road._Mound_of_ancient_Jericho._Looking_southward,_modern_Jericho_in_distance_LOC_matpc.22117.jpg",
+            "https://commons.wikimedia.org/wiki/File:Air_views_of_Palestine._Air_route_following_the_old_Jerusalem-Jericho_Road._Mound_of_ancient_Jericho._Looking_southward,_modern_Jericho_in_distance_LOC_matpc.22117.jpg#Licensing"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PSE#tujuan"
+    },
+    {
+      "id": "PSE",
+      "name": "Palestina",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 3136,
+      "title": "Palestina",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PSE/tell-es-sultan.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tembok dari susunan batu di depan gundukan tanah dengan langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg",
+            "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg#Licensing"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PSE/penggalian-yerikho-1930an.webp",
+          "width": 960,
+          "height": 705,
+          "declared": [
+            960,
+            705
+          ],
+          "alt": "Sepasang foto hitam-putih menunjukkan galian, susunan batu, dan pegunungan di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg",
+            "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg#Licensing"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PSE/thob-mini-betlehem.webp",
+          "width": 917,
+          "height": 960,
+          "declared": [
+            917,
+            960
+          ],
+          "alt": "Pakaian mini berlengan panjang dengan kain bergaris dan panel sulam merah dan kuning di dada",
+          "credits": [
+            "https://www.metmuseum.org/art/collection/search/86125",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PSE/yerikho-dari-udara-1931.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Foto udara hitam-putih dengan gundukan arkeologi di depan dan permukiman serta lahan terbuka di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Air_views_of_Palestine._Air_route_following_the_old_Jerusalem-Jericho_Road._Mound_of_ancient_Jericho._Looking_southward,_modern_Jericho_in_distance_LOC_matpc.22117.jpg",
+            "https://commons.wikimedia.org/wiki/File:Air_views_of_Palestine._Air_route_following_the_old_Jerusalem-Jericho_Road._Mound_of_ancient_Jericho._Looking_southward,_modern_Jericho_in_distance_LOC_matpc.22117.jpg#Licensing"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PSE#tujuan"
+    },
+    {
+      "id": "PSE",
+      "name": "Palestina",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3268,
+      "title": "Palestina",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PSE/tell-es-sultan.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tembok dari susunan batu di depan gundukan tanah dengan langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg",
+            "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg#Licensing"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PSE/penggalian-yerikho-1930an.webp",
+          "width": 960,
+          "height": 705,
+          "declared": [
+            960,
+            705
+          ],
+          "alt": "Sepasang foto hitam-putih menunjukkan galian, susunan batu, dan pegunungan di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg",
+            "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg#Licensing"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PSE/thob-mini-betlehem.webp",
+          "width": 917,
+          "height": 960,
+          "declared": [
+            917,
+            960
+          ],
+          "alt": "Pakaian mini berlengan panjang dengan kain bergaris dan panel sulam merah dan kuning di dada",
+          "credits": [
+            "https://www.metmuseum.org/art/collection/search/86125",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PSE/yerikho-dari-udara-1931.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Foto udara hitam-putih dengan gundukan arkeologi di depan dan permukiman serta lahan terbuka di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Air_views_of_Palestine._Air_route_following_the_old_Jerusalem-Jericho_Road._Mound_of_ancient_Jericho._Looking_southward,_modern_Jericho_in_distance_LOC_matpc.22117.jpg",
+            "https://commons.wikimedia.org/wiki/File:Air_views_of_Palestine._Air_route_following_the_old_Jerusalem-Jericho_Road._Mound_of_ancient_Jericho._Looking_southward,_modern_Jericho_in_distance_LOC_matpc.22117.jpg#Licensing"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PSE#tujuan"
+    }
+  ]
+}

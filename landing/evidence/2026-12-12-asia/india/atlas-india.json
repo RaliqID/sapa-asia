@@ -1,0 +1,16 @@
+{
+  "base": "http://127.0.0.1:1397",
+  "browser": "159.0.8154.6",
+  "checks": {
+    "mesh": {
+      "x": 595.559461116128,
+      "y": 541.6809104071266,
+      "id": "IND",
+      "target": "world-canvas"
+    },
+    "hover": "India",
+    "returnUrl": "http://127.0.0.1:1397/landing/?negara=IND#tujuan"
+  },
+  "errors": [],
+  "failed": []
+}

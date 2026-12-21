@@ -1,0 +1,39 @@
+{
+  "width": 375,
+  "height": 812,
+  "name": "mobile",
+  "touch": true,
+  "url": "http://127.0.0.1:10396/landing/",
+  "checks": {
+    "intro auto-hide": {
+      "msFromNavigation": 2752,
+      "visibleMs": 2499
+    },
+    "hero": {
+      "headline": "Asia\ndi atas awan",
+      "state": "ready",
+      "filename": "375-mobile-hero.png",
+      "bounds": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    },
+    "nara": "completed steps 1–4 and persisted completion",
+    "relief": {
+      "viewport": 375,
+      "root": 375,
+      "body": 375
+    }
+  },
+  "faults": [],
+  "warnings": [
+    "[.WebGL-0x4d9c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x4d9c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x4d9c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x4d9c0133de00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "browser": "159.0.8154.6",
+  "error": "TimeoutError: locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#world-story[data-world-chapter=\"tujuan\"]')\u001b[22m\n",
+  "status": "FAILED"
+}

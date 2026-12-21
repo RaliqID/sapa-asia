@@ -1,0 +1,84 @@
+panorama actual WebGL { screenshot: '768-panorama.png', backend: true }
+close view 768-cliff.png
+coordinates from actual mesh {
+  japan: {
+    x: 536.1196418740917,
+    y: 527.3023817341716,
+    id: 'JPN',
+    target: 'world-canvas'
+  },
+  india: {
+    x: 286.7347759177895,
+    y: 585.9580775406217,
+    id: 'IND',
+    target: 'world-canvas'
+  },
+  china: {
+    x: 397.0634313033526,
+    y: 532.8965566419156,
+    id: 'CHN',
+    target: 'world-canvas'
+  },
+  mongolia: {
+    x: 400.23308510227866,
+    y: 490.52978386783826,
+    id: 'MNG',
+    target: 'world-canvas'
+  },
+  indonesia: {
+    x: 428.92980208945585,
+    y: 725.5736263960548,
+    id: 'IDN',
+    target: 'world-canvas'
+  },
+  negative: {
+    cliff: {
+      x: 422.92980208945585,
+      y: 731.5736263960548,
+      hitY: -0.19705596518085855
+    },
+    water: { x: 421.92980208945585, y: 732.5736263960548 }
+  },
+  border: {
+    china: { x: 404.3427713187125, y: 502.59121194592785 },
+    mongolia: { x: 404.34024467130746, y: 502.48540990639174 }
+  }
+}
+gold outline pixels added outside the tooltip 484
+mesh hover tooltip and screenshot pair {
+  before: '768-atlas-neutral.png',
+  after: '768-atlas-japan-border.png',
+  country: 'Jepang',
+  x: 536.1196418740917,
+  y: 527.3023817341716
+}
+mesh selection panel {
+  url: 'http://127.0.0.1:14916/landing/?negara=JPN#tujuan',
+  screenshot: '768-japan-panel.png'
+}
+public Japan profile {
+  status: 200,
+  url: 'http://127.0.0.1:14916/profil/jepang',
+  screenshot: '768-japan-profile.png'
+}
+restored same country after navigation {
+  url: 'http://127.0.0.1:14916/landing/?negara=JPN#tujuan',
+  screenshot: '768-returned-japan.png'
+}
+Escape returns focus to atlas canvas world-canvas
+geography hover { point: 'india', label: 'India', id: 'IND' }
+geography hover { point: 'china', label: 'China', id: 'CHN' }
+geography hover { point: 'mongolia', label: 'Mongolia', id: 'MNG' }
+geography hover { point: 'indonesia', label: 'Indonesia', id: 'IDN' }
+leaving canvas clears hover true
+hover switches at China and Mongolia border { label: 'China', x: 404.3427713187125, y: 502.59121194592785 }
+hover switches at China and Mongolia border { label: 'Mongolia', x: 404.34024467130746, y: 502.48540990639174 }
+interacting with cliff does not pick a country {
+  x: 422.92980208945585,
+  y: 731.5736263960548,
+  hitY: -0.19705596518085855
+}
+interacting with water does not pick a country { x: 421.92980208945585, y: 732.5736263960548 }
+mouse drag back onto starting country does not select true
+scroll over country does not select { from: 1920, to: 2005, input: 'touch' }
+Singapore pin selects SGP and close returns to pin { width: 44, height: 44 }

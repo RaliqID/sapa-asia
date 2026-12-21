@@ -1,0 +1,251 @@
+{
+  "base": "http://127.0.0.1:1397",
+  "browser": "159.0.8154.6",
+  "id": "IND",
+  "marker": {
+    "name": "Taj Mahal, Agra",
+    "coordinates": [
+      78.04222,
+      27.17417
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/252/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "cases": [
+    {
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/IND/taj-mahal-lengkung.webp",
+          "alt": "Kubah putih Taj Mahal tampak dari balik deretan lengkung batu merah",
+          "width": 960,
+          "height": 622,
+          "credit": [
+            {
+              "label": "Rohit Sharma",
+              "href": "https://commons.wikimedia.org/wiki/File:View_of_Taj_Mahal,_Agra.jpg"
+            },
+            {
+              "label": "CC BY-SA 4.0",
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IND/mehtab-bagh.webp",
+          "alt": "Kubah dan menara Taj Mahal tampak di balik pagar serta pepohonan taman",
+          "width": 960,
+          "height": 655,
+          "credit": [
+            {
+              "label": "RaviR",
+              "href": "https://commons.wikimedia.org/wiki/File:A_view_of_Tajmahal_from_Mehtab_Bagh.jpg"
+            },
+            {
+              "label": "CC BY-SA 4.0",
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IND/tatah-batu.webp",
+          "alt": "Sulur gelap dan bunga merah dari tatahan batu pada panel marmer putih",
+          "width": 960,
+          "height": 720,
+          "credit": [
+            {
+              "label": "Const.crist",
+              "href": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_flower_details.jpg"
+            },
+            {
+              "label": "CC BY-SA 3.0",
+              "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+            }
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IND/benteng-agra.webp",
+          "alt": "Pengunjung berjalan menuju gerbang di antara menara Benteng Agra",
+          "width": 960,
+          "height": 540,
+          "credit": [
+            {
+              "label": "Haris",
+              "href": "https://commons.wikimedia.org/wiki/File:Agra_Fort_Amar_Singh_Gate.jpg"
+            },
+            {
+              "label": "CC BY-SA 4.0",
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        }
+      ],
+      "focus": [
+        "tempat",
+        "peta"
+      ],
+      "overflow": false,
+      "errors": [],
+      "failures": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/IND/taj-mahal-lengkung.webp",
+          "alt": "Kubah putih Taj Mahal tampak dari balik deretan lengkung batu merah",
+          "width": 960,
+          "height": 622,
+          "credit": [
+            {
+              "label": "Rohit Sharma",
+              "href": "https://commons.wikimedia.org/wiki/File:View_of_Taj_Mahal,_Agra.jpg"
+            },
+            {
+              "label": "CC BY-SA 4.0",
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IND/mehtab-bagh.webp",
+          "alt": "Kubah dan menara Taj Mahal tampak di balik pagar serta pepohonan taman",
+          "width": 960,
+          "height": 655,
+          "credit": [
+            {
+              "label": "RaviR",
+              "href": "https://commons.wikimedia.org/wiki/File:A_view_of_Tajmahal_from_Mehtab_Bagh.jpg"
+            },
+            {
+              "label": "CC BY-SA 4.0",
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IND/tatah-batu.webp",
+          "alt": "Sulur gelap dan bunga merah dari tatahan batu pada panel marmer putih",
+          "width": 960,
+          "height": 720,
+          "credit": [
+            {
+              "label": "Const.crist",
+              "href": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_flower_details.jpg"
+            },
+            {
+              "label": "CC BY-SA 3.0",
+              "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+            }
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IND/benteng-agra.webp",
+          "alt": "Pengunjung berjalan menuju gerbang di antara menara Benteng Agra",
+          "width": 960,
+          "height": 540,
+          "credit": [
+            {
+              "label": "Haris",
+              "href": "https://commons.wikimedia.org/wiki/File:Agra_Fort_Amar_Singh_Gate.jpg"
+            },
+            {
+              "label": "CC BY-SA 4.0",
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        }
+      ],
+      "focus": [
+        "tempat",
+        "peta"
+      ],
+      "overflow": false,
+      "errors": [],
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/IND/taj-mahal-lengkung.webp",
+          "alt": "Kubah putih Taj Mahal tampak dari balik deretan lengkung batu merah",
+          "width": 960,
+          "height": 622,
+          "credit": [
+            {
+              "label": "Rohit Sharma",
+              "href": "https://commons.wikimedia.org/wiki/File:View_of_Taj_Mahal,_Agra.jpg"
+            },
+            {
+              "label": "CC BY-SA 4.0",
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IND/mehtab-bagh.webp",
+          "alt": "Kubah dan menara Taj Mahal tampak di balik pagar serta pepohonan taman",
+          "width": 960,
+          "height": 655,
+          "credit": [
+            {
+              "label": "RaviR",
+              "href": "https://commons.wikimedia.org/wiki/File:A_view_of_Tajmahal_from_Mehtab_Bagh.jpg"
+            },
+            {
+              "label": "CC BY-SA 4.0",
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IND/tatah-batu.webp",
+          "alt": "Sulur gelap dan bunga merah dari tatahan batu pada panel marmer putih",
+          "width": 960,
+          "height": 720,
+          "credit": [
+            {
+              "label": "Const.crist",
+              "href": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_flower_details.jpg"
+            },
+            {
+              "label": "CC BY-SA 3.0",
+              "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+            }
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/IND/benteng-agra.webp",
+          "alt": "Pengunjung berjalan menuju gerbang di antara menara Benteng Agra",
+          "width": 960,
+          "height": 540,
+          "credit": [
+            {
+              "label": "Haris",
+              "href": "https://commons.wikimedia.org/wiki/File:Agra_Fort_Amar_Singh_Gate.jpg"
+            },
+            {
+              "label": "CC BY-SA 4.0",
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        }
+      ],
+      "focus": [
+        "tempat",
+        "peta"
+      ],
+      "overflow": false,
+      "errors": [],
+      "failures": []
+    }
+  ],
+  "generatedAt": "2026-12-12T12:47:02.610Z"
+}

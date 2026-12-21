@@ -1,0 +1,66 @@
+[
+  {
+    "id": "tablet",
+    "width": 768,
+    "height": 1024,
+    "touch": true,
+    "browser": "159.0.8154.6",
+    "target": "http://127.0.0.1:39845/landing/",
+    "checks": {
+      "hero": {
+        "stage": "ready",
+        "filename": "768-tablet-hero.jpg",
+        "actual": {
+          "viewport": 768,
+          "root": 768,
+          "body": 768
+        }
+      },
+      "guide-1": {
+        "id": "guide-step-1",
+        "title": "Tentukan tujuanmu.",
+        "photos": [
+          "/landing/media/expedition-atlas.webp"
+        ],
+        "filename": "768-tablet-how-step1.jpg",
+        "actual": {
+          "viewport": 768,
+          "root": 768,
+          "body": 768
+        }
+      },
+      "guide-2": {
+        "id": "guide-step-2",
+        "title": "Singgah di Asakusa.",
+        "photos": [
+          "/landing/profile/photos/JPN/nakamise.webp"
+        ]
+      },
+      "guide-3": {
+        "id": "guide-step-3",
+        "title": "Tanya arah bersama Nara.",
+        "photos": [
+          "/landing/media/expedition-route.webp"
+        ]
+      },
+      "guide-4": {
+        "id": "guide-step-4",
+        "title": "Simpan jejakmu.",
+        "photos": [
+          "/landing/media/expedition-poster.webp"
+        ],
+        "sampleStamp": true
+      },
+      "guide-to-atlas": "First step links to the live atlas"
+    },
+    "faults": [],
+    "warnings": [
+      "[.WebGL-0x2fcc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x2fcc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x2fcc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x2fcc00622a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "unexpectedFaults": [],
+    "status": "PASS"
+  }
+]

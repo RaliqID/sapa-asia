@@ -1,0 +1,2155 @@
+{
+  "origin": "http://127.0.0.1:65164",
+  "captured": "2026-12-11T00:38:36.033Z",
+  "browser": "159.0.8154.6",
+  "rows": [
+    {
+      "slug": "jepang",
+      "width": 375,
+      "height": 812,
+      "http": 200,
+      "capturedCssHash": "f03fe1b24e7c1a97d25c6085338c3a0769b4ec02d28838abc25e59525d3e10d1",
+      "layout": {
+        "pageWidth": 375,
+        "viewport": 375,
+        "documentHeight": 3797,
+        "header": {
+          "top": 0,
+          "bottom": 61,
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "height": 61
+        },
+        "hero": {
+          "top": 61,
+          "bottom": 689,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 628
+        },
+        "heroCopy": {
+          "top": 95,
+          "bottom": 333,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 238
+        },
+        "region": {
+          "top": 95,
+          "bottom": 114,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 20
+        },
+        "heroLast": {
+          "top": 289,
+          "bottom": 333,
+          "left": 24,
+          "right": 128,
+          "width": 105,
+          "height": 44
+        },
+        "leadPhoto": {
+          "top": 353,
+          "bottom": 598,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 246
+        },
+        "portrait": {
+          "top": 353,
+          "bottom": 665,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 313
+        },
+        "nav": {
+          "top": 689,
+          "bottom": 788,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 100
+        },
+        "navAnchors": [
+          {
+            "label": "Peta",
+            "target": "#peta",
+            "rectangle": {
+              "top": 694,
+              "bottom": 738,
+              "left": 24,
+              "right": 55,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Identitas",
+            "target": "#identitas",
+            "rectangle": {
+              "top": 694,
+              "bottom": 738,
+              "left": 69,
+              "right": 132,
+              "width": 63,
+              "height": 44
+            }
+          },
+          {
+            "label": "Tempat",
+            "target": "#tempat",
+            "rectangle": {
+              "top": 694,
+              "bottom": 738,
+              "left": 146,
+              "right": 199,
+              "width": 53,
+              "height": 44
+            }
+          },
+          {
+            "label": "Budaya",
+            "target": "#budaya",
+            "rectangle": {
+              "top": 694,
+              "bottom": 738,
+              "left": 214,
+              "right": 265,
+              "width": 52,
+              "height": 44
+            }
+          },
+          {
+            "label": "Frasa",
+            "target": "#frasa",
+            "rectangle": {
+              "top": 694,
+              "bottom": 738,
+              "left": 280,
+              "right": 318,
+              "width": 38,
+              "height": 44
+            }
+          },
+          {
+            "label": "Foto",
+            "target": "#foto",
+            "rectangle": {
+              "top": 739,
+              "bottom": 783,
+              "left": 24,
+              "right": 54,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Satu kawasan",
+            "target": "#related-title",
+            "rectangle": {
+              "top": 739,
+              "bottom": 783,
+              "left": 69,
+              "right": 164,
+              "width": 96,
+              "height": 44
+            }
+          }
+        ],
+        "body": {
+          "top": 788,
+          "bottom": 3015,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 2227
+        },
+        "sidebar": {
+          "top": 818,
+          "bottom": 1359,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 542
+        },
+        "map": {
+          "top": 818,
+          "bottom": 1169,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 351
+        },
+        "facts": {
+          "top": 1193,
+          "bottom": 1359,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 166
+        },
+        "story": {
+          "top": 1386,
+          "bottom": 2985,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 1600
+        },
+        "storyOne": {
+          "top": 1386,
+          "bottom": 1955,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 570
+        },
+        "gallery": {
+          "top": 3015,
+          "bottom": 3439,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 424
+        },
+        "galleryPhoto": {
+          "top": 3094,
+          "bottom": 3407,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 313
+        },
+        "related": {
+          "top": 3439,
+          "bottom": 3728,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 289
+        },
+        "footer": {
+          "top": 3728,
+          "bottom": 3797,
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "height": 69
+        },
+        "mapPoint": {
+          "inside": true,
+          "name": "Siluet Jepang dengan penanda Kaminarimon, Asakusa"
+        },
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/asakusa.jpg",
+            "w": 960,
+            "h": 720,
+            "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/JPN/nakamise.webp",
+            "w": 960,
+            "h": 710,
+            "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/JPN/senso-ji.webp",
+            "w": 960,
+            "h": 720,
+            "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/JPN/sumida.webp",
+            "w": 960,
+            "h": 720,
+            "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+            "credits": 2
+          }
+        ],
+        "title": "Jepang",
+        "status": "complete"
+      },
+      "navigation": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    },
+    {
+      "slug": "indonesia",
+      "width": 375,
+      "height": 812,
+      "http": 200,
+      "capturedCssHash": "f03fe1b24e7c1a97d25c6085338c3a0769b4ec02d28838abc25e59525d3e10d1",
+      "layout": {
+        "pageWidth": 375,
+        "viewport": 375,
+        "documentHeight": 4016,
+        "header": {
+          "top": 0,
+          "bottom": 61,
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "height": 61
+        },
+        "hero": {
+          "top": 61,
+          "bottom": 664,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 603
+        },
+        "heroCopy": {
+          "top": 95,
+          "bottom": 308,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 214
+        },
+        "region": {
+          "top": 95,
+          "bottom": 114,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 20
+        },
+        "heroLast": {
+          "top": 264,
+          "bottom": 308,
+          "left": 24,
+          "right": 128,
+          "width": 105,
+          "height": 44
+        },
+        "leadPhoto": {
+          "top": 328,
+          "bottom": 574,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 246
+        },
+        "portrait": {
+          "top": 328,
+          "bottom": 641,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 313
+        },
+        "nav": {
+          "top": 664,
+          "bottom": 764,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 100
+        },
+        "navAnchors": [
+          {
+            "label": "Peta",
+            "target": "#peta",
+            "rectangle": {
+              "top": 669,
+              "bottom": 713,
+              "left": 24,
+              "right": 55,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Identitas",
+            "target": "#identitas",
+            "rectangle": {
+              "top": 669,
+              "bottom": 713,
+              "left": 69,
+              "right": 132,
+              "width": 63,
+              "height": 44
+            }
+          },
+          {
+            "label": "Tempat",
+            "target": "#tempat",
+            "rectangle": {
+              "top": 669,
+              "bottom": 713,
+              "left": 146,
+              "right": 199,
+              "width": 53,
+              "height": 44
+            }
+          },
+          {
+            "label": "Budaya",
+            "target": "#budaya",
+            "rectangle": {
+              "top": 669,
+              "bottom": 713,
+              "left": 214,
+              "right": 265,
+              "width": 52,
+              "height": 44
+            }
+          },
+          {
+            "label": "Frasa",
+            "target": "#frasa",
+            "rectangle": {
+              "top": 669,
+              "bottom": 713,
+              "left": 280,
+              "right": 318,
+              "width": 38,
+              "height": 44
+            }
+          },
+          {
+            "label": "Foto",
+            "target": "#foto",
+            "rectangle": {
+              "top": 715,
+              "bottom": 759,
+              "left": 24,
+              "right": 54,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Satu kawasan",
+            "target": "#related-title",
+            "rectangle": {
+              "top": 715,
+              "bottom": 759,
+              "left": 69,
+              "right": 164,
+              "width": 96,
+              "height": 44
+            }
+          }
+        ],
+        "body": {
+          "top": 764,
+          "bottom": 2956,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 2192
+        },
+        "sidebar": {
+          "top": 793,
+          "bottom": 1356,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 562
+        },
+        "map": {
+          "top": 793,
+          "bottom": 1145,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 351
+        },
+        "facts": {
+          "top": 1169,
+          "bottom": 1356,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 187
+        },
+        "story": {
+          "top": 1382,
+          "bottom": 2926,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 1544
+        },
+        "storyOne": {
+          "top": 1382,
+          "bottom": 1970,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 588
+        },
+        "gallery": {
+          "top": 2956,
+          "bottom": 3380,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 424
+        },
+        "galleryPhoto": {
+          "top": 3035,
+          "bottom": 3348,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 313
+        },
+        "related": {
+          "top": 3380,
+          "bottom": 3947,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 567
+        },
+        "footer": {
+          "top": 3947,
+          "bottom": 4016,
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "height": 69
+        },
+        "mapPoint": {
+          "inside": true,
+          "name": "Siluet Indonesia dengan penanda Candi Borobudur, Magelang"
+        },
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/borobudur.webp",
+            "w": 960,
+            "h": 600,
+            "alt": "Candi Borobudur bertingkat dilihat dari taman",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/relief.webp",
+            "w": 960,
+            "h": 624,
+            "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/batik-tulis.webp",
+            "w": 850,
+            "h": 754,
+            "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/malioboro.webp",
+            "w": 960,
+            "h": 640,
+            "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+            "credits": 2
+          }
+        ],
+        "title": "Indonesia",
+        "status": "complete"
+      },
+      "navigation": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    },
+    {
+      "slug": "afganistan",
+      "width": 375,
+      "height": 812,
+      "http": 200,
+      "capturedCssHash": "f03fe1b24e7c1a97d25c6085338c3a0769b4ec02d28838abc25e59525d3e10d1",
+      "layout": {
+        "pageWidth": 375,
+        "viewport": 375,
+        "documentHeight": 1192,
+        "header": {
+          "top": 0,
+          "bottom": 61,
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "height": 61
+        },
+        "hero": {
+          "top": 61,
+          "bottom": 595,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 534
+        },
+        "heroCopy": {
+          "top": 95,
+          "bottom": 222,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 127
+        },
+        "region": {
+          "top": 95,
+          "bottom": 114,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 20
+        },
+        "heroLast": {
+          "top": 178,
+          "bottom": 222,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 43
+        },
+        "leadPhoto": null,
+        "portrait": {
+          "top": 242,
+          "bottom": 572,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 330
+        },
+        "nav": {
+          "top": 595,
+          "bottom": 649,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 54
+        },
+        "navAnchors": [
+          {
+            "label": "Peta",
+            "target": "#peta",
+            "rectangle": {
+              "top": 600,
+              "bottom": 644,
+              "left": 24,
+              "right": 55,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Satu kawasan",
+            "target": "#related-title",
+            "rectangle": {
+              "top": 600,
+              "bottom": 644,
+              "left": 69,
+              "right": 165,
+              "width": 96,
+              "height": 44
+            }
+          }
+        ],
+        "body": null,
+        "sidebar": null,
+        "map": {
+          "top": 242,
+          "bottom": 572,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 330
+        },
+        "facts": null,
+        "story": null,
+        "storyOne": null,
+        "gallery": null,
+        "galleryPhoto": null,
+        "related": {
+          "top": 649,
+          "bottom": 1123,
+          "left": 24,
+          "right": 351,
+          "width": 328,
+          "height": 473
+        },
+        "footer": {
+          "top": 1123,
+          "bottom": 1192,
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "height": 69
+        },
+        "mapPoint": {
+          "inside": true,
+          "name": "Siluet Afganistan dengan penanda titik acuan di atlas"
+        },
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "photos": [],
+        "title": "Afganistan",
+        "status": "partial"
+      },
+      "navigation": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    },
+    {
+      "slug": "jepang",
+      "width": 768,
+      "height": 1024,
+      "http": 200,
+      "capturedCssHash": "f03fe1b24e7c1a97d25c6085338c3a0769b4ec02d28838abc25e59525d3e10d1",
+      "layout": {
+        "pageWidth": 768,
+        "viewport": 768,
+        "documentHeight": 3039,
+        "header": {
+          "top": 0,
+          "bottom": 69,
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "height": 69
+        },
+        "hero": {
+          "top": 69,
+          "bottom": 463,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 394
+        },
+        "heroCopy": {
+          "top": 128,
+          "bottom": 412,
+          "left": 48,
+          "right": 315,
+          "width": 266,
+          "height": 284
+        },
+        "region": {
+          "top": 128,
+          "bottom": 147,
+          "left": 48,
+          "right": 315,
+          "width": 266,
+          "height": 20
+        },
+        "heroLast": {
+          "top": 368,
+          "bottom": 412,
+          "left": 48,
+          "right": 153,
+          "width": 105,
+          "height": 44
+        },
+        "leadPhoto": {
+          "top": 107,
+          "bottom": 383,
+          "left": 352,
+          "right": 720,
+          "width": 368,
+          "height": 276
+        },
+        "portrait": {
+          "top": 107,
+          "bottom": 432,
+          "left": 352,
+          "right": 720,
+          "width": 368,
+          "height": 325
+        },
+        "nav": {
+          "top": 463,
+          "bottom": 517,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 54
+        },
+        "navAnchors": [
+          {
+            "label": "Peta",
+            "target": "#peta",
+            "rectangle": {
+              "top": 468,
+              "bottom": 512,
+              "left": 48,
+              "right": 80,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Identitas",
+            "target": "#identitas",
+            "rectangle": {
+              "top": 468,
+              "bottom": 512,
+              "left": 103,
+              "right": 165,
+              "width": 63,
+              "height": 44
+            }
+          },
+          {
+            "label": "Tempat",
+            "target": "#tempat",
+            "rectangle": {
+              "top": 468,
+              "bottom": 512,
+              "left": 188,
+              "right": 241,
+              "width": 53,
+              "height": 44
+            }
+          },
+          {
+            "label": "Budaya",
+            "target": "#budaya",
+            "rectangle": {
+              "top": 468,
+              "bottom": 512,
+              "left": 264,
+              "right": 316,
+              "width": 52,
+              "height": 44
+            }
+          },
+          {
+            "label": "Frasa",
+            "target": "#frasa",
+            "rectangle": {
+              "top": 468,
+              "bottom": 512,
+              "left": 339,
+              "right": 377,
+              "width": 38,
+              "height": 44
+            }
+          },
+          {
+            "label": "Foto",
+            "target": "#foto",
+            "rectangle": {
+              "top": 468,
+              "bottom": 512,
+              "left": 400,
+              "right": 431,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Satu kawasan",
+            "target": "#related-title",
+            "rectangle": {
+              "top": 468,
+              "bottom": 512,
+              "left": 454,
+              "right": 549,
+              "width": 96,
+              "height": 44
+            }
+          }
+        ],
+        "body": {
+          "top": 517,
+          "bottom": 2190,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 1673
+        },
+        "sidebar": {
+          "top": 556,
+          "bottom": 1056,
+          "left": 48,
+          "right": 286,
+          "width": 238,
+          "height": 500
+        },
+        "map": {
+          "top": 556,
+          "bottom": 865,
+          "left": 48,
+          "right": 286,
+          "width": 238,
+          "height": 310
+        },
+        "facts": {
+          "top": 889,
+          "bottom": 1056,
+          "left": 48,
+          "right": 286,
+          "width": 238,
+          "height": 166
+        },
+        "story": {
+          "top": 556,
+          "bottom": 2152,
+          "left": 332,
+          "right": 720,
+          "width": 388,
+          "height": 1596
+        },
+        "storyOne": {
+          "top": 556,
+          "bottom": 1151,
+          "left": 332,
+          "right": 720,
+          "width": 388,
+          "height": 596
+        },
+        "gallery": {
+          "top": 2190,
+          "bottom": 2770,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 580
+        },
+        "galleryPhoto": {
+          "top": 2274,
+          "bottom": 2731,
+          "left": 48,
+          "right": 592,
+          "width": 544,
+          "height": 457
+        },
+        "related": {
+          "top": 2770,
+          "bottom": 2970,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 200
+        },
+        "footer": {
+          "top": 2970,
+          "bottom": 3039,
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "height": 69
+        },
+        "mapPoint": {
+          "inside": true,
+          "name": "Siluet Jepang dengan penanda Kaminarimon, Asakusa"
+        },
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/asakusa.jpg",
+            "w": 960,
+            "h": 720,
+            "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/JPN/nakamise.webp",
+            "w": 960,
+            "h": 710,
+            "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/JPN/senso-ji.webp",
+            "w": 960,
+            "h": 720,
+            "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/JPN/sumida.webp",
+            "w": 960,
+            "h": 720,
+            "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+            "credits": 2
+          }
+        ],
+        "title": "Jepang",
+        "status": "complete"
+      },
+      "navigation": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    },
+    {
+      "slug": "indonesia",
+      "width": 768,
+      "height": 1024,
+      "http": 200,
+      "capturedCssHash": "f03fe1b24e7c1a97d25c6085338c3a0769b4ec02d28838abc25e59525d3e10d1",
+      "layout": {
+        "pageWidth": 768,
+        "viewport": 768,
+        "documentHeight": 3076,
+        "header": {
+          "top": 0,
+          "bottom": 69,
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "height": 69
+        },
+        "hero": {
+          "top": 69,
+          "bottom": 481,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 412
+        },
+        "heroCopy": {
+          "top": 149,
+          "bottom": 409,
+          "left": 48,
+          "right": 315,
+          "width": 266,
+          "height": 260
+        },
+        "region": {
+          "top": 149,
+          "bottom": 169,
+          "left": 48,
+          "right": 315,
+          "width": 266,
+          "height": 20
+        },
+        "heroLast": {
+          "top": 365,
+          "bottom": 409,
+          "left": 48,
+          "right": 153,
+          "width": 105,
+          "height": 44
+        },
+        "leadPhoto": {
+          "top": 107,
+          "bottom": 383,
+          "left": 352,
+          "right": 720,
+          "width": 368,
+          "height": 276
+        },
+        "portrait": {
+          "top": 107,
+          "bottom": 450,
+          "left": 352,
+          "right": 720,
+          "width": 368,
+          "height": 343
+        },
+        "nav": {
+          "top": 481,
+          "bottom": 535,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 54
+        },
+        "navAnchors": [
+          {
+            "label": "Peta",
+            "target": "#peta",
+            "rectangle": {
+              "top": 486,
+              "bottom": 530,
+              "left": 48,
+              "right": 80,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Identitas",
+            "target": "#identitas",
+            "rectangle": {
+              "top": 486,
+              "bottom": 530,
+              "left": 103,
+              "right": 165,
+              "width": 63,
+              "height": 44
+            }
+          },
+          {
+            "label": "Tempat",
+            "target": "#tempat",
+            "rectangle": {
+              "top": 486,
+              "bottom": 530,
+              "left": 188,
+              "right": 241,
+              "width": 53,
+              "height": 44
+            }
+          },
+          {
+            "label": "Budaya",
+            "target": "#budaya",
+            "rectangle": {
+              "top": 486,
+              "bottom": 530,
+              "left": 264,
+              "right": 316,
+              "width": 52,
+              "height": 44
+            }
+          },
+          {
+            "label": "Frasa",
+            "target": "#frasa",
+            "rectangle": {
+              "top": 486,
+              "bottom": 530,
+              "left": 339,
+              "right": 377,
+              "width": 38,
+              "height": 44
+            }
+          },
+          {
+            "label": "Foto",
+            "target": "#foto",
+            "rectangle": {
+              "top": 486,
+              "bottom": 530,
+              "left": 400,
+              "right": 431,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Satu kawasan",
+            "target": "#related-title",
+            "rectangle": {
+              "top": 486,
+              "bottom": 530,
+              "left": 454,
+              "right": 549,
+              "width": 96,
+              "height": 44
+            }
+          }
+        ],
+        "body": {
+          "top": 535,
+          "bottom": 2134,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 1599
+        },
+        "sidebar": {
+          "top": 574,
+          "bottom": 1178,
+          "left": 48,
+          "right": 286,
+          "width": 238,
+          "height": 604
+        },
+        "map": {
+          "top": 574,
+          "bottom": 904,
+          "left": 48,
+          "right": 286,
+          "width": 238,
+          "height": 330
+        },
+        "facts": {
+          "top": 928,
+          "bottom": 1178,
+          "left": 48,
+          "right": 286,
+          "width": 238,
+          "height": 250
+        },
+        "story": {
+          "top": 574,
+          "bottom": 2096,
+          "left": 332,
+          "right": 720,
+          "width": 388,
+          "height": 1522
+        },
+        "storyOne": {
+          "top": 574,
+          "bottom": 1162,
+          "left": 332,
+          "right": 720,
+          "width": 388,
+          "height": 589
+        },
+        "gallery": {
+          "top": 2134,
+          "bottom": 2714,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 580
+        },
+        "galleryPhoto": {
+          "top": 2219,
+          "bottom": 2676,
+          "left": 48,
+          "right": 592,
+          "width": 544,
+          "height": 457
+        },
+        "related": {
+          "top": 2714,
+          "bottom": 3007,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 293
+        },
+        "footer": {
+          "top": 3007,
+          "bottom": 3076,
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "height": 69
+        },
+        "mapPoint": {
+          "inside": true,
+          "name": "Siluet Indonesia dengan penanda Candi Borobudur, Magelang"
+        },
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/borobudur.webp",
+            "w": 960,
+            "h": 600,
+            "alt": "Candi Borobudur bertingkat dilihat dari taman",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/relief.webp",
+            "w": 960,
+            "h": 624,
+            "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/batik-tulis.webp",
+            "w": 850,
+            "h": 754,
+            "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/malioboro.webp",
+            "w": 960,
+            "h": 640,
+            "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+            "credits": 2
+          }
+        ],
+        "title": "Indonesia",
+        "status": "complete"
+      },
+      "navigation": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    },
+    {
+      "slug": "afganistan",
+      "width": 768,
+      "height": 1024,
+      "http": 200,
+      "capturedCssHash": "f03fe1b24e7c1a97d25c6085338c3a0769b4ec02d28838abc25e59525d3e10d1",
+      "layout": {
+        "pageWidth": 768,
+        "viewport": 768,
+        "documentHeight": 1024,
+        "header": {
+          "top": 0,
+          "bottom": 69,
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "height": 69
+        },
+        "hero": {
+          "top": 69,
+          "bottom": 500,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 431
+        },
+        "heroCopy": {
+          "top": 214,
+          "bottom": 363,
+          "left": 48,
+          "right": 315,
+          "width": 266,
+          "height": 149
+        },
+        "region": {
+          "top": 214,
+          "bottom": 234,
+          "left": 48,
+          "right": 315,
+          "width": 266,
+          "height": 20
+        },
+        "heroLast": {
+          "top": 320,
+          "bottom": 363,
+          "left": 48,
+          "right": 315,
+          "width": 266,
+          "height": 43
+        },
+        "leadPhoto": null,
+        "portrait": {
+          "top": 107,
+          "bottom": 470,
+          "left": 352,
+          "right": 720,
+          "width": 368,
+          "height": 362
+        },
+        "nav": {
+          "top": 500,
+          "bottom": 554,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 54
+        },
+        "navAnchors": [
+          {
+            "label": "Peta",
+            "target": "#peta",
+            "rectangle": {
+              "top": 505,
+              "bottom": 549,
+              "left": 48,
+              "right": 80,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Satu kawasan",
+            "target": "#related-title",
+            "rectangle": {
+              "top": 505,
+              "bottom": 549,
+              "left": 103,
+              "right": 198,
+              "width": 96,
+              "height": 44
+            }
+          }
+        ],
+        "body": null,
+        "sidebar": null,
+        "map": {
+          "top": 107,
+          "bottom": 470,
+          "left": 352,
+          "right": 720,
+          "width": 368,
+          "height": 362
+        },
+        "facts": null,
+        "story": null,
+        "storyOne": null,
+        "gallery": null,
+        "galleryPhoto": null,
+        "related": {
+          "top": 554,
+          "bottom": 800,
+          "left": 48,
+          "right": 720,
+          "width": 671,
+          "height": 245
+        },
+        "footer": {
+          "top": 800,
+          "bottom": 869,
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "height": 69
+        },
+        "mapPoint": {
+          "inside": true,
+          "name": "Siluet Afganistan dengan penanda titik acuan di atlas"
+        },
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "photos": [],
+        "title": "Afganistan",
+        "status": "partial"
+      },
+      "navigation": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    },
+    {
+      "slug": "jepang",
+      "width": 1440,
+      "height": 900,
+      "http": 200,
+      "capturedCssHash": "f03fe1b24e7c1a97d25c6085338c3a0769b4ec02d28838abc25e59525d3e10d1",
+      "layout": {
+        "pageWidth": 1440,
+        "viewport": 1440,
+        "documentHeight": 3681,
+        "header": {
+          "top": 0,
+          "bottom": 69,
+          "left": 0,
+          "right": 1440,
+          "width": 1440,
+          "height": 69
+        },
+        "hero": {
+          "top": 69,
+          "bottom": 765,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 696
+        },
+        "heroCopy": {
+          "top": 256,
+          "bottom": 592,
+          "left": 91,
+          "right": 590,
+          "width": 500,
+          "height": 336
+        },
+        "region": {
+          "top": 256,
+          "bottom": 276,
+          "left": 91,
+          "right": 590,
+          "width": 500,
+          "height": 20
+        },
+        "heroLast": {
+          "top": 548,
+          "bottom": 592,
+          "left": 91,
+          "right": 195,
+          "width": 105,
+          "height": 44
+        },
+        "leadPhoto": {
+          "top": 141,
+          "bottom": 658,
+          "left": 659,
+          "right": 1349,
+          "width": 690,
+          "height": 517
+        },
+        "portrait": {
+          "top": 141,
+          "bottom": 708,
+          "left": 659,
+          "right": 1349,
+          "width": 690,
+          "height": 567
+        },
+        "nav": {
+          "top": 765,
+          "bottom": 819,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 54
+        },
+        "navAnchors": [
+          {
+            "label": "Peta",
+            "target": "#peta",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 91,
+              "right": 122,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Identitas",
+            "target": "#identitas",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 156,
+              "right": 218,
+              "width": 63,
+              "height": 44
+            }
+          },
+          {
+            "label": "Tempat",
+            "target": "#tempat",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 252,
+              "right": 305,
+              "width": 53,
+              "height": 44
+            }
+          },
+          {
+            "label": "Budaya",
+            "target": "#budaya",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 338,
+              "right": 390,
+              "width": 52,
+              "height": 44
+            }
+          },
+          {
+            "label": "Frasa",
+            "target": "#frasa",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 424,
+              "right": 462,
+              "width": 38,
+              "height": 44
+            }
+          },
+          {
+            "label": "Foto",
+            "target": "#foto",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 495,
+              "right": 526,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Satu kawasan",
+            "target": "#related-title",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 559,
+              "right": 655,
+              "width": 96,
+              "height": 44
+            }
+          }
+        ],
+        "body": {
+          "top": 819,
+          "bottom": 2732,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 1913
+        },
+        "sidebar": {
+          "top": 891,
+          "bottom": 1531,
+          "left": 91,
+          "right": 536,
+          "width": 445,
+          "height": 640
+        },
+        "map": {
+          "top": 891,
+          "bottom": 1307,
+          "left": 91,
+          "right": 536,
+          "width": 445,
+          "height": 416
+        },
+        "facts": {
+          "top": 1350,
+          "bottom": 1531,
+          "left": 91,
+          "right": 536,
+          "width": 445,
+          "height": 181
+        },
+        "story": {
+          "top": 891,
+          "bottom": 2660,
+          "left": 623,
+          "right": 1349,
+          "width": 727,
+          "height": 1769
+        },
+        "storyOne": {
+          "top": 891,
+          "bottom": 1554,
+          "left": 623,
+          "right": 1334,
+          "width": 711,
+          "height": 663
+        },
+        "gallery": {
+          "top": 2732,
+          "bottom": 3392,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 660
+        },
+        "galleryPhoto": {
+          "top": 2863,
+          "bottom": 3320,
+          "left": 91,
+          "right": 635,
+          "width": 544,
+          "height": 457
+        },
+        "related": {
+          "top": 3392,
+          "bottom": 3612,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 221
+        },
+        "footer": {
+          "top": 3612,
+          "bottom": 3681,
+          "left": 0,
+          "right": 1440,
+          "width": 1440,
+          "height": 69
+        },
+        "mapPoint": {
+          "inside": true,
+          "name": "Siluet Jepang dengan penanda Kaminarimon, Asakusa"
+        },
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/asakusa.jpg",
+            "w": 960,
+            "h": 720,
+            "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/JPN/nakamise.webp",
+            "w": 960,
+            "h": 710,
+            "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/JPN/senso-ji.webp",
+            "w": 960,
+            "h": 720,
+            "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/JPN/sumida.webp",
+            "w": 960,
+            "h": 720,
+            "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+            "credits": 2
+          }
+        ],
+        "title": "Jepang",
+        "status": "complete"
+      },
+      "navigation": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    },
+    {
+      "slug": "indonesia",
+      "width": 1440,
+      "height": 900,
+      "http": 200,
+      "capturedCssHash": "f03fe1b24e7c1a97d25c6085338c3a0769b4ec02d28838abc25e59525d3e10d1",
+      "layout": {
+        "pageWidth": 1440,
+        "viewport": 1440,
+        "documentHeight": 3687,
+        "header": {
+          "top": 0,
+          "bottom": 69,
+          "left": 0,
+          "right": 1440,
+          "width": 1440,
+          "height": 69
+        },
+        "hero": {
+          "top": 69,
+          "bottom": 765,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 696
+        },
+        "heroCopy": {
+          "top": 256,
+          "bottom": 592,
+          "left": 91,
+          "right": 590,
+          "width": 500,
+          "height": 336
+        },
+        "region": {
+          "top": 256,
+          "bottom": 276,
+          "left": 91,
+          "right": 590,
+          "width": 500,
+          "height": 20
+        },
+        "heroLast": {
+          "top": 548,
+          "bottom": 592,
+          "left": 91,
+          "right": 195,
+          "width": 105,
+          "height": 44
+        },
+        "leadPhoto": {
+          "top": 141,
+          "bottom": 658,
+          "left": 659,
+          "right": 1349,
+          "width": 690,
+          "height": 517
+        },
+        "portrait": {
+          "top": 141,
+          "bottom": 708,
+          "left": 659,
+          "right": 1349,
+          "width": 690,
+          "height": 567
+        },
+        "nav": {
+          "top": 765,
+          "bottom": 819,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 54
+        },
+        "navAnchors": [
+          {
+            "label": "Peta",
+            "target": "#peta",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 91,
+              "right": 122,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Identitas",
+            "target": "#identitas",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 156,
+              "right": 218,
+              "width": 63,
+              "height": 44
+            }
+          },
+          {
+            "label": "Tempat",
+            "target": "#tempat",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 252,
+              "right": 305,
+              "width": 53,
+              "height": 44
+            }
+          },
+          {
+            "label": "Budaya",
+            "target": "#budaya",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 338,
+              "right": 390,
+              "width": 52,
+              "height": 44
+            }
+          },
+          {
+            "label": "Frasa",
+            "target": "#frasa",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 424,
+              "right": 462,
+              "width": 38,
+              "height": 44
+            }
+          },
+          {
+            "label": "Foto",
+            "target": "#foto",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 495,
+              "right": 526,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Satu kawasan",
+            "target": "#related-title",
+            "rectangle": {
+              "top": 770,
+              "bottom": 814,
+              "left": 559,
+              "right": 655,
+              "width": 96,
+              "height": 44
+            }
+          }
+        ],
+        "body": {
+          "top": 819,
+          "bottom": 2691,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 1872
+        },
+        "sidebar": {
+          "top": 891,
+          "bottom": 1552,
+          "left": 91,
+          "right": 536,
+          "width": 445,
+          "height": 661
+        },
+        "map": {
+          "top": 891,
+          "bottom": 1307,
+          "left": 91,
+          "right": 536,
+          "width": 445,
+          "height": 416
+        },
+        "facts": {
+          "top": 1350,
+          "bottom": 1552,
+          "left": 91,
+          "right": 536,
+          "width": 445,
+          "height": 202
+        },
+        "story": {
+          "top": 891,
+          "bottom": 2619,
+          "left": 623,
+          "right": 1349,
+          "width": 727,
+          "height": 1728
+        },
+        "storyOne": {
+          "top": 891,
+          "bottom": 1554,
+          "left": 623,
+          "right": 1334,
+          "width": 711,
+          "height": 663
+        },
+        "gallery": {
+          "top": 2691,
+          "bottom": 3351,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 660
+        },
+        "galleryPhoto": {
+          "top": 2822,
+          "bottom": 3279,
+          "left": 91,
+          "right": 635,
+          "width": 544,
+          "height": 457
+        },
+        "related": {
+          "top": 3351,
+          "bottom": 3618,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 267
+        },
+        "footer": {
+          "top": 3618,
+          "bottom": 3687,
+          "left": 0,
+          "right": 1440,
+          "width": 1440,
+          "height": 69
+        },
+        "mapPoint": {
+          "inside": true,
+          "name": "Siluet Indonesia dengan penanda Candi Borobudur, Magelang"
+        },
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "photos": [
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/borobudur.webp",
+            "w": 960,
+            "h": 600,
+            "alt": "Candi Borobudur bertingkat dilihat dari taman",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/relief.webp",
+            "w": 960,
+            "h": 624,
+            "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/batik-tulis.webp",
+            "w": 850,
+            "h": 754,
+            "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+            "credits": 2
+          },
+          {
+            "src": "http://127.0.0.1:65164/landing/profile/photos/IDN/malioboro.webp",
+            "w": 960,
+            "h": 640,
+            "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+            "credits": 2
+          }
+        ],
+        "title": "Indonesia",
+        "status": "complete"
+      },
+      "navigation": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    },
+    {
+      "slug": "afganistan",
+      "width": 1440,
+      "height": 900,
+      "http": 200,
+      "capturedCssHash": "f03fe1b24e7c1a97d25c6085338c3a0769b4ec02d28838abc25e59525d3e10d1",
+      "layout": {
+        "pageWidth": 1440,
+        "viewport": 1440,
+        "documentHeight": 1189,
+        "header": {
+          "top": 0,
+          "bottom": 69,
+          "left": 0,
+          "right": 1440,
+          "width": 1440,
+          "height": 69
+        },
+        "hero": {
+          "top": 69,
+          "bottom": 800,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 731
+        },
+        "heroCopy": {
+          "top": 340,
+          "bottom": 543,
+          "left": 91,
+          "right": 590,
+          "width": 500,
+          "height": 203
+        },
+        "region": {
+          "top": 340,
+          "bottom": 360,
+          "left": 91,
+          "right": 590,
+          "width": 500,
+          "height": 20
+        },
+        "heroLast": {
+          "top": 522,
+          "bottom": 543,
+          "left": 91,
+          "right": 486,
+          "width": 395,
+          "height": 22
+        },
+        "leadPhoto": null,
+        "portrait": {
+          "top": 141,
+          "bottom": 743,
+          "left": 659,
+          "right": 1349,
+          "width": 690,
+          "height": 602
+        },
+        "nav": {
+          "top": 800,
+          "bottom": 854,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 54
+        },
+        "navAnchors": [
+          {
+            "label": "Peta",
+            "target": "#peta",
+            "rectangle": {
+              "top": 805,
+              "bottom": 849,
+              "left": 91,
+              "right": 122,
+              "width": 31,
+              "height": 44
+            }
+          },
+          {
+            "label": "Satu kawasan",
+            "target": "#related-title",
+            "rectangle": {
+              "top": 805,
+              "bottom": 849,
+              "left": 156,
+              "right": 251,
+              "width": 96,
+              "height": 44
+            }
+          }
+        ],
+        "body": null,
+        "sidebar": null,
+        "map": {
+          "top": 141,
+          "bottom": 743,
+          "left": 659,
+          "right": 1349,
+          "width": 690,
+          "height": 602
+        },
+        "facts": null,
+        "story": null,
+        "storyOne": null,
+        "gallery": null,
+        "galleryPhoto": null,
+        "related": {
+          "top": 854,
+          "bottom": 1120,
+          "left": 91,
+          "right": 1349,
+          "width": 1259,
+          "height": 266
+        },
+        "footer": {
+          "top": 1120,
+          "bottom": 1189,
+          "left": 0,
+          "right": 1440,
+          "width": 1440,
+          "height": 69
+        },
+        "mapPoint": {
+          "inside": true,
+          "name": "Siluet Afganistan dengan penanda titik acuan di atlas"
+        },
+        "fonts": [
+          "Instrument Serif",
+          "DM Sans"
+        ],
+        "photos": [],
+        "title": "Afganistan",
+        "status": "partial"
+      },
+      "navigation": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": []
+    }
+  ]
+}

@@ -173,6 +173,7 @@ export async function renderCountryCard(id) {
     id,
     summary: editorial.summary,
     photo: editorial.photos[0] ?? null,
+    photos: editorial.photos,
     complete: isCompleteEditorial(editorial),
   };
 }

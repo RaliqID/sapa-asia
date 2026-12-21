@@ -1,0 +1,72 @@
+{
+  "origin": "http://127.0.0.1:42997",
+  "fixture": "Temporary browser DOM moves existing real Japan photos into the Tempat chapter to exercise 2 and 3 image layout. Published data unchanged.",
+  "checks": [
+    {
+      "width": 375,
+      "count": 2,
+      "chapterDisplay": "block",
+      "columns": 1,
+      "figures": 2,
+      "chapterWidth": 327.75,
+      "photoGridWidth": 327.75,
+      "scrollWidth": 375,
+      "tail": "/landing/profile/photos/JPN/senso-ji.webp"
+    },
+    {
+      "width": 375,
+      "count": 3,
+      "chapterDisplay": "block",
+      "columns": 1,
+      "figures": 3,
+      "chapterWidth": 327.75,
+      "photoGridWidth": 327.75,
+      "scrollWidth": 375,
+      "tail": "/landing/profile/photos/JPN/sumida.webp"
+    },
+    {
+      "width": 768,
+      "count": 2,
+      "chapterDisplay": "block",
+      "columns": 2,
+      "figures": 2,
+      "chapterWidth": 671.21875,
+      "photoGridWidth": 671.21875,
+      "scrollWidth": 768,
+      "tail": "/landing/profile/photos/JPN/senso-ji.webp"
+    },
+    {
+      "width": 768,
+      "count": 3,
+      "chapterDisplay": "block",
+      "columns": 3,
+      "figures": 3,
+      "chapterWidth": 671.21875,
+      "photoGridWidth": 671.21875,
+      "scrollWidth": 768,
+      "tail": "/landing/profile/photos/JPN/sumida.webp"
+    },
+    {
+      "width": 1440,
+      "count": 2,
+      "chapterDisplay": "block",
+      "columns": 2,
+      "figures": 2,
+      "chapterWidth": 1258.546875,
+      "photoGridWidth": 1258.546875,
+      "scrollWidth": 1440,
+      "tail": "/landing/profile/photos/JPN/senso-ji.webp"
+    },
+    {
+      "width": 1440,
+      "count": 3,
+      "chapterDisplay": "block",
+      "columns": 3,
+      "figures": 3,
+      "chapterWidth": 1258.546875,
+      "photoGridWidth": 1258.546875,
+      "scrollWidth": 1440,
+      "tail": "/landing/profile/photos/JPN/sumida.webp"
+    }
+  ]
+}

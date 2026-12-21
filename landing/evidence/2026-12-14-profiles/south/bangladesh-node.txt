@@ -1,0 +1,31 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: CYP map label must identify Situs arkeologi Kato Paphos
+    at verifyMap (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/test/profile.test.mjs:90:10)
+    at file:///C:/Users/raso8/projects/Sapa%20Asia/landing/test/profile.test.mjs:241:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+✖ landing\test\profile.test.mjs (2777.0544ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2786.9519
+
+✖ failing tests:
+
+test at landing\test\profile.test.mjs:1:1
+✖ landing\test\profile.test.mjs (2777.0544ms)
+  'test failed'

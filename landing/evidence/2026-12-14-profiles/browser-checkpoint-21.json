@@ -1,0 +1,2195 @@
+{
+  "origin": "http://127.0.0.1:46401",
+  "results": [
+    {
+      "id": "ARM",
+      "name": "Armenia",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3950,
+      "title": "Armenia",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/ARM/geghard.webp",
+          "width": 864,
+          "height": 574,
+          "declared": [
+            864,
+            574
+          ],
+          "alt": "Biara batu beratap kerucut berada di antara pepohonan dan tebing batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Geghard_Monastery_2,_Armenia.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARM/interior.webp",
+          "width": 900,
+          "height": 600,
+          "declared": [
+            900,
+            600
+          ],
+          "alt": "Altar diterangi lampu kuning di balik deretan lengkung batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Geghard,_churches_interior.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARM/lavash.webp",
+          "width": 900,
+          "height": 675,
+          "declared": [
+            900,
+            675
+          ],
+          "alt": "Api menyala di dasar tungku tanah liat bundar yang ditanam di lantai",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:%D4%B1%D5%BE%D5%A1%D5%B6%D5%A4%D5%A1%D5%AF%D5%A1%D5%B6_%D5%B0%D5%A1%D6%81%D5%AB_%D5%BA%D5%A1%D5%BF%D6%80%D5%A1%D5%BD%D5%BF%D5%B8%D6%82%D5%B4%D5%A8_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARM/market.webp",
+          "width": 900,
+          "height": 675,
+          "declared": [
+            900,
+            675
+          ],
+          "alt": "Penjual berdiri di belakang meja buah kering dan deretan untaian makanan yang digantung",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Dried_fruits_in_Gum_Market,_Yerevan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=ARM#tujuan"
+    },
+    {
+      "id": "CHN",
+      "name": "China",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3867,
+      "title": "China",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/CHN/gerbang-harmoni.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Patung singa perunggu di atas alas batu di depan gerbang beratap kuning",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Gate_of_Supreme_Harmony_at_the_Forbidden_City.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/CHN/kota-terlarang.webp",
+          "width": 960,
+          "height": 754,
+          "declared": [
+            960,
+            754
+          ],
+          "alt": "Deretan atap Kota Terlarang terlihat dari balik pepohonan Bukit Jingshan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Forbidden_City_(20240627).jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/CHN/opera-beijing.webp",
+          "width": 500,
+          "height": 667,
+          "declared": [
+            500,
+            667
+          ],
+          "alt": "Dua pemain opera Beijing berkostum sulam dan mengenakan hiasan kepala",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Beijing_opera06.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/CHN/kuil-langit.webp",
+          "width": 960,
+          "height": 712,
+          "declared": [
+            960,
+            712
+          ],
+          "alt": "Balairung bundar dengan tiga tingkat atap di atas teras batu putih",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:TempleofHeaven-HallofPrayer.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=CHN#tujuan"
+    },
+    {
+      "id": "PHL",
+      "name": "Filipina",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3840,
+      "title": "Filipina",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PHL/calle-crisologo.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Kereta kuda dan pejalan kaki di antara deretan rumah tua dan pertokoan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/plaza-salcedo.webp",
+          "width": 960,
+          "height": 539,
+          "declared": [
+            960,
+            539
+          ],
+          "alt": "Obelisk di tepi kolam Plaza Salcedo dengan fasad putih katedral di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Plaza_Salcedo_Vigan_Church.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/burnay.webp",
+          "width": 960,
+          "height": 624,
+          "declared": [
+            960,
+            624
+          ],
+          "alt": "Perajin membentuk tanah liat pada roda putar di tengah deretan guci",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Burnayan_Pottery_making_of_Vigan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/bantay.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Menara bata di ujung tangga batu dengan semak berbunga di kedua sisi",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bantay_Belfry_and_Watchtower.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PHL#tujuan"
+    },
+    {
+      "id": "GEO",
+      "name": "Georgia",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3996,
+      "title": "Georgia",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/GEO/jvari.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Dua aliran sungai bertemu di samping permukiman Mtskheta yang dikelilingi perbukitan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:View_from_Jvari_monastery.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/GEO/sveti.webp",
+          "width": 900,
+          "height": 598,
+          "declared": [
+            900,
+            598
+          ],
+          "alt": "Katedral batu berkubah kerucut berdiri di tengah halaman terbuka",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Mtskheta,_Svetitskhoveli_Cathedral,_Georgia.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/GEO/qvevri.webp",
+          "width": 810,
+          "height": 540,
+          "declared": [
+            810,
+            540
+          ],
+          "alt": "Dua tempayan tanah liat berbentuk lonjong terbaring di halaman rumput",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Georgian_Kvevri.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/GEO/tbilisi.webp",
+          "width": 900,
+          "height": 675,
+          "declared": [
+            900,
+            675
+          ],
+          "alt": "Pengunjung berjalan di antara stan pasar beratap terpal dan payung berwarna",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Market_Tbilisi.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=GEO#tujuan"
+    },
+    {
+      "id": "KHM",
+      "name": "Kamboja",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3950,
+      "title": "Kamboja",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/KHM/angkor-wat.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Deretan menara Angkor Wat dan pohon palem terpantul di kolam",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KHM/bayon.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Bagian wajah pada menara Bayon dipahat dari susunan balok batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bayon_Temple%2C_Siem_Reap%2C_Angkor_Area%2C_Cambodia_-_panoramio.jpg",
+            "https://creativecommons.org/licenses/by/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KHM/relief-bayon.webp",
+          "width": 700,
+          "height": 525,
+          "declared": [
+            700,
+            525
+          ],
+          "alt": "Figur yang duduk dipahat pada dinding batu dengan ornamen di sisinya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bas_relief_in_Bayon%2C_Angkor_(4).JPG",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KHM/ta-prohm.webp",
+          "width": 700,
+          "height": 467,
+          "declared": [
+            700,
+            467
+          ],
+          "alt": "Akar pohon menjulur di permukaan dinding dan di antara menara batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Ta_Prohm_Roots.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=KHM#tujuan"
+    },
+    {
+      "id": "KAZ",
+      "name": "Kazakhstan",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3776,
+      "title": "Kazakhstan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/KAZ/yasawi.webp",
+          "width": 960,
+          "height": 614,
+          "declared": [
+            960,
+            614
+          ],
+          "alt": "Dinding bermotif geometris dan kubah pirus Mausoleum Khoja Ahmed Yasawi di bawah langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KAZ/bannai.webp",
+          "width": 500,
+          "height": 642,
+          "declared": [
+            500,
+            642
+          ],
+          "alt": "Detail susunan bata krem dan bata berlapis glasir biru yang membentuk pola geometris",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Banna%27i_tiling_technique.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KAZ/ensemble.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Seorang penyanyi berdiri di depan kelompok pemusik yang memainkan instrumen tradisional di atas panggung merah",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Performance_of_a_Kazakh_folk_music_ensemble.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KAZ/mosque.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tiang kayu menopang atap ruang berdinding bata di Masjid Hilvet",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Hilvet_Mosque_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=KAZ#tujuan"
+    },
+    {
+      "id": "NPL",
+      "name": "Nepal",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3835,
+      "title": "Nepal",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/NPL/durbar-kathmandu.webp",
+          "width": 1280,
+          "height": 853,
+          "declared": [
+            1280,
+            853
+          ],
+          "alt": "Bangunan bata beratap bertingkat menghadap pejalan kaki di alun-alun.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square,_Kathmandu,_Nepal.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/NPL/kumari-ghar.webp",
+          "width": 1280,
+          "height": 960,
+          "declared": [
+            1280,
+            960
+          ],
+          "alt": "Pelataran dengan bangunan bata, balkon kayu dan tiang penyangga.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kumari_Ghar,_Kathmandu_Durbar_Square.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/NPL/indra-jatra.webp",
+          "width": 960,
+          "height": 638,
+          "declared": [
+            960,
+            638
+          ],
+          "alt": "Orang-orang mengerumuni kereta berhias untaian bunga jingga.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:In_all_its_hues_-_The_Indra_Jatra_-_Flickr_-_askmeaks.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/NPL/detail-atap-durbar.webp",
+          "width": 682,
+          "height": 1200,
+          "declared": [
+            682,
+            1200
+          ],
+          "alt": "Bagian atas bangunan bata dengan atap bertingkat dan penyangga kayu.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square_-_2026.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=NPL#tujuan"
+    },
+    {
+      "id": "OMN",
+      "name": "Oman",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3999,
+      "title": "Oman",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/OMN/bahla-town.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Permukiman dan benteng di tengah palem Bahla dengan pegunungan di latar belakang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:View_of_Bahla.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/OMN/bahla-fort.webp",
+          "width": 960,
+          "height": 506,
+          "declared": [
+            960,
+            506
+          ],
+          "alt": "Menara benteng berwarna tanah, dinding batu dan bendera Oman di halaman",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bahla_Fort_-_Oman.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/OMN/bahla-pottery.webp",
+          "width": 960,
+          "height": 626,
+          "declared": [
+            960,
+            626
+          ],
+          "alt": "Wadah tanah liat besar di depan bangunan bengkel dan palem Bahla",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Dunst_Oman_scan0509.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/OMN/bahla-oasis.webp",
+          "width": 960,
+          "height": 576,
+          "declared": [
+            960,
+            576
+          ],
+          "alt": "Bangunan dari tanah di lereng dengan rumpun palem dan permukiman di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:The_view_from_Bahla_Fort_1.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=OMN#tujuan"
+    },
+    {
+      "id": "QAT",
+      "name": "Qatar",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3901,
+      "title": "Qatar",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/QAT/zubarah-fort.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Benteng berwarna pasir dengan menara bundar dan bendera Qatar di lahan terbuka",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Al_Zubarah_Fort.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/QAT/zubarah-ruins.webp",
+          "width": 840,
+          "height": 630,
+          "declared": [
+            840,
+            630
+          ],
+          "alt": "Dinding batu rendah dari sejumlah ruang di situs arkeologi Al Zubarah",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Qatar,_Zubarah_(10),_ruined_city.JPG",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/QAT/qatar-dhow.webp",
+          "width": 960,
+          "height": 632,
+          "declared": [
+            960,
+            632
+          ],
+          "alt": "Perahu dhow kayu di perairan Corniche dengan gedung tinggi Doha di belakang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Corniche_Doha_Qatar.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/QAT/qatar-souq.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Pejalan kaki di antara teras kedai dan bangunan pasar Souq Waqif",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Souq_Waqif1.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=QAT#tujuan"
+    },
+    {
+      "id": "ARE",
+      "name": "Uni Emirat Arab",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3936,
+      "title": "Uni Emirat Arab",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-irrigation.webp",
+          "width": 840,
+          "height": 630,
+          "declared": [
+            840,
+            630
+          ],
+          "alt": "Rumpun palem kurma dan air di sela petak kebun Oasis Al Ain",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Date_palm_tree_irrigation.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-palm.webp",
+          "width": 680,
+          "height": 455,
+          "declared": [
+            680,
+            455
+          ],
+          "alt": "Kendaraan di jalur sempit dengan tembok kebun dan daun palem di kedua sisinya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Date_farm_in_the_Al_Ain_Oasis,_United_Arab_Emirates_(16428891009).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-falaj.webp",
+          "width": 472,
+          "height": 840,
+          "declared": [
+            472,
+            840
+          ],
+          "alt": "Saluran irigasi lurus di antara palem dan rumput",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Falaj_irrigation_system_at_Al_Ain_Oasis.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-fort.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Menara Benteng Al Jahili berwarna tanah di balik pepohonan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Al_Jahili_Fort_20180228_123016_HDR.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=ARE#tujuan"
+    },
+    {
+      "id": "ARM",
+      "name": "Armenia",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2536,
+      "title": "Armenia",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/ARM/geghard.webp",
+          "width": 864,
+          "height": 574,
+          "declared": [
+            864,
+            574
+          ],
+          "alt": "Biara batu beratap kerucut berada di antara pepohonan dan tebing batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Geghard_Monastery_2,_Armenia.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARM/interior.webp",
+          "width": 900,
+          "height": 600,
+          "declared": [
+            900,
+            600
+          ],
+          "alt": "Altar diterangi lampu kuning di balik deretan lengkung batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Geghard,_churches_interior.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARM/lavash.webp",
+          "width": 900,
+          "height": 675,
+          "declared": [
+            900,
+            675
+          ],
+          "alt": "Api menyala di dasar tungku tanah liat bundar yang ditanam di lantai",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:%D4%B1%D5%BE%D5%A1%D5%B6%D5%A4%D5%A1%D5%AF%D5%A1%D5%B6_%D5%B0%D5%A1%D6%81%D5%AB_%D5%BA%D5%A1%D5%BF%D6%80%D5%A1%D5%BD%D5%BF%D5%B8%D6%82%D5%B4%D5%A8_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARM/market.webp",
+          "width": 900,
+          "height": 675,
+          "declared": [
+            900,
+            675
+          ],
+          "alt": "Penjual berdiri di belakang meja buah kering dan deretan untaian makanan yang digantung",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Dried_fruits_in_Gum_Market,_Yerevan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=ARM#tujuan"
+    },
+    {
+      "id": "CHN",
+      "name": "China",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2849,
+      "title": "China",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/CHN/gerbang-harmoni.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Patung singa perunggu di atas alas batu di depan gerbang beratap kuning",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Gate_of_Supreme_Harmony_at_the_Forbidden_City.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/CHN/kota-terlarang.webp",
+          "width": 960,
+          "height": 754,
+          "declared": [
+            960,
+            754
+          ],
+          "alt": "Deretan atap Kota Terlarang terlihat dari balik pepohonan Bukit Jingshan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Forbidden_City_(20240627).jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/CHN/opera-beijing.webp",
+          "width": 500,
+          "height": 667,
+          "declared": [
+            500,
+            667
+          ],
+          "alt": "Dua pemain opera Beijing berkostum sulam dan mengenakan hiasan kepala",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Beijing_opera06.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/CHN/kuil-langit.webp",
+          "width": 960,
+          "height": 712,
+          "declared": [
+            960,
+            712
+          ],
+          "alt": "Balairung bundar dengan tiga tingkat atap di atas teras batu putih",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:TempleofHeaven-HallofPrayer.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=CHN#tujuan"
+    },
+    {
+      "id": "PHL",
+      "name": "Filipina",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2871,
+      "title": "Filipina",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PHL/calle-crisologo.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Kereta kuda dan pejalan kaki di antara deretan rumah tua dan pertokoan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/plaza-salcedo.webp",
+          "width": 960,
+          "height": 539,
+          "declared": [
+            960,
+            539
+          ],
+          "alt": "Obelisk di tepi kolam Plaza Salcedo dengan fasad putih katedral di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Plaza_Salcedo_Vigan_Church.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/burnay.webp",
+          "width": 960,
+          "height": 624,
+          "declared": [
+            960,
+            624
+          ],
+          "alt": "Perajin membentuk tanah liat pada roda putar di tengah deretan guci",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Burnayan_Pottery_making_of_Vigan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/bantay.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Menara bata di ujung tangga batu dengan semak berbunga di kedua sisi",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bantay_Belfry_and_Watchtower.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PHL#tujuan"
+    },
+    {
+      "id": "GEO",
+      "name": "Georgia",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2563,
+      "title": "Georgia",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/GEO/jvari.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Dua aliran sungai bertemu di samping permukiman Mtskheta yang dikelilingi perbukitan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:View_from_Jvari_monastery.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/GEO/sveti.webp",
+          "width": 900,
+          "height": 598,
+          "declared": [
+            900,
+            598
+          ],
+          "alt": "Katedral batu berkubah kerucut berdiri di tengah halaman terbuka",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Mtskheta,_Svetitskhoveli_Cathedral,_Georgia.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/GEO/qvevri.webp",
+          "width": 810,
+          "height": 540,
+          "declared": [
+            810,
+            540
+          ],
+          "alt": "Dua tempayan tanah liat berbentuk lonjong terbaring di halaman rumput",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Georgian_Kvevri.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/GEO/tbilisi.webp",
+          "width": 900,
+          "height": 675,
+          "declared": [
+            900,
+            675
+          ],
+          "alt": "Pengunjung berjalan di antara stan pasar beratap terpal dan payung berwarna",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Market_Tbilisi.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=GEO#tujuan"
+    },
+    {
+      "id": "KHM",
+      "name": "Kamboja",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2846,
+      "title": "Kamboja",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/KHM/angkor-wat.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Deretan menara Angkor Wat dan pohon palem terpantul di kolam",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KHM/bayon.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Bagian wajah pada menara Bayon dipahat dari susunan balok batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bayon_Temple%2C_Siem_Reap%2C_Angkor_Area%2C_Cambodia_-_panoramio.jpg",
+            "https://creativecommons.org/licenses/by/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KHM/relief-bayon.webp",
+          "width": 700,
+          "height": 525,
+          "declared": [
+            700,
+            525
+          ],
+          "alt": "Figur yang duduk dipahat pada dinding batu dengan ornamen di sisinya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bas_relief_in_Bayon%2C_Angkor_(4).JPG",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KHM/ta-prohm.webp",
+          "width": 700,
+          "height": 467,
+          "declared": [
+            700,
+            467
+          ],
+          "alt": "Akar pohon menjulur di permukaan dinding dan di antara menara batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Ta_Prohm_Roots.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=KHM#tujuan"
+    },
+    {
+      "id": "KAZ",
+      "name": "Kazakhstan",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2800,
+      "title": "Kazakhstan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/KAZ/yasawi.webp",
+          "width": 960,
+          "height": 614,
+          "declared": [
+            960,
+            614
+          ],
+          "alt": "Dinding bermotif geometris dan kubah pirus Mausoleum Khoja Ahmed Yasawi di bawah langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KAZ/bannai.webp",
+          "width": 500,
+          "height": 642,
+          "declared": [
+            500,
+            642
+          ],
+          "alt": "Detail susunan bata krem dan bata berlapis glasir biru yang membentuk pola geometris",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Banna%27i_tiling_technique.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KAZ/ensemble.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Seorang penyanyi berdiri di depan kelompok pemusik yang memainkan instrumen tradisional di atas panggung merah",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Performance_of_a_Kazakh_folk_music_ensemble.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KAZ/mosque.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tiang kayu menopang atap ruang berdinding bata di Masjid Hilvet",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Hilvet_Mosque_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=KAZ#tujuan"
+    },
+    {
+      "id": "NPL",
+      "name": "Nepal",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2764,
+      "title": "Nepal",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/NPL/durbar-kathmandu.webp",
+          "width": 1280,
+          "height": 853,
+          "declared": [
+            1280,
+            853
+          ],
+          "alt": "Bangunan bata beratap bertingkat menghadap pejalan kaki di alun-alun.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square,_Kathmandu,_Nepal.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/NPL/kumari-ghar.webp",
+          "width": 1280,
+          "height": 960,
+          "declared": [
+            1280,
+            960
+          ],
+          "alt": "Pelataran dengan bangunan bata, balkon kayu dan tiang penyangga.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kumari_Ghar,_Kathmandu_Durbar_Square.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/NPL/indra-jatra.webp",
+          "width": 960,
+          "height": 638,
+          "declared": [
+            960,
+            638
+          ],
+          "alt": "Orang-orang mengerumuni kereta berhias untaian bunga jingga.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:In_all_its_hues_-_The_Indra_Jatra_-_Flickr_-_askmeaks.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/NPL/detail-atap-durbar.webp",
+          "width": 682,
+          "height": 1200,
+          "declared": [
+            682,
+            1200
+          ],
+          "alt": "Bagian atas bangunan bata dengan atap bertingkat dan penyangga kayu.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square_-_2026.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=NPL#tujuan"
+    },
+    {
+      "id": "OMN",
+      "name": "Oman",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2913,
+      "title": "Oman",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/OMN/bahla-town.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Permukiman dan benteng di tengah palem Bahla dengan pegunungan di latar belakang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:View_of_Bahla.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/OMN/bahla-fort.webp",
+          "width": 960,
+          "height": 506,
+          "declared": [
+            960,
+            506
+          ],
+          "alt": "Menara benteng berwarna tanah, dinding batu dan bendera Oman di halaman",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bahla_Fort_-_Oman.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/OMN/bahla-pottery.webp",
+          "width": 960,
+          "height": 626,
+          "declared": [
+            960,
+            626
+          ],
+          "alt": "Wadah tanah liat besar di depan bangunan bengkel dan palem Bahla",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Dunst_Oman_scan0509.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/OMN/bahla-oasis.webp",
+          "width": 960,
+          "height": 576,
+          "declared": [
+            960,
+            576
+          ],
+          "alt": "Bangunan dari tanah di lereng dengan rumpun palem dan permukiman di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:The_view_from_Bahla_Fort_1.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=OMN#tujuan"
+    },
+    {
+      "id": "QAT",
+      "name": "Qatar",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2514,
+      "title": "Qatar",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/QAT/zubarah-fort.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Benteng berwarna pasir dengan menara bundar dan bendera Qatar di lahan terbuka",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Al_Zubarah_Fort.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/QAT/zubarah-ruins.webp",
+          "width": 840,
+          "height": 630,
+          "declared": [
+            840,
+            630
+          ],
+          "alt": "Dinding batu rendah dari sejumlah ruang di situs arkeologi Al Zubarah",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Qatar,_Zubarah_(10),_ruined_city.JPG",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/QAT/qatar-dhow.webp",
+          "width": 960,
+          "height": 632,
+          "declared": [
+            960,
+            632
+          ],
+          "alt": "Perahu dhow kayu di perairan Corniche dengan gedung tinggi Doha di belakang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Corniche_Doha_Qatar.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/QAT/qatar-souq.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Pejalan kaki di antara teras kedai dan bangunan pasar Souq Waqif",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Souq_Waqif1.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=QAT#tujuan"
+    },
+    {
+      "id": "ARE",
+      "name": "Uni Emirat Arab",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2788,
+      "title": "Uni Emirat Arab",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-irrigation.webp",
+          "width": 840,
+          "height": 630,
+          "declared": [
+            840,
+            630
+          ],
+          "alt": "Rumpun palem kurma dan air di sela petak kebun Oasis Al Ain",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Date_palm_tree_irrigation.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-palm.webp",
+          "width": 680,
+          "height": 455,
+          "declared": [
+            680,
+            455
+          ],
+          "alt": "Kendaraan di jalur sempit dengan tembok kebun dan daun palem di kedua sisinya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Date_farm_in_the_Al_Ain_Oasis,_United_Arab_Emirates_(16428891009).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-falaj.webp",
+          "width": 472,
+          "height": 840,
+          "declared": [
+            472,
+            840
+          ],
+          "alt": "Saluran irigasi lurus di antara palem dan rumput",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Falaj_irrigation_system_at_Al_Ain_Oasis.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-fort.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Menara Benteng Al Jahili berwarna tanah di balik pepohonan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Al_Jahili_Fort_20180228_123016_HDR.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=ARE#tujuan"
+    },
+    {
+      "id": "ARM",
+      "name": "Armenia",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3012,
+      "title": "Armenia",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/ARM/geghard.webp",
+          "width": 864,
+          "height": 574,
+          "declared": [
+            864,
+            574
+          ],
+          "alt": "Biara batu beratap kerucut berada di antara pepohonan dan tebing batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Geghard_Monastery_2,_Armenia.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARM/interior.webp",
+          "width": 900,
+          "height": 600,
+          "declared": [
+            900,
+            600
+          ],
+          "alt": "Altar diterangi lampu kuning di balik deretan lengkung batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Geghard,_churches_interior.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARM/lavash.webp",
+          "width": 900,
+          "height": 675,
+          "declared": [
+            900,
+            675
+          ],
+          "alt": "Api menyala di dasar tungku tanah liat bundar yang ditanam di lantai",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:%D4%B1%D5%BE%D5%A1%D5%B6%D5%A4%D5%A1%D5%AF%D5%A1%D5%B6_%D5%B0%D5%A1%D6%81%D5%AB_%D5%BA%D5%A1%D5%BF%D6%80%D5%A1%D5%BD%D5%BF%D5%B8%D6%82%D5%B4%D5%A8_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARM/market.webp",
+          "width": 900,
+          "height": 675,
+          "declared": [
+            900,
+            675
+          ],
+          "alt": "Penjual berdiri di belakang meja buah kering dan deretan untaian makanan yang digantung",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Dried_fruits_in_Gum_Market,_Yerevan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=ARM#tujuan"
+    },
+    {
+      "id": "CHN",
+      "name": "China",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3125,
+      "title": "China",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/CHN/gerbang-harmoni.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Patung singa perunggu di atas alas batu di depan gerbang beratap kuning",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Gate_of_Supreme_Harmony_at_the_Forbidden_City.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/CHN/kota-terlarang.webp",
+          "width": 960,
+          "height": 754,
+          "declared": [
+            960,
+            754
+          ],
+          "alt": "Deretan atap Kota Terlarang terlihat dari balik pepohonan Bukit Jingshan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Forbidden_City_(20240627).jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/CHN/opera-beijing.webp",
+          "width": 500,
+          "height": 667,
+          "declared": [
+            500,
+            667
+          ],
+          "alt": "Dua pemain opera Beijing berkostum sulam dan mengenakan hiasan kepala",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Beijing_opera06.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/CHN/kuil-langit.webp",
+          "width": 960,
+          "height": 712,
+          "declared": [
+            960,
+            712
+          ],
+          "alt": "Balairung bundar dengan tiga tingkat atap di atas teras batu putih",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:TempleofHeaven-HallofPrayer.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=CHN#tujuan"
+    },
+    {
+      "id": "PHL",
+      "name": "Filipina",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3189,
+      "title": "Filipina",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PHL/calle-crisologo.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Kereta kuda dan pejalan kaki di antara deretan rumah tua dan pertokoan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/plaza-salcedo.webp",
+          "width": 960,
+          "height": 539,
+          "declared": [
+            960,
+            539
+          ],
+          "alt": "Obelisk di tepi kolam Plaza Salcedo dengan fasad putih katedral di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Plaza_Salcedo_Vigan_Church.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/burnay.webp",
+          "width": 960,
+          "height": 624,
+          "declared": [
+            960,
+            624
+          ],
+          "alt": "Perajin membentuk tanah liat pada roda putar di tengah deretan guci",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Burnayan_Pottery_making_of_Vigan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PHL/bantay.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Menara bata di ujung tangga batu dengan semak berbunga di kedua sisi",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bantay_Belfry_and_Watchtower.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PHL#tujuan"
+    },
+    {
+      "id": "GEO",
+      "name": "Georgia",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3012,
+      "title": "Georgia",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/GEO/jvari.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Dua aliran sungai bertemu di samping permukiman Mtskheta yang dikelilingi perbukitan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:View_from_Jvari_monastery.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/GEO/sveti.webp",
+          "width": 900,
+          "height": 598,
+          "declared": [
+            900,
+            598
+          ],
+          "alt": "Katedral batu berkubah kerucut berdiri di tengah halaman terbuka",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Mtskheta,_Svetitskhoveli_Cathedral,_Georgia.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/GEO/qvevri.webp",
+          "width": 810,
+          "height": 540,
+          "declared": [
+            810,
+            540
+          ],
+          "alt": "Dua tempayan tanah liat berbentuk lonjong terbaring di halaman rumput",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Georgian_Kvevri.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/GEO/tbilisi.webp",
+          "width": 900,
+          "height": 675,
+          "declared": [
+            900,
+            675
+          ],
+          "alt": "Pengunjung berjalan di antara stan pasar beratap terpal dan payung berwarna",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Market_Tbilisi.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=GEO#tujuan"
+    },
+    {
+      "id": "KHM",
+      "name": "Kamboja",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3168,
+      "title": "Kamboja",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 10,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/KHM/angkor-wat.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Deretan menara Angkor Wat dan pohon palem terpantul di kolam",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KHM/bayon.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Bagian wajah pada menara Bayon dipahat dari susunan balok batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bayon_Temple%2C_Siem_Reap%2C_Angkor_Area%2C_Cambodia_-_panoramio.jpg",
+            "https://creativecommons.org/licenses/by/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KHM/relief-bayon.webp",
+          "width": 700,
+          "height": 525,
+          "declared": [
+            700,
+            525
+          ],
+          "alt": "Figur yang duduk dipahat pada dinding batu dengan ornamen di sisinya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bas_relief_in_Bayon%2C_Angkor_(4).JPG",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KHM/ta-prohm.webp",
+          "width": 700,
+          "height": 467,
+          "declared": [
+            700,
+            467
+          ],
+          "alt": "Akar pohon menjulur di permukaan dinding dan di antara menara batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Ta_Prohm_Roots.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=KHM#tujuan"
+    },
+    {
+      "id": "KAZ",
+      "name": "Kazakhstan",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3130,
+      "title": "Kazakhstan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/KAZ/yasawi.webp",
+          "width": 960,
+          "height": 614,
+          "declared": [
+            960,
+            614
+          ],
+          "alt": "Dinding bermotif geometris dan kubah pirus Mausoleum Khoja Ahmed Yasawi di bawah langit biru",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KAZ/bannai.webp",
+          "width": 500,
+          "height": 642,
+          "declared": [
+            500,
+            642
+          ],
+          "alt": "Detail susunan bata krem dan bata berlapis glasir biru yang membentuk pola geometris",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Banna%27i_tiling_technique.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KAZ/ensemble.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Seorang penyanyi berdiri di depan kelompok pemusik yang memainkan instrumen tradisional di atas panggung merah",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Performance_of_a_Kazakh_folk_music_ensemble.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/KAZ/mosque.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tiang kayu menopang atap ruang berdinding bata di Masjid Hilvet",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Hilvet_Mosque_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=KAZ#tujuan"
+    },
+    {
+      "id": "NPL",
+      "name": "Nepal",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3184,
+      "title": "Nepal",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/NPL/durbar-kathmandu.webp",
+          "width": 1280,
+          "height": 853,
+          "declared": [
+            1280,
+            853
+          ],
+          "alt": "Bangunan bata beratap bertingkat menghadap pejalan kaki di alun-alun.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square,_Kathmandu,_Nepal.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/NPL/kumari-ghar.webp",
+          "width": 1280,
+          "height": 960,
+          "declared": [
+            1280,
+            960
+          ],
+          "alt": "Pelataran dengan bangunan bata, balkon kayu dan tiang penyangga.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kumari_Ghar,_Kathmandu_Durbar_Square.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/NPL/indra-jatra.webp",
+          "width": 960,
+          "height": 638,
+          "declared": [
+            960,
+            638
+          ],
+          "alt": "Orang-orang mengerumuni kereta berhias untaian bunga jingga.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:In_all_its_hues_-_The_Indra_Jatra_-_Flickr_-_askmeaks.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/NPL/detail-atap-durbar.webp",
+          "width": 682,
+          "height": 1200,
+          "declared": [
+            682,
+            1200
+          ],
+          "alt": "Bagian atas bangunan bata dengan atap bertingkat dan penyangga kayu.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square_-_2026.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=NPL#tujuan"
+    },
+    {
+      "id": "OMN",
+      "name": "Oman",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3110,
+      "title": "Oman",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/OMN/bahla-town.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Permukiman dan benteng di tengah palem Bahla dengan pegunungan di latar belakang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:View_of_Bahla.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/OMN/bahla-fort.webp",
+          "width": 960,
+          "height": 506,
+          "declared": [
+            960,
+            506
+          ],
+          "alt": "Menara benteng berwarna tanah, dinding batu dan bendera Oman di halaman",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bahla_Fort_-_Oman.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/OMN/bahla-pottery.webp",
+          "width": 960,
+          "height": 626,
+          "declared": [
+            960,
+            626
+          ],
+          "alt": "Wadah tanah liat besar di depan bangunan bengkel dan palem Bahla",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Dunst_Oman_scan0509.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/OMN/bahla-oasis.webp",
+          "width": 960,
+          "height": 576,
+          "declared": [
+            960,
+            576
+          ],
+          "alt": "Bangunan dari tanah di lereng dengan rumpun palem dan permukiman di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:The_view_from_Bahla_Fort_1.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=OMN#tujuan"
+    },
+    {
+      "id": "QAT",
+      "name": "Qatar",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3032,
+      "title": "Qatar",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/QAT/zubarah-fort.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Benteng berwarna pasir dengan menara bundar dan bendera Qatar di lahan terbuka",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Al_Zubarah_Fort.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/QAT/zubarah-ruins.webp",
+          "width": 840,
+          "height": 630,
+          "declared": [
+            840,
+            630
+          ],
+          "alt": "Dinding batu rendah dari sejumlah ruang di situs arkeologi Al Zubarah",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Qatar,_Zubarah_(10),_ruined_city.JPG",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/QAT/qatar-dhow.webp",
+          "width": 960,
+          "height": 632,
+          "declared": [
+            960,
+            632
+          ],
+          "alt": "Perahu dhow kayu di perairan Corniche dengan gedung tinggi Doha di belakang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Corniche_Doha_Qatar.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/QAT/qatar-souq.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Pejalan kaki di antara teras kedai dan bangunan pasar Souq Waqif",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Souq_Waqif1.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=QAT#tujuan"
+    },
+    {
+      "id": "ARE",
+      "name": "Uni Emirat Arab",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3143,
+      "title": "Uni Emirat Arab",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-irrigation.webp",
+          "width": 840,
+          "height": 630,
+          "declared": [
+            840,
+            630
+          ],
+          "alt": "Rumpun palem kurma dan air di sela petak kebun Oasis Al Ain",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Date_palm_tree_irrigation.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-palm.webp",
+          "width": 680,
+          "height": 455,
+          "declared": [
+            680,
+            455
+          ],
+          "alt": "Kendaraan di jalur sempit dengan tembok kebun dan daun palem di kedua sisinya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Date_farm_in_the_Al_Ain_Oasis,_United_Arab_Emirates_(16428891009).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-falaj.webp",
+          "width": 472,
+          "height": 840,
+          "declared": [
+            472,
+            840
+          ],
+          "alt": "Saluran irigasi lurus di antara palem dan rumput",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Falaj_irrigation_system_at_Al_Ain_Oasis.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/ARE/al-ain-fort.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Menara Benteng Al Jahili berwarna tanah di balik pepohonan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Al_Jahili_Fort_20180228_123016_HDR.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=ARE#tujuan"
+    }
+  ]
+}

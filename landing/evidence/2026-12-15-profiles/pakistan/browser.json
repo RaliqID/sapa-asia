@@ -1,0 +1,224 @@
+{
+  "origin": "http://127.0.0.1:15979",
+  "results": [
+    {
+      "id": "PAK",
+      "name": "Pakistan",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3873,
+      "title": "Pakistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PAK/gerbang-alamgiri.webp",
+          "width": 960,
+          "height": 562,
+          "declared": [
+            960,
+            562
+          ],
+          "alt": "Gerbang benteng terlihat di balik tiga lengkung paviliun",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Alamgiri_Gate_of_Lahore_Fort_from_Huzuri_Bagh,_Lahore.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PAK/taman-shalamar.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Kolam dan deretan kepala air mancur terlihat dari balik lengkung paviliun",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Shalimar_Garden_Lahore.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PAK/picture-wall.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Fasad Benteng Lahore dengan tiga deret panel berlekuk dan pola berwarna",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Lahore_Fort%27s_Picture_Wall.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PAK/pelataran-benteng.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Di seberang pelataran terbuka, sebuah bangunan tua memiliki deretan lengkung dan paviliun kecil di atas atap",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Dewan-e-Aam_@_Shahi_Qila_(Lahore_Fort)_@_Lahore_(15272900457).jpg",
+            "https://creativecommons.org/licenses/by/2.0"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PAK#tujuan"
+    },
+    {
+      "id": "PAK",
+      "name": "Pakistan",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2766,
+      "title": "Pakistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PAK/gerbang-alamgiri.webp",
+          "width": 960,
+          "height": 562,
+          "declared": [
+            960,
+            562
+          ],
+          "alt": "Gerbang benteng terlihat di balik tiga lengkung paviliun",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Alamgiri_Gate_of_Lahore_Fort_from_Huzuri_Bagh,_Lahore.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PAK/taman-shalamar.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Kolam dan deretan kepala air mancur terlihat dari balik lengkung paviliun",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Shalimar_Garden_Lahore.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PAK/picture-wall.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Fasad Benteng Lahore dengan tiga deret panel berlekuk dan pola berwarna",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Lahore_Fort%27s_Picture_Wall.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PAK/pelataran-benteng.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Di seberang pelataran terbuka, sebuah bangunan tua memiliki deretan lengkung dan paviliun kecil di atas atap",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Dewan-e-Aam_@_Shahi_Qila_(Lahore_Fort)_@_Lahore_(15272900457).jpg",
+            "https://creativecommons.org/licenses/by/2.0"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PAK#tujuan"
+    },
+    {
+      "id": "PAK",
+      "name": "Pakistan",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3184,
+      "title": "Pakistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/PAK/gerbang-alamgiri.webp",
+          "width": 960,
+          "height": 562,
+          "declared": [
+            960,
+            562
+          ],
+          "alt": "Gerbang benteng terlihat di balik tiga lengkung paviliun",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Alamgiri_Gate_of_Lahore_Fort_from_Huzuri_Bagh,_Lahore.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PAK/taman-shalamar.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Kolam dan deretan kepala air mancur terlihat dari balik lengkung paviliun",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Shalimar_Garden_Lahore.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PAK/picture-wall.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Fasad Benteng Lahore dengan tiga deret panel berlekuk dan pola berwarna",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Lahore_Fort%27s_Picture_Wall.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/PAK/pelataran-benteng.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Di seberang pelataran terbuka, sebuah bangunan tua memiliki deretan lengkung dan paviliun kecil di atas atap",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Dewan-e-Aam_@_Shahi_Qila_(Lahore_Fort)_@_Lahore_(15272900457).jpg",
+            "https://creativecommons.org/licenses/by/2.0"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=PAK#tujuan"
+    }
+  ]
+}
