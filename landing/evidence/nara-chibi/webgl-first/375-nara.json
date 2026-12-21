@@ -1,0 +1,72 @@
+{
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "url": "http://127.0.0.1:45638/landing/",
+  "browser": "159.0.8154.6",
+  "touch": true,
+  "status": "PASS",
+  "checks": {
+    "hero": {
+      "src": "/landing/media/nara-wave.webp",
+      "width": 82.5,
+      "paintedTop": 73.296875,
+      "paintedBottom": 151.016357421875,
+      "bubbleTop": 146.25,
+      "bubbleBottom": 192.53125,
+      "viewportHeight": 812,
+      "documentWidth": 375,
+      "viewportWidth": 375
+    },
+    "step1": {
+      "src": "/landing/media/nara-wave.webp",
+      "width": 127.5,
+      "paintedTop": 446.34375,
+      "paintedBottom": 566.46826171875,
+      "bubbleTop": 562.375,
+      "bubbleBottom": 798,
+      "viewportHeight": 812,
+      "documentWidth": 375,
+      "viewportWidth": 375
+    },
+    "step2": {
+      "src": "/landing/media/nara-peak.webp",
+      "width": 127.5,
+      "paintedTop": 446.34375,
+      "paintedBottom": 566.46826171875,
+      "bubbleTop": 562.375,
+      "bubbleBottom": 798,
+      "viewportHeight": 812,
+      "documentWidth": 375,
+      "viewportWidth": 375
+    },
+    "step3": {
+      "src": "/landing/media/nara-map.webp",
+      "width": 127.5,
+      "paintedTop": 394.34375,
+      "paintedBottom": 516.375,
+      "bubbleTop": 510.375,
+      "bubbleBottom": 798,
+      "viewportHeight": 812,
+      "documentWidth": 375,
+      "viewportWidth": 375
+    },
+    "nestedCountryPreview": "Indonesia opens and returns focus to the tour on Escape",
+    "step4": {
+      "src": "/landing/media/nara-stamp.webp",
+      "width": 127.5,
+      "paintedTop": 466.890625,
+      "paintedBottom": 585.1083984375,
+      "bubbleTop": 582.921875,
+      "bubbleBottom": 798,
+      "viewportHeight": 812,
+      "documentWidth": 375,
+      "viewportWidth": 375
+    },
+    "completed": "Focus moves to the expedition and completion is stored",
+    "replay": "Completed state survives reload and manual replay opens stage 1"
+  },
+  "errors": [],
+  "failedRequests": []
+}

@@ -1,0 +1,97 @@
+[
+  {
+    "file": "Bandar Seri Begawan water village (8112159906).jpg",
+    "slug": "kampong-ayer",
+    "author": "Bernard Spragg. NZ",
+    "license": "CC0 1.0",
+    "lead": true,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Bandar_Seri_Begawan_water_village_%288112159906%29.jpg/960px-Bandar_Seri_Begawan_water_village_%288112159906%29.jpg",
+    "width": 960,
+    "height": 576,
+    "bytes": 141424,
+    "sha256": "299a8ddaa64abf56f9416f5c35dcd95f6e5c822c50484e36dfd915eb79028c9a",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/BRN/kampong-ayer.webp",
+      "alt": "Rumah-rumah panggung Kampong Ayer dengan kubah emas di kejauhan",
+      "caption": "Kampong Ayer, Bandar Seri Begawan",
+      "author": "Bernard Spragg. NZ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bandar_Seri_Begawan_water_village_%288112159906%29.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 576,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    }
+  },
+  {
+    "file": "Kampong Ayer, Brunei in January 2026 (DSCF1416).jpg",
+    "slug": "teksi-air",
+    "author": "Yu Chu Chin",
+    "license": "CC BY-SA 4.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Kampong_Ayer%2C_Brunei_in_January_2026_%28DSCF1416%29.jpg/960px-Kampong_Ayer%2C_Brunei_in_January_2026_%28DSCF1416%29.jpg",
+    "width": 960,
+    "height": 640,
+    "bytes": 111498,
+    "sha256": "0910a2c18816b41df3c809ac8c7f71132578da5d94d72e503c1c09f9623f64d7",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/BRN/teksi-air.webp",
+      "alt": "Tiga perahu beratap di sungai dengan bangunan Kampong Ayer di seberangnya",
+      "caption": "Teksi air di Sungai Brunei",
+      "author": "Yu Chu Chin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kampong_Ayer%2C_Brunei_in_January_2026_%28DSCF1416%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "tempat"
+    }
+  },
+  {
+    "file": "Handicraft making at the Kampong Ayer Cultural and Tourism Gallery.jpg",
+    "slug": "perajin",
+    "author": "e_chaya",
+    "license": "CC BY 2.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Handicraft_making_at_the_Kampong_Ayer_Cultural_and_Tourism_Gallery.jpg/960px-Handicraft_making_at_the_Kampong_Ayer_Cultural_and_Tourism_Gallery.jpg",
+    "width": 960,
+    "height": 720,
+    "bytes": 103938,
+    "sha256": "c533c6c6ea83063abb3425de130d1128bea3cac76af45daaf1c377c2f0a09ed5",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/BRN/perajin.webp",
+      "alt": "Seorang perajin duduk di depan alat tenun kayu dengan benang ungu",
+      "caption": "Perajin di Galeri Kampong Ayer, 2009",
+      "author": "e_chaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Handicraft_making_at_the_Kampong_Ayer_Cultural_and_Tourism_Gallery.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "budaya"
+    }
+  },
+  {
+    "file": "Kampong Ayer 17 December 2023 01.jpg",
+    "slug": "galeri",
+    "author": "Pangalau",
+    "license": "CC BY-SA 4.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Kampong_Ayer_17_December_2023_01.jpg/960px-Kampong_Ayer_17_December_2023_01.jpg",
+    "width": 960,
+    "height": 640,
+    "bytes": 112606,
+    "sha256": "d2414d2a322803fe690bae9a858cc42a62f4173372cfdfa2211c85e3b5c3c1bd",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/BRN/galeri.webp",
+      "alt": "Galeri kayu bertiang dan menara pandang di tepi sungai",
+      "caption": "Galeri Kebudayaan dan Pelancongan Kampong Ayer, 2023",
+      "author": "Pangalau",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kampong_Ayer_17_December_2023_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    }
+  }
+]

@@ -1,0 +1,239 @@
+[
+  {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "url": "http://127.0.0.1:45638/landing/",
+    "browser": "159.0.8154.6",
+    "touch": true,
+    "fallback": false,
+    "status": "PASS",
+    "checks": {
+      "worldState": "ready",
+      "hero": {
+        "src": "/landing/media/nara-wave.webp",
+        "width": 82.5,
+        "paintedTop": 73.296875,
+        "paintedBottom": 151.016357421875,
+        "bubbleTop": 146.25,
+        "bubbleBottom": 192.53125,
+        "viewportHeight": 812,
+        "documentWidth": 375,
+        "viewportWidth": 375
+      },
+      "step1": {
+        "src": "/landing/media/nara-wave.webp",
+        "width": 127.5,
+        "paintedTop": 466.890625,
+        "paintedBottom": 587.01513671875,
+        "bubbleTop": 582.921875,
+        "bubbleBottom": 798,
+        "viewportHeight": 812,
+        "documentWidth": 375,
+        "viewportWidth": 375
+      },
+      "portraitOpensTour": true,
+      "liveTourBody": "polite, atomic",
+      "step2": {
+        "src": "/landing/media/nara-peak.webp",
+        "width": 127.5,
+        "paintedTop": 446.34375,
+        "paintedBottom": 566.46826171875,
+        "bubbleTop": 562.375,
+        "bubbleBottom": 798,
+        "viewportHeight": 812,
+        "documentWidth": 375,
+        "viewportWidth": 375
+      },
+      "bubbleReopensTour": true,
+      "step3": {
+        "src": "/landing/media/nara-map.webp",
+        "width": 127.5,
+        "paintedTop": 414.890625,
+        "paintedBottom": 536.921875,
+        "bubbleTop": 530.921875,
+        "bubbleBottom": 798,
+        "viewportHeight": 812,
+        "documentWidth": 375,
+        "viewportWidth": 375
+      },
+      "nestedCountrySearch": "The highlighted search opens and returns focus without closing the tour",
+      "nestedCountryPreview": "Indonesia opens and returns focus to the tour on Escape",
+      "step4": {
+        "src": "/landing/media/nara-stamp.webp",
+        "width": 127.5,
+        "paintedTop": 466.890625,
+        "paintedBottom": 585.1083984375,
+        "bubbleTop": 582.921875,
+        "bubbleBottom": 798,
+        "viewportHeight": 812,
+        "documentWidth": 375,
+        "viewportWidth": 375
+      },
+      "completed": "Focus moves to the expedition and completion is stored",
+      "replay": "Completed state survives reload and manual replay opens stage 1"
+    },
+    "errors": [],
+    "expectedWebGLErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "url": "http://127.0.0.1:45638/landing/",
+    "browser": "159.0.8154.6",
+    "touch": true,
+    "fallback": false,
+    "status": "PASS",
+    "checks": {
+      "worldState": "ready",
+      "hero": {
+        "src": "/landing/media/nara-wave.webp",
+        "width": 106,
+        "paintedTop": 71.9375,
+        "paintedBottom": 171.805419921875,
+        "bubbleTop": 167.390625,
+        "bubbleBottom": 226.375,
+        "viewportHeight": 1024,
+        "documentWidth": 768,
+        "viewportWidth": 768
+      },
+      "step1": {
+        "src": "/landing/media/nara-wave.webp",
+        "width": 142,
+        "paintedTop": 77.5625,
+        "paintedBottom": 211.34521484375,
+        "bubbleTop": 207.46875,
+        "bubbleBottom": 431.46875,
+        "viewportHeight": 1024,
+        "documentWidth": 768,
+        "viewportWidth": 768
+      },
+      "portraitOpensTour": true,
+      "liveTourBody": "polite, atomic",
+      "step2": {
+        "src": "/landing/media/nara-peak.webp",
+        "width": 142,
+        "paintedTop": 635.0625,
+        "paintedBottom": 768.84521484375,
+        "bubbleTop": 764.96875,
+        "bubbleBottom": 1010,
+        "viewportHeight": 1024,
+        "documentWidth": 768,
+        "viewportWidth": 768
+      },
+      "bubbleReopensTour": true,
+      "step3": {
+        "src": "/landing/media/nara-map.webp",
+        "width": 142,
+        "paintedTop": 77.5625,
+        "paintedBottom": 213.46875,
+        "bubbleTop": 207.46875,
+        "bubbleBottom": 483.46875,
+        "viewportHeight": 1024,
+        "documentWidth": 768,
+        "viewportWidth": 768
+      },
+      "nestedCountrySearch": "The highlighted search opens and returns focus without closing the tour",
+      "nestedCountryPreview": "Indonesia opens and returns focus to the tour on Escape",
+      "step4": {
+        "src": "/landing/media/nara-stamp.webp",
+        "width": 142,
+        "paintedTop": 635.0625,
+        "paintedBottom": 766.7216796875,
+        "bubbleTop": 764.96875,
+        "bubbleBottom": 1010,
+        "viewportHeight": 1024,
+        "documentWidth": 768,
+        "viewportWidth": 768
+      },
+      "completed": "Focus moves to the expedition and completion is stored",
+      "replay": "Completed state survives reload and manual replay opens stage 1"
+    },
+    "errors": [],
+    "expectedWebGLErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "url": "http://127.0.0.1:45638/landing/",
+    "browser": "159.0.8154.6",
+    "touch": false,
+    "fallback": false,
+    "status": "PASS",
+    "checks": {
+      "worldState": "ready",
+      "hero": {
+        "src": "/landing/media/nara-wave.webp",
+        "width": 133.90625,
+        "paintedTop": 82.359375,
+        "paintedBottom": 208.51318359375,
+        "bubbleTop": 204.515625,
+        "bubbleBottom": 263.5,
+        "viewportHeight": 900,
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "step1": {
+        "src": "/landing/media/nara-wave.webp",
+        "width": 172.796875,
+        "paintedTop": 89.03125,
+        "paintedBottom": 251.837646484375,
+        "bubbleTop": 248.421875,
+        "bubbleBottom": 476.234375,
+        "viewportHeight": 900,
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "portraitOpensTour": true,
+      "liveTourBody": "polite, atomic",
+      "step2": {
+        "src": "/landing/media/nara-peak.webp",
+        "width": 172.796875,
+        "paintedTop": 498.796875,
+        "paintedBottom": 661.603271484375,
+        "bubbleTop": 658.1875,
+        "bubbleBottom": 886,
+        "viewportHeight": 900,
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "bubbleReopensTour": true,
+      "step3": {
+        "src": "/landing/media/nara-map.webp",
+        "width": 172.796875,
+        "paintedTop": 89.03125,
+        "paintedBottom": 254.421875,
+        "bubbleTop": 248.421875,
+        "bubbleBottom": 528.234375,
+        "viewportHeight": 900,
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "nestedCountrySearch": "The highlighted search opens and returns focus without closing the tour",
+      "nestedCountryPreview": "Indonesia opens and returns focus to the tour on Escape",
+      "step4": {
+        "src": "/landing/media/nara-stamp.webp",
+        "width": 172.796875,
+        "paintedTop": 498.796875,
+        "paintedBottom": 659.01904296875,
+        "bubbleTop": 658.1875,
+        "bubbleBottom": 886,
+        "viewportHeight": 900,
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "completed": "Focus moves to the expedition and completion is stored",
+      "replay": "Completed state survives reload and manual replay opens stage 1"
+    },
+    "errors": [],
+    "expectedWebGLErrors": [],
+    "failedRequests": []
+  }
+]

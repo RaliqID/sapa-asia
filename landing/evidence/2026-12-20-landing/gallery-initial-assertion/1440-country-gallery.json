@@ -1,0 +1,13 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "url": "http://127.0.0.1:14916/landing/",
+  "checks": {},
+  "faults": [],
+  "expectedFaults": [],
+  "status": "FAILED",
+  "error": "AssertionError [ERR_ASSERTION]: Only the active panel photo should load\n    at run (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/country-gallery-browser.mjs:156:12)\n    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/country-gallery-browser.mjs:246:20"
+}

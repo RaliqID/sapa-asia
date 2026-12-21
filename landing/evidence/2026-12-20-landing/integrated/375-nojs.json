@@ -1,0 +1,23 @@
+{
+  "id": "nojs",
+  "width": 375,
+  "height": 812,
+  "touch": true,
+  "disableJS": true,
+  "browser": "159.0.8154.6",
+  "target": "http://127.0.0.1:14916/landing/",
+  "checks": {
+    "nojs-how": {
+      "filename": "375-nojs-how-nojs.jpg",
+      "actual": {
+        "viewport": 375,
+        "root": 375,
+        "body": 375
+      }
+    }
+  },
+  "faults": [],
+  "warnings": [],
+  "unexpectedFaults": [],
+  "status": "PASS"
+}

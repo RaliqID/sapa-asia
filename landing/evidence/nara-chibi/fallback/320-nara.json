@@ -1,0 +1,58 @@
+{
+  "viewport": {
+    "width": 320,
+    "height": 568
+  },
+  "url": "http://127.0.0.1:45638/landing/",
+  "browser": "159.0.8154.6",
+  "touch": true,
+  "fallback": true,
+  "status": "FAILED",
+  "checks": {
+    "worldState": "poster",
+    "hero": {
+      "src": "/landing/media/nara-wave.webp",
+      "width": 56,
+      "paintedTop": 74.796875,
+      "paintedBottom": 127.55322265625,
+      "bubbleTop": 122.390625,
+      "bubbleBottom": 168.671875,
+      "viewportHeight": 568,
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    "step1": {
+      "src": "/landing/media/nara-wave.webp",
+      "width": 110,
+      "paintedTop": 219.09375,
+      "paintedBottom": 322.72998046875,
+      "bubbleTop": 318.375,
+      "bubbleBottom": 554,
+      "viewportHeight": 568,
+      "documentWidth": 320,
+      "viewportWidth": 320
+    },
+    "portraitOpensTour": true,
+    "liveTourBody": "polite, atomic",
+    "fallbackHimalaya": "Himalaya membentang di Asia Selatan. Dari sini, kita lanjut memilih negara tempat kita mau singgah.",
+    "step2": {
+      "src": "/landing/media/nara-peak.webp",
+      "width": 110,
+      "paintedTop": 219.09375,
+      "paintedBottom": 322.72998046875,
+      "bubbleTop": 318.375,
+      "bubbleBottom": 554,
+      "viewportHeight": 568,
+      "documentWidth": 320,
+      "viewportWidth": 320
+    }
+  },
+  "errors": [],
+  "expectedWebGLErrors": [
+    "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+    "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+    "THREE.WebGLRenderer: Error creating WebGL context."
+  ],
+  "failedRequests": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- 'nara-greeter-open'\n\n    at checkWidth (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-browser.mjs:164:12)\n    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-browser.mjs:228:52"
+}

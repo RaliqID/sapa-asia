@@ -1,0 +1,13 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "url": "http://127.0.0.1:14916/landing/",
+  "checks": {},
+  "faults": [],
+  "expectedFaults": [],
+  "status": "FAILED",
+  "error": "AssertionError [ERR_ASSERTION]: Gallery arrows need 44 x 44 px touch targets\n    at run (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/country-gallery-browser.mjs:163:14)\n    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/country-gallery-browser.mjs:249:20"
+}

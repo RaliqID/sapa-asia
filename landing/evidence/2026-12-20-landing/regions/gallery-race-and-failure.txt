@@ -1,0 +1,2 @@
+{"race":{"completed":["/landing/media/regions/himalaya-nepal.jpg","/landing/media/regions/taj-mahal.jpg"],"aborts":0,"currentCaption":"Taj Mahal · Agra, India"},"pageErrors":0}
+{"assetFailure":"clear caption, stale image hidden","retry":"decoded real Everest image with correct caption"}

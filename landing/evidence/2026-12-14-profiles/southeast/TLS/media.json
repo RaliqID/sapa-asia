@@ -1,0 +1,100 @@
+[
+  {
+    "file": "Cristo Rei of Dili, Timor-Leste.jpg",
+    "slug": "cristo-rei",
+    "author": "Naval Surface Warriors",
+    "license": "CC BY-SA 2.0",
+    "lead": true,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Cristo_Rei_of_Dili%2C_Timor-Leste.jpg/960px-Cristo_Rei_of_Dili%2C_Timor-Leste.jpg",
+    "width": 960,
+    "height": 686,
+    "bytes": 83164,
+    "sha256": "d55b3f5bc4666603a717c550446b4bd621f62d9ceb0c72d6a1df8cf74861a353",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/TLS/cristo-rei.webp",
+      "alt": "Patung Cristo Rei tampak dari belakang dengan permukaan teluk dan kapal di kejauhan",
+      "caption": "Cristo Rei di Tanjung Fatucama, Dili",
+      "author": "Naval Surface Warriors",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cristo_Rei_of_Dili%2C_Timor-Leste.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 686,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    }
+  },
+  {
+    "file": "Areia Branca Dili Timor Leste 2.jpg",
+    "slug": "areia-branca",
+    "author": "Philip Nalangan",
+    "license": "CC BY 4.0",
+    "lead": false,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Areia_Branca_Dili_Timor_Leste_2.jpg/960px-Areia_Branca_Dili_Timor_Leste_2.jpg",
+    "width": 700,
+    "height": 465,
+    "bytes": 70290,
+    "sha256": "e9455268524a5fb402a5a33508b327649dc4f8e7bf7c9a7fd425e00486f8c086",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/TLS/areia-branca.webp",
+      "alt": "Lengkung pantai berpasir terang dan perbukitan hijau di tepi perairan biru",
+      "caption": "Pesisir Areia Branca, Dili",
+      "author": "Philip Nalangan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Areia_Branca_Dili_Timor_Leste_2.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 700,
+      "height": 465,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "tempat"
+    }
+  },
+  {
+    "file": "Tais weaving.jpg",
+    "slug": "menenun-tais",
+    "author": "molly+",
+    "license": "CC BY-SA 2.0",
+    "lead": false,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Tais_weaving.jpg/960px-Tais_weaving.jpg",
+    "width": 612,
+    "height": 820,
+    "bytes": 89654,
+    "sha256": "c9f9b641ac14db3ffc66b8533cb1616ee31e62e338f320864121e1912829eb39",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/TLS/menenun-tais.webp",
+      "alt": "Seorang penenun memegang kain bergaris merah di depan deretan kain bermotif",
+      "caption": "Penenun tais di Dili, 2011",
+      "author": "molly+",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tais_weaving.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 612,
+      "height": 820,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "budaya"
+    }
+  },
+  {
+    "file": "Tais Market, Dili, 2023 (01).jpg",
+    "slug": "pasar-tais",
+    "author": "Bahnfrend",
+    "license": "CC BY-SA 4.0",
+    "lead": false,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Tais_Market%2C_Dili%2C_2023_%2801%29.jpg/960px-Tais_Market%2C_Dili%2C_2023_%2801%29.jpg",
+    "width": 960,
+    "height": 539,
+    "bytes": 101356,
+    "sha256": "30d5a3effe13f6079f0c9d697af3faccba6d5ecfec1b5c02b6581f372a02c956",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/TLS/pasar-tais.webp",
+      "alt": "Deretan pintu kios dan atap Pasar Tais yang menghadap jalan",
+      "caption": "Pasar Tais, Dili, 2023",
+      "author": "Bahnfrend",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tais_Market%2C_Dili%2C_2023_%2801%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 539,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    }
+  }
+]

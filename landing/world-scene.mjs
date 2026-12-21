@@ -12,6 +12,7 @@ const countriesUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.ur
 const shorelineUrl = new URL('./world-elevation.json', import.meta.url);
 const surfaceUrl = new URL('./media/asia-natural-earth.webp', import.meta.url);
 const sectionLevels = [0, 0.16, 1];
+const panoramaPlaneEnd = 0.46;
 
 function longitudeScale(latitude) {
   return 0.189 * (0.59 + 0.41 * Math.cos(MathUtils.degToRad(latitude)));
@@ -386,11 +387,12 @@ export function getSharedAsiaTerrainData() {
 
 export async function mountWorld(canvas, options = {}) {
   const mutePlane = Boolean(options?.mutePlane);
+  const onZoomFrame = options?.onZoomFrame;
   const loader = new TextureLoader();
   const [shared, asiaMap] = await Promise.all([
     getSharedAsiaTerrainData(), loader.loadAsync(surfaceUrl.href),
   ]);
-  const { data, elevation, modelHeight } = shared;
+  const { elevation, modelHeight } = shared;
   const terrain = shared.buildTerrain();
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.shadowMap.enabled = true;
@@ -447,6 +449,7 @@ export async function mountWorld(canvas, options = {}) {
   base.receiveShadow = true;
   scene.add(surface, base);
   const camera = new PerspectiveCamera(37.5, 1, 0.15, 156);
+  const sideBySidePanorama = window.matchMedia('(min-width: 801px), (min-width: 641px) and (orientation: landscape)');
   const stops = cameraStops(terrain.bounds);
   const focus = new Vector3(), next = new Vector3(), relative = new Vector3(), projected = new Vector3();
   const raycaster = new Raycaster();
@@ -489,6 +492,7 @@ export async function mountWorld(canvas, options = {}) {
   let progress = 0, width = 1, height = 1, disposed = false;
   let zoomBlend = 0;
   let zoomHasTarget = false;
+  let zoomMoving = false;
   const zoomTargetFocus = new Vector3();
   const zoomTargetEye = new Vector3();
   const zoomCurrentFocus = new Vector3();
@@ -560,6 +564,9 @@ export async function mountWorld(canvas, options = {}) {
       zoomCurrentEye.copy(zoomTargetEye);
       zoomBlend = 1;
       render();
+    } else {
+      zoomMoving = true;
+      startPlaneLoop();
     }
     return true;
   }
@@ -604,18 +611,22 @@ export async function mountWorld(canvas, options = {}) {
     focus.set(...from.focus).lerp(next.set(...to.focus), t);
     camera.position.set(...from.eye).lerp(next.set(...to.eye), t);
     const aspect = width / height;
-    const wideShot = 1 - MathUtils.smoothstep(progress, 0.07, 0.34) + MathUtils.smoothstep(progress, 0.78, 1);
-    const portraitFit = MathUtils.lerp(1, Math.max(1, 1.17 / aspect), wideShot);
     const intro = 1 - MathUtils.smoothstep(progress, 0.07, 0.34);
     const parallax = 1 - MathUtils.smoothstep(progress, 0.42, 0.65);
     const desktop = MathUtils.smoothstep(width, 760, 1280);
+    const tablet = MathUtils.smoothstep(width, 420, 720);
+    const sideBySide = sideBySidePanorama.matches;
+    const panoramaDistance = Math.max(1.055, (sideBySide ? 1.98 : 1.19) / aspect);
+    const atlasDistance = Math.max(1, 1.17 / aspect);
+    const atlas = MathUtils.smoothstep(progress, 0.78, 1);
+    const portraitFit = 1 + (panoramaDistance - 1) * intro + (atlasDistance - 1) * atlas;
     const countryZoom = zoomHasTarget ? zoomBlend : 0;
     const zoomPortraitFit = MathUtils.lerp(1, Math.max(1, 0.95 / aspect), countryZoom);
     const effectiveFit = MathUtils.lerp(portraitFit, zoomPortraitFit, countryZoom);
     relative.copy(camera.position).sub(focus).multiplyScalar(portraitFit);
     camera.position.copy(focus).add(relative);
-    camera.position.x += drift.x * parallax * 0.85;
-    camera.position.y += drift.y * parallax * 0.46;
+    camera.position.x += drift.x * parallax * 0.64;
+    camera.position.y += drift.y * parallax * 0.34;
 
     if (countryZoom > 0.0005) {
       const zt = countryZoom * countryZoom * (3 - 2 * countryZoom);
@@ -624,8 +635,12 @@ export async function mountWorld(canvas, options = {}) {
       focus.lerp(zoomCurrentFocus, zt);
     }
 
-    const frameX = width * (0.145 * desktop * intro + 0.012 * drift.x * parallax);
-    const frameY = height * (0.095 * intro + 0.008 * drift.y * parallax);
+    const panoramaX = sideBySide ? 0.177 : -0.05;
+    const shortPortrait = MathUtils.smoothstep(aspect, 0.81, 1) * 0.11
+      + (1 - MathUtils.smoothstep(height, 550, 690)) * 0.03;
+    const panoramaY = sideBySide ? -0.08 : MathUtils.lerp(0.043, 0.008, tablet) + shortPortrait;
+    const frameX = width * (panoramaX * intro + 0.008 * drift.x * parallax);
+    const frameY = height * (panoramaY * intro + 0.006 * drift.y * parallax);
     const zoomShiftX = width * 0.145 * desktop * countryZoom;
     const zoomShiftY = height * 0.155 * (1 - desktop) * countryZoom;
     camera.setViewOffset(width, height, -frameX + zoomShiftX, -frameY + zoomShiftY, width, height);
@@ -633,7 +648,7 @@ export async function mountWorld(canvas, options = {}) {
     scene.fog.far = 102 * effectiveFit;
     camera.lookAt(focus);
     cloudBank.setProgress(progress);
-    expeditionPlane.setProgress(progress);
+    expeditionPlane.group.visible = progress < panoramaPlaneEnd;
     if (allBordersGeometry) {
       allBordersMaterial.opacity = MathUtils.lerp(0.24, 0.44, MathUtils.smoothstep(progress, 0.72, 1));
     }
@@ -641,7 +656,7 @@ export async function mountWorld(canvas, options = {}) {
   }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const audioBtn = document.getElementById('plane-audio-btn');
+  const audioBtn = mutePlane ? null : document.getElementById('plane-audio-btn');
   const audioLabel = audioBtn?.querySelector('.hud-audio-label');
   let planeVisible = true;
   let planeRaf = 0;
@@ -661,7 +676,7 @@ export async function mountWorld(canvas, options = {}) {
     planeNdc.copy(planePos).project(camera);
     const dist = camera.position.distanceTo(planePos);
     const proximity = MathUtils.clamp(1 - (dist - 16) / 36, 0.15, 1);
-    const scrollFade = 1 - MathUtils.smoothstep(progress, 0.78, 1) * 0.72;
+    const scrollFade = 1 - MathUtils.smoothstep(progress, 0.26, panoramaPlaneEnd);
     const visibleFactor = planeVisible && !document.hidden ? scrollFade : 0;
     planeAudio.updateSpatial({
       pan: planeNdc.x * 0.82,
@@ -670,7 +685,7 @@ export async function mountWorld(canvas, options = {}) {
     });
   }
 
-  audioBtn?.addEventListener('click', async () => {
+  async function toggleAudio() {
     if (planeAudio.isActive()) {
       planeAudio.disable(true);
     } else {
@@ -678,57 +693,52 @@ export async function mountWorld(canvas, options = {}) {
       updatePlaneAudioSpatial();
     }
     syncAudioButton();
-  });
-
-  // Unlock soft propeller hum automatically on the visitor's first interaction over the hero
-  function unlockAudioOnGesture() {
-    if (mutePlane || disposed || reducedMotion.matches || planeAudio.isUserMuted() || !planeVisible) return;
-    planeAudio.enable(false).then((started) => {
-      if (started) {
-        updatePlaneAudioSpatial();
-        window.removeEventListener('pointerdown', unlockAudioOnGesture);
-        window.removeEventListener('keydown', unlockAudioOnGesture);
-        window.removeEventListener('wheel', unlockAudioOnGesture);
-      }
-    });
   }
-  window.addEventListener('pointerdown', unlockAudioOnGesture, { passive: true });
-  window.addEventListener('keydown', unlockAudioOnGesture, { passive: true });
-  window.addEventListener('wheel', unlockAudioOnGesture, { passive: true });
+  audioBtn?.addEventListener('click', toggleAudio);
 
   function onVisibilityChange() {
     updatePlaneAudioSpatial();
   }
   document.addEventListener('visibilitychange', onVisibilityChange);
 
-  function stepCountryZoom(dt) {
+  function stepCountryZoom(amount) {
     const targetBlend = focusedCountry && zoomHasTarget ? 1 : 0;
-    const k = 1 - Math.exp(-dt * 5.8);
     if (zoomHasTarget) {
-      zoomCurrentFocus.lerp(zoomTargetFocus, k);
-      zoomCurrentEye.lerp(zoomTargetEye, k);
+      zoomCurrentFocus.lerp(zoomTargetFocus, amount);
+      zoomCurrentEye.lerp(zoomTargetEye, amount);
     }
-    zoomBlend += (targetBlend - zoomBlend) * k;
+    zoomBlend += (targetBlend - zoomBlend) * amount;
     if (Math.abs(targetBlend - zoomBlend) < 0.001) {
       zoomBlend = targetBlend;
-      if (zoomBlend === 0 && !focusedCountry) zoomHasTarget = false;
+      if (targetBlend === 0) {
+        zoomHasTarget = false;
+        zoomMoving = false;
+      } else if (zoomCurrentFocus.distanceToSquared(zoomTargetFocus) < 0.000001
+        && zoomCurrentEye.distanceToSquared(zoomTargetEye) < 0.000001) {
+        zoomCurrentFocus.copy(zoomTargetFocus);
+        zoomCurrentEye.copy(zoomTargetEye);
+        zoomMoving = false;
+      }
     }
   }
 
   function tickPlane(now) {
     planeRaf = 0;
     if (disposed || !planeVisible || reducedMotion.matches) return;
-    const dt = lastPlaneNow ? Math.min(0.06, Math.max(0.008, (now - lastPlaneNow) / 1000)) : 0.016;
+    const dt = lastPlaneNow ? Math.max(0, (now - lastPlaneNow) / 1000) : 0.016;
     lastPlaneNow = now;
-    expeditionPlane.update(dt);
-    stepCountryZoom(dt);
+    if (progress < panoramaPlaneEnd) expeditionPlane.update(Math.min(0.06, dt));
+    const zoomChanged = zoomMoving;
+    if (zoomChanged) stepCountryZoom(1 - Math.exp(-dt * 5.8));
     render();
+    if (zoomChanged) onZoomFrame?.();
     updatePlaneAudioSpatial();
-    planeRaf = requestAnimationFrame(tickPlane);
+    if (progress < panoramaPlaneEnd || zoomMoving) planeRaf = requestAnimationFrame(tickPlane);
   }
 
   function startPlaneLoop() {
-    if (!disposed && planeVisible && !reducedMotion.matches && !planeRaf) {
+    if (!disposed && planeVisible && !reducedMotion.matches && !planeRaf
+      && (progress < panoramaPlaneEnd || zoomMoving)) {
       lastPlaneNow = 0;
       planeRaf = requestAnimationFrame(tickPlane);
     }
@@ -759,6 +769,11 @@ export async function mountWorld(canvas, options = {}) {
       }
       planeAudio.disable(false);
       syncAudioButton();
+      if (zoomMoving) {
+        stepCountryZoom(1);
+        render();
+        onZoomFrame?.();
+      }
     } else {
       startPlaneLoop();
     }
@@ -780,6 +795,8 @@ export async function mountWorld(canvas, options = {}) {
       progress = MathUtils.clamp(value, 0, 1);
       drift.set(offsetX, offsetY);
       render();
+      updatePlaneAudioSpatial();
+      startPlaneLoop();
     },
     resize,
     countriesReady,
@@ -814,9 +831,12 @@ export async function mountWorld(canvas, options = {}) {
       } else if (reducedMotion.matches) {
         zoomBlend = 0;
         zoomHasTarget = false;
+        zoomMoving = false;
         render();
+      } else {
+        zoomMoving = zoomHasTarget;
+        startPlaneLoop();
       }
-      startPlaneLoop();
     },
     getCountrySilhouette(id) {
       if (!countries || disposed) return '';
@@ -846,9 +866,7 @@ export async function mountWorld(canvas, options = {}) {
       allBordersMaterial.dispose();
       if (planeRaf) cancelAnimationFrame(planeRaf);
       planeObserver.disconnect();
-      window.removeEventListener('pointerdown', unlockAudioOnGesture);
-      window.removeEventListener('keydown', unlockAudioOnGesture);
-      window.removeEventListener('wheel', unlockAudioOnGesture);
+      audioBtn?.removeEventListener('click', toggleAudio);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       cloudBank.dispose();
       expeditionPlane.dispose();

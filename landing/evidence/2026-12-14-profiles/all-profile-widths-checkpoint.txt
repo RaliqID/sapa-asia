@@ -1,0 +1,1 @@
+{ count: 144, widths: [ 375, 768, 1440 ], full: 76, partial: 68 }

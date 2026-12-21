@@ -1,0 +1,219 @@
+{
+  "origin": "http://127.0.0.1:64594",
+  "engine": "chromium",
+  "rows": [
+    {
+      "width": 375,
+      "height": 812,
+      "httpStatus": 200,
+      "title": "Israel",
+      "status": "complete",
+      "map": "Benteng Masada",
+      "overflow": 0,
+      "back": "/landing/?negara=ISR#tujuan",
+      "photos": [
+        {
+          "src": "/landing/profile/photos/ISR/masada.webp",
+          "width": 800,
+          "height": 531,
+          "declared": [
+            800,
+            531
+          ],
+          "alt": "Dataran batu dengan reruntuhan di puncaknya, dikelilingi tebing dan lereng gurun.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Masada_-_israeltourism.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/ISR/istana-utara.webp",
+          "width": 960,
+          "height": 639,
+          "declared": [
+            960,
+            639
+          ],
+          "alt": "Sisa bangunan dan dinding penahan dari batu mengikuti beberapa tingkat tebing.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:ISR-2013-Aerial-Masada-Northern_Palace_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/ISR/waduk-batu.webp",
+          "width": 768,
+          "height": 1024,
+          "declared": [
+            768,
+            1024
+          ],
+          "alt": "Dinding batu kasar di ruang waduk dengan cahaya masuk dari bukaan di atas.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Masada_cistern_(425812100).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/ISR/gudang-masada.webp",
+          "width": 960,
+          "height": 602,
+          "declared": [
+            960,
+            602
+          ],
+          "alt": "Reruntuhan dinding gudang batu berjajar di dataran tinggi. Laut Mati tampak di kejauhan.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Masada_storehouses.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        }
+      ],
+      "issues": [],
+      "screenshot": "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\evidence\\2026-12-15-profiles\\israel\\profile-375.png",
+      "keyboardAnchor": "#tempat"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "httpStatus": 200,
+      "title": "Israel",
+      "status": "complete",
+      "map": "Benteng Masada",
+      "overflow": 0,
+      "back": "/landing/?negara=ISR#tujuan",
+      "photos": [
+        {
+          "src": "/landing/profile/photos/ISR/masada.webp",
+          "width": 800,
+          "height": 531,
+          "declared": [
+            800,
+            531
+          ],
+          "alt": "Dataran batu dengan reruntuhan di puncaknya, dikelilingi tebing dan lereng gurun.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Masada_-_israeltourism.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/ISR/istana-utara.webp",
+          "width": 960,
+          "height": 639,
+          "declared": [
+            960,
+            639
+          ],
+          "alt": "Sisa bangunan dan dinding penahan dari batu mengikuti beberapa tingkat tebing.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:ISR-2013-Aerial-Masada-Northern_Palace_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/ISR/waduk-batu.webp",
+          "width": 768,
+          "height": 1024,
+          "declared": [
+            768,
+            1024
+          ],
+          "alt": "Dinding batu kasar di ruang waduk dengan cahaya masuk dari bukaan di atas.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Masada_cistern_(425812100).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/ISR/gudang-masada.webp",
+          "width": 960,
+          "height": 602,
+          "declared": [
+            960,
+            602
+          ],
+          "alt": "Reruntuhan dinding gudang batu berjajar di dataran tinggi. Laut Mati tampak di kejauhan.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Masada_storehouses.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        }
+      ],
+      "issues": [],
+      "screenshot": "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\evidence\\2026-12-15-profiles\\israel\\profile-768.png",
+      "keyboardAnchor": "#tempat"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "httpStatus": 200,
+      "title": "Israel",
+      "status": "complete",
+      "map": "Benteng Masada",
+      "overflow": 0,
+      "back": "/landing/?negara=ISR#tujuan",
+      "photos": [
+        {
+          "src": "/landing/profile/photos/ISR/masada.webp",
+          "width": 800,
+          "height": 531,
+          "declared": [
+            800,
+            531
+          ],
+          "alt": "Dataran batu dengan reruntuhan di puncaknya, dikelilingi tebing dan lereng gurun.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Masada_-_israeltourism.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/ISR/istana-utara.webp",
+          "width": 960,
+          "height": 639,
+          "declared": [
+            960,
+            639
+          ],
+          "alt": "Sisa bangunan dan dinding penahan dari batu mengikuti beberapa tingkat tebing.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:ISR-2013-Aerial-Masada-Northern_Palace_01.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/ISR/waduk-batu.webp",
+          "width": 768,
+          "height": 1024,
+          "declared": [
+            768,
+            1024
+          ],
+          "alt": "Dinding batu kasar di ruang waduk dengan cahaya masuk dari bukaan di atas.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Masada_cistern_(425812100).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/ISR/gudang-masada.webp",
+          "width": 960,
+          "height": 602,
+          "declared": [
+            960,
+            602
+          ],
+          "alt": "Reruntuhan dinding gudang batu berjajar di dataran tinggi. Laut Mati tampak di kejauhan.",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Masada_storehouses.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        }
+      ],
+      "issues": [],
+      "screenshot": "C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\evidence\\2026-12-15-profiles\\israel\\profile-1440.png",
+      "keyboardAnchor": "#tempat"
+    }
+  ]
+}

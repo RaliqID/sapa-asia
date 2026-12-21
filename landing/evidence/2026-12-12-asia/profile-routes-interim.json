@@ -1,0 +1,2387 @@
+{
+  "checkedAt": "2026-12-12T12:45:45.747Z",
+  "base": "http://127.0.0.1:1397",
+  "uniqueCountryIds": 48,
+  "uniqueGeographyIds": 48,
+  "uniqueSlugs": 48,
+  "routes": [
+    {
+      "id": "AFG",
+      "slug": "afganistan",
+      "path": "/profil/afganistan",
+      "status": 200,
+      "title": "Afganistan · Sapa Asia",
+      "heading": "Afganistan",
+      "region": "Asia Selatan",
+      "back": "/landing/?negara=AFG#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Afganistan dengan penanda titik acuan di atlas",
+        "point": [
+          194.73,
+          144.02
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "SAU",
+      "slug": "arab-saudi",
+      "path": "/profil/arab-saudi",
+      "status": 200,
+      "title": "Arab Saudi · Sapa Asia",
+      "heading": "Arab Saudi",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=SAU#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Arab Saudi dengan penanda titik acuan di atlas",
+        "point": [
+          214.55,
+          156.47
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "ARM",
+      "slug": "armenia",
+      "path": "/profil/armenia",
+      "status": 200,
+      "title": "Armenia · Sapa Asia",
+      "heading": "Armenia",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=ARM#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Armenia dengan penanda titik acuan di atlas",
+        "point": [
+          203.99,
+          113.48
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "AZE",
+      "slug": "azerbaijan",
+      "path": "/profil/azerbaijan",
+      "status": 200,
+      "title": "Azerbaijan · Sapa Asia",
+      "heading": "Azerbaijan",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=AZE#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Azerbaijan dengan penanda titik acuan di atlas",
+        "point": [
+          195.2,
+          132.7
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "BHR",
+      "slug": "bahrain",
+      "path": "/profil/bahrain",
+      "status": 200,
+      "title": "Bahrain · Sapa Asia",
+      "heading": "Bahrain",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=BHR#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Bahrain dengan penanda titik acuan di atlas",
+        "point": [
+          206.62,
+          109.9
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "BGD",
+      "slug": "bangladesh",
+      "path": "/profil/bangladesh",
+      "status": 200,
+      "title": "Bangladesh · Sapa Asia",
+      "heading": "Bangladesh",
+      "region": "Asia Selatan",
+      "back": "/landing/?negara=BGD#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Bangladesh dengan penanda titik acuan di atlas",
+        "point": [
+          196.63,
+          128.95
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "BTN",
+      "slug": "bhutan",
+      "path": "/profil/bhutan",
+      "status": 200,
+      "title": "Bhutan · Sapa Asia",
+      "heading": "Bhutan",
+      "region": "Asia Selatan",
+      "back": "/landing/?negara=BTN#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Bhutan dengan penanda titik acuan di atlas",
+        "point": [
+          178.68,
+          148.81
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "BRN",
+      "slug": "brunei-darussalam",
+      "path": "/profil/brunei-darussalam",
+      "status": 200,
+      "title": "Brunei Darussalam · Sapa Asia",
+      "heading": "Brunei Darussalam",
+      "region": "Asia Tenggara",
+      "back": "/landing/?negara=BRN#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Brunei Darussalam dengan penanda titik acuan di atlas",
+        "point": [
+          191.59,
+          169.76
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "CHN",
+      "slug": "china",
+      "path": "/profil/china",
+      "status": 200,
+      "title": "China · Sapa Asia",
+      "heading": "China",
+      "region": "Asia Timur",
+      "back": "/landing/?negara=CHN#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet China dengan penanda titik acuan di atlas",
+        "point": [
+          230.85,
+          163.35
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "PHL",
+      "slug": "filipina",
+      "path": "/profil/filipina",
+      "status": 200,
+      "title": "Filipina · Sapa Asia",
+      "heading": "Filipina",
+      "region": "Asia Tenggara",
+      "back": "/landing/?negara=PHL#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Filipina dengan penanda titik acuan di atlas",
+        "point": [
+          229.32,
+          173.83
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "GEO",
+      "slug": "georgia",
+      "path": "/profil/georgia",
+      "status": 200,
+      "title": "Georgia · Sapa Asia",
+      "heading": "Georgia",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=GEO#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Georgia dengan penanda titik acuan di atlas",
+        "point": [
+          242.16,
+          183.34
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "IND",
+      "slug": "india",
+      "path": "/profil/india",
+      "status": 200,
+      "title": "India · Sapa Asia",
+      "heading": "India",
+      "region": "Asia Selatan",
+      "back": "/landing/?negara=IND#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet India dengan penanda titik acuan di atlas",
+        "point": [
+          194.45,
+          137.36
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "IDN",
+      "slug": "indonesia",
+      "path": "/profil/indonesia",
+      "status": 200,
+      "title": "Indonesia · Sapa Asia",
+      "heading": "Indonesia",
+      "region": "Asia Tenggara",
+      "back": "/landing/?negara=IDN#tujuan",
+      "hasSilhouette": true,
+      "sections": [
+        "tempat",
+        "budaya",
+        "frasa"
+      ],
+      "summary": "Telusuri teras batu Borobudur di Magelang, lalu kenali jejak malam dan canting di balik batik tulis Yogyakarta.",
+      "statusLabel": "complete",
+      "photos": [
+        {
+          "src": "/landing/profile/photos/IDN/borobudur.webp",
+          "width": 960,
+          "height": 600,
+          "alt": "Candi Borobudur bertingkat dilihat dari taman",
+          "caption": "Candi Borobudur, Magelang",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_View_of_the_temple-01.jpg",
+          "author": "Photo by CEphoto, Uwe Aranas",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license": "CC BY-SA 3.0",
+          "deferred": false
+        },
+        {
+          "src": "/landing/profile/photos/IDN/relief.webp",
+          "width": 960,
+          "height": 624,
+          "alt": "Detail pahatan pada dinding batu Candi Borobudur",
+          "caption": "Relief Candi Borobudur, Magelang",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Relief_yang_ada_di_candi_Borobudur_Magelang_Jawa_Tengah_Indonesia.jpg",
+          "author": "PL09Puryono",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "license": "CC0 1.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "width": 850,
+          "height": 754,
+          "alt": "Perajin mengoleskan malam pada kain menggunakan canting",
+          "caption": "Demonstrasi batik tulis di Mirota Batik, Yogyakarta",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Batik_Tulis.jpg",
+          "author": "Gunawan Kartapranata",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+          "license": "CC BY 3.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/IDN/malioboro.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Pertokoan dan lalu lintas di Jalan Malioboro",
+          "caption": "Jalan Malioboro, Yogyakarta, 2010",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malioboro_Street,_Yogyakarta.JPG",
+          "author": "Gunawan Kartapranata",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license": "CC BY-SA 3.0",
+          "deferred": true
+        }
+      ],
+      "map": {
+        "caption": "Penanda menunjukkan Candi Borobudur, Magelang.",
+        "label": "Siluet Indonesia dengan penanda Candi Borobudur, Magelang",
+        "point": [
+          156.27,
+          191.77
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          },
+          {
+            "href": "https://whc.unesco.org/en/list/592/maps/",
+            "label": "Koordinat · UNESCO World Heritage Centre"
+          }
+        ]
+      },
+      "hasIdentity": true,
+      "factLabels": [
+        "Bahasa negara",
+        "Mata uang",
+        "Warisan dunia"
+      ],
+      "hasPhrase": true,
+      "hasPartialNotice": false
+    },
+    {
+      "id": "IRQ",
+      "slug": "irak",
+      "path": "/profil/irak",
+      "status": 200,
+      "title": "Irak · Sapa Asia",
+      "heading": "Irak",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=IRQ#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Irak dengan penanda titik acuan di atlas",
+        "point": [
+          210.54,
+          153.5
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "IRN",
+      "slug": "iran",
+      "path": "/profil/iran",
+      "status": 200,
+      "title": "Iran · Sapa Asia",
+      "heading": "Iran",
+      "region": "Asia Selatan",
+      "back": "/landing/?negara=IRN#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Iran dengan penanda titik acuan di atlas",
+        "point": [
+          236.83,
+          153.93
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "ISR",
+      "slug": "israel",
+      "path": "/profil/israel",
+      "status": 200,
+      "title": "Israel · Sapa Asia",
+      "heading": "Israel",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=ISR#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Israel dengan penanda titik acuan di atlas",
+        "point": [
+          208.87,
+          181.81
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "JPN",
+      "slug": "jepang",
+      "path": "/profil/jepang",
+      "status": 200,
+      "title": "Jepang · Sapa Asia",
+      "heading": "Jepang",
+      "region": "Asia Timur",
+      "back": "/landing/?negara=JPN#tujuan",
+      "hasSilhouette": true,
+      "sections": [
+        "tempat",
+        "budaya",
+        "frasa"
+      ],
+      "summary": "Masuki Asakusa lewat Kaminarimon, ikuti jalan pertokoan menuju aula Sensō-ji, lalu lihat Tokyo Skytree dari tepi Sungai Sumida.",
+      "statusLabel": "complete",
+      "photos": [
+        {
+          "src": "/landing/profile/asakusa.jpg",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang merah Kaminarimon di kawasan Sensō-ji, Asakusa",
+          "caption": "Kaminarimon, gerbang masuk Sensō-ji di Asakusa",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+          "author": "Christophe95",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": false
+        },
+        {
+          "src": "/landing/profile/photos/JPN/nakamise.webp",
+          "width": 960,
+          "height": 710,
+          "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+          "caption": "Pertokoan Nakamise, Asakusa",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+          "author": "Aranril",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "license": "CC BY 2.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/JPN/senso-ji.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Gerbang di sisi barat kompleks Sensō-ji dengan aula terlihat di belakang",
+          "caption": "Jalur masuk dari sisi barat menuju aula Sensō-ji",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+          "author": "Christophe95",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/JPN/sumida.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+          "caption": "Sungai Sumida dari Jembatan Komagata",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+          "author": "Christophe95",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        }
+      ],
+      "map": {
+        "caption": "Penanda menunjukkan Kaminarimon, Asakusa.",
+        "label": "Siluet Jepang dengan penanda Kaminarimon, Asakusa",
+        "point": [
+          231.92,
+          140.8
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          },
+          {
+            "href": "https://mapcarta.com/W173154849",
+            "label": "Koordinat · Mapcarta / OpenStreetMap"
+          }
+        ]
+      },
+      "hasIdentity": true,
+      "factLabels": [
+        "Ibu kota",
+        "Bahasa",
+        "Mata uang"
+      ],
+      "hasPhrase": true,
+      "hasPartialNotice": false
+    },
+    {
+      "id": "KHM",
+      "slug": "kamboja",
+      "path": "/profil/kamboja",
+      "status": 200,
+      "title": "Kamboja · Sapa Asia",
+      "heading": "Kamboja",
+      "region": "Asia Tenggara",
+      "back": "/landing/?negara=KHM#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Kamboja dengan penanda titik acuan di atlas",
+        "point": [
+          195.87,
+          145.27
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "KAZ",
+      "slug": "kazakhstan",
+      "path": "/profil/kazakhstan",
+      "status": 200,
+      "title": "Kazakhstan · Sapa Asia",
+      "heading": "Kazakhstan",
+      "region": "Asia Tengah",
+      "back": "/landing/?negara=KAZ#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Kazakhstan dengan penanda titik acuan di atlas",
+        "point": [
+          236.43,
+          135.63
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "KGZ",
+      "slug": "kirgizstan",
+      "path": "/profil/kirgizstan",
+      "status": 200,
+      "title": "Kirgizstan · Sapa Asia",
+      "heading": "Kirgizstan",
+      "region": "Asia Tengah",
+      "back": "/landing/?negara=KGZ#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Kirgizstan dengan penanda titik acuan di atlas",
+        "point": [
+          212.87,
+          129.92
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "KOR",
+      "slug": "korea-selatan",
+      "path": "/profil/korea-selatan",
+      "status": 200,
+      "title": "Korea Selatan · Sapa Asia",
+      "heading": "Korea Selatan",
+      "region": "Asia Timur",
+      "back": "/landing/?negara=KOR#tujuan",
+      "hasSilhouette": true,
+      "sections": [
+        "tempat",
+        "budaya",
+        "frasa"
+      ],
+      "summary": "Jelajahi Seoul dari gerbang Gwanghwamun ke paviliun tepi kolam Gyeonghoeru. Di Bukchon, atap rumah hanok memberi sudut pandang lain tentang kota yang dulu menjadi pusat istana Joseon.",
+      "statusLabel": "complete",
+      "photos": [
+        {
+          "src": "/landing/profile/photos/KOR/gyeonghoeru.webp",
+          "width": 960,
+          "height": 723,
+          "alt": "Paviliun Gyeonghoeru yang diterangi lampu dan terpantul di kolam pada malam hari",
+          "caption": "Paviliun Gyeonghoeru, kompleks Gyeongbokgung",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyeonghoeru_Pavilion_at_Gyeongbokgung_Palace.jpg",
+          "author": "Suohros",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "license": "CC0 1.0",
+          "deferred": false
+        },
+        {
+          "src": "/landing/profile/photos/KOR/gwanghwamun.webp",
+          "width": 960,
+          "height": 638,
+          "alt": "Gerbang Gwanghwamun di kompleks Istana Gyeongbokgung",
+          "caption": "Gerbang utama Gwanghwamun, Seoul",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gwanghwamun,_Gyeongbokgung.jpg",
+          "author": "Tristan Surtel",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/KOR/penjaga-istana.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Penjaga istana berpakaian upacara saat pergantian jaga di Gyeongbokgung",
+          "caption": "Upacara pergantian penjaga Istana Gyeongbokgung",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Guard_Changing_Ceremony_at_Gyeongbokgung.jpg",
+          "author": "Stevenliuyi",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/KOR/bukchon.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Deretan atap rumah hanok di Bukchon selepas senja",
+          "caption": "Atap rumah hanok di Bukchon, Seoul",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanok_Roofs_at_Night,_Bukcheon_Village,_Seoul.jpg",
+          "author": "Ken Eckert",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        }
+      ],
+      "map": {
+        "caption": "Penanda menunjukkan Istana Gyeongbokgung, Seoul.",
+        "label": "Siluet Korea Selatan dengan penanda Istana Gyeongbokgung, Seoul",
+        "point": [
+          176.34,
+          78.65
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          },
+          {
+            "href": "https://data.seoul.go.kr/dataList/OA-21256/S/1/datasetView.do",
+            "label": "Koordinat · Seoul Open Data Plaza"
+          }
+        ]
+      },
+      "hasIdentity": true,
+      "factLabels": [
+        "Ibu kota",
+        "Bahasa",
+        "Mata uang"
+      ],
+      "hasPhrase": true,
+      "hasPartialNotice": false
+    },
+    {
+      "id": "PRK",
+      "slug": "korea-utara",
+      "path": "/profil/korea-utara",
+      "status": 200,
+      "title": "Korea Utara · Sapa Asia",
+      "heading": "Korea Utara",
+      "region": "Asia Timur",
+      "back": "/landing/?negara=PRK#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Korea Utara dengan penanda titik acuan di atlas",
+        "point": [
+          186.48,
+          169.9
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "KWT",
+      "slug": "kuwait",
+      "path": "/profil/kuwait",
+      "status": 200,
+      "title": "Kuwait · Sapa Asia",
+      "heading": "Kuwait",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=KWT#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Kuwait dengan penanda titik acuan di atlas",
+        "point": [
+          198.2,
+          135.5
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "LAO",
+      "slug": "laos",
+      "path": "/profil/laos",
+      "status": 200,
+      "title": "Laos · Sapa Asia",
+      "heading": "Laos",
+      "region": "Asia Tenggara",
+      "back": "/landing/?negara=LAO#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Laos dengan penanda titik acuan di atlas",
+        "point": [
+          185.41,
+          116.85
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "LBN",
+      "slug": "lebanon",
+      "path": "/profil/lebanon",
+      "status": 200,
+      "title": "Lebanon · Sapa Asia",
+      "heading": "Lebanon",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=LBN#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Lebanon dengan penanda titik acuan di atlas",
+        "point": [
+          236.65,
+          112.78
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "MDV",
+      "slug": "maladewa",
+      "path": "/profil/maladewa",
+      "status": 200,
+      "title": "Maladewa · Sapa Asia",
+      "heading": "Maladewa",
+      "region": "Asia Selatan",
+      "back": "/landing/?negara=MDV#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Maladewa dengan penanda titik acuan di atlas",
+        "point": [
+          228.57,
+          121.28
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "MYS",
+      "slug": "malaysia",
+      "path": "/profil/malaysia",
+      "status": 200,
+      "title": "Malaysia · Sapa Asia",
+      "heading": "Malaysia",
+      "region": "Asia Tenggara",
+      "back": "/landing/?negara=MYS#tujuan",
+      "hasSilhouette": true,
+      "sections": [
+        "tempat",
+        "budaya",
+        "frasa"
+      ],
+      "summary": "Di Melaka, telusuri jejak kota pelabuhan dari Dataran Merah ke tepi sungai, lalu masuk ke rumah keluarga Peranakan di Jalan Tun Tan Cheng Lock.",
+      "statusLabel": "complete",
+      "photos": [
+        {
+          "src": "/landing/profile/photos/MYS/dataran-merah.webp",
+          "width": 936,
+          "height": 712,
+          "alt": "Menara jam merah di antara Christ Church dan Stadthuys di Dataran Merah",
+          "caption": "Dataran Merah, Melaka",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dutch_Square_-_Malacca.jpg",
+          "author": "Jerine Lay dan MrPanyGoff (karya turunan)",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "license": "CC BY 2.0",
+          "deferred": false
+        },
+        {
+          "src": "/landing/profile/photos/MYS/sungai-melaka.webp",
+          "width": 960,
+          "height": 540,
+          "alt": "Jalur pejalan kaki di tepian Sungai Melaka yang mengarah ke jembatan",
+          "caption": "Jalur tepi Sungai Melaka",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melaka_River.jpg",
+          "author": "Atlasmotor",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/MYS/museum-baba-nyonya.webp",
+          "width": 960,
+          "height": 744,
+          "alt": "Panel pintu kayu berukir dengan tirai merah mengapit pandangan ke ruang dalam museum",
+          "caption": "Interior Baba & Nyonya Heritage Museum, Melaka",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_the_Baba_and_Nyonya_Heritage_Museum.jpg",
+          "author": "Michael Coghlan",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "license": "CC BY-SA 2.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/MYS/jonker-walk.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Pengunjung berjalan di antara kios dan ruko yang diterangi lampu pada malam hari",
+          "caption": "Jonker Walk pada malam hari, Melaka",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jonker_Walk.JPG",
+          "author": "Ente75",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "license": "CC0 1.0",
+          "deferred": true
+        }
+      ],
+      "map": {
+        "caption": "Penanda menunjukkan Kota Bersejarah Melaka.",
+        "label": "Siluet Malaysia dengan penanda Kota Bersejarah Melaka",
+        "point": [
+          82.12,
+          186.71
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          },
+          {
+            "href": "https://whc.unesco.org/en/list/1223/maps/",
+            "label": "Koordinat · UNESCO World Heritage Centre"
+          }
+        ]
+      },
+      "hasIdentity": true,
+      "factLabels": [
+        "Ibu kota",
+        "Bahasa nasional",
+        "Mata uang"
+      ],
+      "hasPhrase": true,
+      "hasPartialNotice": false
+    },
+    {
+      "id": "MNG",
+      "slug": "mongolia",
+      "path": "/profil/mongolia",
+      "status": 200,
+      "title": "Mongolia · Sapa Asia",
+      "heading": "Mongolia",
+      "region": "Asia Timur",
+      "back": "/landing/?negara=MNG#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Mongolia dengan penanda titik acuan di atlas",
+        "point": [
+          223.85,
+          164.71
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "MMR",
+      "slug": "myanmar",
+      "path": "/profil/myanmar",
+      "status": 200,
+      "title": "Myanmar · Sapa Asia",
+      "heading": "Myanmar",
+      "region": "Asia Tenggara",
+      "back": "/landing/?negara=MMR#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Myanmar dengan penanda titik acuan di atlas",
+        "point": [
+          209.83,
+          120.19
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "NPL",
+      "slug": "nepal",
+      "path": "/profil/nepal",
+      "status": 200,
+      "title": "Nepal · Sapa Asia",
+      "heading": "Nepal",
+      "region": "Asia Selatan",
+      "back": "/landing/?negara=NPL#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Nepal dengan penanda titik acuan di atlas",
+        "point": [
+          198.76,
+          154.33
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "OMN",
+      "slug": "oman",
+      "path": "/profil/oman",
+      "status": 200,
+      "title": "Oman · Sapa Asia",
+      "heading": "Oman",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=OMN#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Oman dengan penanda titik acuan di atlas",
+        "point": [
+          251.57,
+          135.57
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "PAK",
+      "slug": "pakistan",
+      "path": "/profil/pakistan",
+      "status": 200,
+      "title": "Pakistan · Sapa Asia",
+      "heading": "Pakistan",
+      "region": "Asia Selatan",
+      "back": "/landing/?negara=PAK#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Pakistan dengan penanda titik acuan di atlas",
+        "point": [
+          213.99,
+          168.17
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "PSE",
+      "slug": "palestina",
+      "path": "/profil/palestina",
+      "status": 200,
+      "title": "Palestina · Sapa Asia",
+      "heading": "Palestina",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=PSE#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Palestina dengan penanda titik acuan di atlas",
+        "point": [
+          279.93,
+          120.31
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "QAT",
+      "slug": "qatar",
+      "path": "/profil/qatar",
+      "status": 200,
+      "title": "Qatar · Sapa Asia",
+      "heading": "Qatar",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=QAT#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Qatar dengan penanda titik acuan di atlas",
+        "point": [
+          214.73,
+          167.78
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "SGP",
+      "slug": "singapura",
+      "path": "/profil/singapura",
+      "status": 200,
+      "title": "Singapura · Sapa Asia",
+      "heading": "Singapura",
+      "region": "Asia Tenggara",
+      "back": "/landing/?negara=SGP#tujuan",
+      "hasSilhouette": true,
+      "sections": [
+        "tempat",
+        "budaya",
+        "frasa"
+      ],
+      "summary": "Mulai dari paviliun bersejarah di Singapore Botanic Gardens, lalu duduk di meja makan bersama di pusat jajanan Maxwell.",
+      "statusLabel": "complete",
+      "photos": [
+        {
+          "src": "/landing/profile/photos/SGP/botanic-gardens.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Paviliun putih Bandstand di tengah pepohonan kebun raya",
+          "caption": "Bandstand, Singapore Botanic Gardens",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bandstand,_Singapore_Botanic_Gardens_-_20060805.jpg",
+          "author": "Calvin Teo",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license": "CC BY-SA 3.0",
+          "deferred": false
+        },
+        {
+          "src": "/landing/profile/photos/SGP/maxwell.webp",
+          "width": 960,
+          "height": 540,
+          "alt": "Deretan kios dan meja makan di dalam Maxwell Food Centre",
+          "caption": "Ruang makan Maxwell Food Centre, Chinatown",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maxwell_Food_Centre,_2024_(06).jpg",
+          "author": "Bahnfrend",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/SGP/marina-bay.webp",
+          "width": 960,
+          "height": 602,
+          "alt": "Patung Merlion dan gedung-gedung pusat bisnis pada malam hari",
+          "caption": "Marina Bay dari arah Merlion Park",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SingaporeMarina.jpg",
+          "author": "Shahinmusthafa",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "license": "CC BY 4.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/SGP/chinatown-ruko.webp",
+          "width": 832,
+          "height": 468,
+          "alt": "Deretan ruko berfasad warna-warni di Chinatown dengan gedung tinggi di belakang",
+          "caption": "Ruko di kawasan Chinatown, Singapura",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:ChinatownSG.jpg",
+          "author": "Kueline Seria",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        }
+      ],
+      "map": {
+        "caption": "Penanda menunjukkan Singapore Botanic Gardens.",
+        "label": "Siluet Singapura dengan penanda Singapore Botanic Gardens",
+        "point": [
+          213.99,
+          192.68
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          },
+          {
+            "href": "https://whc.unesco.org/en/list/1483/maps/",
+            "label": "Koordinat · UNESCO World Heritage Centre"
+          }
+        ]
+      },
+      "hasIdentity": true,
+      "factLabels": [
+        "Bahasa resmi",
+        "Mata uang",
+        "Warisan dunia"
+      ],
+      "hasPhrase": true,
+      "hasPartialNotice": false
+    },
+    {
+      "id": "CYP",
+      "slug": "siprus",
+      "path": "/profil/siprus",
+      "status": 200,
+      "title": "Siprus · Sapa Asia",
+      "heading": "Siprus",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=CYP#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Siprus dengan penanda titik acuan di atlas",
+        "point": [
+          199.17,
+          148.17
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "LKA",
+      "slug": "sri-lanka",
+      "path": "/profil/sri-lanka",
+      "status": 200,
+      "title": "Sri Lanka · Sapa Asia",
+      "heading": "Sri Lanka",
+      "region": "Asia Selatan",
+      "back": "/landing/?negara=LKA#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Sri Lanka dengan penanda titik acuan di atlas",
+        "point": [
+          215.99,
+          167.56
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "SYR",
+      "slug": "suriah",
+      "path": "/profil/suriah",
+      "status": 200,
+      "title": "Suriah · Sapa Asia",
+      "heading": "Suriah",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=SYR#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Suriah dengan penanda titik acuan di atlas",
+        "point": [
+          190.64,
+          141.31
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "TJK",
+      "slug": "tajikistan",
+      "path": "/profil/tajikistan",
+      "status": 200,
+      "title": "Tajikistan · Sapa Asia",
+      "heading": "Tajikistan",
+      "region": "Asia Tengah",
+      "back": "/landing/?negara=TJK#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Tajikistan dengan penanda titik acuan di atlas",
+        "point": [
+          275.25,
+          185.08
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "THA",
+      "slug": "thailand",
+      "path": "/profil/thailand",
+      "status": 200,
+      "title": "Thailand · Sapa Asia",
+      "heading": "Thailand",
+      "region": "Asia Tenggara",
+      "back": "/landing/?negara=THA#tujuan",
+      "hasSilhouette": true,
+      "sections": [
+        "tempat",
+        "budaya",
+        "frasa"
+      ],
+      "summary": "Telusuri stupa Ayutthaya dan kepala arca Buddha di sela akar pohon, lalu kenali makna air dalam perayaan Songkran.",
+      "statusLabel": "complete",
+      "photos": [
+        {
+          "src": "/landing/profile/photos/THA/wat-phra-si-sanphet.webp",
+          "width": 960,
+          "height": 641,
+          "alt": "Dua stupa batu Wat Phra Si Sanphet dilihat dari bawah dengan latar langit biru",
+          "caption": "Stupa Wat Phra Si Sanphet, Ayutthaya, 2018",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Phra_Si_Sanphet_Ayutthaya,_Thailand.jpg",
+          "author": "Ananyut Maneechan",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": false
+        },
+        {
+          "src": "/landing/profile/photos/THA/wat-mahathat.webp",
+          "width": 840,
+          "height": 560,
+          "alt": "Kepala arca Buddha dari batu di antara akar-akar pohon",
+          "caption": "Kepala arca Buddha di Wat Mahathat, Ayutthaya, 2013",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stone_Buddha_covered_in_tree_roots.jpg",
+          "author": "Mufaddal Abdul Hussain",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license": "CC BY-SA 3.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/THA/songkran-ayutthaya.webp",
+          "width": 768,
+          "height": 512,
+          "alt": "Kerumunan peserta Songkran saling memercikkan air di sekitar kendaraan dan tenda",
+          "caption": "Percikan air saat Songkran di Ayutthaya, 13 April 2013",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Songkran_1_-_Ayutthaya.jpg",
+          "author": "JJ Harrison",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license": "CC BY-SA 3.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/THA/wat-chaiwatthanaram.webp",
+          "width": 960,
+          "height": 595,
+          "alt": "Menara utama Wat Chaiwatthanaram diterangi lampu di antara menara-menara yang lebih kecil",
+          "caption": "Wat Chaiwatthanaram saat senja, tepi Sungai Chao Phraya, 2018",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram,_Ayutthaya,_Thailand.jpg",
+          "author": "Stefan Fussan",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "license": "CC BY-SA 2.0",
+          "deferred": true
+        }
+      ],
+      "map": {
+        "caption": "Penanda menunjukkan Kota Bersejarah Ayutthaya.",
+        "label": "Siluet Thailand dengan penanda Kota Bersejarah Ayutthaya",
+        "point": [
+          205.65,
+          129.48
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          },
+          {
+            "href": "https://whc.unesco.org/en/list/576/maps/",
+            "label": "Koordinat · UNESCO World Heritage Centre"
+          }
+        ]
+      },
+      "hasIdentity": true,
+      "factLabels": [
+        "Ibu kota",
+        "Bahasa resmi",
+        "Mata uang"
+      ],
+      "hasPhrase": true,
+      "hasPartialNotice": false
+    },
+    {
+      "id": "TLS",
+      "slug": "timor-leste",
+      "path": "/profil/timor-leste",
+      "status": 200,
+      "title": "Timor-Leste · Sapa Asia",
+      "heading": "Timor-Leste",
+      "region": "Asia Tenggara",
+      "back": "/landing/?negara=TLS#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Timor-Leste dengan penanda titik acuan di atlas",
+        "point": [
+          240.96,
+          148.33
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "TUR",
+      "slug": "turki",
+      "path": "/profil/turki",
+      "status": 200,
+      "title": "Turki · Sapa Asia",
+      "heading": "Turki",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=TUR#tujuan",
+      "hasSilhouette": true,
+      "sections": [
+        "tempat",
+        "budaya",
+        "frasa"
+      ],
+      "summary": "Di Istanbul, kubah dan menara semenanjung bersejarah terlihat dari seberang perairan. Ikuti jalur dari Menara Galata ke Sultanahmet dan Kapalıçarşı, lalu siapkan sapaan singkat dalam bahasa Turki.",
+      "statusLabel": "complete",
+      "photos": [
+        {
+          "src": "/landing/profile/photos/TUR/feri-kadikoy.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Feri Şehir Hatları jalur Kadıköy melintas di Bosporus",
+          "caption": "Feri jalur Kadıköy di Bosporus, Istanbul",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sehir_Hatlari_ferry_Kadikoy_on_the_Bosphorus,_Istanbul_-_Tarik_Kaan_Muslu.jpg",
+          "author": "Tarik Kaan Muslu",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0",
+          "deferred": false
+        },
+        {
+          "src": "/landing/profile/photos/TUR/istanbul-galata.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Kubah Hagia Sophia dan Masjid Sultan Ahmed terlihat dari Menara Galata",
+          "caption": "Siluet semenanjung bersejarah Istanbul dari Menara Galata",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Hagia_Sophia_and_the_Blue_Mosque_from_the_Galata_Tower_(1).jpg",
+          "author": "© José Luiz Bernardes Ribeiro",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license": "CC BY-SA 3.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/TUR/kapali-carsi.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Gerbang masuk Kapalıçarşı di Istanbul",
+          "caption": "Pintu masuk Grand Bazaar, Istanbul",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kapal%C4%B1_%C3%87ar%C5%9F%C4%B1.jpg",
+          "author": "Pamukova Haber",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/TUR/masjid-sultan-ahmed.webp",
+          "width": 960,
+          "height": 768,
+          "alt": "Halaman Masjid Sultan Ahmed dikelilingi arkade berkubah",
+          "caption": "Halaman Masjid Sultan Ahmed, Sultanahmet",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:SultanAhmetMosqueCourtyard.jpg",
+          "author": "Edal Anton Lefterov",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license": "CC BY-SA 3.0",
+          "deferred": true
+        }
+      ],
+      "map": {
+        "caption": "Penanda menunjukkan Sultanahmet, Istanbul.",
+        "label": "Siluet Turki dengan penanda Sultanahmet, Istanbul",
+        "point": [
+          97.21,
+          98.24
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          },
+          {
+            "href": "https://whc.unesco.org/en/list/0356/maps/",
+            "label": "Koordinat · UNESCO World Heritage Centre"
+          }
+        ]
+      },
+      "hasIdentity": true,
+      "factLabels": [
+        "Ibu kota",
+        "Bahasa resmi",
+        "Mata uang"
+      ],
+      "hasPhrase": true,
+      "hasPartialNotice": false
+    },
+    {
+      "id": "TKM",
+      "slug": "turkmenistan",
+      "path": "/profil/turkmenistan",
+      "status": 200,
+      "title": "Turkmenistan · Sapa Asia",
+      "heading": "Turkmenistan",
+      "region": "Asia Tengah",
+      "back": "/landing/?negara=TKM#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Turkmenistan dengan penanda titik acuan di atlas",
+        "point": [
+          199.6,
+          123.03
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "ARE",
+      "slug": "uni-emirat-arab",
+      "path": "/profil/uni-emirat-arab",
+      "status": 200,
+      "title": "Uni Emirat Arab · Sapa Asia",
+      "heading": "Uni Emirat Arab",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=ARE#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Uni Emirat Arab dengan penanda titik acuan di atlas",
+        "point": [
+          254.93,
+          209.22
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "UZB",
+      "slug": "uzbekistan",
+      "path": "/profil/uzbekistan",
+      "status": 200,
+      "title": "Uzbekistan · Sapa Asia",
+      "heading": "Uzbekistan",
+      "region": "Asia Tengah",
+      "back": "/landing/?negara=UZB#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Uzbekistan dengan penanda titik acuan di atlas",
+        "point": [
+          208.42,
+          141.09
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "VNM",
+      "slug": "vietnam",
+      "path": "/profil/vietnam",
+      "status": 200,
+      "title": "Vietnam · Sapa Asia",
+      "heading": "Vietnam",
+      "region": "Asia Tenggara",
+      "back": "/landing/?negara=VNM#tujuan",
+      "hasSilhouette": true,
+      "sections": [
+        "tempat",
+        "budaya",
+        "frasa"
+      ],
+      "summary": "Susuri tepi Sungai Thu Bồn menuju Chùa Cầu, jembatan beratap di kota tua Hội An. Saat malam, lampion mewarnai deretan rumah toko.",
+      "statusLabel": "complete",
+      "photos": [
+        {
+          "src": "/landing/profile/photos/VNM/thu-bon.webp",
+          "width": 960,
+          "height": 558,
+          "alt": "Deretan rumah beratap genteng dan pepohonan memantul di permukaan Sungai Thu Bồn",
+          "caption": "Tepi Sungai Thu Bồn dari Jembatan Hồng Lãnh, Hội An",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-01.jpg",
+          "author": "© Steffen Schmitz (Carschten) / Wikimedia Commons",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": false
+        },
+        {
+          "src": "/landing/profile/photos/VNM/chua-cau.webp",
+          "width": 848,
+          "height": 636,
+          "alt": "Jembatan beratap genteng di atas saluran yang dikelilingi dinding batu dan bangunan kuning",
+          "caption": "Chùa Cầu setelah pemugaran 2024",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_03.jpg",
+          "author": "Chainwit.",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "license": "CC BY 4.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/VNM/toko-lampion.webp",
+          "width": 768,
+          "height": 576,
+          "alt": "Lampion menyala dengan warna dan motif berbeda tergantung rapat di sebuah toko",
+          "caption": "Toko lampion saat festival bulan purnama di Hội An",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lantern_Shop_in_Hoi_An_1.jpg",
+          "author": "Christophe95",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/VNM/hoi-an-malam.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Cahaya lampion dan papan kedai memantul di air di depan deretan bangunan pada malam hari",
+          "caption": "Kedai di kota tua Hội An pada malam hari",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-12-20_Hoi_An_Old_Town_at_night_1.jpg",
+          "author": "Alexkom000",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "license": "CC BY 4.0",
+          "deferred": true
+        }
+      ],
+      "map": {
+        "caption": "Penanda menunjukkan Kota tua Hội An, Đà Nẵng.",
+        "label": "Siluet Vietnam dengan penanda Kota tua Hội An, Đà Nẵng",
+        "point": [
+          258.25,
+          151.29
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          },
+          {
+            "href": "https://whc.unesco.org/en/list/948/maps/",
+            "label": "Koordinat · UNESCO World Heritage Centre"
+          }
+        ]
+      },
+      "hasIdentity": true,
+      "factLabels": [
+        "Ibu kota",
+        "Bahasa resmi",
+        "Mata uang"
+      ],
+      "hasPhrase": true,
+      "hasPartialNotice": false
+    },
+    {
+      "id": "YEM",
+      "slug": "yaman",
+      "path": "/profil/yaman",
+      "status": 200,
+      "title": "Yaman · Sapa Asia",
+      "heading": "Yaman",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=YEM#tujuan",
+      "hasSilhouette": true,
+      "sections": [],
+      "summary": "",
+      "statusLabel": "partial",
+      "photos": [],
+      "map": {
+        "caption": "Penanda menunjukkan titik acuan di atlas.",
+        "label": "Siluet Yaman dengan penanda titik acuan di atlas",
+        "point": [
+          136.34,
+          157.33
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          }
+        ]
+      },
+      "hasIdentity": false,
+      "factLabels": [],
+      "hasPhrase": false,
+      "hasPartialNotice": true
+    },
+    {
+      "id": "JOR",
+      "slug": "yordania",
+      "path": "/profil/yordania",
+      "status": 200,
+      "title": "Yordania · Sapa Asia",
+      "heading": "Yordania",
+      "region": "Asia Barat",
+      "back": "/landing/?negara=JOR#tujuan",
+      "hasSilhouette": true,
+      "sections": [
+        "tempat",
+        "budaya",
+        "frasa"
+      ],
+      "summary": "Masuk ke Petra melalui celah batu Siq hingga fasad Al-Khazneh terbuka di hadapanmu. Lalu kenali mansaf sebagai hidangan berbagi dan pelajari satu sapaan Arab yang lazim di Yordania.",
+      "statusLabel": "complete",
+      "photos": [
+        {
+          "src": "/landing/profile/photos/JOR/al-khazneh.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Detail fasad Al-Khazneh pada tebing batu pasir di Petra",
+          "caption": "Al-Khazneh, Petra",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg",
+          "author": "© Vyacheslav Argenberg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "license": "CC BY 4.0",
+          "deferred": false
+        },
+        {
+          "src": "/landing/profile/photos/JOR/siq-petra.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Lapisan batu pasir pada dinding celah Siq di Petra",
+          "caption": "Dinding batu pasir Siq, Petra",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Siq_in_Petra.jpg",
+          "author": "Boris Debic",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/JOR/mansaf-amman.webp",
+          "width": 750,
+          "height": 750,
+          "alt": "Mansaf dengan nasi, daging domba, dan taburan kacang",
+          "caption": "Mansaf dengan daging domba dan jameed, Amman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mansaf,_the_traditional_dish_of_Jordan.jpg",
+          "author": "Jktab",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license": "CC BY-SA 4.0",
+          "deferred": true
+        },
+        {
+          "src": "/landing/profile/photos/JOR/amman-dari-citadel.webp",
+          "width": 960,
+          "height": 640,
+          "alt": "Bangunan Amman di perbukitan, terlihat dari Citadel",
+          "caption": "Pemandangan Amman dari Citadel, 2005",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amman.jpg",
+          "author": "David Bjorgen",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license": "CC BY-SA 3.0",
+          "deferred": true
+        }
+      ],
+      "map": {
+        "caption": "Penanda menunjukkan Petra.",
+        "label": "Siluet Yordania dengan penanda Petra",
+        "point": [
+          140.47,
+          202.72
+        ],
+        "sources": [
+          {
+            "href": "https://www.naturalearthdata.com/about/terms-of-use/",
+            "label": "Peta · Natural Earth"
+          },
+          {
+            "href": "https://whc.unesco.org/document/218288#page=2",
+            "label": "Koordinat · UNESCO World Heritage Centre"
+          }
+        ]
+      },
+      "hasIdentity": true,
+      "factLabels": [
+        "Ibu kota",
+        "Bahasa resmi",
+        "Mata uang"
+      ],
+      "hasPhrase": true,
+      "hasPartialNotice": false
+    }
+  ],
+  "editorialMaps": 9,
+  "fallbackMaps": 39,
+  "missing": {
+    "path": "/profil/negara-tidak-terdaftar",
+    "status": 404
+  },
+  "assets": [
+    {
+      "path": "/landing/profile/photos/IDN/borobudur.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 179900
+    },
+    {
+      "path": "/landing/profile/photos/IDN/relief.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 111648
+    },
+    {
+      "path": "/landing/profile/photos/IDN/batik-tulis.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 112170
+    },
+    {
+      "path": "/landing/profile/photos/IDN/malioboro.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 112624
+    },
+    {
+      "path": "/landing/profile/asakusa.jpg",
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 209162
+    },
+    {
+      "path": "/landing/profile/photos/JPN/nakamise.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 124270
+    },
+    {
+      "path": "/landing/profile/photos/JPN/senso-ji.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 121012
+    },
+    {
+      "path": "/landing/profile/photos/JPN/sumida.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 105106
+    },
+    {
+      "path": "/landing/profile/photos/KOR/gyeonghoeru.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 54806
+    },
+    {
+      "path": "/landing/profile/photos/KOR/gwanghwamun.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 75204
+    },
+    {
+      "path": "/landing/profile/photos/KOR/penjaga-istana.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 86826
+    },
+    {
+      "path": "/landing/profile/photos/KOR/bukchon.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 123960
+    },
+    {
+      "path": "/landing/profile/photos/MYS/dataran-merah.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 161928
+    },
+    {
+      "path": "/landing/profile/photos/MYS/sungai-melaka.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 122648
+    },
+    {
+      "path": "/landing/profile/photos/MYS/museum-baba-nyonya.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 122598
+    },
+    {
+      "path": "/landing/profile/photos/MYS/jonker-walk.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 124886
+    },
+    {
+      "path": "/landing/profile/photos/SGP/botanic-gardens.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 136164
+    },
+    {
+      "path": "/landing/profile/photos/SGP/maxwell.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 119804
+    },
+    {
+      "path": "/landing/profile/photos/SGP/marina-bay.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 108820
+    },
+    {
+      "path": "/landing/profile/photos/SGP/chinatown-ruko.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 121662
+    },
+    {
+      "path": "/landing/profile/photos/THA/wat-phra-si-sanphet.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 117430
+    },
+    {
+      "path": "/landing/profile/photos/THA/wat-mahathat.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 116942
+    },
+    {
+      "path": "/landing/profile/photos/THA/songkran-ayutthaya.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 122712
+    },
+    {
+      "path": "/landing/profile/photos/THA/wat-chaiwatthanaram.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 123046
+    },
+    {
+      "path": "/landing/profile/photos/TUR/feri-kadikoy.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 143124
+    },
+    {
+      "path": "/landing/profile/photos/TUR/istanbul-galata.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 115094
+    },
+    {
+      "path": "/landing/profile/photos/TUR/kapali-carsi.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 119552
+    },
+    {
+      "path": "/landing/profile/photos/TUR/masjid-sultan-ahmed.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 117076
+    },
+    {
+      "path": "/landing/profile/photos/VNM/thu-bon.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 105772
+    },
+    {
+      "path": "/landing/profile/photos/VNM/chua-cau.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 117290
+    },
+    {
+      "path": "/landing/profile/photos/VNM/toko-lampion.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 105042
+    },
+    {
+      "path": "/landing/profile/photos/VNM/hoi-an-malam.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 113262
+    },
+    {
+      "path": "/landing/profile/photos/JOR/al-khazneh.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 158252
+    },
+    {
+      "path": "/landing/profile/photos/JOR/siq-petra.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 123016
+    },
+    {
+      "path": "/landing/profile/photos/JOR/mansaf-amman.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 139324
+    },
+    {
+      "path": "/landing/profile/photos/JOR/amman-dari-citadel.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 120988
+    },
+    {
+      "path": "/landing/profile/profile.css",
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "bytes": 14404
+    },
+    {
+      "path": "/landing/media/fonts/instrument-serif.woff2",
+      "status": 200,
+      "mime": "font/woff2",
+      "bytes": 21032
+    },
+    {
+      "path": "/landing/media/fonts/dm-sans.woff2",
+      "status": 200,
+      "mime": "font/woff2",
+      "bytes": 36932
+    }
+  ],
+  "editorialComplete": 9,
+  "editorialPartial": 39,
+  "editorialPhotos": 36
+}

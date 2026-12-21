@@ -1,0 +1,420 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "name": "desktop",
+    "browser": "159.0.8154.6",
+    "faults": [],
+    "openingTime": {
+      "open": 262.20000000006985,
+      "done": 1689.2000000000698
+    },
+    "afterClose": {
+      "x": 911.8629444031761,
+      "y": 466.93990437044437,
+      "projected": {
+        "x": 843.4828319651483,
+        "y": 466.6536265712744
+      },
+      "pin": 0,
+      "modelPin": {
+        "x": 648.7834590394986,
+        "y": 691.516232407206
+      },
+      "scrolled": 1648,
+      "canvasY": 76,
+      "hit": null,
+      "target": "world-canvas",
+      "hover": false,
+      "progress": "1.0000"
+    },
+    "afterSettled": {
+      "x": 911.8629444031761,
+      "y": 466.93990437044437,
+      "projected": {
+        "x": 910.8698565265416,
+        "y": 466.93978803761354
+      },
+      "pin": 714.34375,
+      "modelPin": {
+        "x": 736.3544069196894,
+        "y": 671.2788752575975
+      },
+      "scrolled": 1648,
+      "canvasY": 76,
+      "hit": "JPN",
+      "target": "world-canvas",
+      "hover": true,
+      "progress": "1.0000"
+    },
+    "pass": true,
+    "ms": 22605
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "name": "mobile",
+    "touch": true,
+    "browser": "159.0.8154.6",
+    "faults": [],
+    "openingTime": {
+      "open": 797.0999999999767,
+      "done": 2775.1999999999534
+    },
+    "afterClose": {
+      "x": 261.49535341698106,
+      "y": 429.8777999370752,
+      "projected": {
+        "x": 208.85395320054684,
+        "y": 340.9599907003653
+      },
+      "pin": 0,
+      "modelPin": {
+        "x": 36.89559855879807,
+        "y": 517.9738428470325
+      },
+      "scrolled": 1496,
+      "canvasY": 64,
+      "hit": null,
+      "target": "world-canvas",
+      "hover": false,
+      "progress": "1.0000"
+    },
+    "afterSettled": {
+      "x": 261.49535341698106,
+      "y": 429.8777999370752,
+      "projected": {
+        "x": 261.48934234777386,
+        "y": 428.65607275586297
+      },
+      "pin": 171.734375,
+      "modelPin": {
+        "x": 193.74134497382494,
+        "y": 502.9721054587522
+      },
+      "scrolled": 1496,
+      "canvasY": 64,
+      "hit": "JPN",
+      "target": "world-canvas",
+      "hover": false,
+      "progress": "1.0000"
+    },
+    "touchGrid": [
+      {
+        "x": 263,
+        "y": 427
+      },
+      {
+        "x": 264,
+        "y": 427
+      },
+      {
+        "x": 261,
+        "y": 428
+      },
+      {
+        "x": 262,
+        "y": 428
+      },
+      {
+        "x": 263,
+        "y": 428
+      },
+      {
+        "x": 264,
+        "y": 428
+      },
+      {
+        "x": 259,
+        "y": 429
+      },
+      {
+        "x": 260,
+        "y": 429
+      },
+      {
+        "x": 261,
+        "y": 429
+      },
+      {
+        "x": 262,
+        "y": 429
+      },
+      {
+        "x": 263,
+        "y": 429
+      },
+      {
+        "x": 264,
+        "y": 429
+      },
+      {
+        "x": 259,
+        "y": 430
+      },
+      {
+        "x": 260,
+        "y": 430
+      },
+      {
+        "x": 261,
+        "y": 430
+      },
+      {
+        "x": 262,
+        "y": 430
+      },
+      {
+        "x": 263,
+        "y": 430
+      },
+      {
+        "x": 264,
+        "y": 430
+      },
+      {
+        "x": 259,
+        "y": 431
+      },
+      {
+        "x": 260,
+        "y": 431
+      },
+      {
+        "x": 261,
+        "y": 431
+      },
+      {
+        "x": 262,
+        "y": 431
+      },
+      {
+        "x": 263,
+        "y": 431
+      },
+      {
+        "x": 264,
+        "y": 431
+      },
+      {
+        "x": 259,
+        "y": 432
+      },
+      {
+        "x": 260,
+        "y": 432
+      },
+      {
+        "x": 261,
+        "y": 432
+      },
+      {
+        "x": 262,
+        "y": 432
+      },
+      {
+        "x": 263,
+        "y": 432
+      },
+      {
+        "x": 264,
+        "y": 432
+      }
+    ],
+    "tapTrace": [
+      {
+        "name": "pointerdown",
+        "x": 261.495361328125,
+        "y": 429.8778076171875,
+        "id": "world-canvas",
+        "primary": true,
+        "button": 0,
+        "hit": "JPN"
+      },
+      {
+        "name": "pointerup",
+        "x": 261.495361328125,
+        "y": 429.8778076171875,
+        "id": "world-canvas",
+        "primary": true,
+        "button": 0,
+        "hit": "JPN"
+      },
+      {
+        "name": "pointerleave",
+        "x": 261.495361328125,
+        "y": 429.8778076171875,
+        "id": "world-canvas",
+        "primary": true,
+        "button": 0,
+        "hit": "JPN"
+      },
+      {
+        "name": "pointerleave",
+        "x": 261.495361328125,
+        "y": 429.8778076171875,
+        "id": "",
+        "primary": true,
+        "button": 0,
+        "hit": "JPN"
+      },
+      {
+        "name": "pointerleave",
+        "x": 261.495361328125,
+        "y": 429.8778076171875,
+        "id": "world-stage",
+        "primary": true,
+        "button": 0,
+        "hit": "JPN"
+      },
+      {
+        "name": "pointerleave",
+        "x": 261.495361328125,
+        "y": 429.8778076171875,
+        "id": "world-story",
+        "primary": true,
+        "button": 0,
+        "hit": "JPN"
+      },
+      {
+        "name": "pointerleave",
+        "x": 261.495361328125,
+        "y": 429.8778076171875,
+        "id": "",
+        "primary": true,
+        "button": 0,
+        "hit": "JPN"
+      },
+      {
+        "name": "pointerleave",
+        "x": 261.495361328125,
+        "y": 429.8778076171875,
+        "id": "",
+        "primary": true,
+        "button": 0,
+        "hit": "JPN"
+      },
+      {
+        "name": "pointerleave",
+        "x": 261.495361328125,
+        "y": 429.8778076171875,
+        "id": "",
+        "primary": true,
+        "button": 0,
+        "hit": "JPN"
+      },
+      {
+        "name": "pointerleave",
+        "x": 261.495361328125,
+        "y": 429.8778076171875,
+        "primary": true,
+        "button": 0,
+        "hit": "JPN"
+      },
+      {
+        "name": "click",
+        "x": 262,
+        "y": 430,
+        "id": "country-preview",
+        "primary": false,
+        "button": 0,
+        "hit": "JPN"
+      },
+      {
+        "name": "pointerleave",
+        "x": 185.5,
+        "y": 574.3099975585938,
+        "id": "world-canvas",
+        "primary": true,
+        "button": -1,
+        "hit": null
+      },
+      {
+        "name": "pointerleave",
+        "x": 185.5,
+        "y": 574.3099975585938,
+        "id": "",
+        "primary": true,
+        "button": -1,
+        "hit": null
+      },
+      {
+        "name": "pointerleave",
+        "x": 185.5,
+        "y": 574.3099975585938,
+        "id": "world-stage",
+        "primary": true,
+        "button": -1,
+        "hit": null
+      },
+      {
+        "name": "pointerleave",
+        "x": 185.5,
+        "y": 574.3099975585938,
+        "id": "world-story",
+        "primary": true,
+        "button": -1,
+        "hit": null
+      },
+      {
+        "name": "pointerleave",
+        "x": 185.5,
+        "y": 574.3099975585938,
+        "id": "",
+        "primary": true,
+        "button": -1,
+        "hit": null
+      }
+    ],
+    "pass": true,
+    "ms": 14838
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "name": "reduced",
+    "reduced": true,
+    "browser": "159.0.8154.6",
+    "faults": [],
+    "openingTime": {
+      "done": 545.3000000000466
+    },
+    "afterClose": {
+      "x": 536.1196418740917,
+      "y": 527.3023817341716,
+      "projected": {
+        "x": 363.7786805961882,
+        "y": 372.2285962845555
+      },
+      "pin": 0,
+      "modelPin": null,
+      "scrolled": 1920,
+      "canvasY": 64,
+      "hit": null,
+      "target": "world-canvas",
+      "hover": false,
+      "progress": "1.0000"
+    },
+    "afterSettled": {
+      "x": 536.1196418740917,
+      "y": 527.3023817341716,
+      "projected": {
+        "x": 536.1196418740917,
+        "y": 527.3023817341716
+      },
+      "pin": 375.25,
+      "modelPin": {
+        "x": 397.25852979665274,
+        "y": 684.0092020481396
+      },
+      "scrolled": 1920,
+      "canvasY": 64,
+      "hit": "JPN",
+      "target": "world-canvas",
+      "hover": true,
+      "progress": "1.0000"
+    },
+    "pass": true,
+    "ms": 9785
+  }
+]

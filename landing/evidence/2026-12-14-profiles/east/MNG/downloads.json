@@ -1,0 +1,66 @@
+[
+  {
+    "id": "orkhon-lead",
+    "source": "https://commons.wikimedia.org/wiki/File:202408_Orkhon_Valley_01.jpg",
+    "assetSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/202408_Orkhon_Valley_01.jpg/960px-202408_Orkhon_Valley_01.jpg",
+    "sourceDimensions": [
+      960,
+      640
+    ],
+    "dimensions": [
+      960,
+      640
+    ],
+    "bytes": 145576,
+    "sha256": "603e46759cbdfa4a29a43cdc69aac17e3870f403508ce5068b424bdc375d7a07",
+    "failedCandidates": []
+  },
+  {
+    "id": "erdene",
+    "source": "https://commons.wikimedia.org/wiki/File:ErdeneZuuMonasteryMongolia.JPG",
+    "assetSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/ErdeneZuuMonasteryMongolia.JPG/960px-ErdeneZuuMonasteryMongolia.JPG",
+    "sourceDimensions": [
+      960,
+      720
+    ],
+    "dimensions": [
+      960,
+      720
+    ],
+    "bytes": 109160,
+    "sha256": "61f80e41998c4d51ffcd9c574921be9b7356a2fbf94862ae8b7391ef45b7194e",
+    "failedCandidates": []
+  },
+  {
+    "id": "morin",
+    "source": "https://commons.wikimedia.org/wiki/File:Morin_Khuur_performance_in_Ulaanbaatar.jpg",
+    "assetSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Morin_Khuur_performance_in_Ulaanbaatar.jpg/960px-Morin_Khuur_performance_in_Ulaanbaatar.jpg",
+    "sourceDimensions": [
+      960,
+      640
+    ],
+    "dimensions": [
+      800,
+      533
+    ],
+    "bytes": 118266,
+    "sha256": "650b5ae4e440eda35f27d13470e2697f71d447140637650b103ef98060a29dba",
+    "failedCandidates": []
+  },
+  {
+    "id": "erdene-gate",
+    "source": "https://commons.wikimedia.org/wiki/File:Erdene_Zuu_1.JPG",
+    "assetSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Erdene_Zuu_1.JPG/960px-Erdene_Zuu_1.JPG",
+    "sourceDimensions": [
+      960,
+      720
+    ],
+    "dimensions": [
+      960,
+      720
+    ],
+    "bytes": 118332,
+    "sha256": "a32a1cb7d2fbfcaea0b11ec616bb030a253f4b66889aa1adc015031593845d1f",
+    "failedCandidates": []
+  }
+]

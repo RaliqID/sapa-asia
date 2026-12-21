@@ -1,0 +1,91 @@
+{
+  "viewport": {
+    "width": 667,
+    "height": 375
+  },
+  "url": "http://127.0.0.1:45638/landing/",
+  "browser": "159.0.8154.6",
+  "touch": true,
+  "fallback": true,
+  "status": "PASS",
+  "checks": {
+    "worldState": "poster",
+    "hero": {
+      "src": "/landing/media/nara-wave.webp",
+      "width": 76,
+      "paintedTop": 73.65625,
+      "paintedBottom": 145.254150390625,
+      "bubbleTop": 140.390625,
+      "bubbleBottom": 199.375,
+      "viewportHeight": 375,
+      "documentWidth": 667,
+      "viewportWidth": 667
+    },
+    "step1": {
+      "src": "/landing/media/nara-wave.webp",
+      "width": 96,
+      "paintedTop": 262.125,
+      "paintedBottom": 352.564453125,
+      "bubbleTop": 150.953125,
+      "bubbleBottom": 361,
+      "viewportHeight": 375,
+      "documentWidth": 667,
+      "viewportWidth": 667
+    },
+    "portraitOpensTour": true,
+    "liveTourBody": "polite, atomic",
+    "fallbackHimalaya": "Himalaya membentang di Asia Selatan. Dari sini, kita lanjut memilih negara tempat kita mau singgah.",
+    "step2": {
+      "src": "/landing/media/nara-peak.webp",
+      "width": 96,
+      "paintedTop": 262.125,
+      "paintedBottom": 352.564453125,
+      "bubbleTop": 150.953125,
+      "bubbleBottom": 361,
+      "viewportHeight": 375,
+      "documentWidth": 667,
+      "viewportWidth": 667
+    },
+    "bubbleReopensTour": true,
+    "fallbackCountryChoice": "Pakai tombol Cari negara di atas. Kita juga bisa langsung singgah ke Indonesia.",
+    "step3": {
+      "src": "/landing/media/nara-map.webp",
+      "width": 96,
+      "paintedTop": 262.125,
+      "paintedBottom": 354,
+      "bubbleTop": 98.953125,
+      "bubbleBottom": 361,
+      "viewportHeight": 375,
+      "documentWidth": 667,
+      "viewportWidth": 667
+    },
+    "nestedCountrySearch": "The highlighted search opens and returns focus without closing the tour",
+    "nestedCountryPreview": "Indonesia opens and returns focus to the tour on Escape",
+    "step4": {
+      "src": "/landing/media/nara-stamp.webp",
+      "width": 96,
+      "paintedTop": 262.125,
+      "paintedBottom": 351.12890625,
+      "bubbleTop": 150.953125,
+      "bubbleBottom": 361,
+      "viewportHeight": 375,
+      "documentWidth": 667,
+      "viewportWidth": 667
+    },
+    "completed": "Focus moves to the expedition and completion is stored",
+    "replay": "Completed state survives reload and manual replay opens stage 1"
+  },
+  "errors": [],
+  "expectedWebGLErrors": [
+    "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+    "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+    "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+    "THREE.WebGLRenderer: Error creating WebGL context.",
+    "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+    "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+    "THREE.WebGLRenderer: Error creating WebGL context."
+  ],
+  "failedRequests": []
+}

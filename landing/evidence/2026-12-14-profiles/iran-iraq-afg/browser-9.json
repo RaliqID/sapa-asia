@@ -1,0 +1,662 @@
+{
+  "origin": "http://127.0.0.1:62384",
+  "results": [
+    {
+      "id": "AFG",
+      "name": "Afganistan",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3849,
+      "title": "Afganistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/AFG/afg-valley.webp",
+          "width": 960,
+          "height": 649,
+          "declared": [
+            960,
+            649
+          ],
+          "alt": "Ladang, deretan pohon, dan permukiman di Lembah Bamiyan dengan pegunungan bersalju di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/AFG/afg-niche.webp",
+          "width": 740,
+          "height": 555,
+          "declared": [
+            740,
+            555
+          ],
+          "alt": "Perancah memenuhi ceruk tinggi yang dipahat pada tebing batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Western_Buddha_Niche_Bamyan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/AFG/afg-mural.webp",
+          "width": 960,
+          "height": 691,
+          "declared": [
+            960,
+            691
+          ],
+          "alt": "Lukisan berwarna pada lengkung ceruk di atas pahatan lipatan jubah patung Buddha",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Mural_of_the_Sun_God_riding_his_golden_chariot,_over_the_head_of_the_smaller_38_meter_Eastern_Buddha.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/AFG/afg-fort.webp",
+          "width": 840,
+          "height": 560,
+          "declared": [
+            840,
+            560
+          ],
+          "alt": "Sisa menara dan dinding benteng di atas lereng menghadap lahan pertanian",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:14-_Gholghola_Wall.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=AFG#tujuan"
+    },
+    {
+      "id": "IRQ",
+      "name": "Irak",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3964,
+      "title": "Irak",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/IRQ/irq-gate2.webp",
+          "width": 960,
+          "height": 663,
+          "declared": [
+            960,
+            663
+          ],
+          "alt": "Dinding bata biru dengan relief binatang mengapit lengkung gerbang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Replicas_of_the_Ishtar_Gate_in_Babylon_2016_2.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRQ/irq-road.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Dinding bata berwarna pasir dan gerbang lengkung di tepi jalur",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Processional_Way_in_2016,_Babylon.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRQ/irq-fish.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Ikan yang dibelah disandarkan mengitari bara api pada panggangan bundar",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Masgouf_(30364994954).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRQ/irq-tigris.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Perahu berderet di tepi Tigris dengan gedung Baghdad di kedua sisi sungai",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sunset_in_Baghdad,_Iraq.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=IRQ#tujuan"
+    },
+    {
+      "id": "IRN",
+      "name": "Iran",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3786,
+      "title": "Iran",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/IRN/irn-sunset.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Siluet gerbang dan tiang batu Persepolis di depan langit jingga",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Persepolis_sunset.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-apadana.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Tangga dan dinding berelief di bawah pelindung beratap pada sisi timur Apadana",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:The_monumental_eastern_stairway_of_the_Apadana_adorned_with_registers_of_relief_sculpture_(32836019247).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-haft.webp",
+          "width": 555,
+          "height": 740,
+          "declared": [
+            555,
+            740
+          ],
+          "alt": "Tunas hijau, lilin, dan buku terbuka tersusun di atas kain dengan latar karpet",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Haft_Sin_on_the_occasion_of_Eid_in_Iran.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-pillars.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tiga tiang batu berdiri di atas teras Persepolis dengan perbukitan di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Columns_in_Persepolis.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=IRN#tujuan"
+    },
+    {
+      "id": "AFG",
+      "name": "Afganistan",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2789,
+      "title": "Afganistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/AFG/afg-valley.webp",
+          "width": 960,
+          "height": 649,
+          "declared": [
+            960,
+            649
+          ],
+          "alt": "Ladang, deretan pohon, dan permukiman di Lembah Bamiyan dengan pegunungan bersalju di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/AFG/afg-niche.webp",
+          "width": 740,
+          "height": 555,
+          "declared": [
+            740,
+            555
+          ],
+          "alt": "Perancah memenuhi ceruk tinggi yang dipahat pada tebing batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Western_Buddha_Niche_Bamyan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/AFG/afg-mural.webp",
+          "width": 960,
+          "height": 691,
+          "declared": [
+            960,
+            691
+          ],
+          "alt": "Lukisan berwarna pada lengkung ceruk di atas pahatan lipatan jubah patung Buddha",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Mural_of_the_Sun_God_riding_his_golden_chariot,_over_the_head_of_the_smaller_38_meter_Eastern_Buddha.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/AFG/afg-fort.webp",
+          "width": 840,
+          "height": 560,
+          "declared": [
+            840,
+            560
+          ],
+          "alt": "Sisa menara dan dinding benteng di atas lereng menghadap lahan pertanian",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:14-_Gholghola_Wall.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=AFG#tujuan"
+    },
+    {
+      "id": "IRQ",
+      "name": "Irak",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2873,
+      "title": "Irak",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/IRQ/irq-gate2.webp",
+          "width": 960,
+          "height": 663,
+          "declared": [
+            960,
+            663
+          ],
+          "alt": "Dinding bata biru dengan relief binatang mengapit lengkung gerbang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Replicas_of_the_Ishtar_Gate_in_Babylon_2016_2.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRQ/irq-road.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Dinding bata berwarna pasir dan gerbang lengkung di tepi jalur",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Processional_Way_in_2016,_Babylon.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRQ/irq-fish.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Ikan yang dibelah disandarkan mengitari bara api pada panggangan bundar",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Masgouf_(30364994954).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRQ/irq-tigris.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Perahu berderet di tepi Tigris dengan gedung Baghdad di kedua sisi sungai",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sunset_in_Baghdad,_Iraq.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=IRQ#tujuan"
+    },
+    {
+      "id": "IRN",
+      "name": "Iran",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2676,
+      "title": "Iran",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/IRN/irn-sunset.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Siluet gerbang dan tiang batu Persepolis di depan langit jingga",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Persepolis_sunset.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-apadana.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Tangga dan dinding berelief di bawah pelindung beratap pada sisi timur Apadana",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:The_monumental_eastern_stairway_of_the_Apadana_adorned_with_registers_of_relief_sculpture_(32836019247).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-haft.webp",
+          "width": 555,
+          "height": 740,
+          "declared": [
+            555,
+            740
+          ],
+          "alt": "Tunas hijau, lilin, dan buku terbuka tersusun di atas kain dengan latar karpet",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Haft_Sin_on_the_occasion_of_Eid_in_Iran.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-pillars.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tiga tiang batu berdiri di atas teras Persepolis dengan perbukitan di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Columns_in_Persepolis.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=IRN#tujuan"
+    },
+    {
+      "id": "AFG",
+      "name": "Afganistan",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3225,
+      "title": "Afganistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/AFG/afg-valley.webp",
+          "width": 960,
+          "height": 649,
+          "declared": [
+            960,
+            649
+          ],
+          "alt": "Ladang, deretan pohon, dan permukiman di Lembah Bamiyan dengan pegunungan bersalju di kejauhan",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/AFG/afg-niche.webp",
+          "width": 740,
+          "height": 555,
+          "declared": [
+            740,
+            555
+          ],
+          "alt": "Perancah memenuhi ceruk tinggi yang dipahat pada tebing batu",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Western_Buddha_Niche_Bamyan.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/AFG/afg-mural.webp",
+          "width": 960,
+          "height": 691,
+          "declared": [
+            960,
+            691
+          ],
+          "alt": "Lukisan berwarna pada lengkung ceruk di atas pahatan lipatan jubah patung Buddha",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Mural_of_the_Sun_God_riding_his_golden_chariot,_over_the_head_of_the_smaller_38_meter_Eastern_Buddha.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/AFG/afg-fort.webp",
+          "width": 840,
+          "height": 560,
+          "declared": [
+            840,
+            560
+          ],
+          "alt": "Sisa menara dan dinding benteng di atas lereng menghadap lahan pertanian",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:14-_Gholghola_Wall.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=AFG#tujuan"
+    },
+    {
+      "id": "IRQ",
+      "name": "Irak",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3125,
+      "title": "Irak",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 17,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/IRQ/irq-gate2.webp",
+          "width": 960,
+          "height": 663,
+          "declared": [
+            960,
+            663
+          ],
+          "alt": "Dinding bata biru dengan relief binatang mengapit lengkung gerbang",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Replicas_of_the_Ishtar_Gate_in_Babylon_2016_2.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRQ/irq-road.webp",
+          "width": 960,
+          "height": 640,
+          "declared": [
+            960,
+            640
+          ],
+          "alt": "Dinding bata berwarna pasir dan gerbang lengkung di tepi jalur",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Processional_Way_in_2016,_Babylon.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRQ/irq-fish.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Ikan yang dibelah disandarkan mengitari bara api pada panggangan bundar",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Masgouf_(30364994954).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRQ/irq-tigris.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Perahu berderet di tepi Tigris dengan gedung Baghdad di kedua sisi sungai",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sunset_in_Baghdad,_Iraq.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=IRQ#tujuan"
+    },
+    {
+      "id": "IRN",
+      "name": "Iran",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3143,
+      "title": "Iran",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 8,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/IRN/irn-sunset.webp",
+          "width": 960,
+          "height": 641,
+          "declared": [
+            960,
+            641
+          ],
+          "alt": "Siluet gerbang dan tiang batu Persepolis di depan langit jingga",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Persepolis_sunset.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-apadana.webp",
+          "width": 960,
+          "height": 636,
+          "declared": [
+            960,
+            636
+          ],
+          "alt": "Tangga dan dinding berelief di bawah pelindung beratap pada sisi timur Apadana",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:The_monumental_eastern_stairway_of_the_Apadana_adorned_with_registers_of_relief_sculpture_(32836019247).jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-haft.webp",
+          "width": 555,
+          "height": 740,
+          "declared": [
+            555,
+            740
+          ],
+          "alt": "Tunas hijau, lilin, dan buku terbuka tersusun di atas kain dengan latar karpet",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Haft_Sin_on_the_occasion_of_Eid_in_Iran.jpg",
+            "https://creativecommons.org/licenses/by-sa/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/IRN/irn-pillars.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Tiga tiang batu berdiri di atas teras Persepolis dengan perbukitan di belakangnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Columns_in_Persepolis.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=IRN#tujuan"
+    }
+  ]
+}

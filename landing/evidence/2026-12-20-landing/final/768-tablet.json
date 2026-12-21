@@ -1,0 +1,67 @@
+{
+  "id": "tablet",
+  "width": 768,
+  "height": 1024,
+  "touch": true,
+  "browser": "159.0.8154.6",
+  "target": "http://127.0.0.1:39845/landing/",
+  "checks": {
+    "hero": {
+      "stage": "ready",
+      "filename": "768-tablet-hero.jpg",
+      "actual": {
+        "viewport": 768,
+        "root": 768,
+        "body": 768
+      }
+    },
+    "guide-1": {
+      "id": "guide-step-1",
+      "title": "Tentukan tujuanmu.",
+      "photos": [
+        "/landing/media/expedition-atlas.webp"
+      ],
+      "filename": "768-tablet-how-step1.jpg",
+      "actual": {
+        "viewport": 768,
+        "root": 768,
+        "body": 768
+      }
+    },
+    "guide-2": {
+      "id": "guide-step-2",
+      "title": "Singgah di Asakusa.",
+      "photos": [
+        "/landing/profile/photos/JPN/nakamise.webp"
+      ]
+    },
+    "guide-3": {
+      "id": "guide-step-3",
+      "title": "Tanya arah bersama Nara.",
+      "photos": [
+        "/landing/media/expedition-route.webp"
+      ]
+    },
+    "guide-4": {
+      "id": "guide-step-4",
+      "title": "Simpan jejakmu.",
+      "photos": [
+        "/landing/media/expedition-poster.webp"
+      ],
+      "sampleStamp": true
+    }
+  },
+  "faults": [],
+  "warnings": [],
+  "error": {
+    "message": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#world-story[data-world-atlas-ready]') to be visible\u001b[22m\n",
+    "stack": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#world-story[data-world-atlas-ready]') to be visible\u001b[22m\n\n    at run (C:\\Users\\raso8\\AppData\\Local\\Temp\\sapa20-integrated.cjs:276:68)\n    at async C:\\Users\\raso8\\AppData\\Local\\Temp\\sapa20-integrated.cjs:344:46",
+    "context": {
+      "href": "http://127.0.0.1:39845/landing/#tujuan",
+      "scrollY": 2406,
+      "worldState": "ready",
+      "activeElement": "<section id=\"tujuan\" class=\"world-chapter\" data-world-stop=\"1\" aria-labelledby=\"destinations-title\" tabindex=\"-1\">\n          <button class=\"atlas-search\" type=\"button\" data-country-open=\"\" aria-haspopup=\"dialog\" aria-controls=\"world-country-search\">\n            <svg viewBox=\"0 0 24 24\" width=\"19\" he"
+    }
+  },
+  "status": "FAILED"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "file": "Angkor Wat with its reflection.jpg",
+    "slug": "angkor-wat",
+    "author": "Satdeep Gill",
+    "license": "CC BY-SA 4.0",
+    "lead": true,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Angkor_Wat_with_its_reflection.jpg/960px-Angkor_Wat_with_its_reflection.jpg",
+    "width": 960,
+    "height": 641,
+    "bytes": 94254,
+    "sha256": "630c254fb46983c832f1610ed5c849c440094f575e51e497554ce418da3b7929"
+  },
+  {
+    "file": "Bayon Temple, Siem Reap, Angkor Area, Cambodia - panoramio.jpg",
+    "slug": "bayon",
+    "author": "Scorewith German",
+    "license": "CC BY 3.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Bayon_Temple%2C_Siem_Reap%2C_Angkor_Area%2C_Cambodia_-_panoramio.jpg/960px-Bayon_Temple%2C_Siem_Reap%2C_Angkor_Area%2C_Cambodia_-_panoramio.jpg",
+    "width": 960,
+    "height": 720,
+    "bytes": 123024,
+    "sha256": "0f7ad7e175c2837013719a819887915a40570015f538ce09f6e4d59054cd197d"
+  },
+  {
+    "file": "Bas relief in Bayon, Angkor (4).JPG",
+    "slug": "relief-bayon",
+    "author": "Dudva",
+    "license": "CC BY-SA 3.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Bas_relief_in_Bayon%2C_Angkor_%284%29.JPG/960px-Bas_relief_in_Bayon%2C_Angkor_%284%29.JPG",
+    "width": 700,
+    "height": 525,
+    "bytes": 112310,
+    "sha256": "b88901cfa44047952ea70ed0153f24ba5b581318db877b8e1a63ea420da6ab6b"
+  },
+  {
+    "file": "Ta Prohm Roots.jpg",
+    "slug": "ta-prohm",
+    "author": "RobAbroad",
+    "license": "CC BY-SA 2.0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Ta_Prohm_Roots.jpg/960px-Ta_Prohm_Roots.jpg",
+    "width": 700,
+    "height": 467,
+    "bytes": 93110,
+    "sha256": "8911884c1c15d535cf0c926c234fa1bba02f95a0d23ad84083a2dfbdcd9c7c28"
+  }
+]

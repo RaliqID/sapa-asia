@@ -1,0 +1,82 @@
+[
+  {
+    "id": "forbidden",
+    "source": "https://commons.wikimedia.org/wiki/File:Forbidden_City_(20240627).jpg",
+    "assetSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Forbidden_City_%2820240627%29.jpg/960px-Forbidden_City_%2820240627%29.jpg",
+    "sourceDimensions": [
+      960,
+      754
+    ],
+    "dimensions": [
+      960,
+      754
+    ],
+    "bytes": 110396,
+    "sha256": "c56ae4ed4487b4395421cb837e027409ac2eff0cff67f8b8d9b473c7c356d436",
+    "failedCandidates": []
+  },
+  {
+    "id": "gate",
+    "source": "https://commons.wikimedia.org/wiki/File:Gate_of_Supreme_Harmony_at_the_Forbidden_City.jpg",
+    "assetSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Gate_of_Supreme_Harmony_at_the_Forbidden_City.jpg/960px-Gate_of_Supreme_Harmony_at_the_Forbidden_City.jpg",
+    "sourceDimensions": [
+      960,
+      640
+    ],
+    "dimensions": [
+      960,
+      640
+    ],
+    "bytes": 120988,
+    "sha256": "3643f49e07089432a0f294b0d63396882c1531df1921f10376374cfdc7ef773e",
+    "failedCandidates": []
+  },
+  {
+    "id": "opera",
+    "source": "https://commons.wikimedia.org/wiki/File:Beijing_opera06.jpg",
+    "assetSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Beijing_opera06.jpg/500px-Beijing_opera06.jpg",
+    "sourceDimensions": [
+      500,
+      667
+    ],
+    "dimensions": [
+      500,
+      667
+    ],
+    "bytes": 113990,
+    "sha256": "4eb2a53fbcd50b8014ef340fdd5c2407b84f24b4c4875944307ee8d3b60feb0b",
+    "failedCandidates": []
+  },
+  {
+    "id": "heaven",
+    "source": "https://commons.wikimedia.org/wiki/File:TempleofHeaven-HallofPrayer.jpg",
+    "assetSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/TempleofHeaven-HallofPrayer.jpg/960px-TempleofHeaven-HallofPrayer.jpg",
+    "sourceDimensions": [
+      960,
+      712
+    ],
+    "dimensions": [
+      960,
+      712
+    ],
+    "bytes": 102284,
+    "sha256": "f8827b1946f2b78ba889c526e84fb8a6135ffe5a3da9a368965daff9351fac6e",
+    "failedCandidates": []
+  },
+  {
+    "id": "lions",
+    "source": "https://commons.wikimedia.org/wiki/File:Beijing_China_Forbidden-City-06.jpg",
+    "assetSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Beijing_China_Forbidden-City-06.jpg/960px-Beijing_China_Forbidden-City-06.jpg",
+    "sourceDimensions": [
+      960,
+      686
+    ],
+    "dimensions": [
+      960,
+      686
+    ],
+    "bytes": 121540,
+    "sha256": "368af3d21c3d63690b96d184288811416688803534079d33a47d2b109ff26799",
+    "failedCandidates": []
+  }
+]

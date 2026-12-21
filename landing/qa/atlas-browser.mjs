@@ -94,12 +94,12 @@ async function projectPoints(plan, progress) {
         }
       }
       const negative = {};
-      const { japan, india } = hits;
-      for (let offset = 12; offset < 72 && (negative.cliff === undefined || negative.water === undefined); offset += 3) {
-        for (const anchor of [japan, india]) {
+      const { japan, india, indonesia } = hits;
+      for (let offset = 1; offset < 72 && (!negative.cliff || !negative.water); offset++) {
+        for (const anchor of [japan, india, indonesia]) {
           if (!anchor) continue;
-          for (const sign of [-1, 1]) {
-            const x = anchor.x + sign * offset;
+          for (const slope of [-1, -0.5, 0, 0.5, 1]) {
+            const x = anchor.x + slope * offset;
             const y = anchor.y + offset;
             if (document.elementFromPoint(x, y)?.id !== 'world-canvas' || scene.pickCountry(x, y)) continue;
             const ray = scene.pick(x, y);

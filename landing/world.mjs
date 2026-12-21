@@ -78,9 +78,11 @@ const tourSteps = [
   {
     sectionId: 'panorama',
     guidePos: 'top-right',
-    title: 'Selamat datang di Sapa Asia!',
-    copy: 'Aku Nara. Yuk ikut tur singkat 4 tahap langsung di halaman ini supaya kamu langsung merasakan cara kerja atlas 3D dan meja ekspedisiku.',
-    nextLabel: 'Terbang ke Himalaya →',
+    pose: 'wave',
+    title: 'Halo, aku Nara!',
+    copy: 'Siap menjelajah? Kita mulai dari Himalaya, lalu pilih negara tempat kita mau singgah.',
+    nextLabel: 'Terbang ke Himalaya',
+    withoutRelief: { nextLabel: 'Kenali Himalaya' },
     spotlight: null,
     highlightCountry: null,
     tryCountry: null,
@@ -88,9 +90,15 @@ const tourSteps = [
   {
     sectionId: 'permukaan',
     guidePos: 'bottom-left',
-    title: 'Menyusuri relief Himalaya',
-    copy: 'Kamera barusan meluncur turun mendekati punggung Himalaya. Kapan saja kamu bisa scroll naik atau turun untuk melihat kontur gunung dan lembah Asia secara 3D.',
-    nextLabel: 'Naik ke Atlas 48 Negara →',
+    pose: 'peak',
+    title: 'Lihat punggung Himalaya',
+    copy: 'Dari sini kelihatan barisan puncak dan lembahnya. Gulir pelan untuk melihat reliefnya dari sudut lain.',
+    nextLabel: 'Buka atlas',
+    withoutRelief: {
+      title: 'Kenali Himalaya',
+      copy: 'Himalaya membentang di Asia Selatan. Dari sini, kita lanjut memilih negara tempat kita mau singgah.',
+      nextLabel: 'Pilih tujuan',
+    },
     spotlight: null,
     highlightCountry: null,
     tryCountry: null,
@@ -98,19 +106,22 @@ const tourSteps = [
   {
     sectionId: 'tujuan',
     guidePos: 'top-right',
-    title: 'Pilih 1 dari 48 negara Asia',
-    copy: 'Lihat Indonesia yang sedang kusorot garis amber di peta 3D! Arahkan kursor atau klik negara mana saja, atau pakai tombol Cari negara yang bersinar di kanan bawah.',
-    nextLabel: 'Lanjut ke Meja Ekspedisi 3D →',
-    spotlight: '.atlas-search',
+    pose: 'map',
+    title: 'Mau singgah di mana?',
+    copy: 'Pilih negara di peta atau lewat tombol Cari negara di atas. Mau mulai dari Indonesia?',
+    nextLabel: 'Ke meja ekspedisi',
+    withoutRelief: { copy: 'Pakai tombol Cari negara di atas. Kita juga bisa langsung singgah ke Indonesia.' },
+    spotlight: '.site-header [data-country-open]',
     highlightCountry: 'IDN',
     tryCountry: 'IDN',
   },
   {
     sectionId: 'perjalanan',
     guidePos: 'bottom-right',
-    title: 'Kenali Meja Ekspedisi 3D',
-    copy: 'Klik objek 3D di meja untuk melihat gambaran ruang belajarmu. Saat siap mulai belajar penuh, klik Masuk atau Akun Demo untuk membuka Dashboard!',
-    nextLabel: 'Selesai Tur',
+    pose: 'stamp',
+    title: 'Sampai di meja ekspedisi',
+    copy: 'Coba buka Jurnal atau ikuti Peta Misi. Di Paspor, kamu bisa melihat stempel dari perjalananmu.',
+    nextLabel: 'Selesai',
     spotlight: '#expedition-scene',
     highlightCountry: null,
     tryCountry: null,
@@ -128,12 +139,15 @@ function setupNara(canvas, { canOpen, getScene, selectCountryById }, signal) {
   const greeterPill = document.getElementById('nara-greeter-pill');
   const dotsHost = document.getElementById('nara-dots');
   const tryBtn = document.getElementById('nara-try');
+  const wavePortrait = guide.querySelector('img.nara-guide-avatar');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const poseLoads = new Map();
 
   let completed = false;
   let currentStep = 0;
   let focusAfterClose = canvas;
   let activeSpotlight = null;
+  let portrait = wavePortrait;
 
   try {
     completed = localStorage.getItem(naraPreference) === 'complete';
@@ -185,14 +199,47 @@ function setupNara(canvas, { canOpen, getScene, selectCountryById }, signal) {
     }
   }
 
+  function loadPortrait(pose) {
+    if (poseLoads.has(pose)) return poseLoads.get(pose);
+    const image = new Image();
+    image.className = wavePortrait.className;
+    image.alt = wavePortrait.alt;
+    image.src = new URL(`./media/nara-${pose}.webp`, import.meta.url).href;
+    const loading = image.decode().then(() => image, () => {
+      poseLoads.delete(pose);
+      return wavePortrait;
+    });
+    poseLoads.set(pose, loading);
+    return loading;
+  }
+
+  async function showPortrait(index) {
+    if (!portrait) return;
+    const pose = tourSteps[index].pose;
+    const image = pose === 'wave' ? wavePortrait : await loadPortrait(pose);
+    if (guide.hidden || currentStep !== index || image === portrait) return;
+    portrait.replaceWith(image);
+    portrait = image;
+  }
+
+  function updateTourCopy() {
+    const item = tourSteps[currentStep];
+    const fallbackCopy = getScene() ? null : item.withoutRelief;
+    const heading = fallbackCopy?.title ?? item.title;
+    const line = fallbackCopy?.copy ?? item.copy;
+    if (title.textContent !== heading) title.textContent = heading;
+    if (copy.textContent !== line) copy.textContent = line;
+    next.textContent = fallbackCopy?.nextLabel ?? item.nextLabel;
+  }
+
   function render(shouldScroll = true) {
     const item = tourSteps[currentStep];
-    guide.dataset.guidePos = item.guidePos ?? 'top-right';
+    guide.dataset.guidePos = item.guidePos;
+    guide.dataset.naraScene = String(currentStep);
+    void showPortrait(currentStep);
     step.textContent = `Tahap ${currentStep + 1} dari ${tourSteps.length}`;
-    title.textContent = item.title;
-    copy.textContent = item.copy;
+    updateTourCopy();
     back.disabled = currentStep === 0;
-    next.textContent = item.nextLabel;
     if (tryBtn) tryBtn.hidden = !item.tryCountry;
     if (dotsHost) {
       const dots = dotsHost.querySelectorAll('span');
@@ -216,7 +263,14 @@ function setupNara(canvas, { canOpen, getScene, selectCountryById }, signal) {
         // Ignore storage errors in restricted browsing modes.
       }
     }
-    focusAfterClose?.focus?.({ preventScroll: true });
+    const search = document.querySelector('.site-header [data-country-open]');
+    for (const element of [focusAfterClose, search]) {
+      if (!element?.getClientRects().length || getComputedStyle(element).visibility !== 'visible') continue;
+      const bounds = element.getBoundingClientRect();
+      if (!markDone && (bounds.bottom <= 0 || bounds.top >= window.innerHeight)) continue;
+      element.focus({ preventScroll: true });
+      if (document.activeElement === element) break;
+    }
     focusAfterClose = canvas;
   }
 
@@ -255,14 +309,18 @@ function setupNara(canvas, { canOpen, getScene, selectCountryById }, signal) {
       render(true);
       return;
     }
-    focusAfterClose = document.getElementById('expedition-scene') ?? canvas;
+    focusAfterClose = document.getElementById('perjalanan') ?? canvas;
     closeGuide(true);
   }, { signal });
 
   close.addEventListener('click', () => closeGuide(false), { signal });
 
+  window.addEventListener('sapa:world-ready', () => {
+    if (!guide.hidden) updateTourCopy();
+  }, { signal });
+
   window.addEventListener('keydown', event => {
-    if (!guide.hidden && event.key === 'Escape') {
+    if (!guide.hidden && event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open]')) {
       event.preventDefault();
       closeGuide(false);
     }
@@ -314,21 +372,27 @@ function setupCountrySearch(loadCountries, selectCountry, clearHover, signal) {
   if (![dialog, input, results, status, close].every(Boolean)) return;
 
   const filtersHost = document.getElementById('world-country-filters');
+  const surprise = dialog.querySelector('[data-country-surprise]');
   let countries;
-  let completeIds = new Set();
+  let completeIds;
   let activeFilter = 'all';
+  let lastSelectedId;
   let opener;
   let openCount = 0;
 
   async function loadCompleteIds() {
     try {
       const response = await fetch('/landing/profile/index.json', { signal });
-      if (!response.ok) return new Set();
+      if (!response.ok) return null;
       const data = await response.json();
-      return new Set(Array.isArray(data?.completeIds) ? data.completeIds : []);
+      return Array.isArray(data?.completeIds) ? new Set(data.completeIds) : null;
     } catch {
-      return new Set();
+      return null;
     }
+  }
+
+  function hasMixedProfiles() {
+    return Boolean(countries && completeIds?.size && completeIds.size < countries.length);
   }
 
   function syncFilters() {
@@ -336,24 +400,39 @@ function setupCountrySearch(loadCountries, selectCountry, clearHover, signal) {
     for (const button of filtersHost.querySelectorAll('button[data-filter]')) {
       const isActive = button.dataset.filter === activeFilter;
       button.setAttribute('aria-pressed', String(isActive));
-      if (button.dataset.filter === 'complete' && completeIds.size > 0) {
-        button.textContent = `Profil lengkap (${completeIds.size})`;
+      if (button.dataset.filter === 'complete') {
+        button.hidden = !hasMixedProfiles();
+        if (!button.hidden) button.textContent = `Profil lengkap (${completeIds.size})`;
       } else if (button.dataset.filter === 'all' && countries) {
         button.textContent = `Semua (${countries.length})`;
       }
     }
   }
 
-  function renderResults() {
-    results.replaceChildren();
-    if (!countries) return;
+  function matchedCountries() {
+    if (!countries) return [];
     const baseList = activeFilter === 'all'
       ? countries
       : activeFilter === 'complete'
-        ? countries.filter(country => completeIds.has(country.id))
+        ? countries.filter(country => completeIds?.has(country.id))
         : countries.filter(country => country.region === activeFilter);
-    const matches = searchCountries(baseList, input.value);
+    return searchCountries(baseList, input.value);
+  }
+
+  function appendProfileBadge(nameGroup) {
+    const badge = document.createElement('em');
+    badge.className = 'country-badge';
+    badge.textContent = 'Profil lengkap';
+    nameGroup.append(badge);
+  }
+
+  function renderResults() {
+    const matches = matchedCountries();
+    results.replaceChildren();
+    if (surprise) surprise.disabled = matches.length === 0;
+    if (!countries) return;
     status.textContent = matches.length ? matches.length + ' negara ditemukan' : 'Negara tidak ditemukan.';
+    const showBadges = hasMixedProfiles();
     const items = document.createDocumentFragment();
     for (const country of matches) {
       const item = document.createElement('li');
@@ -366,11 +445,8 @@ function setupCountrySearch(loadCountries, selectCountry, clearHover, signal) {
       nameWrap.className = 'country-name-group';
       name.textContent = country.name;
       nameWrap.append(name);
-      if (completeIds.has(country.id)) {
-        const badge = document.createElement('em');
-        badge.className = 'country-badge';
-        badge.textContent = 'Profil lengkap';
-        nameWrap.append(badge);
+      if (showBadges && completeIds.has(country.id)) {
+        appendProfileBadge(nameWrap);
       }
       region.textContent = country.region;
       button.append(nameWrap, region);
@@ -396,30 +472,54 @@ function setupCountrySearch(loadCountries, selectCountry, clearHover, signal) {
       clearHover();
       input.value = '';
       activeFilter = 'all';
+      countries = undefined;
+      completeIds = undefined;
+      renderResults();
       syncFilters();
       dialog.showModal();
       input.focus();
       const request = ++openCount;
       status.textContent = 'Memuat katalog negara…';
-      const [found, complete] = await Promise.all([loadCountries(), loadCompleteIds()]);
+      const metadata = loadCompleteIds();
+      const found = await loadCountries();
       if (request !== openCount || !dialog.open) return;
+      if (!found) {
+        status.textContent = 'Katalog belum tersedia. Tutup, lalu buka kembali untuk mencoba lagi.';
+        return;
+      }
       countries = found;
-      completeIds = complete;
       syncFilters();
       renderResults();
-      if (!countries) status.textContent = 'Katalog belum tersedia. Tutup, lalu buka kembali untuk mencoba lagi.';
+
+      const complete = await metadata;
+      if (request !== openCount || !dialog.open || !complete) return;
+      completeIds = new Set(found.map(country => country.id).filter(id => complete.has(id)));
+      if (!hasMixedProfiles()) return;
+      syncFilters();
+      for (const nameGroup of results.querySelectorAll('button[data-country-id] .country-name-group')) {
+        if (completeIds.has(nameGroup.parentElement.dataset.countryId)) appendProfileBadge(nameGroup);
+      }
     }, { signal });
+  }
+
+  function selectResult(country) {
+    if (!country || !dialog.open) return;
+    lastSelectedId = country.id;
+    const origin = opener;
+    opener = null;
+    dialog.close();
+    selectCountry(country, origin);
   }
 
   input.addEventListener('input', renderResults, { signal });
   results.addEventListener('click', event => {
     const button = event.target.closest('button[data-country-id]');
-    const country = countries?.find(({ id }) => id === button?.dataset.countryId);
-    if (!country) return;
-    const origin = opener;
-    opener = null;
-    dialog.close();
-    selectCountry(country, origin);
+    selectResult(countries?.find(({ id }) => id === button?.dataset.countryId));
+  }, { signal });
+  surprise?.addEventListener('click', () => {
+    const matches = matchedCountries();
+    const candidates = matches.length > 1 ? matches.filter(country => country.id !== lastSelectedId) : matches;
+    selectResult(candidates[Math.floor(Math.random() * candidates.length)]);
   }, { signal });
   close.addEventListener('click', () => dialog.close(), { signal });
   dialog.addEventListener('close', () => {
@@ -437,6 +537,7 @@ async function loadPreviewImage(photo, id) {
 
   const image = new Image();
   image.alt = photo.alt;
+  image.draggable = false;
   image.src = photo.src;
   try {
     await image.decode();
@@ -457,12 +558,83 @@ function setupCountryPreview(canvas, getScene, signal, onClose) {
 
   const shape = document.getElementById('country-preview-silhouette');
   const badge = document.getElementById('country-preview-badge');
+  const galleryNav = document.getElementById('country-gallery-nav');
+  const galleryPrev = document.getElementById('country-gallery-prev');
+  const galleryNext = document.getElementById('country-gallery-next');
+  const galleryCount = document.getElementById('country-gallery-count');
+  const galleryCaption = document.getElementById('country-gallery-caption');
+  const galleryModification = document.getElementById('country-gallery-modification');
+  const photoLoads = new Map();
+  let photos = [];
+  let photoIndex = 0;
+  let swipe;
   let opener;
   let selected;
   let request;
+  let pressedBackdrop = false;
+
+  function isCurrent(controller) {
+    return request === controller && !controller.signal.aborted && dialog.open;
+  }
+
+  function photoMessage(message) {
+    const note = document.createElement('p');
+    note.setAttribute('role', 'status');
+    note.textContent = message;
+    photoSlot.replaceChildren(note);
+  }
+
+  async function showPhoto(index, controller) {
+    const photo = photos[index];
+    if (!photo) return;
+    photoIndex = index;
+    const position = `${index + 1} / ${photos.length}`;
+    if (photoSlot.hidden) {
+      photoMessage('Memuat foto…');
+      photoSlot.hidden = false;
+    }
+    let image = photoLoads.get(index);
+    if (!(image instanceof HTMLImageElement)) {
+      photoSlot.setAttribute('aria-busy', 'true');
+      if (galleryCount) galleryCount.textContent = `Memuat ${position}`;
+      const pending = image ?? loadPreviewImage(photo, selected.id);
+      photoLoads.set(index, pending);
+      image = await pending;
+      if (!isCurrent(controller)) return;
+      if (image) photoLoads.set(index, image);
+      else if (photoLoads.get(index) === pending) photoLoads.delete(index);
+    }
+    if (photoIndex !== index) return;
+
+    photoSlot.removeAttribute('aria-busy');
+    if (galleryCount) galleryCount.textContent = position;
+    if (galleryCaption) {
+      galleryCaption.textContent = image ? photo.caption ?? '' : '';
+      galleryCaption.hidden = !galleryCaption.textContent;
+    }
+    if (galleryModification) {
+      galleryModification.textContent = image && photo.modification ? ` · ${photo.modification}` : '';
+      galleryModification.hidden = !galleryModification.textContent;
+    }
+    credit.hidden = !image;
+    if (!image) {
+      photoMessage('Foto tidak dapat dimuat.');
+      return;
+    }
+    photoSlot.replaceChildren(image);
+    photoSource.textContent = photo.author;
+    photoSource.href = photo.sourceUrl;
+    photoLicense.textContent = photo.license;
+    photoLicense.href = photo.licenseUrl;
+  }
+
+  function advancePhoto(direction) {
+    if (!request || photos.length < 2 || !dialog.open) return;
+    const index = (photoIndex + direction + photos.length) % photos.length;
+    void showPhoto(index, request);
+  }
 
   async function loadEditorial(country, controller) {
-    const current = () => request === controller && !controller.signal.aborted && dialog.open;
     let editorial;
     try {
       const response = await fetch('/landing/profile/data/' + country.id + '.json', { signal: controller.signal });
@@ -470,11 +642,11 @@ function setupCountryPreview(canvas, getScene, signal, onClose) {
       editorial = await response.json();
       if (editorial?.id !== country.id) throw new Error('Identitas pratinjau tidak cocok.');
     } catch {
-      if (current()) status.textContent = 'Ringkasan tidak dapat dimuat. Profil tetap bisa dibuka.';
+      if (isCurrent(controller)) status.textContent = 'Ringkasan tidak dapat dimuat. Profil tetap bisa dibuka.';
       return;
     }
 
-    if (!current()) return;
+    if (!isCurrent(controller)) return;
     if (badge) {
       const isComplete = Boolean(editorial.complete);
       badge.dataset.state = isComplete ? 'complete' : 'partial';
@@ -487,15 +659,10 @@ function setupCountryPreview(canvas, getScene, signal, onClose) {
     status.hidden = Boolean(lead);
     if (!lead) status.textContent = 'Catatan tempat, budaya, dan frasa masih disusun.';
 
-    const image = await loadPreviewImage(editorial.photo, country.id);
-    if (!image || !current()) return;
-    photoSlot.replaceChildren(image);
-    photoSource.textContent = editorial.photo.author;
-    photoSource.href = editorial.photo.sourceUrl;
-    photoLicense.textContent = editorial.photo.license;
-    photoLicense.href = editorial.photo.licenseUrl;
-    photoSlot.hidden = false;
-    credit.hidden = false;
+    photos = Array.isArray(editorial.photos) ? editorial.photos.filter(photo => photo?.src).slice(0, 4) : [];
+    if (!photos.length && editorial.photo) photos = [editorial.photo];
+    if (galleryNav) galleryNav.hidden = photos.length < 2;
+    void showPhoto(0, controller);
   }
 
   function syncShape() {
@@ -517,8 +684,15 @@ function setupCountryPreview(canvas, getScene, signal, onClose) {
     label.textContent = 'Buka profil ' + country.name;
     profile.hidden = false;
     if (badge) badge.hidden = true;
+    photos = [];
+    photoIndex = 0;
+    photoLoads.clear();
+    swipe = undefined;
     photoSlot.hidden = true;
+    photoSlot.removeAttribute('aria-busy');
     photoSlot.replaceChildren();
+    if (galleryNav) galleryNav.hidden = true;
+    if (galleryCaption) galleryCaption.hidden = true;
     credit.hidden = true;
     summary.hidden = true;
     status.textContent = 'Memuat ringkasan…';
@@ -536,24 +710,58 @@ function setupCountryPreview(canvas, getScene, signal, onClose) {
   }
 
   close.addEventListener('click', () => dialog.close(), { signal });
+  galleryPrev?.addEventListener('click', () => advancePhoto(-1), { signal });
+  galleryNext?.addEventListener('click', () => advancePhoto(1), { signal });
+  dialog.addEventListener('keydown', event => {
+    if (photos.length < 2 || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    advancePhoto(event.key === 'ArrowLeft' ? -1 : 1);
+  }, { signal });
+  photoSlot.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.pointerType !== 'mouse') {
+      swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }
+  }, { signal });
+  dialog.addEventListener('pointerup', event => {
+    if (swipe?.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.x;
+    const dy = event.clientY - swipe.y;
+    swipe = undefined;
+    if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.4) advancePhoto(dx < 0 ? 1 : -1);
+  }, { signal });
+  dialog.addEventListener('pointercancel', event => {
+    if (swipe?.id === event.pointerId) swipe = undefined;
+  }, { signal });
+  dialog.addEventListener('pointerdown', event => {
+    pressedBackdrop = event.target === dialog;
+  }, { signal });
   dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
+    if (pressedBackdrop && event.target === dialog) dialog.close();
+    pressedBackdrop = false;
   }, { signal });
   signal.addEventListener('abort', () => request?.abort(), { once: true });
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
+    pressedBackdrop = false;
     request?.abort();
     request = undefined;
     selected = undefined;
+    photos = [];
+    photoLoads.clear();
+    swipe = undefined;
+    photoSlot.removeAttribute('aria-busy');
     save(null);
     getScene()?.setActiveCountry?.(null);
     getScene()?.focusCountry?.(null);
     document.getElementById('world-story')?.removeAttribute('data-country-selected');
     onClose?.();
-    const search = document.querySelector('[data-country-open]');
-    const restore = [opener, canvas, search].find(element =>
-      element?.isConnected && !element.closest('[hidden]'));
-    restore?.focus({ preventScroll: true });
+    const search = document.querySelector('.site-header [data-country-open]');
+    for (const element of [opener, canvas, search]) {
+      if (!element?.isConnected) continue;
+      element.focus({ preventScroll: true });
+      if (document.activeElement === element) break;
+    }
   }, { signal });
   return { show, save, syncShape, selectedId: () => dialog.open ? selected?.id : null };
 }
@@ -565,7 +773,33 @@ function setupCountryPins(canvas, selectCountry, signal) {
   if (!overlay) return () => {};
 
   const pins = new Map();
+  let touchPress;
+
+  overlay.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch') return;
+    const button = event.target.closest('button[data-country-pin]');
+    const pin = pins.get(button?.dataset.countryPin);
+    touchPress = event.isPrimary && pin
+      ? { id: event.pointerId, x: event.clientX, y: event.clientY, pin }
+      : undefined;
+  }, { signal });
+  overlay.addEventListener('pointermove', event => {
+    if (touchPress?.id === event.pointerId && !isLandTap(touchPress, event)) touchPress = undefined;
+  }, { signal });
+  overlay.addEventListener('pointercancel', event => {
+    if (touchPress?.id === event.pointerId) touchPress = undefined;
+  }, { signal });
+  overlay.addEventListener('pointerup', event => {
+    if (touchPress?.id !== event.pointerId) return;
+    const press = touchPress;
+    touchPress = undefined;
+    const { country, button } = press.pin;
+    if (isLandTap(press, event) && button.contains(document.elementFromPoint(event.clientX, event.clientY))) {
+      selectCountry(country, button);
+    }
+  }, { signal });
   overlay.addEventListener('click', event => {
+    if (overlay.hidden || event.pointerType === 'touch') return;
     const button = event.target.closest('button[data-country-pin]');
     const pin = pins.get(button?.dataset.countryPin);
     if (pin) selectCountry(pin.country, button);
@@ -612,9 +846,7 @@ function setupAtlasControls(canvas, getScene, openNara, signal) {
   let hoverFrame;
   let hoveredId = null;
   let drawPins = () => {};
-  const preview = setupCountryPreview(canvas, getScene, signal, () => {
-    window.setTimeout(() => drawPins(atlas && !preview?.selectedId(), countries, getScene()), 520);
-  });
+  const preview = setupCountryPreview(canvas, getScene, signal, syncAtlasOverlays);
 
   function loadCountries() {
     if (!pending) {
@@ -631,13 +863,25 @@ function setupAtlasControls(canvas, getScene, openNara, signal) {
     return pending;
   }
 
+  function hideHover() {
+    if (tooltip) tooltip.hidden = true;
+    if (hoveredId) getScene()?.setActiveCountry?.(preview?.selectedId() ?? null);
+    hoveredId = null;
+  }
+
   function clearHover() {
     if (hoverFrame !== undefined) window.cancelAnimationFrame(hoverFrame);
     hoverFrame = undefined;
     cursor = undefined;
-    if (tooltip) tooltip.hidden = true;
-    if (hoveredId) getScene()?.setActiveCountry?.(preview?.selectedId() ?? null);
-    hoveredId = null;
+    hideHover();
+  }
+
+  function syncAtlasOverlays() {
+    const interactive = atlas && !preview?.selectedId();
+    drawPins(interactive, countries, getScene());
+    if (interactive && cursor && hoverFrame === undefined) {
+      hoverFrame = window.requestAnimationFrame(updateHover);
+    }
   }
 
   function updateHover() {
@@ -659,7 +903,7 @@ function setupAtlasControls(canvas, getScene, openNara, signal) {
         tooltip.style.top = Math.max(8, Math.min(cursor.y + 19, innerHeight - rect.height - 8)) + 'px';
         return;
       }
-      clearHover();
+      hideHover();
       return;
     }
     if (hoveredId !== id) scene.setActiveCountry?.(id);
@@ -751,6 +995,7 @@ function setupAtlasControls(canvas, getScene, openNara, signal) {
 
   return {
     isPanorama: () => panorama,
+    syncAtlasOverlays,
     async selectCountryById(id, origin) {
       const catalogue = await loadCountries();
       const country = catalogue?.find(entry => entry.id === id);
@@ -760,7 +1005,7 @@ function setupAtlasControls(canvas, getScene, openNara, signal) {
       atlas = next.atlas;
       panorama = next.panorama;
       if (!panorama) panoramaTap = undefined;
-      clearHover();
+      if (!atlas) clearHover();
       const scene = getScene();
       const selected = preview?.selectedId();
       if (selected && atlas) {
@@ -770,7 +1015,7 @@ function setupAtlasControls(canvas, getScene, openNara, signal) {
       } else if (!atlas) {
         scene?.focusCountry?.(null);
       }
-      drawPins(atlas && !selected, countries, scene);
+      syncAtlasOverlays();
     },
   };
 }
@@ -995,7 +1240,7 @@ function startStory() {
     try {
       const { mountWorld } = await import('./world-scene.mjs');
       if (signal.aborted || fallback) return;
-      const mounted = await mountWorld(canvas);
+      const mounted = await mountWorld(canvas, { onZoomFrame: interaction.syncAtlasOverlays });
       if (signal.aborted || fallback) {
         mounted.destroy();
         return;

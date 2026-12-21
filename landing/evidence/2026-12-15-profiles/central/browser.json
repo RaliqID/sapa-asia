@@ -1,0 +1,443 @@
+{
+  "origin": "http://127.0.0.1:15979",
+  "results": [
+    {
+      "id": "TJK",
+      "name": "Tajikistan",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3674,
+      "title": "Tajikistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/TJK/sarazm-lead.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Sisa dinding tanah hasil penggalian di bawah atap pelindung berangka logam",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TJK/sarazm-pottery.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Segel silinder dari batu dan hasil cetaknya yang menampilkan seekor hewan bertanduk",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Cylinder_seal_cow_MNAT_SZM211.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TJK/tajik-osh.webp",
+          "width": 960,
+          "height": 1320,
+          "declared": [
+            960,
+            1320
+          ],
+          "alt": "Seorang juru masak menyiapkan hidangan nasi di dekat piring berisi plov",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Tajik_plov.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TJK/panjakent-market.webp",
+          "width": 923,
+          "height": 768,
+          "declared": [
+            923,
+            768
+          ],
+          "alt": "Pengunjung dan gerobak sayur di depan deretan kios pasar",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:City_Market_in_Panjakent_1.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=TJK#tujuan"
+    },
+    {
+      "id": "TKM",
+      "name": "Turkmenistan",
+      "width": 375,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "scrollHeight": 3717,
+      "title": "Turkmenistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/TKM/merv-lead.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Makam persegi panjang Sultan Sanjar dengan kubah besar di atasnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sultan_Sanjar_mausoleum.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/merv-fort.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Dinding tanah Great Kyz Kala dengan lekuk-lekuk vertikal",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Greater_Kyz_Kala,_Merv,_Turkmenistan_2019_02.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/turkmen-carpet.webp",
+          "width": 750,
+          "height": 500,
+          "declared": [
+            750,
+            500
+          ],
+          "alt": "Karpet merah besar dengan deret motif melingkar dan bingkai berpola",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_(42327961882).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/turkmen-bazaar.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Pembeli berjalan di samping deretan karpet merah yang dibentangkan di luar kios",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Tolkuchka_Bazaar_in_Ashgabat.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=TKM#tujuan"
+    },
+    {
+      "id": "TJK",
+      "name": "Tajikistan",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2461,
+      "title": "Tajikistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/TJK/sarazm-lead.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Sisa dinding tanah hasil penggalian di bawah atap pelindung berangka logam",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TJK/sarazm-pottery.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Segel silinder dari batu dan hasil cetaknya yang menampilkan seekor hewan bertanduk",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Cylinder_seal_cow_MNAT_SZM211.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TJK/tajik-osh.webp",
+          "width": 960,
+          "height": 1320,
+          "declared": [
+            960,
+            1320
+          ],
+          "alt": "Seorang juru masak menyiapkan hidangan nasi di dekat piring berisi plov",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Tajik_plov.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TJK/panjakent-market.webp",
+          "width": 923,
+          "height": 768,
+          "declared": [
+            923,
+            768
+          ],
+          "alt": "Pengunjung dan gerobak sayur di depan deretan kios pasar",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:City_Market_in_Panjakent_1.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=TJK#tujuan"
+    },
+    {
+      "id": "TKM",
+      "name": "Turkmenistan",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 2522,
+      "title": "Turkmenistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/TKM/merv-lead.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Makam persegi panjang Sultan Sanjar dengan kubah besar di atasnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sultan_Sanjar_mausoleum.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/merv-fort.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Dinding tanah Great Kyz Kala dengan lekuk-lekuk vertikal",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Greater_Kyz_Kala,_Merv,_Turkmenistan_2019_02.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/turkmen-carpet.webp",
+          "width": 750,
+          "height": 500,
+          "declared": [
+            750,
+            500
+          ],
+          "alt": "Karpet merah besar dengan deret motif melingkar dan bingkai berpola",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_(42327961882).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/turkmen-bazaar.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Pembeli berjalan di samping deretan karpet merah yang dibentangkan di luar kios",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Tolkuchka_Bazaar_in_Ashgabat.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=TKM#tujuan"
+    },
+    {
+      "id": "TJK",
+      "name": "Tajikistan",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 2939,
+      "title": "Tajikistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/TJK/sarazm-lead.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Sisa dinding tanah hasil penggalian di bawah atap pelindung berangka logam",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg",
+            "https://creativecommons.org/licenses/by-sa/3.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TJK/sarazm-pottery.webp",
+          "width": 960,
+          "height": 540,
+          "declared": [
+            960,
+            540
+          ],
+          "alt": "Segel silinder dari batu dan hasil cetaknya yang menampilkan seekor hewan bertanduk",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Cylinder_seal_cow_MNAT_SZM211.jpg",
+            "https://creativecommons.org/licenses/by/4.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TJK/tajik-osh.webp",
+          "width": 960,
+          "height": 1320,
+          "declared": [
+            960,
+            1320
+          ],
+          "alt": "Seorang juru masak menyiapkan hidangan nasi di dekat piring berisi plov",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Tajik_plov.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TJK/panjakent-market.webp",
+          "width": 923,
+          "height": 768,
+          "declared": [
+            923,
+            768
+          ],
+          "alt": "Pengunjung dan gerobak sayur di depan deretan kios pasar",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:City_Market_in_Panjakent_1.jpg",
+            "https://creativecommons.org/publicdomain/zero/1.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=TJK#tujuan"
+    },
+    {
+      "id": "TKM",
+      "name": "Turkmenistan",
+      "width": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 3002,
+      "title": "Turkmenistan",
+      "status": "complete",
+      "allLinksInBounds": true,
+      "mapFits": true,
+      "linkCount": 4,
+      "pictureCount": 4,
+      "photos": [
+        {
+          "path": "/landing/profile/photos/TKM/merv-lead.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Makam persegi panjang Sultan Sanjar dengan kubah besar di atasnya",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Sultan_Sanjar_mausoleum.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/merv-fort.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Dinding tanah Great Kyz Kala dengan lekuk-lekuk vertikal",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Greater_Kyz_Kala,_Merv,_Turkmenistan_2019_02.jpg",
+            "https://creativecommons.org/licenses/by-sa/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/turkmen-carpet.webp",
+          "width": 750,
+          "height": 500,
+          "declared": [
+            750,
+            500
+          ],
+          "alt": "Karpet merah besar dengan deret motif melingkar dan bingkai berpola",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_(42327961882).jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        },
+        {
+          "path": "/landing/profile/photos/TKM/turkmen-bazaar.webp",
+          "width": 960,
+          "height": 720,
+          "declared": [
+            960,
+            720
+          ],
+          "alt": "Pembeli berjalan di samping deretan karpet merah yang dibentangkan di luar kios",
+          "credits": [
+            "https://commons.wikimedia.org/wiki/File:Tolkuchka_Bazaar_in_Ashgabat.jpg",
+            "https://creativecommons.org/licenses/by/2.0/"
+          ]
+        }
+      ],
+      "back": "/landing/?negara=TKM#tujuan"
+    }
+  ]
+}

@@ -1,0 +1,1157 @@
+{
+  "origin": "http://127.0.0.1:9422",
+  "cases": [
+    {
+      "id": "AFG",
+      "width": 375,
+      "name": "Afganistan",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "SAU",
+      "width": 375,
+      "name": "Arab Saudi",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "ARM",
+      "width": 375,
+      "name": "Armenia",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "AZE",
+      "width": 375,
+      "name": "Azerbaijan",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "BHR",
+      "width": 375,
+      "name": "Bahrain",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "BGD",
+      "width": 375,
+      "name": "Bangladesh",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "BTN",
+      "width": 375,
+      "name": "Bhutan",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "BRN",
+      "width": 375,
+      "name": "Brunei Darussalam",
+      "breaks": [],
+      "font": "49.6px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "CHN",
+      "width": 375,
+      "name": "China",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "PHL",
+      "width": 375,
+      "name": "Filipina",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "GEO",
+      "width": 375,
+      "name": "Georgia",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "IND",
+      "width": 375,
+      "name": "India",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "IDN",
+      "width": 375,
+      "name": "Indonesia",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "IRQ",
+      "width": 375,
+      "name": "Irak",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "IRN",
+      "width": 375,
+      "name": "Iran",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "ISR",
+      "width": 375,
+      "name": "Israel",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "JPN",
+      "width": 375,
+      "name": "Jepang",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "KHM",
+      "width": 375,
+      "name": "Kamboja",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "KAZ",
+      "width": 375,
+      "name": "Kazakhstan",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "KGZ",
+      "width": 375,
+      "name": "Kirgizstan",
+      "breaks": [],
+      "font": "32px",
+      "headingWidth": 359
+    },
+    {
+      "id": "KOR",
+      "width": 375,
+      "name": "Korea Selatan",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "PRK",
+      "width": 375,
+      "name": "Korea Utara",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "KWT",
+      "width": 375,
+      "name": "Kuwait",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "LAO",
+      "width": 375,
+      "name": "Laos",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "LBN",
+      "width": 375,
+      "name": "Lebanon",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "MDV",
+      "width": 375,
+      "name": "Maladewa",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "MYS",
+      "width": 375,
+      "name": "Malaysia",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "MNG",
+      "width": 375,
+      "name": "Mongolia",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "MMR",
+      "width": 375,
+      "name": "Myanmar",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "NPL",
+      "width": 375,
+      "name": "Nepal",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "OMN",
+      "width": 375,
+      "name": "Oman",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "PAK",
+      "width": 375,
+      "name": "Pakistan",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "PSE",
+      "width": 375,
+      "name": "Palestina",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "QAT",
+      "width": 375,
+      "name": "Qatar",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "SGP",
+      "width": 375,
+      "name": "Singapura",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "CYP",
+      "width": 375,
+      "name": "Siprus",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "LKA",
+      "width": 375,
+      "name": "Sri Lanka",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "SYR",
+      "width": 375,
+      "name": "Suriah",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "TJK",
+      "width": 375,
+      "name": "Tajikistan",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "THA",
+      "width": 375,
+      "name": "Thailand",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "TLS",
+      "width": 375,
+      "name": "Timor-Leste",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "TUR",
+      "width": 375,
+      "name": "Turki",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "TKM",
+      "width": 375,
+      "name": "Turkmenistan",
+      "breaks": [],
+      "font": "49.6px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "ARE",
+      "width": 375,
+      "name": "Uni Emirat Arab",
+      "breaks": [],
+      "font": "49.6px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "UZB",
+      "width": 375,
+      "name": "Uzbekistan",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "VNM",
+      "width": 375,
+      "name": "Vietnam",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "YEM",
+      "width": 375,
+      "name": "Yaman",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "JOR",
+      "width": 375,
+      "name": "Yordania",
+      "breaks": [],
+      "font": "52.5px",
+      "headingWidth": 327.75
+    },
+    {
+      "id": "AFG",
+      "width": 768,
+      "name": "Afganistan",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "SAU",
+      "width": 768,
+      "name": "Arab Saudi",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "ARM",
+      "width": 768,
+      "name": "Armenia",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "AZE",
+      "width": 768,
+      "name": "Azerbaijan",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "BHR",
+      "width": 768,
+      "name": "Bahrain",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "BGD",
+      "width": 768,
+      "name": "Bangladesh",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "BTN",
+      "width": 768,
+      "name": "Bhutan",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "BRN",
+      "width": 768,
+      "name": "Brunei Darussalam",
+      "breaks": [],
+      "font": "51.2px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "CHN",
+      "width": 768,
+      "name": "China",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "PHL",
+      "width": 768,
+      "name": "Filipina",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "GEO",
+      "width": 768,
+      "name": "Georgia",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "IND",
+      "width": 768,
+      "name": "India",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "IDN",
+      "width": 768,
+      "name": "Indonesia",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "IRQ",
+      "width": 768,
+      "name": "Irak",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "IRN",
+      "width": 768,
+      "name": "Iran",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "ISR",
+      "width": 768,
+      "name": "Israel",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "JPN",
+      "width": 768,
+      "name": "Jepang",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "KHM",
+      "width": 768,
+      "name": "Kamboja",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "KAZ",
+      "width": 768,
+      "name": "Kazakhstan",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "KGZ",
+      "width": 768,
+      "name": "Kirgizstan",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "KOR",
+      "width": 768,
+      "name": "Korea Selatan",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "PRK",
+      "width": 768,
+      "name": "Korea Utara",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "KWT",
+      "width": 768,
+      "name": "Kuwait",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "LAO",
+      "width": 768,
+      "name": "Laos",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "LBN",
+      "width": 768,
+      "name": "Lebanon",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "MDV",
+      "width": 768,
+      "name": "Maladewa",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "MYS",
+      "width": 768,
+      "name": "Malaysia",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "MNG",
+      "width": 768,
+      "name": "Mongolia",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "MMR",
+      "width": 768,
+      "name": "Myanmar",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "NPL",
+      "width": 768,
+      "name": "Nepal",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "OMN",
+      "width": 768,
+      "name": "Oman",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "PAK",
+      "width": 768,
+      "name": "Pakistan",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "PSE",
+      "width": 768,
+      "name": "Palestina",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "QAT",
+      "width": 768,
+      "name": "Qatar",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "SGP",
+      "width": 768,
+      "name": "Singapura",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "CYP",
+      "width": 768,
+      "name": "Siprus",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "LKA",
+      "width": 768,
+      "name": "Sri Lanka",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "SYR",
+      "width": 768,
+      "name": "Suriah",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "TJK",
+      "width": 768,
+      "name": "Tajikistan",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "THA",
+      "width": 768,
+      "name": "Thailand",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "TLS",
+      "width": 768,
+      "name": "Timor-Leste",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "TUR",
+      "width": 768,
+      "name": "Turki",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "TKM",
+      "width": 768,
+      "name": "Turkmenistan",
+      "breaks": [],
+      "font": "51.2px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "ARE",
+      "width": 768,
+      "name": "Uni Emirat Arab",
+      "breaks": [],
+      "font": "51.2px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "UZB",
+      "width": 768,
+      "name": "Uzbekistan",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "VNM",
+      "width": 768,
+      "name": "Vietnam",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "YEM",
+      "width": 768,
+      "name": "Yaman",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "JOR",
+      "width": 768,
+      "name": "Yordania",
+      "breaks": [],
+      "font": "63.744px",
+      "headingWidth": 276.40625
+    },
+    {
+      "id": "AFG",
+      "width": 1440,
+      "name": "Afganistan",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "SAU",
+      "width": 1440,
+      "name": "Arab Saudi",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "ARM",
+      "width": 1440,
+      "name": "Armenia",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "AZE",
+      "width": 1440,
+      "name": "Azerbaijan",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "BHR",
+      "width": 1440,
+      "name": "Bahrain",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "BGD",
+      "width": 1440,
+      "name": "Bangladesh",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "BTN",
+      "width": 1440,
+      "name": "Bhutan",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "BRN",
+      "width": 1440,
+      "name": "Brunei Darussalam",
+      "breaks": [],
+      "font": "95.04px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "CHN",
+      "width": 1440,
+      "name": "China",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "PHL",
+      "width": 1440,
+      "name": "Filipina",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "GEO",
+      "width": 1440,
+      "name": "Georgia",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "IND",
+      "width": 1440,
+      "name": "India",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "IDN",
+      "width": 1440,
+      "name": "Indonesia",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "IRQ",
+      "width": 1440,
+      "name": "Irak",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "IRN",
+      "width": 1440,
+      "name": "Iran",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "ISR",
+      "width": 1440,
+      "name": "Israel",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "JPN",
+      "width": 1440,
+      "name": "Jepang",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "KHM",
+      "width": 1440,
+      "name": "Kamboja",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "KAZ",
+      "width": 1440,
+      "name": "Kazakhstan",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "KGZ",
+      "width": 1440,
+      "name": "Kirgizstan",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "KOR",
+      "width": 1440,
+      "name": "Korea Selatan",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "PRK",
+      "width": 1440,
+      "name": "Korea Utara",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "KWT",
+      "width": 1440,
+      "name": "Kuwait",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "LAO",
+      "width": 1440,
+      "name": "Laos",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "LBN",
+      "width": 1440,
+      "name": "Lebanon",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "MDV",
+      "width": 1440,
+      "name": "Maladewa",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "MYS",
+      "width": 1440,
+      "name": "Malaysia",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "MNG",
+      "width": 1440,
+      "name": "Mongolia",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "MMR",
+      "width": 1440,
+      "name": "Myanmar",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "NPL",
+      "width": 1440,
+      "name": "Nepal",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "OMN",
+      "width": 1440,
+      "name": "Oman",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "PAK",
+      "width": 1440,
+      "name": "Pakistan",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "PSE",
+      "width": 1440,
+      "name": "Palestina",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "QAT",
+      "width": 1440,
+      "name": "Qatar",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "SGP",
+      "width": 1440,
+      "name": "Singapura",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "CYP",
+      "width": 1440,
+      "name": "Siprus",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "LKA",
+      "width": 1440,
+      "name": "Sri Lanka",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "SYR",
+      "width": 1440,
+      "name": "Suriah",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "TJK",
+      "width": 1440,
+      "name": "Tajikistan",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "THA",
+      "width": 1440,
+      "name": "Thailand",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "TLS",
+      "width": 1440,
+      "name": "Timor-Leste",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "TUR",
+      "width": 1440,
+      "name": "Turki",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "TKM",
+      "width": 1440,
+      "name": "Turkmenistan",
+      "breaks": [],
+      "font": "95.04px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "ARE",
+      "width": 1440,
+      "name": "Uni Emirat Arab",
+      "breaks": [],
+      "font": "95.04px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "UZB",
+      "width": 1440,
+      "name": "Uzbekistan",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "VNM",
+      "width": 1440,
+      "name": "Vietnam",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "YEM",
+      "width": 1440,
+      "name": "Yaman",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    },
+    {
+      "id": "JOR",
+      "width": 1440,
+      "name": "Yordania",
+      "breaks": [],
+      "font": "119.52px",
+      "headingWidth": 518.265625
+    }
+  ]
+}

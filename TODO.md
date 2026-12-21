@@ -1,6 +1,52 @@
 # TODO — Sapa Asia · Landing interaktif
 
-Pembaruan 17 Desember 2026. Katalog negara **PASS**, dengan **48 profil lengkap, 0 parsial, 48 penanda bersumber, dan 192 foto unik**. [Preview lokal](http://127.0.0.1:12837/landing/) · [Konsep visual](PLAN.md#konsep-lomba--dari-langit-ke-meja-nara) · [Roadmap profil](COUNTRY-PROFILE-PLAN.md)
+## 20 Desember 2026 · Landing dan perjalanan ke Jepang
+
+[Preview lokal](http://127.0.0.1:14916/landing/) · [Panduan empat langkah](http://127.0.0.1:14916/landing/#cara-kerja) · [Panel Jepang](http://127.0.0.1:14916/landing/?negara=JPN#tujuan)
+
+Jalankan `node landing/preview.mjs` dari proyek utama untuk memulai sesi baru. Gunakan URL yang dicetak server. Port 39845 pada bukti awal sudah diganti dengan 14916 setelah penambahan galeri.
+
+| Area | Status | Hasil yang diperiksa |
+| --- | --- | --- |
+| Panorama dan petunjuk | PASS | Pembuka bisa dilewati. Panorama memuat arah ke atlas dan tiga pilihan tujuan bergambar. [Desktop](landing/evidence/2026-12-20-landing/verified/1440-desktop-hero.jpg) · [Tablet](landing/evidence/2026-12-20-landing/verified/768-tablet-hero.jpg) · [HP emulasi](landing/evidence/2026-12-20-landing/verified/375-mobile-hero.jpg) |
+| Dari atlas ke Asakusa | PASS | Empat langkah dengan tombol, keyboard, tautan ke Jepang, latihan frasa dan contoh cap paspor. Langkah aktif bertahan saat kembali dari profil dan setelah memuat ulang. Uji audio memeriksa perubahan status pemutaran. [Panduan](landing/evidence/2026-12-20-landing/verified/1440-desktop-how-step2.jpg) · [Stempel](landing/evidence/2026-12-20-landing/verified/375-mobile-how-step4.jpg) · [Riwayat](landing/evidence/2026-12-20-landing/anchor/history.json) |
+| Pencarian | PASS | Pilihkan negara mengikuti kueri dan kawasan aktif. Pilihan berikutnya berbeda bila tersedia. Hasil kosong menonaktifkan tombol. Katalog tetap bisa dipakai ketika indeks profil lambat. [Uji sentuh](landing/evidence/2026-12-20-landing/discovery/375-discovery.json) · [Fokus tanpa WebGL](landing/evidence/2026-12-20-landing/discovery/375-webgl-fallback-focus.json) |
+| Peta dan meja | PASS | Jepang dipilih di permukaan atlas, profil merespons HTTP 200, dan tautan kembali memulihkan panel Jepang. Lima kawasan dapat dipilih. Jurnal, Peta Misi, dan Paspor merespons di meja 3D dan pada tampilan cadangan. [Atlas](landing/evidence/2026-12-20-landing/atlas/atlas-matrix.json) · [Batas Jepang](landing/evidence/2026-12-20-landing/atlas/desktop-hover.png) · [Meja pada HP](landing/evidence/2026-12-20-landing/verified/375-mobile-meja.jpg) · [Model terlambat](landing/evidence/2026-12-19-landing/late-stamp.txt) |
+| Regresi gulir dan foto kawasan | PASS | [Uji awal gagal](landing/evidence/2026-12-20-landing/final/matrix.json) pada tautan atlas di tablet dan dua foto Asia Selatan. Setelah perbaikan, selisih tujuan gulir maksimal 1 px. Respons lambat tidak menimpa kawasan aktif dan foto yang gagal bisa dimuat ulang. [Uji foto](landing/evidence/2026-12-20-landing/regions/gallery-race-and-failure.txt) · [Uji ulang browser](landing/evidence/2026-12-20-landing/verified/matrix.json) |
+| Titik uji pada atlas | PASS | Uji awal di 375 px tidak menemukan tebing. Pencarian diperluas ke lima arah dengan interval 1 px. Titik yang benar-benar mengenai sisi tebing di bawah ambang −0,15 tidak memilih negara. [Uji awal](landing/evidence/2026-12-20-landing/mesh/375.log) · [Desktop](landing/evidence/2026-12-20-landing/mesh-verified/1440-browser.json) · [Tablet](landing/evidence/2026-12-20-landing/mesh-verified/768-browser.json) |
+| Galeri panel negara | PASS | Semua panel menerima empat foto dari profil masing-masing. Di Chromium 375, 768 dan 1440 px, keempat foto Jepang cocok dengan keterangan dan lisensinya. Geser pada HP emulasi, tombol 44 px, panah keyboard, pergantian ke Bhutan, foto gagal dan respons terlambat diuji. [Matriks galeri](landing/evidence/2026-12-20-landing/gallery/matrix.json) · [HP](landing/evidence/2026-12-20-landing/gallery/375-country-gallery.jpg) · [Tablet](landing/evidence/2026-12-20-landing/gallery/768-country-gallery.jpg) · [Desktop](landing/evidence/2026-12-20-landing/gallery/1440-country-gallery.jpg) |
+| Regresi setelah integrasi galeri | PASS | Enam skenario Chromium lulus, termasuk gerakan minimal, panduan tanpa JavaScript, dan kontrol tanpa WebGL. Nol galat tak terduga. Saat WebGL sengaja dimatikan, Three.js mencatat enam pesan kegagalan pembuatan konteks. [Matriks](landing/evidence/2026-12-20-landing/integrated/matrix.json) |
+| Data dan build | PASS | Lima tes Node lulus. Ada 48 profil HTTP 200, 48 slug unik, dan 192 foto dengan metadata yang cocok. Build statis di direktori sementara menghasilkan 48 HTML dan 48 kartu JSON berisi masing-masing empat foto. [Log Node](landing/evidence/2026-12-20-landing/node.txt) · [Log build](landing/evidence/2026-12-20-landing/static-build.txt) |
+| Audit UI | PASS | UIslop mencatat 0 untuk CSS dan 15 untuk HTML. Satu temuan berasal dari URL sumber NASA. [Skor](landing/evidence/2026-12-20-landing/audit.json) |
+| Audit kode landing | FAILED | Aislop mencatat 60/100, di bawah gerbang 70. Ada peringatan kompleksitas dan satu temuan pada kata sandi akun contoh di `landing/auth.mjs:23`. Modul autentikasi tidak berubah. |
+| Perangkat fisik | UNVERIFIED | Pengujian menggunakan Chromium 159 dengan input sentuh emulasi. Safari, pembaca layar, pelafalan suara aktual, dan perangkat fisik belum diuji. |
+
+### Verifikasi terakhir pada atlas
+
+**PASS** — Ketukan Singapura setelah menggeser layar sempat [gagal di 375 px](landing/evidence/2026-12-20-landing/mesh-verified/375-browser.json). Browser mengirim peristiwa sentuh tanpa klik lanjutan. Pin kini mengecek akhir ketukan, jarak gerak, dan tombol di bawah jari. Tombol tetap menerima klik mouse dan keyboard.
+
+Ketiga pengujian mencatat masing-masing 21 pemeriksaan, nol galat konsol, nol permintaan gagal, serta lebar dokumen yang sesuai layar. Pengujian mencakup batas Jepang, profil dan perjalanan kembali, perbatasan China–Mongolia, laut, tebing, geser, gulir, dan pin Singapura. [375 px](landing/evidence/2026-12-20-landing/pin/375-browser.json) · [768 px](landing/evidence/2026-12-20-landing/pin/768-browser.json) · [1440 px](landing/evidence/2026-12-20-landing/pin/1440-browser.json) · [Galeri lima kawasan](landing/evidence/2026-12-20-landing/region-settled/1440-desktop-kawasan.jpg) · [48 rute dan satu HTTP 404](landing/evidence/2026-12-20-landing/profile-routes.json)
+
+**INCOMPLETE** — Saat berganti dari sentuhan dan keyboard ke mouse pada lebar 375 px, Playwright sempat gagal mengeklik pin yang masih bergerak saat kamera kembali. [Percobaan awal](landing/evidence/2026-12-20-landing/pin/375-mixed-pointer.txt) · [Uji ulang setelah posisi pin stabil](landing/evidence/2026-12-20-landing/pin/375-settled.txt). Ketukan, Enter, dan klik setelah kamera berhenti masing-masing membuka satu panel. Ketukan yang dibatalkan serta geseran pada pin tidak membuka panel.
+
+Prioritas berikutnya adalah meninjau autentikasi contoh sebelum rilis, mengurangi kompleksitas modul interaksi, lalu memeriksa sentuhan dan suara pada Safari di iPhone fisik.
+
+### Reproduksi pada proyek utama
+
+Jalankan `node --test landing/test/*.test.mjs` dan `node scripts/build-static.mjs`. Untuk pengujian browser, gunakan Playwright lokal atau arahkan `SAPA_PLAYWRIGHT` ke modul Playwright. Isi `$url` dengan URL landing yang dicetak preview. Perintah berikut menyimpan bukti ke folder baru.
+
+```powershell
+$bukti = Join-Path $env:TEMP ('sapa-qa-' + [guid]::NewGuid())
+node landing/qa/landing-browser.mjs $url "$bukti/landing"
+node landing/qa/country-gallery-browser.mjs $url "$bukti/gallery"
+foreach ($lebar in 375,768,1440) { node landing/qa/atlas-browser.mjs $url "$bukti/atlas" $lebar }
+```
+
+Sertakan `landing/media/expedition-atlas.webp` dan dua skrip QA baru saat menyiapkan commit. Gerbang `scripts/verify.ps1` belum tersedia. Belum ada commit, push, atau deploy untuk revisi ini.
+
+### Catatan sebelum revisi landing
+
+Pembaruan 17 Desember 2026. Katalog negara **PASS**, dengan **48 profil lengkap, 0 parsial, 48 penanda bersumber, dan 192 foto unik**. [Konsep visual](PLAN.md#konsep-lomba--dari-langit-ke-meja-nara) · [Roadmap profil](COUNTRY-PROFILE-PLAN.md)
 
 Jalankan `node landing/preview.mjs` dari folder proyek utama untuk menyalakan kembali preview. Gunakan URL loopback yang dicetak Node.
 

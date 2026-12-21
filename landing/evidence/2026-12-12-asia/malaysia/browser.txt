@@ -1,0 +1,3 @@
+{"slug":"malaysia","width":375,"http":200,"height":3916,"photoCount":4,"coverTop":345,"coverBottom":657,"copyBottom":325,"factsBottom":1392,"storyBottom":3119,"galleryPhotoWidth":328,"galleryWidth":328,"errors":0}
+{"slug":"malaysia","width":768,"http":200,"height":2846,"photoCount":4,"coverTop":94,"coverBottom":390,"copyBottom":381,"factsBottom":749,"storyBottom":1967,"galleryPhotoWidth":671,"galleryWidth":671,"errors":0}
+{"slug":"malaysia","width":1440,"http":200,"height":3189,"photoCount":4,"coverTop":113,"coverBottom":571,"copyBottom":520,"factsBottom":945,"storyBottom":2462,"galleryPhotoWidth":685,"galleryWidth":685,"errors":0}

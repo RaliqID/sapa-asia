@@ -1,0 +1,250 @@
+{
+  "origin": "http://127.0.0.1:1397",
+  "browser": "159.0.8154.6",
+  "id": "UZB",
+  "checks": [
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "http": 200,
+      "status": "complete",
+      "documentWidth": 375,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/UZB/registan.webp",
+          "alt": "Fasad madrasah berornamen ubin menghadap lapangan Registan di Samarkand",
+          "width": 960,
+          "height": 640,
+          "caption": "Lapangan Registan, Samarkand",
+          "credits": [
+            [
+              "Benjamin Goetzinger",
+              "https://commons.wikimedia.org/wiki/File:Registan_square,_Samarkand,_Uzbekistan.jpg"
+            ],
+            [
+              "CC BY-SA 4.0",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ]
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/UZB/bibi-khanym.webp",
+          "alt": "Kubah biru dan dinding bata mengelilingi halaman Masjid Bibi-Khanym",
+          "width": 960,
+          "height": 526,
+          "caption": "Halaman Masjid Bibi-Khanym, Samarkand",
+          "credits": [
+            [
+              "Bgag",
+              "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque,_Samarkand.jpg"
+            ],
+            [
+              "CC0 1.0",
+              "https://creativecommons.org/publicdomain/zero/1.0/"
+            ]
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/UZB/palov-samarkand.webp",
+          "alt": "Piring-piring palov Samarkand berisi nasi, potongan daging, dan irisan wortel",
+          "width": 640,
+          "height": 480,
+          "caption": "Palov gaya Samarkand",
+          "credits": [
+            [
+              "Farsizabon",
+              "https://commons.wikimedia.org/wiki/File:Samarkand_palov.jpg"
+            ],
+            [
+              "CC BY-SA 4.0",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ]
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/UZB/bazar-siyob.webp",
+          "alt": "Penjual roti melayani pembeli di antara tumpukan roti bundar di Bazar Siyob",
+          "width": 800,
+          "height": 629,
+          "caption": "Stan roti Samarkand di Bazar Siyob",
+          "credits": [
+            [
+              "Yoshi Canopus",
+              "https://commons.wikimedia.org/wiki/File:Samarkand_naan_at_Siyob_Bazaar.jpg"
+            ],
+            [
+              "CC BY-SA 3.0",
+              "https://creativecommons.org/licenses/by-sa/3.0/"
+            ]
+          ]
+        }
+      ],
+      "errors": [],
+      "screenshot": "uzbekistan-375.jpg"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "http": 200,
+      "status": "complete",
+      "documentWidth": 768,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/UZB/registan.webp",
+          "alt": "Fasad madrasah berornamen ubin menghadap lapangan Registan di Samarkand",
+          "width": 960,
+          "height": 640,
+          "caption": "Lapangan Registan, Samarkand",
+          "credits": [
+            [
+              "Benjamin Goetzinger",
+              "https://commons.wikimedia.org/wiki/File:Registan_square,_Samarkand,_Uzbekistan.jpg"
+            ],
+            [
+              "CC BY-SA 4.0",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ]
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/UZB/bibi-khanym.webp",
+          "alt": "Kubah biru dan dinding bata mengelilingi halaman Masjid Bibi-Khanym",
+          "width": 960,
+          "height": 526,
+          "caption": "Halaman Masjid Bibi-Khanym, Samarkand",
+          "credits": [
+            [
+              "Bgag",
+              "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque,_Samarkand.jpg"
+            ],
+            [
+              "CC0 1.0",
+              "https://creativecommons.org/publicdomain/zero/1.0/"
+            ]
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/UZB/palov-samarkand.webp",
+          "alt": "Piring-piring palov Samarkand berisi nasi, potongan daging, dan irisan wortel",
+          "width": 640,
+          "height": 480,
+          "caption": "Palov gaya Samarkand",
+          "credits": [
+            [
+              "Farsizabon",
+              "https://commons.wikimedia.org/wiki/File:Samarkand_palov.jpg"
+            ],
+            [
+              "CC BY-SA 4.0",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ]
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/UZB/bazar-siyob.webp",
+          "alt": "Penjual roti melayani pembeli di antara tumpukan roti bundar di Bazar Siyob",
+          "width": 800,
+          "height": 629,
+          "caption": "Stan roti Samarkand di Bazar Siyob",
+          "credits": [
+            [
+              "Yoshi Canopus",
+              "https://commons.wikimedia.org/wiki/File:Samarkand_naan_at_Siyob_Bazaar.jpg"
+            ],
+            [
+              "CC BY-SA 3.0",
+              "https://creativecommons.org/licenses/by-sa/3.0/"
+            ]
+          ]
+        }
+      ],
+      "errors": [],
+      "screenshot": "uzbekistan-768.jpg"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "http": 200,
+      "status": "complete",
+      "documentWidth": 1440,
+      "photos": [
+        {
+          "src": "/landing/profile/photos/UZB/registan.webp",
+          "alt": "Fasad madrasah berornamen ubin menghadap lapangan Registan di Samarkand",
+          "width": 960,
+          "height": 640,
+          "caption": "Lapangan Registan, Samarkand",
+          "credits": [
+            [
+              "Benjamin Goetzinger",
+              "https://commons.wikimedia.org/wiki/File:Registan_square,_Samarkand,_Uzbekistan.jpg"
+            ],
+            [
+              "CC BY-SA 4.0",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ]
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/UZB/bibi-khanym.webp",
+          "alt": "Kubah biru dan dinding bata mengelilingi halaman Masjid Bibi-Khanym",
+          "width": 960,
+          "height": 526,
+          "caption": "Halaman Masjid Bibi-Khanym, Samarkand",
+          "credits": [
+            [
+              "Bgag",
+              "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque,_Samarkand.jpg"
+            ],
+            [
+              "CC0 1.0",
+              "https://creativecommons.org/publicdomain/zero/1.0/"
+            ]
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/UZB/palov-samarkand.webp",
+          "alt": "Piring-piring palov Samarkand berisi nasi, potongan daging, dan irisan wortel",
+          "width": 640,
+          "height": 480,
+          "caption": "Palov gaya Samarkand",
+          "credits": [
+            [
+              "Farsizabon",
+              "https://commons.wikimedia.org/wiki/File:Samarkand_palov.jpg"
+            ],
+            [
+              "CC BY-SA 4.0",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ]
+          ]
+        },
+        {
+          "src": "/landing/profile/photos/UZB/bazar-siyob.webp",
+          "alt": "Penjual roti melayani pembeli di antara tumpukan roti bundar di Bazar Siyob",
+          "width": 800,
+          "height": 629,
+          "caption": "Stan roti Samarkand di Bazar Siyob",
+          "credits": [
+            [
+              "Yoshi Canopus",
+              "https://commons.wikimedia.org/wiki/File:Samarkand_naan_at_Siyob_Bazaar.jpg"
+            ],
+            [
+              "CC BY-SA 3.0",
+              "https://creativecommons.org/licenses/by-sa/3.0/"
+            ]
+          ]
+        }
+      ],
+      "errors": [],
+      "screenshot": "uzbekistan-1440.jpg"
+    }
+  ]
+}

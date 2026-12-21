@@ -1,0 +1,48 @@
+{
+  "url": "http://127.0.0.1:39845/landing/",
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "checks": [
+    {
+      "metadataOnlyDelayed": true,
+      "actualCatalogUsable": true,
+      "focusedResultPreserved": true
+    },
+    {
+      "loading": "disabled",
+      "catalog": 48,
+      "allCompleteFilterHidden": true
+    },
+    {
+      "empty": "disabled",
+      "single": {
+        "id": "JPN",
+        "name": "Jepang"
+      },
+      "focusRestored": true
+    },
+    {
+      "filteredRegion": "Asia Timur",
+      "draws": [
+        {
+          "id": "CHN",
+          "name": "China"
+        },
+        {
+          "id": "PRK",
+          "name": "Korea Utara"
+        }
+      ],
+      "noImmediateRepeat": true
+    },
+    {
+      "profile": "/profil/jepang",
+      "http": 200
+    }
+  ],
+  "faults": [],
+  "status": "PASS"
+}

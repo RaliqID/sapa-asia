@@ -1,0 +1,2 @@
+{"keepPassportOpen":true,"entryCount":1,"consoleErrors":0,"manualReplay":"passed"}
+{"keepPassportOpen":false,"entryCount":0,"consoleErrors":0,"manualReplay":"not selected"}

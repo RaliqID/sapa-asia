@@ -12,6 +12,8 @@ const cloudForms = [
     [0.58, 0.62, 0.17, 0.33], [0.73, 0.48, 0.17, 0.28], [0.83, 0.37, 0.14, 0.21]],
   [[0.16, 0.42, 0.15, 0.22], [0.31, 0.53, 0.18, 0.31], [0.48, 0.60, 0.20, 0.35],
     [0.64, 0.52, 0.17, 0.30], [0.78, 0.44, 0.16, 0.23]],
+  [[0.15, 0.35, 0.16, 0.14], [0.32, 0.43, 0.20, 0.21], [0.47, 0.49, 0.19, 0.29],
+    [0.66, 0.46, 0.20, 0.21], [0.83, 0.35, 0.14, 0.14]],
 ];
 
 const positions = [
@@ -56,14 +58,14 @@ function makeCloudTexture(form, seed) {
       const x = column / (width - 1), y = row / (height - 1);
       const low = noise(x * 12.5, y * 5.5, seed) - 0.5;
       const high = noise(x * 32, y * 16, seed + 2) - 0.5;
-      const density = cloudDensity(x + low * 0.014, y + high * 0.08, form) + low * 0.23 + high * 0.10;
+      const density = cloudDensity(x + low * 0.021, y + high * 0.07, form) + low * 0.25 + high * 0.12;
       const frame = MathUtils.smoothstep(Math.min(x, 1 - x, y, 1 - y), 0.015, 0.10);
       const alpha = MathUtils.smoothstep(density, -0.10, 0.40) * frame;
-      const light = MathUtils.clamp(0.04 + y * 1.14 + low * 0.30 + high * 0.19 + density * 0.21, 0, 1);
+      const light = MathUtils.clamp(0.14 + y * 1.08 - x * 0.12 + low * 0.28 + high * 0.19 + density * 0.31, 0, 1);
       const offset = (row * width + column) * 4;
-      bytes[offset] = MathUtils.lerp(146, 255, light);
-      bytes[offset + 1] = MathUtils.lerp(178, 254, light);
-      bytes[offset + 2] = MathUtils.lerp(182, 249, light);
+      bytes[offset] = MathUtils.lerp(153, 255, light);
+      bytes[offset + 1] = MathUtils.lerp(173, 254, light);
+      bytes[offset + 2] = MathUtils.lerp(178, 251, light);
       bytes[offset + 3] = alpha * 255;
     }
   }
@@ -77,7 +79,7 @@ function makeCloudTexture(form, seed) {
 export function createCloudBank(centerX, centerZ) {
   const group = new Group();
   group.name = 'Clouds beneath Asia';
-  const tint = new Color('#fffdf6');
+  const tint = new Color('#fffef9');
   const textures = cloudForms.map((form, index) => makeCloudTexture(form, index + 4));
   const clouds = positions.map(([x, y, z, width, height, opacity], index) => {
     const material = new SpriteMaterial({
@@ -92,16 +94,19 @@ export function createCloudBank(centerX, centerZ) {
     sprite.position.set(centerX + x, y, centerZ + z);
     sprite.scale.set(width, height, 1);
     group.add(sprite);
-    return { sprite, initialX: sprite.position.x, opacity, drift: (index % 4 + 1) * 0.26 };
+    return { sprite, initialX: sprite.position.x, y, z, opacity, drift: (index % 4 + 1) * 0.26 };
   });
 
   return {
     group,
     setProgress(progress) {
       const dim = 1 - MathUtils.smoothstep(progress, 0.76, 1) * 0.26;
-      for (const { sprite, initialX, opacity, drift } of clouds) {
+      const panorama = 1 - MathUtils.smoothstep(progress, 0.08, 0.35);
+      for (const { sprite, initialX, y, z, opacity, drift } of clouds) {
+        const foreground = MathUtils.smoothstep(z, 0, 17);
         sprite.position.x = initialX + progress * drift;
-        sprite.material.opacity = opacity * dim;
+        sprite.position.y = y - panorama * (0.42 + foreground * 0.9);
+        sprite.material.opacity = opacity * dim * (1 - panorama * (0.12 + foreground * 0.16));
       }
     },
     dispose() {
@@ -342,7 +347,7 @@ export function createExpeditionPlane(centerX, centerZ) {
   const starboardLightMat = trackMat(new MeshBasicMaterial({ color: '#39d17f' }));
 
   const plane = new Group();
-  plane.scale.setScalar(1.08);
+  plane.scale.setScalar(0.81);
 
   // 1. Main Cabin Fuselage (rich crimson red + vintage cream stripe)
   const cabinBody = new Mesh(trackGeo(new BoxGeometry(0.33, 0.31, 0.74)), redMat);
@@ -535,16 +540,14 @@ export function createExpeditionPlane(centerX, centerZ) {
 
   group.add(plane);
 
-  // Wide full-sky closed loop starting right in the LEFT open sky beside the Hero headline!
   const flightCurve = new CatmullRomCurve3(
     [
-      new Vector3(centerX - 11.4, 6.3, centerZ - 0.8),  // Start: LEFT open sky beside "Asia di atas awan"
-      new Vector3(centerX - 16.2, 5.7, centerZ + 4.8),  // Sweeping across lower-LEFT clouds
-      new Vector3(centerX - 6.2, 5.7, centerZ + 7.2),   // Gliding past Arabia & Indian Ocean
-      new Vector3(centerX + 5.8, 5.8, centerZ + 6.2),   // Nusantara / South China Sea (right)
-      new Vector3(centerX + 9.8, 6.3, centerZ + 0.0),   // Japan / East Asia (far right)
-      new Vector3(centerX + 2.2, 6.9, centerZ - 5.8),   // North Asia
-      new Vector3(centerX - 6.0, 6.8, centerZ - 4.6),   // Central/West Asia returning to left sky
+      new Vector3(centerX + 5.6, 5.6, centerZ - 1.8),
+      new Vector3(centerX + 7.4, 5.7, centerZ + 4.0),
+      new Vector3(centerX + 10.1, 6.2, centerZ + 3.1),
+      new Vector3(centerX + 11.2, 6.8, centerZ - 2.8),
+      new Vector3(centerX + 8.7, 6.5, centerZ - 5.9),
+      new Vector3(centerX + 5.0, 6.0, centerZ - 4.8),
     ],
     true,
     'centripetal',
@@ -552,9 +555,10 @@ export function createExpeditionPlane(centerX, centerZ) {
   );
 
   // Billowing fluffy 3D exhaust smoke puffs trailing behind the propeller plane
-  const PUFF_COUNT = 36;
-  const PUFF_LIFE = 2.6;
-  const PUFF_INTERVAL = 0.072;
+  const PUFF_COUNT = 24;
+  const PUFF_LIFE = 2.2;
+  const PUFF_INTERVAL = 0.093;
+  const FLIGHT_SPEED = 0.06;
   const puffTexture = makeSmokePuffTexture();
   const puffTint = new Color('#fffdf6');
   const puffs = [];
@@ -598,7 +602,6 @@ export function createExpeditionPlane(centerX, centerZ) {
   let propAngle = 0;
   let emitTimer = 0;
   let nextPuffIdx = 0;
-  let trailFade = 1;
 
   function spawnPuffAt(origin, dir, initialAge = 0) {
     const puff = puffs[nextPuffIdx];
@@ -637,7 +640,7 @@ export function createExpeditionPlane(centerX, centerZ) {
     const fadeIn = MathUtils.smoothstep(t, 0, 0.09);
     const fadeOut = 1 - MathUtils.smoothstep(t, 0.18, 1);
     puff.sprite.scale.set(scale, scale * 0.88, 1);
-    puff.mat.opacity = 0.78 * fadeIn * fadeOut * trailFade;
+    puff.mat.opacity = 0.58 * fadeIn * fadeOut;
     puff.sprite.visible = puff.mat.opacity > 0.01;
   }
 
@@ -665,7 +668,7 @@ export function createExpeditionPlane(centerX, centerZ) {
     for (let i = PUFF_COUNT - 1; i >= 1; i--) {
       const age = i * PUFF_INTERVAL;
       if (age >= PUFF_LIFE) continue;
-      const pastPhase = ((phase - age * 0.036) % 1 + 1) % 1;
+      const pastPhase = ((phase - age * FLIGHT_SPEED) % 1 + 1) % 1;
       flightCurve.getPointAt(pastPhase, emitPos);
       flightCurve.getTangentAt(pastPhase, emitTang).normalize();
       spawnPuffAt(emitPos, emitTang, age);
@@ -685,7 +688,7 @@ export function createExpeditionPlane(centerX, centerZ) {
       updateTransform(phase);
     },
     update(dt) {
-      phase = (phase + dt * 0.036) % 1;
+      phase = (phase + dt * FLIGHT_SPEED) % 1;
       propAngle = (propAngle + dt * 38) % (Math.PI * 2);
       updateTransform(phase);
 
@@ -701,12 +704,6 @@ export function createExpeditionPlane(centerX, centerZ) {
       while (emitTimer >= PUFF_INTERVAL) {
         emitTimer -= PUFF_INTERVAL;
         spawnPuffAt(pos, tangent, 0);
-      }
-    },
-    setProgress(progress) {
-      trailFade = 1 - MathUtils.smoothstep(progress, 0.72, 0.96) * 0.55;
-      for (const puff of puffs) {
-        if (puff.age < PUFF_LIFE) applyPuffVisual(puff);
       }
     },
     dispose() {

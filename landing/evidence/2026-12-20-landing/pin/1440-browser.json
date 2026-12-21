@@ -1,0 +1,229 @@
+{
+  "base": "http://127.0.0.1:14916/landing/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "tested": "2026-12-20T07:35:21.992Z",
+  "checks": [
+    {
+      "step": "panorama actual WebGL",
+      "evidence": {
+        "screenshot": "1440-panorama.png",
+        "backend": true
+      }
+    },
+    {
+      "step": "close view",
+      "evidence": "1440-cliff.png"
+    },
+    {
+      "step": "coordinates from actual mesh",
+      "evidence": {
+        "japan": {
+          "x": 911.8629444031761,
+          "y": 466.93990437044437,
+          "id": "JPN",
+          "target": "world-canvas"
+        },
+        "india": {
+          "x": 595.559461116128,
+          "y": 541.6809104071266,
+          "id": "IND",
+          "target": "world-canvas"
+        },
+        "china": {
+          "x": 736.6194323566659,
+          "y": 473.8740845700777,
+          "id": "CHN",
+          "target": "world-canvas"
+        },
+        "mongolia": {
+          "x": 740.3332449848799,
+          "y": 421.0242528047176,
+          "id": "MNG",
+          "target": "world-canvas"
+        },
+        "indonesia": {
+          "x": 779.4749148928715,
+          "y": 728.3544078648356,
+          "id": "IDN",
+          "target": "world-canvas"
+        },
+        "negative": {
+          "cliff": {
+            "x": 772.4749148928715,
+            "y": 735.3544078648356,
+            "hitY": -0.17869974175530245
+          },
+          "water": {
+            "x": 771.4749148928715,
+            "y": 736.3544078648356
+          }
+        },
+        "border": {
+          "china": {
+            "x": 745.5380957114382,
+            "y": 436.0158540814543
+          },
+          "mongolia": {
+            "x": 745.5343690155789,
+            "y": 435.8841636317172
+          }
+        }
+      }
+    },
+    {
+      "step": "gold outline pixels added outside the tooltip",
+      "evidence": 469
+    },
+    {
+      "step": "mesh hover tooltip and screenshot pair",
+      "evidence": {
+        "before": "1440-atlas-neutral.png",
+        "after": "1440-atlas-japan-border.png",
+        "country": "Jepang",
+        "x": 911.8629444031761,
+        "y": 466.93990437044437
+      }
+    },
+    {
+      "step": "mesh selection panel",
+      "evidence": {
+        "url": "http://127.0.0.1:14916/landing/?negara=JPN#tujuan",
+        "screenshot": "1440-japan-panel.png"
+      }
+    },
+    {
+      "step": "public Japan profile",
+      "evidence": {
+        "status": 200,
+        "url": "http://127.0.0.1:14916/profil/jepang",
+        "screenshot": "1440-japan-profile.png"
+      }
+    },
+    {
+      "step": "restored same country after navigation",
+      "evidence": {
+        "url": "http://127.0.0.1:14916/landing/?negara=JPN#tujuan",
+        "screenshot": "1440-returned-japan.png"
+      }
+    },
+    {
+      "step": "Escape returns focus to atlas canvas",
+      "evidence": "world-canvas"
+    },
+    {
+      "step": "geography hover",
+      "evidence": {
+        "point": "india",
+        "label": "India",
+        "id": "IND"
+      }
+    },
+    {
+      "step": "geography hover",
+      "evidence": {
+        "point": "china",
+        "label": "China",
+        "id": "CHN"
+      }
+    },
+    {
+      "step": "geography hover",
+      "evidence": {
+        "point": "mongolia",
+        "label": "Mongolia",
+        "id": "MNG"
+      }
+    },
+    {
+      "step": "geography hover",
+      "evidence": {
+        "point": "indonesia",
+        "label": "Indonesia",
+        "id": "IDN"
+      }
+    },
+    {
+      "step": "leaving canvas clears hover",
+      "evidence": true
+    },
+    {
+      "step": "hover switches at China and Mongolia border",
+      "evidence": {
+        "label": "China",
+        "x": 745.5380957114382,
+        "y": 436.0158540814543
+      }
+    },
+    {
+      "step": "hover switches at China and Mongolia border",
+      "evidence": {
+        "label": "Mongolia",
+        "x": 745.5343690155789,
+        "y": 435.8841636317172
+      }
+    },
+    {
+      "step": "interacting with cliff does not pick a country",
+      "evidence": {
+        "x": 772.4749148928715,
+        "y": 735.3544078648356,
+        "hitY": -0.17869974175530245
+      }
+    },
+    {
+      "step": "interacting with water does not pick a country",
+      "evidence": {
+        "x": 771.4749148928715,
+        "y": 736.3544078648356
+      }
+    },
+    {
+      "step": "mouse drag back onto starting country does not select",
+      "evidence": true
+    },
+    {
+      "step": "scroll over country does not select",
+      "evidence": {
+        "from": 1648,
+        "to": 1691,
+        "input": "wheel"
+      }
+    },
+    {
+      "step": "Singapore pin selects SGP and close returns to pin",
+      "evidence": {
+        "width": 44,
+        "height": 44
+      }
+    }
+  ],
+  "console": [
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x646400ce3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x646400ce3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x646400ce3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x646400ce3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "overflows": {
+    "viewport": 1440,
+    "document": 1440
+  }
+}

@@ -34,36 +34,6 @@ function defaultCountryState() {
   };
 }
 
-function loadAllProgress() {
-  const result = {};
-  let saved = {};
-  try {
-    saved = JSON.parse(localStorage.getItem(progressStorageKey) || '{}') || {};
-  } catch {
-    saved = {};
-  }
-  for (const country of expeditionCountries) {
-    const entry = saved[country.id] || {};
-    result[country.id] = {
-      journal: Boolean(entry.journal),
-      training: Boolean(entry.training),
-      dialogue: Boolean(entry.dialogue),
-      mission: Boolean(entry.mission),
-      missionStep: entry.mission ? 2 : Math.max(0, Math.min(2, Number(entry.missionStep) || 0)),
-      stamped: Boolean(entry.stamped),
-    };
-  }
-  return result;
-}
-
-function saveAllProgress(state) {
-  try {
-    localStorage.setItem(progressStorageKey, JSON.stringify(state));
-  } catch {
-    // Ignore storage errors in restricted browsing modes.
-  }
-}
-
 function disposeScene(scene) {
   const geometries = new Set();
   const materials = new Set();
@@ -264,6 +234,7 @@ export async function createExpeditionView(host, canvas, options = {}) {
     let hoveredTarget = null;
     let aimX = 0;
     let aimY = 0;
+    let targetZoom = 1;
     let stampAnim = -1; // -1 inactive, 0..1 active
     let rippleTime = -1;
 
@@ -348,6 +319,7 @@ export async function createExpeditionView(host, canvas, options = {}) {
           aimY = pointerAim.y;
         }
         const preset = customCamera ?? cameraPresets[overviewMode ? 'overview' : (activeModel in cameraPresets ? activeModel : 'overview')];
+        targetZoom = customCamera?.zoom ?? 1;
         const aimScaleX = cinema ? 0.56 : 0.42;
         const aimScaleY = cinema ? 0.28 : 0.22;
         targetPos.set(preset.pos[0] + aimX * aimScaleX, preset.pos[1] - aimY * aimScaleY, preset.pos[2] + aimY * 0.3);
@@ -376,6 +348,11 @@ export async function createExpeditionView(host, canvas, options = {}) {
         currentLook.lerp(targetLook, smooth);
         camera.position.copy(currentPos);
         camera.lookAt(currentLook);
+        const zoomSettled = Math.abs(camera.zoom - targetZoom) <= 0.001;
+        if (camera.zoom !== targetZoom) {
+          camera.zoom = zoomSettled ? targetZoom : camera.zoom + (targetZoom - camera.zoom) * smooth;
+          camera.updateProjectionMatrix();
+        }
 
         const pinSmooth = reducedMotion ? 1 : Math.min(1, 1 - Math.exp(-dt * 7));
         missionProgress += (targetMission - missionProgress) * pinSmooth;
@@ -394,6 +371,7 @@ export async function createExpeditionView(host, canvas, options = {}) {
 
         let needsMore = currentPos.distanceToSquared(targetPos) > 0.0002
           || currentLook.distanceToSquared(targetLook) > 0.0002
+          || !zoomSettled
           || Math.abs(targetMission - missionProgress) > 0.002;
 
         for (const item of activities) {
@@ -654,7 +632,6 @@ function mountExpeditionDesk() {
     const country = activeCountry();
     const p = allProgress[country.id];
     const xp = countryXp(country.id);
-    const done = countryDoneCount(country.id);
     const stamps = totalStamps();
 
     if (countryBadge) countryBadge.textContent = `Ekspedisi Interaktif · ${country.badge}`;
@@ -867,14 +844,14 @@ function mountExpeditionDesk() {
     const stepObj = ms.steps[Math.min(p.missionStep, ms.steps.length - 1)];
     const actionArea = p.mission
       ? `<div class="nara-example-scene">
-           <img src="/landing/media/nara.webp" alt="" width="396" height="433">
+           <img src="/landing/media/nara-wave.webp" alt="" width="560" height="536">
            <p><strong>Misi selesai (+35 XP)!</strong> Nara sudah tiba di ${escapeHtml(ms.checkpoints[2])} dan pin 3D di meja kayu telah mencapai titik akhir.</p>
          </div>
          <div class="mini-actions">
            <button class="desk-next-btn" type="button" data-go-activity="passport" style="margin-block-start:0">Buka Paspor &amp; Cap Stempel →</button>
          </div>`
       : `<div class="nara-example-scene">
-           <img src="/landing/media/nara.webp" alt="" width="396" height="433">
+           <img src="/landing/media/nara-wave.webp" alt="" width="560" height="536">
            <p>${escapeHtml(stepObj.prompt)}</p>
          </div>
          <div class="chat-choices">

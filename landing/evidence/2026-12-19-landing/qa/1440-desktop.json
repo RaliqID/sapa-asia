@@ -1,0 +1,58 @@
+{
+  "width": 1440,
+  "height": 900,
+  "name": "desktop",
+  "url": "http://127.0.0.1:10396/landing/",
+  "checks": {
+    "intro auto-hide": {
+      "msFromNavigation": 5570,
+      "visibleMs": 4430
+    },
+    "hero": {
+      "headline": "Asia\ndi atas awan",
+      "state": "ready",
+      "filename": "1440-desktop-hero.png",
+      "bounds": {
+        "viewport": 1440,
+        "root": 1440,
+        "body": 1440
+      }
+    },
+    "nara": "completed steps 1–4 and persisted completion",
+    "relief": {
+      "filename": "1440-desktop-relief.png",
+      "bounds": {
+        "viewport": 1440,
+        "root": 1440,
+        "body": 1440
+      }
+    },
+    "atlas": {
+      "filename": "1440-desktop-atlas.png",
+      "bounds": {
+        "viewport": 1440,
+        "root": 1440,
+        "body": 1440
+      }
+    },
+    "empty search": {
+      "filename": "1440-desktop-search-empty.png",
+      "bounds": {
+        "viewport": 1440,
+        "root": 1440,
+        "body": 1440
+      }
+    },
+    "search and escape": "48 countries, empty state, Japan result, restored focus"
+  },
+  "faults": [],
+  "warnings": [
+    "[.WebGL-0x145c00628400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x145c00628400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x145c00628400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x145c00628400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "browser": "159.0.8154.6",
+  "error": "TimeoutError: locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#country-hover:not([hidden])') to be visible\u001b[22m\n",
+  "status": "FAILED"
+}

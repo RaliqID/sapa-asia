@@ -1,0 +1,100 @@
+[
+  {
+    "file": "Old Bagan, Myanmar, Bagan plains at sunset.jpg",
+    "slug": "dataran-bagan",
+    "author": "© Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "lead": true,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Old_Bagan%2C_Myanmar%2C_Bagan_plains_at_sunset.jpg/960px-Old_Bagan%2C_Myanmar%2C_Bagan_plains_at_sunset.jpg",
+    "width": 960,
+    "height": 540,
+    "bytes": 148594,
+    "sha256": "8d6352fe1e06824a2b0dc9520b441e0406abd440e6eb8f2892c072de9ef633d4",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/MMR/dataran-bagan.webp",
+      "alt": "Candi dan stupa kecokelatan tersebar di dataran hijau yang diterangi matahari rendah",
+      "caption": "Dataran Bagan menjelang matahari terbenam",
+      "author": "© Vyacheslav Argenberg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Bagan%2C_Myanmar%2C_Bagan_plains_at_sunset.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    }
+  },
+  {
+    "file": "Ananda Temple from Minochantha.jpg",
+    "slug": "candi-ananda",
+    "author": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "lead": false,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Ananda_Temple_from_Minochantha.jpg/960px-Ananda_Temple_from_Minochantha.jpg",
+    "width": 960,
+    "height": 720,
+    "bytes": 118124,
+    "sha256": "3d856c80005f939678384069a691ac4da79af087acd28bdbca654c4f0fed2292",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/MMR/candi-ananda.webp",
+      "alt": "Menara berlapis dan puncak emas Candi Ananda terlihat di atas pepohonan",
+      "caption": "Candi Ananda dari Minochantha",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ananda_Temple_from_Minochantha.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "tempat"
+    }
+  },
+  {
+    "file": "New Bagan-U Ba Nyein-Lacquerware-36-2006-gje.jpg",
+    "slug": "pernis-bagan",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0",
+    "lead": false,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/New_Bagan-U_Ba_Nyein-Lacquerware-36-2006-gje.jpg/960px-New_Bagan-U_Ba_Nyein-Lacquerware-36-2006-gje.jpg",
+    "width": 700,
+    "height": 516,
+    "bytes": 66644,
+    "sha256": "c4b7d3aa7d61fd36d87fd4fba11f4c5951f148f25ac799792c4411f07384e5ab",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/MMR/pernis-bagan.webp",
+      "alt": "Dua perajin duduk dan mengerjakan wadah lak gelap dengan tangan",
+      "caption": "Pengerjaan wadah lak di bengkel U Ba Nyein, New Bagan, 2006",
+      "author": "Gerd Eichmann",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_Bagan-U_Ba_Nyein-Lacquerware-36-2006-gje.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 700,
+      "height": 516,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "chapter": "budaya"
+    }
+  },
+  {
+    "file": "Shwezigon-Bagan-Myanmar-02-gje.jpg",
+    "slug": "paya-shwezigon",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 3.0",
+    "lead": false,
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Shwezigon-Bagan-Myanmar-02-gje.jpg/960px-Shwezigon-Bagan-Myanmar-02-gje.jpg",
+    "width": 960,
+    "height": 640,
+    "bytes": 98072,
+    "sha256": "92e0732c2345ea5fb64ac211647a1fdf8b1076f2d5fa11762f83cc4c45b1025a",
+    "profilePhoto": {
+      "src": "/landing/profile/photos/MMR/paya-shwezigon.webp",
+      "alt": "Stupa Shwezigon berwarna emas dan pelataran yang mengitarinya",
+      "caption": "Pagoda Shwezigon, Bagan, 2006",
+      "author": "Gerd Eichmann",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shwezigon-Bagan-Myanmar-02-gje.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+    }
+  }
+]

@@ -6,6 +6,7 @@ import {
   SRGBColorSpace, TextureLoader, TubeGeometry, Vector3, WebGLRenderer,
 } from './vendor/three.module.js';
 import { getSharedAsiaTerrainData, projectAsiaCoords } from './world-scene.mjs';
+import { createSurfaceSampler } from './world-country-geometry.mjs';
 
 // 5 Kawasan Asia (UN M49 · Total 48 negara)
 const FLY_STOPS = [
@@ -256,12 +257,6 @@ export function mountAnatomyFlythrough() {
   const canvas = document.getElementById('anatomy-canvas');
   if (!section || !canvas) return;
 
-  const stickyEl = section.querySelector('.fly-sticky');
-  const exitGate = document.getElementById('how-exit-gate');
-  const gateProgressCircle = document.getElementById('how-gate-progress');
-  const gateCaptionEl = document.getElementById('how-gate-caption');
-  const GATE_CIRCUMFERENCE = 150.8;
-
   const pinsHost = document.getElementById('fly-pins');
   const stepEl = document.getElementById('fly-step-badge');
   const countEl = document.getElementById('fly-count');
@@ -275,7 +270,7 @@ export function mountAnatomyFlythrough() {
   const platePathEl = document.getElementById('fly-plate-path');
   const plateLabelEl = document.getElementById('fly-plate-label');
   const plateCountriesEl = document.getElementById('fly-plate-countries');
-  const photoEl = document.getElementById('fly-photo');
+  let photoEl = document.getElementById('fly-photo');
   const photoTitleEl = document.getElementById('fly-photo-title');
   const photoIndexEl = document.getElementById('fly-photo-index');
   const thumbBtns = Array.from(section.querySelectorAll('.fly-thumb'));
@@ -286,12 +281,14 @@ export function mountAnatomyFlythrough() {
   const navButtons = Array.from(section.querySelectorAll('[data-fly-stop]'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  let activeIdx = -1;
+  const galleryPhotos = new Map();
+  const galleryThumbs = new Map();
+  let photoRequest = 0;
+  let activeIdx = 0;
   let targetProgress = 0;
   let smoothProgress = 0;
   let mounted = false;
   let visible = false;
-  let sheetVisible = false;
   let cachedHeaderH = 76;
   let cachedCardRight = 460;
   let cachedCardTop = 360;
@@ -340,21 +337,67 @@ export function mountAnatomyFlythrough() {
     });
   }
 
+  function loadGalleryImage(cache, source, current) {
+    if (!cache.has(source)) {
+      const sameSource = current.getAttribute('src') === source;
+      const failed = current.complete && !current.naturalWidth;
+      const image = sameSource && !failed ? current : new Image();
+      image.loading = 'eager';
+      if (image !== current) image.src = source;
+      cache.set(source, image.decode().then(() => image).catch(error => {
+        cache.delete(source);
+        throw error;
+      }));
+    }
+    return cache.get(source);
+  }
+
   function showPhoto(stop, photoIdx) {
     const photos = stop.photos || [];
     if (!photos.length) return;
     const safeIdx = MathUtils.clamp(photoIdx, 0, photos.length - 1);
     const item = photos[safeIdx];
-    if (photoEl) {
-      if (photoEl.getAttribute('src') !== item.src) photoEl.src = item.src;
-      photoEl.alt = item.title;
-    }
-    if (photoTitleEl) photoTitleEl.textContent = item.title;
     if (photoIndexEl) photoIndexEl.textContent = `${safeIdx + 1} / ${photos.length}`;
 
     thumbBtns.forEach((btn, i) => {
       btn.setAttribute('aria-pressed', String(i === safeIdx));
     });
+
+    if (!photoEl) return;
+    const request = ++photoRequest;
+    const pending = loadGalleryImage(galleryPhotos, item.src, photoEl);
+    photoEl.hidden = true;
+    if (photoTitleEl) photoTitleEl.textContent = 'Memuat foto…';
+    pending.then(image => {
+      if (request !== photoRequest) return;
+      image.id = 'fly-photo';
+      image.alt = item.title;
+      image.hidden = false;
+      if (image !== photoEl) photoEl.replaceWith(image);
+      photoEl = image;
+      if (photoTitleEl) photoTitleEl.textContent = item.title;
+    }, () => {
+      if (request !== photoRequest) return;
+      if (photoTitleEl) photoTitleEl.textContent = 'Foto tidak dapat dimuat. Pilih foto untuk mencoba lagi.';
+    });
+  }
+
+  function showThumbnail(button, item, index, region) {
+    button.setAttribute('aria-label', `Foto ${index + 1}: ${item.title}`);
+    const thumbnail = button.querySelector('img');
+    if (!thumbnail) return;
+    const pending = loadGalleryImage(galleryThumbs, item.src, thumbnail);
+    thumbnail.hidden = true;
+    pending.then(image => {
+      if (region !== activeIdx) return;
+      image.alt = '';
+      image.hidden = false;
+      const current = button.querySelector('img');
+      if (current !== image) current?.replaceWith(image);
+    }, () => {
+      if (region === activeIdx) button.title = 'Pratinjau foto tidak dapat dimuat.';
+    });
+    button.removeAttribute('title');
   }
 
   thumbBtns.forEach((btn) => {
@@ -406,12 +449,11 @@ export function mountAnatomyFlythrough() {
       thumbBtns.forEach((btn, i) => {
         const p = stop.photos[i];
         if (!p) return;
-        btn.setAttribute('aria-label', `Foto ${i + 1}: ${p.title}`);
-        const img = btn.querySelector('img');
-        if (img && img.getAttribute('src') !== p.src) img.src = p.src;
+        showThumbnail(btn, p, i, idx);
       });
       showPhoto(stop, 0);
     } else {
+      photoRequest++;
       if (visualEl) visualEl.dataset.kind = 'plate';
       if (heroFigureEl) heroFigureEl.hidden = true;
       if (thumbsWrap) thumbsWrap.hidden = true;
@@ -435,107 +477,20 @@ export function mountAnatomyFlythrough() {
 
   function getStageMetrics() {
     const rect = section.getBoundingClientRect();
-    const vh = window.innerHeight || 800;
-    const headerH = cachedHeaderH;
-    const stageH = Math.max(320, vh - headerH);
-    const totalTravel = Math.max(1, rect.height - stageH);
-    if (reducedMotion.matches) {
-      return { rect, headerH, stageH, totalTravel, holdPx: 0, revealEndPx: 0, flySpan: totalTravel };
-    }
-    const holdPx = Math.round(stageH * 0.56);
-    const revealEndPx = Math.round(holdPx + stageH * 0.94);
-    const flySpan = Math.max(1, totalTravel - revealEndPx);
-    return { rect, headerH, stageH, totalTravel, holdPx, revealEndPx, flySpan };
-  }
-
-  window.__sapaFlyRevealOffset = () => getStageMetrics().revealEndPx;
-
-  let lastRiseKey = '';
-  let lastCaption = '';
-
-  function applyCurtainReveal(metrics) {
-    const raw = metrics.headerH - metrics.rect.top;
-    if (reducedMotion.matches) {
-      window.__sapaScrollDamping = 1;
-      sheetVisible = true;
-      stickyEl?.style.setProperty('--fly-rise', '0%');
-      stickyEl?.style.setProperty('--fly-sheet-radius', '0px');
-      section.dataset.revealed = 'true';
-      section.dataset.settled = 'true';
-      return MathUtils.clamp(raw / metrics.totalTravel, 0, 1);
-    }
-
-    const chargeT = metrics.holdPx > 0 ? MathUtils.clamp(raw / metrics.holdPx, 0, 1) : 1;
-    window.__sapaGateCharge = chargeT;
-    const riseSpan = Math.max(1, metrics.revealEndPx - metrics.holdPx);
-    const riseLinear = MathUtils.clamp((raw - metrics.holdPx) / riseSpan, 0, 1);
-    const riseEased = smoothstep(riseLinear);
-
-    if (raw > -24 && raw < metrics.holdPx) {
-      window.__sapaScrollDamping = 0.42;
-    } else if (raw >= metrics.holdPx && raw < metrics.revealEndPx) {
-      window.__sapaScrollDamping = MathUtils.lerp(0.55, 1, riseLinear);
-    } else {
-      window.__sapaScrollDamping = 1;
-    }
-
-    if (gateProgressCircle) {
-      gateProgressCircle.style.strokeDashoffset = (GATE_CIRCUMFERENCE * (1 - chargeT)).toFixed(1);
-    }
-    if (exitGate) {
-      const charging = String(raw > 4 && riseLinear < 0.12);
-      if (exitGate.dataset.charging !== charging) exitGate.dataset.charging = charging;
-    }
-    if (gateCaptionEl) {
-      const nextCap = chargeT >= 0.85
-        ? 'Membuka 5 Kawasan Asia…'
-        : chargeT > 0.08
-          ? 'Terus gulir ke bawah…'
-          : 'Gulir terus untuk membuka 5 Kawasan Asia';
-      if (nextCap !== lastCaption) {
-        lastCaption = nextCap;
-        gateCaptionEl.textContent = nextCap;
-      }
-    }
-
-    const risePercent = (1 - riseEased) * 102;
-    const sheetRadius = Math.round((1 - riseEased) * 26);
-    const riseKey = `${risePercent.toFixed(2)}|${sheetRadius}`;
-    if (stickyEl && riseKey !== lastRiseKey) {
-      lastRiseKey = riseKey;
-      stickyEl.style.setProperty('--fly-rise', `${risePercent.toFixed(2)}%`);
-      stickyEl.style.setProperty('--fly-sheet-radius', `${sheetRadius}px`);
-    }
-
-    const nowRevealed = riseLinear > 0.004;
-    if (nowRevealed && !sheetVisible) {
-      sheetVisible = true;
-      refreshCachedMetrics();
-      sceneState?.renderAt(smoothProgress, performance.now());
-    } else if (!nowRevealed && sheetVisible) {
-      sheetVisible = false;
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    }
-
-    const revStr = String(riseLinear > 0.06);
-    const setStr = String(riseLinear >= 0.985);
-    if (section.dataset.revealed !== revStr) section.dataset.revealed = revStr;
-    if (section.dataset.settled !== setStr) section.dataset.settled = setStr;
-
-    return MathUtils.clamp((raw - metrics.revealEndPx) / metrics.flySpan, 0, 1);
+    const stickyHeight = Math.max(1, window.innerHeight - cachedHeaderH);
+    const travel = Math.max(1, rect.height - stickyHeight);
+    return { rect, travel };
   }
 
   function computeScrollProgress() {
-    return applyCurtainReveal(getStageMetrics());
+    const { rect, travel } = getStageMetrics();
+    return MathUtils.clamp((cachedHeaderH - rect.top) / travel, 0, 1);
   }
 
   function scrollToStop(index) {
-    const m = getStageMetrics();
+    const { rect, travel } = getStageMetrics();
     const ratio = index / Math.max(1, FLY_STOPS.length - 1);
-    const destTop = window.scrollY + m.rect.top - m.headerH + m.revealEndPx + ratio * m.flySpan;
+    const destTop = window.scrollY + rect.top - cachedHeaderH + ratio * travel;
     if (!reducedMotion.matches && typeof window.__sapaSmoothScrollTo === 'function') {
       window.__sapaSmoothScrollTo(destTop);
       return;
@@ -636,20 +591,26 @@ export function mountAnatomyFlythrough() {
       );
       scene.add(surface, base);
 
-      const stopCoords = FLY_STOPS.map((s) => {
+      const cameraAnchors = FLY_STOPS.map((s) => {
         const [x, z] = projectAsiaCoords(s.lon, s.lat);
         const y = shared.modelHeight(s.lon, s.lat) + 0.04;
         return new Vector3(x, y, z);
       });
 
+      const sampleSurface = createSurfaceSampler(terrain.land.getAttribute('position'), terrain.land.index);
+      function pinPosition({ lon, lat }, lift) {
+        const [x, z] = projectAsiaCoords(lon, lat);
+        const y = sampleSurface(x, z) ?? shared.modelHeight(lon, lat);
+        return new Vector3(x, y + lift, z);
+      }
+      const routeAnchors = FLY_STOPS.map(stop => pinPosition(stop.pins.find(pin => pin.primary), 0.04));
+
       pinRecords.forEach((rec) => {
-        const [x, z] = projectAsiaCoords(rec.pin.lon, rec.pin.lat);
-        const y = shared.modelHeight(rec.pin.lon, rec.pin.lat) + (rec.pin.primary ? 0.54 : 0.34);
-        rec.worldPos.set(x, y, z);
+        rec.worldPos.copy(pinPosition(rec.pin, rec.pin.primary ? 0.54 : 0.34));
       });
 
-      const { group: arcs, curves, tracer } = createFlightArcs(stopCoords);
-      const { group: beaconGroup, markers } = createBeaconMarkers(stopCoords);
+      const { group: arcs, curves, tracer } = createFlightArcs(routeAnchors);
+      const { group: beaconGroup, markers } = createBeaconMarkers(routeAnchors);
       scene.add(arcs, beaconGroup);
 
       const camera = new PerspectiveCamera(35, 1, 0.15, 120);
@@ -738,8 +699,8 @@ export function mountAnatomyFlythrough() {
 
         const sA = FLY_STOPS[idxA];
         const sB = FLY_STOPS[idxB];
-        const cA = stopCoords[idxA];
-        const cB = stopCoords[idxB];
+        const cA = cameraAnchors[idxA];
+        const cB = cameraAnchors[idxB];
 
         const eOffA = isNarrow ? sA.mobileEyeOffset : sA.eyeOffset;
         const eOffB = isNarrow ? sB.mobileEyeOffset : sB.eyeOffset;
@@ -801,7 +762,7 @@ export function mountAnatomyFlythrough() {
 
   function frame(now) {
     rafId = 0;
-    if (!visible || !sheetVisible) return;
+    if (!visible) return;
     const dt = lastNow ? Math.min(0.08, Math.max(0.008, (now - lastNow) / 1000)) : 0.016;
     lastNow = now;
     const diff = targetProgress - smoothProgress;
@@ -830,7 +791,7 @@ export function mountAnatomyFlythrough() {
   }
 
   function scheduleLoop() {
-    if (!rafId && visible && sheetVisible) rafId = requestAnimationFrame(frame);
+    if (!rafId && visible) rafId = requestAnimationFrame(frame);
   }
 
   function onScroll() {
@@ -882,14 +843,4 @@ export function mountAnatomyFlythrough() {
   targetProgress = computeScrollProgress();
   smoothProgress = targetProgress;
   updateCard(0, targetProgress);
-
-  if (location.hash === '#anatomi-asia' && !reducedMotion.matches) {
-    requestAnimationFrame(() => {
-      const m = getStageMetrics();
-      if (m.headerH - m.rect.top < m.revealEndPx) {
-        window.scrollTo({ top: window.scrollY + m.rect.top - m.headerH + m.revealEndPx, behavior: 'instant' });
-        onScroll();
-      }
-    });
-  }
 }
