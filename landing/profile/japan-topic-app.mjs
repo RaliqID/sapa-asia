@@ -1,137 +1,25 @@
-// Interactive Engine for Japan's 3 Deep-Dive Pages (/profil/jepang/jelajah|budaya|bahasa)
-// Damped inertial smooth scroll, Mizuhiki scroll thread, 2-layer sakura/rain wind physics,
-// Chochin lantern glow, Furin audio, plus rich interactive modules per room.
+// Full-Viewport (100svh) Interactive Japan Experience Engine
+// 1. /profil/jepang/jelajah -> Full-Screen Asakusa Camera Walk + Optical Reticle Zoom + Era Drawer
+// 2. /profil/jepang/budaya  -> Full-Screen Senso-ji Temple Stage (Physical Omikuji Shaker, 0-45° Ojigi Drag, Etiquette Choices, Omakase Food)
+// 3. /profil/jepang/bahasa  -> Full-Screen First-Person Tokyo Conversation Stage + Voice Preview + Goshuin Ceremony
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const SVG_NS = 'http://www.w3.org/2000/svg';
 const PROGRESS_KEY = 'sapa-asia.jpn.rooms';
 
-function markRoomVisited(topic) {
+function markVisited(topic) {
   try {
     const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '[]');
     const set = new Set(Array.isArray(raw) ? raw : []);
     set.add(topic);
     localStorage.setItem(PROGRESS_KEY, JSON.stringify([...set]));
-    return set;
-  } catch {
-    return new Set([topic]);
-  }
+  } catch {}
 }
 
 // ============================================================================
-// 1. DAMPED INERTIAL SMOOTH SCROLLER
+// 1. PROCEDURAL FURIN AUDIO + WOODEN RATTLE + STAMP THUD + SPEECH
 // ============================================================================
-function createSmoothScroller(onFrame) {
-  let currentY = window.scrollY;
-  let targetY = window.scrollY;
-  let velocity = 0;
-  let rafId = 0;
-  let lastNow = 0;
-  let isDriving = false;
-
-  const getMaxScroll = () =>
-    Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-  function tick(now) {
-    rafId = 0;
-    const dt = lastNow ? Math.min(0.05, Math.max(0.008, (now - lastNow) / 1000)) : 0.016;
-    lastNow = now;
-    const maxY = getMaxScroll();
-    targetY = Math.max(0, Math.min(maxY, targetY));
-
-    const prevY = currentY;
-    const ease = 1 - Math.exp(-dt * 8.2);
-    currentY += (targetY - currentY) * ease;
-    const instVel = (currentY - prevY) / dt;
-    velocity += (instVel - velocity) * Math.min(1, dt * 10);
-
-    if (Math.abs(targetY - currentY) < 0.45 && Math.abs(velocity) < 6) {
-      currentY = targetY;
-      velocity = 0;
-      window.scrollTo(0, Math.round(currentY));
-      onFrame(currentY, 0);
-      isDriving = false;
-      return;
-    }
-    window.scrollTo(0, currentY);
-    onFrame(currentY, Math.max(-1800, Math.min(1800, velocity)));
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function startDrive() {
-    isDriving = true;
-    if (!rafId) {
-      lastNow = 0;
-      rafId = requestAnimationFrame(tick);
-    }
-  }
-  function stopDrive() {
-    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    isDriving = false;
-    currentY = window.scrollY;
-    targetY = currentY;
-    velocity = 0;
-  }
-
-  window.addEventListener('wheel', e => {
-    if (reducedMotion.matches || e.ctrlKey) return;
-    if (document.body.dataset.jpLightbox === 'open') return;
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4) return;
-    e.preventDefault();
-    let delta = e.deltaY;
-    if (e.deltaMode === 1) delta *= 34;
-    else if (e.deltaMode === 2) delta *= window.innerHeight * 0.85;
-    if (!isDriving) { currentY = window.scrollY; targetY = currentY; }
-    targetY = Math.max(0, Math.min(getMaxScroll(), targetY + delta * 0.94));
-    startDrive();
-  }, { passive: false });
-
-  window.addEventListener('pointerdown', stopDrive, { passive: true });
-  window.addEventListener('touchstart', stopDrive, { passive: true });
-  window.addEventListener('keydown', e => {
-    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) stopDrive();
-  }, { passive: true });
-
-  let lastNativeY = window.scrollY;
-  let lastNativeT = performance.now();
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (!isDriving) {
-      const now = performance.now();
-      const dt = Math.max(0.016, (now - lastNativeT) / 1000);
-      const v = Math.max(-1400, Math.min(1400, (y - lastNativeY) / dt));
-      lastNativeY = y;
-      lastNativeT = now;
-      currentY = y;
-      targetY = y;
-      onFrame(y, v);
-    }
-  }, { passive: true });
-
-  window.addEventListener('resize', () => {
-    targetY = Math.min(targetY, getMaxScroll());
-    onFrame(window.scrollY, 0);
-  }, { passive: true });
-
-  return {
-    scrollToElement(el, offset = 40) {
-      if (!el) return;
-      const top = Math.max(0, Math.min(getMaxScroll(), el.getBoundingClientRect().top + window.scrollY - offset));
-      if (reducedMotion.matches) { window.scrollTo(0, top); onFrame(top, 0); return; }
-      currentY = window.scrollY;
-      targetY = top;
-      startDrive();
-    },
-    refresh() { onFrame(window.scrollY, 0); },
-  };
-}
-
-// ============================================================================
-// 2. AUDIO, 2-LAYER CANVAS, LANTERN GLOW & MIZUHIKI SPINE
-// ============================================================================
-function createJapanAudio() {
-  let ctx = null, master = null, rainNode = null, rainGain = null, chimeTimer = 0;
-  let enabled = false, mood = 'dusk';
+function createAudio() {
+  let ctx = null, master = null, chimeTimer = 0, enabled = false;
 
   function ensure() {
     if (ctx) return true;
@@ -142,31 +30,6 @@ function createJapanAudio() {
       master = ctx.createGain();
       master.gain.value = 0.0001;
       master.connect(ctx.destination);
-
-      const len = Math.floor(ctx.sampleRate * 2);
-      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const out = buf.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0;
-      for (let i = 0; i < len; i++) {
-        const w = Math.random() * 2 - 1;
-        b0 = 0.997 * b0 + w * 0.029;
-        b1 = 0.985 * b1 + w * 0.032;
-        b2 = 0.950 * b2 + w * 0.048;
-        out[i] = (b0 + b1 + b2 + w * 0.015) * 0.56;
-      }
-      rainNode = ctx.createBufferSource();
-      rainNode.buffer = buf;
-      rainNode.loop = true;
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.value = 920;
-      filter.Q.value = 0.65;
-      rainGain = ctx.createGain();
-      rainGain.gain.value = 0.0001;
-      rainNode.connect(filter);
-      filter.connect(rainGain);
-      rainGain.connect(master);
-      rainNode.start();
       return true;
     } catch { ctx = null; return false; }
   }
@@ -174,29 +37,25 @@ function createJapanAudio() {
   function chime() {
     if (!ctx || !master || !enabled || document.hidden) return;
     const now = ctx.currentTime;
-    const notes = mood === 'night' ? [220, 293.66, 329.63] : [659.25, 739.99, 880, 987.77, 1174.66];
+    const notes = [659.25, 739.99, 880, 987.77, 1174.66];
     const freq = notes[Math.floor(Math.random() * notes.length)];
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
     osc.type = 'sine';
     osc.frequency.value = freq;
-    const decay = mood === 'night' ? 2.8 : 1.6;
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(0.068, now + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+    g.gain.exponentialRampToValueAtTime(0.065, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.7);
     osc.connect(g);
     g.connect(master);
     osc.start(now);
-    osc.stop(now + decay + 0.05);
+    osc.stop(now + 1.75);
   }
+
   function schedule() {
     clearTimeout(chimeTimer);
     if (!enabled) return;
-    chimeTimer = window.setTimeout(() => { chime(); schedule(); }, 2600 + Math.random() * 3400);
-  }
-  function syncRain() {
-    if (!ctx || !rainGain) return;
-    rainGain.gain.setTargetAtTime(enabled && mood === 'night' ? 0.2 : 0.0001, ctx.currentTime, 0.35);
+    chimeTimer = window.setTimeout(() => { chime(); schedule(); }, 2500 + Math.random() * 3400);
   }
 
   return {
@@ -205,32 +64,47 @@ function createJapanAudio() {
       if (ctx.state === 'suspended') await ctx.resume();
       enabled = !enabled;
       master.gain.setTargetAtTime(enabled ? 0.85 : 0.0001, ctx.currentTime, 0.2);
-      syncRain();
       if (enabled) { chime(); schedule(); } else clearTimeout(chimeTimer);
       return enabled;
     },
-    setMood(m) { mood = m; syncRain(); if (enabled) { chime(); schedule(); } },
-    playWoodClack() {
+    playRattle() {
       if (!ensure()) return;
       if (ctx.state === 'suspended') void ctx.resume();
       const now = ctx.currentTime;
-      for (let i = 0; i < 3; i++) {
-        const t = now + i * 0.07;
+      for (let i = 0; i < 5; i++) {
+        const t = now + i * 0.08;
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(320 + i * 55, t);
-        osc.frequency.exponentialRampToValueAtTime(130, t + 0.05);
+        osc.frequency.setValueAtTime(300 + (i % 3) * 75, t);
+        osc.frequency.exponentialRampToValueAtTime(125, t + 0.055);
         g.gain.setValueAtTime(0.001, t);
-        g.gain.exponentialRampToValueAtTime(0.08, t + 0.008);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+        g.gain.exponentialRampToValueAtTime(0.095, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
         osc.connect(g);
         g.connect(ctx.destination);
         osc.start(t);
-        osc.stop(t + 0.06);
+        osc.stop(t + 0.07);
       }
     },
-    playStampThud() {
+    playTick() {
+      if (!ensure()) return;
+      if (ctx.state === 'suspended') void ctx.resume();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(240, now + 0.035);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(0.05, now + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.045);
+    },
+    playStamp() {
       if (!ensure()) return;
       if (ctx.state === 'suspended') void ctx.resume();
       const now = ctx.currentTime;
@@ -238,27 +112,43 @@ function createJapanAudio() {
       const g = ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(140, now);
-      osc.frequency.exponentialRampToValueAtTime(50, now + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(48, now + 0.15);
       g.gain.setValueAtTime(0.001, now);
-      g.gain.exponentialRampToValueAtTime(0.18, now + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+      g.gain.exponentialRampToValueAtTime(0.22, now + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
       osc.connect(g);
       g.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.19);
+      osc.stop(now + 0.2);
     },
   };
 }
 
-function mountAmbientCanvas() {
+function speakJa(text, rate = 0.94) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP';
+    u.rate = rate;
+    const voices = window.speechSynthesis.getVoices?.() || [];
+    const ja = voices.find(v => v.lang?.toLowerCase().startsWith('ja'));
+    if (ja) u.voice = ja;
+    window.speechSynthesis.speak(u);
+  } catch {}
+}
+
+// Subtle floating dusk sakura petals (zero clutter)
+function mountAmbientPetals() {
+  if (reducedMotion.matches) return;
   const canvas = document.createElement('canvas');
-  canvas.className = 'jp-ambient-canvas';
+  canvas.className = 'jps-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d');
-  if (!ctx) return { setMood() {}, setScrollVelocity() {} };
+  if (!ctx) return;
 
-  let w = 0, h = 0, dpr = 1, mood = 'dusk', windBias = 0, scrollGust = 0, rafId = 0, lastNow = 0;
+  let w = 0, h = 0, dpr = 1, lastNow = 0, wind = 0;
   function resize() {
     dpr = Math.min(1.5, window.devicePixelRatio || 1);
     w = window.innerWidth;
@@ -270,77 +160,40 @@ function mountAmbientCanvas() {
   resize();
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('pointermove', e => {
-    windBias = ((e.clientX / Math.max(1, w)) - 0.5) * 26;
+    wind = ((e.clientX / Math.max(1, w)) - 0.5) * 24;
   }, { passive: true });
 
-  const petals = Array.from({ length: 24 }, (_, i) => {
-    const near = i >= 17;
-    return {
-      near,
-      x: Math.random() * w,
-      y: Math.random() * h,
-      size: near ? (8.5 + (i % 3) * 3) : (4.2 + (i % 4) * 1.3),
-      vx: near ? (14 + Math.random() * 16) : (9 + Math.random() * 12),
-      vy: near ? (22 + Math.random() * 16) : (14 + Math.random() * 11),
-      rot: Math.random() * Math.PI * 2,
-      vrot: (Math.random() - 0.5) * 1.2,
-      phase: Math.random() * Math.PI * 2,
-      alpha: near ? 0.15 : (0.22 + (i % 4) * 0.05),
-    };
-  });
-  const drops = Array.from({ length: 56 }, (_, i) => ({
-    near: i >= 42,
+  const petals = Array.from({ length: 18 }, (_, i) => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    len: i >= 42 ? 22 : 12,
-    speed: i >= 42 ? 580 : 380,
-    alpha: i >= 42 ? 0.24 : 0.12,
+    size: 4 + (i % 4) * 1.8,
+    vx: 10 + Math.random() * 14,
+    vy: 14 + Math.random() * 14,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 1.1,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.16 + (i % 4) * 0.05,
   }));
 
-  function draw(now) {
-    rafId = 0;
-    if (document.hidden || reducedMotion.matches) return;
-    const dt = lastNow ? Math.min(0.05, Math.max(0.008, (now - lastNow) / 1000)) : 0.016;
-    lastNow = now;
-    scrollGust *= Math.exp(-dt * 4.2);
-    ctx.clearRect(0, 0, w, h);
-
-    if (mood === 'night') {
-      ctx.strokeStyle = '#c8dff8';
-      for (const d of drops) {
-        const depth = d.near ? 1.35 : 0.85;
-        d.x -= (36 + windBias * 0.5 + scrollGust * 0.035 * depth) * dt;
-        d.y += (d.speed - scrollGust * 0.14 * depth) * dt;
-        if (d.y > h + 28) { d.y = -24; d.x = Math.random() * (w + 140); }
-        if (d.y < -36) { d.y = h + 20; d.x = Math.random() * w; }
-        if (d.x < -40) d.x = w + 40;
-        ctx.lineWidth = d.near ? 1.3 : 0.9;
-        ctx.globalAlpha = d.alpha;
-        ctx.beginPath();
-        ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x - (d.near ? 3.5 : 2.3), d.y + d.len);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-    } else {
-      const fill = mood === 'dusk' ? '#eba97a' : '#f2bccb';
+  function frame(now) {
+    if (!document.hidden) {
+      const dt = lastNow ? Math.min(0.05, Math.max(0.008, (now - lastNow) / 1000)) : 0.016;
+      lastNow = now;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#eba97a';
       for (const p of petals) {
-        const depth = p.near ? 1.6 : 0.95;
-        p.phase += dt * 1.1;
-        p.x += (p.vx + Math.sin(p.phase) * 12 + windBias * 0.5 + scrollGust * 0.05 * depth) * dt;
-        p.y += (p.vy - scrollGust * 0.15 * depth) * dt;
-        p.rot += (p.vrot + scrollGust * 0.001) * dt;
-        if (p.y > h + 30) { p.y = -24; p.x = Math.random() * w; }
-        if (p.y < -30) { p.y = h + 24; p.x = Math.random() * w; }
-        if (p.x > w + 30) p.x = -24;
-        if (p.x < -30) p.x = w + 24;
+        p.phase += dt * 1.05;
+        p.x += (p.vx + Math.sin(p.phase) * 12 + wind * 0.45) * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vrot * dt;
+        if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+        if (p.x > w + 20) p.x = -20;
+        if (p.x < -20) p.x = w + 20;
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
         ctx.scale(1, 0.56 + 0.44 * Math.abs(Math.sin(p.phase)));
         ctx.globalAlpha = p.alpha;
-        if (p.near) { ctx.shadowColor = fill; ctx.shadowBlur = 7; }
-        ctx.fillStyle = fill;
         ctx.beginPath();
         ctx.moveTo(0, -p.size);
         ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.55, p.size * 0.78, p.size * 0.65, 0, p.size);
@@ -349,751 +202,691 @@ function mountAmbientCanvas() {
         ctx.restore();
       }
     }
-    rafId = requestAnimationFrame(draw);
+    requestAnimationFrame(frame);
   }
-  function start() {
-    if (!rafId && !reducedMotion.matches) { lastNow = 0; rafId = requestAnimationFrame(draw); }
-  }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
-  start();
-  return {
-    setMood(next) { mood = next; start(); },
-    setScrollVelocity(v) { if (Math.abs(v) > Math.abs(scrollGust)) scrollGust = v; },
-  };
-}
-
-function mountLanternGlow() {
-  if (reducedMotion.matches) return;
-  const glow = document.createElement('div');
-  glow.className = 'jp-lantern-glow';
-  glow.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(glow);
-  let tx = window.innerWidth * 0.5, ty = window.innerHeight * 0.4, cx = tx, cy = ty, rafId = 0;
-  function step() {
-    rafId = 0;
-    cx += (tx - cx) * 0.1;
-    cy += (ty - cy) * 0.1;
-    glow.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
-    if (Math.hypot(tx - cx, ty - cy) > 0.6) rafId = requestAnimationFrame(step);
-  }
-  window.addEventListener('pointermove', e => {
-    tx = e.clientX;
-    ty = e.clientY;
-    glow.classList.add('is-active');
-    if (!rafId) rafId = requestAnimationFrame(step);
-  }, { passive: true });
-}
-
-function mountSubpageMizuhiki() {
-  const sections = [...document.querySelectorAll('.jpt-section[data-jpt-node]')];
-  if (!sections.length) return { update() {}, rebuild() {} };
-
-  const layer = document.createElement('div');
-  layer.className = 'jp-mizuhiki-layer';
-  layer.setAttribute('aria-hidden', 'true');
-  const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('class', 'jp-mizuhiki-svg');
-  const guidePath = document.createElementNS(SVG_NS, 'path');
-  guidePath.setAttribute('class', 'jp-mizuhiki-guide');
-  const goldPath = document.createElementNS(SVG_NS, 'path');
-  goldPath.setAttribute('class', 'jp-mizuhiki-gold');
-  const cordPath = document.createElementNS(SVG_NS, 'path');
-  cordPath.setAttribute('class', 'jp-mizuhiki-cord');
-  const nodesGroup = document.createElementNS(SVG_NS, 'g');
-  const beadGroup = document.createElementNS(SVG_NS, 'g');
-  const beadHalo = document.createElementNS(SVG_NS, 'circle');
-  beadHalo.setAttribute('class', 'jp-mizuhiki-bead-halo');
-  beadHalo.setAttribute('r', '12');
-  const beadCore = document.createElementNS(SVG_NS, 'circle');
-  beadCore.setAttribute('class', 'jp-mizuhiki-bead-core');
-  beadCore.setAttribute('r', '4.6');
-  beadGroup.append(beadHalo, beadCore);
-  svg.append(guidePath, goldPath, cordPath, nodesGroup, beadGroup);
-  layer.appendChild(svg);
-  const tag = document.createElement('div');
-  tag.className = 'jp-mizuhiki-tag';
-  layer.appendChild(tag);
-  document.body.appendChild(layer);
-
-  let totalLen = 0, waypoints = [], startY = 0, endY = 1000, lastKey = '';
-  const absTop = el => el.getBoundingClientRect().top + window.scrollY;
-  const absBot = el => el.getBoundingClientRect().bottom + window.scrollY;
-
-  function rebuild() {
-    layer.style.height = '0px';
-    const W = document.documentElement.clientWidth;
-    const H = document.body.offsetHeight;
-    layer.style.height = `${H}px`;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-
-    const hero = document.querySelector('.jpt-hero');
-    const container = document.querySelector('.jpt-container');
-    if (!hero || !container) return;
-    const box = container.getBoundingClientRect();
-    const wide = W >= 1024 && box.left >= 52;
-    const leftX = wide ? Math.max(24, box.left * 0.48) : 14;
-    const rightX = wide ? Math.min(W - 24, box.right + (W - box.right) * 0.52) : 14;
-    const midX = W * 0.5;
-
-    startY = Math.max(0, absBot(hero) - 14);
-    endY = absBot(sections[sections.length - 1]) - 18;
-
-    const buildD = (dx = 0) => {
-      if (!wide) return `M ${(leftX + dx).toFixed(1)} ${startY.toFixed(1)} L ${(leftX + dx).toFixed(1)} ${endY.toFixed(1)}`;
-      const segs = [`M ${(midX + dx).toFixed(1)} ${startY.toFixed(1)}`];
-      let prevX = midX;
-      let prevBot = startY;
-      sections.forEach((sec, idx) => {
-        const x = idx % 2 === 0 ? leftX : rightX;
-        const top = absTop(sec) + 34;
-        const bot = Math.max(top + 60, absBot(sec) - 26);
-        const gapY = idx === 0 ? startY + 34 : (prevBot + top) * 0.5;
-        segs.push(`C ${(prevX + dx).toFixed(1)} ${gapY.toFixed(1)}, ${(x + dx).toFixed(1)} ${gapY.toFixed(1)}, ${(x + dx).toFixed(1)} ${top.toFixed(1)}`);
-        segs.push(`L ${(x + dx).toFixed(1)} ${bot.toFixed(1)}`);
-        prevX = x;
-        prevBot = bot;
-      });
-      return segs.join(' ');
-    };
-
-    const d = buildD(0);
-    guidePath.setAttribute('d', d);
-    cordPath.setAttribute('d', d);
-    goldPath.setAttribute('d', buildD(4.2));
-    totalLen = cordPath.getTotalLength();
-    cordPath.style.strokeDasharray = `${totalLen}`;
-    goldPath.style.strokeDasharray = `${totalLen}`;
-
-    nodesGroup.replaceChildren();
-    waypoints = sections.map((sec, idx) => {
-      const x = wide ? (idx % 2 === 0 ? leftX : rightX) : leftX;
-      const y = absTop(sec) + 52;
-      const g = document.createElementNS(SVG_NS, 'g');
-      g.setAttribute('class', 'jp-mizuhiki-node');
-      g.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
-      const ripple = document.createElementNS(SVG_NS, 'circle');
-      ripple.setAttribute('class', 'jp-mizuhiki-node-ripple');
-      ripple.setAttribute('r', '14');
-      const ring = document.createElementNS(SVG_NS, 'circle');
-      ring.setAttribute('class', 'jp-mizuhiki-node-ring');
-      ring.setAttribute('r', '14');
-      const txt = document.createElementNS(SVG_NS, 'text');
-      txt.setAttribute('class', 'jp-mizuhiki-node-kanji');
-      txt.textContent = sec.dataset.jptNode || '一';
-      g.append(ripple, ring, txt);
-      nodesGroup.appendChild(g);
-      return { kanji: sec.dataset.jptNode, label: sec.dataset.jptLabel, x, y, el: g };
-    });
-  }
-
-  function findLen(targetY) {
-    let lo = 0, hi = totalLen;
-    for (let i = 0; i < 13; i++) {
-      const mid = (lo + hi) * 0.5;
-      if (cordPath.getPointAtLength(mid).y < targetY) lo = mid;
-      else hi = mid;
-    }
-    return (lo + hi) * 0.5;
-  }
-
-  function update(scrollY) {
-    if (totalLen <= 0) return;
-    const focusY = scrollY + window.innerHeight * 0.55;
-    const clampedY = Math.max(startY, Math.min(endY, focusY));
-    const drawnLen = focusY <= startY ? 0 : (focusY >= endY ? totalLen : findLen(clampedY));
-    const offset = Math.max(0, totalLen - drawnLen);
-    cordPath.style.strokeDashoffset = `${offset.toFixed(1)}`;
-    goldPath.style.strokeDashoffset = `${offset.toFixed(1)}`;
-    const pt = cordPath.getPointAtLength(drawnLen);
-    beadGroup.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
-    const show = scrollY > window.innerHeight * 0.14 && focusY < endY + 220;
-    beadGroup.style.opacity = show ? '1' : '0';
-
-    let active = waypoints[0];
-    for (const wp of waypoints) {
-      const passed = focusY >= wp.y - 10;
-      wp.el?.classList.toggle('is-passed', passed);
-      if (passed) active = wp;
-    }
-    if (show && active && window.innerWidth >= 1024) {
-      if (lastKey !== active.kanji) {
-        lastKey = active.kanji;
-        tag.innerHTML = `<b>${active.kanji}</b><span>${active.label}</span>`;
-      }
-      const onRight = pt.x > window.innerWidth * 0.55;
-      const tagX = onRight ? Math.max(12, pt.x - 146) : Math.min(window.innerWidth - 154, pt.x + 20);
-      tag.style.transform = `translate3d(${tagX.toFixed(1)}px, ${(pt.y - 12).toFixed(1)}px, 0)`;
-      tag.classList.add('is-visible');
-    } else {
-      tag.classList.remove('is-visible');
-    }
-  }
-
-  rebuild();
-  update(window.scrollY);
-  let t = 0;
-  const schedule = () => { clearTimeout(t); t = window.setTimeout(() => { rebuild(); update(window.scrollY); }, 80); };
-  window.addEventListener('resize', schedule, { passive: true });
-  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
-  return { update, rebuild: schedule };
+  requestAnimationFrame(frame);
 }
 
 // ============================================================================
-// 3. INTERACTIVE MODULES PER ROOM
+// 2. EXPERIENCE 01: SUSURI ASAKUSA (Full-Screen Camera Walk + Reticle Zoom)
 // ============================================================================
-function mountJelajahModules() {
-  const walkEl = document.getElementById('jpt-walk-app');
-  if (!walkEl) return;
+function mountJelajahExperience(stage) {
   const stops = [
     {
       num: '01',
+      dist: '0 m · 0 mnt',
+      kanji: '雷門',
       name: 'Kaminarimon',
-      time: '0 mnt',
       photo: '/landing/profile/asakusa.jpg',
-      title: 'Gerbang Petir & Lentera 700 kg',
-      body: 'Lentera kertas washi setinggi 3,9 meter ini diganti tiap 10 tahun oleh pengrajin Kyoto.',
-      tip: 'Datang sebelum 08.00 JST biar sepi dan foto gerbang lebih bersih.',
-      spots: [
-        { x: 58, y: 66, title: 'Lentera Raksasa 700 kg', copy: 'Dibuat dari kertas washi tangan dengan ukiran naga emas di bagian bawahnya.' },
-        { x: 26, y: 36, title: 'Atap Kayu Tradisional', copy: 'Ornamen logam emas di sudut atap melambangkan perlindungan kuil.' },
+      desc: 'Gerbang Petir dengan lentera merah 700 kg. Klik lingkaran cahaya pada gerbang untuk mendekatkan kamera.',
+      hotspots: [
+        { x: 58, y: 60, title: 'Lentera Washi 700 kg', copy: 'Dirakit manual dari kertas washi oleh pengrajin Kyoto setiap satu dekade, lengkap dengan ukiran naga emas di bagian bawah.' },
+        { x: 26, y: 34, title: 'Atap Kayu & Ornamen Emas', copy: 'Lengkungan atap bergaya klasik Edo menjaga keseimbangan arsitektur di tengah keramaian modern Asakusa.' },
       ],
     },
     {
       num: '02',
+      dist: '250 m · 6 mnt',
+      kanji: '仲見世',
       name: 'Nakamise-dori',
-      time: '6 mnt',
       photo: '/landing/profile/photos/JPN/nakamise.webp',
-      title: 'Lorong 90 Kios Era Edo',
-      body: 'Deretan kios kipas lipat, yukata, dan kue ningyo-yaki panas sepanjang 250 meter.',
-      tip: 'Habiskan camilan di samping kios tempat membeli, bukan sambil berjalan.',
-      spots: [
-        { x: 50, y: 26, title: 'Gerbang Hozomon di Ujung', copy: 'Berjalan lurus 250 meter membawa kamu langsung ke gerbang utama kuil.' },
-        { x: 24, y: 48, title: 'Kios Camilan Hangat', copy: 'Coba ningyo-yaki isi kacang merah yang baru keluar dari cetakan besi.' },
+      desc: 'Lorong belanja tertua di Jepang sejak abad ke-17 dengan hampir 90 kios kipas, yukata, dan kudapan hangat.',
+      hotspots: [
+        { x: 50, y: 26, title: 'Gerbang Hozomon di Ujung', copy: 'Menyusuri 250 meter lorong ini membawa langkahmu lurus tepat ke gerbang dalam kuil Senso-ji.' },
+        { x: 24, y: 48, title: 'Kios Ningyo-yaki & Kerajinan', copy: 'Etika lokal: habiskan camilan tepat di samping kios tempat membeli, bukan sambil berjalan.' },
       ],
     },
     {
       num: '03',
+      dist: '480 m · 14 mnt',
+      kanji: '浅草寺',
       name: 'Aula Senso-ji',
-      time: '14 mnt',
       photo: '/landing/profile/photos/JPN/senso-ji.webp',
-      title: 'Kuil Tertua di Tokyo (645 M)',
-      body: 'Pengunjung mengibaskan asap dupa jokoro ke kepala sebelum naik ke aula doa utama.',
-      tip: 'Lepas topi, pelankan suara, dan beri ruang warga yang sedang beribadah.',
-      spots: [
-        { x: 48, y: 34, title: 'Gerbang Kayu Vermilion', copy: 'Warna merah khas kuil Jepang dipercaya menolak energi buruk.' },
-        { x: 64, y: 50, title: 'Atap Aula Utama Kannon', copy: 'Dibangun kembali dengan gaya arsitektur klasik setelah 1945.' },
+      desc: 'Kuil tertua di Tokyo yang berdiri sejak 645 M, lebih dari seribu tahun sebelum Tokyo ditetapkan jadi ibu kota.',
+      hotspots: [
+        { x: 48, y: 36, title: 'Gerbang Kayu Merah (Shuin)', copy: 'Warna merah vermilion secara tradisional melambangkan perlindungan kawasan suci dari energi buruk.' },
+        { x: 64, y: 50, title: 'Aula Utama Kannon', copy: 'Pengunjung mengibaskan asap dupa jokoro ke kepala sebagai simbol kesehatan sebelum menaiki tangga aula.' },
       ],
     },
     {
       num: '04',
+      dist: '820 m · 22 mnt',
+      kanji: '隅田川',
       name: 'Sungai Sumida',
-      time: '22 mnt',
       photo: '/landing/profile/photos/JPN/sumida.webp',
-      title: 'Jembatan Merah & Tokyo Skytree',
-      body: 'Lima menit ke timur, tepi sungai menyatukan suasana Edo klasik dan menara 634 meter.',
-      tip: 'Datang menjelang senja saat lampu jembatan mulai memantul di air.',
-      spots: [
-        { x: 26, y: 66, title: 'Jembatan Merah Azuma/Komagata', copy: 'Penghubung bersejarah Asakusa dengan distrik timur Sungai Sumida.' },
-        { x: 80, y: 26, title: 'Menara Tokyo Skytree (634 m)', copy: 'Menara tertinggi di Jepang yang tampak megah dari taman tepi sungai.' },
+      desc: 'Lima menit ke timur dari kuil, tepian sungai menyatukan jembatan klasik Edo dengan siluet Tokyo Skytree 634 meter.',
+      hotspots: [
+        { x: 26, y: 62, title: 'Jembatan Merah Komagata', copy: 'Penghubung bersejarah yang ramai pejalan kaki dan kapal pesiar sungai saat matahari mulai turun.' },
+        { x: 78, y: 26, title: 'Menara Tokyo Skytree (634 m)', copy: 'Berdiri sejak 2012 di seberang sungai, menara tertinggi di Jepang ini jadi kontras modern bagi Senso-ji.' },
       ],
     },
   ];
-  let active = 0;
-  let spotIdx = 0;
+
+  let idx = 0;
+  let focusedSpot = -1;
+  let drawerOpen = false;
+  let wheelLock = 0;
+
   const render = () => {
-    const s = stops[active];
-    const sp = s.spots[spotIdx] || s.spots[0];
-    walkEl.innerHTML = `
-      <div class="jpt-walk-list" role="tablist" aria-label="Pos rute jalan kaki Asakusa">
-        ${stops.map((st, idx) => `
-          <button type="button" class="jpt-walk-row${idx === active ? ' is-active' : ''}" data-stop-idx="${idx}" role="tab" aria-selected="${idx === active}">
-            <span class="jpt-walk-num">${st.num}</span>
-            <span class="jpt-walk-title">${st.name}</span>
-            <span class="jpt-walk-time">${st.time}</span>
-          </button>
+    const s = stops[idx];
+    const spot = focusedSpot >= 0 ? s.hotspots[focusedSpot] : null;
+    const camOrigin = spot ? `${spot.x}% ${spot.y}%` : '50% 45%';
+    const camScale = spot ? 'scale(1.28)' : 'scale(1.04)';
+
+    stage.innerHTML = `
+      <div class="jps-backdrop">
+        <img class="jps-backdrop-img" src="${s.photo}" alt="${s.name}" style="transform-origin:${camOrigin};transform:${camScale};">
+        <div class="jps-vignette"></div>
+      </div>
+      <div class="jps-kanji-ghost" aria-hidden="true">${s.kanji}</div>
+
+      <div class="jps-hotspot-layer">
+        ${s.hotspots.map((h, i) => `
+          <button type="button" class="jps-reticle${focusedSpot === i ? ' is-focused' : ''}" style="left:${h.x}%;top:${h.y}%;" data-spot="${i}" aria-label="Fokus kamera ke ${h.title}"></button>
         `).join('')}
       </div>
-      <div class="jpt-walk-stage" role="tabpanel">
-        <div class="jp-photo-frame jp-hotspot-stage">
-          <img src="${s.photo}" alt="${s.title}">
-          ${s.spots.map((pt, i) => `
-            <button type="button" class="jp-hotspot-pin${i === spotIdx ? ' is-active' : ''}" style="left:${pt.x}%;top:${pt.y}%;" data-spot-idx="${i}" aria-label="${pt.title}">${i + 1}</button>
+
+      ${spot ? `
+        <div class="jps-focus-callout" role="status">
+          <div class="jps-focus-callout-top">
+            <span>Fokus Kamera · ${s.name}</span>
+            <button type="button" class="jps-reset-cam" id="jps-reset-cam">Zoom Out</button>
+          </div>
+          <h3>${spot.title}</h3>
+          <p>${spot.copy}</p>
+        </div>
+      ` : ''}
+
+      <div class="jps-walk-bottom">
+        <div class="jps-walk-headline-row">
+          <div class="jps-walk-caption">
+            <span class="jps-kicker">Pos ${s.num}/04 · ${s.dist} · Gulir atau klik titik di foto</span>
+            <h1 class="jps-scene-title">${s.name}</h1>
+            <p class="jps-scene-desc">${s.desc}</p>
+          </div>
+          <div class="jps-walk-tools">
+            <button type="button" class="jps-ghost-btn${drawerOpen ? ' is-active' : ''}" id="jps-era-toggle">Sejarah 645 M - 2012</button>
+            <a class="jps-ghost-btn" href="/profil/jepang/budaya" style="text-decoration:none;">Masuk Kuil Senso-ji &#8594;</a>
+          </div>
+        </div>
+        <div class="jps-rail" role="tablist" aria-label="Rute jalan kaki Asakusa">
+          ${stops.map((st, i) => `
+            <button type="button" class="jps-rail-stop${i === idx ? ' is-active' : ''}" data-stop="${i}" role="tab" aria-selected="${i === idx}">
+              <small>${st.dist}</small>
+              <strong>${st.num} · ${st.name}</strong>
+            </button>
           `).join('')}
         </div>
-        <div class="jp-hotspot-card" style="margin-top:0;">
-          <strong><span>${sp.title}</span><em>Titik ${spotIdx + 1}/${s.spots.length} · Sentuh foto</em></strong>
-          <p>${sp.copy}</p>
-        </div>
-        <div class="jpt-walk-meta"><span>Pos ${s.num}/04</span><span>${s.time} jalan kaki</span></div>
-        <h3>${s.title}</h3>
-        <p>${s.body}</p>
-        <div class="jpt-walk-tip">Tips cepat: ${s.tip}</div>
       </div>
+
+      <aside class="jps-era-drawer${drawerOpen ? ' is-open' : ''}" aria-label="Lini masa sejarah Edo dan Tokyo">
+        <button type="button" class="jps-era-close" id="jps-era-close">Tutup &#10005;</button>
+        <span class="jps-kicker">Arsip Sejarah Asakusa</span>
+        <h2 style="margin:6px 0 0;font-family:var(--display);font-size:2.2rem;font-weight:400;">Edo ke Tokyo</h2>
+        <ol class="jps-era-list">
+          <li class="jps-era-item"><span>645 M</span><strong>Berdirinya Kuil Senso-ji</strong><p>Dua nelayan menemukan patung Kannon di Sungai Sumida, jauh sebelum Tokyo berdiri.</p></li>
+          <li class="jps-era-item"><span>1603</span><strong>Era Edo &amp; Kios Nakamise</strong><p>Warga sekitar kuil diberi hak membuka kios tradisional yang masih hidup hingga kini.</p></li>
+          <li class="jps-era-item"><span>1868</span><strong>Edo Resmi Jadi Tokyo</strong><p>Ibu kota kekaisaran pindah ke Edo, dan Asakusa berkembang sebagai pusat seni rakyat.</p></li>
+          <li class="jps-era-item"><span>2012</span><strong>Tokyo Skytree (634 m)</strong><p>Menara tertinggi Jepang berdiri di seberang sungai, memadukan masa lalu dan masa depan.</p></li>
+        </ol>
+      </aside>
     `;
-    walkEl.querySelectorAll('[data-stop-idx]').forEach(btn => {
+
+    stage.querySelectorAll('[data-spot]').forEach(btn => {
       btn.addEventListener('click', () => {
-        active = Number(btn.dataset.stopIdx);
-        spotIdx = 0;
+        const next = Number(btn.dataset.spot);
+        focusedSpot = focusedSpot === next ? -1 : next;
         render();
       });
     });
-    walkEl.querySelectorAll('[data-spot-idx]').forEach(btn => {
+    stage.querySelector('#jps-reset-cam')?.addEventListener('click', () => {
+      focusedSpot = -1;
+      render();
+    });
+    stage.querySelectorAll('[data-stop]').forEach(btn => {
       btn.addEventListener('click', () => {
-        spotIdx = Number(btn.dataset.spotIdx);
+        idx = Number(btn.dataset.stop);
+        focusedSpot = -1;
         render();
       });
+    });
+    stage.querySelector('#jps-era-toggle')?.addEventListener('click', () => {
+      drawerOpen = !drawerOpen;
+      render();
+    });
+    stage.querySelector('#jps-era-close')?.addEventListener('click', () => {
+      drawerOpen = false;
+      render();
     });
   };
+
+  window.addEventListener('wheel', e => {
+    if (drawerOpen || Date.now() < wheelLock || Math.abs(e.deltaY) < 18) return;
+    wheelLock = Date.now() + 520;
+    const dir = e.deltaY > 0 ? 1 : -1;
+    const next = Math.max(0, Math.min(stops.length - 1, idx + dir));
+    if (next !== idx) {
+      idx = next;
+      focusedSpot = -1;
+      render();
+    }
+  }, { passive: true });
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' && idx < stops.length - 1) { idx++; focusedSpot = -1; render(); }
+    else if (e.key === 'ArrowLeft' && idx > 0) { idx--; focusedSpot = -1; render(); }
+    else if (e.key === 'Escape') { focusedSpot = -1; drawerOpen = false; render(); }
+  });
+
   render();
 }
 
-function mountBudayaModules(audio) {
-  // 1. Omikuji
-  const omiEl = document.getElementById('jpt-omikuji-app');
-  if (omiEl) {
-    const slips = [
-      { kanji: '大吉', title: 'Daikichi · Berkah Besar', text: 'Langkahmu terasa jernih dan ringan. Kebaikan kecil yang kamu beri hari ini akan berbalik membawa pertemuan hangat.', note: 'Bawa pulang kertas ini di dompet sebagai pengingat semangat positif.' },
-      { kanji: '中吉', title: 'Chukichi · Berkah Baik', text: 'Kesabaran adalah kekuatan utamamu. Perhatikan detail kecil di sekeliling sebelum terburu-buru mengambil keputusan.', note: 'Cocok disimpan sebagai kenang-kenangan perjalanan di Asakusa.' },
-      { kanji: '吉', title: 'Kichi · Berkah Tenang', text: 'Harmoni muncul dari sopan santun sederhana: sapaan ramah dan ucapan terima kasih yang tulus.', note: 'Nikmati hari dengan ritme tenang.' },
-      { kanji: '凶', title: 'Kyo · Pengingat Waspada', text: 'Senso-ji terkenal mempertahankan proporsi Kyo tradisional. Ini bukan nasib buruk permanen, melainkan ajakan untuk lebih berhati-hati dan rendah hati.', note: 'Tradisi lokal: ikat kertas Kyo di rak besi pelataran kuil agar nasib kurang baik tertinggal di sana.' },
-    ];
-    let current = slips[0];
-    let hasDrawn = false;
-    const renderOmi = () => {
-      omiEl.innerHTML = `
-        <div class="jpt-omikuji-visual">
-          <img src="/landing/profile/photos/JPN/omikuji-ritual.webp" alt="Tabung kayu Omikuji tradisional dan kertas ramalan di kuil Senso-ji">
-          <div class="jpt-omikuji-controls">
-            <span class="jpt-omikuji-stick" aria-hidden="true">${hasDrawn ? current.kanji : 'おみくじ'}</span>
-            <button type="button" class="jp-omikuji-draw" id="jpt-draw-omi">${hasDrawn ? 'Kocok Ulang' : 'Kocok Tabung'}</button>
-          </div>
-        </div>
-        <div class="jpt-omikuji-result" role="status" aria-live="polite">
-          <h3>${hasDrawn ? current.title : 'Siap Mencoba Ritual Senso-ji?'}</h3>
-          <p>${hasDrawn ? current.text : 'Tekan tombol di kiri untuk mengocok tabung kayu secara virtual dan membaca arti kertas ramalan tradisional Senso-ji.'}</p>
-          <span class="jpt-omikuji-note">${hasDrawn ? current.note : 'Tips: Senso-ji masih memakai komposisi tradisional dari era Edo.'}</span>
-        </div>
-      `;
-      omiEl.querySelector('#jpt-draw-omi')?.addEventListener('click', () => {
-        audio.playWoodClack();
-        hasDrawn = true;
-        current = slips[Math.floor(Math.random() * slips.length)];
-        renderOmi();
-      });
-    };
-    renderOmi();
+// ============================================================================
+// 3. EXPERIENCE 02: KUIL SENSO-JI (Full-Screen Tactile Temple Exhibits)
+// ============================================================================
+function mountBudayaExperience(stage, audio) {
+  let exhibit = 0; // 0 Omikuji, 1 Ojigi, 2 Etika, 3 Kuliner
+
+  // Exhibit 0 state: Omikuji
+  const fortunes = [
+    { kanji: '大吉', title: 'Daikichi · Berkah Besar', text: 'Langkahmu terasa jernih dan ringan hari ini. Sapaan ramah yang kamu mulai akan membuka percakapan hangat.', tip: 'Simpan kertas ini di dompet sebagai pengingat semangat positif.' },
+    { kanji: '中吉', title: 'Chukichi · Berkah Baik', text: 'Kesabaran adalah kekuatan utamamu. Nikmati detail kecil di sekitar sebelum menentukan arah.', tip: 'Bawa pulang sebagai kenangan kunjungan ke Senso-ji.' },
+    { kanji: '吉', title: 'Kichi · Berkah Tenang', text: 'Harmoni tumbuh dari sopan santun sederhana: senyuman dan ucapan terima kasih yang tulus.', tip: 'Cocok disimpan di buku perjalanan.' },
+    { kanji: '凶', title: 'Kyo · Pengingat Waspada', text: 'Senso-ji mempertahankan komposisi tradisional era Edo. Kyo mengajakmu melangkah lebih hati-hati dan rendah hati.', tip: 'Tradisi lokal: ikat kertas Kyo di rak besi pelataran kuil agar nasib kurang baik tertinggal di sana.' },
+  ];
+  let omiDrawn = null;
+  let omiShaking = false;
+
+  // Exhibit 1 state: Continuous Ojigi angle (0..45)
+  let ojigiDeg = 30;
+  let lastSnapBand = 1;
+
+  // Exhibit 2 state: Interactive Etiquette Scenarios
+  const etqCases = [
+    {
+      place: 'Lorong Nakamise · 1/4',
+      photo: '/landing/profile/photos/JPN/nakamise.webp',
+      q: 'Kamu baru membeli ningyo-yaki hangat di lorong Nakamise yang ramai. Apa sikap yang paling sopan?',
+      choices: [
+        { text: 'Habiskan tepat di samping kios penjual sebelum lanjut berjalan.', ok: true, fb: 'Benar! Makan sambil berjalan (tabearuki) dihindari demi kebersihan dan kenyamanan bersama.' },
+        { text: 'Makan sambil terus menyusuri lorong supaya tidak menghalangi.', ok: false, fb: 'Kurang tepat. Di Asakusa, kios menyediakan ruang kecil & tempat sampah tepat di sisi gerai.' },
+      ],
+    },
+    {
+      place: 'Kereta Tokyo · 2/4',
+      photo: '/landing/profile/photos/JPN/tokyo-train.webp',
+      q: 'Kereta commuter mulai padat saat jam pulang kerja dan kamu memakai ransel besar.',
+      choices: [
+        { text: 'Tetap pakai di punggung selama berdiri di dekat pintu.', ok: false, fb: 'Kurang tepat. Ransel di punggung mudah menyenggol penumpang lain di belakangmu.' },
+        { text: 'Pindahkan ransel ke depan dada atau letakkan di rak atas, lalu senyapkan ponsel.', ok: true, fb: 'Tepat! Ini kebiasaan dasar warga Tokyo agar ruang gerbong tetap nyaman.' },
+      ],
+    },
+    {
+      place: 'Kedai Ramen · 3/4',
+      photo: '/landing/profile/photos/JPN/ramen-counter.webp',
+      q: 'Kamu hendak meletakkan sumpit sebentar saat makan dan selesai membayar di kasir.',
+      choices: [
+        { text: 'Letakkan sumpit horizontal di tatakan (hashioki), tanpa memberi uang tip.', ok: true, fb: 'Sempurna! Jangan menancapkan sumpit tegak di nasi, dan pelayanan prima di Jepang tidak mengharapkan tip.' },
+        { text: 'Tancapkan sumpit di mangkuk lalu selipkan uang tip di meja.', ok: false, fb: 'Hindari keduanya! Sumpit tegak terkait ritual pemakaman, dan tip justru bisa membingungkan staf.' },
+      ],
+    },
+    {
+      place: 'Pelataran Senso-ji · 4/4',
+      photo: '/landing/profile/photos/JPN/senso-ji.webp',
+      q: 'Kamu berjalan melewati gerbang utama menuju aula doa Senso-ji.',
+      choices: [
+        { text: 'Berjalan di sisi kiri atau kanan jalur sambil menurunkan volume suara.', ok: true, fb: 'Tepat! Bagian tengah jalur secara tradisional dihormati sebagai jalan suci.' },
+        { text: 'Berjalan tepat di tengah jalur sambil mengambil video bersuara keras.', ok: false, fb: 'Kurang tepat. Beri ruang dan ketenangan bagi warga yang sedang beribadah.' },
+      ],
+    },
+  ];
+  let etqIdx = 0;
+  let etqPick = -1;
+
+  // Exhibit 3 state: Full-Screen Omakase Food Cinema
+  const foods = [
+    { name: 'Ningyo-yaki', jp: '人形焼', photo: '/landing/profile/photos/JPN/ningyo-yaki.webp', note: 'Kue panggang hangat berbentuk lentera berisi pasta kacang merah manis (anko) langsung dari cetakan besi Nakamise.' },
+    { name: 'Kibi-dango', jp: 'きびだんご', photo: '/landing/profile/photos/JPN/kibi-dango.webp', note: 'Tusukan bola mochi kenyal berlapis bubuk kedelai panggang (kinako) yang harum bersama teh hijau panas.' },
+    { name: 'Agemanju', jp: '揚げまんじゅう', photo: '/landing/profile/photos/JPN/agemanju.webp', note: 'Manju goreng renyah keemasan dengan isian lembut matcha Uji atau ubi ungu hangat.' },
+    { name: 'Matcha Asakusa', jp: '抹茶', photo: '/landing/profile/photos/JPN/matcha-asakusa.webp', note: 'Teh matcha Uji asli yang dikocok dengan chasen bambu dalam mangkuk chawan keramik gelap.' },
+  ];
+  let foodIdx = 0;
+
+  function getOjigiInfo(deg) {
+    if (deg < 22) return { band: 0, name: 'Eshaku (15°)', desc: 'Sapaan ringan sehari-hari untuk penjaga toko, kenalan, atau saat berpapasan di lorong sempit. Pandangan jatuh ~2 meter di depan.' };
+    if (deg < 38) return { band: 1, name: 'Keirei (30°)', desc: 'Bungkukan hormat standar saat berterima kasih dengan tulus, menyapa tuan rumah, atau orang yang lebih tua. Tahan 1 detik dengan punggung lurus.' };
+    return { band: 2, name: 'Saikeirei (45°)', desc: 'Penghormatan terdalam di tempat suci, rasa syukur besar, atau permintaan maaf sungguh-sungguh. Tahan 2-3 detik lalu tegak perlahan.' };
   }
 
-  // 2. Ojigi Angle Lab
-  const ojigiEl = document.getElementById('jpt-ojigi-app');
-  if (ojigiEl) {
-    const angles = [
-      { deg: 15, name: '15° Eshaku', subtitle: 'Sapaan Ringan Sehari-hari', desc: 'Dipakai saat menyapa kenalan, penjaga toko di Nakamise, atau ketika memberi jalan saat berpapasan di lorong sempit.', eyes: 'Pandangan turun santai sekitar 2 meter ke depan.', hands: 'Tangan lurus rileks di samping paha atau bertaut lembut di depan.' },
-      { deg: 30, name: '30° Keirei', subtitle: 'Penghormatan Standar', desc: 'Digunakan saat berterima kasih dengan tulus, menyapa tuan rumah, tamu kehormatan, atau orang yang lebih tua.', eyes: 'Pandangan jatuh sekitar 1 meter di depan kaki.', hands: 'Punggung dan leher tetap satu garis lurus, tahan 1 detik.' },
-      { deg: 45, name: '45° Saikeirei', subtitle: 'Penghormatan Tertinggi', desc: 'Bungkukan terdalam untuk rasa syukur besar, penghormatan di tempat suci, atau permintaan maaf sungguh-sungguh.', eyes: 'Menunduk penuh dengan tenang sebelum kembali tegak perlahan.', hands: 'Tahan 2 hingga 3 detik lalu angkat tubuh pelan tanpa terburu-buru.' },
-    ];
-    let idx = 0;
-    const renderOjigi = () => {
-      const a = angles[idx];
-      ojigiEl.innerHTML = `
-        <div class="jpt-ojigi-tabs">
-          ${angles.map((item, i) => `
-            <button type="button" class="jpt-tab-btn${i === idx ? ' is-active' : ''}" data-oj-idx="${i}">${item.name}</button>
-          `).join('')}
-        </div>
-        <div class="jpt-ojigi-panel">
-          <div class="jpt-ojigi-left">
-            <img class="jpt-ojigi-art" src="/landing/profile/photos/JPN/ojigi-etiquette.webp" alt="Ilustrasi gestur membungkuk Ojigi di jalan Asakusa">
-            <div class="jpt-ojigi-dial" aria-hidden="true">
-              <div class="jpt-ojigi-beam" style="transform: rotate(${a.deg}deg);"></div>
-              <span class="jpt-ojigi-readout">${a.deg}°</span>
+  const render = () => {
+    const bgPhoto = exhibit === 0
+      ? '/landing/profile/photos/JPN/omikuji-ritual.webp'
+      : (exhibit === 1
+        ? '/landing/profile/photos/JPN/ojigi-etiquette.webp'
+        : (exhibit === 2 ? etqCases[etqIdx].photo : foods[foodIdx].photo));
+
+    let inner = '';
+    if (exhibit === 0) {
+      inner = `
+        <div class="jps-temple-center">
+          <div class="jps-omi-stage">
+            <div class="jps-omi-left">
+              <span class="jps-kicker">Panggung 01 · Ritual Kuil Senso-ji</span>
+              <h1 class="jps-scene-title" style="font-size:clamp(2.4rem,4.6vw,3.8rem);">Kocok Tabung Omikuji</h1>
+              <p class="jps-scene-desc">Klik tabung kayu di bawah untuk mengocok stik bambu dan membuka gulungan kertas washi ramalanmu.</p>
+              <button type="button" class="jps-omi-cyl-btn${omiShaking ? ' is-shaking' : ''}${omiDrawn && !omiShaking ? ' has-stick' : ''}" id="jps-shake-btn" aria-label="Kocok tabung kayu Omikuji">
+                <span class="jps-bamboo-stick" aria-hidden="true"></span>
+                おみくじ
+              </button>
+            </div>
+            <div>
+              ${omiDrawn ? `
+                <div class="jps-washi-scroll" role="status">
+                  <div class="jps-scroll-head">
+                    <span class="jps-scroll-kanji">${omiDrawn.kanji}</span>
+                    <div class="jps-scroll-rank">
+                      <small>Hasil Ramalan Senso-ji</small>
+                      <strong>${omiDrawn.title}</strong>
+                    </div>
+                  </div>
+                  <p>${omiDrawn.text}</p>
+                  <span class="jps-scroll-tip">${omiDrawn.tip}</span>
+                </div>
+              ` : `
+                <div class="jps-washi-scroll" style="opacity:.86;">
+                  <div class="jps-scroll-head">
+                    <span class="jps-scroll-kanji">浅草</span>
+                    <div class="jps-scroll-rank">
+                      <small>Menunggu Stik Bambu</small>
+                      <strong>Sentuh Tabung Kayu di Kiri</strong>
+                    </div>
+                  </div>
+                  <p>Setiap tabung berisi seratus stik bambu bernomor yang mencerminkan komposisi keberuntungan tradisional era Edo.</p>
+                </div>
+              `}
             </div>
           </div>
-          <div class="jpt-ojigi-details">
-            <h3>${a.name} · ${a.subtitle}</h3>
-            <p>${a.desc}</p>
-            <div class="jpt-ojigi-specs">
-              <div><small>Arah Pandangan</small><span>${a.eyes}</span></div>
-              <div><small>Postur & Ritme</small><span>${a.hands}</span></div>
+        </div>
+      `;
+    } else if (exhibit === 1) {
+      const info = getOjigiInfo(ojigiDeg);
+      inner = `
+        <div class="jps-temple-center">
+          <div class="jps-ojigi-stage">
+            <div class="jps-ojigi-svg-wrap">
+              <svg viewBox="0 0 180 180" width="210" height="210" fill="none" aria-hidden="true">
+                <line x1="20" y1="158" x2="165" y2="158" stroke="rgba(255,248,236,0.24)" stroke-width="1.5"/>
+                <path d="M 74 114 L 74 44 A 70 70 0 0 1 124 64" stroke="rgba(239,184,96,0.35)" stroke-dasharray="3 4" stroke-width="1.2"/>
+                <line x1="74" y1="114" x2="74" y2="158" stroke="#f6efe0" stroke-width="4" stroke-linecap="round"/>
+                <g style="transform-origin:74px 114px;transform:rotate(${ojigiDeg}deg);transition:transform .12s linear;">
+                  <line x1="74" y1="114" x2="74" y2="62" stroke="#d94b38" stroke-width="5.5" stroke-linecap="round"/>
+                  <circle cx="74" cy="44" r="11" fill="#efb860"/>
+                  <line x1="85" y1="46" x2="145" y2="74" stroke="rgba(239,184,96,0.55)" stroke-dasharray="4 4" stroke-width="1.2"/>
+                </g>
+              </svg>
+              <span class="jps-ojigi-deg-big">${ojigiDeg}°</span>
+            </div>
+            <div>
+              <span class="jps-kicker">Panggung 02 · Geser Sudut Bungkuk (0° - 45°)</span>
+              <h1 class="jps-scene-title" style="font-size:clamp(2.2rem,4vw,3.3rem);margin:6px 0 8px;">${info.name}</h1>
+              <p class="jps-scene-desc">${info.desc}</p>
+              <input type="range" class="jps-ojigi-slider" id="jps-ojigi-range" min="0" max="45" value="${ojigiDeg}" aria-label="Geser sudut membungkuk Ojigi dari 0 sampai 45 derajat">
+              <div class="jps-ojigi-ticks">
+                <button type="button" data-snap="0">0° Tegak</button>
+                <button type="button" data-snap="15">15° Eshaku</button>
+                <button type="button" data-snap="30">30° Keirei</button>
+                <button type="button" data-snap="45">45° Saikeirei</button>
+              </div>
             </div>
           </div>
         </div>
       `;
-      ojigiEl.querySelectorAll('[data-oj-idx]').forEach(btn => {
-        btn.addEventListener('click', () => { idx = Number(btn.dataset.ojIdx); renderOjigi(); });
-      });
-    };
-    renderOjigi();
-  }
-
-  // 3. Do's & Don'ts by Location
-  const etEl = document.getElementById('jpt-etiquette-app');
-  if (etEl) {
-    const places = [
-      {
-        label: 'Kuil Senso-ji',
-        photo: '/landing/profile/photos/JPN/senso-ji.webp',
-        caption: 'Kawasan suci dengan tata krama tenang & penuh hormat',
-        dos: [
-          ['Basuh tangan di chozuya sebelum masuk aula', 'Bilas tangan kiri, tangan kanan, lalu sedikit berkumur dari telapak tangan kiri.'],
-          ['Berjalan di sisi kiri atau kanan jalur utama', 'Bagian tengah jalan masuk kuil secara tradisional dihormati sebagai jalur suci.'],
-        ],
-        donts: [
-          ['Jangan berbicara keras di dalam aula doa', 'Banyak warga lokal datang untuk berdoa secara khusyuk setiap pagi.'],
-          ['Jangan memotret patung altar bagian dalam', 'Perhatikan papan larangan kamera di area altar utama.'],
-        ],
-      },
-      {
-        label: 'Kereta & Stasiun',
-        photo: '/landing/profile/photos/JPN/tokyo-train.webp',
-        caption: 'Antre rapi di garis peron & jaga ketenangan dalam gerbong',
-        dos: [
-          ['Antre rapi mengikuti garis pintu peron', 'Biarkan penumpang di dalam keluar penuh sebelum kamu melangkah masuk.'],
-          ['Ubah ponsel ke mode senyap (manner mode)', 'Gunakan earphone dengan volume rendah agar suara tidak bocor ke sekitar.'],
-        ],
-        donts: [
-          ['Jangan menelepon di dalam gerbong kereta', 'Percakapan suara keras dianggap mengganggu ketenangan ruang publik.'],
-          ['Jangan memakai ransel besar di punggung saat padat', 'Pindahkan tas ke bagian depan dada atau letakkan di rak atas.'],
-        ],
-      },
-      {
-        label: 'Kedai & Restoran',
-        photo: '/landing/profile/photos/JPN/ramen-counter.webp',
-        caption: 'Letakkan sumpit horizontal di atas tatakan (hashioki)',
-        dos: [
-          ['Ucapkan "Itadakimasu" sebelum mulai makan', 'Bentuk rasa syukur atas makanan dan kerja keras juru masak.'],
-          ['Serahkan uang atau kartu di atas nampan kasir', 'Penjaga toko biasanya menyediakan nampan kecil di meja kasir.'],
-        ],
-        donts: [
-          ['Jangan menancapkan sumpit tegak lurus di atas nasi', 'Posisi tersebut hanya digunakan dalam ritual pemakaman tradisional.'],
-          ['Jangan meninggalkan uang tip di meja', 'Di Jepang, pelayanan prima adalah standar; tip justru bisa membingungkan staf.'],
-        ],
-      },
-      {
-        label: 'Lorong Nakamise',
-        photo: '/landing/profile/photos/JPN/nakamise.webp',
-        caption: 'Cicipi camilan hangat tepat di sisi kios penjualnya',
-        dos: [
-          ['Habiskan camilan tepat di samping kios penjual', 'Banyak kios menyediakan tempat sampah khusus di sisi gerainya.'],
-          ['Gunakan "Sumimasen" sebelum bertanya harga', 'Sapaan lembut ini membuka respons sangat ramah dari pemilik kios.'],
-        ],
-        donts: [
-          ['Jangan makan sambil berjalan (tabearuki)', 'Selain menjaga kebersihan jalan bersejarah, ini mencegah makanan mengenai pakaian orang lain.'],
-          ['Jangan menyentuh kerajinan halus tanpa izin', 'Kipas dan aksesori tradisional buatan tangan mudah rusak bila tersentuh terlalu sering.'],
-        ],
-      },
-    ];
-    let active = 0;
-    const renderEt = () => {
-      const p = places[active];
-      etEl.innerHTML = `
-        <div class="jpt-ojigi-tabs">
-          ${places.map((pl, i) => `
-            <button type="button" class="jpt-tab-btn${i === active ? ' is-active' : ''}" data-et-idx="${i}">${pl.label}</button>
-          `).join('')}
-        </div>
-        <div class="jpt-scene-banner">
-          <img src="${p.photo}" alt="Suasana ${p.label} di Tokyo">
-          <div class="jpt-scene-banner-cap">
-            <strong>${p.label}</strong>
-            <span>${p.caption}</span>
-          </div>
-        </div>
-        <div class="jpt-dodont-grid">
-          <div class="jpt-dodont-col jpt-dodont-col--do">
-            <h3>Lakukan (Do)</h3>
-            <ul>${p.dos.map(([t, d]) => `<li>${t}<small>${d}</small></li>`).join('')}</ul>
-          </div>
-          <div class="jpt-dodont-col jpt-dodont-col--dont">
-            <h3>Hindari (Don't)</h3>
-            <ul>${p.donts.map(([t, d]) => `<li>${t}<small>${d}</small></li>`).join('')}</ul>
+    } else if (exhibit === 2) {
+      const c = etqCases[etqIdx];
+      inner = `
+        <div class="jps-temple-center">
+          <div class="jps-etq-stage">
+            <span class="jps-kicker">Panggung 03 · Uji Etika Lapangan · ${c.place}</span>
+            <h1 class="jps-etq-prompt">${c.q}</h1>
+            <div class="jps-etq-choices">
+              ${c.choices.map((ch, i) => {
+                let cls = '';
+                if (etqPick === i) cls = ch.ok ? ' is-right' : ' is-wrong';
+                return `<button type="button" class="jps-choice-btn${cls}" data-etq="${i}">${ch.text}</button>`;
+              }).join('')}
+            </div>
+            ${etqPick >= 0 ? `
+              <div class="jps-etq-result" role="status">
+                <span style="font-size:.94rem;line-height:1.55;">${c.choices[etqPick].fb}</span>
+                <button type="button" class="jps-ghost-btn" id="jps-etq-next">${etqIdx < etqCases.length - 1 ? 'Lokasi Berikutnya →' : 'Ulangi dari Awal'}</button>
+              </div>
+            ` : ''}
           </div>
         </div>
       `;
-      etEl.querySelectorAll('[data-et-idx]').forEach(btn => {
-        btn.addEventListener('click', () => { active = Number(btn.dataset.etIdx); renderEt(); });
-      });
-    };
-    renderEt();
-  }
-}
+    } else {
+      const f = foods[foodIdx];
+      inner = `
+        <div class="jps-food-overlay">
+          <div class="jps-walk-caption">
+            <span class="jps-kicker">Panggung 04 · Cicip Kudapan Asakusa · ${f.jp}</span>
+            <h1 class="jps-scene-title">${f.name}</h1>
+            <p class="jps-scene-desc">${f.note}</p>
+          </div>
+          <div class="jps-food-pills" role="tablist" aria-label="Pilih kudapan Asakusa">
+            ${foods.map((it, i) => `
+              <button type="button" class="jps-food-pill${i === foodIdx ? ' is-active' : ''}" data-food="${i}">${it.name}</button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
 
-function mountBahasaModules(audio) {
-  const speakJa = (text, rate = 0.94) => {
-    if (!('speechSynthesis' in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ja-JP';
-      u.rate = rate;
-      const voices = window.speechSynthesis.getVoices?.() || [];
-      const ja = voices.find(v => v.lang?.toLowerCase().startsWith('ja'));
-      if (ja) u.voice = ja;
-      window.speechSynthesis.speak(u);
-    } catch {}
+    stage.innerHTML = `
+      <div class="jps-backdrop">
+        <img class="jps-backdrop-img" src="${bgPhoto}" alt="Suasana budaya Jepang">
+        <div class="jps-vignette"></div>
+      </div>
+      ${inner}
+      <nav class="jps-exhibit-bar" aria-label="Pilih panggung budaya Senso-ji">
+        <button type="button" class="jps-ex-btn${exhibit === 0 ? ' is-active' : ''}" data-ex="0">01 Omikuji</button>
+        <button type="button" class="jps-ex-btn${exhibit === 1 ? ' is-active' : ''}" data-ex="1">02 Sudut Ojigi</button>
+        <button type="button" class="jps-ex-btn${exhibit === 2 ? ' is-active' : ''}" data-ex="2">03 Uji Etika</button>
+        <button type="button" class="jps-ex-btn${exhibit === 3 ? ' is-active' : ''}" data-ex="3">04 Cicip Asakusa</button>
+      </nav>
+    `;
+
+    stage.querySelectorAll('[data-ex]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        exhibit = Number(btn.dataset.ex);
+        render();
+      });
+    });
+
+    stage.querySelector('#jps-shake-btn')?.addEventListener('click', () => {
+      if (omiShaking) return;
+      audio.playRattle();
+      omiShaking = true;
+      render();
+      window.setTimeout(() => {
+        omiShaking = false;
+        omiDrawn = fortunes[Math.floor(Math.random() * fortunes.length)];
+        render();
+      }, 520);
+    });
+
+    const range = stage.querySelector('#jps-ojigi-range');
+    range?.addEventListener('input', () => {
+      ojigiDeg = Number(range.value);
+      const band = getOjigiInfo(ojigiDeg).band;
+      if (band !== lastSnapBand) {
+        lastSnapBand = band;
+        audio.playTick();
+      }
+      render();
+      const refreshed = stage.querySelector('#jps-ojigi-range');
+      refreshed?.focus();
+    });
+    stage.querySelectorAll('[data-snap]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ojigiDeg = Number(btn.dataset.snap);
+        audio.playTick();
+        render();
+      });
+    });
+
+    stage.querySelectorAll('[data-etq]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        etqPick = Number(btn.dataset.etq);
+        render();
+      });
+    });
+    stage.querySelector('#jps-etq-next')?.addEventListener('click', () => {
+      etqIdx = (etqIdx + 1) % etqCases.length;
+      etqPick = -1;
+      render();
+    });
+
+    stage.querySelectorAll('[data-food]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        foodIdx = Number(btn.dataset.food);
+        render();
+      });
+    });
   };
 
-  // 1. Scenario Phrase Studio
-  const studioEl = document.getElementById('jpt-phrase-app');
-  if (studioEl) {
-    const groups = [
-      {
-        label: 'Sapaan & Kuil',
-        photo: '/landing/profile/photos/JPN/senso-ji.webp',
-        caption: 'Frasa sopan saat menyapa dan meminta izin foto di area kuil',
-        items: [
-          { script: 'すみません', reading: 'Sumimasen', meaning: 'Permisi / Maaf · Frasa serbaguna paling sopan untuk memulai percakapan.' },
-          { script: 'ありがとうございます', reading: 'Arigato gozaimasu', meaning: 'Terima kasih banyak · Versi sopan untuk staf, penjaga toko, dan orang baru.' },
-          { script: 'しゃしんをとってもいいですか', reading: 'Shashin o totte mo ii desu ka?', meaning: 'Bolehkah saya mengambil foto? · Penting saat memotret di area kuil atau kios.' },
-        ],
-      },
-      {
-        label: 'Kedai & Kuliner',
-        photo: '/landing/profile/photos/JPN/ramen-counter.webp',
-        caption: 'Memesan makanan, meminta air putih, dan berterima kasih pada koki',
-        items: [
-          { script: 'これをください', reading: 'Kore o kudasai', meaning: 'Tolong yang ini · Praktis saat menunjuk menu atau camilan di Nakamise.' },
-          { script: 'おみずをおねがいします', reading: 'Omizu o onegaishimasu', meaning: 'Mohon air putihnya · Di banyak kedai Tokyo, air putih disajikan gratis.' },
-          { script: 'ごちそうさまでした', reading: 'Gochisosama deshita', meaning: 'Terima kasih atas hidangannya · Diucapkan ramah kepada koki saat hendak keluar.' },
-        ],
-      },
-      {
-        label: 'Stasiun & Arah',
-        photo: '/landing/profile/photos/JPN/tokyo-train.webp',
-        caption: 'Menanyakan lokasi stasiun dan memastikan arah jalan kaki',
-        items: [
-          { script: 'あさくさえきはどこですか', reading: 'Asakusa-eki wa doko desu ka?', meaning: 'Di mana Stasiun Asakusa? · Ganti nama tempat di depan "wa doko desu ka?".' },
-          { script: 'まっすぐですか', reading: 'Massugu desu ka?', meaning: 'Apakah lurus terus? · Berguna untuk memastikan arah jalan kaki.' },
-          { script: 'たすかりました', reading: 'Tasukarimashita', meaning: 'Sangat terbantu! · Ucapan hangat saat warga lokal menunjukkan arah.' },
-        ],
-      },
-      {
-        label: 'Belanja Oleh-Oleh',
-        photo: '/landing/profile/photos/JPN/nakamise.webp',
-        caption: 'Bertanya harga, cek metode bayar, dan menolak kantong plastik',
-        items: [
-          { script: 'いくらですか', reading: 'Ikura desu ka?', meaning: 'Berapa harganya? · Gunakan bersama "Sumimasen" di awal.' },
-          { script: 'カードはつかえますか', reading: 'Kado wa tsukaemasu ka?', meaning: 'Apakah bisa memakai kartu? · Beberapa kios kecil di Asakusa hanya menerima tunai.' },
-          { script: 'ふくろはだいじょうぶです', reading: 'Fukuro wa daijobu desu', meaning: 'Tidak perlu kantong plastik · Frasa ramah lingkungan saat belanja.' },
-        ],
-      },
-    ];
-    let gIdx = 0;
-    const renderStudio = () => {
-      const grp = groups[gIdx];
-      studioEl.innerHTML = `
-        <div class="jpt-ojigi-tabs">
-          ${groups.map((g, i) => `
-            <button type="button" class="jpt-tab-btn${i === gIdx ? ' is-active' : ''}" data-grp-idx="${i}">${g.label}</button>
-          `).join('')}
-        </div>
-        <div class="jpt-scene-banner">
-          <img src="${grp.photo}" alt="Suasana ${grp.label} di Tokyo">
-          <div class="jpt-scene-banner-cap">
-            <strong>${grp.label}</strong>
-            <span>${grp.caption}</span>
-          </div>
-        </div>
-        <div class="jpt-phrase-list">
-          ${grp.items.map((it, idx) => `
-            <div class="jpt-phrase-row">
-              <div>
-                <div class="jpt-phrase-script">${it.script}</div>
-                <div class="jpt-phrase-reading">${it.reading}</div>
-                <div class="jpt-phrase-meaning">${it.meaning}</div>
-              </div>
-              <div class="jpt-phrase-btns">
-                <button type="button" class="jpt-speak-btn" data-say="${idx}" data-rate="0.94">Dengar 1.0x</button>
-                <button type="button" class="jp-slow-btn" data-say="${idx}" data-rate="0.66">Pelan 0.7x</button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-      studioEl.querySelectorAll('[data-grp-idx]').forEach(b => {
-        b.addEventListener('click', () => { gIdx = Number(b.dataset.grpIdx); renderStudio(); });
-      });
-      studioEl.querySelectorAll('[data-say]').forEach(b => {
-        b.addEventListener('click', () => {
-          const it = grp.items[Number(b.dataset.say)];
-          speakJa(it.script, Number(b.dataset.rate));
-        });
-      });
-    };
-    renderStudio();
-  }
-
-  // 2. Interactive 3-Scenario Roleplay
-  const rpEl = document.getElementById('jpt-roleplay-app');
-  if (rpEl) {
-    const cases = [
-      {
-        scene: 'Situasi 1/3 · Lorong Nakamise',
-        photo: '/landing/profile/photos/JPN/nakamise.webp',
-        prompt: 'Kamu ingin menanyakan harga kipas lipat kepada pemilik kios yang sedang merapikan barang. Apa pembuka yang paling tepat?',
-        options: [
-          { jp: 'すみません、いくらですか', sub: 'Sumimasen, ikura desu ka?', ok: true, fb: 'Tepat! Memulai dengan "Sumimasen" sebelum bertanya terasa sopan dan langsung disambut ramah.' },
-          { jp: 'ごちそうさまでした', sub: 'Gochisosama deshita', ok: false, fb: 'Kurang tepat. Frasa ini dipakai setelah selesai makan di kedai atau restoran.' },
-          { jp: 'いただきます', sub: 'Itadakimasu', ok: false, fb: 'Kurang tepat. "Itadakimasu" diucapkan tepat sebelum mulai menyantap makanan.' },
-        ],
-      },
-      {
-        scene: 'Situasi 2/3 · Kedai Ningyo-yaki',
-        photo: '/landing/profile/photos/JPN/ningyo-yaki.webp',
-        prompt: 'Kamu selesai menyantap camilan hangat di depan kios dan hendak berpamitan kepada koki. Ungkapan apa yang paling menghargai masakannya?',
-        options: [
-          { jp: 'まっすぐですか', sub: 'Massugu desu ka?', ok: false, fb: 'Ini berarti "Apakah lurus terus?" yang biasa dipakai saat menanyakan arah.' },
-          { jp: 'ごちそうさまでした', sub: 'Gochisosama deshita', ok: true, fb: 'Sempurna! Koki di Jepang sangat menghargai tamu yang mengucapkan terima kasih atas hidangannya.' },
-          { jp: 'ふくろはだいじょうぶです', sub: 'Fukuro wa daijobu desu', ok: false, fb: 'Ini berarti "Tidak perlu kantong plastik" saat membayar di kasir.' },
-        ],
-      },
-      {
-        scene: 'Situasi 3/3 · Pelataran Senso-ji',
-        photo: '/landing/profile/photos/JPN/sumida.webp',
-        prompt: 'Seorang warga lokal membantu menunjukkan jalan singkat ke tepi Sungai Sumida. Bagaimana cara berterima kasih yang paling sopan?',
-        options: [
-          { jp: 'これをください', sub: 'Kore o kudasai', ok: false, fb: 'Ini berarti "Tolong yang ini" untuk memesan barang atau makanan.' },
-          { jp: 'カードはつかえますか', sub: 'Kado wa tsukaemasu ka?', ok: false, fb: 'Ini untuk menanyakan apakah pembayaran kartu diterima.' },
-          { jp: 'ありがとうございます', sub: 'Arigato gozaimasu', ok: true, fb: 'Benar! Tambahkan sedikit bungkukan 15° hingga 30° agar terasa makin tulus.' },
-        ],
-      },
-    ];
-    let qIdx = 0;
-    let picked = -1;
-    let score = 0;
-    const renderRp = () => {
-      const c = cases[qIdx];
-      rpEl.innerHTML = `
-        <div class="jpt-roleplay-wrap">
-          <div class="jpt-rp-meta">
-            <span>${c.scene}</span>
-            <span>Skor: ${score}/${cases.length}</span>
-          </div>
-          <div class="jpt-rp-header-grid">
-            <img class="jpt-rp-photo" src="${c.photo}" alt="${c.scene}">
-            <h3 class="jpt-rp-prompt">${c.prompt}</h3>
-          </div>
-          <div class="jpt-rp-options">
-            ${c.options.map((o, i) => {
-              let cls = '';
-              if (picked === i) cls = o.ok ? ' is-right' : ' is-wrong';
-              return `
-                <button type="button" class="jpt-rp-opt${cls}" data-rp-opt="${i}">
-                  <strong>${o.jp}</strong>
-                  <span>${o.sub}</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
-          ${picked >= 0 ? `
-            <div class="jpt-rp-feedback" role="status">
-              ${c.options[picked].fb}
-              <div style="margin-top:12px;">
-                <button type="button" class="jp-omikuji-draw" id="jpt-rp-next">
-                  ${qIdx < cases.length - 1 ? 'Situasi Berikutnya' : 'Ulangi Simulasi'}
-                </button>
-              </div>
-            </div>
-          ` : ''}
-        </div>
-      `;
-      rpEl.querySelectorAll('[data-rp-opt]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (picked >= 0) return;
-          picked = Number(btn.dataset.rpOpt);
-          const opt = c.options[picked];
-          if (opt.ok) score++;
-          speakJa(opt.jp, 0.9);
-          renderRp();
-        });
-      });
-      rpEl.querySelector('#jpt-rp-next')?.addEventListener('click', () => {
-        if (qIdx < cases.length - 1) {
-          qIdx++;
-          picked = -1;
-        } else {
-          qIdx = 0;
-          picked = -1;
-          score = 0;
-        }
-        renderRp();
-      });
-    };
-    renderRp();
-  }
-
-  // 3. Goshuin Completion Seal
-  const goshEl = document.getElementById('jpt-goshuin-app');
-  if (goshEl) {
-    const key = 'sapa-asia.goshuin.JPN';
-    let stamped = false;
-    try { stamped = localStorage.getItem(key) === '1'; } catch {}
-    const renderGoshuin = (justStamped = false) => {
-      let roomsCount = 1;
-      try { roomsCount = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '["bahasa"]').length; } catch {}
-      goshEl.innerHTML = `
-        <div class="jp-colophon">
-          <div class="jp-colophon-left">
-            <button type="button" class="jp-goshuin-mark${stamped ? ' is-inked' : ''}${justStamped ? ' is-stamping' : ''}" id="jp-goshuin-mark" aria-label="Cap segel Goshuin Asakusa">浅草</button>
-            <div class="jp-colophon-copy">
-              <h3>${stamped ? 'Segel Goshuin Asakusa Tercetak' : 'Tandai Selesai Studi Jepang'}</h3>
-              <p>Ruang studi dikunjungi: ${roomsCount}/3 · ${stamped ? 'Segel merahmu tersimpan di buku perjalanan lokal.' : 'Tekan segel merah Goshuin sebagai penutup perjalanan budaya dan bahasa Jepang.'}</p>
-            </div>
-          </div>
-          <div class="jp-colophon-actions">
-            <button type="button" class="jp-omikuji-draw" id="jp-goshuin-btn">${stamped ? 'Cap Ulang' : 'Cap Segel Goshuin'}</button>
-            <a class="expedition-link" href="/dashboard?negara=JPN">Uji di Meja Misi 3D &#8594;</a>
-          </div>
-        </div>
-      `;
-      const doStamp = () => {
-        stamped = true;
-        try { localStorage.setItem(key, '1'); } catch {}
-        audio.playStampThud();
-        renderGoshuin(true);
-      };
-      goshEl.querySelector('#jp-goshuin-mark')?.addEventListener('click', doStamp);
-      goshEl.querySelector('#jp-goshuin-btn')?.addEventListener('click', doStamp);
-    };
-    renderGoshuin(false);
-  }
+  render();
 }
 
 // ============================================================================
-// 4. BOOT SUB-PAGE
+// 4. EXPERIENCE 03: DIALOG TOKYO (First-Person Interactive Encounter Stage)
 // ============================================================================
-function bootTopicPage() {
-  const topic = document.body.dataset.jpTopic || 'jelajah';
-  markRoomVisited(topic);
+function mountBahasaExperience(stage, audio) {
+  const scenes = [
+    {
+      place: 'Kedai Ramen · Asakusa',
+      photo: '/landing/profile/photos/JPN/ramen-counter.webp',
+      npcRole: 'Koki Kedai Ramen',
+      npcJp: 'いらっしゃいませ！ご注文はお決まりですか？',
+      npcSub: 'Irasshaimase! Go-chumon wa okimari desu ka? · "Selamat datang! Sudah memilih pesanan?"',
+      winJp: 'かしこまりました！少々お待ちください。',
+      winSub: 'Kashikomarimashita! · "Baik, mohon tunggu sebentar."',
+      replies: [
+        { jp: 'これをください', romaji: 'Kore o kudasai', id: 'Tolong yang ini (sambil menunjuk menu)', ok: true },
+        { jp: 'ごちそうさまでした', romaji: 'Gochisosama deshita', id: 'Terima kasih atas hidangannya (setelah makan)', ok: false },
+        { jp: 'まっすぐですか', romaji: 'Massugu desu ka?', id: 'Apakah lurus terus?', ok: false },
+      ],
+    },
+    {
+      place: 'Lorong Nakamise · Kios Kipas',
+      photo: '/landing/profile/photos/JPN/nakamise.webp',
+      npcRole: 'Pemilik Kios Tradisional',
+      npcJp: 'どうぞ、ゆっくり見ていってくださいね。',
+      npcSub: 'Dozo, yukkuri mite itte kudasai ne · "Silakan lihat-lihat dengan santai."',
+      winJp: 'こちらは千二百円です。ありがとうございます！',
+      winSub: 'Kochira wa sen-nihyaku-en desu · "Yang ini 1.200 yen. Terima kasih!"',
+      replies: [
+        { jp: 'すみません、いくらですか', romaji: 'Sumimasen, ikura desu ka?', id: 'Permisi, berapa harganya?', ok: true },
+        { jp: 'おみずをおねがいします', romaji: 'Omizu o onegaishimasu', id: 'Mohon air putihnya', ok: false },
+        { jp: 'いただきます', romaji: 'Itadakimasu', id: 'Selamat makan', ok: false },
+      ],
+    },
+    {
+      place: 'Stasiun Asakusa · Peron Kereta',
+      photo: '/landing/profile/photos/JPN/tokyo-train.webp',
+      npcRole: 'Petugas Stasiun',
+      npcJp: 'こんにちは。どこかお探しですか？',
+      npcSub: 'Konnichiwa. Doko ka osagashi desu ka? · "Halo. Sedang mencari suatu tempat?"',
+      winJp: 'この出口を出てまっすぐ三分ですよ。',
+      winSub: 'Kono deguchi o dete massugu san-pun desu yo · "Keluar pintu ini lalu lurus 3 menit."',
+      replies: [
+        { jp: 'せんそうじはどこですか', romaji: 'Senso-ji wa doko desu ka?', id: 'Di mana letak Kuil Senso-ji?', ok: true },
+        { jp: 'ふくろはだいじょうぶです', romaji: 'Fukuro wa daijobu desu', id: 'Tidak perlu kantong plastik', ok: false },
+        { jp: 'カードはつかえますか', romaji: 'Kado wa tsukaemasu ka?', id: 'Bisa pakai kartu?', ok: false },
+      ],
+    },
+    {
+      place: 'Pelataran Kuil Senso-ji',
+      photo: '/landing/profile/photos/JPN/senso-ji.webp',
+      npcRole: 'Warga Lokal Ramah',
+      npcJp: '写真を撮ってあげましょうか？',
+      npcSub: 'Shashin o totte agemashou ka? · "Mau saya bantu fotokan?"',
+      winJp: 'どういたしまして！楽しい旅を！',
+      winSub: 'Doitashimashite! Tanoshii tabi o! · "Sama-sama! Selamat menikmati perjalanan!"',
+      replies: [
+        { jp: 'ありがとうございます！おねがいします', romaji: 'Arigato gozaimasu! Onegaishimasu', id: 'Terima kasih banyak! Mohon bantuannya', ok: true },
+        { jp: 'いくらですか', romaji: 'Ikura desu ka?', id: 'Berapa harganya?', ok: false },
+        { jp: 'これをください', romaji: 'Kore o kudasai', id: 'Tolong yang ini', ok: false },
+      ],
+    },
+  ];
 
-  const audio = createJapanAudio();
-  const ambient = mountAmbientCanvas();
-  mountLanternGlow();
+  let sceneIdx = 0;
+  let picked = -1;
+  let showGoshuin = false;
+  let stamped = false;
+  try { stamped = localStorage.getItem('sapa-asia.goshuin.JPN') === '1'; } catch {}
 
-  // Live Tokyo Clock
+  const render = () => {
+    if (showGoshuin) {
+      stage.innerHTML = `
+        <div class="jps-backdrop">
+          <img class="jps-backdrop-img" src="/landing/profile/photos/JPN/sumida.webp" alt="Sungai Sumida Tokyo saat senja">
+          <div class="jps-vignette"></div>
+        </div>
+        <div class="jps-temple-center">
+          <div class="jps-goshuin-ceremony">
+            <span class="jps-kicker">Seremoni Penutup · Goshuin Asakusa</span>
+            <button type="button" class="jps-seal-btn${stamped ? ' is-inked' : ''}" id="jps-stamp-now" aria-label="Cap segel merah Goshuin">浅草</button>
+            <h1 style="margin:0;font-family:var(--display);font-size:2.4rem;font-weight:400;">
+              ${stamped ? 'Segel Goshuin Tercetak!' : 'Tekan Segel Merah Asakusa'}
+            </h1>
+            <p style="margin:0;font-size:.96rem;color:rgb(250 244 232 / .82);line-height:1.6;">
+              ${stamped ? 'Perjalanan bahasamu di 4 sudut Tokyo tuntas. Lanjutkan ke Meja Misi 3D untuk tantangan lapangan.' : 'Sentuh segel di atas untuk menandai kamu telah menyelesaikan percakapan di 4 sudut Tokyo.'}
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
+              <button type="button" class="jps-ghost-btn" id="jps-back-dialog">Ulangi Dialog</button>
+              <a class="jps-ghost-btn is-active" href="/dashboard?negara=JPN" style="text-decoration:none;">Uji di Meja Misi 3D &#8594;</a>
+            </div>
+          </div>
+        </div>
+      `;
+      stage.querySelector('#jps-stamp-now')?.addEventListener('click', () => {
+        stamped = true;
+        try { localStorage.setItem('sapa-asia.goshuin.JPN', '1'); } catch {}
+        audio.playStamp();
+        render();
+      });
+      stage.querySelector('#jps-back-dialog')?.addEventListener('click', () => {
+        showGoshuin = false;
+        sceneIdx = 0;
+        picked = -1;
+        render();
+      });
+      return;
+    }
+
+    const sc = scenes[sceneIdx];
+    const pickedReply = picked >= 0 ? sc.replies[picked] : null;
+    const isWin = pickedReply?.ok === true;
+
+    stage.innerHTML = `
+      <div class="jps-backdrop">
+        <img class="jps-backdrop-img" src="${sc.photo}" alt="${sc.place}">
+        <div class="jps-vignette"></div>
+      </div>
+
+      <div class="jps-dialog-hud">
+        <div class="jps-scene-dots">
+          <div class="jps-scene-tabs" role="tablist" aria-label="Pilih lokasi percakapan Tokyo">
+            ${scenes.map((it, i) => `
+              <button type="button" class="jps-scene-tab${i === sceneIdx ? ' is-active' : ''}" data-sc="${i}">0${i + 1} · ${it.place.split(' · ')[0]}</button>
+            `).join('')}
+          </div>
+          <button type="button" class="jps-scene-tab" id="jps-open-goshuin">Segel Goshuin 浅草</button>
+        </div>
+
+        <div class="jps-npc-line">
+          <div>
+            <div class="jps-npc-role">${sc.npcRole} · ${sc.place}</div>
+            <div class="jps-npc-jp">${isWin ? sc.winJp : sc.npcJp}</div>
+            <div class="jps-npc-sub">${isWin ? sc.winSub : sc.npcSub}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-shrink:0;">
+            <button type="button" class="jps-ghost-btn" id="jps-play-npc">Dengar Lokal</button>
+            ${isWin ? `<button type="button" class="jps-ghost-btn is-active" id="jps-next-sc">${sceneIdx < scenes.length - 1 ? 'Lanjut Lokasi →' : 'Cetak Goshuin →'}</button>` : ''}
+          </div>
+        </div>
+
+        <div class="jps-reply-grid">
+          ${sc.replies.map((r, i) => {
+            let cls = '';
+            if (picked === i) cls = r.ok ? ' is-right' : ' is-wrong';
+            return `
+              <div class="jps-reply-card${cls}">
+                <button type="button" class="jps-reply-main" data-reply="${i}">
+                  <strong>${r.jp}</strong>
+                  <span>${r.romaji}</span>
+                  <small>${r.id}</small>
+                </button>
+                <div class="jps-reply-audio">
+                  <button type="button" class="jps-mini-audio" data-say="${i}" data-rate="0.94">Dengar 1.0x</button>
+                  <button type="button" class="jps-mini-audio" data-say="${i}" data-rate="0.66">Pelan 0.7x</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    stage.querySelector('#jps-play-npc')?.addEventListener('click', () => {
+      speakJa(isWin ? sc.winJp : sc.npcJp, 0.92);
+    });
+    stage.querySelectorAll('[data-say]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const r = sc.replies[Number(btn.dataset.say)];
+        speakJa(r.jp, Number(btn.dataset.rate));
+      });
+    });
+    stage.querySelectorAll('[data-reply]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        picked = Number(btn.dataset.reply);
+        const r = sc.replies[picked];
+        speakJa(r.ok ? sc.winJp : r.jp, 0.92);
+        render();
+      });
+    });
+    stage.querySelector('#jps-next-sc')?.addEventListener('click', () => {
+      if (sceneIdx < scenes.length - 1) {
+        sceneIdx++;
+        picked = -1;
+      } else {
+        showGoshuin = true;
+      }
+      render();
+    });
+    stage.querySelectorAll('[data-sc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sceneIdx = Number(btn.dataset.sc);
+        picked = -1;
+        render();
+      });
+    });
+    stage.querySelector('#jps-open-goshuin')?.addEventListener('click', () => {
+      showGoshuin = true;
+      render();
+    });
+  };
+
+  render();
+}
+
+// ============================================================================
+// 5. BOOT FULL-VIEWPORT STAGE
+// ============================================================================
+function boot() {
+  const topic = document.body.dataset.jpsTopic || 'jelajah';
+  const stage = document.getElementById('jps-stage');
+  if (!stage) return;
+
+  markVisited(topic);
+  const audio = createAudio();
+  mountAmbientPetals();
+
   const updateClock = () => {
-    const el = document.getElementById('jp-tokyo-clock');
+    const el = document.getElementById('jps-clock');
     if (!el) return;
     try {
-      const now = new Date();
-      const t = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+      const t = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
       el.textContent = `Tokyo ${t} JST`;
     } catch { el.textContent = 'Tokyo UTC+9'; }
   };
   updateClock();
   window.setInterval(updateClock, 30000);
 
-  // Atmosphere switcher
-  document.querySelectorAll('[data-set-mood]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const m = btn.dataset.setMood;
-      document.body.dataset.jpMood = m;
-      ambient.setMood(m);
-      audio.setMood(m);
-      document.querySelectorAll('[data-set-mood]').forEach(b => b.classList.toggle('is-active', b === btn));
-    });
-  });
-  const soundBtn = document.getElementById('jp-sound-toggle');
+  const soundBtn = document.getElementById('jps-sound');
   soundBtn?.addEventListener('click', async () => {
     const on = await audio.toggle();
     soundBtn.setAttribute('aria-pressed', String(on));
@@ -1101,78 +894,13 @@ function bootTopicPage() {
     if (sp) sp.textContent = on ? 'Aktif' : 'Suara';
   });
 
-  // Mount topic-specific interactive modules
-  if (topic === 'jelajah') mountJelajahModules();
-  else if (topic === 'budaya') mountBudayaModules(audio);
-  else if (topic === 'bahasa') mountBahasaModules(audio);
-
-  // Lightbox for gallery cards
-  const lightbox = document.createElement('div');
-  lightbox.className = 'jp-lightbox';
-  lightbox.hidden = true;
-  lightbox.innerHTML = `
-    <button type="button" class="jp-lightbox-close" aria-label="Tutup foto">&#10005;</button>
-    <div class="jp-lightbox-inner">
-      <img id="jp-lb-img" alt="">
-      <div class="jp-lightbox-cap" id="jp-lb-cap"></div>
-    </div>
-  `;
-  document.body.appendChild(lightbox);
-  const lbImg = lightbox.querySelector('#jp-lb-img');
-  const lbCap = lightbox.querySelector('#jp-lb-cap');
-  const closeLb = () => { lightbox.hidden = true; delete document.body.dataset.jpLightbox; };
-  lightbox.querySelector('.jp-lightbox-close')?.addEventListener('click', closeLb);
-  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
-  window.addEventListener('keydown', e => { if (e.key === 'Escape' && !lightbox.hidden) closeLb(); });
-  document.querySelectorAll('[data-lightbox-src]').forEach(el => {
-    el.addEventListener('click', () => {
-      lbImg.src = el.dataset.lightboxSrc;
-      lbImg.alt = el.dataset.lightboxCap || '';
-      lbCap.textContent = el.dataset.lightboxCap || '';
-      lightbox.hidden = false;
-      document.body.dataset.jpLightbox = 'open';
-    });
-  });
-
-  // Mizuhiki scroll spine + Hero Parallax + Smooth Scroll
-  const mizuhiki = mountSubpageMizuhiki();
-  const progressFill = document.querySelector('.jp-progress-fill');
-  const heroImg = document.querySelector('.jpt-hero-media img');
-  const heroCopy = document.querySelector('.jpt-hero-copy');
-  const scrollCue = document.querySelector('.jp-hero-scroll-cue');
-
-  const scroller = createSmoothScroller((y, vel) => {
-    const vh = window.innerHeight || 800;
-    const maxY = Math.max(1, document.documentElement.scrollHeight - vh);
-    if (progressFill) progressFill.style.transform = `scaleX(${Math.max(0, Math.min(1, y / maxY)).toFixed(4)})`;
-    ambient.setScrollVelocity(vel);
-    mizuhiki.update(y);
-    if (!reducedMotion.matches && y < vh * 1.15) {
-      const r = Math.min(1, y / vh);
-      if (heroImg) heroImg.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0) scale(${(1.03 + r * 0.08).toFixed(4)})`;
-      if (heroCopy) {
-        heroCopy.style.transform = `translate3d(0, ${(-y * 0.14).toFixed(1)}px, 0)`;
-        heroCopy.style.opacity = `${Math.max(0, 1 - r * 1.1).toFixed(3)}`;
-      }
-      if (scrollCue) scrollCue.style.opacity = `${Math.max(0, 1 - r * 4).toFixed(3)}`;
-    }
-  });
-
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', e => {
-      const id = link.getAttribute('href')?.slice(1);
-      const target = id ? document.getElementById(id) : null;
-      if (!target) return;
-      e.preventDefault();
-      scroller.scrollToElement(target, 48);
-    });
-  });
-
-  scroller.refresh();
+  if (topic === 'jelajah') mountJelajahExperience(stage);
+  else if (topic === 'budaya') mountBudayaExperience(stage, audio);
+  else if (topic === 'bahasa') mountBahasaExperience(stage, audio);
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', bootTopicPage, { once: true });
+  document.addEventListener('DOMContentLoaded', boot, { once: true });
 } else {
-  bootTopicPage();
+  boot();
 }

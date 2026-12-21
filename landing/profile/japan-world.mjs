@@ -1064,70 +1064,71 @@ function bootJapanWorld() {
     const rooms = [
       {
         key: 'jelajah',
-        num: 'RUANG 01',
+        num: '01',
         kanji: '旅',
-        title: 'Jelajah & Sejarah',
+        role: 'Tur Kamera Interaktif',
+        title: 'Susuri Asakusa',
         href: '/profil/jepang/jelajah',
         photo: '/landing/profile/asakusa.jpg',
-        desc: 'Rute 4 pos Kaminarimon sampai Sumida + lini masa Edo.',
+        desc: 'Langkahkan kamera dari Kaminarimon sampai tepi Sungai Sumida.',
       },
       {
         key: 'budaya',
-        num: 'RUANG 02',
+        num: '02',
         kanji: '礼',
-        title: 'Budaya & Etika',
+        role: 'Panggung Ritual & Etika',
+        title: 'Kuil Senso-ji',
         href: '/profil/jepang/budaya',
-        photo: '/landing/profile/photos/JPN/senso-ji.webp',
-        desc: 'Kocok Omikuji, lab sudut Ojigi, & aturan kuil/kereta.',
+        photo: '/landing/profile/photos/JPN/omikuji-ritual.webp',
+        desc: 'Kocok tabung Omikuji, geser sudut Ojigi, dan cicip kudapan lokal.',
       },
       {
         key: 'bahasa',
-        num: 'RUANG 03',
+        num: '03',
         kanji: '言',
-        title: 'Studio Bahasa',
+        role: 'Simulasi Orang Pertama',
+        title: 'Dialog Tokyo',
         href: '/profil/jepang/bahasa',
-        photo: '/landing/profile/photos/JPN/sumida.webp',
-        desc: '12 frasa audio + simulasi dialog + segel Goshuin.',
+        photo: '/landing/profile/photos/JPN/ramen-counter.webp',
+        desc: 'Berdiri langsung di kedai, stasiun, dan kuil untuk membalas warga lokal.',
       },
     ];
 
     const portal = document.createElement('section');
     portal.className = 'jp-portal-section';
     portal.id = 'dalami';
-    portal.setAttribute('aria-label', 'Ruang studi mendalam Jepang');
+    portal.setAttribute('aria-label', 'Tiga ruang pengalaman Jepang');
     portal.innerHTML = `
       <div class="jp-portal-head">
         <div>
-          <span class="chapter-type">Dalami Jepang</span>
-          <h2>Pilih Ruang Eksplorasi</h2>
+          <span class="chapter-type">Masuk Lebih Dalam</span>
+          <h2>Tiga Pengalaman Interaktif Jepang</h2>
         </div>
-        <span class="jp-portal-progress">${visited.size}/3 Ruang Dijelajahi</span>
+        <span class="jp-portal-progress">${visited.size} dari 3 ruang dikunjungi</span>
       </div>
-      <div class="jp-portal-grid">
+      <div class="jp-door-strip">
         ${rooms.map(r => {
           const done = visited.has(r.key);
           return `
-            <a class="jp-portal-card${done ? ' is-done' : ''}" href="${r.href}">
-              <img class="jp-portal-bg" src="${r.photo}" alt="${r.title}" loading="lazy">
-              <div class="jp-portal-scrim" aria-hidden="true"></div>
-              <div class="jp-portal-card-top">
-                <span class="jp-portal-num">${r.num}</span>
-                <span class="jp-portal-kanji" aria-hidden="true">${r.kanji}</span>
+            <a class="jp-door" href="${r.href}">
+              <img class="jp-door-bg" src="${r.photo}" alt="${r.title}" loading="lazy">
+              <div class="jp-door-scrim" aria-hidden="true"></div>
+              <div class="jp-door-top">
+                <span class="jp-door-num">${r.num}</span>
+                <span class="jp-door-kanji" aria-hidden="true">${r.kanji}</span>
               </div>
-              <div class="jp-portal-bottom">
+              <div class="jp-door-bottom">
+                <span class="jp-door-role">${r.role}</span>
                 <h3>${r.title}</h3>
                 <p>${r.desc}</p>
-                <div class="jp-portal-cta">
-                  <span>${done ? 'Sudah dijelajahi' : 'Masuk ruang'}</span>
-                  <span aria-hidden="true">&#8594;</span>
-                </div>
+                <span class="jp-door-arrow">${done ? 'Masuk kembali' : 'Mulai masuk'} <span aria-hidden="true">&#8594;</span></span>
               </div>
             </a>
           `;
         }).join('')}
       </div>
       <div class="jp-portal-footer-row">
-        <span style="font-size:.94rem;color:var(--jp-ink);font-weight:500;">Sudah siap uji langsung di diorama interaktif?</span>
+        <span style="font-size:.9rem;color:var(--jp-muted);">Atau langsung uji ketangkasanmu di diorama meja 3D.</span>
       </div>
     `;
     if (expLink) {

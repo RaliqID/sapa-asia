@@ -1117,7 +1117,7 @@ body.world-jpn .photo-in-story .photo-caption {
   gap: 14px;
 }
 
-/* 3 Full-Bleed Photographic Visual Cover Cards ("Pilih Ruang Studi Jepang") */
+/* 3 Seamless Cinematic Shutter Doors ("Pilih Ruang Eksplorasi") - ZERO card boxes! */
 .jp-portal-section {
   padding-top: clamp(32px, 5vw, 56px);
   display: flex;
@@ -1133,142 +1133,140 @@ body.world-jpn .photo-in-story .photo-caption {
 }
 .jp-portal-head h2 {
   margin: 4px 0 0;
-  font-family: var(--body);
-  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
-  font-weight: 700;
-  letter-spacing: -.025em;
-  line-height: 1.1;
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -.02em;
+  line-height: .96;
   color: var(--jp-ink);
 }
 .jp-portal-progress {
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: var(--jp-surface);
-  border: 1px solid var(--jp-rule-strong);
   font-size: .78rem;
-  font-weight: 700;
-  color: var(--jp-gold);
-  letter-spacing: .06em;
+  font-weight: 600;
+  color: var(--jp-muted);
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
-.jp-portal-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-.jp-portal-card {
-  position: relative;
-  min-height: 410px;
-  border-radius: 18px;
+.jp-door-strip {
+  display: flex;
+  gap: 3px;
+  min-height: 460px;
+  border-radius: 6px;
   overflow: hidden;
-  border: 1px solid var(--jp-rule-strong);
-  background: #141114;
+  background: #0b090c;
+}
+.jp-door {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 22px;
+  padding: clamp(22px, 2.8vw, 32px);
   text-decoration: none;
   color: #fffcf5;
+  overflow: hidden;
   isolation: isolate;
-  transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1), border-color .25s ease, box-shadow .35s ease;
+  transition: flex-grow .65s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.jp-portal-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--jp-gold);
-  box-shadow: 0 24px 48px -20px rgb(0 0 0 / .72);
-}
-.jp-portal-bg {
+.jp-door-strip:hover .jp-door { flex-grow: .82; }
+.jp-door-strip .jp-door:hover { flex-grow: 1.55; }
+.jp-door-bg {
   position: absolute;
   inset: 0;
   z-index: -2;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(.68) contrast(1.06) saturate(1.08);
-  transition: transform .8s cubic-bezier(0.22, 1, 0.36, 1), filter .4s ease;
+  filter: brightness(.56) saturate(.92) contrast(1.06);
+  transform: scale(1.04);
+  transition: transform .85s cubic-bezier(0.22, 1, 0.36, 1), filter .55s ease;
 }
-.jp-portal-card:hover .jp-portal-bg {
-  transform: scale(1.07);
-  filter: brightness(.80) contrast(1.08) saturate(1.14);
+.jp-door:hover .jp-door-bg {
+  transform: scale(1.09);
+  filter: brightness(.78) saturate(1.08) contrast(1.05);
 }
-.jp-portal-scrim {
+.jp-door-scrim {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgb(12 10 13 / .55) 0%, rgb(12 10 13 / .14) 38%, rgb(12 10 13 / .88) 82%, rgb(12 10 13 / .96) 100%);
+  background: linear-gradient(180deg, rgb(12 10 13 / .45) 0%, transparent 38%, rgb(12 10 13 / .86) 85%, rgb(12 10 13 / .96) 100%);
 }
-.jp-portal-card-top {
+.jp-door-top {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
-.jp-portal-num {
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgb(16 14 18 / .65);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgb(255 248 236 / .2);
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  color: #f6ead4;
-}
-.jp-portal-kanji {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: rgb(224 79 61 / .86);
-  display: grid;
-  place-items: center;
+.jp-door-num {
   font-family: var(--display);
-  font-size: 1.35rem;
-  color: #fffaf0;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: rgb(255 250 240 / .58);
+  transition: color .3s ease;
 }
-.jp-portal-bottom {
+.jp-door:hover .jp-door-num { color: var(--jp-gold); }
+.jp-door-kanji {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  color: rgb(255 250 240 / .36);
+  transition: color .3s ease;
+}
+.jp-door:hover .jp-door-kanji { color: #fffaf0; }
+.jp-door-bottom {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-.jp-portal-card h3 {
-  margin: 0;
-  font-family: var(--body);
-  font-size: 1.48rem;
+.jp-door-role {
+  font-size: .7rem;
   font-weight: 700;
-  letter-spacing: -.018em;
-  line-height: 1.15;
-  color: #fffcf5;
-}
-.jp-portal-card p {
-  margin: 0;
-  font-size: .92rem;
-  line-height: 1.5;
-  color: rgb(250 244 234 / .86);
-}
-.jp-portal-cta {
-  margin-top: 8px;
-  padding-top: 12px;
-  border-top: 1px solid rgb(255 248 236 / .2);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: .8rem;
-  font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--jp-gold);
 }
-.jp-portal-card.is-done .jp-portal-cta { color: #8ae0a4; }
+.jp-door h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 2.8vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1;
+  color: #fffcf5;
+}
+.jp-door p {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: rgb(250 244 234 / .82);
+  max-width: 28ch;
+}
+.jp-door-arrow {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgb(255 250 240 / .72);
+  transition: color .25s ease, gap .25s ease;
+}
+.jp-door:hover .jp-door-arrow {
+  color: #fffcf5;
+  gap: 14px;
+}
 .jp-portal-footer-row {
-  padding: 20px 24px;
-  border-radius: 14px;
-  background: var(--jp-surface);
-  border: 1px solid var(--jp-rule);
+  padding-top: 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+}
+@media (max-width: 900px) {
+  .jp-door-strip { flex-direction: column; min-height: 0; }
+  .jp-door { min-height: 260px; flex: none !important; }
 }
 
 /* EDITORIAL ROUTE STRIP (Clean hairline rows, ZERO card boxes) */
