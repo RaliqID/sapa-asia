@@ -102,8 +102,21 @@ export function createCountryIndex(collection) {
       }
       return border;
     },
+    containsCountry(id, longitude, latitude) {
+      const record = records.get(id);
+      if (!record || !Number.isFinite(longitude) || !Number.isFinite(latitude)) return false;
+      const x = unwrapLongitude(longitude);
+      if (!containsBounds(x, latitude, record.bounds)) return false;
+      for (const polygon of record.polygons) {
+        if (polygonMembership(x, latitude, polygon)) return true;
+      }
+      return false;
+    },
     ringsFor(id) {
       return records.get(id)?.polygons.flatMap(({ outer, holes }) => [outer, ...holes.map(({ ring }) => ring)]) ?? [];
+    },
+    polygonsFor(id) {
+      return records.get(id)?.polygons ?? [];
     },
   };
 }

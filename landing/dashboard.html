@@ -64,15 +64,16 @@
           <strong id="topbar-xp-value">0 / 300 XP</strong>
         </button>
 
-        <div class="topbar-user">
+        <button type="button" class="topbar-user-btn" id="studio-profile-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Buka profil dan opsi akun">
           <span class="topbar-user-avatar" id="studio-user-avatar" aria-hidden="true">N</span>
           <span class="topbar-user-name" id="studio-user-name">Penjelajah</span>
-          <button type="button" class="topbar-logout" id="studio-logout-btn">Keluar</button>
-        </div>
+          <svg class="topbar-user-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
       </div>
     </header>
 
     <main class="dash-main" id="app-main" tabindex="-1">
+      <div class="whip-veil" id="dash-whip-veil" aria-hidden="true"></div>
       <!-- ============================================================
            MODE 1: PETA 3D ASIA INTERAKTIF (DEFAULT HOME!)
            ============================================================ -->
@@ -89,28 +90,42 @@
           >
           <div class="atlas-hover-tip" id="atlas-hover-tip" hidden></div>
 
-          <!-- Top-Left Floating Region Filter & Compact Country Drawer -->
+          <!-- Top-Left Floating Region Filter + Clean 3D Full View Trigger -->
           <div class="atlas-top-hud">
-            <div class="region-bar" id="atlas-region-bar" role="group" aria-label="Filter 5 kawasan Asia"></div>
+            <div class="atlas-top-row">
+              <div class="region-bar" id="atlas-region-bar" role="group" aria-label="Filter 5 kawasan Asia"></div>
+              <button type="button" class="clean-view-btn" id="atlas-clean-view-btn" aria-pressed="false" title="Lihat Peta 3D bersih tanpa UI (F)">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                <span>Mode Bersih</span>
+              </button>
+              <button type="button" class="clean-view-btn" id="plane-audio-btn" aria-pressed="false" aria-label="Nyalakan suara baling-baling pesawat" title="Suara baling-baling pesawat">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+                <span class="hud-audio-label">Suara pesawat</span>
+              </button>
+            </div>
             <div class="region-list-popover" id="atlas-region-list" hidden aria-label="Daftar negara di kawasan"></div>
           </div>
 
-          <!-- Bottom-Left Floating Nara Contextual Guide + Flagship 3D Mission Dock -->
+          <!-- Minimal Exit Pill (ONLY visible in Clean 3D Full View) -->
+          <button type="button" class="clean-exit-btn" id="atlas-clean-exit-btn" hidden aria-label="Keluar dari Mode Bersih 3D">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></svg>
+            <span>Tampilkan UI · Esc</span>
+          </button>
+
+          <!-- Bottom-Left Minimal Nara Contextual Cue -->
           <div class="atlas-bottom-hud">
             <div class="atlas-nara-pill" id="atlas-nara-pill" role="status" aria-live="polite">
-              <img src="/landing/media/nara.webp" alt="Nara" width="34" height="34">
+              <img src="/landing/media/nara.webp" alt="Nara" width="32" height="32">
               <div class="atlas-nara-copy">
                 <strong id="atlas-nara-kicker">Nara · Peta 3D 48 Negara</strong>
-                <span id="atlas-nara-text">Klik negara mana pun di peta 3D atau pilih tujuan di bawah untuk zoom &amp; mulai belajar.</span>
+                <span id="atlas-nara-text">Klik negara atau pin di Peta 3D untuk zoom &amp; mulai belajar.</span>
               </div>
               <button type="button" class="atlas-reset-btn" id="atlas-reset-zoom" hidden>Reset Peta</button>
             </div>
-
-            <div class="atlas-quick-dock" id="atlas-quick-dock" aria-label="Akses cepat negara unggulan"></div>
           </div>
 
-          <!-- Right Floating Interactive Country Mission Card -->
-          <aside class="atlas-inspector" id="atlas-inspector" aria-label="Panel negara terpilih"></aside>
+          <!-- Right Floating Inspector (Compact Dock at bottom-right when idle; Country Card when zoomed) -->
+          <aside class="atlas-inspector" id="atlas-inspector" aria-label="Panel misi dan negara terpilih"></aside>
         </div>
       </section>
 
@@ -198,6 +213,13 @@
       <section class="dash-view dash-view--practice" id="view-practice" data-view-panel="practice" hidden aria-label="Latihan Kilat dan Paspor Asia"></section>
     </main>
   </div>
+
+  <!-- Slide-Over Explorer Profile Drawer -->
+  <div class="profile-backdrop" id="profile-drawer-backdrop" hidden></div>
+  <aside class="profile-drawer" id="profile-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="profile-drawer-title">
+    <div class="profile-drawer-head" id="profile-drawer-head"></div>
+    <div class="profile-drawer-body" id="profile-drawer-body"></div>
+  </aside>
 
   <script type="module" src="/landing/dashboard-app.mjs"></script>
 </body>

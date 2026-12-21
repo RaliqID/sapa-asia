@@ -1,0 +1,1791 @@
+/* ============================================================================
+   SAPA ASIA · JEPANG EDITORIAL WORLD (/profil/jepang)
+   Inspired by Japanese Print Magazines (Casa BRUTUS / Kinfolk)
+   Restrained Washi Paper · Sumi Ink · Lacquer Vermilion · Hairline Typography
+   Zero Emojis · Zero Nested Card Boxes · Zero Duplicate Hero Image
+   ============================================================================ */
+
+html:has(body.world-jpn) {
+  background: #141110;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(186 154 106 / .42) #141110;
+}
+html:has(body.world-jpn)::-webkit-scrollbar { width: 5px; }
+html:has(body.world-jpn)::-webkit-scrollbar-track { background: #141110; }
+html:has(body.world-jpn)::-webkit-scrollbar-thumb {
+  background: rgb(186 154 106 / .44);
+  border-radius: 999px;
+}
+html:has(body.world-jpn)::-webkit-scrollbar-thumb:hover {
+  background: rgb(184 51 42 / .82);
+}
+
+body.world-jpn {
+  /* Default Mood: YUGURE (Deep Obsidian Dusk, High-Contrast Reading Comfort) */
+  --jp-bg: #121013;
+  --jp-bg-alt: #18151a;
+  --jp-surface: #1c191f;
+  --jp-surface-2: #252129;
+  --jp-ink: #f6f2eb;
+  --jp-muted: #cbc4ba;
+  --jp-rule: rgb(255 248 236 / .11);
+  --jp-rule-strong: rgb(255 248 236 / .22);
+  --jp-vermilion: #e04f3d;
+  --jp-gold: #efb860;
+  background: var(--jp-bg);
+  color: var(--jp-ink);
+  font-size: 16.5px;
+  line-height: 1.7;
+  overflow-x: clip;
+  transition: background-color .75s ease, color .55s ease;
+}
+
+/* Mood 1: ASA (Crisp Warm Washi Morning) */
+body.world-jpn[data-jp-mood="morning"] {
+  --jp-bg: #f6f2e8;
+  --jp-bg-alt: #ece6d8;
+  --jp-surface: #ffffff;
+  --jp-surface-2: #f1ece0;
+  --jp-ink: #171614;
+  --jp-muted: #4b4944;
+  --jp-rule: rgb(23 22 20 / .11);
+  --jp-rule-strong: rgb(23 22 20 / .22);
+  --jp-vermilion: #b83226;
+  --jp-gold: #a87928;
+}
+
+/* Mood 2: YUGURE (Deep Obsidian Dusk) */
+body.world-jpn[data-jp-mood="dusk"] {
+  --jp-bg: #121013;
+  --jp-bg-alt: #18151a;
+  --jp-surface: #1c191f;
+  --jp-surface-2: #252129;
+  --jp-ink: #f6f2eb;
+  --jp-muted: #cbc4ba;
+  --jp-rule: rgb(255 248 236 / .11);
+  --jp-rule-strong: rgb(255 248 236 / .22);
+  --jp-vermilion: #e04f3d;
+  --jp-gold: #efb860;
+}
+
+/* Mood 3: YORU (Deep Indigo Rain Night in Tokyo) */
+body.world-jpn[data-jp-mood="night"] {
+  --jp-bg: #0c1118;
+  --jp-bg-alt: #121a24;
+  --jp-surface: #151e2b;
+  --jp-surface-2: #1d2838;
+  --jp-ink: #f0f4f8;
+  --jp-muted: #b6c3d1;
+  --jp-rule: rgb(237 242 247 / .11);
+  --jp-rule-strong: rgb(237 242 247 / .22);
+  --jp-vermilion: #e55847;
+  --jp-gold: #f0be6a;
+}
+
+/* Hide default site masthead & pill section nav, replaced with pure minimal editorial chrome */
+body.world-jpn .profile-masthead,
+body.world-jpn .section-nav {
+  display: none;
+}
+
+/* Ultra-thin Reading Progress Hairline at Top Edge */
+.jp-progress-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 80;
+  background: transparent;
+  pointer-events: none;
+}
+.jp-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--jp-vermilion);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Quiet Floating Editorial Top Corners (NO Bar!) */
+.jp-corner-nav {
+  position: fixed;
+  top: clamp(16px, 2.4vw, 28px);
+  left: clamp(18px, 3vw, 40px);
+  right: clamp(18px, 3vw, 40px);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.jp-corner-nav > * { pointer-events: auto; }
+
+.jp-back-minimal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  background: rgb(16 14 14 / .52);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 248 236 / .18);
+  color: #faf3e6;
+  font: 600 .78rem / 1 var(--body);
+  letter-spacing: .04em;
+  text-decoration: none;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.jp-back-minimal:hover {
+  background: rgb(16 14 14 / .82);
+  border-color: rgb(240 201 122 / .55);
+}
+
+/* Refined Typographic Mood Switcher (ZERO emojis, ZERO chunky dock) */
+.jp-atmo-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(16 14 14 / .56);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 248 236 / .16);
+}
+.jp-atmo-btn {
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(250 243 230 / .72);
+  font: 600 .74rem / 1 var(--body);
+  letter-spacing: .04em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .2s ease, background-color .2s ease;
+}
+.jp-atmo-btn:hover { color: #ffffff; }
+.jp-atmo-btn.is-active {
+  background: rgb(250 243 230 / .16);
+  color: #fffaf0;
+}
+.jp-atmo-sep {
+  width: 1px;
+  height: 14px;
+  background: rgb(255 248 236 / .18);
+  margin-inline: 3px;
+}
+.jp-atmo-btn[aria-pressed="true"] {
+  color: #f2c978;
+}
+
+/* Restrained Poetic Ambient Canvas (2-Layer Parallax Sakura / Scroll-Reactive Tokyo Rain) */
+.jp-ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+}
+
+/* Chochin Lantern Pointer Glow (Warm twilight / night lantern ambiance following cursor) */
+.jp-lantern-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 520px;
+  margin-left: -260px;
+  margin-top: -260px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 42;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity .65s ease;
+  background: radial-gradient(circle, rgb(242 195 112 / .10) 0%, rgb(214 78 52 / .04) 38%, transparent 70%);
+}
+body.world-jpn[data-jp-mood="morning"] .jp-lantern-glow.is-active {
+  opacity: .55;
+  background: radial-gradient(circle, rgb(255 232 190 / .16) 0%, rgb(242 184 196 / .06) 40%, transparent 72%);
+}
+body.world-jpn[data-jp-mood="dusk"] .jp-lantern-glow.is-active {
+  opacity: .95;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgb(246 168 92 / .18) 0%, rgb(217 74 56 / .07) 42%, transparent 72%);
+}
+body.world-jpn[data-jp-mood="night"] .jp-lantern-glow.is-active {
+  opacity: 1;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgb(244 188 104 / .16) 0%, rgb(223 82 66 / .06) 38%, transparent 70%);
+}
+
+/* Continuous Mizuhiki (Vermilion Silk Thread) Scroll Spine */
+body.world-jpn {
+  position: relative;
+}
+.jp-mizuhiki-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+.jp-mizuhiki-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.jp-mizuhiki-guide {
+  fill: none;
+  stroke: var(--jp-rule);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 7;
+  transition: stroke .6s ease;
+}
+.jp-mizuhiki-cord {
+  fill: none;
+  stroke: var(--jp-vermilion);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgb(196 58 44 / .28));
+  transition: stroke .6s ease;
+}
+.jp-mizuhiki-gold {
+  fill: none;
+  stroke: var(--jp-gold);
+  stroke-width: 1;
+  stroke-opacity: .62;
+  stroke-linecap: round;
+}
+.jp-mizuhiki-node-ring {
+  fill: var(--jp-bg);
+  stroke: var(--jp-rule-strong);
+  stroke-width: 1.4;
+  transition: stroke .45s ease, fill .6s ease, transform .45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.jp-mizuhiki-node-ripple {
+  fill: none;
+  stroke: var(--jp-vermilion);
+  stroke-width: 1.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.jp-mizuhiki-node-kanji {
+  fill: var(--jp-muted);
+  font-family: var(--display);
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  transition: fill .4s ease;
+}
+.jp-mizuhiki-node.is-passed .jp-mizuhiki-node-ring {
+  stroke: var(--jp-vermilion);
+  transform: scale(1.08);
+}
+.jp-mizuhiki-node.is-passed .jp-mizuhiki-node-kanji {
+  fill: var(--jp-vermilion);
+}
+.jp-mizuhiki-node.is-passed .jp-mizuhiki-node-ripple {
+  animation: jp-ink-ripple 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes jp-ink-ripple {
+  0% { opacity: .82; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.45); }
+}
+.jp-mizuhiki-bead-halo {
+  fill: var(--jp-vermilion);
+  opacity: .24;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jp-soft-pulse 2.2s ease-in-out infinite;
+}
+.jp-mizuhiki-bead-core {
+  fill: var(--jp-vermilion);
+  stroke: var(--jp-gold);
+  stroke-width: 1.5;
+}
+/* Hide floating horizontal Mizuhiki tag so it NEVER overlaps readable copy */
+.jp-mizuhiki-tag {
+  display: none !important;
+}
+
+/* Hero Vertical Scroll Cue linking into the Mizuhiki Thread */
+.jp-hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 3vh, 30px);
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgb(255 248 236 / .82);
+  font: 600 .68rem / 1 var(--body);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity .45s ease, color .2s ease;
+}
+.jp-hero-scroll-cue:hover { color: #f2c978; }
+.jp-hero-scroll-stem {
+  position: relative;
+  width: 1px;
+  height: 36px;
+  background: rgb(255 248 236 / .28);
+  overflow: hidden;
+}
+.jp-hero-scroll-stem::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #f06052, #f2c978);
+  animation: jp-stem-flow 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes jp-stem-flow {
+  0% { transform: translateY(0%); }
+  100% { transform: translateY(200%); }
+}
+
+/* Opening Noren Curtain (Swift & Tactile) */
+.jp-noren {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none;
+  transition: opacity .45s ease .7s;
+}
+.jp-noren.is-open { opacity: 0; }
+.jp-noren.is-gone { display: none; }
+.jp-noren-half {
+  background: #171211;
+  display: flex;
+  align-items: center;
+  transition: transform .95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jp-noren-half--l {
+  justify-content: flex-end;
+  padding-right: 22px;
+  border-right: 1px solid rgb(242 201 120 / .16);
+}
+.jp-noren-half--r {
+  justify-content: flex-start;
+  padding-left: 22px;
+}
+.jp-noren.is-open .jp-noren-half--l { transform: translate3d(-102%, 0, 0); }
+.jp-noren.is-open .jp-noren-half--r { transform: translate3d(102%, 0, 0); }
+.jp-noren-mark {
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  color: #f4ebd8;
+  letter-spacing: .1em;
+}
+
+/* ============================================================================
+   1. FULL-BLEED CINEMATIC PHOTO HERO (NO DUPLICATE INSET CARD!)
+   ============================================================================ */
+body.world-jpn main.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+body.world-jpn .profile-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(90px, 12vh, 140px) clamp(24px, 6.5vw, 108px) clamp(48px, 7vh, 84px);
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fffbf2;
+}
+
+/* The lead photo IS the full-bleed cinematic stage (zero duplicate!) */
+body.world-jpn .profile-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+body.world-jpn .photo-lead {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #141110;
+  overflow: hidden;
+}
+body.world-jpn .photo-lead img {
+  width: 100%;
+  height: 112%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+  transform: translate3d(0, 0, 0) scale(1.03);
+  will-change: transform;
+  transition: filter .8s ease;
+}
+body.world-jpn[data-jp-mood="morning"] .photo-lead img {
+  filter: brightness(.72) contrast(1.04) saturate(1.05);
+}
+body.world-jpn[data-jp-mood="dusk"] .photo-lead img {
+  filter: brightness(.58) sepia(.28) saturate(1.22) contrast(1.08);
+}
+body.world-jpn[data-jp-mood="night"] .photo-lead img {
+  filter: brightness(.40) hue-rotate(185deg) saturate(.76) contrast(1.16);
+}
+body.world-jpn .photo-lead figcaption {
+  position: absolute;
+  right: clamp(24px, 5vw, 68px);
+  bottom: clamp(48px, 6.8vh, 80px);
+  z-index: 2;
+  padding: 0;
+  text-align: right;
+  font-size: .72rem;
+  color: rgb(250 243 230 / .78);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  pointer-events: auto;
+  text-shadow: 0 1px 8px rgb(0 0 0 / .65);
+}
+body.world-jpn .photo-lead .photo-caption {
+  color: rgb(255 250 240 / .94);
+  font-weight: 600;
+}
+body.world-jpn .photo-lead .photo-credit {
+  color: rgb(250 243 230 / .76);
+}
+
+.jp-hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(14 11 10 / .44) 0%, transparent 32%, rgb(14 11 10 / .62) 72%, rgb(14 11 10 / .82) 91%, var(--jp-bg) 100%),
+    linear-gradient(95deg, rgb(14 11 10 / .74) 0%, rgb(14 11 10 / .28) 54%, transparent 100%);
+}
+
+.jp-tategaki {
+  position: absolute;
+  top: clamp(92px, 12vh, 132px);
+  right: clamp(22px, 4vw, 52px);
+  z-index: 1;
+  writing-mode: vertical-rl;
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  letter-spacing: .28em;
+  color: rgb(255 248 236 / .24);
+  pointer-events: none;
+  user-select: none;
+}
+
+body.world-jpn .hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.jp-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgb(250 242 226 / .82);
+  font-variant-numeric: tabular-nums;
+}
+body.world-jpn .profile-hero .region {
+  color: #ebbd6e;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.jp-hero-heading-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+body.world-jpn #country-title {
+  font-family: var(--display);
+  font-size: clamp(4.8rem, 11vw, 8.8rem);
+  font-weight: 400;
+  line-height: .88;
+  letter-spacing: -.035em;
+  color: #fffcf5;
+}
+.jp-hanko-seal {
+  width: 46px;
+  height: 46px;
+  border: 2px solid #d63e30;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  color: #f06052;
+  transform: rotate(-4deg);
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+body.world-jpn .profile-hero .lead {
+  font-size: clamp(1.06rem, 1.45vw, 1.26rem);
+  line-height: 1.62;
+  color: rgb(255 250 240 / .88);
+  max-width: 36rem;
+}
+
+.jp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 8px;
+}
+body.world-jpn .profile-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 13px 0;
+  border: 0;
+  border-bottom: 1.5px solid #f0c97a;
+  border-radius: 0;
+  background: transparent;
+  color: #fffbf2;
+  font-size: .92rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-decoration: none;
+  transition: color .2s ease, gap .2s ease;
+}
+body.world-jpn .profile-entry:hover {
+  color: #f0c97a;
+  gap: 15px;
+}
+.jp-hero-mission-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 248 236 / .32);
+  color: #fff9ef;
+  font-size: .86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.jp-hero-mission-link:hover {
+  background: var(--jp-vermilion);
+  border-color: var(--jp-vermilion);
+}
+
+/* ============================================================================
+   2. ARCHITECTURAL EDITORIAL BODY (WIDE MAGAZINE FLOW, ZERO CARD STACKING)
+   ============================================================================ */
+body.world-jpn .profile-body,
+body.world-jpn .photo-gallery,
+body.world-jpn .related {
+  width: min(100% - 2 * clamp(24px, 6.5vw, 108px), 78rem);
+  margin-inline: auto;
+}
+
+/* Break out of 2-column SaaS sidebar into full-width vertical editorial rhythm! */
+body.world-jpn .profile-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(64px, 9vw, 120px);
+  padding-block: clamp(56px, 8vw, 108px);
+}
+
+/* ACT I: Architectural Map + Facts Spread (Hairlines, ZERO boxed cards) */
+body.world-jpn .profile-sidebar {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding-bottom: clamp(44px, 6vw, 72px);
+  border-bottom: 1px solid var(--jp-rule);
+}
+
+body.world-jpn .map-section {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+body.world-jpn .map-section h2,
+body.world-jpn .country-facts h2 {
+  font-family: var(--body);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--jp-vermilion);
+  margin-bottom: 14px;
+}
+body.world-jpn .country-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--jp-bg-alt) 85%, transparent);
+  border: 1px solid var(--jp-rule);
+  color: var(--jp-muted);
+}
+body.world-jpn .map-land {
+  fill: color-mix(in srgb, var(--jp-ink) 14%, transparent);
+  stroke: var(--jp-ink);
+  stroke-width: 1.15;
+}
+body.world-jpn .map-point circle:first-child {
+  fill: rgb(174 46 36 / .28);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jp-soft-pulse 2.8s ease-in-out infinite;
+}
+body.world-jpn .map-point circle:last-child { fill: var(--jp-vermilion); }
+body.world-jpn .map-compass { fill: var(--jp-muted); stroke: var(--jp-muted); font-size: 10px; font-weight: 700; }
+@keyframes jp-soft-pulse {
+  0%, 100% { transform: scale(1); opacity: .9; }
+  50% { transform: scale(1.5); opacity: .35; }
+}
+body.world-jpn .map-section figcaption {
+  margin-top: 10px;
+  font-size: .82rem;
+  color: var(--jp-muted);
+}
+
+body.world-jpn .country-facts {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+body.world-jpn .country-facts dl {
+  margin: 0;
+  border-top: 1px solid var(--jp-rule-strong);
+}
+body.world-jpn .country-facts dl > div {
+  padding: 16px 0;
+  border-block-start: 0;
+  border-bottom: 1px solid var(--jp-rule);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+body.world-jpn .country-facts dt {
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--jp-muted);
+}
+body.world-jpn .country-facts dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.65rem;
+  line-height: 1.1;
+  color: var(--jp-ink);
+  text-align: right;
+}
+body.world-jpn .fact-source,
+body.world-jpn .source {
+  font-family: var(--body);
+  font-size: .72rem;
+  color: var(--jp-muted);
+  margin-left: 8px;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+body.world-jpn .fact-source:hover,
+body.world-jpn .source:hover {
+  color: var(--jp-vermilion);
+  border-bottom-color: var(--jp-vermilion);
+}
+
+/* ============================================================================
+   3. MAGAZINE STORY CHAPTERS (ASYMMETRIC SPREADS + PARALLAX IMAGE REVEALS)
+   ============================================================================ */
+body.world-jpn .story-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(72px, 10vw, 132px);
+}
+body.world-jpn .story-chapter {
+  position: relative;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  transition: opacity .85s cubic-bezier(0.22, 1, 0.36, 1), transform .85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.world-jpn .story-chapter.jp-reveal-init {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+}
+body.world-jpn .story-chapter.jp-reveal-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Oversized Drifting Kanji Watermarks behind Chapters */
+.jp-bg-kanji {
+  position: absolute;
+  right: -2vw;
+  top: -42px;
+  z-index: -1;
+  font-family: var(--display);
+  font-size: clamp(9rem, 18vw, 17rem);
+  line-height: .9;
+  color: var(--jp-ink);
+  opacity: .042;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  transition: color .6s ease;
+}
+body.world-jpn[data-jp-mood="dusk"] .jp-bg-kanji,
+body.world-jpn[data-jp-mood="night"] .jp-bg-kanji {
+  opacity: .058;
+}
+body.world-jpn #budaya .jp-bg-kanji {
+  right: auto;
+  left: -2vw;
+}
+body.world-jpn .photo-gallery {
+  position: relative;
+}
+
+/* Masked Headline Reveal (Japanese print poise) */
+.jp-mask-wrap {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .08em;
+}
+.jp-mask-inner {
+  display: block;
+  transform: translate3d(0, 108%, 0);
+  opacity: 0;
+  transition: transform .95s cubic-bezier(0.22, 1, 0.36, 1), opacity .75s ease;
+}
+.jp-reveal-in .jp-mask-inner,
+.jp-mask-wrap.is-revealed .jp-mask-inner {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+/* Alternate editorial layout rhythm for Budaya */
+body.world-jpn #budaya.story-chapter {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+}
+body.world-jpn #frasa.story-chapter {
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding-top: clamp(40px, 5vw, 64px);
+  border-top: 1px solid var(--jp-rule);
+}
+
+.jp-chapter-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+body.world-jpn .chapter-type {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--jp-vermilion);
+  margin: 0;
+}
+body.world-jpn .story-chapter h2 {
+  font-family: var(--body);
+  font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -.022em;
+  color: var(--jp-ink);
+}
+body.world-jpn .story-body {
+  font-family: var(--body);
+  font-size: 1.04rem;
+  line-height: 1.75;
+  color: var(--jp-muted);
+  max-width: 46ch;
+}
+
+/* Elevated High-Contrast Reading Surface for Chapter Copy */
+body.world-jpn #tempat .jp-chapter-col,
+body.world-jpn #budaya .jp-chapter-col {
+  padding: clamp(24px, 3vw, 34px);
+  border-radius: 16px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+}
+
+/* Interactive Photo Hotspots (Show, Don't Tell!) */
+.jp-hotspot-stage {
+  position: relative;
+}
+.jp-hotspot-pin {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 2px solid #fffaf0;
+  background: var(--jp-vermilion);
+  color: #fffaf0;
+  font: 700 .78rem / 1 var(--body);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 4;
+  box-shadow: 0 6px 18px rgb(0 0 0 / .45);
+  transition: transform .22s ease, background-color .2s ease;
+}
+.jp-hotspot-pin::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--jp-gold);
+  animation: jp-soft-pulse 2.2s ease-in-out infinite;
+}
+.jp-hotspot-pin:hover,
+.jp-hotspot-pin.is-active {
+  transform: scale(1.16);
+  background: var(--jp-gold);
+  color: #161312;
+}
+.jp-hotspot-card {
+  margin-top: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule-strong);
+  border-left: 3px solid var(--jp-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: jp-soft-in .28s ease;
+}
+.jp-hotspot-card strong {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--jp-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.jp-hotspot-card strong em {
+  font-style: normal;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--jp-gold);
+}
+.jp-hotspot-card p {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.58;
+  color: var(--jp-muted);
+}
+
+/* Editorial Full-Scale Chapter Photography (Shoji Curtain Reveal + Inner Parallax) */
+body.world-jpn .photo-in-story {
+  max-inline-size: none;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: zoom-in;
+}
+.jp-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--jp-bg-alt);
+}
+.jp-photo-frame.jp-curtain-init {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.0s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jp-photo-frame.jp-curtain-init.jp-curtain-in,
+.jp-photo-frame.jp-curtain-in {
+  clip-path: inset(0 0 0% 0);
+}
+body.world-jpn .photo-in-story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+  transform: scale(1.08);
+  will-change: transform;
+  transition: filter .6s ease;
+}
+body.world-jpn .photo-in-story:hover img { filter: brightness(1.04) contrast(1.02); }
+body.world-jpn .photo-in-story figcaption {
+  padding: 10px 0 0;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: .74rem;
+  color: var(--jp-muted);
+}
+body.world-jpn .photo-in-story .photo-caption {
+  color: var(--jp-ink);
+  font-weight: 600;
+}
+
+/* 4 Bite-Sized Visual Fact Tiles (Elevated High-Contrast Surfaces, 1 Sentence Each) */
+.jp-facts-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.jp-facts-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.jp-facts-head span {
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--jp-gold);
+}
+.jp-facts-head small {
+  font-size: .84rem;
+  color: var(--jp-muted);
+}
+.jp-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.jp-fact-cell {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s ease, border-color .25s ease, background-color .25s ease;
+}
+.jp-fact-cell:hover {
+  transform: translateY(-4px);
+  border-color: var(--jp-gold);
+  background: var(--jp-surface-2);
+}
+.jp-fact-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #141114;
+}
+.jp-fact-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jp-fact-cell:hover .jp-fact-thumb img { transform: scale(1.06); }
+.jp-fact-body {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.jp-fact-num {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 2.6vw, 2.35rem);
+  line-height: 1;
+  color: var(--jp-gold);
+}
+.jp-fact-cell strong {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--jp-ink);
+}
+.jp-fact-cell p {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.54;
+  color: var(--jp-muted);
+}
+
+/* Visual Scene Accent inside #frasa on Overview */
+.jp-frasa-visual {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+}
+.jp-frasa-visual img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+}
+@media (max-width: 760px) {
+  .jp-frasa-visual { grid-template-columns: 1fr; }
+}
+
+/* Concise Chapter Deep-Dive Link */
+.jp-deep-link {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--jp-surface-2);
+  border: 1px solid var(--jp-rule-strong);
+  color: var(--jp-ink);
+  font-size: .86rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, gap .22s ease;
+}
+.jp-deep-link:hover {
+  background: var(--jp-vermilion);
+  border-color: var(--jp-vermilion);
+  color: #fffaf0;
+  gap: 14px;
+}
+
+/* 3 Seamless Cinematic Shutter Doors ("Pilih Ruang Eksplorasi") - ZERO card boxes! */
+.jp-portal-section {
+  padding-top: clamp(32px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.jp-portal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.jp-portal-head h2 {
+  margin: 4px 0 0;
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -.02em;
+  line-height: .96;
+  color: var(--jp-ink);
+}
+.jp-portal-progress {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--jp-muted);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.jp-door-strip {
+  display: flex;
+  gap: 3px;
+  min-height: 460px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0b090c;
+}
+.jp-door {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 2.8vw, 32px);
+  text-decoration: none;
+  color: #fffcf5;
+  overflow: hidden;
+  isolation: isolate;
+  transition: flex-grow .65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jp-door-strip:hover .jp-door { flex-grow: .82; }
+.jp-door-strip .jp-door:hover { flex-grow: 1.55; }
+.jp-door-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.56) saturate(.92) contrast(1.06);
+  transform: scale(1.04);
+  transition: transform .85s cubic-bezier(0.22, 1, 0.36, 1), filter .55s ease;
+}
+.jp-door:hover .jp-door-bg {
+  transform: scale(1.09);
+  filter: brightness(.78) saturate(1.08) contrast(1.05);
+}
+.jp-door-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(12 10 13 / .45) 0%, transparent 38%, rgb(12 10 13 / .86) 85%, rgb(12 10 13 / .96) 100%);
+}
+.jp-door-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.jp-door-num {
+  font-family: var(--display);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: rgb(255 250 240 / .58);
+  transition: color .3s ease;
+}
+.jp-door:hover .jp-door-num { color: var(--jp-gold); }
+.jp-door-kanji {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  color: rgb(255 250 240 / .36);
+  transition: color .3s ease;
+}
+.jp-door:hover .jp-door-kanji { color: #fffaf0; }
+.jp-door-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.jp-door-role {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--jp-gold);
+}
+.jp-door h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 2.8vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1;
+  color: #fffcf5;
+}
+.jp-door p {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: rgb(250 244 234 / .82);
+  max-width: 28ch;
+}
+.jp-door-arrow {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgb(255 250 240 / .72);
+  transition: color .25s ease, gap .25s ease;
+}
+.jp-door:hover .jp-door-arrow {
+  color: #fffcf5;
+  gap: 14px;
+}
+.jp-portal-footer-row {
+  padding-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+@media (max-width: 900px) {
+  .jp-door-strip { flex-direction: column; min-height: 0; }
+  .jp-door { min-height: 260px; flex: none !important; }
+}
+
+/* EDITORIAL ROUTE STRIP (Clean hairline rows, ZERO card boxes) */
+.jp-route-list {
+  margin-top: 18px;
+  border-top: 1px solid var(--jp-rule-strong);
+}
+.jp-route-item {
+  border-bottom: 1px solid var(--jp-rule);
+}
+.jp-route-trigger {
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  background: transparent;
+  color: var(--jp-ink);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.jp-route-num {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--jp-vermilion);
+  width: 28px;
+  flex-shrink: 0;
+}
+.jp-route-name {
+  flex: 1;
+  font-family: var(--display);
+  font-size: 1.42rem;
+  line-height: 1.1;
+}
+.jp-route-plus {
+  font-size: 1rem;
+  color: var(--jp-muted);
+  transition: transform .25s ease;
+}
+.jp-route-item.is-open .jp-route-plus {
+  transform: rotate(45deg);
+  color: var(--jp-vermilion);
+}
+.jp-route-panel {
+  padding: 0 0 16px 40px;
+  font-size: .9rem;
+  line-height: 1.62;
+  color: var(--jp-muted);
+  animation: jp-soft-in .32s ease;
+}
+.jp-route-panel small {
+  display: block;
+  margin-top: 6px;
+  font-size: .78rem;
+  color: var(--jp-vermilion);
+}
+
+/* AUTHENTIC VERTICAL WASHI OMIKUJI SLIP (Minimalist Japanese print aesthetic) */
+.jp-omikuji-strip {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--jp-rule);
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.jp-omikuji-draw {
+  padding: 11px 18px;
+  border: 1.5px solid var(--jp-vermilion);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--jp-vermilion);
+  font: 700 .8rem / 1 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease;
+}
+.jp-omikuji-draw:hover {
+  background: var(--jp-vermilion);
+  color: #fffaf0;
+}
+.jp-omikuji-slip {
+  flex: 1;
+  border-left: 2px solid var(--jp-vermilion);
+  padding-left: 16px;
+  animation: jp-soft-in .4s ease;
+}
+.jp-omikuji-slip-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.jp-omikuji-slip-head strong {
+  font-family: var(--display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--jp-vermilion);
+}
+.jp-omikuji-slip-head span {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--jp-ink);
+}
+.jp-omikuji-slip p {
+  font-size: .88rem;
+  line-height: 1.58;
+  color: var(--jp-muted);
+}
+
+/* TYPOGRAPHIC PHRASE STAGE + ARCHITECTURAL OJIGI STRIP */
+body.world-jpn .phrase {
+  width: 100%;
+  margin: 0;
+  padding: clamp(24px, 3.6vw, 40px) 0;
+  border: 0;
+  border-top: 1px solid var(--jp-rule-strong);
+  border-bottom: 1px solid var(--jp-rule);
+  background: transparent;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 32px;
+  align-items: center;
+}
+body.world-jpn .phrase > p:first-child {
+  font-size: clamp(2.8rem, 6.2vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: .04em;
+  color: var(--jp-ink);
+}
+body.world-jpn .phrase > p:nth-of-type(2) {
+  grid-column: 1;
+  font-size: 1rem;
+  color: var(--jp-muted);
+}
+body.world-jpn .phrase-audio-row {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+body.world-jpn .phrase-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--jp-vermilion);
+  color: #fff9ef;
+  font: 700 .84rem / 1 var(--body);
+  cursor: pointer;
+  transition: transform .18s ease, opacity .18s ease;
+}
+body.world-jpn .phrase-audio-btn:hover { transform: translateY(-1px); opacity: .92; }
+.jp-slow-btn {
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--jp-rule-strong);
+  background: transparent;
+  color: var(--jp-ink);
+  font: 600 .82rem / 1 var(--body);
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease;
+}
+.jp-slow-btn:hover { border-color: var(--jp-vermilion); color: var(--jp-vermilion); }
+
+.jp-phrase-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-bottom: 1px solid var(--jp-rule);
+}
+.jp-ledger-btn {
+  padding: 18px 18px 18px 0;
+  border: 0;
+  border-right: 1px solid var(--jp-rule);
+  background: transparent;
+  color: var(--jp-ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: color .18s ease;
+}
+.jp-ledger-btn:not(:first-child) { padding-left: 20px; }
+.jp-ledger-btn:last-child { border-right: 0; }
+.jp-ledger-btn:hover strong { color: var(--jp-vermilion); }
+.jp-ledger-btn strong { font-size: 1.15rem; font-weight: 600; transition: color .18s ease; }
+.jp-ledger-btn span { font-size: .8rem; color: var(--jp-muted); }
+
+/* Architectural 3-Column Ojigi Etiquette Strip (ZERO stick-figure!) */
+.jp-ojigi-strip {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 36px);
+  padding-top: 22px;
+  border-top: 1px solid var(--jp-rule);
+}
+.jp-ojigi-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.jp-ojigi-deg {
+  font-family: var(--display);
+  font-size: 2.3rem;
+  line-height: 1;
+  color: var(--jp-vermilion);
+}
+.jp-ojigi-col strong {
+  font-size: .84rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--jp-ink);
+}
+.jp-ojigi-col p {
+  font-size: .88rem;
+  line-height: 1.58;
+  color: var(--jp-muted);
+}
+
+/* MINIMALIST GOSHUIN COLOPHON (Stamped directly onto washi, ZERO dashed card) */
+.jp-colophon {
+  margin-top: 16px;
+  padding: clamp(32px, 5vw, 52px) 0;
+  border-top: 1px solid var(--jp-rule-strong);
+  border-bottom: 1px solid var(--jp-rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.jp-colophon-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.jp-colophon-copy h3 {
+  margin: 0 0 4px;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--jp-ink);
+}
+.jp-colophon-copy p {
+  margin: 0;
+  font-size: .88rem;
+  color: var(--jp-muted);
+}
+.jp-goshuin-mark {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border: 2px solid var(--jp-rule-strong);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  color: var(--jp-muted);
+  cursor: pointer;
+  background: transparent;
+  flex-shrink: 0;
+  transition: transform .4s cubic-bezier(0.22, 1, 0.36, 1), border-color .3s ease, color .3s ease;
+}
+.jp-goshuin-mark.is-inked {
+  border-color: var(--jp-vermilion);
+  color: var(--jp-vermilion);
+  transform: rotate(-5deg) scale(1.06);
+}
+.jp-goshuin-mark.is-stamping::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--jp-vermilion);
+  border-radius: 6px;
+  animation: jp-stamp-burst .75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes jp-stamp-burst {
+  0% { opacity: .9; transform: scale(.85); }
+  100% { opacity: 0; transform: scale(1.75); }
+}
+.jp-colophon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+body.world-jpn .expedition-link {
+  margin: 0;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--jp-vermilion);
+  border-color: var(--jp-vermilion);
+  color: #fff9ef;
+  font-size: .88rem;
+}
+body.world-jpn .expedition-link:hover { opacity: .9; }
+
+/* ============================================================================
+   4. WIDE SUMIDA GALLERY + RELATED COUNTRIES + THEME-MATCHED FOOTER
+   ============================================================================ */
+body.world-jpn .photo-gallery {
+  border-block-start: 1px solid var(--jp-rule);
+  padding-top: clamp(44px, 6vw, 72px);
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+body.world-jpn .photo-sequence > .photo-figure:only-child {
+  max-inline-size: none;
+}
+body.world-jpn .photo-gallery h2,
+body.world-jpn .related h2 {
+  font-family: var(--body);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--jp-vermilion);
+  margin-bottom: 18px;
+}
+body.world-jpn .photo-supporting {
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+body.world-jpn .photo-supporting img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border-radius: 0;
+  transform: scale(1.08);
+  will-change: transform;
+  transition: filter .6s ease;
+}
+body.world-jpn .photo-supporting:hover img { filter: brightness(1.04); }
+body.world-jpn .photo-supporting figcaption {
+  padding: 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: .76rem;
+  color: var(--jp-muted);
+}
+body.world-jpn .photo-supporting .photo-caption { color: var(--jp-ink); font-weight: 600; }
+body.world-jpn .photo-credit { color: var(--jp-muted); }
+
+body.world-jpn .related {
+  border-block-start: 1px solid var(--jp-rule);
+  padding-top: clamp(44px, 6vw, 72px);
+  padding-bottom: clamp(56px, 7vw, 88px);
+}
+body.world-jpn .related ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--jp-rule-strong);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+body.world-jpn .related li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 14px 18px 0;
+  border-bottom: 1px solid var(--jp-rule);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--jp-ink);
+  transition: color .18s ease, padding-left .2s ease;
+}
+body.world-jpn .related li a:hover {
+  color: var(--jp-vermilion);
+  padding-left: 8px;
+}
+body.world-jpn .related-name {
+  color: var(--jp-ink) !important;
+}
+body.world-jpn .related li a:hover .related-name {
+  color: var(--jp-vermilion) !important;
+}
+body.world-jpn .related-badge {
+  font-family: var(--body);
+  font-style: normal;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--jp-vermilion);
+  background: transparent;
+  padding: 0;
+  margin-left: 8px;
+}
+
+body.world-jpn .footer {
+  background: var(--jp-bg-alt);
+  color: var(--jp-muted);
+  border-block-start: 1px solid var(--jp-rule);
+  padding-block: 26px;
+  transition: background-color .75s ease, color .55s ease;
+}
+body.world-jpn .footer .page {
+  width: min(100% - 2 * clamp(24px, 6.5vw, 108px), 78rem);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .82rem;
+  color: var(--jp-muted);
+}
+body.world-jpn .footer a {
+  color: var(--jp-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Fullscreen Editorial Lightbox */
+.jp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  background: rgb(12 10 10 / .92);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.jp-lightbox[hidden] { display: none; }
+.jp-lightbox img {
+  max-width: min(1000px, 92vw);
+  max-height: 78vh;
+  border-radius: 4px;
+  display: block;
+}
+.jp-lightbox-cap {
+  margin-top: 12px;
+  text-align: center;
+  font-size: .88rem;
+  color: #ece3d5;
+}
+.jp-lightbox-close {
+  position: fixed;
+  top: 22px;
+  right: 26px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .24);
+  background: transparent;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+@keyframes jp-soft-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .jp-mizuhiki-tag,
+  .jp-hero-scroll-cue,
+  .jp-lantern-glow { display: none !important; }
+  .jp-facts-grid,
+  .jp-portal-grid,
+  body.world-jpn .profile-sidebar,
+  body.world-jpn .story-chapter,
+  body.world-jpn #budaya.story-chapter,
+  body.world-jpn .phrase,
+  .jp-phrase-ledger,
+  .jp-ojigi-strip {
+    grid-template-columns: 1fr;
+  }
+  .jp-fact-cell,
+  .jp-portal-card {
+    border-right: 0;
+    border-bottom: 1px solid var(--jp-rule);
+    padding: 18px 0 !important;
+  }
+  body.world-jpn .phrase-audio-row { grid-column: 1; grid-row: auto; }
+  .jp-ledger-btn { border-right: 0; border-bottom: 1px solid var(--jp-rule); padding: 14px 0 !important; }
+  .jp-omikuji-strip { flex-direction: column; }
+  body.world-jpn .photo-supporting img { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 560px) {
+  .jp-atmo-btn span { display: none; }
+  body.world-jpn .photo-lead figcaption { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jp-noren,
+  .jp-lantern-glow,
+  .jp-hero-scroll-stem::after { display: none !important; }
+  body.world-jpn .story-chapter.jp-reveal-init,
+  .jp-photo-frame.jp-curtain-init,
+  .jp-mask-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

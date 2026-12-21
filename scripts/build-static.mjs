@@ -2,6 +2,7 @@ import { copyFile, cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/prom
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderCountryCard, renderCountryProfile, renderProfileIndex } from '../landing/profile.mjs';
+import { JAPAN_TOPICS, renderJapanTopicPage } from '../landing/profile/japan-topics.mjs';
 import { countrySlug } from '../landing/profile/slug.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,9 +23,11 @@ const landingFiles = [
   'anatomy-flythrough.mjs',
   'world-scene.mjs',
   'world-atmosphere.mjs',
+  'world-ecosystem.mjs',
   'world-country-geometry.mjs',
   'expedition-table.mjs',
   'expedition-data.mjs',
+  'asia-facts.mjs',
   'world-elevation.json',
 ];
 
@@ -154,10 +157,19 @@ async function main() {
     cardsBuilt++;
   }
 
+  // Pre-render Japan's 3 dedicated deep-dive rooms
+  for (const topic of JAPAN_TOPICS) {
+    const rendered = renderJapanTopicPage(topic);
+    if (!rendered || rendered.status !== 200) throw new Error(`Gagal render ruang Jepang: ${topic}`);
+    const topicDir = join(dist, 'profil', 'jepang', topic);
+    await mkdir(topicDir, { recursive: true });
+    await writeFile(join(topicDir, 'index.html'), rendered.html, 'utf8');
+  }
+
   const { html: notFoundHtml } = await renderCountryProfile('tidak-ditemukan');
   await writeFile(join(dist, '404.html'), notFoundHtml, 'utf8');
 
-  console.log(`BUILD OK · ${profilesBuilt} profil HTML, ${cardsBuilt} kartu JSON, index (${profileIndex.completeCount}/${profileIndex.total} lengkap) -> dist/`);
+  console.log(`BUILD OK · ${profilesBuilt} profil HTML, ${JAPAN_TOPICS.length} ruang Jepang, ${cardsBuilt} kartu JSON, index (${profileIndex.completeCount}/${profileIndex.total} lengkap) -> dist/`);
 }
 
 await main();

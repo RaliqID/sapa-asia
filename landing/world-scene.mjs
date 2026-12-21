@@ -1,11 +1,13 @@
 import {
-  ACESFilmicToneMapping, BufferGeometry, DirectionalLight, DoubleSide,
-  Float32BufferAttribute, Fog, HemisphereLight, LineBasicMaterial, LineSegments,
-  MathUtils, Mesh, MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera, Raycaster, Scene,
-  ShapeUtils, SRGBColorSpace, TextureLoader, Vector2, Vector3, WebGLRenderer,
+  ACESFilmicToneMapping, BufferGeometry, CylinderGeometry, DirectionalLight, DoubleSide,
+  Float32BufferAttribute, Fog, Group, HemisphereLight, LineBasicMaterial, LineSegments,
+  MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera,
+  Raycaster, RingGeometry, Scene, ShapeUtils, SphereGeometry, SRGBColorSpace, TextureLoader,
+  Vector2, Vector3, WebGLRenderer,
 } from './vendor/three.module.js';
 import { coastSignature, terrainCaps } from './vendor/asia-relief-cap.mjs';
 import { createCloudBank, createExpeditionPlane, createPropellerAudio } from './world-atmosphere.mjs';
+import { createLivingEcosystem } from './world-ecosystem.mjs';
 import { countrySilhouette, createCountryIndex, createSurfaceSampler, unwrapLongitude } from './world-country-geometry.mjs';
 
 const countriesUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.url);
@@ -386,6 +388,8 @@ export function getSharedAsiaTerrainData() {
 
 export async function mountWorld(canvas, options = {}) {
   const mutePlane = Boolean(options?.mutePlane);
+  const interactiveOrbit = Boolean(options?.interactiveOrbit);
+  const onOrbitChange = typeof options?.onOrbitChange === 'function' ? options.onOrbitChange : null;
   const loader = new TextureLoader();
   const [shared, asiaMap] = await Promise.all([
     getSharedAsiaTerrainData(), loader.loadAsync(surfaceUrl.href),
@@ -460,6 +464,13 @@ export async function mountWorld(canvas, options = {}) {
   const planeNdc = new Vector3();
   scene.add(cloudBank.group, expeditionPlane.group);
   const sampleSurface = createSurfaceSampler(terrain.land.getAttribute('position'), terrain.land.index);
+  const ecosystem = createLivingEcosystem({
+    project,
+    sampleSurface,
+    modelHeight,
+    bounds: terrain.bounds,
+  });
+  scene.add(ecosystem.group);
   const allBordersMaterial = new LineBasicMaterial({
     color: '#17342b',
     transparent: true,
@@ -474,15 +485,105 @@ export async function mountWorld(canvas, options = {}) {
   scene.add(allBorders);
   const emptyBorders = allBorders.geometry;
   let allBordersGeometry = null;
-  const outlineMaterial = new LineBasicMaterial({ color: '#ffba42', fog: false, toneMapped: false });
+  const outlineMaterial = new LineBasicMaterial({ color: '#fff0a6', fog: false, toneMapped: false });
   const outlineCache = new Map();
+  const fillCache = new Map();
   const silhouetteCache = new Map();
   const outline = new LineSegments(new BufferGeometry(), outlineMaterial);
   outline.visible = false;
   outline.frustumCulled = false;
-  outline.renderOrder = 2;
+  outline.renderOrder = 3;
   scene.add(outline);
   const emptyOutline = outline.geometry;
+
+  // Terrain-hugging glowing territory overlay for unmistakable country selection
+  const fillMaterial = new MeshBasicMaterial({
+    color: '#ffcf5c',
+    transparent: true,
+    opacity: 0.36,
+    side: DoubleSide,
+    depthWrite: false,
+    fog: false,
+    toneMapped: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+  });
+  const countryFill = new Mesh(new BufferGeometry(), fillMaterial);
+  countryFill.visible = false;
+  countryFill.frustumCulled = false;
+  countryFill.renderOrder = 2;
+  scene.add(countryFill);
+  const emptyFill = countryFill.geometry;
+
+  // 3D Location Beacon + Pulsing Ring on focused country
+  const focusBeacon = new Group();
+  focusBeacon.visible = false;
+  focusBeacon.renderOrder = 4;
+  const beaconStem = new Mesh(
+    new CylinderGeometry(0.032, 0.016, 0.72, 10),
+    new MeshBasicMaterial({ color: '#fff3b8', fog: false, toneMapped: false }),
+  );
+  beaconStem.position.y = 0.36;
+  const beaconHead = new Mesh(
+    new SphereGeometry(0.115, 16, 12),
+    new MeshBasicMaterial({ color: '#ffb703', fog: false, toneMapped: false }),
+  );
+  beaconHead.position.y = 0.74;
+  const beaconRingMat = new MeshBasicMaterial({
+    color: '#ffe082',
+    transparent: true,
+    opacity: 0.85,
+    side: DoubleSide,
+    depthWrite: false,
+    fog: false,
+    toneMapped: false,
+  });
+  const beaconRing = new Mesh(new RingGeometry(0.22, 0.34, 32), beaconRingMat);
+  beaconRing.rotation.x = -Math.PI / 2;
+  beaconRing.position.y = 0.055;
+  focusBeacon.add(beaconStem, beaconHead, beaconRing);
+  scene.add(focusBeacon);
+
+  const atlasStop = stops[stops.length - 1];
+  const overviewDist = new Vector3(...atlasStop.eye).distanceTo(new Vector3(...atlasStop.focus));
+
+  // Pre-indexed terrain land triangles for fast per-country territory fill
+  const landPosAttr = terrain.land.getAttribute('position');
+  const landIndexAttr = terrain.land.index;
+
+  function buildCountryFillGeometry(id, box) {
+    if (!countries || !landPosAttr || !landIndexAttr || !box) return emptyFill;
+    const verts = [];
+    const pad = 0.55;
+    const minX = box.allMinX - pad, maxX = box.allMaxX + pad;
+    const minZ = box.allMinZ - pad, maxZ = box.allMaxZ + pad;
+
+    for (let i = 0; i < landIndexAttr.count; i += 3) {
+      const a = landIndexAttr.getX(i);
+      const b = landIndexAttr.getX(i + 1);
+      const c = landIndexAttr.getX(i + 2);
+      const ax = landPosAttr.getX(a), ay = landPosAttr.getY(a), az = landPosAttr.getZ(a);
+      const bx = landPosAttr.getX(b), by = landPosAttr.getY(b), bz = landPosAttr.getZ(b);
+      const cx = landPosAttr.getX(c), cy = landPosAttr.getY(c), cz = landPosAttr.getZ(c);
+      const mx = (ax + bx + cx) / 3;
+      const mz = (az + bz + cz) / 3;
+      if (mx < minX || mx > maxX || mz < minZ || mz > maxZ) continue;
+      const [lon, lat] = unproject(mx, mz);
+      if (countries.containsCountry(id, lon, lat)) {
+        verts.push(
+          ax, ay + 0.036, az,
+          bx, by + 0.036, bz,
+          cx, cy + 0.036, cz,
+        );
+      }
+    }
+    const geometry = new BufferGeometry();
+    if (verts.length) {
+      geometry.setAttribute('position', new Float32BufferAttribute(verts, 3));
+    }
+    return geometry;
+  }
   let activeCountry = null;
   let focusedCountry = null;
   let countries = null;
@@ -493,6 +594,55 @@ export async function mountWorld(canvas, options = {}) {
   const zoomTargetEye = new Vector3();
   const zoomCurrentFocus = new Vector3();
   const zoomCurrentEye = new Vector3();
+
+  // Bounded 3D Diorama Orbit, Pan & Zoom state (enabled in Dashboard Atlas via interactiveOrbit)
+  let orbitYaw = 0;
+  let orbitYawTarget = 0;
+  let orbitPitch = 0;
+  let orbitPitchTarget = 0;
+  let orbitZoom = 1;
+  let orbitZoomTarget = 1;
+  const orbitPan = new Vector2(0, 0);
+  const orbitPanTarget = new Vector2(0, 0);
+  let lastOrbitModified = false;
+  const panLimitX = (bEast - bWest) * 0.42;
+  const panLimitZ = (bNorth - bSouth) * 0.42;
+  const MIN_POLAR = MathUtils.degToRad(18);
+  const MAX_POLAR = MathUtils.degToRad(69);
+
+  function isOrbitModified() {
+    return (
+      Math.abs(orbitYawTarget) > 0.015
+      || Math.abs(orbitPitchTarget) > 0.015
+      || Math.abs(orbitZoomTarget - 1) > 0.025
+      || orbitPanTarget.lengthSq() > 0.04
+    );
+  }
+
+  function notifyOrbitIfChanged() {
+    if (!onOrbitChange) return;
+    const mod = isOrbitModified();
+    if (mod !== lastOrbitModified) {
+      lastOrbitModified = mod;
+      onOrbitChange(mod);
+    }
+  }
+
+  function resetOrbit(immediate = false) {
+    orbitYawTarget = 0;
+    orbitPitchTarget = 0;
+    orbitZoomTarget = 1;
+    orbitPanTarget.set(0, 0);
+    if (immediate || reducedMotion.matches) {
+      orbitYaw = 0;
+      orbitPitch = 0;
+      orbitZoom = 1;
+      orbitPan.set(0, 0);
+    }
+    notifyOrbitIfChanged();
+    render();
+    startPlaneLoop();
+  }
   const countryBoxCache = new Map();
   const pendingCountries = new AbortController();
   const countriesReady = fetch(countriesUrl, { signal: pendingCountries.signal })
@@ -520,25 +670,60 @@ export async function mountWorld(canvas, options = {}) {
   function getCountryBox(id) {
     if (!countries || !id) return null;
     if (countryBoxCache.has(id)) return countryBoxCache.get(id);
-    const rings = countries.ringsFor(id);
+    const polygons = countries.polygonsFor ? countries.polygonsFor(id) : [];
+    const rings = polygons.length ? polygons.map(p => p.outer) : countries.ringsFor(id);
     if (!rings.length) return null;
-    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+
+    let allMinX = Infinity, allMaxX = -Infinity, allMinZ = Infinity, allMaxZ = -Infinity;
+    const parts = [];
+    let largestArea = 0;
+
     for (const ring of rings) {
-      for (const coord of ring) {
-        const [x, z] = project(coord);
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-        if (z < minZ) minZ = z;
-        if (z > maxZ) maxZ = z;
+      let rMinX = Infinity, rMaxX = -Infinity, rMinZ = Infinity, rMaxZ = -Infinity;
+      let area2 = 0;
+      let prevX = 0, prevZ = 0;
+      for (let i = 0; i < ring.length; i++) {
+        const [x, z] = project(ring[i]);
+        if (x < rMinX) rMinX = x;
+        if (x > rMaxX) rMaxX = x;
+        if (z < rMinZ) rMinZ = z;
+        if (z > rMaxZ) rMaxZ = z;
+        if (x < allMinX) allMinX = x;
+        if (x > allMaxX) allMaxX = x;
+        if (z < allMinZ) allMinZ = z;
+        if (z > allMaxZ) allMaxZ = z;
+        if (i > 0) area2 += prevX * z - x * prevZ;
+        prevX = x;
+        prevZ = z;
       }
+      const area = Math.abs(area2) * 0.5;
+      if (area > largestArea) largestArea = area;
+      parts.push({ minX: rMinX, maxX: rMaxX, minZ: rMinZ, maxZ: rMaxZ, area });
     }
-    if (!Number.isFinite(minX)) return null;
-    const cx = (minX + maxX) * 0.5;
-    const cz = (minZ + maxZ) * 0.5;
-    const cy = sampleSurface(cx, cz) ?? 0.25;
+    if (!Number.isFinite(allMinX)) return null;
+
+    // Filter out tiny distant outlier specks so China/Indonesia/Japan stay centered on main landmasses
+    const mainParts = parts.filter(p => p.area >= largestArea * 0.045);
+    const chosen = mainParts.length ? mainParts : parts;
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    let sumArea = 0, weightedX = 0, weightedZ = 0;
+    for (const p of chosen) {
+      if (p.minX < minX) minX = p.minX;
+      if (p.maxX > maxX) maxX = p.maxX;
+      if (p.minZ < minZ) minZ = p.minZ;
+      if (p.maxZ > maxZ) maxZ = p.maxZ;
+      const w = Math.max(p.area, 1e-4);
+      sumArea += w;
+      weightedX += ((p.minX + p.maxX) * 0.5) * w;
+      weightedZ += ((p.minZ + p.maxZ) * 0.5) * w;
+    }
+
+    const cx = sumArea > 0 ? weightedX / sumArea : (minX + maxX) * 0.5;
+    const cz = sumArea > 0 ? weightedZ / sumArea : (minZ + maxZ) * 0.5;
+    const cy = sampleSurface(cx, cz) ?? 0.35;
     const spanX = maxX - minX;
     const spanZ = maxZ - minZ;
-    const box = { cx, cy, cz, spanX, spanZ };
+    const box = { cx, cy, cz, spanX, spanZ, allMinX, allMaxX, allMinZ, allMaxZ };
     countryBoxCache.set(id, box);
     return box;
   }
@@ -546,10 +731,16 @@ export async function mountWorld(canvas, options = {}) {
   function computeCountryFocus(id) {
     const box = getCountryBox(id);
     if (!box) return false;
-    const span = Math.max(box.spanX, box.spanZ * 1.15);
-    const dist = MathUtils.clamp(span * 2.05 + 4.8, 5.6, 21.5);
+    const span = Math.max(box.spanX, box.spanZ * 1.12);
+    // Strictly closer than the Asia overview camera so selecting ANY country always zooms IN!
+    const maxDist = Math.min(13.2, overviewDist * 0.56);
+    const dist = MathUtils.clamp(span * 1.02 + 3.6, 4.8, maxDist);
     zoomTargetFocus.set(box.cx, box.cy, box.cz);
-    zoomTargetEye.set(box.cx, box.cy + dist * 0.88, box.cz + dist * 0.74);
+    zoomTargetEye.set(box.cx, box.cy + dist * 0.86, box.cz + dist * 0.72);
+    focusBeacon.position.set(box.cx, box.cy, box.cz);
+    const beaconScale = MathUtils.clamp(dist / 9.2, 0.72, 1.35);
+    focusBeacon.scale.setScalar(beaconScale);
+    focusBeacon.visible = true;
     if (!zoomHasTarget) {
       zoomCurrentFocus.copy(zoomTargetFocus);
       zoomCurrentEye.copy(zoomTargetEye);
@@ -567,23 +758,46 @@ export async function mountWorld(canvas, options = {}) {
   function updateOutline() {
     outline.visible = false;
     outline.geometry = emptyOutline;
-    if (!activeCountry || !countries || disposed) return;
-    let geometry = outlineCache.get(activeCountry);
+    countryFill.visible = false;
+    countryFill.geometry = emptyFill;
+    const targetId = activeCountry || focusedCountry;
+    if (!targetId || !countries || disposed) return;
+
+    let geometry = outlineCache.get(targetId);
     if (geometry) {
-      outlineCache.delete(activeCountry);
+      outlineCache.delete(targetId);
     } else {
-      const rings = countries.ringsFor(activeCountry);
+      const rings = countries.ringsFor(targetId);
       if (!rings.length) return;
       geometry = drapedCountryOutline(rings, sampleSurface);
     }
-    outlineCache.set(activeCountry, geometry);
-    if (outlineCache.size > 8) {
+    outlineCache.set(targetId, geometry);
+    if (outlineCache.size > 10) {
       const oldest = outlineCache.keys().next().value;
       outlineCache.get(oldest).dispose();
       outlineCache.delete(oldest);
     }
     outline.geometry = geometry;
     outline.visible = true;
+
+    let fillGeom = fillCache.get(targetId);
+    if (fillGeom) {
+      fillCache.delete(targetId);
+    } else {
+      fillGeom = buildCountryFillGeometry(targetId, getCountryBox(targetId));
+    }
+    fillCache.set(targetId, fillGeom);
+    if (fillCache.size > 10) {
+      const oldest = fillCache.keys().next().value;
+      const oldGeom = fillCache.get(oldest);
+      if (oldGeom !== emptyFill) oldGeom.dispose();
+      fillCache.delete(oldest);
+    }
+    if (fillGeom.attributes.position?.count > 0) {
+      countryFill.geometry = fillGeom;
+      fillMaterial.opacity = focusedCountry === targetId ? 0.42 : 0.24;
+      countryFill.visible = true;
+    }
   }
 
   function surfaceHit(clientX, clientY) {
@@ -624,16 +838,39 @@ export async function mountWorld(canvas, options = {}) {
       focus.lerp(zoomCurrentFocus, zt);
     }
 
+    if (interactiveOrbit) {
+      const panWeight = 1 - countryZoom;
+      focus.x += orbitPan.x * panWeight;
+      focus.z += orbitPan.y * panWeight;
+      relative.copy(camera.position).sub(focus);
+      const baseRadius = Math.max(0.5, relative.length());
+      const basePolar = Math.acos(MathUtils.clamp(relative.y / baseRadius, -1, 1));
+      const baseAzimuth = Math.atan2(relative.x, relative.z);
+      const polar = MathUtils.clamp(basePolar + orbitPitch, MIN_POLAR, MAX_POLAR);
+      const azimuth = baseAzimuth + orbitYaw;
+      const minRadius = MathUtils.lerp(4.6, 2.6, countryZoom);
+      const maxRadius = MathUtils.lerp(overviewDist * 1.18, overviewDist * 0.82, countryZoom);
+      const radius = MathUtils.clamp(baseRadius * orbitZoom, minRadius, maxRadius);
+      camera.position.set(
+        focus.x + radius * Math.sin(polar) * Math.sin(azimuth),
+        focus.y + radius * Math.cos(polar),
+        focus.z + radius * Math.sin(polar) * Math.cos(azimuth),
+      );
+    }
+
     const frameX = width * (0.145 * desktop * intro + 0.012 * drift.x * parallax);
     const frameY = height * (0.095 * intro + 0.008 * drift.y * parallax);
     const zoomShiftX = width * 0.145 * desktop * countryZoom;
     const zoomShiftY = height * 0.155 * (1 - desktop) * countryZoom;
     camera.setViewOffset(width, height, -frameX + zoomShiftX, -frameY + zoomShiftY, width, height);
-    scene.fog.near = 38 * effectiveFit;
-    scene.fog.far = 102 * effectiveFit;
+    const orbitFogScale = interactiveOrbit ? MathUtils.clamp(orbitZoom, 0.55, 1.25) : 1;
+    scene.fog.near = 38 * effectiveFit * orbitFogScale;
+    scene.fog.far = 102 * effectiveFit * orbitFogScale;
     camera.lookAt(focus);
     cloudBank.setProgress(progress);
     expeditionPlane.setProgress(progress);
+    const visualZoom = MathUtils.clamp(Math.max(countryZoom, interactiveOrbit ? (1 - orbitZoom) * 1.1 : 0), 0, 1);
+    ecosystem.setContext({ progress, countryZoom: visualZoom });
     if (allBordersGeometry) {
       allBordersMaterial.opacity = MathUtils.lerp(0.24, 0.44, MathUtils.smoothstep(progress, 0.72, 1));
     }
@@ -655,14 +892,16 @@ export async function mountWorld(canvas, options = {}) {
     if (audioLabel) audioLabel.textContent = on ? 'Suara aktif' : 'Suara pesawat';
   }
 
+  let externalAudioMuted = false;
+
   function updatePlaneAudioSpatial() {
     if (!planeAudio.isActive()) return;
     expeditionPlane.getPosition(planePos);
     planeNdc.copy(planePos).project(camera);
     const dist = camera.position.distanceTo(planePos);
-    const proximity = MathUtils.clamp(1 - (dist - 16) / 36, 0.15, 1);
-    const scrollFade = 1 - MathUtils.smoothstep(progress, 0.78, 1) * 0.72;
-    const visibleFactor = planeVisible && !document.hidden ? scrollFade : 0;
+    const proximity = MathUtils.clamp(1 - (dist - 14) / 38, 0.22, 1);
+    const scrollFade = interactiveOrbit ? 0.92 : (1 - MathUtils.smoothstep(progress, 0.78, 1) * 0.72);
+    const visibleFactor = planeVisible && !document.hidden && !externalAudioMuted ? scrollFade : 0;
     planeAudio.updateSpatial({
       pan: planeNdc.x * 0.82,
       proximity,
@@ -680,12 +919,13 @@ export async function mountWorld(canvas, options = {}) {
     syncAudioButton();
   });
 
-  // Unlock soft propeller hum automatically on the visitor's first interaction over the hero
+  // Unlock soft propeller hum automatically on the visitor's first interaction over the hero/atlas
   function unlockAudioOnGesture() {
-    if (mutePlane || disposed || reducedMotion.matches || planeAudio.isUserMuted() || !planeVisible) return;
+    if (mutePlane || disposed || reducedMotion.matches || planeAudio.isUserMuted() || !planeVisible || externalAudioMuted) return;
     planeAudio.enable(false).then((started) => {
       if (started) {
         updatePlaneAudioSpatial();
+        syncAudioButton();
         window.removeEventListener('pointerdown', unlockAudioOnGesture);
         window.removeEventListener('keydown', unlockAudioOnGesture);
         window.removeEventListener('wheel', unlockAudioOnGesture);
@@ -713,6 +953,157 @@ export async function mountWorld(canvas, options = {}) {
       zoomBlend = targetBlend;
       if (zoomBlend === 0 && !focusedCountry) zoomHasTarget = false;
     }
+
+    if (interactiveOrbit) {
+      // Smooth, weighty fluid-head inertia when orbiting/zooming the continent
+      const ok = 1 - Math.exp(-dt * 5.2);
+      orbitYaw += (orbitYawTarget - orbitYaw) * ok;
+      orbitPitch += (orbitPitchTarget - orbitPitch) * ok;
+      orbitZoom += (orbitZoomTarget - orbitZoom) * ok;
+      orbitPan.lerp(orbitPanTarget, ok);
+    }
+  }
+
+  // Interactive Pointer / Touch / Wheel Bounded Diorama Controls (Dashboard Atlas only)
+  const orbitCleanups = [];
+  if (interactiveOrbit) {
+    const activePointers = new Map();
+    let dragMode = null; // 'orbit' | 'pan' | 'pinch'
+    let prevX = 0;
+    let prevY = 0;
+    let prevPinchDist = 0;
+    let prevPinchMidX = 0;
+    let prevPinchMidY = 0;
+
+    function applyPanDelta(dx, dy) {
+      const panScale = 0.017 * MathUtils.clamp(orbitZoomTarget, 0.3, 1.15);
+      const yaw = orbitYawTarget;
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      // Screen-aligned horizontal pan projected onto XZ continent plane
+      const worldDx = (-dx * cosY - dy * sinY) * panScale;
+      const worldDz = (dx * sinY - dy * cosY) * panScale;
+      orbitPanTarget.x = MathUtils.clamp(orbitPanTarget.x + worldDx, -panLimitX, panLimitX);
+      orbitPanTarget.y = MathUtils.clamp(orbitPanTarget.y + worldDz, -panLimitZ, panLimitZ);
+    }
+
+    function onPointerDown(e) {
+      if (disposed) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { canvas.setPointerCapture(e.pointerId); } catch {}
+      if (activePointers.size === 1) {
+        dragMode = (e.button === 2 || e.button === 1 || e.shiftKey) ? 'pan' : 'orbit';
+        prevX = e.clientX;
+        prevY = e.clientY;
+        canvas.classList.add('is-dragging');
+      } else if (activePointers.size === 2) {
+        dragMode = 'pinch';
+        const pts = [...activePointers.values()];
+        prevPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        prevPinchMidX = (pts[0].x + pts[1].x) * 0.5;
+        prevPinchMidY = (pts[0].y + pts[1].y) * 0.5;
+      }
+    }
+
+    function onPointerMove(e) {
+      if (disposed || !activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (dragMode === 'pinch' && activePointers.size >= 2) {
+        const pts = [...activePointers.values()];
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        const midX = (pts[0].x + pts[1].x) * 0.5;
+        const midY = (pts[0].y + pts[1].y) * 0.5;
+        const ratio = prevPinchDist / dist;
+        const minZ = focusedCountry ? 0.45 : 0.24;
+        const maxZ = focusedCountry ? 1.55 : 1.18;
+        orbitZoomTarget = MathUtils.clamp(orbitZoomTarget * ratio, minZ, maxZ);
+        applyPanDelta(midX - prevPinchMidX, midY - prevPinchMidY);
+        prevPinchDist = dist;
+        prevPinchMidX = midX;
+        prevPinchMidY = midY;
+        notifyOrbitIfChanged();
+        startPlaneLoop();
+        return;
+      }
+
+      const dx = e.clientX - prevX;
+      const dy = e.clientY - prevY;
+      prevX = e.clientX;
+      prevY = e.clientY;
+      if (dragMode === 'pan') {
+        applyPanDelta(dx, dy);
+      } else if (dragMode === 'orbit') {
+        // Deliberate, weighty diorama rotation (less twitchy when zoomed in too)
+        const zoomSense = MathUtils.lerp(0.68, 1.0, MathUtils.clamp(orbitZoomTarget, 0.25, 1.0));
+        orbitYawTarget -= dx * 0.0024 * zoomSense;
+        // Clamp pitch offset so camera stays strictly above the clouds & cliffs (18deg..69deg)
+        orbitPitchTarget = MathUtils.clamp(orbitPitchTarget - dy * 0.0020 * zoomSense, -0.44, 0.46);
+      }
+      if (reducedMotion.matches) {
+        orbitYaw = orbitYawTarget;
+        orbitPitch = orbitPitchTarget;
+        orbitPan.copy(orbitPanTarget);
+        render();
+      }
+      notifyOrbitIfChanged();
+      startPlaneLoop();
+    }
+
+    function onPointerUp(e) {
+      activePointers.delete(e.pointerId);
+      try { canvas.releasePointerCapture(e.pointerId); } catch {}
+      if (activePointers.size === 0) {
+        dragMode = null;
+        canvas.classList.remove('is-dragging');
+      } else if (activePointers.size === 1) {
+        const pt = [...activePointers.values()][0];
+        dragMode = 'orbit';
+        prevX = pt.x;
+        prevY = pt.y;
+      }
+    }
+
+    function onWheel(e) {
+      if (disposed) return;
+      e.preventDefault();
+      const delta = MathUtils.clamp(e.deltaY, -180, 180);
+      const factor = Math.exp(delta * 0.00085);
+      const minZ = focusedCountry ? 0.45 : 0.24;
+      const maxZ = focusedCountry ? 1.55 : 1.18;
+      orbitZoomTarget = MathUtils.clamp(orbitZoomTarget * factor, minZ, maxZ);
+      if (reducedMotion.matches) {
+        orbitZoom = orbitZoomTarget;
+        render();
+      }
+      notifyOrbitIfChanged();
+      startPlaneLoop();
+    }
+
+    function onContextMenu(e) {
+      e.preventDefault();
+    }
+
+    function onDblClick() {
+      if (isOrbitModified()) resetOrbit(false);
+    }
+
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerUp);
+    canvas.addEventListener('wheel', onWheel, { passive: false });
+    canvas.addEventListener('contextmenu', onContextMenu);
+    canvas.addEventListener('dblclick', onDblClick);
+
+    orbitCleanups.push(() => {
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointerup', onPointerUp);
+      canvas.removeEventListener('pointercancel', onPointerUp);
+      canvas.removeEventListener('wheel', onWheel);
+      canvas.removeEventListener('contextmenu', onContextMenu);
+      canvas.removeEventListener('dblclick', onDblClick);
+    });
   }
 
   function tickPlane(now) {
@@ -721,7 +1112,15 @@ export async function mountWorld(canvas, options = {}) {
     const dt = lastPlaneNow ? Math.min(0.06, Math.max(0.008, (now - lastPlaneNow) / 1000)) : 0.016;
     lastPlaneNow = now;
     expeditionPlane.update(dt);
+    ecosystem.update(dt);
     stepCountryZoom(dt);
+    if (focusBeacon.visible) {
+      const pulse = (now * 0.0014) % 1;
+      const ringScale = 0.85 + pulse * 1.55;
+      beaconRing.scale.set(ringScale, ringScale, 1);
+      beaconRingMat.opacity = (1 - pulse) * 0.85;
+      beaconHead.position.y = 0.74 + Math.sin(now * 0.0045) * 0.055;
+    }
     render();
     updatePlaneAudioSpatial();
     planeRaf = requestAnimationFrame(tickPlane);
@@ -809,14 +1208,31 @@ export async function mountWorld(canvas, options = {}) {
       const nextId = id || null;
       if (focusedCountry === nextId && (nextId === null || zoomHasTarget)) return;
       focusedCountry = nextId;
+      if (interactiveOrbit && focusedCountry) {
+        // Preserve the user's current yaw & pitch so zoom flies straight in from their current angle!
+        orbitZoomTarget = 1;
+        orbitPanTarget.set(0, 0);
+        notifyOrbitIfChanged();
+      }
       if (focusedCountry) {
         computeCountryFocus(focusedCountry);
-      } else if (reducedMotion.matches) {
-        zoomBlend = 0;
-        zoomHasTarget = false;
-        render();
+      } else {
+        focusBeacon.visible = false;
+        if (reducedMotion.matches) {
+          zoomBlend = 0;
+          zoomHasTarget = false;
+          render();
+        }
       }
+      updateOutline();
+      render();
       startPlaneLoop();
+    },
+    resetOrbit,
+    isOrbitModified,
+    setAudioPaused(paused) {
+      externalAudioMuted = Boolean(paused);
+      updatePlaneAudioSpatial();
     },
     getCountrySilhouette(id) {
       if (!countries || disposed) return '';
@@ -841,17 +1257,30 @@ export async function mountWorld(canvas, options = {}) {
       for (const geometry of outlineCache.values()) geometry.dispose();
       emptyOutline.dispose();
       outlineMaterial.dispose();
+      for (const geometry of fillCache.values()) {
+        if (geometry !== emptyFill) geometry.dispose();
+      }
+      emptyFill.dispose();
+      fillMaterial.dispose();
+      beaconStem.geometry.dispose();
+      beaconStem.material.dispose();
+      beaconHead.geometry.dispose();
+      beaconHead.material.dispose();
+      beaconRing.geometry.dispose();
+      beaconRingMat.dispose();
       allBordersGeometry?.dispose();
       emptyBorders.dispose();
       allBordersMaterial.dispose();
       if (planeRaf) cancelAnimationFrame(planeRaf);
       planeObserver.disconnect();
+      for (const cleanup of orbitCleanups) cleanup();
       window.removeEventListener('pointerdown', unlockAudioOnGesture);
       window.removeEventListener('keydown', unlockAudioOnGesture);
       window.removeEventListener('wheel', unlockAudioOnGesture);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       cloudBank.dispose();
       expeditionPlane.dispose();
+      ecosystem.dispose();
       planeAudio.dispose();
       terrain.land.dispose();
       terrain.rock.dispose();
