@@ -416,7 +416,7 @@ export async function renderCountryProfile(slug) {
   }
   const [editorial, completeIds] = await Promise.all([countryEditorial(country), getCompleteIds()]);
   const extraHead = country.id === 'JPN'
-    ? '\n  <link rel="stylesheet" href="/landing/profile/japan-world.css">\n  <script type="module" src="/landing/profile/japan-world.mjs"></script>'
+    ? '\n  <link rel="stylesheet" href="/landing/profile/japan-atlas.css">\n  <script type="module" src="/landing/profile/japan-atlas-app.mjs"></script>'
     : '';
   return { status: 200, html: pageTemplate({
     title: country.name,
