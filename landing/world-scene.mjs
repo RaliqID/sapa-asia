@@ -957,7 +957,7 @@ export async function mountWorld(canvas, options = {}) {
   }
   document.addEventListener('visibilitychange', onVisibilityChange);
 
-  function stepCountryZoom(amount) {
+  function stepCountryZoom(amount, dt = Infinity) {
     const targetBlend = focusedCountry && zoomHasTarget ? 1 : 0;
     if (zoomHasTarget) {
       zoomCurrentFocus.lerp(zoomTargetFocus, amount);
@@ -1137,7 +1137,7 @@ export async function mountWorld(canvas, options = {}) {
     if (progress < panoramaPlaneEnd) expeditionPlane.update(Math.min(0.06, dt));
     ecosystem.update(dt);
     const zoomChanged = zoomMoving;
-    if (zoomChanged) stepCountryZoom(1 - Math.exp(-dt * 5.8));
+    if (zoomChanged) stepCountryZoom(1 - Math.exp(-dt * 5.8), dt);
     if (focusBeacon.visible) {
       const pulse = (now * 0.0014) % 1;
       const ringScale = 0.85 + pulse * 1.55;

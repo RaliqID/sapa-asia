@@ -1,0 +1,6 @@
+
+filePath line rule                      message
+-------- ---- ----                      -------
+auth.mjs   23 security/hardcoded-secret Possible Hardcoded password/secret detected in source code
+
+aislop exit 1

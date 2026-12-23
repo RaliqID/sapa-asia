@@ -1,0 +1,28 @@
+{
+  "browser": "159.0.8154.6",
+  "route": "http://127.0.0.1:49418/dashboard",
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "before": 140,
+  "fullscreen": {
+    "scrollY": 0,
+    "box": {
+      "x": 259.78125,
+      "y": 753,
+      "width": 100.21875,
+      "height": 44
+    },
+    "hitsExit": true,
+    "focus": "atlas-clean-exit-btn",
+    "width": 375,
+    "height": 812
+  },
+  "after": {
+    "scrollY": 140,
+    "focus": "atlas-clean-view-btn"
+  },
+  "errors": [],
+  "status": "PASS"
+}

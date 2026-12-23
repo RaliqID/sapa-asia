@@ -1,0 +1,151 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { test } from 'node:test';
+import { createNaraStudyHandler } from '../nara-study-api.mjs';
+import { startPreviewServer } from '../preview.mjs';
+
+const session = { countryId: 'JPN', stepsDone: 0, minutes: 5, goal: 'Berlatih menyapa' };
+
+function post(origin, payload = session, options = {}) {
+  return fetch(new URL('/api/nara-study', origin), {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    ...options,
+    headers: { Origin: origin, 'Content-Type': 'application/json', ...options.headers },
+  });
+}
+
+test('preview exposes study guidance locally and keeps server code private', async () => {
+  const preview = await startPreviewServer({ tokenRouterKey: '' });
+  const origin = new URL(preview.url).origin;
+  try {
+    const noKey = await post(origin);
+    assert.equal(noKey.status, 503);
+    assert.match((await noKey.json()).error, /rencana belajar lokal/i);
+    assert.equal(noKey.headers.get('cache-control'), 'no-store');
+
+    assert.equal((await post(origin, session, { headers: { Origin: 'https://example.org' } })).status, 403);
+    assert.equal((await post(origin, session, { headers: { 'Content-Type': 'text/plain' } })).status, 415);
+    assert.equal((await post(origin, { ...session, countryId: 'XYZ' })).status, 400);
+    assert.equal((await post(origin, { ...session, stepsDone: 5 })).status, 400);
+    assert.equal((await post(origin, { ...session, minutes: 6 })).status, 400);
+    assert.equal((await post(origin, { ...session, email: 'example@example.org' })).status, 400);
+    assert.equal((await post(origin, null)).status, 400);
+    assert.equal((await post(origin, session, { body: '{' })).status, 400);
+    assert.equal((await post(origin, { ...session, goal: 'a'.repeat(2100) })).status, 413);
+    assert.equal((await fetch(new URL('/landing/nara-study-api.mjs', origin))).status, 404);
+    const wrongMethod = await fetch(new URL('/api/nara-study', origin));
+    assert.equal(wrongMethod.status, 405);
+    assert.equal(wrongMethod.headers.get('allow'), 'POST');
+  } finally {
+    await preview.close();
+  }
+});
+
+test('Nara sends only lesson context to TokenRouter and sanitizes failures', async () => {
+  const key = randomUUID();
+  const plans = [
+    Response.json({ choices: [{ message: { content: '1. Ulangi frasa selama 5 menit.' } }] }),
+    new Response('Upstream error with sensitive diagnostics', { status: 401 }),
+    new Response(null, { status: 429 }),
+    Response.json({ choices: [{ finish_reason: 'length', message: { content: 'Belum selesai' } }] }),
+    new Response(null, { status: 504 }),
+  ];
+  const calls = [];
+  const server = createServer(createNaraStudyHandler({
+    apiKey: key,
+    async fetchCompletion(url, options) {
+      calls.push({ url, options });
+      return plans.shift();
+    },
+  }));
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  try {
+    const reply = await post(origin);
+    assert.equal(reply.status, 200);
+    assert.deepEqual(await reply.json(), { advice: '1. Ulangi frasa selama 5 menit.' });
+    assert.equal(calls[0].url, 'https://api.tokenrouter.com/v1/chat/completions');
+    assert.equal(calls[0].options.headers.Authorization, 'Bearer ' + key);
+    assert.equal(calls[0].options.redirect, 'error');
+    const requestBody = JSON.parse(calls[0].options.body);
+    assert.equal(requestBody.model, 'deepseek/deepseek-v4.1-flash-1214-free');
+    assert.equal(requestBody.reasoning_effort, 'none');
+    const context = JSON.parse(requestBody.messages[1].content);
+    assert.equal(context.negara, 'Jepang');
+    assert.equal(context.durasiMenit, 5);
+    assert.equal(context.frasa, 'すみません');
+    assert.equal(context.tujuanBelajar, session.goal);
+    assert.equal(calls[0].options.body.includes(key), false);
+
+    const invalid = await post(origin);
+    assert.equal(invalid.status, 502);
+    assert.doesNotMatch(await invalid.text(), /sensitive diagnostics/);
+    assert.equal((await post(origin)).status, 429);
+    assert.equal((await post(origin)).status, 502);
+    const timeout = await post(origin);
+    assert.equal(timeout.status, 504);
+    assert.match((await timeout.json()).error, /terlalu lama/);
+  } finally {
+    await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+  }
+});
+
+test('closing a study request promptly frees its provider slot', { timeout: 5000 }, async () => {
+  const firstStarted = Promise.withResolvers();
+  const secondStarted = Promise.withResolvers();
+  const firstCanceled = Promise.withResolvers();
+  const releaseSecond = Promise.withResolvers();
+  const first = new AbortController();
+  const answer = () => Response.json({ choices: [{ message: { content: 'Latihan lima menit.' } }] });
+  let calls = 0;
+
+  const server = createServer(createNaraStudyHandler({
+    apiKey: randomUUID(),
+    async fetchCompletion(_url, { signal }) {
+      calls++;
+      if (calls === 1) {
+        firstStarted.resolve();
+        return new Promise((_resolve, reject) => {
+          signal.addEventListener('abort', () => {
+            firstCanceled.resolve();
+            reject(signal.reason);
+          }, { once: true });
+        });
+      }
+      if (calls === 2) {
+        secondStarted.resolve();
+        await releaseSecond.promise;
+      }
+      return answer();
+    },
+  }));
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  try {
+    const canceled = assert.rejects(post(origin, session, { signal: first.signal }), { name: 'AbortError' });
+    await firstStarted.promise;
+    const second = post(origin);
+    await secondStarted.promise;
+    assert.equal((await post(origin)).status, 429);
+
+    first.abort();
+    await canceled;
+    await firstCanceled.promise;
+    assert.equal((await post(origin)).status, 200);
+    releaseSecond.resolve();
+    assert.equal((await second).status, 200);
+    assert.equal(calls, 3);
+  } finally {
+    first.abort();
+    releaseSecond.resolve();
+    await new Promise((resolve, reject) => {
+      server.close(error => error ? reject(error) : resolve());
+      server.closeAllConnections();
+    });
+  }
+});

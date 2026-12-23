@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:65410/dashboard?tab=coach",
+  "provider": "TokenRouter",
+  "http": 504,
+  "adviceVisible": false,
+  "localPlanAvailable": true,
+  "ms": 24121,
+  "status": "Saran AI belum tersedia. Kamu bisa coba lagi atau mulai dari rencana di atas.",
+  "faults": []
+}

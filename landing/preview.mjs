@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
+import { createNaraStudyHandler } from './nara-study-api.mjs';
 
 const host = '127.0.0.1';
 const compress = promisify(gzip);
@@ -24,6 +25,7 @@ const routes = new Map([
   ['/landing/auth-config.mjs', ['auth-config.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/auth-page.mjs', ['auth-page.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-app.mjs', ['dashboard-app.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-learning.mjs', ['dashboard-learning.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/showcase-desk.mjs', ['showcase-desk.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/landing-interactive.mjs', ['landing-interactive.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/anatomy-flythrough.mjs', ['anatomy-flythrough.mjs', 'text/javascript; charset=utf-8']],
@@ -145,21 +147,26 @@ function listen(server, port) {
   });
 }
 
-export async function startPreviewServer({ port = 0 } = {}) {
+export async function startPreviewServer({ port = 0, tokenRouterKey = process.env.TOKENROUTER_API_KEY } = {}) {
   const preferred = Number(port);
   if (!Number.isInteger(preferred) || preferred < 0 || preferred > 65535) {
     throw new RangeError('PORT harus berupa bilangan bulat antara 0 dan 65535.');
   }
 
+  const naraStudy = createNaraStudyHandler({ apiKey: tokenRouterKey?.trim() });
   const server = createServer(async (request, response) => {
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
+    const pathname = request.url?.split('?', 1)[0];
+    if (pathname === '/api/nara-study') {
+      await naraStudy(request, response);
+      return;
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       response.writeHead(405, { Allow: 'GET, HEAD' }).end();
       return;
     }
 
-    const pathname = request.url?.split('?', 1)[0];
     if (pathname === '/' || pathname === '/landing' || pathname === '/landing/index.html') {
       response.writeHead(302, { Location: '/landing/' }).end();
       return;
@@ -298,6 +305,15 @@ export async function startPreviewServer({ port = 0 } = {}) {
 
 const cli = globalThis.process;
 if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
-  const { url } = await startPreviewServer({ port: cli.env.PORT ?? 0 });
+  let tokenRouterKey = cli.env.TOKENROUTER_API_KEY?.trim();
+  if (!tokenRouterKey) {
+    try {
+      const dotEnv = await readFile(new URL('../.env', import.meta.url), 'utf8');
+      tokenRouterKey = parseEnvValue(dotEnv, 'TOKENROUTER_API_KEY');
+    } catch (error) {
+      if (error.code !== 'ENOENT') cli.stderr.write('Konfigurasi .env tidak dapat dibaca.\n');
+    }
+  }
+  const { url } = await startPreviewServer({ port: cli.env.PORT ?? 0, tokenRouterKey });
   cli.stdout.write(url + '\n');
 }

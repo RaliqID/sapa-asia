@@ -1,5 +1,36 @@
 # TODO — Sapa Asia · Landing interaktif
 
+## Dashboard · Jurnal Ekspedisi
+
+### Latihan satu situasi bersama Nara
+
+**Coba satu situasi** membuka dialog setempat dari Atlas atau Quest. Pengguna memilih respons dan langsung melihat akibat dari pilihannya. Audio opsional membaca situasi atau frasa. **Ulangi yang keliru** memakai catatan di browser untuk akun dan negara tersebut. Jawaban tepat menghapus catatan terkait. Latihan ini memakai materi ekspedisi Jepang, Indonesia, dan Korea Selatan. Pilihan **Pilih tantangan lain** kembali ke menu latihan tanpa mengharuskan pengguna menyelesaikan soal.
+
+Dasar desainnya adalah satu tindakan yang bisa segera dicoba, umpan balik setelah menjawab, dan pengulangan dari kesalahan yang tercatat. [Panduan praktik belajar IES](https://ies.ed.gov/ncee/wwc/PracticeGuide/1/Published) · [Latihan ulang Duolingo](https://blog.duolingo.com/guide-to-duolingo-practice-hub/)
+
+| Pemeriksaan | Status | Bukti |
+| --- | --- | --- |
+| Satu situasi dan latihan ulang | PASS | Chromium 375, 768, dan 1440 px. Masuk melalui Akun Demo, buka situasi dari atlas, salah menjawab, muat ulang, ulangi soal, dan jawab tepat. XP tidak berubah. Tantangan tiga soal masih dapat dimulai. [Matriks browser](landing/evidence/nara-practice/release/matrix.json) · [Tangkapan HP](landing/evidence/nara-practice/release/375-quick-feedback.png) |
+| Pencarian dan Quest | PASS | Pencarian memilih Indonesia dan Korea Selatan. Quest membuka situasi yang sesuai untuk masing-masing negara. Respons dialog tampil tanpa mengubah XP. [Log browser](landing/evidence/nara-practice/quest-destinations.json) |
+| Atlas layar penuh pada HP | PASS | Saat masuk pada posisi gulir 140 px, tombol Kembali tampil di dalam viewport, menerima fokus, dan memulihkan posisi gulir saat keluar. [Log 375 px](landing/evidence/nara-practice/fullscreen.json) |
+| Nara AI lokal | PASS pada uji terakhir | Klik **Minta saran AI** menghasilkan HTTP 200 dan saran tampil dalam 5,1 detik di dashboard 375 px. Riwayat sebelumnya mencatat 504 saat penyedia tidak selesai. [Uji browser](landing/evidence/nara-practice/coach-browser.json) · [Timeout sebelumnya](landing/evidence/dashboard-journal/live-coach.json) |
+| Tes Node dan build statis | PASS | Delapan tes lulus. Build menghasilkan 48 profil, tiga ruang Jepang, dan memuat modul dashboard. Berkas lingkungan serta modul penyedia server tidak ikut paket. [Node](landing/evidence/nara-practice/node.txt) · [Build](landing/evidence/nara-practice/build.txt) |
+| Audit dashboard | PASS untuk UI, FAILED untuk audit kode | UIslop mencatat 0 untuk HTML, CSS, dan modul ruang belajar. Aislop untuk folder landing mencatat 54/100 dengan satu error pada kata sandi akun contoh dan 128 peringatan. [Temuan kode](landing/evidence/nara-practice/audit-findings.txt) |
+| Suara dan hasil belajar | UNVERIFIED | Chromium menguji kontrol dan permintaan pengucapan. Bunyi aktual, penggunaan perangkat fisik, dan pengaruh latihan terhadap daya ingat belum diukur. |
+
+Header memakai menu tiga garis untuk membuka Atlas 3D, Quest, Meja Ekspedisi, Latihan Kilat, Paspor Asia, Tantangan Nara, dan Pemandu AI. Quest memakai progres per negara. Memilih negara yang memiliki misi di atlas juga memilihnya untuk ruang belajar.
+
+Pada HP dan tablet, peta tampil di dalam halaman dengan enam pilihan kawasan. Tombol **Putar peta 3D** membuka tampilan penuh untuk rotasi dan zoom. Pencarian dan daftar kawasan tetap tersedia ketika WebGL gagal. Tantangan Nara menggunakan tiga keputusan dari materi tiap ekspedisi. Skor tantangan tidak mengubah XP misi.
+
+Pemandu menyusun rencana lokal untuk 5, 10, atau 15 menit. Saat pengguna meminta saran AI, preview Node meneruskan konteks belajar yang terbatas ke TokenRouter. Kunci dibaca dari `.env` yang diabaikan Git atau dari lingkungan server. Build statis mendukung rencana lokal. Integrasi AI publik memerlukan backend dengan autentikasi, pembatasan permintaan, dan kuota.
+
+### Reproduksi
+
+- Mulai preview dengan `node landing/preview.mjs`. Buka rute `/dashboard` dan pilih **Akun Demo**.
+- Jalankan `node --test landing/test/*.test.mjs` untuk tes Node.
+- Jalankan `node landing/qa/dashboard-browser.mjs URL_PREVIEW FOLDER_BUKTI 375 768 1440` dengan Playwright lokal. `SAPA_DASHBOARD_EXPECT_AI=1` memeriksa respons penyedia langsung. `SAPA_DASHBOARD_NO_WEBGL=1` menguji tampilan poster.
+- Jalankan `node landing/qa/nara-practice-browser.mjs URL_PREVIEW FOLDER_BUKTI 375 768 1440` untuk mengulang uji latihan singkat.
+
 ## 20 Desember 2026 · Landing dan perjalanan ke Jepang
 
 [Preview lokal](http://127.0.0.1:14916/landing/) · [Panduan empat langkah](http://127.0.0.1:14916/landing/#cara-kerja) · [Panel Jepang](http://127.0.0.1:14916/landing/?negara=JPN#tujuan)
