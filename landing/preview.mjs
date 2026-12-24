@@ -7,7 +7,7 @@ import { createNaraStudyHandler } from './nara-study-api.mjs';
 
 const host = '127.0.0.1';
 const compress = promisify(gzip);
-const profileCardPath = /^\/landing\/profile\/data\/([A-Z]{3})\.json$/;
+const profileDataPath = /^\/landing\/profile\/(data|basics)\/([A-Z]{3})\.json$/;
 const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp)$/;
 const countryPhotoPath = /^\/landing\/(media\/countries\/[A-Z]{3}\.webp)$/;
 const routes = new Map([
@@ -25,7 +25,12 @@ const routes = new Map([
   ['/landing/auth-config.mjs', ['auth-config.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/auth-page.mjs', ['auth-page.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-app.mjs', ['dashboard-app.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-activity.mjs', ['dashboard-activity.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-country-starter.mjs', ['dashboard-country-starter.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-journal-view.mjs', ['dashboard-journal-view.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-learning.mjs', ['dashboard-learning.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-onboarding.mjs', ['dashboard-onboarding.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-basics.mjs', ['dashboard-basics.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/showcase-desk.mjs', ['showcase-desk.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/landing-interactive.mjs', ['landing-interactive.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/anatomy-flythrough.mjs', ['anatomy-flythrough.mjs', 'text/javascript; charset=utf-8']],
@@ -221,16 +226,18 @@ export async function startPreviewServer({ port = 0, tokenRouterKey = process.en
       return;
     }
 
-    const cardId = profileCardPath.exec(pathname)?.[1];
-    if (cardId) {
+    const profileData = profileDataPath.exec(pathname);
+    if (profileData) {
       try {
-        const { renderCountryCard } = await import('./profile.mjs');
-        const card = await renderCountryCard(cardId);
-        if (!card) {
+        const [, kind, countryId] = profileData;
+        const { renderCountryCard, renderCountryBasics } = await import('./profile.mjs');
+        const render = kind === 'basics' ? renderCountryBasics : renderCountryCard;
+        const data = await render(countryId);
+        if (!data) {
           response.writeHead(404).end();
           return;
         }
-        const body = JSON.stringify(card);
+        const body = JSON.stringify(data);
         response.writeHead(200, {
           'Content-Type': 'application/json; charset=utf-8',
           'Content-Length': Buffer.byteLength(body),

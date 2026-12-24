@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { countrySlug } from './profile/slug.mjs';
 import { createCountryIndex } from './world-country-geometry.mjs';
+import { buildCountryBasics } from './country-basics.mjs';
 
 const catalogueUrl = new URL('../assets/geo/country-catalog.json', import.meta.url);
 const geometryUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.url);
@@ -176,6 +177,12 @@ export async function renderCountryCard(id) {
     photos: editorial.photos,
     complete: isCompleteEditorial(editorial),
   };
+}
+
+export async function renderCountryBasics(id) {
+  const country = countriesById.get(id);
+  if (!country) return undefined;
+  return buildCountryBasics(country, await countryEditorial(country), catalogue.classification);
 }
 
 function countryMap(country, point) {

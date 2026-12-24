@@ -99,9 +99,21 @@ async function verify(width) {
     await page.locator('#auth-desk-stage[data-desk-render="ready"]').waitFor();
     await activate(page.locator('#demo-login-btn:enabled'));
     await page.waitForURL(url => /^\/dashboard\/?$/.test(url.pathname));
+    const onboarding = page.locator('#dashboard-onboarding');
+    await activate(onboarding.locator('[data-onboarding-guidance="undecided"]'));
+    await activate(onboarding.locator('[data-onboarding-enter]'));
+    await onboarding.waitFor({ state: 'hidden' });
+    const home = page.locator('#app-shell[data-view="home"] [data-view-panel="home"]');
+    await home.waitFor();
+    const menu = page.locator('#workspace-menu');
+    await activate(page.locator('#workspace-menu-open'));
+    await menu.locator('[data-nav-view="home"][aria-current="page"]').waitFor();
+    await activate(menu.locator('[data-nav-view="atlas"]'));
+    await page.waitForURL(url => url.searchParams.get('tab') === 'atlas');
     await page.locator('#atlas-stage[data-atlas-state="ready"]').waitFor({ timeout: 25000 });
     await page.waitForLoadState('networkidle');
-    const startingXp = await topXp.innerText();
+    const startingAtlasXp = await topXp.innerText();
+    assert.equal(startingAtlasXp, 'Lv. 1 · 0 XP jelajah');
     const quick = page.locator('#dock-quick-game:enabled');
     await quick.waitFor();
     const button = await quick.boundingBox();
@@ -111,6 +123,8 @@ async function verify(width) {
     await activate(quick);
     await page.waitForURL(url => url.searchParams.get('tab') === 'game');
     await assertSingleTurn('quick');
+    const startingXp = await topXp.innerText();
+    assert.equal(startingXp, '0 / 300 XP');
     await capture('quick-question');
     await activate(game.locator('#nara-game-choose'));
     await intro.waitFor();
@@ -118,7 +132,7 @@ async function verify(width) {
     await quick.waitFor();
     await activate(quick);
     await assertSingleTurn('quick');
-    report.checks.push('Demo autentik. Satu ketukan dari atlas membuka satu percakapan Jepang.');
+    report.checks.push('Akun Demo dapat melewati pengaturan awal dan membuka Ruang Ekspedisi. Satu ketukan dari atlas membuka satu percakapan Jepang.');
 
     await choose(wrong);
     if (await page.evaluate(() => 'speechSynthesis' in window)) {
@@ -165,6 +179,13 @@ async function verify(width) {
     assert.equal(await progress.getAttribute('max'), '3');
     await capture('regular-start');
     report.checks.push('Tantangan reguler tiga soal tetap tersedia.');
+
+    await activate(page.locator('#workspace-menu-open'));
+    await activate(menu.locator('[data-nav-view="atlas"]'));
+    await page.waitForURL(url => url.searchParams.get('tab') === 'atlas');
+    await quick.waitFor();
+    assert.equal(await topXp.innerText(), startingAtlasXp);
+    report.checks.push('Latihan Nara juga tidak mengubah XP penjelajahan di Atlas.');
     assert.deepEqual(report.errors, [], 'Unexpected browser errors');
     assert.deepEqual(report.failedRequests, [], 'Unexpected network failures');
     report.status = 'PASS';

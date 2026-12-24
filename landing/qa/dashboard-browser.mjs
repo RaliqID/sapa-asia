@@ -82,14 +82,22 @@ async function verifyDashboard(width) {
   try {
     const authPage = await page.goto(origin + '/masuk?next=%2Fdashboard');
     assert.equal(authPage.status(), 200);
+    const authDeskState = withoutWebGL ? 'poster' : 'ready';
+    await page.locator(`#auth-desk-stage[data-desk-render="${authDeskState}"]`).waitFor();
     await activate(page.locator('#demo-login-btn:enabled'));
     await page.waitForURL(url => /^\/dashboard\/?$/.test(url.pathname));
+    const onboarding = page.locator('#dashboard-onboarding');
+    await activate(onboarding.locator('[data-onboarding-guidance="undecided"]'));
+    await activate(onboarding.locator('[data-onboarding-enter]'));
+    await onboarding.waitFor({ state: 'hidden' });
     await app.waitFor();
-    await waitForView('atlas');
+    await waitForView('home');
+    assert.equal(await app.getAttribute('data-view'), 'home');
+    await openView('atlas');
     const atlasState = withoutWebGL ? 'poster' : 'ready';
     await page.locator(`#atlas-stage[data-atlas-state="${atlasState}"]`).waitFor({ timeout: 25000 });
     await capture('atlas');
-    report.checks.push(`Akun Demo membuka atlas dengan keadaan ${atlasState}`);
+    report.checks.push(`Akun Demo dapat melewati pengaturan awal dan membuka Ruang Ekspedisi. Menu membuka atlas dengan keadaan ${atlasState}.`);
 
     if (touch) {
       const regions = page.locator('#atlas-region-bar button');

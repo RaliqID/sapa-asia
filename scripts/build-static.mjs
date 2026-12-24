@@ -1,7 +1,7 @@
 import { copyFile, cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderCountryCard, renderCountryProfile, renderProfileIndex } from '../landing/profile.mjs';
+import { renderCountryBasics, renderCountryCard, renderCountryProfile, renderProfileIndex } from '../landing/profile.mjs';
 import { JAPAN_TOPICS, renderJapanTopicPage } from '../landing/profile/japan-topics.mjs';
 import { countrySlug } from '../landing/profile/slug.mjs';
 
@@ -18,7 +18,12 @@ const landingFiles = [
   'auth-config.mjs',
   'auth-page.mjs',
   'dashboard-app.mjs',
+  'dashboard-activity.mjs',
+  'dashboard-country-starter.mjs',
+  'dashboard-journal-view.mjs',
   'dashboard-learning.mjs',
+  'dashboard-onboarding.mjs',
+  'dashboard-basics.mjs',
   'showcase-desk.mjs',
   'landing-interactive.mjs',
   'anatomy-flythrough.mjs',
@@ -78,6 +83,7 @@ async function resolveGoogleClientId() {
 async function main() {
   await rm(dist, { recursive: true, force: true });
   await mkdir(join(dist, 'landing', 'profile', 'data'), { recursive: true });
+  await mkdir(join(dist, 'landing', 'profile', 'basics'), { recursive: true });
   await mkdir(join(dist, 'assets', 'geo'), { recursive: true });
 
   // Root redirect page to /landing/
@@ -138,11 +144,13 @@ async function main() {
 
   let profilesBuilt = 0;
   let cardsBuilt = 0;
+  let basicsBuilt = 0;
   for (const country of catalog.countries) {
     const slug = countrySlug(country.name);
-    const [{ status, html }, card] = await Promise.all([
+    const [{ status, html }, card, basics] = await Promise.all([
       renderCountryProfile(slug),
       renderCountryCard(country.id),
+      renderCountryBasics(country.id),
     ]);
     if (status !== 200) throw new Error(`Gagal render profil ${country.id} (${slug}): HTTP ${status}`);
     const profileDir = join(dist, 'profil', slug);
@@ -156,6 +164,12 @@ async function main() {
       'utf8',
     );
     cardsBuilt++;
+    await writeFile(
+      join(dist, 'landing', 'profile', 'basics', `${country.id}.json`),
+      JSON.stringify(basics),
+      'utf8',
+    );
+    basicsBuilt++;
   }
 
   // Pre-render Japan's 3 dedicated deep-dive rooms
@@ -170,7 +184,7 @@ async function main() {
   const { html: notFoundHtml } = await renderCountryProfile('tidak-ditemukan');
   await writeFile(join(dist, '404.html'), notFoundHtml, 'utf8');
 
-  console.log(`BUILD OK · ${profilesBuilt} profil HTML, ${JAPAN_TOPICS.length} ruang Jepang, ${cardsBuilt} kartu JSON, index (${profileIndex.completeCount}/${profileIndex.total} lengkap) -> dist/`);
+  console.log(`BUILD OK · ${profilesBuilt} profil HTML, ${JAPAN_TOPICS.length} ruang Jepang, ${cardsBuilt} kartu JSON, ${basicsBuilt} paket Dasar, index (${profileIndex.completeCount}/${profileIndex.total} lengkap) -> dist/`);
 }
 
 await main();

@@ -109,7 +109,7 @@ async function verifyJapanMapFallback(country, geometry) {
   assert.equal(dirname(fixture), temporaryDirectory);
   try {
     for (const file of [
-      'landing/profile.mjs', 'landing/profile/slug.mjs', 'landing/world-country-geometry.mjs',
+      'landing/profile.mjs', 'landing/profile/slug.mjs', 'landing/world-country-geometry.mjs', 'landing/country-basics.mjs',
       'assets/geo/country-catalog.json', 'assets/geo/asia-admin0.geojson',
     ]) {
       const destination = join(fixture, file);
