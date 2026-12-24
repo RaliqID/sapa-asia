@@ -1,0 +1,27 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "country": "LKA",
+  "origin": "http://127.0.0.1:34894",
+  "chromium": "159.0.8154.6",
+  "fallback": false,
+  "status": "PASS",
+  "browserCoverage": 48,
+  "checks": [
+    "Pilihan negara membuka bacaan yang tepat, empat topik menerima fokus, reload dan kembali mempertahankan negara, XP tetap.",
+    "Paket parsial diberi label meski klaim lengkap dikirim. Tautan salah diganti dengan profil negara yang tepat, dan Coba lagi memulihkan isi.",
+    "Semua 48 negara dibaca dalam browser, dengan empat rujukan, frasa, foto, dan profil yang sesuai.",
+    "Tanpa pilihan negara, pengguna ditawari jalan kembali ke Atlas."
+  ],
+  "screenshots": [
+    "1440-bacaan.png",
+    "1440-frasa.png",
+    "1440-parsial.png",
+    "1440-tanpa-negara.png"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "controlledFailures": []
+}

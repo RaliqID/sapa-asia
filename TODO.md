@@ -2,6 +2,35 @@
 
 ## Dashboard · Jurnal Ekspedisi
 
+### Jelajah bebas dan pilihan bantuan
+
+Semua 48 tujuan terbuka sejak awal. Onboarding menentukan saran dari Nara. Tahap belajar berlaku per topik di negara yang dipilih. Pengiriman fitur dilakukan satu per satu. [PRD](DASHBOARD-PRD.md) · [Roadmap](DASHBOARD-ROADMAP.md) · [Rencana teknis dan gerbang](DASHBOARD-PLAN.md)
+
+- [x] F1 · PASS fungsional · Onboarding, pilihan bantuan, 48 tujuan, skip, pengaturan, serta pemulihan dari keadaan gagal telah diuji.
+- [ ] F2 · PASS fungsional untuk 48 negara · INCOMPLETE untuk pemeriksaan editorial per klaim dan uji pengguna.
+- [ ] F3 · INCOMPLETE · Tuntaskan Pahami dan Terapkan, dengan cakupan tiap negara yang terukur.
+- [ ] F4 · INCOMPLETE · Verifikasi kalender, streak, XP, dan paspor sesuai aktivitas belajar.
+- [ ] F5 · INCOMPLETE · Verifikasi ulasan berjeda dan ukur kunjungan kembali dari pengguna nyata.
+
+| Verifikasi F1 | Status | Bukti |
+| --- | --- | --- |
+| Alur normal | PASS | Chromium 375, 768, dan 1440 px, 0 galat browser dan 0 permintaan gagal tak terduga. Uji daftar 48 negara, fokus, pilihan negara, pengaturan, serta kunjungan kembali. [Matriks](landing/evidence/dashboard-onboarding/final/matrix.json) |
+| Pemulihan | PASS | Fallback WebGL pada 375 px. Katalog rusak dikenali dan pulih melalui Coba lagi. Gagal tulis preferensi menampilkan pesan dan pengguna tetap bisa lanjut. [WebGL mati](landing/evidence/dashboard-onboarding/no-webgl-final/matrix.json) · [Uji degradasi](landing/evidence/dashboard-onboarding/degraded-data/matrix.json) |
+| Tes dan build | PASS | `node --test landing/test/*.test.mjs` 19 lulus. Build statis terisolasi memuat onboarding, 48 profil, 48 kartu, dan tiga ruang Jepang. |
+| Audit dan perangkat | INCOMPLETE | UIslop strict HTML dan CSS masing-masing 0 temuan. Modul onboarding mendapat 94/100, 0 error dan 1 peringatan pada Aislop. Audit folder landing mendapat 54/100 dan 1 error. HP fisik belum diuji. |
+
+Untuk mengulang uji onboarding, mulai preview dengan `node landing/preview.mjs`, lalu jalankan `node landing/qa/dashboard-onboarding-browser.mjs URL_PREVIEW FOLDER_BUKTI 375 768 1440` dengan Playwright lokal. Flag `SAPA_DASHBOARD_NO_WEBGL=1`, `SAPA_ONBOARDING_MALFORMED=1`, dan `SAPA_ONBOARDING_STORAGE_FAILURE=1` menguji keadaan gagal yang sengaja dibuat.
+
+| Verifikasi F2 | Status | Bukti |
+| --- | --- | --- |
+| Cakupan bacaan | PASS | 48 paket HTTP 200, 192 topik, 264 URL rujukan teks dan 153 foto lokal berkredit. Profil publik dan aset tetap cocok dengan ISO3. [Inventaris aktual](landing/evidence/dashboard-basics/final/catalog-audit.json) |
+| Browser | PASS | 375, 768, dan 1440 px, nol galat atau permintaan gagal di luar uji terkontrol. Seluruh 48 bacaan dibuka di browser. Periksa lompat topik, pemasukan fokus, dan kembali ke Atlas. [Matriks](landing/evidence/dashboard-basics/final/matrix.json) · [Tampilan HP](landing/evidence/dashboard-basics/final/375-bacaan.png) |
+| Pemulihan dan regresi | PASS | Data parsial dengan tautan negara salah dipulihkan dari sumber, HTTP 503 bisa dicoba ulang, dan mode tanpa WebGL tetap dapat membaca. Regresi onboarding lulus pada 375 dan 1440 px. [WebGL mati](landing/evidence/dashboard-basics/no-webgl-final/matrix.json) |
+| Tes dan build | PASS | `node --test landing/test/*.test.mjs` 22 lulus. Build statis menghasilkan 48 paket Dasar bersama profil dan gambar terkait. |
+| Rujukan dan audit | INCOMPLETE | Sampel tempat dan frasa ditinjau di lima kawasan. Verifikasi per klaim dan frasa seluruh katalog, serta uji pengguna dan HP fisik, masih terbuka. UIslop strict HTML/CSS 0 temuan. Audit Aislop folder landing 55/100 dengan 1 error. |
+
+Untuk mengulang uji Dasar, gunakan `node landing/qa/dashboard-basics-browser.mjs URL_PREVIEW FOLDER_BUKTI 375 768 1440` dengan Playwright lokal.
+
 ### Latihan satu situasi bersama Nara
 
 **Coba satu situasi** membuka dialog setempat dari Atlas atau Quest. Pengguna memilih respons dan langsung melihat akibat dari pilihannya. Audio opsional membaca situasi atau frasa. **Ulangi yang keliru** memakai catatan di browser untuk akun dan negara tersebut. Jawaban tepat menghapus catatan terkait. Latihan ini memakai materi ekspedisi Jepang, Indonesia, dan Korea Selatan. Pilihan **Pilih tantangan lain** kembali ke menu latihan tanpa mengharuskan pengguna menyelesaikan soal.

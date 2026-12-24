@@ -4,6 +4,8 @@ Arahan pemilik 4 Desember 2026 mengaktifkan integrasi lokal kandidat Three.js, t
 
 Kandidat staging berada di `C:/Users/raso8/AppData/Local/Temp/Sapa-Asia-review-cR9FQf`. Sumber visual tersimpan di `docs/arahan/website.mp4`. Milestone FigCraft dan Blender di bawah ini berlaku sebagai catatan historis.
 
+Rencana dashboard terpisah ada di [PRD dashboard](DASHBOARD-PRD.md), [roadmap jelajah bebas](DASHBOARD-ROADMAP.md), dan [rencana implementasi dashboard](DASHBOARD-PLAN.md).
+
 ## Konsep lomba · Dari langit ke meja Nara
 
 Landing membawa pengunjung dari bentang Asia ke satu tujuan yang bisa dipilih, lalu mengajak mereka mencoba ekspedisi singkat. Ritme mendekat, menetap, dan membaca mengikuti referensi video. Komposisi, teks, dan benda berasal dari dunia Sapa Asia.

@@ -1,0 +1,3388 @@
+{
+  "totals": {
+    "countries": 48,
+    "complete": 48,
+    "topics": 192,
+    "uniqueTextSourceLinks": 264,
+    "imageFiles": 153,
+    "uniqueImageSourceLinks": 153
+  },
+  "status": "local HTTP and source inventory; not independent verification of every claim",
+  "entries": [
+    {
+      "id": "AFG",
+      "name": "Afganistan",
+      "region": "Asia Selatan",
+      "status": 200,
+      "complete": true,
+      "revision": "3202015a0302edc678be19818081c122e47671a32c8252501c200d6e66f1fb7a",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Afganistan di Asia Selatan",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43"
+            },
+            {
+              "label": "Warisan dunia",
+              "source": "https://whc.unesco.org/en/list/208"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Ceruk pada tebing Bamiyan",
+          "source": "https://whc.unesco.org/en/list/208",
+          "referenceLocation": "https://whc.unesco.org/en/list/208/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Warna di dinding gua",
+          "source": "https://whc.unesco.org/document/222817#page=69"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih dalam bahasa Dari",
+          "source": "https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf#page=9",
+          "phraseLanguage": "prs"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/AFG/afg-valley.webp",
+          "author": "Wendy Tanner",
+          "source": "https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/AFG/afg-niche.webp",
+          "author": "JialiangGao (peace-on-earth.org)",
+          "source": "https://commons.wikimedia.org/wiki/File:Western_Buddha_Niche_Bamyan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/AFG/afg-mural.webp",
+          "author": "Françoise Foliot",
+          "source": "https://commons.wikimedia.org/wiki/File:Mural_of_the_Sun_God_riding_his_golden_chariot,_over_the_head_of_the_smaller_38_meter_Eastern_Buddha.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "SAU",
+      "name": "Arab Saudi",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "91f6f064f2851895dce4e48e344e7468d11d13cb639c353410ad754d9963248f",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Arab Saudi di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://my.gov.sa/en/content/139"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://my.gov.sa/en/content/139"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://my.gov.sa/en/content/139"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Menilik rumah dagang Al-Balad",
+          "source": "https://www.visitsaudi.com/content/dam/documents/full-saudi-winter-guide.pdf#page=23",
+          "referenceLocation": "https://whc.unesco.org/en/list/1361/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Ukiran kayu di rumah bertingkat",
+          "source": "https://whc.unesco.org/en/list/1361/"
+        },
+        {
+          "id": "frasa",
+          "title": "Salam sebelum bertanya arah",
+          "source": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+          "phraseLanguage": "ar"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/SAU/jeddah-hero.webp",
+          "author": "Fawaz alsharif",
+          "source": "https://commons.wikimedia.org/wiki/File:Historical_Jeddah.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/SAU/jeddah-naseef.webp",
+          "author": "Cyb3r",
+          "source": "https://commons.wikimedia.org/wiki/File:Nassif_house_Jeddah.jpg",
+          "license": "Domain publik",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        },
+        {
+          "file": "/landing/profile/photos/SAU/jeddah-house.webp",
+          "author": "Nouf Kinani",
+          "source": "https://commons.wikimedia.org/wiki/File:Building_in_Old_Jeddah_(3278277272).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
+    },
+    {
+      "id": "ARM",
+      "name": "Armenia",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "357f282037880ef08a89dfceeb4946a6c76d5de5bfd7b7c7402e5d3d03524ca7",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Armenia di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://www.mfa.am/en/overview"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://www.mfa.am/en/overview"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.mfa.am/en/overview"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Memasuki ruang batu di Geghard",
+          "source": "https://whc.unesco.org/en/list/0960/",
+          "referenceLocation": "https://whc.unesco.org/en/list/0960/maps"
+        },
+        {
+          "id": "budaya",
+          "title": "Membentangkan lavash di atas tonir",
+          "source": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa penjual di Yerevan",
+          "source": "https://inarmenia.am/en/phrasebook",
+          "phraseLanguage": "hy"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/ARM/geghard.webp",
+          "author": "© Vyacheslav Argenberg",
+          "source": "https://commons.wikimedia.org/wiki/File:Geghard_Monastery_2,_Armenia.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/ARM/interior.webp",
+          "author": "Cédric Chapuis",
+          "source": "https://commons.wikimedia.org/wiki/File:Geghard,_churches_interior.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/ARM/lavash.webp",
+          "author": "Valen1988",
+          "source": "https://commons.wikimedia.org/wiki/File:%D4%B1%D5%BE%D5%A1%D5%B6%D5%A4%D5%A1%D5%AF%D5%A1%D5%B6_%D5%B0%D5%A1%D6%81%D5%AB_%D5%BA%D5%A1%D5%BF%D6%80%D5%A1%D5%BD%D5%BF%D5%B8%D6%82%D5%B4%D5%A8_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/ARM/market.webp",
+          "author": "Armineaghayan",
+          "source": "https://commons.wikimedia.org/wiki/File:Dried_fruits_in_Gum_Market,_Yerevan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "AZE",
+      "name": "Azerbaijan",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "4cdbda45b8d8cbab93e91279d6ce9fbfafb837eb0d8c6389a0479ed389d1f4b4",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Azerbaijan di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://azerbaijan.travel/useful-vocabulary"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Menara dan istana di kota bertembok",
+          "source": "https://whc.unesco.org/en/list/958/",
+          "referenceLocation": "https://whc.unesco.org/en/list/958/maps"
+        },
+        {
+          "id": "budaya",
+          "title": "Membedakan simpul dan silang benang",
+          "source": "https://ich.unesco.org/en/RL/traditional-art-of-azerbaijani-carpet-weaving-in-the-republic-of-azerbaijan-00389"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa di awal percakapan",
+          "source": "https://azerbaijan.travel/useful-vocabulary",
+          "phraseLanguage": "az"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/AZE/baku-tower.webp",
+          "author": "farizabasov",
+          "source": "https://commons.wikimedia.org/wiki/File:Maiden_Tower_(Baku,Azerbaijan).jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/AZE/baku-palace.webp",
+          "author": "Frokor",
+          "source": "https://commons.wikimedia.org/wiki/File:Palace_of_the_Shirvanshahs_-_outside.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/AZE/baku-carpets.webp",
+          "author": "Interfase",
+          "source": "https://commons.wikimedia.org/wiki/File:Azerbaijani_carpets_in_Museum_of_Azerbaijani_carpet.JPG",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "BHR",
+      "name": "Bahrain",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "18a4e7c263320571c5941e87a7894184e81076a3d4554b1ff8e9c974bbe7869e",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Bahrain di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Benteng di atas lapisan kota",
+          "source": "https://whc.unesco.org/en/list/1192",
+          "referenceLocation": "https://whc.unesco.org/en/list/1192/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Detail kecil pada segel Dilmun",
+          "source": "https://culture.gov.bh/en/authority/cultural_sites/BahrainNationalMuseum/HallofDilmun/"
+        },
+        {
+          "id": "frasa",
+          "title": "Sapaan pagi sebelum masuk museum",
+          "source": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+          "phraseLanguage": "ar"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/BHR/bahrain-fort-exterior.webp",
+          "author": "Shmyg",
+          "source": "https://commons.wikimedia.org/wiki/File:Fort_Bahrain.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/BHR/bahrain-ruins.webp",
+          "author": "Zairon",
+          "source": "https://commons.wikimedia.org/wiki/File:Manama_Qal%27at_al-Bahrain_Ruins_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/BHR/bahrain-seals.webp",
+          "author": "Ciacho5",
+          "source": "https://commons.wikimedia.org/wiki/File:Seals_from_Dilmun_A112.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/BHR/bahrain-museum.webp",
+          "author": "Zairon",
+          "source": "https://commons.wikimedia.org/wiki/File:Manama_Bahrain_National_Museum_Exterior_Vorplatz_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "BGD",
+      "name": "Bangladesh",
+      "region": "Asia Selatan",
+      "status": 200,
+      "complete": true,
+      "revision": "8fbbbd483a8d6fcc1455d80bfbbb8fc3f7776f0b10815ba3dcf189911ae74b56",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Bangladesh di Asia Selatan",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/bd.html"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/bd.html"
+            },
+            {
+              "label": "Warisan dunia",
+              "source": "https://whc.unesco.org/en/list/322/"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Membaca denah Vihara Somapura",
+          "source": "https://whc.unesco.org/en/list/322/",
+          "referenceLocation": "https://whc.unesco.org/en/list/322/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Bunga dan burung di dinding bata",
+          "source": "https://whc.unesco.org/document/200182#page=1"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih setelah bertanya",
+          "source": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo152038/pdf/GOVPUB-D301-PURL-gpo152038.pdf#page=78",
+          "phraseLanguage": "bn-BD"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/BGD/paharpur-dari-udara.webp",
+          "author": "Md. Ahsanul Haque Nayem",
+          "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Somapura_Mahavihara.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/BGD/teras-paharpur.webp",
+          "author": "Huzaifa Al Mesbah",
+          "source": "https://commons.wikimedia.org/wiki/File:Sompur_Mahavihara_(Paharpur).jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/BGD/relief-bunga-burung.webp",
+          "author": "Farhana Azad",
+          "source": "https://commons.wikimedia.org/wiki/File:Paharpur_Terracotta_by_Farhana_2.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "BTN",
+      "name": "Bhutan",
+      "region": "Asia Selatan",
+      "status": 200,
+      "complete": true,
+      "revision": "600686919c334b722c5756ea9c89e529af9c7cbfbb315168a7f5530e20a798a7",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Bhutan di Asia Selatan",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/bt.html"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/bt.html"
+            },
+            {
+              "label": "Situs budaya",
+              "source": "https://whc.unesco.org/en/tentativelists/5695/"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Menyeberangi Mo Chhu",
+          "source": "https://bhutan.travel/journal/editorial/why-bhutan-is-an-all-year-round-destination",
+          "referenceLocation": "https://whc.unesco.org/en/tentativelists/5695/"
+        },
+        {
+          "id": "budaya",
+          "title": "Pelataran benteng dan ruang ibadah",
+          "source": "https://whc.unesco.org/en/tentativelists/5695/"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa ketika baru tiba",
+          "source": "https://www.dzongkha.gov.bt/uploads/files/publications/phrasebook_text_final_d4a21539ba1c7e3afdc3518fe56262e0.pdf#page=119",
+          "phraseLanguage": "dz"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/BTN/punakha-dzong.webp",
+          "author": "Steve Evans",
+          "source": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/BTN/jembatan-mo-chhu.webp",
+          "author": "Richard Weil",
+          "source": "https://commons.wikimedia.org/wiki/File:Bridge_over_the_Mo_Chhu_to_Punakha_dzong.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/BTN/pintu-punakha.webp",
+          "author": "Bernard Gagnon",
+          "source": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong,_Bhutan_22_-_Door.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "name": "Brunei Darussalam",
+      "region": "Asia Tenggara",
+      "status": 200,
+      "complete": true,
+      "revision": "cba8fb8c88fe78836dbd6d6dd6434eea465b4ada198a5865c2cc80c79535d016",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Brunei Darussalam di Asia Tenggara",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://www.mof.gov.bn/wp-content/uploads/2025/10/BDSYB.pdf#page=17"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://www.mof.gov.bn/wp-content/uploads/2025/10/BDSYB.pdf#page=17"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.bdcb.gov.bn/currency/security-features"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Menyeberang ke Kampong Ayer",
+          "source": "https://www.bruneitourism.com/places/kampong-ayer/",
+          "referenceLocation": "https://www.bruneitourism.com/places/kampong-ayer-cultural-and-tourism-gallery/"
+        },
+        {
+          "id": "budaya",
+          "title": "Kerajinan di galeri tepian sungai",
+          "source": "https://www.tourism.gov.bn/v2-11-kactg/"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih setelah menyeberang",
+          "source": "https://www.bruneitourism.com/wp-content/uploads/2025/03/Mini-Guide-Brochure_English.pdf#page=2",
+          "phraseLanguage": "ms"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/BRN/kampong-ayer.webp",
+          "author": "Bernard Spragg. NZ",
+          "source": "https://commons.wikimedia.org/wiki/File:Bandar_Seri_Begawan_water_village_%288112159906%29.jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "file": "/landing/profile/photos/BRN/teksi-air.webp",
+          "author": "Yu Chu Chin",
+          "source": "https://commons.wikimedia.org/wiki/File:Kampong_Ayer%2C_Brunei_in_January_2026_%28DSCF1416%29.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/BRN/perajin.webp",
+          "author": "e_chaya",
+          "source": "https://commons.wikimedia.org/wiki/File:Handicraft_making_at_the_Kampong_Ayer_Cultural_and_Tourism_Gallery.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
+    },
+    {
+      "id": "CHN",
+      "name": "China",
+      "region": "Asia Timur",
+      "status": 200,
+      "complete": true,
+      "revision": "d0eadd04f72120846a0e925819252ed9a4a89dfefdf61fdc30b509ed227d1f8c",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "China di Asia Timur",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/cn.html"
+            },
+            {
+              "label": "Bahasa Mandarin baku",
+              "source": "https://ng.china-embassy.gov.cn/eng/jrzg/ff/"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/cn.html"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Kota Terlarang dari gerbang hingga bukit",
+          "source": "https://whc.unesco.org/en/list/1714",
+          "referenceLocation": "https://whc.unesco.org/en/list/439/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Gestur dan rias dalam opera Beijing",
+          "source": "https://ich.unesco.org/en/decisions/5.COM/6.7"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa dengan ni hao",
+          "source": "https://in.china-embassy.gov.cn/xwfw/zgxw/201903/P020210622222995519913.pdf#page=67",
+          "phraseLanguage": "zh-Hans"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/CHN/gerbang-harmoni.webp",
+          "author": "xiquinhosilva",
+          "source": "https://commons.wikimedia.org/wiki/File:Gate_of_Supreme_Harmony_at_the_Forbidden_City.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/CHN/kota-terlarang.webp",
+          "author": "CNHowey",
+          "source": "https://commons.wikimedia.org/wiki/File:Forbidden_City_(20240627).jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/CHN/opera-beijing.webp",
+          "author": "Smartneddy",
+          "source": "https://commons.wikimedia.org/wiki/File:Beijing_opera06.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "PHL",
+      "name": "Filipina",
+      "region": "Asia Tenggara",
+      "status": 200,
+      "complete": true,
+      "revision": "e5fc7c1b5e69d0ab56d82be5d07ff8b63e4b2bf761d9149e913f98fe355e8f15",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Filipina di Asia Tenggara",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://boi.gov.ph/wp-content/uploads/2026/02/Doing-Business-in-the-Philippines-2026.pdf#page=24"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://officialgazette.gov.ph/constitutions/1987-constitution/"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://boi.gov.ph/wp-content/uploads/2026/02/Doing-Business-in-the-Philippines-2026.pdf#page=24"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Baca rumah Vigan dari jalan",
+          "source": "https://whc.unesco.org/en/list/502/",
+          "referenceLocation": "https://whc.unesco.org/en/list/502/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Guci burnay di atas roda putar",
+          "source": "https://www.nationalmuseum.gov.ph/2022/02/01/18444/"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih setelah dibantu",
+          "source": "https://scouts.gov.ph/wp-content/uploads/2025/05/Jamboree_Bulletin_No.2.02.pdf#page=10",
+          "phraseLanguage": "fil"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/PHL/calle-crisologo.webp",
+          "author": "lumoplank",
+          "source": "https://commons.wikimedia.org/wiki/File:Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "file": "/landing/profile/photos/PHL/plaza-salcedo.webp",
+          "author": "Jesstine Co",
+          "source": "https://commons.wikimedia.org/wiki/File:Plaza_Salcedo_Vigan_Church.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/PHL/burnay.webp",
+          "author": "Ranieljosecastaneda",
+          "source": "https://commons.wikimedia.org/wiki/File:Burnayan_Pottery_making_of_Vigan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "GEO",
+      "name": "Georgia",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "ce410260096304949fa94b914e851ad07d74956cc35b527ba08b79306ba3a6dc",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Georgia di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari pertemuan sungai ke Svetitskhoveli",
+          "source": "https://whc.unesco.org/en/list/708/",
+          "referenceLocation": "https://whc.unesco.org/en/list/708/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Fermentasi dalam tempayan qvevri",
+          "source": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870"
+        },
+        {
+          "id": "frasa",
+          "title": "Satu sapaan di pasar Tbilisi",
+          "source": "https://georgia.travel/coming-to-georgia/useful-phrases",
+          "phraseLanguage": "ka"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/GEO/jvari.webp",
+          "author": "BRUTE",
+          "source": "https://commons.wikimedia.org/wiki/File:View_from_Jvari_monastery.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/GEO/sveti.webp",
+          "author": "© Vyacheslav Argenberg",
+          "source": "https://commons.wikimedia.org/wiki/File:Mtskheta,_Svetitskhoveli_Cathedral,_Georgia.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/GEO/qvevri.webp",
+          "author": "Levan Totosashvili",
+          "source": "https://commons.wikimedia.org/wiki/File:Georgian_Kvevri.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/GEO/tbilisi.webp",
+          "author": "DAVID HOLT",
+          "source": "https://commons.wikimedia.org/wiki/File:Market_Tbilisi.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    {
+      "id": "IND",
+      "name": "India",
+      "region": "Asia Selatan",
+      "status": 200,
+      "complete": true,
+      "revision": "07f058b348c7135cf15bd95a9bf44ba50eef5452313d91129ab151588e040ff2",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "India di Asia Selatan",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/in.html"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.rbi.org.in/scripts/FAQView.aspx?Id=136"
+            },
+            {
+              "label": "Warisan dunia",
+              "source": "https://whc.unesco.org/en/list/252/"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Menyeberang ke Mehtab Bagh",
+          "source": "https://agra.nic.in/tourist-place/mehtab-bagh/",
+          "referenceLocation": "https://whc.unesco.org/en/list/252/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Membaca motif pada marmer",
+          "source": "https://www.indiaculture.gov.in/sites/default/files/pdf/Sustain_The_Craft_Idiom_16012024.pdf#page=68"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa ketika bertemu pemandu",
+          "source": "https://chdpublication.education.gov.in/ebook/syllabus/Hindi_Certificate_Course-2019/lesson/Hindi%20Certificate%20Course%20Lessons-05-08.pdf#page=5",
+          "phraseLanguage": "hi"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/IND/taj-mahal-lengkung.webp",
+          "author": "Rohit Sharma",
+          "source": "https://commons.wikimedia.org/wiki/File:View_of_Taj_Mahal,_Agra.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/IND/mehtab-bagh.webp",
+          "author": "RaviR",
+          "source": "https://commons.wikimedia.org/wiki/File:A_view_of_Tajmahal_from_Mehtab_Bagh.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/IND/tatah-batu.webp",
+          "author": "Const.crist",
+          "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_flower_details.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "IDN",
+      "name": "Indonesia",
+      "region": "Asia Tenggara",
+      "status": 200,
+      "complete": true,
+      "revision": "2209c4320c2c59bfc286fd30d4633d83b7dba102b3926ed835e55809373a27fb",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Indonesia di Asia Tenggara",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Bahasa negara",
+              "source": "https://peraturan.bpk.go.id/Download/92288/UUD45_SatuNaskah.pdf#page=26"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.bi.go.id/id/rupiah/komunikasi-merawat-rupiah/default.aspx"
+            },
+            {
+              "label": "Warisan dunia",
+              "source": "https://whc.unesco.org/en/list/592/"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Mendaki teras Borobudur",
+          "source": "https://whc.unesco.org/en/list/592/",
+          "referenceLocation": "https://whc.unesco.org/en/list/592/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Mengikuti jejak canting",
+          "source": "https://ich.unesco.org/en/RL/indonesian-batik-00170"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa sebelum bertanya",
+          "source": "https://repositori.kemendikdasmen.go.id/16337/1/Sahabatku%20Indonesia%20Untuk%20Penutur%20Bahasa%20Arab%20Level%20Bipa%201%202017.pdf#page=194",
+          "phraseLanguage": "id"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/IDN/borobudur.webp",
+          "author": "Photo by CEphoto, Uwe Aranas",
+          "source": "https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_View_of_the_temple-01.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "file": "/landing/profile/photos/IDN/relief.webp",
+          "author": "PL09Puryono",
+          "source": "https://commons.wikimedia.org/wiki/File:Relief_yang_ada_di_candi_Borobudur_Magelang_Jawa_Tengah_Indonesia.jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "file": "/landing/profile/photos/IDN/batik-tulis.webp",
+          "author": "Gunawan Kartapranata",
+          "source": "https://commons.wikimedia.org/wiki/File:Batik_Tulis.jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
+    },
+    {
+      "id": "IRQ",
+      "name": "Irak",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "7c6b33a17cb8afc9cdbc8afb247628382b9ec407ee28e1c9f73a83862935695d",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Irak di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144"
+            },
+            {
+              "label": "Bahasa resmi nasional",
+              "source": "https://iq.parliament.iq/en/wp-content/uploads/sites/3/2024/04/Constitution-of-the-Republic-of-Iraq.pdf#page=4"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari jalan upacara ke Gerbang Ishtar",
+          "source": "https://whc.unesco.org/document/166322#page=81",
+          "referenceLocation": "https://whc.unesco.org/en/list/278/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Masgouf dari tepian Tigris",
+          "source": "https://fieldsupport.dliflc.edu/products/iraqi/ir_co/iraqi.pdf#page=53"
+        },
+        {
+          "id": "frasa",
+          "title": "Mulai dengan marhaba",
+          "source": "https://files.eric.ed.gov/fulltext/ED386522.pdf#page=40",
+          "phraseLanguage": "ar-IQ"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/IRQ/irq-gate2.webp",
+          "author": "MohammadHuzam",
+          "source": "https://commons.wikimedia.org/wiki/File:Replicas_of_the_Ishtar_Gate_in_Babylon_2016_2.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/IRQ/irq-road.webp",
+          "author": "MohammadHuzam",
+          "source": "https://commons.wikimedia.org/wiki/File:Processional_Way_in_2016,_Babylon.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/IRQ/irq-fish.webp",
+          "author": "David Stanley",
+          "source": "https://commons.wikimedia.org/wiki/File:Masgouf_(30364994954).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
+    },
+    {
+      "id": "IRN",
+      "name": "Iran",
+      "region": "Asia Selatan",
+      "status": 200,
+      "complete": true,
+      "revision": "bd38c0d411827df73018594b45976d1ecaabc519a4206e7111507bfcf20fab00",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Iran di Asia Selatan",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=143"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://media.unesco.org/sites/default/files/webform/r2e002/1682115803c420149d27837b1a5aebdb50cdcc67.pdf#page=12"
+            },
+            {
+              "label": "Warisan dunia",
+              "source": "https://whc.unesco.org/en/list/114"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Upacara yang terpahat di Apadana",
+          "source": "https://whc.unesco.org/en/list/114",
+          "referenceLocation": "https://whc.unesco.org/en/list/114/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Tujuh unsur di meja haft-sin",
+          "source": "https://ich.unesco.org/doc/src/30758.pdf#page=6"
+        },
+        {
+          "id": "frasa",
+          "title": "Sapaan pertama dalam bahasa Persia",
+          "source": "https://openbooks.lib.msu.edu/persian/open/download?type=pdf#page=78",
+          "phraseLanguage": "fa"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/IRN/irn-sunset.webp",
+          "author": "Bockomet",
+          "source": "https://commons.wikimedia.org/wiki/File:Persepolis_sunset.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/IRN/irn-apadana.webp",
+          "author": "Carole Raddato",
+          "source": "https://commons.wikimedia.org/wiki/File:The_monumental_eastern_stairway_of_the_Apadana_adorned_with_registers_of_relief_sculpture_(32836019247).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/IRN/irn-haft.webp",
+          "author": "Z.sadeghi7",
+          "source": "https://commons.wikimedia.org/wiki/File:Haft_Sin_on_the_occasion_of_Eid_in_Iran.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "ISR",
+      "name": "Israel",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "05c975d15fb6b8a8434312d7b9e0234b6232b7e3beb9758c96a05694a88dd388",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Israel di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Mata uang",
+              "source": "https://www.boi.org.il/en/economic-roles/banknotes-and-coins/"
+            },
+            {
+              "label": "Bahasa negara",
+              "source": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawNationState.pdf#page=2"
+            },
+            {
+              "label": "Warisan Dunia",
+              "source": "https://whc.unesco.org/en/list/1040/"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Tiga teras di tepi tebing",
+          "source": "https://en.parks.org.il/article/the-plateau-2/",
+          "referenceLocation": "https://whc.unesco.org/en/list/1040/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Menadah hujan di tengah gurun",
+          "source": "https://en.parks.org.il/trip/journey-through-history-at-masada/"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih dalam bahasa Ibrani",
+          "source": "https://www.fsi-language-courses.org/languages/Hebrew/Basic/Fsi-HebrewBasicCourse-StudentText.pdf#page=38",
+          "phraseLanguage": "he"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/ISR/masada.webp",
+          "author": "israeltourism",
+          "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Masada_-_israeltourism.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/ISR/istana-utara.webp",
+          "author": "Godot13",
+          "source": "https://commons.wikimedia.org/wiki/File:ISR-2013-Aerial-Masada-Northern_Palace_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/ISR/waduk-batu.webp",
+          "author": "Rachel Lyra Hospodar",
+          "source": "https://commons.wikimedia.org/wiki/File:Masada_cistern_(425812100).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
+    },
+    {
+      "id": "JPN",
+      "name": "Jepang",
+      "region": "Asia Timur",
+      "status": 200,
+      "complete": true,
+      "revision": "8e2e609f69cb308705b9bc4a923b8c5f26feb398cbd55c3c54fef512fc282233",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Jepang di Asia Timur",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://www.japan.go.jp/japan/index.html"
+            },
+            {
+              "label": "Bahasa",
+              "source": "https://www.japan.go.jp/japan/index.html"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.japan.go.jp/japan/index.html"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari Kaminarimon ke Sungai Sumida",
+          "source": "https://www.japan.travel/en/destinations/kanto/tokyo/asakusa-and-around/",
+          "referenceLocation": "https://mapcarta.com/W173154849"
+        },
+        {
+          "id": "budaya",
+          "title": "Di aula utama Sensō-ji",
+          "source": "https://www.senso-ji.jp/english/"
+        },
+        {
+          "id": "frasa",
+          "title": "Memulai percakapan dengan sopan",
+          "source": "https://marugoto.jpf.go.jp/assets/docs/about/starter_competences_sample.pdf#page=3",
+          "phraseLanguage": "ja"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/asakusa.jpg",
+          "author": "Christophe95",
+          "source": "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/JPN/nakamise.webp",
+          "author": "Aranril",
+          "source": "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "/landing/profile/photos/JPN/senso-ji.webp",
+          "author": "Christophe95",
+          "source": "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "id": "KHM",
+      "name": "Kamboja",
+      "region": "Asia Tenggara",
+      "status": 200,
+      "complete": true,
+      "revision": "466d4bf304c3e03d6909d6c8057d8538452206020cb97f5296b94f45604e7c9c",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Kamboja di Asia Tenggara",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://pressocm.gov.kh/en/archives/9539"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://pressocm.gov.kh/en/archives/9539"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.mfaic.gov.kh/files/uploads/KBYZAKKJE8X7/Economic%20Diplomacy%20Dashboard%202023.pdf#page=6"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari Angkor Wat ke wajah batu Bayon",
+          "source": "https://apsaraauthority.gov.kh/international-cooperation/world-heritage-committee/",
+          "referenceLocation": "https://whc.unesco.org/en/list/668/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Membaca keseharian lewat relief Bayon",
+          "source": "https://apsaraauthority.gov.kh/2024/08/31/the-bas-reliefs-at-bayon-temple/"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih dalam bahasa Khmer",
+          "source": "https://elibrary.maff.gov.kh/assets/files/books/e7f17db443315864f19cffa6ebfd0f511547025098.pdf#page=5",
+          "phraseLanguage": "km"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/KHM/angkor-wat.webp",
+          "author": "Satdeep Gill",
+          "source": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/KHM/bayon.webp",
+          "author": "Scorewith German",
+          "source": "https://commons.wikimedia.org/wiki/File:Bayon_Temple%2C_Siem_Reap%2C_Angkor_Area%2C_Cambodia_-_panoramio.jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/KHM/relief-bayon.webp",
+          "author": "Dudva",
+          "source": "https://commons.wikimedia.org/wiki/File:Bas_relief_in_Bayon%2C_Angkor_(4).JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "KAZ",
+      "name": "Kazakhstan",
+      "region": "Asia Tengah",
+      "status": 200,
+      "complete": true,
+      "revision": "4bbff7e9ca4142105da6f892dc19044734f2dbd239e2968d2d4094555da5a418",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Kazakhstan di Asia Tengah",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/kz.html"
+            },
+            {
+              "label": "Bahasa negara",
+              "source": "https://www.akorda.kz/en/republic_of_kazakhstan/kazakhstan"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/kz.html"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Membaca pola bata di Turkistan",
+          "source": "https://whc.unesco.org/en/list/1103/",
+          "referenceLocation": "https://whc.unesco.org/en/list/1103/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Menyimak cerita dari dua senar",
+          "source": "https://ich.unesco.org/en/d%C3%A9cisions/9.COM/10.23"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa sebelum bertanya",
+          "source": "https://kazakhstan.travel/en/publications/memo-to-the-tourist",
+          "phraseLanguage": "kk-Cyrl"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/KAZ/yasawi.webp",
+          "author": "Petar Milošević",
+          "source": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/KAZ/bannai.webp",
+          "author": "Yuriy75",
+          "source": "https://commons.wikimedia.org/wiki/File:Banna%27i_tiling_technique.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/KAZ/ensemble.webp",
+          "author": "Graphique38",
+          "source": "https://commons.wikimedia.org/wiki/File:Performance_of_a_Kazakh_folk_music_ensemble.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "KGZ",
+      "name": "Kirgizstan",
+      "region": "Asia Tengah",
+      "status": 200,
+      "complete": true,
+      "revision": "e2ca04d66edadce307961f4af905e3b32b5b97a99334e885e6e518bf67804e70",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Kirgizstan di Asia Tengah",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/kg.html"
+            },
+            {
+              "label": "Bahasa negara",
+              "source": "https://egov.kg/en/about-country"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/kg.html"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Gunung suci di tengah Osh",
+          "source": "https://whc.unesco.org/en/list/1230/",
+          "referenceLocation": "https://whc.unesco.org/en/list/1230/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Mengenali pola pada shyrdak",
+          "source": "https://ich.unesco.org/doc/src/2003_Convention-USL-2012%2B2013-EN.pdf#page=40"
+        },
+        {
+          "id": "frasa",
+          "title": "Satu sapaan sopan di Osh",
+          "source": "https://files.peacecorps.gov/multimedia/audio/languagelessons/kyrgyzrepublic/KY_Kyrgyz_Language_Lessons.pdf#page=3",
+          "phraseLanguage": "ky-Cyrl"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/KGZ/museum.webp",
+          "author": "Adam Harangozó",
+          "source": "https://commons.wikimedia.org/wiki/File:National_Historical_and_Archaeological_Museum_Complex_Sulayman_in_Osh.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/KGZ/osh-view.webp",
+          "author": "Radosław Botev / Fundacja Nomos",
+          "source": "https://commons.wikimedia.org/wiki/File:Osh_from_Sulaiman_Too_mountain_with_view_to_Sulaiman-Too_Mosque_Kyrgyzstan.jpg",
+          "license": "CC BY 3.0 PL",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en"
+        },
+        {
+          "file": "/landing/profile/photos/KGZ/shyrdak.webp",
+          "author": "Firespeaker",
+          "source": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/KGZ/jayma.webp",
+          "author": "Bgag",
+          "source": "https://commons.wikimedia.org/wiki/File:Jayma_Bazaar,_Osh.jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
+    },
+    {
+      "id": "KOR",
+      "name": "Korea Selatan",
+      "region": "Asia Timur",
+      "status": 200,
+      "complete": true,
+      "revision": "b680e395fda05784e11fa4496dc610196e0f434650485e2b93521ddfcd42a3f5",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Korea Selatan di Asia Timur",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://www.korea.net/koreanet/fileDownload?fileUrl=pdfdata%2F2023%2F04%2F2023FactsaboutKorea_en.pdf#page=17"
+            },
+            {
+              "label": "Bahasa",
+              "source": "https://www.korea.net/AboutKorea/OverviewofKorea"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.korea.net/koreanet/fileDownload?fileUrl=pdfdata%2F2023%2F04%2F2023FactsaboutKorea_en.pdf#page=17"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Paviliun jamuan di Gyeongbokgung",
+          "source": "https://english.visitseoul.net/PalaceArea/GyeongbokgungPalace/ENN000608",
+          "referenceLocation": "https://data.seoul.go.kr/dataList/OA-21256/S/1/datasetView.do"
+        },
+        {
+          "id": "budaya",
+          "title": "Pergantian penjaga di gerbang istana",
+          "source": "https://english.visitseoul.net/culture/Changing-of-the-Royal-Guard-at-Gyeongbokgung-Palace-en_/8256"
+        },
+        {
+          "id": "frasa",
+          "title": "Mengucapkan terima kasih",
+          "source": "https://www.korean.go.kr/attachFile/edu/forein03.pdf#page=3",
+          "phraseLanguage": "ko"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/KOR/gyeonghoeru.webp",
+          "author": "Suohros",
+          "source": "https://commons.wikimedia.org/wiki/File:Gyeonghoeru_Pavilion_at_Gyeongbokgung_Palace.jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "file": "/landing/profile/photos/KOR/gwanghwamun.webp",
+          "author": "Tristan Surtel",
+          "source": "https://commons.wikimedia.org/wiki/File:Gwanghwamun,_Gyeongbokgung.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/KOR/penjaga-istana.webp",
+          "author": "Stevenliuyi",
+          "source": "https://commons.wikimedia.org/wiki/File:Royal_Guard_Changing_Ceremony_at_Gyeongbokgung.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "PRK",
+      "name": "Korea Utara",
+      "region": "Asia Timur",
+      "status": 200,
+      "complete": true,
+      "revision": "d73bfce3e78a4dfa684ed2533187e11670c70ceba4e8a0aa5d551c1eea971538",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Korea Utara di Asia Timur",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/kp.html"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/kp.html"
+            },
+            {
+              "label": "Warisan Dunia",
+              "source": "https://whc.unesco.org/en/list/1278"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dua penanda kota lama Kaesong",
+          "source": "https://whc.unesco.org/en/list/1278",
+          "referenceLocation": "https://whc.unesco.org/en/list/1278/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Raengmyon dalam mangkuk kuningan",
+          "source": "https://ich.unesco.org/en/Decisions/17.com/7.b.6"
+        },
+        {
+          "id": "frasa",
+          "title": "Sapaan resmi saat berkenalan",
+          "source": "https://web.mit.edu/pennjam/korean/college_korean/lesson_01.pdf#page=4",
+          "phraseLanguage": "ko"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/PRK/kota-kaesong.webp",
+          "author": "David Clayton Ellsworth",
+          "source": "https://commons.wikimedia.org/wiki/File:Kaesong_view.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/PRK/gerbang-namdae.webp",
+          "author": "David Stanley",
+          "source": "https://commons.wikimedia.org/wiki/File:Nam_Gate_in_Kaesong_(5063812320).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/PRK/raengmyon.webp",
+          "author": "Jan Engelhardt",
+          "source": "https://commons.wikimedia.org/wiki/File:Food_from_North_Korea_-_09_-_Pyongyang_Cold_Noodles.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "KWT",
+      "name": "Kuwait",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "472847159c2f41d6570eb79857f7ebc5929e3755a2bdbb0f8bc72fc5466b9b31",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Kuwait di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=155"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://e.gov.kw/sites/kgoEnglish/Forms/DastoorKuwaity.pdf#page=17"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.cbk.gov.kw/en/banknotes-and-coins/banknotes/introduction"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Garis pondasi di Pulau Failaka",
+          "source": "https://whc.unesco.org/en/tentativelists/6800/",
+          "referenceLocation": "https://whc.unesco.org/en/tentativelists/6800/"
+        },
+        {
+          "id": "budaya",
+          "title": "Benda kecil yang menyeberangi Teluk",
+          "source": "https://whc.unesco.org/en/tentativelists/6800/"
+        },
+        {
+          "id": "frasa",
+          "title": "Membuka percakapan dengan salam",
+          "source": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+          "phraseLanguage": "ar"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/KWT/failaka-hero.webp",
+          "author": "Kishore R Sudarsan",
+          "source": "https://commons.wikimedia.org/wiki/File:Archeological_site_of_Failaka,Kuwait.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/KWT/failaka-detail.webp",
+          "author": "Yacoup almahdi",
+          "source": "https://commons.wikimedia.org/wiki/File:Ancient_archaeological_sites_on_Failaka_Island_-_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "LAO",
+      "name": "Laos",
+      "region": "Asia Tenggara",
+      "status": 200,
+      "complete": true,
+      "revision": "25921a03dc62c80e231976aca57939650680ea2de675d3d9496403d785eecbd1",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Laos di Asia Tenggara",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://www.laocensus.gov.la/pdf/LAOS%20ITU-ITTLLDC%20Seminar%202023.pdf#page=3"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://kpl.gov.la/asean2024/en/pages/entering-laos.aspx"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari bukit Phou Si ke Wat Xieng Thong",
+          "source": "https://www.tourismlaos.org/northern-provinces/louangphabang-province/",
+          "referenceLocation": "https://whc.unesco.org/en/list/479/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Persembahan pagi di Luang Prabang",
+          "source": "https://www.tourismlaos.org/northern-provinces/louangphabang-province/"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa dalam bahasa Lao",
+          "source": "https://ncle.gov.la/%E0%BA%95%E0%BA%B4%E0%BA%94%E0%BA%95%E0%BB%8D%E0%BB%88",
+          "phraseLanguage": "lo"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/LAO/mekong-phou-si.webp",
+          "author": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Mountains_clouds_Mekong_and_dwellings_from_Mount_Phou_Si_at_sunrise_in_Luang_Prabang_Laos.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/LAO/wat-xieng-thong.webp",
+          "author": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/LAO/tak-bat.webp",
+          "author": "Christophe95",
+          "source": "https://commons.wikimedia.org/wiki/File:Alms_giving_ceremony_in_Luang_Prabang_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "LBN",
+      "name": "Lebanon",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "834b0d9923c33a6194b5cebd78987a95c77f0971b607ce9dafa2c88c6bd2842d",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Lebanon di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/lb.html"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari pelabuhan ke tembok benteng",
+          "source": "https://www.imarabe.org/sites/default/files/2025-06/photographing-lebanon-s-heritage-visitor-s-guide.pdf#page=18",
+          "referenceLocation": "https://geographic.org/geographic_names/name.php?c=lebanon&fid=3650&uni=-1162966"
+        },
+        {
+          "id": "budaya",
+          "title": "Roti pipih man’ouché",
+          "source": "https://ich.unesco.org/en/RL/al-manouche-an-emblematic-culinary-practice-in-lebanon-02000"
+        },
+        {
+          "id": "frasa",
+          "title": "Membuka percakapan di pasar",
+          "source": "https://www.lebanesearabicinstitute.com/hello-in-lebanese-arabic/",
+          "phraseLanguage": "ar-LB"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/LBN/byblos-port.webp",
+          "author": "© Vyacheslav Argenberg / www.vascoplanet.com",
+          "source": "https://commons.wikimedia.org/wiki/File:The_harbor_in_the_old_city_of_Byblos,_Lebanon.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/LBN/byblos-castle.webp",
+          "author": "© Vyacheslav Argenberg / www.vascoplanet.com",
+          "source": "https://commons.wikimedia.org/wiki/File:Byblos_Castle,_Byblos,_Lebanon.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/LBN/manakish.webp",
+          "author": "myahya",
+          "source": "https://commons.wikimedia.org/wiki/File:Manakish_Za%27atar.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/LBN/souk-old.webp",
+          "author": "Elgaard",
+          "source": "https://commons.wikimedia.org/wiki/File:ByblosOldSouk.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "MDV",
+      "name": "Maladewa",
+      "region": "Asia Selatan",
+      "status": 200,
+      "complete": true,
+      "revision": "6b7ee6799df3a82bbd9a1756deeb7dd4d4445bfd1280fbc893889cd18bb98f1d",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Maladewa di Asia Selatan",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/mv.html"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/mv.html"
+            },
+            {
+              "label": "Situs budaya",
+              "source": "https://whc.unesco.org/en/tentativelists/5812/"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari jalan Malé ke Hukuru Miskiy",
+          "source": "https://visitmaldives.com/index.php/en/experience/hirigaa-the-coral-stone-heritage-of-the-maldives",
+          "referenceLocation": "https://whc.unesco.org/en/tentativelists/5812/"
+        },
+        {
+          "id": "budaya",
+          "title": "Balok karang dan panel kayu",
+          "source": "https://whc.unesco.org/en/tentativelists/5812/"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih setelah dibantu",
+          "source": "https://www.jp.mdvmission.gov.mv/images/Visit-Maldives/destination-guide-2025-english.pdf#page=53",
+          "phraseLanguage": "dv"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/MDV/udara-male.webp",
+          "author": "Ibrahim Asad",
+          "source": "https://commons.wikimedia.org/wiki/File:Male_City_Aerial,_The_Capital_city_of_Maldives_-_panoramio.jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        },
+        {
+          "file": "/landing/profile/photos/MDV/hukuru-miskiy.webp",
+          "author": "Zairon",
+          "source": "https://commons.wikimedia.org/wiki/File:Male%27_Hukuru_Miskiy_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "/landing/profile/photos/MDV/panel-kayu.webp",
+          "author": "Xavier Romero-Frias",
+          "source": "https://commons.wikimedia.org/wiki/File:Friday_mosque_Male_woodcarving1981.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    {
+      "id": "MYS",
+      "name": "Malaysia",
+      "region": "Asia Tenggara",
+      "status": 200,
+      "complete": true,
+      "revision": "6906e4c4d256dd4929e8fdfb60fe8e30fbc373ea86991bad44a7074d379d2c44",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Malaysia di Asia Tenggara",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://www.kln.gov.my/web/fin_helsinki/post/federal-territory-day-hari-wilayah-persekutuan"
+            },
+            {
+              "label": "Bahasa nasional",
+              "source": "https://jac.gov.my/sites/default/files/documents/Federal%20Constitution.pdf#page=123"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.bnm.gov.my/currency"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari Dataran Merah ke Sungai Melaka",
+          "source": "https://whc.unesco.org/en/list/1223/",
+          "referenceLocation": "https://whc.unesco.org/en/list/1223/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Melihat rumah keluarga Chan",
+          "source": "https://www.babanyonyamuseum.com/a-house-museum/"
+        },
+        {
+          "id": "frasa",
+          "title": "Menanyakan kabar dalam bahasa Melayu",
+          "source": "https://prpm.dbp.gov.my/Cari1?d=175768&keyword=khabar",
+          "phraseLanguage": "ms"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/MYS/dataran-merah.webp",
+          "author": "Jerine Lay dan MrPanyGoff (karya turunan)",
+          "source": "https://commons.wikimedia.org/wiki/File:Dutch_Square_-_Malacca.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/MYS/sungai-melaka.webp",
+          "author": "Atlasmotor",
+          "source": "https://commons.wikimedia.org/wiki/File:Melaka_River.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/MYS/museum-baba-nyonya.webp",
+          "author": "Michael Coghlan",
+          "source": "https://commons.wikimedia.org/wiki/File:Inside_the_Baba_and_Nyonya_Heritage_Museum.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    {
+      "id": "MNG",
+      "name": "Mongolia",
+      "region": "Asia Timur",
+      "status": 200,
+      "complete": true,
+      "revision": "3ed3593b4d742cbacc89a77b80ebfe0ca2654a8b636e000af8125fa4528b863f",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Mongolia di Asia Timur",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/mn.html"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://investmongolia.gov.mn/regional-logistics-hub/"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/mn.html"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Jejak Karakorum di Lembah Orkhon",
+          "source": "https://whc.unesco.org/en/list/1081/",
+          "referenceLocation": "https://whc.unesco.org/en/list/1081/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Dua dawai dan kepala kuda",
+          "source": "https://ich.unesco.org/en/RL/traditional-music-of-the-morin-khuur-00068?RL=00068&lang=en"
+        },
+        {
+          "id": "frasa",
+          "title": "Sapaan untuk pertemuan pertama",
+          "source": "https://files.peacecorps.gov/multimedia/audio/languagelessons/mongolia/MN_Mongolian_Language_Lessons.pdf#page=5",
+          "phraseLanguage": "mn-Cyrl"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/MNG/lembah-orkhon.webp",
+          "author": "Jonashtand",
+          "source": "https://commons.wikimedia.org/wiki/File:202408_Orkhon_Valley_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/MNG/kuil-lavrin.webp",
+          "author": "Brücke-Osteuropa",
+          "source": "https://commons.wikimedia.org/wiki/File:Erdene_Zuu_1.JPG",
+          "license": "Domain publik menurut pernyataan fotografer",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Erdene_Zuu_1.JPG#Licensing"
+        },
+        {
+          "file": "/landing/profile/photos/MNG/morin-khuur.webp",
+          "author": "Quintin Soloviev",
+          "source": "https://commons.wikimedia.org/wiki/File:Morin_Khuur_performance_in_Ulaanbaatar.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "MMR",
+      "name": "Myanmar",
+      "region": "Asia Tenggara",
+      "status": 200,
+      "complete": true,
+      "revision": "8d38dafef92db99dde24a4f3e13b9bb226e0e149de11bed7ac19ad04638fc109",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Myanmar di Asia Tenggara",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/mm.html"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://icj-web.leman.un-icc.cloud/sites/default/files/case-related/178/178-20230824-wri-01-00-en.pdf#page=41"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/mm.html"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Candi-candi di tikungan Ayeyarwady",
+          "source": "https://whc.unesco.org/en/list/1588/",
+          "referenceLocation": "https://whc.unesco.org/en/list/1588/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Dari bilah bambu ke wadah berlapis lak",
+          "source": "https://mdn.gov.mm/en/bagan-lacquerware-draws-strong-interest-travelers"
+        },
+        {
+          "id": "frasa",
+          "title": "Sapaan formal dalam bahasa Myanmar",
+          "source": "https://seasite.niu.edu/Burmese/Beginning/Blesson_1/glossary1/Gretting.htm",
+          "phraseLanguage": "my"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/MMR/dataran-bagan.webp",
+          "author": "© Vyacheslav Argenberg",
+          "source": "https://commons.wikimedia.org/wiki/File:Old_Bagan%2C_Myanmar%2C_Bagan_plains_at_sunset.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/MMR/candi-ananda.webp",
+          "author": "Christophe95",
+          "source": "https://commons.wikimedia.org/wiki/File:Ananda_Temple_from_Minochantha.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/MMR/pernis-bagan.webp",
+          "author": "Gerd Eichmann",
+          "source": "https://commons.wikimedia.org/wiki/File:New_Bagan-U_Ba_Nyein-Lacquerware-36-2006-gje.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "NPL",
+      "name": "Nepal",
+      "region": "Asia Selatan",
+      "status": 200,
+      "complete": true,
+      "revision": "9e4c646dd83272015dc1fba065d993fb36ca261a84b2ff37f6e841dbffdd1314",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Nepal di Asia Selatan",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/np.html"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/np.html"
+            },
+            {
+              "label": "Warisan dunia",
+              "source": "https://whc.unesco.org/en/list/121/maps/"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari Hanuman Dhoka ke Kumari Ghar",
+          "source": "https://trade.ntb.gov.np/tourist-destination/around-kathmandu/",
+          "referenceLocation": "https://whc.unesco.org/en/list/121/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Kereta Indra Jatra di kota lama",
+          "source": "https://ntb.gov.np/en/indra-jatra"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa saat bertemu tuan rumah",
+          "source": "https://trade.ntb.gov.np/travel-essentials/cultural-etiquette/",
+          "phraseLanguage": "ne"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/NPL/durbar-kathmandu.webp",
+          "author": "Bikash Darai",
+          "source": "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square,_Kathmandu,_Nepal.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/NPL/kumari-ghar.webp",
+          "author": "Faj2323",
+          "source": "https://commons.wikimedia.org/wiki/File:Kumari_Ghar,_Kathmandu_Durbar_Square.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/NPL/indra-jatra.webp",
+          "author": "Abhishek Singh",
+          "source": "https://commons.wikimedia.org/wiki/File:In_all_its_hues_-_The_Indra_Jatra_-_Flickr_-_askmeaks.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    {
+      "id": "OMN",
+      "name": "Oman",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "0ee3d69c07261c0f53a60f5c1eac05593287b66ac967e3faca3177edcc105a65",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Oman di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://www.fm.gov.om/en/about-oman/state/key-facts/"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://www.fm.gov.om/en/about-oman/state/key-facts/"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.fm.gov.om/en/about-oman/state/key-facts/"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari dasar batu ke menara tanah",
+          "source": "https://whc.unesco.org/en/list/433/",
+          "referenceLocation": "https://whc.unesco.org/en/list/0433/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Gerabah dari bengkel Bahla",
+          "source": "https://visitoman.om/en/destination/bahla-6/bahla"
+        },
+        {
+          "id": "frasa",
+          "title": "Buka percakapan di pasar",
+          "source": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+          "phraseLanguage": "ar"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/OMN/bahla-town.webp",
+          "author": "Christoph Strässler",
+          "source": "https://commons.wikimedia.org/wiki/File:View_of_Bahla.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/OMN/bahla-fort.webp",
+          "author": "Fabio Achilli",
+          "source": "https://commons.wikimedia.org/wiki/File:Bahla_Fort_-_Oman.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/OMN/bahla-pottery.webp",
+          "author": "Bernhard Dunst",
+          "source": "https://commons.wikimedia.org/wiki/File:Dunst_Oman_scan0509.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "PAK",
+      "name": "Pakistan",
+      "region": "Asia Selatan",
+      "status": 200,
+      "complete": true,
+      "revision": "cea7d4896f99ea30e5e6228734b2dd2042b6bc7a0f9a98ed28d27149d6049a4b",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Pakistan di Asia Selatan",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/pk.html"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/pk.html"
+            },
+            {
+              "label": "Warisan dunia",
+              "source": "https://whc.unesco.org/en/list/171"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari pelataran benteng ke kolam Shalamar",
+          "source": "https://whc.unesco.org/en/list/171/",
+          "referenceLocation": "https://whc.unesco.org/en/list/171/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Mengamati panel hias di dinding",
+          "source": "https://walledcitylahore.gop.pk/picture-wall/"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih setelah mendapat petunjuk",
+          "source": "https://www.rekhtadictionary.com/meaning-of-shukriya?lang=ur",
+          "phraseLanguage": "ur"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/PAK/gerbang-alamgiri.webp",
+          "author": "Muhammad Umair Mirza",
+          "source": "https://commons.wikimedia.org/wiki/File:Alamgiri_Gate_of_Lahore_Fort_from_Huzuri_Bagh,_Lahore.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "/landing/profile/photos/PAK/taman-shalamar.webp",
+          "author": "Farhaj124",
+          "source": "https://commons.wikimedia.org/wiki/File:Shalimar_Garden_Lahore.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/PAK/picture-wall.webp",
+          "author": "Azhar",
+          "source": "https://commons.wikimedia.org/wiki/File:Lahore_Fort%27s_Picture_Wall.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "PSE",
+      "name": "Palestina",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "897b5ba2be127545dc6e23f5e48b9f2f42ba7c962adfaeb1b17557ea403a9e36",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Palestina di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Bahasa resmi menurut Undang-Undang Dasar",
+              "source": "https://tscc.pna.ps/en/pages?id=palestinian_basic_law"
+            },
+            {
+              "label": "Warisan Dunia",
+              "source": "https://whc.unesco.org/en/list/1687"
+            },
+            {
+              "label": "Warisan budaya takbenda",
+              "source": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722?RL=01722"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Membaca lapisan batu di Tell es-Sultan",
+          "source": "https://whc.unesco.org/en/list/1687",
+          "referenceLocation": "https://whc.unesco.org/en/list/1687/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Mengenal sulam tatreez lewat thob",
+          "source": "https://www.metmuseum.org/de/perspectives/tatreez-in-time"
+        },
+        {
+          "id": "frasa",
+          "title": "Terima kasih setelah mendengar penjelasan",
+          "source": "https://www-cdn.najah.edu/media/filer_public/1f/89/1f89463b-6b57-4eec-bbd6-8011c2dc89cc/guidebook_2022.pdf#page=10",
+          "phraseLanguage": "ar-PS"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/PSE/tell-es-sultan.webp",
+          "author": "Reinhard Dietrich",
+          "source": "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg",
+          "license": "Domain publik (dilepas oleh fotografer)",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tell_es-Sultan.jpg#Licensing"
+        },
+        {
+          "file": "/landing/profile/photos/PSE/penggalian-yerikho-1930an.webp",
+          "author": "American Colony (Jerusalem), Photo Department / Library of Congress",
+          "source": "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg",
+          "license": "Domain publik di AS",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ancient_Jericho_excavation._The_city_wall_showing_Mt._Temptation_LOC_matpc.04114.jpg#Licensing"
+        },
+        {
+          "file": "/landing/profile/photos/PSE/thob-mini-betlehem.webp",
+          "author": "The Metropolitan Museum of Art",
+          "source": "https://www.metmuseum.org/art/collection/search/86125",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
+    },
+    {
+      "id": "QAT",
+      "name": "Qatar",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "73198d2334e940dbf765bd6f6d89fb23d258de3e02f7fbdcda5f169a32835e31",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Qatar di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://mofa.gov.qa/en/state-of-qatar/Key-Facts-and-Information/general-information"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://mofa.gov.qa/en/state-of-qatar/Key-Facts-and-Information/general-information"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://mofa.gov.qa/en/state-of-qatar/Key-Facts-and-Information/general-information"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Membaca jejak kota pesisir",
+          "source": "https://qm.org.qa/en/visit/heritage-sites/al-zubarah/",
+          "referenceLocation": "https://whc.unesco.org/en/list/1402/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Jejak para penyelam mutiara",
+          "source": "https://qm.org.qa/en/visit/heritage-sites/al-zubarah/"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyambut teman bertemu di pasar",
+          "source": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
+          "phraseLanguage": "ar"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/QAT/zubarah-fort.webp",
+          "author": "Ray4287",
+          "source": "https://commons.wikimedia.org/wiki/File:Al_Zubarah_Fort.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/QAT/zubarah-ruins.webp",
+          "author": "Vincent van Zeijst",
+          "source": "https://commons.wikimedia.org/wiki/File:Qatar,_Zubarah_(10),_ruined_city.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/QAT/qatar-dhow.webp",
+          "author": "StellarD",
+          "source": "https://commons.wikimedia.org/wiki/File:Corniche_Doha_Qatar.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/QAT/qatar-souq.webp",
+          "author": "Arifdoha",
+          "source": "https://commons.wikimedia.org/wiki/File:Souq_Waqif1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "SGP",
+      "name": "Singapura",
+      "region": "Asia Tenggara",
+      "status": 200,
+      "complete": true,
+      "revision": "86fb5efa5f7ac3a1463a5360b4f0ae7525aad93046ac983d9e5cbfa7e36bb1c9",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Singapura di Asia Tenggara",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Bahasa resmi",
+              "source": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-&ViewType=Within"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://sso.agc.gov.sg/Act/CA1967?ProvIds=pr11-"
+            },
+            {
+              "label": "Warisan dunia",
+              "source": "https://whc.unesco.org/en/list/1483/"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Singgah di Bandstand",
+          "source": "https://sbg.nparks.gov.sg/attractions/heritage-trees-and-landscapes/",
+          "referenceLocation": "https://whc.unesco.org/en/list/1483/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Makan di hawker centre",
+          "source": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih setelah memesan",
+          "source": "https://www.nhb.gov.sg/~/media/nhb/files/sharedhtml/whos_your_neighbour.pdf?la=en#page=13",
+          "phraseLanguage": "ms"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/SGP/botanic-gardens.webp",
+          "author": "Calvin Teo",
+          "source": "https://commons.wikimedia.org/wiki/File:Bandstand,_Singapore_Botanic_Gardens_-_20060805.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/SGP/maxwell.webp",
+          "author": "Bahnfrend",
+          "source": "https://commons.wikimedia.org/wiki/File:Maxwell_Food_Centre,_2024_(06).jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "CYP",
+      "name": "Siprus",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "47444f4b42093741265972145b65df507e34c4425564faf69e6088ae3dc03539",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Siprus di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+            },
+            {
+              "label": "Bahasa resmi Republik Siprus",
+              "source": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+            },
+            {
+              "label": "Mata uang Republik Siprus",
+              "source": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Membaca lantai mosaik Kato Paphos",
+          "source": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/pafos-paphos-mosaics/",
+          "referenceLocation": "https://whc.unesco.org/en/list/79/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Menyulam pola renda Lefkara",
+          "source": "https://ich.unesco.org/doc/src/ITH-09-4.COM-CONF.209-13-Rev.2-EN.pdf#page=48"
+        },
+        {
+          "id": "frasa",
+          "title": "Mengucapkan selamat pagi di Lefkara",
+          "source": "https://visit-cy.com/guides/useful-greek-phrases-for-your-cyprus-trip",
+          "phraseLanguage": "el"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/CYP/paphos.webp",
+          "author": "Nikodem Nijaki",
+          "source": "https://commons.wikimedia.org/wiki/File:Archaeological_Park_Paphos_Cyprus_08.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/CYP/mosaic.webp",
+          "author": "Punteador",
+          "source": "https://commons.wikimedia.org/wiki/File:Paphos_%E2%80%93_House_of_Dionysos,_Four_Seasons_mosaic.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/CYP/lace.webp",
+          "author": "Cyprus Tourism CH",
+          "source": "https://commons.wikimedia.org/wiki/File:Lefkara_lace.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/CYP/lefkara.webp",
+          "author": "Serhio Magpie",
+          "source": "https://commons.wikimedia.org/wiki/File:Bystreet_in_Pano_Lefkara.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "LKA",
+      "name": "Sri Lanka",
+      "region": "Asia Selatan",
+      "status": 200,
+      "complete": true,
+      "revision": "ff199c52834e9b87a90bc4f15788a150080712665e50b39423303991b22b7980",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Sri Lanka di Asia Selatan",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota legislatif",
+              "source": "https://data.un.org/legacy/en/iso/lk.html"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/lk.html"
+            },
+            {
+              "label": "Warisan dunia",
+              "source": "https://whc.unesco.org/en/list/451/"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Menyusuri benteng di tepi karang",
+          "source": "https://whc.unesco.org/document/180038#page=3",
+          "referenceLocation": "https://ungegn.un.org/dashboard/cities/details?id=3161"
+        },
+        {
+          "id": "budaya",
+          "title": "Beranda di balik dinding benteng",
+          "source": "https://whc.unesco.org/en/list/451/"
+        },
+        {
+          "id": "frasa",
+          "title": "Sapaan di pintu masuk",
+          "source": "https://languagesdept.gov.lk/web/images/PDF/2020/Trilingual_Dictionary.pdf#page=57",
+          "phraseLanguage": "si"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/LKA/pesisir-galle.webp",
+          "author": "Eleleleven from Bielefeld, Deutschland",
+          "source": "https://commons.wikimedia.org/wiki/File:Festung_Galle_(25608031820).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        {
+          "file": "/landing/profile/photos/LKA/mercusuar-galle.webp",
+          "author": "shankar s. from Dubai, united arab emirates",
+          "source": "https://commons.wikimedia.org/wiki/File:Galle_Fort_Lighthouse_(7567621712).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "/landing/profile/photos/LKA/beranda-galle.webp",
+          "author": "Jérôme Decq from Boulogne-Billancourt, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ades_de_Galle_(8412667594).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    {
+      "id": "SYR",
+      "name": "Suriah",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "d69ae3c2cf8d05cb727ed3194e214e4bf4bf1f20bd4f091fc88273388f704e02",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Suriah di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/sy.html"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/sy.html"
+            },
+            {
+              "label": "Warisan dunia",
+              "source": "https://whc.unesco.org/en/list/20"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Halaman di pusat kota tua",
+          "source": "https://whc.unesco.org/en/list/20",
+          "referenceLocation": "https://whc.unesco.org/en/list/20/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Membentuk kaca dengan tiupan",
+          "source": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih setelah bertanya",
+          "source": "https://media.vsb.bc.ca/docs/758c406d-7f21-4a8f-b7f7-b94cc559a502_Syrian%20Refugees%20-%20A%20Guide%20for%20Educators%20%28PowerPoint%20Without%20Sound%20-%20June%2028%29_1.pdf#page=31",
+          "phraseLanguage": "ar-SY"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/SYR/umayyad.webp",
+          "author": "© Vyacheslav Argenberg / www.vascoplanet.com",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Umayyad_Mosque,_Courtyard,_Damascus,_Syria.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/SYR/azem.webp",
+          "author": "Bassel Khabbaz",
+          "source": "https://commons.wikimedia.org/wiki/File:Azm_Palace_-_Damascus,_Syria.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/SYR/glassblower.webp",
+          "author": "Tmnadili",
+          "source": "https://commons.wikimedia.org/wiki/File:Damascene_glass_blower_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/SYR/syria-souk.webp",
+          "author": "Martijn.Munneke",
+          "source": "https://commons.wikimedia.org/wiki/File:Souq_al-Hamidiyya_(2957712899).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
+    },
+    {
+      "id": "TJK",
+      "name": "Tajikistan",
+      "region": "Asia Tengah",
+      "status": 200,
+      "complete": true,
+      "revision": "17dac0241362156b9888b64325fd2ec10c5aa3d4c938b17d538c55784303c611",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Tajikistan di Asia Tengah",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/tj.html"
+            },
+            {
+              "label": "Bahasa negara",
+              "source": "https://www.mfa.tj/en/main/view/70/constitution-of-the-republic-of-tajikistan"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/tj.html"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Membaca jejak Sarazm",
+          "source": "https://whc.unesco.org/en/decisions/2635/",
+          "referenceLocation": "https://open.unep.org/docs/gef/PIR/3211_PIR_UNEP_2024_Tajikistan_IMP_BS.pdf#page=38"
+        },
+        {
+          "id": "budaya",
+          "title": "Oshi palav untuk makan bersama",
+          "source": "https://ich.unesco.org/en/Decisions/11.COM/10.b.33"
+        },
+        {
+          "id": "frasa",
+          "title": "Membuka percakapan di pasar",
+          "source": "https://folkways.today/tajik-talking-phrasebook/",
+          "phraseLanguage": "tg-Cyrl"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/TJK/sarazm-lead.webp",
+          "author": "Zack Knowles",
+          "source": "https://commons.wikimedia.org/wiki/File:Excavation_at_ancient_city_of_sarazm_-_panoramio.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/TJK/sarazm-pottery.webp",
+          "author": "© Marie-Lan Nguyen / Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Cylinder_seal_cow_MNAT_SZM211.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/TJK/tajik-osh.webp",
+          "author": "Brian Harrington Spier",
+          "source": "https://commons.wikimedia.org/wiki/File:Tajik_plov.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/TJK/panjakent-market.webp",
+          "author": "Шухрат Саъдиев",
+          "source": "https://commons.wikimedia.org/wiki/File:City_Market_in_Panjakent_1.jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
+    },
+    {
+      "id": "THA",
+      "name": "Thailand",
+      "region": "Asia Tenggara",
+      "status": 200,
+      "complete": true,
+      "revision": "d00100b7cc9d1bc690040560f931eebfd7eb9506494cd15124cefe44edf6a123",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Thailand di Asia Tenggara",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://thailand.go.th/page/capital-city"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://tica-thaigov.mfa.go.th/en/content/40485-about-thailand"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.boi.go.th/index.php?language=en&page=demographic"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari stupa kerajaan ke Wat Mahathat",
+          "source": "https://www.tourismthailand.org/Articles/nine-temples-in-ayutthaya-exotic-pilgrimage-in-the-historical-city",
+          "referenceLocation": "https://whc.unesco.org/en/list/576/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Air dan doa dalam Songkran",
+          "source": "https://ichcourier.unesco-ichcap.org/board.es?act=view&bid=A102&list_no=697&mid=a10501000000"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa dalam bahasa Thai",
+          "source": "https://www.thailandfoundation.or.th/wp-content/uploads/2025/05/5-Demographics-of-Thailand.pdf#page=15",
+          "phraseLanguage": "th"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/THA/wat-phra-si-sanphet.webp",
+          "author": "Ananyut Maneechan",
+          "source": "https://commons.wikimedia.org/wiki/File:Wat_Phra_Si_Sanphet_Ayutthaya,_Thailand.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/THA/wat-mahathat.webp",
+          "author": "Mufaddal Abdul Hussain",
+          "source": "https://commons.wikimedia.org/wiki/File:Stone_Buddha_covered_in_tree_roots.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "/landing/profile/photos/THA/songkran-ayutthaya.webp",
+          "author": "JJ Harrison",
+          "source": "https://commons.wikimedia.org/wiki/File:Songkran_1_-_Ayutthaya.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "TLS",
+      "name": "Timor-Leste",
+      "region": "Asia Tenggara",
+      "status": 200,
+      "complete": true,
+      "revision": "56c3837bd7d0674543b2d3156cc88e4d83d460c943620f519743be830fc66fb1",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Timor-Leste di Asia Tenggara",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://asean.org/timor-leste/"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://timor-leste.gov.tl/?lang=en&p=547"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://timor-leste.gov.tl/?lang=en&p=547"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Cristo Rei di ujung Tanjung Fatucama",
+          "source": "https://timorleste.tl/destinations/cristo-rei",
+          "referenceLocation": "https://mapcarta.com/W169377633"
+        },
+        {
+          "id": "budaya",
+          "title": "Membaca motif kain tais",
+          "source": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688"
+        },
+        {
+          "id": "frasa",
+          "title": "Salam pagi dalam bahasa Tetun",
+          "source": "https://dilipe.dfa.gov.ph/images/2017/EmbNews/Jan/30/NLJan-Jun2016.pdf#page=29",
+          "phraseLanguage": "tet"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/TLS/cristo-rei.webp",
+          "author": "Naval Surface Warriors",
+          "source": "https://commons.wikimedia.org/wiki/File:Cristo_Rei_of_Dili%2C_Timor-Leste.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/TLS/areia-branca.webp",
+          "author": "Philip Nalangan",
+          "source": "https://commons.wikimedia.org/wiki/File:Areia_Branca_Dili_Timor_Leste_2.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/TLS/menenun-tais.webp",
+          "author": "molly+",
+          "source": "https://commons.wikimedia.org/wiki/File:Tais_weaving.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    {
+      "id": "TUR",
+      "name": "Turki",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "83b29af13c25b56f714ad55a797cfcc95c284caa2847900c567166cdc91cac81",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Turki di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Istanbul dari seberang perairan",
+          "source": "https://whc.unesco.org/en/list/356",
+          "referenceLocation": "https://whc.unesco.org/en/list/0356/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Dari halaman masjid ke pasar tertutup",
+          "source": "https://goturkiye.com/routes/2-day-itinerary-istanbul-historic-peninsula"
+        },
+        {
+          "id": "frasa",
+          "title": "Sapa sebelum bertanya",
+          "source": "https://dictionary.cambridge.org/us/dictionary/english-turkish/hello",
+          "phraseLanguage": "tr"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/TUR/feri-kadikoy.webp",
+          "author": "Tarik Kaan Muslu",
+          "source": "https://commons.wikimedia.org/wiki/File:Sehir_Hatlari_ferry_Kadikoy_on_the_Bosphorus,_Istanbul_-_Tarik_Kaan_Muslu.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "/landing/profile/photos/TUR/istanbul-galata.webp",
+          "author": "© José Luiz Bernardes Ribeiro",
+          "source": "https://commons.wikimedia.org/wiki/File:View_of_Hagia_Sophia_and_the_Blue_Mosque_from_the_Galata_Tower_(1).jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "file": "/landing/profile/photos/TUR/kapali-carsi.webp",
+          "author": "Pamukova Haber",
+          "source": "https://commons.wikimedia.org/wiki/File:Kapal%C4%B1_%C3%87ar%C5%9F%C4%B1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "id": "TKM",
+      "name": "Turkmenistan",
+      "region": "Asia Tengah",
+      "status": 200,
+      "complete": true,
+      "revision": "6fce41dcc22e4bdfa6ecc01ff67cd95d757143994d4867e437d23d280ae68edd",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Turkmenistan di Asia Tengah",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://data.un.org/legacy/en/iso/tm.html"
+            },
+            {
+              "label": "Bahasa negara",
+              "source": "https://www.mfa.gov.tm/en/articles/2"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://data.un.org/legacy/en/iso/tm.html"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Merv, kota demi kota",
+          "source": "https://whc.unesco.org/document/154517",
+          "referenceLocation": "https://whc.unesco.org/en/list/886/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Pola berulang pada karpet Turkmen",
+          "source": "https://ich.unesco.org/en/Decisions/14.COM/10.b.39"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa di sela deretan karpet",
+          "source": "https://files.peacecorps.gov/multimedia/audio/languagelessons/turkmenistan/TK_Turkmen_Language_Lessons.pdf#page=4",
+          "phraseLanguage": "tk-Latn"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/TKM/merv-lead.webp",
+          "author": "Peretz Partensky",
+          "source": "https://commons.wikimedia.org/wiki/File:Sultan_Sanjar_mausoleum.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/TKM/merv-fort.webp",
+          "author": "Dr. Alexey Yakovlev",
+          "source": "https://commons.wikimedia.org/wiki/File:Greater_Kyz_Kala,_Merv,_Turkmenistan_2019_02.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/TKM/turkmen-carpet.webp",
+          "author": "John Pavelka",
+          "source": "https://commons.wikimedia.org/wiki/File:Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_(42327961882).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/TKM/turkmen-bazaar.webp",
+          "author": "David Stanley",
+          "source": "https://commons.wikimedia.org/wiki/File:Tolkuchka_Bazaar_in_Ashgabat.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
+    },
+    {
+      "id": "ARE",
+      "name": "Uni Emirat Arab",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "b5ce4e00969975f95ab9a61f7ab70b18950bcec95c880b23c9e10d043754e6ff",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Uni Emirat Arab di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://u.ae/en/about-the-uae/fact-sheet"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://u.ae/en/about-the-uae/fact-sheet"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://u.ae/en/about-the-uae/fact-sheet"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Ikuti jalur di bawah palem",
+          "source": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/free-things-to-do-al-ain",
+          "referenceLocation": "https://whc.unesco.org/en/list/1343/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Membagi air di kebun",
+          "source": "https://ich.unesco.org/en/RL/al-aflaj-traditional-irrigation-network-system-in-the-uae-oral-traditions-knowledge-and-skills-of-construction-maintenance-and-equitable-water-distribution-01577"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih setelah dibantu",
+          "source": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
+          "phraseLanguage": "ar"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/ARE/al-ain-irrigation.webp",
+          "author": "Okhtyartist",
+          "source": "https://commons.wikimedia.org/wiki/File:Date_palm_tree_irrigation.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/ARE/al-ain-palm.webp",
+          "author": "traveljunction",
+          "source": "https://commons.wikimedia.org/wiki/File:Date_farm_in_the_Al_Ain_Oasis,_United_Arab_Emirates_(16428891009).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "file": "/landing/profile/photos/ARE/al-ain-falaj.webp",
+          "author": "Sarkar.abhik",
+          "source": "https://commons.wikimedia.org/wiki/File:Falaj_irrigation_system_at_Al_Ain_Oasis.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "UZB",
+      "name": "Uzbekistan",
+      "region": "Asia Tengah",
+      "status": 200,
+      "complete": true,
+      "revision": "14810fe29e8720c43e1baf5a3bd9ec0fc363fdaa2dc673578dab66852042fdd1",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Uzbekistan di Asia Tengah",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://constitution.uz/en/clause"
+            },
+            {
+              "label": "Bahasa negara",
+              "source": "https://constitution.uz/en/clause"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://constitution.uz/en/clause"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari Registan ke Bibi-Khanym",
+          "source": "https://whc.unesco.org/en/list/603",
+          "referenceLocation": "https://whc.unesco.org/en/list/603/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Palov sebagai suguhan bersama",
+          "source": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa sebelum membeli roti",
+          "source": "https://43session.unesco.uz/samarkand2025/files/guidebook_compressed.pdf#page=71",
+          "phraseLanguage": "uz-Latn"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/UZB/registan.webp",
+          "author": "Benjamin Goetzinger",
+          "source": "https://commons.wikimedia.org/wiki/File:Registan_square,_Samarkand,_Uzbekistan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/UZB/bibi-khanym.webp",
+          "author": "Bgag",
+          "source": "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque,_Samarkand.jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "file": "/landing/profile/photos/UZB/palov-samarkand.webp",
+          "author": "Farsizabon",
+          "source": "https://commons.wikimedia.org/wiki/File:Samarkand_palov.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/UZB/bazar-siyob.webp",
+          "author": "Yoshi Canopus",
+          "source": "https://commons.wikimedia.org/wiki/File:Samarkand_naan_at_Siyob_Bazaar.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "id": "VNM",
+      "name": "Vietnam",
+      "region": "Asia Tenggara",
+      "status": 200,
+      "complete": true,
+      "revision": "bb9634a74287e686df4a5ab56058dee0398177b3d459e2ed5d13230609b6e646",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Vietnam di Asia Tenggara",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=269"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://assets.publishing.service.gov.uk/media/6a3a740deaee00074150f25f/Vietnam_Toponymic_Factfile.pdf#page=1"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=269"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Jembatan beratap Chùa Cầu",
+          "source": "https://hoianheritage.danang.gov.vn/en/specialised-exchanges/research-exchange/information-on-the-restoration-results-of-the-japanese-covered-bridge-hoi-an-12.html",
+          "referenceLocation": "https://whc.unesco.org/en/list/948/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Lampion pada malam festival",
+          "source": "https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/"
+        },
+        {
+          "id": "frasa",
+          "title": "Berterima kasih saat bertanya arah",
+          "source": "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers/",
+          "phraseLanguage": "vi"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/VNM/thu-bon.webp",
+          "author": "© Steffen Schmitz (Carschten) / Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-01.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/VNM/chua-cau.webp",
+          "author": "Chainwit.",
+          "source": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_03.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/VNM/toko-lampion.webp",
+          "author": "Christophe95",
+          "source": "https://commons.wikimedia.org/wiki/File:Lantern_Shop_in_Hoi_An_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "YEM",
+      "name": "Yaman",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "630ee654b2d1f3261a24384ca301cd3879068e5f3a32e6af934f2a1da448224e",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Yaman di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Bahasa resmi",
+              "source": "https://sherloc.unodc.org/cld/uploads/res/document/a/Constitution_of_The_Republic_of_Yemen_2001.pdf#page=2"
+            },
+            {
+              "label": "Warisan alam",
+              "source": "https://whc.unesco.org/en/list/1263/"
+            },
+            {
+              "label": "Warisan budaya",
+              "source": "https://whc.unesco.org/en/list/385/"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Rumah yang menjulang dari gang",
+          "source": "https://whc.unesco.org/en/list/385/",
+          "referenceLocation": "https://whc.unesco.org/en/list/0385/maps/"
+        },
+        {
+          "id": "budaya",
+          "title": "Cahaya dari jendela qamariya",
+          "source": "https://folkculturebh.org/en/index.php?id=1134&issue=54&page=article"
+        },
+        {
+          "id": "frasa",
+          "title": "Menyapa pada pagi hari",
+          "source": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+          "phraseLanguage": "ar"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/YEM/sanaa-rooftops.webp",
+          "author": "Jtamad",
+          "source": "https://commons.wikimedia.org/wiki/File:OldtownSanaa.JPG",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/YEM/sanaa-gate.webp",
+          "author": "Okansoyluturk",
+          "source": "https://commons.wikimedia.org/wiki/File:Bab_al-Yaman_-_Yemen_-_Sana%27a.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/YEM/sanaa-window.webp",
+          "author": "Rod Waddington",
+          "source": "https://commons.wikimedia.org/wiki/File:Sanaa_Window,_Yemen_(10716059805).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    {
+      "id": "JOR",
+      "name": "Yordania",
+      "region": "Asia Barat",
+      "status": 200,
+      "complete": true,
+      "revision": "95cbf6cbd4317f7cb7cd7d7041fcae34207b7b3bcb7a5672dbc14bb53e3c1475",
+      "topics": [
+        {
+          "id": "geografi",
+          "title": "Yordania di Asia Barat",
+          "source": "https://unstats.un.org/unsd/methodology/m49/",
+          "facts": [
+            {
+              "label": "Ibu kota",
+              "source": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance"
+            },
+            {
+              "label": "Bahasa resmi",
+              "source": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance"
+            },
+            {
+              "label": "Mata uang",
+              "source": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance"
+            }
+          ]
+        },
+        {
+          "id": "tempat",
+          "title": "Dari Siq ke muka Al-Khazneh",
+          "source": "https://whc.unesco.org/en/list/326/",
+          "referenceLocation": "https://whc.unesco.org/document/218288#page=2"
+        },
+        {
+          "id": "budaya",
+          "title": "Berbagi hidangan mansaf",
+          "source": "https://ich.unesco.org/en/RL/al-mansaf-in-jordan-a-festive-banquet-and-its-cultural-meanings-01849"
+        },
+        {
+          "id": "frasa",
+          "title": "Buka percakapan dengan marhaba",
+          "source": "https://international.visitjordan.com/page/16/justthefacts.aspx",
+          "phraseLanguage": "ar"
+        }
+      ],
+      "photos": [
+        {
+          "file": "/landing/profile/photos/JOR/al-khazneh.webp",
+          "author": "© Vyacheslav Argenberg",
+          "source": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/JOR/siq-petra.webp",
+          "author": "Boris Debic",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Siq_in_Petra.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "/landing/profile/photos/JOR/mansaf-amman.webp",
+          "author": "Jktab",
+          "source": "https://commons.wikimedia.org/wiki/File:Mansaf,_the_traditional_dish_of_Jordan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    }
+  ]
+}

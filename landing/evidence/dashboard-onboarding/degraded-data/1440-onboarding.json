@@ -1,0 +1,34 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "origin": "http://127.0.0.1:48474",
+  "chromium": "159.0.8154.6",
+  "withoutWebGL": false,
+  "status": "PASS",
+  "checks": [
+    "Katalog 200 dengan nama Nepal tidak valid. Tombol coba lagi memulihkan daftar dan masuk tanpa negara tetap tersedia.",
+    "48 negara tampil dari katalog nyata, tanpa penguncian. Pencarian kosong dan hasil spesifik dapat digunakan.",
+    "Masuk tanpa memilih negara, muat ulang, dan tautan tujuan langsung berikutnya tidak memaksa onboarding ulang.",
+    "Akun lokal lain tetap ditanya. Escape meneruskan tujuan dalam tautan langsung dan setelan tersimpan setelah muat ulang.",
+    "Penyimpanan preferensi ditolak terkendali. Panduan berlaku untuk halaman saat ini dan UI menjelaskan saat belum tersimpan."
+  ],
+  "screenshots": [
+    "1440-first-question.png",
+    "1440-catalog-error.png",
+    "1440-country-picker.png",
+    "1440-country-filter.png",
+    "1440-dashboard-without-country.png",
+    "1440-storage-limited.png"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "controlledFailures": [
+    {
+      "status": 200,
+      "invalidCatalogField": "NPL.name",
+      "value": null
+    }
+  ]
+}

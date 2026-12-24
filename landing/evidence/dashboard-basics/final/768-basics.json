@@ -1,0 +1,22 @@
+{
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "country": "OMN",
+  "origin": "http://127.0.0.1:34894",
+  "chromium": "159.0.8154.6",
+  "fallback": false,
+  "status": "PASS",
+  "browserCoverage": 0,
+  "checks": [
+    "Pilihan negara membuka bacaan yang tepat, empat topik menerima fokus, reload dan kembali mempertahankan negara, XP tetap."
+  ],
+  "screenshots": [
+    "768-bacaan.png",
+    "768-frasa.png"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "controlledFailures": []
+}
