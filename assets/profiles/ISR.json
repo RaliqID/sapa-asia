@@ -14,7 +14,7 @@
     {
       "label": "Mata uang",
       "value": "Shekel baru Israel (ILS)",
-      "sourceUrl": "https://www.boi.org.il/en/economic-roles/banknotes-and-coins/"
+      "sourceUrl": "https://data.un.org/legacy/en/iso/il.html"
     },
     {
       "label": "Bahasa negara",
@@ -46,7 +46,7 @@
       "id": "frasa",
       "title": "Berterima kasih dalam bahasa Ibrani",
       "body": "Saat seseorang menjawab pertanyaanmu atau menunjukkan arah, ucapkan toda raba. Frasa ini berarti terima kasih banyak.",
-      "sourceUrl": "https://www.fsi-language-courses.org/languages/Hebrew/Basic/Fsi-HebrewBasicCourse-StudentText.pdf#page=38",
+      "sourceUrl": "https://www.livelingua.com/fsi/Fsi-HebrewBasicCourse-StudentText.pdf#page=35",
       "sourceName": "Foreign Service Institute, Hebrew Basic Course",
       "phrase": {
         "script": "תודה רבה",

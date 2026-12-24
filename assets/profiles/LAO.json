@@ -44,9 +44,9 @@
     {
       "id": "frasa",
       "title": "Menyapa dalam bahasa Lao",
-      "body": "Coba sapaan ini saat memasuki kedai atau bertemu pemandu. Pusat Laboratorium dan Epidemiologi Nasional Laos membukanya sebagai salam dalam laman kontak berbahasa Lao.",
-      "sourceUrl": "https://ncle.gov.la/%E0%BA%95%E0%BA%B4%E0%BA%94%E0%BA%95%E0%BB%8D%E0%BB%88",
-      "sourceName": "Pusat Laboratorium dan Epidemiologi Nasional Laos",
+      "body": "Coba sapaan ini saat bertemu pemandu atau menyapa petugas resepsionis. Panduan untuk resepsionis dari Organisasi Perburuhan Internasional memasangkannya dengan “hello”.",
+      "sourceUrl": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_dialogue/%40sector/documents/instructionalmaterial/wcms_203966.pdf#page=30",
+      "sourceName": "English Language Guides for Receptionists, Organisasi Perburuhan Internasional",
       "phrase": {
         "script": "ສະບາຍດີ",
         "meaning": "Halo",

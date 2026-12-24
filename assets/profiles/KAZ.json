@@ -19,7 +19,7 @@
     {
       "label": "Bahasa negara",
       "value": "Kazakh",
-      "sourceUrl": "https://www.akorda.kz/en/republic_of_kazakhstan/kazakhstan"
+      "sourceUrl": "https://www.gov.kz/article/232335?lang=en"
     },
     {
       "label": "Mata uang",
@@ -46,15 +46,15 @@
       "id": "frasa",
       "title": "Menyapa sebelum bertanya",
       "phrase": {
-        "script": "Сәлеметсіз бе!",
-        "reading": "Salemetsiz be!",
+        "script": "Сәлеметсіз бе?",
+        "reading": "Sälemetsiz be?",
         "readingLang": "kk-Latn",
-        "meaning": "Halo!",
+        "meaning": "Halo, dalam bentuk sopan",
         "lang": "kk-Cyrl"
       },
-      "body": "Mulai dengan “Сәлеметсіз бе!” saat menyapa seseorang yang baru kamu temui. Panduan Kazakhstan Travel mencantumkannya sebagai padanan “halo”. Kamu bisa memakainya sebelum bertanya arah atau meminta bantuan kepada petugas.",
-      "sourceUrl": "https://kazakhstan.travel/en/publications/memo-to-the-tourist",
-      "sourceName": "Kazakhstan Travel"
+      "body": "Gunakan «Сәлеметсіз бе?» sebagai sapaan sopan dalam bahasa Kazakh, misalnya sebelum bertanya arah kepada petugas. Panduan mahasiswa internasional Universitas Medis Nasional Sharmanov mencantumkannya sebagai bentuk formal.",
+      "sourceUrl": "https://amu.edu.kz/upload/files/mezhdunarodnyy/Brand%20Book.pdf#page=16",
+      "sourceName": "Panduan Mahasiswa Internasional, Universitas Medis Nasional Sharmanov"
     }
   ],
   "photos": [

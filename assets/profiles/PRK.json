@@ -44,10 +44,10 @@
     },
     {
       "id": "frasa",
-      "title": "Sapaan resmi saat berkenalan",
-      "body": "안녕하십니까? adalah sapaan bahasa Korea dalam ragam formal. Dalam dialog latihan, dua orang yang baru berjumpa dapat mengucapkan sapaan yang sama sebagai pembuka percakapan.",
-      "sourceUrl": "https://web.mit.edu/pennjam/korean/college_korean/lesson_01.pdf#page=4",
-      "sourceName": "College Korean, materi pelajaran di MIT",
+      "title": "Sapaan resmi saat menerima tamu",
+      "body": "안녕하십니까? adalah sapaan bahasa Korea dalam ragam formal. Kajian National Institute of Korean Language mencatat ungkapan ini dalam pedoman tutur Korea Utara sebagai salam saat menyambut tamu.",
+      "sourceUrl": "https://www.korean.go.kr/common/download.do?c_file_name=9a4860b2-1bd6-4cca-8893-c087d6414098_0.pdf&file_path=reportData&o_file_name=%EB%82%A8%EB%B6%81+%EC%96%B8%EC%96%B4%EC%98%88%EC%A0%88+%EB%B9%84%EA%B5%90+%EC%97%B0%EA%B5%AC.pdf#page=158",
+      "sourceName": "Kajian Perbandingan Tata Krama Berbahasa, National Institute of Korean Language",
       "phrase": {
         "script": "안녕하십니까?",
         "meaning": "Halo dalam ragam formal",

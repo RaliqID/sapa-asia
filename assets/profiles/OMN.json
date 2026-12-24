@@ -45,14 +45,14 @@
     {
       "id": "frasa",
       "title": "Buka percakapan di pasar",
-      "body": "Ketika bertemu seseorang di pasar Bahla, mulailah dengan “marhaban”, sapaan bahasa Arab yang berarti “halo”. Pakai sapaan ini sebelum bertanya tentang gerabah atau meminta izin melihat lebih dekat.",
-      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
-      "sourceName": "University of Montana, Arabic Section",
+      "body": "Saat melihat gerabah di pasar Bahla, ucapkan “marhaba” sebelum bertanya kepada penjual. Sapaan bahasa Arab ini berarti “halo”.",
+      "sourceUrl": "https://www.s-ge.com/en/downloads/11677/2025_E_x_x_Website_GatedContent_Text_CT9_EN-Oman-business-guide.pdf#page=8",
+      "sourceName": "Switzerland Global Enterprise, Oman Business Guide",
       "phrase": {
-        "script": "مرحبًا",
+        "script": "مرحبا",
         "meaning": "Halo",
         "lang": "ar",
-        "reading": "Marhaban",
+        "reading": "Marhaba",
         "readingLang": "ar-Latn"
       }
     }

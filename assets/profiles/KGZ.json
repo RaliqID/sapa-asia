@@ -47,11 +47,13 @@
       "title": "Satu sapaan sopan di Osh",
       "phrase": {
         "script": "Саламатсызбы?",
+        "reading": "Salamatsyzby?",
         "meaning": "Halo, dalam bentuk sopan",
-        "lang": "ky-Cyrl"
+        "lang": "ky-Cyrl",
+        "readingLang": "ky-Latn"
       },
-      "body": "Saat memulai percakapan di bazar, sapa satu orang dengan “Саламатсызбы?”. Materi bahasa Kirgiz dari Peace Corps memakai bentuk ini saat menyapa orang yang belum dikenal atau orang yang lebih tua. Mereka dapat membalas dengan ungkapan yang sama.",
-      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/kyrgyzrepublic/KY_Kyrgyz_Language_Lessons.pdf#page=3",
+      "body": "Saat memulai percakapan di bazar, sapa satu orang dengan «Саламатсызбы?». Materi Peace Corps mencontohkannya saat menyapa orang yang lebih tua. Dalam contoh itu, orang yang disapa membalas «Саламатчылык».",
+      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/kyrgyzrepublic/KY_Kyrgyz_Language_Lessons.pdf#page=4",
       "sourceName": "Basic Language Lessons for Kyrgyz, Peace Corps"
     }
   ],

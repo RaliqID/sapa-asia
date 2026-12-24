@@ -44,7 +44,7 @@
     },
     {
       "id": "frasa",
-      "title": "Membuka percakapan di pasar",
+      "title": "Menyapa teman di pasar",
       "phrase": {
         "script": "Салом!",
         "reading": "Salom!",
@@ -52,7 +52,7 @@
         "lang": "tg-Cyrl",
         "readingLang": "tg-Latn"
       },
-      "body": "Ucapkan «Салом!» sebelum bertanya kepada pedagang di Panjakent. The Talking Tajik Phrasebook menuliskan sapaan ini dalam aksara Kiril dan menyertakan rekaman supaya pembaca bisa mendengar pelafalannya.",
+      "body": "Saat bertemu teman di pasar Panjakent, sapa dengan «Салом!». The Talking Tajik Phrasebook mencatatnya sebagai sapaan santai dan menyediakan rekaman pelafalannya.",
       "sourceUrl": "https://folkways.today/tajik-talking-phrasebook/",
       "sourceName": "The Talking Tajik Phrasebook, Folkways"
     }
