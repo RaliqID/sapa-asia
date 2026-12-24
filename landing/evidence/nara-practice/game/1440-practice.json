@@ -1,0 +1,34 @@
+{
+  "origin": "http://127.0.0.1:9276",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "chromium": "159.0.8154.6",
+  "status": "FAILED",
+  "checks": [
+    "Demo autentik. Satu ketukan dari atlas membuka satu percakapan Jepang.",
+    "Kontrol audio tampil dan aktif saat API ucapan tersedia. Bunyi tidak diverifikasi.",
+    "Jawaban keliru menampilkan tanggapan dari materi dan menerima fokus keyboard tanpa mengubah XP.",
+    "Catatan tetap ada setelah muat ulang dan terpisah per negara.",
+    "Latihan ulang hanya membuka soal yang keliru. Jawaban tepat menghapus catatan secara persisten.",
+    "Tantangan reguler tiga soal tetap tersedia."
+  ],
+  "screenshots": [
+    "1440-atlas-entry.png",
+    "1440-quick-question.png",
+    "1440-quick-feedback.png",
+    "1440-quick-result.png",
+    "1440-review-ready.png",
+    "1440-regular-start.png",
+    "1440-failure.png"
+  ],
+  "errors": [],
+  "failedRequests": [
+    {
+      "url": "blob:http://127.0.0.1:9276/37ff2251-3e52-498b-a699-e28dafa538bc",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Unexpected network failures\n+ actual - expected\n\n+ [\n+   {\n+     error: 'net::ERR_ABORTED',\n+     url: 'blob:http://127.0.0.1:9276/37ff2251-3e52-498b-a699-e28dafa538bc'\n+   }\n+ ]\n- []\n\n    at verify (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-practice-browser.mjs:160:12)\n    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-practice-browser.mjs:180:44"
+}

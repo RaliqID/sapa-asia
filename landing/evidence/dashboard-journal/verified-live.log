@@ -1,0 +1,22 @@
+375 FAILED locator.tap: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#atlas-region-bar button').filter({ hasText: /^Asia Timur$/ })[22m
+
+    at activate (C:\Users\raso8\projects\Sapa Asia\landing\qa\dashboard-browser.mjs:53:47)
+    at verifyDashboard (C:\Users\raso8\projects\Sapa Asia\landing\qa\dashboard-browser.mjs:102:13)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:254:52
+768 FAILED locator.tap: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#atlas-region-bar button').filter({ hasText: /^Asia Timur$/ })[22m
+
+    at activate (C:\Users\raso8\projects\Sapa Asia\landing\qa\dashboard-browser.mjs:53:47)
+    at verifyDashboard (C:\Users\raso8\projects\Sapa Asia\landing\qa\dashboard-browser.mjs:102:13)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:254:52
+1440 Membuka pemandu
+1440 Nara API 502
+1440 FAILED AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+502 !== 200
+
+    at verifyDashboard (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:213:14)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:254:52

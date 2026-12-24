@@ -1,0 +1,34 @@
+{
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "country": "MNG",
+  "origin": "http://127.0.0.1:34894",
+  "chromium": "159.0.8154.6",
+  "fallback": false,
+  "status": "PASS",
+  "browserCoverage": 0,
+  "checks": [
+    "Bacaan tertahan tampil memuat. HTTP 503 menampilkan error. Coba lagi memuat paket asli.",
+    "Pilihan negara membuka bacaan yang tepat, empat topik menerima fokus, reload dan kembali mempertahankan negara, XP tetap."
+  ],
+  "screenshots": [
+    "375-loading.png",
+    "375-error.png",
+    "375-bacaan.png",
+    "375-frasa.png"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "controlledFailures": [
+    {
+      "url": "http://127.0.0.1:34894/landing/profile/basics/MNG.json",
+      "status": 503
+    },
+    {
+      "url": "http://127.0.0.1:34894/landing/profile/basics/MNG.json",
+      "error": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ]
+}

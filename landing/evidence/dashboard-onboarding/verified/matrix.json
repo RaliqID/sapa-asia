@@ -1,0 +1,77 @@
+[
+  {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "origin": "http://127.0.0.1:48474",
+    "chromium": "159.0.8154.6",
+    "withoutWebGL": false,
+    "status": "FAILED",
+    "checks": [],
+    "screenshots": [],
+    "errors": [],
+    "failedRequests": [],
+    "controlledFailures": [],
+    "failure": "page.waitForURL: Timeout 12000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n  navigated to \"http://127.0.0.1:48474/dashboard\"\n============================================================"
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "origin": "http://127.0.0.1:48474",
+    "chromium": "159.0.8154.6",
+    "withoutWebGL": false,
+    "status": "PASS",
+    "checks": [
+      "48 negara tampil dari katalog nyata, tanpa penguncian. Pencarian kosong dan hasil spesifik dapat digunakan.",
+      "ISO3, judul, dan rute profil cocok. Pilihan bantuan Nara bisa diubah tanpa mengubah tujuan dan tetap tersimpan setelah muat ulang."
+    ],
+    "screenshots": [
+      "768-first-question.png",
+      "768-country-picker.png",
+      "768-country-filter.png",
+      "768-selected-country.png"
+    ],
+    "errors": [],
+    "failedRequests": [],
+    "controlledFailures": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "origin": "http://127.0.0.1:48474",
+    "chromium": "159.0.8154.6",
+    "withoutWebGL": false,
+    "status": "PASS",
+    "checks": [
+      "Katalog gagal terkendali 503. Tombol coba lagi memulihkan daftar dan masuk tanpa negara tetap tersedia.",
+      "48 negara tampil dari katalog nyata, tanpa penguncian. Pencarian kosong dan hasil spesifik dapat digunakan.",
+      "Masuk tanpa memilih negara, muat ulang, dan tautan tujuan langsung berikutnya tidak memaksa onboarding ulang.",
+      "Akun lokal lain tetap ditanya. Escape meneruskan tujuan dalam tautan langsung dan setelan tersimpan setelah muat ulang."
+    ],
+    "screenshots": [
+      "1440-first-question.png",
+      "1440-catalog-error.png",
+      "1440-country-picker.png",
+      "1440-country-filter.png",
+      "1440-dashboard-without-country.png"
+    ],
+    "errors": [],
+    "failedRequests": [],
+    "controlledFailures": [
+      {
+        "url": "http://127.0.0.1:48474/assets/geo/country-catalog.json",
+        "status": 503
+      },
+      {
+        "source": "console",
+        "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "url": "http://127.0.0.1:48474/assets/geo/country-catalog.json"
+      }
+    ]
+  }
+]

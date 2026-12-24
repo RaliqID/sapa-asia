@@ -1,0 +1,54 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "origin": "http://127.0.0.1:8656",
+  "chromium": "159.0.8154.6",
+  "status": "FAILED",
+  "checks": [
+    "Akun Demo membuka atlas dengan keadaan ready",
+    "Pilihan Indonesia tetap menjadi tujuan di Misi",
+    "Pencarian menampilkan kondisi kosong, lalu membuka Jepang di atlas",
+    "Misi membuka materi Jepang, URL bertahan setelah muat ulang serta Back/Forward",
+    "Jawaban Jepang memajukan misi dan menaikkan XP. Progres bertahan setelah muat ulang",
+    "Tantangan menerima jawaban keliru dan benar, memberi skor 2/3, dan dapat diulang",
+    "Kartu balik dan paspor lama tetap dapat diakses",
+    "Endpoint tanpa kunci tetap menyediakan rencana belajar lokal"
+  ],
+  "screenshots": [
+    "1440-atlas.png",
+    "1440-menu.png",
+    "1440-quests.png",
+    "1440-game.png",
+    "1440-game-result.png",
+    "1440-practice.png",
+    "1440-passport.png",
+    "1440-coach.png",
+    "1440-failure.png"
+  ],
+  "errors": [
+    {
+      "source": "console",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "url": "http://127.0.0.1:8656/api/nara-study"
+    }
+  ],
+  "apiResponses": [
+    503
+  ],
+  "failedRequests": [
+    {
+      "url": "blob:http://127.0.0.1:8656/81551b23-61a2-42ec-9ed0-2fb35e8c66e1",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "expectedConsole": [
+    {
+      "source": "console",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "url": "http://127.0.0.1:8656/api/nara-study"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Unexpected failed requests\n+ actual - expected\n\n+ [\n+   {\n+     error: 'net::ERR_ABORTED',\n+     url: 'blob:http://127.0.0.1:8656/81551b23-61a2-42ec-9ed0-2fb35e8c66e1'\n+   }\n+ ]\n- []\n\n    at verifyDashboard (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:248:12)\n    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:263:52"
+}

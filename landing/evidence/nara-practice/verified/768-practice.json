@@ -1,0 +1,28 @@
+{
+  "origin": "http://127.0.0.1:9276",
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "chromium": "159.0.8154.6",
+  "status": "PASS",
+  "checks": [
+    "Demo autentik. Satu ketukan dari atlas membuka satu percakapan Jepang.",
+    "Kontrol audio tampil dan aktif saat API ucapan tersedia. Bunyi tidak diverifikasi.",
+    "Jawaban keliru menampilkan tanggapan dari materi dan menerima fokus keyboard tanpa mengubah XP.",
+    "Catatan tetap ada setelah muat ulang dan terpisah per negara.",
+    "Latihan ulang hanya membuka soal yang keliru. Jawaban tepat menghapus catatan secara persisten.",
+    "Tantangan reguler tiga soal tetap tersedia."
+  ],
+  "screenshots": [
+    "768-atlas-entry.png",
+    "768-quick-question.png",
+    "768-quick-feedback.png",
+    "768-quick-result.png",
+    "768-review-ready.png",
+    "768-review-result.png",
+    "768-regular-start.png"
+  ],
+  "errors": [],
+  "failedRequests": []
+}

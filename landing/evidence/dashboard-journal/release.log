@@ -1,0 +1,25 @@
+375 Membuka pemandu
+375 Nara API 503
+375 PASS 
+768 Membuka pemandu
+768 Nara API 503
+768 FAILED AssertionError [ERR_ASSERTION]: Unexpected failed requests
++ actual - expected
+
++ [
++   {
++     error: 'net::ERR_ABORTED',
++     url: 'http://127.0.0.1:8656/landing/vendor/basis/basis_transcoder.js'
++   },
++   {
++     error: 'net::ERR_ABORTED',
++     url: 'http://127.0.0.1:8656/landing/vendor/basis/basis_transcoder.wasm'
++   }
++ ]
+- []
+
+    at verifyDashboard (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:249:12)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:264:52
+1440 Membuka pemandu
+1440 Nara API 503
+1440 PASS 

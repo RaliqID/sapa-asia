@@ -1,0 +1,43 @@
+{
+  "origin": "http://127.0.0.1:9276",
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "chromium": "159.0.8154.6",
+  "status": "FAILED",
+  "checks": [
+    "Demo autentik. Satu ketukan dari atlas membuka satu percakapan Jepang.",
+    "Kontrol audio tampil dan aktif saat API ucapan tersedia. Bunyi tidak diverifikasi.",
+    "Jawaban keliru menampilkan tanggapan dari materi dan menerima fokus keyboard tanpa mengubah XP.",
+    "Catatan tetap ada setelah muat ulang dan terpisah per negara.",
+    "Latihan ulang hanya membuka soal yang keliru. Jawaban tepat menghapus catatan secara persisten.",
+    "Tantangan reguler tiga soal tetap tersedia."
+  ],
+  "screenshots": [
+    "768-atlas-entry.png",
+    "768-quick-question.png",
+    "768-quick-feedback.png",
+    "768-quick-result.png",
+    "768-review-ready.png",
+    "768-review-result.png",
+    "768-regular-start.png",
+    "768-failure.png"
+  ],
+  "errors": [],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:9276/landing/vendor/basis/basis_transcoder.js",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:9276/landing/vendor/basis/basis_transcoder.wasm",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "blob:http://127.0.0.1:9276/fee88f2a-55ca-4669-9b8e-22c6f8884fb4",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Unexpected network failures\n+ actual - expected\n\n+ [\n+   {\n+     error: 'net::ERR_ABORTED',\n+     url: 'http://127.0.0.1:9276/landing/vendor/basis/basis_transcoder.js'\n+   },\n+   {\n+     error: 'net::ERR_ABORTED',\n+     url: 'http://127.0.0.1:9276/landing/vendor/basis/basis_transcoder.wasm'\n+   },\n+   {\n+     error: 'net::ERR_ABORTED',\n+     url: 'blob:http://127.0.0.1:9276/fee88f2a-55ca-4669-9b8e-22c6f8884fb4'\n+   }\n+ ]\n- []\n\n    at verify (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-practice-browser.mjs:168:12)\n    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-practice-browser.mjs:188:44"
+}

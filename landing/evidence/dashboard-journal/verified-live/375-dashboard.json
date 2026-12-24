@@ -1,0 +1,20 @@
+{
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "origin": "http://127.0.0.1:46524",
+  "chromium": "159.0.8154.6",
+  "status": "FAILED",
+  "checks": [
+    "Akun Demo membuka atlas dengan keadaan ready"
+  ],
+  "screenshots": [
+    "375-atlas.png",
+    "375-failure.png"
+  ],
+  "errors": [],
+  "apiResponses": [],
+  "failedRequests": [],
+  "failure": "locator.tap: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#atlas-region-bar button').filter({ hasText: /^Asia Timur$/ })\u001b[22m\n\n    at activate (C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\qa\\dashboard-browser.mjs:53:47)\n    at verifyDashboard (C:\\Users\\raso8\\projects\\Sapa Asia\\landing\\qa\\dashboard-browser.mjs:102:13)\n    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:254:52"
+}

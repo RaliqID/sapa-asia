@@ -1,0 +1,58 @@
+{
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "origin": "http://127.0.0.1:8656",
+  "chromium": "159.0.8154.6",
+  "status": "FAILED",
+  "checks": [
+    "Akun Demo membuka atlas dengan keadaan ready",
+    "Enam kawasan dalam jangkauan sentuh, daftar Asia Timur membuka Jepang",
+    "Mode layar penuh dapat dibuka dan ditutup dengan sentuhan",
+    "Pilihan Indonesia tetap menjadi tujuan di Misi",
+    "Pencarian menampilkan kondisi kosong, lalu membuka Jepang di atlas",
+    "Misi membuka materi Jepang, URL bertahan setelah muat ulang serta Back/Forward",
+    "Jawaban Jepang memajukan misi dan menaikkan XP. Progres bertahan setelah muat ulang",
+    "Tantangan menerima jawaban keliru dan benar, memberi skor 2/3, dan dapat diulang",
+    "Kartu balik dan paspor lama tetap dapat diakses",
+    "Endpoint tanpa kunci tetap menyediakan rencana belajar lokal"
+  ],
+  "screenshots": [
+    "768-atlas.png",
+    "768-region.png",
+    "768-atlas-full.png",
+    "768-menu.png",
+    "768-quests.png",
+    "768-game.png",
+    "768-game-result.png",
+    "768-practice.png",
+    "768-passport.png",
+    "768-coach.png",
+    "768-failure.png"
+  ],
+  "errors": [
+    {
+      "source": "console",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "url": "http://127.0.0.1:8656/api/nara-study"
+    }
+  ],
+  "apiResponses": [
+    503
+  ],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:8656/landing/vendor/expedition-gltf.mjs",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "expectedConsole": [
+    {
+      "source": "console",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "url": "http://127.0.0.1:8656/api/nara-study"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Unexpected failed requests\n+ actual - expected\n\n+ [\n+   {\n+     error: 'net::ERR_ABORTED',\n+     url: 'http://127.0.0.1:8656/landing/vendor/expedition-gltf.mjs'\n+   }\n+ ]\n- []\n\n    at verifyDashboard (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:248:12)\n    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:263:52"
+}

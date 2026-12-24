@@ -1,0 +1,23 @@
+{
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "origin": "http://127.0.0.1:48474",
+  "chromium": "159.0.8154.6",
+  "withoutWebGL": false,
+  "status": "PASS",
+  "checks": [
+    "48 negara tampil dari katalog nyata, tanpa penguncian. Pencarian kosong dan hasil spesifik dapat digunakan.",
+    "ISO3, judul, dan rute profil cocok. Pilihan bantuan Nara bisa diubah tanpa mengubah tujuan dan tetap tersimpan setelah muat ulang."
+  ],
+  "screenshots": [
+    "768-first-question.png",
+    "768-country-picker.png",
+    "768-country-filter.png",
+    "768-selected-country.png"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "controlledFailures": []
+}

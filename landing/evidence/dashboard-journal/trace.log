@@ -1,0 +1,787 @@
+2026-12-22T08:27:15.480Z pw:api => browserType.launch started
+2026-12-22T08:27:15.560Z pw:api <= browserType.launch succeeded
+2026-12-22T08:27:15.561Z pw:api => browser.newPage started
+2026-12-22T08:27:15.636Z pw:api <= browser.newPage succeeded
+2026-12-22T08:27:15.637Z pw:api => page.goto started
+2026-12-22T08:27:15.638Z pw:api navigating to "http://127.0.0.1:8656/masuk?next=%2Fdashboard", waiting until "load"
+2026-12-22T08:27:15.652Z pw:api   "commit" event fired
+2026-12-22T08:27:15.652Z pw:api   navigated to "http://127.0.0.1:8656/masuk?next=%2Fdashboard"
+2026-12-22T08:27:15.729Z pw:api   "domcontentloaded" event fired
+2026-12-22T08:27:15.737Z pw:api   "load" event fired
+2026-12-22T08:27:15.738Z pw:api <= page.goto succeeded
+2026-12-22T08:27:15.739Z pw:api => locator.tap started
+2026-12-22T08:27:15.742Z pw:api waiting for locator('#demo-login-btn:enabled')
+2026-12-22T08:27:15.773Z pw:api   locator resolved to <button type="button" id="demo-login-btn" class="auth-demo-text">atau coba Akun Demo</button>
+2026-12-22T08:27:15.775Z pw:api attempting tap action
+2026-12-22T08:27:15.775Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:16.250Z pw:api   "networkidle" event fired
+2026-12-22T08:27:16.894Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:16.894Z pw:api   scrolling into view if needed
+2026-12-22T08:27:16.895Z pw:api   done scrolling
+2026-12-22T08:27:16.899Z pw:api   performing tap action
+2026-12-22T08:27:16.919Z pw:api   tap action done
+2026-12-22T08:27:16.919Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:16.919Z pw:api   navigations have finished
+2026-12-22T08:27:16.919Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:16.968Z pw:api   "commit" event fired
+2026-12-22T08:27:16.968Z pw:api   navigated to "http://127.0.0.1:8656/dashboard"
+2026-12-22T08:27:17.045Z pw:api   "domcontentloaded" event fired
+2026-12-22T08:27:17.248Z pw:api   "load" event fired
+2026-12-22T08:27:17.250Z pw:api <= page.waitForURL succeeded
+2026-12-22T08:27:17.250Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.251Z pw:api waiting for locator('#app-shell') to be visible
+2026-12-22T08:27:17.270Z pw:api   locator resolved to visible <div id="app-shell" data-view="atlas" class="dash-shell">…</div>
+2026-12-22T08:27:17.270Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.271Z pw:api => page.waitForFunction started
+2026-12-22T08:27:17.289Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:17.289Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.290Z pw:api waiting for locator('[data-view-panel="atlas"]') to be visible
+2026-12-22T08:27:17.293Z pw:api   locator resolved to visible <section id="view-atlas" data-view-panel="atlas" class="dash-view dash-view--atlas" aria-label="Peta 3D Interaktif 48 Negara Asia">…</section>
+2026-12-22T08:27:17.294Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.294Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.295Z pw:api waiting for locator('#atlas-stage[data-atlas-state="poster"]') to be visible
+2026-12-22T08:27:17.297Z pw:api   locator resolved to visible <div id="atlas-stage" class="atlas-stage" data-atlas-state="poster">…</div>
+2026-12-22T08:27:17.298Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.298Z pw:api => page.evaluate started
+2026-12-22T08:27:17.300Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:17.300Z pw:api => page.evaluate started
+2026-12-22T08:27:17.301Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:17.302Z pw:api => page.screenshot started
+2026-12-22T08:27:17.302Z pw:api taking page screenshot
+2026-12-22T08:27:17.303Z pw:api   disabled all CSS animations
+2026-12-22T08:27:17.304Z pw:api waiting for fonts to load...
+2026-12-22T08:27:17.305Z pw:api fonts loaded
+2026-12-22T08:27:17.343Z pw:api <= page.screenshot succeeded
+2026-12-22T08:27:17.345Z pw:api => locator.tap started
+2026-12-22T08:27:17.345Z pw:api waiting for locator('#workspace-menu-open')
+2026-12-22T08:27:17.348Z pw:api   locator resolved to <button type="button" aria-expanded="false" aria-haspopup="dialog" id="workspace-menu-open" class="workspace-menu-open" aria-controls="workspace-menu" aria-label="Buka menu ekspedisi">…</button>
+2026-12-22T08:27:17.348Z pw:api attempting tap action
+2026-12-22T08:27:17.349Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:17.378Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:17.378Z pw:api   scrolling into view if needed
+2026-12-22T08:27:17.379Z pw:api   done scrolling
+2026-12-22T08:27:17.381Z pw:api   performing tap action
+2026-12-22T08:27:17.406Z pw:api   tap action done
+2026-12-22T08:27:17.406Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:17.406Z pw:api   navigations have finished
+2026-12-22T08:27:17.406Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:17.406Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.407Z pw:api waiting for locator('#workspace-menu[open]') to be visible
+2026-12-22T08:27:17.409Z pw:api   locator resolved to visible <dialog open="" id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:17.409Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.410Z pw:api => locator.getAttribute started
+2026-12-22T08:27:17.410Z pw:api waiting for locator('#workspace-menu').locator('[aria-current="page"]')
+2026-12-22T08:27:17.413Z pw:api   locator resolved to <button type="button" aria-current="page" data-nav-view="atlas" class="mode-btn is-active">…</button>
+2026-12-22T08:27:17.414Z pw:api <= locator.getAttribute succeeded
+2026-12-22T08:27:17.414Z pw:api => page.evaluate started
+2026-12-22T08:27:17.417Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:17.417Z pw:api => page.evaluate started
+2026-12-22T08:27:17.419Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:17.419Z pw:api => page.screenshot started
+2026-12-22T08:27:17.419Z pw:api taking page screenshot
+2026-12-22T08:27:17.419Z pw:api   disabled all CSS animations
+2026-12-22T08:27:17.421Z pw:api waiting for fonts to load...
+2026-12-22T08:27:17.421Z pw:api fonts loaded
+2026-12-22T08:27:17.443Z pw:api <= page.screenshot succeeded
+2026-12-22T08:27:17.445Z pw:api => keyboard.press started
+2026-12-22T08:27:17.450Z pw:api <= keyboard.press succeeded
+2026-12-22T08:27:17.450Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.450Z pw:api waiting for locator('#workspace-menu') to be hidden
+2026-12-22T08:27:17.452Z pw:api   locator resolved to hidden <dialog id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:17.453Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.453Z pw:api => page.evaluate started
+2026-12-22T08:27:17.454Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:17.454Z pw:api => locator.fill started
+2026-12-22T08:27:17.455Z pw:api waiting for locator('#global-search-input')
+2026-12-22T08:27:17.457Z pw:api   locator resolved to <input type="search" autocomplete="off" class="search-input" id="global-search-input" placeholder="Cari negara di atlas" aria-label="Cari dari 48 negara Asia"/>
+2026-12-22T08:27:17.457Z pw:api   fill("nama-negara-yang-tidak-ada")
+2026-12-22T08:27:17.457Z pw:api attempting fill action
+2026-12-22T08:27:17.458Z pw:api   waiting for element to be visible, enabled and editable
+2026-12-22T08:27:17.464Z pw:api <= locator.fill succeeded
+2026-12-22T08:27:17.464Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.465Z pw:api waiting for locator('#global-search-results').getByText('Negara tidak ditemukan.') to be visible
+2026-12-22T08:27:17.468Z pw:api   locator resolved to visible <div>Negara tidak ditemukan.</div>
+2026-12-22T08:27:17.468Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.468Z pw:api => locator.fill started
+2026-12-22T08:27:17.469Z pw:api waiting for locator('#global-search-input')
+2026-12-22T08:27:17.470Z pw:api   locator resolved to <input type="search" autocomplete="off" class="search-input" id="global-search-input" placeholder="Cari negara di atlas" aria-label="Cari dari 48 negara Asia"/>
+2026-12-22T08:27:17.471Z pw:api   fill("Jepang")
+2026-12-22T08:27:17.471Z pw:api attempting fill action
+2026-12-22T08:27:17.471Z pw:api   waiting for element to be visible, enabled and editable
+2026-12-22T08:27:17.476Z pw:api <= locator.fill succeeded
+2026-12-22T08:27:17.476Z pw:api => locator.tap started
+2026-12-22T08:27:17.477Z pw:api waiting for locator('[data-search-pick="JPN"]')
+2026-12-22T08:27:17.479Z pw:api   locator resolved to <button type="button" data-search-pick="JPN" class="search-result-item">…</button>
+2026-12-22T08:27:17.480Z pw:api attempting tap action
+2026-12-22T08:27:17.480Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:17.511Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:17.512Z pw:api   scrolling into view if needed
+2026-12-22T08:27:17.512Z pw:api   done scrolling
+2026-12-22T08:27:17.514Z pw:api   performing tap action
+2026-12-22T08:27:17.534Z pw:api   tap action done
+2026-12-22T08:27:17.534Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:17.534Z pw:api   navigations have finished
+2026-12-22T08:27:17.534Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:17.535Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.536Z pw:api waiting for locator('#atlas-inspector').getByRole('heading', { name: 'Jepang', exact: true }) to be visible
+2026-12-22T08:27:17.580Z pw:api   locator resolved to visible <h1 class="inspector-title">Jepang</h1>
+2026-12-22T08:27:17.580Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.580Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.580Z pw:api waiting for locator('#atlas-inspector a[href="/profil/jepang"]') to be visible
+2026-12-22T08:27:17.583Z pw:api   locator resolved to visible <a class="cta-secondary" href="/profil/jepang">↵                Buka Profil Lengkap Jepang ↗↵   …</a>
+2026-12-22T08:27:17.583Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.583Z pw:api => locator.tap started
+2026-12-22T08:27:17.583Z pw:api waiting for locator('#workspace-menu-open')
+2026-12-22T08:27:17.585Z pw:api   locator resolved to <button type="button" aria-expanded="false" aria-haspopup="dialog" id="workspace-menu-open" class="workspace-menu-open" aria-controls="workspace-menu" aria-label="Buka menu ekspedisi">…</button>
+2026-12-22T08:27:17.586Z pw:api attempting tap action
+2026-12-22T08:27:17.586Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:17.611Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:17.611Z pw:api   scrolling into view if needed
+2026-12-22T08:27:17.611Z pw:api   done scrolling
+2026-12-22T08:27:17.613Z pw:api   performing tap action
+2026-12-22T08:27:17.632Z pw:api   tap action done
+2026-12-22T08:27:17.632Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:17.632Z pw:api   navigations have finished
+2026-12-22T08:27:17.632Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:17.632Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.632Z pw:api waiting for locator('#workspace-menu[open]') to be visible
+2026-12-22T08:27:17.635Z pw:api   locator resolved to visible <dialog open="" id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:17.635Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.635Z pw:api => locator.tap started
+2026-12-22T08:27:17.635Z pw:api waiting for locator('#workspace-menu').locator('[data-nav-view="quests"]')
+2026-12-22T08:27:17.637Z pw:api   locator resolved to <button type="button" class="mode-btn" data-nav-view="quests">…</button>
+2026-12-22T08:27:17.638Z pw:api attempting tap action
+2026-12-22T08:27:17.638Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:17.660Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:17.660Z pw:api   scrolling into view if needed
+2026-12-22T08:27:17.661Z pw:api   done scrolling
+2026-12-22T08:27:17.663Z pw:api   performing tap action
+2026-12-22T08:27:17.681Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=quests&negara=JPN"
+2026-12-22T08:27:17.691Z pw:api   tap action done
+2026-12-22T08:27:17.691Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:17.691Z pw:api   navigations have finished
+2026-12-22T08:27:17.691Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:17.692Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.692Z pw:api waiting for locator('#workspace-menu') to be hidden
+2026-12-22T08:27:17.693Z pw:api   locator resolved to hidden <dialog id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:17.694Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.694Z pw:api => page.waitForFunction started
+2026-12-22T08:27:17.696Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:17.696Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.697Z pw:api waiting for locator('[data-view-panel="quests"]') to be visible
+2026-12-22T08:27:17.699Z pw:api   locator resolved to visible <section id="view-quests" aria-label="Quest" data-view-panel="quests" class="dash-view dash-view--learning">…</section>
+2026-12-22T08:27:17.700Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.700Z pw:api <= page.waitForURL succeeded
+2026-12-22T08:27:17.700Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.700Z pw:api waiting for locator('#quest-continue:enabled') to be visible
+2026-12-22T08:27:17.702Z pw:api   locator resolved to visible <button type="button" id="quest-continue" class="learning-action">Lanjutkan misi</button>
+2026-12-22T08:27:17.702Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.703Z pw:api => page.evaluate started
+2026-12-22T08:27:17.703Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:17.704Z pw:api => page.evaluate started
+2026-12-22T08:27:17.705Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:17.705Z pw:api => page.screenshot started
+2026-12-22T08:27:17.705Z pw:api taking page screenshot
+2026-12-22T08:27:17.705Z pw:api   disabled all CSS animations
+2026-12-22T08:27:17.706Z pw:api waiting for fonts to load...
+2026-12-22T08:27:17.707Z pw:api fonts loaded
+2026-12-22T08:27:17.738Z pw:api <= page.screenshot succeeded
+2026-12-22T08:27:17.739Z pw:api => locator.tap started
+2026-12-22T08:27:17.740Z pw:api waiting for locator('#quest-continue')
+2026-12-22T08:27:17.742Z pw:api   locator resolved to <button type="button" id="quest-continue" class="learning-action">Lanjutkan misi</button>
+2026-12-22T08:27:17.743Z pw:api attempting tap action
+2026-12-22T08:27:17.743Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:17.777Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:17.777Z pw:api   scrolling into view if needed
+2026-12-22T08:27:17.777Z pw:api   done scrolling
+2026-12-22T08:27:17.779Z pw:api   performing tap action
+2026-12-22T08:27:17.796Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=desk&negara=JPN&tahap=listen"
+2026-12-22T08:27:17.831Z pw:api   tap action done
+2026-12-22T08:27:17.831Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:17.832Z pw:api   navigations have finished
+2026-12-22T08:27:17.832Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:17.832Z pw:api => page.waitForFunction started
+2026-12-22T08:27:17.834Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:17.834Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.835Z pw:api waiting for locator('[data-view-panel="desk"]') to be visible
+2026-12-22T08:27:17.838Z pw:api   locator resolved to visible <section id="view-desk" data-view-panel="desk" aria-label="Meja Misi 3D" class="dash-view dash-view--desk">…</section>
+2026-12-22T08:27:17.838Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.839Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.839Z pw:api waiting for locator('#studio-stage-body').getByText('すみません', { exact: true }).first() to be visible
+2026-12-22T08:27:17.842Z pw:api   locator resolved to visible <strong class="audio-hero-script">すみません</strong>
+2026-12-22T08:27:17.842Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.843Z pw:api => page.goBack started
+2026-12-22T08:27:17.843Z pw:api waiting for navigation until "load"
+2026-12-22T08:27:17.845Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=quests&negara=JPN"
+2026-12-22T08:27:17.846Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=quests&negara=JPN"
+2026-12-22T08:27:17.846Z pw:api <= page.goBack succeeded
+2026-12-22T08:27:17.846Z pw:api => page.waitForFunction started
+2026-12-22T08:27:17.851Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:17.851Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.851Z pw:api waiting for locator('[data-view-panel="quests"]') to be visible
+2026-12-22T08:27:17.853Z pw:api   locator resolved to visible <section id="view-quests" aria-label="Quest" data-view-panel="quests" class="dash-view dash-view--learning">…</section>
+2026-12-22T08:27:17.853Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.854Z pw:api => page.goForward started
+2026-12-22T08:27:17.854Z pw:api waiting for navigation until "load"
+2026-12-22T08:27:17.856Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=desk&negara=JPN&tahap=listen"
+2026-12-22T08:27:17.856Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=desk&negara=JPN&tahap=listen"
+2026-12-22T08:27:17.856Z pw:api <= page.goForward succeeded
+2026-12-22T08:27:17.857Z pw:api => page.waitForFunction started
+2026-12-22T08:27:17.860Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:17.860Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.860Z pw:api waiting for locator('[data-view-panel="desk"]') to be visible
+2026-12-22T08:27:17.864Z pw:api   locator resolved to visible <section id="view-desk" data-view-panel="desk" aria-label="Meja Misi 3D" class="dash-view dash-view--desk">…</section>
+2026-12-22T08:27:17.864Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.865Z pw:api => page.goBack started
+2026-12-22T08:27:17.865Z pw:api waiting for navigation until "load"
+2026-12-22T08:27:17.867Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=quests&negara=JPN"
+2026-12-22T08:27:17.867Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=quests&negara=JPN"
+2026-12-22T08:27:17.867Z pw:api <= page.goBack succeeded
+2026-12-22T08:27:17.867Z pw:api => page.waitForFunction started
+2026-12-22T08:27:17.870Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:17.870Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.870Z pw:api waiting for locator('[data-view-panel="quests"]') to be visible
+2026-12-22T08:27:17.873Z pw:api   locator resolved to visible <section id="view-quests" aria-label="Quest" data-view-panel="quests" class="dash-view dash-view--learning">…</section>
+2026-12-22T08:27:17.873Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.873Z pw:api => page.reload started
+2026-12-22T08:27:17.873Z pw:api waiting for navigation until "load"
+2026-12-22T08:27:17.882Z pw:api   "commit" event fired
+2026-12-22T08:27:17.883Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=quests&negara=JPN"
+2026-12-22T08:27:17.883Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=quests&negara=JPN"
+2026-12-22T08:27:17.950Z pw:api   "domcontentloaded" event fired
+2026-12-22T08:27:17.951Z pw:api   "load" event fired
+2026-12-22T08:27:17.952Z pw:api <= page.reload succeeded
+2026-12-22T08:27:17.952Z pw:api => page.waitForFunction started
+2026-12-22T08:27:17.970Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:17.970Z pw:api => locator.waitFor started
+2026-12-22T08:27:17.970Z pw:api waiting for locator('[data-view-panel="quests"]') to be visible
+2026-12-22T08:27:17.989Z pw:api   locator resolved to visible <section id="view-quests" aria-label="Quest" data-view-panel="quests" class="dash-view dash-view--learning">…</section>
+2026-12-22T08:27:17.989Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:17.990Z pw:api => locator.tap started
+2026-12-22T08:27:17.990Z pw:api waiting for locator('#quest-continue:enabled')
+2026-12-22T08:27:17.993Z pw:api   locator resolved to <button type="button" id="quest-continue" class="learning-action">Lanjutkan misi</button>
+2026-12-22T08:27:17.994Z pw:api attempting tap action
+2026-12-22T08:27:17.994Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.027Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.027Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.028Z pw:api   done scrolling
+2026-12-22T08:27:18.029Z pw:api   performing tap action
+2026-12-22T08:27:18.046Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=desk&negara=JPN&tahap=listen"
+2026-12-22T08:27:18.063Z pw:api   tap action done
+2026-12-22T08:27:18.063Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.063Z pw:api   navigations have finished
+2026-12-22T08:27:18.063Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.063Z pw:api => page.waitForFunction started
+2026-12-22T08:27:18.066Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:18.066Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.067Z pw:api waiting for locator('[data-view-panel="desk"]') to be visible
+2026-12-22T08:27:18.069Z pw:api   locator resolved to visible <section id="view-desk" data-view-panel="desk" aria-label="Meja Misi 3D" class="dash-view dash-view--desk">…</section>
+2026-12-22T08:27:18.069Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.069Z pw:api => locator.tap started
+2026-12-22T08:27:18.069Z pw:api waiting for locator('[data-listen-opt="sumimasen"]:enabled')
+2026-12-22T08:27:18.072Z pw:api   locator resolved to <button type="button" class="option-card" data-listen-opt="sumimasen">…</button>
+2026-12-22T08:27:18.073Z pw:api attempting tap action
+2026-12-22T08:27:18.073Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.095Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.095Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.096Z pw:api   done scrolling
+2026-12-22T08:27:18.098Z pw:api   performing tap action
+2026-12-22T08:27:18.121Z pw:api   tap action done
+2026-12-22T08:27:18.121Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.121Z pw:api   navigations have finished
+2026-12-22T08:27:18.122Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.122Z pw:api => locator.tap started
+2026-12-22T08:27:18.122Z pw:api waiting for locator('#workspace-menu-open')
+2026-12-22T08:27:18.124Z pw:api   locator resolved to <button type="button" aria-expanded="false" aria-haspopup="dialog" id="workspace-menu-open" class="workspace-menu-open" aria-controls="workspace-menu" aria-label="Buka menu ekspedisi">…</button>
+2026-12-22T08:27:18.125Z pw:api attempting tap action
+2026-12-22T08:27:18.125Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.144Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.144Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.144Z pw:api   done scrolling
+2026-12-22T08:27:18.146Z pw:api   performing tap action
+2026-12-22T08:27:18.172Z pw:api   tap action done
+2026-12-22T08:27:18.172Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.172Z pw:api   navigations have finished
+2026-12-22T08:27:18.172Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.172Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.173Z pw:api waiting for locator('#workspace-menu[open]') to be visible
+2026-12-22T08:27:18.174Z pw:api   locator resolved to visible <dialog open="" id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:18.175Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.175Z pw:api => locator.tap started
+2026-12-22T08:27:18.175Z pw:api waiting for locator('#workspace-menu').locator('[data-nav-view="quests"]')
+2026-12-22T08:27:18.178Z pw:api   locator resolved to <button type="button" class="mode-btn" data-nav-view="quests">…</button>
+2026-12-22T08:27:18.180Z pw:api attempting tap action
+2026-12-22T08:27:18.180Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.211Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.211Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.211Z pw:api   done scrolling
+2026-12-22T08:27:18.213Z pw:api   performing tap action
+2026-12-22T08:27:18.232Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=quests&negara=JPN"
+2026-12-22T08:27:18.235Z pw:api   tap action done
+2026-12-22T08:27:18.235Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.235Z pw:api   navigations have finished
+2026-12-22T08:27:18.235Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.235Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.235Z pw:api waiting for locator('#workspace-menu') to be hidden
+2026-12-22T08:27:18.237Z pw:api   locator resolved to hidden <dialog id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:18.237Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.238Z pw:api => page.waitForFunction started
+2026-12-22T08:27:18.239Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:18.239Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.240Z pw:api waiting for locator('[data-view-panel="quests"]') to be visible
+2026-12-22T08:27:18.241Z pw:api   locator resolved to visible <section id="view-quests" aria-label="Quest" data-view-panel="quests" class="dash-view dash-view--learning">…</section>
+2026-12-22T08:27:18.242Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.242Z pw:api <= page.waitForURL succeeded
+2026-12-22T08:27:18.242Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.242Z pw:api waiting for locator('#view-quests progress[value="1"]') to be visible
+2026-12-22T08:27:18.246Z pw:api   locator resolved to visible <progress max="5" value="1" aria-label="Progres misi Jepang">1 dari 5</progress>
+2026-12-22T08:27:18.246Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.246Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.247Z pw:api waiting for locator('#view-quests [data-quest-stage="build"][aria-current="step"]') to be visible
+2026-12-22T08:27:18.248Z pw:api   locator resolved to visible <button type="button" aria-current="step" data-quest-stage="build" aria-label="Buka Susun Frasa" class="learning-action learning-action--secondary">Mulai</button>
+2026-12-22T08:27:18.249Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.249Z pw:api => locator.innerText started
+2026-12-22T08:27:18.249Z pw:api waiting for locator('#topbar-xp-value')
+2026-12-22T08:27:18.251Z pw:api   locator resolved to <strong id="topbar-xp-value">20 / 300 XP</strong>
+2026-12-22T08:27:18.251Z pw:api <= locator.innerText succeeded
+2026-12-22T08:27:18.251Z pw:api => page.reload started
+2026-12-22T08:27:18.251Z pw:api waiting for navigation until "load"
+2026-12-22T08:27:18.259Z pw:api   "commit" event fired
+2026-12-22T08:27:18.259Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=quests&negara=JPN"
+2026-12-22T08:27:18.259Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=quests&negara=JPN"
+2026-12-22T08:27:18.320Z pw:api   "domcontentloaded" event fired
+2026-12-22T08:27:18.320Z pw:api   "load" event fired
+2026-12-22T08:27:18.321Z pw:api <= page.reload succeeded
+2026-12-22T08:27:18.321Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.322Z pw:api waiting for locator('#view-quests progress[value="1"]') to be visible
+2026-12-22T08:27:18.340Z pw:api   locator resolved to visible <progress max="5" value="1" aria-label="Progres misi Jepang">1 dari 5</progress>
+2026-12-22T08:27:18.340Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.340Z pw:api => locator.tap started
+2026-12-22T08:27:18.340Z pw:api waiting for locator('#workspace-menu-open')
+2026-12-22T08:27:18.343Z pw:api   locator resolved to <button type="button" aria-expanded="false" aria-haspopup="dialog" id="workspace-menu-open" class="workspace-menu-open" aria-controls="workspace-menu" aria-label="Buka menu ekspedisi">…</button>
+2026-12-22T08:27:18.344Z pw:api attempting tap action
+2026-12-22T08:27:18.344Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.378Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.378Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.379Z pw:api   done scrolling
+2026-12-22T08:27:18.381Z pw:api   performing tap action
+2026-12-22T08:27:18.403Z pw:api   tap action done
+2026-12-22T08:27:18.403Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.403Z pw:api   navigations have finished
+2026-12-22T08:27:18.403Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.403Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.403Z pw:api waiting for locator('#workspace-menu[open]') to be visible
+2026-12-22T08:27:18.406Z pw:api   locator resolved to visible <dialog open="" id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:18.406Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.406Z pw:api => locator.tap started
+2026-12-22T08:27:18.406Z pw:api waiting for locator('#workspace-menu').locator('[data-nav-view="game"]')
+2026-12-22T08:27:18.408Z pw:api   locator resolved to <button type="button" class="mode-btn" data-nav-view="game">…</button>
+2026-12-22T08:27:18.409Z pw:api attempting tap action
+2026-12-22T08:27:18.409Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.427Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.427Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.428Z pw:api   done scrolling
+2026-12-22T08:27:18.429Z pw:api   performing tap action
+2026-12-22T08:27:18.449Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=game&negara=JPN"
+2026-12-22T08:27:18.454Z pw:api   tap action done
+2026-12-22T08:27:18.454Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.454Z pw:api   navigations have finished
+2026-12-22T08:27:18.455Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.455Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.455Z pw:api waiting for locator('#workspace-menu') to be hidden
+2026-12-22T08:27:18.457Z pw:api   locator resolved to hidden <dialog id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:18.458Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.458Z pw:api => page.waitForFunction started
+2026-12-22T08:27:18.471Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:18.472Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.472Z pw:api waiting for locator('[data-view-panel="game"]') to be visible
+2026-12-22T08:27:18.474Z pw:api   locator resolved to visible <section id="view-game" data-view-panel="game" aria-label="Mini Game Nara" class="dash-view dash-view--learning">…</section>
+2026-12-22T08:27:18.474Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.475Z pw:api <= page.waitForURL succeeded
+2026-12-22T08:27:18.475Z pw:api => locator.selectOption started
+2026-12-22T08:27:18.475Z pw:api waiting for locator('#nara-game-country')
+2026-12-22T08:27:18.478Z pw:api   locator resolved to <select id="nara-game-country">…</select>
+2026-12-22T08:27:18.478Z pw:api attempting select option action
+2026-12-22T08:27:18.479Z pw:api   waiting for element to be visible and enabled
+2026-12-22T08:27:18.480Z pw:api   selected specified option(s)
+2026-12-22T08:27:18.480Z pw:api <= locator.selectOption succeeded
+2026-12-22T08:27:18.481Z pw:api => locator.tap started
+2026-12-22T08:27:18.481Z pw:api waiting for locator('#nara-game-start:enabled')
+2026-12-22T08:27:18.484Z pw:api   locator resolved to <button type="button" id="nara-game-start" class="learning-action">Mulai tantangan</button>
+2026-12-22T08:27:18.484Z pw:api attempting tap action
+2026-12-22T08:27:18.485Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.510Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.510Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.511Z pw:api   done scrolling
+2026-12-22T08:27:18.512Z pw:api   performing tap action
+2026-12-22T08:27:18.537Z pw:api   tap action done
+2026-12-22T08:27:18.537Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.537Z pw:api   navigations have finished
+2026-12-22T08:27:18.537Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.538Z pw:api => locator.tap started
+2026-12-22T08:27:18.538Z pw:api waiting for locator('button[data-game-answer]:enabled').filter({ hasNotText: 'すみません' }).first()
+2026-12-22T08:27:18.541Z pw:api   locator resolved to <button type="button" data-result="" data-game-answer="0" class="learning-choice">…</button>
+2026-12-22T08:27:18.541Z pw:api attempting tap action
+2026-12-22T08:27:18.541Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.562Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.562Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.562Z pw:api   done scrolling
+2026-12-22T08:27:18.564Z pw:api   performing tap action
+2026-12-22T08:27:18.582Z pw:api   tap action done
+2026-12-22T08:27:18.582Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.582Z pw:api   navigations have finished
+2026-12-22T08:27:18.582Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.582Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.583Z pw:api waiting for locator('#nara-game-feedback') to be visible
+2026-12-22T08:27:18.584Z pw:api   locator resolved to visible <div tabindex="-1" id="nara-game-feedback" class="learning-feedback">…</div>
+2026-12-22T08:27:18.584Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.584Z pw:api => locator.innerText started
+2026-12-22T08:27:18.585Z pw:api waiting for locator('#nara-game-feedback')
+2026-12-22T08:27:18.586Z pw:api   locator resolved to <div tabindex="-1" id="nara-game-feedback" class="learning-feedback">…</div>
+2026-12-22T08:27:18.586Z pw:api <= locator.innerText succeeded
+2026-12-22T08:27:18.586Z pw:api => page.evaluate started
+2026-12-22T08:27:18.587Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:18.587Z pw:api => page.evaluate started
+2026-12-22T08:27:18.588Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:18.588Z pw:api => page.screenshot started
+2026-12-22T08:27:18.588Z pw:api taking page screenshot
+2026-12-22T08:27:18.588Z pw:api   disabled all CSS animations
+2026-12-22T08:27:18.589Z pw:api waiting for fonts to load...
+2026-12-22T08:27:18.589Z pw:api fonts loaded
+2026-12-22T08:27:18.607Z pw:api <= page.screenshot succeeded
+2026-12-22T08:27:18.609Z pw:api => locator.tap started
+2026-12-22T08:27:18.609Z pw:api waiting for locator('#nara-game-next:enabled')
+2026-12-22T08:27:18.611Z pw:api   locator resolved to <button type="button" id="nara-game-next" class="learning-action">Soal berikutnya</button>
+2026-12-22T08:27:18.611Z pw:api attempting tap action
+2026-12-22T08:27:18.611Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.643Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.643Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.644Z pw:api   done scrolling
+2026-12-22T08:27:18.645Z pw:api   performing tap action
+2026-12-22T08:27:18.664Z pw:api   tap action done
+2026-12-22T08:27:18.664Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.664Z pw:api   navigations have finished
+2026-12-22T08:27:18.664Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.664Z pw:api => locator.tap started
+2026-12-22T08:27:18.665Z pw:api waiting for locator('button[data-game-answer]:enabled').filter({ hasText: 'Sumimasen, boleh saya lihat' })
+2026-12-22T08:27:18.667Z pw:api   locator resolved to <button type="button" data-result="" data-game-answer="0" class="learning-choice">…</button>
+2026-12-22T08:27:18.667Z pw:api attempting tap action
+2026-12-22T08:27:18.667Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.694Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.694Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.695Z pw:api   done scrolling
+2026-12-22T08:27:18.697Z pw:api   performing tap action
+2026-12-22T08:27:18.715Z pw:api   tap action done
+2026-12-22T08:27:18.715Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.715Z pw:api   navigations have finished
+2026-12-22T08:27:18.715Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.716Z pw:api => locator.tap started
+2026-12-22T08:27:18.716Z pw:api waiting for locator('#nara-game-next:enabled')
+2026-12-22T08:27:18.718Z pw:api   locator resolved to <button type="button" id="nara-game-next" class="learning-action">Soal berikutnya</button>
+2026-12-22T08:27:18.718Z pw:api attempting tap action
+2026-12-22T08:27:18.718Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.744Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.744Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.745Z pw:api   done scrolling
+2026-12-22T08:27:18.747Z pw:api   performing tap action
+2026-12-22T08:27:18.764Z pw:api   tap action done
+2026-12-22T08:27:18.764Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.765Z pw:api   navigations have finished
+2026-12-22T08:27:18.765Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.765Z pw:api => locator.tap started
+2026-12-22T08:27:18.765Z pw:api waiting for locator('button[data-game-answer]:enabled').filter({ hasText: 'Amati papan petunjuk' })
+2026-12-22T08:27:18.768Z pw:api   locator resolved to <button type="button" data-result="" data-game-answer="1" class="learning-choice">…</button>
+2026-12-22T08:27:18.768Z pw:api attempting tap action
+2026-12-22T08:27:18.768Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.793Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.793Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.794Z pw:api   done scrolling
+2026-12-22T08:27:18.796Z pw:api   performing tap action
+2026-12-22T08:27:18.815Z pw:api   tap action done
+2026-12-22T08:27:18.815Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.815Z pw:api   navigations have finished
+2026-12-22T08:27:18.815Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.815Z pw:api => locator.tap started
+2026-12-22T08:27:18.816Z pw:api waiting for locator('#nara-game-next:enabled')
+2026-12-22T08:27:18.818Z pw:api   locator resolved to <button type="button" id="nara-game-next" class="learning-action">Lihat hasil</button>
+2026-12-22T08:27:18.819Z pw:api attempting tap action
+2026-12-22T08:27:18.819Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.844Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.844Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.844Z pw:api   done scrolling
+2026-12-22T08:27:18.846Z pw:api   performing tap action
+2026-12-22T08:27:18.867Z pw:api   tap action done
+2026-12-22T08:27:18.867Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.867Z pw:api   navigations have finished
+2026-12-22T08:27:18.867Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.867Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.868Z pw:api waiting for locator('#nara-game-replay:enabled') to be visible
+2026-12-22T08:27:18.872Z pw:api   locator resolved to visible <button type="button" id="nara-game-replay" class="learning-action">Main lagi</button>
+2026-12-22T08:27:18.872Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.872Z pw:api => locator.innerText started
+2026-12-22T08:27:18.873Z pw:api waiting for locator('#nara-game-score')
+2026-12-22T08:27:18.874Z pw:api   locator resolved to <h2 id="nara-game-score">2 dari 3 jawaban tepat</h2>
+2026-12-22T08:27:18.874Z pw:api <= locator.innerText succeeded
+2026-12-22T08:27:18.874Z pw:api => page.evaluate started
+2026-12-22T08:27:18.875Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:18.876Z pw:api => page.evaluate started
+2026-12-22T08:27:18.877Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:18.878Z pw:api => page.screenshot started
+2026-12-22T08:27:18.878Z pw:api taking page screenshot
+2026-12-22T08:27:18.878Z pw:api   disabled all CSS animations
+2026-12-22T08:27:18.880Z pw:api waiting for fonts to load...
+2026-12-22T08:27:18.881Z pw:api fonts loaded
+2026-12-22T08:27:18.911Z pw:api <= page.screenshot succeeded
+2026-12-22T08:27:18.914Z pw:api => locator.tap started
+2026-12-22T08:27:18.914Z pw:api waiting for locator('#nara-game-replay')
+2026-12-22T08:27:18.917Z pw:api   locator resolved to <button type="button" id="nara-game-replay" class="learning-action">Main lagi</button>
+2026-12-22T08:27:18.918Z pw:api attempting tap action
+2026-12-22T08:27:18.918Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:18.944Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:18.944Z pw:api   scrolling into view if needed
+2026-12-22T08:27:18.945Z pw:api   done scrolling
+2026-12-22T08:27:18.948Z pw:api   performing tap action
+2026-12-22T08:27:18.964Z pw:api   tap action done
+2026-12-22T08:27:18.964Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:18.964Z pw:api   navigations have finished
+2026-12-22T08:27:18.965Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:18.965Z pw:api => locator.waitFor started
+2026-12-22T08:27:18.965Z pw:api waiting for locator('#nara-game-start:enabled') to be visible
+2026-12-22T08:27:18.967Z pw:api   locator resolved to visible <button type="button" id="nara-game-start" class="learning-action">Mulai tantangan</button>
+2026-12-22T08:27:18.968Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:18.968Z pw:api => page.reload started
+2026-12-22T08:27:18.968Z pw:api waiting for navigation until "load"
+2026-12-22T08:27:18.977Z pw:api   "commit" event fired
+2026-12-22T08:27:18.977Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=game&negara=JPN"
+2026-12-22T08:27:18.977Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=game&negara=JPN"
+2026-12-22T08:27:19.054Z pw:api   "domcontentloaded" event fired
+2026-12-22T08:27:19.055Z pw:api   "load" event fired
+2026-12-22T08:27:19.055Z pw:api <= page.reload succeeded
+2026-12-22T08:27:19.055Z pw:api => page.waitForFunction started
+2026-12-22T08:27:19.076Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:19.076Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.077Z pw:api waiting for locator('[data-view-panel="game"]') to be visible
+2026-12-22T08:27:19.098Z pw:api   locator resolved to visible <section id="view-game" data-view-panel="game" aria-label="Mini Game Nara" class="dash-view dash-view--learning">…</section>
+2026-12-22T08:27:19.098Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.099Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.099Z pw:api waiting for locator('#nara-game-start:enabled') to be visible
+2026-12-22T08:27:19.103Z pw:api   locator resolved to visible <button type="button" id="nara-game-start" class="learning-action">Mulai tantangan</button>
+2026-12-22T08:27:19.103Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.103Z pw:api => locator.tap started
+2026-12-22T08:27:19.104Z pw:api waiting for locator('#workspace-menu-open')
+2026-12-22T08:27:19.107Z pw:api   locator resolved to <button type="button" aria-expanded="false" aria-haspopup="dialog" id="workspace-menu-open" class="workspace-menu-open" aria-controls="workspace-menu" aria-label="Buka menu ekspedisi">…</button>
+2026-12-22T08:27:19.108Z pw:api attempting tap action
+2026-12-22T08:27:19.108Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:19.127Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:19.127Z pw:api   scrolling into view if needed
+2026-12-22T08:27:19.128Z pw:api   done scrolling
+2026-12-22T08:27:19.131Z pw:api   performing tap action
+2026-12-22T08:27:19.157Z pw:api   tap action done
+2026-12-22T08:27:19.157Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:19.158Z pw:api   navigations have finished
+2026-12-22T08:27:19.158Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:19.158Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.158Z pw:api waiting for locator('#workspace-menu[open]') to be visible
+2026-12-22T08:27:19.160Z pw:api   locator resolved to visible <dialog open="" id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:19.161Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.161Z pw:api => locator.tap started
+2026-12-22T08:27:19.161Z pw:api waiting for locator('#workspace-menu').locator('[data-nav-view="practice"]')
+2026-12-22T08:27:19.165Z pw:api   locator resolved to <button type="button" class="mode-btn" data-nav-view="practice">…</button>
+2026-12-22T08:27:19.166Z pw:api attempting tap action
+2026-12-22T08:27:19.166Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:19.194Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:19.194Z pw:api   scrolling into view if needed
+2026-12-22T08:27:19.194Z pw:api   done scrolling
+2026-12-22T08:27:19.196Z pw:api   performing tap action
+2026-12-22T08:27:19.215Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=practice&negara=JPN"
+2026-12-22T08:27:19.228Z pw:api   tap action done
+2026-12-22T08:27:19.228Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:19.228Z pw:api   navigations have finished
+2026-12-22T08:27:19.228Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:19.228Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.229Z pw:api waiting for locator('#workspace-menu') to be hidden
+2026-12-22T08:27:19.231Z pw:api   locator resolved to hidden <dialog id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:19.231Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.232Z pw:api => page.waitForFunction started
+2026-12-22T08:27:19.233Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:19.234Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.234Z pw:api waiting for locator('[data-view-panel="practice"]') to be visible
+2026-12-22T08:27:19.236Z pw:api   locator resolved to visible <section id="view-practice" data-view-panel="practice" aria-label="Latihan Kilat" class="dash-view dash-view--practice">…</section>
+2026-12-22T08:27:19.236Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.236Z pw:api <= page.waitForURL succeeded
+2026-12-22T08:27:19.237Z pw:api => locator.click started
+2026-12-22T08:27:19.237Z pw:api waiting for locator('[data-drill-mode="cards"]')
+2026-12-22T08:27:19.240Z pw:api   locator resolved to <button type="button" class="mode-tab" data-drill-mode="cards">Kartu Balik (0/6)</button>
+2026-12-22T08:27:19.241Z pw:api attempting click action
+2026-12-22T08:27:19.241Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:19.261Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:19.261Z pw:api   scrolling into view if needed
+2026-12-22T08:27:19.262Z pw:api   done scrolling
+2026-12-22T08:27:19.264Z pw:api   performing click action
+2026-12-22T08:27:19.275Z pw:api   click action done
+2026-12-22T08:27:19.275Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:19.276Z pw:api   navigations have finished
+2026-12-22T08:27:19.276Z pw:api <= locator.click succeeded
+2026-12-22T08:27:19.276Z pw:api => locator.click started
+2026-12-22T08:27:19.276Z pw:api waiting for locator('#flashcard-flip-btn:enabled')
+2026-12-22T08:27:19.279Z pw:api   locator resolved to <button type="button" class="flashcard-btn" id="flashcard-flip-btn">…</button>
+2026-12-22T08:27:19.280Z pw:api attempting click action
+2026-12-22T08:27:19.281Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:19.310Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:19.310Z pw:api   scrolling into view if needed
+2026-12-22T08:27:19.311Z pw:api   done scrolling
+2026-12-22T08:27:19.312Z pw:api   performing click action
+2026-12-22T08:27:19.319Z pw:api   click action done
+2026-12-22T08:27:19.319Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:19.319Z pw:api   navigations have finished
+2026-12-22T08:27:19.319Z pw:api <= locator.click succeeded
+2026-12-22T08:27:19.320Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.320Z pw:api waiting for locator('#flashcard-flip-btn.is-flipped') to be visible
+2026-12-22T08:27:19.322Z pw:api   locator resolved to visible <button type="button" id="flashcard-flip-btn" class="flashcard-btn is-flipped">…</button>
+2026-12-22T08:27:19.323Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.323Z pw:api => page.evaluate started
+2026-12-22T08:27:19.324Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:19.324Z pw:api => page.evaluate started
+2026-12-22T08:27:19.325Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:19.325Z pw:api => page.screenshot started
+2026-12-22T08:27:19.325Z pw:api taking page screenshot
+2026-12-22T08:27:19.326Z pw:api   disabled all CSS animations
+2026-12-22T08:27:19.327Z pw:api waiting for fonts to load...
+2026-12-22T08:27:19.329Z pw:api fonts loaded
+2026-12-22T08:27:19.357Z pw:api <= page.screenshot succeeded
+2026-12-22T08:27:19.358Z pw:api => locator.tap started
+2026-12-22T08:27:19.359Z pw:api waiting for locator('#workspace-menu-open')
+2026-12-22T08:27:19.361Z pw:api   locator resolved to <button type="button" aria-expanded="false" aria-haspopup="dialog" id="workspace-menu-open" class="workspace-menu-open" aria-controls="workspace-menu" aria-label="Buka menu ekspedisi">…</button>
+2026-12-22T08:27:19.362Z pw:api attempting tap action
+2026-12-22T08:27:19.362Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:19.394Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:19.394Z pw:api   scrolling into view if needed
+2026-12-22T08:27:19.394Z pw:api   done scrolling
+2026-12-22T08:27:19.396Z pw:api   performing tap action
+2026-12-22T08:27:19.417Z pw:api   tap action done
+2026-12-22T08:27:19.417Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:19.417Z pw:api   navigations have finished
+2026-12-22T08:27:19.417Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:19.418Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.418Z pw:api waiting for locator('#workspace-menu[open]') to be visible
+2026-12-22T08:27:19.421Z pw:api   locator resolved to visible <dialog open="" id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:19.421Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.421Z pw:api => locator.tap started
+2026-12-22T08:27:19.421Z pw:api waiting for locator('#workspace-menu').locator('[data-nav-view="passport"]')
+2026-12-22T08:27:19.424Z pw:api   locator resolved to <button type="button" class="mode-btn" data-nav-view="passport">…</button>
+2026-12-22T08:27:19.426Z pw:api attempting tap action
+2026-12-22T08:27:19.426Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:19.445Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:19.445Z pw:api   scrolling into view if needed
+2026-12-22T08:27:19.446Z pw:api   done scrolling
+2026-12-22T08:27:19.449Z pw:api   performing tap action
+2026-12-22T08:27:19.464Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=passport&negara=JPN"
+2026-12-22T08:27:19.485Z pw:api   tap action done
+2026-12-22T08:27:19.485Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:19.485Z pw:api   navigations have finished
+2026-12-22T08:27:19.486Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:19.486Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.486Z pw:api waiting for locator('#workspace-menu') to be hidden
+2026-12-22T08:27:19.490Z pw:api   locator resolved to hidden <dialog id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:19.490Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.490Z pw:api => page.waitForFunction started
+2026-12-22T08:27:19.492Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:19.492Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.493Z pw:api waiting for locator('[data-view-panel="passport"]') to be visible
+2026-12-22T08:27:19.495Z pw:api   locator resolved to visible <section id="view-passport" aria-label="Paspor Asia" data-view-panel="passport" class="dash-view dash-view--practice">…</section>
+2026-12-22T08:27:19.495Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.496Z pw:api <= page.waitForURL succeeded
+2026-12-22T08:27:19.496Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.496Z pw:api waiting for locator('[data-vault-country="JPN"]') to be visible
+2026-12-22T08:27:19.499Z pw:api   locator resolved to visible <button type="button" class="stamp-slot" data-vault-country="JPN">…</button>
+2026-12-22T08:27:19.499Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.499Z pw:api => page.evaluate started
+2026-12-22T08:27:19.500Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:19.501Z pw:api => page.evaluate started
+2026-12-22T08:27:19.502Z pw:api <= page.evaluate succeeded
+2026-12-22T08:27:19.502Z pw:api => page.screenshot started
+2026-12-22T08:27:19.503Z pw:api taking page screenshot
+2026-12-22T08:27:19.503Z pw:api   disabled all CSS animations
+2026-12-22T08:27:19.505Z pw:api waiting for fonts to load...
+2026-12-22T08:27:19.506Z pw:api fonts loaded
+2026-12-22T08:27:19.527Z pw:api <= page.screenshot succeeded
+375 Membuka pemandu
+2026-12-22T08:27:19.530Z pw:api => locator.tap started
+2026-12-22T08:27:19.530Z pw:api waiting for locator('#workspace-menu-open')
+2026-12-22T08:27:19.533Z pw:api   locator resolved to <button type="button" aria-expanded="false" aria-haspopup="dialog" id="workspace-menu-open" class="workspace-menu-open" aria-controls="workspace-menu" aria-label="Buka menu ekspedisi">…</button>
+2026-12-22T08:27:19.533Z pw:api attempting tap action
+2026-12-22T08:27:19.534Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:19.561Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:19.561Z pw:api   scrolling into view if needed
+2026-12-22T08:27:19.561Z pw:api   done scrolling
+2026-12-22T08:27:19.563Z pw:api   performing tap action
+2026-12-22T08:27:19.577Z pw:api   "networkidle" event fired
+2026-12-22T08:27:19.583Z pw:api   tap action done
+2026-12-22T08:27:19.583Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:19.583Z pw:api   navigations have finished
+2026-12-22T08:27:19.583Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:19.583Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.583Z pw:api waiting for locator('#workspace-menu[open]') to be visible
+2026-12-22T08:27:19.586Z pw:api   locator resolved to visible <dialog open="" id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:19.586Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.587Z pw:api => locator.tap started
+2026-12-22T08:27:19.587Z pw:api waiting for locator('#workspace-menu').locator('[data-nav-view="coach"]')
+2026-12-22T08:27:19.589Z pw:api   locator resolved to <button type="button" class="mode-btn" data-nav-view="coach">…</button>
+2026-12-22T08:27:19.590Z pw:api attempting tap action
+2026-12-22T08:27:19.590Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:19.611Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:19.611Z pw:api   scrolling into view if needed
+2026-12-22T08:27:19.612Z pw:api   done scrolling
+2026-12-22T08:27:19.615Z pw:api   performing tap action
+2026-12-22T08:27:19.632Z pw:api   navigated to "http://127.0.0.1:8656/dashboard?tab=coach&negara=JPN"
+2026-12-22T08:27:19.643Z pw:api   tap action done
+2026-12-22T08:27:19.644Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:19.644Z pw:api   navigations have finished
+2026-12-22T08:27:19.644Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:19.644Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.644Z pw:api waiting for locator('#workspace-menu') to be hidden
+2026-12-22T08:27:19.648Z pw:api   locator resolved to hidden <dialog id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">…</dialog>
+2026-12-22T08:27:19.648Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.649Z pw:api => page.waitForFunction started
+2026-12-22T08:27:19.652Z pw:api <= page.waitForFunction succeeded
+2026-12-22T08:27:19.652Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.652Z pw:api waiting for locator('[data-view-panel="coach"]') to be visible
+2026-12-22T08:27:19.654Z pw:api   locator resolved to visible <section id="view-coach" data-view-panel="coach" aria-label="Pemandu AI" class="dash-view dash-view--learning">…</section>
+2026-12-22T08:27:19.655Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.655Z pw:api <= page.waitForURL succeeded
+2026-12-22T08:27:19.655Z pw:api => locator.waitFor started
+2026-12-22T08:27:19.656Z pw:api waiting for locator('#study-local-plan') to be visible
+2026-12-22T08:27:19.658Z pw:api   locator resolved to visible <ol id="study-local-plan" class="learning-path">…</ol>
+2026-12-22T08:27:19.659Z pw:api <= locator.waitFor succeeded
+2026-12-22T08:27:19.659Z pw:api => locator.selectOption started
+2026-12-22T08:27:19.659Z pw:api waiting for locator('#study-minutes')
+2026-12-22T08:27:19.664Z pw:api   locator resolved to <select id="study-minutes">…</select>
+2026-12-22T08:27:19.665Z pw:api attempting select option action
+2026-12-22T08:27:19.665Z pw:api   waiting for element to be visible and enabled
+2026-12-22T08:27:19.667Z pw:api   selected specified option(s)
+2026-12-22T08:27:19.667Z pw:api <= locator.selectOption succeeded
+2026-12-22T08:27:19.668Z pw:api => locator.count started
+2026-12-22T08:27:19.670Z pw:api <= locator.count succeeded
+2026-12-22T08:27:19.671Z pw:api => locator.fill started
+2026-12-22T08:27:19.671Z pw:api waiting for locator('#study-goal')
+2026-12-22T08:27:19.674Z pw:api   locator resolved to <input name="goal" id="study-goal" maxlength="160" aria-describedby="study-privacy" placeholder="Contoh: lebih lancar bertanya arah"/>
+2026-12-22T08:27:19.675Z pw:api   fill("Latih percakapan sopan di Jepang")
+2026-12-22T08:27:19.675Z pw:api attempting fill action
+2026-12-22T08:27:19.675Z pw:api   waiting for element to be visible, enabled and editable
+2026-12-22T08:27:19.681Z pw:api <= locator.fill succeeded
+2026-12-22T08:27:19.682Z pw:api => locator.tap started
+2026-12-22T08:27:19.683Z pw:api waiting for locator('#study-ask:enabled')
+2026-12-22T08:27:19.685Z pw:api   locator resolved to <button type="submit" id="study-ask" class="learning-action">Minta saran AI</button>
+2026-12-22T08:27:19.686Z pw:api attempting tap action
+2026-12-22T08:27:19.686Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-22T08:27:19.711Z pw:api   element is visible, enabled and stable
+2026-12-22T08:27:19.711Z pw:api   scrolling into view if needed
+2026-12-22T08:27:19.712Z pw:api   done scrolling
+2026-12-22T08:27:19.714Z pw:api   performing tap action
+2026-12-22T08:27:19.733Z pw:api   tap action done
+2026-12-22T08:27:19.733Z pw:api   waiting for scheduled navigations to finish
+2026-12-22T08:27:19.733Z pw:api   navigations have finished
+2026-12-22T08:27:19.733Z pw:api <= locator.tap succeeded
+2026-12-22T08:27:19.746Z pw:api <= page.waitForResponse succeeded
+375 Nara API 503
+2026-12-22T08:27:19.747Z pw:api => response.json started

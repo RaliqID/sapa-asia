@@ -1,0 +1,76 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "origin": "http://127.0.0.1:8656",
+  "chromium": "159.0.8154.6",
+  "status": "PASS",
+  "checks": [
+    "Akun Demo membuka atlas dengan keadaan poster",
+    "Pencarian menampilkan kondisi kosong, lalu membuka Jepang di atlas",
+    "Misi membuka materi Jepang, URL bertahan setelah muat ulang serta Back/Forward",
+    "Jawaban Jepang memajukan misi dan menaikkan XP. Progres bertahan setelah muat ulang",
+    "Tantangan menerima jawaban keliru dan benar, memberi skor 2/3, dan dapat diulang",
+    "Kartu balik dan paspor lama tetap dapat diakses",
+    "Endpoint tanpa kunci tetap menyediakan rencana belajar lokal"
+  ],
+  "screenshots": [
+    "1440-atlas.png",
+    "1440-menu.png",
+    "1440-quests.png",
+    "1440-game.png",
+    "1440-game-result.png",
+    "1440-practice.png",
+    "1440-passport.png",
+    "1440-coach.png"
+  ],
+  "errors": [
+    {
+      "source": "console",
+      "message": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+      "url": "http://127.0.0.1:8656/landing/vendor/three.core.js"
+    },
+    {
+      "source": "console",
+      "message": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+      "url": "http://127.0.0.1:8656/landing/vendor/three.core.js"
+    },
+    {
+      "source": "console",
+      "message": "THREE.WebGLRenderer: Error creating WebGL context.",
+      "url": "http://127.0.0.1:8656/landing/vendor/three.core.js"
+    },
+    {
+      "source": "console",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "url": "http://127.0.0.1:8656/api/nara-study"
+    }
+  ],
+  "apiResponses": [
+    503
+  ],
+  "failedRequests": [],
+  "expectedConsole": [
+    {
+      "source": "console",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "url": "http://127.0.0.1:8656/api/nara-study"
+    },
+    {
+      "source": "console",
+      "message": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+      "url": "http://127.0.0.1:8656/landing/vendor/three.core.js"
+    },
+    {
+      "source": "console",
+      "message": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+      "url": "http://127.0.0.1:8656/landing/vendor/three.core.js"
+    },
+    {
+      "source": "console",
+      "message": "THREE.WebGLRenderer: Error creating WebGL context.",
+      "url": "http://127.0.0.1:8656/landing/vendor/three.core.js"
+    }
+  ]
+}

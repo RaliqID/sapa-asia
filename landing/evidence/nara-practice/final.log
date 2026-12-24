@@ -1,0 +1,35 @@
+375 PASS 
+768 FAILED AssertionError [ERR_ASSERTION]: Unexpected network failures
++ actual - expected
+
++ [
++   {
++     error: 'net::ERR_ABORTED',
++     url: 'http://127.0.0.1:9276/landing/vendor/basis/basis_transcoder.js'
++   },
++   {
++     error: 'net::ERR_ABORTED',
++     url: 'http://127.0.0.1:9276/landing/vendor/basis/basis_transcoder.wasm'
++   },
++   {
++     error: 'net::ERR_ABORTED',
++     url: 'blob:http://127.0.0.1:9276/fee88f2a-55ca-4669-9b8e-22c6f8884fb4'
++   }
++ ]
+- []
+
+    at verify (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-practice-browser.mjs:168:12)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-practice-browser.mjs:188:44
+1440 FAILED AssertionError [ERR_ASSERTION]: Unexpected network failures
++ actual - expected
+
++ [
++   {
++     error: 'net::ERR_ABORTED',
++     url: 'blob:http://127.0.0.1:9276/0062919b-7135-40d1-b6a2-b5c768c56bac'
++   }
++ ]
+- []
+
+    at verify (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-practice-browser.mjs:168:12)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/nara-practice-browser.mjs:188:44

@@ -1,0 +1,16 @@
+{
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "origin": "http://127.0.0.1:48474",
+  "chromium": "159.0.8154.6",
+  "withoutWebGL": false,
+  "status": "FAILED",
+  "checks": [],
+  "screenshots": [],
+  "errors": [],
+  "failedRequests": [],
+  "controlledFailures": [],
+  "failure": "page.waitForURL: Timeout 12000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n  navigated to \"http://127.0.0.1:48474/dashboard\"\n============================================================"
+}

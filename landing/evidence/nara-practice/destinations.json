@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "id": "IDN",
+      "questEntry": true,
+      "oneRound": true,
+      "initialVoiceRequest": "id-ID",
+      "feedbackMatched": true,
+      "xp": "0 / 300 XP"
+    },
+    {
+      "id": "KOR",
+      "questEntry": true,
+      "oneRound": true,
+      "initialVoiceRequest": "id-ID",
+      "feedbackMatched": true,
+      "xp": "0 / 300 XP"
+    }
+  ],
+  "loadingSearch": true,
+  "optionalIndexStillPending": true,
+  "errors": [],
+  "audibleSpeech": "UNVERIFIED"
+}

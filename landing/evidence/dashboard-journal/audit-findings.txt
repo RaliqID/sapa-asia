@@ -1,0 +1,6 @@
+
+filePath        line rule                      message
+--------        ---- ----                      -------
+world-scene.mjs  982 eslint/no-undef           'dt' is not defined.
+auth.mjs          23 security/hardcoded-secret Possible Hardcoded password/secret detected in source code
+

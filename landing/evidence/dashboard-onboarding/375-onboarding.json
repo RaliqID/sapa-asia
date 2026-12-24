@@ -1,0 +1,18 @@
+{
+  "viewport": {
+    "width": 375,
+    "height": 812
+  },
+  "origin": "http://127.0.0.1:48474",
+  "chromium": "159.0.8154.6",
+  "withoutWebGL": false,
+  "status": "FAILED",
+  "checks": [],
+  "screenshots": [
+    "375-first-question.png"
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "controlledFailures": [],
+  "failure": "Focus escaped onboarding dialog"
+}

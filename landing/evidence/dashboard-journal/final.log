@@ -1,0 +1,33 @@
+375 Membuka pemandu
+375 Nara API 503
+375 PASS 
+768 Membuka pemandu
+768 Nara API 503
+768 FAILED AssertionError [ERR_ASSERTION]: Unexpected failed requests
++ actual - expected
+
++ [
++   {
++     error: 'net::ERR_ABORTED',
++     url: 'http://127.0.0.1:8656/landing/vendor/expedition-gltf.mjs'
++   }
++ ]
+- []
+
+    at verifyDashboard (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:248:12)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:263:52
+1440 Membuka pemandu
+1440 Nara API 503
+1440 FAILED AssertionError [ERR_ASSERTION]: Unexpected failed requests
++ actual - expected
+
++ [
++   {
++     error: 'net::ERR_ABORTED',
++     url: 'blob:http://127.0.0.1:8656/81551b23-61a2-42ec-9ed0-2fb35e8c66e1'
++   }
++ ]
+- []
+
+    at verifyDashboard (file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:248:12)
+    at async file:///C:/Users/raso8/projects/Sapa%20Asia/landing/qa/dashboard-browser.mjs:263:52
