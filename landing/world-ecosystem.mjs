@@ -608,6 +608,7 @@ export function createLivingEcosystem({ project, sampleSurface, modelHeight, bou
 
   function buildVessel() {
     const vessel = new Group();
+    vessel.rotation.order = 'YXZ';
 
     // Sculpted wooden hull + ivory gunwale trim + teak deck
     const hull = new Mesh(lowerHullGeo, hullDarkMat);
@@ -868,7 +869,6 @@ export function createLivingEcosystem({ project, sampleSurface, modelHeight, bou
   // Reusable scratch vectors for zero-GC 60fps updates
   const tmpPos = new Vector3();
   const tmpTan = new Vector3();
-  const tmpLook = new Vector3();
   let elapsed = 0;
   let zoomDim = 1;
 
@@ -888,9 +888,10 @@ export function createLivingEcosystem({ project, sampleSurface, modelHeight, bou
         tmpPos.y + Math.sin(elapsed * 2.1 + v.bobPhase) * 0.018,
         tmpPos.z,
       );
-      tmpLook.copy(tmpPos).add(tmpTan);
-      v.vessel.lookAt(tmpLook.x, v.vessel.position.y, tmpLook.z);
-      v.vessel.rotation.z = Math.sin(elapsed * 1.8 + v.bobPhase) * 0.06;
+      const heading = Math.atan2(tmpTan.x, tmpTan.z);
+      const roll = Math.sin(elapsed * 1.8 + v.bobPhase) * 0.06;
+      const pitch = Math.cos(elapsed * 1.4 + v.bobPhase) * 0.025;
+      v.vessel.rotation.set(pitch, heading, roll);
       const wakePulse = 0.90 + Math.sin(elapsed * 3.0 + v.bobPhase) * 0.10;
       v.wake.scale.set(wakePulse, wakePulse, 1);
     }
