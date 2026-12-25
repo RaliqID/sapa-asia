@@ -1,0 +1,204 @@
+/* Sapa Asia — Custom Botanical Editorial Theme for Driver.js Nara Product Tour */
+
+.driver-popover.sapa-nara-tour {
+  max-width: min(370px, calc(100vw - 24px));
+  min-width: 270px;
+  padding: 18px 18px 15px;
+  border-radius: 16px;
+  border: 1px solid #c8a45c;
+  background: #fffdf8;
+  color: #12261f;
+  font-family: "DM Sans", system-ui, sans-serif;
+  box-shadow: 0 24px 56px rgb(10 26 21 / .34);
+  overflow: hidden;
+}
+
+.driver-popover.sapa-nara-tour::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #1b6347 0%, #d49635 58%, #b52d26 100%);
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-close-btn {
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #dfd2b5;
+  background: #faf4e4;
+  color: #12261f;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s ease, color .15s ease;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-close-btn:hover,
+.driver-popover.sapa-nara-tour .driver-popover-close-btn:focus-visible {
+  background: #efe2c4;
+  color: #12261f;
+}
+
+.nara-tour-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 30px;
+  margin-bottom: 10px;
+}
+
+.nara-tour-avatar {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  object-fit: cover;
+  background: #f3e8ce;
+  border: 1.5px solid #d1ab60;
+  box-shadow: 0 4px 10px rgb(18 38 31 / .14);
+}
+
+.nara-tour-head-copy {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.nara-tour-kicker {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #7c4b08;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-title {
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.12;
+  color: #12261f;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-description {
+  margin: 0;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: #324a42;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-footer {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #ebe0c8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-progress-text {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #546960;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-navigation-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-prev-btn,
+.driver-popover.sapa-nara-tour .driver-popover-next-btn {
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-shadow: none;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease, border-color .15s ease;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-prev-btn {
+  background: #faf3e2;
+  color: #163329;
+  border: 1px solid #d5c5a2;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-prev-btn:hover {
+  background: #f0e4c8;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-next-btn {
+  background: #143027;
+  color: #faf4e4;
+  border: 1px solid #143027;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-next-btn:hover {
+  background: #1d4538;
+}
+
+.driver-popover.sapa-nara-tour .nara-tour-skip {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  padding: 6px 4px !important;
+  color: #596c64;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.driver-popover.sapa-nara-tour .nara-tour-skip:hover {
+  color: #12261f;
+  background: transparent !important;
+}
+
+.driver-popover.sapa-nara-tour .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: #fffdf8;
+}
+.driver-popover.sapa-nara-tour .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #fffdf8;
+}
+.driver-popover.sapa-nara-tour .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: #fffdf8;
+}
+.driver-popover.sapa-nara-tour .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: #fffdf8;
+}
+
+/* Non-modal preview styling when Driver.js spotlights inside the Sidebar */
+.workspace-menu.is-tour-preview {
+  z-index: 95;
+  animation: none !important;
+  box-shadow: 16px 0 42px rgb(12 28 22 / .28);
+}
+
+@media (max-width: 600px) {
+  .driver-popover.sapa-nara-tour {
+    padding: 15px 15px 13px;
+  }
+  .driver-popover.sapa-nara-tour .driver-popover-title {
+    font-size: 20px;
+  }
+}
