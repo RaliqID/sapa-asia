@@ -1,0 +1,202 @@
+/* Sapa Asia — Edisi Natal (Classy Seasonal Overlay; 3D Santa runs inside Dashboard Atlas 3D) */
+
+/* Subtle layered 2D snowfall overlay */
+.sapa-holiday-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 35;
+  pointer-events: none;
+  display: block;
+}
+
+/* Tiny handcrafted Santa hat perched on the Sapa Asia compass emblem */
+.has-holiday-hat {
+  position: relative !important;
+  overflow: visible !important;
+}
+.sapa-santa-hat {
+  position: absolute;
+  top: -11px;
+  left: -8px;
+  width: 23px;
+  height: 20px;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgb(18 38 31 / .24));
+  z-index: 3;
+}
+.site-header .wordmark.has-holiday-hat .sapa-santa-hat {
+  top: -8px;
+  left: -7px;
+  width: 21px;
+  height: 18px;
+}
+
+/* Delicate holly & berry holiday accent on Sidebar Explorer Card */
+.workspace-explorer-card.has-holiday-accent {
+  overflow: visible;
+}
+.workspace-explorer-card.has-holiday-accent::before {
+  border-radius: 13px 13px 0 0;
+  background: linear-gradient(90deg, #1b6347 0%, #b52d26 50%, #d49635 100%);
+}
+.sapa-holly-sprig {
+  position: absolute;
+  top: -9px;
+  right: 14px;
+  width: 32px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 2px 3px rgb(18 38 31 / .18));
+}
+
+/* Interactive "Natal di Asia" Cultural Fact Card (opened by clicking 3D Santa in Atlas 3D) */
+.sapa-holiday-card {
+  position: fixed;
+  top: 78px;
+  right: 18px;
+  z-index: 50;
+  width: min(350px, calc(100vw - 28px));
+  padding: 16px 17px;
+  border-radius: 15px;
+  border: 1px solid #c59b52;
+  background: #fffdf8;
+  color: #12261f;
+  font-family: "DM Sans", system-ui, sans-serif;
+  box-shadow: 0 20px 48px rgb(18 38 31 / .24);
+  animation: holiday-card-in 200ms cubic-bezier(.22, 1, .36, 1);
+}
+.sapa-holiday-card[hidden] {
+  display: none !important;
+}
+.sapa-holiday-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  border-radius: 15px 15px 0 0;
+  background: linear-gradient(90deg, #1b6347 0%, #b52d26 52%, #d49635 100%);
+}
+@keyframes holiday-card-in {
+  from { opacity: 0; transform: translateY(-8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sapa-holiday-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.sapa-holiday-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f9ebe8;
+  border: 1px solid #dfb4ae;
+  color: #8c221b;
+  font-size: 11px;
+  font-weight: 700;
+}
+.sapa-holiday-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #d4c4a2;
+  background: #faf4e4;
+  color: #12261f;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sapa-holiday-close:hover {
+  background: #efe3c6;
+}
+.sapa-holiday-country {
+  margin: 0 0 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #784908;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.sapa-holiday-title {
+  margin: 0 0 8px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.08;
+  color: #12261f;
+}
+.sapa-holiday-copy {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #364d45;
+}
+.sapa-holiday-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sapa-holiday-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: #143027;
+  color: #faf4e4;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.sapa-holiday-primary:hover {
+  background: #1e4639;
+}
+.sapa-holiday-next {
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid #c99d4e;
+  background: #faf0d8;
+  color: #6d3f07;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sapa-holiday-next:hover {
+  background: #f3e2bc;
+}
+
+@media (max-width: 600px) {
+  .site-header .wordmark.has-holiday-hat .sapa-santa-hat {
+    top: -4px;
+    left: -5px;
+    width: 17px;
+    height: 15px;
+  }
+  .sapa-holiday-card {
+    top: auto;
+    bottom: 14px;
+    right: 14px;
+    left: 14px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sapa-holiday-snow {
+    display: none !important;
+  }
+}

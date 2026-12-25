@@ -8,6 +8,7 @@ import {
 import { coastSignature, terrainCaps } from './vendor/asia-relief-cap.mjs';
 import { createCloudBank, createExpeditionPlane, createPropellerAudio } from './world-atmosphere.mjs';
 import { createLivingEcosystem } from './world-ecosystem.mjs';
+import { createHolidaySanta3D } from './holiday-santa-3d.mjs';
 import { countrySilhouette, createCountryIndex, createSurfaceSampler, unwrapLongitude } from './world-country-geometry.mjs';
 
 const countriesUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.url);
@@ -390,6 +391,7 @@ export function getSharedAsiaTerrainData() {
 export async function mountWorld(canvas, options = {}) {
   const mutePlane = Boolean(options?.mutePlane);
   const interactiveOrbit = Boolean(options?.interactiveOrbit);
+  const holidaySanta = Boolean(options?.holidaySanta);
   const onOrbitChange = typeof options?.onOrbitChange === 'function' ? options.onOrbitChange : null;
   const onZoomFrame = options?.onZoomFrame;
   const loader = new TextureLoader();
@@ -474,6 +476,8 @@ export async function mountWorld(canvas, options = {}) {
     bounds: terrain.bounds,
   });
   scene.add(ecosystem.group);
+  const holidaySanta3D = holidaySanta ? createHolidaySanta3D(bCenterX, bCenterZ, { sampleSurface }) : null;
+  if (holidaySanta3D) scene.add(holidaySanta3D.group);
   const allBordersMaterial = new LineBasicMaterial({
     color: '#17342b',
     transparent: true,
@@ -620,6 +624,16 @@ export async function mountWorld(canvas, options = {}) {
       || Math.abs(orbitPitchTarget) > 0.015
       || Math.abs(orbitZoomTarget - 1) > 0.025
       || orbitPanTarget.lengthSq() > 0.04
+    );
+  }
+
+  function isOrbitSettling() {
+    if (!interactiveOrbit) return false;
+    return (
+      Math.abs(orbitYawTarget - orbitYaw) > 0.0004
+      || Math.abs(orbitPitchTarget - orbitPitch) > 0.0004
+      || Math.abs(orbitZoomTarget - orbitZoom) > 0.0004
+      || orbitPan.distanceToSquared(orbitPanTarget) > 0.00001
     );
   }
 
@@ -957,7 +971,7 @@ export async function mountWorld(canvas, options = {}) {
   }
   document.addEventListener('visibilitychange', onVisibilityChange);
 
-  function stepCountryZoom(amount, dt = Infinity) {
+  function stepCountryZoom(amount) {
     const targetBlend = focusedCountry && zoomHasTarget ? 1 : 0;
     if (zoomHasTarget) {
       zoomCurrentFocus.lerp(zoomTargetFocus, amount);
@@ -976,15 +990,19 @@ export async function mountWorld(canvas, options = {}) {
         zoomMoving = false;
       }
     }
+  }
 
-    if (interactiveOrbit) {
-      // Smooth, weighty fluid-head inertia when orbiting/zooming the continent
-      const ok = 1 - Math.exp(-dt * 5.2);
-      orbitYaw += (orbitYawTarget - orbitYaw) * ok;
-      orbitPitch += (orbitPitchTarget - orbitPitch) * ok;
-      orbitZoom += (orbitZoomTarget - orbitZoom) * ok;
-      orbitPan.lerp(orbitPanTarget, ok);
-    }
+  function stepOrbit(dt) {
+    if (!interactiveOrbit) return;
+    const ok = dt === Infinity ? 1 : (1 - Math.exp(-Math.min(dt, 0.1) * 8.5));
+    orbitYaw += (orbitYawTarget - orbitYaw) * ok;
+    orbitPitch += (orbitPitchTarget - orbitPitch) * ok;
+    orbitZoom += (orbitZoomTarget - orbitZoom) * ok;
+    orbitPan.lerp(orbitPanTarget, ok);
+    if (Math.abs(orbitYawTarget - orbitYaw) <= 0.0004) orbitYaw = orbitYawTarget;
+    if (Math.abs(orbitPitchTarget - orbitPitch) <= 0.0004) orbitPitch = orbitPitchTarget;
+    if (Math.abs(orbitZoomTarget - orbitZoom) <= 0.0004) orbitZoom = orbitZoomTarget;
+    if (orbitPan.distanceToSquared(orbitPanTarget) <= 0.00001) orbitPan.copy(orbitPanTarget);
   }
 
   // Interactive Pointer / Touch / Wheel Bounded Diorama Controls (Dashboard Atlas only)
@@ -1090,9 +1108,9 @@ export async function mountWorld(canvas, options = {}) {
       if (disposed) return;
       e.preventDefault();
       const delta = MathUtils.clamp(e.deltaY, -180, 180);
-      const factor = Math.exp(delta * 0.00085);
-      const minZ = focusedCountry ? 0.45 : 0.24;
-      const maxZ = focusedCountry ? 1.55 : 1.18;
+      const factor = Math.exp(delta * 0.00125);
+      const minZ = focusedCountry ? 0.42 : 0.22;
+      const maxZ = focusedCountry ? 1.65 : 1.22;
       orbitZoomTarget = MathUtils.clamp(orbitZoomTarget * factor, minZ, maxZ);
       if (reducedMotion.matches) {
         orbitZoom = orbitZoomTarget;
@@ -1136,8 +1154,11 @@ export async function mountWorld(canvas, options = {}) {
     lastPlaneNow = now;
     if (progress < panoramaPlaneEnd) expeditionPlane.update(Math.min(0.06, dt));
     ecosystem.update(dt);
+    holidaySanta3D?.update(dt);
     const zoomChanged = zoomMoving;
-    if (zoomChanged) stepCountryZoom(1 - Math.exp(-dt * 5.8), dt);
+    const orbitChanged = isOrbitSettling();
+    if (zoomChanged) stepCountryZoom(1 - Math.exp(-dt * 5.8));
+    if (orbitChanged) stepOrbit(dt);
     if (focusBeacon.visible) {
       const pulse = (now * 0.0014) % 1;
       const ringScale = 0.85 + pulse * 1.55;
@@ -1146,14 +1167,16 @@ export async function mountWorld(canvas, options = {}) {
       beaconHead.position.y = 0.74 + Math.sin(now * 0.0045) * 0.055;
     }
     render();
-    if (zoomChanged) onZoomFrame?.();
+    if (zoomChanged || orbitChanged) onZoomFrame?.();
     updatePlaneAudioSpatial();
-    if (progress < panoramaPlaneEnd || zoomMoving) planeRaf = requestAnimationFrame(tickPlane);
+    if (progress < panoramaPlaneEnd || zoomMoving || isOrbitSettling() || interactiveOrbit) {
+      planeRaf = requestAnimationFrame(tickPlane);
+    }
   }
 
   function startPlaneLoop() {
     if (!disposed && planeVisible && !reducedMotion.matches && !planeRaf
-      && (progress < panoramaPlaneEnd || zoomMoving)) {
+      && (progress < panoramaPlaneEnd || zoomMoving || isOrbitSettling() || interactiveOrbit)) {
       lastPlaneNow = 0;
       planeRaf = requestAnimationFrame(tickPlane);
     }
@@ -1229,6 +1252,25 @@ export async function mountWorld(canvas, options = {}) {
       if (!hit || hit.object !== surface) return null;
       const [longitude, latitude] = unproject(hit.point.x, hit.point.z);
       return countries.countryAt(longitude, latitude);
+    },
+    pickHolidaySanta(clientX, clientY) {
+      if (disposed || !holidaySanta3D) return null;
+      const rect = canvas.getBoundingClientRect();
+      if (clientX < rect.left || clientX >= rect.right || clientY < rect.top || clientY >= rect.bottom
+        || rect.width < 1 || rect.height < 1) return null;
+      pointer.set((clientX - rect.left) / rect.width * 2 - 1, 1 - (clientY - rect.top) / rect.height * 2);
+      raycaster.setFromCamera(pointer, camera);
+      if (raycaster.intersectObject(holidaySanta3D.hitMesh, false).length > 0) return 'santa';
+      const giftHits = holidaySanta3D.getActiveGiftHitMeshes?.() ?? [];
+      if (giftHits.length && raycaster.intersectObjects(giftHits, false).length > 0) return 'gift';
+      return null;
+    },
+    projectHolidaySanta() {
+      if (disposed || !holidaySanta3D) return null;
+      holidaySanta3D.getPosition(projected).project(camera);
+      if (Math.max(Math.abs(projected.x), Math.abs(projected.y), Math.abs(projected.z)) > 1) return null;
+      const rect = canvas.getBoundingClientRect();
+      return { x: rect.left + (projected.x + 1) * rect.width / 2, y: rect.top + (1 - projected.y) * rect.height / 2 };
     },
     setActiveCountry(id) {
       if (activeCountry === id || disposed) return;
@@ -1319,6 +1361,7 @@ export async function mountWorld(canvas, options = {}) {
       cloudBank.dispose();
       expeditionPlane.dispose();
       ecosystem.dispose();
+      holidaySanta3D?.dispose();
       planeAudio.dispose();
       terrain.land.dispose();
       terrain.rock.dispose();
