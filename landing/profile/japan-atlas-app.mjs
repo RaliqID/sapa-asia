@@ -5,8 +5,8 @@
 //    and compact on-demand cultural interaction drawers awarding Eki-Stamps.
 
 import { JAPAN_PLACES, JAPAN_STAMPS_KEY } from './japan-atlas-data.mjs';
-import { createJapanAtlas3D } from './japan-atlas-3d.mjs';
 import { createJapanPortalStage } from './japan-portal-stage.mjs';
+import { isMobileDevice } from '../mobile-guard.mjs';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const TOTAL = JAPAN_PLACES.length;
@@ -1018,9 +1018,26 @@ async function initJapanAtlas() {
   });
 
   // ============================================================================
-  // BOOT 3D ARCHIPELAGO ENGINE
+  // BOOT 3D ARCHIPELAGO ENGINE (DESKTOP ONLY — MOBILE GOES STRAIGHT TO 2D PORTALS)
   // ============================================================================
+  if (isMobileDevice()) {
+    canvas.remove();
+    root.querySelector('.ja-map-stage')?.remove();
+    const returnMapBtn = root.querySelector('#ja-return-map-btn');
+    if (returnMapBtn) returnMapBtn.hidden = true;
+    root.dataset.mobile2d = 'true';
+    syncStampUI();
+    portalStage.jumpTo(0, { immediate: true });
+    portalStage.setActive(true);
+    renderPortalCaption(0);
+    currentView = 'visit';
+    root.dataset.view = 'visit';
+    visitSection.setAttribute('aria-hidden', 'false');
+    return;
+  }
+
   try {
+    const { createJapanAtlas3D } = await import('./japan-atlas-3d.mjs');
     atlas3D = await createJapanAtlas3D({
       canvas,
       places: JAPAN_PLACES,
