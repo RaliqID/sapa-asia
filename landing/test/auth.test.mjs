@@ -1,15 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  DUMMY_ACCOUNTS,
+  changeLocalPassword,
   decodeGoogleJwt,
   getCurrentUser,
   isValidGoogleClientId,
   login,
-  loginDemo,
   loginWithGoogleCredential,
   logout,
   register,
   safeNextUrl,
+  updateCurrentUserProfile,
 } from '../auth.mjs';
 
 function makeMemoryStorage() {
@@ -67,21 +69,31 @@ test('Google Identity Services JWT decoding, validation, and account login', asy
   assert.equal(wrongLogin.ok, false);
   assert.match(wrongLogin.error, /Google/);
 
-  // Local registration + demo login still work seamlessly
-  const reg = await register({ name: 'Sinta', email: 'sinta@contoh.id', password: 'password123' });
+  // Local registration works cleanly
+  const reg = await register({ name: 'Bima', email: 'bima@contoh.id', password: 'password123' });
   assert.equal(reg.ok, true);
   assert.equal(getCurrentUser()?.provider, 'local');
 
-  // Built-in sample account works out of the box with email + password
+  // Built-in dummy accounts work out of the box with email + password (no demo bypass)
+  assert.ok(DUMMY_ACCOUNTS.length >= 2);
   logout();
-  const sampleWrong = await login({ email: 'nara@sapaasia.id', password: 'salah' });
-  assert.equal(sampleWrong.ok, false);
-  const sampleOk = await login({ email: 'nara@sapaasia.id', password: 'sapaasia123' });
-  assert.equal(sampleOk.ok, true);
-  assert.equal(getCurrentUser()?.email, 'nara@sapaasia.id');
-  assert.equal(getCurrentUser()?.demo, false);
+  const wrongDummy = await login({ email: 'raka@sapaasia.id', password: 'salah' });
+  assert.equal(wrongDummy.ok, false);
 
-  const demo = loginDemo();
-  assert.equal(demo.ok, true);
-  assert.equal(getCurrentUser()?.demo, true);
+  const rakaOk = await login({ email: 'raka@sapaasia.id', password: 'sapaasia123' });
+  assert.equal(rakaOk.ok, true);
+  assert.equal(getCurrentUser()?.email, 'raka@sapaasia.id');
+  assert.equal(getCurrentUser()?.provider, 'local');
+
+  const rename = updateCurrentUserProfile({ name: 'Raka Nusantara' });
+  assert.equal(rename.ok, true);
+  assert.equal(getCurrentUser()?.name, 'Raka Nusantara');
+
+  const passChange = await changeLocalPassword({ currentPassword: 'sapaasia123', newPassword: 'barupassword1' });
+  assert.equal(passChange.ok, true);
+
+  logout();
+  const sintaOk = await login({ email: 'sinta@sapaasia.id', password: 'sapaasia123' });
+  assert.equal(sintaOk.ok, true);
+  assert.equal(getCurrentUser()?.name, 'Sinta Kirana');
 });

@@ -3,13 +3,12 @@ import {
   getGoogleClientId,
   loadGoogleIdentityScript,
   login,
-  loginDemo,
   loginWithGoogleCredential,
   logout,
   register,
   safeNextUrl,
 } from './auth.mjs';
-import { createExpeditionView } from './expedition-table.mjs';
+import { isMobileDevice } from './mobile-guard.mjs';
 
 const loginCopy = {
   eyebrow: 'Gerbang Ekspedisi',
@@ -85,6 +84,15 @@ function mountAuthDesk(getState, onSelectMode, signal) {
   const canvas = document.getElementById('auth-desk-canvas');
   if (!stage || !canvas) return { sync() {}, stamp() {} };
 
+  if (isMobileDevice()) {
+    canvas.remove();
+    const poster = document.getElementById('auth-desk-poster');
+    if (poster) poster.remove();
+    stage.dataset.deskRender = 'disabled-mobile';
+    document.querySelector('.auth-desk-cue')?.setAttribute('hidden', '');
+    return { sync() {}, stamp() {} };
+  }
+
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let view = null;
   let rafId = 0;
@@ -129,7 +137,8 @@ function mountAuthDesk(getState, onSelectMode, signal) {
     ensureLoop();
   }
 
-  createExpeditionView(stage, canvas, { cinema: true })
+  import('./expedition-table.mjs')
+    .then(({ createExpeditionView }) => createExpeditionView(stage, canvas, { cinema: true }))
     .then(mounted => {
       if (signal.aborted || disposed) {
         mounted.dispose();
@@ -229,14 +238,12 @@ function mountAuthPage() {
   const cardSubEl = document.getElementById('auth-card-sub');
   const introTop = document.querySelector('.auth-intro-top');
   const oauthWrap = document.getElementById('auth-oauth-wrap');
-  const demoWrap = document.getElementById('auth-demo-wrap');
   const panelsWrap = document.getElementById('auth-panels');
   const panelLogin = document.getElementById('panel-login');
   const panelRegister = document.getElementById('panel-register');
   const switchPrompt = document.getElementById('auth-switch-prompt');
   const switchBtn = document.getElementById('auth-switch-btn');
   const notice = document.getElementById('auth-notice');
-  const demoBtn = document.getElementById('demo-login-btn');
   const googleSlot = document.getElementById('google-btn-slot');
   const googleFallbackBtn = document.getElementById('google-fallback-btn');
   const googleBtnLabel = document.getElementById('google-btn-label');
@@ -336,7 +343,6 @@ function mountAuthPage() {
   function syncExtrasVisibility() {
     const hideExtras = currentMode === 'register' && regStep > 0;
     if (oauthWrap) oauthWrap.hidden = hideExtras;
-    if (demoWrap) demoWrap.hidden = hideExtras;
   }
 
   function setRegisterStep(nextStep, { focusInput = true, animate = true } = {}) {
@@ -483,9 +489,6 @@ function mountAuthPage() {
   if (document.fonts?.ready) {
     document.fonts.ready.then(syncHeights);
   }
-  if (params.get('reason') === 'auth') {
-    showNotice('Masuk terlebih dulu untuk membuka Ruang Ekspedisi dan menyimpan stempel Paspor.', 'info');
-  }
 
   async function initGoogleSignIn() {
     const clientId = getGoogleClientId();
@@ -569,6 +572,34 @@ function mountAuthPage() {
     enterDashboard();
   }, { signal });
 
+  // Auto-trim accidental leading/trailing spaces or tabs when pasting email/password from tables or chat
+  for (const input of document.querySelectorAll('#login-email, #reg-email')) {
+    input.addEventListener('paste', event => {
+      const raw = event.clipboardData?.getData('text');
+      if (typeof raw !== 'string') return;
+      const cleaned = raw.replace(/\s+/g, '');
+      if (cleaned !== raw) {
+        event.preventDefault();
+        input.value = cleaned;
+      }
+    }, { signal });
+    input.addEventListener('blur', () => {
+      const cleaned = input.value.replace(/\s+/g, '');
+      if (cleaned !== input.value) input.value = cleaned;
+    }, { signal });
+  }
+  for (const input of document.querySelectorAll('#login-password, #reg-password')) {
+    input.addEventListener('paste', event => {
+      const raw = event.clipboardData?.getData('text');
+      if (typeof raw !== 'string') return;
+      const cleaned = raw.trim();
+      if (cleaned !== raw) {
+        event.preventDefault();
+        input.value = cleaned;
+      }
+    }, { signal });
+  }
+
   panelRegister?.addEventListener('submit', async event => {
     event.preventDefault();
     if (regStep === 0) {
@@ -589,11 +620,6 @@ function mountAuthPage() {
       showNotice(result.error, 'error');
       return;
     }
-    enterDashboard();
-  }, { signal });
-
-  demoBtn?.addEventListener('click', () => {
-    loginDemo();
     enterDashboard();
   }, { signal });
 }

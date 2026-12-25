@@ -2,26 +2,34 @@ import { GOOGLE_CLIENT_ID } from './auth-config.mjs';
 
 const USERS_KEY = 'sapa-asia.users.v1';
 const LEGACY_SESSION_KEY = 'sapa-asia.session.v1';
+const LEGACY_DEMO_SESSION_KEY = 'sapa-asia.demo-session.v2';
 const SESSION_KEY = 'sapa-asia.session.v2';
-const DEMO_SESSION_KEY = 'sapa-asia.demo-session.v2';
 const EXPEDITION_PREFIX = 'sapa-asia.expedition.user.';
 const GOOGLE_GSI_SRC = 'https://accounts.google.com/gsi/client';
 
-const DEMO_USER = {
-  id: 'demo-explorer',
-  name: 'Penjelajah Demo',
-  email: 'demo@sapaasia.id',
-  avatar: '',
-  provider: 'demo',
-  demo: true,
-};
-
-const SAMPLE_ACCOUNT = {
-  id: 'sample-raka',
-  name: 'Raka Pratama',
-  email: 'nara@sapaasia.id',
-  password: 'sapaasia123',
-};
+export const DUMMY_ACCOUNTS = [
+  {
+    id: 'dummy-raka',
+    name: 'Raka Pratama',
+    email: 'raka@sapaasia.id',
+    password: 'sapaasia123',
+    role: 'Penjelajah Pemula',
+  },
+  {
+    id: 'dummy-sinta',
+    name: 'Sinta Kirana',
+    email: 'sinta@sapaasia.id',
+    password: 'sapaasia123',
+    role: 'Penjelajah Asia',
+  },
+  {
+    id: 'sample-raka',
+    name: 'Nara Kartika',
+    email: 'nara@sapaasia.id',
+    password: 'sapaasia123',
+    role: 'Akun Uji Bawaan',
+  },
+];
 
 let googleScriptPromise = null;
 
@@ -183,15 +191,19 @@ function removeSessionStorage(key) {
 
 export function getCurrentUser() {
   removeStorage(LEGACY_SESSION_KEY);
-  const session = readStorage(SESSION_KEY, null) ?? readSessionStorage(DEMO_SESSION_KEY, null);
+  removeSessionStorage(LEGACY_DEMO_SESSION_KEY);
+  const session = readStorage(SESSION_KEY, null);
   if (!session || typeof session.id !== 'string' || typeof session.name !== 'string') return null;
+  if (session.demo || session.provider === 'demo') {
+    removeStorage(SESSION_KEY);
+    return null;
+  }
   return {
     id: session.id,
     name: session.name,
     email: session.email || '',
     avatar: session.avatar || '',
-    provider: session.provider || (session.demo ? 'demo' : 'local'),
-    demo: Boolean(session.demo),
+    provider: session.provider || 'local',
   };
 }
 
@@ -211,7 +223,7 @@ export async function register({ name, email, password }) {
   }
 
   const users = readStorage(USERS_KEY, []);
-  if (users.some(user => user.email === cleanEmail) || cleanEmail === DEMO_USER.email || cleanEmail === SAMPLE_ACCOUNT.email) {
+  if (users.some(user => user.email === cleanEmail) || DUMMY_ACCOUNTS.some(acc => acc.email === cleanEmail)) {
     return { ok: false, error: 'Email ini sudah terdaftar. Silakan masuk di halaman Masuk.' };
   }
 
@@ -233,7 +245,6 @@ export async function register({ name, email, password }) {
     email: user.email,
     avatar: '',
     provider: 'local',
-    demo: false,
   };
   writeStorage(SESSION_KEY, session);
   return { ok: true, user: session };
@@ -246,30 +257,28 @@ export async function login({ email, password }) {
   if (!cleanEmail || !cleanPass) {
     return { ok: false, error: 'Isi email dan kata sandi terlebih dulu.' };
   }
-  if (cleanEmail === DEMO_USER.email) {
-    return loginDemo();
-  }
 
   const users = readStorage(USERS_KEY, []);
   let found = users.find(user => user.email === cleanEmail);
-  if (!found && cleanEmail === SAMPLE_ACCOUNT.email) {
-    if (cleanPass !== SAMPLE_ACCOUNT.password) {
+  const dummySeed = DUMMY_ACCOUNTS.find(acc => acc.email === cleanEmail);
+  if (!found && dummySeed) {
+    if (cleanPass !== dummySeed.password) {
       return { ok: false, error: 'Kata sandi belum cocok. Coba periksa kembali.' };
     }
     found = {
-      id: SAMPLE_ACCOUNT.id,
-      name: SAMPLE_ACCOUNT.name,
-      email: SAMPLE_ACCOUNT.email,
+      id: dummySeed.id,
+      name: dummySeed.name,
+      email: dummySeed.email,
       avatar: '',
       provider: 'local',
-      passHash: await hashSecret(SAMPLE_ACCOUNT.password),
+      passHash: await hashSecret(dummySeed.password),
       createdAt: new Date().toISOString(),
     };
     users.push(found);
     writeStorage(USERS_KEY, users);
   }
   if (!found) {
-    return { ok: false, error: 'Akun belum ditemukan. Daftar dulu, pakai Google, atau coba Akun Demo.' };
+    return { ok: false, error: 'Akun belum ditemukan. Periksa emailmu, daftar akun baru, atau masuk dengan Google.' };
   }
   if (found.provider === 'google' && !found.passHash) {
     return { ok: false, error: 'Akun ini terdaftar lewat Google. Klik tombol Lanjutkan dengan Google di bawah.' };
@@ -285,7 +294,6 @@ export async function login({ email, password }) {
     email: found.email,
     avatar: found.avatar || '',
     provider: found.provider || 'local',
-    demo: false,
   };
   writeStorage(SESSION_KEY, session);
   return { ok: true, user: session };
@@ -325,23 +333,15 @@ export function loginWithGoogleCredential(credential) {
     email: account.email,
     avatar: account.avatar || '',
     provider: 'google',
-    demo: false,
   };
   writeStorage(SESSION_KEY, session);
   return { ok: true, user: session };
 }
 
-export function loginDemo() {
-  removeStorage(SESSION_KEY);
-  removeStorage(LEGACY_SESSION_KEY);
-  writeSessionStorage(DEMO_SESSION_KEY, DEMO_USER);
-  return { ok: true, user: { ...DEMO_USER } };
-}
-
 export function logout() {
   removeStorage(SESSION_KEY);
   removeStorage(LEGACY_SESSION_KEY);
-  removeSessionStorage(DEMO_SESSION_KEY);
+  removeSessionStorage(LEGACY_DEMO_SESSION_KEY);
   try {
     globalThis.google?.accounts?.id?.disableAutoSelect?.();
   } catch {
@@ -380,23 +380,19 @@ export function updateCurrentUserProfile({ name } = {}) {
     return { ok: false, error: 'Nama panggilan minimal 2 karakter.' };
   }
   const updated = { ...current, name: cleanName };
-  if (current.demo) {
-    writeSessionStorage(DEMO_SESSION_KEY, updated);
-  } else {
-    writeStorage(SESSION_KEY, updated);
-    const users = readStorage(USERS_KEY, []);
-    const idx = users.findIndex(u => u.id === current.id || u.email === current.email);
-    if (idx >= 0) {
-      users[idx] = { ...users[idx], name: cleanName };
-      writeStorage(USERS_KEY, users);
-    }
+  writeStorage(SESSION_KEY, updated);
+  const users = readStorage(USERS_KEY, []);
+  const idx = users.findIndex(u => u.id === current.id || u.email === current.email);
+  if (idx >= 0) {
+    users[idx] = { ...users[idx], name: cleanName };
+    writeStorage(USERS_KEY, users);
   }
   return { ok: true, user: updated };
 }
 
 export async function changeLocalPassword({ currentPassword, newPassword } = {}) {
   const current = getCurrentUser();
-  if (!current || current.demo || current.provider === 'google') {
+  if (!current || current.provider === 'google') {
     return { ok: false, error: 'Ubah kata sandi hanya tersedia untuk akun email lokal.' };
   }
   const oldPass = String(currentPassword ?? '');

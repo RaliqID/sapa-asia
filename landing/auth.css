@@ -72,6 +72,21 @@ button:focus-visible {
   block-size: 100%;
 }
 
+.auth-stage[data-desk-render="disabled-mobile"] {
+  background: radial-gradient(circle at 22% 16%, #204236 0%, #12261f 52%, #0c1915 100%);
+}
+
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  #auth-desk-canvas,
+  #auth-desk-poster,
+  .auth-desk-cue {
+    display: none !important;
+  }
+  .auth-stage {
+    background: radial-gradient(circle at 22% 16%, #204236 0%, #12261f 52%, #0c1915 100%);
+  }
+}
+
 #auth-desk-poster {
   object-fit: cover;
   filter: brightness(.68) saturate(.92);
@@ -424,10 +439,9 @@ button:focus-visible {
     visibility 0s linear 240ms;
 }
 
-.auth-oauth-wrap,
-.auth-demo-wrap {
+.auth-oauth-wrap {
   display: grid;
-  gap: 13px;
+  gap: 10px;
 }
 
 .reg-progress {
@@ -647,22 +661,6 @@ button:focus-visible {
 .auth-switch-btn:hover {
   color: var(--amber-bright);
   text-decoration-color: var(--amber-bright);
-}
-
-.auth-demo-text {
-  padding: 4px 6px;
-  border: 0;
-  background: transparent;
-  color: #9bb5a8;
-  font-size: .8rem;
-  font-weight: 600;
-  transition: color 150ms ease-out;
-}
-
-.auth-demo-text:hover {
-  color: var(--paper);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 @media (max-width: 900px) {
