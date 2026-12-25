@@ -237,6 +237,47 @@ summary:focus-visible {
   .cloud-opening { display: none !important; }
 }
 
+.world-2d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y pinch-zoom;
+}
+
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  #world-canvas,
+  #world-poster,
+  #anatomy-canvas,
+  #expedition-canvas,
+  #expedition-scene {
+    display: none !important;
+  }
+  .fly-section[data-fly-state="2d"] {
+    min-block-size: auto;
+    height: auto;
+    background: linear-gradient(180deg, #132a22 0%, #19352b 100%);
+  }
+  .fly-section[data-fly-state="2d"] .fly-sticky {
+    position: relative;
+    height: auto;
+    min-height: auto;
+    padding-block: 24px 28px;
+  }
+  .desk-cinema[data-mobile2d="true"] {
+    min-block-size: auto;
+    height: auto;
+    background: linear-gradient(180deg, #132a22 0%, #0f221b 100%);
+  }
+  .desk-cinema[data-mobile2d="true"] .desk-cinema-sticky {
+    position: relative;
+    height: auto;
+    min-height: auto;
+    padding-block: 28px 34px;
+  }
+}
+
 .site-header {
   position: sticky;
   z-index: 2;
@@ -4945,21 +4986,123 @@ body:has(#nara-tour:not([hidden])) .world-story .nara-greeter {
   }
   .fly-copy { font-size: .78rem; }
   .fly-profile-link { min-block-size: 44px; }
-  .fly-nav-pills {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 2px;
+  .fly-section[data-fly-state="2d"] .fly-sticky {
+    overflow: visible !important;
+    height: auto !important;
+    min-block-size: auto !important;
   }
+  .fly-nav-pills {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding-block: 10px 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .fly-nav-pills::-webkit-scrollbar { display: none; }
   .fly-pill {
-    flex-direction: column;
-    gap: 1px;
-    font-size: .66rem;
-    padding: 6px 2px;
-    text-align: center;
-    line-height: 1.15;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    min-block-size: 38px;
+    padding: 6px 12px;
+    margin-block-start: 0;
+    border-radius: 999px;
+    border: 1px solid rgb(250 244 228 / .16);
+    background: rgb(250 244 228 / .05);
+    font-size: .76rem;
+    line-height: 1.2;
+  }
+  .fly-pill[aria-pressed="true"] {
+    border-color: #f2bd6b;
+    background: rgb(242 189 107 / .16);
   }
   .fly-pill-num { display: none; }
   .desk-cinema {
     min-block-size: 320svh;
+  }
+  .desk-cinema[data-mobile2d="true"] {
+    min-block-size: auto !important;
+    height: auto !important;
+    background: linear-gradient(180deg, #132a22 0%, #0f221b 100%);
+  }
+  .desk-cinema[data-mobile2d="true"] .desk-cinema-sticky {
+    position: relative !important;
+    height: auto !important;
+    min-block-size: auto !important;
+    overflow: visible !important;
+    padding-block: 24px 30px;
+  }
+  .desk-cinema[data-mobile2d="true"] .desk-cinema-ui {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto auto auto;
+    gap: 12px;
+    height: auto;
+    padding: 0 16px;
+  }
+  .desk-cinema[data-mobile2d="true"] .desk-intro-banner,
+  .desk-cinema[data-mobile2d="true"] .desk-story-card {
+    position: relative;
+    grid-row: auto;
+    grid-column: 1;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    margin: 0;
+  }
+  .desk-cinema[data-mobile2d="true"] .desk-intro-banner[hidden],
+  .desk-cinema[data-mobile2d="true"] .desk-story-card[hidden] {
+    display: none !important;
+  }
+  .desk-mobile-stage {
+    position: relative;
+    margin: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgb(250 244 228 / .18);
+    background: #1a2d25;
+    aspect-ratio: 16 / 10;
+  }
+  .desk-mobile-stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+  }
+  .desk-mobile-stage figcaption {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgb(14 31 25 / .88);
+    border: 1px solid rgb(242 189 107 / .45);
+    color: #faf4e4;
+    font-size: .72rem;
+    font-weight: 700;
+  }
+  .desk-mobile-audio-btn {
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #d49635;
+    background: rgb(229 172 71 / .18);
+    color: #ffd886;
+    font-family: inherit;
+    font-size: .74rem;
+    font-weight: 700;
+    cursor: pointer;
+    justify-self: start;
+  }
+  .desk-art-seal.is-stamped-pop {
+    border-color: #f2bd6b !important;
+    background: rgb(242 189 107 / .22) !important;
+    transform: scale(1.07);
+    transition: transform 220ms cubic-bezier(.22, 1, .36, 1), background 220ms ease;
   }
   #expedition-scene[data-desk-render="poster"] #expedition-poster {
     object-fit: contain;
@@ -5033,6 +5176,67 @@ body:has(#nara-tour:not([hidden])) .world-story .nara-greeter {
 }
 
 @media (max-width: 899px) {
+  .fly-section[data-fly-state="2d"] {
+    min-block-size: auto !important;
+    block-size: auto !important;
+    height: auto !important;
+  }
+  .fly-section[data-fly-state="2d"] .fly-sticky {
+    position: relative !important;
+    inset-block-start: 0 !important;
+    overflow: visible !important;
+    block-size: auto !important;
+    height: auto !important;
+    min-block-size: auto !important;
+    padding-block: 24px 30px !important;
+  }
+  .fly-section[data-fly-state="2d"] .fly-ui {
+    position: relative;
+    block-size: auto !important;
+    height: auto !important;
+    display: grid;
+    grid-template-rows: auto auto auto;
+    gap: 14px;
+    padding-block: 4px 12px;
+  }
+  .fly-section[data-fly-state="2d"] .fly-nav {
+    overflow: visible;
+    padding-block-end: 6px;
+  }
+  .desk-cinema[data-mobile2d="true"] {
+    min-block-size: auto !important;
+    height: auto !important;
+    background: linear-gradient(180deg, #132a22 0%, #0f221b 100%) !important;
+  }
+  .desk-cinema[data-mobile2d="true"] .desk-cinema-sticky {
+    position: relative !important;
+    inset-block-start: 0 !important;
+    height: auto !important;
+    min-block-size: auto !important;
+    overflow: visible !important;
+    padding-block: 24px 30px !important;
+  }
+  .desk-cinema[data-mobile2d="true"] .desk-cinema-ui {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto auto auto;
+    gap: 12px;
+    height: auto;
+  }
+  .desk-cinema[data-mobile2d="true"] .desk-intro-banner,
+  .desk-cinema[data-mobile2d="true"] .desk-story-card {
+    position: relative;
+    grid-row: auto;
+    grid-column: 1;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    margin: 0;
+  }
+  .desk-cinema[data-mobile2d="true"] .desk-intro-banner[hidden],
+  .desk-cinema[data-mobile2d="true"] .desk-story-card[hidden] {
+    display: none !important;
+  }
   :root {
     --header-height: 64px;
     --gutter: clamp(17px, 4.7vw, 47px);

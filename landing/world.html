@@ -7,6 +7,7 @@
   <meta name="description" content="Jelajahi bentang alam Asia di atlas 3D, buka profil negara, dan coba perjalanan belajar bersama Nara.">
   <title>Asia di Atas Awan · Sapa Asia</title>
   <link rel="stylesheet" href="./world.css">
+  <link rel="stylesheet" href="./holiday-theme.css">
   <script>
     (function () {
       var p = new URLSearchParams(location.search);
@@ -23,6 +24,7 @@
   <script type="module" src="./showcase-desk.mjs"></script>
   <script type="module" src="./landing-interactive.mjs"></script>
   <script type="module" src="./profile/phrase-audio.mjs"></script>
+  <script type="module" src="./holiday-theme.mjs"></script>
 </head>
 <body>
   <div id="cloud-opening" class="cloud-opening">
@@ -465,7 +467,7 @@
           <p class="boarding-holder-line">Pemegang Tiket: <strong id="boarding-holder">Penjelajah Baru</strong></p>
           <div class="boarding-actions">
             <a id="boarding-primary-cta" class="boarding-cta-primary" href="/masuk">Masuk ke Dashboard →</a>
-            <button id="boarding-demo-cta" class="boarding-cta-demo" type="button">Coba akun demo</button>
+            <a id="boarding-register-cta" class="boarding-cta-demo" href="/masuk?mode=daftar">Daftar akun baru</a>
           </div>
         </div>
         <div class="boarding-stub">

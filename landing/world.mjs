@@ -1,5 +1,6 @@
 import { countrySlug } from './profile/slug.mjs';
 import { getCurrentUser, logout } from './auth.mjs';
+import { isMobileDevice } from './mobile-guard.mjs';
 
 if (typeof window !== 'undefined' && typeof location !== 'undefined') {
   const bootUrl = new URL(location.href);
@@ -1237,6 +1238,67 @@ function startStory() {
   }, { signal });
 
   async function mount() {
+    if (isMobileDevice()) {
+      document.documentElement.dataset.mobile2d = 'true';
+      canvas.remove();
+      poster?.remove();
+      const viewport = stage.querySelector('.world-viewport');
+      const canvas2d = document.createElement('canvas');
+      canvas2d.id = 'world-2d-canvas';
+      canvas2d.className = 'world-2d-canvas';
+      canvas2d.setAttribute('aria-label', 'Peta 2D Benua Asia dengan 48 negara yang dapat diketuk.');
+      viewport?.prepend(canvas2d);
+      const heroDesc = story.querySelector('.hero-description');
+      if (heroDesc) heroDesc.textContent = 'Jelajahi 48 negara di lima kawasan. Kenali tempat, budaya, dan bahasa lewat peta 2D Asia.';
+      const deskNav = document.querySelector('.site-nav a[href="#perjalanan"]');
+      if (deskNav) deskNav.textContent = 'Meja';
+      try {
+        const [{ mountAtlas2D }, catalogRes] = await Promise.all([
+          import('./atlas-2d.mjs'),
+          fetch('/assets/geo/country-catalog.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
+        ]);
+        const byId = new Map((catalogRes?.countries ?? []).map(c => [c.id, c]));
+        const atlas2d = await mountAtlas2D(canvas2d, {
+          allowPanZoom: false,
+          getCountryMeta: id => byId.get(id) || null,
+          onSelect: id => {
+            if (id) void interaction.selectCountryById(id, canvas2d);
+          },
+        });
+        canvas2d.style.touchAction = 'pan-y pinch-zoom';
+        const scene2d = {
+          resize: () => atlas2d.resize(),
+          setProgress(p) {
+            atlas2d.setScrollProgress(p);
+            // Let users scroll smoothly through Hero & Himalaya, unlock direct tap-to-pick in Atlas chapter
+            canvas2d.style.pointerEvents = p >= 0.78 ? 'auto' : 'none';
+          },
+          setActiveCountry: id => atlas2d.setActiveCountry(id),
+          focusCountry: id => atlas2d.focusCountry(id),
+          pickCountry: () => null,
+          getCountrySilhouette: () => '',
+          projectCountryPoint: () => null,
+          destroy: () => atlas2d.destroy(),
+        };
+        scene = scene2d;
+        boundariesReady = true;
+        const ro = new ResizeObserver(() => atlas2d.resize());
+        ro.observe(canvas2d);
+        signal.addEventListener('abort', () => {
+          ro.disconnect();
+          atlas2d.destroy();
+        }, { once: true });
+        stage.dataset.worldState = '2d';
+        stage.setAttribute('aria-busy', 'false');
+        status.hidden = true;
+        schedule();
+        window.dispatchEvent(new CustomEvent('sapa:world-ready'));
+      } catch {
+        await showFallback();
+      }
+      return;
+    }
+
     try {
       const { mountWorld } = await import('./world-scene.mjs');
       if (signal.aborted || fallback) return;

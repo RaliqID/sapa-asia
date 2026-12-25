@@ -1,5 +1,5 @@
-import { getCurrentUser, loginDemo } from './auth.mjs';
-import { mountAnatomyFlythrough } from './anatomy-flythrough.mjs';
+import { getCurrentUser } from './auth.mjs';
+import { isMobileDevice } from './mobile-guard.mjs';
 
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
@@ -11,7 +11,7 @@ function mountBoardingCta() {
 
   const holderEl = document.getElementById('boarding-holder');
   const primaryBtn = document.getElementById('boarding-primary-cta');
-  const demoBtn = document.getElementById('boarding-demo-cta');
+  const registerBtn = document.getElementById('boarding-register-cta');
   const stampBtn = document.getElementById('boarding-stamp-preview');
 
   const user = getCurrentUser();
@@ -21,13 +21,8 @@ function mountBoardingCta() {
       primaryBtn.href = '/dashboard';
       primaryBtn.textContent = 'Lanjutkan ke Dashboard →';
     }
-    if (demoBtn) demoBtn.hidden = true;
+    if (registerBtn) registerBtn.hidden = true;
   }
-
-  demoBtn?.addEventListener('click', () => {
-    loginDemo();
-    location.href = '/dashboard';
-  });
 
   stampBtn?.addEventListener('click', () => {
     stampBtn.dataset.stamped = 'false';
@@ -578,10 +573,121 @@ function mountSmoothScroll() {
   updateMode();
 }
 
+function mountMobileAnatomy2D() {
+  const section = document.getElementById('anatomi-asia');
+  if (!section) return;
+  document.getElementById('anatomy-canvas')?.remove();
+  const pins = document.getElementById('fly-pins');
+  if (pins) pins.hidden = true;
+  section.dataset.flyState = '2d';
+
+  const stops = [
+    {
+      id: 'asia-tenggara', step: '01 / 05', count: '11 negara', region: 'Asia Tenggara', greeting: 'Selamat pagi',
+      coords: '4° LS · 110° BT', copy: 'Gugusan pulau khatulistiwa dan semenanjung maritim di jalur rempah.',
+      profileHref: '/profil/indonesia', profileLabel: 'Profil Indonesia →',
+      photos: [
+        { src: '/landing/profile/photos/IDN/borobudur.webp', title: 'Candi Borobudur · Magelang' },
+        { src: '/landing/profile/photos/IDN/batik-tulis.webp', title: 'Canting Batik Tulis · Yogyakarta' },
+        { src: '/landing/profile/photos/SGP/marina-bay.webp', title: 'Taman Marina Bay · Singapura' },
+      ],
+    },
+    {
+      id: 'asia-timur', step: '02 / 05', count: '5 negara', region: 'Asia Timur', greeting: 'すみません · 감사합니다',
+      coords: '36° LU · 135° BT', copy: 'Kepulauan berbukit, tradisi tata krama halus, dan warisan istana klasik.',
+      profileHref: '/profil/jepang', profileLabel: 'Profil Jepang →',
+      photos: [
+        { src: '/landing/profile/photos/KOR/gyeonghoeru.webp', title: 'Paviliun Gyeonghoeru · Seoul' },
+        { src: '/landing/profile/photos/JPN/senso-ji.webp', title: 'Aula Senso-ji · Asakusa, Tokyo' },
+        { src: '/landing/profile/photos/KOR/bukchon.webp', title: 'Desa Hanok Bukchon · Seoul' },
+      ],
+    },
+    {
+      id: 'asia-selatan', step: '03 / 05', count: '9 negara', region: 'Asia Selatan', greeting: 'नमस्ते',
+      coords: '28° LU · 85° BT', copy: 'Punggung pegunungan Himalaya yang menaungi lembah sungai dan aksara kuno.',
+      profileHref: '/profil/nepal', profileLabel: 'Profil Nepal →',
+      photos: [
+        { src: '/landing/media/regions/himalaya-nepal.webp', title: 'Puncak Everest & Lhotse · Nepal' },
+        { src: '/landing/media/regions/taj-mahal.webp', title: 'Taj Mahal · Agra, India' },
+        { src: '/landing/media/regions/paro-bhutan.webp', title: 'Biara Paro Taktsang · Bhutan' },
+      ],
+    },
+    {
+      id: 'asia-tengah', step: '04 / 05', count: '5 negara', region: 'Asia Tengah', greeting: 'Салем · Salom',
+      coords: '43° LU · 67° BT', copy: 'Stepa luas dan kota persinggahan Jalur Sutra di jantung daratan Eurasia.',
+      profileHref: '/profil/uzbekistan', profileLabel: 'Profil Uzbekistan →',
+      photos: [
+        { src: '/landing/media/regions/registan-uzbekistan.webp', title: 'Alun-Alun Registan · Samarkand, Uzbekistan' },
+        { src: '/landing/media/regions/almaty-kazakhstan.webp', title: 'Danau Big Almaty · Kazakhstan' },
+        { src: '/landing/media/regions/tianshan-kyrgyzstan.webp', title: 'Danau Issyk-Kul & Tian Shan · Kirgizstan' },
+      ],
+    },
+    {
+      id: 'asia-barat', step: '05 / 05', count: '18 negara', region: 'Asia Barat', greeting: 'Merhaba · أهلاً',
+      coords: '35° LU · 34° BT', copy: 'Gerbang tiga benua dari selat Bosphorus Anatolia hingga ngarai batu Petra.',
+      profileHref: '/profil/turki', profileLabel: 'Profil Turki →',
+      photos: [
+        { src: '/landing/profile/photos/JOR/al-khazneh.webp', title: 'Al-Khazneh Petra · Yordania' },
+        { src: '/landing/profile/photos/TUR/masjid-sultan-ahmed.webp', title: 'Masjid Sultan Ahmed · Istanbul' },
+        { src: '/landing/profile/photos/TUR/kapali-carsi.webp', title: 'Grand Bazaar · Istanbul' },
+      ],
+    },
+  ];
+
+  const stepEl = document.getElementById('fly-step-badge');
+  const countEl = document.getElementById('fly-count');
+  const regionEl = document.getElementById('fly-region');
+  const greetingEl = document.getElementById('fly-greeting-pill');
+  const coordsEl = document.getElementById('fly-coords');
+  const copyEl = document.getElementById('fly-copy');
+  const linkEl = document.getElementById('fly-profile-link');
+  const photoEl = document.getElementById('fly-photo');
+  const photoTitleEl = document.getElementById('fly-photo-title');
+  const photoIndexEl = document.getElementById('fly-photo-index');
+  const thumbs = [...section.querySelectorAll('.fly-thumb')];
+  const pills = [...section.querySelectorAll('.fly-pill')];
+  let current = 0;
+
+  function showPhoto(stop, photoIdx) {
+    const p = stop.photos[photoIdx] || stop.photos[0];
+    if (photoEl) { photoEl.src = p.src; photoEl.alt = p.title; }
+    if (photoTitleEl) photoTitleEl.textContent = p.title;
+    if (photoIndexEl) photoIndexEl.textContent = `${photoIdx + 1} / ${stop.photos.length}`;
+    thumbs.forEach((btn, idx) => {
+      btn.setAttribute('aria-pressed', String(idx === photoIdx));
+      const img = btn.querySelector('img');
+      if (img && stop.photos[idx]) img.src = stop.photos[idx].src;
+    });
+  }
+
+  function showStop(idx) {
+    current = Math.max(0, Math.min(stops.length - 1, idx));
+    const s = stops[current];
+    section.dataset.flyStopId = s.id;
+    if (stepEl) stepEl.textContent = s.step;
+    if (countEl) countEl.textContent = s.count;
+    if (regionEl) regionEl.textContent = s.region;
+    if (greetingEl) greetingEl.textContent = s.greeting;
+    if (coordsEl) coordsEl.textContent = s.coords;
+    if (copyEl) copyEl.textContent = s.copy;
+    if (linkEl) { linkEl.href = s.profileHref; linkEl.textContent = s.profileLabel; }
+    pills.forEach((p, i) => p.setAttribute('aria-pressed', String(i === current)));
+    showPhoto(s, 0);
+  }
+
+  pills.forEach(btn => btn.addEventListener('click', () => showStop(Number(btn.dataset.flyStop) || 0)));
+  thumbs.forEach(btn => btn.addEventListener('click', () => showPhoto(stops[current], Number(btn.dataset.photoIdx) || 0)));
+  showStop(0);
+}
+
 if (typeof document !== 'undefined') {
   mountSmoothScroll();
   mountCloudOpening();
   mountFieldGuide();
-  mountAnatomyFlythrough();
+  if (isMobileDevice()) {
+    mountMobileAnatomy2D();
+  } else {
+    void import('./anatomy-flythrough.mjs').then(({ mountAnatomyFlythrough }) => mountAnatomyFlythrough());
+  }
   mountBoardingCta();
 }

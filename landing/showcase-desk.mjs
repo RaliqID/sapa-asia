@@ -1,5 +1,5 @@
-import { createExpeditionView } from './expedition-table.mjs';
 import { getCurrentUser } from './auth.mjs';
+import { isMobileDevice } from './mobile-guard.mjs';
 
 const showcaseItems = {
   journal: {
@@ -120,6 +120,160 @@ function mountShowcaseDesk() {
       ctaPrimary.textContent = `Buka Dashboard (${user.name}) →`;
     }
     if (ctaDemo) ctaDemo.hidden = true;
+  }
+
+  if (isMobileDevice()) {
+    canvas.remove();
+    host.hidden = true;
+    section.dataset.mobile2d = 'true';
+
+    const introBanner = document.getElementById('desk-intro-banner');
+    const eyebrow = document.getElementById('showcase-eyebrow');
+    const title = document.getElementById('showcase-title');
+    const body = document.getElementById('showcase-body');
+    const progressFill = document.getElementById('desk-progress-fill');
+    const restampBtn = document.getElementById('desk-restamp-btn');
+    const navPills = [...section.querySelectorAll('[data-desk-act]')];
+    const artifacts = [...panel.querySelectorAll('[data-artifact]')];
+    const routeSteps = [...panel.querySelectorAll('[data-route-step]')];
+
+    const sub = section.querySelector('.fly-topbar-sub');
+    if (sub) sub.textContent = 'Pratinjau interaktif Jurnal, Peta Misi & Paspor';
+    const introHeading = document.getElementById('journey-title');
+    if (introHeading) introHeading.textContent = 'Meja Ekspedisi';
+    const introCopy = introBanner?.querySelector('p');
+    if (introCopy) introCopy.textContent = 'Ketuk tombol di bawah untuk mencoba cuplikan Jurnal, Peta Misi, dan Paspor sebelum masuk ke Dashboard.';
+    const passportPill = section.querySelector('[data-desk-act="passport"]');
+    if (passportPill) passportPill.textContent = 'Paspor';
+    if (restampBtn) {
+      restampBtn.disabled = false;
+      restampBtn.textContent = 'Coba tekan stempel Paspor ↻';
+    }
+
+    const mobilePreviews = {
+      overview: {
+        src: './media/expedition-poster.webp',
+        alt: 'Meja Ekspedisi Sapa Asia dengan jurnal, peta misi, dan paspor',
+        badge: 'Meja Ekspedisi · 4 Ruang Belajar',
+        progress: 0.25,
+      },
+      journal: {
+        src: '/landing/profile/photos/JPN/nakamise.webp',
+        alt: 'Lorong Nakamise di Asakusa, Tokyo',
+        badge: '01 · Jurnal Budaya & Audio Sapaan',
+        progress: 0.5,
+      },
+      mission: {
+        src: './media/expedition-route.webp',
+        alt: 'Peta rute misi Asakusa bersama Nara',
+        badge: '02 · Peta Misi & Rute Interaktif',
+        progress: 0.75,
+      },
+      passport: {
+        src: './media/nara-stamp.webp',
+        alt: 'Nara mengecap stempel Paspor Sapa Asia',
+        badge: '03 · Paspor & Stempel Negara',
+        progress: 1,
+      },
+    };
+
+    const uiWrap = section.querySelector('.desk-cinema-ui');
+    const mobileStage = document.createElement('figure');
+    mobileStage.className = 'desk-mobile-stage';
+    mobileStage.innerHTML = `
+      <img id="desk-mobile-img" src="${mobilePreviews.overview.src}" alt="${mobilePreviews.overview.alt}" width="640" height="400" loading="lazy">
+      <figcaption id="desk-mobile-badge">${mobilePreviews.overview.badge}</figcaption>
+    `;
+    if (uiWrap && introBanner) uiWrap.insertBefore(mobileStage, introBanner);
+
+    const mobileImg = mobileStage.querySelector('#desk-mobile-img');
+    const mobileBadge = mobileStage.querySelector('#desk-mobile-badge');
+
+    // Add interactive Play Audio button inside Jurnal artifact for mobile touch
+    const journalArt = panel.querySelector('.desk-art--journal .desk-art-copy');
+    if (journalArt && !journalArt.querySelector('.desk-mobile-audio-btn')) {
+      const audioBtn = document.createElement('button');
+      audioBtn.type = 'button';
+      audioBtn.className = 'desk-mobile-audio-btn';
+      audioBtn.textContent = '🔊 Dengar "Sumimasen"';
+      audioBtn.addEventListener('click', () => {
+        if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance('すみません');
+            u.lang = 'ja-JP';
+            u.rate = 0.92;
+            window.speechSynthesis.speak(u);
+          } catch {}
+        }
+        audioBtn.textContent = '🔊 Memutar "Sumimasen"...';
+        window.setTimeout(() => { audioBtn.textContent = '🔊 Dengar "Sumimasen"'; }, 1400);
+      });
+      journalArt.appendChild(audioBtn);
+    }
+
+    // Make route steps tappable in Peta Misi
+    routeSteps.forEach((li, idx) => {
+      li.style.cursor = 'pointer';
+      li.addEventListener('click', () => {
+        routeSteps.forEach((item, i) => {
+          item.dataset.active = String(i === idx);
+        });
+      });
+    });
+
+    // Make stamp button animate the 3 passport seals interactively
+    const seals = [...panel.querySelectorAll('.desk-art-seal')];
+    restampBtn?.addEventListener('click', () => {
+      seals.forEach((seal, idx) => {
+        seal.classList.remove('is-stamped-pop');
+        void seal.offsetWidth;
+        window.setTimeout(() => seal.classList.add('is-stamped-pop'), idx * 90);
+      });
+      restampBtn.textContent = '✓ 3 Stempel Paspor Tercap!';
+      window.setTimeout(() => { restampBtn.textContent = 'Coba tekan stempel Paspor ↻'; }, 2200);
+    });
+
+    function selectMobileAct(act) {
+      const next = act in mobilePreviews ? act : 'overview';
+      const meta = mobilePreviews[next];
+      if (mobileImg) {
+        mobileImg.src = meta.src;
+        mobileImg.alt = meta.alt;
+      }
+      if (mobileBadge) mobileBadge.textContent = meta.badge;
+      if (progressFill) progressFill.style.transform = `scaleX(${meta.progress})`;
+
+      const isOverview = next === 'overview';
+      if (introBanner) {
+        introBanner.dataset.visible = String(isOverview);
+        introBanner.hidden = !isOverview;
+      }
+      panel.dataset.act = next;
+      panel.hidden = isOverview;
+      panel.inert = isOverview;
+
+      if (!isOverview && next in showcaseItems) {
+        const item = showcaseItems[next];
+        if (eyebrow) eyebrow.textContent = item.eyebrow;
+        if (title) title.textContent = item.title;
+        if (body) body.textContent = item.body;
+        for (const art of artifacts) {
+          art.hidden = art.dataset.artifact !== next;
+        }
+      }
+
+      for (const pill of navPills) {
+        pill.setAttribute('aria-pressed', String(pill.dataset.deskAct === next));
+      }
+    }
+
+    navPills.forEach(pill => {
+      pill.addEventListener('click', () => selectMobileAct(pill.dataset.deskAct));
+    });
+
+    selectMobileAct('overview');
+    return;
   }
 
   const introBanner = document.getElementById('desk-intro-banner');
@@ -374,6 +528,7 @@ function mountShowcaseDesk() {
     if (pending) return;
     pending = true;
     try {
+      const { createExpeditionView } = await import('./expedition-table.mjs');
       const mounted = await createExpeditionView(host, canvas, { cinema: true });
       if (signal.aborted || fallback) {
         mounted.dispose();
