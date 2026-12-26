@@ -3,8 +3,9 @@ import { mountAtlas2D } from './atlas-2d.mjs';
 
 const QUEST_STORAGE_PREFIX = 'sapa-asia.quest.v1.';
 const XP_PER_STOP = 15;
+const XP_FLAWLESS_BONUS = 5;
 const XP_COUNTRY_BONUS = 60;
-const DAILY_QUEST_GOAL = 3;
+const DAILY_QUEST_GOAL = 3; // 3 pos ekspedisi selesai per hari (realistis untuk 1 sesi)
 
 const REGION_FILTERS = ['Semua', 'Asia Timur', 'Asia Tenggara', 'Asia Selatan', 'Asia Tengah', 'Asia Barat'];
 
@@ -60,6 +61,9 @@ const SVG_ARROW_R = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none"
 const SVG_PLUS = `<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg>`;
 const SVG_MINUS = `<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 10h11"/></svg>`;
 const SVG_RESET = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.4-3.7"/><path d="M4.5 4.2v3.2h3.2"/></svg>`;
+const SVG_HEART_FULL = `<svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M10 16.8s-6.2-3.9-6.2-8.4A3.6 3.6 0 0 1 10 5.7a3.6 3.6 0 0 1 6.2 2.7c0 4.5-6.2 8.4-6.2 8.4Z"/></svg>`;
+const SVG_HEART_EMPTY = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.8s-6.2-3.9-6.2-8.4A3.6 3.6 0 0 1 10 5.7a3.6 3.6 0 0 1 6.2 2.7c0 4.5-6.2 8.4-6.2 8.4Z"/></svg>`;
+const SVG_GLOBE = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M2.8 10h14.4M10 2.8a11 11 0 0 1 0 14.4m0-14.4a11 11 0 0 0 0 14.4"/></svg>`;
 
 // ---- Tactile Web Audio SFX ----
 function createSfxEngine() {
@@ -421,19 +425,22 @@ function readQuestStore(userId) {
   try {
     const raw = JSON.parse(localStorage.getItem(storageKey(userId)) || '{}');
     const daily = raw?.daily && typeof raw.daily === 'object' ? raw.daily : {};
+    const dailyStops = raw?.dailyStops && typeof raw.dailyStops === 'object' ? raw.dailyStops : {};
     const todayCompleted = Array.isArray(daily[today]) ? daily[today] : [];
+    const todayStops = Array.isArray(dailyStops[today]) ? dailyStops[today] : [];
     const conquered = Array.isArray(raw?.conquered)
       ? raw.conquered
       : [...new Set(Object.values(daily).flat().filter(id => /^[A-Z]{3}$/.test(id)))];
     const stars = raw?.stars && typeof raw.stars === 'object' ? raw.stars : {};
+    const flawless = raw?.flawless && typeof raw.flawless === 'object' ? raw.flawless : {};
     for (const cid of conquered) {
       if (!Array.isArray(stars[cid])) stars[cid] = [0, 1, 2, 3, 4];
     }
     const totalXp = Number.isFinite(raw?.totalXp) ? raw.totalXp : 0;
     const totalRuns = Number.isFinite(raw?.totalRuns) ? raw.totalRuns : 0;
-    return { daily, today, todayCompleted, conquered, stars, totalXp, totalRuns };
+    return { daily, dailyStops, today, todayCompleted, todayStops, conquered, stars, flawless, totalXp, totalRuns };
   } catch {
-    return { daily: {}, today, todayCompleted: [], conquered: [], stars: {}, totalXp: 0, totalRuns: 0 };
+    return { daily: {}, dailyStops: {}, today, todayCompleted: [], todayStops: [], conquered: [], stars: {}, flawless: {}, totalXp: 0, totalRuns: 0 };
   }
 }
 
@@ -441,8 +448,10 @@ function writeQuestStore(userId, store) {
   try {
     localStorage.setItem(storageKey(userId), JSON.stringify({
       daily: store.daily,
+      dailyStops: store.dailyStops,
       conquered: store.conquered,
       stars: store.stars,
+      flawless: store.flawless,
       totalXp: store.totalXp,
       totalRuns: store.totalRuns,
     }));
@@ -453,6 +462,10 @@ function writeQuestStore(userId, store) {
 
 export function getQuestBonusXp(userId) {
   return readQuestStore(userId).totalXp;
+}
+
+export function getQuestConqueredIds(userId) {
+  return readQuestStore(userId).conquered;
 }
 
 export function resetQuestState(userId) {
@@ -698,10 +711,12 @@ export function createDashboardQuest({
 
   function getSummary() {
     const store = readQuestStore(currentUserId());
+    const stopsToday = Math.max(store.todayStops.length, store.todayCompleted.length * 5);
     return {
-      completedToday: Math.min(DAILY_QUEST_GOAL, store.todayCompleted.length),
+      completedToday: Math.min(DAILY_QUEST_GOAL, stopsToday),
       totalMissions: DAILY_QUEST_GOAL,
       totalXp: store.totalXp,
+      conquered: store.conquered,
     };
   }
 
@@ -749,11 +764,33 @@ export function createDashboardQuest({
     const nextStars = isNewStar ? [...prevStars, stopIdx].sort((a, b) => a - b) : prevStars;
     store.stars[country.id] = nextStars;
 
+    // Track daily stop completions (3 stops/day realistic goal!)
+    const stopKey = `${country.id}-${stopIdx}`;
+    if (!store.todayStops.includes(stopKey)) {
+      store.todayStops = [...store.todayStops, stopKey];
+      store.dailyStops[store.today] = store.todayStops;
+    }
+
+    // Track flawless (0 mistakes) bonus!
+    const playMistakes = Number.isFinite(state.activePlay?.mistakes) ? state.activePlay.mistakes : 0;
+    const playBestCombo = Number.isFinite(state.activePlay?.bestCombo) ? state.activePlay.bestCombo : 0;
+    const isFlawless = playMistakes === 0;
+    const prevFlawless = Array.isArray(store.flawless[country.id]) ? store.flawless[country.id] : [];
+    const isNewFlawless = isFlawless && !prevFlawless.includes(stopIdx);
+    if (isNewFlawless) {
+      store.flawless[country.id] = [...prevFlawless, stopIdx].sort((a, b) => a - b);
+    }
+
     let awardedXp = 0;
+    let flawlessBonusXp = 0;
     let isFullStamp = false;
 
     if (isNewStar && stopIdx < 4) {
       awardedXp += XP_PER_STOP;
+    }
+    if (isNewFlawless) {
+      flawlessBonusXp = XP_FLAWLESS_BONUS;
+      awardedXp += flawlessBonusXp;
     }
 
     if (stopIdx === 4 && isBossUnlocked(nextStars)) {
@@ -778,6 +815,7 @@ export function createDashboardQuest({
           countryId: country.id,
           missionId: `${country.id.toLowerCase()}-pos-${stopIdx + 1}`,
           title: isFullStamp ? `Stempel ${country.name}` : `${country.name} · Pos ${stopIdx + 1}`,
+          conquered: store.conquered,
         });
       }
     } else {
@@ -789,12 +827,15 @@ export function createDashboardQuest({
     state.lockedNotice = '';
     const nextIdx = getNextStopIdx(nextStars);
     state.selectedStopIdx = nextIdx;
+    const countryFlawlessCount = (store.flawless[country.id] || []).length;
     state.justCelebrated = {
       stopIdx,
       countryName: country.name,
       countryId: country.id,
       starsCount: nextStars.length,
       xp: awardedXp,
+      flawless: isFlawless,
+      flawlessBonusXp,
       isFullStamp,
     };
 
@@ -805,6 +846,9 @@ export function createDashboardQuest({
         xp: awardedXp || XP_COUNTRY_BONUS,
         rank: COUNTRY_RANKS[Math.min(COUNTRY_RANKS.length - 1, nextStars.length)],
         starsCount: nextStars.length,
+        flawlessCount: countryFlawlessCount,
+        flawlessBoss: isFlawless,
+        bestCombo: playBestCombo,
       };
       sfx.stamp();
       render();
@@ -1091,7 +1135,7 @@ export function createDashboardQuest({
         solved: false,
       };
     } else {
-      // Pos 5: Boss Passport Exam
+      // Pos 5: Boss Passport Exam (3-Round, 3-Life Gauntlet for non-Japan; Ojigi Slider for Japan)
       const bespokeBoss = BESPOKE_BOSS[country.id];
       if (bespokeBoss) {
         state.activePlay = {
@@ -1104,49 +1148,75 @@ export function createDashboardQuest({
         };
       } else {
         const decoys = others.slice(0, 2).map(c => ASIA_FACTS[c.id]);
+        const meaningDecoys = pickDistinctDecoys(fact.meaning, others.map(c => ASIA_FACTS[c.id]), 2);
+        const bossTaboo = REALISTIC_TABOOS[(country.id.charCodeAt(0) + 1) % REALISTIC_TABOOS.length];
+
+        // Round 1: Audio / Native Script Listening without Romanized Reading!
         const q1 = {
-          kicker: 'VERIFIKASI 1 / 2 · IDENTITAS NEGARA',
-          prompt: `Manakah profil geografis dan warisan asli ${country.name}?`,
+          kicker: 'RONDE 1 / 3 · UJI DENGAR SAPAAN',
+          hasAudio: true,
+          audioScript: fact.script,
+          audioLang: fact.lang || 'en-US',
+          prompt: `Dengarkan sapaan asli ${country.name} ("${fact.script}") tanpa panduan latin. Apa maknanya?`,
           options: shuffle([
             {
-              label: trimSentence(fact.summary, 108),
+              label: fact.meaning,
               correct: true,
-              reaction: `Tepat! Lanjut satu pertanyaan verifikasi terakhir sebelum stempel paspor.`,
+              reaction: `Tepat! "${fact.reading}" bermakna "${fact.meaning}".`,
+            },
+            ...meaningDecoys.map(d => ({
+              label: d,
+              correct: false,
+              reaction: 'Belum tepat — coba dengarkan lagi pelafalannya dengan saksama.',
+            })),
+          ]),
+        };
+
+        // Round 2: Real-world Guest Etiquette Scenario
+        const q2 = {
+          kicker: 'RONDE 2 / 3 · ETIKA TAMU SETEMPAT',
+          prompt: `Saat disambut warga lokal di ${fact.capital}, sikap manakah yang paling santun?`,
+          options: shuffle([
+            {
+              label: trimSentence(fact.etiquette, 112),
+              correct: true,
+              reaction: `Santun! Tata krama ini sangat dihargai saat bertamu di ${country.name}.`,
             },
             {
-              label: trimSentence(decoys[0]?.summary || 'Negeri gurun salju di ujung utara kutub.', 108),
+              label: bossTaboo,
               correct: false,
-              reaction: `Itu ciri khas ${others[0]?.name || 'negara lain'}. Cek lagi karakter ${country.name}!`,
+              reaction: 'Kurang santun untuk tamu — perhatikan kembali adat setempat!',
             },
             {
-              label: trimSentence(decoys[1]?.summary || 'Kepulauan karang terpencil di Samudra Pasifik.', 108),
+              label: trimSentence(REALISTIC_TABOOS[(country.id.charCodeAt(0) + 4) % REALISTIC_TABOOS.length], 112),
               correct: false,
-              reaction: `Belum tepat. Pilih ciri geografis dan budaya asli ${country.name}.`,
+              reaction: 'Sikap ini sebaiknya dihindari saat berkunjung ke rumah atau ruang publik lokal.',
             },
           ]),
         };
 
-        const q2Correct = `${fact.capital} · bahasa ${fact.language} ("${fact.reading}")`;
-        const q2Decoy1 = `${decoys[0]?.capital || 'Manila'} · bahasa ${decoys[0]?.language || 'Tagalog'} ("${decoys[0]?.reading || 'Kamusta'}")`;
-        const q2Decoy2 = `${decoys[1]?.capital || 'Astana'} · bahasa ${decoys[1]?.language || 'Kazakh'} ("${decoys[1]?.reading || 'Salem'}")`;
-        const q2 = {
-          kicker: 'VERIFIKASI 2 / 2 · KOMBINASI KUNCI',
-          prompt: `Cocokkan pasangan ibu kota, bahasa, dan sapaan resmi ${country.name}:`,
+        // Round 3: Capital, Language & Heritage Verification (no answer spoilers!)
+        const q3Correct = `${fact.capital} · bahasa ${fact.language} · ${country.region}`;
+        const q3Decoy1 = `${decoys[0]?.capital || 'Manila'} · bahasa ${decoys[0]?.language || 'Tagalog'} · ${others[0]?.region || 'Asia Tenggara'}`;
+        const q3Decoy2 = `${decoys[1]?.capital || 'Astana'} · bahasa ${decoys[1]?.language || 'Kazakh'} · ${others[1]?.region || 'Asia Tengah'}`;
+        const q3 = {
+          kicker: 'RONDE 3 / 3 · VERIFIKASI PASPOR',
+          prompt: `Konfirmasi identitas resmi ${country.name} sebelum petugas mencap paspormu:`,
           options: shuffle([
             {
-              label: q2Correct,
+              label: q3Correct,
               correct: true,
-              reaction: `Verifikasi tuntas! Tekan stempel kayu untuk mengesahkan paspor ${country.name}.`,
+              reaction: `Identitas terverifikasi! Meja stempel paspor ${country.name} resmi terbuka.`,
             },
             {
-              label: q2Decoy1,
+              label: q3Decoy1,
               correct: false,
-              reaction: `Itu pasangan milik ${others[0]?.name || 'negara tetangga'}. Coba lagi!`,
+              reaction: 'Kombinasi ibu kota dan bahasa itu milik negara Asia lain.',
             },
             {
-              label: q2Decoy2,
+              label: q3Decoy2,
               correct: false,
-              reaction: `Bukan yang itu. Ingat ibu kota ${fact.capital} dan sapaan ${fact.reading}!`,
+              reaction: 'Belum cocok — periksa ulang ibu kota, bahasa, dan kawasannya.',
             },
           ]),
         };
@@ -1156,16 +1226,41 @@ export function createDashboardQuest({
           kind: 'boss-passport',
           host: `Petugas Paspor · ${fact.capital}`,
           photo: getStopPhotos(country.id)[4],
-          questions: [q1, q2],
+          questions: [q1, q2, q3],
           qIdx: 0,
           qPassed: false,
           picked: null,
+          lives: 3,
+          maxLives: 3,
+          failed: false,
           verified: false,
           stamped: false,
+          speaking: false,
           feedback: '',
           solved: false,
         };
       }
+    }
+
+    // Attach shared accuracy, combo & Nara pocket note state to every stop
+    if (state.activePlay) {
+      state.activePlay.mistakes = 0;
+      state.activePlay.combo = 0;
+      state.activePlay.bestCombo = 0;
+      state.activePlay.noteOpen = false;
+      state.activePlay.pocketNote = {
+        capital: fact.capital,
+        region: country.region,
+        language: fact.language,
+        script: fact.script,
+        reading: fact.reading,
+        meaning: fact.meaning,
+        lang: fact.lang || 'en-US',
+        etiquette: trimSentence(fact.etiquette, 148),
+        currency: ((geoSub?.facts || []).find(f => /mata uang/i.test(f.label))?.value) || '',
+        heritage: cultureSub?.title || placeSub?.title || '',
+        summary: trimSentence(fact.summary, 140),
+      };
     }
 
     markAnim('stage');
@@ -1271,7 +1366,7 @@ export function createDashboardQuest({
               <span class="qt-sep" aria-hidden="true">·</span>
               <span><strong>${totalStarsEarned}</strong> bintang</span>
               <span class="qt-sep" aria-hidden="true">·</span>
-              <span>Stempel hari ini <strong>${todayDone}/${DAILY_QUEST_GOAL}</strong></span>
+              <span class="${todayDone >= DAILY_QUEST_GOAL ? 'qt-daily-met' : ''}">Target hari ini <strong>${todayDone}/${DAILY_QUEST_GOAL}</strong> pos</span>
             </p>
           </div>
           <div class="qt-masthead-right">
@@ -1306,11 +1401,18 @@ export function createDashboardQuest({
         <div class="qt-index-bar">
           <nav class="qt-region-tabs" role="tablist" aria-label="Filter kawasan Asia">
             ${REGION_FILTERS.map(reg => {
-              const count = reg === 'Semua' ? pool.length : pool.filter(c => c.region === reg).length;
+              const inReg = reg === 'Semua' ? pool : pool.filter(c => c.region === reg);
+              const count = inReg.length;
+              const stampedInReg = inReg.filter(c => store.conquered.includes(c.id)).length;
+              const mastered = count > 0 && stampedInReg === count;
+              const pillText = reg === 'Semua'
+                ? `${count}`
+                : stampedInReg > 0 ? `${stampedInReg}/${count}` : `${count}`;
               return `
-                <button type="button" class="qt-region-tab ${state.lobbyRegion === reg ? 'is-active' : ''}" data-qt-lobby-region="${escapeHtml(reg)}">
+                <button type="button" class="qt-region-tab ${state.lobbyRegion === reg ? 'is-active' : ''} ${mastered ? 'is-mastered' : ''}" data-qt-lobby-region="${escapeHtml(reg)}" title="${reg === 'Semua' ? `${stampedCount} dari ${count} negara tercap` : `${reg}: ${stampedInReg} dari ${count} negara tercap`}">
+                  ${mastered ? SVG_CHECK : ''}
                   ${escapeHtml(reg === 'Semua' ? 'Semua' : reg.replace('Asia ', ''))}
-                  <span>${count}</span>
+                  <span>${pillText}</span>
                 </button>
               `;
             }).join('')}
@@ -1511,14 +1613,26 @@ export function createDashboardQuest({
               ${[0, 1, 2, 3, 4].map(() => `<span class="qt-star is-earned">${SVG_STAR}</span>`).join('')}
               <strong>${c.starsCount}/5 Bintang Lengkap</strong>
             </div>
-            <p class="qt-celebrate-copy">Semua 5 pos ekspedisi ${escapeHtml(c.countryName)} telah tuntas! Stempel dan +${c.xp} XP otomatis tercatat di paspormu.</p>
+            <div class="qt-celebrate-report">
+              <span><strong>${c.flawlessCount || 0}/5</strong> Pos Sempurna</span>
+              <span class="qt-sep" aria-hidden="true">·</span>
+              <span><strong>+${c.xp} XP</strong> Total Cap</span>
+              ${c.flawlessBoss ? `<span class="qt-sep" aria-hidden="true">·</span><span class="qt-report-perfect">Ujian Tanpa Salah!</span>` : ''}
+            </div>
+            <p class="qt-celebrate-copy">Semua 5 pos ekspedisi ${escapeHtml(c.countryName)} telah tuntas! Pin medali emas kini aktif di Atlas 3D dan paspormu.</p>
             <div class="qt-celebrate-actions">
-              <button type="button" class="qt-btn-primary" data-qt-roulette>
+              ${typeof onOpenCountryInAtlas === 'function' ? `
+                <button type="button" class="qt-btn-primary" data-qt-view-atlas="${c.countryId}">
+                  ${SVG_GLOBE}
+                  <span>Lihat di Atlas 3D</span>
+                </button>
+              ` : ''}
+              <button type="button" class="${typeof onOpenCountryInAtlas === 'function' ? 'qt-btn-secondary' : 'qt-btn-primary'}" data-qt-roulette>
                 ${SVG_SHUFFLE}
-                <span>Jelajah Negara Berikutnya</span>
+                <span>Negara Berikutnya</span>
               </button>
               <button type="button" class="qt-btn-secondary" data-qt-go-lobby>
-                <span>Kembali ke 48 Negara</span>
+                <span>Semua 48 Negara</span>
               </button>
             </div>
           </div>
@@ -1530,9 +1644,13 @@ export function createDashboardQuest({
   // ---- Shared Post-Stop Action Footer (Continue Flow OR Back to Trail) ----
   function renderClaimFooter(stopIdx, country, customLabel = null) {
     const isBoss = stopIdx === 4;
-    const label = customLabel || (isBoss ? `Cap Paspor ${country.name} (+${XP_COUNTRY_BONUS} XP)` : `Klaim & Lanjut Pos 0${stopIdx + 2}`);
+    const isFlawless = (state.activePlay?.mistakes || 0) === 0;
+    const label = customLabel || (isBoss
+      ? `Cap Paspor ${country.name} (+${XP_COUNTRY_BONUS + (isFlawless ? XP_FLAWLESS_BONUS : 0)} XP)`
+      : `Klaim & Lanjut Pos 0${stopIdx + 2}`);
     return `
       <div class="qt-stage-footer-row">
+        ${isFlawless && !isBoss ? `<span class="qt-flawless-chip" title="Tuntas tanpa kesalahan">${SVG_STAR} Sempurna +${XP_FLAWLESS_BONUS} XP</span>` : ''}
         ${!isBoss ? `
           <button type="button" class="qt-btn-secondary" data-qt-claim-stop="trail">
             <span>Simpan ke Jalur</span>
@@ -1694,9 +1812,9 @@ export function createDashboardQuest({
                   }).join('')}
                 </div>
                 ${play.listenSolved ? `
-                  <p class="qt-feedback is-good"><strong>Tepat!</strong> "${escapeHtml(fact.reading)}" berarti "${escapeHtml(fact.meaning)}".</p>
+                  <p class="qt-feedback is-good"><span><strong>Tepat!</strong> "${escapeHtml(fact.reading)}" berarti "${escapeHtml(fact.meaning)}".</span></p>
                 ` : play.picked !== null ? `
-                  <p class="qt-feedback is-warn">Belum tepat, dengarkan lagi lalu pilih arti yang pas!</p>
+                  <p class="qt-feedback is-warn"><span>Belum tepat, dengarkan lagi lalu pilih arti yang pas!</span></p>
                 ` : ''}
               ` : play.phase === 'assemble' ? `
                 <div class="qt-slot-head">
@@ -1766,9 +1884,9 @@ export function createDashboardQuest({
                   }).join('')}
                 </div>
                 ${play.solved ? `
-                  <p class="qt-feedback is-good"><strong>Mantap!</strong> ${escapeHtml(play.extraPhrase.context || `"${play.extraPhrase.reading}" berarti "${play.extraPhrase.meaning}".`)}</p>
+                  <p class="qt-feedback is-good"><span><strong>Mantap!</strong> ${escapeHtml(play.extraPhrase.context || `"${play.extraPhrase.reading}" berarti "${play.extraPhrase.meaning}".`)}</span></p>
                 ` : play.phrase2Picked !== null ? `
-                  <p class="qt-feedback is-warn">Belum tepat, dengarkan lagi pelafalannya dan coba pilih ulang!</p>
+                  <p class="qt-feedback is-warn"><span>Belum tepat, dengarkan lagi pelafalannya dan coba pilih ulang!</span></p>
                 ` : ''}
               `}
             </div>
@@ -2066,6 +2184,13 @@ export function createDashboardQuest({
       `;
     } else if (play.kind === 'boss-passport') {
       const curQ = play.questions[play.qIdx];
+      const livesHtml = `
+        <div class="qt-boss-lives" aria-label="Sisa ${play.lives} dari ${play.maxLives} nyawa paspor">
+          ${Array.from({ length: play.maxLives }, (_, i) => `
+            <span class="qt-heart ${i < play.lives ? 'is-full' : 'is-lost'}">${i < play.lives ? SVG_HEART_FULL : SVG_HEART_EMPTY}</span>
+          `).join('')}
+        </div>
+      `;
       bodyHtml = `
         <div class="qt-stage-card${stageAnim}">
           <div class="qt-stage-photo">
@@ -2073,14 +2198,46 @@ export function createDashboardQuest({
             <div class="qt-stage-scrim"></div>
             <div class="qt-stage-photo-meta">
               <span class="qt-stage-tag">${escapeHtml(play.host)}</span>
-              <p class="qt-stage-caption">${play.verified ? 'Siap dicap resmi (+60 XP)' : `Ujian akhir · Soal ${play.qIdx + 1} dari ${play.questions.length}`}</p>
+              <p class="qt-stage-caption">${play.failed ? 'Nyawa paspor habis · coba ulang' : play.verified ? 'Siap dicap resmi (+60 XP)' : `Ujian 3 ronde · ${play.lives}/${play.maxLives} nyawa tersisa`}</p>
             </div>
           </div>
           <div class="qt-stage-body">
             <div class="qt-step-content${stepAnim}">
-              <p class="qt-stage-eyebrow">POS 05 · ${play.verified ? 'PENGESAHAN CAP PASPOR' : escapeHtml(curQ.kicker)}</p>
-              ${!play.verified ? `
+              <div class="qt-boss-head-row">
+                <p class="qt-stage-eyebrow">POS 05 · ${play.failed ? 'VERIFIKASI TERHENTI' : play.verified ? 'PENGESAHAN CAP PASPOR' : escapeHtml(curQ.kicker)}</p>
+                ${livesHtml}
+              </div>
+              ${play.failed ? `
+                <div class="qt-boss-fail-box">
+                  <h2>Nyawa Paspor Habis</h2>
+                  <p>Petugas imigrasi ${escapeHtml(country.name)} meminta verifikasi ulang. Kamu bisa mengulang ujian sekarang atau meninjau ulang Pos 01 sampai 04 di jalur.</p>
+                  <div class="qt-boss-fail-actions">
+                    <button type="button" class="qt-btn-primary" data-qt-boss-retry>
+                      ${SVG_RESET}
+                      <span>Ulangi Ujian Paspor</span>
+                    </button>
+                    <button type="button" class="qt-btn-secondary" data-qt-back-trail>
+                      <span>Kembali ke Jalur</span>
+                    </button>
+                  </div>
+                </div>
+              ` : !play.verified ? `
                 <h2>${escapeHtml(curQ.prompt)}</h2>
+                ${curQ.hasAudio ? `
+                  <div class="qt-audio-hero is-compact ${play.speaking ? 'is-speaking' : ''}">
+                    <div class="qt-script-block">
+                      <strong class="qt-script-main">${escapeHtml(curQ.audioScript)}</strong>
+                      <span class="qt-script-read">Uji dengar tanpa panduan latin</span>
+                    </div>
+                    <div class="qt-audio-right">
+                      <div class="qt-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                      <button type="button" class="qt-audio-btn is-primary" data-qt-boss-audio>
+                        ${SVG_PLAY}
+                        <span>Dengar</span>
+                      </button>
+                    </div>
+                  </div>
+                ` : ''}
                 <div class="qt-options-list">
                   ${curQ.options.map((opt, i) => {
                     const isPicked = play.picked === i;
@@ -2092,30 +2249,73 @@ export function createDashboardQuest({
                     `;
                   }).join('')}
                 </div>
-                ${play.feedback ? `<p class="qt-feedback ${play.qPassed ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
+                ${play.feedback ? `<p class="qt-feedback ${play.qPassed ? 'is-good' : 'is-warn'}"><span>${escapeHtml(play.feedback)}</span></p>` : ''}
               ` : `
                 <div class="qt-stamp-pad">
-                  <p class="qt-feedback is-good">${escapeHtml(play.feedback)}</p>
+                  <p class="qt-feedback is-good"><span>${escapeHtml(play.feedback)}</span></p>
                   <button type="button" class="qt-stamp-press-btn ${play.stamped ? 'is-stamped' : ''}" data-qt-press-stamp>
                     <span class="qt-stamp-press-ring">${SVG_STAMP}</span>
                     <strong>${play.stamped ? `PASPOR ${escapeHtml(country.name.toUpperCase())} TERCAP!` : `TEKAN STEMPEL PASPOR ${escapeHtml(country.name.toUpperCase())}`}</strong>
-                    <small>${play.stamped ? '+60 XP diraih!' : 'Ketuk untuk mencap stempel resmi (+60 XP)'}</small>
+                    <small>${play.stamped ? `+${XP_COUNTRY_BONUS + (play.mistakes === 0 ? XP_FLAWLESS_BONUS : 0)} XP diraih!` : `Ketuk untuk mencap paspor (+${XP_COUNTRY_BONUS}${play.mistakes === 0 ? ` +${XP_FLAWLESS_BONUS} Sempurna` : ''} XP)`}</small>
                   </button>
                 </div>
               `}
             </div>
             <div class="qt-stage-footer">
-              ${!play.verified && play.qPassed ? `
+              ${!play.failed && !play.verified && play.qPassed ? `
                 <button type="button" class="qt-btn-primary" data-qt-boss-next>
-                  <span>${play.qIdx + 1 < play.questions.length ? `Lanjut Soal ${play.qIdx + 2} / ${play.questions.length}` : 'Buka Meja Stempel'}</span>
+                  <span>${play.qIdx + 1 < play.questions.length ? `Lanjut Ronde ${play.qIdx + 2} / ${play.questions.length}` : 'Buka Meja Stempel'}</span>
                   ${SVG_ARROW_R}
                 </button>
-              ` : `<span class="qt-footer-hint">${play.verified ? 'Tekan stempel kayu untuk menyelesaikan negara ini' : 'Jawab verifikasi untuk membuka stempel paspor'}</span>`}
+              ` : `<span class="qt-footer-hint">${play.failed ? 'Ulangi ujian atau tinjau kembali jalur negara' : play.verified ? 'Tekan stempel kayu untuk menyelesaikan negara ini' : 'Jawab tepat untuk menjaga nyawa paspor'}</span>`}
             </div>
           </div>
         </div>
       `;
     }
+
+    const canShowNote = play.stopIdx < 4 && Boolean(play.pocketNote);
+    const note = play.pocketNote;
+    const noteSheetHtml = canShowNote && play.noteOpen ? `
+      <div class="qt-note-backdrop" data-qt-close-note>
+        <div class="qt-note-sheet" role="dialog" aria-modal="true" aria-label="Catatan saku Nara untuk ${escapeHtml(country.name)}">
+          <header class="qt-note-head">
+            <div class="qt-note-title-wrap">
+              <img src="/landing/media/nara-map.webp" alt="" width="34" height="34" />
+              <div>
+                <span class="qt-note-kicker">Catatan Saku Nara</span>
+                <h3>${escapeHtml(country.name)} · ${escapeHtml(note.capital)}</h3>
+              </div>
+            </div>
+            <button type="button" class="qt-icon-btn" data-qt-close-note aria-label="Tutup catatan Nara">${SVG_CLOSE}</button>
+          </header>
+          <div class="qt-note-grid">
+            <div class="qt-note-row qt-note-greeting">
+              <div>
+                <small>Sapaan (${escapeHtml(note.language)})</small>
+                <strong>${escapeHtml(note.script)} · ${escapeHtml(note.reading)}</strong>
+                <span>Artinya: "${escapeHtml(note.meaning)}"</span>
+              </div>
+              <button type="button" class="qt-audio-btn is-primary" data-qt-note-audio>${SVG_PLAY}<span>Dengar</span></button>
+            </div>
+            <div class="qt-note-row">
+              <small>Etika Tamu</small>
+              <p>${escapeHtml(note.etiquette)}</p>
+            </div>
+            ${note.currency || note.heritage ? `
+              <div class="qt-note-facts">
+                ${note.currency ? `<div><small>Mata Uang</small><strong>${escapeHtml(note.currency)}</strong></div>` : ''}
+                ${note.heritage ? `<div><small>Sorotan Budaya</small><strong>${escapeHtml(note.heritage)}</strong></div>` : ''}
+              </div>
+            ` : ''}
+            <div class="qt-note-row">
+              <small>Ringkasan Wilayah (${escapeHtml(note.region)})</small>
+              <p>${escapeHtml(note.summary)}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    ` : '';
 
     return `
       <div class="qt-play-shell">
@@ -2128,9 +2328,19 @@ export function createDashboardQuest({
             <span class="qt-play-progress-label">${escapeHtml(prog.label)}</span>
             <div class="qt-progress-track" aria-hidden="true"><i class="qt-progress-fill" style="width:${prog.pct}%"></i></div>
           </div>
-          <span class="qt-play-step-pill">Pos ${stop.num} / 05</span>
+          <div class="qt-play-right-tools">
+            ${play.combo >= 2 ? `<span class="qt-combo-pill" aria-live="polite">Kombo ×${play.combo}</span>` : ''}
+            ${canShowNote ? `
+              <button type="button" class="qt-note-btn ${play.noteOpen ? 'is-open' : ''}" data-qt-toggle-note aria-expanded="${play.noteOpen ? 'true' : 'false'}">
+                ${SVG_BOOK}
+                <span>Catatan Nara</span>
+              </button>
+            ` : ''}
+            <span class="qt-play-step-pill">Pos ${stop.num} / 05</span>
+          </div>
         </div>
         ${bodyHtml}
+        ${noteSheetHtml}
       </div>
     `;
   }
@@ -2248,6 +2458,8 @@ export function createDashboardQuest({
         const guessed = byId.get(pickedId);
         if (!guessed) return;
         play.attempts += 1;
+        play.mistakes = (play.mistakes || 0) + 1;
+        play.combo = 0;
         const km = haversineKm(guessed.lon, guessed.lat, country.lon, country.lat);
         const bearing = compassBearing(guessed.lon, guessed.lat, country.lon, country.lat);
         play.lastWrong = { name: guessed.name, km, bearing };
@@ -2287,6 +2499,7 @@ export function createDashboardQuest({
     });
     root.querySelector('[data-qt-map-reveal]')?.addEventListener('click', () => {
       if (!state.activePlay || state.activePlay.kind !== 'map') return;
+      state.activePlay.mistakes = (state.activePlay.mistakes || 0) + 1;
       state.activePlay.solved = true;
       state.activePlay.lastWrong = null;
       instance?.setActiveCountry?.(country.id);
@@ -2380,7 +2593,7 @@ export function createDashboardQuest({
     const country = getActiveCountry(pool);
     if (state.screen === 'trail') ensureCountryCardData(country.id);
     const store = readQuestStore(currentUserId());
-    const todayDone = Math.min(DAILY_QUEST_GOAL, store.todayCompleted.length);
+    const todayDone = Math.min(DAILY_QUEST_GOAL, Math.max(store.todayStops.length, store.todayCompleted.length * 5));
     const starsCount = getCountryStars(store, country.id).length;
     const isLobby = state.screen === 'lobby' && !state.activePlay;
     const isLocked = !isLobby;
@@ -2406,8 +2619,8 @@ export function createDashboardQuest({
               </button>
             </div>
             <div class="qt-bar-right">
-              <span class="qt-stamp-pill" title="Target harian stempel negara">
-                Stempel <strong>${todayDone}/${DAILY_QUEST_GOAL}</strong>
+              <span class="qt-stamp-pill ${todayDone >= DAILY_QUEST_GOAL ? 'is-complete' : ''}" title="Target harian 3 pos ekspedisi">
+                Harian <strong>${todayDone}/${DAILY_QUEST_GOAL}</strong>
               </span>
               <button type="button" class="qt-icon-btn" data-qt-mute aria-label="${sfx.isMuted() ? 'Nyalakan suara efek' : 'Matikan suara efek'}">
                 ${sfx.isMuted() ? SVG_SPEAKER_OFF : SVG_SPEAKER_ON}
@@ -2439,6 +2652,56 @@ export function createDashboardQuest({
 
   function bindEvents(country, pool) {
     const fact = ASIA_FACTS[country.id];
+    const markRight = play => {
+      if (!play) return;
+      play.combo = (play.combo || 0) + 1;
+      play.bestCombo = Math.max(play.bestCombo || 0, play.combo);
+    };
+    const markWrong = play => {
+      if (!play) return;
+      play.mistakes = (play.mistakes || 0) + 1;
+      play.combo = 0;
+    };
+
+    root.querySelectorAll('[data-qt-view-atlas]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfx.tick();
+        const targetId = btn.dataset.qtViewAtlas || country.id;
+        state.celebrationModal = null;
+        cleanupActiveMap();
+        state.activePlay = null;
+        if (typeof onOpenCountryInAtlas === 'function') onOpenCountryInAtlas(targetId);
+      });
+    });
+
+    root.querySelector('[data-qt-toggle-note]')?.addEventListener('click', () => {
+      const play = state.activePlay;
+      if (!play || play.stopIdx >= 4) return;
+      play.noteOpen = !play.noteOpen;
+      sfx.tick();
+      render();
+    });
+
+    root.querySelectorAll('[data-qt-close-note]').forEach(el => {
+      el.addEventListener('click', e => {
+        if (e.target !== el && !el.classList.contains('qt-icon-btn')) return;
+        if (state.activePlay) {
+          state.activePlay.noteOpen = false;
+          sfx.tick();
+          render();
+        }
+      });
+    });
+
+    root.querySelector('[data-qt-note-audio]')?.addEventListener('click', () => {
+      const note = state.activePlay?.pocketNote;
+      if (!note) return;
+      if (hasSystemVoice(note.lang)) {
+        playSpeechWithRate(note.script, note.lang || 'en-US', 1, speak);
+      } else {
+        sfx.chimeSoft();
+      }
+    });
 
     root.querySelectorAll('[data-qt-go-lobby]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2631,8 +2894,10 @@ export function createDashboardQuest({
         play.picked = idx;
         if (play.options[idx]?.correct) {
           play.listenSolved = true;
+          markRight(play);
           sfx.correct();
         } else {
+          markWrong(play);
           sfx.wrong();
         }
         render();
@@ -2669,10 +2934,12 @@ export function createDashboardQuest({
       if (isMatch) {
         play.assembleSolved = true;
         if (!play.extraPhrase) play.solved = true;
+        markRight(play);
         sfx.correct();
       } else {
         play.assembleWrong = true;
         play.assembleAttempts = (play.assembleAttempts || 0) + 1;
+        markWrong(play);
         sfx.wrong();
       }
     }
@@ -2882,8 +3149,10 @@ export function createDashboardQuest({
         play.phrase2Picked = idx;
         if (play.extraPhrase.options[idx]?.correct) {
           play.solved = true;
+          markRight(play);
           sfx.correct();
         } else {
+          markWrong(play);
           sfx.wrong();
         }
         render();
@@ -2901,8 +3170,10 @@ export function createDashboardQuest({
         play.feedback = zone.reaction;
         if (zone.best) {
           play.solved = true;
+          markRight(play);
           sfx.correct();
         } else {
+          markWrong(play);
           sfx.wrong();
         }
         render();
@@ -2921,15 +3192,18 @@ export function createDashboardQuest({
           if (play.shakes >= 3) {
             play.solved = true;
             play.feedback = play.scene.reactionBest;
+            markRight(play);
             sfx.correct();
           } else {
             play.feedback = `Goyangan ke-${play.shakes}: teruskan hingga 3 kali!`;
           }
         } else if (action === 'flip') {
           play.feedback = play.scene.reactionFlip;
+          markWrong(play);
           sfx.wrong();
         } else {
           play.feedback = play.scene.reactionLeft;
+          markWrong(play);
           sfx.wrong();
         }
         render();
@@ -2947,8 +3221,10 @@ export function createDashboardQuest({
         play.feedback = lv.reaction;
         if (lv.best) {
           play.solved = true;
+          markRight(play);
           sfx.correct();
         } else {
+          markWrong(play);
           sfx.wrong();
         }
         render();
@@ -2966,10 +3242,12 @@ export function createDashboardQuest({
         play.picked = act.id;
         play.feedback = act.reaction;
         if (act.best) {
+          markRight(play);
           sfx.correct();
           if (play.stepIdx + 1 >= play.scene.steps.length) play.solved = true;
           else play.stepPassed = true;
         } else {
+          markWrong(play);
           sfx.wrong();
         }
         render();
@@ -2999,10 +3277,12 @@ export function createDashboardQuest({
         play.verdict = correct ? 'right' : 'wrong';
         play.feedback = correct ? cur.explain : 'Kurang tepat, coba perhatikan lagi apakah sikap itu santun atau sebaiknya dihindari!';
         if (correct) {
+          markRight(play);
           sfx.correct();
           if (play.cardIdx + 1 >= play.cards.length) play.solved = true;
           else play.cardPassed = true;
         } else {
+          markWrong(play);
           sfx.wrong();
         }
         render();
@@ -3031,11 +3311,13 @@ export function createDashboardQuest({
         play.picked = idx;
         if (beat.options[idx]?.correct) {
           play.feedback = beat.factLine;
+          markRight(play);
           sfx.correct();
           if (play.beatIdx + 1 >= play.beats.length) play.solved = true;
           else play.beatPassed = true;
         } else {
           play.feedback = 'Belum tepat, coba pilih jawaban yang lain!';
+          markWrong(play);
           sfx.wrong();
         }
         render();
@@ -3080,22 +3362,48 @@ export function createDashboardQuest({
       if (play.angle >= s.minAngle && play.angle <= s.maxAngle) {
         play.solved = true;
         play.feedback = s.reactionBest;
+        markRight(play);
         sfx.correct();
       } else if (play.angle < s.minAngle) {
         play.feedback = s.reactionLow;
+        markWrong(play);
         sfx.wrong();
       } else {
         play.feedback = s.reactionHigh;
+        markWrong(play);
         sfx.wrong();
       }
       render();
     });
 
-    // Pos 5: Boss Passport Verification (2 questions) + Physical Stamp Press
+    // Pos 5: Boss Passport Gauntlet (3 rounds, 3 lives, Round 1 audio) + Physical Stamp Press
+    root.querySelector('[data-qt-boss-audio]')?.addEventListener('click', () => {
+      const play = state.activePlay;
+      if (!play || play.kind !== 'boss-passport') return;
+      const curQ = play.questions[play.qIdx];
+      if (!curQ?.hasAudio) return;
+      play.speaking = true;
+      root.querySelector('.qt-audio-hero')?.classList.add('is-speaking');
+      if (hasSystemVoice(curQ.audioLang)) {
+        playSpeechWithRate(curQ.audioScript, curQ.audioLang, 1, speak);
+      } else {
+        sfx.chimeSoft();
+      }
+      clearTimeout(speakTimer);
+      speakTimer = window.setTimeout(() => {
+        if (state.activePlay?.kind === 'boss-passport') state.activePlay.speaking = false;
+        root.querySelector('.qt-audio-hero')?.classList.remove('is-speaking');
+      }, 1300);
+    });
+
+    root.querySelector('[data-qt-boss-retry]')?.addEventListener('click', () => {
+      openStop(4, country, pool);
+    });
+
     root.querySelectorAll('[data-qt-boss-opt]').forEach(btn => {
       btn.addEventListener('click', () => {
         const play = state.activePlay;
-        if (!play || play.kind !== 'boss-passport' || play.verified || play.qPassed) return;
+        if (!play || play.kind !== 'boss-passport' || play.verified || play.qPassed || play.failed) return;
         const curQ = play.questions[play.qIdx];
         const idx = Number(btn.dataset.qtBossOpt);
         const opt = curQ?.options[idx];
@@ -3104,8 +3412,12 @@ export function createDashboardQuest({
         play.feedback = opt.reaction;
         if (opt.correct) {
           play.qPassed = true;
+          markRight(play);
           sfx.correct();
         } else {
+          markWrong(play);
+          play.lives = Math.max(0, (play.lives ?? 3) - 1);
+          if (play.lives <= 0) play.failed = true;
           sfx.wrong();
         }
         render();

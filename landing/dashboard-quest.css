@@ -3173,6 +3173,339 @@ html[data-theme="dark"] .qt-tile.is-bank {
     align-items: flex-start;
     gap: 2px;
   }
+  .qt-note-btn span {
+    display: none;
+  }
+  .qt-note-btn {
+    padding: 0 9px;
+  }
+  .qt-note-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================================
+   QUEST DEPTH UPGRADE: COMBO, FLAWLESS, NARA POCKET NOTE & 3-LIFE EXAM
+   ========================================================================= */
+.qt-daily-met {
+  color: var(--q-emerald);
+  font-weight: 700;
+}
+
+.qt-stamp-pill.is-complete {
+  background: var(--q-emerald-bg);
+  border-color: var(--q-emerald);
+  color: var(--q-emerald);
+}
+
+.qt-region-tab.is-mastered {
+  color: var(--q-emerald);
+}
+
+.qt-region-tab.is-mastered span {
+  background: var(--q-emerald-bg);
+  color: var(--q-emerald);
+}
+
+.qt-play-right-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.qt-combo-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: #f9ecd0;
+  border: 1px solid #d4a654;
+  color: #7a4709;
+  font-size: .78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.qt-note-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface, #fffdf8);
+  color: var(--q-ink);
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+
+.qt-note-btn:hover,
+.qt-note-btn.is-open {
+  background: #f3e8d0;
+  border-color: var(--q-amber);
+}
+
+.qt-flawless-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: #f9ecd0;
+  border: 1px solid #d4a654;
+  color: #7a4709;
+  font-size: .78rem;
+  font-weight: 700;
+  margin-right: auto;
+}
+
+.qt-boss-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.qt-boss-lives {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  background: var(--q-bg);
+  border: 1px solid var(--q-line);
+}
+
+.qt-heart {
+  display: inline-grid;
+  place-items: center;
+  color: #c2332a;
+}
+
+.qt-heart.is-lost {
+  color: var(--q-muted);
+  opacity: .42;
+}
+
+.qt-audio-hero.is-compact {
+  padding: 10px 13px;
+}
+
+.qt-boss-fail-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #fdf2ef;
+  border: 1px solid #e4b8ae;
+}
+
+.qt-boss-fail-box h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #84201a;
+}
+
+.qt-boss-fail-box p {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: #4d2924;
+}
+
+.qt-boss-fail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.qt-celebrate-report {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--q-bg);
+  border: 1px solid var(--q-line);
+  font-size: .82rem;
+  color: var(--q-ink);
+}
+
+.qt-report-perfect {
+  color: var(--q-emerald);
+  font-weight: 700;
+}
+
+/* Catatan Saku Nara Pocket Study Sheet */
+.qt-note-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(14 32 26 / .46);
+}
+
+.qt-note-sheet {
+  width: min(520px, 100%);
+  max-height: min(84svh, 580px);
+  overflow-y: auto;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--q-surface, #fffdf8);
+  border: 1px solid var(--q-line);
+  box-shadow: 0 24px 56px rgb(12 28 22 / .28);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qt-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--q-line);
+}
+
+.qt-note-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qt-note-title-wrap img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--q-amber);
+}
+
+.qt-note-kicker {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--q-amber-ink);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.qt-note-head h3 {
+  margin: 1px 0 0;
+  font-family: var(--serif, 'Instrument Serif', Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--q-ink);
+}
+
+.qt-note-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.qt-note-row {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--q-bg);
+  border: 1px solid var(--q-line);
+}
+
+.qt-note-row small,
+.qt-note-facts small {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--q-muted);
+  margin-bottom: 3px;
+}
+
+.qt-note-row p {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.48;
+  color: var(--q-ink);
+}
+
+.qt-note-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qt-note-greeting strong {
+  display: block;
+  font-size: 1.04rem;
+  color: var(--q-ink);
+}
+
+.qt-note-greeting span {
+  display: block;
+  font-size: .82rem;
+  color: var(--q-muted);
+}
+
+.qt-note-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.qt-note-facts > div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--q-bg);
+  border: 1px solid var(--q-line);
+}
+
+.qt-note-facts strong {
+  font-size: .88rem;
+  color: var(--q-ink);
+}
+
+html[data-theme="dark"] .qt-combo-pill,
+html[data-theme="dark"] .qt-flawless-chip {
+  background: #2b2414;
+  border-color: #7c5c22;
+  color: #f4cb7e;
+}
+
+html[data-theme="dark"] .qt-note-btn {
+  background: #172e26;
+  border-color: #2f4d41;
+  color: #eef5f2;
+}
+
+html[data-theme="dark"] .qt-note-btn:hover,
+html[data-theme="dark"] .qt-note-btn.is-open {
+  background: #203d33;
+  border-color: #eab354;
+}
+
+html[data-theme="dark"] .qt-boss-fail-box {
+  background: #2b1817;
+  border-color: #6b302b;
+}
+
+html[data-theme="dark"] .qt-boss-fail-box h2 {
+  color: #ffb8b0;
+}
+
+html[data-theme="dark"] .qt-boss-fail-box p {
+  color: #e6cbc8;
 }
 
 @media (prefers-reduced-motion: reduce) {
