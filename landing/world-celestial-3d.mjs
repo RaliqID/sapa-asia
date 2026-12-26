@@ -139,7 +139,7 @@ export function createCelestialSystem3D(centerX, centerZ) {
     transparent: true,
     opacity: 0.96,
   }));
-  const sunCore = new Mesh(trackGeo(new SphereGeometry(1.18, 24, 18)), sunCoreMat);
+  const sunCore = new Mesh(trackGeo(new SphereGeometry(1.56, 24, 18)), sunCoreMat);
   sunCore.renderOrder = 1;
   sunGroup.add(sunCore);
 
@@ -153,7 +153,7 @@ export function createCelestialSystem3D(centerX, centerZ) {
     toneMapped: false,
   }));
   const sunInnerHalo = new Sprite(sunInnerMat);
-  sunInnerHalo.scale.set(6.4, 6.4, 1);
+  sunInnerHalo.scale.set(8.4, 8.4, 1);
   sunGroup.add(sunInnerHalo);
 
   const sunOuterTex = trackTex(makeSoftGlowTexture([255, 244, 206], [255, 218, 146], [255, 190, 108], 2.6));
@@ -166,7 +166,7 @@ export function createCelestialSystem3D(centerX, centerZ) {
     toneMapped: false,
   }));
   const sunOuterHalo = new Sprite(sunOuterMat);
-  sunOuterHalo.scale.set(16.5, 16.5, 1);
+  sunOuterHalo.scale.set(21.5, 21.5, 1);
   sunGroup.add(sunOuterHalo);
 
   group.add(sunGroup);
@@ -247,8 +247,8 @@ export function createCelestialSystem3D(centerX, centerZ) {
   // ==============================================================
   // 4. CELESTIAL ARC POSITIONS & SMOOTH SUN-SET / MOON-RISE STATE
   // ==============================================================
-  const sunHighPos = new Vector3(centerX + 14.0, 2.2, centerZ - 12.2);
-  const sunSetPos = new Vector3(centerX + 20.5, -16.5, centerZ - 16.5);
+  const sunHighPos = new Vector3(centerX + 16.4, 2.2, centerZ - 12.2);
+  const sunSetPos = new Vector3(centerX + 22.8, -16.5, centerZ - 16.5);
   const moonRiseStartPos = new Vector3(centerX + 8.5, -16.5, centerZ - 16.5);
   const moonHighPos = new Vector3(centerX + 14.0, 2.3, centerZ - 12.2);
 
@@ -324,7 +324,7 @@ export function createCelestialSystem3D(centerX, centerZ) {
       moonMesh.rotation.y = elapsed * 0.055;
       // Subtle atmospheric solar breath
       const breath = 1 + Math.sin(elapsed * 1.2) * 0.03;
-      sunOuterHalo.scale.set(16.5 * breath, 16.5 * breath, 1);
+      sunOuterHalo.scale.set(21.5 * breath, 21.5 * breath, 1);
     },
     dispose() {
       for (const t of textures) t.dispose();

@@ -55,6 +55,7 @@ export function createNaraDashboardTour({
   ensureAtlasView,
   ensureDeskOverview,
   ensureExpeditionOverview,
+  ensureQuestLobby,
   openSidebarForTour,
   closeSidebarForTour,
 }) {
@@ -626,10 +627,146 @@ export function createNaraDashboardTour({
     return true;
   }
 
+  function buildQuestSteps() {
+    const steps = [
+      {
+        meta: {
+          avatar: '/landing/media/nara-wave.webp',
+          kicker: 'Panduan Nara · Quest Ekspedisi',
+        },
+        popover: {
+          title: 'Selamat datang di Balai Ekspedisi!',
+          description: 'Setiap negara punya pohon rute 7 pos bercabang dengan materi lengkap (Geografi, Bahasa, Etika, Destinasi, Budaya, Wilayah) hingga Ujian & Stempel Paspor.',
+          side: 'over',
+          align: 'center',
+        },
+      },
+      {
+        element: '#qt-daily-card',
+        meta: {
+          avatar: '/landing/media/nara-peak.webp',
+          kicker: 'Tantangan Harian · 3 Ronde',
+        },
+        popover: {
+          title: 'Mainkan Tantangan Harian 3 Ronde',
+          description: 'Tiap hari ada rute acak baru lintas 3 negara (Peta Kompas → Dengar Sapaan → Refleks Etika) dengan bonus +45 XP dan runtutan harian.',
+          side: 'bottom',
+          align: 'start',
+        },
+      },
+      {
+        element: '#qt-atlas-grid',
+        meta: {
+          avatar: '/landing/media/nara-map.webp',
+          kicker: 'Arsip 48 Negara · 7 Mini-Game',
+        },
+        popover: {
+          title: 'Pilih Kartu Perangko Negara',
+          description: 'Ketuk negara mana saja untuk masuk ke lembar peta jalur 5 posnya. Negara berlabel "Mini-game" punya simulasi etika fisik khas (seperti sumpit Jepang & Qahwa Arab).',
+          side: 'top',
+          align: 'center',
+        },
+      },
+      {
+        element: '.qt-index-bar',
+        meta: {
+          avatar: '/landing/media/nara-stamp.webp',
+          kicker: 'Filter Kawasan & Cap Paspor',
+        },
+        popover: {
+          title: 'Saring Kawasan & Koleksi Stempel',
+          description: 'Saring negara berdasarkan 5 kawasan Asia atau cari kode ISO dan ibu kota di sini. Setiap paspor negara yang tercap otomatis tersimpan ke Meja Ekspedisi.',
+          side: 'bottom',
+          align: 'start',
+        },
+      },
+    ];
+
+    return steps.filter(step => {
+      if (!step.element) return true;
+      const el = document.querySelector(step.element);
+      if (!el || el.hidden) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    });
+  }
+
+  function startQuestTour() {
+    clearTimeout(startTimer);
+    startTimer = 0;
+    ensureQuestLobby?.();
+    closeSidebarForTour?.();
+    if (activeDriver) {
+      try { activeDriver.destroy(); } catch {}
+      activeDriver = null;
+    }
+
+    window.setTimeout(() => {
+      const steps = buildQuestSteps();
+      if (!steps.length) return;
+      const total = steps.length;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const driverObj = driver({
+        animate: !reduced,
+        smoothScroll: !reduced,
+        allowClose: true,
+        overlayColor: '#0e201a',
+        overlayOpacity: 0.56,
+        stagePadding: 8,
+        stageRadius: 14,
+        popoverOffset: 14,
+        popoverClass: 'sapa-nara-tour',
+        showProgress: true,
+        progressText: '{{current}} / {{total}}',
+        nextBtnText: 'Lanjut →',
+        prevBtnText: '← Kembali',
+        doneBtnText: 'Mulai Quest!',
+        steps: steps.map(step => ({
+          element: step.element,
+          popover: step.popover,
+        })),
+        onPopoverRender: (popover, { state }) => {
+          const idx = state.activeIndex ?? 0;
+          const meta = steps[idx]?.meta;
+          if (meta && popover.title) {
+            const head = document.createElement('div');
+            head.className = 'nara-tour-head';
+            head.innerHTML = `
+              <img class="nara-tour-avatar" src="${escapeHtml(meta.avatar)}" alt="Nara" width="46" height="46">
+              <div class="nara-tour-head-copy">
+                <span class="nara-tour-kicker">${escapeHtml(meta.kicker)}</span>
+              </div>
+            `;
+            popover.wrapper.insertBefore(head, popover.title);
+            head.querySelector('.nara-tour-head-copy')?.appendChild(popover.title);
+          }
+          if (idx < total - 1 && popover.footer) {
+            const skip = document.createElement('button');
+            skip.type = 'button';
+            skip.className = 'nara-tour-skip';
+            skip.textContent = 'Lewati';
+            skip.addEventListener('click', () => driverObj.destroy());
+            popover.footer.insertBefore(skip, popover.footer.firstChild);
+          }
+        },
+        onCloseClick: () => driverObj.destroy(),
+        onDestroyed: () => {
+          activeDriver = null;
+        },
+      });
+
+      activeDriver = driverObj;
+      driverObj.drive();
+    }, 160);
+    return true;
+  }
+
   return {
     start,
     startDeskTour,
     startExpeditionTour,
+    startQuestTour,
     scheduleDeskAutoStart,
     scheduleAutoStart,
     destroy,

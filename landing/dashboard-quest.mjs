@@ -1,7 +1,32 @@
 import { ASIA_FACTS, getCountryPhoto } from './asia-facts.mjs';
 import { mountAtlas2D } from './atlas-2d.mjs';
+import { countrySlug } from './profile/slug.mjs';
+import { animateOdometer, bindStampHold, bindSwipeCard, formatCoordinates } from './quest-tactile.mjs';
+import {
+  DAILY_CHALLENGE_XP,
+  buildDailySession,
+  computeNextDailyStreak,
+  formatIndonesianDate,
+  renderDailyView,
+} from './quest-daily.mjs';
+import {
+  PANORAMA_EDGES,
+  PANORAMA_H,
+  PANORAMA_POINTS,
+  PANORAMA_W,
+  attachZoomPanoramaController,
+  buildPanoramicRoadsSvg,
+  buildPhotoPanoramaStripHtml,
+  buildRoadCruiserHtml,
+  getCountrySceneryTheme,
+  getMaxUnlockedStopIdx,
+  getSceneryThemeLabel,
+  getThemePanoramaPoints,
+} from './quest-scenery.mjs';
 
 const QUEST_STORAGE_PREFIX = 'sapa-asia.quest.v1.';
+const TOTAL_STOPS = 7;
+const BOSS_STOP_IDX = TOTAL_STOPS - 1;
 const XP_PER_STOP = 15;
 const XP_FLAWLESS_BONUS = 5;
 const XP_COUNTRY_BONUS = 60;
@@ -14,18 +39,17 @@ const COUNTRY_RANKS = [
   'Pelancong Awal',
   'Penjelajah Kota',
   'Tamu Santun',
+  'Pemerhati Budaya',
+  'Juru Peta',
   'Navigator Asia',
   'Duta Budaya',
 ];
 
-// Winding S-curve node coordinates inside SVG viewBox (0 0 420 490)
-const TRAIL_POINTS = [
-  { x: 196, y: 54 },
-  { x: 316, y: 148 },
-  { x: 104, y: 242 },
-  { x: 314, y: 336 },
-  { x: 196, y: 430 },
-];
+// Panoramic Landscape Expedition Skill Tree (1320 x 440, Left -> Right)
+const TREE_W = PANORAMA_W;
+const TREE_H = PANORAMA_H;
+const TRAIL_POINTS = PANORAMA_POINTS;
+const TREE_EDGES = PANORAMA_EDGES;
 
 // Curated stop photos for Japan (all other 47 countries load their 4 real WebP photos from /landing/profile/data/<ISO>.json)
 const COUNTRY_STOP_PHOTOS = {
@@ -68,7 +92,7 @@ const SVG_GLOBE = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" s
 // ---- Tactile Web Audio SFX ----
 function createSfxEngine() {
   let ctx = null;
-  let muted = false;
+  let muted = true; // Silent UI clicks by default; user can opt-in via speaker button
 
   function ensure() {
     if (muted || typeof window === 'undefined') return null;
@@ -434,13 +458,52 @@ function readQuestStore(userId) {
     const stars = raw?.stars && typeof raw.stars === 'object' ? raw.stars : {};
     const flawless = raw?.flawless && typeof raw.flawless === 'object' ? raw.flawless : {};
     for (const cid of conquered) {
-      if (!Array.isArray(stars[cid])) stars[cid] = [0, 1, 2, 3, 4];
+      if (!Array.isArray(stars[cid]) || stars[cid].length < TOTAL_STOPS) {
+        stars[cid] = [0, 1, 2, 3, 4, 5, 6];
+      }
     }
     const totalXp = Number.isFinite(raw?.totalXp) ? raw.totalXp : 0;
     const totalRuns = Number.isFinite(raw?.totalRuns) ? raw.totalRuns : 0;
-    return { daily, dailyStops, today, todayCompleted, todayStops, conquered, stars, flawless, totalXp, totalRuns };
+    const lastCountryId = typeof raw?.lastCountryId === 'string' && /^[A-Z]{3}$/.test(raw.lastCountryId)
+      ? raw.lastCountryId
+      : null;
+    const rawDc = raw?.dailyChallenge && typeof raw.dailyChallenge === 'object' ? raw.dailyChallenge : {};
+    const dailyChallenge = {
+      dateKey: typeof rawDc.dateKey === 'string' ? rawDc.dateKey : '',
+      completed: Boolean(rawDc.completed && rawDc.dateKey === today),
+      score: Number.isFinite(rawDc.score) ? rawDc.score : 0,
+      streak: Number.isFinite(rawDc.streak) ? rawDc.streak : 0,
+      lastCompletedDate: typeof rawDc.lastCompletedDate === 'string' ? rawDc.lastCompletedDate : '',
+    };
+    return {
+      daily,
+      dailyStops,
+      today,
+      todayCompleted,
+      todayStops,
+      conquered,
+      stars,
+      flawless,
+      totalXp,
+      totalRuns,
+      lastCountryId,
+      dailyChallenge,
+    };
   } catch {
-    return { daily: {}, dailyStops: {}, today, todayCompleted: [], todayStops: [], conquered: [], stars: {}, flawless: {}, totalXp: 0, totalRuns: 0 };
+    return {
+      daily: {},
+      dailyStops: {},
+      today,
+      todayCompleted: [],
+      todayStops: [],
+      conquered: [],
+      stars: {},
+      flawless: {},
+      totalXp: 0,
+      totalRuns: 0,
+      lastCountryId: null,
+      dailyChallenge: { dateKey: '', completed: false, score: 0, streak: 0, lastCompletedDate: '' },
+    };
   }
 }
 
@@ -454,6 +517,8 @@ function writeQuestStore(userId, store) {
       flawless: store.flawless,
       totalXp: store.totalXp,
       totalRuns: store.totalRuns,
+      lastCountryId: store.lastCountryId || null,
+      dailyChallenge: store.dailyChallenge || null,
     }));
   } catch {
     // Ignore storage errors in restricted browsing modes.
@@ -522,6 +587,7 @@ export function createDashboardQuest({
   onOpenCountryInAtlas,
   onOpenBasics,
   onOpenDesk,
+  onStartTour,
 }) {
   if (!root) {
     return {
@@ -537,6 +603,7 @@ export function createDashboardQuest({
   let catalogLoading = false;
   let catalogError = '';
   let activeMapCleanup = null;
+  let activeDiorama = null;
   let speakTimer = 0;
 
   // Cache 4 real landmark photos + captions per country from /landing/profile/data/<ISO>.json
@@ -573,9 +640,13 @@ export function createDashboardQuest({
   ];
 
   const state = {
-    screen: 'lobby', // 'lobby' | 'trail'
+    screen: 'lobby', // 'lobby' | 'arrival' | 'trail' | 'daily'
     countryId: 'JPN',
     syncedInitial: false,
+    arrivedCountries: new Set(),
+    dossierTab: 'geo', // 'geo' | 'lang' | 'culture'
+    materialDrawerOpen: false,
+    treeAnimatedKey: '',
     lobbyRegion: 'Semua',
     lobbyQuery: '',
     pickerOpen: false,
@@ -583,6 +654,7 @@ export function createDashboardQuest({
     pickerQuery: '',
     selectedStopIdx: 0,
     activePlay: null,
+    activeDaily: null,
     justCelebrated: null,
     celebrationModal: null, // { countryId, countryName, xp, rank }
     rouletteRunning: false,
@@ -605,8 +677,8 @@ export function createDashboardQuest({
         id: item.id,
         name: item.name,
         region: item.region || 'Asia',
-        lon: item.lon,
-        lat: item.lat,
+        lon: Number.isFinite(item.lon) ? item.lon : item.labelCoordinates?.[0],
+        lat: Number.isFinite(item.lat) ? item.lat : item.labelCoordinates?.[1],
       }));
   }
 
@@ -619,7 +691,8 @@ export function createDashboardQuest({
       const res = await fetch('/assets/geo/country-catalog.json');
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      if (Array.isArray(data)) fallbackCatalog = data;
+      if (Array.isArray(data?.countries)) fallbackCatalog = data.countries;
+      else if (Array.isArray(data)) fallbackCatalog = data;
     } catch {
       catalogError = 'Gagal memuat katalog 48 negara Asia. Periksa koneksi lalu coba lagi.';
     } finally {
@@ -637,6 +710,9 @@ export function createDashboardQuest({
       .then(data => {
         const parsed = data && Array.isArray(data.subjects) ? data : null;
         basicsDataCache.set(countryId, parsed);
+        if (state.countryId === countryId && state.screen === 'trail' && !state.activePlay) {
+          render();
+        }
         return parsed;
       })
       .catch(() => {
@@ -680,28 +756,43 @@ export function createDashboardQuest({
   }
 
   function getStopPhotos(countryId) {
-    if (COUNTRY_STOP_PHOTOS[countryId]) return COUNTRY_STOP_PHOTOS[countryId];
+    if (COUNTRY_STOP_PHOTOS[countryId]) {
+      const jp = COUNTRY_STOP_PHOTOS[countryId];
+      return [jp[0], jp[1], jp[2], jp[3], '/landing/profile/photos/JPN/senso-ji.webp', '/landing/profile/photos/JPN/sumida.webp', jp[4]];
+    }
     const hero = getCountryPhoto(countryId);
     const cached = cardDataCache.get(countryId)?.photos || [];
-    if (!cached.length) return [hero, hero, hero, hero, hero];
+    const basics = basicsDataCache.get(countryId);
+    const placePhoto = basics?.subjects?.find(s => s.id === 'tempat')?.photo?.src;
+    const culturePhoto = basics?.subjects?.find(s => s.id === 'budaya')?.photo?.src;
+    if (!cached.length && !placePhoto && !culturePhoto) {
+      return [hero, hero, hero, hero, hero, hero, hero];
+    }
     return [
       hero,
       cached[0]?.src || hero,
-      cached[1]?.src || cached[0]?.src || hero,
-      cached[2]?.src || cached[0]?.src || hero,
-      cached[3]?.src || cached[1]?.src || hero,
+      cached[1]?.src || culturePhoto || hero,
+      placePhoto || cached[2]?.src || cached[0]?.src || hero,
+      culturePhoto || cached[1]?.src || cached[0]?.src || hero,
+      cached[3]?.src || cached[0]?.src || hero,
+      cached[3]?.src || cached[2]?.src || hero,
     ];
   }
 
   function buildCountryStops(country) {
     const fact = ASIA_FACTS[country.id];
     const photos = getStopPhotos(country.id);
+    const basics = basicsDataCache.get(country.id);
+    const placeSub = basics?.subjects?.find(s => s.id === 'tempat');
+    const cultureSub = basics?.subjects?.find(s => s.id === 'budaya');
     return [
-      { idx: 0, id: 'map', num: '01', title: 'Mendarat di Peta', sub: `Temukan ${country.name} di Asia`, icon: SVG_PIN, photo: photos[0], xp: XP_PER_STOP },
+      { idx: 0, id: 'map', num: '01', title: 'Mendarat di Peta', sub: `Temukan ${country.name}`, icon: SVG_PIN, photo: photos[0], xp: XP_PER_STOP },
       { idx: 1, id: 'greeting', num: '02', title: 'Studio Sapaan', sub: fact?.reading || 'Dengar & susun', icon: SVG_WAVE, photo: photos[1], xp: XP_PER_STOP },
-      { idx: 2, id: 'etiquette', num: '03', title: 'Praktik Etika', sub: 'Simulasi tamu lokal', icon: SVG_HAND, photo: photos[2], xp: XP_PER_STOP },
-      { idx: 3, id: 'geography', num: '04', title: `Jejak ${fact?.capital || country.name}`, sub: 'Landmark & wilayah', icon: SVG_COMPASS, photo: photos[3], xp: XP_PER_STOP },
-      { idx: 4, id: 'boss', num: '05', title: 'Ujian Cap Paspor', sub: 'Tuntaskan 4 pos dulu', icon: SVG_STAMP, photo: photos[4], xp: XP_COUNTRY_BONUS },
+      { idx: 2, id: 'etiquette', num: '03', title: 'Praktik Etika', sub: 'Tata krama lokal', icon: SVG_HAND, photo: photos[2], xp: XP_PER_STOP },
+      { idx: 3, id: 'landmark', num: '04', title: 'Destinasi Ikonik', sub: placeSub?.location?.name || fact?.capital || country.name, icon: SVG_COMPASS, photo: photos[3], xp: XP_PER_STOP },
+      { idx: 4, id: 'culture', num: '05', title: 'Warisan Budaya', sub: cultureSub?.title || 'Tradisi lokal', icon: SVG_BOOK, photo: photos[4], xp: XP_PER_STOP },
+      { idx: 5, id: 'region', num: '06', title: 'Wawasan Wilayah', sub: `Fakta ${fact?.capital || country.region}`, icon: SVG_GLOBE, photo: photos[5], xp: XP_PER_STOP },
+      { idx: 6, id: 'boss', num: '07', title: 'Ujian Cap Paspor', sub: 'Tuntaskan 6 pos dulu', icon: SVG_STAMP, photo: photos[6], xp: XP_COUNTRY_BONUS },
     ];
   }
 
@@ -711,7 +802,7 @@ export function createDashboardQuest({
 
   function getSummary() {
     const store = readQuestStore(currentUserId());
-    const stopsToday = Math.max(store.todayStops.length, store.todayCompleted.length * 5);
+    const stopsToday = Math.max(store.todayStops.length, store.todayCompleted.length * TOTAL_STOPS);
     return {
       completedToday: Math.min(DAILY_QUEST_GOAL, stopsToday),
       totalMissions: DAILY_QUEST_GOAL,
@@ -726,32 +817,39 @@ export function createDashboardQuest({
 
   function getCountryStars(store, countryId) {
     const arr = Array.isArray(store.stars[countryId]) ? store.stars[countryId] : [];
-    return [...new Set(arr.filter(n => Number.isInteger(n) && n >= 0 && n < 5))].sort((a, b) => a - b);
+    return [...new Set(arr.filter(n => Number.isInteger(n) && n >= 0 && n < TOTAL_STOPS))].sort((a, b) => a - b);
   }
 
   function isBossUnlocked(doneStars) {
-    return [0, 1, 2, 3].every(i => doneStars.includes(i));
+    return [0, 1, 2, 3, 4, 5].every(i => doneStars.includes(i));
   }
 
   function getNextStopIdx(doneStars) {
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < BOSS_STOP_IDX; i++) {
       if (!doneStars.includes(i)) return i;
     }
-    return 4;
+    return BOSS_STOP_IDX;
   }
 
-  function selectCountry(countryId, pool) {
+  function selectCountry(countryId, pool, { skipArrival = false } = {}) {
     if (!pool.some(c => c.id === countryId)) return;
     state.countryId = countryId;
-    state.screen = 'trail';
     state.activePlay = null;
+    state.activeDaily = null;
+    state.materialDrawerOpen = false;
     state.justCelebrated = null;
     state.celebrationModal = null;
     state.lockedNotice = '';
     ensureCountryCardData(countryId);
-    const store = readQuestStore(currentUserId());
+    const uid = currentUserId();
+    const store = readQuestStore(uid);
+    store.lastCountryId = countryId;
+    writeQuestStore(uid, store);
     const done = getCountryStars(store, countryId);
     state.selectedStopIdx = getNextStopIdx(done);
+    const showArrival = !skipArrival && !state.arrivedCountries.has(countryId);
+    state.arrivedCountries.add(countryId);
+    state.screen = showArrival ? 'arrival' : 'trail';
     render();
     window.scrollTo?.({ top: 0, behavior: 'auto' });
   }
@@ -785,7 +883,7 @@ export function createDashboardQuest({
     let flawlessBonusXp = 0;
     let isFullStamp = false;
 
-    if (isNewStar && stopIdx < 4) {
+    if (isNewStar && stopIdx < BOSS_STOP_IDX) {
       awardedXp += XP_PER_STOP;
     }
     if (isNewFlawless) {
@@ -793,7 +891,7 @@ export function createDashboardQuest({
       awardedXp += flawlessBonusXp;
     }
 
-    if (stopIdx === 4 && isBossUnlocked(nextStars)) {
+    if (stopIdx === BOSS_STOP_IDX && isBossUnlocked(nextStars)) {
       const isNewConquer = !store.conquered.includes(country.id);
       const isNewToday = !store.todayCompleted.includes(country.id);
       if (isNewConquer) store.conquered = [...store.conquered, country.id];
@@ -839,7 +937,7 @@ export function createDashboardQuest({
       isFullStamp,
     };
 
-    if (stopIdx === 4) {
+    if (stopIdx === BOSS_STOP_IDX) {
       state.celebrationModal = {
         countryId: country.id,
         countryName: country.name,
@@ -858,7 +956,7 @@ export function createDashboardQuest({
     sfx.correct();
     if (continueNext && pool.length) {
       const targetNext = stopIdx + 1;
-      if (targetNext < 4 || isBossUnlocked(nextStars)) {
+      if (targetNext < BOSS_STOP_IDX || isBossUnlocked(nextStars)) {
         openStop(targetNext, country, pool);
         return;
       }
@@ -866,7 +964,15 @@ export function createDashboardQuest({
     render();
   }
 
+  function cleanupDiorama() {
+    if (activeDiorama) {
+      try { activeDiorama.dispose(); } catch {}
+      activeDiorama = null;
+    }
+  }
+
   function cleanupActiveMap() {
+    cleanupDiorama();
     if (activeMapCleanup) {
       try { activeMapCleanup(); } catch {}
       activeMapCleanup = null;
@@ -877,14 +983,24 @@ export function createDashboardQuest({
     }
   }
 
-  // ---- Start Interactive Stage for Any of the 5 Stops ----
+  // ---- Start Interactive Stage for Any of the 7 Stops ----
   async function openStop(stopIdx, country, pool) {
+    state.materialDrawerOpen = false;
     const store = readQuestStore(currentUserId());
     const doneStars = getCountryStars(store, country.id);
-    if (stopIdx === 4 && !isBossUnlocked(doneStars)) {
-      const remaining = [0, 1, 2, 3].filter(i => !doneStars.includes(i)).map(i => `Pos 0${i + 1}`);
+    const maxUnlocked = getMaxUnlockedStopIdx(doneStars);
+    if (stopIdx > maxUnlocked) {
+      const reqNum = String(maxUnlocked + 1).padStart(2, '0');
+      const targetNum = String(stopIdx + 1).padStart(2, '0');
+      state.lockedNotice = `Selesaikan Pos ${reqNum} dulu untuk menyibak awan menuju Pos ${targetNum}!`;
+      state.selectedStopIdx = maxUnlocked;
+      render();
+      return;
+    }
+    if (stopIdx === BOSS_STOP_IDX && !isBossUnlocked(doneStars)) {
+      const remaining = [0, 1, 2, 3, 4, 5].filter(i => !doneStars.includes(i)).map(i => `Pos 0${i + 1}`);
       state.lockedNotice = `Selesaikan ${remaining.join(', ')} lebih dulu untuk membuka Ujian Cap Paspor!`;
-      state.selectedStopIdx = remaining.length ? [0, 1, 2, 3].find(i => !doneStars.includes(i)) : 0;
+      state.selectedStopIdx = [0, 1, 2, 3, 4, 5].find(i => !doneStars.includes(i)) ?? 0;
       sfx.wrong();
       render();
       return;
@@ -1029,10 +1145,10 @@ export function createDashboardQuest({
         };
       }
     } else if (stopIdx === 3) {
+      // Pos 04: Destinasi & Landmark (authentic photos & place story from basics/<ISO>.json)
       const galleryPhotos = cardDataCache.get(country.id)?.photos || [];
       const beats = [];
 
-      // Beat 1: Real Visual Landmark Photo Matcher
       if (galleryPhotos.length >= 3) {
         const pickedPhoto = galleryPhotos[0];
         const decoyPhotos = galleryPhotos.slice(1, 3);
@@ -1044,15 +1160,49 @@ export function createDashboardQuest({
             { label: pickedPhoto.caption, correct: true },
             ...decoyPhotos.map(p => ({ label: p.caption, correct: false })),
           ]),
-          factLine: `${pickedPhoto.caption}: ${trimSentence(pickedPhoto.alt || fact.summary, 108)}`,
+          factLine: `${pickedPhoto.caption}: ${trimSentence(pickedPhoto.alt || fact.summary, 118)}`,
+        });
+      }
+
+      if (placeSub?.title) {
+        const placeDecoys = shuffle([
+          'Pelabuhan dagang kuno di pesisir utara',
+          'Menara jam bergaya klasik di alun-alun kota',
+          'Taman botani kaca di tengah lembah sungai',
+          'Jembatan gantung batu di jalur pegunungan',
+        ].filter(t => t.toLowerCase() !== placeSub.title.toLowerCase())).slice(0, 2);
+        beats.push({
+          kicker: 'SOROTAN DESTINASI',
+          photo: placeSub.photo?.src || getStopPhotos(country.id)[3],
+          title: `Di ${placeSub.location?.name || fact.capital}, destinasi atau rute khas apakah yang disorot di ${country.name}?`,
+          options: shuffle([
+            { label: placeSub.title, correct: true },
+            ...placeDecoys.map(d => ({ label: d, correct: false })),
+          ]),
+          factLine: trimSentence(placeSub.body || `${placeSub.title} menjadi destinasi penting di ${country.name}.`, 132),
+        });
+      }
+
+      if (galleryPhotos.length >= 4) {
+        const secondPhoto = galleryPhotos[2];
+        const otherPhotos = [galleryPhotos[0], galleryPhotos[3]];
+        beats.push({
+          kicker: 'GALERI TEMPAT',
+          photo: secondPhoto.src,
+          title: `Manakah keterangan yang tepat untuk foto lokasi di ${country.name} ini?`,
+          options: shuffle([
+            { label: secondPhoto.caption, correct: true },
+            ...otherPhotos.map(p => ({ label: p.caption, correct: false })),
+          ]),
+          factLine: trimSentence(secondPhoto.alt || secondPhoto.caption, 124),
         });
       } else {
         const decoyCap1 = ASIA_FACTS[others[0]?.id]?.capital || 'Manila';
         const decoyCap2 = ASIA_FACTS[others[1]?.id]?.capital || 'Astana';
         beats.push({
-          kicker: 'IBU KOTA',
+          kicker: 'KOTA UTAMA',
           photo: getStopPhotos(country.id)[3],
-          title: `Di mana pusat pemerintahan ${country.name}?`,
+          title: `Di kota manakah pusat pemerintahan ${country.name} berada?`,
           options: shuffle([
             { label: fact.capital, correct: true },
             { label: decoyCap1 !== fact.capital ? decoyCap1 : 'Tbilisi', correct: false },
@@ -1061,68 +1211,6 @@ export function createDashboardQuest({
           factLine: `${fact.capital} adalah ibu kota resmi ${country.name} di kawasan ${country.region}.`,
         });
       }
-
-      // Beat 2: Official Currency from basics/<ISO>.json (NEW for all 48 countries!)
-      const currencyFact = (geoSub?.facts || []).find(f => /mata uang/i.test(f.label));
-      if (currencyFact?.value) {
-        const curVal = currencyFact.value;
-        const curDecoys = shuffle(CURRENCY_DECOYS.filter(c => c.toLowerCase() !== curVal.toLowerCase())).slice(0, 2);
-        beats.push({
-          kicker: 'MATA UANG RESMI',
-          photo: placeSub?.photo?.src || getStopPhotos(country.id)[1],
-          title: `Jika bertransaksi di pasar lokal ${fact.capital} (${country.name}), mata uang apa yang dipakai?`,
-          options: shuffle([
-            { label: curVal, correct: true },
-            ...curDecoys.map(d => ({ label: d, correct: false })),
-          ]),
-          factLine: `Tepat! Mata uang resmi ${country.name} adalah ${curVal}.`,
-        });
-      }
-
-      // Beat 3: Cultural Heritage / Place from basics/<ISO>.json (NEW for all 48 countries!)
-      const heritageSub = cultureSub?.title ? cultureSub : (placeSub?.title ? placeSub : null);
-      if (heritageSub?.title) {
-        const cultDecoys = shuffle(CULTURE_TITLE_DECOYS.filter(t => t.toLowerCase() !== heritageSub.title.toLowerCase())).slice(0, 2);
-        beats.push({
-          kicker: heritageSub.id === 'budaya' ? 'JEJAK BUDAYA' : 'DESTINASI KHAS',
-          photo: heritageSub.photo?.src || getStopPhotos(country.id)[2],
-          title: `Warisan atau ciri khas apakah yang menjadi sorotan di ${country.name}?`,
-          options: shuffle([
-            { label: heritageSub.title, correct: true },
-            ...cultDecoys.map(d => ({ label: d, correct: false })),
-          ]),
-          factLine: trimSentence(heritageSub.body || `${heritageSub.title} adalah bagian penting dari ${country.name}.`, 118),
-        });
-      }
-
-      // Beat 4: Neighbor / Region Compass
-      const neighborIds = (fact.neighbors || []).filter(id => pool.some(c => c.id === id));
-      const realNeighbor = neighborIds.length ? pool.find(c => c.id === neighborIds[0]) : null;
-      const farOnes = others.filter(c => !neighborIds.includes(c.id));
-      beats.push(
-        realNeighbor
-          ? {
-              kicker: 'KOMPAS TETANGGA',
-              photo: getStopPhotos(country.id)[0],
-              title: `Ibu kota ${country.name} adalah ${fact.capital}. Negara mana yang bertetangga dekat dengannya?`,
-              options: shuffle([
-                { label: realNeighbor.name, correct: true },
-                { label: farOnes[0]?.name || 'Maladewa', correct: false },
-                { label: farOnes[1]?.name || 'Siprus', correct: false },
-              ]),
-              factLine: `Tepat! ${realNeighbor.name} berada di jalur tetangga dekat ${country.name}.`,
-            }
-          : {
-              kicker: 'KAWASAN ASIA',
-              photo: getStopPhotos(country.id)[0],
-              title: `Di kawasan Asia manakah ${country.name} berada?`,
-              options: shuffle([
-                { label: country.region, correct: true },
-                ...shuffle(REGION_FILTERS.filter(r => r !== 'Semua' && r !== country.region)).slice(0, 2).map(r => ({ label: r, correct: false })),
-              ]),
-              factLine: `Benar! ${country.name} merupakan bagian dari kawasan ${country.region}.`,
-            }
-      );
 
       state.activePlay = {
         stopIdx: 3,
@@ -1134,12 +1222,144 @@ export function createDashboardQuest({
         feedback: '',
         solved: false,
       };
+    } else if (stopIdx === 4) {
+      // Pos 05: Warisan Budaya (authentic cultural practice & world heritage from basics/<ISO>.json)
+      const beats = [];
+      const heritageFact = (geoSub?.facts || []).find(f => /warisan/i.test(f.label));
+
+      if (cultureSub?.title) {
+        const cultDecoys = shuffle(CULTURE_TITLE_DECOYS.filter(t => t.toLowerCase() !== cultureSub.title.toLowerCase())).slice(0, 2);
+        beats.push({
+          kicker: 'PRAKTIK BUDAYA',
+          photo: cultureSub.photo?.src || getStopPhotos(country.id)[4],
+          title: `Tradisi atau praktik budaya apakah yang menjadi sorotan autentik di ${country.name}?`,
+          options: shuffle([
+            { label: cultureSub.title, correct: true },
+            ...cultDecoys.map(d => ({ label: d, correct: false })),
+          ]),
+          factLine: trimSentence(cultureSub.body || `${cultureSub.title} adalah warisan budaya penting ${country.name}.`, 136),
+        });
+      }
+
+      if (heritageFact?.value) {
+        const whDecoys = shuffle([
+          'Kota Benteng Batu Merah di gurun barat',
+          'Kompleks Istana Kayu Dinasti Selatan',
+          'Jalur Kanal Perdagangan Pelabuhan Lama',
+        ].filter(t => t.toLowerCase() !== heritageFact.value.toLowerCase())).slice(0, 2);
+        beats.push({
+          kicker: 'WARISAN DUNIA',
+          photo: placeSub?.photo?.src || getStopPhotos(country.id)[4],
+          title: `Situs atau warisan bersejarah manakah yang tercatat berasal dari ${country.name}?`,
+          options: shuffle([
+            { label: heritageFact.value, correct: true },
+            ...whDecoys.map(d => ({ label: d, correct: false })),
+          ]),
+          factLine: `Tercatat resmi: ${heritageFact.value}.`,
+        });
+      }
+
+      const decoyLangs = shuffle(others.map(c => ASIA_FACTS[c.id]?.language).filter(Boolean).filter(l => l !== fact.language)).slice(0, 2);
+      beats.push({
+        kicker: 'IDENTITAS BAHASA',
+        photo: getStopPhotos(country.id)[1],
+        title: `Dalam kehidupan budaya di ${country.name}, bahasa utama apa yang digunakan untuk menyapa "${fact.reading}"?`,
+        options: shuffle([
+          { label: fact.language, correct: true },
+          { label: decoyLangs[0] || 'Tagalog', correct: false },
+          { label: decoyLangs[1] || 'Kazakh', correct: false },
+        ]),
+        factLine: `"${fact.reading}" (${fact.meaning}) berasal dari bahasa ${fact.language}.`,
+      });
+
+      state.activePlay = {
+        stopIdx: 4,
+        kind: 'geography',
+        beats,
+        beatIdx: 0,
+        picked: null,
+        beatPassed: false,
+        feedback: '',
+        solved: false,
+      };
+    } else if (stopIdx === 5) {
+      // Pos 06: Wawasan Wilayah (currency, capital, UN M49 region & neighbor compass)
+      const beats = [];
+      const currencyFact = (geoSub?.facts || []).find(f => /mata uang/i.test(f.label));
+
+      if (currencyFact?.value) {
+        const curVal = currencyFact.value;
+        const curDecoys = shuffle(CURRENCY_DECOYS.filter(c => c.toLowerCase() !== curVal.toLowerCase())).slice(0, 2);
+        beats.push({
+          kicker: 'MATA UANG RESMI',
+          photo: placeSub?.photo?.src || getStopPhotos(country.id)[5],
+          title: `Jika bertransaksi di pasar lokal ${fact.capital} (${country.name}), mata uang apa yang dipakai?`,
+          options: shuffle([
+            { label: curVal, correct: true },
+            ...curDecoys.map(d => ({ label: d, correct: false })),
+          ]),
+          factLine: `Tepat! Mata uang resmi ${country.name} adalah ${curVal}.`,
+        });
+      }
+
+      const decoyCap1 = ASIA_FACTS[others[0]?.id]?.capital || 'Manila';
+      const decoyCap2 = ASIA_FACTS[others[1]?.id]?.capital || 'Astana';
+      beats.push({
+        kicker: 'IBU KOTA & KAWASAN',
+        photo: getStopPhotos(country.id)[5],
+        title: `Pasangan ibu kota dan kawasan PBB manakah yang tepat untuk ${country.name}?`,
+        options: shuffle([
+          { label: `${fact.capital} · ${country.region}`, correct: true },
+          { label: `${decoyCap1 !== fact.capital ? decoyCap1 : 'Tbilisi'} · ${country.region}`, correct: false },
+          { label: `${fact.capital} · ${REGION_FILTERS.find(r => r !== 'Semua' && r !== country.region) || 'Asia Tengah'}`, correct: false },
+        ]),
+        factLine: `${country.name} beribu kota di ${fact.capital} dan berada di kawasan ${country.region}.`,
+      });
+
+      const neighborIds = (fact.neighbors || []).filter(id => pool.some(c => c.id === id));
+      const realNeighbor = neighborIds.length ? pool.find(c => c.id === neighborIds[0]) : null;
+      const farOnes = others.filter(c => !neighborIds.includes(c.id));
+      beats.push(
+        realNeighbor
+          ? {
+              kicker: 'KOMPAS TETANGGA',
+              photo: getStopPhotos(country.id)[0],
+              title: `Dari ${fact.capital} (${country.name}), negara Asia manakah yang menjadi tetangga dekatnya?`,
+              options: shuffle([
+                { label: realNeighbor.name, correct: true },
+                { label: farOnes[0]?.name || 'Maladewa', correct: false },
+                { label: farOnes[1]?.name || 'Siprus', correct: false },
+              ]),
+              factLine: `Tepat! ${realNeighbor.name} berada di jalur tetangga dekat ${country.name}.`,
+            }
+          : {
+              kicker: 'KAWASAN ASIA',
+              photo: getStopPhotos(country.id)[0],
+              title: `Di kawasan Asia manakah ${country.name} berada menurut klasifikasi UN M49?`,
+              options: shuffle([
+                { label: country.region, correct: true },
+                ...shuffle(REGION_FILTERS.filter(r => r !== 'Semua' && r !== country.region)).slice(0, 2).map(r => ({ label: r, correct: false })),
+              ]),
+              factLine: `Benar! ${country.name} merupakan bagian dari kawasan ${country.region}.`,
+            }
+      );
+
+      state.activePlay = {
+        stopIdx: 5,
+        kind: 'geography',
+        beats,
+        beatIdx: 0,
+        picked: null,
+        beatPassed: false,
+        feedback: '',
+        solved: false,
+      };
     } else {
-      // Pos 5: Boss Passport Exam (3-Round, 3-Life Gauntlet for non-Japan; Ojigi Slider for Japan)
+      // Pos 7: Boss Passport Exam (3-Round, 3-Life Gauntlet for non-Japan; Ojigi Slider for Japan)
       const bespokeBoss = BESPOKE_BOSS[country.id];
       if (bespokeBoss) {
         state.activePlay = {
-          stopIdx: 4,
+          stopIdx: BOSS_STOP_IDX,
           kind: bespokeBoss.kind,
           scene: bespokeBoss,
           angle: 12,
@@ -1222,10 +1442,10 @@ export function createDashboardQuest({
         };
 
         state.activePlay = {
-          stopIdx: 4,
+          stopIdx: BOSS_STOP_IDX,
           kind: 'boss-passport',
           host: `Petugas Paspor · ${fact.capital}`,
-          photo: getStopPhotos(country.id)[4],
+          photo: getStopPhotos(country.id)[BOSS_STOP_IDX],
           questions: [q1, q2, q3],
           qIdx: 0,
           qPassed: false,
@@ -1268,47 +1488,82 @@ export function createDashboardQuest({
     render();
   }
 
-  // ---- Build Smooth SVG Winding Path for the 5 Stops ----
+  // ---- Build Landscape Horizontal Expedition Tree SVG (Left -> Right, 4 Tiers, 9 Bezier Branches) ----
   function buildTrailSvg(doneStars, activeIdx) {
     const pts = TRAIL_POINTS;
-    let fullD = `M ${pts[0].x} ${pts[0].y}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const a = pts[i];
-      const b = pts[i + 1];
-      const midY = (a.y + b.y) / 2;
-      fullD += ` C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`;
-    }
+    const hCubic = (a, b) => {
+      const midX = (a.x + b.x) * 0.5;
+      return `M ${a.x} ${a.y} C ${midX} ${a.y}, ${midX} ${b.y}, ${b.x} ${b.y}`;
+    };
 
-    const reachedSegments = Math.max(0, Math.min(pts.length - 1, Math.max(doneStars.length, activeIdx)));
-    let progD = `M ${pts[0].x} ${pts[0].y}`;
-    for (let i = 0; i < reachedSegments; i++) {
-      const a = pts[i];
-      const b = pts[i + 1];
-      const midY = (a.y + b.y) / 2;
-      progD += ` C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`;
-    }
+    const edges = TREE_EDGES.map(([from, to], idx) => ({
+      id: `qt-hedge-${idx}`,
+      from,
+      to,
+      d: hCubic(pts[from], pts[to]),
+      done: doneStars.includes(from) && doneStars.includes(to),
+      lit: doneStars.includes(from),
+      active: activeIdx === from || activeIdx === to,
+    }));
+
+    const activeBeadEdge = edges.find(e => e.active && e.done)
+      || edges.find(e => e.active)
+      || edges[1];
 
     return `
-      <svg class="qt-path-svg" viewBox="0 0 420 490" fill="none" aria-hidden="true">
-        <path class="qt-path-base" d="${fullD}" />
-        <path class="qt-path-dash" d="${fullD}" />
-        ${reachedSegments > 0 ? `<path class="qt-path-done" d="${progD}" />` : ''}
+      <svg class="qt-path-svg qt-tree-svg" viewBox="0 0 ${TREE_W} ${TREE_H}" fill="none" aria-hidden="true">
+        <defs>
+          ${edges.map(e => `<path id="${e.id}" d="${e.d}" />`).join('')}
+        </defs>
+        <g class="qt-tree-tier-guides" opacity=".32">
+          <line x1="224" y1="16" x2="224" y2="${TREE_H - 16}" stroke="currentColor" stroke-dasharray="3 6" />
+          <line x1="470" y1="16" x2="470" y2="${TREE_H - 16}" stroke="currentColor" stroke-dasharray="3 6" />
+          <line x1="706" y1="16" x2="706" y2="${TREE_H - 16}" stroke="currentColor" stroke-dasharray="3 6" />
+        </g>
+        ${edges.map(e => `
+          <g class="qt-tree-edge ${e.done ? 'is-done' : e.lit ? 'is-lit' : ''} ${e.active ? 'is-active' : ''}" data-qt-edge-from="${e.from}" data-qt-edge-to="${e.to}">
+            <path class="qt-tree-base" d="${e.d}" />
+            <path class="qt-tree-dash" d="${e.d}" />
+            ${(e.done || e.lit) ? `<path class="qt-tree-power" d="${e.d}" />` : ''}
+          </g>
+        `).join('')}
+        ${activeBeadEdge ? `
+          <circle class="qt-path-traveler" r="4.5">
+            <animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#${activeBeadEdge.id}" />
+            </animateMotion>
+          </circle>
+        ` : ''}
       </svg>
     `;
   }
 
-  // ---- Render Editorial Country Lobby (Zero AI Slop) ----
+  // ---- Render Balai Ekspedisi (Engraved Cartographic Lobby — 3 Clean Zones) ----
   function renderLobbyView(pool, store, todayDone) {
     const q = state.lobbyQuery.trim().toLowerCase();
     const atlasSelectedId = typeof getSelectedCountryId === 'function' ? getSelectedCountryId() : null;
 
-    const startedCountries = pool
-      .map(c => ({ country: c, stars: getCountryStars(store, c.id).length }))
-      .filter(item => item.stars > 0)
-      .sort((a, b) => b.stars - a.stars);
-
     const totalStarsEarned = pool.reduce((sum, c) => sum + getCountryStars(store, c.id).length, 0);
     const stampedCount = store.conquered.length;
+    const explorerRank = stampedCount >= 12
+      ? 'Duta Budaya Asia'
+      : stampedCount >= 5
+        ? 'Navigator Asia'
+        : totalStarsEarned >= 5
+          ? 'Penjelajah Kawasan'
+          : 'Perintis Asia';
+
+    const resumeCountry = (store.lastCountryId && pool.find(c => c.id === store.lastCountryId))
+      || (atlasSelectedId && pool.find(c => c.id === atlasSelectedId))
+      || pool.find(c => c.id === 'JPN')
+      || pool[0];
+    const resumeFact = resumeCountry ? ASIA_FACTS[resumeCountry.id] : null;
+    const resumeStars = resumeCountry ? getCountryStars(store, resumeCountry.id).length : 0;
+    const resumeNextStop = resumeCountry ? getNextStopIdx(getCountryStars(store, resumeCountry.id)) + 1 : 1;
+
+    const dc = store.dailyChallenge || {};
+    const dailyDone = Boolean(dc.completed && dc.dateKey === store.today);
+    const dailyStreak = Number(dc.streak) || 0;
 
     const filtered = pool.filter(c => {
       if (state.lobbyRegion !== 'Semua' && c.region !== state.lobbyRegion) return false;
@@ -1317,52 +1572,21 @@ export function createDashboardQuest({
       return c.name.toLowerCase().includes(q)
         || (fact?.capital || '').toLowerCase().includes(q)
         || (fact?.language || '').toLowerCase().includes(q)
+        || c.id.toLowerCase().includes(q)
         || c.region.toLowerCase().includes(q);
     });
 
-    const showLead = !q && state.lobbyRegion === 'Semua';
-    const leadCountry = showLead
-      ? (pool.find(c => c.id === atlasSelectedId) || pool.find(c => c.id === 'JPN') || filtered[0])
-      : null;
-    const gridCountries = leadCountry
-      ? filtered.filter(c => c.id !== leadCountry.id)
-      : filtered;
-
-    const renderLeadCard = c => {
-      const fact = ASIA_FACTS[c.id];
-      const stars = getCountryStars(store, c.id).length;
-      const isStamped = store.conquered.includes(c.id) || stars === 5;
-      const rankLabel = COUNTRY_RANKS[Math.min(COUNTRY_RANKS.length - 1, stars)];
-      return `
-        <button type="button" class="qt-lead-card ${isStamped ? 'is-stamped' : ''}" data-qt-enter-country="${c.id}">
-          <div class="qt-lead-media">
-            <img src="${escapeHtml(getCountryPhoto(c.id))}" alt="${escapeHtml(c.name)}" width="520" height="340" decoding="async" />
-            ${isStamped
-              ? `<span class="qt-badge-stamp">${SVG_CHECK} Tercap</span>`
-              : stars > 0
-                ? `<span class="qt-badge-prog">${stars}/5 Bintang</span>`
-                : ''}
-          </div>
-          <div class="qt-lead-body">
-            <span class="qt-lead-kicker">${escapeHtml(c.region)} · ${escapeHtml(fact?.capital || '')}</span>
-            <h2>${escapeHtml(c.name)}</h2>
-            <p class="qt-lead-desc">${escapeHtml(trimSentence(fact?.summary || '', 126))}</p>
-            <div class="qt-lead-foot">
-              <span class="qt-lead-status">${stars > 0 ? `${escapeHtml(rankLabel)} · ${stars}/5 Bintang` : `5 Pos Interaktif · ${escapeHtml(fact?.language || '')}`}</span>
-              <span class="qt-lead-cta">Buka Jalur ${SVG_ARROW_R}</span>
-            </div>
-          </div>
-        </button>
-      `;
-    };
-
     return `
       <div class="qt-lobby">
-        <header class="qt-masthead">
-          <div class="qt-masthead-left">
-            <h1>Pilih tujuan ekspedisi</h1>
-            <p class="qt-masthead-meta">
-              <span><strong>${stampedCount}</strong>/48 negara tercap</span>
+        <header class="qt-hud-strip" id="qt-lobby-masthead">
+          <div class="qt-hud-title-group">
+            <span class="qt-hud-kicker">
+              <span class="qt-hud-kicker-num">${escapeHtml(explorerRank)}</span>
+              <span>Balai Ekspedisi · 48 Negara Asia</span>
+            </span>
+            <h1>Quest Ekspedisi <em>Asia</em></h1>
+            <p class="qt-hud-telemetry">
+              <span><strong>${stampedCount}</strong>/48 negara ditaklukkan</span>
               <span class="qt-sep" aria-hidden="true">·</span>
               <span><strong>${totalStarsEarned}</strong> bintang</span>
               <span class="qt-sep" aria-hidden="true">·</span>
@@ -1370,7 +1594,11 @@ export function createDashboardQuest({
             </p>
           </div>
           <div class="qt-masthead-right">
-            <button type="button" class="qt-roulette-editorial" data-qt-roulette>
+            <button type="button" class="atlas-guide-btn qt-guide-btn" id="qt-nara-guide" data-qt-guide aria-label="Buka Panduan Nara untuk Quest">
+              <img src="/landing/media/nara-wave.webp" alt="" width="22" height="22" aria-hidden="true">
+              <span>Panduan Nara</span>
+            </button>
+            <button type="button" class="qt-roulette-editorial" id="qt-roulette-btn" data-qt-roulette>
               ${SVG_SHUFFLE}
               <span>Acak Negara</span>
             </button>
@@ -1380,23 +1608,63 @@ export function createDashboardQuest({
           </div>
         </header>
 
-        ${startedCountries.length && !q && state.lobbyRegion === 'Semua' ? `
-          <section class="qt-shelf" aria-label="Sedang dijalani">
-            <span class="qt-shelf-label">Sedang dijalani</span>
-            <div class="qt-shelf-row">
-              ${startedCountries.slice(0, 5).map(({ country: c, stars }) => `
-                <button type="button" class="qt-ticket ${stars === 5 ? 'is-done' : ''}" data-qt-enter-country="${c.id}">
-                  <img src="${escapeHtml(getCountryPhoto(c.id))}" alt="" width="34" height="34" />
-                  <span class="qt-ticket-info">
-                    <strong>${escapeHtml(c.name)}</strong>
-                    <small>${stars === 5 ? 'Paspor tercap' : `${stars} dari 5 pos`}</small>
-                  </span>
-                  <span class="qt-ticket-bar" aria-hidden="true"><i style="width:${(stars / 5) * 100}%"></i></span>
+        <section class="qt-dispatch-row" aria-label="Tantangan Harian dan Lanjutkan Misi">
+            <article class="qt-boarding-card" id="qt-daily-card">
+              <div class="qt-boarding-top">
+                <span class="qt-boarding-label"><i class="qt-live-dot" aria-hidden="true"></i>Tantangan Harian · 3 Ronde</span>
+                <span class="qt-boarding-date">${escapeHtml(formatIndonesianDate(store.today))}</span>
+              </div>
+              <div class="qt-boarding-body">
+                <h2>${dailyDone ? 'Tantangan hari ini sudah tuntas' : 'Ekspedisi kilat lintas 3 negara'}</h2>
+                <p>${dailyDone
+                  ? `Akurasi hari ini ${dc.score || 3}/3 · Runtutan harian ${Math.max(1, dailyStreak)} hari. Kamu tetap bisa memainkannya ulang untuk latihan.`
+                  : 'Tiga ronde berurutan dengan rute baru tiap hari: tebak peta kompas, dengar sapaan asli, lalu uji refleks etika.'}</p>
+                <div class="qt-boarding-rounds" aria-hidden="true">
+                  <span class="qt-boarding-tag">01 Radar Peta</span>
+                  <span class="qt-boarding-tag">02 Telinga Penjelajah</span>
+                  <span class="qt-boarding-tag">03 Refleks Etika</span>
+                </div>
+              </div>
+              <div class="qt-boarding-foot">
+                <span class="qt-boarding-reward">
+                  <span>${dailyDone ? '✓ +45 XP diklaim' : `+${DAILY_CHALLENGE_XP} XP Harian`}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Runtutan ${dailyStreak} hari</span>
+                </span>
+                <button type="button" class="qt-boarding-btn ${dailyDone ? 'is-done' : ''}" data-qt-start-daily>
+                  <span>${dailyDone ? 'Mainkan Ulang' : 'Mulai Tantangan'}</span>
+                  ${SVG_ARROW_R}
                 </button>
-              `).join('')}
-            </div>
+              </div>
+            </article>
+
+            ${resumeCountry ? `
+              <article class="qt-resume-card">
+                <div class="qt-resume-media">
+                  <img src="${escapeHtml(getCountryPhoto(resumeCountry.id))}" alt="${escapeHtml(resumeCountry.name)}" width="220" height="220" decoding="async" />
+                  <span class="qt-resume-iso">${escapeHtml(resumeCountry.id)}</span>
+                </div>
+                <div class="qt-resume-body">
+                  <span class="qt-resume-kicker">${resumeStars > 0 ? 'Lanjutkan ekspedisi' : 'Tujuan siap dibuka'}</span>
+                  <h2>${escapeHtml(resumeCountry.name)}</h2>
+                  <p class="qt-resume-coords">${escapeHtml(resumeFact?.capital || resumeCountry.region)} · ${escapeHtml(formatCoordinates(resumeCountry.lon, resumeCountry.lat))}</p>
+                  <div class="qt-resume-dots" aria-label="${resumeStars} dari ${TOTAL_STOPS} bintang selesai">
+                    ${Array.from({ length: TOTAL_STOPS }, (_, i) => `<i class="${i < resumeStars ? 'is-lit' : ''}"></i>`).join('')}
+                  </div>
+                  <div class="qt-resume-actions">
+                    <button type="button" class="qt-resume-go" data-qt-enter-country="${resumeCountry.id}">
+                      <span>${resumeStars === TOTAL_STOPS ? `Lihat Jalur ${TOTAL_STOPS}/${TOTAL_STOPS}` : `Lanjut Pos 0${resumeNextStop}`}</span>
+                      ${SVG_ARROW_R}
+                    </button>
+                    <button type="button" class="qt-resume-shuffle" data-qt-roulette>
+                      ${SVG_SHUFFLE}
+                      <span>Pilihkan</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ` : ''}
           </section>
-        ` : ''}
 
         <div class="qt-index-bar">
           <nav class="qt-region-tabs" role="tablist" aria-label="Filter kawasan Asia">
@@ -1409,7 +1677,7 @@ export function createDashboardQuest({
                 ? `${count}`
                 : stampedInReg > 0 ? `${stampedInReg}/${count}` : `${count}`;
               return `
-                <button type="button" class="qt-region-tab ${state.lobbyRegion === reg ? 'is-active' : ''} ${mastered ? 'is-mastered' : ''}" data-qt-lobby-region="${escapeHtml(reg)}" title="${reg === 'Semua' ? `${stampedCount} dari ${count} negara tercap` : `${reg}: ${stampedInReg} dari ${count} negara tercap`}">
+                <button type="button" class="qt-region-tab ${state.lobbyRegion === reg ? 'is-active' : ''} ${mastered ? 'is-mastered' : ''}" data-qt-lobby-region="${escapeHtml(reg)}" title="${reg === 'Semua' ? `${stampedCount} dari ${count} negara ditaklukkan` : `${reg}: ${stampedInReg} dari ${count} negara ditaklukkan`}">
                   ${mastered ? SVG_CHECK : ''}
                   ${escapeHtml(reg === 'Semua' ? 'Semua' : reg.replace('Asia ', ''))}
                   <span>${pillText}</span>
@@ -1419,25 +1687,30 @@ export function createDashboardQuest({
           </nav>
           <label class="qt-inline-search">
             ${SVG_SEARCH}
-            <input type="search" value="${escapeHtml(state.lobbyQuery)}" placeholder="Saring negara..." data-qt-lobby-search autocomplete="off" />
+            <input type="search" value="${escapeHtml(state.lobbyQuery)}" placeholder="Cari negara, ibu kota, atau ISO..." data-qt-lobby-search autocomplete="off" />
           </label>
         </div>
 
-        <div class="qt-atlas-grid">
-          ${leadCountry ? renderLeadCard(leadCountry) : ''}
-          ${gridCountries.length
-            ? gridCountries.map(c => {
+        <div class="qt-atlas-grid" id="qt-atlas-grid">
+          ${filtered.length
+            ? filtered.map((c, idx) => {
                 const fact = ASIA_FACTS[c.id];
                 const stars = getCountryStars(store, c.id).length;
-                const isStamped = store.conquered.includes(c.id) || stars === 5;
+                const isStamped = store.conquered.includes(c.id) || stars === TOTAL_STOPS;
+                const isFlagship = Boolean(BESPOKE_ETIQUETTE[c.id]);
+                const delayMs = Math.min(idx, 10) * 20;
                 return `
-                  <button type="button" class="qt-tile-country ${isStamped ? 'is-stamped' : ''}" data-qt-enter-country="${c.id}">
+                  <button type="button" class="qt-stamp-tile ${isStamped ? 'is-stamped' : ''}" style="--tile-delay:${delayMs}ms" data-qt-enter-country="${c.id}">
+                    <div class="qt-stamp-head">
+                      <span class="qt-stamp-iso">${escapeHtml(c.id)}</span>
+                      <span>${escapeHtml(formatCoordinates(c.lon, c.lat))}</span>
+                    </div>
                     <div class="qt-tile-photo">
-                      <img src="${escapeHtml(getCountryPhoto(c.id))}" alt="${escapeHtml(c.name)}" width="320" height="200" loading="lazy" decoding="async" />
+                      <img src="${escapeHtml(getCountryPhoto(c.id))}" alt="${escapeHtml(c.name)}" width="320" height="190" loading="lazy" decoding="async" />
                       ${isStamped
                         ? `<span class="qt-badge-stamp">${SVG_CHECK} Tercap</span>`
-                        : stars > 0
-                          ? `<span class="qt-badge-prog">${stars}/5</span>`
+                        : isFlagship
+                          ? `<span class="qt-badge-flagship">Mini-game</span>`
                           : ''}
                     </div>
                     <div class="qt-tile-copy">
@@ -1446,142 +1719,504 @@ export function createDashboardQuest({
                         <span class="qt-tile-region">${escapeHtml(c.region.replace('Asia ', ''))}</span>
                       </div>
                       <p>${escapeHtml(fact?.capital || '')} · ${escapeHtml(fact?.language || '')}</p>
-                      ${stars > 0 ? `
-                        <div class="qt-tile-progress" aria-label="${stars} dari 5 bintang">
-                          <span style="width:${(stars / 5) * 100}%"></span>
-                        </div>
-                      ` : ''}
+                    </div>
+                    <div class="qt-stamp-foot">
+                      <span class="qt-star-dots" aria-label="${stars} dari ${TOTAL_STOPS} bintang">
+                        ${Array.from({ length: TOTAL_STOPS }, (_, i) => `<i class="${i < stars ? 'is-lit' : ''}"></i>`).join('')}
+                      </span>
+                      <span class="qt-stamp-status">${isStamped ? 'Paspor tercap' : `${stars}/${TOTAL_STOPS} pos`}</span>
                     </div>
                   </button>
                 `;
               }).join('')
-            : !leadCountry
-              ? `<p class="qt-lobby-empty">Tidak ditemukan negara dengan kata kunci "${escapeHtml(state.lobbyQuery)}".</p>`
-              : ''
+            : `<p class="qt-lobby-empty">Tidak ditemukan negara dengan kata kunci "${escapeHtml(state.lobbyQuery)}".</p>`
           }
         </div>
       </div>
     `;
   }
 
-  // ---- Render Trail Home View (Inside Selected Country) ----
-  function renderTrailView(country, store) {
+  // ---- Render Layar 2: Tiba di Negara (Arrival Beat — ala Nomadic Tribe) ----
+  function renderArrivalView(country, store) {
+    const fact = ASIA_FACTS[country.id];
+    const starsCount = getCountryStars(store, country.id).length;
+    const bespoke = BESPOKE_ETIQUETTE[country.id];
+    const hostLine = bespoke
+      ? `Selamat datang di ${fact?.capital || country.name} — ${bespoke.host.split('·')[0].trim()} menunggu di Pos 03 untuk praktik etika langsung.`
+      : `Selamat datang di ${fact?.capital || country.name}. Pelajari materi lengkap dan tuntaskan ${TOTAL_STOPS} pos pohon ekspedisi untuk mengesahkan cap paspor ${country.name}.`;
+
+    return `
+      <div class="qt-arrival-wrap">
+        <svg class="qt-arrival-orbit" viewBox="0 0 560 560" fill="none" aria-hidden="true">
+          <circle cx="280" cy="280" r="248" stroke="currentColor" stroke-width="1" stroke-dasharray="4 8" opacity=".45" />
+          <circle cx="280" cy="280" r="198" stroke="currentColor" stroke-width="1" opacity=".25" />
+          <path d="M280 18v24M280 518v24M18 280h24M518 280h24" stroke="currentColor" stroke-width="1.3" opacity=".45" />
+        </svg>
+
+        <div class="qt-arrival-topbar">
+          <button type="button" class="qt-back-btn" data-qt-go-lobby>
+            ${SVG_BACK}
+            <span>Balai Ekspedisi</span>
+          </button>
+          <div class="qt-arrival-topbar-right">
+            <button type="button" class="qt-roulette-btn" data-qt-roulette>
+              ${SVG_SHUFFLE}
+              <span>Acak Lagi</span>
+            </button>
+            <button type="button" class="qt-icon-btn" data-qt-mute aria-label="${sfx.isMuted() ? 'Nyalakan suara efek' : 'Matikan suara efek'}">
+              ${sfx.isMuted() ? SVG_SPEAKER_OFF : SVG_SPEAKER_ON}
+            </button>
+          </div>
+        </div>
+
+        <article class="qt-arrival-card" role="region" aria-label="Tiba di ${escapeHtml(country.name)}">
+          <div class="qt-arrival-media">
+            <img src="${escapeHtml(getCountryPhoto(country.id))}" alt="${escapeHtml(country.name)}" width="520" height="420" decoding="async" />
+            <div class="qt-arrival-scrim"></div>
+            <span class="qt-arrival-coord-pill">${escapeHtml(country.id)} · ${escapeHtml(formatCoordinates(country.lon, country.lat))}</span>
+            <span class="qt-arrival-stamp" aria-hidden="true">TIBA · ${escapeHtml(country.id)}</span>
+            <div class="qt-arrival-photo-foot">
+              <small>${escapeHtml(country.region)}</small>
+              <strong>${escapeHtml(fact?.capital || country.name)}</strong>
+            </div>
+          </div>
+          <div class="qt-arrival-body">
+            <span class="qt-arrival-kicker qt-stagger-1">Tiba di tujuan ekspedisi · ${starsCount}/${TOTAL_STOPS} bintang</span>
+            <h1 class="qt-stagger-2">${escapeHtml(country.name)}</h1>
+            <div class="qt-arrival-greeting qt-stagger-3">
+              <div>
+                <strong>${escapeHtml(fact?.script || 'Halo')}</strong>
+                <small>${escapeHtml(fact?.reading || '')} — "${escapeHtml(fact?.meaning || 'Selamat datang')}" (${escapeHtml(fact?.language || '')})</small>
+              </div>
+              <button type="button" class="qt-arrival-speak-btn" data-qt-arrival-speak aria-label="Dengarkan sapaan ${escapeHtml(country.name)}" title="Dengarkan sapaan">
+                ${SVG_PLAY}
+              </button>
+            </div>
+            <p class="qt-arrival-host qt-stagger-4">${escapeHtml(hostLine)}</p>
+            <div class="qt-arrival-actions qt-stagger-5">
+              <span class="qt-arrival-hint">Enter untuk lanjut · Esc untuk kembali</span>
+              <button type="button" class="qt-btn-primary" data-qt-enter-trail>
+                <span>Buka Peta Jalur</span>
+                ${SVG_ARROW_R}
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    `;
+  }
+
+  // ---- Build Rich Authentic Study Brief for Any Selected Stop (0..6) ----
+  function buildStopStudyBrief(stopIdx, country, doneStars, pool) {
+    const fact = ASIA_FACTS[country.id];
+    const basics = basicsDataCache.get(country.id);
+    const subjects = Array.isArray(basics?.subjects) ? basics.subjects : [];
+    const geoSub = subjects.find(s => s.id === 'geografi');
+    const placeSub = subjects.find(s => s.id === 'tempat');
+    const cultureSub = subjects.find(s => s.id === 'budaya');
+    const phraseSub = subjects.find(s => s.id === 'frasa');
+    const neighborNames = (fact?.neighbors || [])
+      .map(id => pool.find(c => c.id === id)?.name)
+      .filter(Boolean);
+
+    if (stopIdx === 0) {
+      const facts = (geoSub?.facts || []).slice(0, 3);
+      return {
+        desc: `Temukan ${country.name} pada peta Asia 2D menggunakan radar arah kompas dan odometer jarak km.`,
+        studyTitle: `Bekal Geografi · ${country.name}`,
+        studyHtml: `
+          <p>${escapeHtml(basics?.summary || fact?.summary || '')}</p>
+          <div class="qt-study-facts">
+            <div><small>Kawasan PBB</small><strong>${escapeHtml(country.region)}</strong></div>
+            <div><small>Koordinat</small><strong>${escapeHtml(formatCoordinates(country.lon, country.lat))}</strong></div>
+            ${facts.map(f => `<div><small>${escapeHtml(f.label)}</small><strong>${escapeHtml(f.value)}</strong></div>`).join('')}
+          </div>
+        `,
+      };
+    }
+    if (stopIdx === 1) {
+      const second = phraseSub?.phrase;
+      return {
+        desc: `Dengarkan pelafalan sapaan "${fact?.reading || ''}" (${fact?.language || ''}), susun ubin suku katanya, lalu kuasai frasa harian.`,
+        studyTitle: `Bekal Bahasa · ${fact?.language || country.name}`,
+        studyHtml: `
+          <div class="qt-study-phrase-row">
+            <div>
+              <small>Sapaan utama</small>
+              <strong>${escapeHtml(fact?.script || '')} · ${escapeHtml(fact?.reading || '')}</strong>
+              <span>Arti: "${escapeHtml(fact?.meaning || '')}"</span>
+            </div>
+            <button type="button" class="qt-arrival-speak-btn" data-qt-dossier-speak="${escapeHtml(fact?.script || '')}" data-qt-dossier-lang="${escapeHtml(fact?.lang || 'en-US')}" aria-label="Dengarkan sapaan utama">${SVG_PLAY}</button>
+          </div>
+          ${second?.reading ? `
+            <div class="qt-study-phrase-row">
+              <div>
+                <small>${escapeHtml(phraseSub?.title || 'Frasa harian tambahan')}</small>
+                <strong>${escapeHtml(second.script || second.reading)} · ${escapeHtml(second.reading)}</strong>
+                <span>Arti: "${escapeHtml(second.meaning || '')}"</span>
+              </div>
+              <button type="button" class="qt-arrival-speak-btn" data-qt-dossier-speak="${escapeHtml(second.script || second.reading)}" data-qt-dossier-lang="${escapeHtml(second.lang || fact?.lang || 'en-US')}" aria-label="Dengarkan frasa tambahan">${SVG_PLAY}</button>
+            </div>
+          ` : ''}
+          ${phraseSub?.body ? `<p>${escapeHtml(phraseSub.body)}</p>` : ''}
+        `,
+      };
+    }
+    if (stopIdx === 2) {
+      const bespoke = BESPOKE_ETIQUETTE[country.id];
+      return {
+        desc: bespoke
+          ? `Simulasi praktik etika langsung bersama ${bespoke.host}.`
+          : `Nilai sikap santun dan pantang lokal di ${country.name} lewat dek kartu etika taktil.`,
+        studyTitle: `Bekal Etika Tamu · ${fact?.capital || country.name}`,
+        studyHtml: `
+          <p>${escapeHtml(fact?.etiquette || '')}</p>
+          ${bespoke ? `<p class="qt-study-note"><strong>Mini-game spesial aktif:</strong> ${escapeHtml(bespoke.host)}</p>` : ''}
+          ${cultureSub?.body ? `<p class="qt-study-note">${escapeHtml(trimSentence(cultureSub.body, 175))}</p>` : ''}
+        `,
+      };
+    }
+    if (stopIdx === 3) {
+      return {
+        desc: `Kenali foto landmark asli dan kisah destinasi ikonik di ${placeSub?.location?.name || fact?.capital || country.name}.`,
+        studyTitle: placeSub?.title || `Destinasi Khas · ${country.name}`,
+        studyHtml: `
+          <p>${escapeHtml(placeSub?.body || basics?.summary || fact?.summary || '')}</p>
+          ${placeSub?.location?.name ? `<p class="qt-study-source">Lokasi: <strong>${escapeHtml(placeSub.location.name)}</strong>${placeSub?.source?.name ? ` · Sumber: ${escapeHtml(placeSub.source.name)}` : ''}</p>` : ''}
+        `,
+      };
+    }
+    if (stopIdx === 4) {
+      const wh = (geoSub?.facts || []).find(f => /warisan/i.test(f.label));
+      return {
+        desc: `Pelajari praktik budaya, tradisi autentik, dan warisan bersejarah khas ${country.name}.`,
+        studyTitle: cultureSub?.title || `Warisan Budaya · ${country.name}`,
+        studyHtml: `
+          <p>${escapeHtml(cultureSub?.body || fact?.summary || '')}</p>
+          ${wh?.value ? `<p class="qt-study-note"><strong>${escapeHtml(wh.label)}:</strong> ${escapeHtml(wh.value)}</p>` : ''}
+          ${cultureSub?.source?.name ? `<p class="qt-study-source">Sumber: ${escapeHtml(cultureSub.source.name)}</p>` : ''}
+        `,
+      };
+    }
+    if (stopIdx === 5) {
+      const facts = geoSub?.facts || [];
+      return {
+        desc: `Kuasai fakta mata uang resmi, ibu kota, kawasan PBB, dan peta tetangga terdekat ${country.name}.`,
+        studyTitle: `Bekal Wawasan Wilayah · ${country.region}`,
+        studyHtml: `
+          <div class="qt-study-facts">
+            <div><small>Ibu kota</small><strong>${escapeHtml(fact?.capital || '')}</strong></div>
+            <div><small>Bahasa</small><strong>${escapeHtml(fact?.language || '')}</strong></div>
+            ${facts.map(f => `<div><small>${escapeHtml(f.label)}</small><strong>${escapeHtml(f.value)}</strong></div>`).join('')}
+          </div>
+          ${neighborNames.length ? `<p class="qt-study-note"><strong>Tetangga Asia terdekat:</strong> ${escapeHtml(neighborNames.join(' · '))}</p>` : ''}
+        `,
+      };
+    }
+    const reqStops = buildCountryStops(country).slice(0, BOSS_STOP_IDX);
+    return {
+      desc: isBossUnlocked(doneStars)
+        ? `Semua 6 pos telah tuntas! Ikuti ujian puncak lalu tekan stempel kayu fisik untuk mengesahkan paspor ${country.name} (+${XP_COUNTRY_BONUS} XP).`
+        : `Selesaikan seluruh 6 pos di kiri terlebih dahulu untuk membuka meja Ujian Cap Paspor ${country.name}.`,
+      studyTitle: `Syarat Pengesahan Paspor (${doneStars.filter(n => n < BOSS_STOP_IDX).length}/6 Pos)`,
+      studyHtml: `
+        <ul class="qt-boss-checklist">
+          ${reqStops.map(st => {
+            const ok = doneStars.includes(st.idx);
+            return `<li class="${ok ? 'is-done' : ''}"><span>${ok ? SVG_CHECK : st.num}</span><strong>${escapeHtml(st.title)}</strong></li>`;
+          }).join('')}
+        </ul>
+      `,
+    };
+  }
+
+  // ---- Render Layar 3: Pohon Rute Landscape 7 Pos + Lembar Materi Lengkap ----
+  function renderTrailView(country, store, pool = []) {
     const stops = buildCountryStops(country);
     const doneStars = getCountryStars(store, country.id);
     const starsCount = doneStars.length;
     const bossOpen = isBossUnlocked(doneStars);
-    const isStamped = store.conquered.includes(country.id) || starsCount === 5;
+    const maxUnlocked = getMaxUnlockedStopIdx(doneStars);
+    if (state.selectedStopIdx > maxUnlocked) state.selectedStopIdx = maxUnlocked;
+    const isStamped = store.conquered.includes(country.id) || starsCount === TOTAL_STOPS;
     const rankLabel = COUNTRY_RANKS[Math.min(COUNTRY_RANKS.length - 1, starsCount)];
     const activeStop = stops[state.selectedStopIdx] || stops[0];
     const activeDone = doneStars.includes(activeStop.idx);
-    const activeLocked = activeStop.idx === 4 && !bossOpen;
+    const activeLocked = activeStop.idx > maxUnlocked || (activeStop.idx === BOSS_STOP_IDX && !bossOpen);
     const fact = ASIA_FACTS[country.id];
+    const basics = basicsDataCache.get(country.id);
+    const subjects = Array.isArray(basics?.subjects) ? basics.subjects : [];
+    const geoSub = subjects.find(s => s.id === 'geografi');
+    const placeSub = subjects.find(s => s.id === 'tempat');
+    const cultureSub = subjects.find(s => s.id === 'budaya');
+    const phraseSub = subjects.find(s => s.id === 'frasa');
+    const profileHref = `/profil/${encodeURIComponent(countrySlug(country.name))}`;
+    const neighborNames = (fact?.neighbors || [])
+      .map(id => pool.find(c => c.id === id)?.name)
+      .filter(Boolean);
 
-    const naraPt = TRAIL_POINTS[state.selectedStopIdx] || TRAIL_POINTS[0];
-    const naraOnLeft = state.selectedStopIdx === 4 ? true : naraPt.x > 210;
+    const studyBrief = buildStopStudyBrief(activeStop.idx, country, doneStars, pool);
+    const treeKey = `${country.id}:${starsCount}`;
+    const treeSettled = state.treeAnimatedKey === treeKey;
+    state.treeAnimatedKey = treeKey;
     const naraMsg = state.lockedNotice
       ? state.lockedNotice
       : state.justCelebrated
         ? (state.justCelebrated.isFullStamp
             ? `Paspor ${country.name} tercap! +${state.justCelebrated.xp} XP.`
-            : bossOpen && starsCount === 4
-              ? `Semua 4 pos tuntas! Ujian Cap Paspor sekarang terbuka!`
+            : bossOpen && starsCount === BOSS_STOP_IDX
+              ? `Semua 6 pos tuntas! Ujian Cap Paspor sekarang terbuka.`
               : `Bintang Pos 0${state.justCelebrated.stopIdx + 1} diraih! Lanjut ke ${activeStop.title}.`)
-        : starsCount === 5
+        : starsCount === TOTAL_STOPS
           ? `Kamu sudah jadi ${rankLabel} ${country.name}!`
-          : `Siap di Pos ${activeStop.num}: ${activeStop.title}?`;
+          : `Pos ${activeStop.num} (${TRAIL_POINTS[state.selectedStopIdx]?.branch || 'Ekspedisi'}): baca bekal materinya di bawah lalu mulai bermain.`;
+
+    const dossierTab = state.dossierTab || 'geo';
+    let dossierBodyHtml = '';
+    if (dossierTab === 'geo') {
+      dossierBodyHtml = `
+        <p class="qt-dossier-lead">${escapeHtml(basics?.summary || fact?.summary || '')}</p>
+        <div class="qt-study-facts">
+          <div><small>Ibu kota</small><strong>${escapeHtml(fact?.capital || '')}</strong></div>
+          <div><small>Kawasan PBB</small><strong>${escapeHtml(country.region)}</strong></div>
+          <div><small>Bahasa</small><strong>${escapeHtml(fact?.language || '')}</strong></div>
+          ${(geoSub?.facts || []).filter(f => !/^(ibu\s*kota|kawasan|bahasa)$/i.test(String(f.label || '').trim())).map(f => `<div><small>${escapeHtml(f.label)}</small><strong>${escapeHtml(f.value)}</strong></div>`).join('')}
+        </div>
+        ${neighborNames.length ? `<p class="qt-study-note"><strong>Tetangga Asia:</strong> ${escapeHtml(neighborNames.join(' · '))}</p>` : ''}
+      `;
+    } else if (dossierTab === 'lang') {
+      const p2 = phraseSub?.phrase;
+      dossierBodyHtml = `
+        <div class="qt-study-phrase-row">
+          <div>
+            <small>Sapaan utama (${escapeHtml(fact?.language || '')})</small>
+            <strong>${escapeHtml(fact?.script || '')} · ${escapeHtml(fact?.reading || '')}</strong>
+            <span>"${escapeHtml(fact?.meaning || '')}"</span>
+          </div>
+          <button type="button" class="qt-arrival-speak-btn" data-qt-dossier-speak="${escapeHtml(fact?.script || '')}" data-qt-dossier-lang="${escapeHtml(fact?.lang || 'en-US')}" aria-label="Dengarkan sapaan utama">${SVG_PLAY}</button>
+        </div>
+        ${p2?.reading ? `
+          <div class="qt-study-phrase-row">
+            <div>
+              <small>${escapeHtml(phraseSub?.title || 'Frasa percakapan')}</small>
+              <strong>${escapeHtml(p2.script || p2.reading)} · ${escapeHtml(p2.reading)}</strong>
+              <span>"${escapeHtml(p2.meaning || '')}"</span>
+            </div>
+            <button type="button" class="qt-arrival-speak-btn" data-qt-dossier-speak="${escapeHtml(p2.script || p2.reading)}" data-qt-dossier-lang="${escapeHtml(p2.lang || fact?.lang || 'en-US')}" aria-label="Dengarkan frasa kedua">${SVG_PLAY}</button>
+          </div>
+        ` : ''}
+        ${phraseSub?.body ? `<p class="qt-dossier-para">${escapeHtml(phraseSub.body)}</p>` : ''}
+        <div class="qt-dossier-etiquette">
+          <small>Etika Tamu Lokal</small>
+          <p>${escapeHtml(fact?.etiquette || '')}</p>
+        </div>
+      `;
+    } else {
+      dossierBodyHtml = `
+        ${placeSub ? `
+          <div class="qt-dossier-story">
+            <small>Destinasi · ${escapeHtml(placeSub.location?.name || fact?.capital || '')}</small>
+            <h4>${escapeHtml(placeSub.title || '')}</h4>
+            <p>${escapeHtml(placeSub.body || '')}</p>
+          </div>
+        ` : ''}
+        ${cultureSub ? `
+          <div class="qt-dossier-story">
+            <small>Praktik Budaya${cultureSub.source?.name ? ` · ${escapeHtml(cultureSub.source.name)}` : ''}</small>
+            <h4>${escapeHtml(cultureSub.title || '')}</h4>
+            <p>${escapeHtml(cultureSub.body || '')}</p>
+          </div>
+        ` : ''}
+        ${!placeSub && !cultureSub ? `<p class="qt-dossier-para">${escapeHtml(fact?.summary || 'Memuat materi lengkap negara...')}</p>` : ''}
+      `;
+    }
+
+    const themeId = getCountrySceneryTheme(country.id, country.region);
+    const themeLabel = getSceneryThemeLabel(themeId);
+    const themePoints = getThemePanoramaPoints(themeId);
 
     return `
-      <div class="qt-trail-layout">
-        <div class="qt-country-banner">
-          <div class="qt-banner-thumb">
-            <img src="${escapeHtml(getCountryPhoto(country.id))}" alt="${escapeHtml(country.name)}" width="66" height="66" decoding="async" />
-            ${isStamped ? `<span class="qt-banner-stamp" title="Paspor tercap">${SVG_CHECK}</span>` : ''}
-          </div>
-          <div class="qt-banner-info">
-            <p class="qt-banner-rank">${escapeHtml(country.region)} · <strong>${escapeHtml(rankLabel)}</strong></p>
-            <h1>Jelajah ${escapeHtml(country.name)}</h1>
-            <div class="qt-stars-row" aria-label="${starsCount} dari 5 bintang">
-              ${[0, 1, 2, 3, 4].map(i => `
-                <span class="qt-star ${i < starsCount ? 'is-earned' : ''}">${i < starsCount ? SVG_STAR : SVG_STAR_OUTLINE}</span>
-              `).join('')}
-              <span class="qt-stars-num">${starsCount}/5 Bintang</span>
+      <div class="qt-trail-panorama-wrap">
+        <section class="qt-panorama-card qt-panorama-theme-${themeId}" aria-label="Peta Rute Ekspedisi Panorama 7 Pos ${escapeHtml(country.name)}">
+          <div class="qt-panorama-head">
+            <div class="qt-panorama-identity">
+              <div class="qt-panorama-thumb">
+                <img src="${escapeHtml(getCountryPhoto(country.id))}" alt="${escapeHtml(country.name)}" width="40" height="40" decoding="async" />
+                ${isStamped ? `<span class="qt-banner-stamp" title="Paspor tercap">${SVG_CHECK}</span>` : ''}
+              </div>
+              <div class="qt-panorama-title-group">
+                <div class="qt-panorama-title-row">
+                  <h1>Jelajah ${escapeHtml(country.name)}</h1>
+                  <span class="qt-stamp-iso">${escapeHtml(country.id)}</span>
+                  <span class="qt-panorama-meta">${escapeHtml(country.region)} · <strong>${escapeHtml(rankLabel)}</strong> · ${escapeHtml(formatCoordinates(country.lon, country.lat))}</span>
+                </div>
+                <div class="qt-panorama-subrow">
+                  <div class="qt-stars-row qt-stars-row--compact" aria-label="${starsCount} dari ${TOTAL_STOPS} bintang">
+                    ${Array.from({ length: TOTAL_STOPS }, (_, i) => `
+                      <span class="qt-star ${i < starsCount ? 'is-earned' : ''}">${i < starsCount ? SVG_STAR : SVG_STAR_OUTLINE}</span>
+                    `).join('')}
+                    <span class="qt-stars-num">${starsCount}/${TOTAL_STOPS} Pos</span>
+                  </div>
+                  <span class="qt-panorama-scenery-tag">${escapeHtml(themeLabel)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="qt-panorama-head-right">
+              ${typeof onOpenBasics === 'function' ? `
+                <button type="button" class="qt-banner-basics qt-banner-basics--compact" data-qt-basics="${country.id}">
+                  ${SVG_BOOK}
+                  <span>Bacaan Dasar</span>
+                </button>
+              ` : ''}
+              <svg class="qt-trail-compass-rose qt-trail-compass-rose--inline" viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <circle cx="24" cy="24" r="18" stroke-dasharray="2 3"/>
+                <path d="M24 3v42M3 24h42"/>
+                <polygon points="24,8 27,24 24,21 21,24" fill="currentColor" stroke="none"/>
+              </svg>
             </div>
           </div>
-          ${typeof onOpenBasics === 'function' ? `
-            <button type="button" class="qt-banner-basics" data-qt-basics="${country.id}">
-              ${SVG_BOOK}
-              <span>Dasar ${escapeHtml(country.name)}</span>
-            </button>
-          ` : ''}
-        </div>
 
-        <div class="qt-map-stage">
-          ${buildTrailSvg(doneStars, state.selectedStopIdx)}
+          <div class="qt-panorama-viewport qt-pan-viewport" data-qt-route-host>
+            <div class="qt-pan-scroll" data-qt-pan-scroll>
+              <div class="qt-pan-world ${treeSettled ? 'is-settled' : ''}" data-qt-pan-world style="width:${PANORAMA_W}px;">
+                ${buildPhotoPanoramaStripHtml(stops)}
+                ${buildPanoramicRoadsSvg(doneStars, state.selectedStopIdx)}
+                ${buildRoadCruiserHtml()}
 
-          <div class="qt-nara-companion ${naraOnLeft ? 'is-left' : 'is-right'}" style="left:${(naraPt.x / 420) * 100}%; top:${(naraPt.y / 490) * 100}%;">
-            <img src="${isStamped ? '/landing/media/nara-stamp.webp' : '/landing/media/nara-map.webp'}" alt="Nara" width="46" height="46" />
-            <div class="qt-nara-bubble">${escapeHtml(naraMsg)}</div>
+                ${stops.map((stop, idx) => {
+                  const pt = themePoints[idx] || TRAIL_POINTS[idx];
+                  const isDone = doneStars.includes(idx);
+                  const isLocked = idx > maxUnlocked || (idx === BOSS_STOP_IDX && !bossOpen);
+                  const isSelected = state.selectedStopIdx === idx;
+                  const tierCls = pt.tier === 'seal' ? 'is-seal' : pt.tier === 'root' ? 'is-root' : pt.tier === 'deep' ? 'is-deep' : 'is-branch';
+                  const cascadeDelay = idx * 35;
+                  const shortSub = isLocked
+                    ? `Selesaikan Pos 0${Math.min(idx, maxUnlocked + 1)}`
+                    : idx === BOSS_STOP_IDX
+                      ? 'Terbuka · +60 XP'
+                      : pt.branch;
+                  return `
+                    <button
+                      type="button"
+                      class="qt-tree-node qt-tree-node--h qt-tree-node--pan ${tierCls} ${isDone ? 'is-done' : ''} ${isLocked ? 'is-locked is-clouded' : ''} ${isSelected ? 'is-selected' : ''}"
+                      style="left:${pt.x}px; top:${(pt.y / PANORAMA_H) * 100}%; --node-delay:${cascadeDelay}ms;"
+                      data-qt-node="${idx}"
+                      aria-label="Pos ${stop.num}: ${escapeHtml(stop.title)} (${isLocked ? 'Tertutup awan' : isDone ? 'Selesai' : 'Siap dimainkan'})"
+                    >
+                      <span class="qt-node-ring" aria-hidden="true"></span>
+                      <span class="qt-node-medal">
+                        <img src="${escapeHtml(stop.photo)}" alt="" width="76" height="76" loading="lazy" decoding="async" />
+                        <span class="qt-node-scrim"></span>
+                        <span class="qt-node-icon">${isLocked ? SVG_LOCK : isDone ? SVG_CHECK : stop.icon}</span>
+                      </span>
+                      <span class="qt-node-badge">${isDone ? SVG_STAR : isLocked ? SVG_LOCK : stop.num}</span>
+                      <span class="qt-tree-caption">
+                        <strong>${isLocked ? `Pos ${stop.num} · Tertutup Awan` : escapeHtml(stop.title)}</strong>
+                        <small>${escapeHtml(shortSub)}</small>
+                      </span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <canvas class="qt-pan-cloud-canvas" data-qt-cloud-canvas aria-hidden="true"></canvas>
+
+            <button type="button" class="qt-pan-arrow qt-pan-arrow--left" data-qt-pan-dir="-1" aria-label="Geser peta ke kiri">${SVG_BACK}</button>
+            <button type="button" class="qt-pan-arrow qt-pan-arrow--right" data-qt-pan-dir="1" aria-label="Geser peta ke kanan">${SVG_ARROW_R}</button>
+
+            <div class="qt-pan-hint" aria-hidden="true">
+              <span>${state.lockedNotice
+                ? escapeHtml(state.lockedNotice)
+                : maxUnlocked === 0
+                  ? 'Tahap 1 terbuka · Selesaikan Pos 01 untuk menyibak awan menuju Pos 02'
+                  : maxUnlocked >= BOSS_STOP_IDX && starsCount === TOTAL_STOPS
+                    ? 'Seluruh 7 pos terbuka · Geser kiri–kanan untuk menelusuri panorama'
+                    : `Pos 01–0${maxUnlocked + 1} terbuka · Selesaikan Pos 0${maxUnlocked + 1} untuk menyibak awan berikutnya`}</span>
+            </div>
           </div>
+        </section>
 
-          ${stops.map((stop, idx) => {
-            const pt = TRAIL_POINTS[idx];
-            const isDone = doneStars.includes(idx);
-            const isLocked = idx === 4 && !bossOpen;
-            const isSelected = state.selectedStopIdx === idx;
-            const sideClass = idx === 0
-              ? 'label-left'
-              : idx === 4
-                ? 'label-right'
-                : pt.x > 250
-                  ? 'label-left'
-                  : 'label-right';
-            const subLabel = idx === 4
-              ? (bossOpen ? 'Terbuka! Raih +60 XP' : `Butuh ${4 - doneStars.filter(n => n < 4).length} pos lagi`)
-              : stop.sub;
-            return `
-              <button
-                type="button"
-                class="qt-node ${isDone ? 'is-done' : ''} ${isLocked ? 'is-locked' : ''} ${isSelected ? 'is-selected' : ''} ${sideClass}"
-                style="left:${(pt.x / 420) * 100}%; top:${(pt.y / 490) * 100}%; --node-delay:${idx * 55}ms;"
-                data-qt-node="${idx}"
-                aria-label="Pos ${stop.num}: ${escapeHtml(stop.title)} (${isLocked ? 'Terkunci' : isDone ? 'Selesai' : 'Siap dimainkan'})"
-              >
-                <span class="qt-node-ring" aria-hidden="true"></span>
-                <span class="qt-node-medal">
-                  <img src="${escapeHtml(stop.photo)}" alt="" width="76" height="76" loading="lazy" decoding="async" />
-                  <span class="qt-node-scrim"></span>
-                  <span class="qt-node-icon">${isLocked ? SVG_LOCK : isDone ? SVG_CHECK : stop.icon}</span>
-                </span>
-                <span class="qt-node-badge">${isDone ? SVG_STAR : isLocked ? SVG_LOCK : stop.num}</span>
-                <span class="qt-node-caption">
-                  <strong>${escapeHtml(stop.title)}</strong>
-                  <small>${escapeHtml(subLabel)}</small>
-                </span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-
-        <div class="qt-dock">
-          <div class="qt-dock-meta">
-            <span class="qt-dock-step">POS ${activeStop.num} · ${activeLocked ? 'TERKUNCI' : activeDone ? 'BINTANG DIRAIH' : `+${activeStop.xp} XP`}</span>
-            <strong>${escapeHtml(activeStop.title)}</strong>
-            <small>${escapeHtml(activeLocked ? 'Tuntaskan Pos 01 sampai Pos 04 untuk membuka Ujian Paspor' : `${activeStop.sub} · ${fact?.capital || country.name}`)}</small>
+        <footer class="qt-panorama-dock" aria-label="Panel kendali pos terpilih">
+          <div class="qt-dock-left">
+            <img class="qt-dock-nara" src="${isStamped ? '/landing/media/nara-stamp.webp' : '/landing/media/nara-map.webp'}" alt="Nara" width="40" height="40" />
+            <div class="qt-dock-thumb">
+              <img data-qt-brief-img src="${escapeHtml(activeStop.photo)}" alt="${escapeHtml(activeStop.title)}" width="54" height="44" decoding="async" />
+            </div>
+            <div class="qt-dock-info">
+              <div class="qt-dock-kicker-row">
+                <span class="qt-dock-step" data-qt-brief-step>Pos ${activeStop.num} dari 0${TOTAL_STOPS} · ${escapeHtml(TRAIL_POINTS[activeStop.idx]?.branch || '')}</span>
+                <span class="qt-dock-xp" data-qt-brief-badge>${activeLocked ? 'Terkunci' : activeDone ? 'Bintang diraih' : `+${activeStop.xp} XP`}</span>
+              </div>
+              <div class="qt-dock-title-row">
+                <strong data-qt-brief-title>${escapeHtml(activeStop.title)}</strong>
+                <span class="qt-dock-sep" aria-hidden="true">·</span>
+                <p data-qt-brief-desc>${escapeHtml(studyBrief.desc)}</p>
+              </div>
+            </div>
           </div>
           <div class="qt-dock-actions">
-            <button type="button" class="qt-btn-primary" data-qt-play-stop="${activeStop.idx}" ${activeLocked ? 'disabled' : ''}>
-              <span>${activeLocked ? 'Selesaikan 4 Pos Dulu' : activeDone ? `Ulangi Pos ${activeStop.num}` : `Mulai Pos ${activeStop.num}`}</span>
+            <button type="button" class="qt-btn-secondary qt-dock-study-btn" data-qt-open-materials>
+              ${SVG_BOOK}
+              <span>Materi & Dossier</span>
+            </button>
+            <button type="button" class="qt-btn-primary qt-dock-play-btn" data-qt-play-stop="${activeStop.idx}" ${activeLocked ? 'disabled' : ''}>
+              <span>${activeLocked ? 'Selesaikan 6 Pos Dulu' : activeDone ? `Ulangi Pos ${activeStop.num}` : `Mulai Pos ${activeStop.num}`}</span>
               ${activeLocked ? SVG_LOCK : SVG_ARROW_R}
             </button>
-            ${starsCount === 5 ? `
-              <button type="button" class="qt-btn-secondary" data-qt-roulette>
+            ${starsCount === TOTAL_STOPS ? `
+              <button type="button" class="qt-btn-secondary qt-dock-next-btn" data-qt-roulette title="Pilih negara berikutnya">
                 ${SVG_SHUFFLE}
-                <span>Negara Berikutnya</span>
+                <span>Acak Lagi</span>
               </button>
             ` : ''}
           </div>
-        </div>
+        </footer>
+
+        ${state.materialDrawerOpen ? `
+          <div class="qt-drawer-backdrop" data-qt-close-materials></div>
+          <aside class="qt-material-drawer" role="dialog" aria-modal="true" aria-label="Materi Pos dan Dossier Lengkap ${escapeHtml(country.name)}">
+            <header class="qt-drawer-head">
+              <div>
+                <span class="qt-dossier-kicker">Bekal Pos ${activeStop.num} & Dossier Lengkap · ${escapeHtml(country.name)}</span>
+                <h2>${escapeHtml(activeStop.title)} · ${escapeHtml(fact?.capital || country.name)}</h2>
+              </div>
+              <button type="button" class="qt-icon-btn" data-qt-close-materials aria-label="Tutup panel materi">${SVG_CLOSE}</button>
+            </header>
+
+            <div class="qt-drawer-body">
+              <div class="qt-study-box" data-qt-study-box>
+                <span class="qt-study-kicker" data-qt-study-title>${escapeHtml(studyBrief.studyTitle)}</span>
+                <div class="qt-study-content" data-qt-study-content>${studyBrief.studyHtml}</div>
+              </div>
+
+              <section class="qt-dossier-card qt-dossier-card--drawer" aria-label="Dossier materi lengkap ${escapeHtml(country.name)}">
+                <div class="qt-dossier-head">
+                  <div>
+                    <span class="qt-dossier-kicker">Arsip Ekspedisi · ${escapeHtml(country.name)}</span>
+                    <h3>Dossier Ekspedisi ${escapeHtml(fact?.capital || country.name)}</h3>
+                  </div>
+                  <div class="qt-dossier-tabs" role="tablist" aria-label="Kategori materi negara">
+                    <button type="button" role="tab" class="qt-dossier-tab ${dossierTab === 'geo' ? 'is-active' : ''}" data-qt-dossier-tab="geo" aria-selected="${dossierTab === 'geo'}">Geografi & Fakta</button>
+                    <button type="button" role="tab" class="qt-dossier-tab ${dossierTab === 'lang' ? 'is-active' : ''}" data-qt-dossier-tab="lang" aria-selected="${dossierTab === 'lang'}">Bahasa & Etika</button>
+                    <button type="button" role="tab" class="qt-dossier-tab ${dossierTab === 'culture' ? 'is-active' : ''}" data-qt-dossier-tab="culture" aria-selected="${dossierTab === 'culture'}">Tempat & Budaya</button>
+                  </div>
+                </div>
+                <div class="qt-dossier-body">
+                  ${dossierBodyHtml}
+                </div>
+              </section>
+            </div>
+
+            <footer class="qt-drawer-foot">
+              <a class="qt-briefing-link" href="${profileHref}" target="_blank" rel="noopener">Profil Lengkap ${escapeHtml(country.name)} ↗</a>
+              <button type="button" class="qt-btn-primary" data-qt-play-stop="${activeStop.idx}" ${activeLocked ? 'disabled' : ''}>
+                <span>${activeLocked ? 'Selesaikan 6 Pos Dulu' : activeDone ? `Ulangi Pos ${activeStop.num}` : `Mulai Pos ${activeStop.num}`}</span>
+                ${activeLocked ? SVG_LOCK : SVG_ARROW_R}
+              </button>
+            </footer>
+          </aside>
+        ` : ''}
       </div>
     `;
   }
@@ -1600,6 +2235,9 @@ export function createDashboardQuest({
               <span>TERCAP</span>
               <small>+${c.xp} XP</small>
             </div>
+            <div class="qt-burst-layer" aria-hidden="true">
+              ${Array.from({ length: 12 }, (_, i) => `<i style="--bi:${i}"></i>`).join('')}
+            </div>
           </div>
           <div class="qt-celebrate-body">
             <div class="qt-celebrate-nara">
@@ -1610,16 +2248,16 @@ export function createDashboardQuest({
               </div>
             </div>
             <div class="qt-celebrate-stars">
-              ${[0, 1, 2, 3, 4].map(() => `<span class="qt-star is-earned">${SVG_STAR}</span>`).join('')}
-              <strong>${c.starsCount}/5 Bintang Lengkap</strong>
+              ${Array.from({ length: TOTAL_STOPS }, () => `<span class="qt-star is-earned">${SVG_STAR}</span>`).join('')}
+              <strong>${c.starsCount}/${TOTAL_STOPS} Bintang Lengkap</strong>
             </div>
             <div class="qt-celebrate-report">
-              <span><strong>${c.flawlessCount || 0}/5</strong> Pos Sempurna</span>
+              <span><strong>${c.flawlessCount || 0}/${TOTAL_STOPS}</strong> Pos Sempurna</span>
               <span class="qt-sep" aria-hidden="true">·</span>
               <span><strong>+${c.xp} XP</strong> Total Cap</span>
               ${c.flawlessBoss ? `<span class="qt-sep" aria-hidden="true">·</span><span class="qt-report-perfect">Ujian Tanpa Salah!</span>` : ''}
             </div>
-            <p class="qt-celebrate-copy">Semua 5 pos ekspedisi ${escapeHtml(c.countryName)} telah tuntas! Pin medali emas kini aktif di Atlas 3D dan paspormu.</p>
+            <p class="qt-celebrate-copy">Semua ${TOTAL_STOPS} pos pohon ekspedisi ${escapeHtml(c.countryName)} telah tuntas! Pin medali emas kini aktif di Atlas 3D dan paspormu.</p>
             <div class="qt-celebrate-actions">
               ${typeof onOpenCountryInAtlas === 'function' ? `
                 <button type="button" class="qt-btn-primary" data-qt-view-atlas="${c.countryId}">
@@ -1643,7 +2281,7 @@ export function createDashboardQuest({
 
   // ---- Shared Post-Stop Action Footer (Continue Flow OR Back to Trail) ----
   function renderClaimFooter(stopIdx, country, customLabel = null) {
-    const isBoss = stopIdx === 4;
+    const isBoss = stopIdx === BOSS_STOP_IDX;
     const isFlawless = (state.activePlay?.mistakes || 0) === 0;
     const label = customLabel || (isBoss
       ? `Cap Paspor ${country.name} (+${XP_COUNTRY_BONUS + (isFlawless ? XP_FLAWLESS_BONUS : 0)} XP)`
@@ -1711,19 +2349,20 @@ export function createDashboardQuest({
     let bodyHtml = '';
 
     if (play.kind === 'map') {
-      const radarClass = play.solved ? 'is-good' : play.lastWrong ? 'is-warn' : 'is-idle';
-      const radarInner = play.solved
+      const radarClass = play.solved ? 'is-good' : play.lastWrong ? 'is-warn' : '';
+      const needleDeg = play.solved ? 0 : (play.lastWrong?.bearing?.angle ?? 0);
+      const kmDisplay = play.solved ? '0' : play.lastWrong ? play.lastWrong.km.toLocaleString('id-ID') : '—';
+      const radarCopy = play.solved
         ? `<strong>Mendarat di ${escapeHtml(country.name)}!</strong> Ibu kota ${escapeHtml(fact.capital)}, kawasan ${escapeHtml(country.region)}.`
         : play.lastWrong
-          ? `<span class="qt-radar-needle" style="transform:rotate(${play.lastWrong.bearing.angle}deg)" aria-hidden="true">${SVG_ARROW_R}</span>
-             <span><strong>${escapeHtml(play.lastWrong.name)}</strong> belum tepat. Arahkan ke <strong>${escapeHtml(play.lastWrong.bearing.label)}</strong> (~${play.lastWrong.km.toLocaleString('id-ID')} km).</span>`
-          : `Ketuk langsung lokasi <strong>${escapeHtml(country.name)}</strong> (${escapeHtml(country.region)}) pada peta Asia di bawah. Gunakan tombol + / - untuk negara pulau kecil.`;
+          ? `<strong>${escapeHtml(play.lastWrong.name)}</strong> belum tepat. Arahkan ke <strong>${escapeHtml(play.lastWrong.bearing.label)}</strong>.`
+          : `Petunjuk: ibu kota <strong>${escapeHtml(fact.capital)}</strong> · kawasan <strong>${escapeHtml(country.region)}</strong>. Ketuk langsung lokasi ${escapeHtml(country.name)} di peta.`;
 
       bodyHtml = `
         <div class="qt-stage-map${stageAnim}">
           <div class="qt-stage-head-row">
             <div>
-              <p class="qt-stage-eyebrow">POS 01 · KOMPAS PETA ASIA</p>
+              <p class="qt-stage-eyebrow">Pos 01 · Kompas Peta Asia</p>
               <h2>Temukan ${escapeHtml(country.name)}</h2>
             </div>
             <div class="qt-stage-tools">
@@ -1731,7 +2370,18 @@ export function createDashboardQuest({
               <button type="button" class="qt-chip-btn is-amber" data-qt-map-reveal ${play.attempts >= 2 && !play.solved ? '' : 'hidden'}>Tunjukkan Lokasi</button>
             </div>
           </div>
-          <div class="qt-feedback ${radarClass}" data-qt-map-feedback>${radarInner}</div>
+          <div class="qt-radar-hud ${radarClass}" data-qt-map-feedback>
+            <div class="qt-radar-dial-wrap">
+              <span class="qt-compass-dial" aria-hidden="true">
+                <span class="qt-compass-needle-dial" data-qt-map-needle style="transform:rotate(${needleDeg}deg)">${play.solved ? SVG_CHECK : SVG_COMPASS}</span>
+              </span>
+              <div class="qt-radar-copy" data-qt-map-copy>${radarCopy}</div>
+            </div>
+            <div class="qt-odometer-box" aria-label="Jarak ke target dalam kilometer">
+              <strong data-qt-map-odo>${kmDisplay}</strong>
+              <small>km</small>
+            </div>
+          </div>
           <div class="qt-map-canvas-wrap">
             <canvas class="qt-map-canvas" id="qt-play-map-canvas" aria-label="Peta Asia 2D interaktif"></canvas>
             <div class="qt-map-zoom-pad" aria-label="Kontrol zoom peta">
@@ -1789,8 +2439,8 @@ export function createDashboardQuest({
                       ${SVG_PLAY}
                       <span>1.0x</span>
                     </button>
-                    <button type="button" class="qt-audio-btn" data-qt-speak-rate="0.7">
-                      <span>0.7x</span>
+                    <button type="button" class="qt-audio-btn" data-qt-speak-rate="0.75">
+                      <span>0.75x</span>
                     </button>
                   </div>
                 </div>
@@ -1924,23 +2574,27 @@ export function createDashboardQuest({
             <div class="qt-step-content${stepAnim}">
               <p class="qt-stage-eyebrow">POS 03 · PRAKTIK ETIKA MEJA (JEPANG)</p>
               <h2>${escapeHtml(s.prompt)}</h2>
-              <div class="qt-tabletop" aria-hidden="true">
-                <div class="qt-bowl"><span>Ramen</span></div>
-                <div class="qt-hashioki"><span>Hashioki</span></div>
-                <div class="qt-sticks is-pose-${pose}"><i></i><i></i></div>
+              <div class="qt-hotspot-stage">
+                <div class="qt-tabletop" aria-hidden="true">
+                  <div class="qt-bowl"><span>Ramen</span></div>
+                  <div class="qt-hashioki"><span>Hashioki</span></div>
+                  <div class="qt-sticks is-pose-${pose}"><i></i><i></i></div>
+                </div>
+                <div class="qt-hotspot-scene" role="group" aria-label="Zona letak sumpit di meja ramen">
+                  ${s.zones.map((z, idx) => {
+                    const isPicked = play.picked === z.id;
+                    const cls = isPicked ? (z.best ? 'is-good' : 'is-warn') : (play.solved && z.best ? 'is-good' : '');
+                    return `
+                      <button type="button" class="qt-hotspot-zone ${cls}" data-qt-chopstick="${z.id}" ${play.solved ? 'disabled' : ''}>
+                        <span class="qt-hotspot-badge">${idx + 1}</span>
+                        <strong>${escapeHtml(z.label)}</strong>
+                        <small>${escapeHtml(z.sub)}</small>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
               </div>
-              <div class="qt-options-list">
-                ${s.zones.map(z => {
-                  const isPicked = play.picked === z.id;
-                  const cls = isPicked ? (z.best ? 'is-good' : 'is-warn') : (play.solved && z.best ? 'is-good' : '');
-                  return `
-                    <button type="button" class="qt-opt-btn ${cls}" data-qt-chopstick="${z.id}" ${play.solved ? 'disabled' : ''}>
-                      <span><strong>${escapeHtml(z.label)}</strong><small>${escapeHtml(z.sub)}</small></span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-              ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
+              ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}"><span>${escapeHtml(play.feedback)}</span></p>` : ''}
             </div>
             <div class="qt-stage-footer">
               ${play.solved ? renderClaimFooter(2, country) : `<span class="qt-footer-hint">Pilih posisi sumpit yang tepat</span>`}
@@ -1999,18 +2653,21 @@ export function createDashboardQuest({
             <div class="qt-step-content${stepAnim}">
               <p class="qt-stage-eyebrow">POS 03 · PRAKTIK SALAM WAI</p>
               <h2>${escapeHtml(s.prompt)}</h2>
-              <div class="qt-options-list">
-                ${s.levels.map(lv => {
-                  const isPicked = play.picked === lv.id;
-                  const cls = isPicked ? (lv.best ? 'is-good' : 'is-warn') : (play.solved && lv.best ? 'is-good' : '');
-                  return `
-                    <button type="button" class="qt-opt-btn ${cls}" data-qt-wai="${lv.id}" ${play.solved ? 'disabled' : ''}>
-                      <span>${escapeHtml(lv.label)}</span>
-                    </button>
-                  `;
-                }).join('')}
+              <div class="qt-hotspot-stage">
+                <div class="qt-hotspot-scene" role="group" aria-label="Zona tinggi telapak tangan salam Wai">
+                  ${s.levels.map((lv, idx) => {
+                    const isPicked = play.picked === lv.id;
+                    const cls = isPicked ? (lv.best ? 'is-good' : 'is-warn') : (play.solved && lv.best ? 'is-good' : '');
+                    return `
+                      <button type="button" class="qt-hotspot-zone ${cls}" data-qt-wai="${lv.id}" ${play.solved ? 'disabled' : ''}>
+                        <span class="qt-hotspot-badge">${idx + 1}</span>
+                        <strong>${escapeHtml(lv.label)}</strong>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
               </div>
-              ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
+              ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}"><span>${escapeHtml(play.feedback)}</span></p>` : ''}
             </div>
             <div class="qt-stage-footer">
               ${play.solved ? renderClaimFooter(2, country) : `<span class="qt-footer-hint">Pilih tinggi telapak tangan yang sesuai</span>`}
@@ -2073,21 +2730,27 @@ export function createDashboardQuest({
           </div>
           <div class="qt-stage-body">
             <div class="qt-step-content${stepAnim}">
-              <p class="qt-stage-eyebrow">POS 03 · ${escapeHtml(cur.kicker || 'UJI CEPAT ETIKA')} (${play.cardIdx + 1} / ${play.cards.length})</p>
-              <div class="qt-judge-card ${play.verdict === 'right' ? 'is-good' : play.verdict === 'wrong' ? 'is-warn' : ''}">
-                <p>${escapeHtml(cur.statement)}</p>
+              <p class="qt-stage-eyebrow">Pos 03 · ${escapeHtml(cur.kicker || 'Uji Etika')} (${play.cardIdx + 1} / ${play.cards.length})</p>
+              <div class="qt-swipe-deck">
+                <div class="qt-swipe-card ${play.verdict === 'right' ? 'is-good' : play.verdict === 'wrong' ? 'is-warn' : ''}" data-qt-etiquette-swipe tabindex="0" aria-label="Kartu etika: geser kiri untuk Pantang, geser kanan untuk Santun">
+                  <div class="qt-swipe-stamp-cue">
+                    <span class="qt-swipe-cue-left">← Geser kiri: Pantang</span>
+                    <span class="qt-swipe-cue-right">Geser kanan: Santun →</span>
+                  </div>
+                  <p>${escapeHtml(cur.statement)}</p>
+                </div>
+                <div class="qt-judge-btns">
+                  <button type="button" class="qt-judge-btn is-avoid" data-qt-judge="avoid" ${play.cardPassed || play.solved ? 'disabled' : ''}>
+                    ${SVG_CLOSE}
+                    <span>Pantang (Hindari)</span>
+                  </button>
+                  <button type="button" class="qt-judge-btn is-do" data-qt-judge="do" ${play.cardPassed || play.solved ? 'disabled' : ''}>
+                    ${SVG_CHECK}
+                    <span>Santun (Lakukan)</span>
+                  </button>
+                </div>
               </div>
-              <div class="qt-judge-btns">
-                <button type="button" class="qt-judge-btn is-do" data-qt-judge="do" ${play.cardPassed || play.solved ? 'disabled' : ''}>
-                  ${SVG_CHECK}
-                  <span>Sikap Santun (Lakukan)</span>
-                </button>
-                <button type="button" class="qt-judge-btn is-avoid" data-qt-judge="avoid" ${play.cardPassed || play.solved ? 'disabled' : ''}>
-                  ${SVG_CLOSE}
-                  <span>Kurang Tepat (Hindari)</span>
-                </button>
-              </div>
-              ${play.feedback ? `<p class="qt-feedback ${play.solved || play.cardPassed ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
+              ${play.feedback ? `<p class="qt-feedback ${play.solved || play.cardPassed ? 'is-good' : 'is-warn'}"><span>${escapeHtml(play.feedback)}</span></p>` : ''}
             </div>
             <div class="qt-stage-footer">
               ${play.cardPassed && !play.solved ? `
@@ -2114,7 +2777,13 @@ export function createDashboardQuest({
           </div>
           <div class="qt-stage-body">
             <div class="qt-step-content${stepAnim}">
-              <p class="qt-stage-eyebrow">POS 04 · RONDE ${play.beatIdx + 1} / ${play.beats.length} · ${escapeHtml(beat.kicker)}</p>
+              <div class="qt-host-banner">
+                <span class="qt-host-avatar" aria-hidden="true">${escapeHtml((fact?.capital || country.name).charAt(0).toUpperCase())}</span>
+                <div>
+                  <strong>Tuan Rumah · ${escapeHtml(fact?.capital || country.name)}</strong>
+                  <small>${play.beatPassed || play.solved ? 'Bagus! Catatan budayanya tersimpan.' : `Ronde ${play.beatIdx + 1} dari ${play.beats.length} · ${escapeHtml(beat.kicker)}`}</small>
+                </div>
+              </div>
               <h2>${escapeHtml(beat.title)}</h2>
               <div class="qt-options-list">
                 ${beat.options.map((opt, i) => {
@@ -2135,7 +2804,7 @@ export function createDashboardQuest({
                   <span>Lanjut Ronde ${play.beatIdx + 2} / ${play.beats.length}</span>
                   ${SVG_ARROW_R}
                 </button>
-              ` : play.solved ? renderClaimFooter(3, country) : `<span class="qt-footer-hint">Pilih satu jawaban yang paling cocok</span>`}
+              ` : play.solved ? renderClaimFooter(play.stopIdx, country) : `<span class="qt-footer-hint">Pilih satu jawaban yang paling cocok</span>`}
             </div>
           </div>
         </div>
@@ -2154,7 +2823,7 @@ export function createDashboardQuest({
           </div>
           <div class="qt-stage-body">
             <div class="qt-step-content${stepAnim}">
-              <p class="qt-stage-eyebrow">POS 05 · UJIAN CAP PASPOR (OJIGI)</p>
+              <p class="qt-stage-eyebrow">Pos 07 · Ujian Cap Paspor (Ojigi)</p>
               <h2>${escapeHtml(s.prompt)}</h2>
               <div class="qt-bow-box">
                 <div class="qt-bow-figure" aria-hidden="true">
@@ -2177,7 +2846,7 @@ export function createDashboardQuest({
               ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
             </div>
             <div class="qt-stage-footer">
-              ${play.solved ? renderClaimFooter(4, country) : `<span class="qt-footer-hint">Geser pengatur sudut lalu lakukan bungkukan</span>`}
+              ${play.solved ? renderClaimFooter(BOSS_STOP_IDX, country) : `<span class="qt-footer-hint">Geser pengatur sudut lalu lakukan bungkukan</span>`}
             </div>
           </div>
         </div>
@@ -2204,13 +2873,13 @@ export function createDashboardQuest({
           <div class="qt-stage-body">
             <div class="qt-step-content${stepAnim}">
               <div class="qt-boss-head-row">
-                <p class="qt-stage-eyebrow">POS 05 · ${play.failed ? 'VERIFIKASI TERHENTI' : play.verified ? 'PENGESAHAN CAP PASPOR' : escapeHtml(curQ.kicker)}</p>
+                <p class="qt-stage-eyebrow">Pos 07 · ${play.failed ? 'Verifikasi Terhenti' : play.verified ? 'Pengesahan Cap Paspor' : escapeHtml(curQ.kicker)}</p>
                 ${livesHtml}
               </div>
               ${play.failed ? `
                 <div class="qt-boss-fail-box">
                   <h2>Nyawa Paspor Habis</h2>
-                  <p>Petugas imigrasi ${escapeHtml(country.name)} meminta verifikasi ulang. Kamu bisa mengulang ujian sekarang atau meninjau ulang Pos 01 sampai 04 di jalur.</p>
+                  <p>Petugas imigrasi ${escapeHtml(country.name)} meminta verifikasi ulang. Kamu bisa mengulang ujian sekarang atau meninjau ulang Pos 01 sampai 06 di jalur.</p>
                   <div class="qt-boss-fail-actions">
                     <button type="button" class="qt-btn-primary" data-qt-boss-retry>
                       ${SVG_RESET}
@@ -2253,11 +2922,15 @@ export function createDashboardQuest({
               ` : `
                 <div class="qt-stamp-pad">
                   <p class="qt-feedback is-good"><span>${escapeHtml(play.feedback)}</span></p>
-                  <button type="button" class="qt-stamp-press-btn ${play.stamped ? 'is-stamped' : ''}" data-qt-press-stamp>
-                    <span class="qt-stamp-press-ring">${SVG_STAMP}</span>
-                    <strong>${play.stamped ? `PASPOR ${escapeHtml(country.name.toUpperCase())} TERCAP!` : `TEKAN STEMPEL PASPOR ${escapeHtml(country.name.toUpperCase())}`}</strong>
-                    <small>${play.stamped ? `+${XP_COUNTRY_BONUS + (play.mistakes === 0 ? XP_FLAWLESS_BONUS : 0)} XP diraih!` : `Ketuk untuk mencap paspor (+${XP_COUNTRY_BONUS}${play.mistakes === 0 ? ` +${XP_FLAWLESS_BONUS} Sempurna` : ''} XP)`}</small>
-                  </button>
+                  <div class="qt-stamp-hold-wrap">
+                    <button type="button" class="qt-stamp-hold-btn ${play.stamped ? 'is-stamped' : ''}" data-qt-press-stamp ${play.stamped ? 'disabled' : ''}>
+                      <span class="qt-stamp-hold-bar" aria-hidden="true"></span>
+                      <span class="qt-stamp-press-ring">${SVG_STAMP}</span>
+                      <strong>${play.stamped ? `PASPOR ${escapeHtml(country.name.toUpperCase())} TERCAP!` : `TEKAN & TAHAN STEMPEL ${escapeHtml(country.name.toUpperCase())}`}</strong>
+                      <small>${play.stamped ? `+${XP_COUNTRY_BONUS + (play.mistakes === 0 ? XP_FLAWLESS_BONUS : 0)} XP diraih dan disinkronkan ke Meja Ekspedisi` : `Tekan-tahan atau ketuk tombol stempel kayu (+${XP_COUNTRY_BONUS}${play.mistakes === 0 ? ` +${XP_FLAWLESS_BONUS} Sempurna` : ''} XP)`}</small>
+                    </button>
+                    ${play.stamped ? `<span class="qt-stamp-ink-mark">SAH · ${escapeHtml(country.id)}</span>` : ''}
+                  </div>
                 </div>
               `}
             </div>
@@ -2274,7 +2947,7 @@ export function createDashboardQuest({
       `;
     }
 
-    const canShowNote = play.stopIdx < 4 && Boolean(play.pocketNote);
+    const canShowNote = play.stopIdx < BOSS_STOP_IDX && Boolean(play.pocketNote);
     const note = play.pocketNote;
     const noteSheetHtml = canShowNote && play.noteOpen ? `
       <div class="qt-note-backdrop" data-qt-close-note>
@@ -2336,7 +3009,7 @@ export function createDashboardQuest({
                 <span>Catatan Nara</span>
               </button>
             ` : ''}
-            <span class="qt-play-step-pill">Pos ${stop.num} / 05</span>
+            <span class="qt-play-step-pill">Pos ${stop.num} / 0${TOTAL_STOPS}</span>
           </div>
         </div>
         ${bodyHtml}
@@ -2363,7 +3036,7 @@ export function createDashboardQuest({
         <div class="qt-picker" role="dialog" aria-modal="true" aria-label="Pilih jalur negara Quest">
           <div class="qt-picker-head">
             <div>
-              <p class="qt-picker-eyebrow">48 NEGARA ASIA · JALUR 5 POS PER NEGARA</p>
+              <p class="qt-picker-eyebrow">48 negara Asia · Pohon rute ${TOTAL_STOPS} pos per negara</p>
               <h2>Pilih negara tujuanmu</h2>
             </div>
             <button type="button" class="qt-icon-btn" data-qt-close-picker aria-label="Tutup pemilih negara">${SVG_CLOSE}</button>
@@ -2392,9 +3065,9 @@ export function createDashboardQuest({
                         <strong>${escapeHtml(c.name)}</strong>
                         <small>${escapeHtml(fact?.capital || c.region)}</small>
                       </span>
-                      <span class="qt-country-stars ${starsCount === 5 ? 'is-full' : ''}">
+                      <span class="qt-country-stars ${starsCount === TOTAL_STOPS ? 'is-full' : ''}">
                         ${SVG_STAR}
-                        <span>${starsCount}/5</span>
+                        <span>${starsCount}/${TOTAL_STOPS}</span>
                       </span>
                     </button>
                   `;
@@ -2407,29 +3080,71 @@ export function createDashboardQuest({
     `;
   }
 
+  function spawnXpFloat(xpAmount, label = '') {
+    if (!xpAmount || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = document.createElement('div');
+    el.className = 'qt-xp-float';
+    el.setAttribute('aria-hidden', 'true');
+    el.textContent = label ? `+${xpAmount} XP · ${label}` : `+${xpAmount} XP`;
+    document.body.appendChild(el);
+    window.setTimeout(() => el.remove(), 1450);
+  }
+
+  function spawnMapRipple(canvas, x, y, kind = 'good') {
+    const parent = canvas?.parentElement;
+    if (!parent || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ripple = document.createElement('span');
+    ripple.className = `qt-map-ripple is-${kind}`;
+    ripple.style.left = `${x}px`;
+    ripple.style.top = `${y}px`;
+    ripple.setAttribute('aria-hidden', 'true');
+    parent.appendChild(ripple);
+    window.setTimeout(() => ripple.remove(), 680);
+  }
+
   function mountPlayMap(country, pool) {
     const canvas = root.querySelector('#qt-play-map-canvas');
     if (!canvas) return;
     const byId = new Map(pool.map(c => [c.id, c]));
     let cancelled = false;
     let instance = null;
+    let lastClickPos = null;
 
-    function updateMapUi() {
+    canvas.addEventListener('pointerup', event => {
+      const rect = canvas.getBoundingClientRect();
+      lastClickPos = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    });
+
+    function updateMapUi(prevKm = 0) {
       const play = state.activePlay;
       if (!play || play.kind !== 'map') return;
       const fact = ASIA_FACTS[country.id];
-      const fbEl = root.querySelector('[data-qt-map-feedback]');
-      if (fbEl) {
+      const hudEl = root.querySelector('[data-qt-map-feedback]');
+      const copyEl = root.querySelector('[data-qt-map-copy]');
+      const needleEl = root.querySelector('[data-qt-map-needle]');
+      const odoEl = root.querySelector('[data-qt-map-odo]');
+      if (hudEl) {
+        hudEl.className = `qt-radar-hud ${play.solved ? 'is-good' : play.lastWrong ? 'is-warn' : ''}`;
+      }
+      if (copyEl) {
         if (play.solved) {
-          fbEl.className = 'qt-feedback is-good';
-          fbEl.innerHTML = `<strong>Mendarat di ${escapeHtml(country.name)}!</strong> Ibu kota ${escapeHtml(fact.capital)}, kawasan ${escapeHtml(country.region)}.`;
+          copyEl.innerHTML = `<strong>Mendarat di ${escapeHtml(country.name)}!</strong> Ibu kota ${escapeHtml(fact.capital)}, kawasan ${escapeHtml(country.region)}.`;
         } else if (play.lastWrong) {
-          fbEl.className = 'qt-feedback is-warn';
-          fbEl.innerHTML = `
-            <span class="qt-radar-needle" style="transform:rotate(${play.lastWrong.bearing.angle}deg)" aria-hidden="true">${SVG_ARROW_R}</span>
-            <span><strong>${escapeHtml(play.lastWrong.name)}</strong> belum tepat. Arahkan ke <strong>${escapeHtml(play.lastWrong.bearing.label)}</strong> (~${play.lastWrong.km.toLocaleString('id-ID')} km).</span>
-          `;
+          copyEl.innerHTML = `<strong>${escapeHtml(play.lastWrong.name)}</strong> belum tepat. Arahkan ke <strong>${escapeHtml(play.lastWrong.bearing.label)}</strong>.`;
         }
+      }
+      if (needleEl) {
+        if (play.solved) {
+          needleEl.innerHTML = SVG_CHECK;
+          needleEl.style.transform = 'rotate(0deg)';
+        } else if (play.lastWrong) {
+          needleEl.innerHTML = SVG_COMPASS;
+          needleEl.style.transform = `rotate(${play.lastWrong.bearing.angle}deg)`;
+        }
+      }
+      if (odoEl) {
+        if (play.solved) animateOdometer(odoEl, prevKm, 0, 520);
+        else if (play.lastWrong) animateOdometer(odoEl, prevKm, play.lastWrong.km, 460);
       }
       const revealBtn = root.querySelector('[data-qt-map-reveal]');
       if (revealBtn) revealBtn.hidden = !(play.attempts >= 2 && !play.solved);
@@ -2446,13 +3161,22 @@ export function createDashboardQuest({
       onSelect(pickedId) {
         const play = state.activePlay;
         if (!play || play.kind !== 'map' || play.solved) return;
+        const prevKm = play.lastWrong?.km || 0;
         if (pickedId === country.id) {
+          const prevGuessId = play.lastGuessId || null;
           play.solved = true;
           play.lastWrong = null;
+          if (lastClickPos) spawnMapRipple(canvas, lastClickPos.x, lastClickPos.y, 'good');
           instance?.setActiveCountry?.(country.id);
+          instance?.setQuestOverlay?.({
+            guessId: prevGuessId,
+            targetId: country.id,
+            solved: true,
+            distanceLabel: prevKm > 0 ? `${prevKm.toLocaleString('id-ID')} km → 0 km` : 'Tepat sasaran!',
+          });
           instance?.focusCountry?.(country.id);
           sfx.correct();
-          updateMapUi();
+          updateMapUi(prevKm);
           return;
         }
         const guessed = byId.get(pickedId);
@@ -2460,12 +3184,19 @@ export function createDashboardQuest({
         play.attempts += 1;
         play.mistakes = (play.mistakes || 0) + 1;
         play.combo = 0;
+        play.lastGuessId = pickedId;
+        if (lastClickPos) spawnMapRipple(canvas, lastClickPos.x, lastClickPos.y, 'warn');
         const km = haversineKm(guessed.lon, guessed.lat, country.lon, country.lat);
         const bearing = compassBearing(guessed.lon, guessed.lat, country.lon, country.lat);
         play.lastWrong = { name: guessed.name, km, bearing };
         instance?.setActiveCountry?.(pickedId);
+        instance?.setQuestOverlay?.({
+          guessId: pickedId,
+          targetId: country.id,
+          solved: false,
+        });
         sfx.wrong();
-        updateMapUi();
+        updateMapUi(prevKm);
       },
     }).then(ctrl => {
       if (cancelled) {
@@ -2475,6 +3206,7 @@ export function createDashboardQuest({
       instance = ctrl;
       if (state.activePlay?.solved) {
         instance.setActiveCountry?.(country.id);
+        instance.setQuestOverlay?.({ guessId: state.activePlay.lastGuessId || null, targetId: country.id, solved: true });
         instance.focusCountry?.(country.id);
       }
     }).catch(() => {});
@@ -2499,13 +3231,20 @@ export function createDashboardQuest({
     });
     root.querySelector('[data-qt-map-reveal]')?.addEventListener('click', () => {
       if (!state.activePlay || state.activePlay.kind !== 'map') return;
+      const prevKm = state.activePlay.lastWrong?.km || 0;
       state.activePlay.mistakes = (state.activePlay.mistakes || 0) + 1;
       state.activePlay.solved = true;
       state.activePlay.lastWrong = null;
       instance?.setActiveCountry?.(country.id);
+      instance?.setQuestOverlay?.({
+        guessId: state.activePlay.lastGuessId || null,
+        targetId: country.id,
+        solved: true,
+        distanceLabel: prevKm > 0 ? `${prevKm.toLocaleString('id-ID')} km` : country.name,
+      });
       instance?.focusCountry?.(country.id);
       sfx.correct();
-      updateMapUi();
+      updateMapUi(prevKm);
     });
 
     activeMapCleanup = () => {
@@ -2520,7 +3259,7 @@ export function createDashboardQuest({
     state.rouletteRunning = true;
     state.celebrationModal = null;
     const store = readQuestStore(currentUserId());
-    const unfinished = pool.filter(c => getCountryStars(store, c.id).length < 5 && c.id !== state.countryId);
+    const unfinished = pool.filter(c => getCountryStars(store, c.id).length < TOTAL_STOPS && c.id !== state.countryId);
     const candidates = unfinished.length ? unfinished : pool.filter(c => c.id !== state.countryId);
     const target = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
 
@@ -2531,26 +3270,282 @@ export function createDashboardQuest({
       return;
     }
 
-    const triggerEl = root.querySelector('.qt-country-trigger-name') || root.querySelector('.qt-roulette-editorial span');
+    document.querySelectorAll('.qt-roulette-overlay').forEach(el => el.remove());
+    const overlay = document.createElement('div');
+    overlay.className = 'qt-roulette-overlay';
+    overlay.setAttribute('role', 'status');
+    overlay.setAttribute('aria-live', 'polite');
+    overlay.innerHTML = `
+      <div class="qt-roulette-card">
+        <div class="qt-roulette-compass" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="24" cy="24" r="20" stroke-dasharray="3 4" />
+            <circle cx="24" cy="24" r="14" opacity=".4" />
+            <polygon points="24,6 28,24 24,20 20,24" fill="currentColor" stroke="none" />
+            <polygon points="24,42 20,24 24,28 28,24" fill="currentColor" opacity=".35" stroke="none" />
+          </svg>
+        </div>
+        <span class="qt-roulette-kicker">Kompas Acak Asia</span>
+        <div class="qt-roulette-media">
+          <img src="${escapeHtml(getCountryPhoto(target.id))}" alt="" width="360" height="180">
+          <span class="qt-roulette-iso">${escapeHtml(target.id)}</span>
+        </div>
+        <strong class="qt-roulette-name">Memutar tujuan...</strong>
+        <span class="qt-roulette-region">48 negara Asia</span>
+        <div class="qt-roulette-burst" aria-hidden="true">
+          ${Array.from({ length: 12 }, (_, i) => `<i style="--bi:${i}"></i>`).join('')}
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    const imgEl = overlay.querySelector('img');
+    const isoEl = overlay.querySelector('.qt-roulette-iso');
+    const nameEl = overlay.querySelector('.qt-roulette-name');
+    const regEl = overlay.querySelector('.qt-roulette-region');
+    const cardEl = overlay.querySelector('.qt-roulette-card');
+    const compassEl = overlay.querySelector('.qt-roulette-compass svg');
+
     let step = 0;
-    const total = 8;
+    const total = 10;
     const tickStep = () => {
       step += 1;
-      sfx.tick();
-      const sample = candidates[Math.floor(Math.random() * candidates.length)];
-      if (triggerEl && sample) triggerEl.textContent = sample.name;
-      if (step < total) {
-        window.setTimeout(tickStep, 55 + step * 14);
+      const isFinal = step >= total;
+      const sample = isFinal ? target : candidates[Math.floor(Math.random() * candidates.length)];
+      if (isFinal) sfx.chimeSoft();
+      else sfx.dialTick(step / total);
+      if (compassEl) {
+        compassEl.style.transform = `rotate(${step * 78 + (isFinal ? 0 : 18)}deg)`;
+      }
+      if (sample) {
+        if (imgEl) imgEl.src = getCountryPhoto(sample.id);
+        if (isoEl) isoEl.textContent = sample.id;
+        if (nameEl) {
+          nameEl.textContent = sample.name;
+          nameEl.classList.remove('is-tick');
+          void nameEl.offsetWidth;
+          nameEl.classList.add('is-tick');
+        }
+        if (regEl) regEl.textContent = `${sample.region} · ${ASIA_FACTS[sample.id]?.capital || ''}`;
+      }
+      if (!isFinal) {
+        window.setTimeout(tickStep, 55 + step * 20);
       } else {
-        state.rouletteRunning = false;
-        selectCountry(target.id, pool);
+        cardEl?.classList.add('is-locked');
+        window.setTimeout(() => {
+          overlay.remove();
+          state.rouletteRunning = false;
+          state.arrivedCountries.delete(target.id);
+          selectCountry(target.id, pool);
+        }, 620);
       }
     };
     tickStep();
   }
 
+  let arrivalKeyHandler = null;
+  function cleanupArrivalKey() {
+    if (arrivalKeyHandler) {
+      window.removeEventListener('keydown', arrivalKeyHandler);
+      arrivalKeyHandler = null;
+    }
+  }
+
+  function startDailyChallenge(pool) {
+    const store = readQuestStore(currentUserId());
+    const session = buildDailySession(pool, store.today, ASIA_FACTS, getCountryPhoto);
+    if (!session) return;
+    cleanupActiveMap();
+    cleanupArrivalKey();
+    state.activePlay = null;
+    state.celebrationModal = null;
+    state.pickerOpen = false;
+    state.activeDaily = session;
+    state.screen = 'daily';
+    sfx.tick();
+    render();
+    window.scrollTo?.({ top: 0, behavior: 'auto' });
+  }
+
+  function completeDailyChallenge(daily) {
+    const uid = currentUserId();
+    const store = readQuestStore(uid);
+    const alreadyDoneToday = Boolean(store.dailyChallenge?.completed && store.dailyChallenge?.dateKey === store.today);
+    const nextStreak = computeNextDailyStreak(store.dailyChallenge, store.today);
+    const awarded = alreadyDoneToday ? 0 : DAILY_CHALLENGE_XP;
+    daily.completed = true;
+    daily.roundIdx = 3;
+    daily.xpAwarded = awarded;
+
+    store.dailyChallenge = {
+      dateKey: store.today,
+      completed: true,
+      score: Math.max(daily.score, alreadyDoneToday ? (store.dailyChallenge.score || 0) : 0),
+      streak: nextStreak,
+      lastCompletedDate: store.today,
+    };
+    if (awarded > 0) {
+      store.totalXp += awarded;
+      store.totalRuns += 1;
+    }
+    writeQuestStore(uid, store);
+    if (awarded > 0 && typeof onXpEarned === 'function') {
+      onXpEarned({
+        countryId: daily.rounds[0]?.country?.id || 'JPN',
+        missionId: `daily-${store.today}`,
+        title: `Tantangan Harian (${daily.score}/3)`,
+        conquered: store.conquered,
+      });
+    }
+    sfx.stamp();
+    render();
+    if (awarded > 0) spawnXpFloat(awarded, 'Tantangan Harian');
+  }
+
+  function mountDailyMap(daily, pool) {
+    const r = daily?.rounds?.[daily.roundIdx];
+    if (!r || r.kind !== 'daily-map') return;
+    const canvas = root.querySelector('#qt-daily-map-canvas');
+    if (!canvas) return;
+    const byId = new Map(pool.map(c => [c.id, c]));
+    let cancelled = false;
+    let instance = null;
+    let lastClickPos = null;
+
+    canvas.addEventListener('pointerup', event => {
+      const rect = canvas.getBoundingClientRect();
+      lastClickPos = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    });
+
+    const updateDailyMapUi = (prevKm = 0) => {
+      const hud = root.querySelector('[data-qt-daily-radar]');
+      const fb = root.querySelector('[data-qt-daily-map-fb]');
+      const needle = root.querySelector('[data-qt-daily-needle]');
+      const odo = root.querySelector('[data-qt-daily-odo]');
+      const revealBtn = root.querySelector('[data-qt-daily-map-reveal]');
+      const foot = root.querySelector('[data-qt-daily-map-foot]');
+      if (hud) hud.className = `qt-radar-hud ${r.solved ? 'is-good' : r.lastWrong ? 'is-warn' : ''}`;
+      if (fb) {
+        if (r.solved) {
+          fb.innerHTML = `<strong>Mendarat di ${escapeHtml(r.country.name)}!</strong> ${escapeHtml(r.clues[0])} · ${escapeHtml(r.clues[1])}.`;
+        } else if (r.lastWrong) {
+          fb.innerHTML = `<strong>${escapeHtml(r.lastWrong.name)}</strong> belum tepat — arahkan ke <strong>${escapeHtml(r.lastWrong.bearing.label)}</strong>.`;
+        }
+      }
+      if (needle) {
+        if (r.solved) {
+          needle.innerHTML = SVG_CHECK;
+          needle.style.transform = 'rotate(0deg)';
+        } else if (r.lastWrong) {
+          needle.innerHTML = SVG_COMPASS;
+          needle.style.transform = `rotate(${r.lastWrong.bearing.angle}deg)`;
+        }
+      }
+      if (odo) {
+        if (r.solved) animateOdometer(odo, prevKm, 0, 500);
+        else if (r.lastWrong) animateOdometer(odo, prevKm, r.lastWrong.km, 460);
+      }
+      if (revealBtn) revealBtn.hidden = !(r.attempts >= 2 && !r.solved);
+      if (foot) foot.hidden = !r.solved;
+    };
+
+    mountAtlas2D(canvas, {
+      getCountryMeta(id) {
+        const c = byId.get(id);
+        return c ? { name: c.name, region: c.region } : null;
+      },
+      allowPanZoom: true,
+      onSelect(pickedId) {
+        if (r.solved) return;
+        const prevKm = r.lastWrong?.km || 0;
+        if (pickedId === r.country.id) {
+          r.solved = true;
+          r.lastWrong = null;
+          if (r.firstTry) daily.score += 1;
+          if (lastClickPos) spawnMapRipple(canvas, lastClickPos.x, lastClickPos.y, 'good');
+          instance?.setActiveCountry?.(r.country.id);
+          instance?.setQuestOverlay?.({
+            guessId: r.lastGuessId || null,
+            targetId: r.country.id,
+            solved: true,
+            distanceLabel: prevKm > 0 ? `${prevKm.toLocaleString('id-ID')} km → 0 km` : 'Tepat!',
+          });
+          instance?.focusCountry?.(r.country.id);
+          sfx.correct();
+          updateDailyMapUi(prevKm);
+          return;
+        }
+        const guessed = byId.get(pickedId);
+        if (!guessed) return;
+        r.attempts += 1;
+        r.firstTry = false;
+        r.lastGuessId = pickedId;
+        if (lastClickPos) spawnMapRipple(canvas, lastClickPos.x, lastClickPos.y, 'warn');
+        const km = haversineKm(guessed.lon, guessed.lat, r.country.lon, r.country.lat);
+        const bearing = compassBearing(guessed.lon, guessed.lat, r.country.lon, r.country.lat);
+        r.lastWrong = { name: guessed.name, km, bearing };
+        instance?.setActiveCountry?.(pickedId);
+        instance?.setQuestOverlay?.({ guessId: pickedId, targetId: r.country.id, solved: false });
+        sfx.wrong();
+        updateDailyMapUi(prevKm);
+      },
+    }).then(ctrl => {
+      if (cancelled) {
+        ctrl?.destroy?.();
+        return;
+      }
+      instance = ctrl;
+      if (r.solved) {
+        instance.setActiveCountry?.(r.country.id);
+        instance.setQuestOverlay?.({ guessId: r.lastGuessId || null, targetId: r.country.id, solved: true });
+        instance.focusCountry?.(r.country.id);
+      }
+    }).catch(() => {});
+
+    root.querySelector('[data-qt-daily-map-region]')?.addEventListener('click', () => {
+      sfx.tick();
+      instance?.focusCountry?.(null);
+      instance?.setRegion?.(r.country.region);
+    });
+    root.querySelector('[data-qt-daily-map-reveal]')?.addEventListener('click', () => {
+      if (r.solved) return;
+      const prevKm = r.lastWrong?.km || 0;
+      r.firstTry = false;
+      r.solved = true;
+      r.lastWrong = null;
+      instance?.setActiveCountry?.(r.country.id);
+      instance?.setQuestOverlay?.({
+        guessId: r.lastGuessId || null,
+        targetId: r.country.id,
+        solved: true,
+        distanceLabel: prevKm > 0 ? `${prevKm.toLocaleString('id-ID')} km` : r.country.name,
+      });
+      instance?.focusCountry?.(r.country.id);
+      sfx.correct();
+      updateDailyMapUi(prevKm);
+    });
+    root.querySelectorAll('[data-qt-daily-zoom]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfx.tick();
+        const act = btn.dataset.qtDailyZoom;
+        if (act === 'in') instance?.zoomIn?.();
+        else if (act === 'out') instance?.zoomOut?.();
+        else {
+          instance?.focusCountry?.(null);
+          instance?.resetView?.();
+        }
+      });
+    });
+
+    activeMapCleanup = () => {
+      cancelled = true;
+      instance?.destroy?.();
+      instance = null;
+    };
+  }
+
   function render() {
     cleanupActiveMap();
+    cleanupArrivalKey();
     const pool = getPool();
 
     if (!pool.length) {
@@ -2591,26 +3586,47 @@ export function createDashboardQuest({
     }
 
     const country = getActiveCountry(pool);
-    if (state.screen === 'trail') ensureCountryCardData(country.id);
+    if (state.screen === 'trail' || state.screen === 'arrival') ensureCountryCardData(country.id);
     const store = readQuestStore(currentUserId());
-    const todayDone = Math.min(DAILY_QUEST_GOAL, Math.max(store.todayStops.length, store.todayCompleted.length * 5));
+    const todayDone = Math.min(DAILY_QUEST_GOAL, Math.max(store.todayStops.length, store.todayCompleted.length * TOTAL_STOPS));
     const starsCount = getCountryStars(store, country.id).length;
-    const isLobby = state.screen === 'lobby' && !state.activePlay;
-    const isLocked = !isLobby;
-    const mainModeClass = state.activePlay ? 'qt-main--play' : isLobby ? 'qt-main--lobby' : 'qt-main--trail';
+    const isDaily = state.screen === 'daily' && Boolean(state.activeDaily);
+    const isArrival = state.screen === 'arrival' && !state.activePlay;
+    const isLobby = state.screen === 'lobby' && !state.activePlay && !isDaily;
+    const isLocked = Boolean(state.activePlay || (!isLobby && !isArrival && !isDaily));
+    const mainModeClass = (state.activePlay || isDaily)
+      ? 'qt-main--play'
+      : isLobby
+        ? 'qt-main--lobby'
+        : isArrival
+          ? 'qt-main--play'
+          : 'qt-main--trail';
+
+    const showTrailBar = !isLobby && !isArrival && !isDaily && !state.activePlay;
+    const dailySvgs = {
+      back: SVG_BACK,
+      arrowR: SVG_ARROW_R,
+      check: SVG_CHECK,
+      close: SVG_CLOSE,
+      play: SVG_PLAY,
+      compass: SVG_COMPASS,
+      plus: SVG_PLUS,
+      minus: SVG_MINUS,
+      reset: SVG_RESET,
+    };
 
     root.innerHTML = `
       <div class="qt-shell ${isLocked ? 'qt-shell--locked' : ''}">
-        ${isLobby ? '' : `
+        ${!showTrailBar ? '' : `
           <header class="qt-bar">
             <div class="qt-bar-left">
               <button type="button" class="qt-back-lobby-btn" data-qt-go-lobby>
                 ${SVG_BACK}
-                <span>Semua Negara</span>
+                <span>Balai Ekspedisi</span>
               </button>
               <button type="button" class="qt-country-trigger" data-qt-open-picker aria-haspopup="dialog" aria-expanded="${state.pickerOpen ? 'true' : 'false'}">
                 <span class="qt-country-trigger-name">${escapeHtml(country.name)}</span>
-                <span class="qt-trigger-stars">${SVG_STAR} ${starsCount}/5</span>
+                <span class="qt-trigger-stars">${SVG_STAR} ${starsCount}/${TOTAL_STOPS}</span>
                 ${SVG_CHEVRON}
               </button>
               <button type="button" class="qt-roulette-btn" data-qt-roulette title="Pilih negara acak">
@@ -2630,11 +3646,20 @@ export function createDashboardQuest({
         `}
 
         <div class="qt-main ${mainModeClass}">
-          ${state.activePlay
-            ? renderPlayView(country)
-            : isLobby
-              ? renderLobbyView(pool, store, todayDone)
-              : renderTrailView(country, store)
+          ${isDaily
+            ? renderDailyView(state.activeDaily, {
+                escapeHtml,
+                svgs: dailySvgs,
+                streak: store.dailyChallenge?.streak || 0,
+                alreadyClaimedToday: Boolean(store.dailyChallenge?.completed && store.dailyChallenge?.dateKey === store.today),
+              })
+            : state.activePlay
+              ? renderPlayView(country)
+              : isLobby
+                ? renderLobbyView(pool, store, todayDone)
+                : isArrival
+                  ? renderArrivalView(country, store)
+                  : renderTrailView(country, store, pool)
           }
         </div>
 
@@ -2645,9 +3670,28 @@ export function createDashboardQuest({
 
     state.animKind = 'none';
     bindEvents(country, pool);
-    if (state.activePlay?.kind === 'map') {
-      mountPlayMap(country, pool);
+    if (state.justCelebrated?.xp > 0 && !state.activePlay && !state.celebrationModal && !isDaily) {
+      const bonusNote = state.justCelebrated.flawless ? 'Sempurna!' : '';
+      spawnXpFloat(state.justCelebrated.xp, bonusNote);
     }
+    if (isDaily && state.activeDaily?.rounds?.[state.activeDaily.roundIdx]?.kind === 'daily-map') {
+      mountDailyMap(state.activeDaily, pool);
+    } else if (state.activePlay?.kind === 'map') {
+      mountPlayMap(country, pool);
+    } else if (showTrailBar) {
+      mountTrailRoute2D(country, store);
+    }
+  }
+
+  function mountTrailRoute2D(country, store) {
+    cleanupDiorama();
+    const host = root.querySelector('[data-qt-route-host]');
+    if (!host) return;
+    const doneStars = getCountryStars(store, country.id);
+    activeDiorama = attachZoomPanoramaController(host, {
+      doneStars,
+      selectedStopIdx: state.selectedStopIdx,
+    });
   }
 
   function bindEvents(country, pool) {
@@ -2745,6 +3789,146 @@ export function createDashboardQuest({
       });
     }
 
+    root.querySelector('[data-qt-start-daily]')?.addEventListener('click', () => {
+      startDailyChallenge(pool);
+    });
+
+    root.querySelector('[data-qt-enter-trail]')?.addEventListener('click', () => {
+      sfx.tick();
+      state.screen = 'trail';
+      render();
+    });
+
+    root.querySelector('[data-qt-arrival-speak]')?.addEventListener('click', () => {
+      if (!fact) return;
+      if (hasSystemVoice(fact.lang)) {
+        playSpeechWithRate(fact.script, fact.lang || 'en-US', 1, speak);
+      } else {
+        sfx.chimeSoft();
+      }
+    });
+
+    if (state.screen === 'arrival' && !state.activePlay) {
+      arrivalKeyHandler = event => {
+        const tag = event.target?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          sfx.tick();
+          state.screen = 'lobby';
+          render();
+          return;
+        }
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          sfx.tick();
+          state.screen = 'trail';
+          render();
+        }
+      };
+      window.addEventListener('keydown', arrivalKeyHandler);
+    }
+
+    // Daily Expedition 3-round bindings
+    root.querySelectorAll('[data-qt-daily-exit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfx.tick();
+        cleanupActiveMap();
+        state.activeDaily = null;
+        state.screen = 'lobby';
+        render();
+        window.scrollTo?.({ top: 0, behavior: 'auto' });
+      });
+    });
+
+    root.querySelectorAll('[data-qt-daily-play]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const d = state.activeDaily;
+        const r = d?.rounds?.[d.roundIdx];
+        if (!r || r.kind !== 'daily-audio') return;
+        const rate = btn.dataset.qtDailyPlay === 'slow' ? 0.75 : 1;
+        r.speaking = true;
+        root.querySelector('.qt-audio-hero')?.classList.add('is-speaking');
+        if (hasSystemVoice(r.lang)) {
+          playSpeechWithRate(r.script, r.lang, rate, speak);
+        } else {
+          sfx.chimeSoft();
+        }
+        clearTimeout(speakTimer);
+        speakTimer = window.setTimeout(() => {
+          r.speaking = false;
+          root.querySelector('.qt-audio-hero')?.classList.remove('is-speaking');
+        }, rate < 1 ? 1850 : 1250);
+      });
+    });
+
+    root.querySelectorAll('[data-qt-daily-audio-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const d = state.activeDaily;
+        const r = d?.rounds?.[d.roundIdx];
+        if (!r || r.kind !== 'daily-audio' || r.solved) return;
+        const pickedId = btn.dataset.qtDailyAudioOpt;
+        const opt = r.options.find(o => o.id === pickedId);
+        if (!opt) return;
+        r.pickedId = pickedId;
+        if (opt.correct) {
+          r.solved = true;
+          if (r.firstTry) d.score += 1;
+          r.feedback = `Tepat! "${r.reading}" adalah sapaan bahasa ${r.language} (${r.country.name}) yang berarti "${r.meaning}".`;
+          sfx.correct();
+        } else {
+          r.firstTry = false;
+          r.feedback = 'Belum tepat — putar ulang audionya lalu pilih negara yang cocok.';
+          sfx.wrong();
+        }
+        render();
+      });
+    });
+
+    const handleDailyJudge = choice => {
+      const d = state.activeDaily;
+      const r = d?.rounds?.[d.roundIdx];
+      if (!r || r.kind !== 'daily-etiquette' || r.solved) return;
+      const guessedDo = choice === 'do';
+      const correct = guessedDo === r.shouldDo;
+      r.verdict = correct ? 'right' : 'wrong';
+      if (correct) {
+        r.solved = true;
+        if (r.firstTry) d.score += 1;
+        r.feedback = r.explain;
+        sfx.correct();
+      } else {
+        r.firstTry = false;
+        r.feedback = 'Belum tepat — perhatikan lagi apakah sikap tersebut santun atau pantang.';
+        sfx.wrong();
+      }
+      render();
+    };
+
+    root.querySelectorAll('[data-qt-daily-judge]').forEach(btn => {
+      btn.addEventListener('click', () => handleDailyJudge(btn.dataset.qtDailyJudge));
+    });
+    const dailySwipeEl = root.querySelector('[data-qt-daily-swipe]');
+    if (dailySwipeEl && state.activeDaily) {
+      const curDailyRound = state.activeDaily.rounds?.[state.activeDaily.roundIdx];
+      bindSwipeCard(dailySwipeEl, {
+        disabled: Boolean(curDailyRound?.solved),
+        onChoose: handleDailyJudge,
+      });
+    }
+
+    root.querySelector('[data-qt-daily-next]')?.addEventListener('click', () => {
+      const d = state.activeDaily;
+      if (!d) return;
+      if (d.roundIdx + 1 < d.rounds.length) {
+        d.roundIdx += 1;
+        sfx.tick();
+        render();
+      } else {
+        completeDailyChallenge(d);
+      }
+    });
+
     root.querySelectorAll('[data-qt-enter-country]').forEach(btn => {
       btn.addEventListener('click', () => {
         sfx.tick();
@@ -2752,11 +3936,13 @@ export function createDashboardQuest({
       });
     });
 
-    root.querySelector('[data-qt-open-picker]')?.addEventListener('click', () => {
-      sfx.tick();
-      state.pickerOpen = true;
-      render();
-      root.querySelector('[data-qt-search]')?.focus();
+    root.querySelectorAll('[data-qt-open-picker]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfx.tick();
+        state.pickerOpen = true;
+        render();
+        root.querySelector('[data-qt-search]')?.focus();
+      });
     });
 
     root.querySelectorAll('[data-qt-close-picker]').forEach(el => {
@@ -2769,6 +3955,11 @@ export function createDashboardQuest({
 
     root.querySelectorAll('[data-qt-roulette]').forEach(btn => {
       btn.addEventListener('click', () => runRoulette(pool));
+    });
+
+    root.querySelector('[data-qt-guide]')?.addEventListener('click', () => {
+      sfx.tick();
+      if (typeof onStartTour === 'function') onStartTour();
     });
 
     root.querySelector('[data-qt-mute]')?.addEventListener('click', () => {
@@ -2811,24 +4002,151 @@ export function createDashboardQuest({
       });
     });
 
-    // Trail nodes
+    // Dossier material tabs & inline audio buttons
+    const bindDossierAudio = scope => {
+      scope.querySelectorAll('[data-qt-dossier-speak]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.dataset.qtDossierSpeak;
+          const lang = btn.dataset.qtDossierLang || 'en-US';
+          if (hasSystemVoice(lang)) {
+            playSpeechWithRate(text, lang, 1, speak);
+          } else {
+            sfx.chimeSoft();
+          }
+        });
+      });
+    };
+    bindDossierAudio(root);
+
+    root.querySelectorAll('[data-qt-dossier-tab]').forEach(tabBtn => {
+      tabBtn.addEventListener('click', () => {
+        sfx.tick();
+        state.dossierTab = tabBtn.dataset.qtDossierTab || 'geo';
+        render();
+      });
+    });
+
+    root.querySelectorAll('[data-qt-open-materials]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfx.tick();
+        state.materialDrawerOpen = true;
+        render();
+      });
+    });
+
+    root.querySelectorAll('[data-qt-close-materials]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfx.tick();
+        state.materialDrawerOpen = false;
+        render();
+      });
+    });
+
+    // Horizontal pan arrow buttons (< / >)
+    root.querySelectorAll('[data-qt-pan-dir]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dir = Number(btn.dataset.qtPanDir) || 1;
+        activeDiorama?.panBy?.(dir * 420);
+      });
+    });
+
+    // Landscape Horizontal Tree nodes — enforce sequential cloud unlock & glide camera + camper!
     root.querySelectorAll('[data-qt-node]').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.qtNode);
         const store = readQuestStore(currentUserId());
         const doneStars = getCountryStars(store, country.id);
-        if (idx === 4 && !isBossUnlocked(doneStars)) {
-          openStop(4, country, pool); // triggers friendly lockedNotice + Nara bubble
+        const bossOpen = isBossUnlocked(doneStars);
+        const maxUnlocked = getMaxUnlockedStopIdx(doneStars);
+        if (idx > maxUnlocked || (idx === BOSS_STOP_IDX && !bossOpen)) {
+          openStop(idx, country, pool);
           return;
         }
         state.lockedNotice = '';
         if (state.selectedStopIdx === idx) {
           openStop(idx, country, pool);
-        } else {
-          sfx.tick();
-          state.selectedStopIdx = idx;
-          state.justCelebrated = null;
-          render();
+          return;
+        }
+        sfx.tick();
+        state.selectedStopIdx = idx;
+        state.justCelebrated = null;
+
+        root.querySelectorAll('[data-qt-node]').forEach(nodeEl => {
+          nodeEl.classList.toggle('is-selected', Number(nodeEl.dataset.qtNode) === idx);
+        });
+        root.querySelectorAll('[data-qt-edge-from]').forEach(edgeEl => {
+          const from = Number(edgeEl.dataset.qtEdgeFrom);
+          const to = Number(edgeEl.dataset.qtEdgeTo);
+          edgeEl.classList.toggle('is-active', idx === from || idx === to);
+        });
+        if (activeDiorama?.update) {
+          activeDiorama.update({ doneStars, selectedStopIdx: idx });
+        }
+        const pcImg = root.querySelector('[data-qt-postcard-img]');
+        const pcTag = root.querySelector('[data-qt-postcard-tag]');
+        const pcTitle = root.querySelector('[data-qt-postcard-title]');
+        const pcSub = root.querySelector('[data-qt-postcard-sub]');
+        const stopsForCard = buildCountryStops(country);
+        const selStop = stopsForCard[idx] || stopsForCard[0];
+        const selBrief = buildStopStudyBrief(selStop.idx, country, doneStars, pool);
+        if (pcImg) { pcImg.src = selStop.photo; pcImg.alt = selStop.title; }
+        if (pcTag) pcTag.textContent = `Pos ${selStop.num} · ${country.id}`;
+        if (pcTitle) pcTitle.textContent = selStop.title;
+        if (pcSub) pcSub.textContent = selBrief.studyTitle;
+        const stops = buildCountryStops(country);
+        const activeStop = stops[idx] || stops[0];
+        const activeDone = doneStars.includes(activeStop.idx);
+        const activeLocked = activeStop.idx === BOSS_STOP_IDX && !bossOpen;
+        const studyBrief = buildStopStudyBrief(activeStop.idx, country, doneStars, pool);
+        const naraMsgEl = root.querySelector('[data-qt-nara-msg]');
+        if (naraMsgEl) {
+          naraMsgEl.textContent = doneStars.length === TOTAL_STOPS
+            ? `Kamu sudah jadi ${COUNTRY_RANKS[COUNTRY_RANKS.length - 1]} ${country.name}!`
+            : `Pos ${activeStop.num} (${TRAIL_POINTS[idx]?.branch || 'Ekspedisi'}): baca bekal materinya di bawah lalu mulai bermain.`;
+          const naraBar = naraMsgEl.closest('.qt-tree-nara-bar');
+          if (naraBar) {
+            naraBar.classList.remove('is-pop');
+            void naraBar.offsetWidth;
+            naraBar.classList.add('is-pop');
+          }
+        }
+        const briefImg = root.querySelector('[data-qt-brief-img]');
+        const briefBadge = root.querySelector('[data-qt-brief-badge]');
+        const briefStep = root.querySelector('[data-qt-brief-step]');
+        const briefTitle = root.querySelector('[data-qt-brief-title]');
+        const briefDesc = root.querySelector('[data-qt-brief-desc]');
+        const studyTitleEl = root.querySelector('[data-qt-study-title]');
+        const studyContentEl = root.querySelector('[data-qt-study-content]');
+        const dockBtn = root.querySelector('[data-qt-play-stop]');
+        const compassRose = root.querySelector('.qt-trail-compass-rose');
+        if (compassRose) {
+          const roseAngles = [-90, -35, 0, 35, -20, 20, 90];
+          compassRose.style.transform = `rotate(${roseAngles[idx] ?? 0}deg)`;
+        }
+        const briefCard = root.querySelector('.qt-trail-briefing');
+        if (briefCard) {
+          briefCard.classList.remove('is-swapping');
+          void briefCard.offsetWidth;
+          briefCard.classList.add('is-swapping');
+        }
+        if (briefImg) {
+          briefImg.src = activeStop.photo;
+          briefImg.alt = activeStop.title;
+        }
+        if (briefBadge) briefBadge.textContent = activeLocked ? 'Terkunci' : activeDone ? 'Bintang diraih' : `+${activeStop.xp} XP`;
+        if (briefStep) briefStep.textContent = `Pos ${activeStop.num} dari 0${TOTAL_STOPS} · ${TRAIL_POINTS[idx]?.branch || ''}`;
+        if (briefTitle) briefTitle.textContent = activeStop.title;
+        if (briefDesc) briefDesc.textContent = studyBrief.desc;
+        if (studyTitleEl) studyTitleEl.textContent = studyBrief.studyTitle;
+        if (studyContentEl) {
+          studyContentEl.innerHTML = studyBrief.studyHtml;
+          bindDossierAudio(studyContentEl);
+        }
+        if (dockBtn) {
+          dockBtn.dataset.qtPlayStop = String(activeStop.idx);
+          dockBtn.disabled = activeLocked;
+          const span = dockBtn.querySelector('span');
+          if (span) span.textContent = activeLocked ? 'Selesaikan 6 Pos Dulu' : activeDone ? `Ulangi Pos ${activeStop.num}` : `Mulai Pos ${activeStop.num}`;
         }
       });
     });
@@ -3266,28 +4584,38 @@ export function createDashboardQuest({
       render();
     });
 
-    // Pos 3: Rapid Etiquette Judge (All other 41 countries)
+    // Pos 3: Tactile Swipeable Etiquette Deck (All other 41 countries)
+    const handleEtiquetteJudge = choice => {
+      const play = state.activePlay;
+      if (!play || play.kind !== 'etiquette-judge' || play.cardPassed || play.solved) return;
+      const cur = play.cards[play.cardIdx];
+      const guessedDo = choice === 'do';
+      const correct = guessedDo === cur.shouldDo;
+      play.verdict = correct ? 'right' : 'wrong';
+      play.feedback = correct ? cur.explain : 'Kurang tepat, coba perhatikan lagi apakah sikap itu santun atau pantang!';
+      if (correct) {
+        markRight(play);
+        sfx.correct();
+        if (play.cardIdx + 1 >= play.cards.length) play.solved = true;
+        else play.cardPassed = true;
+      } else {
+        markWrong(play);
+        sfx.wrong();
+      }
+      render();
+    };
+
     root.querySelectorAll('[data-qt-judge]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const play = state.activePlay;
-        if (!play || play.kind !== 'etiquette-judge' || play.cardPassed || play.solved) return;
-        const cur = play.cards[play.cardIdx];
-        const guessedDo = btn.dataset.qtJudge === 'do';
-        const correct = guessedDo === cur.shouldDo;
-        play.verdict = correct ? 'right' : 'wrong';
-        play.feedback = correct ? cur.explain : 'Kurang tepat, coba perhatikan lagi apakah sikap itu santun atau sebaiknya dihindari!';
-        if (correct) {
-          markRight(play);
-          sfx.correct();
-          if (play.cardIdx + 1 >= play.cards.length) play.solved = true;
-          else play.cardPassed = true;
-        } else {
-          markWrong(play);
-          sfx.wrong();
-        }
-        render();
-      });
+      btn.addEventListener('click', () => handleEtiquetteJudge(btn.dataset.qtJudge));
     });
+
+    const etiqSwipeEl = root.querySelector('[data-qt-etiquette-swipe]');
+    if (etiqSwipeEl && state.activePlay?.kind === 'etiquette-judge') {
+      bindSwipeCard(etiqSwipeEl, {
+        disabled: Boolean(state.activePlay.cardPassed || state.activePlay.solved),
+        onChoose: handleEtiquetteJudge,
+      });
+    }
 
     root.querySelector('[data-qt-judge-next]')?.addEventListener('click', () => {
       const play = state.activePlay;
@@ -3397,7 +4725,7 @@ export function createDashboardQuest({
     });
 
     root.querySelector('[data-qt-boss-retry]')?.addEventListener('click', () => {
-      openStop(4, country, pool);
+      openStop(BOSS_STOP_IDX, country, pool);
     });
 
     root.querySelectorAll('[data-qt-boss-opt]').forEach(btn => {
@@ -3442,23 +4770,32 @@ export function createDashboardQuest({
       render();
     });
 
-    root.querySelector('[data-qt-press-stamp]')?.addEventListener('click', () => {
-      const play = state.activePlay;
-      if (!play || play.kind !== 'boss-passport' || play.stamped) return;
-      play.stamped = true;
-      play.solved = true;
-      sfx.stamp();
-      render();
-      window.setTimeout(() => {
-        completeStop(4, country, { continueNext: false, pool });
-      }, 420);
-    });
+    const stampBtn = root.querySelector('[data-qt-press-stamp]');
+    if (stampBtn && state.activePlay?.kind === 'boss-passport' && !state.activePlay.stamped) {
+      bindStampHold(stampBtn, {
+        sfx,
+        onStamp() {
+          const play = state.activePlay;
+          if (!play || play.kind !== 'boss-passport' || play.stamped) return;
+          play.stamped = true;
+          play.solved = true;
+          sfx.stamp();
+          render();
+          window.setTimeout(() => {
+            completeStop(BOSS_STOP_IDX, country, { continueNext: false, pool });
+          }, 520);
+        },
+      });
+    }
   }
 
   function openCountry(countryId) {
     if (!countryId) {
+      cleanupActiveMap();
+      cleanupArrivalKey();
       state.screen = 'lobby';
       state.activePlay = null;
+      state.activeDaily = null;
       render();
       return;
     }
@@ -3470,6 +4807,7 @@ export function createDashboardQuest({
     state.countryId = countryId;
     state.screen = 'trail';
     state.activePlay = null;
+    state.activeDaily = null;
     state.justCelebrated = null;
     state.celebrationModal = null;
     state.lockedNotice = '';
@@ -3477,10 +4815,26 @@ export function createDashboardQuest({
     render();
   }
 
+  function ensureLobby() {
+    if (state.screen === 'lobby' && !state.activePlay && !state.activeDaily && !state.pickerOpen && !state.celebrationModal) return;
+    cleanupActiveMap();
+    cleanupArrivalKey();
+    state.screen = 'lobby';
+    state.activePlay = null;
+    state.activeDaily = null;
+    state.pickerOpen = false;
+    state.celebrationModal = null;
+    render();
+  }
+
   return {
     render,
     openCountry,
+    ensureLobby,
     getSummary,
-    destroy: cleanupActiveMap,
+    destroy() {
+      cleanupActiveMap();
+      cleanupArrivalKey();
+    },
   };
 }

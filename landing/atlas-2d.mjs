@@ -176,6 +176,7 @@ export async function mountAtlas2D(canvas, { getCountryMeta, onSelect, onViewCha
   let focusedId = null;
   let activeRegion = 'Semua';
   let scrollProgress = -1;
+  let questOverlay = null; // { guessId, targetId, solved, distanceLabel, startedAt }
 
   const [himalayaX, himalayaY] = project2D([86.9, 27.9]);
   const HIMALAYA_IDS = new Set(['NPL', 'BTN', 'IND']);
@@ -424,6 +425,148 @@ export async function mountAtlas2D(canvas, { getCountryMeta, onSelect, onViewCha
         ctx.fillText(label, px + pw * 0.5, py + ph * 0.5 + 0.5);
       }
     }
+
+    // Optional GeoGuessr-style Quest overlay: guess pin, compass ray, animated flight arc & distance pill
+    if (questOverlay) {
+      const guessItem = questOverlay.guessId ? countriesById.get(questOverlay.guessId) : null;
+      const targetItem = questOverlay.targetId ? countriesById.get(questOverlay.targetId) : null;
+      const elapsed = reducedMotion.matches ? 1 : clamp((performance.now() - (questOverlay.startedAt || 0)) / 560, 0, 1);
+      const easeOut = 1 - (1 - elapsed) ** 3;
+
+      if (guessItem && targetItem && questOverlay.solved && guessItem.id !== targetItem.id) {
+        const [gx, gy] = mapToScreen(guessItem.metrics.cx, guessItem.metrics.cy);
+        const [tx, ty] = mapToScreen(targetItem.metrics.cx, targetItem.metrics.cy);
+        const mx = (gx + tx) * 0.5;
+        const my = (gy + ty) * 0.5 - Math.min(86, Math.hypot(tx - gx, ty - gy) * 0.28);
+
+        ctx.save();
+        ctx.beginPath();
+        const steps = 28;
+        const maxStep = Math.max(1, Math.round(steps * easeOut));
+        for (let i = 0; i <= maxStep; i++) {
+          const t = i / steps;
+          const inv = 1 - t;
+          const px = inv * inv * gx + 2 * inv * t * mx + t * t * tx;
+          const py = inv * inv * gy + 2 * inv * t * my + t * t * ty;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = '#136f50';
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([7, 5]);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Guess origin pin (terracotta)
+        ctx.beginPath();
+        ctx.arc(gx, gy, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#a63a28';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#faf4e4';
+        ctx.stroke();
+
+        // Target pin (emerald beacon)
+        ctx.beginPath();
+        ctx.arc(tx, ty, 11 * easeOut, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(19, 111, 80, 0.24)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(tx, ty, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#136f50';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#faf4e4';
+        ctx.stroke();
+
+        if (questOverlay.distanceLabel && elapsed > 0.35) {
+          const pillText = questOverlay.distanceLabel;
+          ctx.font = '700 11.5px "DM Sans", system-ui, sans-serif';
+          const tw = ctx.measureText(pillText).width;
+          const pw = tw + 16;
+          const ph = 22;
+          const rx = clamp(mx - pw * 0.5, 8, width - pw - 8);
+          const ry = clamp(my - ph * 0.5, 8, height - ph - 8);
+          ctx.fillStyle = '#122922';
+          ctx.beginPath();
+          ctx.roundRect(rx, ry, pw, ph, 999);
+          ctx.fill();
+          ctx.strokeStyle = '#ebad57';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          ctx.fillStyle = '#faf4e4';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(pillText, rx + pw * 0.5, ry + ph * 0.5 + 0.5);
+        }
+        ctx.restore();
+      } else if (guessItem && targetItem && !questOverlay.solved) {
+        // Wrong guess: terracotta pin + short directional compass ray toward target (no spoiler!)
+        const [gx, gy] = mapToScreen(guessItem.metrics.cx, guessItem.metrics.cy);
+        const [tx, ty] = mapToScreen(targetItem.metrics.cx, targetItem.metrics.cy);
+        const ang = Math.atan2(ty - gy, tx - gx);
+        const rayLen = Math.min(64, Math.max(30, Math.hypot(tx - gx, ty - gy) * 0.32)) * easeOut;
+        const ex = gx + Math.cos(ang) * rayLen;
+        const ey = gy + Math.sin(ang) * rayLen;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(gx, gy);
+        ctx.lineTo(ex, ey);
+        ctx.strokeStyle = '#a63a28';
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([5, 4]);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Arrowhead on directional ray
+        const head = 7.5;
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - head * Math.cos(ang - 0.5), ey - head * Math.sin(ang - 0.5));
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - head * Math.cos(ang + 0.5), ey - head * Math.sin(ang + 0.5));
+        ctx.strokeStyle = '#a63a28';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        // Guess pin
+        ctx.beginPath();
+        ctx.arc(gx, gy, 10 * easeOut, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(166, 58, 40, 0.2)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(gx, gy, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#a63a28';
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = '#faf4e4';
+        ctx.stroke();
+        ctx.restore();
+      } else if (targetItem && questOverlay.solved) {
+        const [tx, ty] = mapToScreen(targetItem.metrics.cx, targetItem.metrics.cy);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(tx, ty, 13 * easeOut, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(19, 111, 80, 0.25)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(tx, ty, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#136f50';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#faf4e4';
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+
+  function isQuestOverlayAnimating() {
+    if (!questOverlay || reducedMotion.matches) return false;
+    return performance.now() - (questOverlay.startedAt || 0) < 620;
   }
 
   function isSettling() {
@@ -431,6 +574,7 @@ export async function mountAtlas2D(canvas, { getCountryMeta, onSelect, onViewCha
       Math.abs(targetX - camX) > 0.15
       || Math.abs(targetY - camY) > 0.15
       || Math.abs(targetZoom - camZoom) > 0.002
+      || isQuestOverlayAnimating()
     );
   }
 
@@ -729,6 +873,11 @@ export async function mountAtlas2D(canvas, { getCountryMeta, onSelect, onViewCha
       if (activeId === id || disposed) return;
       activeId = id || null;
       draw();
+    },
+    setQuestOverlay(overlay) {
+      if (disposed) return;
+      questOverlay = overlay ? { ...overlay, startedAt: performance.now() } : null;
+      schedule();
     },
     focusCountry,
     setRegion,

@@ -45,8 +45,20 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(circle at 50% 42%, transparent 0 160px, var(--q-bg-arc) 160px 161px, transparent 161px 280px, var(--q-bg-arc) 280px 281px, transparent 281px 420px, var(--q-bg-arc) 420px 421px, transparent 421px),
-    linear-gradient(to right, transparent calc(50% - 0.5px), var(--q-bg-arc) 50%, transparent calc(50% + 0.5px));
+    radial-gradient(circle at 50% 38%, transparent 0 155px, var(--q-bg-arc) 155px 156px, transparent 156px 285px, var(--q-bg-arc) 285px 286px, transparent 286px 435px, var(--q-bg-arc) 435px 436px, transparent 436px),
+    linear-gradient(to right, var(--q-bg-arc) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--q-bg-arc) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px, 72px 72px;
+  background-position: center, center top, center top;
+}
+
+.dash-view--quest::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
 }
 
 html[data-theme="dark"] .dash-view--quest {
@@ -246,7 +258,7 @@ html[data-theme="dark"] .dash-view--quest {
 
 .qt-main--lobby {
   width: min(100%, 1080px);
-  padding: 20px clamp(14px, 3vw, 28px) 36px;
+  padding: 16px clamp(14px, 3vw, 28px) 36px;
 }
 
 .qt-bar-title {
@@ -287,7 +299,7 @@ html[data-theme="dark"] .dash-view--quest {
 .qt-lobby {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 16px;
 }
 
 .qt-masthead {
@@ -295,8 +307,8 @@ html[data-theme="dark"] .dash-view--quest {
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px 20px;
-  padding-bottom: 18px;
+  gap: 12px 18px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--q-line);
 }
 
@@ -329,7 +341,34 @@ html[data-theme="dark"] .dash-view--quest {
 .qt-masthead-right {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.qt-guide-btn {
+  border-radius: 9px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface);
+  color: var(--q-ink);
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .14s ease;
+}
+
+.qt-guide-btn:hover {
+  background: var(--q-surface-alt);
+  border-color: var(--q-amber);
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .qt-guide-btn {
+  background: var(--q-surface);
+  border-color: var(--q-line);
+  color: var(--q-ink);
+}
+
+html[data-theme="dark"] .qt-guide-btn:hover {
+  background: var(--q-surface-alt);
+  border-color: var(--q-amber);
 }
 
 .qt-roulette-editorial {
@@ -528,14 +567,25 @@ html[data-theme="dark"] .qt-roulette-editorial {
 .qt-atlas-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px 18px;
+  gap: 20px 16px;
+}
+
+@keyframes qtTileIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Lead Feature Card (Spans 2 columns — breaks uniform clone monotony) */
 .qt-lead-card {
   grid-column: span 2;
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
+  grid-template-columns: 1.06fr 1fr;
   padding: 0;
   border-radius: 14px;
   overflow: hidden;
@@ -544,6 +594,7 @@ html[data-theme="dark"] .qt-roulette-editorial {
   color: var(--q-ink);
   text-align: left;
   cursor: pointer;
+  animation: qtTileIn .32s cubic-bezier(.22, 1, .36, 1) backwards;
   transition: border-color .16s ease, transform .18s ease, box-shadow .18s ease;
 }
 
@@ -555,7 +606,7 @@ html[data-theme="dark"] .qt-roulette-editorial {
 
 .qt-lead-media {
   position: relative;
-  min-height: 224px;
+  min-height: 196px;
   background: #172b24;
   overflow: hidden;
 }
@@ -573,10 +624,10 @@ html[data-theme="dark"] .qt-roulette-editorial {
 }
 
 .qt-lead-body {
-  padding: 18px 20px;
+  padding: 15px 18px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .qt-lead-kicker {
@@ -637,11 +688,13 @@ html[data-theme="dark"] .qt-roulette-editorial {
   color: var(--q-ink);
   text-align: left;
   cursor: pointer;
+  animation: qtTileIn .32s cubic-bezier(.22, 1, .36, 1) backwards;
+  animation-delay: var(--tile-delay, 0ms);
 }
 
 .qt-tile-photo {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9.4;
   border-radius: 11px;
   overflow: hidden;
   background: #172b24;
@@ -668,7 +721,8 @@ html[data-theme="dark"] .qt-roulette-editorial {
 }
 
 .qt-badge-stamp,
-.qt-badge-prog {
+.qt-badge-prog,
+.qt-badge-flagship {
   position: absolute;
   top: 8px;
   right: 8px;
@@ -677,7 +731,7 @@ html[data-theme="dark"] .qt-roulette-editorial {
   gap: 4px;
   padding: 3px 8px;
   border-radius: 999px;
-  font-size: .7rem;
+  font-size: .69rem;
   font-weight: 800;
   box-shadow: 0 3px 10px rgb(0 0 0 / .24);
 }
@@ -690,6 +744,13 @@ html[data-theme="dark"] .qt-roulette-editorial {
 .qt-badge-prog {
   background: rgb(250 244 228 / .94);
   color: #7d480a;
+}
+
+.qt-badge-flagship {
+  background: rgb(18 41 34 / .84);
+  color: #f6dca7;
+  border: 1px solid rgb(235 173 87 / .45);
+  backdrop-filter: blur(4px);
 }
 
 .qt-tile-copy {
@@ -921,7 +982,13 @@ html[data-theme="dark"] .qt-roulette-editorial {
   stroke-width: 2.5;
   stroke-dasharray: 6 9;
   stroke-linecap: round;
-  opacity: .55;
+  opacity: .58;
+  animation: qtDashFlow 1.8s linear infinite;
+}
+
+@keyframes qtDashFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -30; }
 }
 
 .qt-path-done {
@@ -929,6 +996,12 @@ html[data-theme="dark"] .qt-roulette-editorial {
   stroke-width: 8;
   stroke-linecap: round;
   opacity: .9;
+  animation: qtPathReveal .5s ease-out both;
+}
+
+@keyframes qtPathReveal {
+  from { opacity: .25; }
+  to { opacity: .9; }
 }
 
 /* Floating Nara Companion */
@@ -952,8 +1025,8 @@ html[data-theme="dark"] .qt-roulette-editorial {
 }
 
 @keyframes qtFloat {
-  0%, 100% { margin-top: 0; }
-  50% { margin-top: -5px; }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 .qt-nara-companion img {
@@ -965,6 +1038,7 @@ html[data-theme="dark"] .qt-roulette-editorial {
   background: var(--q-surface);
   box-shadow: var(--q-shadow-sm);
   flex: none;
+  animation: qtFloat 2.6s ease-in-out infinite;
 }
 
 .qt-nara-bubble {
@@ -1000,7 +1074,7 @@ html[data-theme="dark"] .qt-nara-bubble {
 }
 
 @keyframes qtNodeIn {
-  from { opacity: 0; transform: translate(-50%, -35%) scale(.8); }
+  from { opacity: .88; transform: translate(-50%, -42%) scale(.88); }
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
@@ -1016,6 +1090,22 @@ html[data-theme="dark"] .qt-nara-bubble {
 .qt-node.is-selected .qt-node-ring {
   border-color: var(--q-amber);
   border-style: solid;
+  animation: qtRingPulse 2s ease-out infinite;
+}
+
+@keyframes qtRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: .9;
+  }
+  70% {
+    transform: scale(1.16);
+    opacity: .18;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
 }
 
 .qt-node-medal {
@@ -3508,12 +3598,242 @@ html[data-theme="dark"] .qt-boss-fail-box p {
   color: #e6cbc8;
 }
 
+/* =========================================================================
+   QUEST MOTION & GAME FEEL: ROULETTE OVERLAY, XP FLOAT, MAP RIPPLE & BURST
+   ========================================================================= */
+.qt-roulette-overlay {
+  --q-surface: #faf4e4;
+  --q-ink: #122922;
+  --q-muted: #566e64;
+  --q-line: #d4c6a8;
+  --q-amber: #b06f18;
+  --q-amber-bright: #b86d10;
+  --q-amber-ink: #7d480a;
+  --q-amber-bg: #f6e7c8;
+  --q-emerald: #136f50;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(12 26 21 / .58);
+  backdrop-filter: blur(5px);
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+  animation: qtFadeIn .16s ease both;
+}
+
+html[data-theme="dark"] .qt-roulette-overlay {
+  --q-surface: #152922;
+  --q-ink: #eef4f0;
+  --q-muted: #93aca1;
+  --q-line: #29453a;
+  --q-amber: #ebad57;
+  --q-amber-bright: #f4be70;
+  --q-amber-ink: #f3c67c;
+  --q-amber-bg: rgb(235 173 87 / .16);
+  --q-emerald: #52c69b;
+}
+
+@keyframes qtFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.qt-roulette-card {
+  width: min(100%, 340px);
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--q-surface);
+  border: 1.5px solid var(--q-line);
+  box-shadow: 0 26px 64px rgb(0 0 0 / .38);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform .24s cubic-bezier(.22, 1.3, .36, 1), border-color .2s ease;
+}
+
+.qt-roulette-card.is-locked {
+  border-color: var(--q-amber);
+  transform: scale(1.035);
+}
+
+.qt-roulette-kicker {
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  color: var(--q-amber-ink);
+}
+
+.qt-roulette-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #172b24;
+  border: 1px solid var(--q-line);
+}
+
+.qt-roulette-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qt-roulette-name {
+  font: 400 1.65rem/1.08 var(--serif);
+  color: var(--q-ink);
+}
+
+.qt-roulette-region {
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--q-muted);
+}
+
+.qt-xp-float {
+  --q-forest: #15352b;
+  --q-amber-bright: #ebad57;
+
+  position: fixed;
+  left: 50%;
+  top: 84px;
+  z-index: 9992;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--q-forest);
+  color: #f8e2b2;
+  border: 1.5px solid var(--q-amber-bright);
+  font-family: var(--sans, 'DM Sans', system-ui, sans-serif);
+  font-size: .88rem;
+  font-weight: 800;
+  box-shadow: 0 12px 28px rgb(12 28 22 / .28);
+  pointer-events: none;
+  transform: translate(-50%, 0);
+  animation: qtXpFloat 1.4s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+html[data-theme="dark"] .qt-xp-float {
+  background: #18362c;
+  color: #f6cf83;
+}
+
+@keyframes qtXpFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(.88);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.04);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -22px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(.96);
+  }
+}
+
+.qt-map-ripple {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 3px solid var(--q-emerald);
+  background: rgb(19 111 80 / .16);
+  pointer-events: none;
+  z-index: 5;
+  animation: qtRippleOut .65s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.qt-map-ripple.is-warn {
+  border-color: var(--q-terra);
+  background: rgb(166 58 40 / .15);
+}
+
+@keyframes qtRippleOut {
+  0% {
+    transform: scale(.35);
+    opacity: .95;
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+.qt-burst-layer {
+  position: absolute;
+  right: 59px;
+  bottom: 57px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.qt-burst-layer i {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f6c462;
+  box-shadow: 0 0 6px rgb(246 196 98 / .65);
+  animation: qtBurstOut .88s cubic-bezier(.16, 1, .3, 1) .14s both;
+}
+
+.qt-burst-layer i:nth-child(even) {
+  background: #fdf5e6;
+  width: 5px;
+  height: 5px;
+}
+
+.qt-burst-layer i:nth-child(3n) {
+  background: #52c69b;
+}
+
+@keyframes qtBurstOut {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--bi) * 30deg)) translateY(0) scale(.4);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--bi) * 30deg)) translateY(-68px) scale(1.1);
+  }
+}
+
+@media (max-width: 640px) {
+  .qt-masthead-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .qt-spinner,
   .qt-path-dash,
+  .qt-path-done,
   .qt-nara-companion,
+  .qt-nara-companion img,
   .qt-node,
   .qt-node-ring,
+  .qt-tile-country,
+  .qt-lead-card,
   .qt-star.is-earned,
   .qt-play-shell,
   .qt-anim-stage,
@@ -3527,10 +3847,3904 @@ html[data-theme="dark"] .qt-boss-fail-box p {
   .qt-lobby,
   .qt-card-country,
   .qt-wax-seal,
+  .qt-burst-layer i,
+  .qt-xp-float,
+  .qt-map-ripple,
+  .qt-roulette-overlay,
+  .qt-roulette-card,
   .qt-celebrate-card,
   .qt-eq-bars span,
-  .qt-tile-tray.is-shake {
+  .qt-tile-tray.is-shake,
+  .qt-arrival-card,
+  .qt-swipe-card,
+  .qt-stamp-hold-btn,
+  .qt-stamp-ink-mark,
+  .qt-compass-needle-dial {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* =========================================================================
+   ENGRAVED BOTANICAL CARTOGRAPHY — QUEST CONCEPT PLAN (TAHAP 1–5)
+   ========================================================================= */
+.dash-view--quest button:focus-visible,
+.dash-view--quest a:focus-visible,
+.dash-view--quest input:focus-visible {
+  outline: 2px solid var(--q-amber-ink);
+  outline-offset: 2px;
+}
+
+/* ---- 1. Thin Cartographic Instrument Header & Expedition Boarding Pass ---- */
+.qt-hud-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 10px 0 14px;
+  border-bottom: 1px solid var(--q-line);
+}
+
+.qt-hud-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.qt-hud-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: var(--q-amber-ink);
+}
+
+.qt-hud-kicker-num {
+  font-variant-numeric: tabular-nums;
+  padding: 1px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface);
+  color: var(--q-ink);
+  font-size: .72rem;
+}
+
+.qt-hud-title-group h1 {
+  margin: 0;
+  font: 400 clamp(2rem, 3.6vw, 2.85rem)/1.03 var(--serif);
+  color: var(--q-ink);
+  letter-spacing: -.01em;
+}
+
+.qt-hud-title-group h1 em {
+  font-style: italic;
+  color: var(--q-amber-ink);
+}
+
+.qt-hud-telemetry {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: .82rem;
+  color: var(--q-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.qt-hud-telemetry strong {
+  color: var(--q-ink);
+  font-weight: 700;
+}
+
+/* Zona 2: Hero Boarding Pass (Daily Expedition) + Resume Expedition */
+.qt-dispatch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.qt-boarding-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #15352b;
+  color: #faf4e4;
+  border: 1px solid #2b5446;
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .qt-boarding-card {
+  background: #142c24;
+  border-color: #2f5749;
+}
+
+.qt-boarding-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 92% 18%, rgb(235 173 87 / .18), transparent 46%),
+    linear-gradient(to right, rgb(250 244 228 / .05) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px;
+}
+
+.qt-boarding-top,
+.qt-boarding-body,
+.qt-boarding-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.qt-boarding-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgb(250 244 228 / .24);
+  font-size: .74rem;
+  font-weight: 700;
+  color: #f4cc83;
+}
+
+.qt-boarding-date {
+  font-variant-numeric: tabular-nums;
+  color: rgb(250 244 228 / .78);
+  font-weight: 600;
+}
+
+.qt-boarding-body h2 {
+  margin: 0 0 4px;
+  font: 400 clamp(1.42rem, 2.3vw, 1.85rem)/1.08 var(--serif);
+  color: #faf4e4;
+}
+
+.qt-boarding-body p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.46;
+  color: rgb(250 244 228 / .84);
+  max-width: 52ch;
+}
+
+.qt-boarding-rounds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.qt-boarding-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid rgb(250 244 228 / .22);
+  background: rgb(250 244 228 / .08);
+  font-size: .73rem;
+  font-weight: 600;
+  color: #faf4e4;
+}
+
+.qt-boarding-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgb(250 244 228 / .16);
+}
+
+.qt-boarding-reward {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #f4cc83;
+  font-variant-numeric: tabular-nums;
+}
+
+.qt-boarding-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 9px;
+  border: 1px solid #f4cc83;
+  background: #ebad57;
+  color: #122922;
+  font-size: .84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .15s ease, transform .14s ease;
+}
+
+.qt-boarding-btn:hover {
+  background: #f4be70;
+  transform: translateY(-1px);
+}
+
+.qt-boarding-btn.is-done {
+  background: rgb(250 244 228 / .12);
+  border-color: rgb(250 244 228 / .34);
+  color: #faf4e4;
+}
+
+/* Right card: Lanjutkan Ekspedisi Terakhir */
+.qt-resume-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
+  align-items: stretch;
+}
+
+.qt-resume-media {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #172b24;
+  border: 1px solid var(--q-line);
+  min-height: 126px;
+}
+
+.qt-resume-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qt-resume-iso {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgb(18 41 34 / .86);
+  color: #f4cc83;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.qt-resume-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.qt-resume-kicker {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--q-amber-ink);
+}
+
+.qt-resume-body h2 {
+  margin: 0;
+  font: 400 1.55rem/1.05 var(--serif);
+  color: var(--q-ink);
+}
+
+.qt-resume-coords {
+  margin: 0;
+  font-size: .74rem;
+  color: var(--q-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.qt-resume-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.qt-resume-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--q-line);
+  background: transparent;
+}
+
+.qt-resume-dots i.is-lit {
+  border-color: var(--q-amber);
+  background: var(--q-amber);
+}
+
+.qt-resume-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.qt-resume-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--q-forest);
+  color: #faf4e4;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, transform .13s ease;
+}
+
+html[data-theme="dark"] .qt-resume-go {
+  color: #102019;
+}
+
+.qt-resume-go:hover {
+  background: var(--q-forest-hover);
+  transform: translateY(-1px);
+}
+
+.qt-resume-shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--q-line);
+  background: transparent;
+  color: var(--q-ink-2);
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qt-resume-shuffle:hover {
+  border-color: var(--q-amber);
+  background: var(--q-surface-alt);
+  color: var(--q-ink);
+}
+
+/* ---- Postage-Stamp / Archive Country Tiles ---- */
+.qt-stamp-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface);
+  color: var(--q-ink);
+  text-align: left;
+  cursor: pointer;
+  animation: qtTileIn .32s cubic-bezier(.22, 1, .36, 1) backwards;
+  animation-delay: var(--tile-delay, 0ms);
+  transition: border-color .16s ease, transform .18s cubic-bezier(.22, 1.2, .36, 1), background .16s ease;
+}
+
+.qt-stamp-tile:hover {
+  border-color: var(--q-amber);
+  transform: translateY(-3px);
+  background: var(--q-surface-alt);
+}
+
+.qt-stamp-tile.is-stamped {
+  border-color: rgb(19 111 80 / .48);
+}
+
+.qt-stamp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: .67rem;
+  font-weight: 700;
+  color: var(--q-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.qt-stamp-iso {
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--q-line);
+  background: var(--q-bg);
+  color: var(--q-ink-2);
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.qt-stamp-tile .qt-tile-photo {
+  border-radius: 8px;
+  aspect-ratio: 16 / 9.5;
+}
+
+.qt-stamp-tile .qt-tile-copy {
+  padding: 8px 2px 2px;
+}
+
+.qt-stamp-foot {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--q-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.qt-star-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.qt-star-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.4px solid var(--q-line);
+  background: transparent;
+}
+
+.qt-star-dots i.is-lit {
+  border-color: var(--q-amber);
+  background: var(--q-amber);
+}
+
+.qt-stamp-tile.is-stamped .qt-star-dots i.is-lit {
+  border-color: var(--q-emerald);
+  background: var(--q-emerald);
+}
+
+.qt-stamp-status {
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--q-muted);
+}
+
+.qt-stamp-tile.is-stamped .qt-stamp-status {
+  color: var(--q-emerald);
+}
+
+/* ---- 2. Arrival Beat (Layar 2 — Tiba di Negara, ala Nomadic Tribe) ---- */
+.qt-arrival-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 18px 12px;
+}
+
+.qt-arrival-card {
+  width: min(100%, 780px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
+  box-shadow: var(--q-shadow-md);
+  animation: qtStageSwap .38s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.qt-arrival-media {
+  position: relative;
+  min-height: 320px;
+  background: #142821;
+  overflow: hidden;
+}
+
+.qt-arrival-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qt-arrival-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(12 28 22 / .82) 0%, rgb(12 28 22 / .2) 52%, transparent 100%);
+}
+
+.qt-arrival-coord-pill {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgb(14 34 27 / .84);
+  border: 1px solid rgb(235 173 87 / .45);
+  color: #f4cc83;
+  font-size: .72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.qt-arrival-photo-foot {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  color: #faf4e4;
+}
+
+.qt-arrival-photo-foot small {
+  display: block;
+  font-size: .74rem;
+  color: #f4cc83;
+  font-weight: 700;
+}
+
+.qt-arrival-photo-foot strong {
+  display: block;
+  font: 400 1.35rem/1.15 var(--serif);
+}
+
+.qt-arrival-body {
+  padding: 24px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qt-arrival-kicker {
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--q-amber-ink);
+  letter-spacing: .03em;
+}
+
+.qt-arrival-body h1 {
+  margin: 0;
+  font: 400 clamp(2rem, 3.4vw, 2.7rem)/1.02 var(--serif);
+  color: var(--q-ink);
+}
+
+.qt-arrival-greeting {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: var(--q-surface-alt);
+  border-left: 3px solid var(--q-amber);
+}
+
+.qt-arrival-greeting strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--q-ink);
+}
+
+.qt-arrival-greeting small {
+  display: block;
+  margin-top: 2px;
+  font-size: .8rem;
+  color: var(--q-muted);
+}
+
+.qt-arrival-host {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--q-ink-2);
+}
+
+.qt-arrival-actions {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--q-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qt-arrival-hint {
+  font-size: .75rem;
+  color: var(--q-muted);
+}
+
+/* ---- 3. Engraved Trail 2-Column Layout (Layar 3 — Chartogne-Taillet) ---- */
+.qt-main--trail {
+  width: min(100%, 1040px);
+}
+
+.qt-trail-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(300px, .94fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.qt-trail-canvas-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
+  overflow: hidden;
+}
+
+.qt-trail-canvas-meta {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--q-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.qt-trail-compass-rose {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  z-index: 2;
+  color: var(--q-amber-ink);
+  opacity: .55;
+  pointer-events: none;
+}
+
+.qt-trail-briefing {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.qt-briefing-photo {
+  position: relative;
+  height: 164px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #162b23;
+  border: 1px solid var(--q-line);
+}
+
+.qt-briefing-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qt-briefing-photo-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgb(14 34 27 / .86);
+  color: #f4cc83;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.qt-briefing-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.qt-briefing-step {
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--q-amber-ink);
+}
+
+.qt-briefing-head h2 {
+  margin: 0;
+  font: 400 1.65rem/1.08 var(--serif);
+  color: var(--q-ink);
+}
+
+.qt-briefing-desc {
+  margin: 0;
+  font-size: .86rem;
+  line-height: 1.48;
+  color: var(--q-ink-2);
+}
+
+.qt-briefing-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--q-line);
+}
+
+.qt-briefing-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.qt-briefing-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--q-line);
+  background: var(--q-bg);
+  color: var(--q-ink-2);
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.qt-briefing-link:hover {
+  border-color: var(--q-amber);
+  color: var(--q-ink);
+}
+
+/* ---- 4. Pos 01 GeoGuessr Telemetry Strip (Compass Dial + Km Odometer) ---- */
+.qt-radar-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface-alt);
+}
+
+.qt-radar-hud.is-good {
+  border-color: rgb(19 111 80 / .45);
+  background: var(--q-emerald-bg);
+}
+
+.qt-radar-hud.is-warn {
+  border-color: rgb(166 58 40 / .42);
+  background: var(--q-terra-bg);
+}
+
+.qt-radar-dial-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.qt-compass-dial {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--q-line);
+  background: var(--q-surface);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.qt-compass-needle-dial {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--q-terra);
+  transition: transform .48s cubic-bezier(.22, 1.35, .36, 1);
+}
+
+.qt-radar-hud.is-good .qt-compass-needle-dial {
+  color: var(--q-emerald);
+}
+
+.qt-radar-copy {
+  font-size: .84rem;
+  line-height: 1.4;
+  color: var(--q-ink);
+}
+
+.qt-odometer-box {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.qt-odometer-box strong {
+  font: 400 1.28rem/1 var(--serif);
+  color: var(--q-ink);
+}
+
+.qt-odometer-box small {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--q-muted);
+}
+
+.qt-radar-hud.is-good .qt-odometer-box strong {
+  color: var(--q-emerald);
+}
+
+/* ---- 5. Pos 03 Direct-Manipulation Visual Hotspots & Tactile Swipe Deck ---- */
+.qt-hotspot-stage {
+  position: relative;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qt-hotspot-scene {
+  position: relative;
+  min-height: 118px;
+  border-radius: 11px;
+  border: 1px dashed var(--q-line);
+  background: var(--q-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 10px;
+  padding: 12px 10px;
+  overflow: hidden;
+}
+
+.qt-hotspot-zone {
+  position: relative;
+  flex: 1;
+  min-height: 76px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1.5px solid var(--q-line);
+  background: var(--q-surface);
+  color: var(--q-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .16s cubic-bezier(.22, 1.3, .36, 1), border-color .15s ease, background .15s ease;
+}
+
+.qt-hotspot-zone:hover:not(:disabled) {
+  border-color: var(--q-amber);
+  background: var(--q-amber-bg);
+  transform: translateY(-2px);
+}
+
+.qt-hotspot-zone.is-good {
+  border-color: var(--q-emerald);
+  background: var(--q-emerald-bg);
+}
+
+.qt-hotspot-zone.is-warn {
+  border-color: var(--q-terra);
+  background: var(--q-terra-bg);
+  animation: qtOptShake .3s ease;
+}
+
+.qt-hotspot-zone strong {
+  font-size: .82rem;
+  line-height: 1.22;
+}
+
+.qt-hotspot-zone small {
+  font-size: .7rem;
+  color: var(--q-muted);
+}
+
+.qt-hotspot-badge {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--q-surface-alt);
+  border: 1px solid var(--q-line);
+  font-size: .64rem;
+  font-weight: 800;
+  color: var(--q-amber-ink);
+  display: grid;
+  place-items: center;
+}
+
+/* Tactile Swipeable / Tiltable Etiquette Card Deck (41 Countries) */
+.qt-swipe-deck {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qt-swipe-card {
+  position: relative;
+  padding: 20px 18px;
+  border-radius: 14px;
+  background: var(--q-surface-alt);
+  border: 1.5px solid var(--q-line);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  transition: transform .22s cubic-bezier(.22, 1.25, .36, 1), border-color .18s ease, background .18s ease;
+}
+
+.qt-swipe-card:active {
+  cursor: grabbing;
+}
+
+.qt-swipe-card.is-tilt-right {
+  border-color: var(--q-emerald);
+  background: var(--q-emerald-bg);
+}
+
+.qt-swipe-card.is-tilt-left {
+  border-color: var(--q-terra);
+  background: var(--q-terra-bg);
+}
+
+.qt-swipe-card.is-good {
+  border-color: var(--q-emerald);
+  background: var(--q-emerald-bg);
+}
+
+.qt-swipe-card.is-warn {
+  border-color: var(--q-terra);
+  background: var(--q-terra-bg);
+  animation: qtOptShake .32s ease;
+}
+
+.qt-swipe-card p {
+  margin: 0;
+  font: 400 1.28rem/1.32 var(--serif);
+  color: var(--q-ink);
+}
+
+.qt-swipe-stamp-cue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--q-muted);
+}
+
+.qt-swipe-cue-left { color: var(--q-terra); }
+.qt-swipe-cue-right { color: var(--q-emerald); }
+
+/* ---- 6. Pos 04 Host-Framed Authentic Rounds ---- */
+.qt-host-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface-alt);
+}
+
+.qt-host-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--q-forest);
+  color: #f4cc83;
+  font: 400 1.05rem/1 var(--serif);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.qt-host-banner strong {
+  display: block;
+  font-size: .82rem;
+  color: var(--q-ink);
+}
+
+.qt-host-banner small {
+  display: block;
+  font-size: .74rem;
+  color: var(--q-muted);
+}
+
+/* ---- 7. Pos 05 Press-and-Hold Physical Wood Stamp ---- */
+.qt-stamp-hold-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface-alt);
+}
+
+.qt-stamp-hold-btn {
+  position: relative;
+  width: 100%;
+  padding: 18px 16px;
+  border-radius: 14px;
+  border: 2px dashed var(--q-amber);
+  background: var(--q-surface);
+  color: var(--q-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  transition: transform .12s ease, border-color .16s ease, background .16s ease;
+}
+
+.qt-stamp-hold-btn.is-pressing {
+  transform: scale(.97);
+  border-style: solid;
+  border-color: #9a2f20;
+}
+
+.qt-stamp-hold-btn.is-stamped {
+  border-style: solid;
+  border-color: #9a2f20;
+  background: var(--q-terra-bg);
+  transform: scale(.985);
+}
+
+.qt-stamp-hold-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: rgb(154 47 32 / .14);
+  pointer-events: none;
+  transition: width 60ms linear;
+}
+
+.qt-stamp-hold-btn > *:not(.qt-stamp-hold-bar) {
+  position: relative;
+  z-index: 1;
+}
+
+.qt-stamp-ink-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px dashed #9a2f20;
+  color: #9a2f20;
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  transform: rotate(-4deg);
+  animation: qtSealSlam .36s cubic-bezier(.18, 1.25, .36, 1) both;
+}
+
+html[data-theme="dark"] .qt-stamp-ink-mark {
+  border-color: #f49c8c;
+  color: #f49c8c;
+}
+
+/* ---- 8. Daily Expedition 3-Round Mode ---- */
+.qt-daily-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 960px);
+  margin: 0 auto;
+}
+
+.qt-daily-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qt-daily-step-dot {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface);
+  color: var(--q-muted);
+  font-size: .74rem;
+  font-weight: 700;
+}
+
+.qt-daily-step-dot.is-now {
+  border-color: var(--q-amber);
+  background: var(--q-amber-bg);
+  color: var(--q-amber-ink);
+}
+
+.qt-daily-step-dot.is-done {
+  border-color: var(--q-emerald);
+  background: var(--q-emerald-bg);
+  color: var(--q-emerald);
+}
+
+.qt-daily-summary {
+  padding: 24px 22px;
+  border-radius: 18px;
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.qt-daily-summary h2 {
+  margin: 0;
+  font: 400 2rem/1.08 var(--serif);
+  color: var(--q-ink);
+}
+
+.qt-daily-summary-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.qt-daily-stat-box {
+  min-width: 118px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--q-line);
+  background: var(--q-bg);
+}
+
+.qt-daily-stat-box small {
+  display: block;
+  font-size: .72rem;
+  color: var(--q-muted);
+}
+
+.qt-daily-stat-box strong {
+  display: block;
+  margin-top: 2px;
+  font: 400 1.45rem/1.1 var(--serif);
+  color: var(--q-ink);
+}
+
+/* ---- Multi-Breakpoint Responsive Reflow (Tablet 641–960px & Phone <= 640px) ---- */
+@media (max-width: 960px) {
+  .qt-dispatch-row {
+    grid-template-columns: 1fr;
+  }
+
+  .qt-arrival-card {
+    grid-template-columns: 1fr;
+  }
+
+  .qt-arrival-media {
+    min-height: 210px;
+  }
+
+  .qt-trail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qt-main--trail .qt-map-stage {
+    height: auto;
+    width: min(100%, 400px);
+  }
+}
+
+@media (max-width: 640px) {
+  .qt-resume-card {
+    grid-template-columns: 1fr;
+  }
+
+  .qt-resume-media {
+    min-height: 132px;
+    aspect-ratio: 16 / 8.5;
+  }
+
+  .qt-boarding-card {
+    padding: 14px;
+  }
+
+  .qt-boarding-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .qt-boarding-btn {
+    justify-content: center;
+  }
+
+  .qt-hotspot-scene {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .qt-hotspot-zone {
+    min-height: 54px;
+  }
+
+  .qt-arrival-body {
+    padding: 16px;
+  }
+
+  .qt-trail-canvas-card,
+  .qt-trail-briefing {
+    padding: 12px;
+  }
+
+  .qt-briefing-photo {
+    height: 132px;
+  }
+
+  .qt-stamp-tile {
+    padding: 6px;
+  }
+
+  .qt-stamp-head {
+    font-size: .63rem;
+  }
+
+  .qt-radar-hud {
+    padding: 8px 10px;
+  }
+}
+
+/* =========================================================================
+   POLISHED MOTION & ARRIVAL NAVIGATION (ROUND 2 ANIMATION UPGRADE)
+   ========================================================================= */
+/* Arrival Beat top navigation bar + ambient rotating engraved compass orbit */
+.qt-arrival-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 12px 24px;
+  overflow: hidden;
+}
+
+.qt-arrival-orbit {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(560px, 92vw);
+  height: min(560px, 92vw);
+  margin-left: calc(min(560px, 92vw) * -0.5);
+  margin-top: calc(min(560px, 92vw) * -0.5);
+  color: var(--q-amber-ink);
+  opacity: .24;
+  pointer-events: none;
+  z-index: 0;
+  animation: qtSlowOrbit 46s linear infinite;
+}
+
+@keyframes qtSlowOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.qt-arrival-topbar {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 780px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.qt-arrival-topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qt-arrival-card {
+  position: relative;
+  z-index: 2;
+}
+
+.qt-arrival-media img {
+  animation: qtKenBurns 1.2s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes qtKenBurns {
+  from {
+    transform: scale(1.1);
+    filter: brightness(.84);
+  }
+  to {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.qt-arrival-stamp {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1.5px dashed rgb(250 244 228 / .85);
+  background: rgb(154 47 32 / .88);
+  color: #fdf5e6;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  transform: rotate(7deg);
+  box-shadow: 0 6px 16px rgb(0 0 0 / .28);
+  animation: qtArrivalSeal .48s cubic-bezier(.18, 1.32, .36, 1) .36s both;
+}
+
+@keyframes qtArrivalSeal {
+  0% {
+    opacity: 0;
+    transform: scale(1.9) rotate(18deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(.93) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(7deg);
+  }
+}
+
+.qt-arrival-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.qt-arrival-speak-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface);
+  color: var(--q-ink);
+  cursor: pointer;
+  flex: none;
+  transition: border-color .16s ease, background .16s ease, transform .14s ease;
+}
+
+.qt-arrival-speak-btn:hover {
+  border-color: var(--q-amber);
+  background: var(--q-amber-bg);
+  transform: scale(1.06);
+}
+
+.qt-stagger-1 { animation: qtRiseIn .34s cubic-bezier(.22, 1, .36, 1) .08s both; }
+.qt-stagger-2 { animation: qtRiseIn .38s cubic-bezier(.22, 1, .36, 1) .14s both; }
+.qt-stagger-3 { animation: qtRiseIn .38s cubic-bezier(.22, 1, .36, 1) .21s both; }
+.qt-stagger-4 { animation: qtRiseIn .38s cubic-bezier(.22, 1, .36, 1) .28s both; }
+.qt-stagger-5 { animation: qtRiseIn .4s cubic-bezier(.22, 1.15, .36, 1) .34s both; }
+
+@keyframes qtRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced Mechanical Roulette Compass + Slot Tick + Lock Burst */
+.qt-roulette-card {
+  position: relative;
+  overflow: visible;
+}
+
+.qt-roulette-compass {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--q-amber);
+  background: var(--q-amber-bg);
+  color: var(--q-amber-ink);
+  display: grid;
+  place-items: center;
+}
+
+.qt-roulette-compass svg {
+  transition: transform 90ms cubic-bezier(.2, .9, .3, 1.1);
+}
+
+.qt-roulette-media {
+  position: relative;
+}
+
+.qt-roulette-iso {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgb(18 41 34 / .86);
+  color: #f4cc83;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.qt-roulette-name.is-tick {
+  animation: qtRouletteTick .18s cubic-bezier(.22, 1.2, .36, 1);
+}
+
+@keyframes qtRouletteTick {
+  0% {
+    opacity: .4;
+    transform: translateY(6px) scale(.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.qt-roulette-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.qt-roulette-card.is-locked .qt-roulette-burst {
+  opacity: 1;
+}
+
+.qt-roulette-card.is-locked .qt-roulette-burst i {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--q-amber-bright);
+  animation: qtRouletteSpark .62s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.qt-roulette-card.is-locked .qt-roulette-burst i:nth-child(even) {
+  background: var(--q-emerald);
+  width: 5px;
+  height: 5px;
+}
+
+@keyframes qtRouletteSpark {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--bi) * 30deg)) translateY(0) scale(.5);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--bi) * 30deg)) translateY(-120px) scale(1.1);
+  }
+}
+
+/* Balai Ekspedisi Live Pulse & Subtle Diagonal Boarding Sheen */
+.qt-boarding-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.qt-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #52c69b;
+  box-shadow: 0 0 0 0 rgb(82 198 155 / .65);
+  animation: qtLiveDot 2.2s ease-out infinite;
+}
+
+@keyframes qtLiveDot {
+  0% { box-shadow: 0 0 0 0 rgb(82 198 155 / .65); }
+  70% { box-shadow: 0 0 0 7px rgb(82 198 155 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(82 198 155 / 0); }
+}
+
+.qt-boarding-card::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -60%;
+  width: 42%;
+  height: 180%;
+  background: linear-gradient(105deg, transparent 20%, rgb(244 204 131 / .08) 50%, transparent 80%);
+  transform: rotate(12deg);
+  pointer-events: none;
+  animation: qtSheen 7.5s ease-in-out infinite;
+}
+
+@keyframes qtSheen {
+  0%, 72% { transform: translateX(0) rotate(12deg); opacity: 0; }
+  80% { opacity: 1; }
+  100% { transform: translateX(460%) rotate(12deg); opacity: 0; }
+}
+
+/* Trail Traveling Light Bead, Rotating Compass Rose, Dual Sonar Ring & Briefing Swap */
+.qt-path-traveler {
+  fill: var(--q-amber-bright);
+  filter: drop-shadow(0 0 4px rgb(235 173 87 / .7));
+}
+
+.qt-trail-compass-rose {
+  transition: transform .55s cubic-bezier(.22, 1.3, .36, 1);
+}
+
+.qt-node.is-selected .qt-node-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--q-amber);
+  animation: qtRingPulse 2s ease-out .65s infinite;
+}
+
+.qt-trail-briefing.is-swapping {
+  animation: qtBriefSwap .28s cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes qtBriefSwap {
+  0% {
+    opacity: .65;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tactile Spring Micro-Press & Arrow Nudge on Primary CTAs */
+.qt-btn-primary svg,
+.qt-boarding-btn svg,
+.qt-resume-go svg {
+  transition: transform .18s cubic-bezier(.22, 1.2, .36, 1);
+}
+
+.qt-btn-primary:hover:not(:disabled) svg,
+.qt-boarding-btn:hover svg,
+.qt-resume-go:hover svg {
+  transform: translateX(3px);
+}
+
+.qt-btn-primary:active:not(:disabled),
+.qt-boarding-btn:active,
+.qt-resume-go:active,
+.qt-roulette-editorial:active,
+.qt-opt-btn:active:not(:disabled),
+.qt-hotspot-zone:active:not(:disabled),
+.qt-judge-btn:active:not(:disabled) {
+  transform: scale(.975);
+}
+
+.qt-combo-pill {
+  animation: qtComboPop .3s cubic-bezier(.22, 1.4, .36, 1);
+}
+
+@keyframes qtComboPop {
+  0% { transform: scale(.7); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qt-arrival-orbit,
+  .qt-arrival-media img,
+  .qt-arrival-stamp,
+  .qt-stagger-1,
+  .qt-stagger-2,
+  .qt-stagger-3,
+  .qt-stagger-4,
+  .qt-stagger-5,
+  .qt-roulette-name.is-tick,
+  .qt-roulette-card.is-locked .qt-roulette-burst i,
+  .qt-live-dot,
+  .qt-boarding-card::after,
+  .qt-node.is-selected .qt-node-ring::after,
+  .qt-trail-briefing.is-swapping,
+  .qt-combo-pill {
+    animation: none !important;
+    transition: none !important;
+  }
+  .qt-path-traveler {
+    display: none;
+  }
+}
+
+/* =========================================================================
+   BRANCHING CARTOGRAPHIC EXPEDITION TREE GRAPH (ZERO OVERLAP)
+   ========================================================================= */
+.qt-trail-canvas-card {
+  justify-content: space-between;
+  gap: 8px;
+  padding: 40px 14px 12px;
+}
+
+.qt-tree-stage {
+  position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 460 / 440;
+  margin: auto;
+}
+
+.qt-tree-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.qt-tree-base {
+  stroke: var(--q-path-track);
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: .68;
+  transition: stroke .22s ease, opacity .22s ease;
+}
+
+.qt-tree-dash {
+  stroke: var(--q-amber);
+  stroke-width: 2;
+  stroke-dasharray: 5 8;
+  stroke-linecap: round;
+  opacity: .42;
+  animation: qtDashFlow 2s linear infinite;
+  transition: opacity .22s ease, stroke-width .22s ease;
+}
+
+.qt-tree-edge.is-active .qt-tree-dash {
+  opacity: .92;
+  stroke-width: 2.6;
+}
+
+.qt-tree-power {
+  stroke: var(--q-emerald);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  opacity: .88;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 0;
+  animation: qtTreeBranchDraw .62s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes qtTreeBranchDraw {
+  from { stroke-dashoffset: 320; }
+  to { stroke-dashoffset: 0; }
+}
+
+.qt-tree-node {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: var(--q-ink);
+  animation: qtNodeIn .38s cubic-bezier(.22, 1.2, .36, 1) backwards;
+  animation-delay: var(--node-delay, 0ms);
+}
+
+.qt-tree-node .qt-node-medal {
+  width: 68px;
+  height: 68px;
+}
+
+.qt-tree-node.is-root .qt-node-medal {
+  width: 72px;
+  height: 72px;
+}
+
+.qt-tree-node.is-seal .qt-node-medal {
+  width: 78px;
+  height: 78px;
+  border-width: 3px;
+}
+
+.qt-tree-node:hover .qt-node-medal {
+  transform: scale(1.07);
+  outline-color: var(--q-amber);
+}
+
+.qt-tree-node.is-selected .qt-node-medal {
+  transform: scale(1.08);
+  outline: 3px solid var(--q-amber);
+}
+
+.qt-tree-node.is-done .qt-node-medal {
+  outline: 3px solid var(--q-emerald);
+}
+
+.qt-tree-node.is-locked .qt-node-medal {
+  filter: grayscale(.68) brightness(.88);
+  outline: 2.5px dashed var(--q-line);
+}
+
+.qt-tree-node.is-done .qt-node-scrim {
+  background: rgb(19 111 80 / .44);
+}
+
+.qt-tree-node.is-done .qt-node-icon {
+  background: var(--q-emerald);
+  color: #ffffff;
+}
+
+.qt-tree-node.is-done .qt-node-badge {
+  background: var(--q-amber-bright);
+  border-color: var(--q-surface);
+  color: #122922;
+}
+
+.qt-tree-node.is-locked .qt-node-icon,
+.qt-tree-node.is-locked .qt-node-badge {
+  background: var(--q-surface-alt);
+  color: var(--q-muted);
+}
+
+.qt-tree-node.is-selected .qt-node-ring {
+  border-color: var(--q-amber);
+  border-style: solid;
+  animation: qtRingPulse 2s ease-out infinite;
+}
+
+.qt-tree-node.is-selected .qt-node-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--q-amber);
+  animation: qtRingPulse 2s ease-out .65s infinite;
+}
+
+/* Centered zero-overlap caption directly under every tree node */
+.qt-tree-caption {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 128px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgb(18 41 34 / .07);
+  transition: border-color .16s ease;
+}
+
+.qt-tree-node.is-selected .qt-tree-caption {
+  border-color: var(--q-amber);
+  background: var(--q-amber-bg);
+}
+
+html[data-theme="dark"] .qt-tree-caption {
+  background: #173026;
+  border-color: #2e4e41;
+}
+
+html[data-theme="dark"] .qt-tree-node.is-selected .qt-tree-caption {
+  background: #2b2414;
+  border-color: #ebad57;
+}
+
+.qt-tree-node.is-seal .qt-tree-caption {
+  width: 158px;
+}
+
+.qt-tree-caption strong {
+  display: block;
+  font-size: .74rem;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--q-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qt-tree-caption small {
+  display: block;
+  margin-top: 1px;
+  font-size: .66rem;
+  font-weight: 600;
+  color: var(--q-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qt-tree-node.is-selected .qt-tree-caption small {
+  color: var(--q-amber-ink);
+}
+
+/* Dedicated Zero-Overlap Nara Guide Bar at bottom of Tree Card */
+.qt-tree-nara-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--q-forest);
+  color: #faf4e4;
+  border: 1px solid rgb(250 244 228 / .14);
+}
+
+html[data-theme="dark"] .qt-tree-nara-bar {
+  background: #1a372c;
+  color: #eef4f0;
+  border-color: var(--q-line);
+}
+
+.qt-tree-nara-bar.is-pop {
+  animation: qtBriefSwap .24s cubic-bezier(.22, 1.2, .36, 1);
+}
+
+.qt-tree-nara-bar img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1.5px solid #ebad57;
+  background: var(--q-surface);
+  flex: none;
+  animation: qtFloat 2.6s ease-in-out infinite;
+}
+
+.qt-tree-nara-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.qt-tree-nara-copy small {
+  display: block;
+  font-size: .66rem;
+  font-weight: 700;
+  color: #f4cc83;
+  letter-spacing: .03em;
+}
+
+.qt-tree-nara-copy span {
+  display: block;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #faf4e4;
+}
+
+@media (min-width: 901px) {
+  .qt-main--trail .qt-tree-stage {
+    flex: 1;
+    min-height: 0;
+    height: min(390px, calc(100svh - 300px));
+    width: auto;
+    max-width: 460px;
+    aspect-ratio: 460 / 440;
+  }
+}
+
+@media (max-width: 640px) {
+  .qt-trail-canvas-card {
+    padding: 36px 8px 10px;
+  }
+
+  .qt-tree-stage {
+    width: 100%;
+    aspect-ratio: 460 / 460;
+  }
+
+  .qt-tree-node .qt-node-medal,
+  .qt-tree-node.is-root .qt-node-medal {
+    width: 54px;
+    height: 54px;
+  }
+
+  .qt-tree-node.is-seal .qt-node-medal {
+    width: 62px;
+    height: 62px;
+  }
+
+  .qt-tree-caption {
+    width: 96px;
+    padding: 4px 5px;
+  }
+
+  .qt-tree-node.is-seal .qt-tree-caption {
+    width: 132px;
+  }
+
+  .qt-tree-caption strong {
+    font-size: .67rem;
+  }
+
+  .qt-tree-caption small {
+    font-size: .6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qt-tree-dash,
+  .qt-tree-power,
+  .qt-tree-node,
+  .qt-tree-node.is-selected .qt-node-ring,
+  .qt-tree-node.is-selected .qt-node-ring::after,
+  .qt-tree-nara-bar img,
+  .qt-tree-nara-bar.is-pop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
+   LANDSCAPE HORIZONTAL 7-POS SKILL TREE + FULL MATERIAL DOSSIER
+   ========================================================================= */
+.qt-main--trail {
+  width: min(100%, 1120px);
+  padding: 14px clamp(14px, 3vw, 24px) 32px;
+  overflow: visible;
+}
+
+.qt-trail-layout--landscape {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qt-trail-canvas-card--landscape {
+  padding: 14px 16px 12px;
+  gap: 10px;
+}
+
+.qt-landscape-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--q-line);
+}
+
+.qt-trail-canvas-meta-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--q-ink-2);
+}
+
+.qt-tier-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--q-muted);
+}
+
+.qt-trail-compass-rose--inline {
+  position: static;
+  opacity: .72;
+  flex: none;
+}
+
+.qt-tree-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 2px 6px;
+  scrollbar-width: thin;
+}
+
+.qt-tree-stage--landscape {
+  position: relative;
+  width: 100%;
+  min-width: 680px;
+  aspect-ratio: 920 / 420;
+  margin: 0 auto;
+}
+
+@media (min-width: 720px) {
+  .qt-tree-scroll {
+    overflow: visible;
+    padding: 4px 0 4px;
+  }
+
+  .qt-tree-stage--landscape {
+    min-width: 0;
+  }
+}
+
+.qt-tree-stage--landscape.is-settled .qt-tree-node,
+.qt-tree-stage--landscape.is-settled .qt-tree-power {
+  animation: none;
+}
+
+.qt-tree-tier-guides {
+  color: var(--q-line);
+}
+
+.qt-tree-node--h .qt-node-medal {
+  width: 54px;
+  height: 54px;
+}
+
+.qt-tree-node--h.is-root .qt-node-medal {
+  width: 60px;
+  height: 60px;
+}
+
+.qt-tree-node--h.is-seal .qt-node-medal {
+  width: 66px;
+  height: 66px;
+}
+
+.qt-tree-node--h .qt-tree-caption {
+  top: calc(100% + 5px);
+  width: 126px;
+  padding: 4px 6px;
+}
+
+.qt-tree-node--h.is-seal .qt-tree-caption {
+  width: 138px;
+}
+
+html[data-theme="dark"] .qt-country-trigger {
+  background: #173026;
+  border-color: #2e4e41;
+  color: #eef4f0;
+}
+
+html[data-theme="dark"] .qt-tree-node--h .qt-tree-caption {
+  background: #173026;
+  border-color: #2e4e41;
+}
+
+html[data-theme="dark"] .qt-tree-node--h.is-selected .qt-tree-caption {
+  background: #2b2414;
+  border-color: #ebad57;
+}
+
+/* 2-Column Material Study Deck + Full Country Dossier below the Landscape Tree */
+.qt-trail-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.qt-briefing-top-row {
+  display: grid;
+  grid-template-columns: 156px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.qt-briefing-photo--compact {
+  height: 112px;
+  border-radius: 11px;
+}
+
+.qt-study-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--q-line);
+  background: var(--q-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qt-study-kicker {
+  font-size: .74rem;
+  font-weight: 800;
+  color: var(--q-amber-ink);
+  letter-spacing: .02em;
+}
+
+.qt-study-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: .84rem;
+  line-height: 1.5;
+  color: var(--q-ink-2);
+}
+
+.qt-study-content p {
+  margin: 0;
+}
+
+.qt-study-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.qt-study-facts > div {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
+}
+
+.qt-study-facts small {
+  display: block;
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--q-muted);
+}
+
+.qt-study-facts strong {
+  display: block;
+  margin-top: 1px;
+  font-size: .82rem;
+  color: var(--q-ink);
+}
+
+.qt-study-phrase-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
+  border-left: 3px solid var(--q-amber);
+}
+
+.qt-study-phrase-row small {
+  display: block;
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--q-amber-ink);
+}
+
+.qt-study-phrase-row strong {
+  display: block;
+  font-size: .95rem;
+  color: var(--q-ink);
+}
+
+.qt-study-phrase-row span {
+  display: block;
+  font-size: .78rem;
+  color: var(--q-muted);
+}
+
+.qt-study-note {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--q-surface-alt);
+  border: 1px solid var(--q-line);
+  font-size: .8rem;
+}
+
+.qt-study-source {
+  font-size: .74rem;
+  color: var(--q-muted);
+}
+
+.qt-boss-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.qt-boss-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface);
+  font-size: .78rem;
+  color: var(--q-muted);
+}
+
+.qt-boss-checklist li span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--q-surface-alt);
+  font-size: .68rem;
+  font-weight: 800;
+  flex: none;
+}
+
+.qt-boss-checklist li.is-done {
+  border-color: rgb(19 111 80 / .42);
+  background: var(--q-emerald-bg);
+  color: var(--q-ink);
+}
+
+.qt-boss-checklist li.is-done span {
+  background: var(--q-emerald);
+  color: #ffffff;
+}
+
+.qt-briefing-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.qt-briefing-cta-row .qt-btn-primary {
+  flex: 1;
+}
+
+/* Right Column: Full Country Dossier Card */
+.qt-dossier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
+}
+
+.qt-dossier-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--q-line);
+}
+
+.qt-dossier-kicker {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--q-amber-ink);
+}
+
+.qt-dossier-head h3 {
+  margin: 2px 0 0;
+  font: 400 1.48rem/1.08 var(--serif);
+  color: var(--q-ink);
+}
+
+.qt-dossier-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qt-dossier-tab {
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--q-line);
+  background: var(--q-bg);
+  color: var(--q-ink-2);
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.qt-dossier-tab:hover {
+  border-color: var(--q-amber);
+  color: var(--q-ink);
+}
+
+.qt-dossier-tab.is-active {
+  background: var(--q-forest);
+  border-color: var(--q-forest);
+  color: #faf4e4;
+}
+
+html[data-theme="dark"] .qt-dossier-tab.is-active {
+  color: #102019;
+}
+
+.qt-dossier-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: .85rem;
+  line-height: 1.54;
+  color: var(--q-ink-2);
+}
+
+.qt-dossier-lead,
+.qt-dossier-para {
+  margin: 0;
+}
+
+.qt-dossier-etiquette {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--q-surface-alt);
+  border-left: 3px solid var(--q-emerald);
+}
+
+.qt-dossier-etiquette small {
+  display: block;
+  font-size: .7rem;
+  font-weight: 800;
+  color: var(--q-emerald);
+  margin-bottom: 3px;
+}
+
+.qt-dossier-etiquette p {
+  margin: 0;
+  font-size: .84rem;
+  color: var(--q-ink);
+}
+
+.qt-dossier-story {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: var(--q-bg);
+  border: 1px solid var(--q-line);
+}
+
+.qt-dossier-story small {
+  display: block;
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--q-amber-ink);
+}
+
+.qt-dossier-story h4 {
+  margin: 2px 0 5px;
+  font: 400 1.24rem/1.12 var(--serif);
+  color: var(--q-ink);
+}
+
+.qt-dossier-story p {
+  margin: 0;
+  font-size: .83rem;
+  line-height: 1.52;
+  color: var(--q-ink-2);
+}
+
+/* =========================================================================
+   FULL-VIEWPORT ZERO-SCROLL PANORAMIC LANDSCAPE TREE + COUNTRY SCENERY + DRAWER
+   ========================================================================= */
+.dash-view--quest:has(.qt-shell--locked) {
+  height: calc(100svh - var(--topbar-h, 58px));
+  max-height: calc(100svh - var(--topbar-h, 58px));
+  min-height: 0;
+  overflow: hidden;
+}
+
+.qt-shell--locked {
+  height: calc(100svh - var(--topbar-h, 58px));
+  max-height: calc(100svh - var(--topbar-h, 58px));
+  min-height: 0;
+  overflow: hidden;
+}
+
+.qt-shell--locked .qt-main--trail {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 8px clamp(10px, 1.8vw, 20px) 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  overflow: hidden;
+}
+
+.qt-trail-panorama-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow: hidden;
+}
+
+.qt-panorama-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface);
+  box-shadow: var(--q-shadow-sm);
+  overflow: hidden;
+}
+
+.qt-panorama-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--q-line);
+  background: var(--q-surface);
+  z-index: 5;
+}
+
+.qt-panorama-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.qt-panorama-thumb {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--q-line);
+  flex: none;
+}
+
+.qt-panorama-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qt-panorama-title-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.qt-panorama-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+}
+
+.qt-panorama-title-row h1 {
+  margin: 0;
+  font: 400 clamp(1.15rem, 1.7vw, 1.48rem)/1.05 var(--serif);
+  color: var(--q-ink);
+  white-space: nowrap;
+}
+
+.qt-panorama-meta {
+  font-size: .74rem;
+  color: var(--q-muted);
+  white-space: nowrap;
+}
+
+.qt-panorama-meta strong {
+  color: var(--q-amber-ink);
+}
+
+.qt-panorama-subrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qt-stars-row--compact {
+  margin: 0;
+  gap: 3px;
+}
+
+.qt-stars-row--compact .qt-star svg {
+  width: 12px;
+  height: 12px;
+}
+
+.qt-stars-row--compact .qt-stars-num {
+  font-size: .72rem;
+  margin-left: 4px;
+}
+
+.qt-panorama-scenery-tag {
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--q-ink-2);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--q-surface-alt);
+  border: 1px solid var(--q-line);
+  white-space: nowrap;
+}
+
+.qt-panorama-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.qt-banner-basics--compact {
+  min-height: 34px;
+  padding: 5px 11px;
+  font-size: .78rem;
+}
+
+/* Full-Bleed Top-Down Map Terrain + Asphalt Road Network + 2.5D Roadside Landmarks */
+.qt-panorama-viewport {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #e5eadb;
+}
+
+.qt-panorama-theme-japan .qt-panorama-viewport,
+.qt-panorama-theme-korea .qt-panorama-viewport,
+.qt-panorama-theme-east-china .qt-panorama-viewport {
+  background: #e4eadc;
+}
+
+.qt-panorama-theme-sea-maritime .qt-panorama-viewport,
+.qt-panorama-theme-sea-mainland .qt-panorama-viewport {
+  background: #dde8d8;
+}
+
+.qt-panorama-theme-west-asia .qt-panorama-viewport,
+.qt-panorama-theme-south-asia .qt-panorama-viewport {
+  background: #ece3cc;
+}
+
+.qt-panorama-theme-central-asia .qt-panorama-viewport,
+.qt-panorama-theme-caucasus .qt-panorama-viewport {
+  background: #e7e7d8;
+}
+
+html[data-theme="dark"] .qt-panorama-viewport {
+  background: #142720 !important;
+}
+
+/* =========================================================================
+   ROUTE-66-INSPIRED 2D ILLUSTRATED PANORAMIC ROAD-TRIP MAP (UNIFIED 16:9 WORLD)
+   ========================================================================= */
+.qt-route-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+
+.qt-route-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+  transition: filter .25s ease;
+}
+
+.qt-route-art-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 48%, transparent 58%, rgb(24 44 36 / .2) 100%),
+    linear-gradient(180deg, rgb(250 244 228 / .08) 0%, transparent 16%, transparent 82%, rgb(18 36 28 / .22) 100%);
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .qt-route-art-img {
+  filter: brightness(.62) contrast(1.08) saturate(.88) hue-rotate(-5deg);
+}
+
+html[data-theme="dark"] .qt-route-art-vignette {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgb(16 40 34 / .12) 45%, rgb(8 20 16 / .62) 100%),
+    linear-gradient(180deg, rgb(10 24 19 / .38) 0%, transparent 25%, transparent 76%, rgb(8 18 15 / .56) 100%);
+}
+
+/* Luminous Route-66 Expedition GPS Trail (floats cleanly over illustrated asphalt!) */
+.qt-roads-svg--r66 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.qt-r66-track-halo {
+  stroke: rgb(16 34 28 / .34);
+  stroke-width: 11px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qt-r66-track-core {
+  stroke: rgb(250 242 220 / .36);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qt-r66-seg-halo {
+  stroke: transparent;
+  stroke-width: 13px;
+  stroke-linecap: round;
+  transition: stroke .22s ease;
+}
+
+.qt-r66-seg-dash {
+  stroke: rgb(255 247 224 / .86);
+  stroke-width: 2.6px;
+  stroke-dasharray: 9 11;
+  stroke-linecap: round;
+  transition: stroke .2s ease, stroke-width .2s ease;
+}
+
+.qt-road-edge.is-active .qt-r66-seg-halo {
+  stroke: rgb(242 184 78 / .48);
+}
+
+.qt-road-edge.is-active .qt-r66-seg-dash {
+  stroke: #ffd47a;
+  stroke-width: 3.4px;
+  animation: qtDashFlow 1.35s linear infinite;
+}
+
+.qt-road-edge.is-completed .qt-r66-seg-halo {
+  stroke: rgb(19 111 80 / .42);
+}
+
+.qt-r66-seg-done {
+  stroke: #39d69c;
+  stroke-width: 4.5px;
+  stroke-linecap: round;
+  opacity: .96;
+}
+
+html[data-theme="dark"] .qt-r66-track-halo {
+  stroke: rgb(6 16 13 / .62);
+}
+
+html[data-theme="dark"] .qt-r66-track-core {
+  stroke: rgb(235 173 87 / .28);
+}
+
+/* Gliding 2D Expedition Camper Vehicle along the Highway */
+.qt-route-cruiser {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgb(12 28 22 / .42));
+  transition: filter .2s ease;
+}
+
+.qt-route-cruiser .qt-cruiser-beam {
+  opacity: .16;
+  transition: opacity .25s ease;
+}
+
+html[data-theme="dark"] .qt-route-cruiser .qt-cruiser-beam {
+  opacity: .92;
+}
+
+.qt-route-cruiser.is-driving {
+  filter: drop-shadow(0 8px 14px rgb(12 28 22 / .55));
+}
+
+/* Route-66 Tactile Highway Stop Medallion Pins (centered DEAD-ON the painted road!) */
+.qt-panorama-stage .qt-tree-node--pano {
+  transform: translate(-50%, -50%);
+}
+
+.qt-panorama-stage .qt-tree-node--pano::before {
+  display: none;
+}
+
+.qt-panorama-stage .qt-tree-node--pano .qt-node-medal {
+  width: 52px;
+  height: 52px;
+  border: 2.5px solid #faf4e4;
+  box-shadow: 0 10px 22px rgb(12 28 22 / .42);
+}
+
+.qt-panorama-stage .qt-tree-node--pano.is-root .qt-node-medal {
+  width: 58px;
+  height: 58px;
+}
+
+.qt-panorama-stage .qt-tree-node--pano.is-seal .qt-node-medal {
+  width: 62px;
+  height: 62px;
+}
+
+.qt-panorama-stage .qt-tree-node--pano .qt-tree-caption {
+  top: calc(100% + 6px);
+  width: 126px;
+  padding: 4px 7px;
+  background: rgb(250 244 228 / .93);
+  backdrop-filter: blur(8px);
+  border-color: rgb(180 156 116 / .85);
+  box-shadow: 0 8px 18px rgb(12 28 22 / .32);
+}
+
+.qt-panorama-stage .qt-tree-node--pano.is-selected .qt-tree-caption {
+  background: rgb(252 238 205 / .98);
+  border-color: var(--q-amber);
+}
+
+html[data-theme="dark"] .qt-panorama-stage .qt-tree-node--pano .qt-tree-caption {
+  background: rgb(16 36 29 / .92);
+  border-color: rgb(74 128 106 / .78);
+}
+
+html[data-theme="dark"] .qt-panorama-stage .qt-tree-node--pano.is-selected .qt-tree-caption {
+  background: rgb(46 36 18 / .96);
+  border-color: #ebad57;
+}
+
+/* =========================================================================
+   UNIFIED TOPOGRAPHIC COUNTRY EXPEDITION MAP (GeoJSON + Elevation + Real Photos)
+   ========================================================================= */
+/* =========================================================================
+   ZOOMED-IN HORIZONTAL PHOTO-PANORAMA WORLD + PROGRESSIVE CLOUD FOG-OF-WAR
+   ========================================================================= */
+.qt-pan-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #172a22;
+}
+
+.qt-pan-scroll {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.qt-pan-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.qt-pan-scroll.is-dragging {
+  cursor: grabbing;
+}
+
+.qt-pan-world {
+  position: relative;
+  height: 100%;
+  min-height: 100%;
+}
+
+.qt-pan-world.is-settled .qt-tree-node {
+  animation: none;
+}
+
+/* Seamless 1080p Real Country Photo Panorama Strip */
+.qt-pan-photo-strip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.qt-pan-photo-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.qt-pan-photo-panel.is-first {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 82%, transparent 100%);
+}
+
+.qt-pan-photo-panel.is-last {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+}
+
+.qt-pan-photo-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.06) contrast(1.03);
+}
+
+html[data-theme="dark"] .qt-pan-photo-panel img {
+  filter: brightness(.62) contrast(1.12) saturate(.92);
+}
+
+.qt-pan-photo-grade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(18 36 28 / .24) 0%, transparent 24%, transparent 72%, rgb(14 30 24 / .42) 100%),
+    linear-gradient(90deg, rgb(16 34 26 / .18) 0%, transparent 6%, transparent 94%, rgb(16 34 26 / .18) 100%);
+}
+
+html[data-theme="dark"] .qt-pan-photo-grade {
+  background:
+    linear-gradient(180deg, rgb(8 20 16 / .46) 0%, rgb(12 28 22 / .12) 30%, rgb(12 28 22 / .18) 70%, rgb(8 18 14 / .62) 100%);
+}
+
+/* Sweeping Zoomed-In Charcoal Asphalt Highway across 2760px World */
+.qt-pan-road-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.qt-pan-road-shadow {
+  stroke: rgb(8 20 16 / .46);
+  stroke-width: 34px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateY(4px);
+}
+
+.qt-pan-road-curb {
+  stroke: #f0e5cc;
+  stroke-width: 28px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qt-pan-road-bed {
+  stroke: #2a363a;
+  stroke-width: 20px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qt-pan-road-glow {
+  stroke: transparent;
+  stroke-width: 20px;
+  stroke-linecap: round;
+  transition: stroke .22s ease;
+}
+
+.qt-pan-road-dash {
+  stroke: rgb(252 246 228 / .85);
+  stroke-width: 2.4px;
+  stroke-dasharray: 10 12;
+  stroke-linecap: round;
+}
+
+.qt-road-edge.is-active .qt-pan-road-glow {
+  stroke: rgb(244 190 112 / .22);
+}
+
+.qt-road-edge.is-active .qt-pan-road-dash {
+  stroke: #f8cc6e;
+  stroke-width: 3.2px;
+  animation: qtDashFlow 1.3s linear infinite;
+}
+
+.qt-road-edge.is-completed .qt-pan-road-glow {
+  stroke: rgb(25 140 98 / .28);
+}
+
+.qt-pan-road-done {
+  stroke: #3ad49a;
+  stroke-width: 4.6px;
+  stroke-linecap: round;
+}
+
+html[data-theme="dark"] .qt-pan-road-curb {
+  stroke: #496c5d;
+}
+
+html[data-theme="dark"] .qt-pan-road-bed {
+  stroke: #172326;
+}
+
+/* Expedition Camper on Zoomed Highway */
+.qt-pan-cruiser {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgb(8 20 16 / .48));
+}
+
+.qt-pan-cruiser .qt-cruiser-beam {
+  opacity: .16;
+  transition: opacity .25s ease;
+}
+
+html[data-theme="dark"] .qt-pan-cruiser .qt-cruiser-beam {
+  opacity: .95;
+}
+
+/* Zoomed-In Interactive Pos Medallions & Cloud-Veiled Locked Stops */
+.qt-pan-world .qt-tree-node--pan {
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.qt-pan-world .qt-tree-node--pan::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 82px;
+  height: 82px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #2a363a;
+  border: 4px solid #f0e5cc;
+  box-shadow: 0 8px 18px rgb(8 20 16 / .42);
+  z-index: -1;
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .qt-pan-world .qt-tree-node--pan::before {
+  background: #172326;
+  border-color: #496c5d;
+}
+
+.qt-pan-world .qt-tree-node--pan .qt-node-medal {
+  width: 60px;
+  height: 60px;
+  border: 2.5px solid #faf4e4;
+  box-shadow: 0 10px 22px rgb(8 20 16 / .45);
+}
+
+.qt-pan-world .qt-tree-node--pan.is-root .qt-node-medal {
+  width: 66px;
+  height: 66px;
+}
+
+.qt-pan-world .qt-tree-node--pan.is-seal .qt-node-medal {
+  width: 72px;
+  height: 72px;
+}
+
+.qt-pan-world .qt-tree-node--pan .qt-tree-caption {
+  top: calc(100% + 12px);
+  width: 158px;
+  padding: 5px 9px;
+  background: rgb(250 244 228 / .96);
+  backdrop-filter: blur(8px);
+  border-color: rgb(180 156 116 / .85);
+  box-shadow: 0 8px 20px rgb(8 20 16 / .32);
+}
+
+.qt-pan-world .qt-tree-node--pan.is-selected .qt-tree-caption {
+  background: rgb(252 238 205 / .99);
+  border-color: var(--q-amber);
+}
+
+html[data-theme="dark"] .qt-pan-world .qt-tree-node--pan .qt-tree-caption {
+  background: rgb(16 36 29 / .94);
+  border-color: rgb(74 128 106 / .78);
+}
+
+html[data-theme="dark"] .qt-pan-world .qt-tree-node--pan.is-selected .qt-tree-caption {
+  background: rgb(46 36 18 / .98);
+  border-color: #ebad57;
+}
+
+/* Cloud-covered locked stops stay softly recessed behind the volumetric cloud wall */
+.qt-pan-world .qt-tree-node--pan.is-clouded {
+  z-index: 4;
+  opacity: .72;
+}
+
+.qt-pan-world .qt-tree-node--pan.is-clouded .qt-tree-caption {
+  opacity: .92;
+}
+
+/* Volumetric Drifting Cloud Wall Canvas (sits ABOVE locked stops & right-hand terrain!) */
+.qt-pan-cloud-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+  display: block;
+}
+
+/* Sleek Floating Left/Right Horizontal Pan Controls & Hint Ribbon */
+.qt-pan-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgb(250 244 228 / .55);
+  background: rgb(18 41 34 / .74);
+  color: #faf4e4;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgb(8 20 16 / .34);
+  transition: transform .16s ease, background .16s ease;
+}
+
+.qt-pan-arrow:hover {
+  background: var(--q-forest);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.qt-pan-arrow--left {
+  left: 14px;
+}
+
+.qt-pan-arrow--right {
+  right: 14px;
+}
+
+.qt-pan-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgb(18 41 34 / .78);
+  border: 1px solid rgb(250 244 228 / .22);
+  color: #faf4e4;
+  font-size: .74rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.qt-topo-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.qt-topo-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.qt-topo-stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+}
+
+.qt-topo-stage.is-settled .qt-tree-node {
+  animation: none;
+}
+
+.qt-topo-stage .qt-tree-node--pano {
+  transform: translate(-50%, -50%);
+}
+
+.qt-topo-stage .qt-tree-node--pano::before {
+  display: none;
+}
+
+.qt-topo-stage .qt-tree-node--pano .qt-node-medal {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #faf4e4;
+  box-shadow: 0 6px 14px rgb(12 28 22 / .32);
+}
+
+.qt-topo-stage .qt-tree-node--pano.is-root .qt-node-medal {
+  width: 42px;
+  height: 42px;
+}
+
+.qt-topo-stage .qt-tree-node--pano.is-seal .qt-node-medal {
+  width: 46px;
+  height: 46px;
+}
+
+.qt-topo-stage .qt-tree-node--pano .qt-node-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.qt-topo-stage .qt-tree-node--pano .qt-node-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.qt-topo-stage .qt-tree-node--pano .qt-node-badge {
+  width: 18px;
+  height: 18px;
+  font-size: .58rem;
+  top: -3px;
+  right: -3px;
+}
+
+.qt-topo-stage .qt-tree-node--pano .qt-tree-caption {
+  top: calc(100% + 6px);
+  width: 112px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  background: rgb(250 244 228 / .94);
+  backdrop-filter: blur(8px);
+  border-color: rgb(180 156 116 / .85);
+  box-shadow: 0 5px 12px rgb(12 28 22 / .22);
+}
+
+.qt-topo-stage .qt-tree-node--pano.is-seal .qt-tree-caption {
+  width: 124px;
+}
+
+.qt-topo-stage .qt-tree-node--pano .qt-tree-caption strong {
+  font-size: .68rem;
+}
+
+.qt-topo-stage .qt-tree-node--pano .qt-tree-caption small {
+  font-size: .59rem;
+}
+
+.qt-topo-stage .qt-tree-node--pano[data-cap-pos="right"] .qt-tree-caption {
+  top: 50%;
+  left: calc(100% + 9px);
+  transform: translateY(-50%);
+  text-align: left;
+}
+
+.qt-topo-stage .qt-tree-node--pano[data-cap-pos="left"] .qt-tree-caption {
+  top: 50%;
+  left: auto;
+  right: calc(100% + 9px);
+  transform: translateY(-50%);
+  text-align: right;
+}
+
+.qt-topo-stage .qt-tree-node--pano[data-cap-pos="top"] .qt-tree-caption {
+  top: auto;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.qt-topo-stage .qt-tree-node--pano.is-selected .qt-tree-caption {
+  background: rgb(252 238 205 / .98);
+  border-color: var(--q-amber);
+}
+
+html[data-theme="dark"] .qt-topo-stage .qt-tree-node--pano .qt-tree-caption {
+  background: rgb(16 36 29 / .92);
+  border-color: rgb(74 128 106 / .78);
+}
+
+html[data-theme="dark"] .qt-topo-stage .qt-tree-node--pano.is-selected .qt-tree-caption {
+  background: rgb(46 36 18 / .96);
+  border-color: #ebad57;
+}
+
+/* Floating Authentic Photo Postcard Preview (Pinned in Top-Right Margin — Zero Overlap!) */
+.qt-topo-postcard {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 5;
+  width: 196px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgb(250 244 228 / .94);
+  border: 1px solid rgb(186 164 124 / .8);
+  box-shadow: 0 10px 24px rgb(16 36 28 / .18);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  transform: rotate(1.1deg);
+  transition: transform .2s ease;
+}
+
+html[data-theme="dark"] .qt-topo-postcard {
+  background: rgb(16 36 29 / .92);
+  border-color: rgb(66 114 95 / .72);
+  box-shadow: 0 12px 28px rgb(0 0 0 / .44);
+}
+
+.qt-topo-postcard-media {
+  position: relative;
+  height: 86px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--q-line);
+}
+
+.qt-topo-postcard-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qt-topo-postcard-tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgb(18 41 34 / .84);
+  color: #faf4e4;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.qt-topo-postcard-copy {
+  padding: 7px 10px 8px;
+}
+
+.qt-topo-postcard-copy strong {
+  display: block;
+  font: 400 .92rem/1.12 var(--serif);
+  color: var(--q-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qt-topo-postcard-copy small {
+  display: block;
+  margin-top: 2px;
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--q-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 960px) {
+  .qt-topo-postcard {
+    display: none;
+  }
+}
+
+.qt-terrain-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.qt-ter-patch-a {
+  fill: rgb(92 128 96 / .12);
+}
+
+.qt-ter-patch-b {
+  fill: rgb(120 132 94 / .11);
+}
+
+.qt-panorama-theme-west-asia .qt-ter-patch-a,
+.qt-panorama-theme-south-asia .qt-ter-patch-a {
+  fill: rgb(188 158 108 / .16);
+}
+
+.qt-panorama-theme-west-asia .qt-ter-patch-b,
+.qt-panorama-theme-south-asia .qt-ter-patch-b {
+  fill: rgb(164 136 90 / .13);
+}
+
+.qt-ter-river-bank {
+  stroke: rgb(224 214 188 / .85);
+  stroke-width: 44px;
+  stroke-linecap: round;
+}
+
+.qt-ter-river {
+  stroke: rgb(118 176 178 / .58);
+  stroke-width: 28px;
+  stroke-linecap: round;
+}
+
+.qt-ter-plaza {
+  fill: rgb(238 231 212 / .72);
+  stroke: rgb(190 179 152 / .45);
+  stroke-width: 1.5px;
+}
+
+.qt-ter-contour {
+  stroke: rgb(98 116 98 / .15);
+  stroke-width: 1.2px;
+  stroke-dasharray: 5 8;
+}
+
+html[data-theme="dark"] .qt-ter-patch-a {
+  fill: rgb(42 94 74 / .24);
+}
+
+html[data-theme="dark"] .qt-ter-patch-b {
+  fill: rgb(28 70 55 / .26);
+}
+
+html[data-theme="dark"] .qt-ter-river-bank {
+  stroke: rgb(32 62 51 / .75);
+}
+
+html[data-theme="dark"] .qt-ter-river {
+  stroke: rgb(42 126 128 / .5);
+}
+
+html[data-theme="dark"] .qt-ter-plaza {
+  fill: rgb(26 53 43 / .76);
+  stroke: rgb(68 114 95 / .36);
+}
+
+html[data-theme="dark"] .qt-ter-contour {
+  stroke: rgb(148 192 172 / .12);
+}
+
+/* Road + Interactive 7-Pos Coordinate Layer */
+.qt-panorama-scroll {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.qt-panorama-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.qt-panorama-stage.is-settled .qt-tree-node,
+.qt-panorama-stage.is-settled .qt-asphalt-done {
+  animation: none;
+}
+
+.qt-roads-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Real Charcoal Asphalt Highway + Stone Sidewalk Curbs + Crisp Road Lane Dashes */
+.qt-asphalt-shadow {
+  stroke: rgb(18 35 30 / .22);
+  stroke-width: 34px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateY(3px);
+}
+
+.qt-asphalt-curb {
+  stroke: #d4c8ae;
+  stroke-width: 30px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qt-asphalt-surface {
+  stroke: #344044;
+  stroke-width: 22px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qt-asphalt-edge-glow {
+  stroke: transparent;
+  stroke-width: 22px;
+  stroke-linecap: round;
+  transition: stroke .2s ease;
+}
+
+.qt-asphalt-dash {
+  stroke: rgb(248 242 224 / .86);
+  stroke-width: 2.2px;
+  stroke-dasharray: 9 11;
+  stroke-linecap: round;
+  transition: stroke .2s ease, stroke-width .2s ease;
+}
+
+.qt-road-edge.is-active .qt-asphalt-edge-glow {
+  stroke: rgb(235 173 87 / .18);
+}
+
+.qt-road-edge.is-active .qt-asphalt-dash {
+  stroke: #f6c468;
+  stroke-width: 3px;
+  animation: qtDashFlow 1.4s linear infinite;
+}
+
+.qt-road-edge.is-completed .qt-asphalt-edge-glow {
+  stroke: rgb(19 111 80 / .24);
+}
+
+.qt-asphalt-done {
+  stroke: #34c38f;
+  stroke-width: 4.2px;
+  stroke-linecap: round;
+  opacity: .95;
+}
+
+html[data-theme="dark"] .qt-asphalt-shadow {
+  stroke: rgb(0 0 0 / .45);
+}
+
+html[data-theme="dark"] .qt-asphalt-curb {
+  stroke: #4c6c5f;
+}
+
+html[data-theme="dark"] .qt-asphalt-surface {
+  stroke: #1b282b;
+}
+
+html[data-theme="dark"] .qt-asphalt-dash {
+  stroke: rgb(225 236 228 / .65);
+}
+
+html[data-theme="dark"] .qt-road-edge.is-active .qt-asphalt-dash {
+  stroke: #f7c76e;
+}
+
+html[data-theme="dark"] .qt-asphalt-done {
+  stroke: #52d6a6;
+}
+
+/* 2.5D Iconic Roadside Landmarks Layer (Undistorted & Grounded Next to Roads!) */
+.qt-landmarks-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.qt-landmark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgb(18 41 34 / .16));
+  transition: transform .25s ease;
+}
+
+.qt-landmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qt-landmark.is-hero {
+  z-index: 2;
+  filter: drop-shadow(0 8px 14px rgb(18 41 34 / .24));
+}
+
+.qt-landmark.is-hero::before,
+.qt-landmark.is-medium::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 112%;
+  height: 36%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgb(244 237 219 / .68);
+  border: 1px solid rgb(186 173 145 / .46);
+  z-index: -1;
+}
+
+html[data-theme="dark"] .qt-landmark.is-hero::before,
+html[data-theme="dark"] .qt-landmark.is-medium::before {
+  background: rgb(28 56 46 / .72);
+  border-color: rgb(72 118 99 / .38);
+}
+
+.qt-landmark.is-prop {
+  opacity: .94;
+}
+
+html[data-theme="dark"] .qt-landmark {
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / .48)) brightness(.92) contrast(1.06);
+}
+
+/* Roundabout asphalt plaza ring underneath every interactive Pos node */
+.qt-tree-node--pano::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78px;
+  height: 78px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #344044;
+  border: 4px solid #d4c8ae;
+  box-shadow: 0 5px 12px rgb(18 35 30 / .28);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.qt-tree-node--pano.is-root::before {
+  width: 84px;
+  height: 84px;
+}
+
+.qt-tree-node--pano.is-seal::before {
+  width: 90px;
+  height: 90px;
+}
+
+html[data-theme="dark"] .qt-tree-node--pano::before {
+  background: #1b282b;
+  border-color: #4c6c5f;
+  box-shadow: 0 6px 14px rgb(0 0 0 / .48);
+}
+
+.qt-tree-node--pano .qt-node-medal {
+  width: 56px;
+  height: 56px;
+  box-shadow: 0 6px 14px rgb(18 41 34 / .26);
+}
+
+.qt-tree-node--pano.is-root .qt-node-medal {
+  width: 62px;
+  height: 62px;
+}
+
+.qt-tree-node--pano.is-seal .qt-node-medal {
+  width: 68px;
+  height: 68px;
+}
+
+.qt-tree-node--pano .qt-tree-caption {
+  top: calc(100% + 10px);
+  width: 136px;
+  padding: 4px 7px;
+  box-shadow: 0 6px 14px rgb(18 41 34 / .18);
+}
+
+.qt-tree-node--pano.is-seal .qt-tree-caption {
+  width: 146px;
+}
+
+/* Compact Bottom Expedition Dock (Inside Zero-Scroll 100svh Frame) */
+.qt-panorama-dock {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 14px;
+  border-radius: 16px;
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
+  box-shadow: var(--q-shadow-sm);
+}
+
+.qt-dock-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.qt-dock-nara {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1.5px solid var(--q-amber);
+  background: var(--q-surface-alt);
+  flex: none;
+}
+
+.qt-dock-thumb {
+  width: 54px;
+  height: 42px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--q-line);
+  flex: none;
+}
+
+.qt-dock-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qt-dock-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.qt-dock-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.qt-dock-step {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--q-amber-ink);
+}
+
+.qt-dock-xp {
+  font-size: .68rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--q-amber-bg);
+  color: var(--q-amber-ink);
+  border: 1px solid rgb(176 111 24 / .28);
+}
+
+.qt-dock-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+.qt-dock-title-row strong {
+  font: 400 1.08rem/1.1 var(--serif);
+  color: var(--q-ink);
+  white-space: nowrap;
+  flex: none;
+}
+
+.qt-dock-sep {
+  color: var(--q-line);
+  flex: none;
+}
+
+.qt-dock-title-row p {
+  margin: 0;
+  font-size: .8rem;
+  color: var(--q-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qt-dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.qt-dock-study-btn,
+.qt-dock-play-btn,
+.qt-dock-next-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: .84rem;
+  white-space: nowrap;
+}
+
+/* Slide-Over Material & Full Country Dossier Drawer */
+.qt-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 118;
+  background: rgb(12 27 22 / .48);
+  backdrop-filter: blur(4px);
+  animation: qtFadeIn .18s ease;
+}
+
+.qt-material-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  width: min(560px, 94vw);
+  background: var(--q-surface);
+  border-left: 1px solid var(--q-line);
+  box-shadow: -16px 0 42px rgb(10 24 19 / .28);
+  display: flex;
+  flex-direction: column;
+  animation: qtDrawerIn .24s cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes qtDrawerIn {
+  from { transform: translateX(28px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.qt-drawer-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 13px;
+  border-bottom: 1px solid var(--q-line);
+  background: var(--q-surface);
+}
+
+.qt-drawer-head h2 {
+  margin: 3px 0 0;
+  font: 400 1.44rem/1.08 var(--serif);
+  color: var(--q-ink);
+}
+
+.qt-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qt-dossier-card--drawer {
+  padding: 14px;
+  background: var(--q-bg);
+}
+
+.qt-drawer-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--q-line);
+  background: var(--q-surface);
+}
+
+/* Mobile / Narrow Viewport: keep landscape scrollable inside canvas, never page overflow */
+@media (max-width: 900px) {
+  .qt-panorama-meta,
+  .qt-panorama-scenery-tag,
+  .qt-dock-thumb,
+  .qt-dock-sep,
+  .qt-dock-title-row p {
+    display: none;
+  }
+
+  .qt-panorama-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+  }
+
+  .qt-panorama-stage {
+    min-width: 860px;
+  }
+}
+
+@media (max-width: 640px) {
+  .qt-panorama-dock {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .qt-dock-actions {
+    width: 100%;
+  }
+
+  .qt-dock-actions > button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .qt-banner-basics--compact span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qt-road-edge.is-active .qt-asphalt-dash,
+  .qt-material-drawer,
+  .qt-drawer-backdrop {
+    animation: none !important;
   }
 }

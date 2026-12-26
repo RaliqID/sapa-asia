@@ -1569,6 +1569,9 @@ function bootDashboard() {
     onOpenDesk() {
       setView('desk', { focus: true });
     },
+    onStartTour() {
+      naraTour.startQuestTour();
+    },
   });
 
   function openSidebarForTour() {
@@ -1605,12 +1608,17 @@ function bootDashboard() {
       if (state.view !== 'expedition') setView('expedition', { fromHistory: true });
       expeditionArchive.openOverview();
     },
+    ensureQuestLobby: () => {
+      if (state.view !== 'quest') setView('quest', { fromHistory: true });
+      questController.ensureLobby();
+    },
     openSidebarForTour,
     closeSidebarForTour,
   });
   window.__sapaStartNaraTour = () => naraTour.start({ force: true });
   window.__sapaStartDeskTour = () => naraTour.startDeskTour({ force: true });
   window.__sapaStartExpeditionTour = () => naraTour.startExpeditionTour();
+  window.__sapaStartQuestTour = () => naraTour.startQuestTour();
 
   let activeViewAnims = [];
   let viewTransitionTimer = 0;
