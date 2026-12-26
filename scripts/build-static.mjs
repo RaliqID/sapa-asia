@@ -39,6 +39,8 @@ const landingFiles = [
   'world-atmosphere.mjs',
   'world-ecosystem.mjs',
   'holiday-santa-3d.mjs',
+  'holiday-snow-3d.mjs',
+  'world-celestial-3d.mjs',
   'world-country-geometry.mjs',
   'expedition-table.mjs',
   'expedition-data.mjs',

@@ -1,5 +1,5 @@
 import {
-  ACESFilmicToneMapping, BufferGeometry, CylinderGeometry, DirectionalLight, DoubleSide,
+  ACESFilmicToneMapping, BufferGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide,
   Float32BufferAttribute, Fog, Group, HemisphereLight, LineBasicMaterial, LineSegments,
   MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera,
   Raycaster, RingGeometry, Scene, ShapeUtils, SphereGeometry, SRGBColorSpace, TextureLoader,
@@ -9,6 +9,8 @@ import { coastSignature, terrainCaps } from './vendor/asia-relief-cap.mjs';
 import { createCloudBank, createExpeditionPlane, createPropellerAudio } from './world-atmosphere.mjs';
 import { createLivingEcosystem } from './world-ecosystem.mjs';
 import { createHolidaySanta3D } from './holiday-santa-3d.mjs';
+import { createHolidaySnow3D } from './holiday-snow-3d.mjs';
+import { createCelestialSystem3D } from './world-celestial-3d.mjs';
 import { countrySilhouette, createCountryIndex, createSurfaceSampler, unwrapLongitude } from './world-country-geometry.mjs';
 
 const countriesUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.url);
@@ -163,30 +165,22 @@ function shoreDirection(ring, index, orientation) {
   return [-orientation * dz / length, orientation * dx / length];
 }
 
-function cliffColumn(rings, ringIndex, index, depth, modelHeight, orientation) {
+function cliffColumn(rings, ringIndex, index, depth, modelHeight) {
   const ring = rings[ringIndex];
   const [x, z] = ring[index];
-  const [dx, dz] = shoreDirection(ring, index, orientation);
   const [longitude, latitude] = unproject(x, z);
   const coastY = modelHeight(longitude, latitude);
-  let inset = Math.min(0.08, depth * 0.18);
-  for (const fraction of [0.5, 1]) {
-    if (landContains(x + dx * inset * fraction, z + dz * inset * fraction, rings)) continue;
-    inset = 0;
-    break;
-  }
   const footing = -depth;
   return sectionLevels.map(t => {
-    const shrink = inset * t;
     const y = MathUtils.lerp(coastY, footing, t);
-    return [x + dx * shrink, y, z + dz * shrink];
+    return [x, y, z];
   });
 }
 
 function cliffColor(t) {
-  const r = MathUtils.lerp(0.30, 0.13, t);
-  const g = MathUtils.lerp(0.38, 0.21, t);
-  const b = MathUtils.lerp(0.34, 0.18, t);
+  const r = MathUtils.lerp(0.56, 0.22, t);
+  const g = MathUtils.lerp(0.59, 0.29, t);
+  const b = MathUtils.lerp(0.52, 0.25, t);
   return [r, g, b];
 }
 
@@ -197,8 +191,7 @@ function appendCliff(output, rings, depth, modelHeight) {
       const [bx, bz] = ring[(i + 1) % ring.length];
       return sum + x * bz - bx * z;
     }, 0);
-    const orientation = (Math.sign(area) || 1) * (ringIndex ? -1 : 1);
-    const columns = ring.map((_, i) => cliffColumn(rings, ringIndex, i, depth, modelHeight, orientation));
+    const columns = ring.map((_, i) => cliffColumn(rings, ringIndex, i, depth, modelHeight));
     floor.push(columns.map(column => column.at(-1)));
     const start = output.positions.length / 3;
     let perimeter = 0;
@@ -247,9 +240,8 @@ function terrainGeometry(islands, modelHeight, elevation, elevationBounds) {
     throw new Error('Garis pantai dan permukaan Asia tidak cocok.');
   }
   for (const [islandIndex, rings] of ringsList.entries()) {
-    const [west, south, east, north] = shapeBounds(rings[0]);
-    const span = (east - west) + (north - south);
-    const depth = MathUtils.clamp(0.18 + span * 0.012, 0.20, 0.44);
+    // Sleek uniform architectural relief plinth shared across the continent and every island
+    const depth = 0.02;
     appendLand(land, rings, terrainCaps[islandIndex], modelHeight, elevation, elevationBounds);
     appendCliff(rock, rings, depth, modelHeight);
   }
@@ -356,13 +348,99 @@ float pNoise(vec2 p) {
 }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 {
-  float band = pNoise(vec2((vPlinthPos.x + vPlinthPos.z) * 2.2, vPlinthPos.y * 18.0));
-  float fine = pNoise(vec2((vPlinthPos.x - vPlinthPos.z) * 14.0, vPlinthPos.y * 28.0));
-  float stoneShift = (band - 0.5) * 0.06 + (fine - 0.5) * 0.035;
-  diffuseColor.rgb = clamp(diffuseColor.rgb + vec3(stoneShift, stoneShift * 0.96, stoneShift * 0.88), 0.0, 1.0);
+  float band = pNoise(vec2((vPlinthPos.x + vPlinthPos.z) * 1.4, vPlinthPos.y * 26.0));
+  float stoneShift = (band - 0.5) * 0.032;
+  diffuseColor.rgb = clamp(diffuseColor.rgb + vec3(stoneShift, stoneShift * 0.97, stoneShift * 0.90), 0.0, 1.0);
 }`);
   };
   material.customProgramCacheKey = () => 'sapa-asia-plinth-detail-v1';
+}
+
+function applyContinentSnowShader(material) {
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', `#include <common>
+varying vec3 vSnowPos;
+varying vec3 vSnowNormal;
+float svHash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float svNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(svHash(i), svHash(i + vec2(1.0, 0.0)), u.x),
+    mix(svHash(i + vec2(0.0, 1.0)), svHash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+vSnowPos = position;
+vSnowNormal = normalize(normal);
+{
+  // True 3D snow blanket thickness lifting snowy northern tundra & mountain ridges smoothly
+  float svBroad = svNoise(position.xz * 0.42 + vec2(3.1, -1.4)) * 0.65
+    + svNoise(position.xz * 1.15 + vec2(-2.2, 4.7)) * 0.35;
+  float svElev = smoothstep(0.28, 0.72, position.y);
+  float svNorth = smoothstep(0.2, -5.2, position.z);
+  float svSlope = smoothstep(0.45, 0.88, vSnowNormal.y);
+  float svDepth = clamp(max(svElev * 1.12, svNorth * 0.92) + (svBroad - 0.46) * 0.48, 0.0, 1.0);
+  svDepth = smoothstep(0.32, 0.82, svDepth) * svSlope;
+  // Softly fade thickness right at sea-level edges so continent coastlines stay razor clean
+  float svCoastGuard = smoothstep(0.165, 0.21, position.y);
+  transformed.y += svDepth * (0.04 + 0.09 * svCoastGuard);
+}`);
+
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+varying vec3 vSnowPos;
+varying vec3 vSnowNormal;
+float sHash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float sNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(sHash(i), sHash(i + vec2(1.0, 0.0)), u.x),
+    mix(sHash(i + vec2(0.0, 1.0)), sHash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+float sFbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.52;
+  for (int i = 0; i < 4; i++) {
+    v += a * sNoise(p);
+    p *= 2.06;
+    a *= 0.5;
+  }
+  return v;
+}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+{
+  float nBroad = sFbm(vSnowPos.xz * 0.40 + vec2(4.2, -1.7));
+  float nDrift = sFbm(vSnowPos.xz * vec2(1.35, 2.35) + vec2(nBroad * 1.2, -0.8));
+  float nGlint = sNoise(vSnowPos.xz * 7.5);
+  float elevMask = smoothstep(0.28, 0.70, vSnowPos.y);
+  float northMask = smoothstep(0.4, -5.2, vSnowPos.z);
+  float slopeMask = smoothstep(0.42, 0.85, vSnowNormal.y);
+  float snowCover = clamp(max(elevMask * 1.15, northMask * 0.90) + (nBroad - 0.46) * 0.56, 0.0, 1.0);
+  snowCover = smoothstep(0.28, 0.74, snowCover) * slopeMask;
+  // Wind-sculpted snowdrift ripples (cool shadow troughs + bright powdery crests)
+  vec3 snowShadow = vec3(0.79, 0.86, 0.93);
+  vec3 snowCrest = vec3(0.98, 0.99, 1.0);
+  vec3 snowRgb = mix(snowShadow, snowCrest, smoothstep(0.26, 0.78, nDrift * 0.82 + nGlint * 0.18));
+  diffuseColor.rgb = mix(diffuseColor.rgb, snowRgb, snowCover * 0.90);
+}`);
+  };
+  material.customProgramCacheKey = () => 'sapa-asia-continent-snow-v2';
 }
 
 export function projectAsiaCoords(longitude, latitude) {
@@ -412,12 +490,13 @@ export async function mountWorld(canvas, options = {}) {
   renderer.setClearColor('#c2dad0', 0);
   const scene = new Scene();
   scene.fog = new Fog('#c2dad0', 46, 114);
-  scene.add(new HemisphereLight('#ffffff', '#84a094', 0.96));
+  const hemiLight = new HemisphereLight('#ffffff', '#84a094', 0.96);
+  scene.add(hemiLight);
   const [bWest, bSouth, bEast, bNorth] = terrain.bounds;
   const bCenterX = (bWest + bEast) / 2;
   const bCenterZ = (bSouth + bNorth) / 2;
   const sunlight = new DirectionalLight('#fff6e5', 1.55);
-  sunlight.position.set(bCenterX - 20, 36, bCenterZ + 22);
+  sunlight.position.set(bCenterX + 18, 34, bCenterZ + 18);
   sunlight.target.position.set(bCenterX, 0, bCenterZ);
   sunlight.castShadow = true;
   sunlight.shadow.mapSize.set(1024, 1024);
@@ -440,10 +519,11 @@ export async function mountWorld(canvas, options = {}) {
     metalness: 0.0,
     side: DoubleSide,
   });
+  if (holidaySanta) applyContinentSnowShader(surfaceMaterial);
   const baseMaterial = new MeshStandardMaterial({
     vertexColors: true,
-    roughness: 0.80,
-    metalness: 0.02,
+    roughness: 0.92,
+    metalness: 0.0,
     side: DoubleSide,
   });
   applyPlinthDetailShader(baseMaterial);
@@ -478,6 +558,10 @@ export async function mountWorld(canvas, options = {}) {
   scene.add(ecosystem.group);
   const holidaySanta3D = holidaySanta ? createHolidaySanta3D(bCenterX, bCenterZ, { sampleSurface }) : null;
   if (holidaySanta3D) scene.add(holidaySanta3D.group);
+  const holidaySnow3D = holidaySanta ? createHolidaySnow3D(terrain.bounds, { sampleSurface, project }) : null;
+  if (holidaySnow3D) scene.add(holidaySnow3D.object);
+  const celestial3D = holidaySanta ? createCelestialSystem3D(bCenterX, bCenterZ) : null;
+  if (celestial3D) scene.add(celestial3D.group);
   const allBordersMaterial = new LineBasicMaterial({
     color: '#17342b',
     transparent: true,
@@ -1147,6 +1231,125 @@ export async function mountWorld(canvas, options = {}) {
     });
   }
 
+  const SKY_MOODS = {
+    pagi: {
+      sunColor: new Color('#fff6e5'),
+      sunIntensity: 1.58,
+      sunPos: new Vector3(bCenterX + 18, 34, bCenterZ + 18),
+      hemiSky: new Color('#ffffff'),
+      hemiGround: new Color('#84a094'),
+      hemiIntensity: 0.96,
+      fillColor: new Color('#eef8f3'),
+      fillIntensity: 0.35,
+      fogColor: new Color('#c2dad0'),
+      cloudTint: new Color('#fffef9'),
+      cloudOpacity: 1,
+      borderColor: new Color('#17342b'),
+      borderOpacity: 0.40,
+      exposure: 0.96,
+    },
+    senja: {
+      sunColor: new Color('#ffaa5c'),
+      sunIntensity: 2.05,
+      sunPos: new Vector3(bCenterX + 29, 14, bCenterZ + 9),
+      hemiSky: new Color('#ffe0bd'),
+      hemiGround: new Color('#595868'),
+      hemiIntensity: 0.86,
+      fillColor: new Color('#ffcf9e'),
+      fillIntensity: 0.48,
+      fogColor: new Color('#d9b998'),
+      cloudTint: new Color('#ffd6ad'),
+      cloudOpacity: 0.92,
+      borderColor: new Color('#2c1d15'),
+      borderOpacity: 0.42,
+      exposure: 0.92,
+    },
+    malam: {
+      sunColor: new Color('#b7d7ff'),
+      sunIntensity: 1.12,
+      sunPos: new Vector3(bCenterX + 16, 29, bCenterZ - 14),
+      hemiSky: new Color('#6a8fb3'),
+      hemiGround: new Color('#13242b'),
+      hemiIntensity: 0.74,
+      fillColor: new Color('#7ca5c7'),
+      fillIntensity: 0.38,
+      fogColor: new Color('#112529'),
+      cloudTint: new Color('#4f6d7a'),
+      cloudOpacity: 0.64,
+      borderColor: new Color('#b9ded0'),
+      borderOpacity: 0.30,
+      exposure: 0.88,
+    },
+  };
+  let targetSkyProgress = 0; // 0 = Pagi, 1 = Malam
+  let skyProgress = 0;
+  let skySettling = false;
+  const SKY_TRANSITION_SECONDS = 1.65;
+  const curCloudTint = new Color('#fffef9');
+  const tmpColorA = new Color();
+  const tmpColorB = new Color();
+
+  function applySkyAtProgress(p) {
+    const day = SKY_MOODS.pagi;
+    const dusk = SKY_MOODS.senja;
+    const night = SKY_MOODS.malam;
+    // Smooth eased progression + golden twilight arc peaking mid-transition as Sun sets & Moon rises
+    const eased = p * p * (3 - 2 * p);
+    const duskWeight = Math.sin(eased * Math.PI) * 0.78;
+
+    tmpColorA.copy(day.sunColor).lerp(night.sunColor, eased);
+    sunlight.color.copy(tmpColorA).lerp(dusk.sunColor, duskWeight);
+    sunlight.intensity = MathUtils.lerp(
+      MathUtils.lerp(day.sunIntensity, night.sunIntensity, eased),
+      dusk.sunIntensity * 0.82,
+      duskWeight,
+    );
+
+    // Sweeping directional light arc synced with Sun descending and Moon rising
+    const arcLift = Math.sin(eased * Math.PI) * 10;
+    sunlight.position.set(
+      MathUtils.lerp(day.sunPos.x, night.sunPos.x, eased) + Math.sin(eased * Math.PI) * 9,
+      MathUtils.lerp(day.sunPos.y, night.sunPos.y, eased) - arcLift,
+      MathUtils.lerp(day.sunPos.z, night.sunPos.z, eased),
+    );
+
+    tmpColorA.copy(day.hemiSky).lerp(night.hemiSky, eased);
+    hemiLight.color.copy(tmpColorA).lerp(dusk.hemiSky, duskWeight * 0.7);
+    tmpColorB.copy(day.hemiGround).lerp(night.hemiGround, eased);
+    hemiLight.groundColor.copy(tmpColorB).lerp(dusk.hemiGround, duskWeight * 0.5);
+    hemiLight.intensity = MathUtils.lerp(day.hemiIntensity, night.hemiIntensity, eased);
+
+    tmpColorA.copy(day.fillColor).lerp(night.fillColor, eased);
+    fillLight.color.copy(tmpColorA).lerp(dusk.fillColor, duskWeight * 0.6);
+    fillLight.intensity = MathUtils.lerp(day.fillIntensity, night.fillIntensity, eased);
+
+    tmpColorA.copy(day.fogColor).lerp(night.fogColor, eased);
+    scene.fog.color.copy(tmpColorA).lerp(dusk.fogColor, duskWeight * 0.75);
+
+    tmpColorA.copy(day.cloudTint).lerp(night.cloudTint, eased);
+    curCloudTint.copy(tmpColorA).lerp(dusk.cloudTint, duskWeight * 0.75);
+    cloudBank.setTint(curCloudTint, MathUtils.lerp(day.cloudOpacity, night.cloudOpacity, eased));
+
+    allBordersMaterial.color.copy(day.borderColor).lerp(night.borderColor, eased);
+    allBordersMaterial.opacity = MathUtils.lerp(day.borderOpacity, night.borderOpacity, eased);
+    renderer.toneMappingExposure = MathUtils.lerp(day.exposure, night.exposure, eased);
+
+    celestial3D?.setProgress(eased);
+    holidaySnow3D?.setNightFactor?.(eased);
+  }
+
+  function stepSkyMood(dt) {
+    const delta = targetSkyProgress - skyProgress;
+    const step = Math.min(0.25, dt) / SKY_TRANSITION_SECONDS;
+    if (Math.abs(delta) <= step) {
+      skyProgress = targetSkyProgress;
+      skySettling = false;
+    } else {
+      skyProgress += Math.sign(delta) * step;
+    }
+    applySkyAtProgress(skyProgress);
+  }
+
   function tickPlane(now) {
     planeRaf = 0;
     if (disposed || !planeVisible || reducedMotion.matches) return;
@@ -1155,10 +1358,13 @@ export async function mountWorld(canvas, options = {}) {
     if (progress < panoramaPlaneEnd) expeditionPlane.update(Math.min(0.06, dt));
     ecosystem.update(dt);
     holidaySanta3D?.update(dt);
+    holidaySnow3D?.update(dt);
+    celestial3D?.update(dt);
     const zoomChanged = zoomMoving;
     const orbitChanged = isOrbitSettling();
     if (zoomChanged) stepCountryZoom(1 - Math.exp(-dt * 5.8));
     if (orbitChanged) stepOrbit(dt);
+    if (skySettling) stepSkyMood(dt);
     if (focusBeacon.visible) {
       const pulse = (now * 0.0014) % 1;
       const ringScale = 0.85 + pulse * 1.55;
@@ -1169,14 +1375,14 @@ export async function mountWorld(canvas, options = {}) {
     render();
     if (zoomChanged || orbitChanged) onZoomFrame?.();
     updatePlaneAudioSpatial();
-    if (progress < panoramaPlaneEnd || zoomMoving || isOrbitSettling() || interactiveOrbit) {
+    if (progress < panoramaPlaneEnd || zoomMoving || isOrbitSettling() || skySettling || interactiveOrbit) {
       planeRaf = requestAnimationFrame(tickPlane);
     }
   }
 
   function startPlaneLoop() {
     if (!disposed && planeVisible && !reducedMotion.matches && !planeRaf
-      && (progress < panoramaPlaneEnd || zoomMoving || isOrbitSettling() || interactiveOrbit)) {
+      && (progress < panoramaPlaneEnd || zoomMoving || isOrbitSettling() || skySettling || interactiveOrbit)) {
       lastPlaneNow = 0;
       planeRaf = requestAnimationFrame(tickPlane);
     }
@@ -1309,6 +1515,21 @@ export async function mountWorld(canvas, options = {}) {
     },
     resetOrbit,
     isOrbitModified,
+    setSkyMood(mood, instant = false) {
+      if (disposed) return;
+      const isNight = mood === 'malam';
+      targetSkyProgress = isNight ? 1 : 0;
+      holidaySanta3D?.setSkyMood?.(isNight ? 'malam' : 'pagi');
+      if (instant || reducedMotion.matches) {
+        skyProgress = targetSkyProgress;
+        skySettling = false;
+        applySkyAtProgress(skyProgress);
+        render();
+      } else {
+        skySettling = true;
+        startPlaneLoop();
+      }
+    },
     setAudioPaused(paused) {
       externalAudioMuted = Boolean(paused);
       updatePlaneAudioSpatial();
@@ -1362,6 +1583,8 @@ export async function mountWorld(canvas, options = {}) {
       expeditionPlane.dispose();
       ecosystem.dispose();
       holidaySanta3D?.dispose();
+      holidaySnow3D?.dispose();
+      celestial3D?.dispose();
       planeAudio.dispose();
       terrain.land.dispose();
       terrain.rock.dispose();
