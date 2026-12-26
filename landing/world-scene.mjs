@@ -381,17 +381,16 @@ float svNoise(vec2 p) {
 vSnowPos = position;
 vSnowNormal = normalize(normal);
 {
-  // True 3D snow blanket thickness lifting snowy northern tundra & mountain ridges smoothly
-  float svBroad = svNoise(position.xz * 0.42 + vec2(3.1, -1.4)) * 0.65
-    + svNoise(position.xz * 1.15 + vec2(-2.2, 4.7)) * 0.35;
-  float svElev = smoothstep(0.28, 0.72, position.y);
-  float svNorth = smoothstep(0.2, -5.2, position.z);
-  float svSlope = smoothstep(0.45, 0.88, vSnowNormal.y);
-  float svDepth = clamp(max(svElev * 1.12, svNorth * 0.92) + (svBroad - 0.46) * 0.48, 0.0, 1.0);
+  // Tasteful snow thickness only on high alpine peaks & far northern Siberian rim
+  float svBroad = svNoise(position.xz * 0.48 + vec2(3.1, -1.4)) * 0.62
+    + svNoise(position.xz * 1.25 + vec2(-2.2, 4.7)) * 0.38;
+  float svElev = smoothstep(0.56, 1.05, position.y);
+  float svNorth = smoothstep(-3.8, -6.8, position.z) * smoothstep(0.42, 0.78, svBroad);
+  float svSlope = smoothstep(0.48, 0.88, vSnowNormal.y);
+  float svDepth = clamp(max(svElev, svNorth * 0.85), 0.0, 1.0);
   svDepth = smoothstep(0.32, 0.82, svDepth) * svSlope;
-  // Softly fade thickness right at sea-level edges so continent coastlines stay razor clean
-  float svCoastGuard = smoothstep(0.165, 0.21, position.y);
-  transformed.y += svDepth * (0.04 + 0.09 * svCoastGuard);
+  float svCoastGuard = smoothstep(0.165, 0.22, position.y);
+  transformed.y += svDepth * (0.015 + 0.045 * svCoastGuard);
 }`);
 
     shader.fragmentShader = shader.fragmentShader
@@ -425,22 +424,21 @@ float sFbm(vec2 p) {
 }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 {
-  float nBroad = sFbm(vSnowPos.xz * 0.40 + vec2(4.2, -1.7));
-  float nDrift = sFbm(vSnowPos.xz * vec2(1.35, 2.35) + vec2(nBroad * 1.2, -0.8));
+  float nBroad = sFbm(vSnowPos.xz * 0.48 + vec2(4.2, -1.7));
+  float nDrift = sFbm(vSnowPos.xz * vec2(1.45, 2.45) + vec2(nBroad * 1.1, -0.8));
   float nGlint = sNoise(vSnowPos.xz * 7.5);
-  float elevMask = smoothstep(0.28, 0.70, vSnowPos.y);
-  float northMask = smoothstep(0.4, -5.2, vSnowPos.z);
-  float slopeMask = smoothstep(0.42, 0.85, vSnowNormal.y);
-  float snowCover = clamp(max(elevMask * 1.15, northMask * 0.90) + (nBroad - 0.46) * 0.56, 0.0, 1.0);
-  snowCover = smoothstep(0.28, 0.74, snowCover) * slopeMask;
-  // Wind-sculpted snowdrift ripples (cool shadow troughs + bright powdery crests)
-  vec3 snowShadow = vec3(0.79, 0.86, 0.93);
+  float elevMask = smoothstep(0.54, 1.02, vSnowPos.y);
+  float northRim = smoothstep(-3.6, -6.7, vSnowPos.z) * smoothstep(0.40, 0.76, nBroad);
+  float slopeMask = smoothstep(0.46, 0.86, vSnowNormal.y);
+  float snowCover = clamp(max(elevMask * 1.05, northRim * 0.88) + (nBroad - 0.52) * 0.24 * step(0.12, max(elevMask, northRim)), 0.0, 1.0);
+  snowCover = smoothstep(0.24, 0.76, snowCover) * slopeMask;
+  vec3 snowShadow = vec3(0.82, 0.88, 0.94);
   vec3 snowCrest = vec3(0.98, 0.99, 1.0);
   vec3 snowRgb = mix(snowShadow, snowCrest, smoothstep(0.26, 0.78, nDrift * 0.82 + nGlint * 0.18));
-  diffuseColor.rgb = mix(diffuseColor.rgb, snowRgb, snowCover * 0.90);
+  diffuseColor.rgb = mix(diffuseColor.rgb, snowRgb, snowCover * 0.78);
 }`);
   };
-  material.customProgramCacheKey = () => 'sapa-asia-continent-snow-v2';
+  material.customProgramCacheKey = () => 'sapa-asia-continent-snow-v3';
 }
 
 export function projectAsiaCoords(longitude, latitude) {

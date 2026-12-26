@@ -428,12 +428,57 @@ input:disabled,
   opacity: 1;
 }
 
-/* Top-Right Minimal 3D Sky Toggle (Pagi / Malam) */
-.atlas-sky-bar {
+/* Top-Right Atlas HUD: Panduan Nara + Minimal 3D Sky Toggle (Pagi / Malam) */
+.atlas-top-right-hud {
   position: absolute;
   top: 16px;
   right: 18px;
   z-index: 28;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atlas-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 12px 0 7px;
+  border-radius: 10px;
+  border: 1px solid #c9bc9d;
+  background: rgb(250 244 228 / .92);
+  color: #12261f;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .25s ease;
+}
+.atlas-guide-btn:hover {
+  background: #f3e6c8;
+  border-color: #9e7430;
+}
+.atlas-guide-btn img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #c99d4e;
+  flex-shrink: 0;
+}
+.atlas-stage[data-sky="malam"] .atlas-guide-btn {
+  background: rgb(16 36 32 / .88);
+  border-color: rgb(219 237 255 / .2);
+  color: #eef5f2;
+}
+.atlas-stage[data-sky="malam"] .atlas-guide-btn:hover {
+  background: rgb(24 52 46 / .94);
+  border-color: #eab354;
+}
+
+.atlas-sky-bar {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -488,11 +533,20 @@ input:disabled,
   color: #12261f;
 }
 
-.atlas-stage[data-atlas-mode="2d"] .atlas-celestial,
 .atlas-stage[data-atlas-mode="2d"] .atlas-sky-bar,
-.dash-shell[data-mobile2d="true"] .atlas-celestial,
 .dash-shell[data-mobile2d="true"] .atlas-sky-bar {
   display: none !important;
+}
+@media (max-width: 900px) {
+  .atlas-top-right-hud {
+    top: 12px;
+    right: 12px;
+  }
+  .atlas-guide-btn {
+    height: 36px;
+    padding: 0 9px 0 6px;
+    font-size: 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3629,52 +3683,6 @@ html[data-theme="dark"] .inspector-body::-webkit-scrollbar-thumb:hover {
   color: #6d3f07;
 }
 
-.topbar-guide-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 4px 12px 4px 7px;
-  border-radius: 11px;
-  border: 1px solid #cbbba0;
-  background: #fffdf8;
-  color: #12261f;
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color .16s ease, border-color .16s ease;
-}
-.topbar-guide-btn:hover {
-  background: #f5ebd4;
-  border-color: #9e7430;
-}
-.topbar-guide-btn img {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid #c99d4e;
-  flex-shrink: 0;
-}
-html[data-theme="dark"] .topbar-guide-btn {
-  background: #162c24;
-  border-color: #2e4c40;
-  color: #eef4f0;
-}
-html[data-theme="dark"] .topbar-guide-btn:hover {
-  background: #1e3b30;
-  border-color: #eab354;
-}
-@media (max-width: 900px) {
-  .topbar-guide-btn {
-    padding: 0 7px;
-  }
-  .topbar-guide-btn span {
-    display: none;
-  }
-}
-
 .topbar-xp {
   display: inline-flex;
   align-items: center;
@@ -5394,6 +5402,7 @@ html[data-theme="dark"] .topbar-guide-btn:hover {
    DESIGN.MD ALIGNMENT: SENTENCE-CASE LABELS & RADIUS DISCIPLINE (R-06, R-11)
    ========================================================================= */
 .region-bar,
+.atlas-guide-btn,
 .atlas-sky-bar {
   border-radius: 12px;
 }

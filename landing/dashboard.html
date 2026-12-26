@@ -46,11 +46,6 @@
           <div class="search-dropdown" id="global-search-results" hidden role="listbox" aria-label="Hasil pencarian negara"></div>
         </div>
       <div class="topbar-right">
-        <button type="button" class="topbar-guide-btn" id="topbar-nara-guide" aria-label="Buka Panduan Nara" title="Buka Panduan Nara">
-          <img src="/landing/media/nara-wave.webp" alt="" width="22" height="22" aria-hidden="true">
-          <span>Panduan Nara</span>
-        </button>
-
         <button type="button" class="topbar-xp" data-nav-view="calendar" aria-label="Lihat catatan belajar di kalender">
           <span class="topbar-xp-copy">
             <strong id="topbar-xp-value">0 / 300 XP</strong>
@@ -105,14 +100,20 @@
             <div class="region-list-popover" id="atlas-region-list" hidden aria-label="Daftar negara di kawasan"></div>
           </div>
 
-          <!-- Top-Right Minimal 3D Sky Toggle (Pagi / Malam) -->
-          <div class="atlas-sky-bar" id="atlas-sky-bar" role="group" aria-label="Suasana langit peta 3D">
-            <button type="button" class="sky-mode-btn is-active" data-sky-mood="pagi" aria-pressed="true" aria-label="Langit Pagi" title="Langit Pagi">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2M5.28 5.28l1.42 1.42m10.6 10.6 1.42 1.42M2.5 12h2m15 0h2M5.28 18.72l1.42-1.42m10.6-10.6 1.42-1.42"/></svg>
+          <!-- Top-Right Atlas HUD: Panduan Nara + Minimal 3D Sky Toggle (Pagi / Malam) -->
+          <div class="atlas-top-right-hud">
+            <button type="button" class="atlas-guide-btn" id="topbar-nara-guide" aria-label="Buka Panduan Nara" title="Buka Panduan Nara">
+              <img src="/landing/media/nara-wave.webp" alt="" width="22" height="22" aria-hidden="true">
+              <span>Panduan Nara</span>
             </button>
-            <button type="button" class="sky-mode-btn" data-sky-mood="malam" aria-pressed="false" aria-label="Langit Malam" title="Langit Malam">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>
-            </button>
+            <div class="atlas-sky-bar" id="atlas-sky-bar" role="group" aria-label="Suasana langit peta 3D">
+              <button type="button" class="sky-mode-btn is-active" data-sky-mood="pagi" aria-pressed="true" aria-label="Langit Pagi" title="Langit Pagi">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2M5.28 5.28l1.42 1.42m10.6 10.6 1.42 1.42M2.5 12h2m15 0h2M5.28 18.72l1.42-1.42m10.6-10.6 1.42-1.42"/></svg>
+              </button>
+              <button type="button" class="sky-mode-btn" data-sky-mood="malam" aria-pressed="false" aria-label="Langit Malam" title="Langit Malam">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>
+              </button>
+            </div>
           </div>
 
           <aside class="atlas-inspector" id="atlas-inspector" hidden aria-label="Panel negara terpilih"></aside>
