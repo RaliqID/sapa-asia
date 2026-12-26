@@ -182,23 +182,25 @@ function firstUnfinishedStage(entry) {
 function getCameraForStage(stageId, overview) {
   const isMobile = window.innerWidth <= 900;
   if (overview) {
+    // Full centered sunlit oak desk showing Journal (left), Mission Map (center), Passport (right)
     return isMobile
-      ? { pos: [0, 9.4, 8.2], look: [0, 0.06, 0.2] }
-      : { pos: [1.85, 8.8, 7.65], look: [1.15, 0.08, -0.1] };
+      ? { pos: [0.25, 9.5, 8.4], look: [0.25, 0.06, 0.2] }
+      : { pos: [0.28, 8.9, 8.0], look: [0.28, 0.06, 0.14] };
   }
+  // Intimate top-down dive directly onto the clicked 3D object so pages fill the frame!
   if (stageId === 'listen' || stageId === 'build') {
     return isMobile
-      ? { pos: [-2.95, 6.2, 5.8], look: [-3.1, 0.14, 0.25] }
-      : { pos: [-1.1, 5.55, 4.85], look: [-1.95, 0.14, -0.58] };
+      ? { pos: [-3.12, 4.6, 2.2], look: [-3.12, 0.14, 0.04] }
+      : { pos: [-3.12, 3.65, 1.38], look: [-3.12, 0.12, -0.02] };
   }
   if (stageId === 'dialogue' || stageId === 'route') {
     return isMobile
-      ? { pos: [0.18, 6.0, 5.75], look: [0.18, 0.16, 0.2] }
-      : { pos: [1.65, 5.2, 4.9], look: [1.18, 0.16, -0.52] };
+      ? { pos: [0.18, 4.6, 2.2], look: [0.18, 0.16, 0.04] }
+      : { pos: [0.18, 3.55, 1.38], look: [0.18, 0.14, -0.06] };
   }
   return isMobile
-    ? { pos: [3.85, 6.0, 5.8], look: [3.85, 0.18, 0.2] }
-    : { pos: [5.45, 5.25, 4.9], look: [4.82, 0.18, -0.48] };
+    ? { pos: [3.82, 4.6, 2.2], look: [3.82, 0.18, 0.04] }
+    : { pos: [3.82, 3.65, 1.48], look: [3.82, 0.18, 0.04] };
 }
 
 const AVATAR_TONES = {
@@ -479,10 +481,11 @@ function bootDashboard() {
     dispatchCollapsed: false,
     spotlightId: null,
     spotlightShuffled: false,
-    // Meja 3D state
+    // Meja 3D state (starts on full desk overview unless a deep stage link is passed or mobile 2D)
     countryId: initialRoute.countryId,
     stageId: initialRoute.stageId ?? firstUnfinishedStage(progress[initialRoute.countryId]),
-    overview: false,
+    overview: !Boolean(initialRoute.stageId) && !isMobile2DMode(),
+    deskPhase: (Boolean(initialRoute.stageId) || isMobile2DMode()) ? 'open' : 'desk',
     listenPick: {},
     buildTiles: {},
     buildFeedback: {},
@@ -1484,41 +1487,102 @@ function bootDashboard() {
     syncDesk3D();
   });
 
+  let deskZoomTimer = 0;
+  const deskSpreadOverlay = document.getElementById('desk-spread-overlay');
+  const deskSpreadLeft = document.getElementById('desk-spread-left');
+  const deskCloseBookBtn = document.getElementById('desk-close-book');
+
+  function syncDeskPhaseDom() {
+    if (!deskStudio) return;
+    const meta = currentStageMeta();
+    const phase = isMobile2DMode() ? 'open' : state.deskPhase;
+    deskStudio.dataset.deskPhase = phase;
+    deskStudio.dataset.deskBook = meta.deskObject;
+    if (deskSpreadOverlay) {
+      deskSpreadOverlay.setAttribute('aria-hidden', phase === 'open' ? 'false' : 'true');
+    }
+  }
+
+  function openDeskBook(stageId) {
+    if (!STAGES.some(s => s.id === stageId)) return;
+    clearTimeout(deskZoomTimer);
+    deskZoomTimer = 0;
+    const wasDesk = state.deskPhase === 'desk' && !isMobile2DMode();
+    state.stageId = stageId;
+    state.overview = false;
+    if (state.view === 'desk') writeWorkspaceRoute('replaceState');
+    renderDeskView();
+
+    if (wasDesk && !motion.matches) {
+      state.deskPhase = 'zooming';
+      syncDeskPhaseDom();
+      syncDesk3D();
+      deskZoomTimer = window.setTimeout(() => {
+        deskZoomTimer = 0;
+        if (state.view !== 'desk' || state.deskPhase !== 'zooming') return;
+        state.deskPhase = 'open';
+        syncDeskPhaseDom();
+      }, 420);
+    } else {
+      state.deskPhase = 'open';
+      syncDeskPhaseDom();
+      syncDesk3D();
+    }
+  }
+
+  function closeDeskBook() {
+    if (isMobile2DMode()) return;
+    clearTimeout(deskZoomTimer);
+    deskZoomTimer = 0;
+    state.deskPhase = 'desk';
+    state.overview = true;
+    syncDeskPhaseDom();
+    renderDeskHud();
+    syncDesk3D();
+  }
+
   deskCanvas?.addEventListener('click', event => {
-    if (!deskView3D || state.view !== 'desk') return;
+    if (!deskView3D || state.view !== 'desk' || state.deskPhase === 'open') return;
     const hit = deskView3D.pickObject(event.clientX, event.clientY);
     if (!hit) return;
-    state.overview = false;
     if (hit === 'journal') {
       const entry = currentEntry();
-      setDeskStage(entry.journal && !entry.training ? 'build' : 'listen');
+      openDeskBook(entry.journal && !entry.training ? 'build' : 'listen');
     } else if (hit === 'mission') {
       const entry = currentEntry();
-      setDeskStage(entry.dialogue && !entry.mission ? 'route' : (state.stageId === 'route' ? 'route' : 'dialogue'));
+      openDeskBook(entry.dialogue && !entry.mission ? 'route' : 'dialogue');
     } else if (hit === 'passport' || hit === 'stamp') {
-      setDeskStage('stamp');
+      openDeskBook('stamp');
       if (isCountryReadyToStamp(currentEntry())) triggerPassportStamp();
     }
   });
 
   stageHost?.querySelectorAll('[data-jump-stage]').forEach(btn => {
     btn.addEventListener('click', () => {
-      state.overview = false;
-      setDeskStage(btn.dataset.jumpStage);
+      openDeskBook(btn.dataset.jumpStage);
     });
   });
 
+  deskCloseBookBtn?.addEventListener('click', () => closeDeskBook());
+  deskSpreadOverlay?.addEventListener('click', event => {
+    if (event.target === deskSpreadOverlay) closeDeskBook();
+  });
+
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && state.view === 'desk' && state.deskPhase !== 'desk' && !state.profileOpen && !workspaceMenu?.open) {
+      closeDeskBook();
+    }
+  });
+
   overviewBtn?.addEventListener('click', () => {
-    state.overview = !state.overview;
-    renderDeskHud();
-    syncDesk3D();
+    if (state.deskPhase === 'desk') openDeskBook(state.stageId);
+    else closeDeskBook();
   });
 
   function setDeskCountry(countryId) {
     if (!expeditionCountriesById.has(countryId)) return;
     state.countryId = countryId;
     state.stageId = firstUnfinishedStage(progress[countryId]);
-    state.overview = false;
     if (state.view === 'desk') writeWorkspaceRoute('replaceState');
     renderDeskView();
     syncDesk3D();
@@ -1528,8 +1592,10 @@ function bootDashboard() {
     if (!STAGES.some(s => s.id === stageId)) return;
     state.stageId = stageId;
     state.overview = false;
+    state.deskPhase = 'open';
     if (state.view === 'desk') writeWorkspaceRoute('replaceState');
     renderDeskView();
+    syncDeskPhaseDom();
     syncDesk3D();
   }
 
@@ -1648,7 +1714,9 @@ function bootDashboard() {
       });
     }
 
-    if (stageObjectLabel) stageObjectLabel.textContent = state.overview ? 'Tampilan penuh · Klik objek 3D' : meta.deskLabel;
+    if (stageObjectLabel) stageObjectLabel.textContent = state.deskPhase === 'desk' ? 'Meja Ekspedisi 3D · Pilih objek di meja' : meta.deskLabel;
+    syncDeskPhaseDom();
+    renderDeskSpreadLeft();
     if (overviewBtn) {
       overviewBtn.setAttribute('aria-pressed', state.overview ? 'true' : 'false');
       overviewBtn.textContent = state.overview ? 'Kembali ke fokus' : 'Lihat seluruh meja';
@@ -1674,6 +1742,102 @@ function bootDashboard() {
       else if (state.stageId === 'dialogue' || state.stageId === 'route') shortcutHint.textContent = 'Tombol 1-2 pilih cepat';
       else shortcutHint.textContent = 'Klik stempel kayu 3D di meja';
     }
+  }
+
+  function renderDeskSpreadLeft() {
+    if (!deskSpreadLeft) return;
+    const country = currentCountry();
+    const entry = currentEntry();
+    const meta = currentStageMeta();
+    const doneCount = countCountryDone(entry);
+    const questConquered = getQuestConqueredIds(currentUser.id).length;
+
+    if (meta.deskObject === 'journal') {
+      deskSpreadLeft.innerHTML = `
+        <div class="spread-page-inner">
+          <div class="spread-page-kicker">Jurnal Ekspedisi · ${escapeHtml(country.name)}</div>
+          <div class="spread-photo-frame">
+            <img src="${escapeHtml(country.photo)}" alt="${escapeHtml(country.photoAlt)}" width="420" height="220" decoding="async">
+            <span class="spread-photo-tag">${escapeHtml(country.city)}</span>
+          </div>
+          <h3 class="spread-page-title">${escapeHtml(country.journal.placeTitle)}</h3>
+          <p class="spread-page-copy">${escapeHtml(country.journal.placeBody)}</p>
+          <div class="spread-phrase-note">
+            <div>
+              <small>Catatan Bahasa</small>
+              <strong>${escapeHtml(country.journal.phraseScript)}</strong>
+              <span>${escapeHtml(country.journal.phraseReading)} · "${escapeHtml(country.journal.phraseMeaning)}"</span>
+            </div>
+            <button type="button" class="spread-audio-btn" id="spread-left-audio" aria-label="Dengar sapaan ${escapeHtml(country.name)}">Dengar</button>
+          </div>
+          <div class="spread-etiquette-note">
+            <small>${escapeHtml(country.journal.cultureTitle)}</small>
+            <p>${escapeHtml(country.journal.cultureBody)}</p>
+          </div>
+          <div class="spread-page-foot">
+            <span>Progres ${escapeHtml(country.name)}: <strong>${doneCount}/4</strong> misi</span>
+            <a href="${escapeHtml(country.profileHref)}">Baca profil &#8599;</a>
+          </div>
+        </div>
+      `;
+      deskSpreadLeft.querySelector('#spread-left-audio')?.addEventListener('click', event => {
+        speak(country.journal.phraseScript, country.journal.phraseLang, event.currentTarget);
+      });
+      return;
+    }
+
+    if (meta.deskObject === 'mission') {
+      const checkpoints = country.mission.checkpoints || [];
+      const activeIdx = entry.mission ? 2 : (entry.missionStep || 0);
+      deskSpreadLeft.innerHTML = `
+        <div class="spread-page-inner">
+          <div class="spread-page-kicker">Peta Misi Lapangan · ${escapeHtml(country.city)}</div>
+          <div class="spread-photo-frame">
+            <img src="${escapeHtml(country.photo)}" alt="${escapeHtml(country.photoAlt)}" width="420" height="220" decoding="async">
+            <span class="spread-photo-tag">${escapeHtml(country.dialogue.npcName)}</span>
+          </div>
+          <h3 class="spread-page-title">Rute ${escapeHtml(country.city)}</h3>
+          <p class="spread-page-copy">${escapeHtml(country.mission.lead)}</p>
+          <ol class="spread-route-list">
+            ${checkpoints.map((cp, i) => `
+              <li class="${i < activeIdx || entry.mission ? 'is-done' : i === activeIdx ? 'is-now' : ''}">
+                <span class="spread-route-num">${i + 1}</span>
+                <span>${escapeHtml(cp)}</span>
+              </li>
+            `).join('')}
+          </ol>
+          <div class="spread-page-foot">
+            <span>Dialog: <strong>${entry.dialogue ? 'Selesai' : 'Belum'}</strong> · Rute: <strong>${entry.mission ? 'Tiba' : 'Berjalan'}</strong></span>
+            <a href="${escapeHtml(country.profileHref)}">Profil kota &#8599;</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // Passport book left page
+    deskSpreadLeft.innerHTML = `
+      <div class="spread-page-inner">
+        <div class="spread-page-kicker">Paspor Penjelajah · Sapa Asia</div>
+        <div class="spread-passport-id">
+          <span class="spread-passport-emblem" aria-hidden="true">${escapeHtml(country.stampScript)}</span>
+          <div>
+            <strong>${escapeHtml(currentUser.name || 'Penjelajah')}</strong>
+            <span>Destinasi: ${escapeHtml(country.name)} (${escapeHtml(country.city)})</span>
+          </div>
+        </div>
+        <h3 class="spread-page-title">Lembar Pengesahan</h3>
+        <p class="spread-page-copy">Tuntaskan keempat misi di Jurnal dan Peta Misi untuk mengesahkan stempel kayu resmi ${escapeHtml(country.name)} pada halaman kanan.</p>
+        <div class="spread-passport-stats">
+          <div><small>Bab Meja 3D</small><strong>${expeditionCountries.filter(c => progress[c.id]?.stamped).length} / ${expeditionCountries.length}</strong></div>
+          <div><small>Stempel Quest</small><strong>${questConquered} / 48</strong></div>
+        </div>
+        <div class="spread-page-foot">
+          <span>Status: <strong>${entry.stamped ? 'Paspor Tercap' : `${doneCount}/4 Misi`}</strong></span>
+          <a href="${escapeHtml(country.profileHref)}">Profil ${escapeHtml(country.name)} &#8599;</a>
+        </div>
+      </div>
+    `;
   }
 
   function renderDeskStageBody() {
@@ -2427,6 +2591,15 @@ function bootDashboard() {
     } else if (viewName === 'desk') {
       stopPinLoop();
       world3D?.setAudioPaused?.(true);
+      if (!options.stageId && !isMobile2DMode()) {
+        clearTimeout(deskZoomTimer);
+        deskZoomTimer = 0;
+        state.deskPhase = 'desk';
+        state.overview = true;
+      } else {
+        state.deskPhase = 'open';
+        state.overview = false;
+      }
       renderDeskView();
       if (!shouldAnimate) requestAnimationFrame(() => void ensureDesk3D());
     } else {
