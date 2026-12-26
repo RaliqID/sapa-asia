@@ -17,14 +17,16 @@ import { createCountryStarter } from './dashboard-country-starter.mjs';
 import { createDashboardJournal } from './dashboard-journal-view.mjs';
 import { createDashboardBasics } from './dashboard-basics.mjs';
 import { createDashboardQuest, getQuestBonusXp, getQuestConqueredIds, resetQuestState } from './dashboard-quest.mjs';
+import { createLanguageRoom, getLanguageTopicXp } from './dashboard-language.mjs';
+import { clearExpeditionNotes, createExpeditionArchive } from './dashboard-expedition.mjs';
 import { createNaraDashboardTour } from './dashboard-tour.mjs';
 
 const STAGES = [
-  { id: 'listen', num: 1, short: 'Dengar', label: 'Dengar & Tangkap', deskObject: 'journal', deskLabel: 'Fokus 3D · Jurnal Ekspedisi', xp: 20, key: 'journal' },
-  { id: 'build', num: 2, short: 'Susun', label: 'Susun Frasa', deskObject: 'journal', deskLabel: 'Fokus 3D · Jurnal & Pensil', xp: 25, key: 'training' },
-  { id: 'dialogue', num: 3, short: 'Dialog', label: 'Simulasi Dialog', deskObject: 'mission', deskLabel: 'Fokus 3D · Peta & Warga Lokal', xp: 20, key: 'dialogue' },
-  { id: 'route', num: 4, short: 'Rute 3D', label: 'Navigasi Rute 3D', deskObject: 'mission', deskLabel: 'Fokus 3D · Peta Misi 3D', xp: 35, key: 'mission' },
-  { id: 'stamp', num: 5, short: 'Cap', label: 'Cap Paspor 3D', deskObject: 'passport', deskLabel: 'Fokus 3D · Paspor & Stempel Kayu', xp: 0, key: 'stamped' },
+  { id: 'listen', num: 1, short: 'Bahasa', label: 'Bahasa & Etika', deskObject: 'journal', deskLabel: '1 · Bahasa & Etika', xp: 20, key: 'journal' },
+  { id: 'build', num: 2, short: 'Susun', label: 'Susun Frasa', deskObject: 'journal', deskLabel: '1 · Susun Frasa', xp: 25, key: 'training' },
+  { id: 'dialogue', num: 3, short: 'Dialog', label: 'Simulasi Dialog', deskObject: 'mission', deskLabel: '2 · Simulasi Lapangan', xp: 20, key: 'dialogue' },
+  { id: 'route', num: 4, short: 'Rute', label: 'Navigasi Rute 3D', deskObject: 'mission', deskLabel: '2 · Navigasi Rute 3D', xp: 35, key: 'mission' },
+  { id: 'stamp', num: 5, short: 'Paspor', label: 'Paspor & Cap 3D', deskObject: 'passport', deskLabel: '3 · Paspor & Cap', xp: 0, key: 'stamped' },
 ];
 
 const REGIONS = ['Semua', 'Asia Timur', 'Asia Tenggara', 'Asia Selatan', 'Asia Tengah', 'Asia Barat'];
@@ -333,6 +335,7 @@ function bootDashboard() {
     atlas: document.getElementById('view-atlas'),
     quest: document.getElementById('view-quest'),
     desk: document.getElementById('view-desk'),
+    expedition: document.getElementById('view-expedition'),
     coach: document.getElementById('view-coach'),
   };
 
@@ -355,6 +358,7 @@ function bootDashboard() {
   const sidebarOpenProfile = document.getElementById('sidebar-open-profile');
   const sidebarStartTour = document.getElementById('sidebar-start-tour');
   const navDeskCount = document.getElementById('nav-desk-count');
+  const navExpeditionCount = document.getElementById('nav-expedition-count');
   const navQuestCount = document.getElementById('nav-quest-count');
   const globalSearchInput = document.getElementById('global-search-input');
   const globalSearchResults = document.getElementById('global-search-results');
@@ -386,26 +390,9 @@ function bootDashboard() {
   const atlasResetZoom = document.getElementById('atlas-reset-zoom');
   const atlasInspector = document.getElementById('atlas-inspector');
 
-  // Meja 3D refs
-  const deskStudio = document.getElementById('desk-studio');
-  const stageHost = document.getElementById('studio-desk-stage');
-  const deskCanvas = document.getElementById('studio-desk-canvas');
-  const countrySwitcher = document.getElementById('studio-country-switcher');
-  const stepTrack = document.getElementById('studio-step-track');
-  const stageObjectLabel = document.getElementById('stage-object-label');
-  const overviewBtn = document.getElementById('studio-overview-btn');
-  const destPhoto = document.getElementById('studio-dest-photo');
-  const destBadge = document.getElementById('studio-dest-badge');
-  const destCity = document.getElementById('studio-dest-city');
-  const destProgress = document.getElementById('studio-dest-progress');
-  const profileLink = document.getElementById('studio-profile-link');
-  const coachBar = document.getElementById('studio-coach-bar');
-  const coachKicker = document.getElementById('studio-coach-kicker');
-  const coachText = document.getElementById('studio-coach-text');
-  const stageBody = document.getElementById('studio-stage-body');
-  const prevStageBtn = document.getElementById('studio-prev-stage');
-  const nextStageBtn = document.getElementById('studio-next-stage');
-  const shortcutHint = document.getElementById('studio-shortcut-hint');
+  // Ruang Bahasa & Meja Ekspedisi roots
+  const ruangBahasaRoot = document.getElementById('ruang-bahasa-root');
+  const mejaEkspedisiRoot = document.getElementById('meja-ekspedisi-root');
 
   if (!appShell || !atlasStage || !atlasCanvas) return;
 
@@ -486,6 +473,9 @@ function bootDashboard() {
     stageId: initialRoute.stageId ?? firstUnfinishedStage(progress[initialRoute.countryId]),
     overview: !Boolean(initialRoute.stageId) && !isMobile2DMode(),
     deskPhase: (Boolean(initialRoute.stageId) || isMobile2DMode()) ? 'open' : 'desk',
+    listenPracticeReady: {},
+    langMenuOpen: null, // 'desk' | 'book' | null
+    langNotice: '',
     listenPick: {},
     buildTiles: {},
     buildFeedback: {},
@@ -545,12 +535,8 @@ function bootDashboard() {
   }
 
   function destroyDesk3D() {
-    stopDeskLoop();
-    if (deskView3D) {
-      deskView3D.dispose?.();
-      deskView3D = null;
-    }
-    deskInitPromise = null;
+    languageRoom?.destroyAmbient3D?.();
+    expeditionArchive?.destroy3D?.();
   }
 
   function syncMobile2DChrome() {
@@ -564,14 +550,6 @@ function bootDashboard() {
       destroyAtlas3D();
       destroyDesk3D();
       atlasCanvas.hidden = true;
-      if (stageHost) {
-        stageHost.hidden = true;
-        stageHost.dataset.deskState = 'disabled-mobile';
-      }
-      if (deskCanvas) deskCanvas.hidden = true;
-    } else {
-      if (stageHost) stageHost.hidden = false;
-      if (deskCanvas) deskCanvas.hidden = false;
     }
   }
 
@@ -828,7 +806,8 @@ function bootDashboard() {
   watchMobileDevice(() => {
     syncMobile2DChrome();
     if (state.view === 'atlas') void ensureAtlas3D();
-    else if (state.view === 'desk') void ensureDesk3D();
+    else if (state.view === 'desk') languageRoom?.render();
+    else if (state.view === 'expedition') expeditionArchive?.render();
     renderAtlasHud();
     if (state.profileOpen) renderProfileDrawer();
   });
@@ -1240,7 +1219,7 @@ function bootDashboard() {
             </button>
             ${exp ? `
               <button type="button" class="cta-secondary" id="insp-open-desk">
-                ${entry?.stamped ? 'Ulangi latihan di Meja' : 'Latihan di Meja Ekspedisi'}
+                ${entry?.stamped ? 'Ulangi di Ruang Bahasa' : 'Belajar di Ruang Bahasa'}
               </button>
             ` : ''}
             <a class="cta-secondary" href="${escapeHtml(slugHref)}">Profil lengkap ${escapeHtml(cat.name)} &#8599;</a>
@@ -1368,954 +1347,59 @@ function bootDashboard() {
   });
 
   // ================================================================
-  // MODE 2: MEJA MISI 3D (SUNLIT OAK DESK + 5 PLAYABLE STAGES)
+  // MODE 2: RUANG BAHASA (LOBI, TOPIK, & BELAJAR FOKUS 1 KOLOM)
   // ================================================================
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let deskView3D = null;
-  let deskInitPromise = null;
-  let deskActiveLighting = null;
-  let deskRafId = 0;
-  let hoveredDeskTarget = null;
-  const pointerAim = { x: 0, y: 0 };
-
-  function stopDeskLoop() {
-    if (deskRafId) {
-      cancelAnimationFrame(deskRafId);
-      deskRafId = 0;
-    }
-  }
-
-  let lastDeskTime = 0;
-  function tickDesk(now) {
-    deskRafId = 0;
-    if (!deskView3D || state.view !== 'desk') return;
-    const dt = lastDeskTime ? Math.min(0.05, Math.max(0.004, (now - lastDeskTime) / 1000)) : 0.016;
-    lastDeskTime = now;
-    const needsMore = deskView3D.step(dt, motion.matches, now / 1000);
-    if (needsMore || !motion.matches) deskRafId = requestAnimationFrame(tickDesk);
-  }
-
-  function startDeskLoop() {
-    if (!deskView3D || state.view !== 'desk' || deskRafId) return;
-    lastDeskTime = 0;
-    deskRafId = requestAnimationFrame(tickDesk);
-  }
-
-  function syncDesk3D() {
-    if (!deskView3D || state.view !== 'desk') return;
-    const meta = currentStageMeta();
-    const entry = currentEntry();
-    deskView3D.setTargets({
-      activity: meta.deskObject,
-      missionStep: entry.mission ? 2 : entry.missionStep,
-      overview: state.overview,
-      hover: hoveredDeskTarget,
-      pointerAim,
-      customCamera: getCameraForStage(state.stageId, state.overview),
-    });
-    startDeskLoop();
-  }
-
-  async function ensureDesk3D() {
-    if (isMobile2DMode()) {
-      destroyDesk3D();
-      if (stageHost) {
-        stageHost.hidden = true;
-        stageHost.dataset.deskState = 'disabled-mobile';
+  const languageRoom = createLanguageRoom({
+    container: ruangBahasaRoot,
+    getUser: () => currentUser,
+    getPrefs: () => prefs,
+    isMobile: () => isMobile2DMode(),
+    speak,
+    recordLesson,
+    syncLegacyProgress(legacyMap) {
+      for (const [cid, val] of Object.entries(legacyMap)) {
+        if (progress[cid]) Object.assign(progress[cid], val);
       }
-      if (deskCanvas) deskCanvas.hidden = true;
-      return;
-    }
-    if (stageHost) stageHost.hidden = false;
-    if (deskCanvas) deskCanvas.hidden = false;
-    if (deskView3D && deskActiveLighting === prefs.deskLighting) {
-      deskView3D.resize();
-      syncDesk3D();
-      return;
-    }
-    if (deskView3D && deskActiveLighting !== prefs.deskLighting) {
-      destroyDesk3D();
-    }
-    if (deskInitPromise) return deskInitPromise;
-    const requestedLighting = prefs.deskLighting;
-    deskInitPromise = (async () => {
-      try {
-        const { createExpeditionView } = await import('./expedition-table.mjs');
-        if (isMobile2DMode()) return;
-        deskView3D = await createExpeditionView(stageHost, deskCanvas, { cinema: requestedLighting === 'studio' });
-        if (isMobile2DMode()) {
-          destroyDesk3D();
-          return;
-        }
-        deskActiveLighting = requestedLighting;
-        deskView3D.resize();
-        stageHost.dataset.deskState = 'ready';
-        if (state.view === 'desk') syncDesk3D();
-      } catch {
-        stageHost.dataset.deskState = 'poster';
-      }
-    })();
-    return deskInitPromise;
-  }
-
-  if (stageHost) {
-    new ResizeObserver(() => {
-      if (deskView3D && state.view === 'desk') {
-        deskView3D.resize();
-        syncDesk3D();
-      }
-    }).observe(stageHost);
-  }
-
-  deskCanvas?.addEventListener('pointermove', event => {
-    if (!deskView3D || state.view !== 'desk') return;
-    const rect = deskCanvas.getBoundingClientRect();
-    if (rect.width > 0 && rect.height > 0) {
-      pointerAim.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      pointerAim.y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-    }
-    hoveredDeskTarget = deskView3D.pickObject(event.clientX, event.clientY);
-    deskCanvas.classList.toggle('is-hovering', Boolean(hoveredDeskTarget));
-    syncDesk3D();
-  });
-
-  deskCanvas?.addEventListener('pointerleave', () => {
-    pointerAim.x = 0;
-    pointerAim.y = 0;
-    hoveredDeskTarget = null;
-    deskCanvas.classList.remove('is-hovering');
-    syncDesk3D();
-  });
-
-  let deskZoomTimer = 0;
-  let deskTurnTimer = 0;
-  const deskSpreadOverlay = document.getElementById('desk-spread-overlay');
-  const deskSpreadLeft = document.getElementById('desk-spread-left');
-  const deskCloseBookBtn = document.getElementById('desk-close-book');
-  const bookRightRunning = document.getElementById('book-right-running');
-  const bookRightPageNum = document.getElementById('book-right-page-num');
-  const studioCockpitEl = document.getElementById('studio-cockpit');
-
-  function triggerBookPageTurn(direction = 'next') {
-    if (!studioCockpitEl || motion.matches || isMobile2DMode()) return;
-    clearTimeout(deskTurnTimer);
-    studioCockpitEl.classList.remove('is-turning-next', 'is-turning-prev');
-    void studioCockpitEl.offsetWidth;
-    studioCockpitEl.classList.add(direction === 'prev' ? 'is-turning-prev' : 'is-turning-next');
-    deskTurnTimer = window.setTimeout(() => {
-      studioCockpitEl.classList.remove('is-turning-next', 'is-turning-prev');
-    }, 340);
-  }
-
-  function syncDeskPhaseDom() {
-    if (!deskStudio) return;
-    const meta = currentStageMeta();
-    const phase = isMobile2DMode() ? 'open' : state.deskPhase;
-    deskStudio.dataset.deskPhase = phase;
-    deskStudio.dataset.deskBook = meta.deskObject;
-    if (deskSpreadOverlay) {
-      deskSpreadOverlay.setAttribute('aria-hidden', phase === 'open' ? 'false' : 'true');
-    }
-  }
-
-  function openDeskBook(stageId) {
-    if (!STAGES.some(s => s.id === stageId)) return;
-    clearTimeout(deskZoomTimer);
-    deskZoomTimer = 0;
-    const wasDesk = state.deskPhase === 'desk' && !isMobile2DMode();
-    state.stageId = stageId;
-    state.overview = false;
-    if (state.view === 'desk') writeWorkspaceRoute('replaceState');
-    renderDeskView();
-
-    if (wasDesk && !motion.matches) {
-      state.deskPhase = 'zooming';
-      syncDeskPhaseDom();
-      syncDesk3D();
-      deskZoomTimer = window.setTimeout(() => {
-        deskZoomTimer = 0;
-        if (state.view !== 'desk' || state.deskPhase !== 'zooming') return;
-        state.deskPhase = 'open';
-        syncDeskPhaseDom();
-      }, 420);
-    } else {
-      state.deskPhase = 'open';
-      syncDeskPhaseDom();
-      syncDesk3D();
-    }
-  }
-
-  function closeDeskBook() {
-    if (isMobile2DMode()) return;
-    clearTimeout(deskZoomTimer);
-    deskZoomTimer = 0;
-    state.deskPhase = 'desk';
-    state.overview = true;
-    syncDeskPhaseDom();
-    renderDeskHud();
-    syncDesk3D();
-  }
-
-  deskCanvas?.addEventListener('click', event => {
-    if (!deskView3D || state.view !== 'desk' || state.deskPhase === 'open') return;
-    const hit = deskView3D.pickObject(event.clientX, event.clientY);
-    if (!hit) return;
-    if (hit === 'journal') {
-      const entry = currentEntry();
-      openDeskBook(entry.journal && !entry.training ? 'build' : 'listen');
-    } else if (hit === 'mission') {
-      const entry = currentEntry();
-      openDeskBook(entry.dialogue && !entry.mission ? 'route' : 'dialogue');
-    } else if (hit === 'passport' || hit === 'stamp') {
-      openDeskBook('stamp');
-      if (isCountryReadyToStamp(currentEntry())) triggerPassportStamp();
-    }
-  });
-
-  stageHost?.querySelectorAll('[data-jump-stage]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      openDeskBook(btn.dataset.jumpStage);
-    });
-  });
-
-  deskCloseBookBtn?.addEventListener('click', () => closeDeskBook());
-  deskSpreadOverlay?.addEventListener('click', event => {
-    if (event.target === deskSpreadOverlay) closeDeskBook();
-  });
-
-  window.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && state.view === 'desk' && state.deskPhase !== 'desk' && !state.profileOpen && !workspaceMenu?.open) {
-      closeDeskBook();
-    }
-  });
-
-  overviewBtn?.addEventListener('click', () => {
-    if (state.deskPhase === 'desk') openDeskBook(state.stageId);
-    else closeDeskBook();
-  });
-
-  function setDeskCountry(countryId) {
-    if (!expeditionCountriesById.has(countryId)) return;
-    state.countryId = countryId;
-    state.stageId = firstUnfinishedStage(progress[countryId]);
-    if (state.view === 'desk') writeWorkspaceRoute('replaceState');
-    renderDeskView();
-    syncDesk3D();
-  }
-
-  function setDeskStage(stageId) {
-    if (!STAGES.some(s => s.id === stageId)) return;
-    const prevIdx = STAGES.findIndex(s => s.id === state.stageId);
-    const nextIdx = STAGES.findIndex(s => s.id === stageId);
-    const changed = prevIdx !== nextIdx && state.deskPhase === 'open';
-    state.stageId = stageId;
-    state.overview = false;
-    state.deskPhase = 'open';
-    if (state.view === 'desk') writeWorkspaceRoute('replaceState');
-    renderDeskView();
-    syncDeskPhaseDom();
-    syncDesk3D();
-    if (changed) triggerBookPageTurn(nextIdx < prevIdx ? 'prev' : 'next');
-  }
-
-  function setCoach(tone, kicker, text) {
-    if (!coachBar || !coachKicker || !coachText) return;
-    coachBar.classList.remove('is-success', 'is-warn');
-    if (tone === 'success') coachBar.classList.add('is-success');
-    if (tone === 'warn') coachBar.classList.add('is-warn');
-    coachKicker.textContent = kicker;
-    coachText.textContent = text;
-  }
-
-  function triggerPassportStamp() {
-    const entry = currentEntry();
-    if (!isCountryReadyToStamp(entry)) return;
-    if (!entry.stamped) {
-      entry.stamped = true;
       persistProgress();
-    }
-    deskView3D?.triggerStamp();
-    startDeskLoop();
-    renderDeskView();
-    renderTopStats();
-    setCoach('success', 'Paspor Tercap · Stempel Tersimpan', `Stempel ${currentCountry().name} resmi tercetak di Paspor Asiamu!`);
-  }
-
-  function syncDeskCoach() {
-    const country = currentCountry();
-    const entry = currentEntry();
-    const meta = currentStageMeta();
-    const prefix = `Langkah ${meta.num} dari 5 · ${meta.label}`;
-
-    if (state.stageId === 'listen') {
-      const pick = state.listenPick[country.id];
-      if (pick?.correct) setCoach('success', `${prefix} · Selesai`, `${pick.feedback} Lanjut susun frasa di langkah berikutnya.`);
-      else if (pick && !pick.correct) setCoach('warn', `${prefix} · Coba lagi`, pick.feedback);
-      else if (entry.journal) setCoach('success', `${prefix} · Sudah dikuasai`, 'Sapaan ini sudah kamu kuasai. Putar lagi audionya atau lanjut ke Susun.');
-      else setCoach('default', prefix, 'Putar audionya dulu, lalu ketuk frasa yang tepat untuk menyapa warga lokal.');
-    } else if (state.stageId === 'build') {
-      const fb = state.buildFeedback[country.id];
-      if (fb?.kind === 'success') setCoach('success', `${prefix} · Susunan tepat`, fb.text);
-      else if (fb?.kind === 'wrong') setCoach('warn', `${prefix} · Urutan belum pas`, fb.text);
-      else if (entry.training) setCoach('success', `${prefix} · Selesai`, 'Kalimat sopan ini sudah tersusun tepat. Lanjut ke simulasi dialog.');
-      else setCoach('default', prefix, 'Ketuk ubin kata satu per satu sesuai urutan. Klik ubin di kotak jawaban untuk melepas.');
-    } else if (state.stageId === 'dialogue') {
-      if (entry.dialogue && !state.dialogueReplaying[country.id]) {
-        setCoach('success', `${prefix} · Dialog tuntas`, `Percakapan dengan ${country.dialogue.npcName} berjalan hangat! Lanjut ke peta 3D.`);
-      } else {
-        const turnIdx = state.dialogueTurn[country.id] || 0;
-        setCoach('default', `${prefix} · Giliran ${turnIdx + 1}/2`, 'Baca ucapan warga lokal di bawah, lalu pilih balasan yang paling sopan.');
-      }
-    } else if (state.stageId === 'route') {
-      const fb = state.routeFeedback[country.id];
-      if (entry.mission) setCoach('success', `${prefix} · Tiba di tujuan`, `Nara tiba di ${country.mission.checkpoints[2]}! Stempel Paspor 3D siap dibuka.`);
-      else if (fb?.kind === 'wrong') setCoach('warn', `${prefix} · Arah keliru`, fb.text);
-      else if (fb?.kind === 'success') setCoach('success', `${prefix} · Pin 3D bergerak`, fb.text);
-      else setCoach('default', prefix, 'Tentukan langkah Nara agar pin emas di Peta Misi 3D sebelah kiri bergerak maju.');
-    } else {
-      if (entry.stamped) {
-        const next = nextUnstampedCountry();
-        const allDone = expeditionCountries.every(c => progress[c.id]?.stamped);
-        setCoach(
-          'success',
-          allDone ? 'Semua Paspor Tercap · 3/3' : `Paspor ${country.name} Tercap`,
-          allDone
-            ? 'Semua 3 negara Misi 3D tuntas! Kamu bisa menekan ulang stempel kayu 3D atau kembali ke Peta 3D.'
-            : `Stempel ${country.name} tersimpan. Siap lanjut ke ${next?.name || 'negara berikutnya'}?`,
-        );
-      } else if (isCountryReadyToStamp(entry)) {
-        setCoach('success', `${prefix} · Siap dicap`, 'Semua misi negara ini tuntas! Klik stempel kayu 3D di meja atau tekan tombol di bawah.');
-      } else {
-        const remaining = 4 - countCountryDone(entry);
-        setCoach('default', `${prefix} · ${remaining} misi tersisa`, 'Klik salah satu misi di daftar bawah untuk menyelesaikannya lalu buka stempel kayu 3D.');
-      }
-    }
-  }
-
-  function renderDeskHud() {
-    const country = currentCountry();
-    const entry = currentEntry();
-    const meta = currentStageMeta();
-    if (deskStudio) {
-      deskStudio.dataset.stage = state.stageId;
-      deskStudio.dataset.country = state.countryId;
-    }
-
-    if (countrySwitcher) {
-      countrySwitcher.innerHTML = expeditionCountries.map(c => {
-        const done = Boolean(progress[c.id]?.stamped);
-        const active = c.id === state.countryId;
-        return `
-          <button type="button" class="country-pill${done ? ' is-done' : ''}" role="tab" aria-selected="${active ? 'true' : 'false'}" data-select-country="${c.id}">
-            <span class="country-dot" aria-hidden="true"></span>
-            <span>${escapeHtml(c.name)}</span>
-          </button>
-        `;
-      }).join('');
-      countrySwitcher.querySelectorAll('[data-select-country]').forEach(btn => {
-        btn.addEventListener('click', () => setDeskCountry(btn.dataset.selectCountry));
-      });
-    }
-
-    if (stepTrack) {
-      stepTrack.innerHTML = STAGES.map(s => {
-        const done = Boolean(entry[s.key]);
-        const active = s.id === state.stageId;
-        return `
-          <button type="button" class="step-node${active ? ' is-active' : ''}${done ? ' is-done' : ''}" aria-current="${active ? 'step' : 'false'}" data-select-stage="${s.id}">
-            <span class="step-badge" aria-hidden="true">${done ? '✓' : s.num}</span>
-            <span>${escapeHtml(s.short)}</span>
-          </button>
-        `;
-      }).join('');
-      stepTrack.querySelectorAll('[data-select-stage]').forEach(btn => {
-        btn.addEventListener('click', () => setDeskStage(btn.dataset.selectStage));
-      });
-    }
-
-    if (stageObjectLabel) stageObjectLabel.textContent = state.deskPhase === 'desk' ? 'Meja Ekspedisi 3D · Pilih objek di meja' : meta.deskLabel;
-    syncDeskPhaseDom();
-    renderDeskSpreadLeft();
-    if (overviewBtn) {
-      overviewBtn.setAttribute('aria-pressed', state.overview ? 'true' : 'false');
-      overviewBtn.textContent = state.overview ? 'Kembali ke fokus' : 'Lihat seluruh meja';
-    }
-    if (destPhoto) {
-      destPhoto.src = country.photo;
-      destPhoto.alt = country.photoAlt;
-    }
-    if (destBadge) destBadge.textContent = country.badge;
-    if (destCity) destCity.textContent = country.city;
-    if (destProgress) {
-      const done = countCountryDone(entry);
-      destProgress.textContent = entry.stamped ? 'Paspor tercap · 4/4 selesai' : `${done} dari 4 misi selesai`;
-    }
-    if (profileLink) profileLink.href = country.profileHref;
-
-    const idx = STAGES.findIndex(s => s.id === state.stageId);
-    if (prevStageBtn) prevStageBtn.disabled = idx <= 0;
-    if (nextStageBtn) nextStageBtn.disabled = idx >= STAGES.length - 1;
-    if (shortcutHint) {
-      if (state.stageId === 'listen') shortcutHint.textContent = 'Spasi putar audio · 1-3 pilih';
-      else if (state.stageId === 'build') shortcutHint.textContent = 'Klik ubin kata untuk susun';
-      else if (state.stageId === 'dialogue' || state.stageId === 'route') shortcutHint.textContent = 'Tombol 1-2 pilih cepat';
-      else shortcutHint.textContent = 'Klik stempel kayu 3D di meja';
-    }
-  }
-
-  function renderDeskSpreadLeft() {
-    if (!deskSpreadLeft) return;
-    const country = currentCountry();
-    const entry = currentEntry();
-    const meta = currentStageMeta();
-    const doneCount = countCountryDone(entry);
-    const questConquered = getQuestConqueredIds(currentUser.id).length;
-    const leftPageNum = String(meta.num * 2 - 1).padStart(2, '0');
-    const rightPageNum = String(meta.num * 2).padStart(2, '0');
-
-    if (bookRightRunning) {
-      bookRightRunning.textContent = `Bab ${meta.num} · ${meta.label}`;
-    }
-    if (bookRightPageNum) {
-      bookRightPageNum.textContent = `Hal. ${rightPageNum}`;
-    }
-
-    if (meta.deskObject === 'journal') {
-      deskSpreadLeft.innerHTML = `
-        <div class="spread-page-inner">
-          <div class="book-folio-head">
-            <span class="book-folio-running">Jurnal Ekspedisi · ${escapeHtml(country.name)}</span>
-            <span class="book-folio-num">Hal. ${leftPageNum}</span>
-          </div>
-          <figure class="spread-photo-frame">
-            <img src="${escapeHtml(country.photo)}" alt="${escapeHtml(country.photoAlt)}" width="420" height="220" decoding="async">
-            <figcaption class="spread-photo-caption">${escapeHtml(country.city)} · Arsip Lapangan</figcaption>
-          </figure>
-          <h3 class="spread-page-title">${escapeHtml(country.journal.placeTitle)}</h3>
-          <p class="spread-page-copy">${escapeHtml(country.journal.placeBody)}</p>
-          <div class="spread-phrase-note">
-            <div>
-              <small>Catatan Bahasa</small>
-              <strong>${escapeHtml(country.journal.phraseScript)}</strong>
-              <span>${escapeHtml(country.journal.phraseReading)} · "${escapeHtml(country.journal.phraseMeaning)}"</span>
-            </div>
-            <button type="button" class="spread-audio-btn" id="spread-left-audio" aria-label="Dengar sapaan ${escapeHtml(country.name)}">Dengar</button>
-          </div>
-          <div class="spread-etiquette-note">
-            <small>${escapeHtml(country.journal.cultureTitle)}</small>
-            <p>${escapeHtml(country.journal.cultureBody)}</p>
-          </div>
-          <div class="spread-page-foot">
-            <span>Catatan ${escapeHtml(country.name)} · <strong>${doneCount}/4</strong> selesai</span>
-            <a href="${escapeHtml(country.profileHref)}">Arsip lengkap &#8599;</a>
-          </div>
-        </div>
-      `;
-      deskSpreadLeft.querySelector('#spread-left-audio')?.addEventListener('click', event => {
-        speak(country.journal.phraseScript, country.journal.phraseLang, event.currentTarget);
-      });
-      return;
-    }
-
-    if (meta.deskObject === 'mission') {
-      const checkpoints = country.mission.checkpoints || [];
-      const activeIdx = entry.mission ? 2 : (entry.missionStep || 0);
-      deskSpreadLeft.innerHTML = `
-        <div class="spread-page-inner">
-          <div class="book-folio-head">
-            <span class="book-folio-running">Peta Misi · ${escapeHtml(country.city)}</span>
-            <span class="book-folio-num">Hal. ${leftPageNum}</span>
-          </div>
-          <figure class="spread-photo-frame">
-            <img src="${escapeHtml(country.photo)}" alt="${escapeHtml(country.photoAlt)}" width="420" height="220" decoding="async">
-            <figcaption class="spread-photo-caption">Temui ${escapeHtml(country.dialogue.npcName)}</figcaption>
-          </figure>
-          <h3 class="spread-page-title">Rute ${escapeHtml(country.city)}</h3>
-          <p class="spread-page-copy">${escapeHtml(country.mission.lead)}</p>
-          <ol class="spread-route-list">
-            ${checkpoints.map((cp, i) => `
-              <li class="${i < activeIdx || entry.mission ? 'is-done' : i === activeIdx ? 'is-now' : ''}">
-                <span class="spread-route-num">${i + 1}</span>
-                <span>${escapeHtml(cp)}</span>
-              </li>
-            `).join('')}
-          </ol>
-          <div class="spread-page-foot">
-            <span>Dialog: <strong>${entry.dialogue ? 'Selesai' : 'Belum'}</strong> · Rute: <strong>${entry.mission ? 'Tiba' : 'Berjalan'}</strong></span>
-            <a href="${escapeHtml(country.profileHref)}">Profil kota &#8599;</a>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    // Passport book left page
-    deskSpreadLeft.innerHTML = `
-      <div class="spread-page-inner">
-        <div class="book-folio-head">
-          <span class="book-folio-running">Paspor Penjelajah · Sapa Asia</span>
-          <span class="book-folio-num">Hal. ${leftPageNum}</span>
-        </div>
-        <div class="spread-passport-id">
-          <span class="spread-passport-emblem" aria-hidden="true">${escapeHtml(country.stampScript)}</span>
-          <div>
-            <strong>${escapeHtml(currentUser.name || 'Penjelajah')}</strong>
-            <span>Destinasi: ${escapeHtml(country.name)} (${escapeHtml(country.city)})</span>
-          </div>
-        </div>
-        <h3 class="spread-page-title">Lembar Pengesahan</h3>
-        <p class="spread-page-copy">Tuntaskan keempat misi di Jurnal dan Peta Misi untuk mengesahkan stempel kayu resmi ${escapeHtml(country.name)} pada halaman kanan.</p>
-        <div class="spread-passport-stats">
-          <div><small>Bab Meja 3D</small><strong>${expeditionCountries.filter(c => progress[c.id]?.stamped).length} / ${expeditionCountries.length}</strong></div>
-          <div><small>Stempel Quest</small><strong>${questConquered} / 48</strong></div>
-        </div>
-        <div class="spread-page-foot">
-          <span>Status: <strong>${entry.stamped ? 'Paspor Tercap' : `${doneCount}/4 Misi`}</strong></span>
-          <a href="${escapeHtml(country.profileHref)}">Profil ${escapeHtml(country.name)} &#8599;</a>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderDeskStageBody() {
-    const country = currentCountry();
-    const entry = currentEntry();
-    if (!stageBody) return;
-
-    if (state.stageId === 'listen') {
-      const { journal, training } = country;
-      const round1 = training.round1;
-      const pick = state.listenPick[country.id];
-      const earned = entry.journal;
-
-      stageBody.innerHTML = `
-        <div class="stage-head">
-          <h2 class="stage-title">Dengar &amp; Tangkap Sapaan</h2>
-          <span class="stage-xp-badge${earned ? ' is-earned' : ''}">${earned ? '✓ +20 XP' : '+20 XP'}</span>
-        </div>
-        <p class="stage-context-note">${escapeHtml(journal.cultureTitle)}: ${escapeHtml(journal.phraseNote)}</p>
-        <div class="audio-hero-card">
-          <div>
-            <span class="audio-hero-label">Sapaan Kunci · ${escapeHtml(country.name)}</span>
-            <strong class="audio-hero-script">${escapeHtml(journal.phraseScript)}</strong>
-            <span class="audio-hero-reading">${escapeHtml(journal.phraseReading)} · “${escapeHtml(journal.phraseMeaning)}”</span>
-          </div>
-          <button type="button" class="audio-play-btn" id="listen-main-audio">${SPEAKER_ICON}<span>Dengar suara</span></button>
-        </div>
-        <p class="challenge-prompt">${escapeHtml(round1.prompt.replace(/^Ronde\s*1\s*·\s*/i, ''))}</p>
-        <div class="option-list">
-          ${round1.options.map((opt, idx) => {
-            const isSelected = pick?.optionId === opt.id;
-            const isCorrectShown = (isSelected && opt.correct) || (earned && !pick && opt.correct);
-            const isWrongShown = isSelected && !opt.correct;
-            return `
-              <div class="option-row">
-                <button type="button" class="option-card${isCorrectShown ? ' is-correct' : ''}${isWrongShown ? ' is-wrong' : ''}" data-listen-opt="${escapeHtml(opt.id)}">
-                  <span class="option-main">
-                    <span class="option-key">${idx + 1}</span>
-                    <span class="option-script">${escapeHtml(opt.script)}</span>
-                    <span class="option-reading">${escapeHtml(opt.reading)}</span>
-                  </span>
-                  ${isCorrectShown ? '<span style="color:var(--mint);font-weight:700;font-size:12.5px;">✓ Tepat</span>' : ''}
-                </button>
-                <button type="button" class="audio-mini-btn" data-speak-text="${escapeHtml(opt.script)}" data-speak-lang="${escapeHtml(opt.lang)}" aria-label="Dengar ${escapeHtml(opt.reading)}">${SPEAKER_ICON}</button>
-              </div>
-            `;
-          }).join('')}
-        </div>
-        ${pick ? `<div class="feedback-banner ${pick.correct ? 'is-success' : 'is-wrong'}">${escapeHtml(pick.feedback)}</div>` : ''}
-        ${earned ? `<div class="stage-action-row"><button type="button" class="cta-primary" id="listen-next-btn">Lanjut: Susun Frasa &#8594;</button></div>` : ''}
-      `;
-
-      document.getElementById('listen-main-audio')?.addEventListener('click', event => {
-        speak(journal.phraseScript, journal.phraseLang, event.currentTarget);
-      });
-      stageBody.querySelectorAll('[data-speak-text]').forEach(btn => {
-        btn.addEventListener('click', () => speak(btn.dataset.speakText, btn.dataset.speakLang, btn));
-      });
-      stageBody.querySelectorAll('[data-listen-opt]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const opt = round1.options.find(o => o.id === btn.dataset.listenOpt);
-          if (!opt) return;
-          state.listenPick[country.id] = { optionId: opt.id, correct: opt.correct, feedback: opt.feedback };
-          recordLesson({ countryId: country.id, kind: 'journal', title: 'Dengar dan kenali sapaan' });
-          if (prefs.autoSpeak) speak(opt.script, opt.lang);
-          if (opt.correct && !entry.journal) {
-            entry.journal = true;
-            persistProgress();
-          }
-          renderDeskView();
-          renderTopStats();
-        });
-      });
-      document.getElementById('listen-next-btn')?.addEventListener('click', () => setDeskStage('build'));
-      return;
-    }
-
-    if (state.stageId === 'build') {
-      const round2 = country.training.round2;
-      const placedIds = state.buildTiles[country.id] || [];
-      const feedback = state.buildFeedback[country.id];
-      const earned = entry.training;
-      const placedTiles = placedIds.map(id => round2.tiles.find(t => t.id === id)).filter(Boolean);
-
-      stageBody.innerHTML = `
-        <div class="stage-head">
-          <h2 class="stage-title">Susun Frasa Sopan</h2>
-          <span class="stage-xp-badge${earned ? ' is-earned' : ''}">${earned ? '✓ +25 XP' : '+25 XP'}</span>
-        </div>
-        <div class="builder-target">
-          <div>
-            <span class="audio-hero-label">Target Kalimat</span>
-            <div class="builder-target-meaning">${escapeHtml(round2.meaning)}</div>
-          </div>
-          <button type="button" class="audio-play-btn" id="build-target-audio">${SPEAKER_ICON}<span>Dengar target</span></button>
-        </div>
-        <p class="challenge-prompt">${escapeHtml(round2.prompt.replace(/^Ronde\s*2\s*·\s*/i, ''))}</p>
-        <div class="answer-tray${feedback?.kind === 'success' ? ' is-correct' : ''}${feedback?.kind === 'wrong' ? ' is-wrong' : ''}">
-          ${placedTiles.length ? placedTiles.map(tile => `
-            <button type="button" class="word-tile is-placed" data-remove-tile="${escapeHtml(tile.id)}">
-              <span class="tile-script">${escapeHtml(tile.text)}</span>
-              <span class="tile-gloss">${escapeHtml(tile.gloss)}</span>
-            </button>
-          `).join('') : `<span class="tray-placeholder">Ketuk ubin kata di bawah untuk menyusun kalimat...</span>`}
-        </div>
-        <div class="tile-bank">
-          ${round2.tiles.map(tile => `
-            <button type="button" class="word-tile" data-add-tile="${escapeHtml(tile.id)}" ${placedIds.includes(tile.id) ? 'disabled' : ''}>
-              <span class="tile-script">${escapeHtml(tile.text)}</span>
-              <span class="tile-gloss">${escapeHtml(tile.gloss)}</span>
-            </button>
-          `).join('')}
-        </div>
-        <div class="stage-action-row">
-          <button type="button" class="cta-primary" id="build-check-btn" ${placedTiles.length < round2.answerOrder.length ? 'disabled' : ''}>Periksa Susunan</button>
-          <button type="button" class="cta-secondary" id="build-reset-btn">Reset Ubin</button>
-          ${earned ? `<button type="button" class="cta-secondary" id="build-next-btn">Lanjut: Dialog &#8594;</button>` : ''}
-        </div>
-        ${feedback ? `<div class="feedback-banner ${feedback.kind === 'success' ? 'is-success' : 'is-wrong'}">${escapeHtml(feedback.text)}</div>` : ''}
-      `;
-
-      document.getElementById('build-target-audio')?.addEventListener('click', event => {
-        speak(round2.speakText, round2.speakLang, event.currentTarget);
-      });
-      stageBody.querySelectorAll('[data-add-tile]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const cur = state.buildTiles[country.id] || [];
-          if (cur.includes(btn.dataset.addTile)) return;
-          state.buildTiles[country.id] = [...cur, btn.dataset.addTile];
-          state.buildFeedback[country.id] = null;
-          renderDeskView();
-        });
-      });
-      stageBody.querySelectorAll('[data-remove-tile]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.buildTiles[country.id] = (state.buildTiles[country.id] || []).filter(id => id !== btn.dataset.removeTile);
-          state.buildFeedback[country.id] = null;
-          renderDeskView();
-        });
-      });
-      document.getElementById('build-reset-btn')?.addEventListener('click', () => {
-        state.buildTiles[country.id] = [];
-        state.buildFeedback[country.id] = null;
-        renderDeskView();
-      });
-      document.getElementById('build-check-btn')?.addEventListener('click', () => {
-        const assembled = (state.buildTiles[country.id] || []).map(id => round2.tiles.find(t => t.id === id)?.text).filter(Boolean);
-        const ok = assembled.length === round2.answerOrder.length && assembled.every((w, i) => w === round2.answerOrder[i]);
-        if (assembled.length) recordLesson({ countryId: country.id, kind: 'training', title: 'Susun frasa' });
-        if (ok) {
-          if (!entry.training) {
-            entry.training = true;
-            persistProgress();
-          }
-          state.buildFeedback[country.id] = { kind: 'success', text: `Sempurna! “${round2.speakText}” artinya ${round2.meaning.toLowerCase()}.` };
-          if (prefs.autoSpeak) speak(round2.speakText, round2.speakLang);
-        } else {
-          state.buildFeedback[country.id] = { kind: 'wrong', text: `Urutan belum tepat. Petunjuk: mulai dengan “${round2.answerOrder[0]}”.` };
-        }
-        renderDeskView();
-        renderTopStats();
-      });
-      document.getElementById('build-next-btn')?.addEventListener('click', () => setDeskStage('dialogue'));
-      return;
-    }
-
-    if (state.stageId === 'dialogue') {
-      const { dialogue } = country;
-      const earned = entry.dialogue;
-      const replaying = Boolean(state.dialogueReplaying[country.id]);
-      const turnIdx = (earned && !replaying) ? dialogue.turns.length : (state.dialogueTurn[country.id] || 0);
-      const activeTurn = dialogue.turns[turnIdx] || null;
-      const hintOpen = Boolean(state.dialogueHintOpen[country.id]);
-
-      if (!state.dialogueLog[country.id]) {
-        if (earned && !replaying) {
-          const seeded = [];
-          for (const t of dialogue.turns) {
-            const good = t.choices.find(c => c.correct) || t.choices[0];
-            seeded.push({ role: 'npc', sender: dialogue.npcName, text: t.npcLine });
-            seeded.push({ role: 'user', sender: displayName, text: good.label });
-            seeded.push({ role: 'npc', sender: dialogue.npcName, text: good.npcReply });
-          }
-          state.dialogueLog[country.id] = seeded;
-        } else {
-          state.dialogueLog[country.id] = [{ role: 'npc', sender: dialogue.npcName, text: dialogue.turns[0].npcLine }];
-        }
-      }
-      const log = state.dialogueLog[country.id];
-
-      stageBody.innerHTML = `
-        <div class="stage-head">
-          <h2 class="stage-title">Dialog · ${escapeHtml(dialogue.npcName)}</h2>
-          <span class="stage-xp-badge${earned ? ' is-earned' : ''}">${earned ? '✓ +20 XP' : '+20 XP'}</span>
-        </div>
-        <div class="chat-thread">
-          ${log.map(m => `
-            <div class="chat-bubble ${m.role === 'user' ? 'is-user' : (m.warn ? 'is-warn' : 'is-npc')}">
-              <span class="chat-sender">${escapeHtml(m.sender)}</span>
-              ${escapeHtml(m.text)}
-            </div>
-          `).join('')}
-        </div>
-        ${activeTurn ? `
-          <button type="button" class="hint-toggle" id="dialogue-hint-btn">${hintOpen ? 'Sembunyikan petunjuk' : 'Butuh petunjuk Nara?'}</button>
-          ${hintOpen ? `<div class="hint-box">${escapeHtml(activeTurn.hint)}</div>` : ''}
-          <div class="option-list">
-            ${activeTurn.choices.map((c, idx) => `
-              <button type="button" class="option-card" data-dialogue-choice="${idx}">
-                <span class="option-main">
-                  <span class="option-key">${idx + 1}</span>
-                  <span class="option-text">${escapeHtml(c.label)}</span>
-                </span>
-              </button>
-            `).join('')}
-          </div>
-        ` : `
-          <div class="stage-action-row">
-            <button type="button" class="cta-primary" id="dialogue-next-btn">Lanjut: Rute Peta 3D &#8594;</button>
-            <button type="button" class="cta-secondary" id="dialogue-replay-btn">Ulangi Dialog</button>
-          </div>
-        `}
-      `;
-
-      document.getElementById('dialogue-hint-btn')?.addEventListener('click', () => {
-        state.dialogueHintOpen[country.id] = !hintOpen;
-        renderDeskView();
-      });
-      stageBody.querySelectorAll('[data-dialogue-choice]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (!activeTurn) return;
-          const choice = activeTurn.choices[Number(btn.dataset.dialogueChoice)];
-          if (!choice) return;
-          const nextLog = [...log, { role: 'user', sender: displayName, text: choice.label }];
-          if (choice.correct) {
-            nextLog.push({ role: 'npc', sender: dialogue.npcName, text: choice.npcReply });
-            const nextIdx = turnIdx + 1;
-            state.dialogueHintOpen[country.id] = false;
-            if (nextIdx < dialogue.turns.length) {
-              state.dialogueTurn[country.id] = nextIdx;
-              nextLog.push({ role: 'npc', sender: dialogue.npcName, text: dialogue.turns[nextIdx].npcLine });
-            } else {
-              state.dialogueTurn[country.id] = dialogue.turns.length;
-              state.dialogueReplaying[country.id] = false;
-              recordLesson({ countryId: country.id, kind: 'dialogue', title: 'Dialog Meja Ekspedisi' });
-              if (!entry.dialogue) {
-                entry.dialogue = true;
-                persistProgress();
-              }
-            }
-            state.dialogueLog[country.id] = nextLog;
-            renderDeskView();
-            renderTopStats();
-          } else {
-            nextLog.push({ role: 'npc', sender: dialogue.npcName, text: choice.npcReply, warn: true });
-            state.dialogueLog[country.id] = nextLog;
-            renderDeskView();
-            setCoach('warn', 'Dialog · Kurang sopan', choice.npcReply);
-          }
-        });
-      });
-      document.getElementById('dialogue-next-btn')?.addEventListener('click', () => setDeskStage('route'));
-      document.getElementById('dialogue-replay-btn')?.addEventListener('click', () => {
-        state.dialogueReplaying[country.id] = true;
-        state.dialogueTurn[country.id] = 0;
-        state.dialogueHintOpen[country.id] = false;
-        state.dialogueLog[country.id] = [{ role: 'npc', sender: dialogue.npcName, text: dialogue.turns[0].npcLine }];
-        renderDeskView();
-      });
-      return;
-    }
-
-    if (state.stageId === 'route') {
-      const { mission } = country;
-      const stepIdx = entry.mission ? 2 : entry.missionStep;
-      const activeStep = entry.mission ? null : mission.steps[stepIdx];
-      const fb = state.routeFeedback[country.id];
-
-      stageBody.innerHTML = `
-        <div class="stage-head">
-          <h2 class="stage-title">Navigasi Rute 3D</h2>
-          <span class="stage-xp-badge${entry.mission ? ' is-earned' : ''}">${entry.mission ? '✓ +35 XP' : '+35 XP'}</span>
-        </div>
-        <div class="route-stepper">
-          ${mission.checkpoints.map((name, idx) => {
-            const reached = idx < stepIdx || (entry.mission && idx <= 2);
-            const current = !entry.mission && idx === stepIdx;
-            return `
-              <div class="route-pin${reached ? ' is-reached' : ''}${current ? ' is-current' : ''}">
-                <span class="route-pin-num">${reached ? '✓ ' : ''}Pin ${idx + 1}</span>
-                <span class="route-pin-name">${escapeHtml(name)}</span>
-              </div>
-            `;
-          }).join('')}
-        </div>
-        ${activeStep ? `
-          <p class="challenge-prompt">${escapeHtml(activeStep.prompt)}</p>
-          <div class="option-list">
-            ${activeStep.choices.map((c, idx) => `
-              <button type="button" class="option-card" data-route-choice="${idx}">
-                <span class="option-main">
-                  <span class="option-key">${idx + 1}</span>
-                  <span class="option-text">${escapeHtml(c.label)}</span>
-                </span>
-              </button>
-            `).join('')}
-          </div>
-        ` : `
-          <div class="feedback-banner is-success">
-            Nara tiba di ${escapeHtml(mission.checkpoints[2])}! Pin emas 3D di meja sudah mencapai titik tujuan.
-          </div>
-          <div class="stage-action-row">
-            <button type="button" class="cta-primary" id="route-next-btn">Lanjut: Cap Paspor 3D &#8594;</button>
-            <button type="button" class="cta-secondary" id="route-replay-btn">Ulangi Rute 3D</button>
-          </div>
-        `}
-        ${fb && activeStep ? `<div class="feedback-banner ${fb.kind === 'success' ? 'is-success' : 'is-wrong'}">${escapeHtml(fb.text)}</div>` : ''}
-      `;
-
-      stageBody.querySelectorAll('[data-route-choice]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (!activeStep) return;
-          const choice = activeStep.choices[Number(btn.dataset.routeChoice)];
-          if (!choice) return;
-          recordLesson({ countryId: country.id, kind: 'mission', title: 'Pilih rute Meja Ekspedisi' });
-          if (choice.correct) {
-            const nextStep = Math.min(2, stepIdx + 1);
-            entry.missionStep = nextStep;
-            if (nextStep >= 2) entry.mission = true;
-            state.routeFeedback[country.id] = { kind: 'success', text: choice.reply };
-            persistProgress();
-            renderDeskView();
-            renderTopStats();
-            syncDesk3D();
-          } else {
-            state.routeFeedback[country.id] = { kind: 'wrong', text: choice.reply };
-            renderDeskView();
-          }
-        });
-      });
-      document.getElementById('route-next-btn')?.addEventListener('click', () => setDeskStage('stamp'));
-      document.getElementById('route-replay-btn')?.addEventListener('click', () => {
-        entry.mission = false;
-        entry.missionStep = 0;
-        state.routeFeedback[country.id] = null;
-        persistProgress();
-        renderDeskView();
-        renderTopStats();
-        syncDesk3D();
-      });
-      return;
-    }
-
-    // Stamp stage
-    const ready = isCountryReadyToStamp(entry);
-    const nextCountry = nextUnstampedCountry();
-    const stampedTotal = expeditionCountries.filter(c => progress[c.id]?.stamped).length;
-    const checklist = [
-      { stageId: 'listen', label: '1 · Dengar & Tangkap Sapaan (+20 XP)', done: entry.journal },
-      { stageId: 'build', label: '2 · Susun Frasa Sopan (+25 XP)', done: entry.training },
-      { stageId: 'dialogue', label: '3 · Simulasi Dialog Warga (+20 XP)', done: entry.dialogue },
-      { stageId: 'route', label: '4 · Navigasi Rute Peta 3D (+35 XP)', done: entry.mission },
-    ];
-
-    stageBody.innerHTML = `
-      <div class="stage-head">
-        <h2 class="stage-title">Paspor Ekspedisi Asia</h2>
-        <span class="stage-xp-badge${stampedTotal === 3 ? ' is-earned' : ''}">${stampedTotal} / 3 stempel</span>
-      </div>
-      <div class="passport-grid">
-        ${expeditionCountries.map(c => {
-          const ce = progress[c.id];
-          const inked = Boolean(ce?.stamped);
-          return `
-            <button type="button" class="stamp-slot${inked ? ' is-inked' : ''}${c.id === country.id ? ' is-current' : ''}" data-stamp-country="${c.id}">
-              <span class="stamp-seal" aria-hidden="true">${escapeHtml(c.stampScript)}</span>
-              <div>
-                <div class="stamp-country">${escapeHtml(c.name)}</div>
-                <div class="stamp-status">${inked ? 'Tercap' : `${countCountryDone(ce)}/4 misi`}</div>
-              </div>
-            </button>
-          `;
-        }).join('')}
-      </div>
-      ${!ready ? `
-        <div class="checklist-box">
-          ${checklist.map(item => `
-            <button type="button" class="checklist-item${item.done ? ' is-done' : ''}" data-jump-req="${item.stageId}">
-              <span>${item.done ? '✓ ' : ''}${escapeHtml(item.label)}</span>
-              <span class="checklist-action">${item.done ? 'Selesai' : 'Mulai →'}</span>
-            </button>
-          `).join('')}
-        </div>
-      ` : `
-        <div class="feedback-banner is-success">
-          ${entry.stamped
-            ? `Stempel ${escapeHtml(country.name)} sudah tercetak di Paspor Asiamu. Tekan ulang tombol atau klik stempel kayu 3D kapan saja.`
-            : `Keempat misi ${escapeHtml(country.name)} sudah tuntas! Tekan tombol di bawah atau klik stempel kayu 3D di meja.`}
-        </div>
-        <div class="stage-action-row">
-          <button type="button" class="cta-primary" id="stamp-press-btn">
-            ${entry.stamped ? 'Tekan Ulang Stempel 3D' : `Cap Stempel ${escapeHtml(country.name)}`}
-          </button>
-          ${entry.stamped && nextCountry ? `
-            <button type="button" class="cta-secondary" id="stamp-next-country-btn" data-next-country="${nextCountry.id}">
-              Lanjut ke ${escapeHtml(nextCountry.name)} &#8594;
-            </button>
-          ` : ''}
-        </div>
-      `}
-    `;
-
-    stageBody.querySelectorAll('[data-stamp-country]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (btn.dataset.stampCountry !== state.countryId) setDeskCountry(btn.dataset.stampCountry);
-      });
-    });
-    stageBody.querySelectorAll('[data-jump-req]').forEach(btn => {
-      btn.addEventListener('click', () => setDeskStage(btn.dataset.jumpReq));
-    });
-    document.getElementById('stamp-press-btn')?.addEventListener('click', () => triggerPassportStamp());
-    document.getElementById('stamp-next-country-btn')?.addEventListener('click', event => {
-      const nextId = event.currentTarget.dataset.nextCountry;
-      if (nextId) setDeskCountry(nextId);
-    });
-  }
-
-  function renderDeskView() {
-    renderDeskHud();
-    renderDeskStageBody();
-    syncDeskCoach();
-  }
-
-  prevStageBtn?.addEventListener('click', () => {
-    const idx = STAGES.findIndex(s => s.id === state.stageId);
-    if (idx > 0) setDeskStage(STAGES[idx - 1].id);
+    },
+    onNavigateAtlas: () => setView('atlas', { focus: true }),
+    onStartTour: () => naraTour.startDeskTour({ force: true }),
+    onStatsChange: () => renderTopStats(),
   });
-  nextStageBtn?.addEventListener('click', () => {
-    const idx = STAGES.findIndex(s => s.id === state.stageId);
-    if (idx >= 0 && idx < STAGES.length - 1) setDeskStage(STAGES[idx + 1].id);
+  const expeditionArchive = createExpeditionArchive({
+    container: mejaEkspedisiRoot,
+    getUser: () => currentUser,
+    getPrefs: () => prefs,
+    getCatalog: () => state.catalog,
+    getVisitedIds: () => extras.visitedCountries || [],
+    getSavedPhraseIds: () => getSavedPhraseIds(),
+    getQuestConqueredIds: () => getQuestConqueredIds(currentUser.id),
+    getActivitySnapshot: () => activity.snapshot(),
+    getLanguageSummary: () => languageRoom.getSummary(),
+    getLanguageLegacyProgress: () => languageRoom.getLegacySummary(),
+    isMobile: () => isMobile2DMode(),
+    speak,
+    onNavigateAtlas: () => setView('atlas', { focus: true }),
+    onOpenCountryInAtlas: countryId => {
+      setView('atlas', { focus: false });
+      void selectMapCountry(countryId);
+    },
+    onOpenLanguage: countryId => {
+      if (countryId && expeditionCountriesById.has(countryId)) {
+        setView('desk', { countryId, focus: true });
+      } else {
+        setView('desk', { focus: true });
+      }
+    },
+    onOpenQuest: () => setView('quest', { focus: true }),
+    onStartTour: () => naraTour.startExpeditionTour(),
   });
+  function stopDeskLoop() {
+    languageRoom?.stopAmbient3D?.();
+    expeditionArchive?.stop3D?.();
+  }
+  function renderDeskView() { languageRoom?.render?.(); }
 
   // ================================================================
   // VIEW SWITCHER & TOP STATS
@@ -2323,18 +1407,19 @@ function bootDashboard() {
   let questController = null;
   function renderTopStats() {
     const questXp = getQuestBonusXp(currentUser.id);
-    const totalXp = computeTotalXp(progress) + questXp;
-    const stampedCount = expeditionCountries.filter(c => progress[c.id]?.stamped).length;
+    const langSummary = languageRoom.getSummary();
+    const langXp = getLanguageTopicXp(currentUser.id);
+    const totalXp = langXp + questXp;
     const snap = activity.snapshot();
     const journey = snap.journey;
-    const combinedJourneyXp = journey.xp + questXp;
-    const xpMax = expeditionCountries.length * 100;
+    const combinedJourneyXp = journey.xp + questXp + langXp;
+    const xpMax = Math.max(1, langSummary.maxXp);
     const isJourney = journeyViews.has(state.view);
 
     if (topbarXpValue) {
       topbarXpValue.textContent = isJourney
         ? `Lv. ${journey.level} · ${combinedJourneyXp} XP`
-        : `${totalXp} / ${xpMax} XP`;
+        : `${langSummary.totalXp} / ${xpMax} XP`;
       const trigger = topbarXpValue.closest('[data-nav-view]');
       if (trigger) {
         trigger.dataset.navView = 'calendar';
@@ -2346,7 +1431,7 @@ function bootDashboard() {
         ? (journey.nextLevelXp > journey.levelStartXp
           ? Math.round(((combinedJourneyXp - journey.levelStartXp) / (journey.nextLevelXp - journey.levelStartXp)) * 100)
           : 100)
-        : Math.round((totalXp / Math.max(1, xpMax)) * 100);
+        : Math.round((langSummary.totalXp / xpMax) * 100);
       topbarXpFill.style.width = `${Math.max(8, Math.min(100, pct))}%`;
     }
     if (sidebarUserRank) {
@@ -2370,15 +1455,17 @@ function bootDashboard() {
     }
     const activeMission = currentCountry();
     const activeEntry = progress[activeMission.id];
-    const activeStageId = firstUnfinishedStage(activeEntry);
-    const activeStage = STAGES.find(s => s.id === activeStageId) || STAGES[0];
     if (sidebarMissionKicker) {
-      sidebarMissionKicker.textContent = `Misi aktif · ${activeMission.name}`;
+      sidebarMissionKicker.textContent = `Ruang Bahasa · ${activeMission.languageName || activeMission.name}`;
     }
     if (sidebarMissionTitle) {
-      sidebarMissionTitle.textContent = activeEntry?.stamped ? 'Paspor sudah dicap' : activeStage.label;
+      sidebarMissionTitle.textContent = activeEntry?.stamped ? 'Semua topik selesai' : `${langSummary.completedTopics}/${langSummary.totalTopics} topik tuntas`;
     }
-    if (navDeskCount) navDeskCount.textContent = `${stampedCount}/${expeditionCountries.length}`;
+    if (navDeskCount) navDeskCount.textContent = `${langSummary.completedTopics}/${langSummary.totalTopics}`;
+    if (navExpeditionCount && expeditionArchive) {
+      const c = expeditionArchive.getCounts();
+      navExpeditionCount.textContent = `${c.totalStamps} cap`;
+    }
     if (navQuestCount && questController) {
       const q = questController.getSummary();
       navQuestCount.textContent = `${q.completedToday}/${q.totalMissions}`;
@@ -2510,10 +1597,20 @@ function bootDashboard() {
     ensureAtlasView: () => {
       if (state.view !== 'atlas') setView('atlas', { fromHistory: true });
     },
+    ensureDeskOverview: () => {
+      if (state.view !== 'desk') setView('desk', { fromHistory: true });
+      if (languageRoom.getPhase() !== 'lobby') languageRoom.openLobby();
+    },
+    ensureExpeditionOverview: () => {
+      if (state.view !== 'expedition') setView('expedition', { fromHistory: true });
+      expeditionArchive.openOverview();
+    },
     openSidebarForTour,
     closeSidebarForTour,
   });
   window.__sapaStartNaraTour = () => naraTour.start({ force: true });
+  window.__sapaStartDeskTour = () => naraTour.startDeskTour({ force: true });
+  window.__sapaStartExpeditionTour = () => naraTour.startExpeditionTour();
 
   let activeViewAnims = [];
   let viewTransitionTimer = 0;
@@ -2627,18 +1724,19 @@ function bootDashboard() {
       if (!shouldAnimate) requestAnimationFrame(() => void ensureAtlas3D());
     } else if (viewName === 'desk') {
       stopPinLoop();
+      expeditionArchive.stop3D();
       world3D?.setAudioPaused?.(true);
-      if (!options.stageId && !isMobile2DMode()) {
-        clearTimeout(deskZoomTimer);
-        deskZoomTimer = 0;
-        state.deskPhase = 'desk';
-        state.overview = true;
+      if (options.countryId && expeditionCountriesById.has(options.countryId)) {
+        languageRoom.openLanguage(options.countryId);
       } else {
-        state.deskPhase = 'open';
-        state.overview = false;
+        languageRoom.openLobby();
+        naraTour.scheduleDeskAutoStart(520);
       }
-      renderDeskView();
-      if (!shouldAnimate) requestAnimationFrame(() => void ensureDesk3D());
+    } else if (viewName === 'expedition') {
+      stopPinLoop();
+      languageRoom.stopAmbient3D();
+      world3D?.setAudioPaused?.(true);
+      expeditionArchive.render();
     } else {
       stopPinLoop();
       stopDeskLoop();
@@ -2734,7 +1832,7 @@ function bootDashboard() {
         if (viewName === 'atlas') {
           void ensureAtlas3D();
         } else if (viewName === 'desk') {
-          void ensureDesk3D();
+          languageRoom.render();
         }
       };
       inAnim.onfinish = finish;
@@ -3191,7 +2289,13 @@ function bootDashboard() {
       btn.addEventListener('click', () => {
         prefs.deskLighting = btn.dataset.prefLighting;
         persistPrefs();
-        if (state.view === 'desk') void ensureDesk3D();
+        if (state.view === 'desk') {
+          languageRoom.destroyAmbient3D();
+          languageRoom.render();
+        } else if (state.view === 'expedition') {
+          expeditionArchive.destroy3D();
+          expeditionArchive.render();
+        }
         renderProfileDrawer();
       });
     });
@@ -3242,13 +2346,9 @@ function bootDashboard() {
       extras.bestStreak = 0;
       extras.drillCorrect = 0;
       resetQuestState(currentUser.id);
+      clearExpeditionNotes(currentUser.id);
+      languageRoom.resetAll();
       rooms.reset?.();
-      state.listenPick = {};
-      state.buildTiles = {};
-      state.buildFeedback = {};
-      state.dialogueTurn = {};
-      state.dialogueLog = {};
-      state.routeFeedback = {};
       state.confirmReset = false;
       persistProgress();
       persistExtras();
@@ -3257,8 +2357,9 @@ function bootDashboard() {
         renderAtlasHud();
         void renderAtlasInspector();
       } else if (state.view === 'desk') {
-        renderDeskView();
-        syncDesk3D();
+        languageRoom.openLobby();
+      } else if (state.view === 'expedition') {
+        expeditionArchive.openOverview();
       } else if (state.view === 'calendar') {
         journal.renderCalendar();
       } else if (state.view === 'quest') {
@@ -3283,6 +2384,8 @@ function bootDashboard() {
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 
     if (event.key === 'Escape') {
+      if (state.view === 'desk' && languageRoom.handleKeydown(event)) return;
+      if (state.view === 'expedition' && expeditionArchive.handleKeydown(event)) return;
       if (state.profileOpen) {
         closeProfileDrawer();
         return;
@@ -3304,26 +2407,14 @@ function bootDashboard() {
     if (isTyping) return;
 
     if (state.view === 'desk') {
-      if (event.code === 'Space' && tag !== 'BUTTON' && tag !== 'A') {
-        if (state.stageId === 'listen') {
-          event.preventDefault();
-          document.getElementById('listen-main-audio')?.click();
-        } else if (state.stageId === 'build') {
-          event.preventDefault();
-          document.getElementById('build-target-audio')?.click();
-        }
-      } else if (event.key === '1' || event.key === '2' || event.key === '3') {
-        const idx = Number(event.key) - 1;
-        const buttons = stageBody?.querySelectorAll('.option-card');
-        if (buttons?.[idx]) {
-          event.preventDefault();
-          buttons[idx].click();
-        }
-      }
+      if (event.key === ' ' && (tag === 'BUTTON' || tag === 'A')) return;
+      languageRoom.handleKeydown(event);
     }
   });
 
-  motion.addEventListener('change', () => syncDesk3D());
+  motion.addEventListener('change', () => {
+    if (state.view === 'desk') languageRoom.render();
+  });
 
   async function loadCatalog() {
     state.catalogStatus = 'loading';
@@ -3364,6 +2455,8 @@ function bootDashboard() {
       void renderAtlasInspector();
     } else if (!appShell.hidden && state.view === 'quest') {
       questController.render();
+    } else if (!appShell.hidden && state.view === 'expedition') {
+      expeditionArchive.render();
     } else if (!appShell.hidden && state.view === 'discover') {
       void starter.open(state.selectedMapId);
     }
@@ -3379,7 +2472,7 @@ function bootDashboard() {
   appShell.dataset.guidance = prefs.guidance ?? 'guided';
   appShell.hidden = false;
   setView(state.view, { fromHistory: true });
-  naraTour.scheduleAutoStart(700);
+  if (state.view === 'atlas') naraTour.scheduleAutoStart(700);
   if (document.activeElement === globalSearchInput) renderGlobalSearch();
   document.fonts?.ready?.then(() => syncRegionBarThumb(true));
   void loadCatalog();

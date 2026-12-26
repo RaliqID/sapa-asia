@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="/landing/vendor/driver.css">
   <link rel="stylesheet" href="/landing/dashboard-tour.css">
   <link rel="stylesheet" href="/landing/dashboard-quest.css">
+  <link rel="stylesheet" href="/landing/dashboard-language.css">
+  <link rel="stylesheet" href="/landing/dashboard-expedition.css">
 </head>
 <body data-page="dashboard-studio">
   <div class="dash-shell" id="app-shell" data-view="atlas" hidden>
@@ -134,103 +136,17 @@
       </section>
 
       <!-- ============================================================
-           MODE 2: MEJA MISI 3D (5-STAGE INTERACTIVE DESK STUDIO)
+           MODE 2: RUANG BAHASA (LOBI, TOPIK, & BELAJAR FOKUS 1 KOLOM)
            ============================================================ -->
-      <section class="dash-view dash-view--desk" id="view-desk" data-view-panel="desk" hidden aria-label="Meja Misi 3D">
-        <div class="desk-studio" id="desk-studio" data-stage="listen" data-country="JPN" data-desk-phase="desk" data-desk-book="journal">
-          <div class="desk-canvas-host" id="studio-desk-stage" data-desk-state="loading">
-            <canvas id="studio-desk-canvas" class="studio-canvas" aria-label="Meja Ekspedisi 3D interaktif"></canvas>
-            <img
-              class="studio-poster"
-              src="/landing/media/expedition-poster.webp"
-              alt="Meja Ekspedisi 3D Sapa Asia dengan jurnal, peta misi, dan paspor"
-              width="1600"
-              height="1000"
-              decoding="async"
-            >
-            <div class="studio-scrim" aria-hidden="true"></div>
+      <section class="dash-view dash-view--desk" id="view-desk" data-view-panel="desk" hidden aria-label="Ruang Bahasa">
+        <div id="ruang-bahasa-root"></div>
+      </section>
 
-            <button type="button" class="desk-hotspot" data-hotspot="journal" data-jump-stage="listen" hidden>
-              <span class="desk-hotspot-dot" aria-hidden="true"></span>
-              <span>Jurnal · Buka Buku</span>
-            </button>
-            <button type="button" class="desk-hotspot" data-hotspot="mission" data-jump-stage="dialogue" hidden>
-              <span class="desk-hotspot-dot" aria-hidden="true"></span>
-              <span>Peta Misi · Buka Rute</span>
-            </button>
-            <button type="button" class="desk-hotspot" data-hotspot="passport" data-jump-stage="stamp" hidden>
-              <span class="desk-hotspot-dot" aria-hidden="true"></span>
-              <span>Paspor · Buka Cap</span>
-            </button>
-          </div>
-
-          <div class="desk-workspace">
-            <aside class="desk-stage-hud" aria-label="Kontrol 3D dan destinasi aktif">
-              <div class="desk-hud-top">
-                <div class="desk-camera-pills">
-                  <button type="button" class="stage-overview-btn" data-nav-view="atlas">&#8592; Kembali ke Peta 3D</button>
-                </div>
-              </div>
-
-              <div class="desk-hud-bottom">
-                <div class="stage-destination-card" id="studio-destination-card">
-                  <img class="dest-thumb" id="studio-dest-photo" src="/landing/profile/asakusa.jpg" alt="" width="160" height="112" decoding="async">
-                  <div class="dest-meta">
-                    <p class="dest-region" id="studio-dest-badge">Jepang · Tokyo</p>
-                    <h2 class="dest-title" id="studio-dest-city">Asakusa, Tokyo</h2>
-                    <div class="dest-actions">
-                      <span class="dest-progress" id="studio-dest-progress">0 dari 4 misi selesai</span>
-                      <a class="dest-profile-link" id="studio-profile-link" href="/profil/jepang">Profil lengkap &#8599;</a>
-                    </div>
-                  </div>
-                </div>
-                <p class="desk-table-prompt" id="desk-table-prompt">Ketuk <strong>Jurnal</strong>, <strong>Peta Misi</strong>, atau <strong>Paspor</strong> di atas meja untuk masuk ke halamannya.</p>
-              </div>
-            </aside>
-          </div>
-
-          <div class="desk-spread-overlay" id="desk-spread-overlay" aria-hidden="true">
-            <div class="desk-book-shell" role="dialog" aria-modal="true" aria-label="Halaman Meja Ekspedisi">
-              <div class="desk-book-tabs-bar">
-                <button type="button" class="spread-close-btn" id="desk-close-book" aria-label="Tutup buku dan kembali ke meja 3D">
-                  <span>&#8592; Tutup ke Meja 3D</span>
-                </button>
-                <nav class="step-track" id="studio-step-track" aria-label="Pembatas bab Meja 3D"></nav>
-              </div>
-
-              <div class="desk-spread-book">
-                <div class="desk-book-pages">
-                  <aside class="desk-spread-left" id="desk-spread-left"></aside>
-
-                  <span class="desk-book-ribbon" aria-hidden="true"></span>
-
-                  <div class="studio-cockpit" id="studio-cockpit">
-                    <div class="book-folio-head" id="book-right-folio">
-                      <span class="book-folio-running" id="book-right-running">Halaman Latihan · Dengar &amp; Tangkap</span>
-                      <span class="book-folio-num" id="book-right-page-num">Hal. 02</span>
-                    </div>
-
-                    <div class="coach-bar" id="studio-coach-bar" role="status" aria-live="polite">
-                      <img class="coach-avatar" src="/landing/media/nara-wave.webp" alt="Nara" width="36" height="36" decoding="async">
-                      <div class="coach-body">
-                        <span class="coach-kicker" id="studio-coach-kicker">Langkah 1 dari 5 · Dengar &amp; Tangkap</span>
-                        <p class="coach-line" id="studio-coach-text">Putar audionya dulu, lalu ketuk frasa yang tepat.</p>
-                      </div>
-                    </div>
-
-                    <div class="cockpit-stage" id="studio-stage-body"></div>
-
-                    <footer class="cockpit-footer">
-                      <button type="button" class="cockpit-nav-btn" id="studio-prev-stage">&#8592; Hal. sebelumnya</button>
-                      <span class="cockpit-shortcut-hint" id="studio-shortcut-hint">Spasi putar audio · Esc tutup</span>
-                      <button type="button" class="cockpit-nav-btn is-next" id="studio-next-stage">Balik halaman &#8594;</button>
-                    </footer>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <!-- ============================================================
+           MEJA EKSPEDISI 3D (ARSIP & KOLEKSI PENJELAJAH)
+           ============================================================ -->
+      <section class="dash-view dash-view--expedition" id="view-expedition" data-view-panel="expedition" hidden aria-label="Meja Ekspedisi">
+        <div id="meja-ekspedisi-root"></div>
       </section>
 
       <!-- ============================================================
@@ -306,9 +222,14 @@
           <span class="mode-pill" id="nav-quest-count">0/3</span>
         </button>
         <button type="button" class="mode-btn" data-nav-view="desk">
+          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M8.5 4v2m-3 0c0 4 2 7 6 9m-1-9c-1 3.5-3.5 6.5-6.5 8.5M14 19l3.5-9 3.5 9m-5.6-3h4.2"/></svg></span>
+          <span class="workspace-link-copy"><strong>Ruang Bahasa</strong><small>Belajar bahasa &amp; dialog</small></span>
+          <span class="mode-pill" id="nav-desk-count">0/9</span>
+        </button>
+        <button type="button" class="mode-btn" data-nav-view="expedition">
           <span class="workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 8-3 8 3-8 3-8-3Zm0 5 8 3 8-3M4 17l8 3 8-3"/></svg></span>
-          <span class="workspace-link-copy"><strong>Meja Ekspedisi</strong><small>Masuk ke misi negara</small></span>
-          <span class="mode-pill" id="nav-desk-count">0/3</span>
+          <span class="workspace-link-copy"><strong>Meja Ekspedisi</strong><small>Arsip &amp; koleksi 3D</small></span>
+          <span class="mode-pill" id="nav-expedition-count">0 cap</span>
         </button>
         <button type="button" class="mode-btn" data-nav-view="coach">
           <span class="workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4V5Zm4 5h8m-8 3h5"/></svg></span>

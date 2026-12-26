@@ -306,7 +306,7 @@ function phraseMarkup(phrase) {
 }
 
 function storySections(sections, storyPhotos, country) {
-  const expeditionIds = new Set(['JPN', 'IDN', 'KOR']);
+  const expeditionIds = new Set(['JPN', 'IDN', 'SGP']);
   const hasExpedition = expeditionIds.has(country.id);
   return `<div class="story-chapters">${sections.map(section => {
     const photos = storyPhotos.filter(photo => photo.chapter === section.id);

@@ -252,7 +252,7 @@ export async function createExpeditionView(host, canvas, options = {}) {
         const rawX = 50 + projected.x * 50;
         const rawY = 50 - projected.y * 50;
         const pill = host.querySelector(`[data-hotspot="${name}"]`);
-        const inFrame = rawX >= 14 && rawX <= 86 && rawY >= 20 && rawY <= 86;
+        const inFrame = rawX >= 4 && rawX <= 96 && rawY >= 16 && rawY <= 88;
         const visibleInZoom = cinema ? overviewMode : (overviewMode || name === activeModel);
         if (pill) pill.hidden = !(inFrame && visibleInZoom);
         host.style.setProperty('--desk-' + name + '-x', Math.max(12, Math.min(88, rawX)).toFixed(2) + '%');

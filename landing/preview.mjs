@@ -23,6 +23,8 @@ const routes = new Map([
   ['/landing/holiday-theme.css', ['holiday-theme.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-tour.css', ['dashboard-tour.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-quest.css', ['dashboard-quest.css', 'text/css; charset=utf-8']],
+  ['/landing/dashboard-language.css', ['dashboard-language.css', 'text/css; charset=utf-8']],
+  ['/landing/dashboard-expedition.css', ['dashboard-expedition.css', 'text/css; charset=utf-8']],
   ['/landing/vendor/driver.css', ['vendor/driver.css', 'text/css; charset=utf-8']],
   ['/landing/vendor/driver.js.mjs', ['vendor/driver.js.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world.mjs', ['world.mjs', 'text/javascript; charset=utf-8']],
@@ -37,6 +39,8 @@ const routes = new Map([
   ['/landing/dashboard-onboarding.mjs', ['dashboard-onboarding.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-basics.mjs', ['dashboard-basics.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-quest.mjs', ['dashboard-quest.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-language.mjs', ['dashboard-language.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-expedition.mjs', ['dashboard-expedition.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-tour.mjs', ['dashboard-tour.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/showcase-desk.mjs', ['showcase-desk.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/landing-interactive.mjs', ['landing-interactive.mjs', 'text/javascript; charset=utf-8']],
@@ -334,6 +338,6 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
       if (error.code !== 'ENOENT') cli.stderr.write('Konfigurasi .env tidak dapat dibaca.\n');
     }
   }
-  const { url } = await startPreviewServer({ port: cli.env.PORT ?? 0, tokenRouterKey });
+  const { url } = await startPreviewServer({ port: cli.env.PORT ?? 3000, tokenRouterKey });
   cli.stdout.write(url + '\n');
 }
