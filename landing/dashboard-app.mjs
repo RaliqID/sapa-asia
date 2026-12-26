@@ -16,7 +16,7 @@ import { createDashboardActivity } from './dashboard-activity.mjs';
 import { createCountryStarter } from './dashboard-country-starter.mjs';
 import { createDashboardJournal } from './dashboard-journal-view.mjs';
 import { createDashboardBasics } from './dashboard-basics.mjs';
-import { createDashboardQuest, getQuestBonusXp, resetQuestState } from './dashboard-quest.mjs';
+import { createDashboardQuest, getQuestBonusXp, getQuestConqueredIds, resetQuestState } from './dashboard-quest.mjs';
 import { createNaraDashboardTour } from './dashboard-tour.mjs';
 
 const STAGES = [
@@ -662,6 +662,7 @@ function bootDashboard() {
         }
         world3D.resize();
         world3D.setSkyMood?.(prefs.atlasSky || 'pagi', true);
+        world3D.setConqueredCountries?.(getQuestConqueredIds(currentUser.id));
         atlasStage.dataset.atlasState = 'ready';
         renderAtlasHud();
 
@@ -2256,17 +2257,22 @@ function bootDashboard() {
     getCatalog: () => state.catalog,
     getSelectedCountryId: () => state.selectedMapId || state.countryId || null,
     speak,
-    onXpEarned({ countryId: questCountryId, missionId, title }) {
+    onXpEarned({ countryId: questCountryId, missionId, title, conquered }) {
       recordLesson({
         kind: 'quest',
         id: `quest-${missionId}`,
         countryId: questCountryId || state.selectedMapId || state.countryId || 'JPN',
         title: `Quest · ${title}`,
       });
+      if (Array.isArray(conquered)) {
+        world3D?.setConqueredCountries?.(conquered);
+      }
       renderTopStats();
       if (state.profileOpen) renderProfileDrawer();
     },
     onOpenCountryInAtlas(countryId) {
+      setView('atlas', { focus: false });
+      world3D?.setConqueredCountries?.(getQuestConqueredIds(currentUser.id));
       void selectMapCountry(countryId);
     },
     onOpenBasics(countryId) {

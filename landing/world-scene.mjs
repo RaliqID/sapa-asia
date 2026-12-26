@@ -634,6 +634,54 @@ export async function mountWorld(canvas, options = {}) {
   focusBeacon.add(beaconStem, beaconHead, beaconRing);
   scene.add(focusBeacon);
 
+  // Permanent 3D Golden Passport Monument Pins for countries conquered in Quest!
+  const conqueredPinsGroup = new Group();
+  conqueredPinsGroup.name = 'Quest Conquered Golden Medals';
+  scene.add(conqueredPinsGroup);
+  const conqueredPinStemGeo = new CylinderGeometry(0.022, 0.012, 0.44, 8);
+  const conqueredPinHeadGeo = new SphereGeometry(0.095, 14, 10);
+  const conqueredPinHaloGeo = new RingGeometry(0.14, 0.21, 24);
+  const conqueredPinStemMat = new MeshStandardMaterial({ color: '#e5b14c', roughness: 0.24, metalness: 0.72 });
+  const conqueredPinHeadMat = new MeshStandardMaterial({
+    color: '#ffd666',
+    emissive: '#b8720c',
+    emissiveIntensity: 0.42,
+    roughness: 0.20,
+    metalness: 0.65,
+  });
+  const conqueredPinHaloMat = new MeshBasicMaterial({
+    color: '#ffe082',
+    transparent: true,
+    opacity: 0.72,
+    side: DoubleSide,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  let pendingConqueredIds = [];
+
+  function syncConqueredPins() {
+    while (conqueredPinsGroup.children.length) {
+      conqueredPinsGroup.remove(conqueredPinsGroup.children[0]);
+    }
+    if (!countries || !pendingConqueredIds.length) return;
+    for (const cid of pendingConqueredIds) {
+      const box = getCountryBox(cid);
+      if (!box) continue;
+      const pin = new Group();
+      pin.position.set(box.cx, box.cy + 0.02, box.cz);
+
+      const stem = new Mesh(conqueredPinStemGeo, conqueredPinStemMat);
+      stem.position.y = 0.22;
+      const head = new Mesh(conqueredPinHeadGeo, conqueredPinHeadMat);
+      head.position.y = 0.46;
+      const halo = new Mesh(conqueredPinHaloGeo, conqueredPinHaloMat);
+      halo.rotation.x = -Math.PI / 2;
+      halo.position.y = 0.03;
+      pin.add(stem, head, halo);
+      conqueredPinsGroup.add(pin);
+    }
+  }
+
   const atlasStop = stops[stops.length - 1];
   const overviewDist = new Vector3(...atlasStop.eye).distanceTo(new Vector3(...atlasStop.focus));
 
@@ -755,6 +803,7 @@ export async function mountWorld(canvas, options = {}) {
       if (disposed) return false;
       countries = createCountryIndex(data);
       updateOutline();
+      syncConqueredPins();
       if (focusedCountry) computeCountryFocus(focusedCountry);
       setTimeout(() => {
         if (disposed) return;
@@ -1513,6 +1562,12 @@ export async function mountWorld(canvas, options = {}) {
     },
     resetOrbit,
     isOrbitModified,
+    setConqueredCountries(ids) {
+      if (disposed) return;
+      pendingConqueredIds = Array.isArray(ids) ? [...new Set(ids)] : [];
+      syncConqueredPins();
+      render();
+    },
     setSkyMood(mood, instant = false) {
       if (disposed) return;
       const isNight = mood === 'malam';
@@ -1560,6 +1615,12 @@ export async function mountWorld(canvas, options = {}) {
       }
       emptyFill.dispose();
       fillMaterial.dispose();
+      conqueredPinStemGeo.dispose();
+      conqueredPinHeadGeo.dispose();
+      conqueredPinHaloGeo.dispose();
+      conqueredPinStemMat.dispose();
+      conqueredPinHeadMat.dispose();
+      conqueredPinHaloMat.dispose();
       beaconStem.geometry.dispose();
       beaconStem.material.dispose();
       beaconHead.geometry.dispose();
