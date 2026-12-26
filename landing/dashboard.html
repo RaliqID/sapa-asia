@@ -6,9 +6,13 @@
   <title>Jurnal Ekspedisi · Sapa Asia</title>
   <meta name="description" content="Jelajahi 48 negara di Atlas 3D, mainkan tantangan pengenalan negara, dan lihat jejak belajar di Kalender Ekspedisi Sapa Asia.">
   <link rel="stylesheet" href="/landing/dashboard.css">
+  <link rel="stylesheet" href="/landing/holiday-theme.css">
+  <link rel="stylesheet" href="/landing/vendor/driver.css">
+  <link rel="stylesheet" href="/landing/dashboard-tour.css">
+  <link rel="stylesheet" href="/landing/dashboard-quest.css">
 </head>
 <body data-page="dashboard-studio">
-  <div class="dash-shell" id="app-shell" data-view="home" hidden>
+  <div class="dash-shell" id="app-shell" data-view="atlas" hidden>
     <a class="skip" href="#app-main">Lewati ke ruang belajar</a>
     <header class="dash-topbar" aria-label="Navigasi Sapa Asia">
       <div class="topbar-left">
@@ -24,7 +28,6 @@
           </span>
           <span class="brand-name">Sapa Asia</span>
         </a>
-        <span class="topbar-chapter" id="workspace-view-name">Ruang ekspedisi</span>
       </div>
         <div class="global-search" id="global-search-box">
           <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -40,9 +43,12 @@
           <div class="search-dropdown" id="global-search-results" hidden role="listbox" aria-label="Hasil pencarian negara"></div>
         </div>
       <div class="topbar-right">
-        <button type="button" class="topbar-xp" data-nav-view="quests" aria-label="Lihat progres quest">
+        <button type="button" class="topbar-xp" data-nav-view="calendar" aria-label="Lihat catatan belajar di kalender">
           <span class="xp-dot" aria-hidden="true"></span>
-          <strong id="topbar-xp-value">0 / 300 XP</strong>
+          <span class="topbar-xp-copy">
+            <strong id="topbar-xp-value">0 / 300 XP</strong>
+            <span class="topbar-xp-bar" aria-hidden="true"><i id="topbar-xp-fill"></i></span>
+          </span>
         </button>
 
         <button type="button" class="topbar-user-btn" id="studio-profile-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Buka profil dan opsi akun">
@@ -55,9 +61,6 @@
 
     <main class="dash-main" id="app-main" tabindex="-1">
       <div class="whip-veil" id="dash-whip-veil" aria-hidden="true"></div>
-      <section class="dash-view dash-view--journal" id="tab-home" data-view-panel="home" aria-label="Ruang ekspedisi">
-        <div id="dashboard-home"></div>
-      </section>
       <section class="dash-view dash-view--journal" id="tab-calendar" data-view-panel="calendar" hidden aria-label="Kalender belajar">
         <div id="dashboard-calendar"></div>
       </section>
@@ -67,9 +70,15 @@
       <section class="dash-view dash-view--journal" id="tab-basics" data-view-panel="basics" hidden aria-label="Bacaan Dasar negara">
         <div id="dashboard-basics"></div>
       </section>
-      <section class="dash-view dash-view--atlas" id="view-atlas" data-view-panel="atlas" hidden aria-label="Peta 3D Interaktif 48 Negara Asia">
-        <div class="atlas-stage" id="atlas-stage" data-atlas-state="loading">
+      <section class="dash-view dash-view--atlas" id="view-atlas" data-view-panel="atlas" aria-label="Peta Interaktif 48 Negara Asia">
+        <div class="atlas-stage" id="atlas-stage" data-atlas-state="loading" data-atlas-mode="3d">
           <canvas id="atlas-canvas" class="atlas-canvas" aria-label="Peta 3D Benua Asia dengan 48 negara yang dapat diklik"></canvas>
+          <canvas id="atlas-2d-canvas" class="atlas-2d-canvas" hidden aria-label="Peta 2D Benua Asia dengan 48 negara yang dapat diketuk"></canvas>
+          <div class="atlas-2d-controls" id="atlas-2d-controls" hidden aria-label="Kontrol perbesaran peta 2D">
+            <button type="button" class="atlas-2d-btn" id="atlas-2d-zoom-in" aria-label="Perbesar peta 2D">+</button>
+            <button type="button" class="atlas-2d-btn" id="atlas-2d-zoom-out" aria-label="Perkecil peta 2D">&minus;</button>
+            <button type="button" class="atlas-2d-btn atlas-2d-btn--reset" id="atlas-2d-reset" aria-label="Reset posisi peta 2D">&#8634;</button>
+          </div>
           <img
             class="atlas-poster"
             src="/landing/media/world-poster.webp"
@@ -80,27 +89,13 @@
           >
           <div class="atlas-hover-tip" id="atlas-hover-tip" hidden></div>
 
-          <!-- Top-Left Floating Region Filter + Clean 3D Full View Trigger -->
+          <!-- Top-Left Floating Region Filter -->
           <div class="atlas-top-hud">
             <div class="atlas-top-row">
               <div class="region-bar" id="atlas-region-bar" role="group" aria-label="Saring negara menurut kawasan"></div>
-              <button type="button" class="clean-view-btn" id="atlas-clean-view-btn" aria-pressed="false" title="Putar atlas dalam layar penuh (F)">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-                <span>Putar peta 3D</span>
-              </button>
-              <button type="button" class="clean-view-btn" id="plane-audio-btn" aria-pressed="false" aria-label="Nyalakan suara baling-baling pesawat" title="Suara baling-baling pesawat">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
-                <span class="hud-audio-label">Suara pesawat</span>
-              </button>
             </div>
             <div class="region-list-popover" id="atlas-region-list" hidden aria-label="Daftar negara di kawasan"></div>
           </div>
-
-          <!-- Minimal Exit Pill (ONLY visible in Clean 3D Full View) -->
-          <button type="button" class="clean-exit-btn" id="atlas-clean-exit-btn" hidden aria-label="Keluar dari Mode Bersih 3D">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></svg>
-            <span>Kembali</span>
-          </button>
 
           <aside class="atlas-inspector" id="atlas-inspector" aria-label="Panel misi dan negara terpilih"></aside>
 
@@ -197,106 +192,96 @@
       </section>
 
       <!-- ============================================================
-           MODE 3: LATIHAN KILAT 6 BAHASA & PASPOR / BUKU FRASA
+           QUEST INTERAKTIF (3 MISI HARIAN PLAYABLE)
            ============================================================ -->
-      <section class="dash-view dash-view--practice" id="view-practice" data-view-panel="practice" hidden aria-label="Latihan Kilat"></section>
-      <section class="dash-view dash-view--practice" id="view-passport" data-view-panel="passport" hidden aria-label="Paspor Asia"></section>
-      <section class="dash-view dash-view--learning" id="view-quests" data-view-panel="quests" hidden aria-label="Quest"></section>
-      <section class="dash-view dash-view--learning" id="view-game" data-view-panel="game" hidden aria-label="Mini Game Nara"></section>
+      <section class="dash-view dash-view--quest" id="view-quest" data-view-panel="quest" hidden aria-label="Quest"></section>
+
+      <!-- ============================================================
+           PEMANDU AI (NARA STUDY GUIDE)
+           ============================================================ -->
       <section class="dash-view dash-view--learning" id="view-coach" data-view-panel="coach" hidden aria-label="Pemandu AI"></section>
     </main>
   </div>
 
-  <dialog id="dashboard-onboarding" class="onboarding" aria-labelledby="onboarding-heading">
-    <div class="onboarding-layout">
-      <div class="onboarding-guide">
-        <p class="onboarding-brand">Sapa Asia</p>
-        <img src="/landing/media/nara-map.webp" alt="" width="560" height="536" fetchpriority="high">
-        <div class="onboarding-note">
-          <strong>Nara</strong>
-          <p id="onboarding-guide-note"></p>
-        </div>
-      </div>
-      <div class="onboarding-content">
-        <header class="onboarding-header">
-          <h1 id="onboarding-heading" tabindex="-1"></h1>
-          <p id="onboarding-intro"></p>
-        </header>
-        <div id="onboarding-question">
-          <div class="onboarding-answers">
-            <button type="button" data-onboarding-guidance="guided">
-              <strong>Saya baru mulai</strong>
-              <span>Nara membantu saya mulai dari dasar.</span>
-            </button>
-            <button type="button" data-onboarding-guidance="independent">
-              <strong>Saya sudah cukup kenal</strong>
-              <span>Saya ingin memilih dan belajar sendiri.</span>
-            </button>
-          </div>
-          <button type="button" class="onboarding-link" data-onboarding-guidance="undecided">Lewati pertanyaan</button>
-          <button type="button" class="onboarding-link" data-onboarding-cancel hidden>Batal</button>
-        </div>
-        <div id="onboarding-picker" hidden>
-          <label class="onboarding-label" for="onboarding-country-search">Cari negara</label>
-          <input type="search" id="onboarding-country-search" autocomplete="off" placeholder="Misalnya Nepal atau Asia Tengah">
-          <div class="onboarding-actions">
-            <button type="button" class="onboarding-link" data-onboarding-back>Ganti jawaban</button>
-            <button type="button" class="onboarding-enter" data-onboarding-enter>Masuk tanpa memilih negara</button>
-          </div>
-          <p class="onboarding-status" id="onboarding-catalog-status" role="status"></p>
-          <button type="button" class="onboarding-link" data-onboarding-retry hidden>Coba lagi</button>
-          <ul class="onboarding-countries" id="onboarding-country-list" aria-label="Negara yang bisa dipilih"></ul>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
   <dialog id="workspace-menu" class="workspace-menu" aria-labelledby="workspace-menu-title">
     <div class="workspace-plate">
       <header class="workspace-menu-head">
-        <h2 id="workspace-menu-title">Ruang ekspedisi</h2>
-        <button id="workspace-menu-close" class="workspace-menu-close" type="button" aria-label="Tutup menu ekspedisi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <div class="workspace-menu-head-top">
+          <div class="workspace-menu-brand">
+            <span class="workspace-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
+              </svg>
+            </span>
+            <div>
+              <span class="workspace-menu-kicker">Sapa Asia</span>
+              <h2 id="workspace-menu-title">Ruang ekspedisi</h2>
+            </div>
+          </div>
+          <button id="workspace-menu-close" class="workspace-menu-close" type="button" aria-label="Tutup menu ekspedisi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+
+        <div class="workspace-explorer-card" id="sidebar-explorer-card">
+          <div class="workspace-explorer-row">
+            <span class="workspace-explorer-avatar" id="sidebar-user-avatar" aria-hidden="true">P</span>
+            <div class="workspace-explorer-copy">
+              <strong id="sidebar-user-name">Penjelajah</strong>
+              <span id="sidebar-user-rank">Lv. 1 · Perintis Asia</span>
+            </div>
+            <span class="workspace-streak-chip" id="sidebar-streak-chip">0 hari</span>
+          </div>
+          <div class="workspace-xp-meter">
+            <div class="workspace-xp-bar" aria-hidden="true"><i id="sidebar-xp-fill"></i></div>
+            <div class="workspace-xp-meta">
+              <span id="sidebar-xp-label">0 XP penjelajahan</span>
+              <span id="sidebar-countries-label">0/48 negara</span>
+            </div>
+          </div>
+        </div>
       </header>
+
       <nav id="app-nav" class="workspace-index" aria-label="Ruang belajar">
-        <button type="button" class="mode-btn is-active" data-nav-view="home" aria-current="page">
-          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a6 6 0 0 0-4-1.5H3v14h5a6 6 0 0 1 4 1.5m0-14a6 6 0 0 1 4-1.5h5v14h-5a6 6 0 0 0-4 1.5m0-14v14"/></svg></span>
-          <span class="workspace-link-copy"><strong>Ruang ekspedisi</strong><small>Mulai dari satu tujuan</small></span>
-        </button>
-        <button type="button" class="mode-btn" data-nav-view="atlas">
-          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a15 15 0 0 1 0 16m0-16a15 15 0 0 0 0 16"/></svg></span>
-          <span class="workspace-link-copy"><strong>Atlas 3D</strong><small>Pilih negara di peta</small></span>
+        <p class="workspace-group-label" aria-hidden="true">Jelajah</p>
+        <button type="button" class="mode-btn is-active" data-nav-view="atlas" aria-current="page">
+          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a15 15 0 0 1 0 16m0-16a15 15 0 0 0 0 16"/></svg></span>
+          <span class="workspace-link-copy"><strong id="nav-atlas-label">Atlas 3D</strong><small>Pilih negara di peta</small></span>
+          <span class="workspace-chevron" aria-hidden="true">&#8250;</span>
         </button>
         <button type="button" class="mode-btn" data-nav-view="calendar">
-          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 4-4"/></svg></span>
+          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 4-4"/></svg></span>
           <span class="workspace-link-copy"><strong>Kalender belajar</strong><small>Lihat aktivitas tiap hari</small></span>
+          <span class="workspace-chevron" aria-hidden="true">&#8250;</span>
         </button>
-        <button type="button" class="mode-btn" data-nav-view="quests">
-          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7a4 4 0 0 1 0 8h-5a3 3 0 0 0 0 6h6"/></svg></span>
-          <span class="workspace-link-copy"><strong>Quest</strong><small>Lihat langkah yang belum selesai</small></span>
+
+        <p class="workspace-group-label" aria-hidden="true">Aktivitas &amp; Panduan</p>
+        <button type="button" class="mode-btn" data-nav-view="quest">
+          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V5l13 4-13 4"/></svg></span>
+          <span class="workspace-link-copy"><strong>Quest</strong><small>3 misi harian ber-XP</small></span>
+          <span class="mode-pill" id="nav-quest-count">0/3</span>
         </button>
         <button type="button" class="mode-btn" data-nav-view="desk">
-          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 8-3 8 3-8 3-8-3Zm0 5 8 3 8-3M4 17l8 3 8-3"/></svg></span>
+          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 8-3 8 3-8 3-8-3Zm0 5 8 3 8-3M4 17l8 3 8-3"/></svg></span>
           <span class="workspace-link-copy"><strong>Meja Ekspedisi</strong><small>Masuk ke misi negara</small></span>
           <span class="mode-pill" id="nav-desk-count">0/3</span>
         </button>
-        <button type="button" class="mode-btn" data-nav-view="practice">
-          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v14H7a2 2 0 0 1-2-2V4Zm0 12h14m-9-7h5m-5 3h3"/></svg></span>
-          <span class="workspace-link-copy"><strong>Latihan Kilat</strong><small>Ulang frasa dan cek ingatan</small></span>
-          <span class="mode-pill" id="nav-phrase-count">0</span>
-        </button>
-        <button type="button" class="mode-btn" data-nav-view="passport">
-          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="11" r="4"/><path d="M8 11h8m-6 6h4"/></svg></span>
-          <span class="workspace-link-copy"><strong>Paspor Asia</strong><small>Lihat cap negara dan frasa tersimpan</small></span>
-        </button>
-        <button type="button" class="mode-btn" data-nav-view="game">
-          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 3l1.1 5a2 2 0 0 1-3.4 1.8L16 15H8l-2.5 2.8A2 2 0 0 1 2 16l1.1-5A4 4 0 0 1 7 8Zm1 2v4m-2-2h4m6-1h.01m2 2h.01"/></svg></span>
-          <span class="workspace-link-copy"><strong>Mini Game Nara</strong><small>Mainkan kuis singkat</small></span>
-        </button>
         <button type="button" class="mode-btn" data-nav-view="coach">
-          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4V5Zm4 5h8m-8 3h5"/></svg></span>
+          <span class="workspace-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4V5Zm4 5h8m-8 3h5"/></svg></span>
           <span class="workspace-link-copy"><strong>Pemandu AI</strong><small>Susun rencana belajar</small></span>
+          <span class="workspace-chevron" aria-hidden="true">&#8250;</span>
         </button>
       </nav>
+
+      <footer class="workspace-menu-foot">
+        <div class="workspace-nara-card" id="sidebar-nara-card">
+          <img src="/landing/media/nara-wave.webp" alt="" width="56" height="54" decoding="async">
+          <div class="workspace-nara-copy">
+            <span class="workspace-nara-kicker" id="sidebar-mission-kicker">Misi aktif · Jepang</span>
+            <strong id="sidebar-mission-title">Dengar &amp; Tangkap</strong>
+            <button type="button" class="workspace-nara-btn" id="sidebar-mission-go">Lanjutkan misi &#8594;</button>
+          </div>
+        </div>
+      </footer>
     </div>
   </dialog>
 
@@ -308,5 +293,6 @@
   </aside>
 
   <script type="module" src="/landing/dashboard-app.mjs"></script>
+  <script type="module" src="/landing/holiday-theme.mjs"></script>
 </body>
 </html>

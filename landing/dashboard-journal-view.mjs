@@ -31,6 +31,7 @@ export function createDashboardJournal({ home, calendar, getActivity, getCountry
   }
 
   function renderHome() {
+    if (!home) return;
     const activity = getActivity();
     const today = dateFromKey(activity.today);
     const monday = (today.getUTCDay() + 6) % 7;
@@ -137,7 +138,7 @@ export function createDashboardJournal({ home, calendar, getActivity, getCountry
     }
   }
 
-  home.addEventListener('click', event => {
+  home?.addEventListener('click', event => {
     const action = event.target.closest('[data-journal-action]')?.dataset.journalAction;
     if (action) open(action);
   });
