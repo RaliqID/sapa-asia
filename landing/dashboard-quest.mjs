@@ -513,6 +513,7 @@ export function createDashboardQuest({
   if (!root) {
     return {
       render() {},
+      openCountry() {},
       getSummary: () => ({ completedToday: 0, totalMissions: DAILY_QUEST_GOAL, totalXp: 0 }),
       destroy() {},
     };
@@ -527,6 +528,36 @@ export function createDashboardQuest({
 
   // Cache 4 real landmark photos + captions per country from /landing/profile/data/<ISO>.json
   const cardDataCache = new Map();
+  const cardPending = new Map();
+  // Cache real Basics packages (currency, heritage, culture, second phrase) for all 48 countries
+  const basicsDataCache = new Map();
+  const basicsPending = new Map();
+
+  const CURRENCY_DECOYS = [
+    'Yen Jepang (JPY)',
+    'Won Korea Selatan (KRW)',
+    'Baht Thailand (THB)',
+    'Riyal Arab Saudi (SAR)',
+    'Rupee India (INR)',
+    'Tenge Kazakhstan (KZT)',
+    'Som Uzbekistan (UZS)',
+    'Dirham Uni Emirat Arab (AED)',
+    'Dinar Yordania (JOD)',
+    'Dong Vietnam (VND)',
+    'Lira Turki (TRY)',
+    'Rial Oman (OMR)',
+    'Rupiah Indonesia (IDR)',
+    'Ringgit Malaysia (MYR)',
+  ];
+
+  const CULTURE_TITLE_DECOYS = [
+    'Upacara teh tradisional di paviliun kayu',
+    'Seni kaligrafi gulungan sutra klasik',
+    'Pasar rempah beratap lengkung batu bata',
+    'Arsitektur benteng bukit jalur perdagangan kuno',
+    'Tenun ikat bermotif geometris pegunungan',
+    'Taman batu minimalis di pelataran kuil',
+  ];
 
   const state = {
     screen: 'lobby', // 'lobby' | 'trail'
@@ -543,7 +574,14 @@ export function createDashboardQuest({
     celebrationModal: null, // { countryId, countryName, xp, rank }
     rouletteRunning: false,
     lockedNotice: '',
+    animKind: 'none', // 'none' | 'stage' | 'step'
+    animKey: 0,
   };
+
+  function markAnim(kind) {
+    state.animKind = kind;
+    state.animKey += 1;
+  }
 
   function getPool() {
     const raw = typeof getCatalog === 'function' ? getCatalog() : [];
@@ -577,23 +615,55 @@ export function createDashboardQuest({
     }
   }
 
+  function ensureCountryBasicsData(countryId) {
+    if (!countryId) return Promise.resolve(null);
+    if (basicsDataCache.has(countryId)) return Promise.resolve(basicsDataCache.get(countryId));
+    if (basicsPending.has(countryId)) return basicsPending.get(countryId);
+    const req = fetch(`/landing/profile/basics/${countryId}.json`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        const parsed = data && Array.isArray(data.subjects) ? data : null;
+        basicsDataCache.set(countryId, parsed);
+        return parsed;
+      })
+      .catch(() => {
+        basicsDataCache.set(countryId, null);
+        return null;
+      })
+      .finally(() => basicsPending.delete(countryId));
+    basicsPending.set(countryId, req);
+    return req;
+  }
+
   function ensureCountryCardData(countryId) {
-    if (!countryId || cardDataCache.has(countryId)) return;
+    if (!countryId) return Promise.resolve(null);
+    void ensureCountryBasicsData(countryId);
+    if (cardDataCache.has(countryId) && !cardDataCache.get(countryId).loading) {
+      return Promise.resolve(cardDataCache.get(countryId));
+    }
+    if (cardPending.has(countryId)) return cardPending.get(countryId);
     cardDataCache.set(countryId, { loading: true, photos: [] });
-    fetch(`/landing/profile/data/${countryId}.json`)
+    const req = fetch(`/landing/profile/data/${countryId}.json`)
       .then(r => (r.ok ? r.json() : null))
       .then(card => {
         const photos = Array.isArray(card?.photos)
           ? card.photos.filter(p => typeof p?.src === 'string' && p.src.startsWith('/landing/profile/'))
           : [];
-        cardDataCache.set(countryId, { loading: false, photos });
+        const result = { loading: false, photos };
+        cardDataCache.set(countryId, result);
         if (state.countryId === countryId && state.screen === 'trail' && !state.activePlay) {
           render();
         }
+        return result;
       })
       .catch(() => {
-        cardDataCache.set(countryId, { loading: false, photos: [] });
-      });
+        const result = { loading: false, photos: [] };
+        cardDataCache.set(countryId, result);
+        return result;
+      })
+      .finally(() => cardPending.delete(countryId));
+    cardPending.set(countryId, req);
+    return req;
   }
 
   function getStopPhotos(countryId) {
@@ -705,6 +775,7 @@ export function createDashboardQuest({
       writeQuestStore(uid, store);
       if (typeof onXpEarned === 'function') {
         onXpEarned({
+          countryId: country.id,
           missionId: `${country.id.toLowerCase()}-pos-${stopIdx + 1}`,
           title: isFullStamp ? `Stempel ${country.name}` : `${country.name} · Pos ${stopIdx + 1}`,
         });
@@ -763,7 +834,7 @@ export function createDashboardQuest({
   }
 
   // ---- Start Interactive Stage for Any of the 5 Stops ----
-  function openStop(stopIdx, country, pool) {
+  async function openStop(stopIdx, country, pool) {
     const store = readQuestStore(currentUserId());
     const doneStars = getCountryStars(store, country.id);
     if (stopIdx === 4 && !isBossUnlocked(doneStars)) {
@@ -780,8 +851,21 @@ export function createDashboardQuest({
     state.celebrationModal = null;
     state.lockedNotice = '';
     state.selectedStopIdx = stopIdx;
+
+    // Ensure rich per-country photos & Basics facts are loaded for all 48 countries
+    const [, basics] = await Promise.all([
+      ensureCountryCardData(country.id),
+      ensureCountryBasicsData(country.id),
+    ]);
+    if (state.countryId !== country.id) return;
+
     const fact = ASIA_FACTS[country.id];
     const others = shuffle(pool.filter(c => c.id !== country.id && ASIA_FACTS[c.id]));
+    const subjects = Array.isArray(basics?.subjects) ? basics.subjects : [];
+    const geoSub = subjects.find(s => s.id === 'geografi');
+    const placeSub = subjects.find(s => s.id === 'tempat');
+    const cultureSub = subjects.find(s => s.id === 'budaya');
+    const phraseSub = subjects.find(s => s.id === 'frasa');
 
     if (stopIdx === 0) {
       state.activePlay = {
@@ -804,17 +888,38 @@ export function createDashboardQuest({
         ...targetTiles.map((text, idx) => ({ id: `t-${idx}`, text })),
         { id: 'decoy', text: decoyTile },
       ]);
+
+      // Optional Phase 3: Second authentic daily phrase from basics/<ISO>.json!
+      const extraPhrase = phraseSub?.phrase?.reading && phraseSub?.phrase?.meaning
+        && phraseSub.phrase.reading.toLowerCase() !== fact.reading.toLowerCase()
+        ? {
+            script: phraseSub.phrase.script || phraseSub.phrase.reading,
+            reading: phraseSub.phrase.reading,
+            meaning: phraseSub.phrase.meaning,
+            lang: phraseSub.phrase.lang || fact.lang || 'en-US',
+            context: trimSentence(phraseSub.body || '', 130),
+            options: shuffle([
+              { label: phraseSub.phrase.meaning, correct: true },
+              ...pickDistinctDecoys(phraseSub.phrase.meaning, others.map(c => ASIA_FACTS[c.id]), 2).map(d => ({ label: d, correct: false })),
+            ]),
+          }
+        : null;
+
       state.activePlay = {
         stopIdx: 1,
         kind: 'greeting',
-        phase: 'listen', // 'listen' -> 'assemble'
+        phase: 'listen', // 'listen' -> 'assemble' -> ('phrase2' if extraPhrase)
         options,
         picked: null,
         listenSolved: false,
         targetTiles,
         tileDeck,
-        placedIds: [],
+        slots: targetTiles.map(() => null),
+        assembleSolved: false,
         assembleWrong: false,
+        assembleAttempts: 0,
+        extraPhrase,
+        phrase2Picked: null,
         solved: false,
         speaking: false,
         voiceFallbackNote: '',
@@ -834,26 +939,44 @@ export function createDashboardQuest({
           solved: false,
         };
       } else {
-        // Rapid 2-card Etika Stamp Check (Sopan ✓ vs Hindari ✕) for all other 41 countries
+        // Upgraded 3-card Etika & Budaya Check for all other 41 countries
         const taboo = REALISTIC_TABOOS[country.id.charCodeAt(0) % REALISTIC_TABOOS.length];
-        const cards = shuffle([
+        const taboo2 = REALISTIC_TABOOS[(country.id.charCodeAt(0) + 3) % REALISTIC_TABOOS.length];
+        const cards = [
           {
+            kicker: 'ETIKA SETEMPAT',
             statement: trimSentence(fact.etiquette, 130),
             shouldDo: true,
             explain: `Benar! Di ${country.name}, sikap ini menunjukkan rasa hormat kepada tuan rumah.`,
           },
           {
+            kicker: 'SITUASI TAMU',
             statement: taboo,
             shouldDo: false,
-            explain: `Tepat untuk dihindari! Sebagai gantinya di ${country.name}: ${trimSentence(fact.etiquette, 96)}`,
+            explain: `Tepat untuk dihindari! Di ${country.name}, lebih santun mengikuti adat lokal.`,
           },
-        ]);
+        ];
+        if (cultureSub?.title && cultureSub?.body) {
+          cards.push({
+            kicker: 'WARISAN BUDAYA',
+            statement: `Menghargai tradisi "${cultureSub.title}" saat berkunjung ke ${country.name}.`,
+            shouldDo: true,
+            explain: trimSentence(cultureSub.body, 128),
+          });
+        } else {
+          cards.push({
+            kicker: 'ETIKA PERJALANAN',
+            statement: taboo2,
+            shouldDo: false,
+            explain: `Bagus! Selalu hormati aturan setempat saat berkunjung ke ${country.name}.`,
+          });
+        }
         state.activePlay = {
           stopIdx: 2,
           kind: 'etiquette-judge',
           host: `Tuan Rumah · ${fact.capital}`,
-          photo: getStopPhotos(country.id)[2],
-          cards,
+          photo: cultureSub?.photo?.src || getStopPhotos(country.id)[2],
+          cards: shuffle(cards),
           cardIdx: 0,
           verdict: null,
           cardPassed: false,
@@ -862,27 +985,28 @@ export function createDashboardQuest({
         };
       }
     } else if (stopIdx === 3) {
-      // Beat 0: Real Visual Landmark Photo Matcher (if 3+ gallery photos cached) OR Capital
       const galleryPhotos = cardDataCache.get(country.id)?.photos || [];
-      let beat0;
+      const beats = [];
+
+      // Beat 1: Real Visual Landmark Photo Matcher
       if (galleryPhotos.length >= 3) {
         const pickedPhoto = galleryPhotos[0];
         const decoyPhotos = galleryPhotos.slice(1, 3);
-        beat0 = {
-          badge: 'RONDE 1 / 2 · KENALI LANDMARK',
+        beats.push({
+          kicker: 'KENALI LANDMARK',
           photo: pickedPhoto.src,
           title: `Lokasi ikonik ${country.name} manakah yang tampak pada foto ini?`,
           options: shuffle([
             { label: pickedPhoto.caption, correct: true },
             ...decoyPhotos.map(p => ({ label: p.caption, correct: false })),
           ]),
-          factLine: `${pickedPhoto.caption}: ${trimSentence(pickedPhoto.alt || fact.summary, 110)}`,
-        };
+          factLine: `${pickedPhoto.caption}: ${trimSentence(pickedPhoto.alt || fact.summary, 108)}`,
+        });
       } else {
         const decoyCap1 = ASIA_FACTS[others[0]?.id]?.capital || 'Manila';
         const decoyCap2 = ASIA_FACTS[others[1]?.id]?.capital || 'Astana';
-        beat0 = {
-          badge: 'RONDE 1 / 2 · IBU KOTA',
+        beats.push({
+          kicker: 'IBU KOTA',
           photo: getStopPhotos(country.id)[3],
           title: `Di mana pusat pemerintahan ${country.name}?`,
           options: shuffle([
@@ -891,39 +1015,75 @@ export function createDashboardQuest({
             { label: decoyCap2 !== fact.capital && decoyCap2 !== decoyCap1 ? decoyCap2 : 'Muscat', correct: false },
           ]),
           factLine: `${fact.capital} adalah ibu kota resmi ${country.name} di kawasan ${country.region}.`,
-        };
+        });
       }
 
+      // Beat 2: Official Currency from basics/<ISO>.json (NEW for all 48 countries!)
+      const currencyFact = (geoSub?.facts || []).find(f => /mata uang/i.test(f.label));
+      if (currencyFact?.value) {
+        const curVal = currencyFact.value;
+        const curDecoys = shuffle(CURRENCY_DECOYS.filter(c => c.toLowerCase() !== curVal.toLowerCase())).slice(0, 2);
+        beats.push({
+          kicker: 'MATA UANG RESMI',
+          photo: placeSub?.photo?.src || getStopPhotos(country.id)[1],
+          title: `Jika bertransaksi di pasar lokal ${fact.capital} (${country.name}), mata uang apa yang dipakai?`,
+          options: shuffle([
+            { label: curVal, correct: true },
+            ...curDecoys.map(d => ({ label: d, correct: false })),
+          ]),
+          factLine: `Tepat! Mata uang resmi ${country.name} adalah ${curVal}.`,
+        });
+      }
+
+      // Beat 3: Cultural Heritage / Place from basics/<ISO>.json (NEW for all 48 countries!)
+      const heritageSub = cultureSub?.title ? cultureSub : (placeSub?.title ? placeSub : null);
+      if (heritageSub?.title) {
+        const cultDecoys = shuffle(CULTURE_TITLE_DECOYS.filter(t => t.toLowerCase() !== heritageSub.title.toLowerCase())).slice(0, 2);
+        beats.push({
+          kicker: heritageSub.id === 'budaya' ? 'JEJAK BUDAYA' : 'DESTINASI KHAS',
+          photo: heritageSub.photo?.src || getStopPhotos(country.id)[2],
+          title: `Warisan atau ciri khas apakah yang menjadi sorotan di ${country.name}?`,
+          options: shuffle([
+            { label: heritageSub.title, correct: true },
+            ...cultDecoys.map(d => ({ label: d, correct: false })),
+          ]),
+          factLine: trimSentence(heritageSub.body || `${heritageSub.title} adalah bagian penting dari ${country.name}.`, 118),
+        });
+      }
+
+      // Beat 4: Neighbor / Region Compass
       const neighborIds = (fact.neighbors || []).filter(id => pool.some(c => c.id === id));
       const realNeighbor = neighborIds.length ? pool.find(c => c.id === neighborIds[0]) : null;
       const farOnes = others.filter(c => !neighborIds.includes(c.id));
-      const beat1 = realNeighbor
-        ? {
-            badge: 'RONDE 2 / 2 · KOMPAS TETANGGA',
-            photo: getStopPhotos(country.id)[0],
-            title: `Ibu kota ${country.name} adalah ${fact.capital}. Negara mana yang bertetangga dekat dengannya?`,
-            options: shuffle([
-              { label: realNeighbor.name, correct: true },
-              { label: farOnes[0]?.name || 'Maladewa', correct: false },
-              { label: farOnes[1]?.name || 'Siprus', correct: false },
-            ]),
-            factLine: `Tepat! ${realNeighbor.name} berada di jalur tetangga dekat ${country.name}.`,
-          }
-        : {
-            badge: 'RONDE 2 / 2 · KAWASAN ASIA',
-            photo: getStopPhotos(country.id)[0],
-            title: `Di kawasan Asia manakah ${country.name} berada?`,
-            options: shuffle([
-              { label: country.region, correct: true },
-              ...shuffle(REGION_FILTERS.filter(r => r !== 'Semua' && r !== country.region)).slice(0, 2).map(r => ({ label: r, correct: false })),
-            ]),
-            factLine: `Benar! ${country.name} merupakan bagian dari kawasan ${country.region}.`,
-          };
+      beats.push(
+        realNeighbor
+          ? {
+              kicker: 'KOMPAS TETANGGA',
+              photo: getStopPhotos(country.id)[0],
+              title: `Ibu kota ${country.name} adalah ${fact.capital}. Negara mana yang bertetangga dekat dengannya?`,
+              options: shuffle([
+                { label: realNeighbor.name, correct: true },
+                { label: farOnes[0]?.name || 'Maladewa', correct: false },
+                { label: farOnes[1]?.name || 'Siprus', correct: false },
+              ]),
+              factLine: `Tepat! ${realNeighbor.name} berada di jalur tetangga dekat ${country.name}.`,
+            }
+          : {
+              kicker: 'KAWASAN ASIA',
+              photo: getStopPhotos(country.id)[0],
+              title: `Di kawasan Asia manakah ${country.name} berada?`,
+              options: shuffle([
+                { label: country.region, correct: true },
+                ...shuffle(REGION_FILTERS.filter(r => r !== 'Semua' && r !== country.region)).slice(0, 2).map(r => ({ label: r, correct: false })),
+              ]),
+              factLine: `Benar! ${country.name} merupakan bagian dari kawasan ${country.region}.`,
+            }
+      );
 
       state.activePlay = {
         stopIdx: 3,
         kind: 'geography',
-        beats: [beat0, beat1],
+        beats,
         beatIdx: 0,
         picked: null,
         beatPassed: false,
@@ -944,30 +1104,61 @@ export function createDashboardQuest({
         };
       } else {
         const decoys = others.slice(0, 2).map(c => ASIA_FACTS[c.id]);
-        const options = shuffle([
-          {
-            label: trimSentence(fact.summary, 112),
-            correct: true,
-            reaction: `Verifikasi lolos! Sekarang tekan stempel kayu di bawah untuk mencap paspor ${country.name}.`,
-          },
-          {
-            label: trimSentence(decoys[0]?.summary || 'Negeri gurun salju di ujung utara kutub.', 112),
-            correct: false,
-            reaction: `Itu ciri khas ${others[0]?.name || 'negara lain'}! Coba cek lagi karakter ${country.name}.`,
-          },
-          {
-            label: trimSentence(decoys[1]?.summary || 'Kepulauan karang terpencil di Samudra Pasifik.', 112),
-            correct: false,
-            reaction: `Bukan yang itu: kenali ciri geografis dan warisan budaya ${country.name}.`,
-          },
-        ]);
+        const q1 = {
+          kicker: 'VERIFIKASI 1 / 2 · IDENTITAS NEGARA',
+          prompt: `Manakah profil geografis dan warisan asli ${country.name}?`,
+          options: shuffle([
+            {
+              label: trimSentence(fact.summary, 108),
+              correct: true,
+              reaction: `Tepat! Lanjut satu pertanyaan verifikasi terakhir sebelum stempel paspor.`,
+            },
+            {
+              label: trimSentence(decoys[0]?.summary || 'Negeri gurun salju di ujung utara kutub.', 108),
+              correct: false,
+              reaction: `Itu ciri khas ${others[0]?.name || 'negara lain'}. Cek lagi karakter ${country.name}!`,
+            },
+            {
+              label: trimSentence(decoys[1]?.summary || 'Kepulauan karang terpencil di Samudra Pasifik.', 108),
+              correct: false,
+              reaction: `Belum tepat. Pilih ciri geografis dan budaya asli ${country.name}.`,
+            },
+          ]),
+        };
+
+        const q2Correct = `${fact.capital} · bahasa ${fact.language} ("${fact.reading}")`;
+        const q2Decoy1 = `${decoys[0]?.capital || 'Manila'} · bahasa ${decoys[0]?.language || 'Tagalog'} ("${decoys[0]?.reading || 'Kamusta'}")`;
+        const q2Decoy2 = `${decoys[1]?.capital || 'Astana'} · bahasa ${decoys[1]?.language || 'Kazakh'} ("${decoys[1]?.reading || 'Salem'}")`;
+        const q2 = {
+          kicker: 'VERIFIKASI 2 / 2 · KOMBINASI KUNCI',
+          prompt: `Cocokkan pasangan ibu kota, bahasa, dan sapaan resmi ${country.name}:`,
+          options: shuffle([
+            {
+              label: q2Correct,
+              correct: true,
+              reaction: `Verifikasi tuntas! Tekan stempel kayu untuk mengesahkan paspor ${country.name}.`,
+            },
+            {
+              label: q2Decoy1,
+              correct: false,
+              reaction: `Itu pasangan milik ${others[0]?.name || 'negara tetangga'}. Coba lagi!`,
+            },
+            {
+              label: q2Decoy2,
+              correct: false,
+              reaction: `Bukan yang itu. Ingat ibu kota ${fact.capital} dan sapaan ${fact.reading}!`,
+            },
+          ]),
+        };
+
         state.activePlay = {
           stopIdx: 4,
           kind: 'boss-passport',
           host: `Petugas Paspor · ${fact.capital}`,
           photo: getStopPhotos(country.id)[4],
-          prompt: `Verifikasi akhir sebelum cap paspor: manakah identitas asli ${country.name}?`,
-          options,
+          questions: [q1, q2],
+          qIdx: 0,
+          qPassed: false,
           picked: null,
           verified: false,
           stamped: false,
@@ -977,6 +1168,7 @@ export function createDashboardQuest({
       }
     }
 
+    markAnim('stage');
     sfx.tick();
     render();
   }
@@ -1049,7 +1241,7 @@ export function createDashboardQuest({
       return `
         <button type="button" class="qt-lead-card ${isStamped ? 'is-stamped' : ''}" data-qt-enter-country="${c.id}">
           <div class="qt-lead-media">
-            <img src="${escapeHtml(getCountryPhoto(c.id))}" alt="${escapeHtml(c.name)}" />
+            <img src="${escapeHtml(getCountryPhoto(c.id))}" alt="${escapeHtml(c.name)}" width="520" height="340" decoding="async" />
             ${isStamped
               ? `<span class="qt-badge-stamp">${SVG_CHECK} Tercap</span>`
               : stars > 0
@@ -1139,7 +1331,7 @@ export function createDashboardQuest({
                 return `
                   <button type="button" class="qt-tile-country ${isStamped ? 'is-stamped' : ''}" data-qt-enter-country="${c.id}">
                     <div class="qt-tile-photo">
-                      <img src="${escapeHtml(getCountryPhoto(c.id))}" alt="${escapeHtml(c.name)}" loading="lazy" />
+                      <img src="${escapeHtml(getCountryPhoto(c.id))}" alt="${escapeHtml(c.name)}" width="320" height="200" loading="lazy" decoding="async" />
                       ${isStamped
                         ? `<span class="qt-badge-stamp">${SVG_CHECK} Tercap</span>`
                         : stars > 0
@@ -1201,7 +1393,7 @@ export function createDashboardQuest({
       <div class="qt-trail-layout">
         <div class="qt-country-banner">
           <div class="qt-banner-thumb">
-            <img src="${escapeHtml(getCountryPhoto(country.id))}" alt="${escapeHtml(country.name)}" />
+            <img src="${escapeHtml(getCountryPhoto(country.id))}" alt="${escapeHtml(country.name)}" width="66" height="66" decoding="async" />
             ${isStamped ? `<span class="qt-banner-stamp" title="Paspor tercap">${SVG_CHECK}</span>` : ''}
           </div>
           <div class="qt-banner-info">
@@ -1255,7 +1447,7 @@ export function createDashboardQuest({
               >
                 <span class="qt-node-ring" aria-hidden="true"></span>
                 <span class="qt-node-medal">
-                  <img src="${escapeHtml(stop.photo)}" alt="" loading="lazy" />
+                  <img src="${escapeHtml(stop.photo)}" alt="" width="76" height="76" loading="lazy" decoding="async" />
                   <span class="qt-node-scrim"></span>
                   <span class="qt-node-icon">${isLocked ? SVG_LOCK : isDone ? SVG_CHECK : stop.icon}</span>
                 </span>
@@ -1300,7 +1492,7 @@ export function createDashboardQuest({
       <div class="qt-picker-backdrop" data-qt-close-celebration>
         <div class="qt-celebrate-card" role="dialog" aria-modal="true" aria-label="Paspor ${escapeHtml(c.countryName)} tercap">
           <div class="qt-celebrate-media">
-            <img src="${escapeHtml(getCountryPhoto(c.countryId))}" alt="${escapeHtml(c.countryName)}" />
+            <img src="${escapeHtml(getCountryPhoto(c.countryId))}" alt="${escapeHtml(c.countryName)}" width="440" height="220" decoding="async" />
             <div class="qt-stage-scrim"></div>
             <div class="qt-wax-seal" aria-label="Stempel tercap">
               <span>TERCAP</span>
@@ -1354,12 +1546,50 @@ export function createDashboardQuest({
     `;
   }
 
+  function getPlayProgress(play) {
+    if (!play) return { pct: 0, label: '' };
+    if (play.kind === 'map') {
+      return { pct: play.solved ? 100 : 28, label: play.solved ? 'Tercapai' : 'Cari di Peta' };
+    }
+    if (play.kind === 'greeting') {
+      const total = play.extraPhrase ? 3 : 2;
+      const cur = play.phase === 'listen' ? 1 : play.phase === 'assemble' ? 2 : 3;
+      const pct = play.solved ? 100 : Math.round(((cur - 0.35) / total) * 100);
+      return { pct, label: `Fase ${cur} / ${total}` };
+    }
+    if (play.kind === 'two-step-action') {
+      const total = play.scene.steps.length;
+      const cur = play.stepIdx + 1;
+      return { pct: play.solved ? 100 : Math.round(((cur - 0.3) / total) * 100), label: `Langkah ${cur} / ${total}` };
+    }
+    if (play.kind === 'etiquette-judge') {
+      const total = play.cards.length;
+      const cur = play.cardIdx + 1;
+      return { pct: play.solved ? 100 : Math.round(((cur - 0.3) / total) * 100), label: `Situasi ${cur} / ${total}` };
+    }
+    if (play.kind === 'geography') {
+      const total = play.beats.length;
+      const cur = play.beatIdx + 1;
+      return { pct: play.solved ? 100 : Math.round(((cur - 0.3) / total) * 100), label: `Ronde ${cur} / ${total}` };
+    }
+    if (play.kind === 'boss-passport') {
+      const total = play.questions.length + 1;
+      const cur = play.verified ? total : play.qIdx + 1;
+      return { pct: play.solved ? 100 : Math.round(((cur - 0.3) / total) * 100), label: play.verified ? 'Cap Paspor' : `Soal ${cur} / ${play.questions.length}` };
+    }
+    return { pct: play.solved ? 100 : 50, label: play.solved ? 'Selesai' : 'Praktik' };
+  }
+
   // ---- Render Full-Stage Focused Interactive Play View ----
   function renderPlayView(country) {
     const play = state.activePlay;
     const fact = ASIA_FACTS[country.id];
     const stops = buildCountryStops(country);
     const stop = stops[play.stopIdx];
+    const stageAnim = state.animKind === 'stage' ? ' qt-anim-stage' : '';
+    const stepAnim = state.animKind === 'step' ? ' qt-anim-step' : '';
+    const photoAnim = state.animKind === 'step' ? ' qt-anim-photo' : '';
+    const prog = getPlayProgress(play);
     let bodyHtml = '';
 
     if (play.kind === 'map') {
@@ -1372,7 +1602,7 @@ export function createDashboardQuest({
           : `Ketuk langsung lokasi <strong>${escapeHtml(country.name)}</strong> (${escapeHtml(country.region)}) pada peta Asia di bawah. Gunakan tombol + / - untuk negara pulau kecil.`;
 
       bodyHtml = `
-        <div class="qt-stage-map">
+        <div class="qt-stage-map${stageAnim}">
           <div class="qt-stage-head-row">
             <div>
               <p class="qt-stage-eyebrow">POS 01 · KOMPAS PETA ASIA</p>
@@ -1398,89 +1628,164 @@ export function createDashboardQuest({
         </div>
       `;
     } else if (play.kind === 'greeting') {
-      const placedTiles = play.placedIds.map(id => play.tileDeck.find(t => t.id === id)).filter(Boolean);
+      const slots = Array.isArray(play.slots) ? play.slots : play.targetTiles.map(() => null);
+      const filledCount = slots.filter(Boolean).length;
+      const isAssembleLocked = play.assembleSolved || play.solved;
+      const isPhase3 = play.phase === 'phrase2' && play.extraPhrase;
+      const activeScript = isPhase3 ? play.extraPhrase.script : fact.script;
+      const activeRead = isPhase3
+        ? play.extraPhrase.reading
+        : (play.phase === 'listen' ? fact.reading : 'Seret atau ketuk keping untuk mengisi slot');
+
+      const assembledPreview = slots
+        .map(id => (id ? play.tileDeck.find(t => t.id === id)?.text || '' : '___'))
+        .join(' · ');
+
       bodyHtml = `
-        <div class="qt-stage-card">
+        <div class="qt-stage-card${stageAnim}">
           <div class="qt-stage-photo">
-            <img src="${escapeHtml(stop.photo)}" alt="${escapeHtml(country.name)}" />
+            <img class="${photoAnim}" src="${escapeHtml(stop.photo)}" alt="${escapeHtml(country.name)}" width="440" height="524" decoding="async" />
             <div class="qt-stage-scrim"></div>
-            <span class="qt-stage-tag">${escapeHtml(fact.capital)}, ${escapeHtml(country.name)}</span>
+            <div class="qt-stage-photo-meta">
+              <span class="qt-stage-tag">${escapeHtml(fact.capital)}, ${escapeHtml(country.name)}</span>
+              <p class="qt-stage-caption">Bahasa ${escapeHtml(fact.language)} · ${play.extraPhrase ? '3 fase audio & frasa' : '2 fase audio & susun'}</p>
+            </div>
           </div>
           <div class="qt-stage-body">
             <div class="qt-phase-pills">
-              <span class="qt-phase-pill ${play.phase === 'listen' ? 'is-now' : 'is-done'}">1. Dengar & Pahami</span>
-              <span class="qt-phase-pill ${play.phase === 'assemble' ? 'is-now' : play.solved ? 'is-done' : ''}">2. Susun Sapaan</span>
+              <span class="qt-phase-pill ${play.phase === 'listen' ? 'is-now' : 'is-done'}">1. Dengar</span>
+              <span class="qt-phase-pill ${play.phase === 'assemble' ? 'is-now' : (play.assembleSolved || play.solved) ? 'is-done' : ''}">2. Susun</span>
+              ${play.extraPhrase ? `<span class="qt-phase-pill ${play.phase === 'phrase2' ? 'is-now' : play.solved ? 'is-done' : ''}">3. Frasa Harian</span>` : ''}
             </div>
 
-            <div class="qt-audio-hero ${play.speaking ? 'is-speaking' : ''}">
-              <div class="qt-script-block">
-                <strong class="qt-script-main">${escapeHtml(fact.script)}</strong>
-                <span class="qt-script-read">${play.phase === 'listen' ? escapeHtml(fact.reading) : 'Susun pengucapan dari keping di bawah'}</span>
-              </div>
-              <div class="qt-audio-right">
-                <div class="qt-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-                <div class="qt-audio-btns">
-                  <button type="button" class="qt-audio-btn is-primary" data-qt-speak-rate="1">
-                    ${SVG_PLAY}
-                    <span>1.0x</span>
-                  </button>
-                  <button type="button" class="qt-audio-btn" data-qt-speak-rate="0.7">
-                    <span>0.7x</span>
-                  </button>
+            <div class="qt-step-content${stepAnim}">
+              <div class="qt-audio-hero ${play.speaking ? 'is-speaking' : ''}">
+                <div class="qt-script-block">
+                  <strong class="qt-script-main">${escapeHtml(activeScript)}</strong>
+                  <span class="qt-script-read">${escapeHtml(activeRead)}</span>
                 </div>
-              </div>
-            </div>
-            ${play.voiceFallbackNote ? `<p class="qt-voice-note">${escapeHtml(play.voiceFallbackNote)}</p>` : ''}
-
-            ${play.phase === 'listen' ? `
-              <p class="qt-stage-prompt">Dengarkan sapaan bahasa ${escapeHtml(fact.language)} di atas, lalu pilih artinya:</p>
-              <div class="qt-options-list">
-                ${play.options.map((opt, i) => {
-                  const isPicked = play.picked === i;
-                  const cls = isPicked ? (opt.correct ? 'is-good' : 'is-warn') : (play.listenSolved && opt.correct ? 'is-good' : '');
-                  return `
-                    <button type="button" class="qt-opt-btn ${cls}" data-qt-greeting-opt="${i}" ${play.listenSolved ? 'disabled' : ''}>
-                      <span>${escapeHtml(opt.label)}</span>
-                      ${isPicked || (play.listenSolved && opt.correct) ? `<span class="qt-opt-mark">${opt.correct ? SVG_CHECK : SVG_CLOSE}</span>` : ''}
+                <div class="qt-audio-right">
+                  <div class="qt-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                  <div class="qt-audio-btns">
+                    <button type="button" class="qt-audio-btn is-primary" data-qt-speak-rate="1">
+                      ${SVG_PLAY}
+                      <span>1.0x</span>
                     </button>
-                  `;
-                }).join('')}
-              </div>
-              ${play.listenSolved ? `
-                <p class="qt-feedback is-good"><strong>Tepat!</strong> "${escapeHtml(fact.reading)}" berarti "${escapeHtml(fact.meaning)}". Sekarang coba susun ucapannya!</p>
-                <div class="qt-stage-footer">
-                  <button type="button" class="qt-btn-primary" data-qt-greeting-phase2>
-                    <span>Lanjut Susun Sapaan</span>
-                    ${SVG_ARROW_R}
-                  </button>
+                    <button type="button" class="qt-audio-btn" data-qt-speak-rate="0.7">
+                      <span>0.7x</span>
+                    </button>
+                  </div>
                 </div>
-              ` : play.picked !== null ? `
-                <p class="qt-feedback is-warn">Belum tepat, dengarkan lagi lalu pilih arti yang pas!</p>
-              ` : ''}
-            ` : `
-              <p class="qt-stage-prompt">Ketuk keping kata secara berurutan untuk menyusun sapaan <strong>"${escapeHtml(fact.meaning)}"</strong>:</p>
-              <div class="qt-tile-tray ${play.assembleWrong ? 'is-shake' : ''} ${play.solved ? 'is-good' : ''}" aria-label="Susunan sapaan">
-                ${placedTiles.length
-                  ? placedTiles.map(t => `
-                      <button type="button" class="qt-tile is-placed" data-qt-tile-remove="${t.id}" ${play.solved ? 'disabled' : ''}>${escapeHtml(t.text)}</button>
-                    `).join('')
-                  : `<span class="qt-tile-placeholder">Ketuk keping di bawah untuk menyusun...</span>`
-                }
               </div>
-              <div class="qt-tile-bank">
-                ${play.tileDeck.map(t => {
-                  const used = play.placedIds.includes(t.id);
-                  return `
-                    <button type="button" class="qt-tile ${used ? 'is-used' : ''}" data-qt-tile-pick="${t.id}" ${used || play.solved ? 'disabled' : ''}>${escapeHtml(t.text)}</button>
-                  `;
-                }).join('')}
-              </div>
-              ${play.assembleWrong ? `<p class="qt-feedback is-warn">Urutannya belum pas (petunjuk: dengarkan lagi audio 0.7x). Ketuk keping untuk melepasnya!</p>` : ''}
-              ${play.solved ? `
-                <p class="qt-feedback is-good"><strong>Lancar!</strong> Susunan sapaan "${escapeHtml(play.targetTiles.join(' '))}" sudah benar!</p>
-                <div class="qt-stage-footer">${renderClaimFooter(1, country)}</div>
-              ` : ''}
-            `}
+              ${play.voiceFallbackNote ? `<p class="qt-voice-note">${escapeHtml(play.voiceFallbackNote)}</p>` : ''}
+
+              ${play.phase === 'listen' ? `
+                <p class="qt-stage-prompt">Dengarkan sapaan bahasa ${escapeHtml(fact.language)} di atas, lalu pilih artinya:</p>
+                <div class="qt-options-list">
+                  ${play.options.map((opt, i) => {
+                    const isPicked = play.picked === i;
+                    const cls = isPicked ? (opt.correct ? 'is-good' : 'is-warn') : (play.listenSolved && opt.correct ? 'is-good' : '');
+                    return `
+                      <button type="button" class="qt-opt-btn ${cls}" data-qt-greeting-opt="${i}" ${play.listenSolved ? 'disabled' : ''}>
+                        <span>${escapeHtml(opt.label)}</span>
+                        ${isPicked || (play.listenSolved && opt.correct) ? `<span class="qt-opt-mark">${opt.correct ? SVG_CHECK : SVG_CLOSE}</span>` : ''}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                ${play.listenSolved ? `
+                  <p class="qt-feedback is-good"><strong>Tepat!</strong> "${escapeHtml(fact.reading)}" berarti "${escapeHtml(fact.meaning)}".</p>
+                ` : play.picked !== null ? `
+                  <p class="qt-feedback is-warn">Belum tepat, dengarkan lagi lalu pilih arti yang pas!</p>
+                ` : ''}
+              ` : play.phase === 'assemble' ? `
+                <div class="qt-slot-head">
+                  <p class="qt-stage-prompt">Susun <strong>${play.targetTiles.length} keping</strong> untuk "${escapeHtml(fact.meaning)}" (bisa digeser tukar posisi):</p>
+                  <div class="qt-slot-tools">
+                    ${!isAssembleLocked ? `<button type="button" class="qt-mini-tool" data-qt-tile-hint>Petunjuk</button>` : ''}
+                    ${filledCount > 0 && !isAssembleLocked ? `<button type="button" class="qt-mini-tool" data-qt-tile-clear>Kosongkan</button>` : ''}
+                  </div>
+                </div>
+
+                <div class="qt-slot-board ${play.assembleWrong ? 'is-shake' : ''} ${isAssembleLocked ? 'is-good' : ''}" data-qt-slot-board aria-label="Papan slot susun sapaan">
+                  <div class="qt-slot-row">
+                    ${slots.map((tileId, idx) => {
+                      const tile = tileId ? play.tileDeck.find(t => t.id === tileId) : null;
+                      const isMatch = Boolean(tile && play.assembleWrong && tile.text.toLowerCase() === play.targetTiles[idx].toLowerCase());
+                      const isWrong = Boolean(tile && play.assembleWrong && !isMatch);
+                      return `
+                        <div class="qt-slot ${tile ? 'is-filled' : 'is-empty'} ${isAssembleLocked ? 'is-locked-good' : ''} ${isMatch ? 'is-slot-match' : ''} ${isWrong ? 'is-slot-wrong' : ''}" data-qt-drop-slot="${idx}" style="--slot-idx:${idx}">
+                          <span class="qt-slot-num" aria-hidden="true">${idx + 1}</span>
+                          ${tile ? `
+                            <button type="button" class="qt-tile is-placed" data-qt-drag-tile="${tile.id}" data-qt-from-slot="${idx}" ${isAssembleLocked ? 'disabled' : ''} aria-label="Keping ${escapeHtml(tile.text)} di slot ${idx + 1}. Seret untuk geser posisi, panah kiri/kanan, atau klik untuk lepas.">
+                              <span class="qt-tile-grip" aria-hidden="true"><i></i><i></i><i></i></span>
+                              <span class="qt-tile-label">${escapeHtml(tile.text)}</span>
+                            </button>
+                          ` : `<span class="qt-slot-empty-hint" aria-hidden="true">Slot ${idx + 1}</span>`}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                  <div class="qt-slot-preview">
+                    <span>Susunan: <strong>${escapeHtml(assembledPreview)}</strong></span>
+                    <small>${filledCount}/${play.targetTiles.length} slot</small>
+                  </div>
+                </div>
+
+                <div class="qt-bank-wrap" data-qt-bank-drop>
+                  <div class="qt-bank-head">
+                    <span>Keping tersedia</span>
+                    <small>1 keping pengecoh tidak dipakai · seret langsung ke slot</small>
+                  </div>
+                  <div class="qt-tile-bank">
+                    ${play.tileDeck.map(t => {
+                      const used = slots.includes(t.id);
+                      return `
+                        <button type="button" class="qt-tile is-bank ${used ? 'is-used' : ''}" data-qt-drag-tile="${t.id}" data-qt-from-bank="1" data-qt-tile-pick="${t.id}" ${used || isAssembleLocked ? 'disabled' : ''}>
+                          <span class="qt-tile-label">${escapeHtml(t.text)}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                ${play.assembleWrong ? `<p class="qt-feedback is-warn"><span>Urutannya belum pas. <strong>Seret langsung keping antar-slot</strong> untuk menukar posisi, atau seret keping dari bawah untuk mengganti!</span></p>` : ''}
+                ${isAssembleLocked ? `<p class="qt-feedback is-good"><span><strong>Lancar!</strong> Susunan "${escapeHtml(play.targetTiles.join(' '))}" sudah tepat!</span></p>` : ''}
+              ` : `
+                <p class="qt-stage-prompt">Frasa kedua dari ${escapeHtml(country.name)}: apa arti <strong>"${escapeHtml(play.extraPhrase.reading)}"</strong>?</p>
+                <div class="qt-options-list">
+                  ${play.extraPhrase.options.map((opt, i) => {
+                    const isPicked = play.phrase2Picked === i;
+                    const cls = isPicked ? (opt.correct ? 'is-good' : 'is-warn') : (play.solved && opt.correct ? 'is-good' : '');
+                    return `
+                      <button type="button" class="qt-opt-btn ${cls}" data-qt-phrase2-opt="${i}" ${play.solved ? 'disabled' : ''}>
+                        <span>${escapeHtml(opt.label)}</span>
+                        ${isPicked || (play.solved && opt.correct) ? `<span class="qt-opt-mark">${opt.correct ? SVG_CHECK : SVG_CLOSE}</span>` : ''}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                ${play.solved ? `
+                  <p class="qt-feedback is-good"><strong>Mantap!</strong> ${escapeHtml(play.extraPhrase.context || `"${play.extraPhrase.reading}" berarti "${play.extraPhrase.meaning}".`)}</p>
+                ` : play.phrase2Picked !== null ? `
+                  <p class="qt-feedback is-warn">Belum tepat, dengarkan lagi pelafalannya dan coba pilih ulang!</p>
+                ` : ''}
+              `}
+            </div>
+
+            <div class="qt-stage-footer">
+              ${play.phase === 'listen' && play.listenSolved ? `
+                <button type="button" class="qt-btn-primary" data-qt-greeting-phase2>
+                  <span>Lanjut Susun Sapaan</span>
+                  ${SVG_ARROW_R}
+                </button>
+              ` : play.phase === 'assemble' && play.assembleSolved && play.extraPhrase ? `
+                <button type="button" class="qt-btn-primary" data-qt-greeting-phase3>
+                  <span>Lanjut Frasa Harian</span>
+                  ${SVG_ARROW_R}
+                </button>
+              ` : play.solved ? renderClaimFooter(1, country) : `<span class="qt-footer-hint">Selesaikan langkah ini untuk lanjut</span>`}
+            </div>
           </div>
         </div>
       `;
@@ -1488,89 +1793,110 @@ export function createDashboardQuest({
       const s = play.scene;
       const pose = play.picked || 'idle';
       bodyHtml = `
-        <div class="qt-stage-card">
+        <div class="qt-stage-card${stageAnim}">
           <div class="qt-stage-photo">
-            <img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.host)}" />
+            <img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.host)}" width="440" height="524" decoding="async" />
             <div class="qt-stage-scrim"></div>
-            <span class="qt-stage-tag">${escapeHtml(s.host)}</span>
+            <div class="qt-stage-photo-meta">
+              <span class="qt-stage-tag">${escapeHtml(s.host)}</span>
+              <p class="qt-stage-caption">Praktik etika meja makan Jepang</p>
+            </div>
           </div>
           <div class="qt-stage-body">
-            <p class="qt-stage-eyebrow">POS 03 · PRAKTIK ETIKA MEJA (JEPANG)</p>
-            <h2>${escapeHtml(s.prompt)}</h2>
-            <div class="qt-tabletop" aria-hidden="true">
-              <div class="qt-bowl"><span>Ramen</span></div>
-              <div class="qt-hashioki"><span>Hashioki</span></div>
-              <div class="qt-sticks is-pose-${pose}"><i></i><i></i></div>
+            <div class="qt-step-content${stepAnim}">
+              <p class="qt-stage-eyebrow">POS 03 · PRAKTIK ETIKA MEJA (JEPANG)</p>
+              <h2>${escapeHtml(s.prompt)}</h2>
+              <div class="qt-tabletop" aria-hidden="true">
+                <div class="qt-bowl"><span>Ramen</span></div>
+                <div class="qt-hashioki"><span>Hashioki</span></div>
+                <div class="qt-sticks is-pose-${pose}"><i></i><i></i></div>
+              </div>
+              <div class="qt-options-list">
+                ${s.zones.map(z => {
+                  const isPicked = play.picked === z.id;
+                  const cls = isPicked ? (z.best ? 'is-good' : 'is-warn') : (play.solved && z.best ? 'is-good' : '');
+                  return `
+                    <button type="button" class="qt-opt-btn ${cls}" data-qt-chopstick="${z.id}" ${play.solved ? 'disabled' : ''}>
+                      <span><strong>${escapeHtml(z.label)}</strong><small>${escapeHtml(z.sub)}</small></span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
             </div>
-            <div class="qt-options-list">
-              ${s.zones.map(z => {
-                const isPicked = play.picked === z.id;
-                const cls = isPicked ? (z.best ? 'is-good' : 'is-warn') : (play.solved && z.best ? 'is-good' : '');
-                return `
-                  <button type="button" class="qt-opt-btn ${cls}" data-qt-chopstick="${z.id}" ${play.solved ? 'disabled' : ''}>
-                    <span><strong>${escapeHtml(z.label)}</strong><small>${escapeHtml(z.sub)}</small></span>
-                  </button>
-                `;
-              }).join('')}
+            <div class="qt-stage-footer">
+              ${play.solved ? renderClaimFooter(2, country) : `<span class="qt-footer-hint">Pilih posisi sumpit yang tepat</span>`}
             </div>
-            ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
-            ${play.solved ? `<div class="qt-stage-footer">${renderClaimFooter(2, country)}</div>` : ''}
           </div>
         </div>
       `;
     } else if (play.kind === 'cup-shake') {
       const s = play.scene;
       bodyHtml = `
-        <div class="qt-stage-card">
+        <div class="qt-stage-card${stageAnim}">
           <div class="qt-stage-photo">
-            <img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.host)}" />
+            <img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.host)}" width="440" height="524" decoding="async" />
             <div class="qt-stage-scrim"></div>
-            <span class="qt-stage-tag">${escapeHtml(s.host)}</span>
+            <div class="qt-stage-photo-meta">
+              <span class="qt-stage-tag">${escapeHtml(s.host)}</span>
+              <p class="qt-stage-caption">Tradisi jamuan kopi Qahwa</p>
+            </div>
           </div>
           <div class="qt-stage-body">
-            <p class="qt-stage-eyebrow">POS 03 · PRAKTIK JAMUAN QAHWA</p>
-            <h2>${escapeHtml(s.prompt)}</h2>
-            <div class="qt-interactive-box">
-              <div class="qt-cup-visual ${play.shakes > 0 ? 'is-shaking' : ''}" aria-hidden="true">
-                <div class="qt-cup-body"></div>
-                <span>${play.shakes} / 3</span>
+            <div class="qt-step-content${stepAnim}">
+              <p class="qt-stage-eyebrow">POS 03 · PRAKTIK JAMUAN QAHWA</p>
+              <h2>${escapeHtml(s.prompt)}</h2>
+              <div class="qt-interactive-box">
+                <div class="qt-cup-visual ${play.shakes > 0 ? 'is-shaking' : ''}" aria-hidden="true">
+                  <div class="qt-cup-body"></div>
+                  <span>${play.shakes} / 3</span>
+                </div>
+                <div class="qt-cup-actions">
+                  <button type="button" class="qt-btn-primary" data-qt-cup="shake" ${play.solved ? 'disabled' : ''}>Goyangkan Cangkir (${play.shakes}/3)</button>
+                  <button type="button" class="qt-btn-secondary" data-qt-cup="flip" ${play.solved ? 'disabled' : ''}>Balikkan Cangkir</button>
+                  <button type="button" class="qt-btn-secondary" data-qt-cup="left" ${play.solved ? 'disabled' : ''}>Serahkan Tangan Kiri</button>
+                </div>
               </div>
-              <div class="qt-cup-actions">
-                <button type="button" class="qt-btn-primary" data-qt-cup="shake" ${play.solved ? 'disabled' : ''}>Goyangkan Cangkir (${play.shakes}/3)</button>
-                <button type="button" class="qt-btn-secondary" data-qt-cup="flip" ${play.solved ? 'disabled' : ''}>Balikkan Cangkir</button>
-                <button type="button" class="qt-btn-secondary" data-qt-cup="left" ${play.solved ? 'disabled' : ''}>Serahkan Tangan Kiri</button>
-              </div>
+              ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
             </div>
-            ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
-            ${play.solved ? `<div class="qt-stage-footer">${renderClaimFooter(2, country)}</div>` : ''}
+            <div class="qt-stage-footer">
+              ${play.solved ? renderClaimFooter(2, country) : `<span class="qt-footer-hint">Lakukan isyarat tangan yang santun</span>`}
+            </div>
           </div>
         </div>
       `;
     } else if (play.kind === 'wai-height') {
       const s = play.scene;
       bodyHtml = `
-        <div class="qt-stage-card">
+        <div class="qt-stage-card${stageAnim}">
           <div class="qt-stage-photo">
-            <img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.host)}" />
+            <img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.host)}" width="440" height="524" decoding="async" />
             <div class="qt-stage-scrim"></div>
-            <span class="qt-stage-tag">${escapeHtml(s.host)}</span>
+            <div class="qt-stage-photo-meta">
+              <span class="qt-stage-tag">${escapeHtml(s.host)}</span>
+              <p class="qt-stage-caption">Tata krama salam Wai di Thailand</p>
+            </div>
           </div>
           <div class="qt-stage-body">
-            <p class="qt-stage-eyebrow">POS 03 · PRAKTIK SALAM WAI</p>
-            <h2>${escapeHtml(s.prompt)}</h2>
-            <div class="qt-options-list">
-              ${s.levels.map(lv => {
-                const isPicked = play.picked === lv.id;
-                const cls = isPicked ? (lv.best ? 'is-good' : 'is-warn') : (play.solved && lv.best ? 'is-good' : '');
-                return `
-                  <button type="button" class="qt-opt-btn ${cls}" data-qt-wai="${lv.id}" ${play.solved ? 'disabled' : ''}>
-                    <span>${escapeHtml(lv.label)}</span>
-                  </button>
-                `;
-              }).join('')}
+            <div class="qt-step-content${stepAnim}">
+              <p class="qt-stage-eyebrow">POS 03 · PRAKTIK SALAM WAI</p>
+              <h2>${escapeHtml(s.prompt)}</h2>
+              <div class="qt-options-list">
+                ${s.levels.map(lv => {
+                  const isPicked = play.picked === lv.id;
+                  const cls = isPicked ? (lv.best ? 'is-good' : 'is-warn') : (play.solved && lv.best ? 'is-good' : '');
+                  return `
+                    <button type="button" class="qt-opt-btn ${cls}" data-qt-wai="${lv.id}" ${play.solved ? 'disabled' : ''}>
+                      <span>${escapeHtml(lv.label)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
             </div>
-            ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
-            ${play.solved ? `<div class="qt-stage-footer">${renderClaimFooter(2, country)}</div>` : ''}
+            <div class="qt-stage-footer">
+              ${play.solved ? renderClaimFooter(2, country) : `<span class="qt-footer-hint">Pilih tinggi telapak tangan yang sesuai</span>`}
+            </div>
           </div>
         </div>
       `;
@@ -1578,181 +1904,214 @@ export function createDashboardQuest({
       const s = play.scene;
       const cur = s.steps[play.stepIdx];
       bodyHtml = `
-        <div class="qt-stage-card">
+        <div class="qt-stage-card${stageAnim}">
           <div class="qt-stage-photo">
-            <img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.host)}" />
+            <img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.host)}" width="440" height="524" decoding="async" />
             <div class="qt-stage-scrim"></div>
-            <span class="qt-stage-tag">${escapeHtml(s.host)}</span>
+            <div class="qt-stage-photo-meta">
+              <span class="qt-stage-tag">${escapeHtml(s.host)}</span>
+              <p class="qt-stage-caption">Langkah ${play.stepIdx + 1} dari ${s.steps.length}</p>
+            </div>
           </div>
           <div class="qt-stage-body">
-            <p class="qt-stage-eyebrow">POS 03 · ${escapeHtml(cur.badge)}</p>
-            <h2>${escapeHtml(cur.prompt)}</h2>
-            <div class="qt-options-list">
-              ${cur.actions.map(act => {
-                const isPicked = play.picked === act.id;
-                const cls = isPicked ? (act.best ? 'is-good' : 'is-warn') : '';
-                return `
-                  <button type="button" class="qt-opt-btn ${cls}" data-qt-twostep="${act.id}" ${play.stepPassed || play.solved ? 'disabled' : ''}>
-                    <span>${escapeHtml(act.label)}</span>
-                  </button>
-                `;
-              }).join('')}
+            <div class="qt-step-content${stepAnim}">
+              <p class="qt-stage-eyebrow">POS 03 · ${escapeHtml(cur.badge)}</p>
+              <h2>${escapeHtml(cur.prompt)}</h2>
+              <div class="qt-options-list">
+                ${cur.actions.map(act => {
+                  const isPicked = play.picked === act.id;
+                  const cls = isPicked ? (act.best ? 'is-good' : 'is-warn') : '';
+                  return `
+                    <button type="button" class="qt-opt-btn ${cls}" data-qt-twostep="${act.id}" ${play.stepPassed || play.solved ? 'disabled' : ''}>
+                      <span>${escapeHtml(act.label)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${play.feedback ? `<p class="qt-feedback ${play.solved || play.stepPassed ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
             </div>
-            ${play.feedback ? `<p class="qt-feedback ${play.solved || play.stepPassed ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
-            ${play.stepPassed && !play.solved ? `
-              <div class="qt-stage-footer">
+            <div class="qt-stage-footer">
+              ${play.stepPassed && !play.solved ? `
                 <button type="button" class="qt-btn-primary" data-qt-twostep-next>
-                  <span>Lanjut Langkah 2 / 2</span>
+                  <span>Lanjut Langkah ${play.stepIdx + 2} / ${s.steps.length}</span>
                   ${SVG_ARROW_R}
                 </button>
-              </div>
-            ` : ''}
-            ${play.solved ? `<div class="qt-stage-footer">${renderClaimFooter(2, country)}</div>` : ''}
+              ` : play.solved ? renderClaimFooter(2, country) : `<span class="qt-footer-hint">Pilih tindakan paling santun</span>`}
+            </div>
           </div>
         </div>
       `;
     } else if (play.kind === 'etiquette-judge') {
       const cur = play.cards[play.cardIdx];
       bodyHtml = `
-        <div class="qt-stage-card">
+        <div class="qt-stage-card${stageAnim}">
           <div class="qt-stage-photo">
-            <img src="${escapeHtml(play.photo)}" alt="${escapeHtml(country.name)}" />
+            <img class="${photoAnim}" src="${escapeHtml(play.photo)}" alt="${escapeHtml(country.name)}" width="440" height="524" decoding="async" />
             <div class="qt-stage-scrim"></div>
-            <span class="qt-stage-tag">${escapeHtml(play.host)}</span>
+            <div class="qt-stage-photo-meta">
+              <span class="qt-stage-tag">${escapeHtml(play.host)}</span>
+              <p class="qt-stage-caption">Uji Etika & Budaya · Kartu ${play.cardIdx + 1} dari ${play.cards.length}</p>
+            </div>
           </div>
           <div class="qt-stage-body">
-            <p class="qt-stage-eyebrow">POS 03 · UJI CEPAT ETIKA (${play.cardIdx + 1} / ${play.cards.length})</p>
-            <div class="qt-judge-card ${play.verdict === 'right' ? 'is-good' : play.verdict === 'wrong' ? 'is-warn' : ''}">
-              <p>${escapeHtml(cur.statement)}</p>
-            </div>
-            <div class="qt-judge-btns">
-              <button type="button" class="qt-judge-btn is-do" data-qt-judge="do" ${play.cardPassed || play.solved ? 'disabled' : ''}>
-                ${SVG_CHECK}
-                <span>Sikap Santun (Lakukan)</span>
-              </button>
-              <button type="button" class="qt-judge-btn is-avoid" data-qt-judge="avoid" ${play.cardPassed || play.solved ? 'disabled' : ''}>
-                ${SVG_CLOSE}
-                <span>Kurang Tepat (Hindari)</span>
-              </button>
-            </div>
-            ${play.feedback ? `<p class="qt-feedback ${play.solved || play.cardPassed ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
-            ${play.cardPassed && !play.solved ? `
-              <div class="qt-stage-footer">
-                <button type="button" class="qt-btn-primary" data-qt-judge-next>
-                  <span>Kartu Situasi Berikutnya</span>
-                  ${SVG_ARROW_R}
+            <div class="qt-step-content${stepAnim}">
+              <p class="qt-stage-eyebrow">POS 03 · ${escapeHtml(cur.kicker || 'UJI CEPAT ETIKA')} (${play.cardIdx + 1} / ${play.cards.length})</p>
+              <div class="qt-judge-card ${play.verdict === 'right' ? 'is-good' : play.verdict === 'wrong' ? 'is-warn' : ''}">
+                <p>${escapeHtml(cur.statement)}</p>
+              </div>
+              <div class="qt-judge-btns">
+                <button type="button" class="qt-judge-btn is-do" data-qt-judge="do" ${play.cardPassed || play.solved ? 'disabled' : ''}>
+                  ${SVG_CHECK}
+                  <span>Sikap Santun (Lakukan)</span>
+                </button>
+                <button type="button" class="qt-judge-btn is-avoid" data-qt-judge="avoid" ${play.cardPassed || play.solved ? 'disabled' : ''}>
+                  ${SVG_CLOSE}
+                  <span>Kurang Tepat (Hindari)</span>
                 </button>
               </div>
-            ` : ''}
-            ${play.solved ? `<div class="qt-stage-footer">${renderClaimFooter(2, country)}</div>` : ''}
+              ${play.feedback ? `<p class="qt-feedback ${play.solved || play.cardPassed ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
+            </div>
+            <div class="qt-stage-footer">
+              ${play.cardPassed && !play.solved ? `
+                <button type="button" class="qt-btn-primary" data-qt-judge-next>
+                  <span>Situasi Berikutnya (${play.cardIdx + 2}/${play.cards.length})</span>
+                  ${SVG_ARROW_R}
+                </button>
+              ` : play.solved ? renderClaimFooter(2, country) : `<span class="qt-footer-hint">Nilai apakah sikap ini patut dilakukan atau dihindari</span>`}
+            </div>
           </div>
         </div>
       `;
     } else if (play.kind === 'geography') {
       const beat = play.beats[play.beatIdx];
       bodyHtml = `
-        <div class="qt-stage-card">
+        <div class="qt-stage-card${stageAnim}">
           <div class="qt-stage-photo">
-            <img src="${escapeHtml(beat.photo || stop.photo)}" alt="${escapeHtml(country.name)}" />
+            <img class="${photoAnim}" src="${escapeHtml(beat.photo || stop.photo)}" alt="${escapeHtml(country.name)}" width="440" height="524" decoding="async" />
             <div class="qt-stage-scrim"></div>
-            <span class="qt-stage-tag">${escapeHtml(country.name)} · ${escapeHtml(country.region)}</span>
+            <div class="qt-stage-photo-meta">
+              <span class="qt-stage-tag">${escapeHtml(country.name)} · ${escapeHtml(country.region)}</span>
+              <p class="qt-stage-caption">Ronde ${play.beatIdx + 1} dari ${play.beats.length} · ${escapeHtml(beat.kicker)}</p>
+            </div>
           </div>
           <div class="qt-stage-body">
-            <p class="qt-stage-eyebrow">POS 04 · ${escapeHtml(beat.badge)}</p>
-            <h2>${escapeHtml(beat.title)}</h2>
-            <div class="qt-options-list">
-              ${beat.options.map((opt, i) => {
-                const isPicked = play.picked === i;
-                const cls = isPicked ? (opt.correct ? 'is-good' : 'is-warn') : '';
-                return `
-                  <button type="button" class="qt-opt-btn ${cls}" data-qt-geo-opt="${i}" ${play.beatPassed || play.solved ? 'disabled' : ''}>
-                    <span>${escapeHtml(opt.label)}</span>
-                  </button>
-                `;
-              }).join('')}
+            <div class="qt-step-content${stepAnim}">
+              <p class="qt-stage-eyebrow">POS 04 · RONDE ${play.beatIdx + 1} / ${play.beats.length} · ${escapeHtml(beat.kicker)}</p>
+              <h2>${escapeHtml(beat.title)}</h2>
+              <div class="qt-options-list">
+                ${beat.options.map((opt, i) => {
+                  const isPicked = play.picked === i;
+                  const cls = isPicked ? (opt.correct ? 'is-good' : 'is-warn') : '';
+                  return `
+                    <button type="button" class="qt-opt-btn ${cls}" data-qt-geo-opt="${i}" ${play.beatPassed || play.solved ? 'disabled' : ''}>
+                      <span>${escapeHtml(opt.label)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${play.feedback ? `<p class="qt-feedback ${play.solved || play.beatPassed ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
             </div>
-            ${play.feedback ? `<p class="qt-feedback ${play.solved || play.beatPassed ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
-            ${play.beatPassed && !play.solved ? `
-              <div class="qt-stage-footer">
+            <div class="qt-stage-footer">
+              ${play.beatPassed && !play.solved ? `
                 <button type="button" class="qt-btn-primary" data-qt-geo-next>
-                  <span>Lanjut Ronde 2 / 2</span>
+                  <span>Lanjut Ronde ${play.beatIdx + 2} / ${play.beats.length}</span>
                   ${SVG_ARROW_R}
                 </button>
-              </div>
-            ` : ''}
-            ${play.solved ? `<div class="qt-stage-footer">${renderClaimFooter(3, country)}</div>` : ''}
+              ` : play.solved ? renderClaimFooter(3, country) : `<span class="qt-footer-hint">Pilih satu jawaban yang paling cocok</span>`}
+            </div>
           </div>
         </div>
       `;
     } else if (play.kind === 'bow') {
       const s = play.scene;
       bodyHtml = `
-        <div class="qt-stage-card">
+        <div class="qt-stage-card${stageAnim}">
           <div class="qt-stage-photo">
-            <img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.host)}" />
+            <img src="${escapeHtml(s.photo)}" alt="${escapeHtml(s.host)}" width="440" height="524" decoding="async" />
             <div class="qt-stage-scrim"></div>
-            <span class="qt-stage-tag">${escapeHtml(s.host)}</span>
+            <div class="qt-stage-photo-meta">
+              <span class="qt-stage-tag">${escapeHtml(s.host)}</span>
+              <p class="qt-stage-caption">Ujian akhir cap paspor Jepang</p>
+            </div>
           </div>
           <div class="qt-stage-body">
-            <p class="qt-stage-eyebrow">POS 05 · UJIAN CAP PASPOR (OJIGI)</p>
-            <h2>${escapeHtml(s.prompt)}</h2>
-            <div class="qt-bow-box">
-              <div class="qt-bow-figure" aria-hidden="true">
-                <svg viewBox="0 0 120 110" width="110" height="100" fill="none">
-                  <line x1="16" y1="96" x2="104" y2="96" stroke="currentColor" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="56" y1="96" x2="56" y2="62" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-                  <g transform="rotate(${play.angle} 56 62)">
-                    <line x1="56" y1="62" x2="56" y2="30" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                    <circle cx="56" cy="18" r="9.5" fill="currentColor"/>
-                  </g>
-                </svg>
-                <div class="qt-bow-readout">
-                  <strong id="qt-bow-deg">${play.angle}°</strong>
-                  <small>${play.angle < 22 ? 'Eshaku (santai)' : play.angle <= 37 ? 'Keirei (hormat formal)' : 'Saikeirei (sangat dalam)'}</small>
+            <div class="qt-step-content${stepAnim}">
+              <p class="qt-stage-eyebrow">POS 05 · UJIAN CAP PASPOR (OJIGI)</p>
+              <h2>${escapeHtml(s.prompt)}</h2>
+              <div class="qt-bow-box">
+                <div class="qt-bow-figure" aria-hidden="true">
+                  <svg viewBox="0 0 120 110" width="96" height="88" fill="none">
+                    <line x1="16" y1="96" x2="104" y2="96" stroke="currentColor" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="56" y1="96" x2="56" y2="62" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                    <g transform="rotate(${play.angle} 56 62)">
+                      <line x1="56" y1="62" x2="56" y2="30" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                      <circle cx="56" cy="18" r="9.5" fill="currentColor"/>
+                    </g>
+                  </svg>
+                  <div class="qt-bow-readout">
+                    <strong id="qt-bow-deg">${play.angle}°</strong>
+                    <small>${play.angle < 22 ? 'Eshaku (santai)' : play.angle <= 37 ? 'Keirei (hormat formal)' : 'Saikeirei (sangat dalam)'}</small>
+                  </div>
                 </div>
+                <input type="range" min="0" max="48" value="${play.angle}" class="qt-bow-slider" data-qt-bow-slider aria-label="Sudut membungkuk Ojigi dalam derajat" ${play.solved ? 'disabled' : ''} />
+                ${!play.solved ? `<button type="button" class="qt-btn-primary" data-qt-bow-submit>Lakukan Bungkukan (${play.angle}°)</button>` : ''}
               </div>
-              <input type="range" min="0" max="48" value="${play.angle}" class="qt-bow-slider" data-qt-bow-slider aria-label="Sudut membungkuk Ojigi dalam derajat" ${play.solved ? 'disabled' : ''} />
-              ${!play.solved ? `<button type="button" class="qt-btn-primary" data-qt-bow-submit>Lakukan Bungkukan (${play.angle}°)</button>` : ''}
+              ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
             </div>
-            ${play.feedback ? `<p class="qt-feedback ${play.solved ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
-            ${play.solved ? `<div class="qt-stage-footer">${renderClaimFooter(4, country)}</div>` : ''}
+            <div class="qt-stage-footer">
+              ${play.solved ? renderClaimFooter(4, country) : `<span class="qt-footer-hint">Geser pengatur sudut lalu lakukan bungkukan</span>`}
+            </div>
           </div>
         </div>
       `;
     } else if (play.kind === 'boss-passport') {
+      const curQ = play.questions[play.qIdx];
       bodyHtml = `
-        <div class="qt-stage-card">
+        <div class="qt-stage-card${stageAnim}">
           <div class="qt-stage-photo">
-            <img src="${escapeHtml(play.photo)}" alt="${escapeHtml(country.name)}" />
+            <img src="${escapeHtml(play.photo)}" alt="${escapeHtml(country.name)}" width="440" height="524" decoding="async" />
             <div class="qt-stage-scrim"></div>
-            <span class="qt-stage-tag">${escapeHtml(play.host)}</span>
+            <div class="qt-stage-photo-meta">
+              <span class="qt-stage-tag">${escapeHtml(play.host)}</span>
+              <p class="qt-stage-caption">${play.verified ? 'Siap dicap resmi (+60 XP)' : `Ujian akhir · Soal ${play.qIdx + 1} dari ${play.questions.length}`}</p>
+            </div>
           </div>
           <div class="qt-stage-body">
-            <p class="qt-stage-eyebrow">POS 05 · UJIAN CAP PASPOR</p>
-            ${!play.verified ? `
-              <h2>${escapeHtml(play.prompt)}</h2>
-              <div class="qt-options-list">
-                ${play.options.map((opt, i) => {
-                  const isPicked = play.picked === i;
-                  const cls = isPicked ? (opt.correct ? 'is-good' : 'is-warn') : '';
-                  return `
-                    <button type="button" class="qt-opt-btn ${cls}" data-qt-boss-opt="${i}">
-                      <span>${escapeHtml(opt.label)}</span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-              ${play.feedback ? `<p class="qt-feedback is-warn">${escapeHtml(play.feedback)}</p>` : ''}
-            ` : `
-              <div class="qt-stamp-pad">
-                <p class="qt-feedback is-good">${escapeHtml(play.feedback)}</p>
-                <button type="button" class="qt-stamp-press-btn ${play.stamped ? 'is-stamped' : ''}" data-qt-press-stamp>
-                  <span class="qt-stamp-press-ring">${SVG_STAMP}</span>
-                  <strong>${play.stamped ? `PASPOR ${escapeHtml(country.name.toUpperCase())} TERCAP!` : `TEKAN STEMPEL PASPOR ${escapeHtml(country.name.toUpperCase())}`}</strong>
-                  <small>${play.stamped ? '+60 XP diraih!' : 'Ketuk untuk mencap stempel resmi (+60 XP)'}</small>
+            <div class="qt-step-content${stepAnim}">
+              <p class="qt-stage-eyebrow">POS 05 · ${play.verified ? 'PENGESAHAN CAP PASPOR' : escapeHtml(curQ.kicker)}</p>
+              ${!play.verified ? `
+                <h2>${escapeHtml(curQ.prompt)}</h2>
+                <div class="qt-options-list">
+                  ${curQ.options.map((opt, i) => {
+                    const isPicked = play.picked === i;
+                    const cls = isPicked ? (opt.correct ? 'is-good' : 'is-warn') : '';
+                    return `
+                      <button type="button" class="qt-opt-btn ${cls}" data-qt-boss-opt="${i}" ${play.qPassed ? 'disabled' : ''}>
+                        <span>${escapeHtml(opt.label)}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                ${play.feedback ? `<p class="qt-feedback ${play.qPassed ? 'is-good' : 'is-warn'}">${escapeHtml(play.feedback)}</p>` : ''}
+              ` : `
+                <div class="qt-stamp-pad">
+                  <p class="qt-feedback is-good">${escapeHtml(play.feedback)}</p>
+                  <button type="button" class="qt-stamp-press-btn ${play.stamped ? 'is-stamped' : ''}" data-qt-press-stamp>
+                    <span class="qt-stamp-press-ring">${SVG_STAMP}</span>
+                    <strong>${play.stamped ? `PASPOR ${escapeHtml(country.name.toUpperCase())} TERCAP!` : `TEKAN STEMPEL PASPOR ${escapeHtml(country.name.toUpperCase())}`}</strong>
+                    <small>${play.stamped ? '+60 XP diraih!' : 'Ketuk untuk mencap stempel resmi (+60 XP)'}</small>
+                  </button>
+                </div>
+              `}
+            </div>
+            <div class="qt-stage-footer">
+              ${!play.verified && play.qPassed ? `
+                <button type="button" class="qt-btn-primary" data-qt-boss-next>
+                  <span>${play.qIdx + 1 < play.questions.length ? `Lanjut Soal ${play.qIdx + 2} / ${play.questions.length}` : 'Buka Meja Stempel'}</span>
+                  ${SVG_ARROW_R}
                 </button>
-              </div>
-            `}
+              ` : `<span class="qt-footer-hint">${play.verified ? 'Tekan stempel kayu untuk menyelesaikan negara ini' : 'Jawab verifikasi untuk membuka stempel paspor'}</span>`}
+            </div>
           </div>
         </div>
       `;
@@ -1765,6 +2124,10 @@ export function createDashboardQuest({
             ${SVG_BACK}
             <span>Kembali ke Jalur ${escapeHtml(country.name)}</span>
           </button>
+          <div class="qt-play-progress" aria-label="Progres soal saat ini">
+            <span class="qt-play-progress-label">${escapeHtml(prog.label)}</span>
+            <div class="qt-progress-track" aria-hidden="true"><i class="qt-progress-fill" style="width:${prog.pct}%"></i></div>
+          </div>
           <span class="qt-play-step-pill">Pos ${stop.num} / 05</span>
         </div>
         ${bodyHtml}
@@ -2020,9 +2383,11 @@ export function createDashboardQuest({
     const todayDone = Math.min(DAILY_QUEST_GOAL, store.todayCompleted.length);
     const starsCount = getCountryStars(store, country.id).length;
     const isLobby = state.screen === 'lobby' && !state.activePlay;
+    const isLocked = !isLobby;
+    const mainModeClass = state.activePlay ? 'qt-main--play' : isLobby ? 'qt-main--lobby' : 'qt-main--trail';
 
     root.innerHTML = `
-      <div class="qt-shell">
+      <div class="qt-shell ${isLocked ? 'qt-shell--locked' : ''}">
         ${isLobby ? '' : `
           <header class="qt-bar">
             <div class="qt-bar-left">
@@ -2051,7 +2416,7 @@ export function createDashboardQuest({
           </header>
         `}
 
-        <div class="qt-main ${isLobby ? 'qt-main--lobby' : ''}">
+        <div class="qt-main ${mainModeClass}">
           ${state.activePlay
             ? renderPlayView(country)
             : isLobby
@@ -2065,6 +2430,7 @@ export function createDashboardQuest({
       </div>
     `;
 
+    state.animKind = 'none';
     bindEvents(country, pool);
     if (state.activePlay?.kind === 'map') {
       mountPlayMap(country, pool);
@@ -2230,15 +2596,21 @@ export function createDashboardQuest({
         const play = state.activePlay;
         if (!play || play.kind !== 'greeting') return;
         const rate = Number(btn.dataset.qtSpeakRate) || 1;
-        const voiceReady = hasSystemVoice(fact.lang);
+        const isPhase3 = play.phase === 'phrase2' && play.extraPhrase;
+        const targetScript = isPhase3 ? play.extraPhrase.script : fact.script;
+        const targetReading = isPhase3 ? play.extraPhrase.reading : fact.reading;
+        const targetLang = isPhase3 ? (play.extraPhrase.lang || fact.lang) : fact.lang;
+        const voiceReady = hasSystemVoice(targetLang);
         play.speaking = true;
         play.voiceFallbackNote = voiceReady
           ? ''
-          : `Suara sistem untuk ${fact.language} belum terpasang. Ikuti panduan baca: "${fact.reading}".`;
+          : play.phase === 'assemble'
+            ? `Suara sistem untuk ${fact.language} belum terpasang. Susun keping sesuai bunyi dari Fase 1 atau tekan Petunjuk.`
+            : `Suara sistem untuk ${fact.language} belum terpasang. Ikuti panduan baca: "${targetReading}".`;
         const heroEl = root.querySelector('.qt-audio-hero');
         heroEl?.classList.add('is-speaking');
         if (voiceReady) {
-          playSpeechWithRate(fact.script, fact.lang || 'en-US', rate, speak);
+          playSpeechWithRate(targetScript, targetLang || 'en-US', rate, speak);
         } else {
           sfx.chimeSoft();
           render();
@@ -2271,44 +2643,249 @@ export function createDashboardQuest({
       const play = state.activePlay;
       if (!play || play.kind !== 'greeting') return;
       play.phase = 'assemble';
+      play.voiceFallbackNote = '';
+      markAnim('step');
       sfx.tick();
       render();
     });
 
-    // Pos 2 Phase B: Interactive Tap-to-Build Greeting Tiles
-    root.querySelectorAll('[data-qt-tile-pick]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const play = state.activePlay;
-        if (!play || play.kind !== 'greeting' || play.solved) return;
-        const id = btn.dataset.qtTilePick;
-        if (play.placedIds.includes(id)) return;
-        play.placedIds.push(id);
-        play.assembleWrong = false;
-        sfx.snap();
+    root.querySelector('[data-qt-greeting-phase3]')?.addEventListener('click', () => {
+      const play = state.activePlay;
+      if (!play || play.kind !== 'greeting' || !play.extraPhrase) return;
+      play.phase = 'phrase2';
+      play.voiceFallbackNote = '';
+      markAnim('step');
+      sfx.tick();
+      render();
+    });
 
-        if (play.placedIds.length === play.targetTiles.length) {
-          const built = play.placedIds.map(pid => play.tileDeck.find(t => t.id === pid)?.text || '');
-          const isMatch = built.every((t, i) => t.toLowerCase() === play.targetTiles[i].toLowerCase());
-          if (isMatch) {
-            play.solved = true;
-            sfx.correct();
-          } else {
-            play.assembleWrong = true;
-            sfx.wrong();
+    // Pos 2 Phase B: Tactile Slot Board (Drag-and-Drop Reorder + Direct Slot Drop + Tap + Keyboard)
+    function evaluateAssembleSlots(play) {
+      play.assembleWrong = false;
+      const allFilled = play.slots.every(Boolean);
+      if (!allFilled) return;
+      const built = play.slots.map(pid => play.tileDeck.find(t => t.id === pid)?.text || '');
+      const isMatch = built.every((t, i) => t.toLowerCase() === play.targetTiles[i].toLowerCase());
+      if (isMatch) {
+        play.assembleSolved = true;
+        if (!play.extraPhrase) play.solved = true;
+        sfx.correct();
+      } else {
+        play.assembleWrong = true;
+        play.assembleAttempts = (play.assembleAttempts || 0) + 1;
+        sfx.wrong();
+      }
+    }
+
+    let suppressTileClick = false;
+
+    root.querySelectorAll('[data-qt-drag-tile]').forEach(tileEl => {
+      tileEl.addEventListener('pointerdown', e => {
+        const play = state.activePlay;
+        if (!play || play.kind !== 'greeting' || play.phase !== 'assemble' || play.assembleSolved || play.solved) return;
+        if (e.button !== 0 || tileEl.disabled) return;
+
+        const tileId = tileEl.dataset.qtDragTile;
+        const fromSlot = tileEl.dataset.qtFromSlot !== undefined ? Number(tileEl.dataset.qtFromSlot) : -1;
+        const tileText = tileEl.querySelector('.qt-tile-label')?.textContent || tileEl.textContent || '';
+        const startX = e.clientX;
+        const startY = e.clientY;
+        let dragging = false;
+        let ghost = null;
+        let hoveredSlotIdx = -1;
+        let hoveredBank = false;
+
+        const slotEls = [...root.querySelectorAll('[data-qt-drop-slot]')];
+        const bankEl = root.querySelector('[data-qt-bank-drop]');
+
+        const clearHover = () => {
+          slotEls.forEach(el => el.classList.remove('is-drop-target'));
+          bankEl?.classList.remove('is-drop-target');
+        };
+
+        const onMove = ev => {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (!dragging && Math.hypot(dx, dy) > 6) {
+            dragging = true;
+            ghost = document.createElement('div');
+            ghost.className = 'qt-drag-ghost';
+            ghost.textContent = tileText;
+            document.body.appendChild(ghost);
+            tileEl.classList.add('is-dragging-source');
           }
+          if (!dragging || !ghost) return;
+          ev.preventDefault();
+          ghost.style.left = `${ev.clientX}px`;
+          ghost.style.top = `${ev.clientY}px`;
+
+          clearHover();
+          hoveredSlotIdx = -1;
+          hoveredBank = false;
+
+          for (const sEl of slotEls) {
+            const r = sEl.getBoundingClientRect();
+            if (ev.clientX >= r.left - 8 && ev.clientX <= r.right + 8 && ev.clientY >= r.top - 10 && ev.clientY <= r.bottom + 10) {
+              hoveredSlotIdx = Number(sEl.dataset.qtDropSlot);
+              sEl.classList.add('is-drop-target');
+              break;
+            }
+          }
+          if (hoveredSlotIdx === -1 && fromSlot >= 0 && bankEl) {
+            const br = bankEl.getBoundingClientRect();
+            if (ev.clientX >= br.left && ev.clientX <= br.right && ev.clientY >= br.top - 8 && ev.clientY <= br.bottom + 20) {
+              hoveredBank = true;
+              bankEl.classList.add('is-drop-target');
+            }
+          }
+        };
+
+        const finish = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', finish);
+          window.removeEventListener('pointercancel', finish);
+          clearHover();
+          tileEl.classList.remove('is-dragging-source');
+          if (ghost) {
+            ghost.remove();
+            ghost = null;
+          }
+          if (!dragging) return;
+
+          suppressTileClick = true;
+          window.setTimeout(() => { suppressTileClick = false; }, 60);
+
+          if (hoveredSlotIdx >= 0) {
+            if (fromSlot >= 0) {
+              if (hoveredSlotIdx !== fromSlot) {
+                const tmp = play.slots[hoveredSlotIdx];
+                play.slots[hoveredSlotIdx] = play.slots[fromSlot];
+                play.slots[fromSlot] = tmp;
+                sfx.snap();
+                evaluateAssembleSlots(play);
+                render();
+              }
+            } else {
+              play.slots[hoveredSlotIdx] = tileId;
+              sfx.snap();
+              evaluateAssembleSlots(play);
+              render();
+            }
+          } else if (fromSlot >= 0 && hoveredBank) {
+            play.slots[fromSlot] = null;
+            play.assembleWrong = false;
+            sfx.tick();
+            render();
+          }
+        };
+
+        window.addEventListener('pointermove', onMove, { passive: false });
+        window.addEventListener('pointerup', finish);
+        window.addEventListener('pointercancel', finish);
+      });
+
+      // Keyboard reorder (Left / Right arrows on placed slot tiles)
+      tileEl.addEventListener('keydown', e => {
+        const play = state.activePlay;
+        if (!play || play.kind !== 'greeting' || play.phase !== 'assemble' || play.assembleSolved || play.solved) return;
+        if (tileEl.dataset.qtFromSlot === undefined) return;
+        const fromSlot = Number(tileEl.dataset.qtFromSlot);
+        if (e.key === 'ArrowLeft' && fromSlot > 0) {
+          e.preventDefault();
+          const tmp = play.slots[fromSlot - 1];
+          play.slots[fromSlot - 1] = play.slots[fromSlot];
+          play.slots[fromSlot] = tmp;
+          sfx.snap();
+          evaluateAssembleSlots(play);
+          render();
+          root.querySelector(`[data-qt-from-slot="${fromSlot - 1}"]`)?.focus();
+        } else if (e.key === 'ArrowRight' && fromSlot < play.slots.length - 1) {
+          e.preventDefault();
+          const tmp = play.slots[fromSlot + 1];
+          play.slots[fromSlot + 1] = play.slots[fromSlot];
+          play.slots[fromSlot] = tmp;
+          sfx.snap();
+          evaluateAssembleSlots(play);
+          render();
+          root.querySelector(`[data-qt-from-slot="${fromSlot + 1}"]`)?.focus();
         }
+      });
+
+      // Click / tap behavior: place into first empty slot (or replace first wrong slot), or tap placed tile to return to bank
+      tileEl.addEventListener('click', () => {
+        if (suppressTileClick) return;
+        const play = state.activePlay;
+        if (!play || play.kind !== 'greeting' || play.phase !== 'assemble' || play.assembleSolved || play.solved) return;
+        const tileId = tileEl.dataset.qtDragTile;
+        const fromSlot = tileEl.dataset.qtFromSlot !== undefined ? Number(tileEl.dataset.qtFromSlot) : -1;
+
+        if (fromSlot >= 0) {
+          play.slots[fromSlot] = null;
+          play.assembleWrong = false;
+          sfx.tick();
+          render();
+          return;
+        }
+        if (play.slots.includes(tileId)) return;
+        let targetIdx = play.slots.indexOf(null);
+        if (targetIdx === -1) {
+          // If all slots full, replace first wrong slot so tap-only users never get stuck
+          targetIdx = play.slots.findIndex((id, i) => {
+            const t = play.tileDeck.find(x => x.id === id);
+            return !t || t.text.toLowerCase() !== play.targetTiles[i].toLowerCase();
+          });
+        }
+        if (targetIdx === -1) return;
+        play.slots[targetIdx] = tileId;
+        sfx.snap();
+        evaluateAssembleSlots(play);
         render();
       });
     });
 
-    root.querySelectorAll('[data-qt-tile-remove]').forEach(btn => {
+    root.querySelector('[data-qt-tile-clear]')?.addEventListener('click', () => {
+      const play = state.activePlay;
+      if (!play || play.kind !== 'greeting' || play.assembleSolved || play.solved) return;
+      play.slots = play.targetTiles.map(() => null);
+      play.assembleWrong = false;
+      sfx.tick();
+      render();
+    });
+
+    root.querySelector('[data-qt-tile-hint]')?.addEventListener('click', () => {
+      const play = state.activePlay;
+      if (!play || play.kind !== 'greeting' || play.assembleSolved || play.solved) return;
+      // Find first empty or incorrect slot and place the matching target tile into it
+      const targetIdx = play.targetTiles.findIndex((txt, i) => {
+        const curId = play.slots[i];
+        const curTile = curId ? play.tileDeck.find(t => t.id === curId) : null;
+        return !curTile || curTile.text.toLowerCase() !== txt.toLowerCase();
+      });
+      if (targetIdx === -1) return;
+      const rightTile = play.tileDeck.find(t => t.id === `t-${targetIdx}`)
+        || play.tileDeck.find(t => t.text.toLowerCase() === play.targetTiles[targetIdx].toLowerCase());
+      if (!rightTile) return;
+      const prevIdx = play.slots.indexOf(rightTile.id);
+      if (prevIdx >= 0) play.slots[prevIdx] = play.slots[targetIdx];
+      play.slots[targetIdx] = rightTile.id;
+      sfx.chimeSoft();
+      evaluateAssembleSlots(play);
+      render();
+    });
+
+    // Pos 2 Phase C: Second Authentic Daily Phrase (from basics/<ISO>.json)
+    root.querySelectorAll('[data-qt-phrase2-opt]').forEach(btn => {
       btn.addEventListener('click', () => {
         const play = state.activePlay;
-        if (!play || play.kind !== 'greeting' || play.solved) return;
-        const id = btn.dataset.qtTileRemove;
-        play.placedIds = play.placedIds.filter(pid => pid !== id);
-        play.assembleWrong = false;
-        sfx.tick();
+        if (!play || play.kind !== 'greeting' || !play.extraPhrase || play.solved) return;
+        const idx = Number(btn.dataset.qtPhrase2Opt);
+        play.phrase2Picked = idx;
+        if (play.extraPhrase.options[idx]?.correct) {
+          play.solved = true;
+          sfx.correct();
+        } else {
+          sfx.wrong();
+        }
         render();
       });
     });
@@ -2406,6 +2983,7 @@ export function createDashboardQuest({
       play.picked = null;
       play.stepPassed = false;
       play.feedback = '';
+      markAnim('step');
       sfx.tick();
       render();
     });
@@ -2438,11 +3016,12 @@ export function createDashboardQuest({
       play.verdict = null;
       play.cardPassed = false;
       play.feedback = '';
+      markAnim('step');
       sfx.tick();
       render();
     });
 
-    // Pos 4: Geography & Landmark 2-beat
+    // Pos 4: Geography, Currency, Culture & Landmark multi-round
     root.querySelectorAll('[data-qt-geo-opt]').forEach(btn => {
       btn.addEventListener('click', () => {
         const play = state.activePlay;
@@ -2470,6 +3049,7 @@ export function createDashboardQuest({
       play.picked = null;
       play.beatPassed = false;
       play.feedback = '';
+      markAnim('step');
       sfx.tick();
       render();
     });
@@ -2511,24 +3091,43 @@ export function createDashboardQuest({
       render();
     });
 
-    // Pos 5: Boss Passport Verification + Physical Stamp Press
+    // Pos 5: Boss Passport Verification (2 questions) + Physical Stamp Press
     root.querySelectorAll('[data-qt-boss-opt]').forEach(btn => {
       btn.addEventListener('click', () => {
         const play = state.activePlay;
-        if (!play || play.kind !== 'boss-passport' || play.verified) return;
+        if (!play || play.kind !== 'boss-passport' || play.verified || play.qPassed) return;
+        const curQ = play.questions[play.qIdx];
         const idx = Number(btn.dataset.qtBossOpt);
-        const opt = play.options[idx];
+        const opt = curQ?.options[idx];
         if (!opt) return;
         play.picked = idx;
         play.feedback = opt.reaction;
         if (opt.correct) {
-          play.verified = true;
+          play.qPassed = true;
           sfx.correct();
         } else {
           sfx.wrong();
         }
         render();
       });
+    });
+
+    root.querySelector('[data-qt-boss-next]')?.addEventListener('click', () => {
+      const play = state.activePlay;
+      if (!play || play.kind !== 'boss-passport' || !play.qPassed) return;
+      if (play.qIdx + 1 < play.questions.length) {
+        play.qIdx += 1;
+        play.picked = null;
+        play.qPassed = false;
+        play.feedback = '';
+      } else {
+        play.verified = true;
+        play.qPassed = false;
+        play.feedback = `Semua verifikasi lolos! Tekan stempel kayu untuk mengesahkan paspor ${country.name}.`;
+      }
+      markAnim('step');
+      sfx.tick();
+      render();
     });
 
     root.querySelector('[data-qt-press-stamp]')?.addEventListener('click', () => {
@@ -2544,8 +3143,31 @@ export function createDashboardQuest({
     });
   }
 
+  function openCountry(countryId) {
+    if (!countryId) {
+      state.screen = 'lobby';
+      state.activePlay = null;
+      render();
+      return;
+    }
+    const pool = getPool();
+    if (pool.length && pool.some(c => c.id === countryId)) {
+      selectCountry(countryId, pool);
+      return;
+    }
+    state.countryId = countryId;
+    state.screen = 'trail';
+    state.activePlay = null;
+    state.justCelebrated = null;
+    state.celebrationModal = null;
+    state.lockedNotice = '';
+    ensureCountryCardData(countryId);
+    render();
+  }
+
   return {
     render,
+    openCountry,
     getSummary,
     destroy: cleanupActiveMap,
   };

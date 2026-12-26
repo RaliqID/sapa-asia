@@ -65,7 +65,7 @@ export function createDashboardJournal({ home, calendar, getActivity, getCountry
             </div>
           </div>
           <figure class="dispatch-visual">
-            <img src="${escapeHtml(country?.photo || '/landing/media/world-poster.webp')}" alt="${escapeHtml(country?.photoAlt || '')}" decoding="async">
+            <img src="${escapeHtml(country?.photo || '/landing/media/world-poster.webp')}" alt="${escapeHtml(country?.photoAlt || '')}" width="640" height="400" decoding="async">
             <figcaption>${escapeHtml(country?.photoTitle || country?.name || 'Bentang Asia di atlas Sapa Asia')}</figcaption>
           </figure>
         </article>
@@ -81,7 +81,7 @@ export function createDashboardJournal({ home, calendar, getActivity, getCountry
             <h2>Meja Ekspedisi</h2>
             <p>Berlatih sapaan, dialog, dan rute di Jepang, Indonesia, atau Korea Selatan.</p>
             <button type="button" class="dispatch-text-link" data-journal-action="desk">Duduk di meja &#8594;</button>
-            <img class="dispatch-desk-art" src="/landing/media/nara-wave.webp" alt="" decoding="async">
+            <img class="dispatch-desk-art" src="/landing/media/nara-wave.webp" alt="" width="140" height="134" decoding="async">
           </section>
         </div>
       </div>

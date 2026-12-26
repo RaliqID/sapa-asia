@@ -18,7 +18,7 @@
   --q-muted: #566e64;
   --q-line: #d4c6a8;
   --q-amber: #b06f18;
-  --q-amber-bright: #e09f3e;
+  --q-amber-bright: #b86d10;
   --q-amber-ink: #7d480a;
   --q-amber-bg: #f6e7c8;
   --q-forest: #15352b;
@@ -138,7 +138,7 @@ html[data-theme="dark"] .dash-view--quest {
   gap: 8px;
   min-height: 38px;
   padding: 6px 12px 6px 11px;
-  border-radius: 999px;
+  border-radius: 10px;
   border: 1px solid var(--q-line);
   background: var(--q-surface);
   color: var(--q-ink);
@@ -170,7 +170,7 @@ html[data-theme="dark"] .dash-view--quest {
   align-items: center;
   gap: 3px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 7px;
   background: var(--q-amber-bg);
   color: var(--q-amber-ink);
   font-size: .74rem;
@@ -183,7 +183,7 @@ html[data-theme="dark"] .dash-view--quest {
   gap: 6px;
   min-height: 36px;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: 9px;
   border: 1px solid var(--q-line);
   background: transparent;
   color: var(--q-ink-2);
@@ -205,7 +205,7 @@ html[data-theme="dark"] .dash-view--quest {
   gap: 5px;
   min-height: 36px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: 9px;
   background: var(--q-amber-bg);
   color: var(--q-amber-ink);
   font-size: .8rem;
@@ -499,9 +499,16 @@ html[data-theme="dark"] .qt-roulette-editorial {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 2px 9px;
+  padding: 6px 8px 7px;
+  border-radius: 8px;
   color: var(--q-muted);
   min-width: 210px;
+}
+
+.qt-inline-search:focus-within {
+  outline: 2px solid var(--q-amber-ink);
+  outline-offset: 2px;
+  background: var(--q-surface);
 }
 
 .qt-inline-search input {
@@ -914,8 +921,7 @@ html[data-theme="dark"] .qt-roulette-editorial {
   stroke-width: 2.5;
   stroke-dasharray: 6 9;
   stroke-linecap: round;
-  opacity: .5;
-  animation: qtFlowDash 16s linear infinite;
+  opacity: .55;
 }
 
 .qt-path-done {
@@ -923,10 +929,6 @@ html[data-theme="dark"] .qt-roulette-editorial {
   stroke-width: 8;
   stroke-linecap: round;
   opacity: .9;
-}
-
-@keyframes qtFlowDash {
-  to { stroke-dashoffset: -120; }
 }
 
 /* Floating Nara Companion */
@@ -938,7 +940,6 @@ html[data-theme="dark"] .qt-roulette-editorial {
   gap: 8px;
   pointer-events: none;
   transition: left .42s cubic-bezier(.22, 1.1, .36, 1), top .42s cubic-bezier(.22, 1.1, .36, 1);
-  animation: qtFloat 3.4s ease-in-out infinite;
 }
 
 .qt-nara-companion.is-left {
@@ -1014,7 +1015,7 @@ html[data-theme="dark"] .qt-nara-bubble {
 
 .qt-node.is-selected .qt-node-ring {
   border-color: var(--q-amber);
-  animation: qtSpin 18s linear infinite;
+  border-style: solid;
 }
 
 .qt-node-medal {
@@ -2247,10 +2248,16 @@ html[data-theme="dark"] .qt-tile.is-placed {
   gap: 8px;
   padding: 0 12px;
   min-height: 40px;
-  border-radius: 11px;
+  border-radius: 10px;
   border: 1px solid var(--q-line);
   background: var(--q-bg);
   color: var(--q-muted);
+}
+
+.qt-search:focus-within {
+  outline: 2px solid var(--q-amber-ink);
+  outline-offset: 2px;
+  border-color: var(--q-amber);
 }
 
 .qt-search input {
@@ -2272,7 +2279,7 @@ html[data-theme="dark"] .qt-tile.is-placed {
 .qt-region-pill {
   min-height: 30px;
   padding: 4px 11px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--q-line);
   background: transparent;
   color: var(--q-ink-2);
@@ -2387,6 +2394,36 @@ html[data-theme="dark"] .qt-region-pill.is-active {
     gap: 6px;
   }
 
+  .qt-bar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .qt-bar-left {
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .qt-country-trigger {
+    min-width: 0;
+    max-width: 170px;
+    padding: 6px 9px;
+    gap: 6px;
+  }
+
+  .qt-country-trigger-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .qt-stamp-pill {
+    padding: 6px 9px;
+    font-size: .74rem;
+    white-space: nowrap;
+  }
+
   .qt-roulette-btn span,
   .qt-back-lobby-btn span {
     display: none;
@@ -2483,6 +2520,661 @@ html[data-theme="dark"] .qt-region-pill.is-active {
   }
 }
 
+/* =========================================================================
+   NON-SCROLLING DESKTOP PLAY & TRAIL STAGE + QUESTION TRANSITION ANIMATIONS
+   ========================================================================= */
+.qt-play-progress {
+  flex: 1;
+  max-width: 280px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto;
+}
+
+.qt-play-progress-label {
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--q-muted);
+  white-space: nowrap;
+}
+
+.qt-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--q-surface-alt);
+  border: 1px solid var(--q-line);
+  overflow: hidden;
+}
+
+.qt-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--q-emerald);
+  transition: width .38s cubic-bezier(.22, 1, .36, 1);
+}
+
+.qt-stage-photo-meta {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.qt-stage-photo-meta .qt-stage-tag {
+  position: static;
+}
+
+.qt-stage-caption {
+  margin: 0;
+  font-size: .78rem;
+  font-weight: 500;
+  color: rgb(250 244 228 / .9);
+  line-height: 1.35;
+  text-shadow: 0 1px 6px rgb(0 0 0 / .45);
+}
+
+.qt-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.qt-footer-hint {
+  font-size: .78rem;
+  color: var(--q-muted);
+}
+
+/* Smooth Question & Stage Transitions */
+@keyframes qtStageSwap {
+  0% {
+    opacity: 0;
+    transform: translateX(26px) scale(.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes qtStepSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes qtPhotoCrossfade {
+  0% {
+    opacity: .35;
+    transform: scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes qtOptPop {
+  0% { transform: scale(.985); }
+  55% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+@keyframes qtOptShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  65% { transform: translateX(5px); }
+}
+
+.qt-anim-stage {
+  animation: qtStageSwap .36s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.qt-anim-step {
+  animation: qtStepSlide .32s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.qt-anim-photo {
+  animation: qtPhotoCrossfade .38s ease-out both;
+}
+
+.qt-opt-btn.is-good {
+  animation: qtOptPop .26s cubic-bezier(.22, 1.3, .36, 1);
+}
+
+.qt-opt-btn.is-warn {
+  animation: qtOptShake .28s ease;
+}
+
+/* Desktop Viewport Lock: ZERO vertical scroll in Quest Trail & Play Stage */
+@media (min-width: 901px) {
+  .qt-shell--locked {
+    height: calc(100svh - var(--topbar-h, 58px));
+    max-height: calc(100svh - var(--topbar-h, 58px));
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .qt-main--play {
+    width: min(100%, 1040px);
+    flex: 1;
+    min-height: 0;
+    padding: 10px 20px 14px;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .qt-main--play .qt-play-shell {
+    flex: 1;
+    min-height: 0;
+    justify-content: center;
+    gap: 10px;
+    overflow: hidden;
+  }
+
+  /* 2-Column Horizontal Expedition Stage (fits 100% inside 1280x720 and 1280x800 with zero scroll) */
+  .qt-main--play .qt-stage-card {
+    display: grid;
+    grid-template-columns: minmax(300px, .86fr) minmax(420px, 1.18fr);
+    height: min(524px, calc(100svh - var(--topbar-h, 58px) - 116px));
+    min-height: 410px;
+    overflow: hidden;
+  }
+
+  .qt-main--play .qt-stage-photo {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .qt-main--play .qt-stage-scrim {
+    background: linear-gradient(to top, rgb(12 28 22 / .78) 0%, rgb(12 28 22 / .2) 48%, transparent 100%);
+  }
+
+  .qt-main--play .qt-stage-body {
+    height: 100%;
+    min-height: 0;
+    padding: 18px 22px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .qt-main--play .qt-stage-body h2 {
+    font-size: clamp(1.22rem, 1.9vw, 1.54rem);
+    line-height: 1.18;
+  }
+
+  .qt-main--play .qt-audio-hero {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .qt-main--play .qt-script-main {
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+  }
+
+  .qt-main--play .qt-stage-prompt {
+    margin: 0;
+    font-size: .86rem;
+    line-height: 1.38;
+  }
+
+  .qt-main--play .qt-options-list {
+    gap: 7px;
+  }
+
+  .qt-main--play .qt-opt-btn {
+    padding: 9px 13px;
+    min-height: 40px;
+    font-size: .86rem;
+    line-height: 1.32;
+  }
+
+  .qt-main--play .qt-feedback {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: .81rem;
+    line-height: 1.36;
+  }
+
+  .qt-main--play .qt-tabletop {
+    height: 92px;
+  }
+
+  .qt-main--play .qt-bow-box {
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .qt-main--play .qt-stage-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--q-line);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 46px;
+  }
+
+  /* Pos 01 Map Stage locked cleanly to viewport */
+  .qt-main--play .qt-stage-map {
+    flex: 1;
+    min-height: 0;
+    max-height: calc(100svh - var(--topbar-h, 58px) - 116px);
+    padding: 14px 16px;
+    gap: 9px;
+  }
+
+  .qt-main--play .qt-map-canvas-wrap {
+    flex: 1;
+    min-height: 230px;
+    height: auto;
+  }
+
+  /* Trail View locked cleanly to viewport on desktop */
+  .qt-main--trail {
+    flex: 1;
+    min-height: 0;
+    padding: 10px 16px 12px;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .qt-main--trail .qt-trail-layout {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .qt-main--trail .qt-country-banner {
+    padding: 10px 14px;
+  }
+
+  .qt-main--trail .qt-map-stage {
+    flex: 1;
+    min-height: 0;
+    height: min(440px, calc(100svh - 270px));
+    width: auto;
+    max-width: 420px;
+    aspect-ratio: 420 / 490;
+  }
+
+  .qt-main--trail .qt-dock {
+    position: static;
+    margin-top: 0;
+    padding: 10px 14px;
+  }
+}
+
+/* =========================================================================
+   TACTILE DRAG-AND-DROP SLOT BOARD (POS 02 SUSUN SAPAAN)
+   ========================================================================= */
+.qt-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qt-slot-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.qt-mini-tool {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--q-line);
+  background: var(--q-surface-alt);
+  color: var(--q-ink-2);
+  font-size: .74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.qt-mini-tool:hover {
+  border-color: var(--q-amber);
+  background: var(--q-amber-bg);
+  color: var(--q-amber-ink);
+}
+
+.qt-slot-board {
+  padding: 12px 13px 10px;
+  border-radius: 15px;
+  border: 1.5px solid var(--q-line);
+  background: linear-gradient(180deg, var(--q-surface-alt) 0%, var(--q-surface) 100%);
+  box-shadow: inset 0 2px 6px rgb(18 41 34 / .07);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.qt-slot-board.is-good {
+  border-color: var(--q-emerald);
+  background: var(--q-emerald-bg);
+}
+
+.qt-slot-board.is-shake {
+  animation: qtOptShake .34s ease;
+}
+
+.qt-slot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: stretch;
+}
+
+.qt-slot {
+  position: relative;
+  flex: 1 1 78px;
+  min-width: 72px;
+  min-height: 54px;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--q-line);
+  background: rgb(255 255 255 / .55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .16s ease, background-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+
+html[data-theme="dark"] .qt-slot {
+  background: rgb(12 27 22 / .55);
+}
+
+.qt-slot.is-filled {
+  border-style: solid;
+  border-color: transparent;
+  background: transparent;
+  padding: 0;
+}
+
+.qt-slot.is-drop-target {
+  border-style: solid;
+  border-color: var(--q-amber-bright);
+  background: var(--q-amber-bg);
+  transform: scale(1.04);
+  box-shadow: 0 0 0 3px rgb(224 159 62 / .24);
+}
+
+.qt-slot.is-slot-match .qt-tile.is-placed {
+  background: var(--q-emerald);
+  border-color: #0d543c;
+  box-shadow: 0 3px 0 #0a402e;
+}
+
+.qt-slot.is-slot-wrong .qt-tile.is-placed {
+  background: var(--q-terra);
+  border-color: #7d291b;
+  box-shadow: 0 3px 0 #662015;
+}
+
+.qt-slot.is-locked-good .qt-tile.is-placed {
+  background: var(--q-emerald);
+  border-color: #0d543c;
+  box-shadow: 0 3px 0 #0a402e;
+  animation: qtSlotWave .36s cubic-bezier(.22, 1.35, .36, 1) both;
+  animation-delay: calc(var(--slot-idx, 0) * 75ms);
+}
+
+@keyframes qtSlotWave {
+  0% { transform: scale(.92); }
+  60% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+.qt-slot-num {
+  position: absolute;
+  top: 4px;
+  left: 7px;
+  font-size: .64rem;
+  font-weight: 800;
+  color: var(--q-muted);
+  pointer-events: none;
+}
+
+.qt-slot.is-filled .qt-slot-num {
+  display: none;
+}
+
+.qt-slot-empty-hint {
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--q-muted);
+  opacity: .72;
+  pointer-events: none;
+}
+
+.qt-slot-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgb(18 41 34 / .09);
+  font-size: .77rem;
+  color: var(--q-muted);
+}
+
+html[data-theme="dark"] .qt-slot-preview {
+  border-top-color: rgb(238 244 240 / .1);
+}
+
+.qt-slot-preview strong {
+  color: var(--q-ink);
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+/* Raised Tactile Keycap Tiles (Drag + Tap) */
+.qt-slot .qt-tile.is-placed {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #0e241d;
+  background: #173a2f;
+  color: #faf4e4;
+  box-shadow: 0 3px 0 #0b1c17, 0 6px 14px rgb(18 41 34 / .16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: .96rem;
+  font-weight: 700;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform .14s ease, box-shadow .14s ease, opacity .14s ease;
+}
+
+.qt-slot .qt-tile.is-placed:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #0b1c17, 0 9px 18px rgb(18 41 34 / .2);
+}
+
+.qt-slot .qt-tile.is-placed:active:not(:disabled) {
+  cursor: grabbing;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #0b1c17;
+}
+
+.qt-tile-grip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: .55;
+  flex-shrink: 0;
+}
+
+.qt-tile-grip i {
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.qt-bank-wrap {
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--q-line);
+  background: rgb(255 255 255 / .42);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+
+html[data-theme="dark"] .qt-bank-wrap {
+  background: rgb(12 27 22 / .42);
+}
+
+.qt-bank-wrap.is-drop-target {
+  border-color: var(--q-amber-bright);
+  background: var(--q-amber-bg);
+}
+
+.qt-bank-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: .72rem;
+  color: var(--q-muted);
+}
+
+.qt-bank-head span {
+  font-weight: 700;
+  color: var(--q-ink-2);
+}
+
+.qt-tile.is-bank {
+  min-height: 44px;
+  min-width: 62px;
+  padding: 8px 16px;
+  border-radius: 11px;
+  border: 1.5px solid var(--q-line);
+  background: #ffffff;
+  color: var(--q-ink);
+  box-shadow: 0 3px 0 var(--q-line);
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease, opacity .16s ease;
+}
+
+html[data-theme="dark"] .qt-tile.is-bank {
+  background: #1c382e;
+  border-color: #325548;
+  color: #eef4f0;
+  box-shadow: 0 3px 0 #0c1b16;
+}
+
+.qt-tile.is-bank:hover:not(:disabled) {
+  border-color: var(--q-amber);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--q-amber-bg), 0 6px 14px rgb(18 41 34 / .1);
+}
+
+.qt-tile.is-bank.is-used {
+  opacity: .32;
+  box-shadow: none;
+  transform: translateY(2px);
+  cursor: not-allowed;
+}
+
+.qt-tile.is-dragging-source {
+  opacity: .28 !important;
+  transform: scale(.94) !important;
+}
+
+.qt-drag-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-3deg) scale(1.08);
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1.5px solid #e09f3e;
+  background: #15352b;
+  color: #faf4e4;
+  font-family: var(--sans);
+  font-size: .98rem;
+  font-weight: 700;
+  box-shadow: 0 14px 30px rgb(18 41 34 / .32);
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   DESIGN.MD ALIGNMENT: SENTENCE-CASE METADATA & RADIUS SCALE (R-06, R-11)
+   ========================================================================= */
+.qt-stage-eyebrow,
+.qt-dock-eyebrow,
+.qt-picker-eyebrow,
+.qt-lead-kicker,
+.qt-shelf-kicker {
+  text-transform: none;
+  letter-spacing: .02em;
+}
+
+.qt-back-lobby-btn,
+.qt-back-btn,
+.qt-play-step-pill,
+.qt-phase-pill,
+.qt-chip-btn,
+.qt-audio-btn,
+.qt-roulette-editorial {
+  border-radius: 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qt-slot-board.is-shake,
+  .qt-slot.is-locked-good .qt-tile.is-placed {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .qt-play-progress {
+    display: none;
+  }
+  .qt-slot-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .qt-bank-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .qt-spinner,
   .qt-path-dash,
@@ -2491,6 +3183,12 @@ html[data-theme="dark"] .qt-region-pill.is-active {
   .qt-node-ring,
   .qt-star.is-earned,
   .qt-play-shell,
+  .qt-anim-stage,
+  .qt-anim-step,
+  .qt-anim-photo,
+  .qt-opt-btn.is-good,
+  .qt-opt-btn.is-warn,
+  .qt-progress-fill,
   .qt-cup-visual.is-shaking,
   .qt-picker,
   .qt-lobby,

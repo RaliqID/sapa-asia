@@ -1,5 +1,5 @@
 const STORAGE_PREFIX = 'sapa-asia.activity.v1.user.';
-const ACTIVITY_KINDS = new Set(['journal', 'training', 'dialogue', 'mission', 'quick', 'review', 'game', 'atlas']);
+const ACTIVITY_KINDS = new Set(['journal', 'training', 'dialogue', 'mission', 'quick', 'review', 'game', 'atlas', 'quest']);
 const ACHIEVEMENT_XP = new Map([['region', 10], ['landmark', 15]]);
 const JOURNEY_LEVELS = [
   [0, 'Awal Ekspedisi'],
