@@ -1488,9 +1488,24 @@ function bootDashboard() {
   });
 
   let deskZoomTimer = 0;
+  let deskTurnTimer = 0;
   const deskSpreadOverlay = document.getElementById('desk-spread-overlay');
   const deskSpreadLeft = document.getElementById('desk-spread-left');
   const deskCloseBookBtn = document.getElementById('desk-close-book');
+  const bookRightRunning = document.getElementById('book-right-running');
+  const bookRightPageNum = document.getElementById('book-right-page-num');
+  const studioCockpitEl = document.getElementById('studio-cockpit');
+
+  function triggerBookPageTurn(direction = 'next') {
+    if (!studioCockpitEl || motion.matches || isMobile2DMode()) return;
+    clearTimeout(deskTurnTimer);
+    studioCockpitEl.classList.remove('is-turning-next', 'is-turning-prev');
+    void studioCockpitEl.offsetWidth;
+    studioCockpitEl.classList.add(direction === 'prev' ? 'is-turning-prev' : 'is-turning-next');
+    deskTurnTimer = window.setTimeout(() => {
+      studioCockpitEl.classList.remove('is-turning-next', 'is-turning-prev');
+    }, 340);
+  }
 
   function syncDeskPhaseDom() {
     if (!deskStudio) return;
@@ -1590,6 +1605,9 @@ function bootDashboard() {
 
   function setDeskStage(stageId) {
     if (!STAGES.some(s => s.id === stageId)) return;
+    const prevIdx = STAGES.findIndex(s => s.id === state.stageId);
+    const nextIdx = STAGES.findIndex(s => s.id === stageId);
+    const changed = prevIdx !== nextIdx && state.deskPhase === 'open';
     state.stageId = stageId;
     state.overview = false;
     state.deskPhase = 'open';
@@ -1597,6 +1615,7 @@ function bootDashboard() {
     renderDeskView();
     syncDeskPhaseDom();
     syncDesk3D();
+    if (changed) triggerBookPageTurn(nextIdx < prevIdx ? 'prev' : 'next');
   }
 
   function setCoach(tone, kicker, text) {
@@ -1751,15 +1770,27 @@ function bootDashboard() {
     const meta = currentStageMeta();
     const doneCount = countCountryDone(entry);
     const questConquered = getQuestConqueredIds(currentUser.id).length;
+    const leftPageNum = String(meta.num * 2 - 1).padStart(2, '0');
+    const rightPageNum = String(meta.num * 2).padStart(2, '0');
+
+    if (bookRightRunning) {
+      bookRightRunning.textContent = `Bab ${meta.num} · ${meta.label}`;
+    }
+    if (bookRightPageNum) {
+      bookRightPageNum.textContent = `Hal. ${rightPageNum}`;
+    }
 
     if (meta.deskObject === 'journal') {
       deskSpreadLeft.innerHTML = `
         <div class="spread-page-inner">
-          <div class="spread-page-kicker">Jurnal Ekspedisi · ${escapeHtml(country.name)}</div>
-          <div class="spread-photo-frame">
-            <img src="${escapeHtml(country.photo)}" alt="${escapeHtml(country.photoAlt)}" width="420" height="220" decoding="async">
-            <span class="spread-photo-tag">${escapeHtml(country.city)}</span>
+          <div class="book-folio-head">
+            <span class="book-folio-running">Jurnal Ekspedisi · ${escapeHtml(country.name)}</span>
+            <span class="book-folio-num">Hal. ${leftPageNum}</span>
           </div>
+          <figure class="spread-photo-frame">
+            <img src="${escapeHtml(country.photo)}" alt="${escapeHtml(country.photoAlt)}" width="420" height="220" decoding="async">
+            <figcaption class="spread-photo-caption">${escapeHtml(country.city)} · Arsip Lapangan</figcaption>
+          </figure>
           <h3 class="spread-page-title">${escapeHtml(country.journal.placeTitle)}</h3>
           <p class="spread-page-copy">${escapeHtml(country.journal.placeBody)}</p>
           <div class="spread-phrase-note">
@@ -1775,8 +1806,8 @@ function bootDashboard() {
             <p>${escapeHtml(country.journal.cultureBody)}</p>
           </div>
           <div class="spread-page-foot">
-            <span>Progres ${escapeHtml(country.name)}: <strong>${doneCount}/4</strong> misi</span>
-            <a href="${escapeHtml(country.profileHref)}">Baca profil &#8599;</a>
+            <span>Catatan ${escapeHtml(country.name)} · <strong>${doneCount}/4</strong> selesai</span>
+            <a href="${escapeHtml(country.profileHref)}">Arsip lengkap &#8599;</a>
           </div>
         </div>
       `;
@@ -1791,11 +1822,14 @@ function bootDashboard() {
       const activeIdx = entry.mission ? 2 : (entry.missionStep || 0);
       deskSpreadLeft.innerHTML = `
         <div class="spread-page-inner">
-          <div class="spread-page-kicker">Peta Misi Lapangan · ${escapeHtml(country.city)}</div>
-          <div class="spread-photo-frame">
-            <img src="${escapeHtml(country.photo)}" alt="${escapeHtml(country.photoAlt)}" width="420" height="220" decoding="async">
-            <span class="spread-photo-tag">${escapeHtml(country.dialogue.npcName)}</span>
+          <div class="book-folio-head">
+            <span class="book-folio-running">Peta Misi · ${escapeHtml(country.city)}</span>
+            <span class="book-folio-num">Hal. ${leftPageNum}</span>
           </div>
+          <figure class="spread-photo-frame">
+            <img src="${escapeHtml(country.photo)}" alt="${escapeHtml(country.photoAlt)}" width="420" height="220" decoding="async">
+            <figcaption class="spread-photo-caption">Temui ${escapeHtml(country.dialogue.npcName)}</figcaption>
+          </figure>
           <h3 class="spread-page-title">Rute ${escapeHtml(country.city)}</h3>
           <p class="spread-page-copy">${escapeHtml(country.mission.lead)}</p>
           <ol class="spread-route-list">
@@ -1818,7 +1852,10 @@ function bootDashboard() {
     // Passport book left page
     deskSpreadLeft.innerHTML = `
       <div class="spread-page-inner">
-        <div class="spread-page-kicker">Paspor Penjelajah · Sapa Asia</div>
+        <div class="book-folio-head">
+          <span class="book-folio-running">Paspor Penjelajah · Sapa Asia</span>
+          <span class="book-folio-num">Hal. ${leftPageNum}</span>
+        </div>
         <div class="spread-passport-id">
           <span class="spread-passport-emblem" aria-hidden="true">${escapeHtml(country.stampScript)}</span>
           <div>
