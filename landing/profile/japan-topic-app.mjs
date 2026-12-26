@@ -275,7 +275,7 @@ function mountJelajahExperience(stage) {
 
     stage.innerHTML = `
       <div class="jps-backdrop">
-        <img class="jps-backdrop-img" src="${s.photo}" alt="${s.name}" style="transform-origin:${camOrigin};transform:${camScale};">
+        <img class="jps-backdrop-img" src="${s.photo}" alt="${s.name}" width="1280" height="720" style="transform-origin:${camOrigin};transform:${camScale};">
         <div class="jps-vignette"></div>
       </div>
       <div class="jps-kanji-ghost" aria-hidden="true">${s.kanji}</div>
@@ -584,7 +584,7 @@ function mountBudayaExperience(stage, audio) {
 
     stage.innerHTML = `
       <div class="jps-backdrop">
-        <img class="jps-backdrop-img" src="${bgPhoto}" alt="Suasana budaya Jepang">
+        <img class="jps-backdrop-img" src="${bgPhoto}" alt="Suasana budaya Jepang" width="1280" height="720">
         <div class="jps-vignette"></div>
       </div>
       ${inner}
@@ -731,7 +731,7 @@ function mountBahasaExperience(stage, audio) {
     if (showGoshuin) {
       stage.innerHTML = `
         <div class="jps-backdrop">
-          <img class="jps-backdrop-img" src="/landing/profile/photos/JPN/sumida.webp" alt="Sungai Sumida Tokyo saat senja">
+          <img class="jps-backdrop-img" src="/landing/profile/photos/JPN/sumida.webp" alt="Sungai Sumida Tokyo saat senja" width="1280" height="720">
           <div class="jps-vignette"></div>
         </div>
         <div class="jps-temple-center">
@@ -772,7 +772,7 @@ function mountBahasaExperience(stage, audio) {
 
     stage.innerHTML = `
       <div class="jps-backdrop">
-        <img class="jps-backdrop-img" src="${sc.photo}" alt="${sc.place}">
+        <img class="jps-backdrop-img" src="${sc.photo}" alt="${sc.place}" width="1280" height="720">
         <div class="jps-vignette"></div>
       </div>
 

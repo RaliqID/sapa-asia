@@ -748,7 +748,7 @@ async function initJapanAtlas() {
           <div class="ja-food-grid">
             ${place.foods.map(f => `
               <div class="ja-food-item">
-                <img src="${f.src}" alt="${escapeHtml(f.name)}" loading="lazy">
+                <img src="${f.src}" alt="${escapeHtml(f.name)}" width="120" height="90" loading="lazy" decoding="async">
                 <div><strong>${escapeHtml(f.name)}</strong><span>${escapeHtml(f.note)}</span></div>
               </div>
             `).join('')}

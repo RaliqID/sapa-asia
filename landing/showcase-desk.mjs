@@ -195,7 +195,7 @@ function mountShowcaseDesk() {
       const audioBtn = document.createElement('button');
       audioBtn.type = 'button';
       audioBtn.className = 'desk-mobile-audio-btn';
-      audioBtn.textContent = '🔊 Dengar "Sumimasen"';
+      audioBtn.textContent = 'Dengar "Sumimasen"';
       audioBtn.addEventListener('click', () => {
         if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
           try {
@@ -206,8 +206,8 @@ function mountShowcaseDesk() {
             window.speechSynthesis.speak(u);
           } catch {}
         }
-        audioBtn.textContent = '🔊 Memutar "Sumimasen"...';
-        window.setTimeout(() => { audioBtn.textContent = '🔊 Dengar "Sumimasen"'; }, 1400);
+        audioBtn.textContent = 'Memutar "Sumimasen"...';
+        window.setTimeout(() => { audioBtn.textContent = 'Dengar "Sumimasen"'; }, 1400);
       });
       journalArt.appendChild(audioBtn);
     }
@@ -230,8 +230,8 @@ function mountShowcaseDesk() {
         void seal.offsetWidth;
         window.setTimeout(() => seal.classList.add('is-stamped-pop'), idx * 90);
       });
-      restampBtn.textContent = '✓ 3 Stempel Paspor Tercap!';
-      window.setTimeout(() => { restampBtn.textContent = 'Coba tekan stempel Paspor ↻'; }, 2200);
+      restampBtn.textContent = '3 Stempel Paspor Tercap';
+      window.setTimeout(() => { restampBtn.textContent = 'Coba tekan stempel Paspor'; }, 2200);
     });
 
     function selectMobileAct(act) {

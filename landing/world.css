@@ -83,6 +83,21 @@ body {
 
 a { color: inherit; text-decoration: none; }
 button, input { color: inherit; font: inherit; }
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
 a[href], button, summary, select, label[for], input[type="radio"], input[type="checkbox"] { cursor: pointer; }
 :disabled, [aria-disabled="true"] { cursor: not-allowed; }
 

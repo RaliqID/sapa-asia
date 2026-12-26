@@ -898,7 +898,7 @@ function bootJapanWorld() {
       </div>
       <div class="jp-facts-grid">
         <article class="jp-fact-cell">
-          <div class="jp-fact-thumb"><img src="/landing/profile/photos/JPN/senso-ji.webp" alt="Gerbang kuil Senso-ji di Asakusa" loading="lazy"></div>
+          <div class="jp-fact-thumb"><img src="/landing/profile/photos/JPN/senso-ji.webp" alt="Gerbang kuil Senso-ji di Asakusa" width="240" height="160" loading="lazy" decoding="async"></div>
           <div class="jp-fact-body">
             <span class="jp-fact-num">645 M</span>
             <strong>Lebih Tua dari Tokyo</strong>
@@ -906,7 +906,7 @@ function bootJapanWorld() {
           </div>
         </article>
         <article class="jp-fact-cell">
-          <div class="jp-fact-thumb"><img src="/landing/profile/asakusa.jpg" alt="Lentera merah raksasa Kaminarimon" loading="lazy"></div>
+          <div class="jp-fact-thumb"><img src="/landing/profile/asakusa.jpg" alt="Lentera merah raksasa Kaminarimon" width="240" height="160" loading="lazy" decoding="async"></div>
           <div class="jp-fact-body">
             <span class="jp-fact-num">700 kg</span>
             <strong>Lentera Kaminarimon</strong>
@@ -914,7 +914,7 @@ function bootJapanWorld() {
           </div>
         </article>
         <article class="jp-fact-cell">
-          <div class="jp-fact-thumb"><img src="/landing/profile/photos/JPN/ojigi-etiquette.webp" alt="Ilustrasi tradisi membungkuk Ojigi di Asakusa" loading="lazy"></div>
+          <div class="jp-fact-thumb"><img src="/landing/profile/photos/JPN/ojigi-etiquette.webp" alt="Ilustrasi tradisi membungkuk Ojigi di Asakusa" width="240" height="160" loading="lazy" decoding="async"></div>
           <div class="jp-fact-body">
             <span class="jp-fact-num">3 Sudut</span>
             <strong>Etika Bungkuk Ojigi</strong>
@@ -922,7 +922,7 @@ function bootJapanWorld() {
           </div>
         </article>
         <article class="jp-fact-cell">
-          <div class="jp-fact-thumb"><img src="/landing/profile/photos/JPN/ningyo-yaki.webp" alt="Kue Ningyo-yaki hangat khas Nakamise" loading="lazy"></div>
+          <div class="jp-fact-thumb"><img src="/landing/profile/photos/JPN/ningyo-yaki.webp" alt="Kue Ningyo-yaki hangat khas Nakamise" width="240" height="160" loading="lazy" decoding="async"></div>
           <div class="jp-fact-body">
             <span class="jp-fact-num">0 Tip</span>
             <strong>Makan di Sisi Kios</strong>
@@ -1041,7 +1041,7 @@ function bootJapanWorld() {
     const visualNote = document.createElement('div');
     visualNote.className = 'jp-frasa-visual';
     visualNote.innerHTML = `
-      <img src="/landing/profile/photos/JPN/ramen-counter.webp" alt="Suasana kedai kayu Tokyo untuk mempraktikkan sapaan Sumimasen" loading="lazy">
+      <img src="/landing/profile/photos/JPN/ramen-counter.webp" alt="Suasana kedai kayu Tokyo untuk mempraktikkan sapaan Sumimasen" width="420" height="280" loading="lazy" decoding="async">
       <div>
         <strong style="display:block;font-size:1rem;color:var(--jp-ink);margin-bottom:6px;">Praktik Langsung di 4 Situasi Tokyo</strong>
         <p style="margin:0 0 12px;font-size:.92rem;color:var(--jp-muted);line-height:1.58;">Mulai dari memesan di kedai ramen, bertanya arah di stasiun, hingga belanja oleh-oleh di Nakamise.</p>
@@ -1111,7 +1111,7 @@ function bootJapanWorld() {
           const done = visited.has(r.key);
           return `
             <a class="jp-door" href="${r.href}">
-              <img class="jp-door-bg" src="${r.photo}" alt="${r.title}" loading="lazy">
+              <img class="jp-door-bg" src="${r.photo}" alt="${r.title}" width="640" height="420" loading="lazy" decoding="async">
               <div class="jp-door-scrim" aria-hidden="true"></div>
               <div class="jp-door-top">
                 <span class="jp-door-num">${r.num}</span>
@@ -1277,7 +1277,7 @@ function bootJapanWorld() {
   lightbox.innerHTML = `
     <button type="button" class="jp-lightbox-close" aria-label="Tutup foto">&#10005;</button>
     <div class="jp-lightbox-inner">
-      <img id="jp-lb-img" alt="">
+      <img id="jp-lb-img" alt="" width="960" height="640">
       <div class="jp-lightbox-cap" id="jp-lb-cap"></div>
     </div>
   `;

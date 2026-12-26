@@ -91,7 +91,7 @@ export function createNaraDashboardTour({
           title: 'Cari Cepat 48 Negara',
           description: mobile
             ? 'Ketik nama negara atau ibu kota di kolom ini untuk langsung melompat ke negaranya tanpa perlu menggeser peta.'
-            : 'Ketik nama negara atau ibu kota dari mana saja — atau tekan tombol "/" di keyboard — untuk langsung melompat ke negaranya.',
+            : 'Ketik nama negara atau ibu kota dari mana saja, atau tekan tombol "/" di keyboard, untuk langsung melompat ke negaranya.',
           side: 'bottom',
           align: 'center',
         },

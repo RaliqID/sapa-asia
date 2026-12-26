@@ -127,10 +127,9 @@ body.world-jpn .section-nav {
   align-items: center;
   gap: 8px;
   padding: 8px 14px 8px 10px;
-  border-radius: 999px;
-  background: rgb(16 14 14 / .52);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgb(255 248 236 / .18);
+  border-radius: 10px;
+  background: rgb(16 14 14 / .88);
+  border: 1px solid rgb(255 248 236 / .20);
   color: #faf3e6;
   font: 600 .78rem / 1 var(--body);
   letter-spacing: .04em;
@@ -148,10 +147,9 @@ body.world-jpn .section-nav {
   align-items: center;
   gap: 2px;
   padding: 4px;
-  border-radius: 999px;
-  background: rgb(16 14 14 / .56);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgb(255 248 236 / .16);
+  border-radius: 10px;
+  background: rgb(16 14 14 / .90);
+  border: 1px solid rgb(255 248 236 / .18);
 }
 .jp-atmo-btn {
   padding: 6px 11px;
@@ -307,7 +305,6 @@ body.world-jpn {
   opacity: .24;
   transform-box: fill-box;
   transform-origin: center;
-  animation: jp-soft-pulse 2.2s ease-in-out infinite;
 }
 .jp-mizuhiki-bead-core {
   fill: var(--jp-vermilion);
@@ -353,7 +350,6 @@ body.world-jpn {
   width: 100%;
   height: 100%;
   background: linear-gradient(180deg, transparent, #f06052, #f2c978);
-  animation: jp-stem-flow 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 @keyframes jp-stem-flow {
   0% { transform: translateY(0%); }
@@ -681,7 +677,6 @@ body.world-jpn .map-point circle:first-child {
   fill: rgb(174 46 36 / .28);
   transform-box: fill-box;
   transform-origin: center;
-  animation: jp-soft-pulse 2.8s ease-in-out infinite;
 }
 body.world-jpn .map-point circle:last-child { fill: var(--jp-vermilion); }
 body.world-jpn .map-compass { fill: var(--jp-muted); stroke: var(--jp-muted); font-size: 10px; font-weight: 700; }
@@ -897,7 +892,6 @@ body.world-jpn #budaya .jp-chapter-col {
   inset: -6px;
   border-radius: 50%;
   border: 1.5px solid var(--jp-gold);
-  animation: jp-soft-pulse 2.2s ease-in-out infinite;
 }
 .jp-hotspot-pin:hover,
 .jp-hotspot-pin.is-active {

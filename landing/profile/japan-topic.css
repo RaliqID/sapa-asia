@@ -45,10 +45,9 @@ html, body.jps-body {
   align-items: center;
   gap: 7px;
   padding: 9px 15px;
-  border-radius: 999px;
-  background: rgb(14 12 14 / .58);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgb(255 248 236 / .18);
+  border-radius: 10px;
+  background: rgb(14 12 14 / .88);
+  border: 1px solid rgb(255 248 236 / .22);
   color: #faf4e8;
   font: 600 .78rem / 1 var(--body);
   letter-spacing: .04em;
@@ -71,10 +70,9 @@ html, body.jps-body {
   align-items: center;
   gap: 2px;
   padding: 4px;
-  border-radius: 999px;
-  background: rgb(14 12 14 / .62);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgb(255 248 236 / .16);
+  border-radius: 10px;
+  background: rgb(14 12 14 / .90);
+  border: 1px solid rgb(255 248 236 / .20);
 }
 .jps-nav-link {
   display: inline-flex;
@@ -103,10 +101,9 @@ html, body.jps-body {
 }
 .jps-clock {
   padding: 9px 13px;
-  border-radius: 999px;
-  background: rgb(14 12 14 / .52);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgb(255 248 236 / .12);
+  border-radius: 10px;
+  background: rgb(14 12 14 / .86);
+  border: 1px solid rgb(255 248 236 / .18);
   font: 600 .74rem / 1 var(--body);
   color: rgb(250 244 232 / .82);
   font-variant-numeric: tabular-nums;
@@ -180,8 +177,7 @@ html, body.jps-body {
   margin-top: -22px;
   border-radius: 50%;
   border: 1.5px solid rgb(255 248 236 / .85);
-  background: rgb(16 13 15 / .52);
-  backdrop-filter: blur(6px);
+  background: rgb(16 13 15 / .82);
   color: #fffcf5;
   display: grid;
   place-items: center;
@@ -195,7 +191,6 @@ html, body.jps-body {
   inset: -8px;
   border-radius: 50%;
   border: 1px solid rgb(239 184 96 / .65);
-  animation: jps-ring 2.4s ease-out infinite;
 }
 .jps-reticle::after {
   content: '';
@@ -224,8 +219,7 @@ html, body.jps-body {
   max-width: min(390px, 86vw);
   padding: 18px 22px;
   border-radius: 12px;
-  background: rgb(14 12 14 / .78);
-  backdrop-filter: blur(16px);
+  background: rgb(14 12 14 / .92);
   border: 1px solid rgb(239 184 96 / .38);
   border-left: 3px solid #efb860;
   animation: jps-fade-up .35s ease;
@@ -311,10 +305,9 @@ html, body.jps-body {
 }
 .jps-ghost-btn {
   padding: 11px 18px;
-  border-radius: 999px;
+  border-radius: 10px;
   border: 1px solid rgb(255 248 236 / .32);
-  background: rgb(14 12 14 / .55);
-  backdrop-filter: blur(12px);
+  background: rgb(14 12 14 / .88);
   color: #fffaf0;
   font: 600 .8rem / 1 var(--body);
   cursor: pointer;
@@ -529,9 +522,8 @@ html, body.jps-body {
   width: min(920px, 100%);
   padding: clamp(26px, 3.6vw, 42px);
   border-radius: 16px;
-  background: rgb(14 12 14 / .74);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgb(255 248 236 / .16);
+  background: rgb(14 12 14 / .92);
+  border: 1px solid rgb(255 248 236 / .18);
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   gap: clamp(24px, 4vw, 48px);
@@ -598,8 +590,7 @@ html, body.jps-body {
   padding: 20px 22px;
   border-radius: 12px;
   border: 1px solid rgb(255 248 236 / .24);
-  background: rgb(14 12 14 / .72);
-  backdrop-filter: blur(14px);
+  background: rgb(14 12 14 / .90);
   color: #fffcf5;
   text-align: left;
   font: 600 1rem / 1.45 var(--body);
@@ -612,8 +603,7 @@ html, body.jps-body {
 .jps-etq-result {
   padding: 16px 20px;
   border-radius: 12px;
-  background: rgb(14 12 14 / .84);
-  backdrop-filter: blur(16px);
+  background: rgb(14 12 14 / .94);
   border-left: 3px solid #efb860;
   display: flex;
   align-items: center;
@@ -642,10 +632,9 @@ html, body.jps-body {
 }
 .jps-food-pill {
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: 10px;
   border: 1px solid rgb(255 248 236 / .28);
-  background: rgb(14 12 14 / .62);
-  backdrop-filter: blur(12px);
+  background: rgb(14 12 14 / .88);
   color: #fffaf0;
   font: 600 .82rem / 1 var(--body);
   cursor: pointer;
@@ -667,10 +656,9 @@ html, body.jps-body {
   align-items: center;
   gap: 4px;
   padding: 5px;
-  border-radius: 999px;
-  background: rgb(14 12 14 / .78);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgb(255 248 236 / .18);
+  border-radius: 12px;
+  background: rgb(14 12 14 / .92);
+  border: 1px solid rgb(255 248 236 / .20);
   max-width: calc(100vw - 24px);
   overflow-x: auto;
 }
@@ -709,9 +697,8 @@ html, body.jps-body {
 .jps-npc-line {
   padding: 20px 24px;
   border-radius: 14px;
-  background: rgb(14 12 14 / .80);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgb(255 248 236 / .18);
+  background: rgb(14 12 14 / .92);
+  border: 1px solid rgb(255 248 236 / .20);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -815,8 +802,7 @@ html, body.jps-body {
   max-width: 520px;
   padding: 36px;
   border-radius: 18px;
-  background: rgb(14 12 14 / .82);
-  backdrop-filter: blur(20px);
+  background: rgb(14 12 14 / .94);
   border: 1px solid rgb(239 184 96 / .36);
   display: flex;
   flex-direction: column;
