@@ -21,9 +21,12 @@
         </button>
         <a class="brand-link" href="/landing/" aria-label="Kembali ke beranda Sapa Asia">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/>
-              <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+              <circle cx="16" cy="16" r="12.2" stroke="currentColor" stroke-width="1.25"/>
+              <path d="M16 2.2v3.1M16 26.7v3.1M2.2 16h3.1M26.7 16h3.1" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity=".55"/>
+              <path d="M21.4 10.6 18.2 18.2 10.6 21.4 13.8 13.8 21.4 10.6Z" fill="currentColor"/>
+              <path d="M21.4 10.6 18.2 18.2 16 16 13.8 13.8 21.4 10.6Z" class="brand-mark-north"/>
+              <circle cx="16" cy="16" r="1.45" class="brand-mark-pin"/>
             </svg>
           </span>
           <span class="brand-name">Sapa Asia</span>
@@ -43,8 +46,12 @@
           <div class="search-dropdown" id="global-search-results" hidden role="listbox" aria-label="Hasil pencarian negara"></div>
         </div>
       <div class="topbar-right">
+        <button type="button" class="topbar-guide-btn" id="topbar-nara-guide" aria-label="Buka Panduan Nara" title="Buka Panduan Nara">
+          <img src="/landing/media/nara-wave.webp" alt="" width="22" height="22" aria-hidden="true">
+          <span>Panduan Nara</span>
+        </button>
+
         <button type="button" class="topbar-xp" data-nav-view="calendar" aria-label="Lihat catatan belajar di kalender">
-          <span class="xp-dot" aria-hidden="true"></span>
           <span class="topbar-xp-copy">
             <strong id="topbar-xp-value">0 / 300 XP</strong>
             <span class="topbar-xp-bar" aria-hidden="true"><i id="topbar-xp-fill"></i></span>
@@ -71,7 +78,8 @@
         <div id="dashboard-basics"></div>
       </section>
       <section class="dash-view dash-view--atlas" id="view-atlas" data-view-panel="atlas" aria-label="Peta Interaktif 48 Negara Asia">
-        <div class="atlas-stage" id="atlas-stage" data-atlas-state="loading" data-atlas-mode="3d">
+        <h1 class="sr-only">Atlas 3D 48 Negara Asia</h1>
+        <div class="atlas-stage" id="atlas-stage" data-atlas-state="loading" data-atlas-mode="3d" data-sky="pagi">
           <canvas id="atlas-canvas" class="atlas-canvas" aria-label="Peta 3D Benua Asia dengan 48 negara yang dapat diklik"></canvas>
           <canvas id="atlas-2d-canvas" class="atlas-2d-canvas" hidden aria-label="Peta 2D Benua Asia dengan 48 negara yang dapat diketuk"></canvas>
           <div class="atlas-2d-controls" id="atlas-2d-controls" hidden aria-label="Kontrol perbesaran peta 2D">
@@ -97,7 +105,17 @@
             <div class="region-list-popover" id="atlas-region-list" hidden aria-label="Daftar negara di kawasan"></div>
           </div>
 
-          <aside class="atlas-inspector" id="atlas-inspector" aria-label="Panel misi dan negara terpilih"></aside>
+          <!-- Top-Right Minimal 3D Sky Toggle (Pagi / Malam) -->
+          <div class="atlas-sky-bar" id="atlas-sky-bar" role="group" aria-label="Suasana langit peta 3D">
+            <button type="button" class="sky-mode-btn is-active" data-sky-mood="pagi" aria-pressed="true" aria-label="Langit Pagi" title="Langit Pagi">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2M5.28 5.28l1.42 1.42m10.6 10.6 1.42 1.42M2.5 12h2m15 0h2M5.28 18.72l1.42-1.42m10.6-10.6 1.42-1.42"/></svg>
+            </button>
+            <button type="button" class="sky-mode-btn" data-sky-mood="malam" aria-pressed="false" aria-label="Langit Malam" title="Langit Malam">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>
+            </button>
+          </div>
+
+          <aside class="atlas-inspector" id="atlas-inspector" hidden aria-label="Panel negara terpilih"></aside>
 
           <div class="atlas-bottom-hud">
             <div class="atlas-nara-pill" id="atlas-nara-pill" role="status" aria-live="polite">
@@ -106,6 +124,7 @@
                 <strong id="atlas-nara-kicker">Nara · Atlas 48 negara</strong>
                 <span id="atlas-nara-text">Pilih negara atau pin untuk melihat tujuan dan mulai bermain.</span>
               </div>
+              <button type="button" class="atlas-surprise-btn" id="atlas-surprise-btn">Kejutkan saya</button>
               <button type="button" class="atlas-reset-btn" id="atlas-reset-zoom" hidden>Reset Peta</button>
             </div>
           </div>
@@ -209,9 +228,12 @@
         <div class="workspace-menu-head-top">
           <div class="workspace-menu-brand">
             <span class="workspace-brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
+              <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+                <circle cx="16" cy="16" r="12.2" stroke="currentColor" stroke-width="1.25"/>
+                <path d="M16 2.2v3.1M16 26.7v3.1M2.2 16h3.1M26.7 16h3.1" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity=".55"/>
+                <path d="M21.4 10.6 18.2 18.2 10.6 21.4 13.8 13.8 21.4 10.6Z" fill="currentColor"/>
+                <path d="M21.4 10.6 18.2 18.2 16 16 13.8 13.8 21.4 10.6Z" class="brand-mark-north"/>
+                <circle cx="16" cy="16" r="1.45" class="brand-mark-pin"/>
               </svg>
             </span>
             <div>

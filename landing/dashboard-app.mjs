@@ -222,7 +222,9 @@ const DEFAULT_PREFS = {
   showMapPins: true,
   showNaraGuide: true,
   guidance: null,
+  theme: 'light', // 'light' | 'dark'
   deskLighting: 'day', // 'day' | 'studio'
+  atlasSky: 'pagi', // 'pagi' | 'senja' | 'malam'
   startCleanView: false,
   defaultTab: 'atlas',
   audioRate: 0.94,
@@ -239,7 +241,9 @@ function loadUserPrefs(userId) {
       ...raw,
       avatarTone: raw.avatarTone in AVATAR_TONES ? raw.avatarTone : DEFAULT_PREFS.avatarTone,
       dailyGoal: [1, 2, 3].includes(Number(raw.dailyGoal)) ? Number(raw.dailyGoal) : DEFAULT_PREFS.dailyGoal,
+      theme: raw.theme === 'dark' ? 'dark' : 'light',
       deskLighting: raw.deskLighting === 'studio' ? 'studio' : 'day',
+      atlasSky: ['pagi', 'senja', 'malam'].includes(raw.atlasSky) ? raw.atlasSky : 'pagi',
       guidance: Object.hasOwn(GUIDANCE_LABELS, raw.guidance) ? raw.guidance : null,
       defaultTab: ['atlas', 'desk', 'quest', 'calendar', 'coach'].includes(raw.defaultTab) ? raw.defaultTab : 'atlas',
       audioRate: [0.78, 0.94, 1.08].includes(Number(raw.audioRate)) ? Number(raw.audioRate) : 0.94,
@@ -371,10 +375,12 @@ function bootDashboard() {
   const atlasHoverTip = document.getElementById('atlas-hover-tip');
   const atlasRegionBar = document.getElementById('atlas-region-bar');
   const atlasRegionList = document.getElementById('atlas-region-list');
+  const atlasSkyBar = document.getElementById('atlas-sky-bar');
   const inlineAtlas = window.matchMedia('(max-width: 900px)');
   const atlasNaraPill = document.getElementById('atlas-nara-pill');
   const atlasNaraKicker = document.getElementById('atlas-nara-kicker');
   const atlasNaraText = document.getElementById('atlas-nara-text');
+  const atlasSurpriseBtn = document.getElementById('atlas-surprise-btn');
   const atlasResetZoom = document.getElementById('atlas-reset-zoom');
   const atlasInspector = document.getElementById('atlas-inspector');
 
@@ -470,6 +476,9 @@ function bootDashboard() {
     regionListOpen: false,
     selectedMapId: initialRoute.mapId,
     hoveredMapId: null,
+    dispatchCollapsed: false,
+    spotlightId: null,
+    spotlightShuffled: false,
     // Meja 3D state
     countryId: initialRoute.countryId,
     stageId: initialRoute.stageId ?? firstUnfinishedStage(progress[initialRoute.countryId]),
@@ -652,6 +661,7 @@ function bootDashboard() {
           return;
         }
         world3D.resize();
+        world3D.setSkyMood?.(prefs.atlasSky || 'pagi', true);
         atlasStage.dataset.atlasState = 'ready';
         renderAtlasHud();
 
@@ -827,6 +837,72 @@ function bootDashboard() {
     else renderAtlasHud();
   });
 
+  function getSpotlightPool() {
+    if (state.catalog.length) return state.catalog.map(c => c.id).filter(id => ASIA_FACTS[id]);
+    return Object.keys(ASIA_FACTS);
+  }
+
+  function pickDailySpotlightId() {
+    const pool = getSpotlightPool();
+    if (!pool.length) return 'JPN';
+    const d = new Date();
+    const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    return pool[seed % pool.length];
+  }
+
+  function pickRandomCountryId(excludeId = '', preferUnvisited = false) {
+    const pool = getSpotlightPool();
+    if (!pool.length) return 'JPN';
+    let candidates = pool.filter(id => id !== excludeId);
+    if (preferUnvisited) {
+      const unvisited = candidates.filter(id => !extras.visitedCountries.includes(id));
+      if (unvisited.length) candidates = unvisited;
+    }
+    if (!candidates.length) candidates = pool;
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+
+  function applyDashboardTheme(theme, { persist = true } = {}) {
+    const nextTheme = theme === 'dark' ? 'dark' : 'light';
+    prefs.theme = nextTheme;
+    if (nextTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    if (persist) persistPrefs();
+  }
+
+  applyDashboardTheme(prefs.theme || 'light', { persist: false });
+
+  function applyAtlasSky(mood, { instant = false, persist = true } = {}) {
+    const nextMood = mood === 'malam' ? 'malam' : 'pagi';
+    prefs.atlasSky = nextMood;
+    if (atlasStage) atlasStage.dataset.sky = nextMood;
+    atlasSkyBar?.querySelectorAll('[data-sky-mood]').forEach(btn => {
+      const active = btn.dataset.skyMood === nextMood;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    world3D?.setSkyMood?.(nextMood, instant);
+    if (persist) persistPrefs();
+  }
+
+  atlasSkyBar?.querySelectorAll('[data-sky-mood]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyAtlasSky(btn.dataset.skyMood, { instant: false, persist: true });
+    });
+  });
+
+  applyAtlasSky(prefs.atlasSky || 'pagi', { instant: true, persist: false });
+
+  atlasSurpriseBtn?.addEventListener('click', () => {
+    const targetId = pickRandomCountryId(state.selectedMapId || state.spotlightId || '', true);
+    state.spotlightId = targetId;
+    state.spotlightShuffled = true;
+    void selectMapCountry(targetId);
+  });
+
   atlasResetZoom?.addEventListener('click', () => {
     if (isMobile2DMode()) {
       atlas2D?.resetView();
@@ -974,6 +1050,9 @@ function bootDashboard() {
     const showGuide = prefs.showNaraGuide || atlasStage.dataset.atlasState === 'poster';
     if (atlasNaraPill) atlasNaraPill.hidden = !showGuide && !state.selectedMapId && !orbitMoved;
     if (atlasResetZoom) atlasResetZoom.hidden = !state.selectedMapId && !orbitMoved;
+    if (atlasSurpriseBtn) {
+      atlasSurpriseBtn.hidden = Boolean(state.selectedMapId) || orbitMoved || !atlasReady;
+    }
     if (atlasNaraKicker && atlasNaraText) {
       const title = selCountry ? `${selCountry.name} · ${selCountry.region}` : (prefs.showNaraGuide ? 'Atlas bersama Nara' : 'Atlas Asia');
       let hint = 'Peta sedang dimuat. Kamu bisa mencari negara dari kolom pencarian.';
@@ -983,11 +1062,14 @@ function bootDashboard() {
           : 'Peta 3D belum tersedia. Pilih negara lewat pencarian atau filter kawasan.';
       } else if (atlasReady) {
         if (selCountry) {
-          hint = prefs.showNaraGuide ? 'Baca ringkasan negara ini, lalu coba satu tantangan.' : '';
+          const selFact = ASIA_FACTS[selCountry.id];
+          hint = prefs.showNaraGuide
+            ? (selFact ? `Sapaan setempat: "${selFact.reading}" (${selFact.meaning}).` : 'Baca ringkasan negara ini, lalu coba satu tantangan.')
+            : '';
         } else if (is2D) {
-          hint = 'Selamat Natal! Ketuk negara di peta 2D untuk melihat detail dan mulai belajar.';
+          hint = 'Ketuk negara di peta 2D atau coba tujuan acak.';
         } else {
-          hint = 'Selamat Natal! Klik negara untuk detail, seret/gulir untuk jelajah, atau klik Kereta Santa 3D di atas Asia.';
+          hint = 'Klik negara di peta, klik Kereta Santa 3D, atau coba tujuan acak.';
         }
       }
       if (atlasNaraKicker.textContent !== title) atlasNaraKicker.textContent = title;
@@ -1015,37 +1097,16 @@ function bootDashboard() {
 
   async function renderAtlasInspector({ focusDestination = false, focusReading = false } = {}) {
     if (!atlasInspector) return;
-    atlasInspector.classList.toggle('is-country-open', Boolean(state.selectedMapId));
+    const hasCountry = Boolean(state.selectedMapId);
+    atlasInspector.classList.toggle('is-country-open', hasCountry);
 
-    if (!state.selectedMapId) {
-      const nextCountry = currentCountry();
-      const entry = progress[nextCountry.id];
-      const nextStageId = firstUnfinishedStage(entry);
-      const nextStage = STAGES.find(stage => stage.id === nextStageId);
-
-      atlasInspector.innerHTML = `
-        <div class="mission-mini-dock">
-          <div class="mission-dock-bar">
-            <img class="mission-dock-thumb" src="${escapeHtml(nextCountry.photo)}" alt="">
-            <div class="mission-dock-copy">
-              <span class="mission-dock-kicker">${escapeHtml(nextCountry.name)}</span>
-              <strong class="mission-dock-title">${escapeHtml(nextStage.label)}</strong>
-              <span class="mission-dock-sub">${entry.stamped ? 'Paspor sudah dicap' : `${countCountryDone(entry)}/4 kegiatan selesai`}</span>
-            </div>
-            <div class="mission-dock-actions">
-              <button type="button" class="dock-play-btn" id="insp-launch-active">
-                ${entry.stamped ? 'Buka misi' : (countCountryDone(entry) ? 'Lanjut belajar' : 'Mulai belajar')} &#8594;
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-
-      atlasInspector.querySelector('#insp-launch-active')?.addEventListener('click', () => {
-        setView('desk', { countryId: nextCountry.id, stageId: nextStageId, focus: true });
-      });
+    if (!hasCountry) {
+      atlasInspector.hidden = true;
+      atlasInspector.innerHTML = '';
       return;
     }
+
+    atlasInspector.hidden = false;
 
     // Specific country zoomed on the 3D Map!
     const countryId = state.selectedMapId;
@@ -1103,7 +1164,7 @@ function bootDashboard() {
       <div class="inspector-card">
         ${photoSrc ? `
           <div class="inspector-photo-wrap">
-            <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(photoAlt)}" decoding="async">
+            <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(photoAlt)}" width="388" height="184" decoding="async">
             <span class="inspector-photo-badge">${escapeHtml(cat.region)}</span>
             <span class="inspector-visit-pill">Atlas ${visitedCount}/${totalAtlas}</span>
             <button type="button" class="inspector-close-btn" id="insp-close-btn" aria-label="Reset zoom peta">&#10005;</button>
@@ -1171,11 +1232,11 @@ function bootDashboard() {
 
           <div class="inspector-actions">
             <button type="button" class="cta-secondary" id="insp-play-country">
-              ${stamp ? 'Mainkan lagi tantangan' : 'Main untuk meraih cap'} &#8594;
+              ${stamp ? `Ulangi Quest ${escapeHtml(cat.name)}` : `Mulai Quest ${escapeHtml(cat.name)}`}
             </button>
             ${exp ? `
               <button type="button" class="cta-secondary" id="insp-open-desk">
-                ${entry?.stamped ? 'Ulangi misi di meja' : 'Buka Meja Ekspedisi'} &#8594;
+                ${entry?.stamped ? 'Ulangi latihan di Meja' : 'Latihan di Meja Ekspedisi'}
               </button>
             ` : ''}
             <a class="cta-secondary" href="${escapeHtml(slugHref)}">Profil lengkap ${escapeHtml(cat.name)} &#8599;</a>
@@ -1187,7 +1248,7 @@ function bootDashboard() {
               <div class="neighbors-row">
                 ${neighborIds.map(nid => {
                   const nc = state.catalogById.get(nid);
-                  return `<button type="button" class="neighbor-chip" data-jump-neighbor="${nid}">${escapeHtml(nc?.name || nid)} &#8594;</button>`;
+                  return `<button type="button" class="neighbor-chip" data-jump-neighbor="${nid}">${escapeHtml(nc?.name || nid)}</button>`;
                 }).join('')}
               </div>
             </div>
@@ -1199,7 +1260,10 @@ function bootDashboard() {
     document.getElementById('insp-close-btn')?.addEventListener('click', () => void selectMapCountry(null));
     const basicsButton = document.getElementById('insp-read-basics');
     basicsButton?.addEventListener('click', () => setView('basics', { mapId: countryId, focus: true }));
-    document.getElementById('insp-play-country')?.addEventListener('click', () => openDiscover(countryId));
+    document.getElementById('insp-play-country')?.addEventListener('click', () => {
+      setView('quest', { focus: true });
+      questController.openCountry(countryId);
+    });
     document.getElementById('insp-speak-btn')?.addEventListener('click', event => {
       if (greeting) speak(greeting.script, greeting.lang, event.currentTarget);
     });
@@ -2192,11 +2256,11 @@ function bootDashboard() {
     getCatalog: () => state.catalog,
     getSelectedCountryId: () => state.selectedMapId || state.countryId || null,
     speak,
-    onXpEarned({ missionId, title }) {
+    onXpEarned({ countryId: questCountryId, missionId, title }) {
       recordLesson({
         kind: 'quest',
         id: `quest-${missionId}`,
-        countryId: state.selectedMapId || state.countryId || 'JPN',
+        countryId: questCountryId || state.selectedMapId || state.countryId || 'JPN',
         title: `Quest · ${title}`,
       });
       renderTopStats();
@@ -2534,6 +2598,9 @@ function bootDashboard() {
     closeWorkspaceMenu({ immediate: true });
     naraTour.start({ force: true });
   });
+  document.getElementById('topbar-nara-guide')?.addEventListener('click', () => {
+    naraTour.start({ force: true });
+  });
 
   document.querySelectorAll('[data-nav-view]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2814,6 +2881,14 @@ function bootDashboard() {
       <div class="pref-group">
         <h3 class="pref-group-title">Tampilan &amp; Audio</h3>
 
+        <div class="pref-field">
+          <label>Tema Dashboard</label>
+          <div class="seg-row seg-row--2">
+            <button type="button" class="seg-btn${prefs.theme !== 'dark' ? ' is-active' : ''}" data-pref-theme="light">Siang Hangat</button>
+            <button type="button" class="seg-btn${prefs.theme === 'dark' ? ' is-active' : ''}" data-pref-theme="dark">Studio Malam</button>
+          </div>
+        </div>
+
         ${isMobile2DMode() ? '' : `
         <div class="pref-field">
           <label>Suasana Meja Misi 3D</label>
@@ -2888,6 +2963,13 @@ function bootDashboard() {
         </button>
       </div>
     `;
+
+    profileDrawerBody.querySelectorAll('[data-pref-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyDashboardTheme(btn.dataset.prefTheme, { persist: true });
+        renderProfileDrawer();
+      });
+    });
 
     profileDrawerBody.querySelectorAll('[data-pref-lighting]').forEach(btn => {
       btn.addEventListener('click', () => {

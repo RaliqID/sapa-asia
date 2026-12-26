@@ -11,29 +11,6 @@
   display: block;
 }
 
-/* Tiny handcrafted Santa hat perched on the Sapa Asia compass emblem */
-.has-holiday-hat {
-  position: relative !important;
-  overflow: visible !important;
-}
-.sapa-santa-hat {
-  position: absolute;
-  top: -11px;
-  left: -8px;
-  width: 23px;
-  height: 20px;
-  transform: rotate(-16deg);
-  pointer-events: none;
-  filter: drop-shadow(0 2px 3px rgb(18 38 31 / .24));
-  z-index: 3;
-}
-.site-header .wordmark.has-holiday-hat .sapa-santa-hat {
-  top: -8px;
-  left: -7px;
-  width: 21px;
-  height: 18px;
-}
-
 /* Delicate holly & berry holiday accent on Sidebar Explorer Card */
 .workspace-explorer-card.has-holiday-accent {
   overflow: visible;

@@ -53,13 +53,6 @@ const HOLIDAY_FACTS = [
   },
 ];
 
-const SANTA_HAT_SVG = `<svg class="sapa-santa-hat" viewBox="0 0 36 30" width="22" height="19" fill="none" aria-hidden="true">
-  <path d="M5 22C7.5 11 16.5 4 27.5 5.5C24 9.5 23 15 24.5 21.5L5 22Z" fill="#b52d26" stroke="#6f1713" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M26 5.5C29.5 6.5 31.8 9.2 31.5 12.6" stroke="#b52d26" stroke-width="4.2" stroke-linecap="round"/>
-  <circle cx="31.4" cy="13.8" r="3.4" fill="#fffdf8" stroke="#d9cbb0" stroke-width="1"/>
-  <rect x="3" y="20.2" width="23.5" height="6.2" rx="3.1" fill="#fffdf8" stroke="#d9cbb0" stroke-width="1.1"/>
-</svg>`;
-
 const HOLLY_SVG = `<svg class="sapa-holly-sprig" viewBox="0 0 42 24" width="32" height="18" fill="none" aria-hidden="true">
   <path d="M20 13 C14 7 6 6 2 10 C6 13 7 17 12 19 C15 17 18 16 20 13Z" fill="#1e6146" stroke="#123d2b" stroke-width="1"/>
   <path d="M22 13 C28 7 36 6 40 10 C36 13 35 17 30 19 C27 17 24 16 22 13Z" fill="#257354" stroke="#123d2b" stroke-width="1"/>
@@ -69,20 +62,6 @@ const HOLLY_SVG = `<svg class="sapa-holly-sprig" viewBox="0 0 42 24" width="32" 
 </svg>`;
 
 function attachLogoSantaHats() {
-  const targets = [
-    ...document.querySelectorAll('.brand-mark, .workspace-brand-mark'),
-  ];
-  const landingWordmark = document.querySelector('.site-header .wordmark');
-  if (landingWordmark && !landingWordmark.querySelector('.sapa-santa-hat')) {
-    landingWordmark.classList.add('has-holiday-hat');
-    landingWordmark.insertAdjacentHTML('afterbegin', SANTA_HAT_SVG);
-  }
-  for (const el of targets) {
-    if (el.querySelector('.sapa-santa-hat')) continue;
-    el.classList.add('has-holiday-hat');
-    el.insertAdjacentHTML('beforeend', SANTA_HAT_SVG);
-  }
-
   const explorerCard = document.getElementById('sidebar-explorer-card');
   if (explorerCard && !explorerCard.querySelector('.sapa-holly-sprig')) {
     explorerCard.classList.add('has-holiday-accent');
@@ -91,6 +70,8 @@ function attachLogoSantaHats() {
 }
 
 function mountSnowCanvas() {
+  // Dashboard uses real 3D volumetric snow landing on the Asia continent (holiday-snow-3d.mjs)
+  if (document.body.dataset.page === 'dashboard-studio') return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches) return;
 
@@ -237,9 +218,9 @@ function mountHolidayFactCard() {
       <p class="sapa-holiday-copy">${f.copy}</p>
       <div class="sapa-holiday-actions">
         <a class="sapa-holiday-primary" href="/dashboard?tab=atlas&negara=${f.id}">
-          Lihat ${f.country} di Atlas →
+          Lihat ${f.country} di Atlas
         </a>
-        <button type="button" class="sapa-holiday-next">Fakta lainnya ✦</button>
+        <button type="button" class="sapa-holiday-next">Fakta lainnya</button>
       </div>
     `;
     card.querySelector('.sapa-holiday-close')?.addEventListener('click', () => {
