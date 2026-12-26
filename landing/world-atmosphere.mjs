@@ -97,17 +97,30 @@ export function createCloudBank(centerX, centerZ) {
     return { sprite, initialX: sprite.position.x, y, z, opacity, drift: (index % 4 + 1) * 0.26 };
   });
 
+  let opacityScale = 1;
+  let lastProgress = 0;
+
+  function applyClouds(progress) {
+    lastProgress = progress;
+    const dim = 1 - MathUtils.smoothstep(progress, 0.76, 1) * 0.26;
+    const panorama = 1 - MathUtils.smoothstep(progress, 0.08, 0.35);
+    for (const { sprite, initialX, y, z, opacity, drift } of clouds) {
+      const foreground = MathUtils.smoothstep(z, 0, 17);
+      sprite.position.x = initialX + progress * drift;
+      sprite.position.y = y - panorama * (0.42 + foreground * 0.9);
+      sprite.material.opacity = opacity * dim * (1 - panorama * (0.12 + foreground * 0.16)) * opacityScale;
+    }
+  }
+
   return {
     group,
     setProgress(progress) {
-      const dim = 1 - MathUtils.smoothstep(progress, 0.76, 1) * 0.26;
-      const panorama = 1 - MathUtils.smoothstep(progress, 0.08, 0.35);
-      for (const { sprite, initialX, y, z, opacity, drift } of clouds) {
-        const foreground = MathUtils.smoothstep(z, 0, 17);
-        sprite.position.x = initialX + progress * drift;
-        sprite.position.y = y - panorama * (0.42 + foreground * 0.9);
-        sprite.material.opacity = opacity * dim * (1 - panorama * (0.12 + foreground * 0.16));
-      }
+      applyClouds(progress);
+    },
+    setTint(colorHex, nextOpacityScale = 1) {
+      tint.set(colorHex);
+      opacityScale = nextOpacityScale;
+      applyClouds(lastProgress);
     },
     dispose() {
       for (const { sprite } of clouds) sprite.material.dispose();
