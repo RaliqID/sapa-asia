@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
 import { createNaraStudyHandler } from './nara-study-api.mjs';
+import { createGeminiVoiceHandler } from './gemini-voice-api.mjs';
 
 const host = '127.0.0.1';
 const compress = promisify(gzip);
@@ -11,6 +12,7 @@ const profileDataPath = /^\/landing\/profile\/(data|basics)\/([A-Z]{3})\.json$/;
 const profileDossierPath = /^\/landing\/profile\/dossier\/([A-Z]{3})\.json$/;
 const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp)$/;
 const countryPhotoPath = /^\/landing\/(media\/countries\/[A-Z]{3}\.webp)$/;
+const minigameAssetPath = /^\/landing\/(media\/minigame\/(?:[a-z0-9-]+\/)*(?:Textures\/)?[a-zA-Z0-9_-]+\.(glb|png|mp3))$/;
 const routes = new Map([
   ['/landing/', ['world.html', 'text/html; charset=utf-8']],
   ['/landing/world.html', ['world.html', 'text/html; charset=utf-8']],
@@ -24,6 +26,7 @@ const routes = new Map([
   ['/landing/holiday-theme.css', ['holiday-theme.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-tour.css', ['dashboard-tour.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-quest.css', ['dashboard-quest.css', 'text/css; charset=utf-8']],
+  ['/landing/dashboard-minigame.css', ['dashboard-minigame.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-language.css', ['dashboard-language.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-expedition.css', ['dashboard-expedition.css', 'text/css; charset=utf-8']],
   ['/landing/vendor/driver.css', ['vendor/driver.css', 'text/css; charset=utf-8']],
@@ -50,6 +53,15 @@ const routes = new Map([
   ['/landing/quest-scenery.mjs', ['quest-scenery.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/quest-art-landmarks.mjs', ['quest-art-landmarks.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/quest-country-worlds.mjs', ['quest-country-worlds.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-minigame.mjs', ['dashboard-minigame.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-storage.mjs', ['minigames/mg-storage.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-assets.mjs', ['minigames/mg-assets.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-character-3d.mjs', ['minigames/mg-character-3d.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-world-3d.mjs', ['minigames/mg-world-3d.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-music.mjs', ['minigames/mg-music.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-sfx.mjs', ['minigames/mg-sfx.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-voice.mjs', ['minigames/mg-voice.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-games-data.mjs', ['minigames/mg-games-data.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-language.mjs', ['dashboard-language.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-expedition.mjs', ['dashboard-expedition.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-tour.mjs', ['dashboard-tour.mjs', 'text/javascript; charset=utf-8']],
@@ -257,7 +269,15 @@ async function serveProfileJsonRoute(pathname, method, response) {
 async function serveStaticPreviewRoute(pathname, request, response) {
   const photo = profilePhotoPath.exec(pathname)?.[1];
   const countryPhoto = countryPhotoPath.exec(pathname)?.[1];
-  const route = photo ? [photo, 'image/webp'] : (countryPhoto ? [countryPhoto, 'image/webp'] : routes.get(pathname));
+  const mgAsset = minigameAssetPath.exec(pathname);
+  const mgMime = mgAsset
+    ? (mgAsset[2] === 'png' ? 'image/png' : (mgAsset[2] === 'mp3' ? 'audio/mpeg' : 'model/gltf-binary'))
+    : '';
+  const route = photo
+    ? [photo, 'image/webp']
+    : (countryPhoto
+        ? [countryPhoto, 'image/webp']
+        : (mgAsset ? [mgAsset[1], mgMime] : routes.get(pathname)));
   if (!route) { response.writeHead(404).end(); return; }
   const [file, contentType] = route;
   let encoding = 'identity';
@@ -283,18 +303,28 @@ async function serveStaticPreviewRoute(pathname, request, response) {
   }
 }
 
-export async function startPreviewServer({ port = 0, tokenRouterKey = process.env.TOKENROUTER_API_KEY } = {}) {
+export async function startPreviewServer({
+  port = 0,
+  tokenRouterKey = process.env.TOKENROUTER_API_KEY,
+  geminiApiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY,
+  geminiTtsModel = process.env.GEMINI_TTS_MODEL,
+} = {}) {
   const preferred = Number(port);
   if (!Number.isInteger(preferred) || preferred < 0 || preferred > 65535) {
     throw new RangeError('PORT harus berupa bilangan bulat antara 0 dan 65535.');
   }
 
   const naraStudy = createNaraStudyHandler({ apiKey: tokenRouterKey?.trim() });
+  const geminiVoice = createGeminiVoiceHandler({
+    apiKey: geminiApiKey?.trim(),
+    model: geminiTtsModel?.trim(),
+  });
   const server = createServer(async (request, response) => {
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
     const pathname = request.url?.split('?', 1)[0];
     if (pathname === '/api/nara-study') { await naraStudy(request, response); return; }
+    if (pathname === '/api/gemini-voice') { await geminiVoice(request, response); return; }
     if (request.method !== 'GET' && request.method !== 'HEAD') { response.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
     if (pathname === '/' || pathname === '/landing' || pathname === '/landing/index.html') { response.writeHead(302, { Location: '/landing/' }).end(); return; }
     if (pathname === '/profil' || pathname?.startsWith('/profil/')) { await serveProfilRoute(pathname, request.method, response); return; }
@@ -315,14 +345,18 @@ export async function startPreviewServer({ port = 0, tokenRouterKey = process.en
 const cli = globalThis.process;
 if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
   let tokenRouterKey = cli.env.TOKENROUTER_API_KEY?.trim();
-  if (!tokenRouterKey) {
+  let geminiApiKey = (cli.env.GEMINI_API_KEY || cli.env.GOOGLE_API_KEY || '').trim();
+  let geminiTtsModel = (cli.env.GEMINI_TTS_MODEL || '').trim();
+  if (!tokenRouterKey || !geminiApiKey || !geminiTtsModel) {
     try {
       const dotEnv = await readFile(new URL('../.env', import.meta.url), 'utf8');
-      tokenRouterKey = parseEnvValue(dotEnv, 'TOKENROUTER_API_KEY');
+      if (!tokenRouterKey) tokenRouterKey = parseEnvValue(dotEnv, 'TOKENROUTER_API_KEY');
+      if (!geminiApiKey) geminiApiKey = parseEnvValue(dotEnv, 'GEMINI_API_KEY') || parseEnvValue(dotEnv, 'GOOGLE_API_KEY');
+      if (!geminiTtsModel) geminiTtsModel = parseEnvValue(dotEnv, 'GEMINI_TTS_MODEL');
     } catch (error) {
       if (error.code !== 'ENOENT') cli.stderr.write('Konfigurasi .env tidak dapat dibaca.\n');
     }
   }
-  const { url } = await startPreviewServer({ port: cli.env.PORT ?? 0, tokenRouterKey });
+  const { url } = await startPreviewServer({ port: cli.env.PORT ?? 0, tokenRouterKey, geminiApiKey, geminiTtsModel });
   cli.stdout.write(url + '\n');
 }

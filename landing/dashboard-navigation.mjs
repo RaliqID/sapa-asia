@@ -204,6 +204,13 @@ function mountActiveViewContent({ viewName, options, shouldAnimate, state, atlas
     sub.expeditionArchive.render();
     return;
   }
+  if (viewName === 'minigame') {
+    sub.languageRoom.stopAmbient3D();
+    sub.expeditionArchive.stop3D();
+    world3D?.setAudioPaused?.(true);
+    sub.minigameController?.render();
+    return;
+  }
   sub.stopDeskLoop();
   world3D?.setAudioPaused?.(true);
   if (viewName === 'calendar') sub.journal.renderCalendar();
@@ -254,8 +261,12 @@ export function createViewController({ dom, state, progress, motion, atlas, writ
     dom.appShell.dataset.view = viewName;
     hasMountedInitialView = true;
     if (Object.hasOwn(options, 'mapId')) state.selectedMapId = options.mapId;
+    if (viewName === 'minigame' && prevView && prevView !== 'minigame') {
+      state.returnFromMinigame = prevView;
+    }
     if (prevView === 'discover' && viewName !== 'discover') sub.starter.close();
     if (prevView === 'basics' && viewName !== 'basics') sub.basics.close();
+    if (prevView === 'minigame' && viewName !== 'minigame') sub.minigameController?.destroy3D?.();
     syncNavHighlight(viewName, dom.workspaceName);
     applyDeskRouteOptions(state, progress, options);
 

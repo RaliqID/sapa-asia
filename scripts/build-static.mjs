@@ -16,6 +16,7 @@ const landingFiles = [
   'holiday-theme.css',
   'dashboard-tour.css',
   'dashboard-quest.css',
+  'dashboard-minigame.css',
   'dashboard-language.css',
   'dashboard-expedition.css',
   'world.mjs',
@@ -40,6 +41,7 @@ const landingFiles = [
   'quest-scenery.mjs',
   'quest-art-landmarks.mjs',
   'quest-country-worlds.mjs',
+  'dashboard-minigame.mjs',
   'dashboard-language.mjs',
   'dashboard-expedition.mjs',
   'dashboard-tour.mjs',
@@ -68,6 +70,7 @@ const landingFiles = [
 
 const landingDirs = [
   'media',
+  'minigames',
   'profile',
   'vendor',
 ];

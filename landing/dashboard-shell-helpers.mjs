@@ -27,6 +27,7 @@ export function collectDomRefs() {
       basics: byId('tab-basics'),
       atlas: byId('view-atlas'),
       quest: byId('view-quest'),
+      minigame: byId('view-minigame'),
       desk: byId('view-desk'),
       expedition: byId('view-expedition'),
       coach: byId('view-coach'),
@@ -51,11 +52,13 @@ export function collectDomRefs() {
     navDeskCount: byId('nav-desk-count'),
     navExpeditionCount: byId('nav-expedition-count'),
     navQuestCount: byId('nav-quest-count'),
+    navMinigameCount: byId('nav-minigame-count'),
     navAtlasLabel: byId('nav-atlas-label'),
     topbarStageRail: byId('topbar-stage-rail'),
     stageBadgeAtlas: byId('stage-badge-atlas'),
     stageBadgeDesk: byId('stage-badge-desk'),
     stageBadgeQuest: byId('stage-badge-quest'),
+    stageBadgeMinigame: byId('stage-badge-minigame'),
     stageBadgeExpedition: byId('stage-badge-expedition'),
     globalSearchInput: byId('global-search-input'),
     globalSearchResults: byId('global-search-results'),
@@ -512,13 +515,15 @@ export function updateAtlasNaraHud({ dom, state, prefs, isMobile, world3D, atlas
   if (dom.atlasNaraText.textContent !== hint) dom.atlasNaraText.textContent = hint;
 }
 
-export function renderDashboardStatsChrome({ dom, state, extras, currentCountry, activity, languageRoom, expeditionArchive, questController, getQuestBonusXp, getLanguageTopicXp, userId }) {
+export function renderDashboardStatsChrome({ dom, state, extras, currentCountry, activity, languageRoom, expeditionArchive, questController, getQuestBonusXp, getLanguageTopicXp, getMinigameBonusXp, getMinigameSummary, userId }) {
   const questXp = getQuestBonusXp(userId);
   const langSummary = languageRoom.getSummary();
   const langXp = getLanguageTopicXp(userId);
+  const minigameXp = typeof getMinigameBonusXp === 'function' ? getMinigameBonusXp(userId) : 0;
+  const minigameSummary = typeof getMinigameSummary === 'function' ? getMinigameSummary(userId) : { badgeLabel: '0/10' };
   const snap = activity.snapshot();
   const journey = snap.journey;
-  const combinedJourneyXp = journey.xp + questXp + langXp;
+  const combinedJourneyXp = journey.xp + questXp + langXp + minigameXp;
   const xpMax = Math.max(1, langSummary.maxXp);
   const showLanguageXp = state.view === 'desk';
   const journeyPct = journey.nextLevelXp > journey.levelStartXp
@@ -574,11 +579,13 @@ export function renderDashboardStatsChrome({ dom, state, extras, currentCountry,
   if (dom.navAtlasCount) dom.navAtlasCount.textContent = overview.stages.atlas.badge;
   if (dom.navDeskCount) dom.navDeskCount.textContent = overview.stages.desk.badge;
   if (dom.navQuestCount) dom.navQuestCount.textContent = overview.stages.quest.badge;
+  if (dom.navMinigameCount) dom.navMinigameCount.textContent = minigameSummary.badgeLabel;
   if (dom.navExpeditionCount) dom.navExpeditionCount.textContent = overview.stages.expedition.badge;
 
   if (dom.stageBadgeAtlas) dom.stageBadgeAtlas.textContent = overview.stages.atlas.badge;
   if (dom.stageBadgeDesk) dom.stageBadgeDesk.textContent = overview.stages.desk.badge;
   if (dom.stageBadgeQuest) dom.stageBadgeQuest.textContent = overview.stages.quest.badge;
+  if (dom.stageBadgeMinigame) dom.stageBadgeMinigame.textContent = minigameSummary.badgeLabel;
   if (dom.stageBadgeExpedition) dom.stageBadgeExpedition.textContent = overview.stages.expedition.badge;
 
   for (const [stageId, meta] of Object.entries(overview.stages)) {

@@ -39,3 +39,7 @@ skills-lock.json
 
 # Local session notes
 CATATAN-PERUBAHAN.md
+
+# Raw source KayKit packs for Blender (compiled into festival-island.blend & festival-island.glb)
+assets/blender/kaykit/
+*.blend1

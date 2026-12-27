@@ -8,6 +8,8 @@ import { createCountryStarter } from './dashboard-country-starter.mjs';
 import { createDashboardJournal } from './dashboard-journal-view.mjs';
 import { createDashboardBasics } from './dashboard-basics.mjs';
 import { createDashboardQuest, getQuestBonusXp, getQuestConqueredIds, resetQuestState } from './dashboard-quest.mjs';
+import { createDashboardMinigame } from './dashboard-minigame.mjs';
+import { getMinigameBonusXp, getMinigameSummary, resetMinigameState } from './minigames/mg-storage.mjs';
 import { createLanguageRoom, getLanguageTopicXp } from './dashboard-language.mjs';
 import { clearExpeditionNotes, createExpeditionArchive } from './dashboard-expedition.mjs';
 import { createNaraDashboardTour } from './dashboard-tour.mjs';
@@ -205,6 +207,23 @@ function createDashboardSubsystems(ctx) {
     onOpenDesk: () => setView('desk', { focus: true }),
     onStartTour: () => naraTour?.startQuestTour(),
   });
+  const minigameController = createDashboardMinigame({
+    root: dom.viewPanels.minigame,
+    getUserId: () => getUser().id,
+    getCatalog: () => state.catalog,
+    speak,
+    onExit() {
+      const target = state.returnFromMinigame && state.returnFromMinigame !== 'minigame'
+        ? state.returnFromMinigame
+        : 'atlas';
+      setView(target, { focus: true });
+    },
+    onXpEarned({ gameKey, title }) {
+      recordLesson({ kind: 'quest', id: `minigame-${gameKey}-${Date.now()}`, countryId: state.selectedMapId || state.countryId || 'JPN', title: `Pulau 3D · ${title}` });
+      renderTopStats();
+      if (state.profileOpen) getProfileDrawer()?.render();
+    },
+  });
   const secondary = createSecondaryLearningRooms({ ...ctx, inspector, getSavedPhraseIds, openQuestCountry });
   naraTour = createNaraDashboardTour({
     getUserId: () => getUser().id, isMobile: atlas.isMobile,
@@ -215,8 +234,8 @@ function createDashboardSubsystems(ctx) {
     openSidebarForTour: () => getMenuCtrl()?.openSidebarForTour(),
     closeSidebarForTour: () => getMenuCtrl()?.closeSidebarForTour(),
   });
-  const stopDeskLoop = () => { languageRoom.stopAmbient3D?.(); expeditionArchive.stop3D?.(); };
-  return { inspector, languageRoom, expeditionArchive, questController, ...secondary, naraTour, stopDeskLoop };
+  const stopDeskLoop = () => { languageRoom.stopAmbient3D?.(); expeditionArchive.stop3D?.(); minigameController.stop3D?.(); };
+  return { inspector, languageRoom, expeditionArchive, questController, minigameController, ...secondary, naraTour, stopDeskLoop };
 }
 
 function wireDashboardGlobalControls({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView }) {
@@ -236,6 +255,7 @@ function wireDashboardGlobalControls({ dom, state, prefs, extras, motion, atlas,
   window.__sapaStartDeskTour = () => sub.naraTour.startDeskTour({ force: true });
   window.__sapaStartExpeditionTour = () => sub.naraTour.startExpeditionTour();
   window.__sapaStartQuestTour = () => sub.naraTour.startQuestTour();
+  window.__sapaMinigameState = () => sub.minigameController?.getState?.() ?? null;
 
   watchMobileDevice(() => {
     atlas.syncMobile2DChrome();
@@ -255,6 +275,7 @@ function wireDashboardGlobalControls({ dom, state, prefs, extras, motion, atlas,
 
 function handleDashboardReset({ userId, state, atlas, sub, renderTopStats }) {
   resetQuestState(userId);
+  resetMinigameState(userId);
   clearExpeditionNotes(userId);
   sub.languageRoom.resetAll();
   sub.rooms.reset?.();
@@ -314,7 +335,7 @@ function bootDashboard() {
   const renderTopStats = () => sub && renderDashboardStatsChrome({
     dom, state, extras, currentCountry, activity,
     languageRoom: sub.languageRoom, expeditionArchive: sub.expeditionArchive, questController: sub.questController,
-    getQuestBonusXp, getLanguageTopicXp, userId: currentUser.id,
+    getQuestBonusXp, getLanguageTopicXp, getMinigameBonusXp, getMinigameSummary, userId: currentUser.id,
   });
   const recordLesson = event => { const r = activity.record(event); renderTopStats(); return r; };
   const writeWorkspaceRoute = method => {

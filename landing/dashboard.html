@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/landing/vendor/driver.css">
   <link rel="stylesheet" href="/landing/dashboard-tour.css">
   <link rel="stylesheet" href="/landing/dashboard-quest.css">
+  <link rel="stylesheet" href="/landing/dashboard-minigame.css">
   <link rel="stylesheet" href="/landing/dashboard-language.css">
   <link rel="stylesheet" href="/landing/dashboard-expedition.css">
 </head>
@@ -50,14 +51,20 @@
           <span class="stage-badge" id="stage-badge-desk">0/9</span>
         </button>
         <span class="stage-connector" data-after-stage="desk" aria-hidden="true"></span>
-        <button type="button" class="stage-step" data-nav-view="quest" data-stage-id="quest" title="Tahap 03: Taklukkan 5 pos Quest ber-XP">
+        <button type="button" class="stage-step" data-nav-view="quest" data-stage-id="quest" title="Tahap 03: Taklukkan 10 pos Quest ber-XP">
           <span class="stage-num" aria-hidden="true">03</span>
           <span class="stage-label">Quest</span>
           <span class="stage-badge" id="stage-badge-quest">0/48</span>
         </button>
         <span class="stage-connector" data-after-stage="quest" aria-hidden="true"></span>
-        <button type="button" class="stage-step" data-nav-view="expedition" data-stage-id="expedition" title="Tahap 04: Buka Meja 3D, Jurnal & Cap Paspor">
+        <button type="button" class="stage-step" data-nav-view="minigame" data-stage-id="minigame" title="Tahap 04: Jelajahi Pulau Festival 3D Third-Person dan 5 Mini-Game">
           <span class="stage-num" aria-hidden="true">04</span>
+          <span class="stage-label">Pulau 3D</span>
+          <span class="stage-badge" id="stage-badge-minigame">0/10</span>
+        </button>
+        <span class="stage-connector" data-after-stage="minigame" aria-hidden="true"></span>
+        <button type="button" class="stage-step" data-nav-view="expedition" data-stage-id="expedition" title="Tahap 05: Buka Meja 3D, Jurnal & Cap Paspor">
+          <span class="stage-num" aria-hidden="true">05</span>
           <span class="stage-label">Meja 3D</span>
           <span class="stage-badge" id="stage-badge-expedition">0 cap</span>
         </button>
@@ -184,6 +191,8 @@
            ============================================================ -->
       <section class="dash-view dash-view--quest" id="view-quest" data-view-panel="quest" hidden aria-label="Quest"></section>
 
+      <section class="dash-view dash-view--minigame" id="view-minigame" data-view-panel="minigame" hidden aria-label="Pulau Festival 3D Mini-Game"></section>
+
       <!-- ============================================================
            PEMANDU AI (NARA STUDY GUIDE)
            ============================================================ -->
@@ -203,8 +212,12 @@
         <span class="mobile-stage-num" aria-hidden="true">03</span>
         <span class="mobile-stage-text">Quest</span>
       </button>
-      <button type="button" class="mobile-stage-btn" data-nav-view="expedition" data-stage-id="expedition">
+      <button type="button" class="mobile-stage-btn" data-nav-view="minigame" data-stage-id="minigame">
         <span class="mobile-stage-num" aria-hidden="true">04</span>
+        <span class="mobile-stage-text">Pulau</span>
+      </button>
+      <button type="button" class="mobile-stage-btn" data-nav-view="expedition" data-stage-id="expedition">
+        <span class="mobile-stage-num" aria-hidden="true">05</span>
         <span class="mobile-stage-text">Meja</span>
       </button>
     </nav>
@@ -265,11 +278,16 @@
         </button>
         <button type="button" class="mode-btn" data-nav-view="quest" data-stage-id="quest">
           <span class="workspace-icon workspace-icon--step">03</span>
-          <span class="workspace-link-copy"><strong>Quest 48 Negara</strong><small>5 pos misi ber-XP &amp; pin emas</small></span>
+          <span class="workspace-link-copy"><strong>Quest 48 Negara</strong><small>10 pos misi ber-XP &amp; pin emas</small></span>
           <span class="mode-pill" id="nav-quest-count">0/48</span>
         </button>
-        <button type="button" class="mode-btn" data-nav-view="expedition" data-stage-id="expedition">
+        <button type="button" class="mode-btn" data-nav-view="minigame" data-stage-id="minigame">
           <span class="workspace-icon workspace-icon--step">04</span>
+          <span class="workspace-link-copy"><strong>Pulau Festival 3D</strong><small>Jelajah Third-Person &amp; 5 mini-game</small></span>
+          <span class="mode-pill" id="nav-minigame-count">0/10</span>
+        </button>
+        <button type="button" class="mode-btn" data-nav-view="expedition" data-stage-id="expedition">
+          <span class="workspace-icon workspace-icon--step">05</span>
           <span class="workspace-link-copy"><strong>Meja Ekspedisi 3D</strong><small>Buku, peta, &amp; cap paspor 48 negara</small></span>
           <span class="mode-pill" id="nav-expedition-count">0 cap</span>
         </button>
