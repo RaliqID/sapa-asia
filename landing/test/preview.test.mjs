@@ -74,3 +74,31 @@ test('preview negotiates lossless GeoJSON gzip for GET and HEAD', async (t) => {
     await close();
   }
 });
+
+test('preview exposes /api/capabilities boolean flags without leaking secrets', async () => {
+  const off = await startPreviewServer();
+  try {
+    const res = await rawRequest(off.url, '/api/capabilities');
+    assert.equal(res.status, 200);
+    assert.equal(res.headers['cache-control'], 'no-store');
+    assert.deepEqual(JSON.parse(res.body.toString('utf8')), { naraStudyAi: false, geminiVoice: false });
+    const head = await rawRequest(off.url, '/api/capabilities', undefined, 'HEAD');
+    assert.equal(head.status, 200);
+    assert.equal(head.body.length, 0);
+    const bad = await rawRequest(off.url, '/api/capabilities', undefined, 'POST');
+    assert.equal(bad.status, 405);
+  } finally {
+    await off.close();
+  }
+
+  const on = await startPreviewServer({ tokenRouterKey: 'secret-token-xyz', geminiApiKey: 'secret-gem-abc' });
+  try {
+    const res = await rawRequest(on.url, '/api/capabilities');
+    const text = res.body.toString('utf8');
+    assert.equal(res.status, 200);
+    assert.deepEqual(JSON.parse(text), { naraStudyAi: true, geminiVoice: true });
+    assert.equal(text.includes('secret-'), false);
+  } finally {
+    await on.close();
+  }
+});

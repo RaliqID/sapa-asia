@@ -347,6 +347,22 @@ export async function startPreviewServer({
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
     const pathname = request.url?.split('?', 1)[0];
+    if (pathname === '/api/capabilities') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        response.writeHead(405, { Allow: 'GET, HEAD' }).end();
+        return;
+      }
+      const payload = JSON.stringify({
+        naraStudyAi: Boolean(tokenRouterKey?.trim()),
+        geminiVoice: Boolean(geminiApiKey?.trim()),
+      });
+      response.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Length': Buffer.byteLength(payload),
+      });
+      response.end(request.method === 'HEAD' ? undefined : payload);
+      return;
+    }
     if (pathname === '/api/nara-study') { await naraStudy(request, response); return; }
     if (pathname === '/api/gemini-voice') { await geminiVoice(request, response); return; }
     if (request.method !== 'GET' && request.method !== 'HEAD') { response.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }

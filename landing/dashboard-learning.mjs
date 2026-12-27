@@ -101,6 +101,17 @@ export function createLearningRooms({
 }) {
   let activeView;
   let studyRequest;
+  let capsPromise = null;
+
+  function hasStudyAi() {
+    if (!capsPromise) {
+      capsPromise = fetch('/api/capabilities')
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => Boolean(d?.naraStudyAi))
+        .catch(() => false);
+    }
+    return capsPromise;
+  }
 
   function renderPlanList(container, steps) {
     container.innerHTML = steps.map((step, i) => `
@@ -148,6 +159,14 @@ export function createLearningRooms({
       ask.disabled = true; duration.disabled = true; goalInput.disabled = true;
       status.textContent = 'Menyusun saran sesi belajar…';
       try {
+        const aiReady = await hasStudyAi();
+        if (studyRequest !== request) return;
+        if (!aiReady) {
+          advice.textContent = buildOfflineAiAdvice({ telemetry, minutes, goal, countryName });
+          advice.hidden = false;
+          status.textContent = 'Mode adaptif lokal aktif (menggunakan progres 5 tahapmu saat ini).';
+          return;
+        }
         const safeCountryId = ['IDN', 'JPN', 'SGP'].includes(telemetry.countryId) ? telemetry.countryId : 'IDN';
         const safeStepsDone = Math.min(4, Math.max(0, Math.trunc(Number(telemetry.completedTopics || 0))));
         const res = await fetch('/api/nara-study', {
