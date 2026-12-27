@@ -1152,3 +1152,15 @@ html[data-theme="dark"] .me-btn-ghost:hover {
   background: rgb(255 255 255 / .08);
   color: #ffffff;
 }
+html[data-theme="dark"] .me-pill-btn,
+html[data-theme="dark"] .me-guide-btn {
+  background: #142a22;
+  border-color: rgb(235 173 84 / .32);
+  color: #eef5f0;
+}
+html[data-theme="dark"] .me-pill-btn:hover,
+html[data-theme="dark"] .me-guide-btn:hover {
+  background: #1d3c31;
+  border-color: #ebad57;
+  color: #ffffff;
+}

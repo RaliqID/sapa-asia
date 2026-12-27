@@ -178,6 +178,7 @@ function createDashboardSubsystems(ctx) {
     getVisitedIds: () => extras.visitedCountries || [], getSavedPhraseIds,
     getDossier: id => inspector.dossierCache.get(id) || null,
     getQuestConqueredIds: () => getQuestConqueredIds(getUser().id),
+    getQuestBonusXp: () => getQuestBonusXp(getUser().id),
     getActivitySnapshot: () => activity.snapshot(),
     getLanguageSummary: () => languageRoom.getSummary(),
     getLanguageLegacyProgress: () => languageRoom.getLegacySummary(),

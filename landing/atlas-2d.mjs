@@ -12,6 +12,18 @@ const REGION_FILL = {
   'Asia Barat': '#c6be96',
 };
 
+const REGION_FILL_DARK = {
+  'Asia Timur': '#2c5a49',
+  'Asia Tenggara': '#2f6552',
+  'Asia Selatan': '#396448',
+  'Asia Tengah': '#4b5c43',
+  'Asia Barat': '#5e553d',
+};
+
+function isDarkTheme() {
+  return typeof document !== 'undefined' && document.documentElement?.dataset?.theme === 'dark';
+}
+
 const REGION_BOUNDS = {
   Semua: { minLon: 24, maxLon: 152, minLat: -12, maxLat: 56 },
   'Asia Timur': { minLon: 73, maxLon: 150, minLat: 17, maxLat: 54 },
@@ -205,12 +217,16 @@ function drawQuestPin(ctx, x, y, fill, haloFill, haloR) {
   ctx.stroke();
 }
 
-function drawQuestOverlay(ctx, { questOverlay, countriesById, mapToScreen, width, height, reducedMotion }) {
+function drawQuestOverlay(ctx, { questOverlay, countriesById, mapToScreen, width, height, reducedMotion, dark }) {
   if (!questOverlay) return;
   const guessItem = questOverlay.guessId ? countriesById.get(questOverlay.guessId) : null;
   const targetItem = questOverlay.targetId ? countriesById.get(questOverlay.targetId) : null;
   const elapsed = reducedMotion.matches ? 1 : clamp((performance.now() - (questOverlay.startedAt || 0)) / 560, 0, 1);
   const easeOut = 1 - (1 - elapsed) ** 3;
+  const okColor = dark ? '#39c78f' : '#136f50';
+  const okHalo = dark ? 'rgba(57, 199, 143, 0.28)' : 'rgba(19, 111, 80, 0.24)';
+  const missColor = dark ? '#f0705a' : '#a63a28';
+  const missHalo = dark ? 'rgba(240, 112, 90, 0.28)' : 'rgba(166, 58, 40, 0.2)';
   ctx.save();
   if (guessItem && targetItem && questOverlay.solved && guessItem.id !== targetItem.id) {
     const [gx, gy] = mapToScreen(guessItem.metrics.cx, guessItem.metrics.cy);
@@ -225,14 +241,14 @@ function drawQuestOverlay(ctx, { questOverlay, countriesById, mapToScreen, width
       const py = inv * inv * gy + 2 * inv * t * my + t * t * ty;
       if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
-    ctx.strokeStyle = '#136f50'; ctx.lineWidth = 2.6; ctx.setLineDash([7, 5]); ctx.lineCap = 'round'; ctx.stroke(); ctx.setLineDash([]);
-    drawQuestPin(ctx, gx, gy, '#a63a28', null, 0);
-    drawQuestPin(ctx, tx, ty, '#136f50', 'rgba(19, 111, 80, 0.24)', 11 * easeOut);
+    ctx.strokeStyle = okColor; ctx.lineWidth = 2.6; ctx.setLineDash([7, 5]); ctx.lineCap = 'round'; ctx.stroke(); ctx.setLineDash([]);
+    drawQuestPin(ctx, gx, gy, missColor, null, 0);
+    drawQuestPin(ctx, tx, ty, okColor, okHalo, 11 * easeOut);
     if (questOverlay.distanceLabel && elapsed > 0.35) {
       ctx.font = '700 11.5px "DM Sans", system-ui, sans-serif';
       const pw = ctx.measureText(questOverlay.distanceLabel).width + 16, ph = 22;
       const rx = clamp(mx - pw * 0.5, 8, width - pw - 8), ry = clamp(my - ph * 0.5, 8, height - ph - 8);
-      ctx.fillStyle = '#122922'; ctx.beginPath(); ctx.roundRect(rx, ry, pw, ph, 999); ctx.fill();
+      ctx.fillStyle = dark ? '#0c1c16' : '#122922'; ctx.beginPath(); ctx.roundRect(rx, ry, pw, ph, 999); ctx.fill();
       ctx.strokeStyle = '#ebad57'; ctx.lineWidth = 1.1; ctx.stroke();
       ctx.fillStyle = '#faf4e4'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(questOverlay.distanceLabel, rx + pw * 0.5, ry + ph * 0.5 + 0.5);
@@ -244,42 +260,54 @@ function drawQuestOverlay(ctx, { questOverlay, countriesById, mapToScreen, width
     const rayLen = Math.min(64, Math.max(30, Math.hypot(tx - gx, ty - gy) * 0.32)) * easeOut;
     const ex = gx + Math.cos(ang) * rayLen, ey = gy + Math.sin(ang) * rayLen, head = 7.5;
     ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(ex, ey);
-    ctx.strokeStyle = '#a63a28'; ctx.lineWidth = 2.4; ctx.setLineDash([5, 4]); ctx.lineCap = 'round'; ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = missColor; ctx.lineWidth = 2.4; ctx.setLineDash([5, 4]); ctx.lineCap = 'round'; ctx.stroke(); ctx.setLineDash([]);
     ctx.beginPath();
     ctx.moveTo(ex, ey); ctx.lineTo(ex - head * Math.cos(ang - 0.5), ey - head * Math.sin(ang - 0.5));
     ctx.moveTo(ex, ey); ctx.lineTo(ex - head * Math.cos(ang + 0.5), ey - head * Math.sin(ang + 0.5));
     ctx.lineWidth = 2.2; ctx.stroke();
-    drawQuestPin(ctx, gx, gy, '#a63a28', 'rgba(166, 58, 40, 0.2)', 10 * easeOut);
+    drawQuestPin(ctx, gx, gy, missColor, missHalo, 10 * easeOut);
   } else if (targetItem && questOverlay.solved) {
     const [tx, ty] = mapToScreen(targetItem.metrics.cx, targetItem.metrics.cy);
-    drawQuestPin(ctx, tx, ty, '#136f50', 'rgba(19, 111, 80, 0.25)', 13 * easeOut);
+    drawQuestPin(ctx, tx, ty, okColor, okHalo, 13 * easeOut);
   }
   ctx.restore();
 }
 
 function drawAtlas2DScene(ctx, st) {
   const { dpr, width, height, camX, camY, s, contextPath, countries, countriesById, getCountryMeta, activeRegion, selectedId, himalayaFocus, himalayaIds, himalayaPt, mapToScreen } = st;
+  const dark = isDarkTheme();
+  const regionPalette = dark ? REGION_FILL_DARK : REGION_FILL;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const sea = ctx.createLinearGradient(0, 0, 0, height);
-  sea.addColorStop(0, '#dbe9e2'); sea.addColorStop(0.55, '#cde0d8'); sea.addColorStop(1, '#c0d7ce');
+  if (dark) {
+    sea.addColorStop(0, '#0d1e18'); sea.addColorStop(0.55, '#112720'); sea.addColorStop(1, '#0f221c');
+  } else {
+    sea.addColorStop(0, '#dbe9e2'); sea.addColorStop(0.55, '#cde0d8'); sea.addColorStop(1, '#c0d7ce');
+  }
   ctx.fillStyle = sea;
   ctx.fillRect(0, 0, width, height);
 
   ctx.save();
   ctx.translate(width * 0.5, height * 0.5); ctx.scale(s, s); ctx.translate(-camX, -camY);
-  ctx.strokeStyle = 'rgba(23, 52, 43, 0.08)'; ctx.lineWidth = 1 / s; ctx.beginPath();
+  ctx.strokeStyle = dark ? 'rgba(235, 173, 87, 0.08)' : 'rgba(23, 52, 43, 0.08)'; ctx.lineWidth = 1 / s; ctx.beginPath();
   for (let lon = 30; lon <= 150; lon += 15) { const [x] = project2D([lon, 0]); ctx.moveTo(x, -40); ctx.lineTo(x, MAP_H + 40); }
   for (let lat = -10; lat <= 55; lat += 15) { const [, y] = project2D([100, lat]); ctx.moveTo(-40, y); ctx.lineTo(MAP_W + 40, y); }
   ctx.stroke();
 
-  if (contextPath) { ctx.fillStyle = '#dde6df'; ctx.strokeStyle = 'rgba(23, 52, 43, 0.14)'; ctx.lineWidth = 0.8 / s; ctx.fill(contextPath); ctx.stroke(contextPath); }
+  if (contextPath) {
+    ctx.fillStyle = dark ? '#162d25' : '#dde6df';
+    ctx.strokeStyle = dark ? 'rgba(210, 232, 222, 0.12)' : 'rgba(23, 52, 43, 0.14)';
+    ctx.lineWidth = 0.8 / s; ctx.fill(contextPath); ctx.stroke(contextPath);
+  }
   for (const country of countries) {
     const region = getCountryMeta?.(country.id)?.region || '';
     const inRegion = activeRegion === 'Semua' || region === activeRegion;
     const isSelected = country.id === selectedId;
-    ctx.fillStyle = isSelected ? '#ebad57' : (inRegion ? (REGION_FILL[region] || '#8fb398') : '#bccfc5');
+    ctx.fillStyle = isSelected ? '#ebad57' : (inRegion ? (regionPalette[region] || (dark ? '#2c5a49' : '#8fb398')) : (dark ? '#1c352c' : '#bccfc5'));
     ctx.fill(country.path);
-    ctx.strokeStyle = isSelected ? '#824b0e' : (inRegion ? 'rgba(18, 41, 34, 0.52)' : 'rgba(18, 41, 34, 0.22)');
+    ctx.strokeStyle = isSelected
+      ? (dark ? '#fff2c9' : '#824b0e')
+      : (inRegion ? (dark ? 'rgba(214, 236, 226, 0.28)' : 'rgba(18, 41, 34, 0.52)') : (dark ? 'rgba(180, 210, 198, 0.14)' : 'rgba(18, 41, 34, 0.22)'));
     ctx.lineWidth = (isSelected ? 1.8 : 0.78) / s;
     ctx.stroke(country.path);
   }
@@ -288,13 +316,13 @@ function drawAtlas2DScene(ctx, st) {
       const hc = countriesById.get(hid);
       if (!hc) continue;
       ctx.fillStyle = `rgba(235, 173, 87, ${(0.38 * himalayaFocus).toFixed(2)})`; ctx.fill(hc.path);
-      ctx.strokeStyle = `rgba(130, 75, 14, ${(0.82 * himalayaFocus).toFixed(2)})`; ctx.lineWidth = 1.6 / s; ctx.stroke(hc.path);
+      ctx.strokeStyle = `rgba(${dark ? '255, 224, 150' : '130, 75, 14'}, ${(0.82 * himalayaFocus).toFixed(2)})`; ctx.lineWidth = 1.6 / s; ctx.stroke(hc.path);
     }
   }
   if (selectedId && countriesById.has(selectedId)) {
     const sel = countriesById.get(selectedId);
     ctx.fillStyle = '#ebad57'; ctx.fill(sel.path);
-    ctx.strokeStyle = '#6d3c08'; ctx.lineWidth = 2.1 / s; ctx.stroke(sel.path);
+    ctx.strokeStyle = dark ? '#fff2c9' : '#6d3c08'; ctx.lineWidth = 2.1 / s; ctx.stroke(sel.path);
   }
   ctx.restore();
 
@@ -313,383 +341,197 @@ function drawAtlas2DScene(ctx, st) {
       drawAtlas2DMarkerPill(ctx, { x: sx, y: sy, width, height, label: getCountryMeta?.(selectedId)?.name || selectedId, outerR: 6.5, innerR: 3.8, below: false });
     }
   }
-  drawQuestOverlay(ctx, st);
+  drawQuestOverlay(ctx, { ...st, dark });
 }
 
-export async function mountAtlas2D(canvas, { getCountryMeta, onSelect, onViewChange, allowPanZoom = true } = {}) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Kanvas 2D tidak tersedia.');
-
-  const [adminData, contextData] = await loadAsiaGeoData();
-  const { countryIndex, countries, countriesById, contextPath } = buildAtlas2DGeo(adminData, contextData);
-
-  let disposed = false, width = 1, height = 1, dpr = 1;
-  let activeId = null, focusedId = null, activeRegion = 'Semua', scrollProgress = -1;
-  let questOverlay = null;
-  const himalayaPt = project2D([86.9, 27.9]);
-  const [himalayaX, himalayaY] = himalayaPt;
-  const HIMALAYA_IDS = new Set(['NPL', 'BTN', 'IND']);
-
-  const defaultCenter = { x: MAP_W * 0.51, y: MAP_H * 0.51 };
-  let camX = defaultCenter.x, camY = defaultCenter.y, camZoom = 1;
-  let targetX = defaultCenter.x, targetY = defaultCenter.y, targetZoom = 1;
-  let rafId = 0, lastNow = 0, lastModified = false;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  const baseScale = () => Math.min((width * 0.94) / MAP_W, (height * 0.90) / MAP_H);
-  const effectiveScale = (z = camZoom) => baseScale() * z;
-  const mapToScreen = (mx, my) => { const s = effectiveScale(); return [width * 0.5 + (mx - camX) * s, height * 0.5 + (my - camY) * s]; };
-  const screenToMap = (sx, sy) => { const s = effectiveScale(); return [camX + (sx - width * 0.5) / s, camY + (sy - height * 0.5) / s]; };
-  const clampTarget = () => {
-    targetZoom = clamp(targetZoom, 0.95, 6.2);
-    targetX = clamp(targetX, defaultCenter.x - MAP_W * 0.42, defaultCenter.x + MAP_W * 0.42);
-    targetY = clamp(targetY, defaultCenter.y - MAP_H * 0.42, defaultCenter.y + MAP_H * 0.42);
-  };
-  const isViewModified = () => Math.abs(targetZoom - 1) > 0.06 || Math.hypot(targetX - defaultCenter.x, targetY - defaultCenter.y) > 12;
-  const notifyModified = () => { const mod = isViewModified(); if (mod !== lastModified) { lastModified = mod; onViewChange?.(mod); } };
-
-  function draw() {
-    if (disposed) return;
-    const himalayaFocus = scrollProgress >= 0
-      ? (scrollProgress <= 0.34 ? clamp(scrollProgress / 0.28, 0, 1) : scrollProgress <= 0.68 ? 1 : clamp(1 - (scrollProgress - 0.68) / 0.24, 0, 1))
-      : 0;
-    drawAtlas2DScene(ctx, {
-      dpr, width, height, camX, camY, s: effectiveScale(), contextPath, countries, countriesById, getCountryMeta,
-      activeRegion, selectedId: focusedId || activeId, himalayaFocus, himalayaIds: HIMALAYA_IDS, himalayaPt, mapToScreen,
-      questOverlay, reducedMotion,
-    });
+function computeScrollCamera2D(scrollProgress, defaultCenter, himalayaPt) {
+  const smooth = t => { const c = clamp(t, 0, 1); return c * c * (3 - 2 * c); };
+  const himX = himalayaPt[0] + 8, himY = himalayaPt[1] - 30;
+  if (scrollProgress <= 0.38) {
+    const t = smooth(scrollProgress / 0.34);
+    return { x: defaultCenter.x + (himX - defaultCenter.x) * t, y: defaultCenter.y + (himY - defaultCenter.y) * t, z: 1 + 1.48 * t };
   }
+  if (scrollProgress <= 0.68) return { x: himX, y: himY, z: 2.48 };
+  const t = smooth((scrollProgress - 0.68) / 0.28);
+  return { x: himX + (defaultCenter.x - himX) * t, y: himY + (defaultCenter.y - himY) * t, z: 2.48 + (1.06 - 2.48) * t };
+}
 
-  function isQuestOverlayAnimating() {
-    if (!questOverlay || reducedMotion.matches) return false;
-    return performance.now() - (questOverlay.startedAt || 0) < 620;
-  }
-
-  function isSettling() {
-    return (
-      Math.abs(targetX - camX) > 0.15
-      || Math.abs(targetY - camY) > 0.15
-      || Math.abs(targetZoom - camZoom) > 0.002
-      || isQuestOverlayAnimating()
-    );
-  }
-
-  function tick(now) {
-    rafId = 0;
-    if (disposed) return;
-    const dt = lastNow ? Math.min(0.1, (now - lastNow) / 1000) : 0.016;
-    lastNow = now;
-    const k = reducedMotion.matches ? 1 : (1 - Math.exp(-dt * 9.5));
-    camX += (targetX - camX) * k;
-    camY += (targetY - camY) * k;
-    camZoom += (targetZoom - camZoom) * k;
-    if (!isSettling()) {
-      camX = targetX;
-      camY = targetY;
-      camZoom = targetZoom;
-    }
-    draw();
-    if (isSettling()) rafId = requestAnimationFrame(tick);
-  }
-
-  function schedule() {
-    if (disposed) return;
-    if (reducedMotion.matches) {
-      camX = targetX;
-      camY = targetY;
-      camZoom = targetZoom;
-      draw();
-      return;
-    }
-    if (!rafId) {
-      lastNow = 0;
-      rafId = requestAnimationFrame(tick);
-    }
-  }
-
-  function frameBox(minX, maxX, minY, maxY, maxZoom = 4.6) {
-    const spanX = Math.max(24, maxX - minX);
-    const spanY = Math.max(24, maxY - minY);
-    const sFit = Math.min((width * 0.72) / spanX, (height * 0.68) / spanY);
-    targetZoom = clamp(sFit / Math.max(0.01, baseScale()), 1.0, maxZoom);
-    targetX = (minX + maxX) * 0.5;
-    targetY = (minY + maxY) * 0.5;
-    clampTarget();
-    notifyModified();
-    schedule();
-  }
-
-  function focusCountry(id) {
-    if (disposed) return;
-    const nextId = id || null;
-    if (!nextId && !focusedId) return;
-    focusedId = nextId;
-    if (!focusedId) {
-      if (scrollProgress >= 0) {
-        setScrollProgress(scrollProgress);
-      } else if (activeRegion !== 'Semua') {
-        setRegion(activeRegion);
-      } else {
-        resetView();
-      }
-      return;
-    }
-    const item = countriesById.get(focusedId);
-    if (item) {
-      frameBox(item.metrics.minX, item.metrics.maxX, item.metrics.minY, item.metrics.maxY, 4.6);
-    } else {
-      draw();
-    }
-  }
-
-  function setRegion(regionName) {
-    activeRegion = regionName || 'Semua';
-    if (focusedId) {
-      draw();
-      return;
-    }
-    const bounds = REGION_BOUNDS[activeRegion] || REGION_BOUNDS.Semua;
-    if (activeRegion === 'Semua') {
-      targetX = defaultCenter.x;
-      targetY = defaultCenter.y;
-      targetZoom = 1;
-      clampTarget();
-      notifyModified();
-      schedule();
-      return;
-    }
-    const [minX, maxY] = project2D([bounds.minLon, bounds.minLat]);
-    const [maxX, minY] = project2D([bounds.maxLon, bounds.maxLat]);
-    frameBox(minX, maxX, minY, maxY, 3.0);
-  }
-
-  function resetView() {
-    targetX = defaultCenter.x;
-    targetY = defaultCenter.y;
-    targetZoom = 1;
-    clampTarget();
-    notifyModified();
-    schedule();
-  }
-
-  function zoomBy(factor) {
-    targetZoom = clamp(targetZoom * factor, 0.95, 6.2);
-    clampTarget();
-    notifyModified();
-    schedule();
-  }
-
-  function pickAtClient(clientX, clientY) {
-    const rect = canvas.getBoundingClientRect();
-    if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
-      return null;
-    }
-    const sx = clientX - rect.left;
-    const sy = clientY - rect.top;
-    const [mx, my] = screenToMap(sx, sy);
-    const [lon, lat] = unproject2D(mx, my);
-    const direct = countryIndex.countryAt(lon, lat);
-    if (direct) return direct;
-
-    // Generous finger tap tolerance (18px) for tiny island / city-states (SGP, MDV, BHR, BRN, TLS, CYP)
-    let closestId = null;
-    let closestDist = 20;
-    for (const c of countries) {
-      const [cx, cy] = mapToScreen(c.metrics.cx, c.metrics.cy);
-      const d = Math.hypot(cx - sx, cy - sy);
-      if (d < closestDist) {
-        closestDist = d;
-        closestId = c.id;
-      }
-    }
-    return closestId;
-  }
-
-  // Pointer & touch gestures: tap to select, drag to pan, 2-finger pinch to zoom, wheel to zoom
+function bindAtlas2DGestures(canvas, ctrl, allowPanZoom) {
   const pointers = new Map();
-  let pressInfo = null;
-  let prevX = 0;
-  let prevY = 0;
-  let prevPinchDist = 0;
-  let prevPinchMidX = 0;
-  let prevPinchMidY = 0;
-  let didDrag = false;
-
-  function onPointerDown(e) {
-    if (disposed) return;
+  let pressInfo = null, prevX = 0, prevY = 0, prevPinchDist = 0, prevPinchMidX = 0, prevPinchMidY = 0, didDrag = false;
+  const onPointerDown = e => {
+    if (ctrl.isDisposed()) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (allowPanZoom) {
-      try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer capture unsupported */ }
-    }
-    if (pointers.size === 1) {
-      pressInfo = { id: e.pointerId, x: e.clientX, y: e.clientY };
-      prevX = e.clientX;
-      prevY = e.clientY;
-      didDrag = false;
-    } else if (pointers.size === 2 && allowPanZoom) {
-      pressInfo = null;
-      didDrag = true;
+    if (allowPanZoom) try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer capture unsupported */ }
+    if (pointers.size === 1) { pressInfo = { id: e.pointerId, x: e.clientX, y: e.clientY }; prevX = e.clientX; prevY = e.clientY; didDrag = false; }
+    else if (pointers.size === 2 && allowPanZoom) {
+      pressInfo = null; didDrag = true;
       const pts = [...pointers.values()];
       prevPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-      prevPinchMidX = (pts[0].x + pts[1].x) * 0.5;
-      prevPinchMidY = (pts[0].y + pts[1].y) * 0.5;
-    } else if (pointers.size >= 2) {
-      pressInfo = null;
-      didDrag = true;
-    }
-  }
-
-  function onPointerMove(e) {
-    if (disposed || !pointers.has(e.pointerId)) return;
+      prevPinchMidX = (pts[0].x + pts[1].x) * 0.5; prevPinchMidY = (pts[0].y + pts[1].y) * 0.5;
+    } else if (pointers.size >= 2) { pressInfo = null; didDrag = true; }
+  };
+  const onPointerMove = e => {
+    if (ctrl.isDisposed() || !pointers.has(e.pointerId)) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
     if (pointers.size >= 2) {
       if (!allowPanZoom) return;
       const pts = [...pointers.values()];
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-      const midX = (pts[0].x + pts[1].x) * 0.5;
-      const midY = (pts[0].y + pts[1].y) * 0.5;
-      const ratio = dist / prevPinchDist;
-      const s = effectiveScale(targetZoom);
-      targetZoom = clamp(targetZoom * ratio, 0.95, 6.2);
-      targetX -= (midX - prevPinchMidX) / s;
-      targetY -= (midY - prevPinchMidY) / s;
-      prevPinchDist = dist;
-      prevPinchMidX = midX;
-      prevPinchMidY = midY;
-      clampTarget();
-      notifyModified();
-      schedule();
+      const midX = (pts[0].x + pts[1].x) * 0.5, midY = (pts[0].y + pts[1].y) * 0.5;
+      ctrl.panZoom(midX - prevPinchMidX, midY - prevPinchMidY, dist / prevPinchDist);
+      prevPinchDist = dist; prevPinchMidX = midX; prevPinchMidY = midY;
       return;
     }
-
-    const dx = e.clientX - prevX;
-    const dy = e.clientY - prevY;
-    if (pressInfo && Math.hypot(e.clientX - pressInfo.x, e.clientY - pressInfo.y) > 8) {
-      didDrag = true;
-      pressInfo = null;
-    }
-    if (didDrag && allowPanZoom) {
-      const s = effectiveScale(targetZoom);
-      targetX -= dx / s;
-      targetY -= dy / s;
-      clampTarget();
-      notifyModified();
-      schedule();
-    }
-    prevX = e.clientX;
-    prevY = e.clientY;
-  }
-
-  function onPointerUp(e) {
+    const dx = e.clientX - prevX, dy = e.clientY - prevY;
+    if (pressInfo && Math.hypot(e.clientX - pressInfo.x, e.clientY - pressInfo.y) > 8) { didDrag = true; pressInfo = null; }
+    if (didDrag && allowPanZoom) ctrl.panZoom(dx, dy, 1);
+    prevX = e.clientX; prevY = e.clientY;
+  };
+  const onPointerUp = e => {
     pointers.delete(e.pointerId);
-    if (allowPanZoom) {
-      try { canvas.releasePointerCapture(e.pointerId); } catch { /* pointer capture already released */ }
-    }
-    if (pressInfo && pressInfo.id === e.pointerId && !didDrag) {
-      const hitId = pickAtClient(e.clientX, e.clientY);
-      if (hitId) onSelect?.(hitId);
-      else if (focusedId) onSelect?.(null);
-    }
-    if (pointers.size === 0) {
-      pressInfo = null;
-      didDrag = false;
-    } else if (pointers.size === 1) {
-      const pt = [...pointers.values()][0];
-      prevX = pt.x;
-      prevY = pt.y;
-    }
-  }
-
-  function onWheel(e) {
-    if (disposed || !allowPanZoom) return;
+    if (allowPanZoom) try { canvas.releasePointerCapture(e.pointerId); } catch { /* pointer capture already released */ }
+    if (pressInfo && pressInfo.id === e.pointerId && !didDrag) ctrl.tap(e.clientX, e.clientY);
+    if (pointers.size === 0) { pressInfo = null; didDrag = false; }
+    else if (pointers.size === 1) { const pt = [...pointers.values()][0]; prevX = pt.x; prevY = pt.y; }
+  };
+  const onWheel = e => {
+    if (ctrl.isDisposed() || !allowPanZoom) return;
     e.preventDefault();
-    const factor = Math.exp(-clamp(e.deltaY, -180, 180) * 0.0014);
-    zoomBy(factor);
-  }
-
+    ctrl.zoomBy(Math.exp(-clamp(e.deltaY, -180, 180) * 0.0014));
+  };
   canvas.addEventListener('pointerdown', onPointerDown);
   canvas.addEventListener('pointermove', onPointerMove);
   canvas.addEventListener('pointerup', onPointerUp);
   canvas.addEventListener('pointercancel', onPointerUp);
   if (allowPanZoom) canvas.addEventListener('wheel', onWheel, { passive: false });
-
-  function resize() {
-    if (disposed) return;
-    width = Math.max(1, canvas.clientWidth);
-    height = Math.max(1, canvas.clientHeight);
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    draw();
-  }
-
-  resize();
-  draw();
-
-  function setScrollProgress(p) {
-    if (disposed) return;
-    scrollProgress = clamp(Number(p) || 0, 0, 1);
-    if (focusedId) return; // Don't fight an explicit country selection
-    // Smooth 3-stop story camera: 0 = Asia overview, 0.34..0.68 = zoom into Himalaya, 1 = full interactive Atlas
-    const smooth = t => {
-      const c = clamp(t, 0, 1);
-      return c * c * (3 - 2 * c);
-    };
-    let zx = defaultCenter.x;
-    let zy = defaultCenter.y;
-    let zz = 1.0;
-    const himTargetX = himalayaX + 8;
-    const himTargetY = himalayaY - 30; // Position Himalaya cleanly below the top story card on mobile
-    if (scrollProgress <= 0.38) {
-      const t = smooth(scrollProgress / 0.34);
-      zx = defaultCenter.x + (himTargetX - defaultCenter.x) * t;
-      zy = defaultCenter.y + (himTargetY - defaultCenter.y) * t;
-      zz = 1.0 + (2.48 - 1.0) * t;
-    } else if (scrollProgress <= 0.68) {
-      zx = himTargetX;
-      zy = himTargetY;
-      zz = 2.48;
-    } else {
-      const t = smooth((scrollProgress - 0.68) / 0.28);
-      zx = himTargetX + (defaultCenter.x - himTargetX) * t;
-      zy = himTargetY + (defaultCenter.y - himTargetY) * t;
-      zz = 2.48 + (1.06 - 2.48) * t;
-    }
-    camX = targetX = zx;
-    camY = targetY = zy;
-    camZoom = targetZoom = zz;
-    draw();
-  }
-
-  return {
-    resize,
-    setScrollProgress,
-    setActiveCountry(id) {
-      if (activeId === id || disposed) return;
-      activeId = id || null;
-      draw();
-    },
-    setQuestOverlay(overlay) {
-      if (disposed) return;
-      questOverlay = overlay ? { ...overlay, startedAt: performance.now() } : null;
-      schedule();
-    },
-    focusCountry,
-    setRegion,
-    zoomIn: () => zoomBy(1.42),
-    zoomOut: () => zoomBy(1 / 1.42),
-    resetView,
-    isViewModified,
-    destroy() {
-      if (disposed) return;
-      disposed = true;
-      if (rafId) cancelAnimationFrame(rafId);
-      canvas.removeEventListener('pointerdown', onPointerDown);
-      canvas.removeEventListener('pointermove', onPointerMove);
-      canvas.removeEventListener('pointerup', onPointerUp);
-      canvas.removeEventListener('pointercancel', onPointerUp);
-      canvas.removeEventListener('wheel', onWheel);
-    },
+  return () => {
+    canvas.removeEventListener('pointerdown', onPointerDown);
+    canvas.removeEventListener('pointermove', onPointerMove);
+    canvas.removeEventListener('pointerup', onPointerUp);
+    canvas.removeEventListener('pointercancel', onPointerUp);
+    canvas.removeEventListener('wheel', onWheel);
   };
+}
+
+function pickAtlas2DAtClient(canvas, clientX, clientY, { countryIndex, countries, screenToMap, mapToScreen }) {
+  const rect = canvas.getBoundingClientRect();
+  if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+  const sx = clientX - rect.left, sy = clientY - rect.top;
+  const [mx, my] = screenToMap(sx, sy);
+  const direct = countryIndex.countryAt(...unproject2D(mx, my));
+  if (direct) return direct;
+  let closestId = null, closestDist = 20;
+  for (const c of countries) {
+    const [cx, cy] = mapToScreen(c.metrics.cx, c.metrics.cy);
+    const d = Math.hypot(cx - sx, cy - sy);
+    if (d < closestDist) { closestDist = d; closestId = c.id; }
+  }
+  return closestId;
+}
+
+function createAtlas2DNav({ v, defaultCenter, himalayaPt, countriesById, baseScale, clampTarget, notifyModified, schedule, draw }) {
+  const frameBox = (minX, maxX, minY, maxY, maxZoom = 4.6) => {
+    const sFit = Math.min((v.width * 0.72) / Math.max(24, maxX - minX), (v.height * 0.68) / Math.max(24, maxY - minY));
+    v.targetZoom = clamp(sFit / Math.max(0.01, baseScale()), 1.0, maxZoom);
+    v.targetX = (minX + maxX) * 0.5; v.targetY = (minY + maxY) * 0.5;
+    clampTarget(); notifyModified(); schedule();
+  };
+  const resetView = () => { v.targetX = defaultCenter.x; v.targetY = defaultCenter.y; v.targetZoom = 1; clampTarget(); notifyModified(); schedule(); };
+  const zoomBy = factor => { v.targetZoom = clamp(v.targetZoom * factor, 0.95, 6.2); clampTarget(); notifyModified(); schedule(); };
+  const setScrollProgress = p => {
+    if (v.disposed) return;
+    v.scrollProgress = clamp(Number(p) || 0, 0, 1);
+    if (v.focusedId) return;
+    const cam = computeScrollCamera2D(v.scrollProgress, defaultCenter, himalayaPt);
+    v.camX = v.targetX = cam.x; v.camY = v.targetY = cam.y; v.camZoom = v.targetZoom = cam.z;
+    draw();
+  };
+  const setRegion = regionName => {
+    v.activeRegion = regionName || 'Semua';
+    if (v.focusedId) { draw(); return; }
+    if (v.activeRegion === 'Semua') { resetView(); return; }
+    const bounds = REGION_BOUNDS[v.activeRegion] || REGION_BOUNDS.Semua;
+    const [minX, maxY] = project2D([bounds.minLon, bounds.minLat]);
+    const [maxX, minY] = project2D([bounds.maxLon, bounds.maxLat]);
+    frameBox(minX, maxX, minY, maxY, 3.0);
+  };
+  const focusCountry = id => {
+    if (v.disposed) return;
+    const nextId = id || null; if (!nextId && !v.focusedId) return;
+    v.focusedId = nextId;
+    if (!v.focusedId) { if (v.scrollProgress >= 0) setScrollProgress(v.scrollProgress); else if (v.activeRegion !== 'Semua') setRegion(v.activeRegion); else resetView(); return; }
+    const item = countriesById.get(v.focusedId);
+    if (item) frameBox(item.metrics.minX, item.metrics.maxX, item.metrics.minY, item.metrics.maxY, 4.6); else draw();
+  };
+  return { resetView, zoomBy, setScrollProgress, setRegion, focusCountry };
+}
+
+function createAtlas2DController(canvas, ctx, geo, { getCountryMeta, onSelect, onViewChange, allowPanZoom }) {
+  const { countryIndex, countries, countriesById, contextPath } = geo;
+  const himalayaPt = project2D([86.9, 27.9]);
+  const HIMALAYA_IDS = new Set(['NPL', 'BTN', 'IND']);
+  const defaultCenter = { x: MAP_W * 0.51, y: MAP_H * 0.51 };
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const v = { disposed: false, width: 1, height: 1, dpr: 1, activeId: null, focusedId: null, activeRegion: 'Semua', scrollProgress: -1, questOverlay: null, camX: defaultCenter.x, camY: defaultCenter.y, camZoom: 1, targetX: defaultCenter.x, targetY: defaultCenter.y, targetZoom: 1, rafId: 0, lastNow: 0, lastModified: false };
+  const baseScale = () => Math.min((v.width * 0.94) / MAP_W, (v.height * 0.90) / MAP_H);
+  const effectiveScale = (z = v.camZoom) => baseScale() * z;
+  const mapToScreen = (mx, my) => { const s = effectiveScale(); return [v.width * 0.5 + (mx - v.camX) * s, v.height * 0.5 + (my - v.camY) * s]; };
+  const screenToMap = (sx, sy) => { const s = effectiveScale(); return [v.camX + (sx - v.width * 0.5) / s, v.camY + (sy - v.height * 0.5) / s]; };
+  const clampTarget = () => {
+    v.targetZoom = clamp(v.targetZoom, 0.95, 6.2);
+    v.targetX = clamp(v.targetX, defaultCenter.x - MAP_W * 0.42, defaultCenter.x + MAP_W * 0.42);
+    v.targetY = clamp(v.targetY, defaultCenter.y - MAP_H * 0.42, defaultCenter.y + MAP_H * 0.42);
+  };
+  const isViewModified = () => Math.abs(v.targetZoom - 1) > 0.06 || Math.hypot(v.targetX - defaultCenter.x, v.targetY - defaultCenter.y) > 12;
+  const notifyModified = () => { const mod = isViewModified(); if (mod !== v.lastModified) { v.lastModified = mod; onViewChange?.(mod); } };
+  const draw = () => {
+    if (v.disposed) return;
+    const sp = v.scrollProgress;
+    const himalayaFocus = sp >= 0 ? (sp <= 0.34 ? clamp(sp / 0.28, 0, 1) : sp <= 0.68 ? 1 : clamp(1 - (sp - 0.68) / 0.24, 0, 1)) : 0;
+    drawAtlas2DScene(ctx, { dpr: v.dpr, width: v.width, height: v.height, camX: v.camX, camY: v.camY, s: effectiveScale(), contextPath, countries, countriesById, getCountryMeta, activeRegion: v.activeRegion, selectedId: v.focusedId || v.activeId, himalayaFocus, himalayaIds: HIMALAYA_IDS, himalayaPt, mapToScreen, questOverlay: v.questOverlay, reducedMotion });
+  };
+  const isSettling = () => Math.abs(v.targetX - v.camX) > 0.15 || Math.abs(v.targetY - v.camY) > 0.15 || Math.abs(v.targetZoom - v.camZoom) > 0.002 || (Boolean(v.questOverlay) && !reducedMotion.matches && performance.now() - (v.questOverlay.startedAt || 0) < 620);
+  const tick = now => {
+    v.rafId = 0; if (v.disposed) return;
+    const dt = v.lastNow ? Math.min(0.1, (now - v.lastNow) / 1000) : 0.016; v.lastNow = now;
+    const k = reducedMotion.matches ? 1 : (1 - Math.exp(-dt * 9.5));
+    v.camX += (v.targetX - v.camX) * k; v.camY += (v.targetY - v.camY) * k; v.camZoom += (v.targetZoom - v.camZoom) * k;
+    if (!isSettling()) { v.camX = v.targetX; v.camY = v.targetY; v.camZoom = v.targetZoom; }
+    draw(); if (isSettling()) v.rafId = requestAnimationFrame(tick);
+  };
+  const schedule = () => {
+    if (v.disposed) return;
+    if (reducedMotion.matches) { v.camX = v.targetX; v.camY = v.targetY; v.camZoom = v.targetZoom; draw(); return; }
+    if (!v.rafId) { v.lastNow = 0; v.rafId = requestAnimationFrame(tick); }
+  };
+  const { resetView, zoomBy, setScrollProgress, setRegion, focusCountry } = createAtlas2DNav({ v, defaultCenter, himalayaPt, countriesById, baseScale, clampTarget, notifyModified, schedule, draw });
+  const unbindGestures = bindAtlas2DGestures(canvas, {
+    isDisposed: () => v.disposed, zoomBy,
+    panZoom(dx, dy, ratio) { const s = effectiveScale(v.targetZoom); v.targetZoom = clamp(v.targetZoom * ratio, 0.95, 6.2); v.targetX -= dx / s; v.targetY -= dy / s; clampTarget(); notifyModified(); schedule(); },
+    tap(cx, cy) { const hitId = pickAtlas2DAtClient(canvas, cx, cy, { countryIndex, countries, screenToMap, mapToScreen }); if (hitId) onSelect?.(hitId); else if (v.focusedId) onSelect?.(null); },
+  }, allowPanZoom);
+  const themeObserver = typeof MutationObserver !== 'undefined' && document.documentElement ? new MutationObserver(() => draw()) : null;
+  themeObserver?.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  const resize = () => {
+    if (v.disposed) return;
+    v.width = Math.max(1, canvas.clientWidth); v.height = Math.max(1, canvas.clientHeight); v.dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(v.width * v.dpr); canvas.height = Math.round(v.height * v.dpr); draw();
+  };
+  resize();
+  return {
+    resize, setScrollProgress, focusCountry, setRegion, resetView, isViewModified,
+    setActiveCountry(id) { if (v.activeId === id || v.disposed) return; v.activeId = id || null; draw(); },
+    setQuestOverlay(overlay) { if (v.disposed) return; v.questOverlay = overlay ? { ...overlay, startedAt: performance.now() } : null; schedule(); },
+    zoomIn: () => zoomBy(1.42), zoomOut: () => zoomBy(1 / 1.42),
+    destroy() { if (v.disposed) return; v.disposed = true; if (v.rafId) cancelAnimationFrame(v.rafId); unbindGestures(); themeObserver?.disconnect(); },
+  };
+}
+
+export async function mountAtlas2D(canvas, { getCountryMeta, onSelect, onViewChange, allowPanZoom = true } = {}) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Kanvas 2D tidak tersedia.');
+  const [adminData, contextData] = await loadAsiaGeoData();
+  const geo = buildAtlas2DGeo(adminData, contextData);
+  return createAtlas2DController(canvas, ctx, geo, { getCountryMeta, onSelect, onViewChange, allowPanZoom });
 }

@@ -209,6 +209,7 @@ export function createExpeditionArchive({
   getSavedPhraseIds,
   getDossier,
   getQuestConqueredIds,
+  getQuestBonusXp,
   getActivitySnapshot,
   getLanguageSummary,
   getLanguageLegacyProgress,
@@ -599,7 +600,8 @@ export function createExpeditionArchive({
     const mobile = Boolean(isMobile?.());
     const counts = getArchiveCounts();
     const snap = getActivitySnapshot?.() || { journey: { level: 1, xp: 0 } };
-    const totalXp = (snap.journey?.xp || 0) + (counts.langSummary.totalXp || 0);
+    const questXp = typeof getQuestBonusXp === 'function' ? Number(getQuestBonusXp() || 0) : 0;
+    const totalXp = (snap.journey?.xp || 0) + questXp + (counts.langSummary.totalXp || 0);
     const focusCtx = resolveFocusContext(counts);
     const catalog = getCatalog?.() || [];
 

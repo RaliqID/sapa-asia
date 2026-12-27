@@ -1428,6 +1428,18 @@ html[data-theme="dark"] .rb-hint-box {
 html[data-theme="dark"] .rb-sheet-actions {
   border-top-color: #2f4f42;
 }
+html[data-theme="dark"] .rb-pill-btn.is-light,
+html[data-theme="dark"] .rb-guide-btn {
+  background: #142a22;
+  border-color: rgb(235 173 84 / .32);
+  color: #eef5f0;
+}
+html[data-theme="dark"] .rb-pill-btn.is-light:hover,
+html[data-theme="dark"] .rb-guide-btn:hover {
+  background: #1d3c31;
+  border-color: #ebad57;
+  color: #ffffff;
+}
 
 /* --- RESPONSIVE (Tablet & Mobile 375px) --- */
 @media (max-width: 900px) {

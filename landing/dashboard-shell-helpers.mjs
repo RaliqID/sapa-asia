@@ -520,7 +520,7 @@ export function renderDashboardStatsChrome({ dom, state, extras, currentCountry,
   const journey = snap.journey;
   const combinedJourneyXp = journey.xp + questXp + langXp;
   const xpMax = Math.max(1, langSummary.maxXp);
-  const isJourney = JOURNEY_VIEWS.has(state.view);
+  const showLanguageXp = state.view === 'desk';
   const journeyPct = journey.nextLevelXp > journey.levelStartXp
     ? Math.round(((combinedJourneyXp - journey.levelStartXp) / (journey.nextLevelXp - journey.levelStartXp)) * 100)
     : 100;
@@ -537,12 +537,12 @@ export function renderDashboardStatsChrome({ dom, state, extras, currentCountry,
   });
 
   if (dom.topbarXpValue) {
-    dom.topbarXpValue.textContent = isJourney ? `Lv. ${journey.level} · ${combinedJourneyXp} XP` : `${langSummary.totalXp} / ${xpMax} XP`;
+    dom.topbarXpValue.textContent = showLanguageXp ? `${langSummary.totalXp} / ${xpMax} XP` : `Lv. ${journey.level} · ${combinedJourneyXp} XP`;
     const trigger = dom.topbarXpValue.closest('[data-nav-view]');
     if (trigger) { trigger.dataset.navView = 'calendar'; trigger.setAttribute('aria-label', 'Lihat catatan belajar di kalender'); }
   }
   if (dom.topbarXpFill) {
-    const pct = isJourney ? journeyPct : Math.round((langSummary.totalXp / xpMax) * 100);
+    const pct = showLanguageXp ? Math.round((langSummary.totalXp / xpMax) * 100) : journeyPct;
     dom.topbarXpFill.style.width = `${Math.max(8, Math.min(100, pct))}%`;
   }
   if (dom.sidebarUserRank) dom.sidebarUserRank.textContent = `Lv. ${journey.level} · ${journey.levelName}`;
