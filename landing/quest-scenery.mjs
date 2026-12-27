@@ -39,288 +39,54 @@ const contextUrl = new URL('../assets/geo/asia-context.geojson', import.meta.url
 const elevationUrl = new URL('./world-elevation.json', import.meta.url);
 
 // 8 CULTURAL 2D ILLUSTRATED ART WORLDS (COVERING ALL 48 ASIAN COUNTRIES)
-const ART_PROFILES = {
-  ukiyoe: {
-    label: 'Seni 2D Ukiyo-e · Peta Negara · Geser Kiri–Kanan',
-    seaPattern: 'seigaiha',
-    light: {
-      seaTop: '#cadbe2', seaMid: '#d5e4ea', seaBot: '#c1d5de',
-      pattern: 'rgba(34, 72, 98, 0.16)',
-      bathy: ['rgba(155, 190, 206, 0.34)', 'rgba(136, 176, 196, 0.42)', 'rgba(112, 158, 182, 0.48)'],
-      neighbor: '#ede6d3', neighborLine: 'rgba(146, 134, 112, 0.55)',
-      border: '#1e4258', ink: '#1e3240', accent: '#c4462e', accent2: '#275978', foliage: '#4a7554', blossom: '#e59ba4',
-      contourMajor: 'rgba(36, 70, 92, 0.32)', contourMinor: 'rgba(44, 78, 98, 0.17)',
-      hypso: [
-        { m: 0, rgb: [236, 229, 208] },
-        { m: 350, rgb: [223, 224, 196] },
-        { m: 950, rgb: [215, 208, 179] },
-        { m: 1900, rgb: [199, 189, 161] },
-        { m: 3200, rgb: [238, 236, 228] },
-      ],
-    },
-    dark: {
-      seaTop: '#0d1d26', seaMid: '#122530', seaBot: '#0a1820',
-      pattern: 'rgba(124, 178, 204, 0.12)',
-      bathy: ['rgba(30, 66, 86, 0.28)', 'rgba(42, 86, 110, 0.34)', 'rgba(58, 110, 138, 0.38)'],
-      neighbor: '#16252c', neighborLine: 'rgba(84, 124, 146, 0.40)',
-      border: '#6db5cf', ink: '#e7dfd0', accent: '#e0674c', accent2: '#5ea7c7', foliage: '#528f6a', blossom: '#f0a5b0',
-      contourMajor: 'rgba(164, 210, 228, 0.30)', contourMinor: 'rgba(138, 186, 206, 0.16)',
-      hypso: [
-        { m: 0, rgb: [27, 49, 58] },
-        { m: 350, rgb: [35, 62, 70] },
-        { m: 950, rgb: [46, 74, 80] },
-        { m: 1900, rgb: [62, 88, 92] },
-        { m: 3200, rgb: [108, 134, 142] },
-      ],
-    },
-    landmarks: ['torii', 'castle', 'sakura', 'pagoda', 'pine', 'zenbridge', 'fuji', 'sakura', 'castle', 'pine', 'pagoda', 'torii'],
-  },
-  minhwa: {
-    label: 'Seni 2D Minhwa · Peta Negara · Geser Kiri–Kanan',
-    seaPattern: 'ripples',
-    light: {
-      seaTop: '#c9ddde', seaMid: '#d6e6e6', seaBot: '#c2d7d9',
-      pattern: 'rgba(34, 84, 84, 0.15)',
-      bathy: ['rgba(154, 194, 194, 0.34)', 'rgba(134, 180, 182, 0.42)', 'rgba(114, 166, 168, 0.46)'],
-      neighbor: '#eee8d8', neighborLine: 'rgba(148, 138, 118, 0.54)',
-      border: '#1f5550', ink: '#223638', accent: '#bd4a34', accent2: '#236e66', foliage: '#3e7355', blossom: '#e08d98',
-      contourMajor: 'rgba(34, 82, 76, 0.32)', contourMinor: 'rgba(46, 94, 88, 0.17)',
-      hypso: [
-        { m: 0, rgb: [224, 232, 212] },
-        { m: 320, rgb: [211, 222, 198] },
-        { m: 850, rgb: [222, 216, 188] },
-        { m: 1700, rgb: [204, 193, 164] },
-        { m: 2800, rgb: [232, 229, 220] },
-      ],
-    },
-    dark: {
-      seaTop: '#0d2021', seaMid: '#11292a', seaBot: '#0a1a1b',
-      pattern: 'rgba(128, 192, 188, 0.12)',
-      bathy: ['rgba(28, 70, 72, 0.26)', 'rgba(38, 92, 92, 0.32)', 'rgba(54, 116, 114, 0.38)'],
-      neighbor: '#152726', neighborLine: 'rgba(84, 132, 128, 0.40)',
-      border: '#66c2b8', ink: '#e8e4d8', accent: '#df6c53', accent2: '#53b8ac', foliage: '#4e916d', blossom: '#eb9aa6',
-      contourMajor: 'rgba(154, 214, 206, 0.30)', contourMinor: 'rgba(130, 190, 184, 0.16)',
-      hypso: [
-        { m: 0, rgb: [24, 54, 52] },
-        { m: 320, rgb: [32, 68, 63] },
-        { m: 850, rgb: [44, 80, 73] },
-        { m: 1700, rgb: [58, 94, 84] },
-        { m: 2800, rgb: [96, 128, 120] },
-      ],
-    },
-    landmarks: ['hanok', 'inkpeak', 'pine', 'pagoda', 'sakura', 'hanok', 'inkpeak', 'pine', 'pagoda', 'hanok', 'inkpeak', 'pine'],
-  },
-  shanshui: {
-    label: 'Seni 2D Shan-Shui · Peta Negara · Geser Kiri–Kanan',
-    seaPattern: 'ripples',
-    light: {
-      seaTop: '#d0e0dc', seaMid: '#dbe8e4', seaBot: '#c6d8d4',
-      pattern: 'rgba(38, 78, 70, 0.14)',
-      bathy: ['rgba(164, 198, 190, 0.34)', 'rgba(146, 184, 176, 0.42)', 'rgba(126, 170, 162, 0.46)'],
-      neighbor: '#efe9d8', neighborLine: 'rgba(152, 142, 120, 0.54)',
-      border: '#245244', ink: '#22352f', accent: '#b83f2c', accent2: '#376b5a', foliage: '#457053', blossom: '#d89c6a',
-      contourMajor: 'rgba(38, 78, 66, 0.32)', contourMinor: 'rgba(50, 90, 78, 0.17)',
-      hypso: [
-        { m: 0, rgb: [228, 232, 212] },
-        { m: 400, rgb: [215, 223, 200] },
-        { m: 1200, rgb: [223, 216, 188] },
-        { m: 2600, rgb: [206, 194, 168] },
-        { m: 4500, rgb: [238, 236, 228] },
-      ],
-    },
-    dark: {
-      seaTop: '#0d1f1c', seaMid: '#122824', seaBot: '#0a1917',
-      pattern: 'rgba(132, 188, 174, 0.12)',
-      bathy: ['rgba(28, 68, 60, 0.26)', 'rgba(38, 88, 78, 0.32)', 'rgba(52, 112, 98, 0.38)'],
-      neighbor: '#162722', neighborLine: 'rgba(84, 130, 114, 0.40)',
-      border: '#66bf9c', ink: '#e9e3d5', accent: '#dc624c', accent2: '#5cb494', foliage: '#4c8c68', blossom: '#e5a874',
-      contourMajor: 'rgba(162, 216, 196, 0.30)', contourMinor: 'rgba(136, 190, 172, 0.16)',
-      hypso: [
-        { m: 0, rgb: [24, 54, 46] },
-        { m: 400, rgb: [33, 68, 57] },
-        { m: 1200, rgb: [45, 82, 68] },
-        { m: 2600, rgb: [60, 96, 80] },
-        { m: 4500, rgb: [104, 136, 122] },
-      ],
-    },
-    landmarks: ['pagoda', 'karst', 'bamboo', 'greatwall', 'pine', 'pagoda', 'karst', 'bamboo', 'greatwall', 'karst', 'pagoda', 'pine'],
-  },
-  nusantara: {
-    label: 'Seni 2D Nusantara · Peta Negara · Geser Kiri–Kanan',
-    seaPattern: 'batik',
-    light: {
-      seaTop: '#c4e0de', seaMid: '#d1e8e5', seaBot: '#bbd8d6',
-      pattern: 'rgba(26, 92, 86, 0.15)',
-      bathy: ['rgba(146, 198, 194, 0.36)', 'rgba(126, 184, 180, 0.44)', 'rgba(104, 170, 166, 0.50)'],
-      neighbor: '#efe9d8', neighborLine: 'rgba(150, 138, 116, 0.54)',
-      border: '#195442', ink: '#26362e', accent: '#b45c2c', accent2: '#1f7a6c', foliage: '#35734b', blossom: '#d99a3c',
-      contourMajor: 'rgba(30, 84, 62, 0.34)', contourMinor: 'rgba(42, 96, 74, 0.18)',
-      hypso: [
-        { m: 0, rgb: [212, 230, 202] },
-        { m: 320, rgb: [197, 220, 186] },
-        { m: 900, rgb: [219, 218, 184] },
-        { m: 1850, rgb: [208, 192, 160] },
-        { m: 3200, rgb: [230, 224, 212] },
-      ],
-    },
-    dark: {
-      seaTop: '#0b201f', seaMid: '#0f2928', seaBot: '#091a1a',
-      pattern: 'rgba(110, 192, 184, 0.12)',
-      bathy: ['rgba(24, 72, 70, 0.28)', 'rgba(34, 94, 90, 0.34)', 'rgba(48, 118, 112, 0.40)'],
-      neighbor: '#142721', neighborLine: 'rgba(78, 128, 112, 0.40)',
-      border: '#5dc9a2', ink: '#ece5d6', accent: '#de8047', accent2: '#48b8a6', foliage: '#499966', blossom: '#ebb55a',
-      contourMajor: 'rgba(156, 220, 192, 0.32)', contourMinor: 'rgba(128, 194, 168, 0.17)',
-      hypso: [
-        { m: 0, rgb: [22, 56, 44] },
-        { m: 320, rgb: [30, 72, 55] },
-        { m: 900, rgb: [44, 86, 66] },
-        { m: 1850, rgb: [60, 98, 76] },
-        { m: 3200, rgb: [98, 128, 112] },
-      ],
-    },
-    landmarks: ['candi', 'volcano', 'palm', 'rumahadat', 'phinisi', 'candi', 'palm', 'volcano', 'rumahadat', 'phinisi', 'candi', 'palm'],
-  },
-  mekong: {
-    label: 'Seni 2D Stupa & Mekong · Peta Negara · Geser Kiri–Kanan',
-    seaPattern: 'batik',
-    light: {
-      seaTop: '#c9e0dc', seaMid: '#d5e8e4', seaBot: '#c0d9d5',
-      pattern: 'rgba(30, 88, 78, 0.14)',
-      bathy: ['rgba(150, 196, 188, 0.34)', 'rgba(132, 182, 174, 0.42)', 'rgba(112, 168, 160, 0.48)'],
-      neighbor: '#efe8d6', neighborLine: 'rgba(150, 138, 116, 0.54)',
-      border: '#1d5642', ink: '#26352c', accent: '#be8422', accent2: '#b34b30', foliage: '#3b754a', blossom: '#e2a93b',
-      contourMajor: 'rgba(34, 84, 62, 0.33)', contourMinor: 'rgba(46, 96, 74, 0.18)',
-      hypso: [
-        { m: 0, rgb: [215, 230, 202] },
-        { m: 300, rgb: [202, 221, 187] },
-        { m: 850, rgb: [226, 220, 186] },
-        { m: 1750, rgb: [212, 198, 164] },
-        { m: 3000, rgb: [232, 226, 214] },
-      ],
-    },
-    dark: {
-      seaTop: '#0b201d', seaMid: '#102925', seaBot: '#091a18',
-      pattern: 'rgba(122, 190, 174, 0.12)',
-      bathy: ['rgba(26, 70, 62, 0.28)', 'rgba(36, 92, 82, 0.34)', 'rgba(50, 114, 102, 0.40)'],
-      neighbor: '#142721', neighborLine: 'rgba(82, 128, 112, 0.40)',
-      border: '#63c69d', ink: '#eee6d4', accent: '#e5ae49', accent2: '#d96f52', foliage: '#4d9664', blossom: '#f0be5e',
-      contourMajor: 'rgba(164, 218, 192, 0.31)', contourMinor: 'rgba(136, 192, 168, 0.16)',
-      hypso: [
-        { m: 0, rgb: [23, 56, 44] },
-        { m: 300, rgb: [32, 70, 54] },
-        { m: 850, rgb: [46, 84, 65] },
-        { m: 1750, rgb: [62, 96, 75] },
-        { m: 3000, rgb: [100, 130, 112] },
-      ],
-    },
-    landmarks: ['wat', 'terraces', 'palm', 'stupa', 'inkpeak', 'wat', 'palm', 'terraces', 'stupa', 'palm', 'wat', 'stupa'],
-  },
-  silkroad: {
-    label: 'Seni 2D Jalur Sutra · Peta Negara · Geser Kiri–Kanan',
-    seaPattern: 'nautical',
-    light: {
-      seaTop: '#cfdce0', seaMid: '#dbe5e8', seaBot: '#c6d5da',
-      pattern: 'rgba(42, 78, 98, 0.14)',
-      bathy: ['rgba(160, 188, 198, 0.34)', 'rgba(142, 174, 186, 0.42)', 'rgba(122, 160, 174, 0.48)'],
-      neighbor: '#f0e9d8', neighborLine: 'rgba(154, 140, 116, 0.56)',
-      border: '#255568', ink: '#382c21', accent: '#246b8a', accent2: '#b8612a', foliage: '#4a6e4c', blossom: '#d49a3a',
-      contourMajor: 'rgba(84, 66, 44, 0.32)', contourMinor: 'rgba(98, 78, 54, 0.17)',
-      hypso: [
-        { m: 0, rgb: [224, 230, 206] },
-        { m: 450, rgb: [232, 224, 194] },
-        { m: 1200, rgb: [226, 211, 178] },
-        { m: 2400, rgb: [212, 191, 158] },
-        { m: 4200, rgb: [240, 236, 228] },
-      ],
-    },
-    dark: {
-      seaTop: '#0e1d22', seaMid: '#13252b', seaBot: '#0b181d',
-      pattern: 'rgba(130, 178, 196, 0.11)',
-      bathy: ['rgba(30, 64, 78, 0.28)', 'rgba(42, 84, 100, 0.34)', 'rgba(56, 108, 126, 0.40)'],
-      neighbor: '#182421', neighborLine: 'rgba(96, 126, 114, 0.40)',
-      border: '#68b9cc', ink: '#efe6d5', accent: '#4eb2cf', accent2: '#df8548', foliage: '#548c62', blossom: '#e8b354',
-      contourMajor: 'rgba(208, 192, 160, 0.30)', contourMinor: 'rgba(182, 166, 138, 0.16)',
-      hypso: [
-        { m: 0, rgb: [30, 54, 44] },
-        { m: 450, rgb: [42, 64, 52] },
-        { m: 1200, rgb: [56, 74, 59] },
-        { m: 2400, rgb: [74, 88, 71] },
-        { m: 4200, rgb: [118, 132, 122] },
-      ],
-    },
-    landmarks: ['iwan', 'himalaya', 'cypress', 'minaret', 'citadel', 'iwan', 'himalaya', 'cypress', 'minaret', 'himalaya', 'iwan', 'citadel'],
-  },
-  samarkand: {
-    label: 'Seni 2D Samarkand · Peta Negara · Geser Kiri–Kanan',
-    seaPattern: 'nautical',
-    light: {
-      seaTop: '#c8dfe0', seaMid: '#d5e7e8', seaBot: '#bed8da',
-      pattern: 'rgba(28, 92, 102, 0.14)',
-      bathy: ['rgba(150, 192, 196, 0.34)', 'rgba(130, 178, 184, 0.42)', 'rgba(110, 164, 170, 0.48)'],
-      neighbor: '#f0ead9', neighborLine: 'rgba(154, 140, 116, 0.56)',
-      border: '#1d6974', ink: '#342c22', accent: '#1b7f8c', accent2: '#bf7c26', foliage: '#4a7254', blossom: '#d9a13c',
-      contourMajor: 'rgba(78, 66, 46, 0.32)', contourMinor: 'rgba(92, 78, 56, 0.17)',
-      hypso: [
-        { m: 0, rgb: [232, 226, 199] },
-        { m: 450, rgb: [224, 217, 186] },
-        { m: 1300, rgb: [217, 203, 172] },
-        { m: 2600, rgb: [204, 188, 158] },
-        { m: 4400, rgb: [239, 236, 228] },
-      ],
-    },
-    dark: {
-      seaTop: '#0c1f22', seaMid: '#11282c', seaBot: '#09191c',
-      pattern: 'rgba(118, 188, 196, 0.11)',
-      bathy: ['rgba(26, 68, 76, 0.28)', 'rgba(38, 88, 98, 0.34)', 'rgba(52, 112, 124, 0.40)'],
-      neighbor: '#172524', neighborLine: 'rgba(90, 128, 124, 0.40)',
-      border: '#57c4cc', ink: '#f0e7d6', accent: '#42bfcc', accent2: '#e2a046', foliage: '#52906a', blossom: '#ecb85a',
-      contourMajor: 'rgba(196, 188, 158, 0.30)', contourMinor: 'rgba(170, 164, 138, 0.16)',
-      hypso: [
-        { m: 0, rgb: [33, 56, 49] },
-        { m: 450, rgb: [44, 67, 57] },
-        { m: 1300, rgb: [58, 78, 65] },
-        { m: 2600, rgb: [74, 90, 76] },
-        { m: 4400, rgb: [116, 134, 126] },
-      ],
-    },
-    landmarks: ['iwan', 'yurt', 'himalaya', 'minaret', 'cypress', 'yurt', 'iwan', 'himalaya', 'cypress', 'yurt', 'iwan', 'minaret'],
-  },
-  levant: {
-    label: 'Seni 2D Kartografi Timur Tengah · Peta Negara · Geser Kiri–Kanan',
-    seaPattern: 'nautical',
-    light: {
-      seaTop: '#c9dce2', seaMid: '#d6e5ea', seaBot: '#c0d5dc',
-      pattern: 'rgba(34, 78, 102, 0.15)',
-      bathy: ['rgba(154, 188, 200, 0.34)', 'rgba(136, 174, 188, 0.42)', 'rgba(116, 160, 176, 0.48)'],
-      neighbor: '#f1ead9', neighborLine: 'rgba(156, 140, 114, 0.56)',
-      border: '#25546e', ink: '#382a1e', accent: '#235c82', accent2: '#ba5e29', foliage: '#497349', blossom: '#d89b3b',
-      contourMajor: 'rgba(92, 68, 42, 0.31)', contourMinor: 'rgba(108, 82, 54, 0.16)',
-      hypso: [
-        { m: 0, rgb: [238, 228, 200] },
-        { m: 400, rgb: [232, 217, 184] },
-        { m: 1000, rgb: [222, 203, 169] },
-        { m: 2000, rgb: [208, 186, 152] },
-        { m: 3500, rgb: [234, 228, 216] },
-      ],
-    },
-    dark: {
-      seaTop: '#0d1d24', seaMid: '#12252e', seaBot: '#0a181e',
-      pattern: 'rgba(126, 178, 202, 0.11)',
-      bathy: ['rgba(28, 64, 82, 0.28)', 'rgba(40, 84, 106, 0.34)', 'rgba(54, 108, 132, 0.40)'],
-      neighbor: '#182422', neighborLine: 'rgba(96, 126, 118, 0.40)',
-      border: '#66b5d4', ink: '#f2e8d6', accent: '#53a9cf', accent2: '#e28347', foliage: '#549160', blossom: '#ebb556',
-      contourMajor: 'rgba(214, 192, 156, 0.30)', contourMinor: 'rgba(186, 166, 134, 0.16)',
-      hypso: [
-        { m: 0, rgb: [38, 56, 46] },
-        { m: 400, rgb: [49, 66, 54] },
-        { m: 1000, rgb: [62, 76, 61] },
-        { m: 2000, rgb: [78, 90, 72] },
-        { m: 3500, rgb: [116, 130, 118] },
-      ],
-    },
-    landmarks: ['archdome', 'dunes', 'palm', 'minaret', 'citadel', 'dunes', 'archdome', 'palm', 'minaret', 'dunes', 'archdome', 'citadel'],
-  },
-};
+function makeArtTheme(spec) {
+  const [seaTop, seaMid, seaBot, pattern, bathy, neighbor, neighborLine, border, ink, accent, accent2, foliage, blossom, contourMajor, contourMinor, hypsoRows] = spec;
+  return {
+    seaTop, seaMid, seaBot, pattern, bathy, neighbor, neighborLine,
+    border, ink, accent, accent2, foliage, blossom, contourMajor, contourMinor,
+    hypso: hypsoRows.map(([m, r, g, b]) => ({ m, rgb: [r, g, b] })),
+  };
+}
+
+const ART_PROFILE_ROWS = [
+  ['ukiyoe', 'Seni 2D Ukiyo-e · Peta Negara · Geser Kiri–Kanan', 'seigaiha',
+    ['#cadbe2', '#d5e4ea', '#c1d5de', 'rgba(34, 72, 98, 0.16)', ['rgba(155, 190, 206, 0.34)', 'rgba(136, 176, 196, 0.42)', 'rgba(112, 158, 182, 0.48)'], '#ede6d3', 'rgba(146, 134, 112, 0.55)', '#1e4258', '#1e3240', '#c4462e', '#275978', '#4a7554', '#e59ba4', 'rgba(36, 70, 92, 0.32)', 'rgba(44, 78, 98, 0.17)', [[0, 236, 229, 208], [350, 223, 224, 196], [950, 215, 208, 179], [1900, 199, 189, 161], [3200, 238, 236, 228]]],
+    ['#0d1d26', '#122530', '#0a1820', 'rgba(124, 178, 204, 0.12)', ['rgba(30, 66, 86, 0.28)', 'rgba(42, 86, 110, 0.34)', 'rgba(58, 110, 138, 0.38)'], '#16252c', 'rgba(84, 124, 146, 0.40)', '#6db5cf', '#e7dfd0', '#e0674c', '#5ea7c7', '#528f6a', '#f0a5b0', 'rgba(164, 210, 228, 0.30)', 'rgba(138, 186, 206, 0.16)', [[0, 27, 49, 58], [350, 35, 62, 70], [950, 46, 74, 80], [1900, 62, 88, 92], [3200, 108, 134, 142]]],
+    ['torii', 'castle', 'sakura', 'pagoda', 'pine', 'zenbridge', 'fuji', 'sakura', 'castle', 'pine', 'pagoda', 'torii']],
+  ['minhwa', 'Seni 2D Minhwa · Peta Negara · Geser Kiri–Kanan', 'ripples',
+    ['#c9ddde', '#d6e6e6', '#c2d7d9', 'rgba(34, 84, 84, 0.15)', ['rgba(154, 194, 194, 0.34)', 'rgba(134, 180, 182, 0.42)', 'rgba(114, 166, 168, 0.46)'], '#eee8d8', 'rgba(148, 138, 118, 0.54)', '#1f5550', '#223638', '#bd4a34', '#236e66', '#3e7355', '#e08d98', 'rgba(34, 82, 76, 0.32)', 'rgba(46, 94, 88, 0.17)', [[0, 224, 232, 212], [320, 211, 222, 198], [850, 222, 216, 188], [1700, 204, 193, 164], [2800, 232, 229, 220]]],
+    ['#0d2021', '#11292a', '#0a1a1b', 'rgba(128, 192, 188, 0.12)', ['rgba(28, 70, 72, 0.26)', 'rgba(38, 92, 92, 0.32)', 'rgba(54, 116, 114, 0.38)'], '#152726', 'rgba(84, 132, 128, 0.40)', '#66c2b8', '#e8e4d8', '#df6c53', '#53b8ac', '#4e916d', '#eb9aa6', 'rgba(154, 214, 206, 0.30)', 'rgba(130, 190, 184, 0.16)', [[0, 24, 54, 52], [320, 32, 68, 63], [850, 44, 80, 73], [1700, 58, 94, 84], [2800, 96, 128, 120]]],
+    ['hanok', 'inkpeak', 'pine', 'pagoda', 'sakura', 'hanok', 'inkpeak', 'pine', 'pagoda', 'hanok', 'inkpeak', 'pine']],
+  ['shanshui', 'Seni 2D Shan-Shui · Peta Negara · Geser Kiri–Kanan', 'ripples',
+    ['#d0e0dc', '#dbe8e4', '#c6d8d4', 'rgba(38, 78, 70, 0.14)', ['rgba(164, 198, 190, 0.34)', 'rgba(146, 184, 176, 0.42)', 'rgba(126, 170, 162, 0.46)'], '#efe9d8', 'rgba(152, 142, 120, 0.54)', '#245244', '#22352f', '#b83f2c', '#376b5a', '#457053', '#d89c6a', 'rgba(38, 78, 66, 0.32)', 'rgba(50, 90, 78, 0.17)', [[0, 228, 232, 212], [400, 215, 223, 200], [1200, 223, 216, 188], [2600, 206, 194, 168], [4500, 238, 236, 228]]],
+    ['#0d1f1c', '#122824', '#0a1917', 'rgba(132, 188, 174, 0.12)', ['rgba(28, 68, 60, 0.26)', 'rgba(38, 88, 78, 0.32)', 'rgba(52, 112, 98, 0.38)'], '#162722', 'rgba(84, 130, 114, 0.40)', '#66bf9c', '#e9e3d5', '#dc624c', '#5cb494', '#4c8c68', '#e5a874', 'rgba(162, 216, 196, 0.30)', 'rgba(136, 190, 172, 0.16)', [[0, 24, 54, 46], [400, 33, 68, 57], [1200, 45, 82, 68], [2600, 60, 96, 80], [4500, 104, 136, 122]]],
+    ['pagoda', 'karst', 'bamboo', 'greatwall', 'pine', 'pagoda', 'karst', 'bamboo', 'greatwall', 'karst', 'pagoda', 'pine']],
+  ['nusantara', 'Seni 2D Nusantara · Peta Negara · Geser Kiri–Kanan', 'batik',
+    ['#c4e0de', '#d1e8e5', '#bbd8d6', 'rgba(26, 92, 86, 0.15)', ['rgba(146, 198, 194, 0.36)', 'rgba(126, 184, 180, 0.44)', 'rgba(104, 170, 166, 0.50)'], '#efe9d8', 'rgba(150, 138, 116, 0.54)', '#195442', '#26362e', '#b45c2c', '#1f7a6c', '#35734b', '#d99a3c', 'rgba(30, 84, 62, 0.34)', 'rgba(42, 96, 74, 0.18)', [[0, 212, 230, 202], [320, 197, 220, 186], [900, 219, 218, 184], [1850, 208, 192, 160], [3200, 230, 224, 212]]],
+    ['#0b201f', '#0f2928', '#091a1a', 'rgba(110, 192, 184, 0.12)', ['rgba(24, 72, 70, 0.28)', 'rgba(34, 94, 90, 0.34)', 'rgba(48, 118, 112, 0.40)'], '#142721', 'rgba(78, 128, 112, 0.40)', '#5dc9a2', '#ece5d6', '#de8047', '#48b8a6', '#499966', '#ebb55a', 'rgba(156, 220, 192, 0.32)', 'rgba(128, 194, 168, 0.17)', [[0, 22, 56, 44], [320, 30, 72, 55], [900, 44, 86, 66], [1850, 60, 98, 76], [3200, 98, 128, 112]]],
+    ['candi', 'volcano', 'palm', 'rumahadat', 'phinisi', 'candi', 'palm', 'volcano', 'rumahadat', 'phinisi', 'candi', 'palm']],
+  ['mekong', 'Seni 2D Stupa & Mekong · Peta Negara · Geser Kiri–Kanan', 'batik',
+    ['#c9e0dc', '#d5e8e4', '#c0d9d5', 'rgba(30, 88, 78, 0.14)', ['rgba(150, 196, 188, 0.34)', 'rgba(132, 182, 174, 0.42)', 'rgba(112, 168, 160, 0.48)'], '#efe8d6', 'rgba(150, 138, 116, 0.54)', '#1d5642', '#26352c', '#be8422', '#b34b30', '#3b754a', '#e2a93b', 'rgba(34, 84, 62, 0.33)', 'rgba(46, 96, 74, 0.18)', [[0, 215, 230, 202], [300, 202, 221, 187], [850, 226, 220, 186], [1750, 212, 198, 164], [3000, 232, 226, 214]]],
+    ['#0b201d', '#102925', '#091a18', 'rgba(122, 190, 174, 0.12)', ['rgba(26, 70, 62, 0.28)', 'rgba(36, 92, 82, 0.34)', 'rgba(50, 114, 102, 0.40)'], '#142721', 'rgba(82, 128, 112, 0.40)', '#63c69d', '#eee6d4', '#e5ae49', '#d96f52', '#4d9664', '#f0be5e', 'rgba(164, 218, 192, 0.31)', 'rgba(136, 192, 168, 0.16)', [[0, 23, 56, 44], [300, 32, 70, 54], [850, 46, 84, 65], [1750, 62, 96, 75], [3000, 100, 130, 112]]],
+    ['wat', 'terraces', 'palm', 'stupa', 'inkpeak', 'wat', 'palm', 'terraces', 'stupa', 'palm', 'wat', 'stupa']],
+  ['silkroad', 'Seni 2D Jalur Sutra · Peta Negara · Geser Kiri–Kanan', 'nautical',
+    ['#cfdce0', '#dbe5e8', '#c6d5da', 'rgba(42, 78, 98, 0.14)', ['rgba(160, 188, 198, 0.34)', 'rgba(142, 174, 186, 0.42)', 'rgba(122, 160, 174, 0.48)'], '#f0e9d8', 'rgba(154, 140, 116, 0.56)', '#255568', '#382c21', '#246b8a', '#b8612a', '#4a6e4c', '#d49a3a', 'rgba(84, 66, 44, 0.32)', 'rgba(98, 78, 54, 0.17)', [[0, 224, 230, 206], [450, 232, 224, 194], [1200, 226, 211, 178], [2400, 212, 191, 158], [4200, 240, 236, 228]]],
+    ['#0e1d22', '#13252b', '#0b181d', 'rgba(130, 178, 196, 0.11)', ['rgba(30, 64, 78, 0.28)', 'rgba(42, 84, 100, 0.34)', 'rgba(56, 108, 126, 0.40)'], '#182421', 'rgba(96, 126, 114, 0.40)', '#68b9cc', '#efe6d5', '#4eb2cf', '#df8548', '#548c62', '#e8b354', 'rgba(208, 192, 160, 0.30)', 'rgba(182, 166, 138, 0.16)', [[0, 30, 54, 44], [450, 42, 64, 52], [1200, 56, 74, 59], [2400, 74, 88, 71], [4200, 118, 132, 122]]],
+    ['iwan', 'himalaya', 'cypress', 'minaret', 'citadel', 'iwan', 'himalaya', 'cypress', 'minaret', 'himalaya', 'iwan', 'citadel']],
+  ['samarkand', 'Seni 2D Samarkand · Peta Negara · Geser Kiri–Kanan', 'nautical',
+    ['#c8dfe0', '#d5e7e8', '#bed8da', 'rgba(28, 92, 102, 0.14)', ['rgba(150, 192, 196, 0.34)', 'rgba(130, 178, 184, 0.42)', 'rgba(110, 164, 170, 0.48)'], '#f0ead9', 'rgba(154, 140, 116, 0.56)', '#1d6974', '#342c22', '#1b7f8c', '#bf7c26', '#4a7254', '#d9a13c', 'rgba(78, 66, 46, 0.32)', 'rgba(92, 78, 56, 0.17)', [[0, 232, 226, 199], [450, 224, 217, 186], [1300, 217, 203, 172], [2600, 204, 188, 158], [4400, 239, 236, 228]]],
+    ['#0c1f22', '#11282c', '#09191c', 'rgba(118, 188, 196, 0.11)', ['rgba(26, 68, 76, 0.28)', 'rgba(38, 88, 98, 0.34)', 'rgba(52, 112, 124, 0.40)'], '#172524', 'rgba(90, 128, 124, 0.40)', '#57c4cc', '#f0e7d6', '#42bfcc', '#e2a046', '#52906a', '#ecb85a', 'rgba(196, 188, 158, 0.30)', 'rgba(170, 164, 138, 0.16)', [[0, 33, 56, 49], [450, 44, 67, 57], [1300, 58, 78, 65], [2600, 74, 90, 76], [4400, 116, 134, 126]]],
+    ['iwan', 'yurt', 'himalaya', 'minaret', 'cypress', 'yurt', 'iwan', 'himalaya', 'cypress', 'yurt', 'iwan', 'minaret']],
+  ['levant', 'Seni 2D Kartografi Timur Tengah · Peta Negara · Geser Kiri–Kanan', 'nautical',
+    ['#c9dce2', '#d6e5ea', '#c0d5dc', 'rgba(34, 78, 102, 0.15)', ['rgba(154, 188, 200, 0.34)', 'rgba(136, 174, 188, 0.42)', 'rgba(116, 160, 176, 0.48)'], '#f1ead9', 'rgba(156, 140, 114, 0.56)', '#25546e', '#382a1e', '#235c82', '#ba5e29', '#497349', '#d89b3b', 'rgba(92, 68, 42, 0.31)', 'rgba(108, 82, 54, 0.16)', [[0, 238, 228, 200], [400, 232, 217, 184], [1000, 222, 203, 169], [2000, 208, 186, 152], [3500, 234, 228, 216]]],
+    ['#0d1d24', '#12252e', '#0a181e', 'rgba(126, 178, 202, 0.11)', ['rgba(28, 64, 82, 0.28)', 'rgba(40, 84, 106, 0.34)', 'rgba(54, 108, 132, 0.40)'], '#182422', 'rgba(96, 126, 118, 0.40)', '#66b5d4', '#f2e8d6', '#53a9cf', '#e28347', '#549160', '#ebb556', 'rgba(214, 192, 156, 0.30)', 'rgba(186, 166, 134, 0.16)', [[0, 38, 56, 46], [400, 49, 66, 54], [1000, 62, 76, 61], [2000, 78, 90, 72], [3500, 116, 130, 118]]],
+    ['archdome', 'dunes', 'palm', 'minaret', 'citadel', 'dunes', 'archdome', 'palm', 'minaret', 'dunes', 'archdome', 'citadel']],
+];
+
+const ART_PROFILES = Object.fromEntries(ART_PROFILE_ROWS.map(([id, label, seaPattern, light, dark, landmarks]) => [
+  id,
+  { label, seaPattern, light: makeArtTheme(light), dark: makeArtTheme(dark), landmarks },
+]));
 
 export function getCountrySceneryTheme(countryId = '', region = '') {
   return getCountryWorldSpec(countryId, region).art || 'silkroad';
@@ -616,16 +382,15 @@ function loadCartographyData() {
 }
 
 // PRINCIPAL-AXIS LANDSCAPE PROJECTION & CRISP VECTOR CONTOUR EXTRACTION
-function buildCountryProjection(record) {
+function computePrincipalParts(polygons) {
   const parts = [];
   let maxArea = 0;
-  for (const poly of record.polygons) {
+  for (const poly of polygons) {
     const ring = poly.outer;
     let a2 = 0, sx = 0, sy = 0;
     for (let i = 0; i < ring.length; i++) {
       const [lon, lat] = ring[i];
-      sx += lon;
-      sy += lat;
+      sx += lon; sy += lat;
       if (i > 0) a2 += ring[i - 1][0] * lat - lon * ring[i - 1][1];
     }
     const area = Math.abs(a2) * 0.5;
@@ -633,44 +398,35 @@ function buildCountryProjection(record) {
     parts.push({ ring, area, cx: sx / ring.length, cy: sy / ring.length });
   }
   const mainParts = parts.filter(p => p.area >= maxArea * 0.03);
-  const chosen = mainParts.length ? mainParts : parts;
+  return mainParts.length ? mainParts : parts;
+}
 
+function buildCountryProjection(record) {
+  const chosen = computePrincipalParts(record.polygons);
   let wSum = 0, meanLon = 0, meanLat = 0;
   for (const p of chosen) {
     const w = Math.max(p.area, 1e-4);
-    wSum += w;
-    meanLon += p.cx * w;
-    meanLat += p.cy * w;
+    wSum += w; meanLon += p.cx * w; meanLat += p.cy * w;
   }
-  meanLon /= wSum || 1;
-  meanLat /= wSum || 1;
+  meanLon /= wSum || 1; meanLat /= wSum || 1;
   const cosLat = Math.max(0.35, Math.cos((meanLat * Math.PI) / 180));
 
   let sXX = 0, sYY = 0, sXY = 0, count = 0;
   for (const p of chosen) {
     for (const [lon, lat] of p.ring) {
-      const lx = (lon - meanLon) * cosLat;
-      const ly = -(lat - meanLat);
-      sXX += lx * lx;
-      sYY += ly * ly;
-      sXY += lx * ly;
-      count += 1;
+      const lx = (lon - meanLon) * cosLat, ly = -(lat - meanLat);
+      sXX += lx * lx; sYY += ly * ly; sXY += lx * ly; count += 1;
     }
   }
   let theta = count > 2 ? 0.5 * Math.atan2(2 * sXY, sXX - sYY) : 0;
   while (theta > Math.PI / 2) theta -= Math.PI;
   while (theta < -Math.PI / 2) theta += Math.PI;
   const maxRot = (72 * Math.PI) / 180;
-  if (theta > maxRot) theta = maxRot;
-  if (theta < -maxRot) theta = -maxRot;
+  theta = Math.max(-maxRot, Math.min(maxRot, theta));
 
-  const cosT = Math.cos(-theta);
-  const sinT = Math.sin(-theta);
-
+  const cosT = Math.cos(-theta), sinT = Math.sin(-theta);
   const toUV = (lon, lat) => {
-    const uLon = unwrapLongitude(lon, meanLon);
-    const lx = (uLon - meanLon) * cosLat;
-    const ly = -(lat - meanLat);
+    const lx = (unwrapLongitude(lon, meanLon) - meanLon) * cosLat, ly = -(lat - meanLat);
     return [lx * cosT - ly * sinT, lx * sinT + ly * cosT];
   };
 
@@ -678,33 +434,18 @@ function buildCountryProjection(record) {
   for (const p of chosen) {
     for (const [lon, lat] of p.ring) {
       const [u, v] = toUV(lon, lat);
-      if (u < uMin) uMin = u;
-      if (u > uMax) uMax = u;
-      if (v < vMin) vMin = v;
-      if (v > vMax) vMax = v;
+      if (u < uMin) uMin = u; if (u > uMax) uMax = u;
+      if (v < vMin) vMin = v; if (v > vMax) vMax = v;
     }
   }
-
-  const uSpan = Math.max(0.06, uMax - uMin);
-  const uMid = (uMin + uMax) * 0.5;
-  const vMid = (vMin + vMax) * 0.5;
-  const scale = 3500 / uSpan;
-  const worldCenterX = PANORAMA_W * 0.5;
-  const worldCenterY = PANORAMA_H * 0.5;
-
-  const projectWorld = (lon, lat) => {
-    const [u, v] = toUV(lon, lat);
-    return [worldCenterX + (u - uMid) * scale, worldCenterY + (v - vMid) * scale];
-  };
-
+  const uMid = (uMin + uMax) * 0.5, vMid = (vMin + vMax) * 0.5;
+  const scale = 3500 / Math.max(0.06, uMax - uMin);
+  const worldCenterX = PANORAMA_W * 0.5, worldCenterY = PANORAMA_H * 0.5;
+  const projectWorld = (lon, lat) => { const [u, v] = toUV(lon, lat); return [worldCenterX + (u - uMid) * scale, worldCenterY + (v - vMid) * scale]; };
   const unprojectWorld = (wx, wy) => {
-    const u = (wx - worldCenterX) / scale + uMid;
-    const v = (wy - worldCenterY) / scale + vMid;
-    const lx = u * cosT + v * sinT;
-    const ly = -u * sinT + v * cosT;
-    return [meanLon + lx / cosLat, meanLat - ly];
+    const u = (wx - worldCenterX) / scale + uMid, v = (wy - worldCenterY) / scale + vMid;
+    return [meanLon + (u * cosT + v * sinT) / cosLat, meanLat - (-u * sinT + v * cosT)];
   };
-
   return { meanLon, meanLat, cosLat, theta, scale, kmPerPx: 111.32 / scale, projectWorld, unprojectWorld };
 }
 
@@ -726,7 +467,7 @@ function evalHypsoRgb(meters, stops) {
   return stops[stops.length - 1].rgb;
 }
 
-function extractContours(grid, cols, rows, levels, x0, y0, cellW, cellH) {
+function extractContours({ grid, cols, rows, levels, x0, y0, cellW, cellH }) {
   const out = [];
   for (let li = 0; li < levels.length; li++) {
     const level = levels[li];
@@ -778,94 +519,74 @@ function extractContours(grid, cols, rows, levels, x0, y0, cellW, cellH) {
   return out;
 }
 
-function buildElevationLayers(proj, sampleElev, profile) {
-  const padY = 260;
-  const cols = 138;
-  const rows = 54;
-  const x0 = 0;
-  const y0 = -padY;
-  const totalW = PANORAMA_W;
-  const totalH = PANORAMA_H + padY * 2;
-  const cellW = totalW / (cols - 1);
-  const cellH = totalH / (rows - 1);
+function averageNeighborCell(grid, cols, rows, r, c) {
+  let sum = 0;
+  let n = 0;
+  for (let dr = -1; dr <= 1; dr++) {
+    const rr = r + dr;
+    if (rr < 0 || rr >= rows) continue;
+    for (let dc = -1; dc <= 1; dc++) {
+      const cc = c + dc;
+      if (cc < 0 || cc >= cols) continue;
+      sum += grid[rr * cols + cc];
+      n += 1;
+    }
+  }
+  return sum / n;
+}
 
+function sampleAndSmoothElevation(proj, sampleElev, { cols, rows, x0, y0, cellW, cellH }) {
   const grid = new Float32Array(cols * rows);
-  let minE = Infinity;
-  let maxE = -Infinity;
+  let minE = Infinity, maxE = -Infinity;
   for (let r = 0; r < rows; r++) {
     const wy = y0 + r * cellH;
     for (let c = 0; c < cols; c++) {
-      const wx = x0 + c * cellW;
-      const [lon, lat] = proj.unprojectWorld(wx, wy);
+      const [lon, lat] = proj.unprojectWorld(x0 + c * cellW, wy);
       const elev = Math.max(0, sampleElev(lon, lat));
       grid[r * cols + c] = elev;
       if (elev < minE) minE = elev;
       if (elev > maxE) maxE = elev;
     }
   }
-
   const tmp = new Float32Array(cols * rows);
   for (let pass = 0; pass < 2; pass++) {
     for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        let sum = 0, n = 0;
-        for (let dr = -1; dr <= 1; dr++) {
-          const rr = r + dr;
-          if (rr < 0 || rr >= rows) continue;
-          for (let dc = -1; dc <= 1; dc++) {
-            const cc = c + dc;
-            if (cc < 0 || cc >= cols) continue;
-            sum += grid[rr * cols + cc];
-            n += 1;
-          }
-        }
-        tmp[r * cols + c] = sum / n;
-      }
+      for (let c = 0; c < cols; c++) tmp[r * cols + c] = averageNeighborCell(grid, cols, rows, r, c);
     }
     grid.set(tmp);
   }
+  return { grid, minE, maxE };
+}
 
-  const makeFillCanvas = stops => {
-    const cv = document.createElement('canvas');
-    cv.width = cols;
-    cv.height = rows;
-    const cx = cv.getContext('2d');
-    const img = cx.createImageData(cols, rows);
-    const data = img.data;
-    for (let i = 0; i < grid.length; i++) {
-      const [r, g, b] = evalHypsoRgb(grid[i], stops);
-      const off = i * 4;
-      data[off] = r;
-      data[off + 1] = g;
-      data[off + 2] = b;
-      data[off + 3] = 255;
-    }
-    cx.putImageData(img, 0, 0);
-    return cv;
-  };
-
-  const span = Math.max(100, maxE - minE);
-  let step = 250;
-  if (span < 350) step = 60;
-  else if (span < 900) step = 150;
-  else if (span < 2000) step = 300;
-  else if (span < 3800) step = 500;
-  else step = 750;
-
-  const levels = [];
-  const startLevel = Math.max(step, Math.ceil(minE / step) * step);
-  for (let lv = startLevel; lv < maxE - step * 0.25 && levels.length < 10; lv += step) {
-    levels.push(lv);
+function makeHypsoCanvas(grid, cols, rows, stops) {
+  const cv = document.createElement('canvas');
+  cv.width = cols; cv.height = rows;
+  const cx = cv.getContext('2d');
+  const img = cx.createImageData(cols, rows);
+  const data = img.data;
+  for (let i = 0; i < grid.length; i++) {
+    const [r, g, b] = evalHypsoRgb(grid[i], stops);
+    const off = i * 4;
+    data[off] = r; data[off + 1] = g; data[off + 2] = b; data[off + 3] = 255;
   }
+  cx.putImageData(img, 0, 0);
+  return cv;
+}
 
+function buildElevationLayers(proj, sampleElev, profile) {
+  const padY = 260, cols = 138, rows = 54, x0 = 0, y0 = -padY;
+  const totalW = PANORAMA_W, totalH = PANORAMA_H + padY * 2;
+  const cellW = totalW / (cols - 1), cellH = totalH / (rows - 1);
+  const { grid, minE, maxE } = sampleAndSmoothElevation(proj, sampleElev, { cols, rows, x0, y0, cellW, cellH });
+  const span = Math.max(100, maxE - minE);
+  const step = span < 350 ? 60 : span < 900 ? 150 : span < 2000 ? 300 : span < 3800 ? 500 : 750;
+  const levels = [];
+  for (let lv = Math.max(step, Math.ceil(minE / step) * step); lv < maxE - step * 0.25 && levels.length < 10; lv += step) levels.push(lv);
   return {
-    x0,
-    y0,
-    totalW,
-    totalH,
-    lightFill: makeFillCanvas(profile.light.hypso),
-    darkFill: makeFillCanvas(profile.dark.hypso),
-    contours: extractContours(grid, cols, rows, levels, x0, y0, cellW, cellH),
+    x0, y0, totalW, totalH,
+    lightFill: makeHypsoCanvas(grid, cols, rows, profile.light.hypso),
+    darkFill: makeHypsoCanvas(grid, cols, rows, profile.dark.hypso),
+    contours: extractContours({ grid, cols, rows, levels, x0, y0, cellW, cellH }),
     isFlat: span < 160,
   };
 }
@@ -1381,383 +1102,245 @@ export function attachZoomPanoramaController(host, {
   const ro = new ResizeObserver(resizeCanvases);
   ro.observe(host);
 
-  function renderStaticMap(vw, vh, dpr, scrollX, dark) {
-    if (!mapCacheCtx) return;
-    const ctx = mapCacheCtx;
-    const pal = dark ? profile.dark : profile.light;
-    const yScale = vh / PANORAMA_H;
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // 1. Cultural palette sea base + traditional 2D sea wave line-art
-    const seaGrad = ctx.createLinearGradient(0, 0, 0, vh);
-    seaGrad.addColorStop(0, pal.seaTop);
-    seaGrad.addColorStop(0.52, pal.seaMid);
-    seaGrad.addColorStop(1, pal.seaBot);
-    ctx.fillStyle = seaGrad;
-    ctx.fillRect(0, 0, vw, vh);
-
-    drawSeaPattern(ctx, vw, vh, scrollX, profile.seaPattern, pal.pattern);
-
-    if (!scene) return;
-
-    const { proj, targetPath, neighborItems, contextPath, elevLayers, riverPts } = scene;
-
-    // Enter world transform for vector geographic shapes
-    ctx.save();
-    ctx.translate(-scrollX, 0);
-    ctx.scale(1, yScale);
-
-    // 2. Bathymetric coastal ripples
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    const widths = [34, 18, 7];
-    for (let i = 0; i < widths.length; i++) {
-      ctx.strokeStyle = pal.bathy[i];
-      ctx.lineWidth = widths[i];
-      ctx.stroke(targetPath);
-    }
-
-    // 3. Geographic Lat/Lon Graticule
-    const gStep = chooseGraticuleStep(proj.kmPerPx);
-    const lonStart = Math.floor((scene.gMinLon - 4) / gStep) * gStep;
-    const lonEnd = Math.ceil((scene.gMaxLon + 4) / gStep) * gStep;
-    const latStart = Math.floor((scene.gMinLat - 4) / gStep) * gStep;
-    const latEnd = Math.ceil((scene.gMaxLat + 4) / gStep) * gStep;
-
-    ctx.save();
-    ctx.strokeStyle = dark ? 'rgba(138, 188, 174, 0.09)' : 'rgba(36, 72, 64, 0.08)';
-    ctx.lineWidth = 0.85;
-    ctx.beginPath();
-    for (let lon = lonStart; lon <= lonEnd; lon += gStep) {
-      const [x1, y1] = proj.projectWorld(lon, latStart);
-      const [x2, y2] = proj.projectWorld(lon, latEnd);
-      ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-    }
-    for (let lat = latStart; lat <= latEnd; lat += gStep) {
-      const [x1, y1] = proj.projectWorld(lonStart, lat);
-      const [x2, y2] = proj.projectWorld(lonEnd, lat);
-      ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-    }
-    ctx.stroke();
-    ctx.restore();
-
-    // 4. Context landmasses & neighboring Asian countries
-    ctx.fillStyle = pal.neighbor;
-    ctx.strokeStyle = pal.neighborLine;
-    ctx.lineWidth = 1.1;
-    ctx.fill(contextPath);
-    ctx.stroke(contextPath);
-
-    for (const nb of neighborItems) {
-      ctx.fillStyle = pal.neighbor;
-      ctx.fill(nb.path);
-      ctx.strokeStyle = pal.neighborLine;
-      ctx.lineWidth = 1.15;
-      ctx.setLineDash([4, 4]);
-      ctx.stroke(nb.path);
-      ctx.setLineDash([]);
-    }
-
-    // 5. HERO TARGET COUNTRY — Soft lift shadow + cultural hypsometric fill + meandering valley river + contours
-    ctx.save();
-    ctx.shadowColor = dark ? 'rgba(3, 12, 9, 0.55)' : 'rgba(28, 42, 34, 0.18)';
-    ctx.shadowBlur = 16;
-    ctx.shadowOffsetY = 4;
-    ctx.fillStyle = dark ? '#1d3c32' : '#e4dec6';
-    ctx.fill(targetPath);
-    ctx.restore();
-
-    ctx.save();
-    ctx.clip(targetPath);
-
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(
-      dark ? elevLayers.darkFill : elevLayers.lightFill,
-      elevLayers.x0,
-      elevLayers.y0,
-      elevLayers.totalW,
-      elevLayers.totalH,
-    );
-
-    // 5a. Meandering illustrated river & lush oasis valley greenery (banishes flat empty beige!)
+  function drawStaticRiverAndContours(ctx, { riverPts, elevLayers, targetPath }, pal, dark) {
     if (riverPts && riverPts.length > 2) {
       const traceRiver = () => {
         ctx.beginPath();
         ctx.moveTo(riverPts[0][0], riverPts[0][1]);
         for (let i = 1; i < riverPts.length - 1; i++) {
-          const mx = (riverPts[i][0] + riverPts[i + 1][0]) * 0.5;
-          const my = (riverPts[i][1] + riverPts[i + 1][1]) * 0.5;
-          ctx.quadraticCurveTo(riverPts[i][0], riverPts[i][1], mx, my);
+          ctx.quadraticCurveTo(riverPts[i][0], riverPts[i][1], (riverPts[i][0] + riverPts[i + 1][0]) * 0.5, (riverPts[i][1] + riverPts[i + 1][1]) * 0.5);
         }
       };
-      // Soft green fertile riverbank wash
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      traceRiver();
-      ctx.strokeStyle = dark ? 'rgba(54, 108, 78, 0.24)' : 'rgba(136, 174, 124, 0.24)';
-      ctx.lineWidth = 46;
-      ctx.stroke();
-
-      // River water channel + crisp shore banks + bright water highlight
-      traceRiver();
-      ctx.strokeStyle = dark ? 'rgba(24, 72, 84, 0.72)' : 'rgba(62, 134, 152, 0.52)';
-      ctx.lineWidth = 10.5;
-      ctx.stroke();
-      traceRiver();
-      ctx.strokeStyle = dark ? 'rgba(72, 154, 174, 0.62)' : 'rgba(116, 188, 204, 0.68)';
-      ctx.lineWidth = 5.5;
-      ctx.stroke();
-      traceRiver();
-      ctx.strokeStyle = dark ? 'rgba(180, 232, 240, 0.28)' : 'rgba(248, 252, 250, 0.58)';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (const [style, w] of [
+        [dark ? 'rgba(54, 108, 78, 0.24)' : 'rgba(136, 174, 124, 0.24)', 46],
+        [dark ? 'rgba(24, 72, 84, 0.72)' : 'rgba(62, 134, 152, 0.52)', 10.5],
+        [dark ? 'rgba(72, 154, 174, 0.62)' : 'rgba(116, 188, 204, 0.68)', 5.5],
+        [dark ? 'rgba(180, 232, 240, 0.28)' : 'rgba(248, 252, 250, 0.58)', 1.4],
+      ]) { traceRiver(); ctx.strokeStyle = style; ctx.lineWidth = w; ctx.stroke(); }
     }
-
-    // 5b. Crisp HiDPI Vector Marching-Squares Topographic Contours
     for (const c of elevLayers.contours) {
       ctx.beginPath();
       const segs = c.segments;
-      for (let i = 0; i < segs.length; i += 2) {
-        ctx.moveTo(segs[i][0], segs[i][1]);
-        ctx.lineTo(segs[i + 1][0], segs[i + 1][1]);
-      }
+      for (let i = 0; i < segs.length; i += 2) { ctx.moveTo(segs[i][0], segs[i][1]); ctx.lineTo(segs[i + 1][0], segs[i + 1][1]); }
       ctx.strokeStyle = c.isMajor ? pal.contourMajor : pal.contourMinor;
       ctx.lineWidth = c.isMajor ? 1.3 : 0.78;
       ctx.stroke();
     }
-
     if (elevLayers.isFlat) {
       for (const ring of [{ w: 24, a: dark ? 0.14 : 0.12 }, { w: 48, a: dark ? 0.09 : 0.08 }]) {
         ctx.strokeStyle = dark ? `rgba(148, 208, 184, ${ring.a})` : `rgba(38, 86, 68, ${ring.a})`;
-        ctx.lineWidth = ring.w;
-        ctx.stroke(targetPath);
+        ctx.lineWidth = ring.w; ctx.stroke(targetPath);
       }
     }
-
-    // Crisp inner coastline woodblock highlight
     ctx.strokeStyle = dark ? 'rgba(176, 232, 212, 0.18)' : 'rgba(255, 253, 244, 0.58)';
-    ctx.lineWidth = 4.2;
-    ctx.stroke(targetPath);
+    ctx.lineWidth = 4.2; ctx.stroke(targetPath);
+  }
 
-    ctx.restore();
-
-    // Crisp editorial cultural ink border around target country
-    ctx.strokeStyle = pal.border;
-    ctx.lineWidth = 2.2;
-    ctx.stroke(targetPath);
-
-    ctx.restore(); // Exit world transform -> draw crisp 1:1 terrain clusters, hero landmarks & typography!
-
-    // 6a. Organic rolling hills, orchard groves, tiny hamlets & steppe grass filling out the land naturally
-    for (const cl of scene.placedClusters || []) {
-      const sx = cl.x - scrollX;
-      if (sx < -80 || sx > vw + 80) continue;
-      drawTerrainCluster(ctx, cl.kind, sx, cl.y * yScale, cl.scale, pal, dark);
-    }
-
-    // 6b. Hand-Crafted Fine-Line 2D Cultural Architecture & Wonders with editorial serif nameplates
-    for (const item of scene.placedLandmarks || []) {
-      const sx = item.x - scrollX;
-      if (sx < -120 || sx > vw + 120) continue;
-      drawCulturalLandmark(ctx, item.kind, sx, item.y * yScale, item.scale, pal, dark, item.label);
-    }
-
-    // 7. Subtle Washi / Cotton Paper Print Grain Overlay
-    if (paperPattern) {
-      ctx.save();
-      ctx.globalAlpha = dark ? 0.25 : 0.45;
-      ctx.fillStyle = paperPattern;
-      ctx.fillRect(0, 0, vw, vh);
-      ctx.restore();
-    }
-
-    // 8. Neighbor country labels, Capital star marker & Top coordinate ticks
+  function drawStaticWorldGeo(ctx, pal, dark, scrollX, yScale) {
+    const { proj, targetPath, neighborItems, contextPath, elevLayers } = scene;
+    ctx.save(); ctx.translate(-scrollX, 0); ctx.scale(1, yScale);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const widths = [34, 18, 7];
+    for (let i = 0; i < widths.length; i++) { ctx.strokeStyle = pal.bathy[i]; ctx.lineWidth = widths[i]; ctx.stroke(targetPath); }
+    const gStep = chooseGraticuleStep(proj.kmPerPx);
+    const lonStart = Math.floor((scene.gMinLon - 4) / gStep) * gStep, lonEnd = Math.ceil((scene.gMaxLon + 4) / gStep) * gStep;
+    const latStart = Math.floor((scene.gMinLat - 4) / gStep) * gStep, latEnd = Math.ceil((scene.gMaxLat + 4) / gStep) * gStep;
     ctx.save();
-    ctx.font = '700 10.5px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.strokeStyle = dark ? 'rgba(138, 188, 174, 0.09)' : 'rgba(36, 72, 64, 0.08)'; ctx.lineWidth = 0.85; ctx.beginPath();
+    for (let lon = lonStart; lon <= lonEnd; lon += gStep) { const [x1, y1] = proj.projectWorld(lon, latStart); const [x2, y2] = proj.projectWorld(lon, latEnd); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
+    for (let lat = latStart; lat <= latEnd; lat += gStep) { const [x1, y1] = proj.projectWorld(lonStart, lat); const [x2, y2] = proj.projectWorld(lonEnd, lat); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
+    ctx.stroke(); ctx.restore();
+    ctx.fillStyle = pal.neighbor; ctx.strokeStyle = pal.neighborLine; ctx.lineWidth = 1.1; ctx.fill(contextPath); ctx.stroke(contextPath);
     for (const nb of neighborItems) {
-      const sx = nb.lx - scrollX;
-      const sy = nb.ly * yScale;
+      ctx.fillStyle = pal.neighbor; ctx.fill(nb.path);
+      ctx.strokeStyle = pal.neighborLine; ctx.lineWidth = 1.15; ctx.setLineDash([4, 4]); ctx.stroke(nb.path); ctx.setLineDash([]);
+    }
+    ctx.save();
+    ctx.shadowColor = dark ? 'rgba(3, 12, 9, 0.55)' : 'rgba(28, 42, 34, 0.18)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+    ctx.fillStyle = dark ? '#1d3c32' : '#e4dec6'; ctx.fill(targetPath); ctx.restore();
+    ctx.save(); ctx.clip(targetPath);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(dark ? elevLayers.darkFill : elevLayers.lightFill, elevLayers.x0, elevLayers.y0, elevLayers.totalW, elevLayers.totalH);
+    drawStaticRiverAndContours(ctx, scene, pal, dark);
+    ctx.restore();
+    ctx.strokeStyle = pal.border; ctx.lineWidth = 2.2; ctx.stroke(targetPath);
+    ctx.restore();
+  }
+
+  function drawStaticMapLabels(ctx, pal, dark, { vw, vh, scrollX, yScale }) {
+    const { proj, neighborItems } = scene;
+    ctx.save();
+    ctx.font = '700 10.5px "Plus Jakarta Sans", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const nb of neighborItems) {
+      const sx = nb.lx - scrollX, sy = nb.ly * yScale;
       if (sx < 40 || sx > vw - 40 || sy < 24 || sy > vh - 46) continue;
       ctx.fillStyle = dark ? 'rgba(154, 190, 178, 0.48)' : 'rgba(98, 90, 74, 0.58)';
       ctx.fillText(nb.name, sx, sy);
     }
-
-    const capSX = scene.capX - scrollX;
-    const capSY = scene.capY * yScale;
+    const capSX = scene.capX - scrollX, capSY = scene.capY * yScale;
     if (scene.capitalLabel && capSX > 24 && capSX < vw - 24 && capSY > 24 && capSY < vh - 44) {
-      ctx.beginPath();
-      ctx.arc(capSX, capSY, 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = pal.accent;
-      ctx.fill();
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = dark ? '#0d1f1a' : '#faf4e4';
-      ctx.stroke();
-
-      ctx.font = '700 10px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      const tx = capSX + 9;
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = dark ? 'rgba(13, 31, 26, 0.84)' : 'rgba(246, 241, 228, 0.90)';
-      ctx.strokeText(scene.capitalLabel, tx, capSY);
-      ctx.fillStyle = dark ? '#f5e4bc' : pal.ink;
-      ctx.fillText(scene.capitalLabel, tx, capSY);
+      ctx.beginPath(); ctx.arc(capSX, capSY, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = pal.accent; ctx.fill();
+      ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? '#0d1f1a' : '#faf4e4'; ctx.stroke();
+      ctx.font = '700 10px "Plus Jakarta Sans", system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3; ctx.strokeStyle = dark ? 'rgba(13, 31, 26, 0.84)' : 'rgba(246, 241, 228, 0.90)';
+      ctx.strokeText(scene.capitalLabel, capSX + 9, capSY);
+      ctx.fillStyle = dark ? '#f5e4bc' : pal.ink; ctx.fillText(scene.capitalLabel, capSX + 9, capSY);
     }
-
-    ctx.font = '600 9.5px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
+    ctx.font = '600 9.5px "Plus Jakarta Sans", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     ctx.fillStyle = dark ? 'rgba(160, 200, 186, 0.44)' : 'rgba(46, 72, 64, 0.50)';
     for (let x = 90; x < vw - 60; x += 220) {
       const [lon, lat] = proj.unprojectWorld(scrollX + x, 24 / yScale);
-      if (Number.isFinite(lon) && Number.isFinite(lat)) {
-        ctx.fillText(`${formatCoordTick(lat, true)} · ${formatCoordTick(lon, false)}`, x, 9);
-      }
+      if (Number.isFinite(lon) && Number.isFinite(lat)) ctx.fillText(`${formatCoordTick(lat, true)} · ${formatCoordTick(lon, false)}`, x, 9);
     }
     ctx.restore();
   }
 
-  // Silky 60fps living ambient motion layer (soaring birds, drifting sakura/wind ribbons/leaves, river glints & sunlit sweeps)
-  function renderAmbientLife(vw, vh, dpr, scrollX, dark) {
-    if (!mapCanvas || !mapCtx) return;
-    mapCtx.setTransform(1, 0, 0, 1, 0, 0);
-    mapCtx.drawImage(mapCacheCanvas, 0, 0);
-    if (reducedMotion || !scene) return;
+  function renderStaticMap(vw, vh, dpr, scrollX, dark) {
+    if (!mapCacheCtx) return;
+    const ctx = mapCacheCtx, pal = dark ? profile.dark : profile.light, yScale = vh / PANORAMA_H;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const seaGrad = ctx.createLinearGradient(0, 0, 0, vh);
+    seaGrad.addColorStop(0, pal.seaTop); seaGrad.addColorStop(0.52, pal.seaMid); seaGrad.addColorStop(1, pal.seaBot);
+    ctx.fillStyle = seaGrad; ctx.fillRect(0, 0, vw, vh);
+    drawSeaPattern(ctx, vw, vh, scrollX, profile.seaPattern, pal.pattern);
+    if (!scene) return;
+    drawStaticWorldGeo(ctx, pal, dark, scrollX, yScale);
+    for (const cl of scene.placedClusters || []) {
+      const sx = cl.x - scrollX;
+      if (sx < -80 || sx > vw + 80) continue;
+      drawTerrainCluster(ctx, { kind: cl.kind, cx: sx, cy: cl.y * yScale, scale: cl.scale, pal, dark });
+    }
+    for (const item of scene.placedLandmarks || []) {
+      const sx = item.x - scrollX;
+      if (sx < -120 || sx > vw + 120) continue;
+      drawCulturalLandmark(ctx, { kind: item.kind, cx: sx, cy: item.y * yScale, scale: item.scale, pal, dark, label: item.label });
+    }
+    if (paperPattern) { ctx.save(); ctx.globalAlpha = dark ? 0.25 : 0.45; ctx.fillStyle = paperPattern; ctx.fillRect(0, 0, vw, vh); ctx.restore(); }
+    drawStaticMapLabels(ctx, pal, dark, { vw, vh, scrollX, yScale });
+  }
 
-    const pal = dark ? profile.dark : profile.light;
-    const yScale = vh / PANORAMA_H;
-    mapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // 1. Soft drifting high-altitude sunlight / cloud-shadow sweep (subtle atmospheric depth)
+  function drawAmbientEnvironment(vw, vh, scrollX, yScale, dark) {
     for (let s = 0; s < 2; s++) {
-      const wx = ((elapsed * (14 + s * 6) + s * 1380) % (PANORAMA_W + 600)) - 300;
-      const sx = wx - scrollX;
+      const sx = ((elapsed * (14 + s * 6) + s * 1380) % (PANORAMA_W + 600)) - 300 - scrollX;
       if (sx < -360 || sx > vw + 360) continue;
       const sy = (0.28 + s * 0.44) * vh;
       const grad = mapCtx.createRadialGradient(sx, sy, 20, sx, sy, 240);
-      if (dark) {
-        grad.addColorStop(0, 'rgba(130, 196, 178, 0.045)');
-        grad.addColorStop(1, 'rgba(130, 196, 178, 0)');
-      } else {
-        grad.addColorStop(0, 'rgba(255, 250, 232, 0.22)');
-        grad.addColorStop(1, 'rgba(255, 250, 232, 0)');
-      }
-      mapCtx.fillStyle = grad;
-      mapCtx.beginPath();
-      mapCtx.ellipse(sx, sy, 260, 110, -0.18, 0, Math.PI * 2);
-      mapCtx.fill();
+      grad.addColorStop(0, dark ? 'rgba(130, 196, 178, 0.045)' : 'rgba(255, 250, 232, 0.22)');
+      grad.addColorStop(1, dark ? 'rgba(130, 196, 178, 0)' : 'rgba(255, 250, 232, 0)');
+      mapCtx.fillStyle = grad; mapCtx.beginPath(); mapCtx.ellipse(sx, sy, 260, 110, -0.18, 0, Math.PI * 2); mapCtx.fill();
     }
-
-    // 2. Shimmering animated water glints along the winding scenic river
     if (scene.riverPts && scene.riverPts.length > 2) {
       mapCtx.strokeStyle = dark ? 'rgba(210, 244, 248, 0.44)' : 'rgba(255, 254, 248, 0.78)';
-      mapCtx.lineWidth = 1.4;
-      mapCtx.lineCap = 'round';
+      mapCtx.lineWidth = 1.4; mapCtx.lineCap = 'round';
       for (let i = 0; i < scene.riverPts.length - 1; i++) {
-        const [x1, y1] = scene.riverPts[i];
-        const [x2, y2] = scene.riverPts[i + 1];
+        const [x1, y1] = scene.riverPts[i], [x2, y2] = scene.riverPts[i + 1];
         const t = (elapsed * 0.28 + i * 0.37) % 1;
         const gx = x1 + (x2 - x1) * t - scrollX;
         if (gx < -30 || gx > vw + 30) continue;
         const gy = (y1 + (y2 - y1) * t) * yScale;
-        const pulse = Math.sin(t * Math.PI);
-        mapCtx.globalAlpha = pulse * 0.7;
-        mapCtx.beginPath();
-        mapCtx.moveTo(gx - 6, gy);
-        mapCtx.lineTo(gx + 6, gy);
-        mapCtx.stroke();
+        mapCtx.globalAlpha = Math.sin(t * Math.PI) * 0.7;
+        mapCtx.beginPath(); mapCtx.moveTo(gx - 6, gy); mapCtx.lineTo(gx + 6, gy); mapCtx.stroke();
       }
       mapCtx.globalAlpha = 1;
     }
-
-    // 3. Rising gentle steam wisps over Onsen & Volcano landmarks
     for (const item of scene.placedLandmarks || []) {
       if (item.kind !== 'onsen' && item.kind !== 'volcano') continue;
-      const sx = item.x - scrollX;
-      if (sx < -60 || sx > vw + 60) continue;
+      const sx = item.x - scrollX; if (sx < -60 || sx > vw + 60) continue;
       const sy = item.y * yScale;
-      mapCtx.strokeStyle = dark ? 'rgba(214, 238, 234, 0.34)' : 'rgba(255, 253, 246, 0.68)';
-      mapCtx.lineWidth = 1.6;
+      mapCtx.strokeStyle = dark ? 'rgba(214, 238, 234, 0.34)' : 'rgba(255, 253, 246, 0.68)'; mapCtx.lineWidth = 1.6;
       for (let w = 0; w < 2; w++) {
         const p = (elapsed * 0.42 + w * 0.5) % 1;
         const ox = sx + (item.kind === 'onsen' ? 16 : 0) + Math.sin(elapsed * 1.8 + w * 2) * 5;
         const oy = sy - (item.kind === 'onsen' ? 4 : 26) - p * 26;
         mapCtx.globalAlpha = Math.sin(p * Math.PI) * 0.65;
-        mapCtx.beginPath();
-        mapCtx.arc(ox, oy, 4 + p * 6, 0, Math.PI * 2);
-        mapCtx.stroke();
+        mapCtx.beginPath(); mapCtx.arc(ox, oy, 4 + p * 6, 0, Math.PI * 2); mapCtx.stroke();
       }
       mapCtx.globalAlpha = 1;
     }
+  }
 
-    // 4. Cultural drifting ambient particles (Sakura petals / Silk Road golden wind ribbons / Tropical leaves)
+  function renderAmbientLife(vw, vh, dpr, scrollX, dark) {
+    if (!mapCanvas || !mapCtx) return;
+    mapCtx.setTransform(1, 0, 0, 1, 0, 0); mapCtx.drawImage(mapCacheCanvas, 0, 0);
+    if (reducedMotion || !scene) return;
+    const pal = dark ? profile.dark : profile.light, yScale = vh / PANORAMA_H;
+    mapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawAmbientEnvironment(vw, vh, scrollX, yScale, dark);
     const isBlossom = artKey === 'ukiyoe' || artKey === 'minhwa';
     const isWind = artKey === 'silkroad' || artKey === 'samarkand' || artKey === 'levant';
     for (const m of ambientMotes) {
-      const wx = (m.x + elapsed * m.vx) % PANORAMA_W;
-      const sx = wx - scrollX;
+      const sx = ((m.x + elapsed * m.vx) % PANORAMA_W) - scrollX;
       if (sx < -40 || sx > vw + 40) continue;
       const sy = ((m.yRatio * vh + elapsed * m.vy + Math.sin(elapsed * 1.4 + m.phase) * 10) % vh + vh) % vh;
-      if (isBlossom) {
-        mapCtx.save();
-        mapCtx.translate(sx, sy);
-        mapCtx.rotate(elapsed * 1.2 + m.phase);
-        mapCtx.fillStyle = pal.blossom;
-        mapCtx.globalAlpha = dark ? 0.58 : 0.72;
-        mapCtx.beginPath();
-        mapCtx.ellipse(0, 0, m.size * 1.25, m.size * 0.65, 0, 0, Math.PI * 2);
-        mapCtx.fill();
-        mapCtx.restore();
-      } else if (isWind) {
+      if (isWind) {
         const wave = Math.sin(elapsed * 1.5 + m.phase) * 4;
-        mapCtx.strokeStyle = dark ? 'rgba(232, 210, 158, 0.22)' : 'rgba(182, 134, 72, 0.24)';
-        mapCtx.lineWidth = 1.1;
-        mapCtx.beginPath();
-        mapCtx.moveTo(sx - 16, sy);
-        mapCtx.quadraticCurveTo(sx, sy - 4 + wave, sx + 16, sy + wave * 0.4);
-        mapCtx.stroke();
+        mapCtx.strokeStyle = dark ? 'rgba(232, 210, 158, 0.22)' : 'rgba(182, 134, 72, 0.24)'; mapCtx.lineWidth = 1.1;
+        mapCtx.beginPath(); mapCtx.moveTo(sx - 16, sy); mapCtx.quadraticCurveTo(sx, sy - 4 + wave, sx + 16, sy + wave * 0.4); mapCtx.stroke();
       } else {
-        mapCtx.save();
-        mapCtx.translate(sx, sy);
-        mapCtx.rotate(elapsed * 0.9 + m.phase);
-        mapCtx.fillStyle = pal.foliage;
-        mapCtx.globalAlpha = dark ? 0.42 : 0.46;
-        mapCtx.beginPath();
-        mapCtx.ellipse(0, 0, m.size * 1.3, m.size * 0.52, 0, 0, Math.PI * 2);
-        mapCtx.fill();
+        mapCtx.save(); mapCtx.translate(sx, sy); mapCtx.rotate(elapsed * (isBlossom ? 1.2 : 0.9) + m.phase);
+        mapCtx.fillStyle = isBlossom ? pal.blossom : pal.foliage;
+        mapCtx.globalAlpha = isBlossom ? (dark ? 0.58 : 0.72) : (dark ? 0.42 : 0.46);
+        mapCtx.beginPath(); mapCtx.ellipse(0, 0, m.size * (isBlossom ? 1.25 : 1.3), m.size * (isBlossom ? 0.65 : 0.52), 0, 0, Math.PI * 2); mapCtx.fill();
         mapCtx.restore();
       }
     }
-
-    // 5. Graceful soaring ink birds gliding across the valleys
-    mapCtx.strokeStyle = dark ? 'rgba(220, 236, 228, 0.58)' : 'rgba(42, 56, 52, 0.55)';
-    mapCtx.lineWidth = 1.15;
-    mapCtx.lineCap = 'round';
+    mapCtx.strokeStyle = dark ? 'rgba(220, 236, 228, 0.58)' : 'rgba(42, 56, 52, 0.55)'; mapCtx.lineWidth = 1.15; mapCtx.lineCap = 'round';
     for (const b of ambientBirds) {
-      const wx = (b.baseX + elapsed * b.speed) % (PANORAMA_W + 140) - 70;
-      const sx = wx - scrollX;
+      const sx = ((b.baseX + elapsed * b.speed) % (PANORAMA_W + 140) - 70) - scrollX;
       if (sx < -40 || sx > vw + 40) continue;
       const sy = b.yRatio * vh + Math.sin(elapsed * 0.9 + b.phase) * 14;
-      const flap = Math.sin(elapsed * 5.2 + b.phase) * 3.2 * b.scale;
-      const w = 6.5 * b.scale;
-      mapCtx.beginPath();
-      mapCtx.moveTo(sx - w, sy - flap);
+      const flap = Math.sin(elapsed * 5.2 + b.phase) * 3.2 * b.scale, w = 6.5 * b.scale;
+      mapCtx.beginPath(); mapCtx.moveTo(sx - w, sy - flap);
       mapCtx.quadraticCurveTo(sx - w * 0.45, sy - 2.6 * b.scale, sx, sy);
-      mapCtx.quadraticCurveTo(sx + w * 0.45, sy - 2.6 * b.scale, sx + w, sy - flap);
-      mapCtx.stroke();
+      mapCtx.quadraticCurveTo(sx + w * 0.45, sy - 2.6 * b.scale, sx + w, sy - flap); mapCtx.stroke();
+    }
+  }
+
+  function drawFogCloudWall(vw, vh, dpr, scrollX, dark) {
+    if (!cloudCanvas || !cloudCtx) return;
+    cloudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cloudCtx.clearRect(0, 0, vw, vh);
+    const screenFrontier = frontierX - scrollX;
+    if (screenFrontier >= vw + 280) return;
+    const fogStart = screenFrontier - 72, fogSolid = screenFrontier + 185;
+    const fogGrad = cloudCtx.createLinearGradient(fogStart, 0, fogSolid, 0);
+    if (dark) {
+      fogGrad.addColorStop(0, 'rgba(12, 29, 24, 0)'); fogGrad.addColorStop(0.45, 'rgba(15, 36, 29, 0.72)'); fogGrad.addColorStop(1, 'rgba(11, 28, 22, 0.88)');
+    } else {
+      fogGrad.addColorStop(0, 'rgba(246, 242, 232, 0)'); fogGrad.addColorStop(0.45, 'rgba(245, 241, 230, 0.74)'); fogGrad.addColorStop(1, 'rgba(239, 235, 222, 0.88)');
+    }
+    cloudCtx.fillStyle = fogGrad; cloudCtx.fillRect(Math.max(0, fogStart), 0, vw - Math.max(0, fogStart) + 4, vh);
+    const drawLobe = (cx, cy, rad, alpha) => {
+      const grad = cloudCtx.createRadialGradient(cx - rad * 0.18, cy - rad * 0.28, rad * 0.08, cx, cy, rad);
+      if (dark) {
+        grad.addColorStop(0, `rgba(126, 168, 154, ${(0.34 * alpha).toFixed(3)})`);
+        grad.addColorStop(0.55, `rgba(38, 74, 63, ${(0.36 * alpha).toFixed(3)})`); grad.addColorStop(1, 'rgba(11, 28, 22, 0)');
+      } else {
+        grad.addColorStop(0, `rgba(255, 254, 250, ${(0.94 * alpha).toFixed(3)})`);
+        grad.addColorStop(0.58, `rgba(244, 240, 229, ${(0.76 * alpha).toFixed(3)})`); grad.addColorStop(1, 'rgba(236, 232, 220, 0)');
+      }
+      cloudCtx.fillStyle = grad; cloudCtx.beginPath(); cloudCtx.arc(cx, cy, rad, 0, Math.PI * 2); cloudCtx.fill();
+    };
+    for (const pf of cloudPuffs) {
+      if (pf.x < frontierX - 55) continue;
+      const sx = pf.x + (reducedMotion ? 0 : Math.sin(elapsed * pf.speed + pf.phase) * 18) - scrollX;
+      const rx = pf.r * 1.65; if (sx < -rx * 1.4 || sx > vw + rx * 1.4) continue;
+      const sy = pf.yRatio * vh + (reducedMotion ? 0 : Math.cos(elapsed * pf.speed * 0.75 + pf.phase) * 5);
+      const edgeAlpha = Math.max(0, Math.min(1, (pf.x - (frontierX - 55)) / 145));
+      cloudCtx.save(); cloudCtx.translate(sx, sy); cloudCtx.scale(1.42, 0.76);
+      drawLobe(-pf.r * 0.44, pf.r * 0.10, pf.r * 0.78, edgeAlpha);
+      drawLobe(pf.r * 0.46, pf.r * 0.12, pf.r * 0.74, edgeAlpha);
+      drawLobe(0, -pf.r * 0.08, pf.r * 0.96, edgeAlpha);
+      cloudCtx.restore();
     }
   }
 
   function tick(now) {
     if (disposed) return;
     const dt = Math.min(0.05, Math.max(0.004, (now - lastNow) / 1000));
-    lastNow = now;
-    elapsed += dt;
-
+    lastNow = now; elapsed += dt;
     if (isDriving) {
       const t = Math.min(1, (now - driveStart) / 680);
       const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1765,92 +1348,15 @@ export function attachZoomPanoramaController(host, {
       placeCruiser(curLen, driveDir);
       if (t >= 1) isDriving = false;
     }
-
     frontierX += (targetFrontierX - frontierX) * (reducedMotion ? 1 : 1 - Math.exp(-3.4 * dt));
-
-    const vw = host.clientWidth || 1;
-    const vh = host.clientHeight || 1;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const scrollX = scroller.scrollLeft;
-    const dark = isDarkNow();
-
-    if (
-      mapDirty ||
-      Math.abs(scrollX - lastDrawScroll) > 0.25 ||
-      dark !== lastDrawDark ||
-      vw !== lastDrawW ||
-      vh !== lastDrawH
-    ) {
+    const vw = host.clientWidth || 1, vh = host.clientHeight || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), scrollX = scroller.scrollLeft, dark = isDarkNow();
+    if (mapDirty || Math.abs(scrollX - lastDrawScroll) > 0.25 || dark !== lastDrawDark || vw !== lastDrawW || vh !== lastDrawH) {
       renderStaticMap(vw, vh, dpr, scrollX, dark);
-      mapDirty = false;
-      lastDrawScroll = scrollX;
-      lastDrawDark = dark;
-      lastDrawW = vw;
-      lastDrawH = vh;
+      mapDirty = false; lastDrawScroll = scrollX; lastDrawDark = dark; lastDrawW = vw; lastDrawH = vh;
     }
-
     renderAmbientLife(vw, vh, dpr, scrollX, dark);
-
-    // Render Volumetric Progressive Fog-of-War Cloud Wall over locked stops (Pos 02..10 unveil step-by-step!)
-    if (cloudCanvas && cloudCtx) {
-      cloudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cloudCtx.clearRect(0, 0, vw, vh);
-
-      const screenFrontier = frontierX - scrollX;
-      if (screenFrontier < vw + 280) {
-        const fogStart = screenFrontier - 72;
-        const fogSolid = screenFrontier + 185;
-        const fogGrad = cloudCtx.createLinearGradient(fogStart, 0, fogSolid, 0);
-        if (dark) {
-          fogGrad.addColorStop(0, 'rgba(12, 29, 24, 0)');
-          fogGrad.addColorStop(0.45, 'rgba(15, 36, 29, 0.72)');
-          fogGrad.addColorStop(1, 'rgba(11, 28, 22, 0.88)');
-        } else {
-          fogGrad.addColorStop(0, 'rgba(246, 242, 232, 0)');
-          fogGrad.addColorStop(0.45, 'rgba(245, 241, 230, 0.74)');
-          fogGrad.addColorStop(1, 'rgba(239, 235, 222, 0.88)');
-        }
-        cloudCtx.fillStyle = fogGrad;
-        cloudCtx.fillRect(Math.max(0, fogStart), 0, vw - Math.max(0, fogStart) + 4, vh);
-
-        const drawLobe = (cx, cy, rad, alpha) => {
-          const grad = cloudCtx.createRadialGradient(cx - rad * 0.18, cy - rad * 0.28, rad * 0.08, cx, cy, rad);
-          if (dark) {
-            grad.addColorStop(0, `rgba(126, 168, 154, ${(0.34 * alpha).toFixed(3)})`);
-            grad.addColorStop(0.55, `rgba(38, 74, 63, ${(0.36 * alpha).toFixed(3)})`);
-            grad.addColorStop(1, 'rgba(11, 28, 22, 0)');
-          } else {
-            grad.addColorStop(0, `rgba(255, 254, 250, ${(0.94 * alpha).toFixed(3)})`);
-            grad.addColorStop(0.58, `rgba(244, 240, 229, ${(0.76 * alpha).toFixed(3)})`);
-            grad.addColorStop(1, 'rgba(236, 232, 220, 0)');
-          }
-          cloudCtx.fillStyle = grad;
-          cloudCtx.beginPath();
-          cloudCtx.arc(cx, cy, rad, 0, Math.PI * 2);
-          cloudCtx.fill();
-        };
-
-        for (const pf of cloudPuffs) {
-          if (pf.x < frontierX - 55) continue;
-          const drift = reducedMotion ? 0 : Math.sin(elapsed * pf.speed + pf.phase) * 18;
-          const sx = pf.x + drift - scrollX;
-          const rx = pf.r * 1.65;
-          if (sx < -rx * 1.4 || sx > vw + rx * 1.4) continue;
-          const sy = pf.yRatio * vh + (reducedMotion ? 0 : Math.cos(elapsed * pf.speed * 0.75 + pf.phase) * 5);
-          const edgeAlpha = Math.max(0, Math.min(1, (pf.x - (frontierX - 55)) / 145));
-
-          cloudCtx.save();
-          cloudCtx.translate(sx, sy);
-          cloudCtx.scale(1.42, 0.76);
-          const rad = pf.r;
-          drawLobe(-rad * 0.44, rad * 0.10, rad * 0.78, edgeAlpha);
-          drawLobe(rad * 0.46, rad * 0.12, rad * 0.74, edgeAlpha);
-          drawLobe(0, -rad * 0.08, rad * 0.96, edgeAlpha);
-          cloudCtx.restore();
-        }
-      }
-    }
-
+    drawFogCloudWall(vw, vh, dpr, scrollX, dark);
     rafId = requestAnimationFrame(tick);
   }
 

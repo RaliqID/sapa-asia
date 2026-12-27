@@ -48,6 +48,12 @@ const routes = new Map([
   ['/landing/dashboard-learning.mjs', ['dashboard-learning.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-basics.mjs', ['dashboard-basics.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-quest.mjs', ['dashboard-quest.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/quest-data.mjs', ['quest-data.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/quest-stop-builder.mjs', ['quest-stop-builder.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/quest-views.mjs', ['quest-views.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/quest-play-views.mjs', ['quest-play-views.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/quest-maps.mjs', ['quest-maps.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/quest-events.mjs', ['quest-events.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/quest-daily.mjs', ['quest-daily.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/quest-tactile.mjs', ['quest-tactile.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/quest-scenery.mjs', ['quest-scenery.mjs', 'text/javascript; charset=utf-8']],
@@ -266,6 +272,10 @@ async function serveProfileJsonRoute(pathname, method, response) {
   return true;
 }
 
+function isCompressibleContentType(contentType) {
+  return /^(?:text\/(?:css|javascript)|application\/(?:json|geo\+json|javascript)|image\/svg\+xml)/i.test(contentType);
+}
+
 async function serveStaticPreviewRoute(pathname, request, response) {
   const photo = profilePhotoPath.exec(pathname)?.[1];
   const countryPhoto = countryPhotoPath.exec(pathname)?.[1];
@@ -280,11 +290,15 @@ async function serveStaticPreviewRoute(pathname, request, response) {
         : (mgAsset ? [mgAsset[1], mgMime] : routes.get(pathname)));
   if (!route) { response.writeHead(404).end(); return; }
   const [file, contentType] = route;
+  const isStrictAtlas = pathname === '/assets/geo/asia-admin0.geojson';
   let encoding = 'identity';
-  if (pathname === '/assets/geo/asia-admin0.geojson') {
+  if (isStrictAtlas) {
     response.setHeader('Vary', 'Accept-Encoding');
     encoding = atlasEncoding(request.headers['accept-encoding']);
     if (!encoding) { response.writeHead(406).end(); return; }
+  } else if (isCompressibleContentType(contentType)) {
+    response.setHeader('Vary', 'Accept-Encoding');
+    encoding = atlasEncoding(request.headers['accept-encoding']) === 'gzip' ? 'gzip' : 'identity';
   }
   try {
     let body = await readFile(new URL(file, import.meta.url));
@@ -292,7 +306,7 @@ async function serveStaticPreviewRoute(pathname, request, response) {
       const googleClientId = await resolveGoogleClientId();
       if (googleClientId) body = Buffer.from(injectGoogleClientId(body.toString('utf8'), googleClientId), 'utf8');
     }
-    if (encoding === 'gzip') {
+    if (encoding === 'gzip' && (isStrictAtlas || body.length >= 1024)) {
       body = await compress(body, { level: 4 });
       response.setHeader('Content-Encoding', 'gzip');
     }
