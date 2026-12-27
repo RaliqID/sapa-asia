@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "BHR",
-  "summary": "Lihat benteng di atas situs pelabuhan Dilmun, lalu dekati segel-segel kecil yang dipamerkan di Museum Nasional Bahrain.",
+  "summary": "Di pesisir utara Bahrain, benteng batu Qal’at al-Bahrain berdiri di atas lapisan ibu kota pelabuhan kuno Dilmun. Kenali segel cap di Museum Nasional Bahrain dan sapaan pagi Arab.",
+  "identity": {
+    "capital": {
+      "value": "Manama",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Dinar Bahrain",
+      "code": "BHD",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Arab",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 50.554816,
+      "lat": 26.055972,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Qal’at al-Bahrain",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Manama",
-      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+      "sourceId": "s1",
+      "sourceName": "Bahrain National Portal",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain",
+      "sourceQuote": "Capital city of Bahrain: Manama."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Arab",
-      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+      "sourceId": "s1",
+      "sourceName": "Bahrain National Portal",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain",
+      "sourceQuote": "Official language: Arabic."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Dinar Bahrain (BHD)",
-      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain"
+      "sourceId": "s1",
+      "sourceName": "Bahrain National Portal",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain",
+      "sourceQuote": "National currency: Bahraini Dinar (BHD)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Qal’at al-Bahrain — Pelabuhan Kuno dan Ibu Kota Dilmun, UNESCO 2005",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1192",
+      "sourceQuote": "Qal'at al-Bahrain – Ancient Harbour and Capital of Dilmun inscribed on the World Heritage List in 2005."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "1,60 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bh",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 1,603,260 total population for Bahrain."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "800 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bh",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 800 sq. km land area for Bahrain."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Benteng di atas lapisan kota",
-      "body": "Di Qal’at al-Bahrain, benteng Portugis berdiri di atas gundukan yang terbentuk dari banyak lapisan hunian. Sisa dinding rendah di area penggalian memperlihatkan bagian kota yang lebih tua. UNESCO mengaitkan situs ini dengan ibu kota dan pelabuhan kuno Dilmun.",
+      "body": "Di tepi pantai utara Pulau Bahrain, berdiri megah benteng batu Qal’at al-Bahrain yang menghadap perairan Teluk. Namun benteng abad ke-16 di puncaknya hanyalah babak termuda dari sejarah tempat ini: di bawahnya terhampar gundukan arkeologi buatan (tell) setinggi dua belas meter yang terbentuk dari tumpukan lapisan kota selama lebih dari empat ribu tahun.\n\nHasil penggalian arkeologi menyingkap tembok kota kuno, jalan lurus, dermaga pelabuhan, gudang penyimpanan kurma, dan bangunan publik yang dihuni terus-menerus sejak sekitar 2300 SM. UNESCO mengaitkan Qal’at al-Bahrain dengan pelabuhan utama sekaligus ibu kota Peradaban Dilmun—penghubung dagang strategis antara Mesopotamia dan Lembah Indus pada Zaman Perunggu.\n\nMenyusuri dinding rendah penggalian di sekitar parit benteng sambil memandang kebun palem dan garis langit Manama membantu membaca panjangnya sejarah maritim kepulauan Bahrain.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/1192",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Qal'at al-Bahrain is an archaeological tell revealing continuous human occupation from around 2300 BCE to the 16th century."
     },
     {
       "id": "budaya",
       "title": "Detail kecil pada segel Dilmun",
-      "body": "Kunjungi Hall of Dilmun di Museum Nasional Bahrain. Koleksinya mencakup segel cap, hasil penggalian permukiman Saar, dan gerabah Dilmun. Segel-segel kecil mengundang pengunjung untuk melihat motifnya dari dekat setelah membaca sejarah pelabuhan dari sisa bangunan.",
+      "body": "Setelah membaca lapisan fondasi Qal’at al-Bahrain di lapangan, langkah berikutnya ialah mengunjungi Hall of Dilmun di Museum Nasional Bahrain yang berdiri anggun di tepi laut Kota Manama. Menurut Otoritas Kebudayaan dan Kepurbakalaan Bahrain, galeri ini menyusun kisah kehidupan sehari-hari masyarakat Dilmun lewat temuan penggalian Qal’at al-Bahrain dan permukiman kuno Saar.\n\nSalah satu koleksi paling memikat ialah deretan segel cap bundar berukuran sebesar koin yang diukir pada batu lunak steatit. Bagian punggungnya berbentuk kubah beralur tiga garis dan empat lingkaran bertitik, sedangkan permukaan capnya memahat adegan antelop, perahu layar, pohon kurma, serta sosok manusia yang menandai kepemilikan barang dagangan.\n\nPenemuan segel Dilmun hingga jauh ke Irak dan pesisir barat India membuktikan betapa luasnya jaringan pelayaran dan standar dagang maritim penduduk Bahrain ribuan tahun silam.",
+      "sourceId": "s3",
+      "sourceName": "Bahrain Authority for Culture and Antiquities",
       "sourceUrl": "https://culture.gov.bh/en/authority/cultural_sites/BahrainNationalMuseum/HallofDilmun/",
-      "sourceName": "Bahrain Authority for Culture and Antiquities"
+      "sourceQuote": "The Hall of Dilmun at the Bahrain National Museum displays distinctive circular steatite Dilmun stamp seals, Saar artifacts, and Bronze Age pottery."
     },
     {
       "id": "frasa",
       "title": "Sapaan pagi sebelum masuk museum",
-      "body": "Saat menyapa petugas museum di pagi hari, “ṣabāḥ al-khayr” berarti “selamat pagi”. Ungkapan ini bisa dipakai sebelum bertanya di mana ruang pamer Dilmun.",
-      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "body": "Ketika melangkah masuk ke halaman depan Museum Nasional Bahrain pada pagi hari yang cerah, sapa petugas penerima tamu dengan “Ṣabāḥ al-khayr” (صباح الخير) yang berarti selamat pagi dalam bahasa Arab. Panduan Bahasa Arab University of Montana mencatat jawaban manis yang lazim diberikan tuan rumah ialah “Ṣabāḥ an-nūr” (pagi yang bercahaya).\n\nUntuk menyapa pada siang atau sore hari di kawasan Qal’at al-Bahrain maupun pasar Manama, gunakan “Masāʾ al-khayr” (selamat sore) atau salam universal “As-salāmu ʿalaykum”. Sesudah petugas menunjukkan arah ruang pamer Hall of Dilmun atau kurator menjelaskan ukiran segel steatit, ucapkan “Shukran” (شكرًا, terima kasih).\n\nJika hendak meminta izin bertanya arah atau menanyakan harga suvenir gerabah di museum, buka dengan “Law samaḥt” (لو سمحت, permisi) lalu lanjutkan “Ayna qāʿat Dilmūn?” (di mana ruang Dilmun?).",
+      "sourceId": "s4",
       "sourceName": "University of Montana, Arabic Section",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceQuote": "صباح الخير (Ṣabāḥ al-khayr) means Good morning in Arabic, traditionally answered with Ṣabāḥ an-nūr.",
       "phrase": {
         "script": "صباح الخير",
-        "meaning": "Selamat pagi",
-        "lang": "ar",
         "reading": "Ṣabāḥ al-khayr",
-        "readingLang": "ar-Latn"
+        "meaning": "Selamat pagi",
+        "useWhen": "Menyapa petugas Museum Nasional Bahrain pada pagi hari.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "width": 960,
       "height": 640,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/BHR/bahrain-ruins.webp",
@@ -79,9 +153,10 @@
       "chapter": "tempat",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manama_Qal%27at_al-Bahrain_Ruins_01.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 840,
-      "height": 527,
-      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+      "width": 1200,
+      "height": 753,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/BHR/bahrain-seals.webp",
@@ -94,7 +169,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "width": 960,
       "height": 491,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/BHR/bahrain-museum.webp",
@@ -107,7 +183,84 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 435,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "QAT",
+      "sourceId": "sun"
+    },
+    {
+      "id": "KWT",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Bahrain National Portal — About Bahrain",
+      "url": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Qal’at al-Bahrain",
+      "url": "https://whc.unesco.org/en/list/1192",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Bahrain Authority for Culture and Antiquities — Hall of Dilmun",
+      "url": "https://culture.gov.bh/en/authority/cultural_sites/BahrainNationalMuseum/HallofDilmun/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Bahrain",
+      "url": "https://data.un.org/legacy/en/iso/bh.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/bh",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

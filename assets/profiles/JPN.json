@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "JPN",
-  "summary": "Masuki Asakusa lewat Kaminarimon, ikuti jalan pertokoan menuju aula Sensō-ji, lalu lihat Tokyo Skytree dari tepi Sungai Sumida.",
+  "summary": "Keluar dari gerbang Kaminarimon, jalan pertokoan Nakamise mengarah ke aula utama Sensō-ji, lalu tepi Sungai Sumida menawarkan pemandangan Tokyo Skytree. Di aula kuil, pengunjung merapatkan telapak tangan untuk berdoa, dan di gang pertokoan sumimasen membuka percakapan sopan.",
+  "identity": {
+    "capital": {
+      "value": "Tokyo",
+      "sourceId": "s3"
+    },
+    "currency": {
+      "name": "Yen",
+      "code": "JPY",
+      "sourceId": "s3"
+    },
+    "languages": [
+      {
+        "name": "Jepang",
+        "code": "ja",
+        "sourceId": "s3"
+      }
+    ],
+    "coordinates": {
+      "lon": 138.44217,
+      "lat": 36.142538,
+      "sourceId": "s8"
+    }
+  },
   "location": {
     "name": "Kaminarimon, Asakusa",
     "coordinates": [
@@ -12,18 +36,57 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Tokyo",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Capital Tokyo",
       "sourceUrl": "https://www.japan.go.jp/japan/index.html"
     },
     {
-      "label": "Bahasa",
-      "value": "Jepang",
-      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
-    },
-    {
+      "key": "mata-uang",
       "label": "Mata uang",
-      "value": "Yen (¥)",
+      "value": "Yen (JPY)",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Currency Japanese Yen",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Jepang",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Language Japanese",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "377.974,87 km² (1 April 2026)",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Land Area 377,974.87 square kilometers",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "122.974.711 jiwa (1 Februari 2026)",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Population 122,974,711 (as of February 1, 2026",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    },
+    {
+      "key": "mata-pencaharian",
+      "label": "Mata pencaharian",
+      "value": "Otomotif, elektronik, komputer, elektronik lain",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Main Industries Automobiles, consumer electronics, computers, other electronics",
       "sourceUrl": "https://www.japan.go.jp/japan/index.html"
     }
   ],
@@ -31,29 +94,39 @@
     {
       "id": "tempat",
       "title": "Dari Kaminarimon ke Sungai Sumida",
-      "body": "Dari gerbang Kaminarimon, jalan pertokoan Nakamise mengarah ke kuil Sensō-ji. Sesudah menjelajahi kompleks kuil, berjalanlah ke Taman Sumida untuk melihat Tokyo Skytree di seberang sungai.",
+      "body": "Perjalanan di Asakusa biasanya dimulai dari Kaminarimon, gerbang merah besar yang oleh JNTO disebut \"gerbang petir\". Setelah melewati gerbang itu, pengunjung berjalan melewati kepulan asap dupa sebelum menuju Jalan Nakamise. Jalan pertokoan ini ramai oleh kerajinan tangan tradisional, kimono katun bermotif cetak, dan aroma kudapan manis seperti dorayaki serta roti manju goreng.\n\nNakamise bermuara di kompleks Sensoji, wihara yang menjadi inti kawasan Asakusa. JNTO mencatat bahwa wihara ini berjarak lima menit berjalan kaki dari Stasiun Asakusa, yang dilayani jalur kereta api Ginza, Asakusa, dan Tobu. Dari pelataran wihara, Tokyo Skytree yang setinggi 634 meter terlihat menjulang di atas atap kota, dan pada hari cerah pandangan meluas hingga Gunung Fuji.\n\nKe arah timur, Taman Sumida membentang di tepi Sungai Sumida. Menurut JNTO, pada musim semi pengunjung berkumpul di taman ini untuk memotret menara yang dikelilingi bunga sakura. Kawasan Asakusa juga menjadi latar Festival Sanja Matsuri pada akhir Mei dan pertunjukan kembang api Sungai Sumida pada musim panas, sehingga jalan dari Kaminarimon sampai tepi sungai selalu hidup sepanjang tahun.",
+      "sourceId": "s1",
+      "sourceName": "Japan National Tourism Organization (JNTO) — Asakusa",
       "sourceUrl": "https://www.japan.travel/en/destinations/kanto/tokyo/asakusa-and-around/",
-      "sourceName": "Japan National Tourism Organization"
+      "sourceQuote": "Masuk melalui Kaminarimon berukuran sangat besar berwarna merah terang"
     },
     {
       "id": "budaya",
       "title": "Di aula utama Sensō-ji",
-      "body": "Aula utama Sensō-ji didedikasikan untuk Kannon. Menurut panduan kuil, pengunjung yang ingin berdoa di aula dapat merapatkan kedua telapak tangan dalam posisi doa Buddha. Saat berkunjung, beri ruang bagi orang yang sedang beribadah.",
+      "body": "Senso-ji adalah wihara tertua di Tokyo dan didedikasikan untuk Avalokitesvara Bodhisattva, yang dikenal sebagai Kannon, perwujudan welas asih semua Buddha. Situs resmi wihara mencatat bahwa pusat peribadatan ini menarik 30 juta peziarah setiap tahun. Kisah pendiriannya bermula pada 18 Maret 628, ketika dua nelayan bersaudara menemukan patung Kannon di jaring mereka di Sungai Sumida.\n\nLaman resmi Senso-ji menuturkan bahwa pada 645 seorang pendeta bernama Shokai membangun aula untuk Kannon setelah menerima wahyu dalam mimpi. Ia memutuskan menyembunyikan patung itu dari pandangan, dan sejak saat itu patung utama tidak pernah diperlihatkan. Pada 1590 Tokugawa Ieyasu menetapkan Senso-ji sebagai wihara tempat doa shogunate dipanjatkan, lalu kepercayaan kepada Kannon menyebar di kalangan rakyat selama Periode Edo (1603-1867).\n\nBagi pengunjung yang ingin berdoa di aula utama, laman resmi wihara memberi panduan: rapatkan kedua telapak tangan dalam posisi doa Buddha dan ucapkan \"Namu Kanzeon Bosatsu\". Aula utama disebut Kannon-do, dan di sekitarnya berdiri Aula Yogodo, pagoda lima tingkat, serta Denboin. Pengunjung diminta menjaga ketenangan dan memberi ruang bagi jemaah lain yang sedang beribadah.",
+      "sourceId": "s2",
+      "sourceName": "Senso-ji (Asakusa Kannon Sensoji) — Situs Resmi",
       "sourceUrl": "https://www.senso-ji.jp/english/",
-      "sourceName": "Panduan resmi Sensō-ji"
+      "sourceQuote": "To pray at the main hall, place your hands together in the Buddhist prayer position and chant"
     },
     {
       "id": "frasa",
       "title": "Memulai percakapan dengan sopan",
-      "body": "Ucapkan sumimasen ketika ingin menarik perhatian penjaga toko atau membuka pertanyaan. Dalam contoh Marugoto, seorang pembeli menggunakannya sebelum bertanya letak toilet.",
-      "sourceUrl": "https://marugoto.jpf.go.jp/assets/docs/about/starter_competences_sample.pdf#page=3",
-      "sourceName": "Marugoto, The Japan Foundation",
+      "body": "Di Jepang, \"sumimasen\" dipakai untuk menarik perhatian seseorang dengan sopan sebelum bertanya. Halaman bahasa resmi JNTO mencantumkan Sumimasen sebagai padanan \"Permisi\" dan menempatkannya satu baris dengan sapaan lain seperti Ohayo gozaimasu dan Konnichiwa. Ungkapan ini juga muncul di skit pelajaran pertama program Easy Japanese NHK, ketika tokoh Tam menghentikan orang di jalan untuk menanyakan arah.\n\nSetelah dibantu, ucapkan \"arigatou gozaimasu\" sebagai ungkapan terima kasih yang sopan. JNTO memasangkan Arigatou dengan \"Terima kasih\", sedangkan NHK mencatat Arigatoo gozaimasu sebagai ucapan terima kasih yang lengkap. Untuk keperluan praktis, ingat pula \"gomen nasai\" (maaf), \"doko desuka\" (di mana), dan \"ikura desuka\" (berapa harganya) yang tercantum di halaman bahasa JNTO yang sama.\n\nPola \"... wa doko desu ka\" dipakai untuk menanyakan letak tempat, misalnya \"eki wa doko desu ka\" untuk stasiun. Saat belum menangkap ucapan lawan bicara, NHK menyarankan kalimat \"yukkuri hanashite kudasai\" yang berarti tolong bicara pelan-pelan. Bila membutuhkan pertolongan mendesak, gunakan \"tasukete kudasai\"; pelajaran 18 Easy Japanese memberinya arti \"please help me\". Frasa-frasa ini dipakai kembali di latihan ekspedisi: membuka percakapan dengan penjaga toko Nakamise, menanyakan arah stasiun, lalu berterima kasih.",
+      "sourceId": "s4",
+      "sourceName": "Japan National Tourism Organization (JNTO) — Japanese Language",
+      "sourceUrl": "https://www.japan.travel/en/plan/japanese-language/",
+      "sourceQuote": "Sumimasen Permisi",
       "phrase": {
         "script": "すみません",
         "reading": "Sumimasen",
         "meaning": "Permisi",
+        "useWhen": "Menarik perhatian penjaga toko atau orang lain sebelum bertanya.",
         "lang": "ja",
-        "readingLang": "ja-Latn"
+        "readingLang": "ja-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
       }
     }
   ],
@@ -68,19 +141,21 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "modification": "Ukuran disesuaikan ke lebar 960 px"
+      "modification": "Ukuran disesuaikan ke lebar 960 px",
+      "role": "lead"
     },
     {
-      "src": "/landing/profile/photos/JPN/nakamise.webp",
-      "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
-      "caption": "Pertokoan Nakamise, Asakusa",
-      "author": "Aranril",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "src": "/landing/profile/photos/JPN/sumida.webp",
+      "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
+      "caption": "Sungai Sumida dari Jembatan Komagata",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "width": 960,
-      "height": 710,
+      "height": 720,
       "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "tempat"
     },
     {
@@ -94,19 +169,113 @@
       "width": 960,
       "height": 720,
       "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "budaya"
     },
     {
-      "src": "/landing/profile/photos/JPN/sumida.webp",
-      "alt": "Pemandangan Sungai Sumida dan gedung Tokyo dari Jembatan Komagata",
-      "caption": "Sungai Sumida dari Jembatan Komagata",
-      "author": "Christophe95",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "src": "/landing/profile/photos/JPN/nakamise.webp",
+      "alt": "Lorong pertokoan Nakamise di Asakusa menuju kawasan Sensō-ji",
+      "caption": "Pertokoan Nakamise, Asakusa",
+      "author": "Aranril",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "width": 960,
-      "height": 720,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "height": 710,
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "KOR",
+      "sourceId": "s3"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "s3"
+    },
+    {
+      "id": "PHL",
+      "sourceId": "s3"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s3",
+    "sourceName": "Government of Japan (JapanGov) — About Japan",
+    "sourceQuote": "Japan's neighbors include the Republic of Korea, China and Russia."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Japan National Tourism Organization (JNTO) — Asakusa",
+      "url": "https://www.japan.travel/en/destinations/kanto/tokyo/asakusa-and-around/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Senso-ji (Asakusa Kannon Sensoji) — Situs Resmi",
+      "url": "https://www.senso-ji.jp/english/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Government of Japan (JapanGov) — About Japan",
+      "url": "https://www.japan.go.jp/japan/index.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Japan National Tourism Organization (JNTO) — Japanese Language",
+      "url": "https://www.japan.travel/en/plan/japanese-language/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "NHK World-Japan — Easy Japanese, Lesson 1",
+      "url": "https://www3.nhk.or.jp/nhkworld/lesson/en/lessons/01.html",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Japan National Tourism Organization (JNTO) — Japanese Manners Do’s and Don’ts",
+      "url": "https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Mapcarta / OpenStreetMap — Kaminarimon",
+      "url": "https://mapcarta.com/W173154849",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Japan National Tourism Organization (JNTO) — Etiquette",
+      "url": "https://www.japan.travel/en/ca/etiquette/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s10",
+      "name": "Japan National Tourism Organization (JNTO) — Shrine & Temple Visits: Best Practices",
+      "url": "https://www.japan.travel/en/us/blog/shrine-temple-visits-best-practices/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

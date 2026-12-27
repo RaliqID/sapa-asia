@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "BTN",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Dzongkha Development Commission — Official Phrasebook",
+      "url": "https://www.dzongkha.gov.bt/uploads/files/publications/phrasebook_text_final_d4a21539ba1c7e3afdc3518fe56262e0.pdf#page=119",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO Tentative Lists — Dzongs of Bhutan",
+      "url": "https://whc.unesco.org/en/tentativelists/5695/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Bhutan Travel — Department of Tourism",
+      "url": "https://bhutan.travel/journal/editorial/why-bhutan-is-an-all-year-round-destination",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Dzongkha Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dzongkha_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UNdata Country Profile — Bhutan",
+      "url": "https://data.un.org/legacy/en/iso/bt.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Royal Government of Bhutan",
+      "url": "https://www.gov.bt/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "BTN-dz-01",
+      "script": "ཀུ་ཟུ་བཟང་པོ།",
+      "reading": "kuzü zangpo",
+      "meaning": "Halo",
+      "useWhen": "Menyapa tuan rumah, pemandu, atau petugas ketika baru tiba.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "ཀུ་ཟུ་བཟང་པོ། (kuzü zangpo) = Hello."
+    },
+    {
+      "id": "BTN-dz-02",
+      "script": "ཀུ་ཟུ་བཟང་པོ་ལགས།",
+      "reading": "Kuzü zangpo la",
+      "meaning": "Halo (bentuk sangat sopan)",
+      "useWhen": "Menyapa orang yang lebih tua, pejabat, atau biksu di dzong.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Adding la (ལགས) conveys warm politeness in Dzongkha greetings."
+    },
+    {
+      "id": "BTN-dz-03",
+      "script": "བཀའ་དྲིན་ཆེ་ལགས།",
+      "reading": "Kadrinchey la",
+      "meaning": "Terima kasih banyak",
+      "useWhen": "Mengucapkan terima kasih setelah dibantu atau disuguhi teh.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "བཀའ་དྲིན་ཆེ་ལགས། (Kadrinchey la) = Thank you politely."
+    },
+    {
+      "id": "BTN-dz-04",
+      "script": "དགོངས་མ་ཁྲེལ་ལགས།",
+      "reading": "Gong ma threl la",
+      "meaning": "Permisi atau mohon maaf",
+      "useWhen": "Meminta izin menyela percakapan atau meminta maaf dengan sopan.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Gong ma threl la = Excuse me / Sorry."
+    },
+    {
+      "id": "BTN-dz-05",
+      "script": "ག་ཏེ་ཡོད།",
+      "reading": "Gatey yoe?",
+      "meaning": "Di manakah lokasinya?",
+      "useWhen": "Menanyakan arah ke jembatan kayu, pasar, atau kantor tiket.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Gatey yoe? = Where is it?"
+    },
+    {
+      "id": "BTN-dz-06",
+      "script": "འདི་ག་དེམ་ཅིག་སྨོ།",
+      "reading": "Di gadem chi mo?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga tenunan atau suvenir di pasar kerajinan.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Di gadem chi mo? = How much is this?"
+    },
+    {
+      "id": "BTN-dz-07",
+      "script": "གྲོགས་རམ་གནང་གནང་།",
+      "reading": "Drogram nang nang!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan sopan dalam situasi darurat.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Drogram nang = Please help."
+    },
+    {
+      "id": "BTN-dz-08",
+      "script": "ལོག་མཇལ་གེ",
+      "reading": "Log jay ge",
+      "meaning": "Sampai jumpa lagi",
+      "useWhen": "Berpamitan hangat setelah selesai berkunjung.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Log jay ge = See you again."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "BTN-etq-01",
+      "situation": "Memasuki pelataran dan kuil di Punakha Dzong",
+      "do": "Kenakan baju berlengan panjang, celana atau rok panjang, lepas topi, dan buka sepatu sebelum masuk ruang kuil.",
+      "dont": "Memotret di dalam ruang altar utama kuil atau memakai celana pendek di dalam dzong.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Dress respectfully covering shoulders and legs, remove hats and shoes, and avoid interior temple photography."
+    },
+    {
+      "id": "BTN-etq-02",
+      "situation": "Berjalan mengelilingi stupa (chorten) dan dinding doa",
+      "do": "Selalu berjalan searah jarum jam (menjaga situs suci berada di sisi kanan tubuh).",
+      "dont": "Melangkahi kitab suci atau berjalan melawan arah jarum jam di jalur ritual.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Walk clockwise around chortens, prayer wheels, and sacred structures in Bhutan."
+    },
+    {
+      "id": "BTN-etq-03",
+      "situation": "Menerima teh, makanan, atau hadiah dari tuan rumah",
+      "do": "Terima dengan kedua tangan atau tangan kanan yang ditopang tangan kiri di pergelangan sebagai tanda hormat.",
+      "dont": "Mengambil pemberian secara tergesa-gesa dengan satu tangan saja.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Receive gifts or cups with both hands (or right hand supported by the left) to show respect."
+    },
+    {
+      "id": "BTN-etq-04",
+      "situation": "Menyapa biksu dan orang yang lebih tua",
+      "do": "Ucapkan “Kuzü zangpo la” sambil sedikit menunduk dengan suara lembut.",
+      "dont": "Menunjuk arca, altar, atau orang lain menggunakan satu jari telunjuk.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Use Kuzü zangpo la and point with an open palm rather than a single finger."
+    },
+    {
+      "id": "BTN-etq-05",
+      "situation": "Berbicara dan makan di ruang komunitas",
+      "do": "Jaga intonasi suara tetap tenang dan cicipi makanan lokal seperti ema datshi sesuai kemampuan pedas.",
+      "dont": "Membuang sampah di sekitar sungai Mo Chhu atau taman dzong.",
+      "category": "meja-makan",
+      "sourceId": "d3",
+      "sourceQuote": "Keep voices calm and preserve the cleanliness of riverbanks and monastic courtyards."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Punakha Dzong",
+      "script": "སྤུ་ན་ཁ་རྫོང་།",
+      "reading": "Pu-na-kha Dzong",
+      "meaning": "Benteng biara abad ke-17 di pertemuan sungai Pho Chhu dan Mo Chhu",
+      "note": "Tercantum dalam Daftar Tentatif UNESCO Bhutan.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Dzong",
+      "script": "རྫོང་།",
+      "reading": "Dzong",
+      "meaning": "Kompleks benteng tradisional Bhutan pemersatu pemerintahan dan biara",
+      "note": "Dinding putihnya miring sedikit ke dalam untuk ketahanan struktur.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Utse",
+      "script": "དབུ་རྩེ།",
+      "reading": "Ut-se",
+      "meaning": "Menara pusat bertingkat di tengah dzong yang menaungi ruang suci",
+      "note": "Memisahkan pelataran administrasi dan pelataran biara.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Mo Chhu",
+      "script": "མོ་ཆུ།",
+      "reading": "Mo Chu",
+      "meaning": "Sungai 'Ibu' yang bertemu Sungai Pho Chhu di depan Punakha Dzong",
+      "note": "Diseberangi melalui jembatan kayu beratap Bazam.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Bazam",
+      "script": "བ་ཟམ།",
+      "reading": "Ba-zam",
+      "meaning": "Jembatan kayu kantilever tradisional beratap sirap khas Bhutan",
+      "note": "Menghubungkan jalan utama menuju gerbang Punakha Dzong.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Tshechu",
+      "script": "ཚེས་བཅུ།",
+      "reading": "Tse-chu",
+      "meaning": "Festival keagamaan tahunan menampilkan tari topeng di pelataran dzong",
+      "note": "Menyatukan masyarakat distrik dalam balutan busana tradisional.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Gho dan Kira",
+      "script": "གོ་དང་དཀྱི་ར།",
+      "reading": "Gho dan Ki-ra",
+      "meaning": "Busana tradisional tenun khas pria (gho) dan wanita (kira) Bhutan",
+      "note": "Wajib dikenakan warga Bhutan saat memasuki dzong dan kantor resmi.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Ngultrum",
+      "script": "དངུལ་ཀྲམ།",
+      "reading": "Ngul-trum",
+      "meaning": "Satuan mata uang resmi Kerajaan Bhutan berkode BTN",
+      "note": "Tercatat dalam profil statistik UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Dzongkha",
+      "script": "རྫོང་ཁ།",
+      "reading": "Dzong-kha",
+      "meaning": "Bahasa resmi nasional Bhutan beraksara Tibet klasik",
+      "note": "Bermakna harfiah bahasa yang digunakan di dalam dzong.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Kuzü zangpo",
+      "script": "ཀུ་ཟུ་བཟང་པོ།",
+      "reading": "Ku-zü zang-po",
+      "meaning": "Sapaan baku bahasa Dzongkha mendoakan kesehatan baik",
+      "note": "Tambahkan 'la' di akhir agar terdengar lebih hormat.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Kadrinchey la",
+      "script": "བཀའ་དྲིན་ཆེ་ལགས།",
+      "reading": "Ka-drin-chey la",
+      "meaning": "Ucapan terima kasih sopan dalam bahasa Dzongkha",
+      "note": "Sering dipakai di penginapan, pasar, maupun dzong.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Suja",
+      "script": "བསྲུབས་ཇ།",
+      "reading": "Su-ja",
+      "meaning": "Teh mentega asin hangat khas pegunungan Himalaya Bhutan",
+      "note": "Disajikan untuk menghangatkan tamu yang baru tiba.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "BTN.listen.01",
+        "script": "ཀུ་ཟུ་བཟང་པོ།",
+        "reading": "kuzü zangpo",
+        "meaning": "Halo",
+        "lang": "dz",
+        "prompt": "Manakah ungkapan untuk “Halo” (Menyapa tuan rumah, pemandu, atau petugas ketika baru tiba)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ཀུ་ཟུ་བཟང་པོ།",
+            "reading": "kuzü zangpo"
+          },
+          {
+            "id": "b",
+            "text": "ཀུ་ཟུ་བཟང་པོ་ལགས།",
+            "reading": "Kuzü zangpo la"
+          },
+          {
+            "id": "c",
+            "text": "བཀའ་དྲིན་ཆེ་ལགས།",
+            "reading": "Kadrinchey la"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “kuzü zangpo” berarti “Halo” dan dipakai saat menyapa tuan rumah, pemandu, atau petugas ketika baru tiba.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BTN.listen.02",
+        "script": "ཀུ་ཟུ་བཟང་པོ་ལགས།",
+        "reading": "Kuzü zangpo la",
+        "meaning": "Halo (bentuk sangat sopan)",
+        "lang": "dz",
+        "prompt": "Manakah ungkapan untuk “Halo (bentuk sangat sopan)” (Menyapa orang yang lebih tua, pejabat, atau biksu di dzong)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "བཀའ་དྲིན་ཆེ་ལགས།",
+            "reading": "Kadrinchey la"
+          },
+          {
+            "id": "c",
+            "text": "དགོངས་མ་ཁྲེལ་ལགས།",
+            "reading": "Gong ma threl la"
+          },
+          {
+            "id": "a",
+            "text": "ཀུ་ཟུ་བཟང་པོ་ལགས།",
+            "reading": "Kuzü zangpo la"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Kuzü zangpo la” berarti “Halo (bentuk sangat sopan)” dan dipakai saat menyapa orang yang lebih tua, pejabat, atau biksu di dzong.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BTN.listen.03",
+        "script": "བཀའ་དྲིན་ཆེ་ལགས།",
+        "reading": "Kadrinchey la",
+        "meaning": "Terima kasih banyak",
+        "lang": "dz",
+        "prompt": "Manakah ungkapan untuk “Terima kasih banyak” (Mengucapkan terima kasih setelah dibantu atau disuguhi teh)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ག་ཏེ་ཡོད།",
+            "reading": "Gatey yoe?"
+          },
+          {
+            "id": "a",
+            "text": "བཀའ་དྲིན་ཆེ་ལགས།",
+            "reading": "Kadrinchey la"
+          },
+          {
+            "id": "b",
+            "text": "དགོངས་མ་ཁྲེལ་ལགས།",
+            "reading": "Gong ma threl la"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Kadrinchey la” berarti “Terima kasih banyak” dan dipakai saat mengucapkan terima kasih setelah dibantu atau disuguhi teh.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BTN.listen.04",
+        "script": "དགོངས་མ་ཁྲེལ་ལགས།",
+        "reading": "Gong ma threl la",
+        "meaning": "Permisi atau mohon maaf",
+        "lang": "dz",
+        "prompt": "Manakah ungkapan untuk “Permisi atau mohon maaf” (Meminta izin menyela percakapan atau meminta maaf dengan sopan)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "དགོངས་མ་ཁྲེལ་ལགས།",
+            "reading": "Gong ma threl la"
+          },
+          {
+            "id": "b",
+            "text": "ག་ཏེ་ཡོད།",
+            "reading": "Gatey yoe?"
+          },
+          {
+            "id": "c",
+            "text": "འདི་ག་དེམ་ཅིག་སྨོ།",
+            "reading": "Di gadem chi mo?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Gong ma threl la” berarti “Permisi atau mohon maaf” dan dipakai saat meminta izin menyela percakapan atau meminta maaf dengan sopan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "BTN.listen.05",
+        "script": "ག་ཏེ་ཡོད།",
+        "reading": "Gatey yoe?",
+        "meaning": "Di manakah lokasinya?",
+        "lang": "dz",
+        "prompt": "Manakah ungkapan untuk “Di manakah lokasinya?” (Menanyakan arah ke jembatan kayu, pasar, atau kantor tiket)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "འདི་ག་དེམ་ཅིག་སྨོ།",
+            "reading": "Di gadem chi mo?"
+          },
+          {
+            "id": "c",
+            "text": "གྲོགས་རམ་གནང་གནང་།",
+            "reading": "Drogram nang nang!"
+          },
+          {
+            "id": "a",
+            "text": "ག་ཏེ་ཡོད།",
+            "reading": "Gatey yoe?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Gatey yoe?” berarti “Di manakah lokasinya?” dan dipakai saat menanyakan arah ke jembatan kayu, pasar, atau kantor tiket.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "BTN.listen.06",
+        "script": "འདི་ག་དེམ་ཅིག་སྨོ།",
+        "reading": "Di gadem chi mo?",
+        "meaning": "Berapa harga ini?",
+        "lang": "dz",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga tenunan atau suvenir di pasar kerajinan)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ལོག་མཇལ་གེ",
+            "reading": "Log jay ge"
+          },
+          {
+            "id": "a",
+            "text": "འདི་ག་དེམ་ཅིག་སྨོ།",
+            "reading": "Di gadem chi mo?"
+          },
+          {
+            "id": "b",
+            "text": "གྲོགས་རམ་གནང་གནང་།",
+            "reading": "Drogram nang nang!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Di gadem chi mo?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga tenunan atau suvenir di pasar kerajinan.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "BTN.build.01",
+        "meaning": "Halo yang sangat sopan",
+        "speakText": "ཀུ་ཟུ་བཟང་པོ་ལགས།",
+        "speakLang": "dz-BT",
+        "answerOrder": [
+          "ཀུ་ཟུ་",
+          "བཟང་པོ་",
+          "ལགས།"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ལགས།",
+            "gloss": "partikel hormat"
+          },
+          {
+            "id": "t2",
+            "text": "ཀུ་ཟུ་",
+            "gloss": "tubuh/kesehatan"
+          },
+          {
+            "id": "t3",
+            "text": "བཟང་པོ་",
+            "gloss": "baik"
+          }
+        ]
+      },
+      {
+        "id": "BTN.build.02",
+        "meaning": "Berapa harga ini?",
+        "speakText": "འདི་ག་དེམ་ཅིག་སྨོ།",
+        "speakLang": "dz-BT",
+        "answerOrder": [
+          "འདི་",
+          "ག་དེམ་ཅིག་",
+          "སྨོ།"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "སྨོ།",
+            "gloss": "partikel tanya"
+          },
+          {
+            "id": "t2",
+            "text": "འདི་",
+            "gloss": "ini"
+          },
+          {
+            "id": "t3",
+            "text": "ག་དེམ་ཅིག་",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "BTN.build.03",
+        "meaning": "Terima kasih, sampai jumpa lagi",
+        "speakText": "བཀའ་དྲིན་ཆེ་ལགས། ལོག་མཇལ་གེ",
+        "speakLang": "dz-BT",
+        "answerOrder": [
+          "བཀའ་དྲིན་ཆེ་",
+          "ལགས།",
+          "ལོག་མཇལ་གེ"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ལོག་མཇལ་གེ",
+            "gloss": "sampai jumpa"
+          },
+          {
+            "id": "t2",
+            "text": "བཀའ་དྲིན་ཆེ་",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "ལགས།",
+            "gloss": "sopan (la)"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "BTN.dlg.01",
+        "setting": "Jembatan Bazam di atas Sungai Mo Chhu, Punakha",
+        "npcName": "Pemandu Punakha Dzong",
+        "lead": "Sapa pemandu di gerbang Punakha Dzong dan ikuti tata krama sebelum memasuki pelataran.",
+        "turns": [
+          {
+            "npcLine": "Kuzü zangpo la! Selamat datang di Punakha Dzong di pertemuan Pho Chhu dan Mo Chhu.",
+            "hint": "Balas salam hormat dalam bahasa Dzongkha.",
+            "choices": [
+              {
+                "label": "Sedikit menunduk dan ucapkan “Kuzü zangpo la! Jembatan kayunya indah sekali.”",
+                "correct": true,
+                "npcReply": "Kadrinchey la! Sebelum masuk gerbang, mari perhatikan tata tertib ruang suci."
+              },
+              {
+                "label": "Menunjuk altar dengan satu jari telunjuk tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Sapa dengan “Kuzü zangpo la” dan gunakan telapak tangan terbuka saat menunjuk."
+              }
+            ]
+          },
+          {
+            "npcLine": "Di pelataran dalam terdapat menara utse dan ruang ibadah para biarawan.",
+            "hint": "Tunjukkan sikap sopan di area kuil dzong.",
+            "choices": [
+              {
+                "label": "Melepas topi dan sepatu di pintu kuil serta mematikan kamera di ruang altar.",
+                "correct": true,
+                "npcReply": "Sangat sopan! Itu menjaga ketenangan para biarawan di dalam utse."
+              },
+              {
+                "label": "Tetap memakai topi dan menyalakan lampu kilat di depan altar.",
+                "correct": false,
+                "npcReply": "Topi, sepatu, dan pemotretan di ruang altar dilarang di dalam kuil."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih telah mengunjungi Punakha Dzong hari ini.",
+            "hint": "Ucapkan terima kasih dan sampai jumpa dalam Dzongkha.",
+            "choices": [
+              {
+                "label": "“Kadrinchey la! Log jay ge!”",
+                "correct": true,
+                "npcReply": "Log jay ge! Semoga perjalananmu di Bhutan penuh kedamaian."
+              },
+              {
+                "label": "“Di gadem chi mo?”",
+                "correct": false,
+                "npcReply": "Ucapkan “Kadrinchey la” dan “Log jay ge” saat pamit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BTN.dlg.02",
+        "setting": "Penginapan Lembah Punakha",
+        "npcName": "Tuan Rumah Penginapan",
+        "lead": "Sapa tuan rumah saat baru tiba dan terima suguhan teh suja dengan hormat.",
+        "turns": [
+          {
+            "npcLine": "Kuzü zangpo! Silakan masuk, perjalanan melewati celah pegunungan pasti sejuk.",
+            "hint": "Sapa balik memakai Dzongkha sopan.",
+            "choices": [
+              {
+                "label": "“Kuzü zangpo la!”",
+                "correct": true,
+                "npcReply": "Mari duduk, saya bawakan secangkir teh hangat suja."
+              },
+              {
+                "label": "“Gatey yoe?”",
+                "correct": false,
+                "npcReply": "Awali perjumpaan dengan sapaan “Kuzü zangpo la”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini secangkir teh mentega suja hangat untukmu.",
+            "hint": "Ingat tata cara menerima cangkir di Bhutan.",
+            "choices": [
+              {
+                "label": "Terima cangkir dengan kedua tangan dan ucapkan “Kadrinchey la!”.",
+                "correct": true,
+                "npcReply": "Silakan dinikmati hangat-hangat!"
+              },
+              {
+                "label": "Sambar cangkir cepat-cepat dengan satu tangan kiri.",
+                "correct": false,
+                "npcReply": "Menerima dengan kedua tangan adalah tanda hormat di Bhutan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Besok pagi kamu juga bisa berjalan ke pasar kerajinan lokal.",
+            "hint": "Tanyakan lokasi pasar memakai bahasa Dzongkha.",
+            "choices": [
+              {
+                "label": "“Gong ma threl la, pasar gatey yoe?”",
+                "correct": true,
+                "npcReply": "Cukup sepuluh menit berjalan ke timur menyusuri tepi sungai."
+              },
+              {
+                "label": "“Log jay ge!”",
+                "correct": false,
+                "npcReply": "Gunakan “Gatey yoe?” untuk menanyakan lokasi."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Jembatan Kayu Bazam",
+        "Pelataran Administrasi",
+        "Menara Utama Utse",
+        "Pasar Lembah Punakha"
+      ],
+      "steps": [
+        {
+          "id": "BTN.route.01",
+          "prompt": "Pos 1 · Kamu menyeberangi Sungai Mo Chhu menuju Punakha Dzong. Dua fungsi utama apa yang disatukan di dalam sebuah dzong?",
+          "choices": [
+            {
+              "label": "Pusat kantor pemerintahan distrik dan komunitas biara keagamaan.",
+              "correct": true,
+              "reply": "Tepat! Itulah makna dzong dalam nominasi Daftar Tentatif UNESCO."
+            },
+            {
+              "label": "Pelabuhan dagang dan stasiun kereta.",
+              "correct": false,
+              "reply": "Dzong menyatukan otoritas pemerintahan sipil dan keagamaan."
+            }
+          ]
+        },
+        {
+          "id": "BTN.route.02",
+          "prompt": "Pos 2 · Apa nama menara pusat di dalam Punakha Dzong yang menaungi ruang ibadah suci?",
+          "choices": [
+            {
+              "label": "Utse.",
+              "correct": true,
+              "reply": "Benar! Menara utse berdiri di antara pelataran luar dan dalam."
+            },
+            {
+              "label": "Bazam.",
+              "correct": false,
+              "reply": "Bazam adalah jembatan kayu; menara tengahnya disebut utse."
+            }
+          ]
+        },
+        {
+          "id": "BTN.route.03",
+          "prompt": "Pos 3 · Ketika melewati chorten (stupa) di jalur menuju dzong, ke arah mana pejalan kaki berjalan mengelilinginya?",
+          "choices": [
+            {
+              "label": "Searah jarum jam.",
+              "correct": true,
+              "reply": "Benar! Berjalan searah jarum jam menghormati situs suci di sisi kanan."
+            },
+            {
+              "label": "Melawan arah jarum jam.",
+              "correct": false,
+              "reply": "Di Bhutan, pejalan kaki selalu mengelilingi chorten searah jarum jam."
+            }
+          ]
+        },
+        {
+          "id": "BTN.route.04",
+          "prompt": "Pos 4 · Bagaimana kamu menyapa warga Bhutan dengan sopan saat baru tiba?",
+          "choices": [
+            {
+              "label": "“Kuzü zangpo la”.",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Punakha Dzong selesai untuk paspor Bhutan."
+            },
+            {
+              "label": "“Di gadem chi mo?”",
+              "correct": false,
+              "reply": "Gunakan “Kuzü zangpo la” untuk menyapa."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "སྤུ་ན་ཁ",
+      "title": "Bhutan",
+      "city": "Punakha & Thimphu",
+      "badge": "Bhutan · Punakha"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "BTN.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BTN-dz-01"
+      },
+      {
+        "itemId": "BTN.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BTN-dz-02"
+      },
+      {
+        "itemId": "BTN.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BTN-dz-03"
+      },
+      {
+        "itemId": "BTN.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BTN-dz-04"
+      },
+      {
+        "itemId": "BTN.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BTN-dz-05"
+      },
+      {
+        "itemId": "BTN.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BTN-dz-06"
+      },
+      {
+        "itemId": "BTN.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "BTN-dz-07"
+      },
+      {
+        "itemId": "BTN.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "BTN-dz-08"
+      },
+      {
+        "itemId": "BTN.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BTN-dz-01"
+      },
+      {
+        "itemId": "BTN.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BTN-dz-02"
+      },
+      {
+        "itemId": "BTN.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Punakha Dzong"
+      },
+      {
+        "itemId": "BTN.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Dzong"
+      },
+      {
+        "itemId": "BTN.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Utse"
+      },
+      {
+        "itemId": "BTN.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Mo Chhu"
+      },
+      {
+        "itemId": "BTN.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Bazam"
+      },
+      {
+        "itemId": "BTN.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tshechu"
+      },
+      {
+        "itemId": "BTN.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Gho dan Kira"
+      },
+      {
+        "itemId": "BTN.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Ngultrum"
+      },
+      {
+        "itemId": "BTN.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Dzongkha"
+      },
+      {
+        "itemId": "BTN.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Kuzü zangpo"
+      },
+      {
+        "itemId": "BTN.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Kadrinchey la"
+      },
+      {
+        "itemId": "BTN.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Suja"
+      },
+      {
+        "itemId": "BTN.rev.23",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Utse"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1078 @@
+{
+  "schemaVersion": 1,
+  "id": "IDN",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Kementerian Pariwisata RI — Language",
+      "url": "https://www.indonesia.travel/us/en/general-information/bahasa",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "Universitas Ahmad Dahlan — Office of International Affairs: Do and Don't",
+      "url": "https://oia.uad.ac.id/do-and-dont/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UN in Indonesia — Welcome Kit: Cultural Considerations",
+      "url": "https://welcomekit.un.or.id/useful-tips/cultural-considerations",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Kementerian Pariwisata RI — Candi Borobudur: Sejarah, Arsitektur, dan Panduan Kunjungan",
+      "url": "https://www.indonesia.travel/id/id/travel-ideas/heritage/candi-borobudur",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Kementerian Pariwisata RI — Batik Jawa: Sejarah, Makna Motif, dan Perkembangannya",
+      "url": "https://www.indonesia.travel/id/id/travel-ideas/culture/batik-jawa",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Badan Pengembangan dan Pembinaan Bahasa — Polemik Bahasa Indonesia: Kebutuhan Akademik dalam Komunikasi Sehari-Hari",
+      "url": "https://badanbahasa.kemendikdasmen.go.id/artikel-detail/3837/polemik-bahasa-indonesia:-kebutuhan-akademik-dalam-komunikasi-sehari-hari",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "IDN-id-01",
+      "script": "Selamat pagi",
+      "reading": "Selamat pagi",
+      "meaning": "Sapaan di pagi hari",
+      "useWhen": "Menyapa pemandu atau penjaga toko pada pagi hari.",
+      "lang": "id",
+      "readingLang": "id-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Good Morning = Selamat Pagi"
+    },
+    {
+      "id": "IDN-id-02",
+      "script": "Apa kabar?",
+      "reading": "Apa kabar?",
+      "meaning": "Menanyakan kabar lawan bicara",
+      "useWhen": "Menanyakan kabar setelah bertukar salam.",
+      "lang": "id",
+      "readingLang": "id-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "How are you? = Apa Kabar"
+    },
+    {
+      "id": "IDN-id-03",
+      "script": "Terima kasih",
+      "reading": "Terima kasih",
+      "meaning": "Ungkapan terima kasih",
+      "useWhen": "Setelah dibantu atau menerima sesuatu.",
+      "lang": "id",
+      "readingLang": "id-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Thank You = Terima Kasih"
+    },
+    {
+      "id": "IDN-id-04",
+      "script": "Maaf",
+      "reading": "Maaf",
+      "meaning": "Ungkapan maaf",
+      "useWhen": "Saat menyela pembicaraan atau mengakui kesalahan kecil.",
+      "lang": "id",
+      "readingLang": "id-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Sorry = Maaf"
+    },
+    {
+      "id": "IDN-id-05",
+      "script": "Permisi",
+      "reading": "Permisi",
+      "meaning": "Permisi untuk minta izin",
+      "useWhen": "Saat meminta izin lewat atau menarik perhatian sebelum bertanya.",
+      "lang": "id",
+      "readingLang": "id-Latn",
+      "register": "netral",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "Excuse me = Permisi"
+    },
+    {
+      "id": "IDN-id-06",
+      "script": "Tolong!",
+      "reading": "Tolong!",
+      "meaning": "Tolong, minta bantuan",
+      "useWhen": "Saat membutuhkan pertolongan segera di tempat umum.",
+      "lang": "id",
+      "readingLang": "id-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "Help! = Tolong!"
+    },
+    {
+      "id": "IDN-id-07",
+      "script": "Dimana….",
+      "reading": "Dimana….",
+      "meaning": "Menanyakan letak suatu tempat",
+      "useWhen": "Saat mencari pintu masuk, loket, atau toilet.",
+      "lang": "id",
+      "readingLang": "id-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Where is… = Dimana…."
+    },
+    {
+      "id": "IDN-id-08",
+      "script": "Berapa harganya?",
+      "reading": "Berapa harganya?",
+      "meaning": "Menanyakan harga barang",
+      "useWhen": "Saat menanyakan harga kain atau tiket di loket.",
+      "lang": "id",
+      "readingLang": "id-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "How much is it (price)? = Berapa Harganya?"
+    },
+    {
+      "id": "IDN-id-09",
+      "script": "Selamat malam",
+      "reading": "Selamat malam",
+      "meaning": "Sapaan di malam hari",
+      "useWhen": "Menyapa warga atau petugas pada malam hari.",
+      "lang": "id",
+      "readingLang": "id-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Good Evening/Good Night = Selamat Malam"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "IDN.etq.01",
+      "situation": "Berjabat tangan dengan orang yang baru dikenal.",
+      "do": "Tawarkan jabat tangan ringan dengan tangan kanan; bila lawan bicara menjawab dengan anggukan dan senyum, balas dengan cara yang sama.",
+      "dont": "Memaksa bersalaman dengan perempuan yang memilih menunduk dan tersenyum.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Although handshakes are generally acceptable for both men and women, some Muslim ladies may acknowledge introductions to gentlemen by merely nodding and smiling."
+    },
+    {
+      "id": "IDN.etq.02",
+      "situation": "Menunjuk arah atau memanggil orang di keramaian.",
+      "do": "Tunjuk dengan ibu jari tangan kanan dan telapak tangan terbuka.",
+      "dont": "Menunjuk dengan telunjuk atau memanggil dengan satu jari.",
+      "category": "sapaan",
+      "sourceId": "d3",
+      "sourceQuote": "Point with your thumb, not your index finger. Never beckon with one finger."
+    },
+    {
+      "id": "IDN.etq.03",
+      "situation": "Berencana bertamu ke rumah warga.",
+      "do": "Telepon atau kirim kabar lebih dulu sebelum bertamu.",
+      "dont": "Datang langsung tanpa memberi kabar.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "It is polite to call before visiting a home."
+    },
+    {
+      "id": "IDN.etq.04",
+      "situation": "Memasuki masjid atau pura saat berkunjung.",
+      "do": "Lepas alas kaki sebelum melangkah masuk.",
+      "dont": "Masuk ke tempat ibadah dengan alas kaki masih terpasang.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Shoes must be removed when entering places of worship such as mosques and temples."
+    },
+    {
+      "id": "IDN.etq.05",
+      "situation": "Makan dengan tangan atau menyerahkan barang kepada orang lain.",
+      "do": "Gunakan tangan kanan saat makan, memberi, atau menerima sesuatu.",
+      "dont": "Menerima atau menyerahkan barang dengan tangan kiri.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "The right hand is always used when eating with one’s hand or giving and receiving objects."
+    },
+    {
+      "id": "IDN.etq.06",
+      "situation": "Memotret di area tempat ibadah.",
+      "do": "Minta izin pengelola atau jemaah sebelum memotret.",
+      "dont": "Memotret tanpa bertanya, terutama saat orang sedang beribadah.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Taking photographs at places of worship is usually permitted but always ask permission beforehand."
+    },
+    {
+      "id": "IDN.etq.07",
+      "situation": "Berbincang akrab dengan warga setempat.",
+      "do": "Jaga sikap tubuh dan hindari menyentuh kepala orang lain.",
+      "dont": "Menyentuh atau mengelus kepala seseorang.",
+      "category": "sapaan",
+      "sourceId": "d3",
+      "sourceQuote": "The head is where the spirit resides and is considered sacred. Do not touch a person’s head."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Borobudur",
+      "script": "Borobudur",
+      "reading": "Borobudur",
+      "meaning": "Candi Buddha terbesar di dunia",
+      "note": "Berada di Kecamatan Borobudur, Kabupaten Magelang, Jawa Tengah.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "candi",
+      "script": "candi",
+      "reading": "candi",
+      "meaning": "Bangunan suci bercorak Buddha di Magelang",
+      "note": "Dipakai untuk menyebut bangunan peninggalan masa Dinasti Syailendra.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "stupa",
+      "script": "stupa",
+      "reading": "stupa",
+      "meaning": "Bangunan suci berbentuk kubah di puncak candi",
+      "note": "Ada 72 stupa berlubang di Arupadhatu.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "relief",
+      "script": "relief",
+      "reading": "relief",
+      "meaning": "Pahatan cerita pada dinding candi",
+      "note": "Panel relief Borobudur memuat kisah Karmawibhangga dan Lalitavistara.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "punden berundak",
+      "script": "punden berundak",
+      "reading": "punden berundak",
+      "meaning": "Struktur bertingkat khas tradisi Nusantara",
+      "note": "Bentuk dasar Borobudur terdiri atas teras persegi dan pelataran melingkar.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Candi Mendut",
+      "script": "Candi Mendut",
+      "reading": "Candi Mendut",
+      "meaning": "Candi Buddha yang sejajar dengan Borobudur",
+      "note": "Menjadi bagian Borobudur Temple Compounds.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Candi Pawon",
+      "script": "Candi Pawon",
+      "reading": "Candi Pawon",
+      "meaning": "Candi kecil antara Mendut dan Borobudur",
+      "note": "Berada pada satu sumbu dengan Borobudur dan Mendut.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "batik",
+      "script": "batik",
+      "reading": "batik",
+      "meaning": "Kain bermotif dengan teknik perintang warna",
+      "note": "Malam dipakai sebagai bahan perintang warna.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "batik tulis",
+      "script": "batik tulis",
+      "reading": "batik tulis",
+      "meaning": "Batik yang digambar manual dengan canting",
+      "note": "Motif dikerjakan manual dan melewati beberapa tahap pencelupan.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "batik cap",
+      "script": "batik cap",
+      "reading": "batik cap",
+      "meaning": "Batik dengan cap tembaga",
+      "note": "Cap tembaga memindahkan malam ke permukaan kain.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "canting",
+      "script": "canting",
+      "reading": "canting",
+      "meaning": "Alat untuk menorehkan malam pada kain",
+      "note": "Perajin memakai canting saat membuat batik tulis.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "malam",
+      "script": "malam",
+      "reading": "malam",
+      "meaning": "Lilin penghalang warna pada kain batik",
+      "note": "Bagian kain yang tertutup malam tidak menyerap warna.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "pencelupan",
+      "script": "pencelupan",
+      "reading": "pencelupan",
+      "meaning": "Proses mencelup kain ke larutan pewarna",
+      "note": "Tahap ini diulang untuk mendapat warna yang lebih kompleks.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "permisi",
+      "script": "permisi",
+      "reading": "permisi",
+      "meaning": "Kata untuk meminta izin",
+      "note": "Pasangan sumber: Excuse me = Permisi.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "terima kasih",
+      "script": "terima kasih",
+      "reading": "terima kasih",
+      "meaning": "Ungkapan syukur atas bantuan",
+      "note": "Pasangan sumber: Thank You = Terima Kasih.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "apa kabar",
+      "script": "apa kabar",
+      "reading": "apa kabar",
+      "meaning": "Pertanyaan tentang keadaan lawan bicara",
+      "note": "Pasangan sumber: How are you? = Apa Kabar.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "bahasa negara",
+      "script": "bahasa negara",
+      "reading": "bahasa negara",
+      "meaning": "Kedudukan bahasa Indonesia dalam UUD 1945",
+      "note": "Diatur dalam UUD 1945 Bab XV Pasal 36.",
+      "chapter": "frasa",
+      "sourceId": "d6"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "IDN.listen.01",
+        "script": "Selamat pagi",
+        "reading": "Selamat pagi",
+        "meaning": "Sapaan di pagi hari",
+        "lang": "id-ID",
+        "prompt": "Ungkapan mana yang berarti sapaan pagi hari?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Selamat pagi",
+            "reading": "Selamat pagi"
+          },
+          {
+            "id": "b",
+            "text": "Selamat malam",
+            "reading": "Selamat malam"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Cocok dengan pasangan Good Morning = Selamat Pagi di sumber.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IDN.listen.02",
+        "script": "Apa kabar?",
+        "reading": "Apa kabar?",
+        "meaning": "Menanyakan kabar lawan bicara",
+        "lang": "id-ID",
+        "prompt": "Ungkapan mana untuk menanyakan kabar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Terima kasih",
+            "reading": "Terima kasih"
+          },
+          {
+            "id": "b",
+            "text": "Apa kabar?",
+            "reading": "Apa kabar?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan How are you? = Apa Kabar.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IDN.listen.03",
+        "script": "Terima kasih",
+        "reading": "Terima kasih",
+        "meaning": "Ungkapan terima kasih",
+        "lang": "id-ID",
+        "prompt": "Ungkapan mana yang dipakai setelah dibantu?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Terima kasih",
+            "reading": "Terima kasih"
+          },
+          {
+            "id": "b",
+            "text": "Permisi",
+            "reading": "Permisi"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Thank You = Terima Kasih.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IDN.listen.04",
+        "script": "Maaf",
+        "reading": "Maaf",
+        "meaning": "Ungkapan maaf",
+        "lang": "id-ID",
+        "prompt": "Ungkapan mana untuk meminta maaf?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tolong!",
+            "reading": "Tolong!"
+          },
+          {
+            "id": "b",
+            "text": "Maaf",
+            "reading": "Maaf"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan Sorry = Maaf.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IDN.listen.05",
+        "script": "Permisi",
+        "reading": "Permisi",
+        "meaning": "Permisi untuk minta izin",
+        "lang": "id-ID",
+        "prompt": "Ungkapan mana untuk meminta izin lewat sebelum bertanya?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Permisi",
+            "reading": "Permisi"
+          },
+          {
+            "id": "b",
+            "text": "Selamat malam",
+            "reading": "Selamat malam"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Excuse me = Permisi.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IDN.listen.06",
+        "script": "Tolong!",
+        "reading": "Tolong!",
+        "meaning": "Tolong, minta bantuan",
+        "lang": "id-ID",
+        "prompt": "Ungkapan mana untuk meminta pertolongan saat darurat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Terima kasih",
+            "reading": "Terima kasih"
+          },
+          {
+            "id": "b",
+            "text": "Tolong!",
+            "reading": "Tolong!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan Help! = Tolong!",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IDN.listen.07",
+        "script": "Dimana….",
+        "reading": "Dimana….",
+        "meaning": "Menanyakan letak suatu tempat",
+        "lang": "id-ID",
+        "prompt": "Ungkapan mana untuk menanyakan letak suatu tempat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dimana….",
+            "reading": "Dimana…."
+          },
+          {
+            "id": "b",
+            "text": "Berapa harganya?",
+            "reading": "Berapa harganya?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Where is… = Dimana….",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IDN.listen.08",
+        "script": "Berapa harganya?",
+        "reading": "Berapa harganya?",
+        "meaning": "Menanyakan harga barang",
+        "lang": "id-ID",
+        "prompt": "Ungkapan mana untuk menanyakan harga barang?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Apa kabar?",
+            "reading": "Apa kabar?"
+          },
+          {
+            "id": "b",
+            "text": "Berapa harganya?",
+            "reading": "Berapa harganya?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan How much is it (price)? = Berapa Harganya?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IDN.listen.09",
+        "script": "Selamat malam",
+        "reading": "Selamat malam",
+        "meaning": "Sapaan di malam hari",
+        "lang": "id-ID",
+        "prompt": "Sapaan mana yang dipakai pada malam hari?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Selamat pagi",
+            "reading": "Selamat pagi"
+          },
+          {
+            "id": "b",
+            "text": "Selamat malam",
+            "reading": "Selamat malam"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan Good Evening/Good Night = Selamat Malam.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "IDN.build.01",
+        "meaning": "Selamat pagi, apa kabar?",
+        "speakText": "Selamat pagi, apa kabar?",
+        "speakLang": "id-ID",
+        "answerOrder": [
+          "Selamat pagi,",
+          "apa",
+          "kabar?"
+        ],
+        "tiles": [
+          {
+            "id": "IDN.build.01.t1",
+            "text": "apa",
+            "gloss": "kata tanya"
+          },
+          {
+            "id": "IDN.build.01.t2",
+            "text": "kabar?",
+            "gloss": "keadaan"
+          },
+          {
+            "id": "IDN.build.01.t3",
+            "text": "Selamat pagi,",
+            "gloss": "sapaan pagi"
+          }
+        ]
+      },
+      {
+        "id": "IDN.build.02",
+        "meaning": "Permisi, di mana pintu masuknya?",
+        "speakText": "Permisi, di mana pintu masuknya?",
+        "speakLang": "id-ID",
+        "answerOrder": [
+          "Permisi,",
+          "di mana",
+          "pintu masuknya?"
+        ],
+        "tiles": [
+          {
+            "id": "IDN.build.02.t1",
+            "text": "di mana",
+            "gloss": "kata tanya tempat"
+          },
+          {
+            "id": "IDN.build.02.t2",
+            "text": "pintu masuknya?",
+            "gloss": "lokasi yang dicari"
+          },
+          {
+            "id": "IDN.build.02.t3",
+            "text": "Permisi,",
+            "gloss": "minta izin"
+          }
+        ]
+      },
+      {
+        "id": "IDN.build.03",
+        "meaning": "Maaf, berapa harganya?",
+        "speakText": "Maaf, berapa harganya?",
+        "speakLang": "id-ID",
+        "answerOrder": [
+          "Maaf,",
+          "berapa",
+          "harganya?"
+        ],
+        "tiles": [
+          {
+            "id": "IDN.build.03.t1",
+            "text": "berapa",
+            "gloss": "kata tanya jumlah"
+          },
+          {
+            "id": "IDN.build.03.t2",
+            "text": "Maaf,",
+            "gloss": "permisi sopan"
+          },
+          {
+            "id": "IDN.build.03.t3",
+            "text": "harganya?",
+            "gloss": "harga barang"
+          }
+        ]
+      },
+      {
+        "id": "IDN.build.04",
+        "meaning": "Tolong, saya mau bertanya.",
+        "speakText": "Tolong, saya mau bertanya.",
+        "speakLang": "id-ID",
+        "answerOrder": [
+          "Tolong,",
+          "saya mau",
+          "bertanya."
+        ],
+        "tiles": [
+          {
+            "id": "IDN.build.04.t1",
+            "text": "saya mau",
+            "gloss": "keinginan"
+          },
+          {
+            "id": "IDN.build.04.t2",
+            "text": "bertanya.",
+            "gloss": "mengajukan pertanyaan"
+          },
+          {
+            "id": "IDN.build.04.t3",
+            "text": "Tolong,",
+            "gloss": "minta bantuan"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "IDN.dlg.01",
+        "setting": "Toko batik di Malioboro, Yogyakarta",
+        "npcName": "Penjaga Toko Batik",
+        "lead": "Sapa penjaga toko dengan sapaan pagi, lalu tanyakan kain batik dan harganya.",
+        "turns": [
+          {
+            "npcLine": "Selamat pagi, Bu. Ada yang bisa dibantu?",
+            "hint": "Balas sapaan pagi sebelum menyampaikan maksud.",
+            "choices": [
+              {
+                "label": "“Selamat pagi. Saya mau melihat kain batik tulis.”",
+                "correct": true,
+                "npcReply": "Tentu, silakan lihat. Kain ini digambar dengan canting."
+              },
+              {
+                "label": "“Berapa harganya?”",
+                "correct": false,
+                "npcReply": "Balas sapaan pagi dulu, lalu sebutkan kain yang ingin dilihat."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kain batik tulis ini digambar dengan canting, motifnya penuh makna.",
+            "hint": "Hargai penjelasan dengan ucapan terima kasih.",
+            "choices": [
+              {
+                "label": "“Terima kasih penjelasannya. Saya lihat yang ini, ya.”",
+                "correct": true,
+                "npcReply": "Silakan. Motif kain ini digambar manual dengan canting."
+              },
+              {
+                "label": "“Saya tidak tertarik.”",
+                "correct": false,
+                "npcReply": "Ucapkan terima kasih atas penjelasan penjaga toko."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ada lagi yang ingin ditanyakan?",
+            "hint": "Tutup percakapan dengan ucapan terima kasih.",
+            "choices": [
+              {
+                "label": "“Terima kasih, Bu. Saya akan mempertimbangkannya.”",
+                "correct": true,
+                "npcReply": "Sama-sama, silakan kembali lagi."
+              },
+              {
+                "label": "Pergi begitu saja tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Tutup percakapan dengan “Terima kasih” agar sopan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "IDN.dlg.02",
+        "setting": "Pos informasi kompleks Candi Borobudur",
+        "npcName": "Petugas Pos Informasi",
+        "lead": "Sapa petugas, tanyakan arah pintu masuk, lalu berterima kasih.",
+        "turns": [
+          {
+            "npcLine": "Selamat pagi, ada yang bisa saya bantu?",
+            "hint": "Mulai dengan sapaan pagi dan permisi.",
+            "choices": [
+              {
+                "label": "“Selamat pagi, Pak. Permisi, di mana pintu masuk menuju teras relief?”",
+                "correct": true,
+                "npcReply": "Silakan lewat sisi timur, ikuti jalur pengunjung."
+              },
+              {
+                "label": "“Pintu masuk sebelah mana?”",
+                "correct": false,
+                "npcReply": "Awali dengan “Selamat pagi” dan “Permisi” agar pertanyaanmu terdengar sopan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Tiket bisa dibeli di loket dekat gerbang.",
+            "hint": "Tanyakan harga tiket dengan sopan.",
+            "choices": [
+              {
+                "label": "“Maaf, berapa harganya tiket masuknya?”",
+                "correct": true,
+                "npcReply": "Harga tiket masuk tertera di loket gerbang."
+              },
+              {
+                "label": "“Saya masuk saja tanpa tiket.”",
+                "correct": false,
+                "npcReply": "Tanyakan harga tiket dengan “Berapa harganya?”"
+              }
+            ]
+          },
+          {
+            "npcLine": "Apakah masih ada yang bisa saya bantu?",
+            "hint": "Ucapkan terima kasih sebelum berpamitan.",
+            "choices": [
+              {
+                "label": "“Tidak, Pak. Terima kasih.”",
+                "correct": true,
+                "npcReply": "Sama-sama, selamat menikmati Borobudur."
+              },
+              {
+                "label": "Berbalik tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Ucapkan “Terima kasih” sebelum berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Taman Wisata",
+        "Loket & Pemandu",
+        "Teras Borobudur"
+      ],
+      "steps": [
+        {
+          "id": "IDN.route.01",
+          "prompt": "Pos 1 · Nara tiba di taman depan kompleks candi. Apa langkah terbaik sebelum mendaki?",
+          "choices": [
+            {
+              "label": "Periksa jalur pengunjung dan temui pemandu di pos informasi.",
+              "correct": true,
+              "reply": "Nara sudah berada di pos pemandu."
+            },
+            {
+              "label": "Memotong jalur lewat area taman yang tidak ditandai.",
+              "correct": false,
+              "reply": "Ikuti jalur resmi pengunjung agar aman dan menjaga kelestarian candi."
+            }
+          ]
+        },
+        {
+          "id": "IDN.route.02",
+          "prompt": "Pos 2 · Di depan pemandu, bagaimana Nara bertanya arah ke teras relief?",
+          "choices": [
+            {
+              "label": "“Selamat pagi, Pak. Permisi, di mana pintu masuk menuju teras relief?”",
+              "correct": true,
+              "reply": "Pemandu mengarahkan Nara ke sisi timur."
+            },
+            {
+              "label": "“Pintu masuk sebelah mana?” tanpa menyapa.",
+              "correct": false,
+              "reply": "Awali dengan “Selamat pagi” dan “Permisi” agar pertanyaanmu terdengar santun."
+            }
+          ]
+        },
+        {
+          "id": "IDN.route.03",
+          "prompt": "Pos 3 · Nara ingin tahu tiket masuk di loket. Apa yang sebaiknya dikatakan?",
+          "choices": [
+            {
+              "label": "“Maaf, berapa harganya tiket masuknya?”",
+              "correct": true,
+              "reply": "Petugas loket menyebut harga tiket masuk."
+            },
+            {
+              "label": "“Saya tidak mau bayar.”",
+              "correct": false,
+              "reply": "Tanyakan harga dengan sopan: “Berapa harganya?”"
+            }
+          ]
+        },
+        {
+          "id": "IDN.route.04",
+          "prompt": "Pos 4 · Nara tiba di tangga teras relief. Bagaimana sikap yang tepat?",
+          "choices": [
+            {
+              "label": "Mengamati relief dari jalur, tidak menyentuh pahatan, dan menjaga suara.",
+              "correct": true,
+              "reply": "Nara tiba di Teras Borobudur dan mendapat cap."
+            },
+            {
+              "label": "Memijak relief agar bisa melihat lebih dekat.",
+              "correct": false,
+              "reply": "Jaga pahatan tetap utuh; amati relief dari jalur yang disediakan."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "ID",
+      "title": "Indonesia",
+      "city": "Borobudur, Magelang",
+      "badge": "Indonesia · Borobudur"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "IDN.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Borobudur"
+      },
+      {
+        "itemId": "IDN.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "stupa"
+      },
+      {
+        "itemId": "IDN.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "relief"
+      },
+      {
+        "itemId": "IDN.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Candi Mendut"
+      },
+      {
+        "itemId": "IDN.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "punden berundak"
+      },
+      {
+        "itemId": "IDN.rev.06",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "candi"
+      },
+      {
+        "itemId": "IDN.rev.07",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "batik"
+      },
+      {
+        "itemId": "IDN.rev.08",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "canting"
+      },
+      {
+        "itemId": "IDN.rev.09",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "batik tulis"
+      },
+      {
+        "itemId": "IDN.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "malam"
+      },
+      {
+        "itemId": "IDN.rev.11",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "batik cap"
+      },
+      {
+        "itemId": "IDN.rev.12",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "pencelupan"
+      },
+      {
+        "itemId": "IDN.rev.13",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IDN-id-01"
+      },
+      {
+        "itemId": "IDN.rev.14",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IDN-id-03"
+      },
+      {
+        "itemId": "IDN.rev.15",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IDN-id-06"
+      },
+      {
+        "itemId": "IDN.rev.16",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "IDN-id-08"
+      },
+      {
+        "itemId": "IDN.rev.17",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IDN-id-02"
+      },
+      {
+        "itemId": "IDN.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IDN-id-05"
+      },
+      {
+        "itemId": "IDN.rev.19",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IDN-id-07"
+      },
+      {
+        "itemId": "IDN.rev.20",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "permisi"
+      },
+      {
+        "itemId": "IDN.rev.21",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "apa kabar"
+      },
+      {
+        "itemId": "IDN.rev.22",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IDN-id-09"
+      },
+      {
+        "itemId": "IDN.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "terima kasih"
+      },
+      {
+        "itemId": "IDN.rev.24",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "bahasa negara"
+      }
+    ]
+  }
+}

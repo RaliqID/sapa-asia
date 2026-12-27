@@ -1,0 +1,83 @@
+{
+  "origin": "http://127.0.0.1:4440",
+  "checkedAt": "2026-12-25T07:31:45.271Z",
+  "dossierExists": false,
+  "checks": [
+    {
+      "name": "dossier IDN",
+      "path": "/landing/profile/dossier/IDN.json",
+      "ok": true,
+      "status": 404,
+      "expectedStatus": 404,
+      "contentType": "application/json; charset=utf-8",
+      "bodyPreview": "{\"error\":\"dossier tidak ditemukan\",\"id\":\"IDN\"}",
+      "jsonKeys": [
+        "error",
+        "id"
+      ]
+    },
+    {
+      "name": "dossier 404 json body",
+      "ok": true,
+      "bodyPreview": "{\"error\":\"dossier tidak ditemukan\",\"id\":\"IDN\"}"
+    },
+    {
+      "name": "data JPN still 200",
+      "path": "/landing/profile/data/JPN.json",
+      "ok": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bodyPreview": "{\"id\":\"JPN\",\"summary\":\"Masuki Asakusa lewat Kaminarimon, ikuti jalan pertokoan menuju aula Sensō-ji, lalu lihat Tokyo Skytree dari tepi Sungai Sumida.\",\"photo\":",
+      "jsonKeys": [
+        "id",
+        "summary",
+        "photo",
+        "photos",
+        "complete"
+      ]
+    },
+    {
+      "name": "basics JPN still 200",
+      "path": "/landing/profile/basics/JPN.json",
+      "ok": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bodyPreview": "{\"version\":1,\"id\":\"JPN\",\"name\":\"Jepang\",\"region\":\"Asia Timur\",\"profileHref\":\"/profil/jepang\",\"summary\":\"Masuki Asakusa lewat Kaminarimon, ikuti jalan pertokoan ",
+      "jsonKeys": [
+        "version",
+        "id",
+        "name",
+        "region",
+        "profileHref",
+        "summary",
+        "photo",
+        "subjects"
+      ]
+    },
+    {
+      "name": "dossier unknown id 404 json",
+      "path": "/landing/profile/dossier/XXX.json",
+      "ok": true,
+      "status": 404,
+      "expectedStatus": 404,
+      "contentType": "application/json; charset=utf-8",
+      "bodyPreview": "{\"error\":\"dossier tidak ditemukan\",\"id\":\"XXX\"}",
+      "jsonKeys": [
+        "error",
+        "id"
+      ]
+    },
+    {
+      "name": "dossier non-catalog pattern 404",
+      "path": "/landing/profile/dossier/lower.json",
+      "ok": true,
+      "status": 404,
+      "expectedStatus": 404,
+      "contentType": null,
+      "bodyPreview": "",
+      "jsonKeys": null
+    }
+  ]
+}

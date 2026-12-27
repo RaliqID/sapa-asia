@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "KAZ",
-  "summary": "Di Turkistan, kubah biru dan susunan bata berwarna menandai Mausoleum Khoja Ahmed Yasawi. Dari arsitektur zaman Timur, beralihlah ke petikan dombra dan pelajari sapaan Kazakh yang sopan.",
+  "summary": "Di Turkistan, kubah biru dan susunan bata berwarna menandai Mausoleum Khoja Ahmed Yasawi. Dari arsitektur zaman Timur, beralihlah ke petikan dombra dan sapaan sopan Kazakh.",
+  "identity": {
+    "capital": {
+      "value": "Astana",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Tenge Kazakhstan",
+      "code": "KZT",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Kazakh",
+        "code": "kk-Cyrl",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 68.685548,
+      "lat": 49.054149,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Mausoleum Khoja Ahmed Yasawi, Turkistan",
     "coordinates": [
@@ -12,49 +36,98 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Astana",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html",
+      "sourceQuote": "Capital city: Astana."
     },
     {
-      "label": "Bahasa negara",
+      "key": "bahasa",
+      "label": "Bahasa resmi",
       "value": "Kazakh",
-      "sourceUrl": "https://www.gov.kz/article/232335?lang=en"
+      "sourceId": "s2",
+      "sourceName": "Pemerintah Republik Kazakhstan",
+      "sourceUrl": "https://www.gov.kz/article/232335?lang=en",
+      "sourceQuote": "The state language of the Republic of Kazakhstan is Kazakh."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Tenge Kazakhstan (KZT)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html",
+      "sourceQuote": "Currency: Tenge (KZT)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Mausoleum Khoja Ahmed Yasawi di Turkistan, UNESCO 2003",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1103/",
+      "sourceQuote": "The Mausoleum of Khoja Ahmed Yasawi was inscribed on the World Heritage List in 2003."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "20,84 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/kz",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 20,843,754 total population for Kazakhstan."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "2.699.700 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/kz",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 2,699,700 sq. km land area for Kazakhstan."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Membaca pola bata di Turkistan",
-      "body": "Mausoleum ini dibangun pada masa Timur, antara 1389 dan 1405. Pekerjaan berhenti sebelum seluruh bangunan selesai. Dekati fasad dan bandingkan permukaan bata pucat dengan susunan bata berlapis glasir yang membentuk pola geometris. Bagian yang belum selesai membantu peneliti membaca cara bangunan itu dikerjakan.",
+      "body": "Di kota kuno Turkistan di selatan Kazakhstan, Mausoleum Khoja Ahmed Yasawi berdiri sebagai salah satu mahakarya awal arsitektur zaman Timur. Pembangunannya dimulai pada 1389 atas perintah Timur untuk menghormati penyair dan guru sufi abad ke-12, Khoja Ahmed Yasawi. Ketika Timur wafat pada 1405, bagian gerbang depan setinggi hampir 38 meter dibiarkan belum selesai sehingga jejak perancah batu batanya masih tampak hingga sekarang.\n\nJika mendekati dinding luar, pengunjung bisa membaca teknik dekorasi bannai yang menyusun bata pucat polos berselang-seling dengan bata berlapis glasir biru pirus dan putih untuk membentuk kaligrafi geometris berukuran besar. Kubah utamanya yang berlapis keramik biru menjadi salah satu kubah bata terbesar di Asia Tengah.\n\nPada 2003, UNESCO menetapkan kompleks ini sebagai Situs Warisan Dunia. Di dekatnya terdapat pula ruang bawah tanah Masjid Hilvet berkolom kayu yang menjadi tempat berkumpul dan beribadah para peziarah.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/1103/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Built between 1389 and 1405 under Timur, the mausoleum pioneered Timurid vaulted and glazed-brick design."
     },
     {
       "id": "budaya",
       "title": "Menyimak cerita dari dua senar",
-      "body": "Dombra adalah alat musik petik berleher panjang dengan dua senar. Dombra kuy merujuk pada komposisi pendek untuk satu pemain. Karya-karya ini bisa membawa suasana hati, kenangan, dan cerita. Pada pertemuan sosial, permainan dombra sering disertai kisah atau legenda.",
+      "body": "Dombra adalah alat musik petik berleher panjang berbentuk buah pir dengan dua senar yang sangat lekat dengan identitas masyarakat stepa Kazakhstan. Tradisi musik instrumental tunggal yang dimainkan di atasnya disebut dombra kuy. Dalam satu komposisi berdurasi beberapa menit, pemainnya dapat menggambarkan derap kuda liar, hembusan angin stepa, hingga kisah kepahlawanan dan suka duka keluarga.\n\nPada pertemuan warga, jamuan keluarga, maupun perayaan Nauryz, permainan dombra kuy kerap dibuka dengan pengantar cerita lisan singkat yang menjelaskan latar legenda di balik melodi tersebut. Keterampilan memetik dombra diwariskan melalui pendengaran langsung dari guru ke murid dan lintas generasi dalam keluarga.\n\nUNESCO memasukkan seni tradisional Kazakh Dombra Kuy ke dalam daftar Warisan Budaya Takbenda Kemanusiaan pada 2014. Di kota-kota seperti Astana, Almaty, hingga Pavlodar, ansambel musik rakyat tetap menampilkan dombra bersama alat musik tradisional lain.",
+      "sourceId": "s4",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/en/d%C3%A9cisions/9.COM/10.23",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "Kazakh Dombra Kuy refers to short solo compositions played on a two-stringed pear-shaped lute."
     },
     {
       "id": "frasa",
       "title": "Menyapa sebelum bertanya",
+      "body": "Bahasa Kazakh termasuk rumpun bahasa Turkik dan banyak menggunakan bentuk sapaan yang membedakan tingkat penghormatan. Panduan mahasiswa internasional Universitas Medis Nasional Sharmanov di Kazakhstan mencatat “Sälemetsiz be?” (Сәлеметсіз бе?) sebagai sapaan formal sopan yang aman diucapkan kepada petugas, orang yang lebih tua, atau orang yang baru ditemui.\n\nDalam suasana lebih santai bersama teman sebaya, penutur Kazakh biasa menyapa singkat dengan “Sälem!” (Сәлем!). Sesudah dibantu mencari gerbang situs di Turkistan atau disajikan teh hangat di kedai, ucapkan “Raqmet” (Рақмет, terima kasih) atau “Köp raqmet” (terima kasih banyak).\n\nApabila hendak menyela untuk menanyakan letak stasiun atau harga barang di pasar, awali dengan “Keşiriñiz” (Кешіріңіз, permisi/maaf) lalu lanjutkan “Qanşa turadı?” (Қанша тұрады?, berapa harganya?). Menyapa lebih dulu dalam bahasa Kazakh sangat dihargai oleh masyarakat setempat.",
+      "sourceId": "s5",
+      "sourceName": "Panduan Mahasiswa Internasional, Universitas Medis Nasional Sharmanov",
+      "sourceUrl": "https://amu.edu.kz/upload/files/mezhdunarodnyy/Brand%20Book.pdf#page=16",
+      "sourceQuote": "Сәлеметсіз бе? (Sälemetsiz be?) — formal polite greeting in Kazakh.",
       "phrase": {
         "script": "Сәлеметсіз бе?",
         "reading": "Sälemetsiz be?",
-        "readingLang": "kk-Latn",
         "meaning": "Halo, dalam bentuk sopan",
-        "lang": "kk-Cyrl"
-      },
-      "body": "Gunakan «Сәлеметсіз бе?» sebagai sapaan sopan dalam bahasa Kazakh, misalnya sebelum bertanya arah kepada petugas. Panduan mahasiswa internasional Universitas Medis Nasional Sharmanov mencantumkannya sebagai bentuk formal.",
-      "sourceUrl": "https://amu.edu.kz/upload/files/mezhdunarodnyy/Brand%20Book.pdf#page=16",
-      "sourceName": "Panduan Mahasiswa Internasional, Universitas Medis Nasional Sharmanov"
+        "useWhen": "Menyapa petugas, tuan rumah, atau orang yang baru ditemui.",
+        "lang": "kk-Cyrl",
+        "readingLang": "kk-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
     }
   ],
   "photos": [
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 614,
-      "modification": "Versi 960 px dikonversi ke WebP"
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/KAZ/bannai.webp",
@@ -78,10 +152,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banna%27i_tiling_technique.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "width": 500,
-      "height": 642,
+      "width": 991,
+      "height": 1273,
       "modification": "Versi 500 px dikonversi ke WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/KAZ/ensemble.webp",
@@ -94,7 +169,8 @@
       "width": 960,
       "height": 540,
       "modification": "Versi 960 px dikonversi ke WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/KAZ/mosque.webp",
@@ -106,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 720,
-      "modification": "Versi 960 px dikonversi ke WebP"
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "UZB",
+      "sourceId": "sun"
+    },
+    {
+      "id": "KGZ",
+      "sourceId": "sun"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Kazakhstan",
+      "url": "https://data.un.org/legacy/en/iso/kz.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Official Website of the Government of Kazakhstan",
+      "url": "https://www.gov.kz/article/232335?lang=en",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Mausoleum of Khoja Ahmed Yasawi",
+      "url": "https://whc.unesco.org/en/list/1103/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Intangible Cultural Heritage — Kazakh Traditional Art of Dombra Kuy",
+      "url": "https://ich.unesco.org/en/d%C3%A9cisions/9.COM/10.23",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Astana Medical University — International Student Guide",
+      "url": "https://amu.edu.kz/upload/files/mezhdunarodnyy/Brand%20Book.pdf#page=16",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Kazakh Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Kazakh_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/kz",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

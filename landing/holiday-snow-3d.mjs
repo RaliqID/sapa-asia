@@ -46,117 +46,114 @@ void main() {
 }
 `;
 
-export function createHolidaySnow3D(bounds, options = {}) {
-  const [west, south, east, north] = bounds;
-  const sampleSurface = typeof options?.sampleSurface === 'function' ? options.sampleSurface : null;
+const SNOW_CFG = { count: 1240, skyMinY: 6.2, skyMaxY: 12.6, oceanFloorY: -0.45, padX: 3.6, padZ: 2.8 };
 
+function randomRange(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+function pickSnowSpawnXZ(bounds, sampleSurface, preferLand) {
+  const [west, south, east, north] = bounds;
+  if (preferLand && sampleSurface) {
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const x = randomRange(west, east);
+      const z = randomRange(south, north);
+      const y = sampleSurface(x, z);
+      if (y !== null) return { x, z, landY: y };
+    }
+  }
+  const x = randomRange(west - SNOW_CFG.padX, east + SNOW_CFG.padX);
+  const z = randomRange(south - SNOW_CFG.padZ, north + SNOW_CFG.padZ);
+  return { x, z, landY: sampleSurface ? sampleSurface(x, z) : null };
+}
+
+function writeFlakeArrays(ctx, i, f, sizeVal, alphaVal) {
+  ctx.positions[i * 3 + 0] = f.x;
+  ctx.positions[i * 3 + 1] = f.y;
+  ctx.positions[i * 3 + 2] = f.z;
+  ctx.sizes[i] = sizeVal;
+  ctx.alphas[i] = alphaVal;
+}
+
+function initSnowFlake(ctx, i, randomProgress) {
+  const preferLand = i < Math.floor(SNOW_CFG.count * 0.80);
+  const { x, z, landY } = pickSnowSpawnXZ(ctx.bounds, ctx.sampleSurface, preferLand);
+  const spawnY = randomRange(SNOW_CFG.skyMinY, SNOW_CFG.skyMaxY);
+  const size = randomRange(0.15, 0.34);
+  const restDuration = randomRange(2.8, 5.2);
+  let state = 0;
+  let y = spawnY;
+  let restAge = 0;
+  if (randomProgress && landY !== null && Math.random() < 0.38) {
+    state = 1;
+    y = landY + 0.032;
+    restAge = Math.random() * restDuration;
+  } else if (randomProgress) {
+    y = randomRange(landY !== null ? landY + 0.04 : SNOW_CFG.oceanFloorY, spawnY);
+  }
+  const flake = {
+    preferLand, x, y, z, spawnY, vy: randomRange(0.72, 1.38), size, landY, state, restAge, restDuration,
+    driftPhase: Math.random() * Math.PI * 2, driftAmp: randomRange(0.22, 0.56),
+    driftFreq: randomRange(0.55, 1.15), windX: randomRange(0.10, 0.28), windZ: randomRange(-0.08, 0.14),
+  };
+  ctx.flakes[i] = flake;
+  writeFlakeArrays(ctx, i, flake, state === 1 ? size * 0.9 : size, state === 1 ? 0.9 : 0.94);
+  ctx.twinkles[i] = Math.random() * Math.PI * 2;
+}
+
+function stepSnowFlake(ctx, i, clamped, elapsed) {
+  const f = ctx.flakes[i];
+  if (f.state !== 0) {
+    f.restAge += clamped;
+    if (f.restAge >= f.restDuration) { initSnowFlake(ctx, i, false); return; }
+    const t = f.restAge / f.restDuration;
+    ctx.alphas[i] = 0.92 * (1 - MathUtils.smoothstep(t, 0.6, 1.0));
+    ctx.sizes[i] = f.size * MathUtils.lerp(0.9, 0.56, t);
+    return;
+  }
+  f.y -= f.vy * clamped;
+  f.x += (f.windX + Math.sin(elapsed * f.driftFreq + f.driftPhase) * f.driftAmp) * clamped;
+  f.z += (f.windZ + Math.cos(elapsed * f.driftFreq * 0.82 + f.driftPhase) * f.driftAmp * 0.72) * clamped;
+  if (f.y <= 2.35 && ctx.sampleSurface) {
+    const exactLand = ctx.sampleSurface(f.x, f.z);
+    if (exactLand !== null && f.y <= exactLand + 0.032) {
+      f.y = exactLand + 0.032;
+      f.landY = exactLand;
+      f.state = 1;
+      f.restAge = 0;
+      writeFlakeArrays(ctx, i, f, f.size * 0.88, 0.94);
+      return;
+    }
+  }
+  if (f.y <= SNOW_CFG.oceanFloorY) { initSnowFlake(ctx, i, false); return; }
+  const fadeIn = MathUtils.smoothstep(f.spawnY - f.y, 0, 1.35);
+  const oceanFade = f.y < 0.25 ? MathUtils.smoothstep(f.y, SNOW_CFG.oceanFloorY, 0.25) : 1;
+  writeFlakeArrays(ctx, i, f, f.size, fadeIn * oceanFade * 0.94);
+}
+
+export function createHolidaySnow3D(bounds, options = {}) {
+  const sampleSurface = typeof options?.sampleSurface === 'function' ? options.sampleSurface : null;
   const root = new Group();
   root.name = 'Sapa Asia 3D Volumetric Snowfall';
-
-  // ==============================================================
-  // 1. 1,240 VOLUMETRIC 3D FALLING SNOWFLAKES LANDING ON ASIA
-  // ==============================================================
-  const COUNT = 1240;
-  const SKY_MIN_Y = 6.2;
-  const SKY_MAX_Y = 12.6;
-  const OCEAN_FLOOR_Y = -0.45;
-  const PAD_X = 3.6;
-  const PAD_Z = 2.8;
-
-  const positions = new Float32Array(COUNT * 3);
-  const sizes = new Float32Array(COUNT);
-  const alphas = new Float32Array(COUNT);
-  const twinkles = new Float32Array(COUNT);
-
-  const flakes = new Array(COUNT);
-
-  function randomRange(min, max) {
-    return min + Math.random() * (max - min);
-  }
-
-  function pickSpawnXZ(preferLand) {
-    if (preferLand && sampleSurface) {
-      for (let attempt = 0; attempt < 5; attempt++) {
-        const x = randomRange(west, east);
-        const z = randomRange(south, north);
-        const y = sampleSurface(x, z);
-        if (y !== null) return { x, z, landY: y };
-      }
-    }
-    const x = randomRange(west - PAD_X, east + PAD_X);
-    const z = randomRange(south - PAD_Z, north + PAD_Z);
-    const landY = sampleSurface ? sampleSurface(x, z) : null;
-    return { x, z, landY };
-  }
-
-  function initFlake(i, randomProgress) {
-    const preferLand = i < Math.floor(COUNT * 0.80);
-    const { x, z, landY } = pickSpawnXZ(preferLand);
-    const spawnY = randomRange(SKY_MIN_Y, SKY_MAX_Y);
-    const vy = randomRange(0.72, 1.38);
-    const size = randomRange(0.15, 0.34);
-    const restDuration = randomRange(2.8, 5.2);
-    const driftPhase = Math.random() * Math.PI * 2;
-    const driftAmp = randomRange(0.22, 0.56);
-    const driftFreq = randomRange(0.55, 1.15);
-    const windX = randomRange(0.10, 0.28);
-    const windZ = randomRange(-0.08, 0.14);
-
-    let state = 0;
-    let y = spawnY;
-    let restAge = 0;
-
-    if (randomProgress) {
-      if (landY !== null && Math.random() < 0.38) {
-        state = 1;
-        y = landY + 0.032;
-        restAge = Math.random() * restDuration;
-      } else {
-        const bottom = landY !== null ? landY + 0.04 : OCEAN_FLOOR_Y;
-        y = randomRange(bottom, spawnY);
-      }
-    }
-
-    flakes[i] = {
-      preferLand,
-      x,
-      y,
-      z,
-      spawnY,
-      vy,
-      size,
-      landY,
-      state,
-      restAge,
-      restDuration,
-      driftPhase,
-      driftAmp,
-      driftFreq,
-      windX,
-      windZ,
-    };
-
-    positions[i * 3 + 0] = x;
-    positions[i * 3 + 1] = y;
-    positions[i * 3 + 2] = z;
-    sizes[i] = state === 1 ? size * 0.9 : size;
-    alphas[i] = state === 1 ? 0.9 : 0.94;
-    twinkles[i] = Math.random() * Math.PI * 2;
-  }
-
-  for (let i = 0; i < COUNT; i++) {
-    initFlake(i, true);
-  }
+  const ctx = {
+    bounds,
+    sampleSurface,
+    positions: new Float32Array(SNOW_CFG.count * 3),
+    sizes: new Float32Array(SNOW_CFG.count),
+    alphas: new Float32Array(SNOW_CFG.count),
+    twinkles: new Float32Array(SNOW_CFG.count),
+    flakes: Array.from({ length: SNOW_CFG.count }),
+  };
+  for (let i = 0; i < SNOW_CFG.count; i++) initSnowFlake(ctx, i, true);
 
   const geometry = new BufferGeometry();
-  const posAttr = new BufferAttribute(positions, 3);
-  const sizeAttr = new BufferAttribute(sizes, 1);
-  const alphaAttr = new BufferAttribute(alphas, 1);
-  const twinkleAttr = new BufferAttribute(twinkles, 1);
+  const posAttr = new BufferAttribute(ctx.positions, 3);
+  const sizeAttr = new BufferAttribute(ctx.sizes, 1);
+  const alphaAttr = new BufferAttribute(ctx.alphas, 1);
   geometry.setAttribute('position', posAttr);
   geometry.setAttribute('aSize', sizeAttr);
   geometry.setAttribute('aAlpha', alphaAttr);
-  geometry.setAttribute('aTwinkle', twinkleAttr);
+  geometry.setAttribute('aTwinkle', new BufferAttribute(ctx.twinkles, 1));
 
   const material = new ShaderMaterial({
     vertexShader: VERTEX_SHADER,
@@ -181,87 +178,26 @@ export function createHolidaySnow3D(bounds, options = {}) {
   let elapsed = 0;
   const dayFlakeColor = new Color('#ffffff');
   const nightFlakeColor = new Color('#e8f4ff');
-
-  function setNightFactor(nightFactor) {
+  const setNightFactor = nightFactor => {
     const f = MathUtils.clamp(nightFactor, 0, 1);
     material.uniforms.uColor.value.copy(dayFlakeColor).lerp(nightFlakeColor, f);
     material.uniforms.uOpacity.value = MathUtils.lerp(0.94, 0.99, f);
-  }
-
-  function setSkyMood(mood) {
-    setNightFactor(mood === 'malam' ? 1 : 0);
-  }
-
-  function update(dt) {
+  };
+  const update = dt => {
     const clamped = Math.min(0.06, dt);
     elapsed += clamped;
     material.uniforms.uTime.value = elapsed;
     material.uniforms.uPixelRatio.value = Math.min(2, window.devicePixelRatio || 1);
-
-    for (let i = 0; i < COUNT; i++) {
-      const f = flakes[i];
-      if (f.state === 0) {
-        f.y -= f.vy * clamped;
-        const sway = Math.sin(elapsed * f.driftFreq + f.driftPhase) * f.driftAmp;
-        const swayZ = Math.cos(elapsed * f.driftFreq * 0.82 + f.driftPhase) * (f.driftAmp * 0.72);
-        f.x += (f.windX + sway) * clamped;
-        f.z += (f.windZ + swayZ) * clamped;
-
-        const fadeIn = MathUtils.smoothstep(f.spawnY - f.y, 0, 1.35);
-
-        if (f.y <= 2.35 && sampleSurface) {
-          const exactLand = sampleSurface(f.x, f.z);
-          if (exactLand !== null && f.y <= exactLand + 0.032) {
-            f.y = exactLand + 0.032;
-            f.landY = exactLand;
-            f.state = 1;
-            f.restAge = 0;
-            sizes[i] = f.size * 0.88;
-            alphas[i] = 0.94;
-            positions[i * 3 + 0] = f.x;
-            positions[i * 3 + 1] = f.y;
-            positions[i * 3 + 2] = f.z;
-            continue;
-          }
-        }
-
-        if (f.y <= OCEAN_FLOOR_Y) {
-          initFlake(i, false);
-          continue;
-        }
-
-        const oceanFade = f.y < 0.25 ? MathUtils.smoothstep(f.y, OCEAN_FLOOR_Y, 0.25) : 1;
-        alphas[i] = fadeIn * oceanFade * 0.94;
-        sizes[i] = f.size;
-        positions[i * 3 + 0] = f.x;
-        positions[i * 3 + 1] = f.y;
-        positions[i * 3 + 2] = f.z;
-      } else {
-        f.restAge += clamped;
-        if (f.restAge >= f.restDuration) {
-          initFlake(i, false);
-          continue;
-        }
-        const t = f.restAge / f.restDuration;
-        const meltFade = 1 - MathUtils.smoothstep(t, 0.6, 1.0);
-        alphas[i] = 0.92 * meltFade;
-        sizes[i] = f.size * MathUtils.lerp(0.9, 0.56, t);
-      }
-    }
-
+    for (let i = 0; i < SNOW_CFG.count; i++) stepSnowFlake(ctx, i, clamped, elapsed);
     posAttr.needsUpdate = true;
     sizeAttr.needsUpdate = true;
     alphaAttr.needsUpdate = true;
-  }
-
+  };
   return {
     object: root,
-    setSkyMood,
+    setSkyMood: mood => setNightFactor(mood === 'malam' ? 1 : 0),
     setNightFactor,
     update,
-    dispose() {
-      geometry.dispose();
-      material.dispose();
-    },
+    dispose() { geometry.dispose(); material.dispose(); },
   };
 }

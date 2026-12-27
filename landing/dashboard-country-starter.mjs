@@ -1,4 +1,5 @@
 import { countrySlug } from './profile/slug.mjs';
+import { PF_UN_M49_URL } from './dashboard-inspector-view.mjs';
 
 const stageLabels = { region: 'Kenali kawasan', landmark: 'Cocokkan foto' };
 const collator = new Intl.Collator('id');
@@ -62,7 +63,7 @@ export function buildCountryStarter(countries, countryId, card) {
     explanation: `${country.name} berada di kawasan ${country.region} menurut pembagian wilayah PBB.`,
     source: {
       label: 'Klasifikasi wilayah PBB',
-      url: 'https://unstats.un.org/unsd/methodology/m49/',
+      url: PF_UN_M49_URL,
     },
   }];
 
@@ -109,38 +110,31 @@ function countryHeader(title, detail) {
     ${detail ? `<p>${escapeHtml(detail)}</p>` : ''}</header>`;
 }
 
-export function createCountryStarter({ container, getCountries, getCard, onComplete, onBack }) {
-  let state;
-  let version = 0;
-
-  function paint(markup, phase, focus = false) {
-    container.innerHTML = `<section class="country-starter learning-room" data-starter-state="${phase}">${markup}</section>`;
-    if (focus) container.querySelector('[data-starter-focus]')?.focus({ preventScroll: true });
-  }
-
-  function renderRound(focus = false) {
-    const { lesson, index, answers, cardUnavailable, earnedXp } = state;
-    const round = lesson.rounds[index];
-    const chosen = answers[index];
-    const revealed = chosen !== undefined;
-    const title = `${lesson.country.name} · ${round.label}`;
-    const detail = lesson.rounds.length > 1 ? `Babak ${index + 1} dari ${lesson.rounds.length}` : '';
-    const figure = picture(round.photo, revealed || round.id === 'region');
-    const options = round.options.map((option, optionIndex) => {
-      const status = !revealed ? '' : option === round.answer ? 'correct' : option === chosen ? 'incorrect' : '';
-      return `<button type="button" class="country-starter__choice" data-starter-answer="${optionIndex}"
-        ${status ? `data-answer-state="${status}"` : ''} ${revealed ? 'disabled' : ''}>
-        ${escapeHtml(option)}${revealed && status ? `<span>${status === 'correct' ? 'Jawaban tepat' : 'Pilihanmu'}</span>` : ''}
-      </button>`;
-    }).join('');
-    const feedback = revealed ? `<div class="country-starter__feedback">
-      <h3 tabindex="-1" data-starter-feedback>${escapeHtml(chosen === round.answer ? 'Jawabanmu tepat' : `Jawabannya ${round.answer}`)}</h3>
-      <p>${escapeHtml(round.explanation)}</p>
-      ${earnedXp > 0 ? `<p class="country-starter__reward">+${earnedXp} XP</p>` : ''}
-      <a href="${escapeHtml(round.source.url)}">${escapeHtml(round.source.label)}</a>
-    </div>` : '';
-    const nextLabel = index < lesson.rounds.length - 1 ? 'Lanjut ke foto' : 'Lihat catatan';
-    paint(`
+function renderRoundMarkup(state) {
+  const { lesson, index, answers, cardUnavailable, earnedXp } = state;
+  const round = lesson.rounds[index];
+  const chosen = answers[index];
+  const revealed = chosen !== undefined;
+  const title = `${lesson.country.name} · ${round.label}`;
+  const detail = lesson.rounds.length > 1 ? `Babak ${index + 1} dari ${lesson.rounds.length}` : '';
+  const figure = picture(round.photo, revealed || round.id === 'region');
+  const options = round.options.map((option, optionIndex) => {
+    const status = !revealed ? '' : option === round.answer ? 'correct' : option === chosen ? 'incorrect' : '';
+    return `<button type="button" class="country-starter__choice" data-starter-answer="${optionIndex}"
+      ${status ? `data-answer-state="${status}"` : ''} ${revealed ? 'disabled' : ''}>
+      ${escapeHtml(option)}${revealed && status ? `<span>${status === 'correct' ? 'Jawaban tepat' : 'Pilihanmu'}</span>` : ''}
+    </button>`;
+  }).join('');
+  const feedback = revealed ? `<div class="country-starter__feedback">
+    <h3 tabindex="-1" data-starter-feedback>${escapeHtml(chosen === round.answer ? 'Jawabanmu tepat' : `Jawabannya ${round.answer}`)}</h3>
+    <p>${escapeHtml(round.explanation)}</p>
+    ${earnedXp > 0 ? `<p class="country-starter__reward">+${earnedXp} XP</p>` : ''}
+    <a href="${escapeHtml(round.source.url)}">${escapeHtml(round.source.label)}</a>
+  </div>` : '';
+  const nextLabel = index < lesson.rounds.length - 1 ? 'Lanjut ke foto' : 'Lihat catatan';
+  return {
+    revealed,
+    markup: `
       ${countryHeader(title, detail)}
       <div class="country-starter__layout${figure ? '' : ' country-starter__layout--text'}">
         ${figure}
@@ -155,30 +149,49 @@ export function createCountryStarter({ container, getCountries, getCard, onCompl
             ${action('Kembali ke atlas', 'back')}
           </div>
         </div>
-      </div>`, revealed ? 'feedback' : 'question', focus && !revealed);
+      </div>`,
+  };
+}
+
+function renderSummaryMarkup(state) {
+  const { lesson, answers, cardUnavailable, earnedStamp } = state;
+  const rows = lesson.rounds.map((round, index) => `<li><strong>${escapeHtml(round.label)}</strong>
+    <span>${escapeHtml(round.answer)} · ${round.answer === answers[index] ? 'Tepat' : 'Sudah dipelajari'}</span></li>`).join('');
+  const figure = picture(lesson.rounds[0].photo, true);
+  return `
+    ${countryHeader(`Catatan dari ${lesson.country.name}`)}
+    <div class="country-starter__layout${figure ? '' : ' country-starter__layout--text'}">
+      ${figure}
+      <div class="country-starter__body">
+        ${earnedStamp ? `<p class="country-starter__stamp">Cap ${escapeHtml(lesson.country.name)} masuk ke paspor.</p>` : ''}
+        <ul class="country-starter__recap">${rows}</ul>
+        ${lesson.summary ? `<p>${escapeHtml(lesson.summary)}</p>` : ''}
+        <div class="country-starter__actions">
+          <a class="learning-action" href="${escapeHtml(lesson.profileHref)}">Baca profil ${escapeHtml(lesson.country.name)}</a>
+          ${action(cardUnavailable ? 'Muat ulang foto' : 'Main lagi', 'retry')}
+          ${action('Pilih negara lain', 'back')}
+        </div>
+      </div>
+    </div>`;
+}
+
+export function createCountryStarter({ container, getCountries, getCard, onComplete, onBack }) {
+  let state;
+  let version = 0;
+
+  function paint(markup, phase, focus = false) {
+    container.innerHTML = `<section class="country-starter learning-room" data-starter-state="${phase}">${markup}</section>`;
+    if (focus) container.querySelector('[data-starter-focus]')?.focus({ preventScroll: true });
+  }
+
+  function renderRound(focus = false) {
+    const { revealed, markup } = renderRoundMarkup(state);
+    paint(markup, revealed ? 'feedback' : 'question', focus && !revealed);
     if (revealed) container.querySelector('[data-starter-feedback]')?.focus({ preventScroll: true });
   }
 
   function renderSummary() {
-    const { lesson, answers, cardUnavailable, earnedStamp } = state;
-    const rows = lesson.rounds.map((round, index) => `<li><strong>${escapeHtml(round.label)}</strong>
-      <span>${escapeHtml(round.answer)} · ${round.answer === answers[index] ? 'Tepat' : 'Sudah dipelajari'}</span></li>`).join('');
-    const figure = picture(lesson.rounds[0].photo, true);
-    paint(`
-      ${countryHeader(`Catatan dari ${lesson.country.name}`)}
-      <div class="country-starter__layout${figure ? '' : ' country-starter__layout--text'}">
-        ${figure}
-        <div class="country-starter__body">
-          ${earnedStamp ? `<p class="country-starter__stamp">Cap ${escapeHtml(lesson.country.name)} masuk ke paspor.</p>` : ''}
-          <ul class="country-starter__recap">${rows}</ul>
-          ${lesson.summary ? `<p>${escapeHtml(lesson.summary)}</p>` : ''}
-          <div class="country-starter__actions">
-            <a class="learning-action" href="${escapeHtml(lesson.profileHref)}">Baca profil ${escapeHtml(lesson.country.name)}</a>
-            ${action(cardUnavailable ? 'Muat ulang foto' : 'Main lagi', 'retry')}
-            ${action('Pilih negara lain', 'back')}
-          </div>
-        </div>
-      </div>`, 'summary', true);
+    paint(renderSummaryMarkup(state), 'summary', true);
   }
 
   async function open(countryId) {
@@ -198,12 +211,8 @@ export function createCountryStarter({ container, getCountries, getCard, onCompl
       ${countryHeader(initial.country.name)}
       <p role="status">Menyiapkan foto perjalanan…</p>
       ${action('Kembali ke atlas', 'back')}`, 'loading', true);
-    let card;
-    try {
-      card = await getCard(countryId);
-    } catch {
-      card = null;
-    }
+    let card = null;
+    try { card = await getCard(countryId); } catch { card = null; }
     if (currentVersion !== version) return;
     const lesson = buildCountryStarter(countries, countryId, card) ?? initial;
     state.lesson = lesson;
@@ -230,20 +239,14 @@ export function createCountryStarter({ container, getCountries, getCard, onCompl
     if (!button || !state) return;
     const command = button.dataset.starterAction;
     const { lesson, index, answers, countryId } = state;
-    if (command === 'back') {
-      close();
-      onBack(countryId);
-    } else if (command === 'retry') {
-      void open(countryId);
-    } else if (command === 'next' && answers[index] !== undefined) {
-      if (index < lesson.rounds.length - 1) {
-        state.index += 1;
-        state.earnedXp = 0;
-        renderRound(true);
-      } else {
-        renderSummary();
-      }
-    } else if (lesson && button.dataset.starterAnswer !== undefined && answers[index] === undefined) {
+    if (command === 'back') { close(); onBack(countryId); return; }
+    if (command === 'retry') { void open(countryId); return; }
+    if (command === 'next' && answers[index] !== undefined) {
+      if (index < lesson.rounds.length - 1) { state.index += 1; state.earnedXp = 0; renderRound(true); }
+      else renderSummary();
+      return;
+    }
+    if (lesson && button.dataset.starterAnswer !== undefined && answers[index] === undefined) {
       const round = lesson.rounds[index];
       const selected = round.options[Number(button.dataset.starterAnswer)];
       if (selected === undefined) return;

@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "id": "KHM",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Chumkriel Language School — An Introduction to Khmer Culture & Language",
+      "url": "https://chumkriellanguageschool.org/wp-content/uploads/2023/02/An-Introduction-to-Khmer-Culture-and-Language.pdf",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "APSARA National Authority — Tourism Info",
+      "url": "https://apsaraauthority.gov.kh/our-work/tourism-info/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "APSARA National Authority — The Bas-Reliefs at Bayon Temple",
+      "url": "https://apsaraauthority.gov.kh/2024/08/31/the-bas-reliefs-at-bayon-temple/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "APSARA National Authority — World Heritage Committee",
+      "url": "https://apsaraauthority.gov.kh/international-cooperation/world-heritage-committee/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Press and Quick Reaction Unit, Office of the Council of Ministers — Constitution of the Kingdom of Cambodia",
+      "url": "https://pressocm.gov.kh/en/archives/9539",
+      "kind": "primary",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "National Bank of Cambodia — Overview",
+      "url": "https://nbc.gov.kh/en/about/overview",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "SEAlang Mon-Khmer Languages Database — Khmer",
+      "url": "https://sealang.net/monkhmer/database/retrieve.pl?dialect&format=html&language=Khmer&sort=gloss&gloss=small",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d8",
+      "name": "UNESCO World Heritage Centre — Angkor",
+      "url": "https://whc.unesco.org/en/list/668/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "KHM-km-01",
+      "script": "អរគុណ",
+      "reading": "Ar-koon",
+      "meaning": "Terima kasih",
+      "useWhen": "Setelah pemandu menjelaskan relief atau menunjukkan arah.",
+      "lang": "km",
+      "readingLang": "km-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Thank you Ar-koon (thank you very much = ar-koon chran)"
+    },
+    {
+      "id": "KHM-km-02",
+      "script": "សួស្តី",
+      "reading": "Sua s'dai",
+      "meaning": "Halo (akrab)",
+      "useWhen": "Menyapa teman atau orang seusia di jalan.",
+      "lang": "km",
+      "readingLang": "km-Latn",
+      "register": "akrab",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Hello (informal) Sua s'dai"
+    },
+    {
+      "id": "KHM-km-03",
+      "script": "ជម្រាបសួរ",
+      "reading": "Chum reap sua",
+      "meaning": "Halo (sopan)",
+      "useWhen": "Menyapa pemandu atau orang yang dihormati di candi.",
+      "lang": "km",
+      "readingLang": "km-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Hello (formal) Chum reap sua (said with palms pressed together - sompiah)"
+    },
+    {
+      "id": "KHM-km-04",
+      "script": "សុំទោស",
+      "reading": "Sohm toh",
+      "meaning": "Maaf",
+      "useWhen": "Menyela pembicaraan atau meminta maaf.",
+      "lang": "km",
+      "readingLang": "km-Latn",
+      "register": "netral",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Sorry Sohm toh"
+    },
+    {
+      "id": "KHM-km-05",
+      "script": "សូម",
+      "reading": "Som",
+      "meaning": "Tolong",
+      "useWhen": "Meminta bantuan atau menyapa dengan sopan.",
+      "lang": "km",
+      "readingLang": "km-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "Please Som"
+    },
+    {
+      "id": "KHM-km-06",
+      "script": "នៅឯណា",
+      "reading": "Noev ey na",
+      "meaning": "Di mana",
+      "useWhen": "Menanyakan letak lokasi kepada pemandu atau warga.",
+      "lang": "km",
+      "readingLang": "km-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Where is Noev ey na"
+    },
+    {
+      "id": "KHM-km-07",
+      "script": "តម្លៃប៉ុន្មាន",
+      "reading": "Teu nis thlay pun mann",
+      "meaning": "Berapa harganya",
+      "useWhen": "Menanyakan harga di pasar atau kedai.",
+      "lang": "km",
+      "readingLang": "km-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "How much for this Teu nis thlay pun mann"
+    },
+    {
+      "id": "KHM-km-08",
+      "script": "តិច",
+      "reading": "tec",
+      "meaning": "Sedikit",
+      "useWhen": "Saat meminta jumlah atau porsi kecil.",
+      "lang": "km",
+      "readingLang": "km-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d7",
+      "sourceQuote": "a little [តិច]-តួច [tec]-tuːəc"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "KHM.etq.01",
+      "situation": "Mengunjungi kompleks candi Angkor.",
+      "do": "Hormati jemaah dan biksu, kenakan pakaian pantas, serta jaga kebersihan.",
+      "dont": "Menyentuh pahatan, memanjat bangunan, atau memberi uang kepada anak-anak.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Respect all temples by being considerate of worshipers and monks, wearing appropriate clothing, not touching or climbing, and taking litter with you and not giving money to children."
+    },
+    {
+      "id": "KHM.etq.02",
+      "situation": "Memasuki area sakral di Angkor.",
+      "do": "Kenakan pakaian yang menutup bahu dan lutut serta jaga ketenangan.",
+      "dont": "Memakai pakaian terbuka di tempat ibadah.",
+      "category": "pakaian",
+      "sourceId": "d1",
+      "sourceQuote": "how modestly they dress, how they greet each other, how they sit"
+    },
+    {
+      "id": "KHM.etq.03",
+      "situation": "Masuk ke rumah warga atau ruang ibadah.",
+      "do": "Lepas sepatu sebelum melangkah masuk.",
+      "dont": "Masuk dengan alas kaki masih terpasang.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Notice when they take off their shoes, how modestly they dress, how they greet each other"
+    },
+    {
+      "id": "KHM.etq.04",
+      "situation": "Bertemu pemandu atau orang yang dihormati di candi.",
+      "do": "Ucapkan Chum reap sua sambil merapatkan kedua telapak tangan di dada.",
+      "dont": "Menyapa dengan tangan terulur lebih dulu.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Hello (formal) Chum reap sua (said with palms pressed together - sompiah)"
+    },
+    {
+      "id": "KHM.etq.05",
+      "situation": "Makan bersama warga setempat.",
+      "do": "Perhatikan cara mereka menyajikan dan makan, lalu ikuti dengan sopan.",
+      "dont": "Mengabaikan kebiasaan makan tuan rumah.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "how they serve and eat their food, and the tone of their voice when speaking"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Angkor Wat",
+      "script": "Angkor Wat",
+      "reading": "Angkor Wat",
+      "meaning": "Candi utama di kawasan Angkor",
+      "note": "Disebut bersama Bayon di Angkor Thom dalam deskripsi warisan dunia.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Angkor Thom",
+      "script": "Angkor Thom",
+      "reading": "Angkor Thom",
+      "meaning": "Ibu kota kerajaan dengan candi Bayon",
+      "note": "Menjadi lokasi Bayon dengan dekorasi pahatannya.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Bayon",
+      "script": "Bayon",
+      "reading": "Bayon",
+      "meaning": "Candi wajah batu di Angkor Thom",
+      "note": "Memiliki 54 menara dengan empat wajah tersenyum.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Preah Khan",
+      "script": "Preah Khan",
+      "reading": "Preah Khan",
+      "meaning": "Candi di kawasan Angkor",
+      "note": "Contoh arsitektur Khmer yang disebut bersama Angkor Wat.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Ta Prohm",
+      "script": "Ta Prohm",
+      "reading": "Ta Prohm",
+      "meaning": "Candi di kawasan Angkor",
+      "note": "Disebut sebagai contoh arsitektur Khmer di taman arkeologi.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Siem Reap",
+      "script": "Siem Reap",
+      "reading": "Siem Reap",
+      "meaning": "Provinsi tempat Angkor berada",
+      "note": "Terletak di Kamboja utara.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Khmer Empire",
+      "script": "Khmer Empire",
+      "reading": "Khmer Empire",
+      "meaning": "Kerajaan Khmer abad ke-9 sampai ke-15",
+      "note": "Sisa ibu kotanya tersebar di Taman Arkeologi Angkor.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "bas-relief",
+      "script": "bas-relief",
+      "reading": "bas-relief",
+      "meaning": "Pahatan relief rendah pada dinding candi",
+      "note": "Menggambarkan peperangan, adat sosial, pelayanan publik, dan praktik keagamaan.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Jayavarman VII",
+      "script": "Jayavarman VII",
+      "reading": "Jayavarman VII",
+      "meaning": "Raja yang membangun Bayon",
+      "note": "Bayon dibangun pada masa pemerintahannya.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Avalokiteshvara",
+      "script": "Avalokiteshvara",
+      "reading": "Avalokiteshvara",
+      "meaning": "Bodhisattva yang mungkin diwujudkan wajah Bayon",
+      "note": "Wajah menara Bayon sering ditafsirkan sebagai perwujudannya.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "sampeah",
+      "script": "sampeah",
+      "reading": "sampeah",
+      "meaning": "Salam dengan telapak tangan dirapatkan",
+      "note": "Dipakai bersama sapaan formal Chum reap sua.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Ar-koon",
+      "script": "អរគុណ",
+      "reading": "Ar-koon",
+      "meaning": "Ucapan terima kasih bahasa Khmer",
+      "note": "Bentuk lebih kuatnya ar-koon chran.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Angkor",
+      "script": "Angkor",
+      "reading": "Angkor",
+      "meaning": "Situs arkeologi di Siem Reap",
+      "note": "Diinskiripsi UNESCO pada 1992.",
+      "chapter": "tempat",
+      "sourceId": "d8"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "KHM.listen.01",
+        "script": "អរគុណ",
+        "reading": "Ar-koon",
+        "meaning": "Terima kasih",
+        "lang": "km-KH",
+        "prompt": "Ungkapan mana yang berarti terima kasih?",
+        "options": [
+          {
+            "id": "a",
+            "text": "អរគុណ",
+            "reading": "Ar-koon"
+          },
+          {
+            "id": "b",
+            "text": "សួស្តី",
+            "reading": "Sua s'dai"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Panduan Khmer memasangkan Thank you dengan Ar-koon.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KHM.listen.02",
+        "script": "សួស្តី",
+        "reading": "Sua s'dai",
+        "meaning": "Halo (akrab)",
+        "lang": "km-KH",
+        "prompt": "Ungkapan mana sapaan informal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "អរគុណ",
+            "reading": "Ar-koon"
+          },
+          {
+            "id": "b",
+            "text": "សួស្តី",
+            "reading": "Sua s'dai"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Panduan Khmer memasangkan Hello (informal) dengan Sua s'dai.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KHM.listen.03",
+        "script": "ជម្រាបសួរ",
+        "reading": "Chum reap sua",
+        "meaning": "Halo (sopan)",
+        "lang": "km-KH",
+        "prompt": "Ungkapan mana sapaan formal dengan sampeah?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ជម្រាបសួរ",
+            "reading": "Chum reap sua"
+          },
+          {
+            "id": "b",
+            "text": "សុំទោស",
+            "reading": "Sohm toh"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Panduan Khmer memasangkan Hello (formal) dengan Chum reap sua.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KHM.listen.04",
+        "script": "សុំទោស",
+        "reading": "Sohm toh",
+        "meaning": "Maaf",
+        "lang": "km-KH",
+        "prompt": "Ungkapan mana untuk meminta maaf?",
+        "options": [
+          {
+            "id": "a",
+            "text": "សូម",
+            "reading": "Som"
+          },
+          {
+            "id": "b",
+            "text": "សុំទោស",
+            "reading": "Sohm toh"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Panduan Khmer memasangkan Sorry dengan Sohm toh.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KHM.listen.05",
+        "script": "សូម",
+        "reading": "Som",
+        "meaning": "Tolong",
+        "lang": "km-KH",
+        "prompt": "Ungkapan mana yang berarti tolong atau silakan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "សូម",
+            "reading": "Som"
+          },
+          {
+            "id": "b",
+            "text": "អរគុណ",
+            "reading": "Ar-koon"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Panduan Khmer memasangkan Please dengan Som.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KHM.listen.06",
+        "script": "នៅឯណា",
+        "reading": "Noev ey na",
+        "meaning": "Di mana",
+        "lang": "km-KH",
+        "prompt": "Ungkapan mana untuk menanyakan letak tempat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "តម្លៃប៉ុន្មាន",
+            "reading": "Teu nis thlay pun mann"
+          },
+          {
+            "id": "b",
+            "text": "នៅឯណា",
+            "reading": "Noev ey na"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Panduan Khmer memasangkan Where is dengan Noev ey na.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KHM.listen.07",
+        "script": "តម្លៃប៉ុន្មាន",
+        "reading": "Teu nis thlay pun mann",
+        "meaning": "Berapa harganya",
+        "lang": "km-KH",
+        "prompt": "Ungkapan mana untuk menanyakan harga?",
+        "options": [
+          {
+            "id": "a",
+            "text": "តម្លៃប៉ុន្មាន",
+            "reading": "Teu nis thlay pun mann"
+          },
+          {
+            "id": "b",
+            "text": "សូម",
+            "reading": "Som"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Panduan Khmer memasangkan How much for this dengan Teu nis thlay pun mann.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KHM.listen.08",
+        "script": "តិច",
+        "reading": "tec",
+        "meaning": "Sedikit",
+        "lang": "km-KH",
+        "prompt": "Kata mana yang berarti sedikit?",
+        "options": [
+          {
+            "id": "a",
+            "text": "តិច",
+            "reading": "tec"
+          },
+          {
+            "id": "b",
+            "text": "អរគុណ",
+            "reading": "Ar-koon"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Basis data SEAlang mencatat tic/tec untuk a little.",
+        "sourceId": "d7"
+      }
+    ],
+    "build": [
+      {
+        "id": "KHM.build.01",
+        "meaning": "Halo, terima kasih.",
+        "speakText": "ជម្រាបសួរ អរគុណ",
+        "speakLang": "km-KH",
+        "answerOrder": [
+          "Chum",
+          "reap sua,",
+          "Ar-koon."
+        ],
+        "tiles": [
+          {
+            "id": "KHM.build.01.t1",
+            "text": "reap sua,",
+            "gloss": "salam sopan,"
+          },
+          {
+            "id": "KHM.build.01.t2",
+            "text": "Ar-koon.",
+            "gloss": "terima kasih."
+          },
+          {
+            "id": "KHM.build.01.t3",
+            "text": "Chum",
+            "gloss": "salam"
+          }
+        ]
+      },
+      {
+        "id": "KHM.build.02",
+        "meaning": "Permisi, berapa harganya?",
+        "speakText": "សូម តម្លៃប៉ុន្មាន?",
+        "speakLang": "km-KH",
+        "answerOrder": [
+          "Som",
+          "teu nis",
+          "thlay pun mann?"
+        ],
+        "tiles": [
+          {
+            "id": "KHM.build.02.t1",
+            "text": "teu nis",
+            "gloss": "harga ini"
+          },
+          {
+            "id": "KHM.build.02.t2",
+            "text": "thlay pun mann?",
+            "gloss": "berapa?"
+          },
+          {
+            "id": "KHM.build.02.t3",
+            "text": "Som",
+            "gloss": "silakan/permisi"
+          }
+        ]
+      },
+      {
+        "id": "KHM.build.03",
+        "meaning": "Maaf, di mana?",
+        "speakText": "សុំទោស នៅឯណា?",
+        "speakLang": "km-KH",
+        "answerOrder": [
+          "Sohm toh,",
+          "noev",
+          "ey na?"
+        ],
+        "tiles": [
+          {
+            "id": "KHM.build.03.t1",
+            "text": "noev",
+            "gloss": "di"
+          },
+          {
+            "id": "KHM.build.03.t2",
+            "text": "ey na?",
+            "gloss": "mana?"
+          },
+          {
+            "id": "KHM.build.03.t3",
+            "text": "Sohm toh,",
+            "gloss": "maaf,"
+          }
+        ]
+      },
+      {
+        "id": "KHM.build.04",
+        "meaning": "Halo, terima kasih.",
+        "speakText": "សួស្តី អរគុណ",
+        "speakLang": "km-KH",
+        "answerOrder": [
+          "Sua",
+          "s'dai,",
+          "Ar-koon."
+        ],
+        "tiles": [
+          {
+            "id": "KHM.build.04.t1",
+            "text": "s'dai,",
+            "gloss": "halo,"
+          },
+          {
+            "id": "KHM.build.04.t2",
+            "text": "Ar-koon.",
+            "gloss": "terima kasih."
+          },
+          {
+            "id": "KHM.build.04.t3",
+            "text": "Sua",
+            "gloss": "halo"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "KHM.dlg.01",
+        "setting": "Galeri relief Bayon, Angkor Thom",
+        "npcName": "Pemandu Wisata Angkor",
+        "lead": "Sapa pemandu dengan sopan, tanyakan letak relief, lalu berterima kasih atas penjelasannya.",
+        "turns": [
+          {
+            "npcLine": "Selamat datang di Bayon. Ada yang ingin ditanyakan?",
+            "hint": "Sapa pemandu dengan hormat sambil merapatkan telapak tangan.",
+            "choices": [
+              {
+                "label": "“ជម្រាបសួរ! តម្លៃប៉ុន្មាន?”",
+                "correct": false,
+                "npcReply": "Itu menanyakan harga; sapa dulu lalu tanyakan letak relief dengan “នៅឯណា”."
+              },
+              {
+                "label": "“ជម្រាបសួរ! នៅឯណា?”",
+                "correct": true,
+                "npcReply": "Pemandu menunjuk galeri relief di sisi dinding Bayon."
+              }
+            ]
+          },
+          {
+            "npcLine": "Relief di dinding ini menggambarkan kehidupan sehari-hari zaman Angkor.",
+            "hint": "Hargai penjelasan pemandu.",
+            "choices": [
+              {
+                "label": "“អរគុណ!”",
+                "correct": true,
+                "npcReply": "Pemandu tersenyum dan berkata “Sama-sama”."
+              },
+              {
+                "label": "“សូម!”",
+                "correct": false,
+                "npcReply": "Ucapkan “អរគុណ” untuk berterima kasih."
+              }
+            ]
+          },
+          {
+            "npcLine": "Apakah masih ada yang ingin dilihat?",
+            "hint": "Pamit dengan sopan dan berterima kasih.",
+            "choices": [
+              {
+                "label": "Berbalik tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Tutup percakapan dengan “អរគុណ” sebelum pergi."
+              },
+              {
+                "label": "“អរគុណ!” lalu berpamitan sopan.",
+                "correct": true,
+                "npcReply": "Pemandu membalas salam dan mengantar Nara ke gerbang."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "KHM.dlg.02",
+        "setting": "Pasar Old Market, Siem Reap",
+        "npcName": "Penjual Suvenir Pasar",
+        "lead": "Sapa penjual, tanyakan harga, lalu berterima kasih.",
+        "turns": [
+          {
+            "npcLine": "Selamat datang! Mau lihat suvenir apa?",
+            "hint": "Mulai dengan sapaan akrab.",
+            "choices": [
+              {
+                "label": "“សួស្តី! តម្លៃប៉ុន្មាន?”",
+                "correct": true,
+                "npcReply": "Penjual menyebut harga suvenir itu."
+              },
+              {
+                "label": "“សុំទោស!”",
+                "correct": false,
+                "npcReply": "Mulai dengan sapaan “សួស្តី” lalu tanyakan harga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Suvenir ini buatan tangan warga Siem Reap.",
+            "hint": "Puji dengan sopan atau berterima kasih.",
+            "choices": [
+              {
+                "label": "“អរគុណ!”",
+                "correct": true,
+                "npcReply": "Penjual mengangguk senang."
+              },
+              {
+                "label": "“នៅឯណា?”",
+                "correct": false,
+                "npcReply": "Tanyakan harga dengan “តម្លៃប៉ុន្មាន?” atau ucapkan “អរគុណ”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ada lagi yang dicari?",
+            "hint": "Tutup dengan permintaan sopan atau terima kasih.",
+            "choices": [
+              {
+                "label": "“សូម តិច!” lalu “អរគុណ!”",
+                "correct": true,
+                "npcReply": "Penjual membungkus pesanan kecil dan Nara berterima kasih."
+              },
+              {
+                "label": "Pergi tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Tutup percakapan dengan “អរគុណ” agar sopan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gerbang Angkor",
+        "Galeri Bayon",
+        "Pasar Siem Reap"
+      ],
+      "steps": [
+        {
+          "id": "KHM.route.01",
+          "prompt": "Pos 1 · Nara tiba di gerbang Angkor dengan pakaian lengan pendek. Apa yang harus dilakukan?",
+          "choices": [
+            {
+              "label": "Mengenakan pakaian yang menutup bahu dan lutut sebelum masuk.",
+              "correct": true,
+              "reply": "Nara lolos pemeriksaan pakaian di gerbang."
+            },
+            {
+              "label": "Langsung masuk tanpa mengecek pakaian.",
+              "correct": false,
+              "reply": "Tempat sakral di Angkor meminta pakaian pantas yang menutup bahu dan lutut."
+            }
+          ]
+        },
+        {
+          "id": "KHM.route.02",
+          "prompt": "Pos 2 · Di halaman Bayon, Nara bertemu pemandu. Bagaimana menyapanya?",
+          "choices": [
+            {
+              "label": "“ជម្រាបសួរ” sambil merapatkan telapak tangan.",
+              "correct": true,
+              "reply": "Pemandu membalas dengan sampeah."
+            },
+            {
+              "label": "“សួស្តី” sambil menepuk bahu pemandu.",
+              "correct": false,
+              "reply": "Gunakan sapaan formal “ជម្រាបសួរ” dengan sampeah, tanpa menyentuh orang."
+            }
+          ]
+        },
+        {
+          "id": "KHM.route.03",
+          "prompt": "Pos 3 · Nara mencari lokasi relief. Apa yang diucapkan?",
+          "choices": [
+            {
+              "label": "“សូម នៅឯណា?”",
+              "correct": true,
+              "reply": "Pemandu menunjukkan galeri relief Bayon."
+            },
+            {
+              "label": "“អរគុណ?”",
+              "correct": false,
+              "reply": "Tanyakan letak dengan “នៅឯណា”."
+            }
+          ]
+        },
+        {
+          "id": "KHM.route.04",
+          "prompt": "Pos 4 · Di pasar Siem Reap, Nara menanyakan harga lalu membayar. Apa penutupnya?",
+          "choices": [
+            {
+              "label": "“តម្លៃប៉ុន្មាន?” lalu “អរគុណ!”",
+              "correct": true,
+              "reply": "Nara menyelesaikan misi dan mendapat cap Kamboja."
+            },
+            {
+              "label": "“សុំទោស!” lalu pergi.",
+              "correct": false,
+              "reply": "Tanyakan harga dengan “តម្លៃប៉ុន្មាន?” dan tutup dengan “អរគុណ”."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "KH",
+      "title": "Kamboja",
+      "city": "Siem Reap",
+      "badge": "Kamboja · Angkor"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "KHM.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Angkor Wat"
+      },
+      {
+        "itemId": "KHM.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Angkor Thom"
+      },
+      {
+        "itemId": "KHM.rev.03",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Bayon"
+      },
+      {
+        "itemId": "KHM.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Preah Khan"
+      },
+      {
+        "itemId": "KHM.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Ta Prohm"
+      },
+      {
+        "itemId": "KHM.rev.06",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Siem Reap"
+      },
+      {
+        "itemId": "KHM.rev.07",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "bas-relief"
+      },
+      {
+        "itemId": "KHM.rev.08",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Jayavarman VII"
+      },
+      {
+        "itemId": "KHM.rev.09",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Avalokiteshvara"
+      },
+      {
+        "itemId": "KHM.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "bas-relief"
+      },
+      {
+        "itemId": "KHM.rev.11",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Khmer Empire"
+      },
+      {
+        "itemId": "KHM.rev.12",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Bayon"
+      },
+      {
+        "itemId": "KHM.rev.13",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KHM-km-01"
+      },
+      {
+        "itemId": "KHM.rev.14",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KHM-km-02"
+      },
+      {
+        "itemId": "KHM.rev.15",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KHM-km-03"
+      },
+      {
+        "itemId": "KHM.rev.16",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KHM-km-04"
+      },
+      {
+        "itemId": "KHM.rev.17",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KHM-km-05"
+      },
+      {
+        "itemId": "KHM.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KHM-km-07"
+      },
+      {
+        "itemId": "KHM.rev.19",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KHM-km-06"
+      },
+      {
+        "itemId": "KHM.rev.20",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KHM-km-08"
+      },
+      {
+        "itemId": "KHM.rev.21",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "sampeah"
+      },
+      {
+        "itemId": "KHM.rev.22",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Ar-koon"
+      },
+      {
+        "itemId": "KHM.rev.23",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Angkor"
+      },
+      {
+        "itemId": "KHM.rev.24",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Khmer Empire"
+      }
+    ]
+  }
+}

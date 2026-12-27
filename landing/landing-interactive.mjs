@@ -163,52 +163,61 @@ function populateCloudSea(backHost, frontHost) {
   return items;
 }
 
+function animateCloudCurtain({ curtain, backdrop, center, nara, clouds, hold, duration }) {
+  curtain.dataset.state = 'open';
+  curtain.animate([{ opacity: 1 }, { opacity: 1, offset: 0.54 }, { opacity: 0 }], { duration, fill: 'forwards' });
+  center?.animate(
+    [{ opacity: 0, transform: 'translate3d(0, 18px, 0) scale(0.96)' }, { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }],
+    { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' },
+  );
+  nara?.animate(
+    [{ opacity: 0, transform: 'translate3d(-50%, 64px, 0) scale(0.9)' }, { opacity: 1, transform: 'translate3d(-50%, 0, 0) scale(1)' }],
+    { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' },
+  );
+  backdrop?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 410, delay: hold, easing: 'ease-in-out', fill: 'forwards' });
+  center?.animate(
+    [{ opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }, { opacity: 0, transform: 'translate3d(0, -40px, 0) scale(1.06)' }],
+    { duration: 300, delay: hold, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
+  );
+  nara?.animate(
+    [{ opacity: 1, transform: 'translate3d(-50%, 0, 0) scale(1)' }, { opacity: 0, transform: 'translate3d(-50%, 260px, 0) scale(1.12)' }],
+    { duration: 450, delay: hold, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
+  );
+  for (const cloud of clouds) {
+    cloud.el.animate(
+      [
+        { transform: 'translate3d(-50%, -50%, 0) scale(1)', opacity: cloud.op },
+        { transform: `translate3d(calc(-50% + ${cloud.flyPxX}px), calc(-50% + ${cloud.flyPxY}px), 0) scale(${cloud.endScale})`, opacity: 0 },
+      ],
+      { duration: cloud.durationMs, delay: hold + cloud.delayMs, easing: 'cubic-bezier(0.42, 0, 0.2, 1)', fill: 'forwards' },
+    );
+  }
+}
+
 function mountCloudOpening() {
   const curtain = document.getElementById('cloud-opening');
   if (!curtain) return;
-  if (document.documentElement.classList.contains('skip-cloud-intro')) {
-    curtain.dataset.state = 'done';
-    return;
-  }
-
+  if (document.documentElement.classList.contains('skip-cloud-intro')) { curtain.dataset.state = 'done'; return; }
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches) {
-    curtain.dataset.state = 'done';
-    return;
-  }
+  if (motion.matches) { curtain.dataset.state = 'done'; return; }
 
   const back = document.getElementById('cloud-field-back');
   const front = document.getElementById('cloud-field-front');
   const clouds = populateCloudSea(back, front);
-  const backdrop = curtain.querySelector('.cloud-opening-backdrop');
-  const center = curtain.querySelector('.cloud-opening-center');
-  const nara = curtain.querySelector('.cloud-nara-peek');
   const skipBtn = document.getElementById('cloud-skip-btn');
-
   const input = new AbortController();
   const { signal } = input;
-  const hold = 360;
   const duration = 1070;
 
-  curtain.dataset.state = 'open';
-  curtain.animate(
-    [{ opacity: 1 }, { opacity: 1, offset: 0.54 }, { opacity: 0 }],
-    { duration, fill: 'forwards' },
-  );
-  center?.animate(
-    [
-      { opacity: 0, transform: 'translate3d(0, 18px, 0) scale(0.96)' },
-      { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
-    ],
-    { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' },
-  );
-  nara?.animate(
-    [
-      { opacity: 0, transform: 'translate3d(-50%, 64px, 0) scale(0.9)' },
-      { opacity: 1, transform: 'translate3d(-50%, 0, 0) scale(1)' },
-    ],
-    { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' },
-  );
+  animateCloudCurtain({
+    curtain,
+    backdrop: curtain.querySelector('.cloud-opening-backdrop'),
+    center: curtain.querySelector('.cloud-opening-center'),
+    nara: curtain.querySelector('.cloud-nara-peek'),
+    clouds,
+    hold: 360,
+    duration,
+  });
 
   function finish(restoreFocus = false) {
     const hadFocus = curtain.contains(document.activeElement);
@@ -217,80 +226,81 @@ function mountCloudOpening() {
     curtain.dataset.state = 'done';
     back?.replaceChildren();
     front?.replaceChildren();
-    try {
-      sessionStorage.setItem('sapa-asia.intro.seen', '1');
-    } catch {
-      // Storage can be unavailable in restricted browsing modes.
-    }
+    try { sessionStorage.setItem('sapa-asia.intro.seen', '1'); } catch { /* Storage unavailable */ }
     if (restoreFocus || hadFocus) document.querySelector('.skip-link')?.focus({ preventScroll: true });
   }
 
-  backdrop?.animate(
-    [{ opacity: 1 }, { opacity: 0 }],
-    { duration: 410, delay: hold, easing: 'ease-in-out', fill: 'forwards' },
-  );
-  center?.animate(
-    [
-      { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
-      { opacity: 0, transform: 'translate3d(0, -40px, 0) scale(1.06)' },
-    ],
-    { duration: 300, delay: hold, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
-  );
-  nara?.animate(
-    [
-      { opacity: 1, transform: 'translate3d(-50%, 0, 0) scale(1)' },
-      { opacity: 0, transform: 'translate3d(-50%, 260px, 0) scale(1.12)' },
-    ],
-    { duration: 450, delay: hold, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
-  );
-
-  for (const cloud of clouds) {
-    cloud.el.animate(
-      [
-        { transform: 'translate3d(-50%, -50%, 0) scale(1)', opacity: cloud.op },
-        { transform: `translate3d(calc(-50% + ${cloud.flyPxX}px), calc(-50% + ${cloud.flyPxY}px), 0) scale(${cloud.endScale})`, opacity: 0 },
-      ],
-      {
-        duration: cloud.durationMs,
-        delay: hold + cloud.delayMs,
-        easing: 'cubic-bezier(0.42, 0, 0.2, 1)',
-        fill: 'forwards',
-      },
-    );
-  }
-
-  function onKey(event) {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      finish(true);
-    } else if (['Tab', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key) &&
-      !curtain.contains(document.activeElement)) {
-      finish();
-    }
-  }
-
   const finishTimer = setTimeout(finish, duration);
-  skipBtn?.addEventListener('click', event => {
-    event.stopPropagation();
-    finish(true);
-  }, { signal });
-  curtain.addEventListener('click', event => {
-    event.preventDefault();
-    event.stopPropagation();
-    finish();
-  }, { signal });
-  window.addEventListener('keydown', onKey, { capture: true, signal });
+  skipBtn?.addEventListener('click', event => { event.stopPropagation(); finish(true); }, { signal });
+  curtain.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); finish(); }, { signal });
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); finish(true); }
+    else if (['Tab', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key) && !curtain.contains(document.activeElement)) finish();
+  }, { capture: true, signal });
   window.addEventListener('wheel', () => finish(), { capture: true, passive: true, signal });
   window.addEventListener('touchmove', () => finish(), { capture: true, passive: true, signal });
-  motion.addEventListener('change', () => {
-    if (motion.matches) finish();
-  }, { signal });
+  motion.addEventListener('change', () => { if (motion.matches) finish(); }, { signal });
+}
+
+function applyFieldGuideSelection({ guide, buttons, entries, previous, next, status, header, lastIndex }, activeIndex, index, focusTarget) {
+  const focus = document.activeElement;
+  const hidingFocusedEntry = index !== activeIndex && entries[activeIndex].contains(focus);
+  guide.dataset.guideActive = String(index);
+  for (const [step, button] of buttons.entries()) {
+    button.setAttribute('aria-pressed', String(step === index));
+    entries[step].hidden = step !== index;
+  }
+  previous.disabled = index === 0;
+  next.disabled = index === lastIndex;
+  if (status) {
+    const title = buttons[index].dataset.guideLabel;
+    const position = `Langkah ${index + 1} dari ${buttons.length}`;
+    status.textContent = title ? `${position} · ${title}` : position;
+  }
+  if (focusTarget === 'heading') {
+    const heading = document.getElementById(entries[index].getAttribute('aria-labelledby'));
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      const { top, bottom } = heading.getBoundingClientRect();
+      if (top < (header?.getBoundingClientRect().bottom ?? 0) || bottom > window.innerHeight) {
+        heading.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+      return index;
+    }
+  }
+  if (focusTarget === 'step' || hidingFocusedEntry || (focus === previous && previous.disabled) || (focus === next && next.disabled)) {
+    buttons[index].focus({ preventScroll: true });
+  }
+  return index;
+}
+
+function bindFieldGuideStamp(guide) {
+  const stampButton = guide.querySelector('[data-guide-stamp]');
+  const imprint = guide.querySelector('[data-guide-stamp-imprint]');
+  const stampStatus = guide.querySelector('[data-guide-stamp-status]');
+  if (!stampButton || !imprint) return;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let stampAnimation;
+  stampButton.hidden = false;
+  imprint.hidden = true;
+  stampButton.addEventListener('click', () => {
+    stampAnimation?.cancel();
+    imprint.hidden = false;
+    if (!motion.matches) {
+      stampAnimation = imprint.animate([
+        { opacity: 0, scale: '1.18' },
+        { opacity: 1, scale: '0.96', offset: 0.66 },
+        { opacity: 1, scale: '1' },
+      ], { duration: 300, easing: 'ease-out' });
+    }
+    if (stampStatus) stampStatus.textContent = 'Contoh stempel Jepang tercap.';
+  });
 }
 
 function mountFieldGuide() {
   const guide = document.querySelector('#cara-kerja [data-field-guide]');
   if (!guide) return;
-
   const nav = guide.querySelector('[data-guide-nav]');
   const buttons = [...guide.querySelectorAll('[data-guide-index]')];
   const entries = [...guide.querySelectorAll('[data-guide-entry]')];
@@ -299,78 +309,32 @@ function mountFieldGuide() {
   const next = actions?.querySelector('[data-guide-next]');
   const status = guide.querySelector('[data-guide-status]');
   if (!nav || !previous || !next || buttons.length !== 4 || entries.length !== buttons.length) return;
-  if (!buttons.every((button, index) => button.dataset.guideIndex === String(index) &&
-    entries[index].dataset.guideEntry === String(index))) return;
+  if (!buttons.every((button, index) => button.dataset.guideIndex === String(index) && entries[index].dataset.guideEntry === String(index))) return;
 
   const lastIndex = buttons.length - 1;
   const compactNav = window.matchMedia('(max-width: 655px)');
-  const header = document.querySelector('.site-header');
+  const ctx = { guide, buttons, entries, previous, next, status, header: document.querySelector('.site-header'), lastIndex };
   let activeIndex = 0;
 
-  function rememberedStep() {
+  const rememberedStep = () => {
     const index = history.state?.sapaFieldGuideStep;
     return Number.isInteger(index) && index >= 0 && index <= lastIndex ? index : 0;
-  }
-
-  function select(index, focusTarget) {
-    const focus = document.activeElement;
-    const hidingFocusedEntry = index !== activeIndex && entries[activeIndex].contains(focus);
-    activeIndex = index;
-    guide.dataset.guideActive = String(index);
-    for (const [step, button] of buttons.entries()) {
-      button.setAttribute('aria-pressed', String(step === index));
-      entries[step].hidden = step !== index;
-    }
-    previous.disabled = index === 0;
-    next.disabled = index === lastIndex;
-    if (status) {
-      const title = buttons[index].dataset.guideLabel;
-      const position = `Langkah ${index + 1} dari ${buttons.length}`;
-      status.textContent = title ? `${position} · ${title}` : position;
-    }
-    if (focusTarget === 'heading') {
-      const heading = document.getElementById(entries[index].getAttribute('aria-labelledby'));
-      if (heading) {
-        heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
-        const { top, bottom } = heading.getBoundingClientRect();
-        if (top < (header?.getBoundingClientRect().bottom ?? 0) || bottom > window.innerHeight) {
-          heading.scrollIntoView({ block: 'center', behavior: 'instant' });
-        }
-        return;
-      }
-    }
-    if (focusTarget === 'step' || hidingFocusedEntry ||
-      (focus === previous && previous.disabled) || (focus === next && next.disabled)) {
-      buttons[index].focus({ preventScroll: true });
-    }
-  }
-
-  function choose(index, focusTarget) {
+  };
+  const select = (index, focusTarget) => { activeIndex = applyFieldGuideSelection(ctx, activeIndex, index, focusTarget); };
+  const choose = (index, focusTarget) => {
     select(index, focusTarget);
     if (rememberedStep() === index) return;
-    try {
-      history.replaceState({ ...history.state, sapaFieldGuideStep: index }, '');
-    } catch {
-      return;
-    }
-  }
+    try { history.replaceState({ ...history.state, sapaFieldGuideStep: index }, ''); } catch { return; }
+  };
 
   buttons.forEach((button, index) => {
     button.addEventListener('click', () => choose(index));
     button.addEventListener('keydown', event => {
       const stride = compactNav.matches ? 2 : 1;
-      const destination = {
-        ArrowLeft: index - 1,
-        ArrowUp: index - stride >= 0 ? index - stride : index,
-        ArrowRight: index + 1,
-        ArrowDown: index + stride <= lastIndex ? index + stride : index,
-        Home: 0,
-        End: lastIndex,
-      }[event.key];
-      if (typeof destination !== 'number' || event.altKey || event.ctrlKey || event.metaKey) return;
+      const dest = { ArrowLeft: index - 1, ArrowUp: index - stride >= 0 ? index - stride : index, ArrowRight: index + 1, ArrowDown: index + stride <= lastIndex ? index + stride : index, Home: 0, End: lastIndex }[event.key];
+      if (typeof dest !== 'number' || event.altKey || event.ctrlKey || event.metaKey) return;
       event.preventDefault();
-      choose(clamp(destination, 0, lastIndex), 'step');
+      choose(clamp(dest, 0, lastIndex), 'step');
     });
   });
   previous.addEventListener('click', event => choose(Math.max(0, activeIndex - 1), event.detail === 0 ? 'heading' : undefined));
@@ -379,92 +343,70 @@ function mountFieldGuide() {
 
   const audio = guide.querySelector('[data-speak-text]');
   if (audio) audio.hidden = false;
-
-  const stampButton = guide.querySelector('[data-guide-stamp]');
-  const imprint = guide.querySelector('[data-guide-stamp-imprint]');
-  const stampStatus = guide.querySelector('[data-guide-stamp-status]');
-  if (stampButton && imprint) {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let stampAnimation;
-    stampButton.hidden = false;
-    imprint.hidden = true;
-    stampButton.addEventListener('click', () => {
-      stampAnimation?.cancel();
-      imprint.hidden = false;
-      if (!motion.matches) {
-        stampAnimation = imprint.animate([
-          { opacity: 0, scale: '1.18' },
-          { opacity: 1, scale: '0.96', offset: 0.66 },
-          { opacity: 1, scale: '1' },
-        ], { duration: 300, easing: 'ease-out' });
-      }
-      if (stampStatus) stampStatus.textContent = 'Contoh stempel Jepang tercap.';
-    });
-  }
-
+  bindFieldGuideStamp(guide);
   guide.toggleAttribute('data-guide-ready', true);
   nav.hidden = false;
   actions.hidden = false;
   select(rememberedStep());
 }
 
-function mountSmoothScroll() {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const root = document.documentElement;
+function hasScrollableAncestor(node, deltaY, root) {
+  let el = node instanceof Element ? node : null;
+  while (el && el !== document.body && el !== root) {
+    if (el.tagName === 'DIALOG') return true;
+    const oy = getComputedStyle(el).overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
+      const atTop = el.scrollTop <= 0;
+      const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+      if ((deltaY < 0 && !atTop) || (deltaY > 0 && !atBottom)) return true;
+    }
+    el = el.parentElement;
+  }
+  return false;
+}
 
+function handleSmoothAnchorClick(event, smoothScrollTo) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+  const hash = link?.getAttribute('href');
+  if (!hash || hash === '#') return;
+  const targetEl = document.getElementById(hash.slice(1));
+  if (!targetEl) return;
+  if (location.hash !== hash) {
+    try { history.pushState(history.state, '', hash); } catch { return; }
+  }
+  event.preventDefault();
+  for (let details = targetEl.closest('details'); details; details = details.parentElement.closest('details')) details.open = true;
+  const marginTop = parseFloat(getComputedStyle(targetEl).scrollMarginTop) || 0;
+  const destTop = window.scrollY + targetEl.getBoundingClientRect().top - marginTop;
+  if (!targetEl.hasAttribute('tabindex')) targetEl.tabIndex = -1;
+  targetEl.focus({ preventScroll: true });
+  smoothScrollTo(destTop);
+}
+
+function createSmoothScrollEngine(reducedMotion) {
   let currentY = window.scrollY;
   let targetY = currentY;
   let expectedY = currentY;
   let rafId = 0;
   let lastNow = 0;
-  let active = false;
 
-  function maxScrollY() {
-    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  }
-
-  function hasScrollableAncestor(node, deltaY) {
-    let el = node instanceof Element ? node : null;
-    while (el && el !== document.body && el !== root) {
-      if (el.tagName === 'DIALOG') return true;
-      const style = getComputedStyle(el);
-      const oy = style.overflowY;
-      if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
-        const atTop = el.scrollTop <= 0;
-        const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
-        if ((deltaY < 0 && !atTop) || (deltaY > 0 && !atBottom)) return true;
-      }
-      el = el.parentElement;
-    }
-    return false;
-  }
-
-  function stopAnim() {
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
-    lastNow = 0;
-  }
-
-  function syncFromNative() {
+  const maxScrollY = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const stopAnim = () => { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } lastNow = 0; };
+  const forceSync = () => { currentY = targetY = expectedY = window.scrollY; stopAnim(); };
+  const syncFromNative = () => {
     const sy = window.scrollY;
     if (Math.abs(sy - expectedY) <= 3) return;
-    currentY = sy;
-    targetY = sy;
-    expectedY = sy;
+    currentY = targetY = expectedY = sy;
     stopAnim();
-  }
+  };
 
   function tick(now) {
     rafId = 0;
     const dt = lastNow ? Math.min(0.06, Math.max(0.004, (now - lastNow) / 1000)) : 0.016;
     lastNow = now;
-
-    const maxY = maxScrollY();
-    targetY = clamp(targetY, 0, maxY);
+    targetY = clamp(targetY, 0, maxScrollY());
     const diff = targetY - currentY;
-
     if (Math.abs(diff) < 0.5) {
       currentY = targetY;
       expectedY = Math.round(currentY);
@@ -472,106 +414,95 @@ function mountSmoothScroll() {
       lastNow = 0;
       return;
     }
-
-    const alpha = 1 - Math.exp(-dt * 8.6);
-    currentY += diff * alpha;
+    currentY += diff * (1 - Math.exp(-dt * 8.6));
     expectedY = currentY;
     window.scrollTo(0, currentY);
     rafId = requestAnimationFrame(tick);
   }
 
-  function smoothScrollTo(y) {
+  const nudge = delta => {
+    if (!rafId) currentY = expectedY = window.scrollY;
+    targetY = clamp(targetY + delta, 0, maxScrollY());
+    if (!rafId) { lastNow = 0; rafId = requestAnimationFrame(tick); }
+  };
+
+  const scrollTo = y => {
     const dest = clamp(y, 0, maxScrollY());
-    if (reducedMotion.matches) {
-      stopAnim();
-      window.scrollTo(0, dest);
-      currentY = targetY = expectedY = window.scrollY;
-      return;
-    }
+    if (reducedMotion.matches) { stopAnim(); window.scrollTo(0, dest); currentY = targetY = expectedY = window.scrollY; return; }
     if (!rafId) currentY = expectedY = window.scrollY;
     targetY = dest;
-    if (!rafId) {
-      lastNow = 0;
-      rafId = requestAnimationFrame(tick);
-    }
-  }
+    if (!rafId) { lastNow = 0; rafId = requestAnimationFrame(tick); }
+  };
 
-  function onWheel(event) {
+  return { stopAnim, forceSync, syncFromNative, nudge, scrollTo };
+}
+
+function mountSmoothScroll() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  const engine = createSmoothScrollEngine(reducedMotion);
+  let active = false;
+
+  const updateMode = () => {
+    active = !reducedMotion.matches;
+    root.classList.toggle('has-smooth-scroll', active);
+    if (!active) engine.stopAnim();
+  };
+
+  window.__sapaSmoothScrollTo = engine.scrollTo;
+  window.addEventListener('wheel', event => {
     if (!active || reducedMotion.matches || event.ctrlKey || event.defaultPrevented) return;
     if (document.querySelector('dialog[open]')) return;
     if (event.target instanceof Element && event.target.closest('#cara-kerja')) return;
-    const curtain = document.getElementById('cloud-opening');
-    if (curtain && curtain.dataset.state === 'open') return;
-
+    if (document.getElementById('cloud-opening')?.dataset.state === 'open') return;
     let dy = event.deltaY;
     if (event.deltaMode === 1) dy *= 18;
     else if (event.deltaMode === 2) dy *= window.innerHeight * 0.85;
-    if (Math.abs(dy) < 0.1) return;
-
-    if (hasScrollableAncestor(event.target, dy)) return;
-
+    if (Math.abs(dy) < 0.1 || hasScrollableAncestor(event.target, dy, root)) return;
     event.preventDefault();
-    if (!rafId) currentY = expectedY = window.scrollY;
-    const step = clamp(dy * 1.05, -280, 280);
-    targetY = clamp(targetY + step, 0, maxScrollY());
-    if (!rafId) {
-      lastNow = 0;
-      rafId = requestAnimationFrame(tick);
-    }
-  }
-
-  function onAnchorClick(event) {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
-    if (!link) return;
-    const hash = link.getAttribute('href');
-    if (!hash || hash === '#') return;
-    const targetEl = document.getElementById(hash.slice(1));
-    if (!targetEl) return;
-
-    if (location.hash !== hash) {
-      try {
-        history.pushState(history.state, '', hash);
-      } catch {
-        return;
-      }
-    }
-    event.preventDefault();
-    for (let details = targetEl.closest('details'); details; details = details.parentElement.closest('details')) {
-      details.open = true;
-    }
-    const marginTop = parseFloat(getComputedStyle(targetEl).scrollMarginTop) || 0;
-    const destTop = window.scrollY + targetEl.getBoundingClientRect().top - marginTop;
-    if (!targetEl.hasAttribute('tabindex')) targetEl.tabIndex = -1;
-    targetEl.focus({ preventScroll: true });
-    smoothScrollTo(destTop);
-  }
-
-  function updateMode() {
-    active = !reducedMotion.matches;
-    root.classList.toggle('has-smooth-scroll', active);
-    if (!active) stopAnim();
-  }
-
-  function forceSync() {
-    currentY = targetY = expectedY = window.scrollY;
-    stopAnim();
-  }
-
-  window.__sapaSmoothScrollTo = smoothScrollTo;
-  window.addEventListener('wheel', onWheel, { passive: false });
-  window.addEventListener('scroll', syncFromNative, { passive: true });
-  window.addEventListener('popstate', forceSync);
-  window.addEventListener('touchstart', forceSync, { passive: true });
-  window.addEventListener('keydown', (e) => {
-    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
-      forceSync();
-    }
+    engine.nudge(clamp(dy * 1.05, -280, 280));
+  }, { passive: false });
+  window.addEventListener('scroll', engine.syncFromNative, { passive: true });
+  window.addEventListener('popstate', engine.forceSync);
+  window.addEventListener('touchstart', engine.forceSync, { passive: true });
+  window.addEventListener('keydown', e => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) engine.forceSync();
   }, { passive: true });
-  document.addEventListener('click', onAnchorClick);
+  document.addEventListener('click', event => handleSmoothAnchorClick(event, engine.scrollTo));
   reducedMotion.addEventListener('change', updateMode);
   updateMode();
 }
+
+const MOBILE_ANATOMY_STOPS = [
+  ['asia-tenggara', '01 / 05', '11 negara', 'Asia Tenggara', 'Selamat pagi', '4° LS · 110° BT', 'Gugusan pulau khatulistiwa dan semenanjung maritim di jalur rempah.', '/profil/indonesia', 'Profil Indonesia →', [
+    ['/landing/profile/photos/IDN/borobudur.webp', 'Candi Borobudur · Magelang'],
+    ['/landing/profile/photos/IDN/batik-tulis.webp', 'Canting Batik Tulis · Yogyakarta'],
+    ['/landing/profile/photos/SGP/marina-bay.webp', 'Taman Marina Bay · Singapura'],
+  ]],
+  ['asia-timur', '02 / 05', '5 negara', 'Asia Timur', 'すみません · 감사합니다', '36° LU · 135° BT', 'Kepulauan berbukit, tradisi tata krama halus, dan warisan istana klasik.', '/profil/jepang', 'Profil Jepang →', [
+    ['/landing/profile/photos/KOR/gyeonghoeru.webp', 'Paviliun Gyeonghoeru · Seoul'],
+    ['/landing/profile/photos/JPN/senso-ji.webp', 'Aula Senso-ji · Asakusa, Tokyo'],
+    ['/landing/profile/photos/KOR/bukchon.webp', 'Desa Hanok Bukchon · Seoul'],
+  ]],
+  ['asia-selatan', '03 / 05', '9 negara', 'Asia Selatan', 'नमस्ते', '28° LU · 85° BT', 'Punggung pegunungan Himalaya yang menaungi lembah sungai dan aksara kuno.', '/profil/nepal', 'Profil Nepal →', [
+    ['/landing/media/regions/himalaya-nepal.webp', 'Puncak Everest & Lhotse · Nepal'],
+    ['/landing/media/regions/taj-mahal.webp', 'Taj Mahal · Agra, India'],
+    ['/landing/media/regions/paro-bhutan.webp', 'Biara Paro Taktsang · Bhutan'],
+  ]],
+  ['asia-tengah', '04 / 05', '5 negara', 'Asia Tengah', 'Салем · Salom', '43° LU · 67° BT', 'Stepa luas dan kota persinggahan Jalur Sutra di jantung daratan Eurasia.', '/profil/uzbekistan', 'Profil Uzbekistan →', [
+    ['/landing/media/regions/registan-uzbekistan.webp', 'Alun-Alun Registan · Samarkand, Uzbekistan'],
+    ['/landing/media/regions/almaty-kazakhstan.webp', 'Danau Big Almaty · Kazakhstan'],
+    ['/landing/media/regions/tianshan-kyrgyzstan.webp', 'Danau Issyk-Kul & Tian Shan · Kirgizstan'],
+  ]],
+  ['asia-barat', '05 / 05', '18 negara', 'Asia Barat', 'Merhaba · أهلاً', '35° LU · 34° BT', 'Gerbang tiga benua dari selat Bosphorus Anatolia hingga ngarai batu Petra.', '/profil/turki', 'Profil Turki →', [
+    ['/landing/profile/photos/JOR/al-khazneh.webp', 'Al-Khazneh Petra · Yordania'],
+    ['/landing/profile/photos/TUR/masjid-sultan-ahmed.webp', 'Masjid Sultan Ahmed · Istanbul'],
+    ['/landing/profile/photos/TUR/kapali-carsi.webp', 'Grand Bazaar · Istanbul'],
+  ]],
+].map(([id, step, count, region, greeting, coords, copy, profileHref, profileLabel, photos]) => ({
+  id, step, count, region, greeting, coords, copy, profileHref, profileLabel,
+  photos: photos.map(([src, title]) => ({ src, title })),
+}));
 
 function mountMobileAnatomy2D() {
   const section = document.getElementById('anatomi-asia');
@@ -581,102 +512,46 @@ function mountMobileAnatomy2D() {
   if (pins) pins.hidden = true;
   section.dataset.flyState = '2d';
 
-  const stops = [
-    {
-      id: 'asia-tenggara', step: '01 / 05', count: '11 negara', region: 'Asia Tenggara', greeting: 'Selamat pagi',
-      coords: '4° LS · 110° BT', copy: 'Gugusan pulau khatulistiwa dan semenanjung maritim di jalur rempah.',
-      profileHref: '/profil/indonesia', profileLabel: 'Profil Indonesia →',
-      photos: [
-        { src: '/landing/profile/photos/IDN/borobudur.webp', title: 'Candi Borobudur · Magelang' },
-        { src: '/landing/profile/photos/IDN/batik-tulis.webp', title: 'Canting Batik Tulis · Yogyakarta' },
-        { src: '/landing/profile/photos/SGP/marina-bay.webp', title: 'Taman Marina Bay · Singapura' },
-      ],
-    },
-    {
-      id: 'asia-timur', step: '02 / 05', count: '5 negara', region: 'Asia Timur', greeting: 'すみません · 감사합니다',
-      coords: '36° LU · 135° BT', copy: 'Kepulauan berbukit, tradisi tata krama halus, dan warisan istana klasik.',
-      profileHref: '/profil/jepang', profileLabel: 'Profil Jepang →',
-      photos: [
-        { src: '/landing/profile/photos/KOR/gyeonghoeru.webp', title: 'Paviliun Gyeonghoeru · Seoul' },
-        { src: '/landing/profile/photos/JPN/senso-ji.webp', title: 'Aula Senso-ji · Asakusa, Tokyo' },
-        { src: '/landing/profile/photos/KOR/bukchon.webp', title: 'Desa Hanok Bukchon · Seoul' },
-      ],
-    },
-    {
-      id: 'asia-selatan', step: '03 / 05', count: '9 negara', region: 'Asia Selatan', greeting: 'नमस्ते',
-      coords: '28° LU · 85° BT', copy: 'Punggung pegunungan Himalaya yang menaungi lembah sungai dan aksara kuno.',
-      profileHref: '/profil/nepal', profileLabel: 'Profil Nepal →',
-      photos: [
-        { src: '/landing/media/regions/himalaya-nepal.webp', title: 'Puncak Everest & Lhotse · Nepal' },
-        { src: '/landing/media/regions/taj-mahal.webp', title: 'Taj Mahal · Agra, India' },
-        { src: '/landing/media/regions/paro-bhutan.webp', title: 'Biara Paro Taktsang · Bhutan' },
-      ],
-    },
-    {
-      id: 'asia-tengah', step: '04 / 05', count: '5 negara', region: 'Asia Tengah', greeting: 'Салем · Salom',
-      coords: '43° LU · 67° BT', copy: 'Stepa luas dan kota persinggahan Jalur Sutra di jantung daratan Eurasia.',
-      profileHref: '/profil/uzbekistan', profileLabel: 'Profil Uzbekistan →',
-      photos: [
-        { src: '/landing/media/regions/registan-uzbekistan.webp', title: 'Alun-Alun Registan · Samarkand, Uzbekistan' },
-        { src: '/landing/media/regions/almaty-kazakhstan.webp', title: 'Danau Big Almaty · Kazakhstan' },
-        { src: '/landing/media/regions/tianshan-kyrgyzstan.webp', title: 'Danau Issyk-Kul & Tian Shan · Kirgizstan' },
-      ],
-    },
-    {
-      id: 'asia-barat', step: '05 / 05', count: '18 negara', region: 'Asia Barat', greeting: 'Merhaba · أهلاً',
-      coords: '35° LU · 34° BT', copy: 'Gerbang tiga benua dari selat Bosphorus Anatolia hingga ngarai batu Petra.',
-      profileHref: '/profil/turki', profileLabel: 'Profil Turki →',
-      photos: [
-        { src: '/landing/profile/photos/JOR/al-khazneh.webp', title: 'Al-Khazneh Petra · Yordania' },
-        { src: '/landing/profile/photos/TUR/masjid-sultan-ahmed.webp', title: 'Masjid Sultan Ahmed · Istanbul' },
-        { src: '/landing/profile/photos/TUR/kapali-carsi.webp', title: 'Grand Bazaar · Istanbul' },
-      ],
-    },
-  ];
-
-  const stepEl = document.getElementById('fly-step-badge');
-  const countEl = document.getElementById('fly-count');
-  const regionEl = document.getElementById('fly-region');
-  const greetingEl = document.getElementById('fly-greeting-pill');
-  const coordsEl = document.getElementById('fly-coords');
-  const copyEl = document.getElementById('fly-copy');
-  const linkEl = document.getElementById('fly-profile-link');
-  const photoEl = document.getElementById('fly-photo');
-  const photoTitleEl = document.getElementById('fly-photo-title');
-  const photoIndexEl = document.getElementById('fly-photo-index');
-  const thumbs = [...section.querySelectorAll('.fly-thumb')];
-  const pills = [...section.querySelectorAll('.fly-pill')];
+  const byId = id => document.getElementById(id);
+  const dom = {
+    step: byId('fly-step-badge'), count: byId('fly-count'), region: byId('fly-region'),
+    greeting: byId('fly-greeting-pill'), coords: byId('fly-coords'), copy: byId('fly-copy'),
+    link: byId('fly-profile-link'), photo: byId('fly-photo'),
+    photoTitle: byId('fly-photo-title'), photoIndex: byId('fly-photo-index'),
+    thumbs: [...section.querySelectorAll('.fly-thumb')],
+    pills: [...section.querySelectorAll('.fly-pill')],
+  };
   let current = 0;
 
-  function showPhoto(stop, photoIdx) {
+  const showPhoto = (stop, photoIdx) => {
     const p = stop.photos[photoIdx] || stop.photos[0];
-    if (photoEl) { photoEl.src = p.src; photoEl.alt = p.title; }
-    if (photoTitleEl) photoTitleEl.textContent = p.title;
-    if (photoIndexEl) photoIndexEl.textContent = `${photoIdx + 1} / ${stop.photos.length}`;
-    thumbs.forEach((btn, idx) => {
+    if (dom.photo) { dom.photo.src = p.src; dom.photo.alt = p.title; }
+    if (dom.photoTitle) dom.photoTitle.textContent = p.title;
+    if (dom.photoIndex) dom.photoIndex.textContent = `${photoIdx + 1} / ${stop.photos.length}`;
+    dom.thumbs.forEach((btn, idx) => {
       btn.setAttribute('aria-pressed', String(idx === photoIdx));
       const img = btn.querySelector('img');
       if (img && stop.photos[idx]) img.src = stop.photos[idx].src;
     });
-  }
+  };
 
-  function showStop(idx) {
-    current = Math.max(0, Math.min(stops.length - 1, idx));
-    const s = stops[current];
+  const showStop = idx => {
+    current = Math.max(0, Math.min(MOBILE_ANATOMY_STOPS.length - 1, idx));
+    const s = MOBILE_ANATOMY_STOPS[current];
     section.dataset.flyStopId = s.id;
-    if (stepEl) stepEl.textContent = s.step;
-    if (countEl) countEl.textContent = s.count;
-    if (regionEl) regionEl.textContent = s.region;
-    if (greetingEl) greetingEl.textContent = s.greeting;
-    if (coordsEl) coordsEl.textContent = s.coords;
-    if (copyEl) copyEl.textContent = s.copy;
-    if (linkEl) { linkEl.href = s.profileHref; linkEl.textContent = s.profileLabel; }
-    pills.forEach((p, i) => p.setAttribute('aria-pressed', String(i === current)));
+    if (dom.step) dom.step.textContent = s.step;
+    if (dom.count) dom.count.textContent = s.count;
+    if (dom.region) dom.region.textContent = s.region;
+    if (dom.greeting) dom.greeting.textContent = s.greeting;
+    if (dom.coords) dom.coords.textContent = s.coords;
+    if (dom.copy) dom.copy.textContent = s.copy;
+    if (dom.link) { dom.link.href = s.profileHref; dom.link.textContent = s.profileLabel; }
+    dom.pills.forEach((p, i) => p.setAttribute('aria-pressed', String(i === current)));
     showPhoto(s, 0);
-  }
+  };
 
-  pills.forEach(btn => btn.addEventListener('click', () => showStop(Number(btn.dataset.flyStop) || 0)));
-  thumbs.forEach(btn => btn.addEventListener('click', () => showPhoto(stops[current], Number(btn.dataset.photoIdx) || 0)));
+  dom.pills.forEach(btn => btn.addEventListener('click', () => showStop(Number(btn.dataset.flyStop) || 0)));
+  dom.thumbs.forEach(btn => btn.addEventListener('click', () => showPhoto(MOBILE_ANATOMY_STOPS[current], Number(btn.dataset.photoIdx) || 0)));
   showStop(0);
 }
 
@@ -684,10 +559,7 @@ if (typeof document !== 'undefined') {
   mountSmoothScroll();
   mountCloudOpening();
   mountFieldGuide();
-  if (isMobileDevice()) {
-    mountMobileAnatomy2D();
-  } else {
-    void import('./anatomy-flythrough.mjs').then(({ mountAnatomyFlythrough }) => mountAnatomyFlythrough());
-  }
+  if (isMobileDevice()) mountMobileAnatomy2D();
+  else void import('./anatomy-flythrough.mjs').then(({ mountAnatomyFlythrough }) => mountAnatomyFlythrough());
   mountBoardingCta();
 }

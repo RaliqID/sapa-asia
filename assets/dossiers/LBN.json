@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "LBN",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Lebanese Arabic Institute — Hello in Lebanese Arabic",
+      "url": "https://www.lebanesearabicinstitute.com/hello-in-lebanese-arabic/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Byblos",
+      "url": "https://whc.unesco.org/en/list/295/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Al-Man'ouché in Lebanon",
+      "url": "https://ich.unesco.org/en/RL/al-manouche-an-emblematic-culinary-practice-in-lebanon-02000",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Institut du monde arabe — Lebanon Heritage Guide",
+      "url": "https://www.imarabe.org/sites/default/files/2025-06/photographing-lebanon-s-heritage-visitor-s-guide.pdf#page=18",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Constitutional Council of Lebanon",
+      "url": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Lebanon",
+      "url": "https://data.un.org/legacy/en/iso/lb.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "LBN-ar-01",
+      "script": "مَرْحَبا",
+      "reading": "Marhabā",
+      "meaning": "Halo",
+      "useWhen": "Menyapa penjual di pasar tua Byblos atau pemandu dengan ramah.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مَرْحَبا (Marhabā) = Hello in Lebanese Arabic."
+    },
+    {
+      "id": "LBN-ar-02",
+      "script": "صَبَاح الْخَيْر",
+      "reading": "Ṣabāḥ el-kheyr",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa pembuat roti di furn pada pagi hari.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Ṣabāḥ el-kheyr = Good morning."
+    },
+    {
+      "id": "LBN-ar-03",
+      "script": "شُكْرًا",
+      "reading": "Shukran",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah dibantu atau disajikan man’ouché.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Shukran = Thank you."
+    },
+    {
+      "id": "LBN-ar-04",
+      "script": "لَوْ سَمَحْت",
+      "reading": "Law samaḥt",
+      "meaning": "Permisi atau tolong",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau memesan makanan.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Law samaḥt = Excuse me / Please."
+    },
+    {
+      "id": "LBN-ar-05",
+      "script": "وَيْن الْقَلْعَة؟",
+      "reading": "Weyn el-qalʿa?",
+      "meaning": "Di mana benteng?",
+      "useWhen": "Menanyakan arah menuju Benteng Byblos atau pelabuhan tua.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Weyn el-qalʿa? = Where is the castle?"
+    },
+    {
+      "id": "LBN-ar-06",
+      "script": "أَدَّيْش هَيْدَا؟",
+      "reading": "Addēsh hayda?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga man’ouché, za’atar, atau kerajinan di souk.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Addēsh hayda? = How much is this? (Lebanese Arabic)."
+    },
+    {
+      "id": "LBN-ar-07",
+      "script": "سَاعِدْنِي لَوْ سَمَحْت!",
+      "reading": "Sāʿidnī law samaḥt!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam kondisi mendesak.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "Sāʿidnī law samaḥt = Please help me."
+    },
+    {
+      "id": "LBN-ar-08",
+      "script": "بْخَاطْرَك",
+      "reading": "Bkhātrak",
+      "meaning": "Saya pamit dulu (sopan)",
+      "useWhen": "Berpamitan hangat kepada tuan rumah atau pedagang di Lebanon.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Bkhātrak = Polite Lebanese goodbye (with your permission)."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "LBN-etq-01",
+      "situation": "Berbagi sarapan man’ouché atau meja mezze bersama",
+      "do": "Nikmati ragam piring kecil mezze dan man’ouché secara santai bersama seluruh tamu serta puji rasa masakannya.",
+      "dont": "Langsung menghabiskan satu piring bersama seorang diri atau makan tergesa-gesa.",
+      "category": "meja-makan",
+      "sourceId": "d3",
+      "sourceQuote": "Sharing man'ouché and mezze dishes leisurely reflects Lebanese communal dining culture."
+    },
+    {
+      "id": "LBN-etq-02",
+      "situation": "Menyambut keramahan tuan rumah Lebanon",
+      "do": "Terima kopi Arab kental (ahwe) atau teh dengan senyum hangat dan sapa semua yang hadir di ruangan.",
+      "dont": "Menolak ajakan duduk dan suguhan tanpa ucapan “Shukran” yang ramah.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Greet everyone warmly and appreciate generous Lebanese hospitality."
+    },
+    {
+      "id": "LBN-etq-03",
+      "situation": "Mengunjungi situs arkeologi Byblos dan tempat ibadah",
+      "do": "Kenakan busana sopan ketika masuk masjid maupun gereja bersejarah serta tetap di jalur situs arkeologi.",
+      "dont": "Memanjat reruntuhan batu Fenisia atau memotret jamaah yang beribadah.",
+      "category": "ibadah",
+      "sourceId": "d4",
+      "sourceQuote": "Dress modestly in historic churches and mosques and avoid climbing ancient Byblos ruins."
+    },
+    {
+      "id": "LBN-etq-04",
+      "situation": "Berinteraksi dengan pedagang di Pasar Tua Byblos",
+      "do": "Buka dengan “Marhabā” dan jaga nada ramah saat bertanya tentang kerajinan atau rempah.",
+      "dont": "Memotret perajin atau pemilik kedai tanpa izin.",
+      "category": "foto",
+      "sourceId": "d4",
+      "sourceQuote": "Greet shopkeepers with Marhabā and ask before photographing artisans in Byblos souk."
+    },
+    {
+      "id": "LBN-etq-05",
+      "situation": "Menghargai keragaman budaya dan bahasa di Lebanon",
+      "do": "Tetap santun, gunakan sapaan Arab Lebanon dasar, dan hindari perdebatan politik sensitif dengan orang yang baru dikenal.",
+      "dont": "Memulai topik politik sensitif dalam percakapan pertama dengan warga setempat.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Keep initial conversations warm and focused on culture, food, and heritage."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Byblos (Jbeil)",
+      "script": "جبيل",
+      "reading": "Byb-los / Jbeil",
+      "meaning": "Kota pelabuhan kuno Lebanon yang dihuni terus-menerus sejak Neolitik",
+      "note": "Ditetapkan UNESCO sebagai Situs Warisan Dunia sejak 1984.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Benteng Byblos",
+      "script": "قلعة جبيل",
+      "reading": "Ben-teng Byb-los",
+      "meaning": "Benteng batu abad ke-12 yang berdiri di atas lapisan Fenisia dan Romawi",
+      "note": "Menghadap langsung ke pelabuhan tua Mediterania.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Kayu Aras",
+      "script": "أرز لبنان",
+      "reading": "Ka-yu A-ras",
+      "meaning": "Pohon cedar pegunungan Lebanon yang menjadi simbol bendera dan komoditas kuno",
+      "note": "Dahulu diekspor melalui pelabuhan Byblos ke Mesir kuno.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Alfabet Fenisia",
+      "script": "الأبجدية الفينيقية",
+      "reading": "Fe-ni-si-a",
+      "meaning": "Sistem huruf konsonan kuno cikal bakal banyak alfabet dunia",
+      "note": "Prasasti awalnya ditemukan pada sarkofagus raja di Byblos.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Man’ouché",
+      "script": "منقوشة",
+      "reading": "Man-ou-she",
+      "meaning": "Roti pipih panggang sarapan khas Lebanon beroles za’atar dan minyak zaitun",
+      "note": "Diakui UNESCO sebagai Warisan Budaya Takbenda pada 2023.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Za’atar",
+      "script": "زعتر",
+      "reading": "Za-a-tar",
+      "meaning": "Campuran herba timi kering, sumak, biji wijen sangrai, dan garam",
+      "note": "Olesan klasik paling populer pada roti man’ouché.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Furn",
+      "script": "فرن",
+      "reading": "Furn",
+      "meaning": "Toko roti lingkungan tempat memanggang man’ouché segar tiap pagi",
+      "note": "Menjadi titik temu hangat warga di lorong kota Lebanon.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Labneh",
+      "script": "لبنة",
+      "reading": "Lab-neh",
+      "meaning": "Yoghurt saring kental bercita rasa segar pelengkap man’ouché dan mezze",
+      "note": "Disajikan bersama minyak zaitun, tomat, dan daun mint.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Pound Lebanon",
+      "script": "ليرة لبنانية",
+      "reading": "Pound Le-ba-non",
+      "meaning": "Mata uang resmi Republik Lebanon berkode ISO LBP",
+      "note": "Tercatat dalam profil statistik UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Marhabā",
+      "script": "مَرْحَبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "Sapaan hangat sehari-hari dalam bahasa Arab Lebanon",
+      "note": "Cocok dipakai di pasar tua, toko roti, dan pelabuhan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Addēsh hayda",
+      "script": "أديش هيدا؟",
+      "reading": "Ad-desh hay-da",
+      "meaning": "Pertanyaan khas dialek Lebanon yang berarti berapa harga ini?",
+      "note": "Akrab digunakan saat berbelanja di souk dan furn.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Bkhātrak",
+      "script": "بخاطرك",
+      "reading": "B-kha-trak",
+      "meaning": "Ungkapan berpamitan sopan khas Lebanon",
+      "note": "Secara harfiah berarti saya pamit dengan izinmu.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "LBN.listen.01",
+        "script": "مَرْحَبا",
+        "reading": "Marhabā",
+        "meaning": "Halo",
+        "lang": "ar-LB",
+        "prompt": "Manakah ungkapan untuk “Halo” (Menyapa penjual di pasar tua Byblos atau pemandu dengan ramah)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "مَرْحَبا",
+            "reading": "Marhabā"
+          },
+          {
+            "id": "b",
+            "text": "صَبَاح الْخَيْر",
+            "reading": "Ṣabāḥ el-kheyr"
+          },
+          {
+            "id": "c",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Marhabā” berarti “Halo” dan dipakai saat menyapa penjual di pasar tua Byblos atau pemandu dengan ramah.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LBN.listen.02",
+        "script": "صَبَاح الْخَيْر",
+        "reading": "Ṣabāḥ el-kheyr",
+        "meaning": "Selamat pagi",
+        "lang": "ar-LB",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa pembuat roti di furn pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "صَبَاح الْخَيْر",
+            "reading": "Ṣabāḥ el-kheyr"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ṣabāḥ el-kheyr” berarti “Selamat pagi” dan dipakai saat menyapa pembuat roti di furn pada pagi hari.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LBN.listen.03",
+        "script": "شُكْرًا",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar-LB",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah dibantu atau disajikan man’ouché)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وَيْن الْقَلْعَة؟",
+            "reading": "Weyn el-qalʿa?"
+          },
+          {
+            "id": "a",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukran” berarti “Terima kasih” dan dipakai saat berterima kasih setelah dibantu atau disajikan man’ouché.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LBN.listen.04",
+        "script": "لَوْ سَمَحْت",
+        "reading": "Law samaḥt",
+        "meaning": "Permisi atau tolong",
+        "lang": "ar-LB",
+        "prompt": "Manakah ungkapan untuk “Permisi atau tolong” (Meminta perhatian sebelum bertanya arah atau memesan makanan)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "وَيْن الْقَلْعَة؟",
+            "reading": "Weyn el-qalʿa?"
+          },
+          {
+            "id": "c",
+            "text": "أَدَّيْش هَيْدَا؟",
+            "reading": "Addēsh hayda?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Law samaḥt” berarti “Permisi atau tolong” dan dipakai saat meminta perhatian sebelum bertanya arah atau memesan makanan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LBN.listen.05",
+        "script": "وَيْن الْقَلْعَة؟",
+        "reading": "Weyn el-qalʿa?",
+        "meaning": "Di mana benteng?",
+        "lang": "ar-LB",
+        "prompt": "Manakah ungkapan untuk “Di mana benteng?” (Menanyakan arah menuju Benteng Byblos atau pelabuhan tua)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "أَدَّيْش هَيْدَا؟",
+            "reading": "Addēsh hayda?"
+          },
+          {
+            "id": "c",
+            "text": "سَاعِدْنِي لَوْ سَمَحْت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          },
+          {
+            "id": "a",
+            "text": "وَيْن الْقَلْعَة؟",
+            "reading": "Weyn el-qalʿa?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Weyn el-qalʿa?” berarti “Di mana benteng?” dan dipakai saat menanyakan arah menuju Benteng Byblos atau pelabuhan tua.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LBN.listen.06",
+        "script": "أَدَّيْش هَيْدَا؟",
+        "reading": "Addēsh hayda?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ar-LB",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga man’ouché, za’atar, atau kerajinan di souk)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "بْخَاطْرَك",
+            "reading": "Bkhātrak"
+          },
+          {
+            "id": "a",
+            "text": "أَدَّيْش هَيْدَا؟",
+            "reading": "Addēsh hayda?"
+          },
+          {
+            "id": "b",
+            "text": "سَاعِدْنِي لَوْ سَمَحْت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Addēsh hayda?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga man’ouché, za’atar, atau kerajinan di souk.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "LBN.build.01",
+        "meaning": "Permisi, di mana benteng?",
+        "speakText": "لو سمحت، وين القلعة؟",
+        "speakLang": "ar-LB",
+        "answerOrder": [
+          "لو سمحت،",
+          "وين",
+          "القلعة؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "القلعة؟",
+            "gloss": "benteng?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "LBN.build.02",
+        "meaning": "Halo, berapa harga ini?",
+        "speakText": "مرحبا، أديش هيدا؟",
+        "speakLang": "ar-LB",
+        "answerOrder": [
+          "مرحبا،",
+          "أديش",
+          "هيدا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هيدا؟",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "أديش",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "LBN.build.03",
+        "meaning": "Selamat pagi, terima kasih",
+        "speakText": "صباح الخير، شكرًا",
+        "speakLang": "ar-LB",
+        "answerOrder": [
+          "صباح",
+          "الخير،",
+          "شكرًا"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "شكرًا",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t2",
+            "text": "صباح",
+            "gloss": "pagi"
+          },
+          {
+            "id": "t3",
+            "text": "الخير،",
+            "gloss": "kebaikan,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "LBN.dlg.01",
+        "setting": "Toko Roti Lingkungan (Furn), Pasar Tua Byblos",
+        "npcName": "Pembuat Man’ouché Byblos",
+        "lead": "Pesan sarapan man’ouché za’atar hangat di Byblos memakai dialek Arab Lebanon.",
+        "turns": [
+          {
+            "npcLine": "Marhabā! Ṣabāḥ el-kheyr! Man’ouché za’atar baru keluar dari tungku panas.",
+            "hint": "Balas salam pagi dan pesan dengan ramah.",
+            "choices": [
+              {
+                "label": "“Marhabā! Ṣabāḥ en-nūr! Satu man’ouché za’atar dengan labneh dan tomat, law samaḥt.”",
+                "correct": true,
+                "npcReply": "Segera siap! Harum timi dan wijennya masih mengepul hangat."
+              },
+              {
+                "label": "Langsung menunjuk diam-diam tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Sapa pembuat roti terlebih dahulu dengan “Marhabā” atau “Ṣabāḥ en-nūr”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini lipatan man’ouché hangatnya dibungkus kertas bersih.",
+            "hint": "Tanyakan harganya dalam bahasa Arab Lebanon.",
+            "choices": [
+              {
+                "label": "“Shukran! Addēsh hayda?”",
+                "correct": true,
+                "npcReply": "Seratus lima puluh ribu pound Lebanon saja."
+              },
+              {
+                "label": "“Weyn el-qalʿa?”",
+                "correct": false,
+                "npcReply": "Gunakan “Addēsh hayda?” untuk menanyakan harga di Lebanon."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sahtein! Selamat menikmati sarapan sebelum berjalan ke pelabuhan Byblos.",
+            "hint": "Ucapkan terima kasih dan pamit khas Lebanon.",
+            "choices": [
+              {
+                "label": "“Shukran! Bkhātrak!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī law samaḥt!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Bkhātrak” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "LBN.dlg.02",
+        "setting": "Pelabuhan Tua Byblos (Jbeil)",
+        "npcName": "Pemandu Warisan Byblos",
+        "lead": "Sapa pemandu di dermaga Byblos dan tanyakan arah ke Benteng Byblos.",
+        "turns": [
+          {
+            "npcLine": "Marhabā! Dari pelabuhan kecil ini dahulu kayu aras Lebanon dikirim ke Mesir kuno.",
+            "hint": "Balas salam dengan ramah.",
+            "choices": [
+              {
+                "label": "“Marhabā! Pelabuhan batu dan perahu nelayan ini bersejarah sekali.”",
+                "correct": true,
+                "npcReply": "Benar, di atas bukitnya tersimpan lapisan Fenisia, Romawi, hingga Perang Salib."
+              },
+              {
+                "label": "Memanjat dinding batu arkeologi untuk mencari sudut foto.",
+                "correct": false,
+                "npcReply": "Mohon tetap di jalur resmi agar dinding kuno tidak rusak."
+              }
+            ]
+          },
+          {
+            "npcLine": "Benteng batu abad ke-12 berdiri di puncak taman arkeologi di atas kita.",
+            "hint": "Tanyakan arah benteng memakai bahasa Arab Lebanon.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, weyn el-qalʿa?”",
+                "correct": true,
+                "npcReply": "Naik tangga batu melewati lorong souk tua selama lima menit."
+              },
+              {
+                "label": "“Addēsh hayda?”",
+                "correct": false,
+                "npcReply": "Gunakan “Weyn el-qalʿa?” untuk menanyakan letak benteng."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menjelajahi Kota Kuno Byblos!",
+            "hint": "Ucapkan terima kasih dan pamit sopan.",
+            "choices": [
+              {
+                "label": "“Shukran! Bkhātrak!”",
+                "correct": true,
+                "npcReply": "Ahlan wa sahlan! Sampai jumpa lagi."
+              },
+              {
+                "label": "“Ṣabāḥ el-kheyr!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Bkhātrak” saat menutup percakapan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Pelabuhan Tua Byblos",
+        "Benteng Byblos",
+        "Pasar Tua (Souk)",
+        "Toko Roti Furn Man’ouché"
+      ],
+      "steps": [
+        {
+          "id": "LBN.route.01",
+          "prompt": "Pos 1 · Hasil hutan apakah dari Pegunungan Lebanon yang dahulu diekspor lewat pelabuhan kuno Byblos?",
+          "choices": [
+            {
+              "label": "Kayu aras (cedar) Lebanon.",
+              "correct": true,
+              "reply": "Tepat! Pohon aras juga menjadi lambang nasional pada bendera Lebanon."
+            },
+            {
+              "label": "Kayu cendana tropis.",
+              "correct": false,
+              "reply": "Pelabuhan Byblos masyhur sebagai pengekspor kayu aras Lebanon."
+            }
+          ]
+        },
+        {
+          "id": "LBN.route.02",
+          "prompt": "Pos 2 · Campuran bumbu apa yang menjadi olesan klasik roti pipih sarapan man’ouché?",
+          "choices": [
+            {
+              "label": "Za’atar (timi kering, sumak, wijen sangrai, garam) bersama minyak zaitun.",
+              "correct": true,
+              "reply": "Benar! Al-Man’ouché diakui UNESCO sebagai Warisan Budaya Takbenda 2023."
+            },
+            {
+              "label": "Saus cokelat kental.",
+              "correct": false,
+              "reply": "Olesan klasik man’ouché adalah campuran herba za’atar dan minyak zaitun."
+            }
+          ]
+        },
+        {
+          "id": "LBN.route.03",
+          "prompt": "Pos 3 · Kata sapaan dialek Arab Lebanon apakah yang umum dipakai menyapa pedagang di pasar tua?",
+          "choices": [
+            {
+              "label": "“Marhabā” (مَرْحَبا).",
+              "correct": true,
+              "reply": "Benar! Sapaan hangat dan akrab untuk percakapan sehari-hari."
+            },
+            {
+              "label": "“Addēsh hayda?”",
+              "correct": false,
+              "reply": "Gunakan “Marhabā” untuk menyapa sebelum bertanya harga."
+            }
+          ]
+        },
+        {
+          "id": "LBN.route.04",
+          "prompt": "Pos 4 · Sebutan lokal untuk Kota Byblos di Lebanon adalah?",
+          "choices": [
+            {
+              "label": "Jbeil.",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Byblos selesai untuk paspor Lebanon."
+            },
+            {
+              "label": "Beirut.",
+              "correct": false,
+              "reply": "Byblos dikenal secara lokal sebagai Jbeil, di utara Beirut."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "جبيل",
+      "title": "Lebanon",
+      "city": "Byblos & Beirut",
+      "badge": "Lebanon · Byblos"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "LBN.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LBN-ar-01"
+      },
+      {
+        "itemId": "LBN.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LBN-ar-02"
+      },
+      {
+        "itemId": "LBN.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LBN-ar-03"
+      },
+      {
+        "itemId": "LBN.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LBN-ar-04"
+      },
+      {
+        "itemId": "LBN.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LBN-ar-05"
+      },
+      {
+        "itemId": "LBN.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LBN-ar-06"
+      },
+      {
+        "itemId": "LBN.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "LBN-ar-07"
+      },
+      {
+        "itemId": "LBN.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "LBN-ar-08"
+      },
+      {
+        "itemId": "LBN.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LBN-ar-01"
+      },
+      {
+        "itemId": "LBN.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LBN-ar-02"
+      },
+      {
+        "itemId": "LBN.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Byblos (Jbeil)"
+      },
+      {
+        "itemId": "LBN.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Benteng Byblos"
+      },
+      {
+        "itemId": "LBN.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Kayu Aras"
+      },
+      {
+        "itemId": "LBN.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Alfabet Fenisia"
+      },
+      {
+        "itemId": "LBN.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Man’ouché"
+      },
+      {
+        "itemId": "LBN.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Za’atar"
+      },
+      {
+        "itemId": "LBN.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Furn"
+      },
+      {
+        "itemId": "LBN.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Labneh"
+      },
+      {
+        "itemId": "LBN.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Pound Lebanon"
+      },
+      {
+        "itemId": "LBN.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhabā"
+      },
+      {
+        "itemId": "LBN.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Addēsh hayda"
+      },
+      {
+        "itemId": "LBN.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Bkhātrak"
+      }
+    ]
+  }
+}

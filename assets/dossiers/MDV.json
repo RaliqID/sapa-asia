@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "MDV",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Maldives Destination Guide 2025",
+      "url": "https://www.jp.mdvmission.gov.mv/images/Visit-Maldives/destination-guide-2025-english.pdf#page=53",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO Tentative Lists — Coral Stone Mosques of Maldives",
+      "url": "https://whc.unesco.org/en/tentativelists/5812/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Visit Maldives — Hirigaa Coral Stone Heritage",
+      "url": "https://visitmaldives.com/index.php/en/experience/hirigaa-the-coral-stone-heritage-of-the-maldives",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Dhivehi Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dhivehi_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UNdata Country Profile — Maldives",
+      "url": "https://data.un.org/legacy/en/iso/mv.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "President's Office Republic of Maldives",
+      "url": "https://presidency.gov.mv/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "MDV-dv-01",
+      "script": "ޝުކުރިއްޔާ",
+      "reading": "Shukuriyaa",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah menerima bantuan atau penjelasan situs.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "ޝުކުރިއްޔާ (Shukuriyaa) = Thank you."
+    },
+    {
+      "id": "MDV-dv-02",
+      "script": "އައްސަލާމު ޢަލައިކުމް",
+      "reading": "Assalaamu alaikum",
+      "meaning": "Salam sejahtera untuk Anda",
+      "useWhen": "Sapaan sopan baku ketika bertemu warga atau petugas di Malé.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Assalaamu alaikum = Standard polite greeting in the Maldives."
+    },
+    {
+      "id": "MDV-dv-03",
+      "script": "ކިހިނެއް؟",
+      "reading": "Kihineh?",
+      "meaning": "Apa kabar?",
+      "useWhen": "Menyapa akrab penjual, awak perahu dhoni, atau teman lokal.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "akrab",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "ކިހިނެއް؟ (Kihineh?) = How are you?"
+    },
+    {
+      "id": "MDV-dv-04",
+      "script": "މަޢާފުކުރައްވާ",
+      "reading": "Ma-aafu kurahvaa",
+      "meaning": "Permisi atau mohon maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya atau meminta maaf dengan sopan.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Ma-aafu kurahvaa = Excuse me / Sorry."
+    },
+    {
+      "id": "MDV-dv-05",
+      "script": "މިތަން ކޮބާ؟",
+      "reading": "Mithan kobaa?",
+      "meaning": "Di manakah tempat ini?",
+      "useWhen": "Menanyakan arah ke Hukuru Miskiy, Sultan Park, atau dermaga.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "ކޮބާ؟ (Kobaa?) = Where is?"
+    },
+    {
+      "id": "MDV-dv-06",
+      "script": "މީ ކިހާވަރަކަށް؟",
+      "reading": "Mee kihaavarakah?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga buah, kerajinan lak, atau makanan di pasar Malé.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "Mee kihaavarakah? = How much is this?"
+    },
+    {
+      "id": "MDV-dv-07",
+      "script": "އެހީތެރިވެދެއްވާ!",
+      "reading": "Eheetheri vedhehvaa!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam kondisi darurat.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Eheetheri vedhehvaa = Please help!"
+    },
+    {
+      "id": "MDV-dv-08",
+      "script": "ދަނީ",
+      "reading": "Dhanee",
+      "meaning": "Saya pamit dulu",
+      "useWhen": "Berpamitan ramah setelah mengobrol atau berkunjung.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "ދަނީ (Dhanee) = Goodbye / I am leaving now."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "MDV-etq-01",
+      "situation": "Mengunjungi Masjid Hukuru Miskiy di Malé",
+      "do": "Kenakan pakaian sopan menutupi bahu dan lutut, minta izin penjaga di luar waktu salat, dan lepas alas kaki.",
+      "dont": "Memasuki ruang salat saat jamaah beribadah atau menyentuh ukiran karang kuno.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Dress modestly, respect prayer times, and avoid touching carved coral walls at Hukuru Miskiy."
+    },
+    {
+      "id": "MDV-etq-02",
+      "situation": "Berpakaian di pulau berpenghuni dan Kota Malé",
+      "do": "Pilih busana santai yang sopan menutupi bahu dan paha ketika berjalan di pulau permukiman warga.",
+      "dont": "Mengenakan pakaian pantai terbuka di jalanan Kota Malé atau pulau lokal di luar area resor.",
+      "category": "pakaian",
+      "sourceId": "d1",
+      "sourceQuote": "Modest dress covering shoulders and thighs is expected on Malé and inhabited local islands."
+    },
+    {
+      "id": "MDV-etq-03",
+      "situation": "Menjaga kelestarian terumbu karang dan pantai",
+      "do": "Gunakan tabir surya ramah terumbu dan bawa pulang seluruh sampah plastik saat naik perahu.",
+      "dont": "Mematahkan karang hidup atau memungut cangkang karang sebagai suvenir karena dilindungi hukum.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Collecting or damaging coral is strictly prohibited to protect Maldives marine ecosystems."
+    },
+    {
+      "id": "MDV-etq-04",
+      "situation": "Makan dan menyerahkan barang",
+      "do": "Gunakan tangan kanan saat menyantap hidangan lokal seperti mas huni dan saat membayar di pasar.",
+      "dont": "Menyerahkan barang atau makanan dengan tangan kiri.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Use the right hand for eating and handing over money or items."
+    },
+    {
+      "id": "MDV-etq-05",
+      "situation": "Menyapa warga di jalanan sempit Malé",
+      "do": "Tersenyum, sapa dengan “Assalaamu alaikum”, dan beri jalan pengendara motor di gang kecil.",
+      "dont": "Memotret warga lokal di depan rumah mereka tanpa izin.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Greet residents politely with Assalaamu alaikum and ask before taking portraits."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Hukuru Miskiy",
+      "script": "ހުކުރު މިސްކިތް",
+      "reading": "Hu-ku-ru Mis-kiy",
+      "meaning": "Masjid Jumat Tua berbahan batu karang di Malé dibangun tahun 1658",
+      "note": "Masuk Daftar Tentatif UNESCO Masjid Batu Karang Maladewa.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Hirigaa",
+      "script": "ހިރިގާ",
+      "reading": "Hi-ri-gaa",
+      "meaning": "Balok batu karang laut berpori bahan bangunan tradisional Maladewa",
+      "note": "Disusun saling mengunci tanpa adukan semen.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Laajehun",
+      "script": "ލާޖެހުން",
+      "reading": "Laa-je-hun",
+      "meaning": "Seni kerajinan pernis lak warna merah, kuning, dan hitam pada kayu",
+      "note": "Menghiasi bagian dalam masjid kuno dan benda kerajinan lokal.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Sultan Park",
+      "script": "ސުލްޠާން ޕާކް",
+      "reading": "Sul-tan Park",
+      "meaning": "Taman publik teduh di pusat Malé bekas pekarangan istana sultan",
+      "note": "Terletak tidak jauh dari Hukuru Miskiy dan Museum Nasional.",
+      "chapter": "tempat",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Munnaaru",
+      "script": "މުންނާރު",
+      "reading": "Mun-naa-ru",
+      "meaning": "Menara putih bundar bersejarah di depan Masjid Hukuru Miskiy",
+      "note": "Dibangun pada abad ke-17 sebagai penanda azan di Malé.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Atol",
+      "script": "އަތޮޅު",
+      "reading": "A-tol",
+      "meaning": "Gugusan pulau karang berbentuk cincin mengelilingi laguna laut",
+      "note": "Kata internasional 'atoll' berasal dari kata Dhivehi 'atholhu'.",
+      "chapter": "tempat",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Rufiyaa",
+      "script": "ރުފިޔާ",
+      "reading": "Ru-fi-yaa",
+      "meaning": "Mata uang resmi Republik Maladewa dengan kode MVR",
+      "note": "Tercatat dalam profil negara UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Dhivehi",
+      "script": "ދިވެހި",
+      "reading": "Dhi-ve-hi",
+      "meaning": "Bahasa nasional Maladewa yang ditulis dengan aksara Thaana",
+      "note": "Menyerap pengaruh kosakata Asia Selatan, Arab, dan maritim.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Thaana",
+      "script": "ތާނަ",
+      "reading": "Thaa-na",
+      "meaning": "Aksara unik bahasa Dhivehi yang ditulis dari kanan ke kiri",
+      "note": "Huruf vokalnya ditandai dengan diakritik di atas atau bawah konsonan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukuriyaa",
+      "script": "ޝުކުރިއްޔާ",
+      "reading": "Shu-ku-ri-yaa",
+      "meaning": "Ucapan terima kasih dalam bahasa Dhivehi",
+      "note": "Sangat mudah dipakai di pasar, dermaga, dan situs budaya.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Dhoni",
+      "script": "ދޯނި",
+      "reading": "Dho-ni",
+      "meaning": "Perahu kayu tradisional berhaluan melengkung khas Maladewa",
+      "note": "Dipakai untuk melaut dan transportasi antar-pulau.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Mas huni",
+      "script": "މަސްހުނި",
+      "reading": "Mas hu-ni",
+      "meaning": "Sarapan khas Maladewa dari ikan tuna suwir, kelapa parut, dan bawang",
+      "note": "Disantap bersama roti pipih roshi.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "MDV.listen.01",
+        "script": "ޝުކުރިއްޔާ",
+        "reading": "Shukuriyaa",
+        "meaning": "Terima kasih",
+        "lang": "dv",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah menerima bantuan atau penjelasan situs)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ޝުކުރިއްޔާ",
+            "reading": "Shukuriyaa"
+          },
+          {
+            "id": "b",
+            "text": "އައްސަލާމު ޢަލައިކުމް",
+            "reading": "Assalaamu alaikum"
+          },
+          {
+            "id": "c",
+            "text": "ކިހިނެއް؟",
+            "reading": "Kihineh?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukuriyaa” berarti “Terima kasih” dan dipakai saat berterima kasih setelah menerima bantuan atau penjelasan situs.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MDV.listen.02",
+        "script": "އައްސަލާމު ޢަލައިކުމް",
+        "reading": "Assalaamu alaikum",
+        "meaning": "Salam sejahtera untuk Anda",
+        "lang": "dv",
+        "prompt": "Manakah ungkapan untuk “Salam sejahtera untuk Anda” (Sapaan sopan baku ketika bertemu warga atau petugas di Malé)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "ކިހިނެއް؟",
+            "reading": "Kihineh?"
+          },
+          {
+            "id": "c",
+            "text": "މަޢާފުކުރައްވާ",
+            "reading": "Ma-aafu kurahvaa"
+          },
+          {
+            "id": "a",
+            "text": "އައްސަލާމު ޢަލައިކުމް",
+            "reading": "Assalaamu alaikum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Assalaamu alaikum” berarti “Salam sejahtera untuk Anda” dan dipakai saat sapaan sopan baku ketika bertemu warga atau petugas di Malé.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MDV.listen.03",
+        "script": "ކިހިނެއް؟",
+        "reading": "Kihineh?",
+        "meaning": "Apa kabar?",
+        "lang": "dv",
+        "prompt": "Manakah ungkapan untuk “Apa kabar?” (Menyapa akrab penjual, awak perahu dhoni, atau teman lokal)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "މިތަން ކޮބާ؟",
+            "reading": "Mithan kobaa?"
+          },
+          {
+            "id": "a",
+            "text": "ކިހިނެއް؟",
+            "reading": "Kihineh?"
+          },
+          {
+            "id": "b",
+            "text": "މަޢާފުކުރައްވާ",
+            "reading": "Ma-aafu kurahvaa"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Kihineh?” berarti “Apa kabar?” dan dipakai saat menyapa akrab penjual, awak perahu dhoni, atau teman lokal.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MDV.listen.04",
+        "script": "މަޢާފުކުރައްވާ",
+        "reading": "Ma-aafu kurahvaa",
+        "meaning": "Permisi atau mohon maaf",
+        "lang": "dv",
+        "prompt": "Manakah ungkapan untuk “Permisi atau mohon maaf” (Meminta perhatian sebelum bertanya atau meminta maaf dengan sopan)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "މަޢާފުކުރައްވާ",
+            "reading": "Ma-aafu kurahvaa"
+          },
+          {
+            "id": "b",
+            "text": "މިތަން ކޮބާ؟",
+            "reading": "Mithan kobaa?"
+          },
+          {
+            "id": "c",
+            "text": "މީ ކިހާވަރަކަށް؟",
+            "reading": "Mee kihaavarakah?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ma-aafu kurahvaa” berarti “Permisi atau mohon maaf” dan dipakai saat meminta perhatian sebelum bertanya atau meminta maaf dengan sopan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "MDV.listen.05",
+        "script": "މިތަން ކޮބާ؟",
+        "reading": "Mithan kobaa?",
+        "meaning": "Di manakah tempat ini?",
+        "lang": "dv",
+        "prompt": "Manakah ungkapan untuk “Di manakah tempat ini?” (Menanyakan arah ke Hukuru Miskiy, Sultan Park, atau dermaga)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "މީ ކިހާވަރަކަށް؟",
+            "reading": "Mee kihaavarakah?"
+          },
+          {
+            "id": "c",
+            "text": "އެހީތެރިވެދެއްވާ!",
+            "reading": "Eheetheri vedhehvaa!"
+          },
+          {
+            "id": "a",
+            "text": "މިތަން ކޮބާ؟",
+            "reading": "Mithan kobaa?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Mithan kobaa?” berarti “Di manakah tempat ini?” dan dipakai saat menanyakan arah ke Hukuru Miskiy, Sultan Park, atau dermaga.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "MDV.listen.06",
+        "script": "މީ ކިހާވަރަކަށް؟",
+        "reading": "Mee kihaavarakah?",
+        "meaning": "Berapa harga ini?",
+        "lang": "dv",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga buah, kerajinan lak, atau makanan di pasar Malé)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ދަނީ",
+            "reading": "Dhanee"
+          },
+          {
+            "id": "a",
+            "text": "މީ ކިހާވަރަކަށް؟",
+            "reading": "Mee kihaavarakah?"
+          },
+          {
+            "id": "b",
+            "text": "އެހީތެރިވެދެއްވާ!",
+            "reading": "Eheetheri vedhehvaa!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Mee kihaavarakah?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga buah, kerajinan lak, atau makanan di pasar Malé.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "MDV.build.01",
+        "meaning": "Permisi, di mana tempat ini?",
+        "speakText": "މަޢާފުކުރައްވާ، މިތަން ކޮބާ؟",
+        "speakLang": "dv-MV",
+        "answerOrder": [
+          "މަޢާފުކުރައްވާ،",
+          "މިތަން",
+          "ކޮބާ؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ކޮބާ؟",
+            "gloss": "di mana?"
+          },
+          {
+            "id": "t2",
+            "text": "މަޢާފުކުރައްވާ،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "މިތަން",
+            "gloss": "tempat ini"
+          }
+        ]
+      },
+      {
+        "id": "MDV.build.02",
+        "meaning": "Ini berapa harganya?",
+        "speakText": "މީ ކިހާވަރަކަށް؟",
+        "speakLang": "dv-MV",
+        "answerOrder": [
+          "މީ",
+          "ކިހާ",
+          "ވަރަކަށް؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ވަރަކަށް؟",
+            "gloss": "jumlah/harga?"
+          },
+          {
+            "id": "t2",
+            "text": "މީ",
+            "gloss": "ini"
+          },
+          {
+            "id": "t3",
+            "text": "ކިހާ",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "MDV.build.03",
+        "meaning": "Apa kabar, terima kasih",
+        "speakText": "ކިހިނެއް؟ ޝުކުރިއްޔާ",
+        "speakLang": "dv-MV",
+        "answerOrder": [
+          "ކިހިނެއް؟",
+          "ޝުކުރިއްޔާ",
+          "ދަނީ"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ދަނީ",
+            "gloss": "saya pamit"
+          },
+          {
+            "id": "t2",
+            "text": "ކިހިނެއް؟",
+            "gloss": "Apa kabar?"
+          },
+          {
+            "id": "t3",
+            "text": "ޝުކުރިއްޔާ",
+            "gloss": "Terima kasih"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "MDV.dlg.01",
+        "setting": "Gerbang Masjid Hukuru Miskiy, Malé",
+        "npcName": "Penjaga Situs Hukuru Miskiy",
+        "lead": "Sapa penjaga masjid batu karang di Malé dan kenali teknik hirigaa dengan sopan.",
+        "turns": [
+          {
+            "npcLine": "Assalaamu alaikum! Selamat datang di Masjid Hukuru Miskiy dari tahun 1658.",
+            "hint": "Balas salam dan tunjukkan kesiapan tata krama.",
+            "choices": [
+              {
+                "label": "“Wa alaikum salaam! Kihineh?” lalu memastikan pakaian menutup bahu dan lutut.",
+                "correct": true,
+                "npcReply": "Baik sekali! Lihat dinding batu karang hirigaa yang tersusun tanpa semen ini."
+              },
+              {
+                "label": "Memakai pakaian pantai dan menyentuh ukiran karang kuno.",
+                "correct": false,
+                "npcReply": "Kenakan pakaian sopan di Kota Malé dan jangan menyentuh ukiran karang bersejarah."
+              }
+            ]
+          },
+          {
+            "npcLine": "Di dekat sini juga ada taman teduh Sultan Park bekas pekarangan istana.",
+            "hint": "Tanyakan letaknya memakai bahasa Dhivehi.",
+            "choices": [
+              {
+                "label": "“Ma-aafu kurahvaa, Sultan Park mithan kobaa?”",
+                "correct": true,
+                "npcReply": "Cukup berjalan tiga menit ke arah barat melewati menara Munnaaru."
+              },
+              {
+                "label": "“Mee kihaavarakah?”",
+                "correct": false,
+                "npcReply": "Gunakan “kobaa?” untuk bertanya lokasi suatu tempat."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menikmati jalan santai di Malé!",
+            "hint": "Ucapkan terima kasih dan pamit dalam bahasa Dhivehi.",
+            "choices": [
+              {
+                "label": "“Shukuriyaa! Dhanee!”",
+                "correct": true,
+                "npcReply": "Maruhabaa! Hati-hati di jalan."
+              },
+              {
+                "label": "“Eheetheri vedhehvaa!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukuriyaa” dan “Dhanee” saat berterima kasih dan pamit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MDV.dlg.02",
+        "setting": "Pasar Lokal & Kerajinan Lak, Malé",
+        "npcName": "Pengrajin Lak Maladewa",
+        "lead": "Tanyakan harga vas kayu pernis lak (laajehun) dan ucapkan terima kasih dalam Dhivehi.",
+        "turns": [
+          {
+            "npcLine": "Assalaamu alaikum! Ini vas kayu laajehun bercorak merah kuning khas atol kami.",
+            "hint": "Sapa balik dan tanyakan harganya.",
+            "choices": [
+              {
+                "label": "“Wa alaikum salaam! Mee kihaavarakah?”",
+                "correct": true,
+                "npcReply": "Dua ratus lima puluh rufiyaa untuk vas kecil buatan tangan ini."
+              },
+              {
+                "label": "Bertanya apakah boleh membawa potongan karang hidup dari pantai.",
+                "correct": false,
+                "npcReply": "Karang hidup dilindungi hukum; pilihlah kerajinan kayu laajehun yang sah."
+              }
+            ]
+          },
+          {
+            "npcLine": "Semua cat pernisnya dikerjakan manual di atas mesin bubut kayu.",
+            "hint": "Bayar dengan tangan kanan dan berterima kasih.",
+            "choices": [
+              {
+                "label": "Serahkan uang dengan tangan kanan sambil mengucapkan “Shukuriyaa!”.",
+                "correct": true,
+                "npcReply": "Terima kasih kembali! Ini bungkusannya."
+              },
+              {
+                "label": "Menyerahkan uang dengan tangan kiri tanpa salam.",
+                "correct": false,
+                "npcReply": "Gunakan tangan kanan dan ucapkan “Shukuriyaa”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat melanjutkan perjalanan antarpulau!",
+            "hint": "Pamit dalam bahasa Dhivehi.",
+            "choices": [
+              {
+                "label": "“Shukuriyaa! Dhanee!”",
+                "correct": true,
+                "npcReply": "Dhanee!"
+              },
+              {
+                "label": "“Mithan kobaa?”",
+                "correct": false,
+                "npcReply": "Ucapkan “Dhanee” untuk berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Dermaga Malé",
+        "Menara Munnaaru",
+        "Masjid Hukuru Miskiy",
+        "Sultan Park"
+      ],
+      "steps": [
+        {
+          "id": "MDV.route.01",
+          "prompt": "Pos 1 · Bahan alami apakah yang dipotong dan dirangkai saling mengunci tanpa semen pada dinding Masjid Hukuru Miskiy?",
+          "choices": [
+            {
+              "label": "Balok batu karang laut (hirigaa).",
+              "correct": true,
+              "reply": "Tepat! Teknik hirigaa masuk Daftar Tentatif UNESCO Maladewa."
+            },
+            {
+              "label": "Bata tanah liat pegunungan.",
+              "correct": false,
+              "reply": "Hukuru Miskiy dibangun dari balok batu karang hirigaa."
+            }
+          ]
+        },
+        {
+          "id": "MDV.route.02",
+          "prompt": "Pos 2 · Apa nama aksara unik bahasa Dhivehi yang ditulis dari kanan ke kiri?",
+          "choices": [
+            {
+              "label": "Aksara Thaana.",
+              "correct": true,
+              "reply": "Benar! Vokal ditandai lewat tanda baca di atas atau bawah huruf."
+            },
+            {
+              "label": "Aksara Devanagari.",
+              "correct": false,
+              "reply": "Bahasa Dhivehi ditulis menggunakan aksara Thaana."
+            }
+          ]
+        },
+        {
+          "id": "MDV.route.03",
+          "prompt": "Pos 3 · Aturan penting apakah yang berlaku saat berkunjung ke pulau permukiman lokal di Maladewa?",
+          "choices": [
+            {
+              "label": "Berpakaian sopan menutup bahu dan lutut serta tidak memungut karang laut.",
+              "correct": true,
+              "reply": "Benar! Itu menghormati warga sekaligus menjaga ekosistem atol."
+            },
+            {
+              "label": "Bebas mematahkan karang sebagai kenang-kenangan.",
+              "correct": false,
+              "reply": "Memungut atau merusak karang dilarang keras di Maladewa."
+            }
+          ]
+        },
+        {
+          "id": "MDV.route.04",
+          "prompt": "Pos 4 · Kata Dhivehi apa yang diucapkan untuk berterima kasih?",
+          "choices": [
+            {
+              "label": "“Shukuriyaa” (ޝުކުރިއްޔާ).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Malé selesai untuk paspor Maladewa."
+            },
+            {
+              "label": "“Kihineh?”",
+              "correct": false,
+              "reply": "Gunakan “Shukuriyaa” untuk berterima kasih."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "މާލެ",
+      "title": "Maladewa",
+      "city": "Malé",
+      "badge": "Maladewa · Malé"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "MDV.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MDV-dv-01"
+      },
+      {
+        "itemId": "MDV.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MDV-dv-02"
+      },
+      {
+        "itemId": "MDV.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MDV-dv-03"
+      },
+      {
+        "itemId": "MDV.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MDV-dv-04"
+      },
+      {
+        "itemId": "MDV.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MDV-dv-05"
+      },
+      {
+        "itemId": "MDV.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MDV-dv-06"
+      },
+      {
+        "itemId": "MDV.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "MDV-dv-07"
+      },
+      {
+        "itemId": "MDV.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "MDV-dv-08"
+      },
+      {
+        "itemId": "MDV.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MDV-dv-01"
+      },
+      {
+        "itemId": "MDV.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MDV-dv-02"
+      },
+      {
+        "itemId": "MDV.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Hukuru Miskiy"
+      },
+      {
+        "itemId": "MDV.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Hirigaa"
+      },
+      {
+        "itemId": "MDV.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Laajehun"
+      },
+      {
+        "itemId": "MDV.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Sultan Park"
+      },
+      {
+        "itemId": "MDV.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Munnaaru"
+      },
+      {
+        "itemId": "MDV.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Atol"
+      },
+      {
+        "itemId": "MDV.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rufiyaa"
+      },
+      {
+        "itemId": "MDV.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Dhivehi"
+      },
+      {
+        "itemId": "MDV.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Thaana"
+      },
+      {
+        "itemId": "MDV.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukuriyaa"
+      },
+      {
+        "itemId": "MDV.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Dhoni"
+      },
+      {
+        "itemId": "MDV.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Mas huni"
+      },
+      {
+        "itemId": "MDV.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Hirigaa"
+      }
+    ]
+  }
+}

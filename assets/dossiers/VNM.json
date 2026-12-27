@@ -1,0 +1,779 @@
+{
+  "schemaVersion": 1,
+  "id": "VNM",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Vietnam Tourism — Vietnamese Phrases",
+      "url": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "Vietnam Tourism — Vietnamese etiquette for travellers",
+      "url": "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Viet Nam Government Portal — Geography",
+      "url": "https://vietnam.gov.vn/geography-68963",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Vietnam Tourism — The best ways to explore the ancient town of Hoi An",
+      "url": "https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Hoi An World Cultural Heritage Conservation Center — Information on the restoration results of the Japanese Covered Bridge",
+      "url": "https://hoianheritage.danang.gov.vn/en/specialised-exchanges/research-exchange/information-on-the-restoration-results-of-the-japanese-covered-bridge-hoi-an-12.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Vietnam Tourism — Currency and payments in Vietnam",
+      "url": "https://vietnam.travel/things-to-do/currency-and-payments-vietnam/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "Vietnam Tourism — 20 Vietnamese Phrases Every Traveler Should Know",
+      "url": "https://www.vietnamtourism.com/en/20-vietnamese-phrases-every-traveler-should-know-with-pronunciation",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "VNM-vi-01",
+      "script": "Xin chào",
+      "reading": "Sin chow",
+      "meaning": "Halo",
+      "useWhen": "Menyapa penjaga toko atau warga saat pertama bertemu.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Xin chào /Sin chow!/ Hello"
+    },
+    {
+      "id": "VNM-vi-02",
+      "script": "Khỏe không?",
+      "reading": "kweh kohng?",
+      "meaning": "Apa kabar?",
+      "useWhen": "Menanyakan kabar setelah bertukar sapaan.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Khỏe không? /kweh kohng?/ How are you?"
+    },
+    {
+      "id": "VNM-vi-03",
+      "script": "Cảm ơn.",
+      "reading": "gauhm uhhn",
+      "meaning": "Terima kasih",
+      "useWhen": "Setelah dibantu atau menerima sesuatu.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Cảm ơn. /gauhm uhhn/ Thank you."
+    },
+    {
+      "id": "VNM-vi-04",
+      "script": "Tôi xin lỗi",
+      "reading": "sin loy",
+      "meaning": "Maaf",
+      "useWhen": "Saat menyela atau mengakui kesalahan kecil.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Tôi xin lỗi /sin loy/"
+    },
+    {
+      "id": "VNM-vi-05",
+      "script": "Bao nhiêu?",
+      "reading": "bow nyew",
+      "meaning": "Berapa harga?",
+      "useWhen": "Saat menanyakan harga barang di pasar atau toko.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Bao nhiêu? /bow nyew/ How much?"
+    },
+    {
+      "id": "VNM-vi-06",
+      "script": "Tạm biệt",
+      "reading": "tam byet",
+      "meaning": "Selamat tinggal",
+      "useWhen": "Saat berpamitan setelah selesai berbincang.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Tạm biệt /tam byet/ Good bye"
+    },
+    {
+      "id": "VNM-vi-07",
+      "script": "Tôi không hiểu",
+      "reading": "toy kohng hugh",
+      "meaning": "Saya tidak mengerti",
+      "useWhen": "Saat tidak memahami ucapan lawan bicara.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "Tôi không hiểu /toy kohng hugh/"
+    },
+    {
+      "id": "VNM-vi-08",
+      "script": "Không sao đâu",
+      "reading": "kohng sao dwoh",
+      "meaning": "Tidak apa-apa",
+      "useWhen": "Saat membalas ucapan maaf atau menenangkan lawan bicara.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Không sao đâu /kohng sao dwoh/"
+    },
+    {
+      "id": "VNM-vi-09",
+      "script": "Giúp tôi với!",
+      "reading": "zoop toy vuy",
+      "meaning": "Tolong saya!",
+      "useWhen": "Saat membutuhkan pertolongan segera di tempat umum.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d7",
+      "sourceQuote": "Giúp tôi với! (zoop toy vuy) Help me!"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "VNM.etq.01",
+      "situation": "Berkunjung ke rumah warga atau toko keluarga.",
+      "do": "Lepas alas kaki di luar pintu sebelum melangkah masuk.",
+      "dont": "Masuk ke dalam rumah dengan alas kaki masih terpasang.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "take your shoes off just outside the door."
+    },
+    {
+      "id": "VNM.etq.02",
+      "situation": "Memasuki kuil atau rumah ibadah.",
+      "do": "Kenakan pakaian sopan serta lepas alas kaki dan topi.",
+      "dont": "Masuk kuil dengan alas kaki atau topi masih terpasang.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "When visiting temples, wear modest clothing and always remove your shoes and hat."
+    },
+    {
+      "id": "VNM.etq.03",
+      "situation": "Memotret warga atau pedagang di jalan.",
+      "do": "Minta izin lebih dulu sebelum mengangkat kamera.",
+      "dont": "Memotret orang diam-diam tanpa bertanya.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "always ask before you lift up your camera."
+    },
+    {
+      "id": "VNM.etq.04",
+      "situation": "Makan bersama di meja dengan sajian yang disantap bersama.",
+      "do": "Berikan piring dengan dua tangan atau tangan kanan.",
+      "dont": "Memberikan piring hanya dengan tangan kiri.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Pass dishes at the table with both hands or your right hand (not the left)"
+    },
+    {
+      "id": "VNM.etq.05",
+      "situation": "Berjalan di kota atau mengunjungi desa.",
+      "do": "Kenakan pakaian yang pantas sesuai kebiasaan setempat.",
+      "dont": "Bertelanjang dada di tempat umum atau memakai pakaian renang di luar pantai.",
+      "category": "pakaian",
+      "sourceId": "d2",
+      "sourceQuote": "men should not be seen shirtless in public, and swimwear is welcome only on the beach or in your resort."
+    },
+    {
+      "id": "VNM.etq.06",
+      "situation": "Bertemu anggota keluarga atau orang yang lebih tua.",
+      "do": "Sapa yang lebih tua lebih dulu dan berjabat tangan dengan tangan kanan.",
+      "dont": "Mengabaikan orang yang lebih tua atau menyapa dengan tangan kiri.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Greet the older members of a family first, shake hands with your right hand and offer plenty of smiles to everyone!"
+    },
+    {
+      "id": "VNM.etq.07",
+      "situation": "Menegosiasikan harga di pasar atau toko kecil.",
+      "do": "Tawar dengan tenang dan sopan sambil menjaga suasana tetap ramah.",
+      "dont": "Menawar sambil berteriak atau membuat keributan di depan orang banyak.",
+      "category": "uang-tawar",
+      "sourceId": "d2",
+      "sourceQuote": "As a general rule, keep your cool and avoid loud arguments, making a scene, berating others for mistakes, or pointing out anything that may cause the locals to feel shamed."
+    },
+    {
+      "id": "VNM.etq.08",
+      "situation": "Membawa hadiah saat bertamu ke rumah warga.",
+      "do": "Bawa biskuit, buah, bunga, atau minuman sebagai tanda tangan.",
+      "dont": "Membawa hadiah atau barang berwarna hitam.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "bring a box of biscuits or cake, fruit, flowers or soft drinks as a gift -- never bring anything black."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Hội An",
+      "script": "Hội An",
+      "reading": "Hội An",
+      "meaning": "Kota pelabuhan tua di Vietnam tengah",
+      "note": "Masuk daftar Warisan Dunia UNESCO sejak 1999.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Chùa Cầu",
+      "script": "Chùa Cầu",
+      "reading": "Chùa Cầu",
+      "meaning": "Jembatan beratap bersejarah di kota tua Hội An",
+      "note": "Dibangun komunitas Jepang sekitar tahun 1593.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Namazu",
+      "script": "Namazu",
+      "reading": "Namazu",
+      "meaning": "Ikan lele raksasa mitos Jepang penyebab gempa",
+      "note": "Sebagian cerita menyebut jembatan dibangun untuk meredamnya.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "phố cổ",
+      "script": "phố cổ",
+      "reading": "phố cổ",
+      "meaning": "Kawasan kota tua yang dilestarikan di Hội An",
+      "note": "844 dari 1.107 bangunan di kawasan ini terdaftar UNESCO.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Thu Bon",
+      "script": "Thu Bon",
+      "reading": "Thu Bon",
+      "meaning": "Sungai tempat lampion dihanyutkan saat festival",
+      "note": "Lampion dilepas ke sungai untuk membawa keberuntungan.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "đèn lồng",
+      "script": "đèn lồng",
+      "reading": "đèn lồng",
+      "meaning": "Lampion kertas khas kota tua Hội An",
+      "note": "Diperkenalkan pedagang Tionghoa dan Jepang ratusan tahun lalu.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "lantern festival",
+      "script": "lantern festival",
+      "reading": "lantern festival",
+      "meaning": "Festival lampion tiap malam bulan purnama",
+      "note": "Diadakan pada hari ke-14 setiap bulan lunar.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Xin chào",
+      "script": "Xin chào",
+      "reading": "Sin chow",
+      "meaning": "Sapaan halo dalam bahasa Vietnam",
+      "note": "Sumber menuliskannya dengan ejaan baca /Sin chow!/.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Cảm ơn",
+      "script": "Cảm ơn",
+      "reading": "gauhm uhhn",
+      "meaning": "Ucapan terima kasih dalam bahasa Vietnam",
+      "note": "Sumber menuliskannya dengan ejaan baca /gauhm uhhn/.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Tôi xin lỗi",
+      "script": "Tôi xin lỗi",
+      "reading": "sin loy",
+      "meaning": "Ungkapan maaf dalam bahasa Vietnam",
+      "note": "Sumber menuliskannya dengan ejaan baca /sin loy/.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Bao nhiêu?",
+      "script": "Bao nhiêu?",
+      "reading": "bow nyew",
+      "meaning": "Pertanyaan harga berapa dalam bahasa Vietnam",
+      "note": "Sumber memasangkannya dengan How much?.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Giúp tôi với!",
+      "script": "Giúp tôi với!",
+      "reading": "zoop toy vuy",
+      "meaning": "Seruan minta tolong dalam bahasa Vietnam",
+      "note": "Sumber menyarankan ucapan ini untuk keadaan darurat.",
+      "chapter": "frasa",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Em ơi",
+      "script": "Em ơi",
+      "reading": "em oi",
+      "meaning": "Sapaan untuk orang yang lebih muda",
+      "note": "Em berarti adik; dipakai untuk memanggil dengan sopan.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "VNM.listen.01",
+        "script": "Xin chào",
+        "reading": "Sin chow",
+        "meaning": "Halo",
+        "lang": "vi-VN",
+        "prompt": "Ungkapan mana yang berarti halo dalam bahasa Vietnam?",
+        "options": [
+          { "id": "a", "text": "Xin chào", "reading": "Sin chow" },
+          { "id": "b", "text": "Tạm biệt", "reading": "tam byet" }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Xin chào /Sin chow!/ dengan Hello.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.02",
+        "script": "Khỏe không?",
+        "reading": "kweh kohng?",
+        "meaning": "Apa kabar?",
+        "lang": "vi-VN",
+        "prompt": "Ungkapan mana untuk menanyakan kabar?",
+        "options": [
+          { "id": "a", "text": "Cảm ơn.", "reading": "gauhm uhhn" },
+          { "id": "b", "text": "Khỏe không?", "reading": "kweh kohng?" }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan Khỏe không? /kweh kohng?/ dengan How are you?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.03",
+        "script": "Cảm ơn.",
+        "reading": "gauhm uhhn",
+        "meaning": "Terima kasih",
+        "lang": "vi-VN",
+        "prompt": "Ungkapan mana yang dipakai setelah dibantu?",
+        "options": [
+          { "id": "a", "text": "Cảm ơn.", "reading": "gauhm uhhn" },
+          { "id": "b", "text": "Tôi xin lỗi", "reading": "sin loy" }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Cảm ơn. /gauhm uhhn/ dengan Thank you.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.04",
+        "script": "Tôi xin lỗi",
+        "reading": "sin loy",
+        "meaning": "Maaf",
+        "lang": "vi-VN",
+        "prompt": "Ungkapan mana untuk meminta maaf?",
+        "options": [
+          { "id": "a", "text": "Bao nhiêu?", "reading": "bow nyew" },
+          { "id": "b", "text": "Tôi xin lỗi", "reading": "sin loy" }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan Tôi xin lỗi /sin loy/ dengan I'm sorry.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.05",
+        "script": "Bao nhiêu?",
+        "reading": "bow nyew",
+        "meaning": "Berapa harga?",
+        "lang": "vi-VN",
+        "prompt": "Ungkapan mana untuk menanyakan harga?",
+        "options": [
+          { "id": "a", "text": "Bao nhiêu?", "reading": "bow nyew" },
+          { "id": "b", "text": "Tôi không hiểu", "reading": "toy kohng hugh" }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Bao nhiêu? /bow nyew/ dengan How much?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.06",
+        "script": "Tạm biệt",
+        "reading": "tam byet",
+        "meaning": "Selamat tinggal",
+        "lang": "vi-VN",
+        "prompt": "Ungkapan mana untuk berpamitan?",
+        "options": [
+          { "id": "a", "text": "Xin chào", "reading": "Sin chow" },
+          { "id": "b", "text": "Tạm biệt", "reading": "tam byet" }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan Tạm biệt /tam byet/ dengan Good bye.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.07",
+        "script": "Tôi không hiểu",
+        "reading": "toy kohng hugh",
+        "meaning": "Saya tidak mengerti",
+        "lang": "vi-VN",
+        "prompt": "Ungkapan mana saat tidak memahami ucapan lawan bicara?",
+        "options": [
+          { "id": "a", "text": "Tôi không hiểu", "reading": "toy kohng hugh" },
+          { "id": "b", "text": "Không sao đâu", "reading": "kohng sao dwoh" }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Tôi không hiểu /toy kohng hugh/ dengan I don't understand.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.08",
+        "script": "Không sao đâu",
+        "reading": "kohng sao dwoh",
+        "meaning": "Tidak apa-apa",
+        "lang": "vi-VN",
+        "prompt": "Ungkapan mana untuk membalas ucapan maaf?",
+        "options": [
+          { "id": "a", "text": "Giúp tôi với!", "reading": "zoop toy vuy" },
+          { "id": "b", "text": "Không sao đâu", "reading": "kohng sao dwoh" }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan Không sao đâu dengan You're welcome.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.09",
+        "script": "Giúp tôi với!",
+        "reading": "zoop toy vuy",
+        "meaning": "Tolong saya!",
+        "lang": "vi-VN",
+        "prompt": "Ungkapan mana untuk meminta pertolongan saat darurat?",
+        "options": [
+          { "id": "a", "text": "Giúp tôi với!", "reading": "zoop toy vuy" },
+          { "id": "b", "text": "Bao nhiêu?", "reading": "bow nyew" }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Giúp tôi với! (zoop toy vuy) dengan Help me!.",
+        "sourceId": "d7"
+      }
+    ],
+    "build": [
+      {
+        "id": "VNM.build.01",
+        "meaning": "Halo, apa kabar?",
+        "speakText": "Xin chào, khỏe không?",
+        "speakLang": "vi-VN",
+        "answerOrder": ["Xin chào", "khỏe", "không?"],
+        "tiles": [
+          { "id": "VNM.build.01.t1", "text": "khỏe", "gloss": "sehat" },
+          { "id": "VNM.build.01.t2", "text": "Xin chào", "gloss": "halo" },
+          { "id": "VNM.build.01.t3", "text": "không?", "gloss": "tidak?" }
+        ]
+      },
+      {
+        "id": "VNM.build.02",
+        "meaning": "Berapa uangnya? (harga ini)",
+        "speakText": "Bao nhiêu tiền?",
+        "speakLang": "vi-VN",
+        "answerOrder": ["Bao", "nhiêu", "tiền?"],
+        "tiles": [
+          { "id": "VNM.build.02.t1", "text": "nhiêu", "gloss": "berapa" },
+          { "id": "VNM.build.02.t2", "text": "tiền?", "gloss": "uang?" },
+          { "id": "VNM.build.02.t3", "text": "Bao", "gloss": "berapa" }
+        ]
+      },
+      {
+        "id": "VNM.build.03",
+        "meaning": "Maaf, saya tidak mengerti.",
+        "speakText": "Tôi xin lỗi, tôi không hiểu",
+        "speakLang": "vi-VN",
+        "answerOrder": ["Tôi xin lỗi,", "tôi", "không hiểu"],
+        "tiles": [
+          { "id": "VNM.build.03.t1", "text": "không hiểu", "gloss": "tidak mengerti" },
+          { "id": "VNM.build.03.t2", "text": "Tôi xin lỗi,", "gloss": "maaf" },
+          { "id": "VNM.build.03.t3", "text": "tôi", "gloss": "saya" }
+        ]
+      },
+      {
+        "id": "VNM.build.04",
+        "meaning": "Tolong saya!",
+        "speakText": "Giúp tôi với!",
+        "speakLang": "vi-VN",
+        "answerOrder": ["Giúp", "tôi", "với!"],
+        "tiles": [
+          { "id": "VNM.build.04.t1", "text": "với!", "gloss": "partikel penekan" },
+          { "id": "VNM.build.04.t2", "text": "Giúp", "gloss": "tolong" },
+          { "id": "VNM.build.04.t3", "text": "tôi", "gloss": "saya" }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "VNM.dlg.01",
+        "setting": "Toko lampion di kota tua Hội An",
+        "npcName": "Penjaga Toko Lampion",
+        "lead": "Sapa penjaga toko, tanyakan harga lampion, lalu ucapkan terima kasih.",
+        "turns": [
+          {
+            "npcLine": "Xin chào! Bạn muốn xem lampion tidak?",
+            "hint": "Balas sapaan penjaga toko dengan ramah.",
+            "choices": [
+              {
+                "label": "Mengucapkan “Xin chào” sambil tersenyum.",
+                "correct": true,
+                "npcReply": "Chào bạn! Silakan lihat lampion di toko ini."
+              },
+              {
+                "label": "Langsung menanyakan harga tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Sapa penjaga lebih dulu dengan Xin chào agar percakapan terasa hangat."
+              }
+            ]
+          },
+          {
+            "npcLine": "Lampion motif bunga ini buatan tangan, warnanya cerah.",
+            "hint": "Tanyakan harganya dengan frasa Bao nhiêu?",
+            "choices": [
+              {
+                "label": "“Bao nhiêu?” — berapa harganya?",
+                "correct": true,
+                "npcReply": "Harganya 80.000 đồng, bạn."
+              },
+              {
+                "label": "“Tôi không hiểu” — saya tidak mengerti.",
+                "correct": false,
+                "npcReply": "Frasa itu menyatakan tidak paham; untuk harga pakai Bao nhiêu?."
+              }
+            ]
+          },
+          {
+            "npcLine": "Mau beli yang ini?",
+            "hint": "Tutup percakapan dengan ucapan terima kasih.",
+            "choices": [
+              {
+                "label": "“Cảm ơn.” — terima kasih.",
+                "correct": true,
+                "npcReply": "Không có gì! Selamat jalan."
+              },
+              {
+                "label": "Pergi tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Ucapkan Cảm ơn sebelum meninggalkan toko."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "VNM.dlg.02",
+        "setting": "Pos informasi kota tua Hội An",
+        "npcName": "Petugas Pos Informasi",
+        "lead": "Sapa petugas, tanyakan jalan ke Chùa Cầu, lalu pamit.",
+        "turns": [
+          {
+            "npcLine": "Xin chào! Tôi có thể giúp gì cho bạn?",
+            "hint": "Sapa balik lalu sampaikan pertanyaanmu.",
+            "choices": [
+              {
+                "label": "Mengucapkan “Xin chào” lalu bertanya dengan sopan.",
+                "correct": true,
+                "npcReply": "Vâng, bạn muốn tìm địa điểm nào?"
+              },
+              {
+                "label": "Menunjuk peta tanpa menyapa petugas.",
+                "correct": false,
+                "npcReply": "Awali dengan Xin chào dan sampaikan pertanyaanmu."
+              }
+            ]
+          },
+          {
+            "npcLine": "Bạn đang mencari jembatan Chùa Cầu?",
+            "hint": "Nyatakan bahwa kamu tidak mengerti arah yang diberikan.",
+            "choices": [
+              {
+                "label": "“Tôi không hiểu” — saya tidak mengerti.",
+                "correct": true,
+                "npcReply": "Tidak apa-apa, saya tunjukkan di peta ya."
+              },
+              {
+                "label": "“Giúp tôi với!” — tolong saya!",
+                "correct": false,
+                "npcReply": "Simpan Giúp tôi với! untuk keadaan darurat; di sini cukup Tôi không hiểu."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ikuti jalan ini lurus sampai jembatan beratap.",
+            "hint": "Pamit dengan sopan sebelum pergi.",
+            "choices": [
+              {
+                "label": "“Cảm ơn. Tạm biệt.” — terima kasih, selamat tinggal.",
+                "correct": true,
+                "npcReply": "Chào bạn, selamat menikmati Hội An."
+              },
+              {
+                "label": "Berbalik tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Ucapkan Cảm ơn lalu Tạm biệt sebelum pergi."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gerbang Kota Tua Hội An",
+        "Chùa Cầu",
+        "Phố cổ dan Toko Lampion",
+        "Bến thuyền Sông Thu Bon"
+      ],
+      "steps": [
+        {
+          "id": "VNM.route.01",
+          "prompt": "Pos 1 · Nara tiba di gerbang kota tua Hội An. Apa langkah pertama?",
+          "choices": [
+            {
+              "label": "Menyapa petugas dengan “Xin chào” lalu menanyakan arah.",
+              "correct": true,
+              "reply": "Petugas membalas salam dan menunjukkan jalan ke Chùa Cầu."
+            },
+            {
+              "label": "Masuk tanpa menyapa siapa pun.",
+              "correct": false,
+              "reply": "Sapa petugas lebih dulu agar mudah mendapat arahan."
+            }
+          ]
+        },
+        {
+          "id": "VNM.route.02",
+          "prompt": "Pos 2 · Di depan Chùa Cầu, Nara ingin memotret jembatan beratap.",
+          "choices": [
+            {
+              "label": "Memotret dari jalur pejalan kaki tanpa memanjat pagar atau peninggalan.",
+              "correct": true,
+              "reply": "Nara mengabadikan Chùa Cầu dari tepi saluran air."
+            },
+            {
+              "label": "Memanjat dinding jembatan agar foto lebih dekat.",
+              "correct": false,
+              "reply": "Jaga bangunan cagar budaya; ambil foto dari jalur yang tersedia."
+            }
+          ]
+        },
+        {
+          "id": "VNM.route.03",
+          "prompt": "Pos 3 · Nara ingin membeli lampion di toko phố cổ.",
+          "choices": [
+            {
+              "label": "Bertanya “Bao nhiêu?” lalu mengucapkan “Cảm ơn.”.",
+              "correct": true,
+              "reply": "Penjaga toko menyebut harga dan membungkus lampion."
+            },
+            {
+              "label": "Bertanya “Khỏe không?” untuk menanyakan harga.",
+              "correct": false,
+              "reply": "Khỏe không? menanyakan kabar; untuk harga pakai Bao nhiêu?."
+            }
+          ]
+        },
+        {
+          "id": "VNM.route.04",
+          "prompt": "Pos 4 · Malam purnama, Nara melihat lampion di Sungai Thu Bon lalu bersiap pulang.",
+          "choices": [
+            {
+              "label": "Berpamitan dengan “Tạm biệt” dan menyebrang dengan tertib.",
+              "correct": true,
+              "reply": "Nara pulang membawa lampion dan cap Vietnam."
+            },
+            {
+              "label": "Berteriak “Giúp tôi với!” untuk memanggil perahu.",
+              "correct": false,
+              "reply": "Giúp tôi với! untuk darurat; sewa perahu dengan sopan."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "VN",
+      "title": "Vietnam",
+      "city": "Hội An",
+      "badge": "Vietnam · Hội An"
+    }
+  },
+  "review": {
+    "items": [
+      { "itemId": "VNM.rev.01", "skill": "recall", "difficulty": 1, "chapter": "tempat", "refId": "Hội An" },
+      { "itemId": "VNM.rev.02", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Chùa Cầu" },
+      { "itemId": "VNM.rev.03", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "Namazu" },
+      { "itemId": "VNM.rev.04", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "phố cổ" },
+      { "itemId": "VNM.rev.05", "skill": "recognition", "difficulty": 1, "chapter": "tempat", "refId": "Chùa Cầu" },
+      { "itemId": "VNM.rev.06", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Hội An" },
+      { "itemId": "VNM.rev.07", "skill": "recall", "difficulty": 1, "chapter": "budaya", "refId": "Thu Bon" },
+      { "itemId": "VNM.rev.08", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "đèn lồng" },
+      { "itemId": "VNM.rev.09", "skill": "recall", "difficulty": 2, "chapter": "budaya", "refId": "lantern festival" },
+      { "itemId": "VNM.rev.10", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "đèn lồng" },
+      { "itemId": "VNM.rev.11", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "Thu Bon" },
+      { "itemId": "VNM.rev.12", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "lantern festival" },
+      { "itemId": "VNM.rev.13", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "VNM-vi-01" },
+      { "itemId": "VNM.rev.14", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "VNM-vi-03" },
+      { "itemId": "VNM.rev.15", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "VNM-vi-05" },
+      { "itemId": "VNM.rev.16", "skill": "production", "difficulty": 3, "chapter": "frasa", "refId": "VNM-vi-09" },
+      { "itemId": "VNM.rev.17", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "VNM-vi-02" },
+      { "itemId": "VNM.rev.18", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "VNM-vi-04" },
+      { "itemId": "VNM.rev.19", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "VNM-vi-07" },
+      { "itemId": "VNM.rev.20", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "VNM-vi-06" },
+      { "itemId": "VNM.rev.21", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "VNM-vi-08" },
+      { "itemId": "VNM.rev.22", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "Xin chào" },
+      { "itemId": "VNM.rev.23", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "Cảm ơn" },
+      { "itemId": "VNM.rev.24", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "Em ơi" }
+    ]
+  }
+}

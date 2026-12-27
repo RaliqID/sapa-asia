@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "IRQ",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "ERIC — Some Iraqi Expressions",
+      "url": "https://files.eric.ed.gov/fulltext/ED386522.pdf#page=40",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Babylon",
+      "url": "https://whc.unesco.org/en/list/278/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Defense Language Institute — Iraqi Cultural Orientation",
+      "url": "https://fieldsupport.dliflc.edu/products/iraqi/ir_co/iraqi.pdf#page=53",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Iraqi Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Iraqi_Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Constitution of the Republic of Iraq",
+      "url": "https://iq.parliament.iq/en/wp-content/uploads/sites/3/2024/04/Constitution-of-the-Republic-of-Iraq.pdf#page=4",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UN World Statistics Pocketbook 2025",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "IRQ-ar-01",
+      "script": "مرحبا",
+      "reading": "Marhaba",
+      "meaning": "Halo",
+      "useWhen": "Membuka percakapan hangat sehari-hari dalam bahasa Arab Irak.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "akrab",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مرحبا (Marhaba) = Hello."
+    },
+    {
+      "id": "IRQ-ar-02",
+      "script": "السلام عليكم",
+      "reading": "As-salāmu ʿalaykum",
+      "meaning": "Salam sejahtera untuk Anda",
+      "useWhen": "Sapaan formal sopan kepada orang tua atau petugas situs Babilon.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "السلام عليكم = Formal peaceful greeting."
+    },
+    {
+      "id": "IRQ-ar-03",
+      "script": "شكرًا",
+      "reading": "Shukran",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah dibantu atau disajikan hidangan masgouf.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شكرًا (Shukran) = Thank you."
+    },
+    {
+      "id": "IRQ-ar-04",
+      "script": "بلا زحمة",
+      "reading": "Balā zaḥma",
+      "meaning": "Permisi, tanpa merepotkan",
+      "useWhen": "Ungkapan sopan khas Irak sebelum bertanya arah atau memesan.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "بلا زحمة (Balā zaḥma) = Excuse me / If it's no trouble."
+    },
+    {
+      "id": "IRQ-ar-05",
+      "script": "وين المتحف؟",
+      "reading": "Weyn il-matḥaf?",
+      "meaning": "Di mana museum?",
+      "useWhen": "Menanyakan arah museum, jembatan, atau gerbang situs dalam dialek Irak.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "وين (Weyn) = Where in Iraqi Arabic."
+    },
+    {
+      "id": "IRQ-ar-06",
+      "script": "بيش هذا؟",
+      "reading": "Besh hādhā?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga buku, teh, atau makanan di pasar Baghdad.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "بيش هذا؟ (Besh hādhā?) = How much is this?"
+    },
+    {
+      "id": "IRQ-ar-07",
+      "script": "ساعدني من فضلك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam kondisi mendesak.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "ساعدني من فضلك = Please help me."
+    },
+    {
+      "id": "IRQ-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Selamat jalan",
+      "useWhen": "Berpamitan sopan setelah kunjungan atau bersantap.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "IRQ-etq-01",
+      "situation": "Menyantap masgouf dan roti hangat bersama di tepi Tigris",
+      "do": "Gunakan tangan kanan saat menyobek roti tanoor dan menikmati potongan ikan panggang bersama rombongan.",
+      "dont": "Makan memakai tangan kiri atau membuang roti yang tersisa ke lantai.",
+      "category": "meja-makan",
+      "sourceId": "d3",
+      "sourceQuote": "Share masgouf and flatbread communally using the right hand."
+    },
+    {
+      "id": "IRQ-etq-02",
+      "situation": "Menyambut keramahan teh panas (chai) tuan rumah Irak",
+      "do": "Terima gelas teh manis kental dalam gelas istikan dengan tangan kanan dan puji keramahan tuan rumah.",
+      "dont": "Menolak tawaran teh pertama dengan dingin atau mengarahkan telapak kaki kepada lawan bicara.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "Hospitality is foundational in Iraq; accept istikan tea warmly with the right hand."
+    },
+    {
+      "id": "IRQ-etq-03",
+      "situation": "Mengunjungi situs arkeologi Babilon",
+      "do": "Berjalan di jalur pengunjung resmi dan hindari memungut pecahan bata atau keramik kuno dari tanah.",
+      "dont": "Mencoret dinding bata atau mengambil fragmen arkeologi sebagai suvenir.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Protect fragile mudbrick walls and never remove archaeological fragments at Babylon."
+    },
+    {
+      "id": "IRQ-etq-04",
+      "situation": "Berbusana di kawasan bersejarah dan tempat ibadah",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut serta ikuti arahan petugas saat mengunjungi masjid bersejarah.",
+      "dont": "Masuk ke halaman tempat ibadah dengan busana terbuka atau tanpa melepas alas kaki di ruang salat.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Dress conservatively when visiting mosques, shrines, and historic neighborhoods."
+    },
+    {
+      "id": "IRQ-etq-05",
+      "situation": "Menyapa dan berbicara di pasar atau kedai teh",
+      "do": "Buka dengan “Marhaba” atau “As-salāmu ʿalaykum” dan gunakan “Balā zaḥma” setiap kali meminta bantuan.",
+      "dont": "Memotret petugas keamanan atau warga lokal tanpa izin.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Use Balā zaḥma politely when asking for directions or assistance."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Babilon",
+      "script": "بابل",
+      "reading": "Ba-bi-lon",
+      "meaning": "Kota kuno Mesopotamia di tepi Efrat pusat Babilonia Baru",
+      "note": "Ditetapkan UNESCO sebagai Situs Warisan Dunia pada 2019.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Gerbang Ishtar",
+      "script": "بوابة عشتار",
+      "reading": "Ger-bang Ish-tar",
+      "meaning": "Gerbang biru berglasir ikonik yang mengawali Jalan Upacara Babilon",
+      "note": "Replika penuh warna berdiri di situs arkeologi Babilon.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Jalan Upacara",
+      "script": "شارع الموكب",
+      "reading": "Ja-lan U-pa-ca-ra",
+      "meaning": "Sumbu utama berlapis bata tempat arak-arakan kerajaan Babilon melintas",
+      "note": "Dahulu berhiaskan relief singa dari bata berglasir.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Sungai Tigris",
+      "script": "نهر دجلة",
+      "reading": "Ti-gris",
+      "meaning": "Salah satu dari dua sungai besar Mesopotamia yang membelah Baghdad",
+      "note": "Tepiannya terkenal akan kedai masgouf dan Jembatan Shuhada.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Masgouf",
+      "script": "مسكوف",
+      "reading": "Mas-gouf",
+      "meaning": "Ikan air tawar belah yang dipanggang berdiri melingkari bara kayu",
+      "note": "Hidangan kuliner khas Baghdad di tepian Sungai Tigris.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Istikan",
+      "script": "استكان",
+      "reading": "Is-ti-kan",
+      "meaning": "Gelas kaca kecil ramping tempat menyajikan teh hitam manis khas Irak",
+      "note": "Bagian tak terpisahkan dari obrolan di kedai teh Baghdad.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Roti Tanoor",
+      "script": "خبز التنور",
+      "reading": "Ta-noor",
+      "meaning": "Roti pipih hangat yang dipanggang pada dinding tungku tanah liat",
+      "note": "Pendamping utama saat menyantap ikan masgouf.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Dinar Irak",
+      "script": "دينار عراقي",
+      "reading": "Di-nar I-rak",
+      "meaning": "Mata uang resmi Republik Irak dengan kode ISO IQD",
+      "note": "Tercatat dalam UN World Statistics Pocketbook 2025.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Marhaba",
+      "script": "مرحبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "Sapaan ramah sehari-hari dalam bahasa Arab Irak",
+      "note": "Cocok untuk membuka percakapan santai dengan warga.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Balā zaḥma",
+      "script": "بلا زحمة",
+      "reading": "Ba-la zah-ma",
+      "meaning": "Ungkapan permisi khas Irak bermakna bila tidak merepotkan",
+      "note": "Membuat setiap pertanyaan arah terdengar sangat santun.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Besh hādhā",
+      "script": "بيش هذا؟",
+      "reading": "Besh ha-dha",
+      "meaning": "Pertanyaan dialek Arab Irak yang berarti berapa harga ini?",
+      "note": "Dipakai di pasar, toko buku, maupun kedai makan.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Mesopotamia",
+      "script": "بلاد الرافدين",
+      "reading": "Me-so-po-ta-mi-a",
+      "meaning": "Tanah di antara Sungai Tigris dan Efrat tempat lahir peradaban awal",
+      "note": "Wilayah historis yang kini sebagian besar berada di Irak.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "IRQ.listen.01",
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Halo",
+        "lang": "ar-IQ",
+        "prompt": "Manakah ungkapan untuk “Halo” (Membuka percakapan hangat sehari-hari dalam bahasa Arab Irak)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "b",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          },
+          {
+            "id": "c",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Marhaba” berarti “Halo” dan dipakai saat membuka percakapan hangat sehari-hari dalam bahasa Arab Irak.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IRQ.listen.02",
+        "script": "السلام عليكم",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "Salam sejahtera untuk Anda",
+        "lang": "ar-IQ",
+        "prompt": "Manakah ungkapan untuk “Salam sejahtera untuk Anda” (Sapaan formal sopan kepada orang tua atau petugas situs Babilon)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "بلا زحمة",
+            "reading": "Balā zaḥma"
+          },
+          {
+            "id": "a",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “As-salāmu ʿalaykum” berarti “Salam sejahtera untuk Anda” dan dipakai saat sapaan formal sopan kepada orang tua atau petugas situs Babilon.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IRQ.listen.03",
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar-IQ",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah dibantu atau disajikan hidangan masgouf)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وين المتحف؟",
+            "reading": "Weyn il-matḥaf?"
+          },
+          {
+            "id": "a",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "بلا زحمة",
+            "reading": "Balā zaḥma"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukran” berarti “Terima kasih” dan dipakai saat berterima kasih setelah dibantu atau disajikan hidangan masgouf.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IRQ.listen.04",
+        "script": "بلا زحمة",
+        "reading": "Balā zaḥma",
+        "meaning": "Permisi, tanpa merepotkan",
+        "lang": "ar-IQ",
+        "prompt": "Manakah ungkapan untuk “Permisi, tanpa merepotkan” (Ungkapan sopan khas Irak sebelum bertanya arah atau memesan)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "بلا زحمة",
+            "reading": "Balā zaḥma"
+          },
+          {
+            "id": "b",
+            "text": "وين المتحف؟",
+            "reading": "Weyn il-matḥaf?"
+          },
+          {
+            "id": "c",
+            "text": "بيش هذا؟",
+            "reading": "Besh hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Balā zaḥma” berarti “Permisi, tanpa merepotkan” dan dipakai saat ungkapan sopan khas Irak sebelum bertanya arah atau memesan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "IRQ.listen.05",
+        "script": "وين المتحف؟",
+        "reading": "Weyn il-matḥaf?",
+        "meaning": "Di mana museum?",
+        "lang": "ar-IQ",
+        "prompt": "Manakah ungkapan untuk “Di mana museum?” (Menanyakan arah museum, jembatan, atau gerbang situs dalam dialek Irak)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بيش هذا؟",
+            "reading": "Besh hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "وين المتحف؟",
+            "reading": "Weyn il-matḥaf?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Weyn il-matḥaf?” berarti “Di mana museum?” dan dipakai saat menanyakan arah museum, jembatan, atau gerbang situs dalam dialek Irak.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "IRQ.listen.06",
+        "script": "بيش هذا؟",
+        "reading": "Besh hādhā?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ar-IQ",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga buku, teh, atau makanan di pasar Baghdad)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بيش هذا؟",
+            "reading": "Besh hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Besh hādhā?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga buku, teh, atau makanan di pasar Baghdad.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "IRQ.build.01",
+        "meaning": "Permisi, di mana museum?",
+        "speakText": "بلا زحمة، وين المتحف؟",
+        "speakLang": "ar-IQ",
+        "answerOrder": [
+          "بلا زحمة،",
+          "وين",
+          "المتحف؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "المتحف؟",
+            "gloss": "museum?"
+          },
+          {
+            "id": "t2",
+            "text": "بلا زحمة،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "IRQ.build.02",
+        "meaning": "Halo, berapa harga ini?",
+        "speakText": "مرحبا، بيش هذا؟",
+        "speakLang": "ar-IQ",
+        "answerOrder": [
+          "مرحبا،",
+          "بيش",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "بيش",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "IRQ.build.03",
+        "meaning": "Terima kasih, selamat jalan",
+        "speakText": "شكرًا، مع السلامة",
+        "speakLang": "ar-IQ",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "selamat jalan"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "banyak,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "IRQ.dlg.01",
+        "setting": "Replika Gerbang Ishtar, Situs Babilon",
+        "npcName": "Pemandu Situs Babilon",
+        "lead": "Sapa pemandu di Babilon dan tanyakan arah museum situs menggunakan dialek Arab Irak.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! Selamat datang di Jalan Upacara dan replika Gerbang Ishtar, Babilon.",
+            "hint": "Balas salam hangat dan hormati struktur kuno.",
+            "choices": [
+              {
+                "label": "“Marhaba! As-salāmu ʿalaykum! Warna biru bata glasir Gerbang Ishtar ini mencolok sekali.”",
+                "correct": true,
+                "npcReply": "Wa ʿalaykum as-salām! Jalan Upacara ini dahulu diapit relief singa dari bata berglasir."
+              },
+              {
+                "label": "Memungut pecahan bata kuno di tanah untuk dibawa pulang.",
+                "correct": false,
+                "npcReply": "Dilarang mengambil fragmen arkeologi dari situs warisan dunia Babilon."
+              }
+            ]
+          },
+          {
+            "npcLine": "Museum kecil di sisi selatan situs menampilkan maket kota Babilon kuno.",
+            "hint": "Tanyakan lokasi museum dengan ungkapan sopan Irak.",
+            "choices": [
+              {
+                "label": "“Balā zaḥma, weyn il-matḥaf?”",
+                "correct": true,
+                "npcReply": "Berjalan dua ratus meter ke arah selatan melewati taman palem."
+              },
+              {
+                "label": "“Besh hādhā?”",
+                "correct": false,
+                "npcReply": "Gunakan “Weyn il-matḥaf?” untuk menanyakan arah museum."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat berkunjung dan nanti sore coba masgouf di tepi Tigris, Baghdad!",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī min faḍlik!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "IRQ.dlg.02",
+        "setting": "Kedai Masgouf Tepian Sungai Tigris, Baghdad",
+        "npcName": "Juru Masak Masgouf Baghdad",
+        "lead": "Pesan ikan panggang masgouf di tepi Sungai Tigris dan hargai jamuan teh istikan.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! Ikan karper sungai ini sedang dipanggang melingkari bara kayu zaitun.",
+            "hint": "Sapa balik dan tanyakan harga seporsi masgouf.",
+            "choices": [
+              {
+                "label": "“Marhaba! Balā zaḥma, besh hādhā?”",
+                "correct": true,
+                "npcReply": "Dua puluh lima ribu dinar Irak untuk satu ekor besar lengkap dengan roti tanoor dan salad."
+              },
+              {
+                "label": "Langsung duduk tanpa menyapa dan menuntut cepat.",
+                "correct": false,
+                "npcReply": "Masgouf dipanggang perlahan lebih dari satu jam; awali dengan “Marhaba”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sambil menunggu matang, ini segelas teh panas istikan untukmu.",
+            "hint": "Terima teh dan santap dengan tangan yang tepat.",
+            "choices": [
+              {
+                "label": "Terima gelas dengan tangan kanan dan ucapkan “Shukran!”.",
+                "correct": true,
+                "npcReply": "Silakan dinikmati sambil melihat lampu Jembatan Shuhada di atas Sungai Tigris."
+              },
+              {
+                "label": "Mengambil gelas memakai tangan kiri tanpa ucapan.",
+                "correct": false,
+                "npcReply": "Gunakan tangan kanan saat menerima jamuan teh atau makanan di Irak."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah bersantap bersama kami malam ini!",
+            "hint": "Ucapkan terima kasih dan pamit sopan.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Weyn il-matḥaf?”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat menutup makan malam."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Replika Gerbang Ishtar",
+        "Jalan Upacara Babilon",
+        "Jembatan Shuhada Tigris",
+        "Tungku Masgouf Baghdad"
+      ],
+      "steps": [
+        {
+          "id": "IRQ.route.01",
+          "prompt": "Pos 1 · Dua bahasa resmi nasional apakah yang diakui dalam Konstitusi Republik Irak?",
+          "choices": [
+            {
+              "label": "Bahasa Arab dan bahasa Kurdi.",
+              "correct": true,
+              "reply": "Tepat! Keduanya tercatat sebagai bahasa resmi nasional Irak."
+            },
+            {
+              "label": "Bahasa Persia dan Turki.",
+              "correct": false,
+              "reply": "Konstitusi Irak menetapkan bahasa Arab dan Kurdi sebagai bahasa resmi."
+            }
+          ]
+        },
+        {
+          "id": "IRQ.route.02",
+          "prompt": "Pos 2 · Bagaimana teknik khas memanggang ikan masgouf di tepian Sungai Tigris, Baghdad?",
+          "choices": [
+            {
+              "label": "Ikan dibelah lebar lalu dipanggang berdiri perlahan melingkari bara kayu.",
+              "correct": true,
+              "reply": "Benar! Lalu disajikan bersama lemon, tomat, dan roti tanoor."
+            },
+            {
+              "label": "Direbus dalam panci logam tertutup.",
+              "correct": false,
+              "reply": "Masgouf dipanggang tegak melingkari bara kayu hingga renyah dan berasap."
+            }
+          ]
+        },
+        {
+          "id": "IRQ.route.03",
+          "prompt": "Pos 3 · Ungkapan permisi khas Arab Irak manakah yang berarti 'bila tidak merepotkan'?",
+          "choices": [
+            {
+              "label": "“Balā zaḥma” (بلا زحمة).",
+              "correct": true,
+              "reply": "Benar! Ungkapan ini membuat pertanyaanmu terdengar sangat ramah di Irak."
+            },
+            {
+              "label": "“Besh hādhā?”",
+              "correct": false,
+              "reply": "Gunakan “Balā zaḥma” untuk permisi sebelum bertanya."
+            }
+          ]
+        },
+        {
+          "id": "IRQ.route.04",
+          "prompt": "Pos 4 · Situs warisan dunia UNESCO di selatan Baghdad yang terkenal akan Jalan Upacara dan Gerbang Ishtar adalah?",
+          "choices": [
+            {
+              "label": "Babilon.",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Babilon dan Baghdad selesai untuk paspor Irak."
+            },
+            {
+              "label": "Persepolis.",
+              "correct": false,
+              "reply": "Gerbang Ishtar dan Jalan Upacara berada di situs arkeologi Babilon."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "بابل",
+      "title": "Irak",
+      "city": "Babilon & Baghdad",
+      "badge": "Irak · Babilon"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "IRQ.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-01"
+      },
+      {
+        "itemId": "IRQ.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-02"
+      },
+      {
+        "itemId": "IRQ.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-03"
+      },
+      {
+        "itemId": "IRQ.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-04"
+      },
+      {
+        "itemId": "IRQ.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-05"
+      },
+      {
+        "itemId": "IRQ.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-06"
+      },
+      {
+        "itemId": "IRQ.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-07"
+      },
+      {
+        "itemId": "IRQ.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-08"
+      },
+      {
+        "itemId": "IRQ.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-01"
+      },
+      {
+        "itemId": "IRQ.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-02"
+      },
+      {
+        "itemId": "IRQ.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Babilon"
+      },
+      {
+        "itemId": "IRQ.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Gerbang Ishtar"
+      },
+      {
+        "itemId": "IRQ.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Jalan Upacara"
+      },
+      {
+        "itemId": "IRQ.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Sungai Tigris"
+      },
+      {
+        "itemId": "IRQ.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Masgouf"
+      },
+      {
+        "itemId": "IRQ.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Istikan"
+      },
+      {
+        "itemId": "IRQ.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Roti Tanoor"
+      },
+      {
+        "itemId": "IRQ.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Dinar Irak"
+      },
+      {
+        "itemId": "IRQ.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhaba"
+      },
+      {
+        "itemId": "IRQ.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Balā zaḥma"
+      },
+      {
+        "itemId": "IRQ.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Besh hādhā"
+      },
+      {
+        "itemId": "IRQ.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Mesopotamia"
+      }
+    ]
+  }
+}

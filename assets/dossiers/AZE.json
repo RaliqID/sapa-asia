@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "AZE",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Azerbaijan Tourism Board — Useful Vocabulary",
+      "url": "https://azerbaijan.travel/useful-vocabulary",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Walled City of Baku",
+      "url": "https://whc.unesco.org/en/list/958/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Traditional Art of Azerbaijani Carpet Weaving",
+      "url": "https://ich.unesco.org/en/RL/traditional-art-of-azerbaijani-carpet-weaving-in-the-republic-of-azerbaijan-00389",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Azerbaijani Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Azerbaijani_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UN World Statistics Pocketbook 2025",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Azerbaijan",
+      "url": "https://data.un.org/legacy/en/iso/az.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "AZE-az-01",
+      "script": "Salam",
+      "reading": "Salam",
+      "meaning": "Halo",
+      "useWhen": "Membuka percakapan ramah dengan penjaga museum atau warga di Baku.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Salam = Hello."
+    },
+    {
+      "id": "AZE-az-02",
+      "script": "Sabahınız xeyir",
+      "reading": "Sabahınız xeyir",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa tuan rumah atau pemandu kota tua pada pagi hari.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Sabahınız xeyir = Good morning."
+    },
+    {
+      "id": "AZE-az-03",
+      "script": "Çox sağ olun",
+      "reading": "Chokh sagh olun",
+      "meaning": "Terima kasih banyak",
+      "useWhen": "Mengucapkan terima kasih setelah menerima bantuan atau teh armudu.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Çox sağ olun = Thank you very much."
+    },
+    {
+      "id": "AZE-az-04",
+      "script": "Bağışlayın",
+      "reading": "Baghıshlayın",
+      "meaning": "Permisi atau maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Bağışlayın = Excuse me / Sorry."
+    },
+    {
+      "id": "AZE-az-05",
+      "script": "Muzey haradadır?",
+      "reading": "Muzey haradadır?",
+      "meaning": "Di mana museum?",
+      "useWhen": "Menanyakan arah ke Museum Karpet, menara, atau Istana Shirvanshah.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Haradadır? = Where is it?"
+    },
+    {
+      "id": "AZE-az-06",
+      "script": "Bu neçəyədir?",
+      "reading": "Bu necheyedir?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga kerajinan tenun, rempah, atau cenderamata.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Bu neçəyədir? = How much is this?"
+    },
+    {
+      "id": "AZE-az-07",
+      "script": "Zəhmət olmasa, kömək edin!",
+      "reading": "Zehmet olmasa, kömek edin!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan sopan dalam keadaan mendesak.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Kömək edin! = Please help!"
+    },
+    {
+      "id": "AZE-az-08",
+      "script": "Sağ olun",
+      "reading": "Sagh olun",
+      "meaning": "Sampai jumpa (sopan)",
+      "useWhen": "Berpamitan hangat sekaligus mendoakan kesehatan lawan bicara.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Sağ olun = Goodbye / Be well."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "AZE-etq-01",
+      "situation": "Menikmati tradisi teh (çay) dalam gelas armudu",
+      "do": "Terima ajakan minum teh hitam hangat bersama selai buah atau manisan pakhlava sebagai bentuk persahabatan.",
+      "dont": "Langsung pergi tergesa-gesa sebelum mencicipi teh yang disuguhkan tuan rumah.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Tea served in pear-shaped armudu glasses with preserves is the hallmark of Azerbaijani hospitality."
+    },
+    {
+      "id": "AZE-etq-02",
+      "situation": "Mengunjungi rumah keluarga Azerbaijan",
+      "do": "Lepaskan sepatu di pintu masuk dan bawa sekotak kue, bunga (jumlah ganjil), atau manisan kecil.",
+      "dont": "Memberikan bunga dalam jumlah genap karena di Azerbaijan jumlah genap dikaitkan dengan duka cita.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Remove shoes indoors and bring an odd number of flowers when invited to a home."
+    },
+    {
+      "id": "AZE-etq-03",
+      "situation": "Mengunjungi masjid dan situs sejarah di Icherisheher",
+      "do": "Kenakan busana sopan, jaga ketenangan, dan patuhi aturan tanpa menyentuh karpet antik di museum.",
+      "dont": "Memotret koleksi karpet antik menggunakan lampu kilat yang dapat memudarkan pewarna alami.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Avoid flash photography on historic dyed carpets and respect dress codes at mosques."
+    },
+    {
+      "id": "AZE-etq-04",
+      "situation": "Menyapa orang yang lebih tua",
+      "do": "Sapa orang tertua terlebih dahulu dan gunakan bentuk kata ganti hormat “Siz” dalam percakapan.",
+      "dont": "Menyela pembicaraan sesepuh atau menyapa santai orang yang baru ditemui.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Address elders first and use polite Siz forms in Azerbaijani."
+    },
+    {
+      "id": "AZE-etq-05",
+      "situation": "Berbelanja karpet atau kerajinan di Kota Tua Baku",
+      "do": "Pastikan kerajinan karpet modern memiliki surat keterangan resmi jika hendak dibawa ke luar negeri.",
+      "dont": "Membeli karpet antik tanpa sertifikat ekspor dari Kementerian Kebudayaan Azerbaijan.",
+      "category": "uang-tawar",
+      "sourceId": "d3",
+      "sourceQuote": "Obtain official documentation from cultural authorities when purchasing carpets for export."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Icherisheher",
+      "script": "İçərişəhər",
+      "reading": "I-che-ri-she-her",
+      "meaning": "Kota Tua Bertembok Baku di tepi Laut Kaspia warisan dunia UNESCO",
+      "note": "Menyimpan Menara Qız Qalası, Istana Shirvanshah, dan karavanserai.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Qız Qalası",
+      "script": "Qız Qalası",
+      "reading": "Qyz Qa-la-sy",
+      "meaning": "Menara batu silinder abad ke-12 ikonik di tepi selatan Kota Tua Baku",
+      "note": "Dikenal dalam bahasa Inggris sebagai Maiden Tower.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Istana Shirvanshah",
+      "script": "Şirvanşahlar sarayı",
+      "reading": "Shir-van-shah",
+      "meaning": "Kompleks istana batu abad ke-15 para penguasa Dinasti Shirvan",
+      "note": "Mencakup aula Divankhana, halaman batu, masjid, dan makam.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Xovlu",
+      "script": "Xovlu xalça",
+      "reading": "Khov-lu",
+      "meaning": "Karpet Azerbaijan berpermukaan bulu tebal hasil teknik simpul benang",
+      "note": "Setiap simpul diikat manual di sekeliling benang lungsin.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Xovsuz",
+      "script": "Xovsuz xalça",
+      "reading": "Khov-suz",
+      "meaning": "Karpet tenun rata tanpa bulu (seperti kilim) dari persilangan benang",
+      "note": "Ringan, bermotif geometris tegas, dan tahan lama.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Buta",
+      "script": "Buta",
+      "reading": "Bu-ta",
+      "meaning": "Motif melengkung menyerupai tetes air atau nyala api khas Azerbaijan",
+      "note": "Sering muncul pada karpet, kain sutra kelaghayi, hingga ukiran batu.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Armudu",
+      "script": "Armudu stəkan",
+      "reading": "Ar-mu-du",
+      "meaning": "Gelas kaca ramping berbentuk buah pir tempat menyajikan teh panas",
+      "note": "Bentuk pinggangnya menjaga teh bagian bawah tetap hangat lebih lama.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Karavanserai",
+      "script": "Karvansara",
+      "reading": "Ka-ra-van-se-rai",
+      "meaning": "Penginapan berhalaman tengah tempat pedagang Jalur Sutra beristirahat",
+      "note": "Beberapa bangunan abad pertengahan masih berdiri di Icherisheher.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Manat",
+      "script": "Azərbaycan manatı",
+      "reading": "Ma-nat",
+      "meaning": "Mata uang resmi Republik Azerbaijan berkode ISO AZN",
+      "note": "Tercatat dalam UN World Statistics Pocketbook 2025.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Salam",
+      "script": "Salam",
+      "reading": "Sa-lam",
+      "meaning": "Sapaan ramah dan umum untuk membuka percakapan di Azerbaijan",
+      "note": "Mudah diucapkan dan langsung dipahami di seluruh negeri.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Çox sağ olun",
+      "script": "Çox sağ olun",
+      "reading": "Chokh sagh o-lun",
+      "meaning": "Ucapan terima kasih banyak dalam bahasa Azerbaijan",
+      "note": "Harfiah bermakna semoga Anda selalu sehat.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Bağışlayın",
+      "script": "Bağışlayın",
+      "reading": "Ba-ghysh-la-yyn",
+      "meaning": "Kata sopan untuk permisi atau meminta maaf sebelum bertanya",
+      "note": "Berguna saat menyapa petugas museum atau mencari arah.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "AZE.listen.01",
+        "script": "Salam",
+        "reading": "Salam",
+        "meaning": "Halo",
+        "lang": "az",
+        "prompt": "Manakah ungkapan untuk “Halo” (Membuka percakapan ramah dengan penjaga museum atau warga di Baku)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Salam",
+            "reading": "Salam"
+          },
+          {
+            "id": "b",
+            "text": "Sabahınız xeyir",
+            "reading": "Sabahınız xeyir"
+          },
+          {
+            "id": "c",
+            "text": "Çox sağ olun",
+            "reading": "Chokh sagh olun"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Salam” berarti “Halo” dan dipakai saat membuka percakapan ramah dengan penjaga museum atau warga di Baku.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AZE.listen.02",
+        "script": "Sabahınız xeyir",
+        "reading": "Sabahınız xeyir",
+        "meaning": "Selamat pagi",
+        "lang": "az",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa tuan rumah atau pemandu kota tua pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Çox sağ olun",
+            "reading": "Chokh sagh olun"
+          },
+          {
+            "id": "c",
+            "text": "Bağışlayın",
+            "reading": "Baghıshlayın"
+          },
+          {
+            "id": "a",
+            "text": "Sabahınız xeyir",
+            "reading": "Sabahınız xeyir"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Sabahınız xeyir” berarti “Selamat pagi” dan dipakai saat menyapa tuan rumah atau pemandu kota tua pada pagi hari.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AZE.listen.03",
+        "script": "Çox sağ olun",
+        "reading": "Chokh sagh olun",
+        "meaning": "Terima kasih banyak",
+        "lang": "az",
+        "prompt": "Manakah ungkapan untuk “Terima kasih banyak” (Mengucapkan terima kasih setelah menerima bantuan atau teh armudu)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Muzey haradadır?",
+            "reading": "Muzey haradadır?"
+          },
+          {
+            "id": "a",
+            "text": "Çox sağ olun",
+            "reading": "Chokh sagh olun"
+          },
+          {
+            "id": "b",
+            "text": "Bağışlayın",
+            "reading": "Baghıshlayın"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Chokh sagh olun” berarti “Terima kasih banyak” dan dipakai saat mengucapkan terima kasih setelah menerima bantuan atau teh armudu.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AZE.listen.04",
+        "script": "Bağışlayın",
+        "reading": "Baghıshlayın",
+        "meaning": "Permisi atau maaf",
+        "lang": "az",
+        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bağışlayın",
+            "reading": "Baghıshlayın"
+          },
+          {
+            "id": "b",
+            "text": "Muzey haradadır?",
+            "reading": "Muzey haradadır?"
+          },
+          {
+            "id": "c",
+            "text": "Bu neçəyədir?",
+            "reading": "Bu necheyedir?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Baghıshlayın” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AZE.listen.05",
+        "script": "Muzey haradadır?",
+        "reading": "Muzey haradadır?",
+        "meaning": "Di mana museum?",
+        "lang": "az",
+        "prompt": "Manakah ungkapan untuk “Di mana museum?” (Menanyakan arah ke Museum Karpet, menara, atau Istana Shirvanshah)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Bu neçəyədir?",
+            "reading": "Bu necheyedir?"
+          },
+          {
+            "id": "c",
+            "text": "Zəhmət olmasa, kömək edin!",
+            "reading": "Zehmet olmasa, kömek edin!"
+          },
+          {
+            "id": "a",
+            "text": "Muzey haradadır?",
+            "reading": "Muzey haradadır?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Muzey haradadır?” berarti “Di mana museum?” dan dipakai saat menanyakan arah ke Museum Karpet, menara, atau Istana Shirvanshah.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "AZE.listen.06",
+        "script": "Bu neçəyədir?",
+        "reading": "Bu necheyedir?",
+        "meaning": "Berapa harga ini?",
+        "lang": "az",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga kerajinan tenun, rempah, atau cenderamata)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Sağ olun",
+            "reading": "Sagh olun"
+          },
+          {
+            "id": "a",
+            "text": "Bu neçəyədir?",
+            "reading": "Bu necheyedir?"
+          },
+          {
+            "id": "b",
+            "text": "Zəhmət olmasa, kömək edin!",
+            "reading": "Zehmet olmasa, kömek edin!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bu necheyedir?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga kerajinan tenun, rempah, atau cenderamata.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "AZE.build.01",
+        "meaning": "Permisi, di mana museum?",
+        "speakText": "Bağışlayın, muzey haradadır?",
+        "speakLang": "az-AZ",
+        "answerOrder": [
+          "Bağışlayın,",
+          "muzey",
+          "haradadır?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "haradadır?",
+            "gloss": "di mana?"
+          },
+          {
+            "id": "t2",
+            "text": "Bağışlayın,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "muzey",
+            "gloss": "museum"
+          }
+        ]
+      },
+      {
+        "id": "AZE.build.02",
+        "meaning": "Halo, berapa harga ini?",
+        "speakText": "Salam, bu neçəyədir?",
+        "speakLang": "az-AZ",
+        "answerOrder": [
+          "Salam,",
+          "bu",
+          "neçəyədir?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "neçəyədir?",
+            "gloss": "berapa harganya?"
+          },
+          {
+            "id": "t2",
+            "text": "Salam,",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "bu",
+            "gloss": "ini"
+          }
+        ]
+      },
+      {
+        "id": "AZE.build.03",
+        "meaning": "Terima kasih banyak",
+        "speakText": "Çox sağ olun",
+        "speakLang": "az-AZ",
+        "answerOrder": [
+          "Çox",
+          "sağ",
+          "olun"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "olun",
+            "gloss": "jadilah (sopan)"
+          },
+          {
+            "id": "t2",
+            "text": "Çox",
+            "gloss": "banyak"
+          },
+          {
+            "id": "t3",
+            "text": "sağ",
+            "gloss": "sehat"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "AZE.dlg.01",
+        "setting": "Halaman Menara Qız Qalası, Icherisheher Baku",
+        "npcName": "Pemandu Kota Tua Baku",
+        "lead": "Sapa pemandu di Baku dan tanyakan letak Museum Karpet dalam bahasa Azerbaijan.",
+        "turns": [
+          {
+            "npcLine": "Salam! Sabahınız xeyir! Selamat datang di Kota Tua Bertembok Baku.",
+            "hint": "Balas salam pagi dengan ramah.",
+            "choices": [
+              {
+                "label": "“Salam! Sabahınız xeyir! Dinding batu Menara Qız Qalası ini kokoh sekali.”",
+                "correct": true,
+                "npcReply": "Çox sağ olun! Menara abad ke-12 ini berdiri di atas fondasi yang lebih tua lagi."
+              },
+              {
+                "label": "Langsung melompati batas pagar menara tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Sapa dengan “Salam” dan ikuti jalur aman di sekitar monumen."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sesudah Istana Shirvanshah, jangan lewatkan koleksi karpet simpul dan tenun rata di tepi pantai.",
+            "hint": "Tanyakan arah ke museum memakai bahasa Azerbaijan.",
+            "choices": [
+              {
+                "label": "“Bağışlayın, muzey haradadır?”",
+                "correct": true,
+                "npcReply": "Keluar gerbang selatan kota tua lalu berjalan menyusuri boulevard Laut Kaspia."
+              },
+              {
+                "label": "“Bu neçəyədir?”",
+                "correct": false,
+                "npcReply": "Gunakan “Muzey haradadır?” untuk menanyakan lokasi museum."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menikmati koleksi tenun Azerbaijan!",
+            "hint": "Ucapkan terima kasih banyak dan pamit sopan.",
+            "choices": [
+              {
+                "label": "“Çox sağ olun! Sağ olun!”",
+                "correct": true,
+                "npcReply": "Xoş gəlmisiniz! Sampai jumpa lagi."
+              },
+              {
+                "label": "“Zəhmət olmasa, kömək edin!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Çox sağ olun” dan “Sağ olun” saat berterima kasih dan pamit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AZE.dlg.02",
+        "setting": "Galeri Karpet & Kedai Teh Armudu, Baku",
+        "npcName": "Penenun Karpet Shirvan",
+        "lead": "Bedakan karpet simpul dan tenun rata serta hargai jamuan teh gelas armudu.",
+        "turns": [
+          {
+            "npcLine": "Salam! Mari duduk sejenak, saya tuangkan teh hitam panas dalam gelas armudu.",
+            "hint": "Sambut keramahan teh Azerbaijan dengan hangat.",
+            "choices": [
+              {
+                "label": "“Salam! Çox sağ olun!” lalu nikmati teh hangat bersama manisan.",
+                "correct": true,
+                "npcReply": "Silakan lihat perbedaan karpet berbulu xovlu dan tenun rata xovsuz di sampingmu."
+              },
+              {
+                "label": "Langsung menyalakan flash kamera ke karpet antik sambil menolak teh dengan ketus.",
+                "correct": false,
+                "npcReply": "Matikan lampu kilat pada karpet bersejarah dan sambut teh dengan sopan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Taplak tenun rata bermotif buta ini dibuat dari benang wol pewarna alami.",
+            "hint": "Tanyakan harganya memakai bahasa Azerbaijan.",
+            "choices": [
+              {
+                "label": "“Bağışlayın, bu neçəyədir?”",
+                "correct": true,
+                "npcReply": "Empat puluh lima manat Azerbaijan, sudah termasuk surat keterangan resmi."
+              },
+              {
+                "label": "“Muzey haradadır?”",
+                "correct": false,
+                "npcReply": "Gunakan “Bu neçəyədir?” untuk menanyakan harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah mendukung kerajinan tenun lokal!",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Çox sağ olun! Sağ olun!”",
+                "correct": true,
+                "npcReply": "Sağ olun!"
+              },
+              {
+                "label": "“Sabahınız xeyir!”",
+                "correct": false,
+                "npcReply": "Gunakan “Çox sağ olun” dan “Sağ olun” saat pamit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Menara Qız Qalası",
+        "Istana Shirvanshah",
+        "Museum Karpet Baku",
+        "Kedai Teh Armudu"
+      ],
+      "steps": [
+        {
+          "id": "AZE.route.01",
+          "prompt": "Pos 1 · Dua monumen abad pertengahan apa yang menjadi penanda utama Kota Bertembok Baku (Icherisheher)?",
+          "choices": [
+            {
+              "label": "Menara Qız Qalası (abad ke-12) dan Istana Shirvanshah (abad ke-15).",
+              "correct": true,
+              "reply": "Tepat! Keduanya masuk Situs Warisan Dunia UNESCO sejak 2000."
+            },
+            {
+              "label": "Benteng Galle dan Mercusuar.",
+              "correct": false,
+              "reply": "Icherisheher di Baku dikenal melalui Menara Qız Qalası dan Istana Shirvanshah."
+            }
+          ]
+        },
+        {
+          "id": "AZE.route.02",
+          "prompt": "Pos 2 · Apa perbedaan teknik antara karpet berbulu (xovlu) dan karpet rata (xovsuz) Azerbaijan?",
+          "choices": [
+            {
+              "label": "Xovlu memakai simpul di sekeliling benang lungsin, sedangkan xovsuz menyilangkan benang rata.",
+              "correct": true,
+              "reply": "Benar! Kedua teknik ini diakui UNESCO sebagai Warisan Budaya Takbenda."
+            },
+            {
+              "label": "Keduanya dicetak memakai lem plastik.",
+              "correct": false,
+              "reply": "Perbedaannya terletak pada teknik simpul (berbulu) dan silang benang (rata)."
+            }
+          ]
+        },
+        {
+          "id": "AZE.route.03",
+          "prompt": "Pos 3 · Apa ciri khas gelas armudu yang dipakai untuk menyajikan teh di Azerbaijan?",
+          "choices": [
+            {
+              "label": "Bentuk ramping seperti buah pir yang menjaga kehangatan teh lebih lama.",
+              "correct": true,
+              "reply": "Benar! Teh armudu adalah simbol persahabatan di Azerbaijan."
+            },
+            {
+              "label": "Mangkuk batu besar bertutup kayu.",
+              "correct": false,
+              "reply": "Armudu adalah gelas kaca ramping berbentuk buah pir."
+            }
+          ]
+        },
+        {
+          "id": "AZE.route.04",
+          "prompt": "Pos 4 · Bagaimana kamu mengucapkan terima kasih banyak dalam bahasa Azerbaijan?",
+          "choices": [
+            {
+              "label": "“Çox sağ olun”.",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Baku selesai untuk paspor Azerbaijan."
+            },
+            {
+              "label": "“Haradadır?”",
+              "correct": false,
+              "reply": "Gunakan “Çox sağ olun” untuk berterima kasih banyak."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "BAKI",
+      "title": "Azerbaijan",
+      "city": "Baku",
+      "badge": "Azerbaijan · Baku"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "AZE.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AZE-az-01"
+      },
+      {
+        "itemId": "AZE.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AZE-az-02"
+      },
+      {
+        "itemId": "AZE.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AZE-az-03"
+      },
+      {
+        "itemId": "AZE.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AZE-az-04"
+      },
+      {
+        "itemId": "AZE.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AZE-az-05"
+      },
+      {
+        "itemId": "AZE.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AZE-az-06"
+      },
+      {
+        "itemId": "AZE.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "AZE-az-07"
+      },
+      {
+        "itemId": "AZE.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "AZE-az-08"
+      },
+      {
+        "itemId": "AZE.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AZE-az-01"
+      },
+      {
+        "itemId": "AZE.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AZE-az-02"
+      },
+      {
+        "itemId": "AZE.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Icherisheher"
+      },
+      {
+        "itemId": "AZE.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Qız Qalası"
+      },
+      {
+        "itemId": "AZE.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Istana Shirvanshah"
+      },
+      {
+        "itemId": "AZE.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Xovlu"
+      },
+      {
+        "itemId": "AZE.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Xovsuz"
+      },
+      {
+        "itemId": "AZE.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Buta"
+      },
+      {
+        "itemId": "AZE.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Armudu"
+      },
+      {
+        "itemId": "AZE.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Karavanserai"
+      },
+      {
+        "itemId": "AZE.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Manat"
+      },
+      {
+        "itemId": "AZE.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Salam"
+      },
+      {
+        "itemId": "AZE.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Çox sağ olun"
+      },
+      {
+        "itemId": "AZE.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Bağışlayın"
+      }
+    ]
+  }
+}

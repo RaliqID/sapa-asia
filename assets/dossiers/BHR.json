@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "BHR",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Qal’at al-Bahrain",
+      "url": "https://whc.unesco.org/en/list/1192",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Bahrain Authority for Culture and Antiquities — Hall of Dilmun",
+      "url": "https://culture.gov.bh/en/authority/cultural_sites/BahrainNationalMuseum/HallofDilmun/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Bahrain National Portal — About Bahrain",
+      "url": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Bahrain",
+      "url": "https://data.un.org/legacy/en/iso/bh.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "BHR-ar-01",
+      "script": "صباح الخير",
+      "reading": "Ṣabāḥ al-khayr",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa petugas Museum Nasional Bahrain pada pagi hari.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "صباح الخير (Ṣabāḥ al-khayr) = Good morning."
+    },
+    {
+      "id": "BHR-ar-02",
+      "script": "مساء الخير",
+      "reading": "Masāʾ al-khayr",
+      "meaning": "Selamat sore atau malam",
+      "useWhen": "Menyapa warga atau pemandu di Qal’at al-Bahrain menjelang senja.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مساء الخير (Masāʾ al-khayr) = Good evening."
+    },
+    {
+      "id": "BHR-ar-03",
+      "script": "شكرًا",
+      "reading": "Shukran",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah mendapat petunjuk arah atau penjelasan galeri.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d4",
+      "sourceQuote": "شكرًا (Shukran) = Thank you."
+    },
+    {
+      "id": "BHR-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Permisi atau tolong",
+      "useWhen": "Meminta perhatian petugas museum sebelum bertanya.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "BHR-ar-05",
+      "script": "أين المتحف؟",
+      "reading": "Ayna al-matḥaf?",
+      "meaning": "Di mana museum?",
+      "useWhen": "Menanyakan letak Museum Nasional Bahrain atau situs benteng.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "أين المتحف؟ (Ayna al-matḥaf?) = Where is the museum?"
+    },
+    {
+      "id": "BHR-ar-06",
+      "script": "بكم هذا؟",
+      "reading": "Bikam hādhā?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga buku katalog, gerabah A’ali, atau kurma di pasar.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "بكم هذا؟ (Bikam hādhā?) = How much is this?"
+    },
+    {
+      "id": "BHR-ar-07",
+      "script": "ساعدني من فضلك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan sopan dalam situasi darurat.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "ساعدني من فضلك = Please help me."
+    },
+    {
+      "id": "BHR-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Selamat jalan",
+      "useWhen": "Berpamitan sopan setelah selesai berkunjung ke museum.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "مع السلامة (Maʿa s-salāmah) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "BHR-etq-01",
+      "situation": "Mengunjungi situs arkeologi Qal’at al-Bahrain dan Museum Nasional",
+      "do": "Berjalan di jalur lintasan resmi dan amati segel Dilmun di balik kaca pamer tanpa menyentuh vitrin.",
+      "dont": "Memanjat tembok penggalian Zaman Perunggu atau memotret dengan lampu kilat di ruang artefak.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Preserve archaeological walls at Qal'at al-Bahrain and follow museum photography rules."
+    },
+    {
+      "id": "BHR-etq-02",
+      "situation": "Berbusana di Manama, pasar (souq), dan situs budaya",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut sebagai penghormatan terhadap norma setempat.",
+      "dont": "Mengenakan pakaian pantai di luar area kolam renang atau masuk masjid tanpa penutup sopan.",
+      "category": "pakaian",
+      "sourceId": "d5",
+      "sourceQuote": "Respectful, modest attire is appreciated in public markets and heritage sites in Bahrain."
+    },
+    {
+      "id": "BHR-etq-03",
+      "situation": "Menyapa dan menerima suguhan kopi kapulaga (gahwa) dan halwa",
+      "do": "Sapa dengan “Ṣabāḥ al-khayr” atau “As-salāmu ʿalaykum” lalu terima cangkir dan manisan memakai tangan kanan.",
+      "dont": "Mengambil suguhan dengan tangan kiri atau menolak tanpa ucapan terima kasih.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Accept Bahraini gahwa and halwa sweets warmly with the right hand."
+    },
+    {
+      "id": "BHR-etq-04",
+      "situation": "Mengunjungi masjid bersejarah seperti Masjid Agung Al-Fateh",
+      "do": "Lepaskan sepatu di pintu masuk, jaga ketenangan, dan patuhi jadwal kunjungan non-jamaah.",
+      "dont": "Berbicara lantang atau mengambil foto orang yang sedang salat.",
+      "category": "ibadah",
+      "sourceId": "d5",
+      "sourceQuote": "Remove shoes and keep quiet when visiting historic mosques in Manama."
+    },
+    {
+      "id": "BHR-etq-05",
+      "situation": "Bertransaksi di Pasar Manama (Bab al-Bahrain)",
+      "do": "Tawar dengan senyum ramah dan serahkan uang Dinar Bahrain menggunakan tangan kanan.",
+      "dont": "Berdebat dengan suara tinggi di hadapan pedagang pasar.",
+      "category": "uang-tawar",
+      "sourceId": "d4",
+      "sourceQuote": "Maintain a polite, friendly tone while bargaining in Bab al-Bahrain souq."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Qal’at al-Bahrain",
+      "script": "قلعة البحرين",
+      "reading": "Qa-lat al-Bah-rain",
+      "meaning": "Benteng di atas gundukan arkeologi pelabuhan kuno Dilmun",
+      "note": "Situs Warisan Dunia UNESCO sejak 2005.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Dilmun",
+      "script": "دلمون",
+      "reading": "Dil-mun",
+      "meaning": "Peradaban maritim Zaman Perunggu penghubung Mesopotamia dan Lembah Indus",
+      "note": "Berpusat di kepulauan Bahrain dengan sumber air tawar dan mutiara.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Tell",
+      "script": "تل أثري",
+      "reading": "Tell",
+      "meaning": "Gundukan buatan yang terbentuk dari lapisan permukiman bertumpuk ribuan tahun",
+      "note": "Tell di Qal’at al-Bahrain mencapai tinggi 12 meter.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Segel Dilmun",
+      "script": "ختم دلمون",
+      "reading": "Se-gel Dil-mun",
+      "meaning": "Cap batu steatit bundar berukir motif fauna dan kapal dagang",
+      "note": "Dipamerkan lengkap di Hall of Dilmun, Museum Nasional Bahrain.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Hall of Dilmun",
+      "script": "قاعة دلمون",
+      "reading": "Hall of Dil-mun",
+      "meaning": "Galeri arkeologi Zaman Perunggu di Museum Nasional Bahrain, Manama",
+      "note": "Menyimpan segel cap, tembikar, dan artefak permukiman Saar.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Steatit",
+      "script": "الحجر الصابوني",
+      "reading": "Ste-a-tit",
+      "meaning": "Batu sabun lunak yang mudah dipahat halus lalu dipanaskan hingga keras",
+      "note": "Bahan utama segel cap perdagangan peradaban Dilmun.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Permukiman Saar",
+      "script": "سار",
+      "reading": "Saar",
+      "meaning": "Situs permukiman dan kuil kuno era Dilmun di barat laut Bahrain",
+      "note": "Temuannya melengkapi sejarah rumah tangga dan ibadah Dilmun.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Halwa Bahrain",
+      "script": "حلوى بحرينية",
+      "reading": "Hal-wa",
+      "meaning": "Manisan kenyal hangat beraroma safron, kapulaga, dan kacang pistachio",
+      "note": "Disajikan mendampingi kopi Arab bagi tamu di Manama.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Dinar Bahrain",
+      "script": "دينار بحريني",
+      "reading": "Di-nar Bah-rain",
+      "meaning": "Mata uang resmi Kerajaan Bahrain berkode ISO BHD",
+      "note": "Satu dinar terbagi atas 1.000 fils.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Ṣabāḥ al-khayr",
+      "script": "صباح الخير",
+      "reading": "Sa-bah al-khayr",
+      "meaning": "Sapaan bahasa Arab yang berarti selamat pagi",
+      "note": "Biasa dijawab dengan Ṣabāḥ an-nūr.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكرًا",
+      "reading": "Shuk-ran",
+      "meaning": "Ucapan terima kasih sopan dalam bahasa Arab",
+      "note": "Dipakai di museum, pasar, maupun ruang jamuan.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Al-matḥaf",
+      "script": "المتحف",
+      "reading": "Al-mat-haf",
+      "meaning": "Kata bahasa Arab untuk museum",
+      "note": "Museum Nasional Bahrain berdiri di tepi laut Kota Manama.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "BHR.listen.01",
+        "script": "صباح الخير",
+        "reading": "Ṣabāḥ al-khayr",
+        "meaning": "Selamat pagi",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa petugas Museum Nasional Bahrain pada pagi hari)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "صباح الخير",
+            "reading": "Ṣabāḥ al-khayr"
+          },
+          {
+            "id": "b",
+            "text": "مساء الخير",
+            "reading": "Masāʾ al-khayr"
+          },
+          {
+            "id": "c",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ṣabāḥ al-khayr” berarti “Selamat pagi” dan dipakai saat menyapa petugas Museum Nasional Bahrain pada pagi hari.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BHR.listen.02",
+        "script": "مساء الخير",
+        "reading": "Masāʾ al-khayr",
+        "meaning": "Selamat sore atau malam",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Selamat sore atau malam” (Menyapa warga atau pemandu di Qal’at al-Bahrain menjelang senja)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "مساء الخير",
+            "reading": "Masāʾ al-khayr"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Masāʾ al-khayr” berarti “Selamat sore atau malam” dan dipakai saat menyapa warga atau pemandu di Qal’at al-Bahrain menjelang senja.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BHR.listen.03",
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah mendapat petunjuk arah atau penjelasan galeri)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "أين المتحف؟",
+            "reading": "Ayna al-matḥaf?"
+          },
+          {
+            "id": "a",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukran” berarti “Terima kasih” dan dipakai saat berterima kasih setelah mendapat petunjuk arah atau penjelasan galeri.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "BHR.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Permisi atau tolong",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Permisi atau tolong” (Meminta perhatian petugas museum sebelum bertanya)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "أين المتحف؟",
+            "reading": "Ayna al-matḥaf?"
+          },
+          {
+            "id": "c",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Law samaḥt” berarti “Permisi atau tolong” dan dipakai saat meminta perhatian petugas museum sebelum bertanya.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "BHR.listen.05",
+        "script": "أين المتحف؟",
+        "reading": "Ayna al-matḥaf?",
+        "meaning": "Di mana museum?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Di mana museum?” (Menanyakan letak Museum Nasional Bahrain atau situs benteng)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "أين المتحف؟",
+            "reading": "Ayna al-matḥaf?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ayna al-matḥaf?” berarti “Di mana museum?” dan dipakai saat menanyakan letak Museum Nasional Bahrain atau situs benteng.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "BHR.listen.06",
+        "script": "بكم هذا؟",
+        "reading": "Bikam hādhā?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga buku katalog, gerabah A’ali, atau kurma di pasar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bikam hādhā?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga buku katalog, gerabah A’ali, atau kurma di pasar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "BHR.build.01",
+        "meaning": "Permisi, di mana museum?",
+        "speakText": "لو سمحت، أين المتحف؟",
+        "speakLang": "ar-BH",
+        "answerOrder": [
+          "لو سمحت،",
+          "أين",
+          "المتحف؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "المتحف؟",
+            "gloss": "museum?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "أين",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "BHR.build.02",
+        "meaning": "Selamat pagi, berapa harga ini?",
+        "speakText": "صباح الخير، بكم هذا؟",
+        "speakLang": "ar-BH",
+        "answerOrder": [
+          "صباح الخير،",
+          "بكم",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "صباح الخير،",
+            "gloss": "Selamat pagi,"
+          },
+          {
+            "id": "t3",
+            "text": "بكم",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "BHR.build.03",
+        "meaning": "Terima kasih, selamat jalan",
+        "speakText": "شكرًا، مع السلامة",
+        "speakLang": "ar-BH",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "selamat jalan"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "banyak,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "BHR.dlg.01",
+        "setting": "Halaman Depan Museum Nasional Bahrain, Manama",
+        "npcName": "Petugas Museum Nasional Bahrain",
+        "lead": "Sapa petugas museum pada pagi hari dan tanyakan ruang pamer segel Dilmun.",
+        "turns": [
+          {
+            "npcLine": "Ṣabāḥ al-khayr! Selamat datang di Museum Nasional Bahrain.",
+            "hint": "Balas salam pagi Arab dengan jawaban klasiknya.",
+            "choices": [
+              {
+                "label": "“Ṣabāḥ an-nūr! Law samaḥt, di mana letak Hall of Dilmun?”",
+                "correct": true,
+                "npcReply": "Lurus masuk lobi utama lalu belok kanan; segel bundar steatit Dilmun dipamerkan di sana."
+              },
+              {
+                "label": "Langsung masuk menerobos antrean tanpa menyapa petugas.",
+                "correct": false,
+                "npcReply": "Mulailah dengan membalas “Ṣabāḥ an-nūr” dan gunakan “Law samaḥt” sebelum bertanya."
+              }
+            ]
+          },
+          {
+            "npcLine": "Di Hall of Dilmun, kamu juga bisa melihat artefak penggalian Qal’at al-Bahrain dan Saar.",
+            "hint": "Tunjukkan sikap sopan saat mengamati artefak.",
+            "choices": [
+              {
+                "label": "“Shukran!” lalu mematikan flash kamera saat mengamati segel di balik kaca.",
+                "correct": true,
+                "npcReply": "Terima kasih sudah menjaga kelestarian koleksi Zaman Perunggu kami."
+              },
+              {
+                "label": "Mengetuk-ngetuk kaca vitrin dan menyalakan lampu kilat.",
+                "correct": false,
+                "npcReply": "Jaga jarak dari kaca vitrin dan patuhi aturan fotografi museum."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat melanjutkan perjalanan menuju Benteng Qal’at al-Bahrain!",
+            "hint": "Ucapkan terima kasih dan pamit sopan.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Bikam hādhā?”",
+                "correct": false,
+                "npcReply": "Gunakan “Shukran” dan “Maʿa s-salāmah” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BHR.dlg.02",
+        "setting": "Pasar Bab al-Bahrain, Manama",
+        "npcName": "Penjual Halwa Bahrain",
+        "lead": "Sapa pedagang di sore hari, cicipi halwa hangat, dan tanyakan harganya dalam bahasa Arab.",
+        "turns": [
+          {
+            "npcLine": "Masāʾ al-khayr! Mari cicipi halwa safron hangat buatan hari ini.",
+            "hint": "Balas salam sore dan terima sampel dengan tangan kanan.",
+            "choices": [
+              {
+                "label": "“Masāʾ an-nūr! Shukran!” lalu ambil sampel memakai tangan kanan.",
+                "correct": true,
+                "npcReply": "Aroma kapulaga dan kacang pistachionya nikmat sekali bersama kopi gahwa."
+              },
+              {
+                "label": "Mengambil halwa memakai tangan kiri tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Balas salam dan selalu gunakan tangan kanan saat menerima makanan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kami menyediakan kotak oleh-oleh halwa siap bawa pulang.",
+            "hint": "Tanyakan harganya memakai bahasa Arab.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, bikam hādhā?”",
+                "correct": true,
+                "npcReply": "Tiga dinar Bahrain untuk satu kotak sedang."
+              },
+              {
+                "label": "“Ayna al-matḥaf?”",
+                "correct": false,
+                "npcReply": "Gunakan “Bikam hādhā?” untuk bertanya harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini kotaknya, selamat menikmati sore di Manama!",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Ṣabāḥ al-khayr!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Maʿa s-salāmah” ketika berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Dinding Qal’at al-Bahrain",
+        "Penggalian Tell Dilmun",
+        "Hall of Dilmun Manama",
+        "Pasar Bab al-Bahrain"
+      ],
+      "steps": [
+        {
+          "id": "BHR.route.01",
+          "prompt": "Pos 1 · Peradaban maritim Zaman Perunggu apakah yang beribu kota dan berpelabuhan di situs Qal’at al-Bahrain?",
+          "choices": [
+            {
+              "label": "Peradaban Dilmun.",
+              "correct": true,
+              "reply": "Tepat! Dilmun menghubungkan jalur perdagangan Mesopotamia dan Lembah Indus."
+            },
+            {
+              "label": "Dinasti Pala.",
+              "correct": false,
+              "reply": "Qal’at al-Bahrain adalah pelabuhan kuno dan ibu kota Peradaban Dilmun."
+            }
+          ]
+        },
+        {
+          "id": "BHR.route.02",
+          "prompt": "Pos 2 · Benda kecil ikonik apakah yang dipamerkan di Hall of Dilmun sebagai bukti jaringan dagang Bahrain kuno?",
+          "choices": [
+            {
+              "label": "Segel cap bundar dari batu steatit berukir motif hewan dan kapal.",
+              "correct": true,
+              "reply": "Benar! Segel Dilmun bahkan ditemukan jauh hingga Irak dan India."
+            },
+            {
+              "label": "Piring porselen modern.",
+              "correct": false,
+              "reply": "Hall of Dilmun terkenal dengan koleksi segel cap bundar Dilmun."
+            }
+          ]
+        },
+        {
+          "id": "BHR.route.03",
+          "prompt": "Pos 3 · Apa balasan yang paling lazim saat petugas museum menyapamu dengan 'Ṣabāḥ al-khayr'?",
+          "choices": [
+            {
+              "label": "“Ṣabāḥ an-nūr” (pagi yang bercahaya).",
+              "correct": true,
+              "reply": "Benar! Itu pasangan jawaban baku untuk salam pagi Arab."
+            },
+            {
+              "label": "“Bikam hādhā?”",
+              "correct": false,
+              "reply": "Balas salam pagi dengan “Ṣabāḥ an-nūr”."
+            }
+          ]
+        },
+        {
+          "id": "BHR.route.04",
+          "prompt": "Pos 4 · Mata uang resmi apakah yang dipakai di Manama, Bahrain?",
+          "choices": [
+            {
+              "label": "Dinar Bahrain (BHD).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Dilmun dan Manama selesai untuk paspor Bahrain."
+            },
+            {
+              "label": "Riyal Saudi (SAR).",
+              "correct": false,
+              "reply": "Mata uang resmi Bahrain adalah Dinar Bahrain (BHD)."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "دلمون",
+      "title": "Bahrain",
+      "city": "Manama & Qal’at al-Bahrain",
+      "badge": "Bahrain · Dilmun"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "BHR.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BHR-ar-01"
+      },
+      {
+        "itemId": "BHR.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BHR-ar-02"
+      },
+      {
+        "itemId": "BHR.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BHR-ar-03"
+      },
+      {
+        "itemId": "BHR.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BHR-ar-04"
+      },
+      {
+        "itemId": "BHR.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BHR-ar-05"
+      },
+      {
+        "itemId": "BHR.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BHR-ar-06"
+      },
+      {
+        "itemId": "BHR.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "BHR-ar-07"
+      },
+      {
+        "itemId": "BHR.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "BHR-ar-08"
+      },
+      {
+        "itemId": "BHR.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BHR-ar-01"
+      },
+      {
+        "itemId": "BHR.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BHR-ar-02"
+      },
+      {
+        "itemId": "BHR.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Qal’at al-Bahrain"
+      },
+      {
+        "itemId": "BHR.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Dilmun"
+      },
+      {
+        "itemId": "BHR.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Tell"
+      },
+      {
+        "itemId": "BHR.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Segel Dilmun"
+      },
+      {
+        "itemId": "BHR.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Hall of Dilmun"
+      },
+      {
+        "itemId": "BHR.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Steatit"
+      },
+      {
+        "itemId": "BHR.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Permukiman Saar"
+      },
+      {
+        "itemId": "BHR.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Halwa Bahrain"
+      },
+      {
+        "itemId": "BHR.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Dinar Bahrain"
+      },
+      {
+        "itemId": "BHR.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Ṣabāḥ al-khayr"
+      },
+      {
+        "itemId": "BHR.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "BHR.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Al-matḥaf"
+      }
+    ]
+  }
+}

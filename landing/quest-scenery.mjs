@@ -399,7 +399,6 @@ export function attachZoomPanoramaController(host, {
           const drift = reducedMotion ? 0 : Math.sin(elapsed * pf.speed + pf.phase) * 20;
           const sx = pf.x + drift - scrollX;
           const rx = pf.r * 1.48;
-          const ry = pf.r * 0.78;
           if (sx < -rx * 1.4 || sx > vw + rx * 1.4) continue;
           const sy = pf.yRatio * vh + (reducedMotion ? 0 : Math.cos(elapsed * pf.speed * 0.75 + pf.phase) * 5);
           const edgeAlpha = Math.max(0, Math.min(1, (pf.x - (frontierX - 45)) / 145));

@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "KWT",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO Tentative Lists — Failaka Island",
+      "url": "https://whc.unesco.org/en/tentativelists/6800/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Central Bank of Kuwait — Banknotes",
+      "url": "https://www.cbk.gov.kw/en/banknotes-and-coins/banknotes/introduction",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Constitution of Kuwait",
+      "url": "https://e.gov.kw/sites/kgoEnglish/Forms/DastoorKuwaity.pdf#page=17",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UN World Statistics Pocketbook 2025",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=155",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "KWT-ar-01",
+      "script": "السَّلَامُ عَلَيْكُمْ",
+      "reading": "As-salāmu ʿalaykum",
+      "meaning": "Semoga damai menyertaimu",
+      "useWhen": "Membuka percakapan sopan dengan siapa saja di Kuwait.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "As-salāmu ʿalaykum = Peace be upon you."
+    },
+    {
+      "id": "KWT-ar-02",
+      "script": "صَبَاحُ الْخَيْر",
+      "reading": "Ṣabāḥ al-khayr",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa petugas feri Failaka atau penjaga museum pada pagi hari.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Ṣabāḥ al-khayr = Good morning."
+    },
+    {
+      "id": "KWT-ar-03",
+      "script": "شُكْرًا",
+      "reading": "Shukran",
+      "meaning": "Terima kasih",
+      "useWhen": "Mengucapkan terima kasih setelah dibantu atau dijamu.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d4",
+      "sourceQuote": "Shukran = Thank you."
+    },
+    {
+      "id": "KWT-ar-04",
+      "script": "لَوْ سَمَحْت",
+      "reading": "Law samaḥt",
+      "meaning": "Permisi atau tolong",
+      "useWhen": "Meminta perhatian sebelum bertanya arah dermaga atau harga barang.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Law samaḥt = Excuse me / Please."
+    },
+    {
+      "id": "KWT-ar-05",
+      "script": "وَيْن السُّوق؟",
+      "reading": "Weyn as-sūq?",
+      "meaning": "Di mana pasar?",
+      "useWhen": "Menanyakan arah ke Souq Al-Mubarakiya atau pelabuhan.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Weyn...? = Where is...? (Gulf Arabic)."
+    },
+    {
+      "id": "KWT-ar-06",
+      "script": "بْكَم هٰذَا؟",
+      "reading": "Bikam hādhā?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga kain tenun sadu, kurma, atau suvenir.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "Bikam hādhā? = How much is this?"
+    },
+    {
+      "id": "KWT-ar-07",
+      "script": "سَاعِدْنِي مِنْ فَضْلِك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam keadaan darurat.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Sāʿidnī min faḍlik = Please help me."
+    },
+    {
+      "id": "KWT-ar-08",
+      "script": "مَعَ السَّلَامَة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Selamat jalan",
+      "useWhen": "Berpamitan sopan setelah selesai berkunjung.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Maʿa s-salāmah = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "KWT-etq-01",
+      "situation": "Menghadiri ruang temu masyarakat (diwaniya) di Kuwait",
+      "do": "Sapa orang tertua terlebih dahulu dengan “As-salāmu ʿalaykum” dan terima kopi gahwa serta kurma memakai tangan kanan.",
+      "dont": "Menyilangkan kaki dengan telapak sepatu mengarah ke tamu lain di dalam diwaniya.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Greet elders first in a Kuwaiti diwaniya and accept coffee with the right hand."
+    },
+    {
+      "id": "KWT-etq-02",
+      "situation": "Mengunjungi kawasan penggalian arkeologi Pulau Failaka",
+      "do": "Ikuti jalur jalan resmi di sekitar fondasi Al-Khidr dan Tell Khazneh tanpa memindahkan batu situs.",
+      "dont": "Mengambil pecahan tembikar atau batu ukir di lapangan arkeologi.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Do not disturb foundations or collect pottery shards on Failaka Island archaeological sites."
+    },
+    {
+      "id": "KWT-etq-03",
+      "situation": "Berbusana di Pasar Mubarakiya dan ruang publik Kota Kuwait",
+      "do": "Kenakan busana sopan menutup bahu dan lutut serta nyaman untuk cuaca cerah pesisir Teluk.",
+      "dont": "Berpakaian terlalu terbuka di pasar tradisional, museum, atau kawasan masjid.",
+      "category": "pakaian",
+      "sourceId": "d4",
+      "sourceQuote": "Modest dress is expected in souqs, heritage venues, and public places across Kuwait."
+    },
+    {
+      "id": "KWT-etq-04",
+      "situation": "Mengunjungi Masjid Agung Kuwait",
+      "do": "Ikuti tur berpemandu resmi di luar waktu salat, lepas alas kaki, dan jaga ketenangan.",
+      "dont": "Memotret jamaah atau memasuki ruang ibadah tanpa arahan petugas.",
+      "category": "ibadah",
+      "sourceId": "d4",
+      "sourceQuote": "Follow guided visiting hours and remove footwear inside Kuwait's Grand Mosque."
+    },
+    {
+      "id": "KWT-etq-05",
+      "situation": "Memberi dan menerima barang atau uang Dinar Kuwait",
+      "do": "Gunakan tangan kanan saat menyerahkan uang di pasar atau menerima cenderamata.",
+      "dont": "Menyerahkan uang atau makanan menggunakan tangan kiri.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Use the right hand when eating or exchanging money."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Pulau Failaka",
+      "script": "جزيرة فيلكا",
+      "reading": "Fai-la-ka",
+      "meaning": "Pulau bersejarah di Teluk Kuwait dengan situs Zaman Perunggu dan Helenistik",
+      "note": "Masuk dalam Daftar Tentatif UNESCO Kuwait.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Al-Khidr",
+      "script": "الخضر",
+      "reading": "Al-Khidr",
+      "meaning": "Situs pelabuhan Zaman Perunggu era Dilmun di barat laut Failaka",
+      "note": "Menunjukkan peran Failaka dalam jalur dagang Teluk sejak milenium ke-2 SM.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Tell Khazneh",
+      "script": "تل خزنة",
+      "reading": "Tell Khaz-neh",
+      "meaning": "Gundukan penggalian di Failaka tempat ditemukannya koin perak kuno",
+      "note": "Terkait dengan masa Aleksander Agung dan kerajaan Helenistik.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Ikaros",
+      "script": "إيكاروس",
+      "reading": "I-ka-ros",
+      "meaning": "Nama kuno Pulau Failaka pada catatan dan prasasti Yunani Helenistik",
+      "note": "Tercatat dalam prasasti batu kapur yang ditemukan di pulau itu.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Diwaniya",
+      "script": "ديوانية",
+      "reading": "Di-wa-ni-ya",
+      "meaning": "Ruang pertemuan sosial tradisional keluarga Kuwait untuk berdiskusi dan menjamu",
+      "note": "Menjadi pusat silaturahmi lintas generasi warga Kuwait.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Tenun Sadu",
+      "script": "السدو",
+      "reading": "Sa-du",
+      "meaning": "Seni tenun wol bermotif geometris tradisional masyarakat Badui Kuwait",
+      "note": "Dilestarikan di Rumah Sadu di Kota Kuwait.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Souq Al-Mubarakiya",
+      "script": "سوق المباركية",
+      "reading": "Mu-ba-ra-ki-ya",
+      "meaning": "Pasar tradisional bersejarah di pusat Kota Kuwait berusia lebih dari 200 tahun",
+      "note": "Ramai dengan penjual rempah, kurma, parfum, dan kuliner lokal.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Dinar Kuwait",
+      "script": "دينار كويتي",
+      "reading": "Di-nar Ku-wait",
+      "meaning": "Mata uang resmi Negara Kuwait dengan kode ISO KWD",
+      "note": "Diterbitkan oleh Bank Sentral Kuwait.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "As-salāmu ʿalaykum",
+      "script": "السَّلَامُ عَلَيْكُمْ",
+      "reading": "As-sa-la-mu a-lay-kum",
+      "meaning": "Salam formal bahasa Arab pembuka setiap percakapan di Kuwait",
+      "note": "Dijawab sopan dengan Wa ʿalaykumu s-salām.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شُكْرًا",
+      "reading": "Shuk-ran",
+      "meaning": "Ucapan terima kasih sopan dalam bahasa Arab",
+      "note": "Dalam dialek Teluk sering juga diucapkan Mashkūr.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Law samaḥt",
+      "script": "لَوْ سَمَحْت",
+      "reading": "Law sa-maht",
+      "meaning": "Kata sopan untuk permisi atau tolong sebelum bertanya",
+      "note": "Membuat pertanyaan arah terdengar halus dan santun.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Maʿa s-salāmah",
+      "script": "مَعَ السَّلَامَة",
+      "reading": "Ma-a s-sa-la-mah",
+      "meaning": "Salam perpisahan sopan bermakna selamat jalan",
+      "note": "Dipakai saat menutup percakapan di pasar atau pelabuhan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "KWT.listen.01",
+        "script": "السَّلَامُ عَلَيْكُمْ",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "Semoga damai menyertaimu",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Semoga damai menyertaimu” (Membuka percakapan sopan dengan siapa saja di Kuwait)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "السَّلَامُ عَلَيْكُمْ",
+            "reading": "As-salāmu ʿalaykum"
+          },
+          {
+            "id": "b",
+            "text": "صَبَاحُ الْخَيْر",
+            "reading": "Ṣabāḥ al-khayr"
+          },
+          {
+            "id": "c",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “As-salāmu ʿalaykum” berarti “Semoga damai menyertaimu” dan dipakai saat membuka percakapan sopan dengan siapa saja di Kuwait.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KWT.listen.02",
+        "script": "صَبَاحُ الْخَيْر",
+        "reading": "Ṣabāḥ al-khayr",
+        "meaning": "Selamat pagi",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa petugas feri Failaka atau penjaga museum pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "صَبَاحُ الْخَيْر",
+            "reading": "Ṣabāḥ al-khayr"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ṣabāḥ al-khayr” berarti “Selamat pagi” dan dipakai saat menyapa petugas feri Failaka atau penjaga museum pada pagi hari.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KWT.listen.03",
+        "script": "شُكْرًا",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih setelah dibantu atau dijamu)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وَيْن السُّوق؟",
+            "reading": "Weyn as-sūq?"
+          },
+          {
+            "id": "a",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukran” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih setelah dibantu atau dijamu.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KWT.listen.04",
+        "script": "لَوْ سَمَحْت",
+        "reading": "Law samaḥt",
+        "meaning": "Permisi atau tolong",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Permisi atau tolong” (Meminta perhatian sebelum bertanya arah dermaga atau harga barang)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "وَيْن السُّوق؟",
+            "reading": "Weyn as-sūq?"
+          },
+          {
+            "id": "c",
+            "text": "بْكَم هٰذَا؟",
+            "reading": "Bikam hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Law samaḥt” berarti “Permisi atau tolong” dan dipakai saat meminta perhatian sebelum bertanya arah dermaga atau harga barang.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KWT.listen.05",
+        "script": "وَيْن السُّوق؟",
+        "reading": "Weyn as-sūq?",
+        "meaning": "Di mana pasar?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Di mana pasar?” (Menanyakan arah ke Souq Al-Mubarakiya atau pelabuhan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بْكَم هٰذَا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "سَاعِدْنِي مِنْ فَضْلِك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "وَيْن السُّوق؟",
+            "reading": "Weyn as-sūq?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Weyn as-sūq?” berarti “Di mana pasar?” dan dipakai saat menanyakan arah ke Souq Al-Mubarakiya atau pelabuhan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KWT.listen.06",
+        "script": "بْكَم هٰذَا؟",
+        "reading": "Bikam hādhā?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga kain tenun sadu, kurma, atau suvenir)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مَعَ السَّلَامَة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بْكَم هٰذَا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "سَاعِدْنِي مِنْ فَضْلِك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bikam hādhā?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga kain tenun sadu, kurma, atau suvenir.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "KWT.build.01",
+        "meaning": "Permisi, di mana pasar?",
+        "speakText": "لو سمحت، وين السوق؟",
+        "speakLang": "ar-KW",
+        "answerOrder": [
+          "لو سمحت،",
+          "وين",
+          "السوق؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "السوق؟",
+            "gloss": "pasar?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "KWT.build.02",
+        "meaning": "Selamat pagi, berapa harga ini?",
+        "speakText": "صباح الخير، بكم هذا؟",
+        "speakLang": "ar-KW",
+        "answerOrder": [
+          "صباح الخير،",
+          "بكم",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "صباح الخير،",
+            "gloss": "Selamat pagi,"
+          },
+          {
+            "id": "t3",
+            "text": "بكم",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "KWT.build.03",
+        "meaning": "Terima kasih banyak, selamat jalan",
+        "speakText": "شكرًا جزيلاً، مع السلامة",
+        "speakLang": "ar-KW",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "selamat jalan"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "banyak,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "KWT.dlg.01",
+        "setting": "Kawasan Penggalian Pulau Failaka, Kuwait",
+        "npcName": "Arkeolog Lapangan Failaka",
+        "lead": "Sapa arkeolog di Pulau Failaka dan pelajari jejak Al-Khidr serta Tell Khazneh.",
+        "turns": [
+          {
+            "npcLine": "As-salāmu ʿalaykum! Selamat datang di situs penggalian Pulau Failaka.",
+            "hint": "Balas salam formal bahasa Arab.",
+            "choices": [
+              {
+                "label": "“Wa ʿalaykumu s-salām! Garis pondasi batu dari berbagai zaman ini rapi sekali.”",
+                "correct": true,
+                "npcReply": "Di barat laut ada Al-Khidr dari Zaman Perunggu, dan di Tell Khazneh ditemukan koin perak Helenistik."
+              },
+              {
+                "label": "Memungut pecahan tembikar di pinggir galian untuk suvenir.",
+                "correct": false,
+                "npcReply": "Dilarang mengambil atau memindahkan temuan arkeologi dari situs Failaka."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sesudah kembali ke Kota Kuwait dengan feri, kamu bisa mengunjungi Souq Al-Mubarakiya.",
+            "hint": "Tanyakan cara bertanya arah pasar dalam dialek Teluk.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, weyn as-sūq?”",
+                "correct": true,
+                "npcReply": "Tepat sekali! Warga di dermaga akan langsung membantu menunjukkan arahnya."
+              },
+              {
+                "label": "“Bikam hādhā?”",
+                "correct": false,
+                "npcReply": "Gunakan “Weyn as-sūq?” untuk bertanya letak pasar."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menikmati pelayaran kembali ke Kota Kuwait!",
+            "hint": "Ucapkan terima kasih dan selamat jalan.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī min faḍlik!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "KWT.dlg.02",
+        "setting": "Souq Al-Mubarakiya, Kota Kuwait",
+        "npcName": "Penjual Tenun Sadu & Kurma",
+        "lead": "Beli sarung bantal tenun Sadu di Souq Al-Mubarakiya dengan tata krama Kuwait.",
+        "turns": [
+          {
+            "npcLine": "Ṣabāḥ al-khayr! Lihat motif geometris tenun Sadu khas gurun Kuwait ini.",
+            "hint": "Balas salam pagi dan tanyakan harganya.",
+            "choices": [
+              {
+                "label": "“Ṣabāḥ an-nūr! Law samaḥt, bikam hādhā?”",
+                "correct": true,
+                "npcReply": "Dua belas dinar Kuwait untuk satu sarung tenun tangan."
+              },
+              {
+                "label": "Menyerahkan uang dengan tangan kiri tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Balas salam pagi terlebih dulu dan gunakan tangan kanan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Silakan cicipi sebutir kurma dan kopi Arab selagi saya bungkuskan.",
+            "hint": "Terima dengan tangan kanan dan ucapkan terima kasih.",
+            "choices": [
+              {
+                "label": "Ambil memakai tangan kanan sambil mengucapkan “Shukran!”.",
+                "correct": true,
+                "npcReply": "Sama-sama! Ini bungkusan tenun Sadunya."
+              },
+              {
+                "label": "Menolak sambil membelakangi penjual.",
+                "correct": false,
+                "npcReply": "Sambut keramahan tuan rumah dengan sopan dan ucapkan “Shukran”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Semoga perjalananmu di Kuwait menyenangkan!",
+            "hint": "Ucapkan salam perpisahan.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Weyn as-sūq?”",
+                "correct": false,
+                "npcReply": "Ucapkan “Maʿa s-salāmah” saat pamit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Dermaga Feri Failaka",
+        "Situs Al-Khidr",
+        "Gundukan Tell Khazneh",
+        "Souq Al-Mubarakiya"
+      ],
+      "steps": [
+        {
+          "id": "KWT.route.01",
+          "prompt": "Pos 1 · Temuan penting apakah yang digali arkeolog di situs Tell Khazneh, Pulau Failaka?",
+          "choices": [
+            {
+              "label": "Koin perak yang dikaitkan dengan Aleksander Agung dan raja Makedonia beserta artefak dagang Teluk.",
+              "correct": true,
+              "reply": "Tepat! Temuan ini membuktikan posisi strategis Failaka dalam perdagangan kuno."
+            },
+            {
+              "label": "Kapal baja abad ke-20.",
+              "correct": false,
+              "reply": "Tell Khazneh terkenal atas temuan koin perak era Helenistik."
+            }
+          ]
+        },
+        {
+          "id": "KWT.route.02",
+          "prompt": "Pos 2 · Situs di ujung barat laut Pulau Failaka yang diduga menjadi pelabuhan Zaman Perunggu adalah?",
+          "choices": [
+            {
+              "label": "Al-Khidr.",
+              "correct": true,
+              "reply": "Benar! Al-Khidr terhubung dengan jaringan dagang Dilmun."
+            },
+            {
+              "label": "Mubarakiya.",
+              "correct": false,
+              "reply": "Al-Khidr adalah situs pelabuhan Zaman Perunggu di Pulau Failaka."
+            }
+          ]
+        },
+        {
+          "id": "KWT.route.03",
+          "prompt": "Pos 3 · Apa nama ruang pertemuan sosial tradisional tempat warga Kuwait berkumpul menjamu tamu dan berdiskusi?",
+          "choices": [
+            {
+              "label": "Diwaniya.",
+              "correct": true,
+              "reply": "Benar! Diwaniya adalah jantung kehidupan sosial masyarakat Kuwait."
+            },
+            {
+              "label": "Tonir.",
+              "correct": false,
+              "reply": "Ruang temu masyarakat Kuwait disebut diwaniya."
+            }
+          ]
+        },
+        {
+          "id": "KWT.route.04",
+          "prompt": "Pos 4 · Mata uang resmi yang diterbitkan Bank Sentral Kuwait adalah?",
+          "choices": [
+            {
+              "label": "Dinar Kuwait (KWD).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Failaka dan Kota Kuwait selesai untuk paspor Kuwait."
+            },
+            {
+              "label": "Dirham (AED).",
+              "correct": false,
+              "reply": "Mata uang resmi Kuwait adalah Dinar Kuwait (KWD)."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "فيلكا",
+      "title": "Kuwait",
+      "city": "Pulau Failaka & Kota Kuwait",
+      "badge": "Kuwait · Failaka"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "KWT.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KWT-ar-01"
+      },
+      {
+        "itemId": "KWT.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KWT-ar-02"
+      },
+      {
+        "itemId": "KWT.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KWT-ar-03"
+      },
+      {
+        "itemId": "KWT.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KWT-ar-04"
+      },
+      {
+        "itemId": "KWT.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KWT-ar-05"
+      },
+      {
+        "itemId": "KWT.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KWT-ar-06"
+      },
+      {
+        "itemId": "KWT.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KWT-ar-07"
+      },
+      {
+        "itemId": "KWT.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KWT-ar-08"
+      },
+      {
+        "itemId": "KWT.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KWT-ar-01"
+      },
+      {
+        "itemId": "KWT.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KWT-ar-02"
+      },
+      {
+        "itemId": "KWT.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Pulau Failaka"
+      },
+      {
+        "itemId": "KWT.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Al-Khidr"
+      },
+      {
+        "itemId": "KWT.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Tell Khazneh"
+      },
+      {
+        "itemId": "KWT.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Ikaros"
+      },
+      {
+        "itemId": "KWT.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Diwaniya"
+      },
+      {
+        "itemId": "KWT.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tenun Sadu"
+      },
+      {
+        "itemId": "KWT.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Souq Al-Mubarakiya"
+      },
+      {
+        "itemId": "KWT.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Dinar Kuwait"
+      },
+      {
+        "itemId": "KWT.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "As-salāmu ʿalaykum"
+      },
+      {
+        "itemId": "KWT.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "KWT.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Law samaḥt"
+      },
+      {
+        "itemId": "KWT.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Maʿa s-salāmah"
+      },
+      {
+        "itemId": "KWT.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tell Khazneh"
+      }
+    ]
+  }
+}

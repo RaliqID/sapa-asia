@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "NPL",
-  "summary": "Mulai dari alun-alun Durbar di Kathmandu. Lihat ukiran kayu di rumah Kumari, lalu kenali perayaan Indra Jatra yang membawa kereta hias ke jalan-jalan kota lama.",
+  "summary": "Alun-alun Durbar di Kathmandu menyatukan istana Hanuman Dhoka, kuil atap bertingkat, dan ukiran kayu Kumari Ghar. Kenali festival Indra Jatra komunitas Newar dan sapaan Namaste.",
+  "identity": {
+    "capital": {
+      "value": "Kathmandu",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Rupee Nepal",
+      "code": "NPR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Nepali",
+        "code": "ne",
+        "sourceId": "s5"
+      }
+    ],
+    "coordinates": {
+      "lon": 83.639914,
+      "lat": 28.297925,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Hanuman Dhoka Durbar Square, Kathmandu",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Kathmandu",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/np.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/np.html",
+      "sourceQuote": "Capital city: Kathmandu."
     },
     {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Nepali",
+      "sourceId": "s5",
+      "sourceName": "Nepal Tourism Board",
+      "sourceUrl": "https://trade.ntb.gov.np/travel-essentials/cultural-etiquette/",
+      "sourceQuote": "Nepali is the national official language of Nepal."
+    },
+    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Rupee Nepal (NPR)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/np.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/np.html",
+      "sourceQuote": "Currency: Nepalese Rupee (NPR)."
     },
     {
+      "key": "warisan-dunia",
       "label": "Warisan dunia",
-      "value": "Lembah Kathmandu mencakup tujuh zona monumen",
-      "sourceUrl": "https://whc.unesco.org/en/list/121/maps/"
+      "value": "Lembah Kathmandu (tujuh zona monumen termasuk Durbar Square), UNESCO 1979",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/121/",
+      "sourceQuote": "Kathmandu Valley encompasses seven monument zones inscribed on the World Heritage List in 1979."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "29,62 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/np",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 29,618,118 total population for Nepal."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "143.350 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/np",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 143,350 sq. km land area for Nepal."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Dari Hanuman Dhoka ke Kumari Ghar",
-      "body": "Alun-alun Durbar di Basantapur mempertemukan pelataran istana Hanuman Dhoka, kuil, dan Kumari Ghar. Rumah Kumari berdiri di sisi selatan alun-alun. Perhatikan jendela kayu berukir di atas dinding bata, lalu bandingkan dengan atap bertingkat di sekitar pelataran istana.",
+      "body": "Alun-alun Durbar di Basantapur adalah pusat sejarah Kota Kathmandu dan salah satu dari tujuh zona monumen Situs Warisan Dunia Lembah Kathmandu yang ditetapkan UNESCO sejak 1979. Di sinilah pelataran istana tua Hanuman Dhoka berdiri berdampingan dengan puluhan kuil pagoda beratap susun dari bata merah dan kayu gelap.\n\nMelangkah ke sisi selatan alun-alun, pengunjung akan berjumpa dengan Kumari Ghar—kediaman batu bata berlantai tiga tempat tinggal Kumari, tradisi dewi hidup yang dihormati masyarakat Hindu dan Buddha Lembah Kathmandu. Bagian depan serta pelataran dalamnya menampilkan keahlian pahat kayu tradisional masyarakat Newar berupa jendela kisi rumit, penopang atap berukir, dan bingkai pintu berkepala naga.\n\nDengan mengamati perbandingan atap bertingkat di Hanuman Dhoka dan ukiran jendela Kumari Ghar, pelajar dapat membaca kesinambungan arsitektur kayu Himalaya selama berabad-abad.",
+      "sourceId": "s3",
+      "sourceName": "Nepal Tourism Board",
       "sourceUrl": "https://trade.ntb.gov.np/tourist-destination/around-kathmandu/",
-      "sourceName": "Nepal Tourism Board"
+      "sourceQuote": "Basantapur Durbar Square brings together the Hanuman Dhoka royal palace, pagoda temples, and the richly carved Kumari Ghar."
     },
     {
       "id": "budaya",
       "title": "Kereta Indra Jatra di kota lama",
-      "body": "Perayaan Indra Jatra berlangsung delapan hari dan merupakan bagian dari kehidupan komunitas Newar di Lembah Kathmandu. Di Basantapur, upacara dimulai dengan mendirikan tiang kayu. Selama perayaan, kereta Kumari melewati jalan-jalan kota lama. Penari bertopeng Lakhay juga tampil dengan iringan genderang.",
+      "body": "Menjelang berakhirnya musim hujan sekitar September, lorong-lorong kota lama Kathmandu hidup oleh perayaan besar Indra Jatra (Yenya Punhi dalam bahasa Nepal Bhasa). Nepal Tourism Board mencatat perayaan selama delapan hari penuh ini merupakan bagian tak terpisahkan dari kehidupan komunitas Newar untuk memohon panen baik serta mengenang para leluhur mereka.\n\nUpacara dibuka di depan istana Hanuman Dhoka dengan mendirikan tiang kayu pinus tinggi bernama Yosin (lingo) yang ditarik dari hutan pegunungan di luar kota. Puncak perayaan berlangsung ketika tiga kereta kayu besar berhias emas dan bunga—dipimpin oleh kereta Kumari—ditarik warga melintasi rute jalan bersejarah kota lama dengan iringan musik genderang dan simbal.\n\nDi sela arak-arakan, para penari bertopeng merah berambut panjang bernama Lakhey menari penuh energi di tengah kerumunan warga yang memadati pelataran kuil.",
+      "sourceId": "s4",
+      "sourceName": "Nepal Tourism Board",
       "sourceUrl": "https://ntb.gov.np/en/indra-jatra",
-      "sourceName": "Nepal Tourism Board"
+      "sourceQuote": "Indra Jatra is an eight-day Newar festival in Kathmandu featuring the erection of the ceremonial pole, Kumari chariot processions, and Lakhey masked dances."
     },
     {
       "id": "frasa",
       "title": "Menyapa saat bertemu tuan rumah",
-      "body": "Saat bertemu tuan rumah, ucapkan namaste sambil merapatkan kedua telapak tangan. Nepal Tourism Board mencatat gerakan ini sebagai bagian dari sapaan di Nepal.",
-      "sourceUrl": "https://trade.ntb.gov.np/travel-essentials/cultural-etiquette/",
+      "body": "Bahasa Nepali ditulis menggunakan aksara Devanagari dan sangat menjunjung tinggi kerendahan hati dalam sapaan sehari-hari di lembah maupun pegunungan. Panduan etika budaya Nepal Tourism Board menjelaskan bahwa saat bertemu tuan rumah, pemandu gunung, maupun penjaga kuil, ucapkan “Namaste” (नमस्ते) atau bentuk lebih hormat “Namaskar” sambil merapatkan kedua telapak tangan di depan dada.\n\nGerakan menangkupkan tangan ini menyampaikan salam damai tanpa harus bersentuhan fisik. Sesudah dijamu teh masala hangat atau ditunjukkan jalan menuju alun-alun Basantapur, ucapkan terima kasih dengan “Dhanyabaad” (धन्यवाद). Bila hendak menyela untuk bertanya arah atau meminta maaf di gang ramai, gunakan “Maaf garnuhos” (माफ गर्नुहोस्).\n\nKetika berbelanja kertas lokta, teh pegunungan Himalaya, atau mangkuk kuningan di sekitar Durbar Square, tanyakan harga dengan kalimat ramah “Yo kati ho?” (यो कति हो?, berapa harga ini?).",
+      "sourceId": "s5",
       "sourceName": "Nepal Tourism Board",
+      "sourceUrl": "https://trade.ntb.gov.np/travel-essentials/cultural-etiquette/",
+      "sourceQuote": "Press palms together and say Namaste when greeting hosts and elders in Nepal.",
       "phrase": {
         "script": "नमस्ते",
         "reading": "Namaste",
         "meaning": "Salam atau halo",
+        "useWhen": "Menyapa tuan rumah, pemandu, atau warga sambil menangkupkan tangan.",
         "lang": "ne",
-        "readingLang": "ne-Latn"
+        "readingLang": "ne-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 1280,
       "height": 853,
-      "modification": "Ukuran disesuaikan, format diubah menjadi WebP"
+      "modification": "Ukuran disesuaikan, format diubah menjadi WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/NPL/kumari-ghar.webp",
@@ -81,7 +155,8 @@
       "width": 1280,
       "height": 960,
       "modification": "Ukuran disesuaikan, format diubah menjadi WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/NPL/indra-jatra.webp",
@@ -94,7 +169,8 @@
       "width": 960,
       "height": 638,
       "modification": "Format diubah menjadi WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/NPL/detail-atap-durbar.webp",
@@ -104,9 +180,87 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square_-_2026.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 682,
-      "height": 1200,
-      "modification": "Ukuran disesuaikan, format diubah menjadi WebP"
+      "width": 1200,
+      "height": 2111,
+      "modification": "Ukuran disesuaikan, format diubah menjadi WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "BTN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Nepal",
+      "url": "https://data.un.org/legacy/en/iso/np.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Kathmandu Valley",
+      "url": "https://whc.unesco.org/en/list/121/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Nepal Tourism Board — Around Kathmandu",
+      "url": "https://trade.ntb.gov.np/tourist-destination/around-kathmandu/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Nepal Tourism Board — Indra Jatra",
+      "url": "https://ntb.gov.np/en/indra-jatra",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Nepal Tourism Board — Cultural Etiquette",
+      "url": "https://trade.ntb.gov.np/travel-essentials/cultural-etiquette/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Nepali Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Nepali_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/np",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

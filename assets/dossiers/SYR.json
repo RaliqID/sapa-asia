@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "SYR",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Vancouver School Board — Syrian Arabic Guide",
+      "url": "https://media.vsb.bc.ca/docs/758c406d-7f21-4a8f-b7f7-b94cc559a502_Syrian%20Refugees%20-%20A%20Guide%20for%20Educators%20%28PowerPoint%20Without%20Sound%20-%20June%2028%29_1.pdf#page=31",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Ancient City of Damascus",
+      "url": "https://whc.unesco.org/en/list/20",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Traditional Syrian Glassblowing",
+      "url": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Syrian Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Syrian_Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UNdata Country Profile — Syria",
+      "url": "https://data.un.org/legacy/en/iso/sy.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNESCO Observatory of Syrian Cultural Heritage",
+      "url": "https://en.unesco.org/syrian-observatory/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "SYR-ar-01",
+      "script": "شكراً",
+      "reading": "Shukran",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah dijelaskan motif kerajinan atau ditunjukkan arah.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شكراً (Shukran) = Thank you."
+    },
+    {
+      "id": "SYR-ar-02",
+      "script": "مرحبا",
+      "reading": "Marhaba",
+      "meaning": "Halo",
+      "useWhen": "Menyapa pedagang di Souk al-Hamidiyah atau perajin kaca dengan ramah.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مرحبا (Marhaba) = Hello."
+    },
+    {
+      "id": "SYR-ar-03",
+      "script": "صباح الخير",
+      "reading": "Ṣabāḥ el-kheyr",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa tuan rumah atau pemandu kota tua pada pagi hari.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "صباح الخير (Ṣabāḥ el-kheyr) = Good morning."
+    },
+    {
+      "id": "SYR-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Permisi atau tolong",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau harga di pasar.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "SYR-ar-05",
+      "script": "وين السوق؟",
+      "reading": "Weyn es-sūq?",
+      "meaning": "Di mana pasar?",
+      "useWhen": "Menanyakan jalan menuju Souk al-Hamidiyah atau Istana Azm.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "وين السوق؟ (Weyn es-sūq?) = Where is the market?"
+    },
+    {
+      "id": "SYR-ar-06",
+      "script": "قديش هاد؟",
+      "reading": "Addēsh hād?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga gelas kaca tiup, sabun minyak zaitun, atau rempah.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "قديش هاد؟ (Addēsh hād?) = How much is this?"
+    },
+    {
+      "id": "SYR-ar-07",
+      "script": "ساعدني لو سمحت!",
+      "reading": "Sāʿidnī law samaḥt!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam keadaan mendesak.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "ساعدني لو سمحت = Please help me."
+    },
+    {
+      "id": "SYR-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Selamat jalan",
+      "useWhen": "Berpamitan sopan setelah selesai berkunjung.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "SYR-etq-01",
+      "situation": "Mengunjungi Masjid Agung Umayyah di Kota Tua Damaskus",
+      "do": "Kenakan pakaian sopan menutup tubuh, lepas alas kaki di pintu masuk pelataran, dan jaga suara tenang.",
+      "dont": "Memotret jamaah yang sedang beribadah atau berjalan memakai sepatu di lantai marmer masjid.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Dress modestly, remove shoes, and maintain quiet respect inside the Umayyad Mosque."
+    },
+    {
+      "id": "SYR-etq-02",
+      "situation": "Menyaksikan perajin meniup kaca di bengkel Bab Sharqi",
+      "do": "Minta izin sebelum memotret, jaga jarak aman dari tungku pijar, dan hargai kerajinan langka ini.",
+      "dont": "Menyentuh peralatan logam atau wadah kaca yang baru selesai dibentuk karena masih sangat panas.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Stay safely clear of glowing kilns and freshly blown glass while respecting traditional Damascus artisans."
+    },
+    {
+      "id": "SYR-etq-03",
+      "situation": "Menyambut keramahan teh atau kopi kapulaga tuan rumah",
+      "do": "Terima suguhan dengan tangan kanan, luangkan waktu mengobrol ramah, dan ucapkan “Shukran”.",
+      "dont": "Menolak ajakan duduk dan teh dengan sikap dingin atau tergesa-gesa.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Hospitality is deeply rooted in Syrian culture; receive tea or coffee warmly with the right hand."
+    },
+    {
+      "id": "SYR-etq-04",
+      "situation": "Berjalan dan berbelanja di Souk al-Hamidiyah",
+      "do": "Sapa pedagang dengan “Marhaba” dan tawar dengan senyum ramah bila sesuai kebiasaan kios.",
+      "dont": "Menawar terlalu keras sambil menjelek-jelekkan kualitas kerajinan lokal.",
+      "category": "uang-tawar",
+      "sourceId": "d4",
+      "sourceQuote": "Greet souk merchants with Marhaba and keep price discussions friendly."
+    },
+    {
+      "id": "SYR-etq-05",
+      "situation": "Menyantap roti dan hidangan bersama keluarga Suriah",
+      "do": "Gunakan tangan kanan saat menyobek roti pipih untuk mencelup hummus atau mutabbal.",
+      "dont": "Membuang sisa roti sembarangan atau makan dengan tangan kiri.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Eat flatbread and mezze dishes with the right hand and treat bread with respect."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Masjid Umayyah",
+      "script": "الجامع الأموي",
+      "reading": "U-may-yah",
+      "meaning": "Masjid bersejarah abad ke-8 berhalaman marmer luas di jantung Damaskus",
+      "note": "Terkenal akan serambi berlengkung dan mosaik kaca berkilau emas.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Istana Azm",
+      "script": "قصر العظم",
+      "reading": "Is-ta-na Azm",
+      "meaning": "Istana abad ke-18 di Damaskus dengan taman kolam dan batu ablaq",
+      "note": "Kini berfungsi sebagai Museum Seni dan Tradisi Rakyat Damaskus.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Souk al-Hamidiyah",
+      "script": "سوق الحميدية",
+      "reading": "Ha-mi-di-yah",
+      "meaning": "Pasar tertutup utama Kota Tua Damaskus yang berujung di gerbang Masjid Umayyah",
+      "note": "Ramai dengan tekstil brokat, rempah, manisan, dan kerajinan kayu.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Ablaq",
+      "script": "أبلق",
+      "reading": "Ab-laq",
+      "meaning": "Teknik arsitektur menyusun baris batu warna terang dan gelap bergantian",
+      "note": "Menjadi ciri visual khas dinding Istana Azm dan bangunan Syam.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Tiup kaca Damaskus",
+      "script": "نفخ الزجاج الدمشقي",
+      "reading": "Ti-up Ka-ca",
+      "meaning": "Seni mendaur ulang dan meniup kaca cair memakai pipa besi panjang",
+      "note": "Masuk daftar Warisan Budaya Takbenda Mendesak UNESCO 2023.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Via Recta",
+      "script": "الشارع المستقيم",
+      "reading": "Vi-a Rec-ta",
+      "meaning": "Jalan lurus bersejarah zaman Romawi yang membelah Kota Tua Damaskus",
+      "note": "Menghubungkan gerbang barat hingga gerbang timur Bab Sharqi.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Sungai Barada",
+      "script": "نهر بردى",
+      "reading": "Ba-ra-da",
+      "meaning": "Sungai utama yang membentuk oasis subur di sekeliling Damaskus",
+      "note": "Mendukung permukiman kota sejak milenium ketiga SM.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Pound Suriah",
+      "script": "ليرة سورية",
+      "reading": "Pound Su-ri-ah",
+      "meaning": "Mata uang resmi Republik Arab Suriah dengan kode ISO SYP",
+      "note": "Tercatat dalam profil statistik UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكراً",
+      "reading": "Shuk-ran",
+      "meaning": "Ucapan terima kasih sopan dalam bahasa Arab Suriah",
+      "note": "Dijawab tuan rumah dengan Afwan (sama-sama).",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Marhaba",
+      "script": "مرحبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "Sapaan hangat sehari-hari pembuka obrolan di pasar",
+      "note": "Bisa diikuti dengan Ṣabāḥ el-kheyr di pagi hari.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Addēsh hād",
+      "script": "قديش هاد؟",
+      "reading": "Ad-desh had",
+      "meaning": "Pertanyaan dialek Arab Suriah yang berarti berapa harga ini?",
+      "note": "Sangat praktis di Souk al-Hamidiyah dan bengkel kerajinan.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Maʿa s-salāmah",
+      "script": "مع السلامة",
+      "reading": "Ma-a s-sa-la-mah",
+      "meaning": "Salam perpisahan bermakna semoga selamat sampai tujuan",
+      "note": "Penutup percakapan sopan di Damaskus.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "SYR.listen.01",
+        "script": "شكراً",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar-SY",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah dijelaskan motif kerajinan atau ditunjukkan arah)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "شكراً",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "c",
+            "text": "صباح الخير",
+            "reading": "Ṣabāḥ el-kheyr"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukran” berarti “Terima kasih” dan dipakai saat berterima kasih setelah dijelaskan motif kerajinan atau ditunjukkan arah.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "SYR.listen.02",
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Halo",
+        "lang": "ar-SY",
+        "prompt": "Manakah ungkapan untuk “Halo” (Menyapa pedagang di Souk al-Hamidiyah atau perajin kaca dengan ramah)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "صباح الخير",
+            "reading": "Ṣabāḥ el-kheyr"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Marhaba” berarti “Halo” dan dipakai saat menyapa pedagang di Souk al-Hamidiyah atau perajin kaca dengan ramah.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "SYR.listen.03",
+        "script": "صباح الخير",
+        "reading": "Ṣabāḥ el-kheyr",
+        "meaning": "Selamat pagi",
+        "lang": "ar-SY",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa tuan rumah atau pemandu kota tua pada pagi hari)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          },
+          {
+            "id": "a",
+            "text": "صباح الخير",
+            "reading": "Ṣabāḥ el-kheyr"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ṣabāḥ el-kheyr” berarti “Selamat pagi” dan dipakai saat menyapa tuan rumah atau pemandu kota tua pada pagi hari.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "SYR.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Permisi atau tolong",
+        "lang": "ar-SY",
+        "prompt": "Manakah ungkapan untuk “Permisi atau tolong” (Meminta perhatian sebelum bertanya arah atau harga di pasar)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          },
+          {
+            "id": "c",
+            "text": "قديش هاد؟",
+            "reading": "Addēsh hād?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Law samaḥt” berarti “Permisi atau tolong” dan dipakai saat meminta perhatian sebelum bertanya arah atau harga di pasar.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "SYR.listen.05",
+        "script": "وين السوق؟",
+        "reading": "Weyn es-sūq?",
+        "meaning": "Di mana pasar?",
+        "lang": "ar-SY",
+        "prompt": "Manakah ungkapan untuk “Di mana pasar?” (Menanyakan jalan menuju Souk al-Hamidiyah atau Istana Azm)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "قديش هاد؟",
+            "reading": "Addēsh hād?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          },
+          {
+            "id": "a",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Weyn es-sūq?” berarti “Di mana pasar?” dan dipakai saat menanyakan jalan menuju Souk al-Hamidiyah atau Istana Azm.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "SYR.listen.06",
+        "script": "قديش هاد؟",
+        "reading": "Addēsh hād?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ar-SY",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga gelas kaca tiup, sabun minyak zaitun, atau rempah)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "قديش هاد؟",
+            "reading": "Addēsh hād?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Addēsh hād?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga gelas kaca tiup, sabun minyak zaitun, atau rempah.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "SYR.build.01",
+        "meaning": "Permisi, di mana pasar?",
+        "speakText": "لو سمحت، وين السوق؟",
+        "speakLang": "ar-SY",
+        "answerOrder": [
+          "لو سمحت،",
+          "وين",
+          "السوق؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "السوق؟",
+            "gloss": "pasar?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "SYR.build.02",
+        "meaning": "Halo, berapa harga ini?",
+        "speakText": "مرحبا، قديش هاد؟",
+        "speakLang": "ar-SY",
+        "answerOrder": [
+          "مرحبا،",
+          "قديش",
+          "هاد؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هاد؟",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "قديش",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "SYR.build.03",
+        "meaning": "Selamat pagi, terima kasih",
+        "speakText": "صباح الخير، شكراً",
+        "speakLang": "ar-SY",
+        "answerOrder": [
+          "صباح",
+          "الخير،",
+          "شكراً"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "شكراً",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t2",
+            "text": "صباح",
+            "gloss": "pagi"
+          },
+          {
+            "id": "t3",
+            "text": "الخير،",
+            "gloss": "kebaikan,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "SYR.dlg.01",
+        "setting": "Bengkel Tiup Kaca Tradisional, Bab Sharqi Damaskus",
+        "npcName": "Perajin Kaca Damaskus",
+        "lead": "Sapa perajin kaca di Damaskus, amati teknik daur ulang kaca dengan aman, dan tanyakan harga vas kecil.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! Ṣabāḥ el-kheyr! Kami sedang melebur pecahan kaca menjadi vas biru kobalt.",
+            "hint": "Balas salam pagi dan jaga keselamatan di dekat tungku.",
+            "choices": [
+              {
+                "label": "“Marhaba! Ṣabāḥ en-nūr!” lalu berdiri pada jarak aman dan meminta izin memotret.",
+                "correct": true,
+                "npcReply": "Ahlan wa sahlan! Tungku batu bata ini panas sekali, jadi amati dari tepi meja kerja ya."
+              },
+              {
+                "label": "Menyentuh gelas kaca yang baru diletakkan dari ujung pipa besi.",
+                "correct": false,
+                "npcReply": "Bahaya! Kaca yang baru ditiup masih sangat panas meski tidak lagi menyala merah."
+              }
+            ]
+          },
+          {
+            "npcLine": "Vas biru yang sudah dingin di rak depan ini siap dibawa pulang.",
+            "hint": "Tanyakan harganya memakai dialek Arab Suriah.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, addēsh hād?”",
+                "correct": true,
+                "npcReply": "Enam puluh ribu pound Suriah untuk satu vas tiup tangan."
+              },
+              {
+                "label": "“Weyn es-sūq?”",
+                "correct": false,
+                "npcReply": "Gunakan “Addēsh hād?” untuk menanyakan harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah mendukung pelestarian kerajinan kaca Damaskus!",
+            "hint": "Ucapkan terima kasih dan salam perpisahan.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Afwan! Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī law samaḥt!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat pamit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SYR.dlg.02",
+        "setting": "Halaman Istana Azm menuju Souk al-Hamidiyah",
+        "npcName": "Pemandu Kota Tua Damaskus",
+        "lead": "Sapa pemandu di Istana Azm dan tanyakan jalan ke pasar tertutup Souk al-Hamidiyah.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! Lihat susunan batu bergaris ablaq dan kolam air mancur di halaman Istana Azm ini.",
+            "hint": "Balas salam dengan hangat.",
+            "choices": [
+              {
+                "label": "“Marhaba! Shukran! Perpaduan batu terang dan gelapnya teduh sekali.”",
+                "correct": true,
+                "npcReply": "Benar, dari sini kita juga dekat sekali dengan Masjid Umayyah dan pasar tua."
+              },
+              {
+                "label": "Masuk ke Masjid Umayyah memakai sepatu jalanan.",
+                "correct": false,
+                "npcReply": "Lepaskan alas kaki sebelum menapaki pelataran marmer Masjid Umayyah."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kamu mau mampir ke pasar beratap Souk al-Hamidiyah setelah ini?",
+            "hint": "Tanyakan arah pasar dalam bahasa Arab Suriah.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, weyn es-sūq?”",
+                "correct": true,
+                "npcReply": "Keluar gerbang utara Istana Azm, belok kiri melewati dinding Masjid Umayyah."
+              },
+              {
+                "label": "“Addēsh hād?”",
+                "correct": false,
+                "npcReply": "Gunakan “Weyn es-sūq?” untuk bertanya lokasi pasar."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat berjalan santai di Kota Tua Damaskus!",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Afwan! Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Ṣabāḥ el-kheyr!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Pelataran Masjid Umayyah",
+        "Halaman Istana Azm",
+        "Bengkel Kaca Bab Sharqi",
+        "Souk al-Hamidiyah"
+      ],
+      "steps": [
+        {
+          "id": "SYR.route.01",
+          "prompt": "Pos 1 · Masjid bersejarah abad ke-8 apakah yang menjadi pusat arsitektur Kota Tua Damaskus?",
+          "choices": [
+            {
+              "label": "Masjid Agung Umayyah dengan serambi berlengkung dan mosaik kaca.",
+              "correct": true,
+              "reply": "Tepat! Masjid ini bagian penting Situs Warisan Dunia Kota Tua Damaskus 1979."
+            },
+            {
+              "label": "Masjid Hukuru Miskiy.",
+              "correct": false,
+              "reply": "Pusat Kota Tua Damaskus ditandai oleh Masjid Agung Umayyah."
+            }
+          ]
+        },
+        {
+          "id": "SYR.route.02",
+          "prompt": "Pos 2 · Bahan baku utama apakah yang dilebur perajin kaca tradisional Damaskus dalam tungku bata?",
+          "choices": [
+            {
+              "label": "Pecahan kaca bekas daur ulang yang ditiup melalui pipa besi panjang.",
+              "correct": true,
+              "reply": "Benar! Warisan ini masuk daftar Warisan Budaya Takbenda Mendesak UNESCO 2023."
+            },
+            {
+              "label": "Plastik cair sintetis.",
+              "correct": false,
+              "reply": "Perajin Damaskus melebur pecahan kaca bekas lalu meniupnya dengan pipa logam."
+            }
+          ]
+        },
+        {
+          "id": "SYR.route.03",
+          "prompt": "Pos 3 · Apa nama teknik batu bergaris terang-gelap bergantian pada dinding Istana Azm?",
+          "choices": [
+            {
+              "label": "Teknik batu ablaq.",
+              "correct": true,
+              "reply": "Benar! Ablaq menjadi ciri khas arsitektur klasik kawasan Syam."
+            },
+            {
+              "label": "Teknik bannai.",
+              "correct": false,
+              "reply": "Susunan batu bergaris terang-gelap khas Damaskus disebut ablaq."
+            }
+          ]
+        },
+        {
+          "id": "SYR.route.04",
+          "prompt": "Pos 4 · Kata Arab apakah yang diucapkan untuk berterima kasih di pasar maupun bengkel Damaskus?",
+          "choices": [
+            {
+              "label": "“Shukran” (شكراً).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Damaskus selesai untuk paspor Suriah."
+            },
+            {
+              "label": "“Weyn es-sūq?”",
+              "correct": false,
+              "reply": "Gunakan “Shukran” untuk mengucapkan terima kasih."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "دمشق",
+      "title": "Suriah",
+      "city": "Damaskus",
+      "badge": "Suriah · Damaskus"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "SYR.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SYR-ar-01"
+      },
+      {
+        "itemId": "SYR.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SYR-ar-02"
+      },
+      {
+        "itemId": "SYR.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SYR-ar-03"
+      },
+      {
+        "itemId": "SYR.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SYR-ar-04"
+      },
+      {
+        "itemId": "SYR.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SYR-ar-05"
+      },
+      {
+        "itemId": "SYR.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SYR-ar-06"
+      },
+      {
+        "itemId": "SYR.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "SYR-ar-07"
+      },
+      {
+        "itemId": "SYR.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "SYR-ar-08"
+      },
+      {
+        "itemId": "SYR.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SYR-ar-01"
+      },
+      {
+        "itemId": "SYR.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SYR-ar-02"
+      },
+      {
+        "itemId": "SYR.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Masjid Umayyah"
+      },
+      {
+        "itemId": "SYR.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Istana Azm"
+      },
+      {
+        "itemId": "SYR.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Souk al-Hamidiyah"
+      },
+      {
+        "itemId": "SYR.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Ablaq"
+      },
+      {
+        "itemId": "SYR.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tiup kaca Damaskus"
+      },
+      {
+        "itemId": "SYR.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Via Recta"
+      },
+      {
+        "itemId": "SYR.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Sungai Barada"
+      },
+      {
+        "itemId": "SYR.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Pound Suriah"
+      },
+      {
+        "itemId": "SYR.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "SYR.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhaba"
+      },
+      {
+        "itemId": "SYR.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Addēsh hād"
+      },
+      {
+        "itemId": "SYR.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Maʿa s-salāmah"
+      },
+      {
+        "itemId": "SYR.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tiup kaca Damaskus"
+      }
+    ]
+  }
+}

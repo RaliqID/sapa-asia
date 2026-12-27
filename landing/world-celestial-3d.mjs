@@ -110,113 +110,54 @@ void main() {
 }
 `;
 
-/**
- * True 3D World-Space Sun, Moon & Starfield fixed in the 3D scene sky
- * (stays anchored in 3D space when orbiting/panning; animates Sun setting
- * and Moon rising smoothly when toggling Pagi <-> Malam).
- */
-export function createCelestialSystem3D(centerX, centerZ) {
-  const group = new Group();
-  group.name = 'Sapa Asia 3D World-Space Celestial Rig';
-
-  const geometries = [];
-  const materials = [];
-  const textures = [];
-  const trackGeo = g => { geometries.push(g); return g; };
-  const trackMat = m => { materials.push(m); return m; };
-  const trackTex = t => { textures.push(t); return t; };
-
-  // ==============================================================
-  // 1. TRUE 3D SUN (Fixed in world space; arcs down on Malam!)
-  // ==============================================================
+function buildSunRig(trackGeo, trackMat, trackTex) {
   const sunGroup = new Group();
   sunGroup.name = '3D World Sun';
-
-  const sunCoreMat = trackMat(new MeshBasicMaterial({
-    color: '#fffdf2',
-    fog: false,
-    toneMapped: false,
-    transparent: true,
-    opacity: 0.96,
-  }));
+  const sunCoreMat = trackMat(new MeshBasicMaterial({ color: '#fffdf2', fog: false, toneMapped: false, transparent: true, opacity: 0.96 }));
   const sunCore = new Mesh(trackGeo(new SphereGeometry(1.56, 24, 18)), sunCoreMat);
   sunCore.renderOrder = 1;
   sunGroup.add(sunCore);
-
-  const sunInnerTex = trackTex(makeSoftGlowTexture([255, 254, 242], [255, 238, 186], [255, 210, 128], 2.0));
   const sunInnerMat = trackMat(new SpriteMaterial({
-    map: sunInnerTex,
-    transparent: true,
-    opacity: 0.92,
-    depthWrite: false,
-    fog: false,
-    toneMapped: false,
+    map: trackTex(makeSoftGlowTexture([255, 254, 242], [255, 238, 186], [255, 210, 128], 2.0)),
+    transparent: true, opacity: 0.92, depthWrite: false, fog: false, toneMapped: false,
   }));
   const sunInnerHalo = new Sprite(sunInnerMat);
   sunInnerHalo.scale.set(8.4, 8.4, 1);
   sunGroup.add(sunInnerHalo);
-
-  const sunOuterTex = trackTex(makeSoftGlowTexture([255, 244, 206], [255, 218, 146], [255, 190, 108], 2.6));
   const sunOuterMat = trackMat(new SpriteMaterial({
-    map: sunOuterTex,
-    transparent: true,
-    opacity: 0.56,
-    depthWrite: false,
-    fog: false,
-    toneMapped: false,
+    map: trackTex(makeSoftGlowTexture([255, 244, 206], [255, 218, 146], [255, 190, 108], 2.6)),
+    transparent: true, opacity: 0.56, depthWrite: false, fog: false, toneMapped: false,
   }));
   const sunOuterHalo = new Sprite(sunOuterMat);
   sunOuterHalo.scale.set(21.5, 21.5, 1);
   sunGroup.add(sunOuterHalo);
+  return { sunGroup, sunCoreMat, sunInnerMat, sunOuterMat, sunOuterHalo };
+}
 
-  group.add(sunGroup);
-
-  // ==============================================================
-  // 2. TRUE 3D MOON (Textured lunar sphere; rises smoothly on Malam!)
-  // ==============================================================
+function buildMoonAndStarsRig(centerX, centerZ, trackGeo, trackMat, trackTex) {
   const moonGroup = new Group();
   moonGroup.name = '3D World Moon';
-
-  const moonSurfaceTex = trackTex(makeMoonSurfaceTexture());
   const moonMat = trackMat(new MeshStandardMaterial({
-    map: moonSurfaceTex,
-    color: '#e8f1fc',
-    emissive: '#8db4dc',
-    emissiveIntensity: 0.52,
-    roughness: 0.92,
-    metalness: 0.0,
-    fog: false,
-    transparent: true,
-    opacity: 0,
+    map: trackTex(makeMoonSurfaceTexture()), color: '#e8f1fc', emissive: '#8db4dc',
+    emissiveIntensity: 0.52, roughness: 0.92, metalness: 0.0, fog: false, transparent: true, opacity: 0,
   }));
   const moonMesh = new Mesh(trackGeo(new SphereGeometry(1.32, 28, 22)), moonMat);
   moonMesh.renderOrder = 1;
   moonGroup.add(moonMesh);
-
-  const moonGlowTex = trackTex(makeSoftGlowTexture([224, 238, 255], [156, 198, 242], [90, 138, 190], 2.4));
   const moonGlowMat = trackMat(new SpriteMaterial({
-    map: moonGlowTex,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-    fog: false,
-    toneMapped: false,
+    map: trackTex(makeSoftGlowTexture([224, 238, 255], [156, 198, 242], [90, 138, 190], 2.4)),
+    transparent: true, opacity: 0, depthWrite: false, fog: false, toneMapped: false,
   }));
   const moonHalo = new Sprite(moonGlowMat);
   moonHalo.scale.set(8.6, 8.6, 1);
   moonGroup.add(moonHalo);
 
-  group.add(moonGroup);
-
-  // ==============================================================
-  // 3. TRUE 3D NIGHT STARFIELD (World-space sky dome parallax!)
-  // ==============================================================
-  const STAR_COUNT = 160;
-  const starPos = new Float32Array(STAR_COUNT * 3);
-  const starSize = new Float32Array(STAR_COUNT);
-  const starPhase = new Float32Array(STAR_COUNT);
-  for (let i = 0; i < STAR_COUNT; i++) {
-    const theta = (i * 2.399963) % (Math.PI * 2); // golden angle spread
+  const count = 160;
+  const starPos = new Float32Array(count * 3);
+  const starSize = new Float32Array(count);
+  const starPhase = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    const theta = (i * 2.399963) % (Math.PI * 2);
     const radius = 26 + (i % 19) * 1.45;
     starPos[i * 3 + 0] = centerX + Math.cos(theta) * radius;
     starPos[i * 3 + 1] = -2 + ((i * 7) % 17) * 1.35;
@@ -229,102 +170,90 @@ export function createCelestialSystem3D(centerX, centerZ) {
   starGeo.setAttribute('aSize', new BufferAttribute(starSize, 1));
   starGeo.setAttribute('aPhase', new BufferAttribute(starPhase, 1));
   const starMat = trackMat(new ShaderMaterial({
-    vertexShader: STAR_VERT,
-    fragmentShader: STAR_FRAG,
-    uniforms: {
-      uPixelRatio: { value: Math.min(2, window.devicePixelRatio || 1) },
-      uTime: { value: 0 },
-      uOpacity: { value: 0 },
-    },
-    transparent: true,
-    depthWrite: false,
-    fog: false,
+    vertexShader: STAR_VERT, fragmentShader: STAR_FRAG,
+    uniforms: { uPixelRatio: { value: Math.min(2, window.devicePixelRatio || 1) }, uTime: { value: 0 }, uOpacity: { value: 0 } },
+    transparent: true, depthWrite: false, fog: false,
   }));
   const stars = new Points(starGeo, starMat);
   stars.frustumCulled = false;
-  group.add(stars);
+  return { moonGroup, moonMesh, moonMat, moonGlowMat, stars, starMat };
+}
 
-  // ==============================================================
-  // 4. CELESTIAL ARC POSITIONS & SMOOTH SUN-SET / MOON-RISE STATE
-  // ==============================================================
-  const sunHighPos = new Vector3(centerX + 16.4, 2.2, centerZ - 12.2);
-  const sunSetPos = new Vector3(centerX + 22.8, -16.5, centerZ - 16.5);
-  const moonRiseStartPos = new Vector3(centerX + 8.5, -16.5, centerZ - 16.5);
-  const moonHighPos = new Vector3(centerX + 14.0, 2.3, centerZ - 12.2);
+function applyCelestialArc(rig, anchors, colors, nightProgress) {
+  const sunT = MathUtils.smoothstep(nightProgress, 0.0, 0.68);
+  const sunEase = sunT * sunT * (3 - 2 * sunT);
+  rig.sunGroup.position.set(
+    MathUtils.lerp(anchors.sunHighPos.x, anchors.sunSetPos.x, sunEase) + Math.sin(sunEase * Math.PI) * 2.2,
+    MathUtils.lerp(anchors.sunHighPos.y, anchors.sunSetPos.y, sunEase) + Math.sin(sunEase * Math.PI) * 1.4,
+    MathUtils.lerp(anchors.sunHighPos.z, anchors.sunSetPos.z, sunEase),
+  );
+  const sunVis = 1 - MathUtils.smoothstep(nightProgress, 0.42, 0.72);
+  const warmShift = MathUtils.smoothstep(nightProgress, 0.08, 0.55);
+  rig.sunCoreMat.color.copy(colors.daySun).lerp(colors.sunsetSun, warmShift);
+  rig.sunCoreMat.opacity = 0.96 * sunVis;
+  rig.sunInnerMat.color.copy(colors.dayTint).lerp(colors.sunsetTint, warmShift);
+  rig.sunInnerMat.opacity = 0.92 * sunVis;
+  rig.sunOuterMat.color.copy(colors.dayTint).lerp(colors.sunsetTint, warmShift);
+  rig.sunOuterMat.opacity = 0.58 * sunVis;
+  rig.sunGroup.visible = sunVis > 0.01;
 
-  const daySunColor = new Color('#fffdf2');
-  const sunsetSunColor = new Color('#ffb463');
-  const dayInnerTint = new Color('#ffffff');
-  const sunsetInnerTint = new Color('#ff9e52');
+  const moonT = MathUtils.smoothstep(nightProgress, 0.28, 1.0);
+  const moonEase = moonT * moonT * (3 - 2 * moonT);
+  rig.moonGroup.position.set(
+    MathUtils.lerp(anchors.moonRiseStartPos.x, anchors.moonHighPos.x, moonEase) - Math.sin(moonEase * Math.PI) * 1.8,
+    MathUtils.lerp(anchors.moonRiseStartPos.y, anchors.moonHighPos.y, moonEase) + Math.sin(moonEase * Math.PI) * 1.6,
+    MathUtils.lerp(anchors.moonRiseStartPos.z, anchors.moonHighPos.z, moonEase),
+  );
+  const moonVis = MathUtils.smoothstep(nightProgress, 0.30, 0.62);
+  rig.moonMat.opacity = 0.98 * moonVis;
+  rig.moonGlowMat.opacity = 0.78 * moonVis;
+  rig.moonGroup.visible = moonVis > 0.01;
+
+  const starVis = MathUtils.smoothstep(nightProgress, 0.48, 0.92);
+  rig.starMat.uniforms.uOpacity.value = starVis * 0.9;
+  rig.stars.visible = starVis > 0.01;
+}
+
+export function createCelestialSystem3D(centerX, centerZ) {
+  const group = new Group();
+  group.name = 'Sapa Asia 3D World-Space Celestial Rig';
+  const geometries = [], materials = [], textures = [];
+  const trackGeo = g => { geometries.push(g); return g; };
+  const trackMat = m => { materials.push(m); return m; };
+  const trackTex = t => { textures.push(t); return t; };
+
+  const sunRig = buildSunRig(trackGeo, trackMat, trackTex);
+  const nightRig = buildMoonAndStarsRig(centerX, centerZ, trackGeo, trackMat, trackTex);
+  const rig = { ...sunRig, ...nightRig };
+  group.add(rig.sunGroup, rig.moonGroup, rig.stars);
+
+  const anchors = {
+    sunHighPos: new Vector3(centerX + 16.4, 2.2, centerZ - 12.2),
+    sunSetPos: new Vector3(centerX + 22.8, -16.5, centerZ - 16.5),
+    moonRiseStartPos: new Vector3(centerX + 8.5, -16.5, centerZ - 16.5),
+    moonHighPos: new Vector3(centerX + 14.0, 2.3, centerZ - 12.2),
+  };
+  const colors = {
+    daySun: new Color('#fffdf2'), sunsetSun: new Color('#ffb463'),
+    dayTint: new Color('#ffffff'), sunsetTint: new Color('#ff9e52'),
+  };
 
   let elapsed = 0;
-  let nightProgress = 0; // 0 = Pagi, 1 = Malam
-
-  function applyProgress(p) {
-    nightProgress = MathUtils.clamp(p, 0, 1);
-
-    // --- 3D SUN DESCENDING ARC (0.0 -> 0.68) ---
-    const sunT = MathUtils.smoothstep(nightProgress, 0.0, 0.68);
-    const sunEase = sunT * sunT * (3 - 2 * sunT);
-    // Gentle outward arc as the sun dips below the horizon
-    const sunArcX = Math.sin(sunEase * Math.PI) * 2.2;
-    const sunArcY = Math.sin(sunEase * Math.PI) * 1.4;
-    sunGroup.position.set(
-      MathUtils.lerp(sunHighPos.x, sunSetPos.x, sunEase) + sunArcX,
-      MathUtils.lerp(sunHighPos.y, sunSetPos.y, sunEase) + sunArcY,
-      MathUtils.lerp(sunHighPos.z, sunSetPos.z, sunEase),
-    );
-    const sunVis = 1 - MathUtils.smoothstep(nightProgress, 0.42, 0.72);
-    const warmShift = MathUtils.smoothstep(nightProgress, 0.08, 0.55);
-    sunCoreMat.color.copy(daySunColor).lerp(sunsetSunColor, warmShift);
-    sunCoreMat.opacity = 0.96 * sunVis;
-    sunInnerMat.color.copy(dayInnerTint).lerp(sunsetInnerTint, warmShift);
-    sunInnerMat.opacity = 0.92 * sunVis;
-    sunOuterMat.color.copy(dayInnerTint).lerp(sunsetInnerTint, warmShift);
-    sunOuterMat.opacity = 0.58 * sunVis;
-    sunGroup.visible = sunVis > 0.01;
-
-    // --- 3D MOON ASCENDING ARC (0.28 -> 1.0) ---
-    const moonT = MathUtils.smoothstep(nightProgress, 0.28, 1.0);
-    const moonEase = moonT * moonT * (3 - 2 * moonT);
-    const moonArcX = -Math.sin(moonEase * Math.PI) * 1.8;
-    const moonArcY = Math.sin(moonEase * Math.PI) * 1.6;
-    moonGroup.position.set(
-      MathUtils.lerp(moonRiseStartPos.x, moonHighPos.x, moonEase) + moonArcX,
-      MathUtils.lerp(moonRiseStartPos.y, moonHighPos.y, moonEase) + moonArcY,
-      MathUtils.lerp(moonRiseStartPos.z, moonHighPos.z, moonEase),
-    );
-    const moonVis = MathUtils.smoothstep(nightProgress, 0.30, 0.62);
-    moonMat.opacity = 0.98 * moonVis;
-    moonGlowMat.opacity = 0.78 * moonVis;
-    moonGroup.visible = moonVis > 0.01;
-
-    // --- 3D STARS ---
-    const starVis = MathUtils.smoothstep(nightProgress, 0.48, 0.92);
-    starMat.uniforms.uOpacity.value = starVis * 0.9;
-    stars.visible = starVis > 0.01;
-  }
-
+  const applyProgress = p => applyCelestialArc(rig, anchors, colors, MathUtils.clamp(p, 0, 1));
   applyProgress(0);
 
   return {
     group,
     setProgress: applyProgress,
-    getSunPosition(target) {
-      return target.copy(sunGroup.position);
-    },
-    getMoonPosition(target) {
-      return target.copy(moonGroup.position);
-    },
+    getSunPosition: target => target.copy(rig.sunGroup.position),
+    getMoonPosition: target => target.copy(rig.moonGroup.position),
     update(dt) {
       elapsed += Math.min(0.06, dt);
-      starMat.uniforms.uTime.value = elapsed;
-      starMat.uniforms.uPixelRatio.value = Math.min(2, window.devicePixelRatio || 1);
-      // Gentle slow axial rotation of the 3D moon
-      moonMesh.rotation.y = elapsed * 0.055;
-      // Subtle atmospheric solar breath
+      rig.starMat.uniforms.uTime.value = elapsed;
+      rig.starMat.uniforms.uPixelRatio.value = Math.min(2, window.devicePixelRatio || 1);
+      rig.moonMesh.rotation.y = elapsed * 0.055;
       const breath = 1 + Math.sin(elapsed * 1.2) * 0.03;
-      sunOuterHalo.scale.set(21.5 * breath, 21.5 * breath, 1);
+      rig.sunOuterHalo.scale.set(21.5 * breath, 21.5 * breath, 1);
     },
     dispose() {
       for (const t of textures) t.dispose();

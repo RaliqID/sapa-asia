@@ -1,0 +1,1046 @@
+{
+  "schemaVersion": 1,
+  "id": "PHL",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "University of the Philippines School of Urban and Regional Planning — SPRING",
+      "url": "https://surp.upd.edu.ph/spring.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "CIEE — Philippines: CultureGrams Orientation Guide",
+      "url": "https://www.ciee.org/sites/default/files/documents/hsib-orientation/philippines.pdf",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO World Heritage Centre — Historic City of Vigan",
+      "url": "https://whc.unesco.org/en/list/502/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "National Museum of the Philippines — Stoneware Jars",
+      "url": "https://www.nationalmuseum.gov.ph/2022/02/01/18444/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Tagalog.com — Tulong",
+      "url": "https://www.tagalog.com/dictionary/tulong",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Nations Online Project — Philippines",
+      "url": "https://www.nationsonline.org/oneworld/philippines.htm",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "PHL-fil-01",
+      "script": "Magandang umaga po!",
+      "reading": "Magandang umaga po!",
+      "meaning": "Selamat pagi (sopan)",
+      "useWhen": "Menyapa penjaga toko atau petugas pada pagi hari.",
+      "lang": "fil",
+      "readingLang": "fil-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Magandang umaga po! Good morning! Greeting"
+    },
+    {
+      "id": "PHL-fil-02",
+      "script": "Hello, kamusta po kayo?",
+      "reading": "Hello, kamusta po kayo?",
+      "meaning": "Halo, apa kabar?",
+      "useWhen": "Menyapa orang dewasa atau petugas dengan hormat.",
+      "lang": "fil",
+      "readingLang": "fil-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Hello, kamusta po kayo? Hello, how are you? Greeting"
+    },
+    {
+      "id": "PHL-fil-03",
+      "script": "Salamat po!",
+      "reading": "Salamat po!",
+      "meaning": "Terima kasih (sopan)",
+      "useWhen": "Setelah dibantu atau menerima sesuatu.",
+      "lang": "fil",
+      "readingLang": "fil-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Salamat po! Thank you! Expressing thanks"
+    },
+    {
+      "id": "PHL-fil-04",
+      "script": "Sorry po, pasensya na po!",
+      "reading": "Sorry po, pasensya na po!",
+      "meaning": "Maaf, mohon sabar",
+      "useWhen": "Menyela pembicaraan atau mengakui kesalahan kecil.",
+      "lang": "fil",
+      "readingLang": "fil-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Sorry po, pasensya na po! Sorry, please bear with me."
+    },
+    {
+      "id": "PHL-fil-05",
+      "script": "Saan po ang ___?",
+      "reading": "Saan po ang ___?",
+      "meaning": "Di mana ___?",
+      "useWhen": "Menanyakan letak lokasi kepada petugas.",
+      "lang": "fil",
+      "readingLang": "fil-Latn",
+      "register": "sopan",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Saan po ang ___? Where is the ___?"
+    },
+    {
+      "id": "PHL-fil-06",
+      "script": "Magkano po ito?",
+      "reading": "Magkano po ito?",
+      "meaning": "Berapa harganya ini?",
+      "useWhen": "Menanyakan harga barang di kedai atau pasar.",
+      "lang": "fil",
+      "readingLang": "fil-Latn",
+      "register": "sopan",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Magkano po ito? How much is this?"
+    },
+    {
+      "id": "PHL-fil-07",
+      "script": "Pakiabot po.",
+      "reading": "Pakiabot po.",
+      "meaning": "Tolong ulurkan, ya",
+      "useWhen": "Meminta orang lain mengulurkan barang.",
+      "lang": "fil",
+      "readingLang": "fil-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "Pakiabot po. Please pass this to me."
+    },
+    {
+      "id": "PHL-fil-08",
+      "script": "Tulong!",
+      "reading": "Tulong!",
+      "meaning": "Tolong!",
+      "useWhen": "Saat membutuhkan pertolongan segera di tempat umum.",
+      "lang": "fil",
+      "readingLang": "fil-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d5",
+      "sourceQuote": "2 [interjection] Help!"
+    },
+    {
+      "id": "PHL-fil-09",
+      "script": "Paalam po!",
+      "reading": "Paalam po!",
+      "meaning": "Selamat tinggal (sopan)",
+      "useWhen": "Berpamitan kepada petugas atau penjaga toko.",
+      "lang": "fil",
+      "readingLang": "fil-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Paalam po! Goodbye! Saying goodbye"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "PHL.etq.01",
+      "situation": "Berbicara dengan orang yang lebih tua atau dihormati.",
+      "do": "Sisipkan po dan opo untuk menunjukkan rasa hormat.",
+      "dont": "Berbicara tanpa partikel hormat kepada orang yang lebih tua.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Filipinos commonly use po (a marker used to show respect) and opo (polite form of \"yes\") in their speech."
+    },
+    {
+      "id": "PHL.etq.02",
+      "situation": "Menanggapi sapaan teman atau kenalan.",
+      "do": "Angkat alis sebagai tanda halo atau ya.",
+      "dont": "Mengabaikan sapaan verbal yang ditujukan kepadamu.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Raising the eyebrows can mean \"hello\" or \"yes.\""
+    },
+    {
+      "id": "PHL.etq.03",
+      "situation": "Menunjuk arah di keramaian.",
+      "do": "Tunjuk dengan gerakan bibir atau dagu.",
+      "dont": "Menunjuk orang dengan telunjuk.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Filipinos often point by puckering the lips."
+    },
+    {
+      "id": "PHL.etq.04",
+      "situation": "Berkunjung ke rumah warga di kota.",
+      "do": "Kabari tuan rumah lebih dulu sebelum datang.",
+      "dont": "Datang tanpa kabar seperti kebiasaan di desa.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "Rural visits are often unannounced, but urban visits are less frequent and more planned."
+    },
+    {
+      "id": "PHL.etq.05",
+      "situation": "Bertamu ke rumah warga untuk pertama kali.",
+      "do": "Anggap kunjungan itu sendiri sebagai hadiah; bawa pasalubong kecil bila baru pulang jauh.",
+      "dont": "Merasa wajib membawa hadiah mahal saat berkunjung biasa.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "Guests do not typically take gifts, since the visit itself is considered a gift."
+    },
+    {
+      "id": "PHL.etq.06",
+      "situation": "Makan bersama di meja keluarga.",
+      "do": "Gunakan sendok dan garpu, lalu dorong makanan ke sendok dengan punggung garpu.",
+      "dont": "Menganggap tangan sebagai alat makan utama di kota.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Spoons and forks are the most common utensils."
+    },
+    {
+      "id": "PHL.etq.07",
+      "situation": "Makan di rumah tuan rumah sebagai tamu.",
+      "do": "Tunggu sampai tamu mencoba makanan lebih dulu sebelum semua ikut makan.",
+      "dont": "Meninggalkan meja sebelum semua orang selesai makan.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "No one eats until after the guest has had a bite or two."
+    },
+    {
+      "id": "PHL.etq.08",
+      "situation": "Tuan rumah menawarkan minuman atau makanan.",
+      "do": "Terima tawaran dengan sopan; tolak hanya karena alasan kesehatan.",
+      "dont": "Menolak semua tawaran tanpa penjelasan.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Refusing any offers is impolite, except for health reasons."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Vigan",
+      "script": "Vigan",
+      "reading": "Vigan",
+      "meaning": "Kota bersejarah di Ilocos Sur",
+      "note": "Diinskiripsi UNESCO sebagai Situs Warisan Dunia pada 1999.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Calle Crisologo",
+      "script": "Calle Crisologo",
+      "reading": "Calle Crisologo",
+      "meaning": "Jalan berbatu di pusat kota lama Vigan",
+      "note": "Deretan rumah tua dan pertokoan menghadap jalan ini.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Plaza Salcedo",
+      "script": "Plaza Salcedo",
+      "reading": "Plaza Salcedo",
+      "meaning": "Alun-alun dekat katedral Vigan",
+      "note": "Bagian dari ruang terbuka L-shaped kota lama.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Mestizo district",
+      "script": "Mestizo district",
+      "reading": "Mestizo district",
+      "meaning": "Distrik pusat sejarah Vigan",
+      "note": "Dihuni keluarga campuran Tionghoa-Ilocano.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Abra River",
+      "script": "Abra River",
+      "reading": "Abra River",
+      "meaning": "Sungai di delta tempat Vigan berdiri",
+      "note": "Vigan terletak di delta Sungai Abra, Luzon.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Ilocos Sur",
+      "script": "Ilocos Sur",
+      "reading": "Ilocos Sur",
+      "meaning": "Provinsi tempat Vigan berada",
+      "note": "Terletak di pesisir barat laut Luzon.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "burnay",
+      "script": "burnay",
+      "reading": "burnay",
+      "meaning": "Guci batu khas Vigan dari tanah liat",
+      "note": "Teknologinya dibawa pendatang Tionghoa ke perajin lokal.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "stoneware",
+      "script": "stoneware",
+      "reading": "stoneware",
+      "meaning": "Tembikar batu hasil pembakaran suhu tinggi",
+      "note": "Ditemukan tersebar di provinsi Filipina.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "kiln",
+      "script": "kiln",
+      "reading": "kiln",
+      "meaning": "Tungku pembakaran keramik",
+      "note": "Keramik Tiongkok selatan diproduksi untuk pasar internasional.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Ifugao",
+      "script": "Ifugao",
+      "reading": "Ifugao",
+      "meaning": "Kelompok etnolinguistik di Filipina utara",
+      "note": "Menyimpan guci Tiongkok sebagai properti berharga.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Tagbanua",
+      "script": "Tagbanua",
+      "reading": "Tagbanua",
+      "meaning": "Kelompok etnolinguistik di Filipina",
+      "note": "Guci Tiongkok termasuk properti berharga mereka.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "po",
+      "script": "po",
+      "reading": "po",
+      "meaning": "Partikel hormat dalam bahasa Filipino",
+      "note": "Ditambahkan ke ucapan untuk menunjukkan penghormatan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "opo",
+      "script": "opo",
+      "reading": "opo",
+      "meaning": "Bentuk hormat untuk kata ya",
+      "note": "Dipakai sebagai padanan sopan dari oo.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "salamat",
+      "script": "salamat",
+      "reading": "salamat",
+      "meaning": "Ungkapan terima kasih",
+      "note": "Ditambah po menjadi Salamat po! untuk sapaan hormat.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "tulong",
+      "script": "tulong",
+      "reading": "tulong",
+      "meaning": "Kata untuk meminta pertolongan",
+      "note": "Tagalog.com mencatatnya sebagai interjeksi Help!.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "PHL.listen.01",
+        "script": "Magandang umaga po!",
+        "reading": "Magandang umaga po!",
+        "meaning": "Selamat pagi (sopan)",
+        "lang": "fil-PH",
+        "prompt": "Ungkapan mana yang berarti sapaan pagi dengan hormat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Magandang umaga po!",
+            "reading": "Magandang umaga po!"
+          },
+          {
+            "id": "b",
+            "text": "Magandang gabi po!",
+            "reading": "Magandang gabi po!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Panduan UP memasangkan Magandang umaga po! dengan Good morning! Greeting.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PHL.listen.02",
+        "script": "Hello, kamusta po kayo?",
+        "reading": "Hello, kamusta po kayo?",
+        "meaning": "Halo, apa kabar?",
+        "lang": "fil-PH",
+        "prompt": "Ungkapan mana untuk menanyakan kabar dengan hormat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Salamat po!",
+            "reading": "Salamat po!"
+          },
+          {
+            "id": "b",
+            "text": "Hello, kamusta po kayo?",
+            "reading": "Hello, kamusta po kayo?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Panduan UP memasangkan Hello, kamusta po kayo? dengan Hello, how are you? Greeting.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PHL.listen.03",
+        "script": "Salamat po!",
+        "reading": "Salamat po!",
+        "meaning": "Terima kasih (sopan)",
+        "lang": "fil-PH",
+        "prompt": "Ungkapan mana yang dipakai setelah dibantu?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Salamat po!",
+            "reading": "Salamat po!"
+          },
+          {
+            "id": "b",
+            "text": "Pakiabot po.",
+            "reading": "Pakiabot po."
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Panduan UP memasangkan Salamat po! dengan Thank you! Expressing thanks.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PHL.listen.04",
+        "script": "Sorry po, pasensya na po!",
+        "reading": "Sorry po, pasensya na po!",
+        "meaning": "Maaf, mohon sabar",
+        "lang": "fil-PH",
+        "prompt": "Ungkapan mana untuk meminta maaf atau kesabaran?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tulong!",
+            "reading": "Tulong!"
+          },
+          {
+            "id": "b",
+            "text": "Sorry po, pasensya na po!",
+            "reading": "Sorry po, pasensya na po!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Panduan UP memasangkan Sorry po, pasensya na po! dengan Sorry, please bear with me.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PHL.listen.05",
+        "script": "Saan po ang ___?",
+        "reading": "Saan po ang ___?",
+        "meaning": "Di mana ___?",
+        "lang": "fil-PH",
+        "prompt": "Ungkapan mana untuk menanyakan letak suatu tempat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Saan po ang ___?",
+            "reading": "Saan po ang ___?"
+          },
+          {
+            "id": "b",
+            "text": "Magkano po ito?",
+            "reading": "Magkano po ito?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Panduan UP memasangkan Saan po ang ___? dengan Where is the ___?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PHL.listen.06",
+        "script": "Magkano po ito?",
+        "reading": "Magkano po ito?",
+        "meaning": "Berapa harganya ini?",
+        "lang": "fil-PH",
+        "prompt": "Ungkapan mana untuk menanyakan harga barang?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Paalam po!",
+            "reading": "Paalam po!"
+          },
+          {
+            "id": "b",
+            "text": "Magkano po ito?",
+            "reading": "Magkano po ito?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Panduan UP memasangkan Magkano po ito? dengan How much is this?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PHL.listen.07",
+        "script": "Pakiabot po.",
+        "reading": "Pakiabot po.",
+        "meaning": "Tolong ulurkan, ya",
+        "lang": "fil-PH",
+        "prompt": "Ungkapan mana untuk meminta orang mengulurkan barang?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pakiabot po.",
+            "reading": "Pakiabot po."
+          },
+          {
+            "id": "b",
+            "text": "Salamat po!",
+            "reading": "Salamat po!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Panduan UP memasangkan Pakiabot po. dengan Please pass this to me.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PHL.listen.08",
+        "script": "Tulong!",
+        "reading": "Tulong!",
+        "meaning": "Tolong!",
+        "lang": "fil-PH",
+        "prompt": "Ungkapan mana untuk meminta pertolongan saat darurat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Paalam po!",
+            "reading": "Paalam po!"
+          },
+          {
+            "id": "b",
+            "text": "Tulong!",
+            "reading": "Tulong!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Tagalog.com mencatat tulong sebagai interjeksi Help!.",
+        "sourceId": "d5"
+      }
+    ],
+    "build": [
+      {
+        "id": "PHL.build.01",
+        "meaning": "Magandang umaga, kamusta po kayo?",
+        "speakText": "Magandang umaga, kamusta po kayo?",
+        "speakLang": "fil-PH",
+        "answerOrder": [
+          "Magandang umaga,",
+          "kamusta po",
+          "kayo?"
+        ],
+        "tiles": [
+          {
+            "id": "PHL.build.01.t1",
+            "text": "kamusta po",
+            "gloss": "apa kabar (hormat)"
+          },
+          {
+            "id": "PHL.build.01.t2",
+            "text": "kayo?",
+            "gloss": "Anda (jamak hormat)"
+          },
+          {
+            "id": "PHL.build.01.t3",
+            "text": "Magandang umaga,",
+            "gloss": "selamat pagi,"
+          }
+        ]
+      },
+      {
+        "id": "PHL.build.02",
+        "meaning": "Permisi, di mana kamar kecil?",
+        "speakText": "Saan po ang CR?",
+        "speakLang": "fil-PH",
+        "answerOrder": [
+          "Saan po",
+          "ang",
+          "CR?"
+        ],
+        "tiles": [
+          {
+            "id": "PHL.build.02.t1",
+            "text": "ang",
+            "gloss": "kata sandang penunjuk"
+          },
+          {
+            "id": "PHL.build.02.t2",
+            "text": "CR?",
+            "gloss": "kamar kecil"
+          },
+          {
+            "id": "PHL.build.02.t3",
+            "text": "Saan po",
+            "gloss": "di mana (hormat)"
+          }
+        ]
+      },
+      {
+        "id": "PHL.build.03",
+        "meaning": "Berapa harganya ini?",
+        "speakText": "Magkano po ito?",
+        "speakLang": "fil-PH",
+        "answerOrder": [
+          "Magkano",
+          "po",
+          "ito?"
+        ],
+        "tiles": [
+          {
+            "id": "PHL.build.03.t1",
+            "text": "po",
+            "gloss": "partikel hormat"
+          },
+          {
+            "id": "PHL.build.03.t2",
+            "text": "ito?",
+            "gloss": "ini"
+          },
+          {
+            "id": "PHL.build.03.t3",
+            "text": "Magkano",
+            "gloss": "berapa harga"
+          }
+        ]
+      },
+      {
+        "id": "PHL.build.04",
+        "meaning": "Tolong ulurkan, terima kasih!",
+        "speakText": "Pakiabot po, salamat po!",
+        "speakLang": "fil-PH",
+        "answerOrder": [
+          "Pakiabot po,",
+          "salamat",
+          "po!"
+        ],
+        "tiles": [
+          {
+            "id": "PHL.build.04.t1",
+            "text": "salamat",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "PHL.build.04.t2",
+            "text": "Pakiabot po,",
+            "gloss": "tolong ulurkan"
+          },
+          {
+            "id": "PHL.build.04.t3",
+            "text": "po!",
+            "gloss": "partikel hormat"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "PHL.dlg.01",
+        "setting": "Kedai suvenir di Calle Crisologo, Vigan",
+        "npcName": "Penjaga Toko Suvenir",
+        "lead": "Sapa penjaga toko dengan sopan, tanyakan harga, lalu berterima kasih sebelum pergi.",
+        "turns": [
+          {
+            "npcLine": "Magandang umaga po! Ada yang bisa dibantu?",
+            "hint": "Balas sapaan pagi dengan hormat.",
+            "choices": [
+              {
+                "label": "“Magandang umaga po! Magkano po ito?”",
+                "correct": true,
+                "npcReply": "Penjaga toko menyebut harga suvenir itu."
+              },
+              {
+                "label": "“Tulong!”",
+                "correct": false,
+                "npcReply": "Itu terdengar seperti darurat; balas sapaan pagi lalu tanyakan harga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini suvenir buatan Vigan. Ada lagi yang dicari?",
+            "hint": "Minta tolong diambilkan barang dengan sopan.",
+            "choices": [
+              {
+                "label": "“Pakiabot po.”",
+                "correct": true,
+                "npcReply": "Penjaga mengulurkan barang yang diminta."
+              },
+              {
+                "label": "“Saan po ang ___?”",
+                "correct": false,
+                "npcReply": "Gunakan “Pakiabot po.” untuk meminta tolong mengulurkan barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah mampir.",
+            "hint": "Tutup percakapan dengan terima kasih atau salam perpisahan.",
+            "choices": [
+              {
+                "label": "“Salamat po! Paalam po!”",
+                "correct": true,
+                "npcReply": "Penjaga tersenyum dan mengangguk."
+              },
+              {
+                "label": "Pergi tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Tutup percakapan dengan “Salamat po!” atau “Paalam po!”."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "PHL.dlg.02",
+        "setting": "Pos informasi Plaza Salcedo, Vigan",
+        "npcName": "Petugas Pos Informasi",
+        "lead": "Sapa petugas, tanyakan arah, lalu berpamitan dengan sopan.",
+        "turns": [
+          {
+            "npcLine": "Magandang umaga po! Ada yang bisa saya bantu?",
+            "hint": "Sapa dengan hormat lalu tanyakan arah.",
+            "choices": [
+              {
+                "label": "“Magandang umaga po! Saan po ang Plaza Salcedo?”",
+                "correct": true,
+                "npcReply": "Petugas menunjuk arah menuju plaza."
+              },
+              {
+                "label": "“Magkano po ito?”",
+                "correct": false,
+                "npcReply": "Itu pertanyaan harga; tanyakan lokasi dengan “Saan po ang ___?”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Plaza Salcedo ada di sebelah katedral.",
+            "hint": "Tanggapi dengan terima kasih.",
+            "choices": [
+              {
+                "label": "“Salamat po!”",
+                "correct": true,
+                "npcReply": "Petugas mengangguk sopan."
+              },
+              {
+                "label": "“Tulong!”",
+                "correct": false,
+                "npcReply": "Gunakan “Salamat po!” setelah dibantu."
+              }
+            ]
+          },
+          {
+            "npcLine": "Apakah ada lagi yang bisa dibantu?",
+            "hint": "Pamit dengan sopan.",
+            "choices": [
+              {
+                "label": "“Tidak po, paalam po!”",
+                "correct": true,
+                "npcReply": "Petugas membalas salam perpisahan."
+              },
+              {
+                "label": "Langsung pergi diam-diam.",
+                "correct": false,
+                "npcReply": "Ucapkan “Paalam po!” sebelum pergi."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Calle Crisologo",
+        "Plaza Salcedo",
+        "Pagburnayan"
+      ],
+      "steps": [
+        {
+          "id": "PHL.route.01",
+          "prompt": "Pos 1 · Nara tiba di Calle Crisologo. Apa langkah pertama sebelum bertanya?",
+          "choices": [
+            {
+              "label": "Menyapa penjaga toko dengan “Magandang umaga po!”",
+              "correct": true,
+              "reply": "Penjaga toko membalas sapaan dengan ramah."
+            },
+            {
+              "label": "Langsung menanyakan harga tanpa menyapa.",
+              "correct": false,
+              "reply": "Awali dengan “Magandang umaga po!” agar percakapan terdengar sopan."
+            }
+          ]
+        },
+        {
+          "id": "PHL.route.02",
+          "prompt": "Pos 2 · Nara mencari Plaza Salcedo. Apa yang sebaiknya dikatakan?",
+          "choices": [
+            {
+              "label": "“Saan po ang Plaza Salcedo?”",
+              "correct": true,
+              "reply": "Petugas menunjukkan arah ke Plaza Salcedo."
+            },
+            {
+              "label": "“Plaza Salcedo di mana?” tanpa po.",
+              "correct": false,
+              "reply": "Gunakan “Saan po ang ___?” agar terdengar hormat."
+            }
+          ]
+        },
+        {
+          "id": "PHL.route.03",
+          "prompt": "Pos 3 · Di kedai suvenir, Nara ingin tahu harga satu barang.",
+          "choices": [
+            {
+              "label": "“Magkano po ito?”",
+              "correct": true,
+              "reply": "Penjaga menyebut harga barang itu."
+            },
+            {
+              "label": "“Tulong!”",
+              "correct": false,
+              "reply": "Tanyakan harga dengan “Magkano po ito?”, bukan seruan darurat."
+            }
+          ]
+        },
+        {
+          "id": "PHL.route.04",
+          "prompt": "Pos 4 · Nara selesai melihat bengkel burnay dan hendak pulang. Apa penutupnya?",
+          "choices": [
+            {
+              "label": "“Salamat po! Paalam po!”",
+              "correct": true,
+              "reply": "Nara mendapat cap dan berpamitan dengan sopan."
+            },
+            {
+              "label": "Pergi tanpa berkata apa-apa.",
+              "correct": false,
+              "reply": "Tutup kunjungan dengan “Salamat po!” dan “Paalam po!”."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "PH",
+      "title": "Filipina",
+      "city": "Vigan, Ilocos Sur",
+      "badge": "Filipina · Vigan"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "PHL.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Vigan"
+      },
+      {
+        "itemId": "PHL.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Calle Crisologo"
+      },
+      {
+        "itemId": "PHL.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Plaza Salcedo"
+      },
+      {
+        "itemId": "PHL.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Mestizo district"
+      },
+      {
+        "itemId": "PHL.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Abra River"
+      },
+      {
+        "itemId": "PHL.rev.06",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Ilocos Sur"
+      },
+      {
+        "itemId": "PHL.rev.07",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "burnay"
+      },
+      {
+        "itemId": "PHL.rev.08",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "stoneware"
+      },
+      {
+        "itemId": "PHL.rev.09",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "kiln"
+      },
+      {
+        "itemId": "PHL.rev.10",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Ifugao"
+      },
+      {
+        "itemId": "PHL.rev.11",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tagbanua"
+      },
+      {
+        "itemId": "PHL.rev.12",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "stoneware"
+      },
+      {
+        "itemId": "PHL.rev.13",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PHL-fil-01"
+      },
+      {
+        "itemId": "PHL.rev.14",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PHL-fil-03"
+      },
+      {
+        "itemId": "PHL.rev.15",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PHL-fil-05"
+      },
+      {
+        "itemId": "PHL.rev.16",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PHL-fil-06"
+      },
+      {
+        "itemId": "PHL.rev.17",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PHL-fil-02"
+      },
+      {
+        "itemId": "PHL.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PHL-fil-07"
+      },
+      {
+        "itemId": "PHL.rev.19",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PHL-fil-08"
+      },
+      {
+        "itemId": "PHL.rev.20",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "po"
+      },
+      {
+        "itemId": "PHL.rev.21",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "opo"
+      },
+      {
+        "itemId": "PHL.rev.22",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "salamat"
+      },
+      {
+        "itemId": "PHL.rev.23",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PHL-fil-09"
+      },
+      {
+        "itemId": "PHL.rev.24",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "tulong"
+      }
+    ]
+  }
+}

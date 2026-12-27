@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "GEO",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Georgia National Tourism Administration — Useful Phrases",
+      "url": "https://georgia.travel/coming-to-georgia/useful-phrases",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Historical Monuments of Mtskheta",
+      "url": "https://whc.unesco.org/en/list/708/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Traditional Qvevri Method",
+      "url": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Georgian Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Georgian_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Geostat Georgia — 2025 Statistical Report",
+      "url": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Georgia",
+      "url": "https://data.un.org/legacy/en/iso/ge.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "GEO-ka-01",
+      "script": "გამარჯობა",
+      "reading": "Gamarjoba",
+      "meaning": "Halo",
+      "useWhen": "Menyapa penjual di pasar Tbilisi atau warga Georgia kapan saja.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "გამარჯობა (Gamarjoba) = Hello."
+    },
+    {
+      "id": "GEO-ka-02",
+      "script": "დილა მშვიდობისა",
+      "reading": "Dila mshvidobisa",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa tuan rumah atau pemandu pada pagi hari.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "დილა მშვიდობისა (Dila mshvidobisa) = Good morning."
+    },
+    {
+      "id": "GEO-ka-03",
+      "script": "მადლობა",
+      "reading": "Madloba",
+      "meaning": "Terima kasih",
+      "useWhen": "Mengucapkan terima kasih setelah dibantu atau disajikan makanan.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "მადლობა (Madloba) = Thank you."
+    },
+    {
+      "id": "GEO-ka-04",
+      "script": "უკაცრავად",
+      "reading": "Ukatsravad",
+      "meaning": "Permisi atau maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "უკაცრავად (Ukatsravad) = Excuse me / Sorry."
+    },
+    {
+      "id": "GEO-ka-05",
+      "script": "სად არის ბაზარი?",
+      "reading": "Sad aris bazari?",
+      "meaning": "Di mana pasar berada?",
+      "useWhen": "Menanyakan letak pasar tradisional, katedral, atau stasiun.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "სად არის...? (Sad aris...?) = Where is...?"
+    },
+    {
+      "id": "GEO-ka-06",
+      "script": "რა ღირს?",
+      "reading": "Ra ghirs?",
+      "meaning": "Berapa harganya?",
+      "useWhen": "Menanyakan harga roti khachapuri, churchkhela, atau suvenir.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "რა ღირს? (Ra ghirs?) = How much does it cost?"
+    },
+    {
+      "id": "GEO-ka-07",
+      "script": "დამეხმარეთ, გთხოვთ!",
+      "reading": "Damekhmaret, gtkhovt!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan sopan dalam situasi mendesak.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "დამეხმარეთ (Damekhmaret) = Help me!"
+    },
+    {
+      "id": "GEO-ka-08",
+      "script": "ნახვამდის",
+      "reading": "Nakhvamdis",
+      "meaning": "Sampai jumpa",
+      "useWhen": "Berpamitan sopan setelah kunjungan atau selesai berbelanja.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "ნახვამდის (Nakhvamdis) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "GEO-etq-01",
+      "situation": "Memasuki Katedral Svetitskhoveli dan Biara Jvari",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut; pria melepas topi dan wanita memakai selendang di ruang ibadah bila disediakan.",
+      "dont": "Memotret di dekat upacara ibadah berlangsung atau berbicara keras di dalam katedral.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Dress modestly and keep quiet inside historic churches at Mtskheta."
+    },
+    {
+      "id": "GEO-etq-02",
+      "situation": "Menghadiri jamuan makan bersama (supra) di Georgia",
+      "do": "Dengarkan ucapan syukur atau doa persahabatan pemimpin jamuan (tamada) dengan penuh perhatian sebelum menikmati hidangan.",
+      "dont": "Memotong ucapan tamada saat jamuan berlangsung.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Listen respectfully when the tamada delivers toasts at a Georgian supra table."
+    },
+    {
+      "id": "GEO-etq-03",
+      "situation": "Menyantap pangsit kuah khinkali",
+      "do": "Pegang ujung adonan atas khinkali dengan tangan, gigit sedikit untuk menyeruput kuahnya, dan tinggalkan bonggol adonan di piring.",
+      "dont": "Menusuk khinkali memakai pisau dan garpu karena kuah hangatnya akan tumpah.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "Eat khinkali by hand from the top knot so the savoury broth is not lost."
+    },
+    {
+      "id": "GEO-etq-04",
+      "situation": "Bertamu ke rumah warga Georgia",
+      "do": "Sambut keramahan tuan rumah dengan tulus karena pepatah Georgia menyebut tamu sebagai anugerah Tuhan.",
+      "dont": "Menolak seluruh hidangan di meja secara kaku.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Georgian hospitality treats guests as a blessing; accept offerings warmly."
+    },
+    {
+      "id": "GEO-etq-05",
+      "situation": "Menyapa pedagang dan warga di pasar Tbilisi",
+      "do": "Buka dengan “Gamarjoba” dan minta izin sebelum memotret perajin tembikar atau pedagang.",
+      "dont": "Langsung menawar kasar tanpa menyapa terlebih dahulu.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Begin market interactions warmly with Gamarjoba."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Mtskheta",
+      "script": "მცხეთა",
+      "reading": "Mts-khe-ta",
+      "meaning": "Ibu kota kuno Georgia di pertemuan Sungai Aragvi dan Mtkvari",
+      "note": "Monumen bersejarahnya masuk Warisan Dunia UNESCO sejak 1994.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Svetitskhoveli",
+      "script": "სვეტიცხოველი",
+      "reading": "Sve-tit-skho-ve-li",
+      "meaning": "Katedral batu abad ke-11 berkubah kerucut di pusat Mtskheta",
+      "note": "Menjadi teladan klasik arsitektur gereja Georgia.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Biara Jvari",
+      "script": "ჯვრის მონასტერი",
+      "reading": "Jva-ri",
+      "meaning": "Gereja batu abad ke-6 di puncak bukit menghadap pertemuan dua sungai",
+      "note": "Titik pandang terbaik melihat lanskap kota tua Mtskheta.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Qvevri",
+      "script": "ქვევრი",
+      "reading": "Qvev-ri",
+      "meaning": "Tempayan tanah liat lonjong yang ditanam di tanah untuk fermentasi alami",
+      "note": "Metode tradisionalnya diakui UNESCO sebagai Warisan Takbenda 2013.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Marani",
+      "script": "მარანი",
+      "reading": "Ma-ra-ni",
+      "meaning": "Ruang bawah tanah keluarga tempat menanam tempayan qvevri",
+      "note": "Menjaga suhu fermentasi tetap sejuk dan stabil sepanjang tahun.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Supra",
+      "script": "სუფრა",
+      "reading": "Su-pra",
+      "meaning": "Jamuan makan bersama khas Georgia dengan ragam hidangan dan cerita",
+      "note": "Dipimpin secara hangat oleh seorang pemandu acara bernama tamada.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Khachapuri",
+      "script": "ხაჭაპური",
+      "reading": "Kha-cha-pu-ri",
+      "meaning": "Roti panggang hangat berisi lelehan keju lokal khas kuliner Georgia",
+      "note": "Setiap wilayah memiliki bentuk khas seperti bentuk perahu dari Adjara.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Mkhedruli",
+      "script": "მხედრული",
+      "reading": "Mkhe-dru-li",
+      "meaning": "Alfabet melengkung modern bahasa Georgia dengan 33 huruf",
+      "note": "Tradisi tiga aksara Georgia diakui sebagai warisan budaya tulis UNESCO.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Lari",
+      "script": "ლარი",
+      "reading": "La-ri",
+      "meaning": "Mata uang resmi Georgia berkode ISO GEL",
+      "note": "Tercatat dalam laporan resmi Geostat 2025.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Gamarjoba",
+      "script": "გამარჯობა",
+      "reading": "Ga-mar-jo-ba",
+      "meaning": "Sapaan sopan bahasa Georgia bermakna halo (harfiah: semoga menang)",
+      "note": "Dipakai di pasar, museum, maupun rumah warga.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Madloba",
+      "script": "მადლობა",
+      "reading": "Mad-lo-ba",
+      "meaning": "Ucapan terima kasih dalam bahasa Georgia",
+      "note": "Didi madloba berarti terima kasih banyak.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Nakhvamdis",
+      "script": "ნახვამდის",
+      "reading": "Nakh-vam-dis",
+      "meaning": "Salam perpisahan sopan bermakna sampai jumpa lagi",
+      "note": "Penutup percakapan akrab dan formal di Tbilisi.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "GEO.listen.01",
+        "script": "გამარჯობა",
+        "reading": "Gamarjoba",
+        "meaning": "Halo",
+        "lang": "ka",
+        "prompt": "Manakah ungkapan untuk “Halo” (Menyapa penjual di pasar Tbilisi atau warga Georgia kapan saja)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "გამარჯობა",
+            "reading": "Gamarjoba"
+          },
+          {
+            "id": "b",
+            "text": "დილა მშვიდობისა",
+            "reading": "Dila mshvidobisa"
+          },
+          {
+            "id": "c",
+            "text": "მადლობა",
+            "reading": "Madloba"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Gamarjoba” berarti “Halo” dan dipakai saat menyapa penjual di pasar Tbilisi atau warga Georgia kapan saja.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "GEO.listen.02",
+        "script": "დილა მშვიდობისა",
+        "reading": "Dila mshvidobisa",
+        "meaning": "Selamat pagi",
+        "lang": "ka",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa tuan rumah atau pemandu pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "მადლობა",
+            "reading": "Madloba"
+          },
+          {
+            "id": "c",
+            "text": "უკაცრავად",
+            "reading": "Ukatsravad"
+          },
+          {
+            "id": "a",
+            "text": "დილა მშვიდობისა",
+            "reading": "Dila mshvidobisa"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Dila mshvidobisa” berarti “Selamat pagi” dan dipakai saat menyapa tuan rumah atau pemandu pada pagi hari.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "GEO.listen.03",
+        "script": "მადლობა",
+        "reading": "Madloba",
+        "meaning": "Terima kasih",
+        "lang": "ka",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih setelah dibantu atau disajikan makanan)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "სად არის ბაზარი?",
+            "reading": "Sad aris bazari?"
+          },
+          {
+            "id": "a",
+            "text": "მადლობა",
+            "reading": "Madloba"
+          },
+          {
+            "id": "b",
+            "text": "უკაცრავად",
+            "reading": "Ukatsravad"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Madloba” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih setelah dibantu atau disajikan makanan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "GEO.listen.04",
+        "script": "უკაცრავად",
+        "reading": "Ukatsravad",
+        "meaning": "Permisi atau maaf",
+        "lang": "ka",
+        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "უკაცრავად",
+            "reading": "Ukatsravad"
+          },
+          {
+            "id": "b",
+            "text": "სად არის ბაზარი?",
+            "reading": "Sad aris bazari?"
+          },
+          {
+            "id": "c",
+            "text": "რა ღირს?",
+            "reading": "Ra ghirs?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ukatsravad” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "GEO.listen.05",
+        "script": "სად არის ბაზარი?",
+        "reading": "Sad aris bazari?",
+        "meaning": "Di mana pasar berada?",
+        "lang": "ka",
+        "prompt": "Manakah ungkapan untuk “Di mana pasar berada?” (Menanyakan letak pasar tradisional, katedral, atau stasiun)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "რა ღირს?",
+            "reading": "Ra ghirs?"
+          },
+          {
+            "id": "c",
+            "text": "დამეხმარეთ, გთხოვთ!",
+            "reading": "Damekhmaret, gtkhovt!"
+          },
+          {
+            "id": "a",
+            "text": "სად არის ბაზარი?",
+            "reading": "Sad aris bazari?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Sad aris bazari?” berarti “Di mana pasar berada?” dan dipakai saat menanyakan letak pasar tradisional, katedral, atau stasiun.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "GEO.listen.06",
+        "script": "რა ღირს?",
+        "reading": "Ra ghirs?",
+        "meaning": "Berapa harganya?",
+        "lang": "ka",
+        "prompt": "Manakah ungkapan untuk “Berapa harganya?” (Menanyakan harga roti khachapuri, churchkhela, atau suvenir)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ნახვამდის",
+            "reading": "Nakhvamdis"
+          },
+          {
+            "id": "a",
+            "text": "რა ღირს?",
+            "reading": "Ra ghirs?"
+          },
+          {
+            "id": "b",
+            "text": "დამეხმარეთ, გთხოვთ!",
+            "reading": "Damekhmaret, gtkhovt!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ra ghirs?” berarti “Berapa harganya?” dan dipakai saat menanyakan harga roti khachapuri, churchkhela, atau suvenir.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "GEO.build.01",
+        "meaning": "Permisi, di mana pasar?",
+        "speakText": "უკაცრავად, სად არის ბაზარი?",
+        "speakLang": "ka-GE",
+        "answerOrder": [
+          "უკაცრავად,",
+          "სად არის",
+          "ბაზარი?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ბაზარი?",
+            "gloss": "pasar?"
+          },
+          {
+            "id": "t2",
+            "text": "უკაცრავად,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "სად არის",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "GEO.build.02",
+        "meaning": "Halo, berapa harganya?",
+        "speakText": "გამარჯობა, რა ღირს?",
+        "speakLang": "ka-GE",
+        "answerOrder": [
+          "გამარჯობა,",
+          "რა",
+          "ღირს?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ღირს?",
+            "gloss": "harganya?"
+          },
+          {
+            "id": "t2",
+            "text": "გამარჯობა,",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "რა",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "GEO.build.03",
+        "meaning": "Terima kasih banyak, sampai jumpa",
+        "speakText": "დიდი მადლობა, ნახვამდის",
+        "speakLang": "ka-GE",
+        "answerOrder": [
+          "დიდი",
+          "მადლობა,",
+          "ნახვამდის"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ნახვამდის",
+            "gloss": "sampai jumpa"
+          },
+          {
+            "id": "t2",
+            "text": "დიდი",
+            "gloss": "banyak/besar"
+          },
+          {
+            "id": "t3",
+            "text": "მადლობა,",
+            "gloss": "terima kasih,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "GEO.dlg.01",
+        "setting": "Pasar Terbuka Tbilisi",
+        "npcName": "Penjual Rempah & Churchkhela",
+        "lead": "Sapa pedagang di pasar Tbilisi dengan Gamarjoba dan tanyakan harga camilan kacang churchkhela.",
+        "turns": [
+          {
+            "npcLine": "Gamarjoba! Dila mshvidobisa! Lihat untaian kacang kenari celup sari anggur ini.",
+            "hint": "Balas salam dalam bahasa Georgia.",
+            "choices": [
+              {
+                "label": "“Gamarjoba! Dila mshvidobisa! Untaian churchkhela ini menarik sekali.”",
+                "correct": true,
+                "npcReply": "Didi madloba! Semua dibuat dari sari anggur segar tanpa pemanis buatan."
+              },
+              {
+                "label": "Langsung memotret pedagang tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Sapa terlebih dahulu dengan “Gamarjoba” sebelum berinteraksi."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kamu bisa mencoba satu potong dulu sebelum memilih rasa.",
+            "hint": "Tanyakan harganya memakai bahasa Georgia.",
+            "choices": [
+              {
+                "label": "“Ukatsravad, ra ghirs?”",
+                "correct": true,
+                "npcReply": "Empat lari Georgia untuk satu untai besar."
+              },
+              {
+                "label": "“Sad aris bazari?”",
+                "correct": false,
+                "npcReply": "Gunakan “Ra ghirs?” untuk bertanya harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini bungkusannya, selamat jalan ke Mtskheta!",
+            "hint": "Ucapkan terima kasih dan pamit sopan.",
+            "choices": [
+              {
+                "label": "“Didi madloba! Nakhvamdis!”",
+                "correct": true,
+                "npcReply": "Nakhvamdis! Selamat menikmati pemandangan Bukit Jvari."
+              },
+              {
+                "label": "“Damekhmaret, gtkhovt!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Madloba” dan “Nakhvamdis” saat berterima kasih dan pamit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "GEO.dlg.02",
+        "setting": "Halaman Katedral Svetitskhoveli, Mtskheta",
+        "npcName": "Pemandu Warisan Mtskheta",
+        "lead": "Kunjungi Katedral Svetitskhoveli dan pelajari tempayan tanah liat qvevri.",
+        "turns": [
+          {
+            "npcLine": "Gamarjoba! Dari bukit Jvari tadi terlihat pertemuan Sungai Aragvi dan Mtkvari, bukan?",
+            "hint": "Balas salam dan jaga etika pakaian sebelum masuk katedral.",
+            "choices": [
+              {
+                "label": "“Gamarjoba!” lalu merapikan busana sopan dan melepas topi di pintu katedral.",
+                "correct": true,
+                "npcReply": "Bagus sekali! Di dalamnya kita bisa mengamati pilar batu abad ke-11 dengan tenang."
+              },
+              {
+                "label": "Masuk berbicara keras sambil tetap memakai topi.",
+                "correct": false,
+                "npcReply": "Jaga ketenangan dan ikuti tata krama busana di dalam Katedral Svetitskhoveli."
+              }
+            ]
+          },
+          {
+            "npcLine": "Di dekat alun-alun Mtskheta ada bengkel tembikar yang memperlihatkan qvevri ditanam di tanah.",
+            "hint": "Tanyakan cara menuju pasar kerajinan sekitar.",
+            "choices": [
+              {
+                "label": "“Ukatsravad, sad aris bazari?”",
+                "correct": true,
+                "npcReply": "Tepat di luar tembok timur katedral, berjalan dua menit saja."
+              },
+              {
+                "label": "“Ra ghirs?”",
+                "correct": false,
+                "npcReply": "Gunakan “Sad aris bazari?” untuk menanyakan arah pasar."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah berkunjung ke Mtskheta!",
+            "hint": "Ucapkan terima kasih dan sampai jumpa.",
+            "choices": [
+              {
+                "label": "“Didi madloba! Nakhvamdis!”",
+                "correct": true,
+                "npcReply": "Nakhvamdis!"
+              },
+              {
+                "label": "“Ukatsravad.”",
+                "correct": false,
+                "npcReply": "Tutup perjumpaan dengan “Madloba” dan “Nakhvamdis”."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Bukit Biara Jvari",
+        "Katedral Svetitskhoveli",
+        "Bengkel Tempayan Qvevri",
+        "Pasar Tbilisi"
+      ],
+      "steps": [
+        {
+          "id": "GEO.route.01",
+          "prompt": "Pos 1 · Dua sungai apakah yang terlihat bertemu dari puncak Bukit Jvari di tepi kota tua Mtskheta?",
+          "choices": [
+            {
+              "label": "Sungai Aragvi dan Sungai Mtkvari.",
+              "correct": true,
+              "reply": "Tepat! Pertemuan dua aliran berbeda warna itu menjadi lanskap khas Mtskheta."
+            },
+            {
+              "label": "Sungai Tigris dan Efrat.",
+              "correct": false,
+              "reply": "Di Mtskheta bertemu Sungai Aragvi dan Sungai Mtkvari."
+            }
+          ]
+        },
+        {
+          "id": "GEO.route.02",
+          "prompt": "Pos 2 · Bagaimana tempayan tanah liat qvevri digunakan dalam metode fermentasi tradisional Georgia?",
+          "choices": [
+            {
+              "label": "Ditutup rapat dan ditanam di dalam tanah ruang marani agar suhu tetap stabil.",
+              "correct": true,
+              "reply": "Benar! Metode ini diakui UNESCO sebagai Warisan Budaya Takbenda."
+            },
+            {
+              "label": "Dipanaskan di atas api terbuka sepanjang hari.",
+              "correct": false,
+              "reply": "Qvevri dibenamkan ke dalam tanah untuk menjaga suhu fermentasi alami."
+            }
+          ]
+        },
+        {
+          "id": "GEO.route.03",
+          "prompt": "Pos 3 · Kata Georgia apakah yang dipakai untuk menyapa penjual di pasar Tbilisi pada waktu apa pun?",
+          "choices": [
+            {
+              "label": "“Gamarjoba” (გამარჯობა).",
+              "correct": true,
+              "reply": "Benar! Sapaan ini juga bermakna doa keberhasilan."
+            },
+            {
+              "label": "“Ra ghirs?”",
+              "correct": false,
+              "reply": "Gunakan “Gamarjoba” untuk menyapa."
+            }
+          ]
+        },
+        {
+          "id": "GEO.route.04",
+          "prompt": "Pos 4 · Bagaimana cara menyantap pangsit kuah khinkali agar kuah hangatnya tidak tumpah?",
+          "choices": [
+            {
+              "label": "Pegang ujung adonan atas dengan tangan lalu seruput kuahnya perlahan.",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Mtskheta dan Tbilisi selesai untuk paspor Georgia."
+            },
+            {
+              "label": "Potong langsung di tengah memakai pisau dan garpu.",
+              "correct": false,
+              "reply": "Khinkali dinikmati memakai tangan dari ujung adonan atasnya."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "მცხეთა",
+      "title": "Georgia",
+      "city": "Mtskheta & Tbilisi",
+      "badge": "Georgia · Mtskheta"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "GEO.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "GEO-ka-01"
+      },
+      {
+        "itemId": "GEO.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "GEO-ka-02"
+      },
+      {
+        "itemId": "GEO.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "GEO-ka-03"
+      },
+      {
+        "itemId": "GEO.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "GEO-ka-04"
+      },
+      {
+        "itemId": "GEO.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "GEO-ka-05"
+      },
+      {
+        "itemId": "GEO.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "GEO-ka-06"
+      },
+      {
+        "itemId": "GEO.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "GEO-ka-07"
+      },
+      {
+        "itemId": "GEO.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "GEO-ka-08"
+      },
+      {
+        "itemId": "GEO.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "GEO-ka-01"
+      },
+      {
+        "itemId": "GEO.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "GEO-ka-02"
+      },
+      {
+        "itemId": "GEO.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Mtskheta"
+      },
+      {
+        "itemId": "GEO.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Svetitskhoveli"
+      },
+      {
+        "itemId": "GEO.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Biara Jvari"
+      },
+      {
+        "itemId": "GEO.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Qvevri"
+      },
+      {
+        "itemId": "GEO.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Marani"
+      },
+      {
+        "itemId": "GEO.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Supra"
+      },
+      {
+        "itemId": "GEO.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Khachapuri"
+      },
+      {
+        "itemId": "GEO.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Mkhedruli"
+      },
+      {
+        "itemId": "GEO.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Lari"
+      },
+      {
+        "itemId": "GEO.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Gamarjoba"
+      },
+      {
+        "itemId": "GEO.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Madloba"
+      },
+      {
+        "itemId": "GEO.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Nakhvamdis"
+      }
+    ]
+  }
+}

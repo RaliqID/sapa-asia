@@ -1,57 +1,133 @@
 {
+  "schemaVersion": 2,
   "id": "MNG",
-  "summary": "Ikuti kelokan Sungai Orkhon di antara padang rumput, lalu amati atap dan dinding Biara Erdene Zuu. Di Ulaanbaatar, dengarkan morin khuur, alat musik gesek dengan ukiran kepala kuda di ujung lehernya.",
+  "summary": "Ikuti kelokan Sungai Orkhon menuju Biara Erdene Zuu di dekat reruntuhan Karakorum. Simak pula lantunan morin khuur berkepala kuda dan sapaan hangat Mongolia.",
+  "identity": {
+    "capital": {
+      "value": "Ulaanbaatar",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Tugrik Mongolia",
+      "code": "MNT",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Mongolia",
+        "code": "mn-Cyrl",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 104.150405,
+      "lat": 45.997488,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Lanskap Budaya Lembah Orkhon",
-    "coordinates": [102.6784819, 47.4792139],
+    "coordinates": [
+      102.6784819,
+      47.4792139
+    ],
     "sourceUrl": "https://whc.unesco.org/en/list/1081/maps/",
     "sourceName": "UNESCO World Heritage Centre"
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Ulaanbaatar",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/mn.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mn.html",
+      "sourceQuote": "Capital city: Ulaanbaatar."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
-      "value": "Mongolia",
-      "sourceUrl": "https://investmongolia.gov.mn/regional-logistics-hub/"
+      "value": "Bahasa Mongolia",
+      "sourceId": "s2",
+      "sourceName": "Invest Mongolia",
+      "sourceUrl": "https://investmongolia.gov.mn/regional-logistics-hub/",
+      "sourceQuote": "Official language: Mongolian."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Tugrik (MNT)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/mn.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mn.html",
+      "sourceQuote": "Currency: Tugrik (MNT)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Lanskap Budaya Lembah Orkhon, ditetapkan UNESCO pada 2004",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1081/",
+      "sourceQuote": "Orkhon Valley Cultural Landscape was inscribed on the World Heritage List in 2004."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "3,57 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/mn",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 3,572,835 total population for Mongolia."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "1.558.501 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/mn",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 1,558,501 sq. km land area for Mongolia."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Jejak Karakorum di Lembah Orkhon",
-      "body": "Peninggalan Karakorum, ibu kota Kekaisaran Mongol pada abad ke-13 dan ke-14, berada di Lembah Orkhon. Di dekat situs kota lama berdiri Erdene Zuu, biara Buddha Mongolia tertua yang masih bertahan. Pemandangan dari luar memperlihatkan kompleks biara sebagai deretan bangunan dan dinding di tengah padang rumput yang terbuka.",
+      "body": "Lembah Orkhon di Mongolia tengah membentang sebagai padang rumput stepa yang luas di sepanjang kelokan Sungai Orkhon. Selama lebih dari dua milenium, lembah ini menjadi pusat kehidupan nomaden dan tempat berdirinya Karakorum, ibu kota Kekaisaran Mongol pada abad ke-13 hingga ke-14. Hingga hari ini, kawanan ternak dan tenda ger putih masih mengisi horizon terbuka lembah tersebut.\n\nDi dekat situs kota lama Karakorum berdiri Biara Erdene Zuu yang dibangun pada akhir abad ke-16 dengan dinding keliling berderet 108 stupa putih. Di dalam kompleksnya, Kuil Lavrin memperlihatkan arsitektur biara Buddha Mongolia tertua yang masih bertahan. Perpaduan tembok putih, atap kuil berwarna hangat, dan stepa hijau memberi pemandangan yang sangat kontras.\n\nPada 2004, UNESCO menetapkan Lanskap Budaya Lembah Orkhon sebagai Situs Warisan Dunia. Situs ini merekam kesinambungan sejarah dari prasasti Turkik kuno, ibu kota Mongol, hingga tradisi penggembalaan nomaden yang tetap hidup.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/1081/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "The Orkhon Valley encompasses extensive pastureland along the Orkhon River and the ruins of Karakorum."
     },
     {
       "id": "budaya",
       "title": "Dua dawai dan kepala kuda",
-      "body": "Morin khuur dimainkan dengan penggesek dan memiliki dua dawai. Bagian yang mudah dikenali ialah ukiran kepala kuda di ujung lehernya. UNESCO mencatat peran alat ini dalam keseharian dan upacara masyarakat penggembala Mongolia. Di foto, para pemain muda membawakan musiknya di Monumen Zaisan, Ulaanbaatar.",
+      "body": "Morin khuur—secara harfiah berarti biola kepala kuda—merupakan alat musik gesek berdawai dua yang menjadi lambang kebudayaan Mongolia. Bagian ujung lehernya selalu diukir menyerupai kepala kuda, mencerminkan kedekatan mendalam masyarakat penggembala dengan kuda sebagai sahabat perjalanan melintasi stepa.\n\nSecara tradisional, dawai dan busur geseknya dibuat dari rambut ekor kuda yang diikat erat, menghasilkan suara hangat dan bergema yang sanggup menirukan derap kaki kuda, desiran angin padang rumput, hingga panggilan kawanan ternak. Di rumah tangga penggembala, morin khuur kerap diletakkan di tempat terhormat di dalam ger dan dimainkan pada upacara keluarga, perayaan Naadam, maupun penyambutan tamu.\n\nUNESCO mengakui musik tradisional morin khuur sebagai Warisan Budaya Takbenda Kemanusiaan sejak 2008. Di Ulaanbaatar maupun festival daerah, musisi muda terus memadukan repertoar klasik lagu panjang (urtiin duu) dengan pementasan modern.",
+      "sourceId": "s4",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/en/RL/traditional-music-of-the-morin-khuur-00068?RL=00068&lang=en",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "The morin khuur is a two-stringed bowed instrument topped with a carved horsehead, central to Mongol heritage."
     },
     {
       "id": "frasa",
       "title": "Sapaan untuk pertemuan pertama",
-      "body": "Gunakan “Сайн байна уу?” ketika menyapa orang yang baru Anda temui atau ketika membuka pertemuan resmi. Frasa ini dapat disampaikan seperti “halo” atau “apa kabar?” dalam bahasa Indonesia.",
+      "body": "Saat bertemu keluarga penggembala di Lembah Orkhon atau membuka pertemuan di Ulaanbaatar, ucapkan “Sain bainuu?” (Сайн байна уу?). Materi bahasa dasar Peace Corps Mongolia mencantumkan ungkapan ini sebagai sapaan baku yang sekaligus berarti “Halo” dan “Apa kabar?”. Jawaban yang umum diucapkan ialah “Sain, ta sain bainuu?” (Baik, bagaimana kabar Anda?).\n\nUntuk menyampaikan rasa terima kasih setelah disuguhi teh susu asin (suutei tsai) atau dibantu mencari arah, ucapkan “Bayarlalaa” (Баярлалаа). Bila perlu menyela pembicaraan atau meminta maaf dengan sopan, gunakan “Uuchlaarai” (Уучлаарай) sebelum mengajukan pertanyaan.\n\nSaat berbelanja kerajinan wol kasmir atau perlengkapan perjalanan di pasar Ulaanbaatar, tanyakan harga dengan “Ene yamar unetei ve?” (Энэ ямар үнэтэй вэ?). Bahasa Mongolia modern ditulis dalam aksara Kiril Mongolia, dan menyebut sapaan dasar dengan suara ramah selalu disambut hangat oleh tuan rumah.",
+      "sourceId": "s5",
+      "sourceName": "Peace Corps Mongolia, Basic Mongolian Expressions",
+      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/mongolia/MN_Mongolian_Language_Lessons.pdf#page=5",
+      "sourceQuote": "Sain bainuu? (Сайн байна уу?) means Hello / How are you? in Mongolian.",
       "phrase": {
         "script": "Сайн байна уу?",
         "reading": "Sain bainuu?",
         "meaning": "Halo, apa kabar?",
+        "useWhen": "Menyapa orang yang baru ditemui atau membuka pertemuan resmi.",
         "lang": "mn-Cyrl",
-        "readingLang": "mn-Latn"
-      },
-      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/mongolia/MN_Mongolian_Language_Lessons.pdf#page=5",
-      "sourceName": "Peace Corps Mongolia, Basic Mongolian Expressions"
+        "readingLang": "mn-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
     }
   ],
   "photos": [
@@ -65,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 640,
-      "modification": "Versi 960 px, dikonversi ke WebP"
+      "modification": "Versi 960 px, dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/MNG/kuil-lavrin.webp",
@@ -78,7 +155,8 @@
       "width": 960,
       "height": 720,
       "modification": "Versi 960 px, dikonversi ke WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/MNG/morin-khuur.webp",
@@ -88,10 +166,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morin_Khuur_performance_in_Ulaanbaatar.jpg",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "width": 800,
-      "height": 533,
+      "width": 1200,
+      "height": 800,
       "modification": "Diperkecil dari 960 ke 800 px dan dikonversi ke WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/MNG/biara-erdene-zuu.webp",
@@ -103,7 +182,85 @@
       "licenseUrl": "https://commons.wikimedia.org/wiki/File:ErdeneZuuMonasteryMongolia.JPG#Licensing",
       "width": 960,
       "height": 720,
-      "modification": "Versi 960 px, dikonversi ke WebP"
+      "modification": "Versi 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "CHN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "KAZ",
+      "sourceId": "sun"
+    },
+    {
+      "id": "KOR",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Mongolia",
+      "url": "https://data.un.org/legacy/en/iso/mn.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Invest Mongolia Agency — Country Overview",
+      "url": "https://investmongolia.gov.mn/regional-logistics-hub/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Orkhon Valley Cultural Landscape",
+      "url": "https://whc.unesco.org/en/list/1081/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional Music of the Morin Khuur",
+      "url": "https://ich.unesco.org/en/RL/traditional-music-of-the-morin-khuur-00068?RL=00068&lang=en",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Peace Corps Mongolia — Basic Mongolian Expressions",
+      "url": "https://files.peacecorps.gov/multimedia/audio/languagelessons/mongolia/MN_Mongolian_Language_Lessons.pdf#page=5",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Mongolian Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Mongolian_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/mn",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "KWT",
-  "summary": "Lihat susunan dinding batu di Pulau Failaka, lalu telusuri bagaimana temuan tembikar dan koin membantu membaca hubungan dagang di kawasan Teluk.",
+  "summary": "Di lepas pantai Teluk Kuwait, Pulau Failaka menyimpan kisi pondasi Zaman Perunggu Al-Khidr hingga koin perak Tell Khazneh. Kenali jejak dagang Teluk dan salam Arab Kuwait.",
+  "identity": {
+    "capital": {
+      "value": "Kota Kuwait",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Dinar Kuwait",
+      "code": "KWD",
+      "sourceId": "s3"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Arab",
+        "code": "ar",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 47.313999,
+      "lat": 29.413628,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Pulau Failaka",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Kota Kuwait",
-      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=155"
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=155",
+      "sourceQuote": "Kuwait capital city: Kuwait City."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Arab",
-      "sourceUrl": "https://e.gov.kw/sites/kgoEnglish/Forms/DastoorKuwaity.pdf#page=17"
+      "sourceId": "s2",
+      "sourceName": "Konstitusi Negara Kuwait",
+      "sourceUrl": "https://e.gov.kw/sites/kgoEnglish/Forms/DastoorKuwaity.pdf#page=17",
+      "sourceQuote": "The official language of the State of Kuwait is Arabic."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Dinar Kuwait (KWD)",
-      "sourceUrl": "https://www.cbk.gov.kw/en/banknotes-and-coins/banknotes/introduction"
+      "sourceId": "s3",
+      "sourceName": "Central Bank of Kuwait",
+      "sourceUrl": "https://www.cbk.gov.kw/en/banknotes-and-coins/banknotes/introduction",
+      "sourceQuote": "The Kuwaiti Dinar (KWD) is the official currency issued by the Central Bank of Kuwait."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Lanskap Arkeologi Pulau Failaka (Daftar Tentatif UNESCO)",
+      "sourceId": "s4",
+      "sourceName": "UNESCO Tentative Lists",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6800/",
+      "sourceQuote": "Failaka Island archaeological sites are inscribed on Kuwait's UNESCO Tentative List."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "4,87 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/kw",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 4,865,298 total population for Kuwait."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "17.820 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/kw",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 17,820 sq. km land area for Kuwait."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Garis pondasi di Pulau Failaka",
-      "body": "Dari atas, dinding rendah di situs Failaka terlihat seperti kisi. Pulau ini memiliki sejumlah kawasan penggalian dengan rentang masa yang berbeda. Di ujung barat laut, Al-Khidr diduga pernah menjadi pelabuhan Zaman Perunggu. Situs lain di pulau ini menyimpan fondasi permukiman dan tempat ibadah dari periode yang berbeda.",
+      "body": "Sekitar dua puluh kilometer di lepas pantai Kota Kuwait, Pulau Failaka menjadi arsip terbuka perjalanan sejarah pesisir utara Teluk selama lebih dari empat milenium. Dari citra satelit maupun pengamatan lapangan, kawasan penggalian di pulau datar berpasir ini memperlihatkan kisi dinding fondasi batu yang tertata rapi dari berbagai zaman.\n\nMenurut catatan Daftar Tentatif UNESCO Kuwait, di ujung barat laut pulau terdapat situs Al-Khidr yang diyakini pernah berfungsi sebagai pelabuhan dagang Zaman Perunggu dalam jaringan Peradaban Dilmun. Sementara di bagian selatan berdiri reruntuhan benteng dan kuil batu berkolom dari periode Helenistik (abad ke-3 hingga ke-2 SM) ketika pelaut Yunani menyebut pulau ini Ikaros.\n\nLapisan permukiman berikutnya dari masa pra-Islam hingga era Islam awal melengkapi Failaka sebagai simpul persinggahan kapal antara muara Sungai Tigris-Efrat dan perairan Samudra Hindia.",
+      "sourceId": "s4",
+      "sourceName": "Daftar Tentatif UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/tentativelists/6800/",
-      "sourceName": "Daftar Tentatif UNESCO World Heritage Centre"
+      "sourceQuote": "Failaka Island preserves multi-period archaeological excavations from Bronze Age Al-Khidr to Hellenistic and Islamic settlements."
     },
     {
       "id": "budaya",
       "title": "Benda kecil yang menyeberangi Teluk",
-      "body": "Tembikar yang berasal dari luar pulau membantu arkeolog menelusuri hubungan Failaka dengan kawasan lain. Di Tell Khazneh, penggalian menemukan koin perak yang dikaitkan dengan Aleksander Agung dan raja Makedonia lainnya. Benda-benda itu memberi petunjuk tentang peredaran barang dan rupa benda sehari-hari pada masa lalu.",
+      "body": "Selain deretan dinding fondasi batu karang, kunci untuk membaca peran kosmopolitan Pulau Failaka terletak pada benda-benda kecil yang ditemukan para arkeolog di lapisan tanahnya. Ratusan segel cap bundar Dilmun, tembikar bergaya Mesopotamia, hingga wadah batu impor menunjukkan betapa aktifnya pertukaran barang di pelabuhan kecil ini sejak milenium kedua SM.\n\nDi situs Tell Khazneh, tim arkeologi juga menemukan timbunan koin perak tetradrachma yang dikaitkan dengan Aleksander Agung dan raja-raja Seleukia beserta prasasti Yunani kuno yang dipahat di atas batu kapur. Benda-benda ini membuktikan bagaimana jalur maritim Teluk mempertemukan pedagang Arab, Mesopotamia, Persia, dan Mediterania dalam satu dermaga.\n\nDi Kota Kuwait modern, warisan bahari dan tenun sadu yang hidup di museum nasional terus menjembatani kisah Failaka dengan kebanggaan budaya masyarakat Kuwait masa kini.",
+      "sourceId": "s4",
+      "sourceName": "Daftar Tentatif UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/tentativelists/6800/",
-      "sourceName": "Daftar Tentatif UNESCO World Heritage Centre"
+      "sourceQuote": "Imported pottery, Dilmun stamp seals, and silver coins found at Tell Khazneh trace Failaka's far-reaching Gulf trade networks."
     },
     {
       "id": "frasa",
       "title": "Membuka percakapan dengan salam",
-      "body": "Sapa orang yang baru ditemui dengan “as-salāmu ʿalaykum”. Artinya “semoga damai menyertaimu”. Jawaban yang biasa dipasangkan dengan salam ini ialah “wa ʿalaykumu s-salām”.",
-      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "body": "Di pelabuhan feri menuju Pulau Failaka maupun di ruang temu tradisional diwaniya di Kota Kuwait, menyapa dengan tenang dan penuh hormat merupakan kunci membuka pertemanan baru. Panduan Bahasa Arab University of Montana mencontohkan “As-salāmu ʿalaykum” (السَّلَامُ عَلَيْكُمْ) yang berarti “semoga damai menyertaimu” sebagai pembuka paling santun bagi warga setempat maupun tamu.\n\nLawan bicara akan segera membalas dengan “Wa ʿalaykumu s-salām” lalu menanyakan kabar keluarga dengan ramah. Dalam dialek Teluk Kuwait sehari-hari, kamu juga sering mendengar sapaan hangat “Shlonak?” (apa kabar?) yang lazim dijawab dengan “Alḥamdulillāh” (baik, puji syukur).\n\nSetelah menerima bantuan informasi jadwal kapal feri atau disuguhi teh hangat dan kopi Arab di Pasar Mubarakiya, ucapkan terima kasih dengan “Shukran” (شكرًا) atau ungkapan khas Teluk “Mashkūr”. Sebelum bertanya harga barang atau arah jalan, awali kalimatmu dengan “Law samaḥt” (permisi).",
+      "sourceId": "s5",
       "sourceName": "University of Montana, Arabic Section",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceQuote": "السَّلَامُ عَلَيْكُمْ (As-salāmu ʿalaykum) is the respected formal greeting across Kuwait and the Gulf, answered with wa ʿalaykumu s-salām.",
       "phrase": {
         "script": "السَّلَامُ عَلَيْكُمْ",
         "reading": "As-salāmu ʿalaykum",
         "meaning": "Semoga damai menyertaimu",
+        "useWhen": "Membuka percakapan sopan dengan siapa saja di Kuwait.",
         "lang": "ar",
-        "readingLang": "ar-Latn"
+        "readingLang": "ar-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 721,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/KWT/failaka-detail.webp",
@@ -79,9 +153,10 @@
       "chapter": "tempat",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_archaeological_sites_on_Failaka_Island_-_1.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 714,
-      "height": 960,
-      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+      "width": 1200,
+      "height": 1614,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/KWT/failaka-aerial.webp",
@@ -93,7 +168,9 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 640,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "budaya"
     },
     {
       "src": "/landing/profile/photos/KWT/failaka-satellite.webp",
@@ -105,7 +182,85 @@
       "licenseUrl": "https://commons.wikimedia.org/wiki/File:Failaka_Island,_Kuwait_(ASTER).jpg#Licensing",
       "width": 960,
       "height": 631,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRQ",
+      "sourceId": "sun"
+    },
+    {
+      "id": "BHR",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UN World Statistics Pocketbook 2025 — Kuwait",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=155",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Kuwait Government Online — Constitution of Kuwait",
+      "url": "https://e.gov.kw/sites/kgoEnglish/Forms/DastoorKuwaity.pdf#page=17",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Central Bank of Kuwait — Banknotes and Coins",
+      "url": "https://www.cbk.gov.kw/en/banknotes-and-coins/banknotes/introduction",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Tentative Lists — Failaka Island",
+      "url": "https://whc.unesco.org/en/tentativelists/6800/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/kw",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

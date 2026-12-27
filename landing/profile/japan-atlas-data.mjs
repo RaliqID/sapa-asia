@@ -188,9 +188,9 @@ export const JAPAN_PLACES = [
       { label: 'Rusa menerima biskuit lalu mengangguk sekali lagi', hint: 'Tunjukkan kedua telapak tangan kosong sebagai tanda selesai.' },
     ],
     facts: [
-      { title: 'Ibu Kota 710 M', body: 'Heijo-kyo (Nara) adalah ujung timur Jalur Sutra tempat budaya Asia bertemu.' },
-      { title: 'Aula Daibutsuden', body: 'Di balik gerbang ini berdiri aula kayu kolosal pelindung patung Buddha perunggu 15 meter.' },
-    ],
+      ['Ibu Kota 710 M', 'Heijo-kyo (Nara) adalah ujung timur Jalur Sutra tempat budaya Asia bertemu.'],
+      ['Aula Daibutsuden', 'Di balik gerbang ini berdiri aula kayu kolosal pelindung patung Buddha perunggu 15 meter.'],
+    ].map(([title, body]) => ({ title, body })),
     phrase: { script: 'こんにちは', reading: 'Konnichiwa', meaning: 'Halo / Selamat siang' },
     source: { label: 'UNESCO · Historic Monuments of Ancient Nara', url: 'https://whc.unesco.org/en/list/870/' },
   },
@@ -219,37 +219,22 @@ export const JAPAN_PLACES = [
     interactionType: 'dialog-food',
     story: 'Menyibak tirai noren yang tergantung berarti kedai sedang buka. Tiga frasa singkat cukup untuk memesan hidangan andalan dan berpamitan hangat di meja konter kayu Osaka.',
     dialogues: [
-      {
-        scene: 'Begitu masuk melewati tirai noren, koki menyapa ramah:',
-        jpPrompt: 'いらっしゃいませ！何名様ですか？',
-        romajiPrompt: 'Irasshaimase! Nanmei-sama desu ka?',
-        meaningPrompt: 'Selamat datang! Untuk berapa orang?',
-        choices: [
-          { jp: 'すみません、一人です', romaji: 'Sumimasen, hitori desu', meaning: 'Permisi, saya sendiri', correct: true, reply: 'Koki mempersilakan duduk tepat di meja konter hangat di depan dapur.' },
-          { jp: 'お会計お願いします', romaji: 'Okaikei onegaishimasu', meaning: 'Minta tagihannya', correct: false, reply: 'Itu dipakai saat selesai makan. Saat baru masuk, sebutkan jumlah orang dulu.' },
-        ],
-      },
-      {
-        scene: 'Kamu ingin menanyakan menu andalan kedai malam ini:',
-        jpPrompt: 'ご注文はお決まりですか？',
-        romajiPrompt: 'Gochuumon wa okimari desu ka?',
-        meaningPrompt: 'Sudah siap memesan?',
-        choices: [
-          { jp: 'おすすめは何ですか？', romaji: 'Osusume wa nan desu ka?', meaning: 'Menu rekomendasinya apa?', correct: true, reply: 'Koki tersenyum dan menyiapkan semangkuk ramen kaldu shoyu spesial rumah.' },
-          { jp: 'はじめまして', romaji: 'Hajimemashite', meaning: 'Salam kenal', correct: false, reply: 'Cocok untuk perkenalan formal, bukan saat bertanya rekomendasi menu.' },
-        ],
-      },
-      {
-        scene: 'Semangkuk ramen hangat tandas dan kamu bersiap pamit:',
-        jpPrompt: 'ありがとうございました！',
-        romajiPrompt: 'Arigatou gozaimashita!',
-        meaningPrompt: 'Terima kasih banyak!',
-        choices: [
-          { jp: 'ごちそうさまでした', romaji: 'Gochisousama deshita', meaning: 'Terima kasih atas hidangannya', correct: true, reply: 'Ungkapan terima kasih paling dihargai oleh koki di seluruh Jepang.' },
-          { jp: 'いただきます', romaji: 'Itadakimasu', meaning: 'Selamat makan', correct: false, reply: 'Itadakimasu diucapkan sebelum mulai makan, bukan sesudah selesai.' },
-        ],
-      },
-    ],
+      ['Begitu masuk melewati tirai noren, koki menyapa ramah:', 'いらっしゃいませ！何名様ですか？', 'Irasshaimase! Nanmei-sama desu ka?', 'Selamat datang! Untuk berapa orang?', [
+        ['すみません、一人です', 'Sumimasen, hitori desu', 'Permisi, saya sendiri', true, 'Koki mempersilakan duduk tepat di meja konter hangat di depan dapur.'],
+        ['お会計お願いします', 'Okaikei onegaishimasu', 'Minta tagihannya', false, 'Itu dipakai saat selesai makan. Saat baru masuk, sebutkan jumlah orang dulu.'],
+      ]],
+      ['Kamu ingin menanyakan menu andalan kedai malam ini:', 'ご注文はお決まりですか？', 'Gochuumon wa okimari desu ka?', 'Sudah siap memesan?', [
+        ['おすすめは何ですか？', 'Osusume wa nan desu ka?', 'Menu rekomendasinya apa?', true, 'Koki tersenyum dan menyiapkan semangkuk ramen kaldu shoyu spesial rumah.'],
+        ['はじめまして', 'Hajimemashite', 'Salam kenal', false, 'Cocok untuk perkenalan formal, bukan saat bertanya rekomendasi menu.'],
+      ]],
+      ['Semangkuk ramen hangat tandas dan kamu bersiap pamit:', 'ありがとうございました！', 'Arigatou gozaimashita!', 'Terima kasih banyak!', [
+        ['ごちそうさまでした', 'Gochisousama deshita', 'Terima kasih atas hidangannya', true, 'Ungkapan terima kasih paling dihargai oleh koki di seluruh Jepang.'],
+        ['いただきます', 'Itadakimasu', 'Selamat makan', false, 'Itadakimasu diucapkan sebelum mulai makan, bukan sesudah selesai.'],
+      ]],
+    ].map(([scene, jpPrompt, romajiPrompt, meaningPrompt, rows]) => ({
+      scene, jpPrompt, romajiPrompt, meaningPrompt,
+      choices: rows.map(([jp, romaji, meaning, correct, reply]) => ({ jp, romaji, meaning, correct, reply })),
+    })),
     foods: [
       { name: 'Ningyo-yaki', note: 'Kue panggang isi kacang merah hangat.', src: '/landing/profile/photos/JPN/ningyo-yaki.webp' },
       { name: 'Matcha Seduh', note: 'Teh hijau dikocok chasen bambu.', src: '/landing/profile/photos/JPN/matcha-asakusa.webp' },

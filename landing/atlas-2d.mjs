@@ -134,434 +134,230 @@ function loadAsiaGeoData() {
   return cachedGeoPromise;
 }
 
-export async function mountAtlas2D(canvas, { getCountryMeta, onSelect, onViewChange, allowPanZoom = true } = {}) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Kanvas 2D tidak tersedia.');
-
-  const [adminData, contextData] = await loadAsiaGeoData();
+function buildAtlas2DGeo(adminData, contextData) {
   const countryIndex = createCountryIndex(adminData);
-
   const countries = [];
   const countriesById = new Map();
   for (const feature of adminData.features ?? []) {
     const id = feature.properties?.id;
     if (!id) continue;
-    const polygons = countryIndex.polygonsFor(id);
-    const rings = countryIndex.ringsFor(id);
-    const path = buildPath2D(rings);
-    const metrics = computeCountryMetrics(polygons);
-    const item = { id, path, metrics };
+    const item = { id, path: buildPath2D(countryIndex.ringsFor(id)), metrics: computeCountryMetrics(countryIndex.polygonsFor(id)) };
     countries.push(item);
     countriesById.set(id, item);
   }
-
   let contextPath = null;
   if (contextData?.features?.length) {
     const ctxRings = [];
     for (const feature of contextData.features) {
       const { type, coordinates } = feature.geometry ?? {};
       const polys = type === 'Polygon' ? [coordinates] : type === 'MultiPolygon' ? coordinates : [];
-      for (const poly of polys) {
-        if (poly[0]?.length >= 4) ctxRings.push(poly[0]);
-      }
+      for (const poly of polys) if (poly[0]?.length >= 4) ctxRings.push(poly[0]);
     }
     contextPath = buildPath2D(ctxRings);
   }
+  return { countryIndex, countries, countriesById, contextPath };
+}
 
-  let disposed = false;
-  let width = 1;
-  let height = 1;
-  let dpr = 1;
-  let activeId = null;
-  let focusedId = null;
-  let activeRegion = 'Semua';
-  let scrollProgress = -1;
-  let questOverlay = null; // { guessId, targetId, solved, distanceLabel, startedAt }
+function drawAtlas2DMarkerPill(ctx, { x, y, width, height, label, outerR, innerR, below }) {
+  ctx.beginPath();
+  ctx.arc(x, y, outerR, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255, 209, 123, 0.44)';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x, y, innerR, 0, Math.PI * 2);
+  ctx.fillStyle = '#122922';
+  ctx.fill();
+  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = '#fff8e8';
+  ctx.stroke();
 
-  const [himalayaX, himalayaY] = project2D([86.9, 27.9]);
-  const HIMALAYA_IDS = new Set(['NPL', 'BTN', 'IND']);
+  ctx.font = '700 12px "DM Sans", system-ui, sans-serif';
+  const pw = ctx.measureText(label).width + (below ? 20 : 18);
+  const ph = below ? 26 : 24;
+  const px = clamp(x - pw * 0.5, below ? 10 : 8, width - pw - (below ? 10 : 8));
+  const py = below ? clamp(y + 14, 10, height - ph - 10) : (y - 34 < 8 ? y + 12 : y - 34);
+  ctx.fillStyle = '#122922';
+  ctx.beginPath();
+  ctx.roundRect(px, py, pw, ph, 999);
+  ctx.fill();
+  ctx.strokeStyle = '#ffd17b';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  ctx.fillStyle = '#faf4e4';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, px + pw * 0.5, py + ph * 0.5 + (below ? 0.5 : 0.5));
+}
 
-  // Camera state in map coordinates: center (cx, cy) and zoom multiplier (1 = fit whole Asia)
-  const defaultCenter = { x: MAP_W * 0.51, y: MAP_H * 0.51 };
-  let camX = defaultCenter.x;
-  let camY = defaultCenter.y;
-  let camZoom = 1;
-  let targetX = defaultCenter.x;
-  let targetY = defaultCenter.y;
-  let targetZoom = 1;
-  let rafId = 0;
-  let lastNow = 0;
-  let lastModified = false;
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function baseScale() {
-    return Math.min((width * 0.94) / MAP_W, (height * 0.90) / MAP_H);
+function drawQuestPin(ctx, x, y, fill, haloFill, haloR) {
+  if (haloFill && haloR > 0) {
+    ctx.beginPath();
+    ctx.arc(x, y, haloR, 0, Math.PI * 2);
+    ctx.fillStyle = haloFill;
+    ctx.fill();
   }
+  ctx.beginPath();
+  ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#faf4e4';
+  ctx.stroke();
+}
 
-  function effectiveScale(z = camZoom) {
-    return baseScale() * z;
+function drawQuestOverlay(ctx, { questOverlay, countriesById, mapToScreen, width, height, reducedMotion }) {
+  if (!questOverlay) return;
+  const guessItem = questOverlay.guessId ? countriesById.get(questOverlay.guessId) : null;
+  const targetItem = questOverlay.targetId ? countriesById.get(questOverlay.targetId) : null;
+  const elapsed = reducedMotion.matches ? 1 : clamp((performance.now() - (questOverlay.startedAt || 0)) / 560, 0, 1);
+  const easeOut = 1 - (1 - elapsed) ** 3;
+  ctx.save();
+  if (guessItem && targetItem && questOverlay.solved && guessItem.id !== targetItem.id) {
+    const [gx, gy] = mapToScreen(guessItem.metrics.cx, guessItem.metrics.cy);
+    const [tx, ty] = mapToScreen(targetItem.metrics.cx, targetItem.metrics.cy);
+    const mx = (gx + tx) * 0.5;
+    const my = (gy + ty) * 0.5 - Math.min(86, Math.hypot(tx - gx, ty - gy) * 0.28);
+    ctx.beginPath();
+    const steps = 28, maxStep = Math.max(1, Math.round(steps * easeOut));
+    for (let i = 0; i <= maxStep; i++) {
+      const t = i / steps, inv = 1 - t;
+      const px = inv * inv * gx + 2 * inv * t * mx + t * t * tx;
+      const py = inv * inv * gy + 2 * inv * t * my + t * t * ty;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = '#136f50'; ctx.lineWidth = 2.6; ctx.setLineDash([7, 5]); ctx.lineCap = 'round'; ctx.stroke(); ctx.setLineDash([]);
+    drawQuestPin(ctx, gx, gy, '#a63a28', null, 0);
+    drawQuestPin(ctx, tx, ty, '#136f50', 'rgba(19, 111, 80, 0.24)', 11 * easeOut);
+    if (questOverlay.distanceLabel && elapsed > 0.35) {
+      ctx.font = '700 11.5px "DM Sans", system-ui, sans-serif';
+      const pw = ctx.measureText(questOverlay.distanceLabel).width + 16, ph = 22;
+      const rx = clamp(mx - pw * 0.5, 8, width - pw - 8), ry = clamp(my - ph * 0.5, 8, height - ph - 8);
+      ctx.fillStyle = '#122922'; ctx.beginPath(); ctx.roundRect(rx, ry, pw, ph, 999); ctx.fill();
+      ctx.strokeStyle = '#ebad57'; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.fillStyle = '#faf4e4'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(questOverlay.distanceLabel, rx + pw * 0.5, ry + ph * 0.5 + 0.5);
+    }
+  } else if (guessItem && targetItem && !questOverlay.solved) {
+    const [gx, gy] = mapToScreen(guessItem.metrics.cx, guessItem.metrics.cy);
+    const [tx, ty] = mapToScreen(targetItem.metrics.cx, targetItem.metrics.cy);
+    const ang = Math.atan2(ty - gy, tx - gx);
+    const rayLen = Math.min(64, Math.max(30, Math.hypot(tx - gx, ty - gy) * 0.32)) * easeOut;
+    const ex = gx + Math.cos(ang) * rayLen, ey = gy + Math.sin(ang) * rayLen, head = 7.5;
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(ex, ey);
+    ctx.strokeStyle = '#a63a28'; ctx.lineWidth = 2.4; ctx.setLineDash([5, 4]); ctx.lineCap = 'round'; ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(ex, ey); ctx.lineTo(ex - head * Math.cos(ang - 0.5), ey - head * Math.sin(ang - 0.5));
+    ctx.moveTo(ex, ey); ctx.lineTo(ex - head * Math.cos(ang + 0.5), ey - head * Math.sin(ang + 0.5));
+    ctx.lineWidth = 2.2; ctx.stroke();
+    drawQuestPin(ctx, gx, gy, '#a63a28', 'rgba(166, 58, 40, 0.2)', 10 * easeOut);
+  } else if (targetItem && questOverlay.solved) {
+    const [tx, ty] = mapToScreen(targetItem.metrics.cx, targetItem.metrics.cy);
+    drawQuestPin(ctx, tx, ty, '#136f50', 'rgba(19, 111, 80, 0.25)', 13 * easeOut);
   }
+  ctx.restore();
+}
 
-  function mapToScreen(mx, my) {
-    const s = effectiveScale();
-    return [
-      width * 0.5 + (mx - camX) * s,
-      height * 0.5 + (my - camY) * s,
-    ];
+function drawAtlas2DScene(ctx, st) {
+  const { dpr, width, height, camX, camY, s, contextPath, countries, countriesById, getCountryMeta, activeRegion, selectedId, himalayaFocus, himalayaIds, himalayaPt, mapToScreen } = st;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const sea = ctx.createLinearGradient(0, 0, 0, height);
+  sea.addColorStop(0, '#dbe9e2'); sea.addColorStop(0.55, '#cde0d8'); sea.addColorStop(1, '#c0d7ce');
+  ctx.fillStyle = sea;
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.save();
+  ctx.translate(width * 0.5, height * 0.5); ctx.scale(s, s); ctx.translate(-camX, -camY);
+  ctx.strokeStyle = 'rgba(23, 52, 43, 0.08)'; ctx.lineWidth = 1 / s; ctx.beginPath();
+  for (let lon = 30; lon <= 150; lon += 15) { const [x] = project2D([lon, 0]); ctx.moveTo(x, -40); ctx.lineTo(x, MAP_H + 40); }
+  for (let lat = -10; lat <= 55; lat += 15) { const [, y] = project2D([100, lat]); ctx.moveTo(-40, y); ctx.lineTo(MAP_W + 40, y); }
+  ctx.stroke();
+
+  if (contextPath) { ctx.fillStyle = '#dde6df'; ctx.strokeStyle = 'rgba(23, 52, 43, 0.14)'; ctx.lineWidth = 0.8 / s; ctx.fill(contextPath); ctx.stroke(contextPath); }
+  for (const country of countries) {
+    const region = getCountryMeta?.(country.id)?.region || '';
+    const inRegion = activeRegion === 'Semua' || region === activeRegion;
+    const isSelected = country.id === selectedId;
+    ctx.fillStyle = isSelected ? '#ebad57' : (inRegion ? (REGION_FILL[region] || '#8fb398') : '#bccfc5');
+    ctx.fill(country.path);
+    ctx.strokeStyle = isSelected ? '#824b0e' : (inRegion ? 'rgba(18, 41, 34, 0.52)' : 'rgba(18, 41, 34, 0.22)');
+    ctx.lineWidth = (isSelected ? 1.8 : 0.78) / s;
+    ctx.stroke(country.path);
   }
-
-  function screenToMap(sx, sy) {
-    const s = effectiveScale();
-    return [
-      camX + (sx - width * 0.5) / s,
-      camY + (sy - height * 0.5) / s,
-    ];
-  }
-
-  function clampTarget() {
-    targetZoom = clamp(targetZoom, 0.95, 6.2);
-    const padX = MAP_W * 0.42;
-    const padY = MAP_H * 0.42;
-    targetX = clamp(targetX, defaultCenter.x - padX, defaultCenter.x + padX);
-    targetY = clamp(targetY, defaultCenter.y - padY, defaultCenter.y + padY);
-  }
-
-  function isViewModified() {
-    return (
-      Math.abs(targetZoom - 1) > 0.06
-      || Math.hypot(targetX - defaultCenter.x, targetY - defaultCenter.y) > 12
-    );
-  }
-
-  function notifyModified() {
-    const mod = isViewModified();
-    if (mod !== lastModified) {
-      lastModified = mod;
-      onViewChange?.(mod);
+  if (himalayaFocus > 0.05 && !selectedId) {
+    for (const hid of himalayaIds) {
+      const hc = countriesById.get(hid);
+      if (!hc) continue;
+      ctx.fillStyle = `rgba(235, 173, 87, ${(0.38 * himalayaFocus).toFixed(2)})`; ctx.fill(hc.path);
+      ctx.strokeStyle = `rgba(130, 75, 14, ${(0.82 * himalayaFocus).toFixed(2)})`; ctx.lineWidth = 1.6 / s; ctx.stroke(hc.path);
     }
   }
+  if (selectedId && countriesById.has(selectedId)) {
+    const sel = countriesById.get(selectedId);
+    ctx.fillStyle = '#ebad57'; ctx.fill(sel.path);
+    ctx.strokeStyle = '#6d3c08'; ctx.lineWidth = 2.1 / s; ctx.stroke(sel.path);
+  }
+  ctx.restore();
+
+  if (himalayaFocus > 0.18 && !selectedId) {
+    const [hx, hy] = mapToScreen(himalayaPt[0], himalayaPt[1]);
+    if (hx > -40 && hx < width + 40 && hy > -40 && hy < height + 40) {
+      ctx.save(); ctx.globalAlpha = Math.min(1, himalayaFocus * 1.25);
+      drawAtlas2DMarkerPill(ctx, { x: hx, y: hy, width, height, label: 'Himalaya · 8.848 m', outerR: 8, innerR: 4, below: true });
+      ctx.restore();
+    }
+  }
+  if (selectedId && countriesById.has(selectedId)) {
+    const sel = countriesById.get(selectedId);
+    const [sx, sy] = mapToScreen(sel.metrics.cx, sel.metrics.cy);
+    if (sx > -40 && sx < width + 40 && sy > -40 && sy < height + 40) {
+      drawAtlas2DMarkerPill(ctx, { x: sx, y: sy, width, height, label: getCountryMeta?.(selectedId)?.name || selectedId, outerR: 6.5, innerR: 3.8, below: false });
+    }
+  }
+  drawQuestOverlay(ctx, st);
+}
+
+export async function mountAtlas2D(canvas, { getCountryMeta, onSelect, onViewChange, allowPanZoom = true } = {}) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Kanvas 2D tidak tersedia.');
+
+  const [adminData, contextData] = await loadAsiaGeoData();
+  const { countryIndex, countries, countriesById, contextPath } = buildAtlas2DGeo(adminData, contextData);
+
+  let disposed = false, width = 1, height = 1, dpr = 1;
+  let activeId = null, focusedId = null, activeRegion = 'Semua', scrollProgress = -1;
+  let questOverlay = null;
+  const himalayaPt = project2D([86.9, 27.9]);
+  const [himalayaX, himalayaY] = himalayaPt;
+  const HIMALAYA_IDS = new Set(['NPL', 'BTN', 'IND']);
+
+  const defaultCenter = { x: MAP_W * 0.51, y: MAP_H * 0.51 };
+  let camX = defaultCenter.x, camY = defaultCenter.y, camZoom = 1;
+  let targetX = defaultCenter.x, targetY = defaultCenter.y, targetZoom = 1;
+  let rafId = 0, lastNow = 0, lastModified = false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const baseScale = () => Math.min((width * 0.94) / MAP_W, (height * 0.90) / MAP_H);
+  const effectiveScale = (z = camZoom) => baseScale() * z;
+  const mapToScreen = (mx, my) => { const s = effectiveScale(); return [width * 0.5 + (mx - camX) * s, height * 0.5 + (my - camY) * s]; };
+  const screenToMap = (sx, sy) => { const s = effectiveScale(); return [camX + (sx - width * 0.5) / s, camY + (sy - height * 0.5) / s]; };
+  const clampTarget = () => {
+    targetZoom = clamp(targetZoom, 0.95, 6.2);
+    targetX = clamp(targetX, defaultCenter.x - MAP_W * 0.42, defaultCenter.x + MAP_W * 0.42);
+    targetY = clamp(targetY, defaultCenter.y - MAP_H * 0.42, defaultCenter.y + MAP_H * 0.42);
+  };
+  const isViewModified = () => Math.abs(targetZoom - 1) > 0.06 || Math.hypot(targetX - defaultCenter.x, targetY - defaultCenter.y) > 12;
+  const notifyModified = () => { const mod = isViewModified(); if (mod !== lastModified) { lastModified = mod; onViewChange?.(mod); } };
 
   function draw() {
     if (disposed) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // Sunlit botanical cartographic ocean
-    const sea = ctx.createLinearGradient(0, 0, 0, height);
-    sea.addColorStop(0, '#dbe9e2');
-    sea.addColorStop(0.55, '#cde0d8');
-    sea.addColorStop(1, '#c0d7ce');
-    ctx.fillStyle = sea;
-    ctx.fillRect(0, 0, width, height);
-
-    const s = effectiveScale();
-    ctx.save();
-    ctx.translate(width * 0.5, height * 0.5);
-    ctx.scale(s, s);
-    ctx.translate(-camX, -camY);
-
-    // Subtle cartographic graticule lines
-    ctx.strokeStyle = 'rgba(23, 52, 43, 0.08)';
-    ctx.lineWidth = 1 / s;
-    ctx.beginPath();
-    for (let lon = 30; lon <= 150; lon += 15) {
-      const [x] = project2D([lon, 0]);
-      ctx.moveTo(x, -40);
-      ctx.lineTo(x, MAP_H + 40);
-    }
-    for (let lat = -10; lat <= 55; lat += 15) {
-      const [, y] = project2D([100, lat]);
-      ctx.moveTo(-40, y);
-      ctx.lineTo(MAP_W + 40, y);
-    }
-    ctx.stroke();
-
-    // Surrounding context landmasses (Europe, Africa, Oceania edges)
-    if (contextPath) {
-      ctx.fillStyle = '#dde6df';
-      ctx.strokeStyle = 'rgba(23, 52, 43, 0.14)';
-      ctx.lineWidth = 0.8 / s;
-      ctx.fill(contextPath);
-      ctx.stroke(contextPath);
-    }
-
-    // All 48 Asian countries
-    const selectedId = focusedId || activeId;
-    for (const country of countries) {
-      const meta = getCountryMeta?.(country.id);
-      const region = meta?.region || '';
-      const inRegion = activeRegion === 'Semua' || region === activeRegion;
-      const isSelected = country.id === selectedId;
-
-      if (isSelected) {
-        ctx.fillStyle = '#ebad57';
-      } else if (inRegion) {
-        ctx.fillStyle = REGION_FILL[region] || '#8fb398';
-      } else {
-        ctx.fillStyle = '#bccfc5';
-      }
-      ctx.fill(country.path);
-
-      ctx.strokeStyle = isSelected
-        ? '#824b0e'
-        : (inRegion ? 'rgba(18, 41, 34, 0.52)' : 'rgba(18, 41, 34, 0.22)');
-      ctx.lineWidth = (isSelected ? 1.8 : 0.78) / s;
-      ctx.stroke(country.path);
-    }
-
-    // Highlight Himalaya ridge countries gently when zoomed into the Himalaya story chapter
     const himalayaFocus = scrollProgress >= 0
-      ? (scrollProgress <= 0.34
-        ? clamp(scrollProgress / 0.28, 0, 1)
-        : scrollProgress <= 0.68
-          ? 1
-          : clamp(1 - (scrollProgress - 0.68) / 0.24, 0, 1))
+      ? (scrollProgress <= 0.34 ? clamp(scrollProgress / 0.28, 0, 1) : scrollProgress <= 0.68 ? 1 : clamp(1 - (scrollProgress - 0.68) / 0.24, 0, 1))
       : 0;
-    if (himalayaFocus > 0.05 && !selectedId) {
-      for (const hid of HIMALAYA_IDS) {
-        const hc = countriesById.get(hid);
-        if (!hc) continue;
-        ctx.fillStyle = `rgba(235, 173, 87, ${(0.38 * himalayaFocus).toFixed(2)})`;
-        ctx.fill(hc.path);
-        ctx.strokeStyle = `rgba(130, 75, 14, ${(0.82 * himalayaFocus).toFixed(2)})`;
-        ctx.lineWidth = 1.6 / s;
-        ctx.stroke(hc.path);
-      }
-    }
-
-    // Re-stroke selected country on top so its border never gets covered by neighbors
-    if (selectedId && countriesById.has(selectedId)) {
-      const sel = countriesById.get(selectedId);
-      ctx.fillStyle = '#ebad57';
-      ctx.fill(sel.path);
-      ctx.strokeStyle = '#6d3c08';
-      ctx.lineWidth = 2.1 / s;
-      ctx.stroke(sel.path);
-    }
-
-    ctx.restore();
-
-    // Cartographic Himalaya landmark pill during Chapter 2 scroll zoom
-    if (himalayaFocus > 0.18 && !selectedId) {
-      const [hx, hy] = mapToScreen(himalayaX, himalayaY);
-      if (hx > -40 && hx < width + 40 && hy > -40 && hy < height + 40) {
-        ctx.save();
-        ctx.globalAlpha = Math.min(1, himalayaFocus * 1.25);
-        ctx.beginPath();
-        ctx.arc(hx, hy, 8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 209, 123, 0.45)';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(hx, hy, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#122922';
-        ctx.fill();
-        ctx.lineWidth = 1.6;
-        ctx.strokeStyle = '#fff8e8';
-        ctx.stroke();
-
-        const label = 'Himalaya · 8.848 m';
-        ctx.font = '700 12px "DM Sans", system-ui, sans-serif';
-        const tw = ctx.measureText(label).width;
-        const pw = tw + 20;
-        const ph = 26;
-        const px = clamp(hx - pw * 0.5, 10, width - pw - 10);
-        const py = clamp(hy + 14, 10, height - ph - 10);
-
-        ctx.fillStyle = '#122922';
-        ctx.beginPath();
-        ctx.roundRect(px, py, pw, ph, 999);
-        ctx.fill();
-        ctx.strokeStyle = '#ffd17b';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-
-        ctx.fillStyle = '#faf4e4';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(label, px + pw * 0.5, py + ph * 0.5 + 0.5);
-        ctx.restore();
-      }
-    }
-
-    // Crisp screen-space marker + label pill for selected country (and major anchors when zoomed out)
-    if (selectedId && countriesById.has(selectedId)) {
-      const sel = countriesById.get(selectedId);
-      const meta = getCountryMeta?.(selectedId);
-      const [sx, sy] = mapToScreen(sel.metrics.cx, sel.metrics.cy);
-      if (sx > -40 && sx < width + 40 && sy > -40 && sy < height + 40) {
-        // Location beacon ring
-        ctx.beginPath();
-        ctx.arc(sx, sy, 6.5, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 209, 123, 0.42)';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(sx, sy, 3.8, 0, Math.PI * 2);
-        ctx.fillStyle = '#122922';
-        ctx.fill();
-        ctx.lineWidth = 1.6;
-        ctx.strokeStyle = '#fff8e8';
-        ctx.stroke();
-
-        // Country label chip
-        const label = meta?.name || selectedId;
-        ctx.font = '700 12px "DM Sans", system-ui, sans-serif';
-        const tw = ctx.measureText(label).width;
-        const pw = tw + 18;
-        const ph = 24;
-        const px = clamp(sx - pw * 0.5, 8, width - pw - 8);
-        const py = sy - 34 < 8 ? sy + 12 : sy - 34;
-
-        ctx.fillStyle = '#122922';
-        ctx.beginPath();
-        ctx.roundRect(px, py, pw, ph, 999);
-        ctx.fill();
-        ctx.strokeStyle = '#ffd17b';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-
-        ctx.fillStyle = '#faf4e4';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(label, px + pw * 0.5, py + ph * 0.5 + 0.5);
-      }
-    }
-
-    // Optional GeoGuessr-style Quest overlay: guess pin, compass ray, animated flight arc & distance pill
-    if (questOverlay) {
-      const guessItem = questOverlay.guessId ? countriesById.get(questOverlay.guessId) : null;
-      const targetItem = questOverlay.targetId ? countriesById.get(questOverlay.targetId) : null;
-      const elapsed = reducedMotion.matches ? 1 : clamp((performance.now() - (questOverlay.startedAt || 0)) / 560, 0, 1);
-      const easeOut = 1 - (1 - elapsed) ** 3;
-
-      if (guessItem && targetItem && questOverlay.solved && guessItem.id !== targetItem.id) {
-        const [gx, gy] = mapToScreen(guessItem.metrics.cx, guessItem.metrics.cy);
-        const [tx, ty] = mapToScreen(targetItem.metrics.cx, targetItem.metrics.cy);
-        const mx = (gx + tx) * 0.5;
-        const my = (gy + ty) * 0.5 - Math.min(86, Math.hypot(tx - gx, ty - gy) * 0.28);
-
-        ctx.save();
-        ctx.beginPath();
-        const steps = 28;
-        const maxStep = Math.max(1, Math.round(steps * easeOut));
-        for (let i = 0; i <= maxStep; i++) {
-          const t = i / steps;
-          const inv = 1 - t;
-          const px = inv * inv * gx + 2 * inv * t * mx + t * t * tx;
-          const py = inv * inv * gy + 2 * inv * t * my + t * t * ty;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.strokeStyle = '#136f50';
-        ctx.lineWidth = 2.6;
-        ctx.setLineDash([7, 5]);
-        ctx.lineCap = 'round';
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Guess origin pin (terracotta)
-        ctx.beginPath();
-        ctx.arc(gx, gy, 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#a63a28';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#faf4e4';
-        ctx.stroke();
-
-        // Target pin (emerald beacon)
-        ctx.beginPath();
-        ctx.arc(tx, ty, 11 * easeOut, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(19, 111, 80, 0.24)';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(tx, ty, 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#136f50';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#faf4e4';
-        ctx.stroke();
-
-        if (questOverlay.distanceLabel && elapsed > 0.35) {
-          const pillText = questOverlay.distanceLabel;
-          ctx.font = '700 11.5px "DM Sans", system-ui, sans-serif';
-          const tw = ctx.measureText(pillText).width;
-          const pw = tw + 16;
-          const ph = 22;
-          const rx = clamp(mx - pw * 0.5, 8, width - pw - 8);
-          const ry = clamp(my - ph * 0.5, 8, height - ph - 8);
-          ctx.fillStyle = '#122922';
-          ctx.beginPath();
-          ctx.roundRect(rx, ry, pw, ph, 999);
-          ctx.fill();
-          ctx.strokeStyle = '#ebad57';
-          ctx.lineWidth = 1.1;
-          ctx.stroke();
-          ctx.fillStyle = '#faf4e4';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(pillText, rx + pw * 0.5, ry + ph * 0.5 + 0.5);
-        }
-        ctx.restore();
-      } else if (guessItem && targetItem && !questOverlay.solved) {
-        // Wrong guess: terracotta pin + short directional compass ray toward target (no spoiler!)
-        const [gx, gy] = mapToScreen(guessItem.metrics.cx, guessItem.metrics.cy);
-        const [tx, ty] = mapToScreen(targetItem.metrics.cx, targetItem.metrics.cy);
-        const ang = Math.atan2(ty - gy, tx - gx);
-        const rayLen = Math.min(64, Math.max(30, Math.hypot(tx - gx, ty - gy) * 0.32)) * easeOut;
-        const ex = gx + Math.cos(ang) * rayLen;
-        const ey = gy + Math.sin(ang) * rayLen;
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(gx, gy);
-        ctx.lineTo(ex, ey);
-        ctx.strokeStyle = '#a63a28';
-        ctx.lineWidth = 2.4;
-        ctx.setLineDash([5, 4]);
-        ctx.lineCap = 'round';
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Arrowhead on directional ray
-        const head = 7.5;
-        ctx.beginPath();
-        ctx.moveTo(ex, ey);
-        ctx.lineTo(ex - head * Math.cos(ang - 0.5), ey - head * Math.sin(ang - 0.5));
-        ctx.moveTo(ex, ey);
-        ctx.lineTo(ex - head * Math.cos(ang + 0.5), ey - head * Math.sin(ang + 0.5));
-        ctx.strokeStyle = '#a63a28';
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-
-        // Guess pin
-        ctx.beginPath();
-        ctx.arc(gx, gy, 10 * easeOut, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(166, 58, 40, 0.2)';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(gx, gy, 5, 0, Math.PI * 2);
-        ctx.fillStyle = '#a63a28';
-        ctx.fill();
-        ctx.lineWidth = 1.8;
-        ctx.strokeStyle = '#faf4e4';
-        ctx.stroke();
-        ctx.restore();
-      } else if (targetItem && questOverlay.solved) {
-        const [tx, ty] = mapToScreen(targetItem.metrics.cx, targetItem.metrics.cy);
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(tx, ty, 13 * easeOut, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(19, 111, 80, 0.25)';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(tx, ty, 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#136f50';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#faf4e4';
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
+    drawAtlas2DScene(ctx, {
+      dpr, width, height, camX, camY, s: effectiveScale(), contextPath, countries, countriesById, getCountryMeta,
+      activeRegion, selectedId: focusedId || activeId, himalayaFocus, himalayaIds: HIMALAYA_IDS, himalayaPt, mapToScreen,
+      questOverlay, reducedMotion,
+    });
   }
 
   function isQuestOverlayAnimating() {
@@ -723,7 +519,7 @@ export async function mountAtlas2D(canvas, { getCountryMeta, onSelect, onViewCha
     if (disposed) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (allowPanZoom) {
-      try { canvas.setPointerCapture(e.pointerId); } catch {}
+      try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer capture unsupported */ }
     }
     if (pointers.size === 1) {
       pressInfo = { id: e.pointerId, x: e.clientX, y: e.clientY };
@@ -788,7 +584,7 @@ export async function mountAtlas2D(canvas, { getCountryMeta, onSelect, onViewCha
   function onPointerUp(e) {
     pointers.delete(e.pointerId);
     if (allowPanZoom) {
-      try { canvas.releasePointerCapture(e.pointerId); } catch {}
+      try { canvas.releasePointerCapture(e.pointerId); } catch { /* pointer capture already released */ }
     }
     if (pressInfo && pressInfo.id === e.pointerId && !didDrag) {
       const hitId = pickAtClient(e.clientX, e.clientY);

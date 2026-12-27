@@ -1,0 +1,35 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "origin": "http://127.0.0.1:4430",
+  "chromium": "159.0.8154.6",
+  "status": "PASS",
+  "checks": [
+    "Akun Demo dapat melewati pengaturan awal dan membuka Ruang Ekspedisi. Menu membuka atlas dengan keadaan ready.",
+    "Pilihan Indonesia tetap menjadi tujuan di Misi",
+    "Pencarian menampilkan kondisi kosong, lalu membuka Jepang di atlas",
+    "Misi membuka materi Jepang, URL bertahan setelah muat ulang serta Back/Forward",
+    "Jawaban Jepang memajukan misi dan menaikkan XP. Progres bertahan setelah muat ulang",
+    "Tantangan menerima jawaban keliru dan benar, memberi skor 2/3, dan dapat diulang",
+    "Kartu balik dan paspor lama tetap dapat diakses",
+    "Saran AI diterima dari endpoint live"
+  ],
+  "screenshots": [
+    "1440-atlas.png",
+    "1440-menu.png",
+    "1440-quests.png",
+    "1440-game.png",
+    "1440-game-result.png",
+    "1440-practice.png",
+    "1440-passport.png",
+    "1440-coach.png"
+  ],
+  "errors": [],
+  "apiResponses": [
+    200
+  ],
+  "failedRequests": [],
+  "expectedConsole": []
+}

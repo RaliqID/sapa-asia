@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "THA",
-  "summary": "Telusuri stupa Ayutthaya dan kepala arca Buddha di sela akar pohon, lalu kenali makna air dalam perayaan Songkran.",
+  "summary": "Telusuri stupa kerajaan di Ayutthaya dan kepala arca Buddha di sela akar pohon Wat Mahathat. Saat Songkran tiba, pelajari makna air bagi keluarga Thailand. Lalu biasakan menyapa dengan Sawasdee dan partikel sopan khrap atau kha.",
+  "identity": {
+    "capital": {
+      "value": "Bangkok",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Baht",
+      "code": "THB",
+      "sourceId": "s4"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Thai",
+        "code": "th",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 101.073198,
+      "lat": 15.45974,
+      "sourceId": "s8"
+    }
+  },
   "location": {
     "name": "Kota Bersejarah Ayutthaya",
     "coordinates": [
@@ -12,48 +36,106 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Bangkok",
+      "sourceId": "s1",
+      "sourceName": "Thailand.go.th — Capital City",
+      "sourceQuote": "Bangkok, the capital of Thailand, is well known among international visitors",
       "sourceUrl": "https://thailand.go.th/page/capital-city"
     },
     {
+      "key": "mata-uang",
+      "label": "Mata uang",
+      "value": "Baht (THB)",
+      "sourceId": "s4",
+      "sourceName": "Thailand.go.th — Thai Currency",
+      "sourceQuote": "The official currency of Thailand is the “Thai baht.” The code is THB and the sign is ฿.",
+      "sourceUrl": "https://thailand.go.th/page/thai-currency"
+    },
+    {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Bahasa Thai",
+      "sourceId": "s2",
+      "sourceName": "Thailand International Cooperation Agency (TICA)",
+      "sourceQuote": "While the Thai language is the official language of Thailand",
       "sourceUrl": "https://tica-thaigov.mfa.go.th/en/content/40485-about-thailand"
     },
     {
-      "label": "Mata uang",
-      "value": "Baht (THB)",
-      "sourceUrl": "https://www.boi.go.th/index.php?language=en&page=demographic"
+      "key": "luas",
+      "label": "Luas",
+      "value": "513.115 km²",
+      "sourceId": "s3",
+      "sourceName": "Thailand.go.th — Land Area",
+      "sourceQuote": "The country occupies an area of 513,115 square kilometers.",
+      "sourceUrl": "https://thailand.go.th/page/land-area"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "71.668.011 jiwa (2024)",
+      "sourceId": "s7",
+      "sourceName": "World Bank Open Data",
+      "sourceQuote": "\"countryiso3code\":\"THA\",\"date\":\"2024\",\"value\":71668011",
+      "sourceUrl": "https://api.worldbank.org/v2/country/THA/indicator/SP.POP.TOTL?format=json&date=2024"
+    },
+    {
+      "key": "bentuk-pemerintahan",
+      "label": "Bentuk pemerintahan",
+      "value": "Monarki konstitusional",
+      "sourceId": "s2",
+      "sourceName": "Thailand International Cooperation Agency (TICA)",
+      "sourceQuote": "Thailand is governed by a constitutional monarchy with a bicameral parliament.",
+      "sourceUrl": "https://tica-thaigov.mfa.go.th/en/content/40485-about-thailand"
+    },
+    {
+      "key": "iklim",
+      "label": "Iklim",
+      "value": "Tropis dan lembap",
+      "sourceId": "s2",
+      "sourceName": "Thailand International Cooperation Agency (TICA)",
+      "sourceQuote": "Thailand can best be described as tropical and humid for the majority of the country during most of the year.",
+      "sourceUrl": "https://tica-thaigov.mfa.go.th/en/content/40485-about-thailand"
     }
   ],
   "sections": [
     {
       "id": "tempat",
-      "title": "Dari stupa kerajaan ke Wat Mahathat",
-      "body": "Di Wat Phra Si Sanphet, tiga stupa berbentuk lonceng berdiri di atas pelataran bekas kompleks istana. Stupa itu menyimpan abu raja-raja Ayutthaya. Di Wat Mahathat, lihat kepala arca Buddha yang dilingkari akar pohon. Di seberang Sungai Chao Phraya dari pulau bersejarah itu, menara utama Wat Chaiwatthanaram menjulang di antara menara-menara yang lebih kecil.",
-      "sourceUrl": "https://www.tourismthailand.org/Articles/nine-temples-in-ayutthaya-exotic-pilgrimage-in-the-historical-city",
-      "sourceName": "Tourism Authority of Thailand"
+      "title": "Stupa kerajaan dan Wat Mahathat",
+      "body": "Kota bersejarah Ayutthaya berada di Provinsi Phra Nakhon Si Ayutthaya, Thailand tengah. Phra Nakhon Si Ayutthaya Historical Park ditetapkan sebagai situs warisan budaya dengan nama \"Phra Nakhon Si Ayutthaya Historical City\" pada 13 Desember 1991 dan menjadi situs ke-576 yang masuk daftar. Kawasan intinya mencakup bekas istana kuno, Wat Phra Si Sanphet, Wat Mahathat, Wat Ratchaburana, Wat Phra Ram, serta Wiharn Wat Mongkhon Bophit, dengan luas total 1.810 rai atau hampir 2,9 kilometer persegi.\n\nPada 1997 Departemen Seni Rupa mengumumkan perluasan kawasan konservasi di Pulau Kota Ayutthaya dan sekitarnya. Total kawasan yang dijaga mencapai 3.000 rai atau sekitar 4,8 kilometer persegi. Daftar situs penting di kawasan ini meliputi Chandra Kasem Palace, benteng dan tembok kota, Wat Chaiwatthanaram, Wat Phutthaisawan, Wat Phananchoeng, Wat Phu Khao Thong, serta bekas perkampungan Portugis, Belanda, dan Jepang.\n\nWat Mahathat termasuk yang paling banyak dikunjungi. Di situs ini terdapat kepala arca Buddha dari batu pasir yang terhimpit akar pohon sejak kota itu runtuh; akar-akar itu membungkus kepala arca dengan cara yang tidak biasa, dan pemandangan tersebut pernah dipilih UNESCO Prancis sebagai citra warisan dunia. Pengunjung juga bisa melihat Phra Prang Wat Mahathat yang dibangun pada awal periode Ayutthaya. Situs-situs utama di kawasan ini mudah dijangkau dengan berjalan kaki atau sepeda karena letaknya berdekatan.",
+      "sourceId": "s14",
+      "sourceName": "Thailand.go.th — Traveling to Cultural World Heritage Sites: Ayutthaya Historical City",
+      "sourceUrl": "https://thailand.go.th/visit-thailand-detail/001_02_284",
+      "sourceQuote": "Phra Nakhon Si Ayutthaya Historical Park was declared a cultural heritage site under the name \"Phra Nakhon Si Ayutthaya Historical City\" on 13 December 1991"
     },
     {
       "id": "budaya",
       "title": "Air dan doa dalam Songkran",
-      "body": "Pada pertengahan April, keluarga berkumpul untuk menyambut tahun baru tradisional Thailand. Sebagian peserta menuangkan air ke tangan orang yang lebih tua sambil memohon restu. Di ruang publik, orang juga saling memercikkan air sebagai bagian dari perayaan. UNESCO mencatat Songkran sebagai warisan budaya takbenda pada 2023.",
-      "sourceUrl": "https://ichcourier.unesco-ichcap.org/board.es?act=view&bid=A102&list_no=697&mid=a10501000000",
-      "sourceName": "ICH Courier, UNESCO ICHCAP"
+      "body": "Songkran adalah perayaan tahun baru tradisional Thailand. Menurut UNESCO, nama itu merujuk pada peredaran tahunan matahari ke rasi Aries, tanda pertama zodiak, yang menandai awal tahun baru tradisional. Perayaan berlangsung pada pertengahan April setelah panen padi, saat keluarga berkumpul kembali dan memberikan hormat kepada orang yang lebih tua, leluhur, serta arca Buddha yang dianggap suci.\n\nMenyiramkan air menjadi tindakan penting selama Songkran. Air melambangkan pembersihan, penghormatan, dan keberuntungan. Kegiatan lain termasuk memandikan arca Buddha, memercikkan air kepada keluarga dan teman, permainan rakyat, musik, serta jamuan makan bersama. Tradisi ini diwariskan secara lisan dalam interaksi keluarga dan sosial sehari-hari; sekolah, lembaga pemerintah, media, dan astrolog Thailand juga berperan menjaga pengetahuan astrologi yang terkait.\n\nUNESCO mencatat Songkran dalam Representative List of the Intangible Cultural Heritage of Humanity pada 2023. Perayaan ini dinilai mendorong kerja sama komunitas, persatuan, dan pemaafan. Songkran dimaknai sebagai waktu untuk melambangkan pencucian kesialan, mendoakan kemakmuran tahun mendatang, berkumpul dengan keluarga, dan menghormati leluhur serta orang yang lebih tua. Karena menekankan pentingnya orang tua dan keluarga, tradisi ini juga membantu mengurangi kesepian dan isolasi sosial.",
+      "sourceId": "s13",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Songkran in Thailand",
+      "sourceUrl": "https://ich.unesco.org/en/RL/songkran-in-thailand-01719",
+      "sourceQuote": "Occurring in mid-April after the rice harvest, it is a time when people reunite with their families and pay their respects to older adults, ancestors and sacred Buddha images."
     },
     {
       "id": "frasa",
-      "title": "Menyapa dalam bahasa Thai",
-      "body": "Coba ucapkan sapaan ini saat bertemu pemandu atau menyapa petugas sebelum bertanya. Panduan Thailand Foundation mencantumkan dua bentuk sopan, dengan partikel khrap atau kha di akhir.",
-      "sourceUrl": "https://www.thailandfoundation.or.th/wp-content/uploads/2025/05/5-Demographics-of-Thailand.pdf#page=15",
-      "sourceName": "Thailand Foundation",
+      "title": "Menyapa dengan Sawasdee",
+      "body": "Bahasa Thai adalah bahasa resmi Thailand. Badan kerja sama internasional Kementerian Luar Negeri mencatat lebih dari 92% penduduk berbicara bahasa Thai atau salah satu dialek daerahnya, sementara bahasa Inggris dipahami di banyak tempat karena pariwisata. Aksara Thai berkembang dari aksara Khmer kuno dan masih dipakai hingga kini; bahasa ini tidak memakai kala atau kesesuaian subjek-kata kerja seperti bahasa Inggris.\n\nUntuk sapaan dasar, pelajar bahasa Thai dianjurkan memulai dengan Sawasdee (halo) dan Khop Khun (terima kasih). Tambahkan partikel sopan khrap bila penuturnya laki-laki dan kha bila penuturnya perempuan. Partikel ini membuat kalimat terdengar halus; sumber panduan frasa menempatkannya di akhir kalimat sopan.\n\nSaat bertemu orang yang lebih tua atau berstatus lebih tinggi, sapa dengan wai, yaitu telapak tangan dirapatkan di depan dada. Ucapkan Sawasdee sambil melakukan wai. Di pasar atau toko, frasa seperti An ni rakha thao rai? (berapa harga ini?) dan chuai duai! (tolong!) praktis untuk situasi sehari-hari. Latihan di ekspedisi memakai delapan frasa inti dari sumber yang sama, mulai dari sapaan, terima kasih, maaf, harga, arah, hingga permintaan tolong.",
+      "sourceId": "s9",
+      "sourceName": "Chulalongkorn University — Quick Win: Mastering the Thai Language",
+      "sourceUrl": "https://chula.ac.th/en/highlight/194628",
+      "sourceQuote": "Begin by learning common phrases, such as greetings “Sawasdee” (hello) and “Khop Khun” (thank you), along with polite particles like “Khrap” (for men) and “Kha” (for women).",
       "phrase": {
-        "script": "สวัสดีครับ / สวัสดีค่ะ",
-        "reading": "Sawasdee krub / Sawasdee kha",
-        "meaning": "Halo, sapaan sopan",
+        "script": "สวัสดี",
+        "reading": "Sawasdee",
+        "meaning": "Halo",
+        "useWhen": "Menyapa pemandu, petugas, atau penjaga toko saat pertama bertemu.",
         "lang": "th",
-        "readingLang": "th-Latn"
+        "readingLang": "th-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s10"
       }
     }
   ],
@@ -68,19 +150,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 641,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/THA/wat-mahathat.webp",
-      "alt": "Kepala arca Buddha dari batu di antara akar-akar pohon",
-      "caption": "Kepala arca Buddha di Wat Mahathat, Ayutthaya, 2013",
+      "alt": "Kepala arca Buddha dari batu pasir terhimpit akar pohon di Wat Mahathat",
+      "caption": "Kepala arca Buddha di Wat Mahathat, Ayutthaya",
       "author": "Mufaddal Abdul Hussain",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stone_Buddha_covered_in_tree_roots.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "width": 840,
-      "height": 560,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "width": 960,
+      "height": 640,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "tempat"
     },
     {
@@ -91,22 +175,144 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Songkran_1_-_Ayutthaya.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "width": 768,
-      "height": 512,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "width": 960,
+      "height": 640,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "budaya"
     },
     {
-      "src": "/landing/profile/photos/THA/wat-chaiwatthanaram.webp",
-      "alt": "Menara utama Wat Chaiwatthanaram diterangi lampu di antara menara-menara yang lebih kecil",
-      "caption": "Wat Chaiwatthanaram saat senja, tepi Sungai Chao Phraya, 2018",
-      "author": "Stefan Fussan",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Chaiwatthanaram,_Ayutthaya,_Thailand.jpg",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "src": "/landing/profile/photos/THA/wai-greeting.webp",
+      "alt": "Sekelompok orang melakukan wai dengan telapak tangan dirapatkan di depan dada",
+      "caption": "Sikap wai, sapaan tradisional Thailand",
+      "author": "Suriya Donavanik",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Group_wai.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "width": 960,
-      "height": 595,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "height": 638,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "MYS",
+      "sourceId": "s3"
+    },
+    {
+      "id": "KHM",
+      "sourceId": "s3"
+    },
+    {
+      "id": "LAO",
+      "sourceId": "s3"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s3",
+    "sourceName": "Thailand.go.th — Land Area",
+    "sourceQuote": "It borders Laos and Cambodia to the east It borders Malaysia and the Gulf of Thailand to the south"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Thailand.go.th — Capital City",
+      "url": "https://thailand.go.th/page/capital-city",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Thailand International Cooperation Agency (TICA) — About Thailand",
+      "url": "https://tica-thaigov.mfa.go.th/en/content/40485-about-thailand",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Thailand.go.th — Land Area",
+      "url": "https://thailand.go.th/page/land-area",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Thailand.go.th — Thai Currency",
+      "url": "https://thailand.go.th/page/thai-currency",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Thailand.go.th — Do's and Don'ts in Thailand",
+      "url": "https://thailand.go.th/issue-focus-detail/009_151",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Thailand.go.th — Popularity of Ayutthaya and its Three Famous Temples",
+      "url": "https://www.thailand.go.th/useful-information-detail/001_02_374",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "World Bank Open Data — Population, total (Thailand, 2024)",
+      "url": "https://api.worldbank.org/v2/country/THA/indicator/SP.POP.TOTL?format=json&date=2024",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Chulalongkorn University — Quick Win: Mastering the Thai Language",
+      "url": "https://chula.ac.th/en/highlight/194628",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s10",
+      "name": "Portail Asie — Basic Thai Phrases for Travelers in Thailand",
+      "url": "https://portail-asie.com/en/basic-thai-phrases",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s11",
+      "name": "Royal Thai Embassy Budapest — Tips and Facts for Tourists",
+      "url": "https://budapest.thaiembassy.org/en/content/https-budapest-thaiembassy-org-en-page-17410-tips",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s12",
+      "name": "Thailand.go.th — Things You Should Know Before Traveling to Thailand",
+      "url": "https://thailand.go.th/issue-focus-detail/009_026",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s13",
+      "name": "UNESCO Intangible Cultural Heritage — Songkran in Thailand, traditional Thai New Year festival",
+      "url": "https://ich.unesco.org/en/RL/songkran-in-thailand-01719",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s14",
+      "name": "Thailand.go.th — Traveling to Cultural World Heritage Sites: Ayutthaya Historical City",
+      "url": "https://thailand.go.th/visit-thailand-detail/001_02_284",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

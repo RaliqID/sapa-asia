@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "ISR",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Foreign Service Institute — Hebrew Basic Course",
+      "url": "https://www.livelingua.com/fsi/Fsi-HebrewBasicCourse-StudentText.pdf#page=35",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Masada",
+      "url": "https://whc.unesco.org/en/list/1040/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Israel Nature and Parks Authority — Masada",
+      "url": "https://en.parks.org.il/article/the-plateau-2/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Hebrew Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Hebrew_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "The Knesset Basic Law",
+      "url": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawNationState.pdf#page=2",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Israel",
+      "url": "https://data.un.org/legacy/en/iso/il.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "ISR-he-01",
+      "script": "תודה רבה",
+      "reading": "Toda raba",
+      "meaning": "Terima kasih banyak",
+      "useWhen": "Berterima kasih setelah pemandu menjawab pertanyaan atau menunjuk arah.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "תודה רבה (Toda raba) = Thank you very much."
+    },
+    {
+      "id": "ISR-he-02",
+      "script": "שלום",
+      "reading": "Shalom",
+      "meaning": "Halo atau salam damai",
+      "useWhen": "Menyapa maupun berpamitan sopan kapan saja.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "שלום (Shalom) = Hello / Peace / Goodbye."
+    },
+    {
+      "id": "ISR-he-03",
+      "script": "בוקר טוב",
+      "reading": "Boker tov",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa petugas taman nasional atau warga pada pagi hari.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "בוקר טוב (Boker tov) = Good morning."
+    },
+    {
+      "id": "ISR-he-04",
+      "script": "סליחה",
+      "reading": "Slikha",
+      "meaning": "Permisi atau maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "סליחה (Slikha) = Excuse me / Sorry."
+    },
+    {
+      "id": "ISR-he-05",
+      "script": "איפה המוזיאון?",
+      "reading": "Eifo ha-muzeon?",
+      "meaning": "Di mana museum?",
+      "useWhen": "Menanyakan letak museum, stasiun kereta gantung, atau pintu keluar.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "איפה...? (Eifo...?) = Where is...?"
+    },
+    {
+      "id": "ISR-he-06",
+      "script": "כמה זה עולה?",
+      "reading": "Kama ze ole?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga tiket, air minum, atau barang di pasar.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "כמה זה עולה? (Kama ze ole?) = How much does this cost?"
+    },
+    {
+      "id": "ISR-he-07",
+      "script": "בבקשה תעזרו לי!",
+      "reading": "Bevakasha ta'azru li!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam keadaan darurat.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "בבקשה תעזרו לי = Please help me."
+    },
+    {
+      "id": "ISR-he-08",
+      "script": "להתראות",
+      "reading": "Lehitra'ot",
+      "meaning": "Sampai jumpa lagi",
+      "useWhen": "Berpamitan setelah selesai berkunjung atau berbincang.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "להתראות (Lehitra'ot) = See you later."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "ISR-etq-01",
+      "situation": "Mengunjungi situs arkeologi gurun Masada",
+      "do": "Bawa air minum cukup, topi, dan alas kaki mantap serta tetap berada di jalur batu bertanda resmi.",
+      "dont": "Memanjat tembok reruntuhan kuno atau turun ke lereng jurang di luar pagar pengaman.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Stay on marked archaeological trails and prepare adequately for desert heat at Masada."
+    },
+    {
+      "id": "ISR-etq-02",
+      "situation": "Memasuki tempat ibadah atau lingkungan religius bersejarah",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut serta patuhi aturan penutup kepala di situs suci terkait.",
+      "dont": "Memotret jamaah di dalam ruang ibadah saat hari Sabat atau upacara keagamaan.",
+      "category": "ibadah",
+      "sourceId": "d4",
+      "sourceQuote": "Dress modestly and refrain from photography in religious sites during Shabbat or worship."
+    },
+    {
+      "id": "ISR-etq-03",
+      "situation": "Memahami jadwal hari Sabat (Jumat petang hingga Sabtu petang)",
+      "do": "Periksa jam operasional transportasi umum, museum, dan toko jauh sebelum Jumat sore.",
+      "dont": "Menganggap seluruh transportasi dan kedai tetap buka penuh pada hari Sabat.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Many public transit routes and shops pause from Friday sunset to Saturday evening for Shabbat."
+    },
+    {
+      "id": "ISR-etq-04",
+      "situation": "Gaya komunikasi langsung sehari-hari",
+      "do": "Berbicara lugas dan jelas dengan ramah sambil menyisipkan “Slikha” (permisi) dan “Toda raba” (terima kasih).",
+      "dont": "Tersinggung oleh cara bicara warga lokal yang cenderung langsung dan cepat pada pokok pembicaraan.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Everyday speech tends to be direct; pair clear questions with Slikha and Toda raba."
+    },
+    {
+      "id": "ISR-etq-05",
+      "situation": "Menghormati aturan makan halal atau kosher di kedai tertentu",
+      "do": "Perhatikan label tempat makan dan jangan membawa makanan luar ke restoran bersertifikat khusus.",
+      "dont": "Meminta menu yang bertentangan dengan standar dapur kosher atau halal setempat.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Respect kosher and halal kitchen rules in restaurants and hospitality venues."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Masada",
+      "script": "מצדה",
+      "reading": "Ma-sa-da",
+      "meaning": "Benteng dan istana batu kuno di puncak dataran tinggi menghadap Laut Mati",
+      "note": "Ditetapkan UNESCO sebagai Situs Warisan Dunia sejak 2001.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Istana Utara",
+      "script": "הארמון הצפוני",
+      "reading": "Is-ta-na U-ta-ra",
+      "meaning": "Kompleks istana Herodes bertingkat tiga yang bertumpu pada tebing Masada",
+      "note": "Menyimpan mosaik geometris di teras atasnya.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Laut Mati",
+      "script": "ים המלח",
+      "reading": "La-ut Ma-ti",
+      "meaning": "Danau garam titik daratan terendah di bumi yang terlihat dari Masada",
+      "note": "Dalam bahasa Ibrani disebut Yam HaMelakh (Laut Garam).",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Waduk batu",
+      "script": "בורות מים",
+      "reading": "Wa-duk ba-tu",
+      "meaning": "Dua belas tandon air raksasa yang dipahat ke dalam lereng barat Masada",
+      "note": "Menampung puluhan ribu meter kubik air hujan gurun.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Wadi",
+      "script": "ואדי",
+      "reading": "Wa-di",
+      "meaning": "Lembah sungai kering di gurun yang dialiri air deras saat hujan musiman",
+      "note": "Dibendung oleh insinyur Masada untuk mengisi saluran air waduk.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Mosaik geometris",
+      "script": "פסיפס",
+      "reading": "Mo-sa-ik",
+      "meaning": "Pola lantai dari susunan batu warna kecil pada ruang istana kuno",
+      "note": "Masih terawat pada teras atas Istana Utara Masada.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Gurun Yudea",
+      "script": "מדבר יהודה",
+      "reading": "Gu-run Yu-de-a",
+      "meaning": "Kawasan gurun berbukit batu yang membentang turun ke Laut Mati",
+      "note": "Menjadi lanskap alam yang mengelilingi dataran tinggi Masada.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Shekel baru",
+      "script": "שקל חדש",
+      "reading": "She-kel",
+      "meaning": "Mata uang resmi Israel berkode ISO ILS",
+      "note": "Tercatat dalam profil statistik UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Toda raba",
+      "script": "תודה רבה",
+      "reading": "To-da ra-ba",
+      "meaning": "Ucapan terima kasih banyak dalam bahasa Ibrani",
+      "note": "Bentuk singkatnya adalah Toda.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shalom",
+      "script": "שלום",
+      "reading": "Sha-lom",
+      "meaning": "Sapaan damai yang dipakai untuk halo sekaligus selamat tinggal",
+      "note": "Akar katanya sekerabat dengan kata salam dalam bahasa Arab.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Slikha",
+      "script": "סליחה",
+      "reading": "Sli-kha",
+      "meaning": "Kata sopan bahasa Ibrani untuk permisi atau maaf",
+      "note": "Berguna sebelum menanyakan arah atau jadwal kereta gantung.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Lehitra'ot",
+      "script": "להתראות",
+      "reading": "Le-hit-ra-ot",
+      "meaning": "Ungkapan berpamitan bermakna sampai bertemu lagi",
+      "note": "Umum dipakai saat meninggalkan museum atau pasar.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "ISR.listen.01",
+        "script": "תודה רבה",
+        "reading": "Toda raba",
+        "meaning": "Terima kasih banyak",
+        "lang": "he",
+        "prompt": "Manakah ungkapan untuk “Terima kasih banyak” (Berterima kasih setelah pemandu menjawab pertanyaan atau menunjuk arah)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "תודה רבה",
+            "reading": "Toda raba"
+          },
+          {
+            "id": "b",
+            "text": "שלום",
+            "reading": "Shalom"
+          },
+          {
+            "id": "c",
+            "text": "בוקר טוב",
+            "reading": "Boker tov"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Toda raba” berarti “Terima kasih banyak” dan dipakai saat berterima kasih setelah pemandu menjawab pertanyaan atau menunjuk arah.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ISR.listen.02",
+        "script": "שלום",
+        "reading": "Shalom",
+        "meaning": "Halo atau salam damai",
+        "lang": "he",
+        "prompt": "Manakah ungkapan untuk “Halo atau salam damai” (Menyapa maupun berpamitan sopan kapan saja)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "בוקר טוב",
+            "reading": "Boker tov"
+          },
+          {
+            "id": "c",
+            "text": "סליחה",
+            "reading": "Slikha"
+          },
+          {
+            "id": "a",
+            "text": "שלום",
+            "reading": "Shalom"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shalom” berarti “Halo atau salam damai” dan dipakai saat menyapa maupun berpamitan sopan kapan saja.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ISR.listen.03",
+        "script": "בוקר טוב",
+        "reading": "Boker tov",
+        "meaning": "Selamat pagi",
+        "lang": "he",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa petugas taman nasional atau warga pada pagi hari)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "איפה המוזיאון?",
+            "reading": "Eifo ha-muzeon?"
+          },
+          {
+            "id": "a",
+            "text": "בוקר טוב",
+            "reading": "Boker tov"
+          },
+          {
+            "id": "b",
+            "text": "סליחה",
+            "reading": "Slikha"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Boker tov” berarti “Selamat pagi” dan dipakai saat menyapa petugas taman nasional atau warga pada pagi hari.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ISR.listen.04",
+        "script": "סליחה",
+        "reading": "Slikha",
+        "meaning": "Permisi atau maaf",
+        "lang": "he",
+        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "סליחה",
+            "reading": "Slikha"
+          },
+          {
+            "id": "b",
+            "text": "איפה המוזיאון?",
+            "reading": "Eifo ha-muzeon?"
+          },
+          {
+            "id": "c",
+            "text": "כמה זה עולה?",
+            "reading": "Kama ze ole?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Slikha” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ISR.listen.05",
+        "script": "איפה המוזיאון?",
+        "reading": "Eifo ha-muzeon?",
+        "meaning": "Di mana museum?",
+        "lang": "he",
+        "prompt": "Manakah ungkapan untuk “Di mana museum?” (Menanyakan letak museum, stasiun kereta gantung, atau pintu keluar)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "כמה זה עולה?",
+            "reading": "Kama ze ole?"
+          },
+          {
+            "id": "c",
+            "text": "בבקשה תעזרו לי!",
+            "reading": "Bevakasha ta'azru li!"
+          },
+          {
+            "id": "a",
+            "text": "איפה המוזיאון?",
+            "reading": "Eifo ha-muzeon?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Eifo ha-muzeon?” berarti “Di mana museum?” dan dipakai saat menanyakan letak museum, stasiun kereta gantung, atau pintu keluar.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "ISR.listen.06",
+        "script": "כמה זה עולה?",
+        "reading": "Kama ze ole?",
+        "meaning": "Berapa harga ini?",
+        "lang": "he",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga tiket, air minum, atau barang di pasar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "להתראות",
+            "reading": "Lehitra'ot"
+          },
+          {
+            "id": "a",
+            "text": "כמה זה עולה?",
+            "reading": "Kama ze ole?"
+          },
+          {
+            "id": "b",
+            "text": "בבקשה תעזרו לי!",
+            "reading": "Bevakasha ta'azru li!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Kama ze ole?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga tiket, air minum, atau barang di pasar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "ISR.build.01",
+        "meaning": "Permisi, di mana museum?",
+        "speakText": "סליחה, איפה המוזיאון?",
+        "speakLang": "he-IL",
+        "answerOrder": [
+          "סליחה,",
+          "איפה",
+          "המוזיאון?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "המוזיאון?",
+            "gloss": "museum?"
+          },
+          {
+            "id": "t2",
+            "text": "סליחה,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "איפה",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "ISR.build.02",
+        "meaning": "Berapa harga ini?",
+        "speakText": "כמה זה עולה?",
+        "speakLang": "he-IL",
+        "answerOrder": [
+          "כמה",
+          "זה",
+          "עולה?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "עולה?",
+            "gloss": "berharga?"
+          },
+          {
+            "id": "t2",
+            "text": "כמה",
+            "gloss": "berapa"
+          },
+          {
+            "id": "t3",
+            "text": "זה",
+            "gloss": "ini"
+          }
+        ]
+      },
+      {
+        "id": "ISR.build.03",
+        "meaning": "Terima kasih banyak, sampai jumpa",
+        "speakText": "תודה רבה, להתראות",
+        "speakLang": "he-IL",
+        "answerOrder": [
+          "תודה",
+          "רבה,",
+          "להתראות"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "להתראות",
+            "gloss": "sampai jumpa"
+          },
+          {
+            "id": "t2",
+            "text": "תודה",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "רבה,",
+            "gloss": "banyak,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "ISR.dlg.01",
+        "setting": "Pusat Pengunjung Taman Nasional Masada",
+        "npcName": "Petugas Taman Nasional Masada",
+        "lead": "Sapa petugas taman nasional pada pagi hari dan tanyakan lokasi museum arkeologi Masada.",
+        "turns": [
+          {
+            "npcLine": "Boker tov! Shalom! Selamat datang di dataran tinggi Masada menghadap Laut Mati.",
+            "hint": "Balas salam pagi dalam bahasa Ibrani.",
+            "choices": [
+              {
+                "label": "“Boker tov! Shalom! Saya sudah menyiapkan air minum dan topi untuk jalur gurun.”",
+                "correct": true,
+                "npcReply": "Persiapan tepat! Di puncak kamu bisa melihat tiga teras Istana Utara dan waduk batu kuno."
+              },
+              {
+                "label": "Berjalan keluar jalur pagar menuju tepi jurang tanpa air minum.",
+                "correct": false,
+                "npcReply": "Tetap berada di jalur bertanda resmi dan jaga hidrasi di iklim gurun."
+              }
+            ]
+          },
+          {
+            "npcLine": "Di gedung bawah terdapat museum dengan temuan asli dari penggalian Masada.",
+            "hint": "Tanyakan lokasi museum memakai bahasa Ibrani.",
+            "choices": [
+              {
+                "label": "“Slikha, eifo ha-muzeon?”",
+                "correct": true,
+                "npcReply": "Di sebelah kanan pintu kereta gantung, lurus melewati papan peta."
+              },
+              {
+                "label": "“Kama ze ole?”",
+                "correct": false,
+                "npcReply": "Gunakan “Eifo ha-muzeon?” untuk menanyakan arah museum."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menjelajahi sejarah rekayasa air Masada!",
+            "hint": "Ucapkan terima kasih banyak dan sampai jumpa.",
+            "choices": [
+              {
+                "label": "“Toda raba! Lehitra'ot!”",
+                "correct": true,
+                "npcReply": "Bevakasha! Lehitra'ot!"
+              },
+              {
+                "label": "“Bevakasha ta'azru li!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Toda raba” dan “Lehitra'ot” saat berterima kasih dan pamit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ISR.dlg.02",
+        "setting": "Kios Buku Peta & Air Minum di Stasiun Bawah",
+        "npcName": "Penjaga Kios Masada",
+        "lead": "Tanyakan harga buku panduan arsitektur Masada dalam bahasa Ibrani.",
+        "turns": [
+          {
+            "npcLine": "Shalom! Ada peta sistem dua belas waduk air Masada dan buku bergambar.",
+            "hint": "Sapa balik dan tanyakan harganya.",
+            "choices": [
+              {
+                "label": "“Shalom! Slikha, kama ze ole?”",
+                "correct": true,
+                "npcReply": "Empat puluh shekel baru Israel untuk buku panduan lengkapnya."
+              },
+              {
+                "label": "“Eifo ha-muzeon?”",
+                "correct": false,
+                "npcReply": "Gunakan “Kama ze ole?” untuk menanyakan harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini buku panduannya beserta peta jalur aman menuju Istana Utara.",
+            "hint": "Ucapkan terima kasih banyak dalam bahasa Ibrani.",
+            "choices": [
+              {
+                "label": "“Toda raba!”",
+                "correct": true,
+                "npcReply": "Bevakasha! Jangan lupa cek jadwal pulang sebelum sore hari."
+              },
+              {
+                "label": "“Slikha.”",
+                "correct": false,
+                "npcReply": "Gunakan “Toda raba” untuk mengucapkan terima kasih banyak."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sampai bertemu lagi!",
+            "hint": "Balas salam perpisahan.",
+            "choices": [
+              {
+                "label": "“Lehitra'ot! Shalom!”",
+                "correct": true,
+                "npcReply": "Shalom!"
+              },
+              {
+                "label": "“Boker tov!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Lehitra'ot” atau “Shalom” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Teras Istana Utara",
+        "Lantai Mosaik Atas",
+        "Waduk Batu Lereng Barat",
+        "Deretan Gudang Masada"
+      ],
+      "steps": [
+        {
+          "id": "ISR.route.01",
+          "prompt": "Pos 1 · Di tepi perairan terkenal apakah dataran tinggi Benteng Masada menghadap?",
+          "choices": [
+            {
+              "label": "Laut Mati di Gurun Yudea.",
+              "correct": true,
+              "reply": "Tepat! Dataran tinggi Masada menjulang lebih dari 400 meter di atas Laut Mati."
+            },
+            {
+              "label": "Laut Kaspia.",
+              "correct": false,
+              "reply": "Benteng Masada menghadap ke arah Laut Mati."
+            }
+          ]
+        },
+        {
+          "id": "ISR.route.02",
+          "prompt": "Pos 2 · Bagaimana kompleks Masada memenuhi kebutuhan air di tengah lingkungan gurun?",
+          "choices": [
+            {
+              "label": "Menyalurkan banjir hujan wadi ke dua belas waduk besar yang dipahat dalam batu.",
+              "correct": true,
+              "reply": "Benar! Rekayasa hidrologi kuno ini mampu menampung puluhan ribu meter kubik air."
+            },
+            {
+              "label": "Mengambil air asin langsung dari Laut Mati tanpa diolah.",
+              "correct": false,
+              "reply": "Masada menampung air hujan musiman lewat saluran ke dua belas waduk batu."
+            }
+          ]
+        },
+        {
+          "id": "ISR.route.03",
+          "prompt": "Pos 3 · Berapa tingkat teras batu yang menopang Istana Utara di sisi jurang Masada?",
+          "choices": [
+            {
+              "label": "Tiga teras batu berundak.",
+              "correct": true,
+              "reply": "Benar! Teras atasnya masih menyimpan lantai mosaik geometris."
+            },
+            {
+              "label": "Satu menara kayu tunggal.",
+              "correct": false,
+              "reply": "Istana Utara berdiri di atas tiga teras batu di lereng tebing."
+            }
+          ]
+        },
+        {
+          "id": "ISR.route.04",
+          "prompt": "Pos 4 · Frasa bahasa Ibrani apakah yang berarti 'terima kasih banyak'?",
+          "choices": [
+            {
+              "label": "“Toda raba” (תודה רבה).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Masada selesai."
+            },
+            {
+              "label": "“Eifo ha-muzeon?”",
+              "correct": false,
+              "reply": "Gunakan “Toda raba” untuk mengucapkan terima kasih banyak."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "מצדה",
+      "title": "Israel",
+      "city": "Masada & Yerusalem",
+      "badge": "Israel · Masada"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "ISR.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ISR-he-01"
+      },
+      {
+        "itemId": "ISR.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ISR-he-02"
+      },
+      {
+        "itemId": "ISR.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ISR-he-03"
+      },
+      {
+        "itemId": "ISR.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ISR-he-04"
+      },
+      {
+        "itemId": "ISR.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ISR-he-05"
+      },
+      {
+        "itemId": "ISR.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ISR-he-06"
+      },
+      {
+        "itemId": "ISR.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "ISR-he-07"
+      },
+      {
+        "itemId": "ISR.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "ISR-he-08"
+      },
+      {
+        "itemId": "ISR.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ISR-he-01"
+      },
+      {
+        "itemId": "ISR.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ISR-he-02"
+      },
+      {
+        "itemId": "ISR.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Masada"
+      },
+      {
+        "itemId": "ISR.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Istana Utara"
+      },
+      {
+        "itemId": "ISR.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Laut Mati"
+      },
+      {
+        "itemId": "ISR.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Waduk batu"
+      },
+      {
+        "itemId": "ISR.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Wadi"
+      },
+      {
+        "itemId": "ISR.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Mosaik geometris"
+      },
+      {
+        "itemId": "ISR.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Gurun Yudea"
+      },
+      {
+        "itemId": "ISR.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Shekel baru"
+      },
+      {
+        "itemId": "ISR.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Toda raba"
+      },
+      {
+        "itemId": "ISR.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shalom"
+      },
+      {
+        "itemId": "ISR.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Slikha"
+      },
+      {
+        "itemId": "ISR.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Lehitra'ot"
+      }
+    ]
+  }
+}

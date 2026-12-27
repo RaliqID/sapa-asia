@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "ARM",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Peace Corps Armenia — Introduction to Armenian",
+      "url": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Armenian/AR_Armenian_Language_Lessons.pdf#page=8",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Monastery of Geghard and Upper Azat Valley",
+      "url": "https://whc.unesco.org/en/list/0960/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Lavash Traditional Bread in Armenia",
+      "url": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Armenian Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Armenian_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Ministry of Foreign Affairs of Armenia",
+      "url": "https://www.mfa.am/en/overview",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Armenia",
+      "url": "https://data.un.org/legacy/en/iso/am.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "ARM-hy-01",
+      "script": "Բարև ձեզ",
+      "reading": "Barev dzez",
+      "meaning": "Halo",
+      "useWhen": "Menyapa penjual di Pasar GUM Yerevan atau orang yang baru ditemui.",
+      "lang": "hy",
+      "readingLang": "hy-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Բարև ձեզ (Barev dzez) = Polite hello."
+    },
+    {
+      "id": "ARM-hy-02",
+      "script": "Բարի լույս",
+      "reading": "Bari luys",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa warga atau pemilik penginapan pada pagi hari.",
+      "lang": "hy",
+      "readingLang": "hy-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Բարի լույս (Bari luys) = Good morning (lit. good light)."
+    },
+    {
+      "id": "ARM-hy-03",
+      "script": "Շնորհակալություն",
+      "reading": "Shnorhakalutyun",
+      "meaning": "Terima kasih",
+      "useWhen": "Mengucapkan terima kasih secara sopan setelah dibantu.",
+      "lang": "hy",
+      "readingLang": "hy-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Շնորհակալություն (Shnorhakalutyun) = Thank you."
+    },
+    {
+      "id": "ARM-hy-04",
+      "script": "Ներողություն",
+      "reading": "Neroghutyun",
+      "meaning": "Permisi atau mohon maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "hy",
+      "readingLang": "hy-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Ներողություն (Neroghutyun) = Excuse me / Sorry."
+    },
+    {
+      "id": "ARM-hy-05",
+      "script": "Որտե՞ղ է շուկան",
+      "reading": "Vortegh e shukan?",
+      "meaning": "Di mana pasar berada?",
+      "useWhen": "Menanyakan letak Pasar GUM, museum, atau halte di Yerevan.",
+      "lang": "hy",
+      "readingLang": "hy-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Որտե՞ղ է (Vortegh e) = Where is?"
+    },
+    {
+      "id": "ARM-hy-06",
+      "script": "Սա ի՞նչ արժե",
+      "reading": "Sa inch arje?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga buah kering, keju, atau lavash di pasar.",
+      "lang": "hy",
+      "readingLang": "hy-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "Սա ի՞նչ արժե (Sa inch arje?) = How much does this cost?"
+    },
+    {
+      "id": "ARM-hy-07",
+      "script": "Օգնեցե՛ք, խնդրում եմ",
+      "reading": "Ognets’ek, khndrum em!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam situasi mendesak.",
+      "lang": "hy",
+      "readingLang": "hy-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Օգնեցեք (Ognets’ek) = Help!"
+    },
+    {
+      "id": "ARM-hy-08",
+      "script": "Ցտեսություն",
+      "reading": "Tstesutyun",
+      "meaning": "Sampai jumpa",
+      "useWhen": "Berpamitan sopan setelah selesai berbelanja atau berkunjung.",
+      "lang": "hy",
+      "readingLang": "hy-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Ցտեսություն (Tstesutyun) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "ARM-etq-01",
+      "situation": "Memasuki Biara Geghard dan gereja bersejarah Armenia",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut, pria melepas topi, serta jaga suara tetap hening di ruang batu.",
+      "dont": "Berbicara keras atau berjalan membelakangi altar saat keluar dari ruang kapel.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Dress respectfully, remove hats, and preserve quiet acoustics inside Geghard rock-cut chapels."
+    },
+    {
+      "id": "ARM-etq-02",
+      "situation": "Menikmati lavash dan hidangan di rumah keluarga Armenia",
+      "do": "Terima suguhan kopi Armenia, buah, dan lavash dengan antusias serta puji masakan tuan rumah.",
+      "dont": "Membuang roti lavash atau menaruhnya sembarangan karena roti melambangkan berkah keluarga.",
+      "category": "meja-makan",
+      "sourceId": "d3",
+      "sourceQuote": "Lavash symbolizes abundance and family unity; treat bread with warm respect."
+    },
+    {
+      "id": "ARM-etq-03",
+      "situation": "Menyapa orang yang lebih tua dan penjual di Yerevan",
+      "do": "Gunakan bentuk jamak sopan “Barev dzez” dan berdiri sejenak saat sesepuh memasuki ruangan.",
+      "dont": "Langsung memakai sapaan santai kepada orang tua yang baru dikenal.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Use Barev dzez for elders and strangers to show proper respect."
+    },
+    {
+      "id": "ARM-etq-04",
+      "situation": "Mencicipi buah kering di Pasar GUM Yerevan",
+      "do": "Sapa pedagang ramah sebelum mencicipi sampel aprikot atau sujukh kenari dan ucapkan terima kasih.",
+      "dont": "Mengambil sampel berkali-kali dari satu lapak tanpa sopan santun.",
+      "category": "uang-tawar",
+      "sourceId": "d4",
+      "sourceQuote": "Greet GUM market vendors politely before sampling dried fruit and nuts."
+    },
+    {
+      "id": "ARM-etq-05",
+      "situation": "Memotret warga pembuat lavash di dapur tonir",
+      "do": "Minta izin terlebih dahulu dan jaga jarak aman dari lubang tungku tonir yang sangat panas.",
+      "dont": "Menghalangi gerak tangan pembuat roti saat menempelkan adonan ke dinding tonir.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Ask consent before photographing lavash bakers and stay clear of hot underground tonir ovens."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Biara Geghard",
+      "script": "Գեղարդի վանք",
+      "reading": "Ge-ghard",
+      "meaning": "Biara abad pertengahan yang sebagian ruangnya dipahat di tebing Azat",
+      "note": "Situs Warisan Dunia UNESCO sejak 2000.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Lembah Azat",
+      "script": "Ազատի կիրճ",
+      "reading": "Lem-bah A-zat",
+      "meaning": "Ngarai sungai bertebing batu vulkanik yang menaungi Biara Geghard",
+      "note": "Berjarak sekitar 40 kilometer dari Yerevan.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Khachkar",
+      "script": "Խաչքար",
+      "reading": "Khach-kar",
+      "meaning": "Batu prasasti berukir salib dan sulur rumit khas seni pahat Armenia",
+      "note": "Banyak terpahat langsung pada dinding tebing Geghard.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Lavash",
+      "script": "Լավաշ",
+      "reading": "La-vash",
+      "meaning": "Roti pipih sangat tipis khas Armenia yang dipanggang dalam tonir",
+      "note": "Diakui UNESCO sebagai Warisan Budaya Takbenda pada 2014.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Tonir",
+      "script": "Թոնիր",
+      "reading": "To-nir",
+      "meaning": "Tungku tanah liat silinder bawah tanah tempat memanggang lavash",
+      "note": "Adonan ditempelkan ke dinding panas tungku kurang dari satu menit.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Pasar GUM",
+      "script": "ԳՈՒՄ շուկա",
+      "reading": "Pa-sar GUM",
+      "meaning": "Pasar tertutup tradisional Yerevan terkenal akan buah kering dan rempah",
+      "note": "Tempat ideal melatih sapaan Barev dzez bersama pedagang.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Tufa",
+      "script": "Տուֆ",
+      "reading": "Tu-fa",
+      "meaning": "Batu vulkanik warna merah muda dan gelap khas bangunan Yerevan dan biara",
+      "note": "Membuat Yerevan dijuluki Kota Merah Muda.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Dram",
+      "script": "Դրամ",
+      "reading": "Dram",
+      "meaning": "Mata uang resmi Republik Armenia berkode ISO AMD",
+      "note": "Tercatat dalam ikhtisar Kementerian Luar Negeri Armenia.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Hayeren",
+      "script": "Հայերեն",
+      "reading": "Ha-ye-ren",
+      "meaning": "Sebutan asli bahasa resmi Armenia dengan alfabet ciptaan abad ke-5",
+      "note": "Memiliki 39 huruf unik yang digunakan di seluruh negeri.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Barev dzez",
+      "script": "Բարև ձեզ",
+      "reading": "Ba-rev dzez",
+      "meaning": "Sapaan sopan bahasa Armenia kepada satu orang maupun rombongan",
+      "note": "Bentuk akrab kepada teman sebaya adalah Barev.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shnorhakalutyun",
+      "script": "Շնորհակալություն",
+      "reading": "Shnor-ha-ka-lut-yun",
+      "meaning": "Ucapan terima kasih baku dan sopan dalam bahasa Armenia",
+      "note": "Dalam percakapan cepat sehari-hari sering juga terdengar Mersi.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Tstesutyun",
+      "script": "Ցտեսություն",
+      "reading": "Ts-te-sut-yun",
+      "meaning": "Ungkapan berpamitan sopan bermakna sampai bertemu lagi",
+      "note": "Dipakai saat mengakhiri kunjungan di pasar atau museum.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "ARM.listen.01",
+        "script": "Բարև ձեզ",
+        "reading": "Barev dzez",
+        "meaning": "Halo",
+        "lang": "hy",
+        "prompt": "Manakah ungkapan untuk “Halo” (Menyapa penjual di Pasar GUM Yerevan atau orang yang baru ditemui)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Բարև ձեզ",
+            "reading": "Barev dzez"
+          },
+          {
+            "id": "b",
+            "text": "Բարի լույս",
+            "reading": "Bari luys"
+          },
+          {
+            "id": "c",
+            "text": "Շնորհակալություն",
+            "reading": "Shnorhakalutyun"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Barev dzez” berarti “Halo” dan dipakai saat menyapa penjual di Pasar GUM Yerevan atau orang yang baru ditemui.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ARM.listen.02",
+        "script": "Բարի լույս",
+        "reading": "Bari luys",
+        "meaning": "Selamat pagi",
+        "lang": "hy",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa warga atau pemilik penginapan pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Շնորհակալություն",
+            "reading": "Shnorhakalutyun"
+          },
+          {
+            "id": "c",
+            "text": "Ներողություն",
+            "reading": "Neroghutyun"
+          },
+          {
+            "id": "a",
+            "text": "Բարի լույս",
+            "reading": "Bari luys"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bari luys” berarti “Selamat pagi” dan dipakai saat menyapa warga atau pemilik penginapan pada pagi hari.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ARM.listen.03",
+        "script": "Շնորհակալություն",
+        "reading": "Shnorhakalutyun",
+        "meaning": "Terima kasih",
+        "lang": "hy",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih secara sopan setelah dibantu)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Որտե՞ղ է շուկան",
+            "reading": "Vortegh e shukan?"
+          },
+          {
+            "id": "a",
+            "text": "Շնորհակալություն",
+            "reading": "Shnorhakalutyun"
+          },
+          {
+            "id": "b",
+            "text": "Ներողություն",
+            "reading": "Neroghutyun"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shnorhakalutyun” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih secara sopan setelah dibantu.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ARM.listen.04",
+        "script": "Ներողություն",
+        "reading": "Neroghutyun",
+        "meaning": "Permisi atau mohon maaf",
+        "lang": "hy",
+        "prompt": "Manakah ungkapan untuk “Permisi atau mohon maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ներողություն",
+            "reading": "Neroghutyun"
+          },
+          {
+            "id": "b",
+            "text": "Որտե՞ղ է շուկան",
+            "reading": "Vortegh e shukan?"
+          },
+          {
+            "id": "c",
+            "text": "Սա ի՞նչ արժե",
+            "reading": "Sa inch arje?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Neroghutyun” berarti “Permisi atau mohon maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "ARM.listen.05",
+        "script": "Որտե՞ղ է շուկան",
+        "reading": "Vortegh e shukan?",
+        "meaning": "Di mana pasar berada?",
+        "lang": "hy",
+        "prompt": "Manakah ungkapan untuk “Di mana pasar berada?” (Menanyakan letak Pasar GUM, museum, atau halte di Yerevan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Սա ի՞նչ արժե",
+            "reading": "Sa inch arje?"
+          },
+          {
+            "id": "c",
+            "text": "Օգնեցե՛ք, խնդրում եմ",
+            "reading": "Ognets’ek, khndrum em!"
+          },
+          {
+            "id": "a",
+            "text": "Որտե՞ղ է շուկան",
+            "reading": "Vortegh e shukan?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Vortegh e shukan?” berarti “Di mana pasar berada?” dan dipakai saat menanyakan letak Pasar GUM, museum, atau halte di Yerevan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "ARM.listen.06",
+        "script": "Սա ի՞նչ արժե",
+        "reading": "Sa inch arje?",
+        "meaning": "Berapa harga ini?",
+        "lang": "hy",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga buah kering, keju, atau lavash di pasar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Ցտեսություն",
+            "reading": "Tstesutyun"
+          },
+          {
+            "id": "a",
+            "text": "Սա ի՞նչ արժե",
+            "reading": "Sa inch arje?"
+          },
+          {
+            "id": "b",
+            "text": "Օգնեցե՛ք, խնդրում եմ",
+            "reading": "Ognets’ek, khndrum em!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Sa inch arje?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga buah kering, keju, atau lavash di pasar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "ARM.build.01",
+        "meaning": "Permisi, di mana pasar?",
+        "speakText": "Ներողություն, որտե՞ղ է շուկան",
+        "speakLang": "hy-AM",
+        "answerOrder": [
+          "Ներողություն,",
+          "որտե՞ղ է",
+          "շուկան"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "շուկան",
+            "gloss": "pasar?"
+          },
+          {
+            "id": "t2",
+            "text": "Ներողություն,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "որտե՞ղ է",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "ARM.build.02",
+        "meaning": "Halo, berapa harga ini?",
+        "speakText": "Բարև ձեզ, սա ի՞նչ արժե",
+        "speakLang": "hy-AM",
+        "answerOrder": [
+          "Բարև ձեզ,",
+          "սա",
+          "ի՞նչ արժե"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ի՞նչ արժե",
+            "gloss": "berapa harganya?"
+          },
+          {
+            "id": "t2",
+            "text": "Բարև ձեզ,",
+            "gloss": "Halo (sopan),"
+          },
+          {
+            "id": "t3",
+            "text": "սա",
+            "gloss": "ini"
+          }
+        ]
+      },
+      {
+        "id": "ARM.build.03",
+        "meaning": "Selamat pagi, terima kasih",
+        "speakText": "Բարի լույս, շնորհակալություն",
+        "speakLang": "hy-AM",
+        "answerOrder": [
+          "Բարի",
+          "լույս,",
+          "շնորհակալություն"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "շնորհակալություն",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t2",
+            "text": "Բարի",
+            "gloss": "selamat/baik"
+          },
+          {
+            "id": "t3",
+            "text": "լույս,",
+            "gloss": "pagi/cahaya,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "ARM.dlg.01",
+        "setting": "Stan Buah Kering di Pasar GUM, Yerevan",
+        "npcName": "Penjual Buah Kering Yerevan",
+        "lead": "Sapa pedagang Pasar GUM dengan bahasa Armenia sopan dan tanyakan harga aprikot kering.",
+        "turns": [
+          {
+            "npcLine": "Barev dzez! Mari cicipi aprikot kering dan buah delima segar dari Lembah Ararat.",
+            "hint": "Balas salam sopan bahasa Armenia.",
+            "choices": [
+              {
+                "label": "“Barev dzez! Bari luys! Aprikot keringnya harum sekali.”",
+                "correct": true,
+                "npcReply": "Shnorhakalutyun! Semua dikeringkan alami di bawah matahari Armenia."
+              },
+              {
+                "label": "Mengambil buah kering tanpa menyapa pedagang.",
+                "correct": false,
+                "npcReply": "Sapa pedagang lebih dulu dengan “Barev dzez” sebelum mencicipi."
+              }
+            ]
+          },
+          {
+            "npcLine": "Satu bungkus besar ini cocok untuk bekal menuju Biara Geghard.",
+            "hint": "Tanyakan harganya memakai bahasa Armenia.",
+            "choices": [
+              {
+                "label": "“Neroghutyun, sa inch arje?”",
+                "correct": true,
+                "npcReply": "Dua ribu dram Armenia untuk satu bungkus aprikot dan kenari."
+              },
+              {
+                "label": "“Vortegh e shukan?”",
+                "correct": false,
+                "npcReply": "Gunakan “Sa inch arje?” untuk menanyakan harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini bungkusannya, selamat jalan ke Lembah Azat!",
+            "hint": "Ucapkan terima kasih dan sampai jumpa.",
+            "choices": [
+              {
+                "label": "“Shnorhakalutyun! Tstesutyun!”",
+                "correct": true,
+                "npcReply": "Tstesutyun! Selamat berwisata di Geghard."
+              },
+              {
+                "label": "“Ognets’ek, khndrum em!”",
+                "correct": false,
+                "npcReply": "Gunakan “Shnorhakalutyun” dan “Tstesutyun” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ARM.dlg.02",
+        "setting": "Dapur Tonir di Desa dekat Biara Geghard",
+        "npcName": "Pembuat Roti Lavash",
+        "lead": "Amati proses memanggang lavash di dalam tonir dengan aman dan sopan.",
+        "turns": [
+          {
+            "npcLine": "Barev dzez! Kami sedang memutar adonan tipis untuk ditempel ke dinding tonir.",
+            "hint": "Sapa balik dan minta izin memotret dengan sopan.",
+            "choices": [
+              {
+                "label": "“Barev dzez! Neroghutyun, bolehkah saya memotret dari jarak aman di tepi tungku?”",
+                "correct": true,
+                "npcReply": "Tentu saja! Tungku bawah tanah ini sangat panas, jadi berdiri di sisi kiri ya."
+              },
+              {
+                "label": "Menyorongkan kamera tepat di atas lubang tungku menghalangi tangan pembuat roti.",
+                "correct": false,
+                "npcReply": "Jaga jarak aman dari tonir panas dan jangan menghalangi gerak pembuat lavash."
+              }
+            ]
+          },
+          {
+            "npcLine": "Nah, lavash baru matang dalam setengah menit! Silakan cicipi hangat dengan keju dan daun hijau.",
+            "hint": "Terima dengan hangat dalam bahasa Armenia.",
+            "choices": [
+              {
+                "label": "“Shnorhakalutyun! Roti lavash hangatnya lezat sekali.”",
+                "correct": true,
+                "npcReply": "Anush lini! (Selamat menikmati!)"
+              },
+              {
+                "label": "Meletakkan roti di lantai sambil bermain ponsel.",
+                "correct": false,
+                "npcReply": "Lavash sangat dihormati di Armenia; sambut dan nikmati dengan hangat."
+              }
+            ]
+          },
+          {
+            "npcLine": "Jangan lupa mampir ke gereja pahatan batu di Biara Geghard di atas lembah.",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Shnorhakalutyun! Tstesutyun!”",
+                "correct": true,
+                "npcReply": "Tstesutyun!"
+              },
+              {
+                "label": "“Bari luys!”",
+                "correct": false,
+                "npcReply": "Gunakan “Tstesutyun” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Halaman Biara Geghard",
+        "Kapel Pahatan Tebing",
+        "Dapur Tungku Tonir",
+        "Pasar GUM Yerevan"
+      ],
+      "steps": [
+        {
+          "id": "ARM.route.01",
+          "prompt": "Pos 1 · Keunikan konstruksi apakah yang membedakan ruang kapel bagian dalam Biara Geghard?",
+          "choices": [
+            {
+              "label": "Dipahat langsung ke dalam bongkahan batu tebing Lembah Azat.",
+              "correct": true,
+              "reply": "Tepat! Perpaduan bangunan batu luar dan ruang pahatan tebing membuat Geghard unik."
+            },
+            {
+              "label": "Dibangun dari bambu apung.",
+              "correct": false,
+              "reply": "Sebagian gereja dan makam Geghard dipahat langsung pada tebing batu."
+            }
+          ]
+        },
+        {
+          "id": "ARM.route.02",
+          "prompt": "Pos 2 · Apa nama tungku tanah liat bawah tanah tempat menempelkan adonan roti pipih lavash?",
+          "choices": [
+            {
+              "label": "Tonir.",
+              "correct": true,
+              "reply": "Benar! Lavash matang dalam hitungan detik di dinding panas tonir."
+            },
+            {
+              "label": "Khachkar.",
+              "correct": false,
+              "reply": "Khachkar adalah batu salib berukir; tungku roti lavash disebut tonir."
+            }
+          ]
+        },
+        {
+          "id": "ARM.route.03",
+          "prompt": "Pos 3 · Bagaimana cara menyapa penjual di Pasar GUM Yerevan dengan sopan dalam bahasa Armenia?",
+          "choices": [
+            {
+              "label": "“Barev dzez” (Բարև ձեզ).",
+              "correct": true,
+              "reply": "Benar! Cocok dipakai kepada satu orang maupun sekelompok orang."
+            },
+            {
+              "label": "“Sa inch arje?”",
+              "correct": false,
+              "reply": "Buka sapaan dengan “Barev dzez” sebelum menanyakan harga."
+            }
+          ]
+        },
+        {
+          "id": "ARM.route.04",
+          "prompt": "Pos 4 · Mata uang resmi apa yang digunakan di Yerevan dan seluruh Armenia?",
+          "choices": [
+            {
+              "label": "Dram Armenia (AMD).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Geghard dan Yerevan selesai untuk paspor Armenia."
+            },
+            {
+              "label": "Lari (GEL).",
+              "correct": false,
+              "reply": "Mata uang Armenia adalah Dram (AMD)."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "ԳԵՂԱՐԴ",
+      "title": "Armenia",
+      "city": "Geghard & Yerevan",
+      "badge": "Armenia · Geghard"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "ARM.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ARM-hy-01"
+      },
+      {
+        "itemId": "ARM.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ARM-hy-02"
+      },
+      {
+        "itemId": "ARM.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ARM-hy-03"
+      },
+      {
+        "itemId": "ARM.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ARM-hy-04"
+      },
+      {
+        "itemId": "ARM.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ARM-hy-05"
+      },
+      {
+        "itemId": "ARM.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ARM-hy-06"
+      },
+      {
+        "itemId": "ARM.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "ARM-hy-07"
+      },
+      {
+        "itemId": "ARM.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "ARM-hy-08"
+      },
+      {
+        "itemId": "ARM.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ARM-hy-01"
+      },
+      {
+        "itemId": "ARM.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ARM-hy-02"
+      },
+      {
+        "itemId": "ARM.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Biara Geghard"
+      },
+      {
+        "itemId": "ARM.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Lembah Azat"
+      },
+      {
+        "itemId": "ARM.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Khachkar"
+      },
+      {
+        "itemId": "ARM.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Lavash"
+      },
+      {
+        "itemId": "ARM.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tonir"
+      },
+      {
+        "itemId": "ARM.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Pasar GUM"
+      },
+      {
+        "itemId": "ARM.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Tufa"
+      },
+      {
+        "itemId": "ARM.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Dram"
+      },
+      {
+        "itemId": "ARM.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Hayeren"
+      },
+      {
+        "itemId": "ARM.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Barev dzez"
+      },
+      {
+        "itemId": "ARM.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shnorhakalutyun"
+      },
+      {
+        "itemId": "ARM.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Tstesutyun"
+      }
+    ]
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "generatedAt": "2026-12-27T02:21:25.371Z",
+  "parityScore": 1,
+  "perBlock": {
+    "record": {
+      "label": "Record profil + dossier",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "identity": {
+      "label": "Identitas",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "summary": {
+      "label": "Ringkasan",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "facts": {
+      "label": "Fakta bersumber",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "sections": {
+      "label": "Bab",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "phrases": {
+      "label": "Bank frasa",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "etiquette": {
+      "label": "Etika lokal",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "photos": {
+      "label": "Foto berlisensi",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "neighbors": {
+      "label": "Negara tetangga",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "exercises": {
+      "label": "Latihan",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "glossary": {
+      "label": "Glosarium",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "review": {
+      "label": "Hook ulasan",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    },
+    "sources": {
+      "label": "Sumber",
+      "passed": 48,
+      "total": 48,
+      "score": 1
+    }
+  },
+  "perCountry": [
+    {
+      "countryId": "AFG",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "SAU",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "ARM",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "AZE",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "BHR",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "BGD",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "BTN",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "BRN",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "CHN",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "PHL",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "GEO",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "IND",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "IDN",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "IRQ",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "IRN",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "ISR",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "JPN",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "KHM",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "KAZ",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "KGZ",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "KOR",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "PRK",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "KWT",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "LAO",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "LBN",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "MDV",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "MYS",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "MNG",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "MMR",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "NPL",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "OMN",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "PAK",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "PSE",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "QAT",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "SGP",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "CYP",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "LKA",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "SYR",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "TJK",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "THA",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "TLS",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "TUR",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "TKM",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "ARE",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "UZB",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "VNM",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "YEM",
+      "status": "LENGKAP",
+      "failed": []
+    },
+    {
+      "countryId": "JOR",
+      "status": "LENGKAP",
+      "failed": []
+    }
+  ],
+  "total": 48
+}

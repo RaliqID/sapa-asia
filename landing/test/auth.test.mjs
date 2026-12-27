@@ -40,7 +40,6 @@ test('Google Identity Services JWT decoding, validation, and account login', asy
   assert.equal(safeNextUrl('https://evil.example'), '/dashboard');
   assert.equal(safeNextUrl('//evil.example'), '/dashboard');
 
-  // Decode UTF-8 name cleanly from Google ID token
   const jwt = makeFakeJwt({
     sub: '108294810294',
     email: 'Raka.Pratama@gmail.com',
@@ -62,19 +61,16 @@ test('Google Identity Services JWT decoding, validation, and account login', asy
   assert.equal(gLogin.user.id, 'google-108294810294');
   assert.equal(getCurrentUser()?.avatar, 'https://lh3.googleusercontent.com/a/example-photo');
 
-  // Attempting password login on a Google-only account returns helpful Indonesian guidance
   logout();
   assert.equal(getCurrentUser(), null);
   const wrongLogin = await login({ email: 'raka.pratama@gmail.com', password: 'secret' });
   assert.equal(wrongLogin.ok, false);
   assert.match(wrongLogin.error, /Google/);
 
-  // Local registration works cleanly
   const reg = await register({ name: 'Bima', email: 'bima@contoh.id', password: 'password123' });
   assert.equal(reg.ok, true);
   assert.equal(getCurrentUser()?.provider, 'local');
 
-  // Built-in dummy accounts work out of the box with email + password (no demo bypass)
   assert.ok(DUMMY_ACCOUNTS.length >= 2);
   logout();
   const wrongDummy = await login({ email: 'raka@sapaasia.id', password: 'salah' });

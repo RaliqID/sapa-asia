@@ -1,0 +1,8 @@
+﻿PASS ┬╖ dossier IDN ┬╖ status 404 ┬╖ application/json; charset=utf-8 {"error":"dossier tidak ditemukan","id":"IDN"}
+PASS ┬╖ dossier 404 json body ┬╖ status - ┬╖  {"error":"dossier tidak ditemukan","id":"IDN"}
+PASS ┬╖ data JPN still 200 ┬╖ status 200 ┬╖ application/json; charset=utf-8 {"id":"JPN","summary":"Masuki Asakusa lewat Kaminarimon, ikuti jalan pertokoan menuju aula Sens┼ì-ji, lalu lihat Tokyo Skytree dari tepi Sungai Sumida.","photo":
+PASS ┬╖ basics JPN still 200 ┬╖ status 200 ┬╖ application/json; charset=utf-8 {"version":1,"id":"JPN","name":"Jepang","region":"Asia Timur","profileHref":"/profil/jepang","summary":"Masuki Asakusa lewat Kaminarimon, ikuti jalan pertokoan 
+PASS ┬╖ dossier unknown id 404 json ┬╖ status 404 ┬╖ application/json; charset=utf-8 {"error":"dossier tidak ditemukan","id":"XXX"}
+PASS ┬╖ dossier non-catalog pattern 404 ┬╖ status 404 ┬╖  
+
+EXIT CODE: 0

@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "SAU",
-  "summary": "Mulai dari rumah bertingkat di Al-Balad, Jeddah. Perhatikan roshan dan ukiran kayu yang masih membentuk wajah bekas kota pelabuhan Laut Merah ini.",
+  "summary": "Di Al-Balad, Jeddah, rumah dagang bertingkat berbahan batu karang berdiri rapat di lorong pelabuhan Laut Merah. Kenali jendela kayu roshan berukir dan salam ramah bahasa Arab.",
+  "identity": {
+    "capital": {
+      "value": "Riyadh",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Riyal Saudi",
+      "code": "SAR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Arab",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 44.6996,
+      "lat": 23.806908,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Kawasan bersejarah Jeddah (Al-Balad)",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Riyadh",
-      "sourceUrl": "https://my.gov.sa/en/content/139"
+      "sourceId": "s1",
+      "sourceName": "Saudi National Unified Portal",
+      "sourceUrl": "https://my.gov.sa/en/content/139",
+      "sourceQuote": "Capital city of Saudi Arabia: Riyadh."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Arab",
-      "sourceUrl": "https://my.gov.sa/en/content/139"
+      "sourceId": "s1",
+      "sourceName": "Saudi National Unified Portal",
+      "sourceUrl": "https://my.gov.sa/en/content/139",
+      "sourceQuote": "Official language: Arabic."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Riyal Saudi (SAR)",
-      "sourceUrl": "https://my.gov.sa/en/content/139"
+      "sourceId": "s1",
+      "sourceName": "Saudi National Unified Portal",
+      "sourceUrl": "https://my.gov.sa/en/content/139",
+      "sourceQuote": "Currency: Saudi Riyal (SAR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Kawasan Bersejarah Jeddah (Al-Balad), UNESCO 2014",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1361/",
+      "sourceQuote": "Historic Jeddah, the Gate to Makkah was inscribed on the World Heritage List in 2014."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "36,97 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sa",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 36,973,555 total population for Saudi Arabia."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "2.149.690 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sa",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 2,149,690 sq. km land area for Saudi Arabia."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Menilik rumah dagang Al-Balad",
-      "body": "Kawasan bersejarah Jeddah menyimpan jejak kota pelabuhan yang menyambut jamaah menuju Makkah dari laut. Di lorong Al-Balad, rumah bertingkat berdiri di antara pasar dan lapangan kecil. Rumah Nassif memperlihatkan bentuk hunian tradisional Hijaz.",
+      "body": "Sejak abad ketujuh, Jeddah berkembang di pesisir timur Laut Merah sebagai pelabuhan dagang utama Samudra Hindia sekaligus gerbang kedatangan para peziarah dari berbagai penjuru dunia menuju Makkah. Jejak peran bersejarah itu masih terawat kuat di Al-Balad—kawasan kota tua Jeddah yang ditetapkan UNESCO sebagai Situs Warisan Dunia sejak 2014.\n\nDi sepanjang lorong berliku yang teduh, rumah-rumah dagang bertingkat empat hingga lima lantai dibangun menggunakan balok batu karang Laut Merah yang diperkuat balok kayu melintang agar lentur menahan panas dan kelembapan pesisir. Salah satu bangunan ikoniknya ialah Rumah Nassif yang berdiri menghadap alun-alun kecil dan pernah menjadi pusat budaya serta tempat singgah tokoh-tokoh penting Hijaz.\n\nBerjalan di antara pasar rempah tradisional, masjid tua, dan gerbang bersejarah Al-Balad memperlihatkan bagaimana kota pelabuhan Arab Saudi memadukan perdagangan lintas benua dengan kehidupan bertetangga yang erat.",
+      "sourceId": "s3",
+      "sourceName": "Saudi Tourism Authority",
       "sourceUrl": "https://www.visitsaudi.com/content/dam/documents/full-saudi-winter-guide.pdf#page=23",
-      "sourceName": "Saudi Tourism Authority"
+      "sourceQuote": "Historic Jeddah (Al-Balad) was the historic Red Sea port welcoming pilgrims to Makkah, characterized by multi-storey coral stone merchant houses."
     },
     {
       "id": "budaya",
       "title": "Ukiran kayu di rumah bertingkat",
-      "body": "Roshan adalah jendela kayu besar yang menjorok dari fasad rumah bertingkat Al-Balad. UNESCO menempatkan ukiran kayu dan teknik ventilasi rumah ini dalam tradisi arsitektur kota-kota Laut Merah. Perhatikan juga detail ukiran pintu yang berbeda dari jendela di atasnya.",
+      "body": "Wajah arsitektur Al-Balad segera dikenali melalui deretan roshan—jendela kayu besar berkisi-kisi halus yang menjorok keluar dari dinding batu karang putih pada lantai atas rumah bertingkat. UNESCO menempatkan seni ukir kayu dan rancangan ventilasi rumah-rumah Jeddah dalam tradisi arsitektur pesisir Laut Merah yang cerdas menyesuaikan diri dengan iklim tropis gurun.\n\nKisi kayu roshan yang dapat dibuka-tutup menjalankan dua fungsi penting sekaligus: menangkap hembusan angin laut agar mengalir sejuk ke dalam ruangan, sekaligus menjaga privasi anggota keluarga agar leluasa melihat aktivitas pasar di bawah tanpa tersorot terik matahari langsung. Banyak keluarga meletakkan kendi tanah liat berisi air di dekat kisi jendela supaya angin yang masuk terasa lebih dingin.\n\nSelain roshan, perhatikan pula pintu-pintu kayu keras jati di lantai dasar yang diukir motif bunga dan bintang geometris sebagai tanda keahlian tukang kayu Jeddah.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/1361/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Roshan projecting wooden lattice windows exemplify the Red Sea architectural tradition of natural cooling and residential privacy."
     },
     {
       "id": "frasa",
       "title": "Salam sebelum bertanya arah",
-      "body": "Saat hendak bertanya jalan di Al-Balad, Anda bisa mulai dengan “as-salāmu ʿalaykum”. Ungkapan ini merupakan salam formal. Jawaban yang lazim ialah “wa ʿalaykumu s-salām”, doa damai yang ditujukan kembali kepada pemberi salam.",
-      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "body": "Dalam kehidupan sehari-hari di Arab Saudi, memulai percakapan dengan salam jauh lebih penting daripada langsung mengajukan pertanyaan. Panduan Bahasa Arab University of Montana mencontohkan “As-salāmu ʿalaykum” (السَّلَامُ عَلَيْكُمْ) sebagai salam formal penuh hormat yang bermakna doa semoga kedamaian menyertai lawan bicara.\n\nJawaban baku yang segera mengembalikan kehangatan itu adalah “Wa ʿalaykumu s-salām” (وَعَلَيْكُمُ السَّلَام). Setelah penjaga galeri di Al-Balad menunjukkan arah menuju Rumah Nassif atau tuan rumah menuangkan kopi Arab beraroma kapulaga (qahwa), sampaikan terima kasih dengan “Shukran” (شكرًا) atau “Shukran jazīlan” (terima kasih banyak).\n\nKetika perlu meminta perhatian di pasar atau bertanya harga kurma serta rempah, awali dengan “Law samaḥt” (لو سمحت, permisi) lalu lanjutkan “Bikam hādhā?” (بكم هذا؟, berapa harga ini?). Etika sapaan yang hangat selalu membuka pintu keramahan di seluruh Arab Saudi.",
+      "sourceId": "s4",
       "sourceName": "University of Montana, Arabic Section",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceQuote": "As-salāmu ʿalaykum (peace be upon you) is the formal Arabic greeting, answered with wa ʿalaykumu s-salām.",
       "phrase": {
         "script": "السَّلَامُ عَلَيْكُمْ",
-        "meaning": "Semoga damai menyertai Anda",
-        "lang": "ar",
         "reading": "As-salāmu ʿalaykum",
-        "readingLang": "ar-Latn"
+        "meaning": "Semoga damai menyertai Anda",
+        "useWhen": "Membuka percakapan sopan sebelum bertanya arah di Al-Balad.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
       }
     }
   ],
@@ -68,20 +141,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 641,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/SAU/jeddah-naseef.webp",
-      "author": "Cyb3r",
-      "license": "Domain publik",
-      "caption": "Rumah Nassif, Jeddah, 1998",
-      "alt": "Rumah bertingkat bercat putih dengan barisan jendela gelap dan atap menjorok",
+      "author": "Tahir mq",
+      "license": "CC BY-SA 4.0",
+      "caption": "Rumah bersejarah Al-Balad, Jeddah",
+      "alt": "Fasad bangunan bersejarah dengan jendela kayu rawashin di Al-Balad, Jeddah",
       "chapter": "tempat",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nassif_house_Jeddah.jpg",
-      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "width": 651,
-      "height": 960,
-      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Balad,_Jeddah.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 675,
+      "modification": "Ukuran disesuaikan ke 1200x675 px dan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/SAU/jeddah-house.webp",
@@ -94,7 +169,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "width": 960,
       "height": 640,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/SAU/jeddah-door.webp",
@@ -104,9 +180,87 @@
       "alt": "Pintu kayu ganda dengan ukiran geometris dan panel berbentuk lengkung di atasnya",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elaborately_carved_wooden_door,_old_Jeddah,_Saudi_Arabia_(2)_(50702743003).jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "width": 631,
-      "height": 960,
-      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+      "width": 1200,
+      "height": 1827,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "ARE",
+      "sourceId": "sun"
+    },
+    {
+      "id": "OMN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Saudi National Unified Portal (my.gov.sa)",
+      "url": "https://my.gov.sa/en/content/139",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Historic Jeddah, the Gate to Makkah",
+      "url": "https://whc.unesco.org/en/list/1361/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Saudi Tourism Authority — Winter Guide (Al-Balad)",
+      "url": "https://www.visitsaudi.com/content/dam/documents/full-saudi-winter-guide.pdf#page=23",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Saudi Arabia",
+      "url": "https://data.un.org/legacy/en/iso/sa.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/sa",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

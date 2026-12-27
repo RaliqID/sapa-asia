@@ -79,18 +79,60 @@ function getActivityForState(mode, regStep) {
   return 'passport';
 }
 
+function bindAuthDeskEvents({ canvas, getView, isDisposed, getState, onSelectMode, onAim, onHover, sync, stamp, ensureLoop, onHide, onDispose, signal }) {
+  window.addEventListener('resize', () => {
+    const view = getView();
+    if (!view || isDisposed()) return;
+    view.resize();
+    sync();
+  }, { passive: true, signal });
+
+  window.addEventListener('pointermove', event => {
+    const view = getView();
+    if (!view || isDisposed() || event.pointerType === 'touch') return;
+    onAim({ x: (event.clientX / (window.innerWidth || 1)) * 2 - 1, y: (event.clientY / (window.innerHeight || 1)) * 2 - 1 });
+    const overCard = event.target?.closest?.('.auth-card, .auth-home-link');
+    const hit = overCard ? null : view.pickObject(event.clientX, event.clientY);
+    onHover(hit);
+    canvas.style.cursor = hit ? 'pointer' : '';
+    sync();
+  }, { passive: true, signal });
+
+  window.addEventListener('click', event => {
+    const view = getView();
+    if (!view || isDisposed() || event.target?.closest?.('.auth-card, .auth-home-link, a, button, input')) return;
+    const hit = view.pickObject(event.clientX, event.clientY);
+    if (!hit) return;
+    const { mode } = getState();
+    if (hit === 'stamp' || hit === 'passport') {
+      if (mode !== 'login') onSelectMode('login');
+      stamp();
+    } else if (hit === 'journal' && mode !== 'register') {
+      onSelectMode('register');
+    }
+  }, { signal });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) onHide();
+    else if (getView()) ensureLoop();
+  }, { signal });
+
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) onDispose();
+  }, { signal });
+}
+
 function mountAuthDesk(getState, onSelectMode, signal) {
   const stage = document.getElementById('auth-desk-stage');
   const canvas = document.getElementById('auth-desk-canvas');
-  if (!stage || !canvas) return { sync() {}, stamp() {} };
+  if (!stage || !canvas) return null;
 
   if (isMobileDevice()) {
     canvas.remove();
-    const poster = document.getElementById('auth-desk-poster');
-    if (poster) poster.remove();
+    document.getElementById('auth-desk-poster')?.remove();
     stage.dataset.deskRender = 'disabled-mobile';
     document.querySelector('.auth-desk-cue')?.setAttribute('hidden', '');
-    return { sync() {}, stamp() {} };
+    return null;
   }
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -101,7 +143,21 @@ function mountAuthDesk(getState, onSelectMode, signal) {
   let hovered = null;
   let disposed = false;
 
-  function sync() {
+  function tick(now) {
+    rafId = 0;
+    if (!view || disposed || document.hidden) return;
+    const dt = lastTick ? Math.min(0.05, (now - lastTick) / 1000) : 0.016;
+    lastTick = now;
+    const keepGoing = view.step(dt, motion.matches, now / 1000);
+    stage.dataset.deskRender = 'ready';
+    if (keepGoing && !disposed) rafId = requestAnimationFrame(tick);
+  }
+  const ensureLoop = () => {
+    if (!view || disposed || rafId || document.hidden) return;
+    lastTick = performance.now();
+    rafId = requestAnimationFrame(tick);
+  };
+  const sync = () => {
     if (!view || disposed) return;
     const { mode, regStep } = getState();
     view.setTargets({
@@ -113,466 +169,302 @@ function mountAuthDesk(getState, onSelectMode, signal) {
       customCamera: getCameraForState(mode, regStep),
     });
     ensureLoop();
-  }
-
-  function tick(now) {
-    rafId = 0;
-    if (!view || disposed || document.hidden) return;
-    const dt = lastTick ? Math.min(0.05, (now - lastTick) / 1000) : 0.016;
-    lastTick = now;
-    const keepGoing = view.step(dt, motion.matches, now / 1000);
-    stage.dataset.deskRender = 'ready';
-    if (keepGoing && !disposed) rafId = requestAnimationFrame(tick);
-  }
-
-  function ensureLoop() {
-    if (!view || disposed || rafId || document.hidden) return;
-    lastTick = performance.now();
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function stamp() {
+  };
+  const stamp = () => {
     if (!view || disposed) return;
     view.triggerStamp?.();
     ensureLoop();
-  }
+  };
 
   import('./expedition-table.mjs')
-    .then(({ createExpeditionView }) => createExpeditionView(stage, canvas, { cinema: true }))
+    .then(({ createExpeditionView }) => createExpeditionView(stage, canvas, {
+      cinema: true,
+      initialTheme: {
+        mode: 'asia',
+        explorerName: 'SAPA ASIA',
+        visitedIds: ['IDN', 'THA', 'JPN', 'KOR', 'VNM', 'IND', 'SAU', 'TUR'],
+        conqueredIds: ['IDN', 'JPN', 'THA'],
+        visitedCount: 48,
+        conqueredCount: 48,
+        totalStamps: 48,
+        isStamped: true,
+      },
+    }))
     .then(mounted => {
-      if (signal.aborted || disposed) {
-        mounted.dispose();
-        return;
-      }
+      if (signal.aborted || disposed) { mounted.dispose(); return; }
       view = mounted;
       view.resize();
       sync();
     })
-    .catch(() => {
-      stage.dataset.deskRender = 'poster';
-    });
+    .catch(() => { stage.dataset.deskRender = 'poster'; });
 
-  window.addEventListener('resize', () => {
-    if (!view || disposed) return;
-    view.resize();
-    sync();
-  }, { passive: true, signal });
-
-  window.addEventListener('pointermove', event => {
-    if (!view || disposed || event.pointerType === 'touch') return;
-    const w = window.innerWidth || 1;
-    const h = window.innerHeight || 1;
-    pointerAim = {
-      x: (event.clientX / w) * 2 - 1,
-      y: (event.clientY / h) * 2 - 1,
-    };
-    const overCard = event.target?.closest?.('.auth-card, .auth-home-link');
-    if (overCard) {
-      hovered = null;
-      canvas.style.cursor = '';
-    } else {
-      const hit = view.pickObject(event.clientX, event.clientY);
-      hovered = hit;
-      canvas.style.cursor = hit ? 'pointer' : '';
-    }
-    sync();
-  }, { passive: true, signal });
-
-  window.addEventListener('click', event => {
-    if (!view || disposed) return;
-    if (event.target?.closest?.('.auth-card, .auth-home-link, a, button, input')) return;
-    const hit = view.pickObject(event.clientX, event.clientY);
-    if (!hit) return;
-    const { mode } = getState();
-    if (hit === 'stamp' || hit === 'passport') {
-      if (mode !== 'login') onSelectMode('login');
-      stamp();
-    } else if (hit === 'journal') {
-      if (mode !== 'register') onSelectMode('register');
-    }
-  }, { signal });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    } else if (!document.hidden && view) {
-      ensureLoop();
-    }
-  }, { signal });
-
-  window.addEventListener('pagehide', event => {
-    if (event.persisted) return;
-    disposed = true;
-    if (rafId) cancelAnimationFrame(rafId);
-    view?.dispose();
-    view = null;
-  }, { signal });
+  bindAuthDeskEvents({
+    canvas,
+    getView: () => view,
+    isDisposed: () => disposed,
+    getState,
+    onSelectMode,
+    onAim: aim => { pointerAim = aim; },
+    onHover: hit => { hovered = hit; },
+    sync,
+    stamp,
+    ensureLoop,
+    onHide: () => { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } },
+    onDispose: () => { disposed = true; if (rafId) cancelAnimationFrame(rafId); view?.dispose(); view = null; },
+    signal,
+  });
 
   return { sync, stamp };
 }
 
-function mountAuthPage() {
-  const params = new URLSearchParams(location.search);
-  const nextUrl = safeNextUrl(params.get('next'), '/dashboard');
+function collectAuthPageDom() {
+  const byId = id => document.getElementById(id);
+  return {
+    authCard: document.querySelector('.auth-card'),
+    cardHead: byId('auth-card-head'),
+    cardTitleEl: byId('auth-card-title'),
+    cardSubEl: byId('auth-card-sub'),
+    introTop: document.querySelector('.auth-intro-top'),
+    oauthWrap: byId('auth-oauth-wrap'),
+    panelsWrap: byId('auth-panels'),
+    panelLogin: byId('panel-login'),
+    panelRegister: byId('panel-register'),
+    switchPrompt: byId('auth-switch-prompt'),
+    switchBtn: byId('auth-switch-btn'),
+    notice: byId('auth-notice'),
+    googleSlot: byId('google-btn-slot'),
+    googleFallbackBtn: byId('google-fallback-btn'),
+    googleBtnLabel: byId('google-btn-label'),
+    googleSetupPanel: byId('google-setup-panel'),
+    googleOriginCode: byId('google-origin-code'),
+    eyebrowEl: byId('auth-eyebrow'),
+    headingEl: byId('auth-heading'),
+    copyEl: byId('auth-copy'),
+    cueTitleEl: byId('auth-cue-title'),
+    cueHintEl: byId('auth-cue-hint'),
+    regStepsWrap: byId('reg-steps-wrap'),
+    regStepEls: [...document.querySelectorAll('[data-reg-step]')],
+    regBars: [...document.querySelectorAll('[data-step-bar]')],
+    regStepLabel: byId('reg-step-label'),
+    regNameInput: byId('reg-name'),
+    regEmailInput: byId('reg-email'),
+    regPassInput: byId('reg-password'),
+    regEmailQuestion: byId('reg-email-question'),
+    regSummaryPill: byId('reg-summary-pill'),
+    regNext1: byId('reg-next-1'),
+    regBack2: byId('reg-back-2'),
+    regNext2: byId('reg-next-2'),
+    regBack3: byId('reg-back-3'),
+  };
+}
 
-  if (params.get('logout') === '1') {
-    logout();
-    const cleaned = new URL(location.href);
-    cleaned.searchParams.delete('logout');
-    history.replaceState(history.state, '', cleaned);
-  }
-
-  if (getCurrentUser()) {
-    location.replace(nextUrl);
-    return;
-  }
-
-  const controller = new AbortController();
-  const { signal } = controller;
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  const authCard = document.querySelector('.auth-card');
-  const cardHead = document.getElementById('auth-card-head');
-  const cardTitleEl = document.getElementById('auth-card-title');
-  const cardSubEl = document.getElementById('auth-card-sub');
-  const introTop = document.querySelector('.auth-intro-top');
-  const oauthWrap = document.getElementById('auth-oauth-wrap');
-  const panelsWrap = document.getElementById('auth-panels');
-  const panelLogin = document.getElementById('panel-login');
-  const panelRegister = document.getElementById('panel-register');
-  const switchPrompt = document.getElementById('auth-switch-prompt');
-  const switchBtn = document.getElementById('auth-switch-btn');
-  const notice = document.getElementById('auth-notice');
-  const googleSlot = document.getElementById('google-btn-slot');
-  const googleFallbackBtn = document.getElementById('google-fallback-btn');
-  const googleBtnLabel = document.getElementById('google-btn-label');
-  const googleSetupPanel = document.getElementById('google-setup-panel');
-  const googleOriginCode = document.getElementById('google-origin-code');
-  const eyebrowEl = document.getElementById('auth-eyebrow');
-  const headingEl = document.getElementById('auth-heading');
-  const copyEl = document.getElementById('auth-copy');
-  const cueTitleEl = document.getElementById('auth-cue-title');
-  const cueHintEl = document.getElementById('auth-cue-hint');
-
-  // Register stepper elements
-  const regStepsWrap = document.getElementById('reg-steps-wrap');
-  const regStepEls = [...document.querySelectorAll('[data-reg-step]')];
-  const regBars = [...document.querySelectorAll('[data-step-bar]')];
-  const regStepLabel = document.getElementById('reg-step-label');
-  const regNameInput = document.getElementById('reg-name');
-  const regEmailInput = document.getElementById('reg-email');
-  const regPassInput = document.getElementById('reg-password');
-  const regEmailQuestion = document.getElementById('reg-email-question');
-  const regSummaryPill = document.getElementById('reg-summary-pill');
-  const regNext1 = document.getElementById('reg-next-1');
-  const regBack2 = document.getElementById('reg-back-2');
-  const regNext2 = document.getElementById('reg-next-2');
-  const regBack3 = document.getElementById('reg-back-3');
-
-  let currentMode = params.get('mode') === 'daftar' ? 'register' : 'login';
-  let regStep = 0; // 0 = name, 1 = email, 2 = password
-  let navigating = false;
-  let swapTimer = 0;
-
-  if (googleOriginCode && location.origin && location.origin !== 'null') {
-    googleOriginCode.textContent = location.origin;
-  }
-
-  function showNotice(message, tone = 'error') {
-    if (!notice) return;
-    notice.textContent = message;
-    notice.dataset.tone = tone;
-    notice.hidden = !message;
-  }
-
-  const desk = mountAuthDesk(() => ({ mode: currentMode, regStep }), mode => switchTab(mode), signal);
-
-  function syncHeights() {
-    let regWrapTarget = 0;
-    if (regStepsWrap) {
-      const activeStep = regStepEls[regStep];
-      if (activeStep) {
-        regWrapTarget = activeStep.offsetHeight + 12;
-        regStepsWrap.style.height = regWrapTarget + 'px';
-      }
-    }
-    if (panelsWrap) {
-      if (currentMode === 'register' && panelRegister) {
-        const progressEl = panelRegister.querySelector('.reg-progress');
-        const progressH = progressEl ? progressEl.offsetHeight : 0;
-        // 11px form grid gap + progress bar + active step height + 8px panelsWrap padding
-        panelsWrap.style.height = (progressH + 11 + regWrapTarget + 10) + 'px';
-      } else if (panelLogin) {
-        panelsWrap.style.height = (panelLogin.offsetHeight + 10) + 'px';
-      }
+function syncAuthHeightsDom(dom, state) {
+  let regWrapTarget = 0;
+  if (dom.regStepsWrap) {
+    const activeStep = dom.regStepEls[state.regStep];
+    if (activeStep) {
+      regWrapTarget = activeStep.offsetHeight + 12;
+      dom.regStepsWrap.style.height = regWrapTarget + 'px';
     }
   }
-
-  function activeCopy() {
-    if (currentMode === 'register') return registerStepCopy[regStep] ?? registerStepCopy[0];
-    return loginCopy;
+  if (!dom.panelsWrap) return;
+  if (state.currentMode === 'register' && dom.panelRegister) {
+    const progressEl = dom.panelRegister.querySelector('.reg-progress');
+    const progressH = progressEl ? progressEl.offsetHeight : 0;
+    dom.panelsWrap.style.height = (progressH + 11 + regWrapTarget + 10) + 'px';
+  } else if (dom.panelLogin) {
+    dom.panelsWrap.style.height = (dom.panelLogin.offsetHeight + 10) + 'px';
   }
+}
 
-  function applyCopy(text) {
-    if (eyebrowEl) eyebrowEl.textContent = text.eyebrow;
-    if (headingEl) headingEl.textContent = text.heading;
-    if (copyEl) copyEl.textContent = text.copy;
-    if (cueTitleEl) cueTitleEl.textContent = text.cueTitle;
-    if (cueHintEl) cueHintEl.textContent = text.cueHint;
-    if (cardTitleEl) cardTitleEl.textContent = text.cardTitle;
-    if (cardSubEl) cardSubEl.textContent = text.cardSub;
+function applyAuthCopyDom(dom, text) {
+  if (dom.eyebrowEl) dom.eyebrowEl.textContent = text.eyebrow;
+  if (dom.headingEl) dom.headingEl.textContent = text.heading;
+  if (dom.copyEl) dom.copyEl.textContent = text.copy;
+  if (dom.cueTitleEl) dom.cueTitleEl.textContent = text.cueTitle;
+  if (dom.cueHintEl) dom.cueHintEl.textContent = text.cueHint;
+  if (dom.cardTitleEl) dom.cardTitleEl.textContent = text.cardTitle;
+  if (dom.cardSubEl) dom.cardSubEl.textContent = text.cardSub;
+}
+
+function applyRegisterStepDom(dom, state) {
+  for (const el of dom.regStepEls) {
+    const idx = Number(el.dataset.regStep);
+    const isCurrent = idx === state.regStep;
+    el.dataset.state = isCurrent ? 'active' : (idx < state.regStep ? 'inactive-left' : 'inactive-right');
+    el.setAttribute('aria-hidden', String(!isCurrent));
+    el.inert = !isCurrent;
   }
+  for (const bar of dom.regBars) bar.dataset.filled = String(Number(bar.dataset.stepBar) <= state.regStep);
+  if (dom.regStepLabel) dom.regStepLabel.textContent = `Langkah ${state.regStep + 1} dari 3`;
+  const cleanName = (dom.regNameInput?.value || '').trim();
+  const cleanEmail = (dom.regEmailInput?.value || '').trim();
+  if (dom.regEmailQuestion) {
+    dom.regEmailQuestion.textContent = cleanName ? `Halo, ${cleanName}! Ke mana catatan ekspedisimu disimpan?` : 'Ke mana catatan ekspedisimu disimpan?';
+  }
+  if (dom.regSummaryPill) {
+    dom.regSummaryPill.textContent = [cleanName, cleanEmail].filter(Boolean).join(' · ');
+    dom.regSummaryPill.hidden = !cleanName && !cleanEmail;
+  }
+}
 
-  function swapCopySmooth(animate = true) {
+function createAuthStepController({ dom, state, motion, desk, showNotice }) {
+  const syncHeights = () => syncAuthHeightsDom(dom, state);
+  const activeCopy = () => (state.currentMode === 'register' ? (registerStepCopy[state.regStep] ?? registerStepCopy[0]) : loginCopy);
+  const syncExtrasVisibility = () => {
+    const hideExtras = state.currentMode === 'register' && state.regStep > 0;
+    if (dom.oauthWrap) dom.oauthWrap.hidden = hideExtras;
+  };
+  const swapCopySmooth = (animate = true) => {
     const text = activeCopy();
     if (animate && !motion.matches) {
-      window.clearTimeout(swapTimer);
-      if (introTop) introTop.dataset.swapping = 'true';
-      if (cardHead) cardHead.dataset.swapping = 'true';
-      swapTimer = window.setTimeout(() => {
-        applyCopy(text);
-        if (introTop) introTop.dataset.swapping = 'false';
-        if (cardHead) cardHead.dataset.swapping = 'false';
+      window.clearTimeout(state.swapTimer);
+      if (dom.introTop) dom.introTop.dataset.swapping = 'true';
+      if (dom.cardHead) dom.cardHead.dataset.swapping = 'true';
+      state.swapTimer = window.setTimeout(() => {
+        applyAuthCopyDom(dom, text);
+        if (dom.introTop) dom.introTop.dataset.swapping = 'false';
+        if (dom.cardHead) dom.cardHead.dataset.swapping = 'false';
       }, 145);
     } else {
-      applyCopy(text);
+      applyAuthCopyDom(dom, text);
     }
-  }
-
-  function syncExtrasVisibility() {
-    const hideExtras = currentMode === 'register' && regStep > 0;
-    if (oauthWrap) oauthWrap.hidden = hideExtras;
-  }
+  };
 
   function setRegisterStep(nextStep, { focusInput = true, animate = true } = {}) {
     const clamped = Math.max(0, Math.min(2, nextStep));
-    const changed = clamped !== regStep;
-    regStep = clamped;
-
-    for (const el of regStepEls) {
-      const idx = Number(el.dataset.regStep);
-      const isCurrent = idx === regStep;
-      el.dataset.state = isCurrent ? 'active' : (idx < regStep ? 'inactive-left' : 'inactive-right');
-      el.setAttribute('aria-hidden', String(!isCurrent));
-      el.inert = !isCurrent;
-    }
-
-    for (const bar of regBars) {
-      bar.dataset.filled = String(Number(bar.dataset.stepBar) <= regStep);
-    }
-    if (regStepLabel) regStepLabel.textContent = `Langkah ${regStep + 1} dari 3`;
-
-    const cleanName = (regNameInput?.value || '').trim();
-    const cleanEmail = (regEmailInput?.value || '').trim();
-    if (regEmailQuestion) {
-      regEmailQuestion.textContent = cleanName
-        ? `Halo, ${cleanName}! Ke mana catatan ekspedisimu disimpan?`
-        : 'Ke mana catatan ekspedisimu disimpan?';
-    }
-    if (regSummaryPill) {
-      regSummaryPill.textContent = [cleanName, cleanEmail].filter(Boolean).join(' · ');
-      regSummaryPill.hidden = !cleanName && !cleanEmail;
-    }
-
+    const changed = clamped !== state.regStep;
+    state.regStep = clamped;
+    applyRegisterStepDom(dom, state);
     syncExtrasVisibility();
     showNotice('');
     syncHeights();
     if (changed) swapCopySmooth(animate);
-    desk.sync();
-
-    if (focusInput && currentMode === 'register') {
-      const target = regStep === 0 ? regNameInput : (regStep === 1 ? regEmailInput : regPassInput);
+    desk?.sync();
+    if (focusInput && state.currentMode === 'register') {
+      const target = state.regStep === 0 ? dom.regNameInput : (state.regStep === 1 ? dom.regEmailInput : dom.regPassInput);
       window.setTimeout(() => target?.focus({ preventScroll: true }), animate && !motion.matches ? 200 : 0);
     }
   }
 
   function switchTab(mode, { focusInput = true, animate = true } = {}) {
     const nextMode = mode === 'register' ? 'register' : 'login';
-    const changed = nextMode !== currentMode;
-    currentMode = nextMode;
-    const isLogin = currentMode === 'login';
-    if (!isLogin) regStep = 0;
-
-    if (authCard) authCard.dataset.mode = currentMode;
-
-    if (panelLogin && panelRegister) {
-      panelLogin.dataset.state = isLogin ? 'active' : 'inactive-left';
-      panelRegister.dataset.state = isLogin ? 'inactive-right' : 'active';
-      panelLogin.setAttribute('aria-hidden', String(!isLogin));
-      panelRegister.setAttribute('aria-hidden', String(isLogin));
-      panelLogin.inert = !isLogin;
-      panelRegister.inert = isLogin;
+    const changed = nextMode !== state.currentMode;
+    state.currentMode = nextMode;
+    const isLogin = state.currentMode === 'login';
+    if (!isLogin) state.regStep = 0;
+    if (dom.authCard) dom.authCard.dataset.mode = state.currentMode;
+    if (dom.panelLogin && dom.panelRegister) {
+      dom.panelLogin.dataset.state = isLogin ? 'active' : 'inactive-left';
+      dom.panelRegister.dataset.state = isLogin ? 'inactive-right' : 'active';
+      dom.panelLogin.setAttribute('aria-hidden', String(!isLogin));
+      dom.panelRegister.setAttribute('aria-hidden', String(isLogin));
+      dom.panelLogin.inert = !isLogin;
+      dom.panelRegister.inert = isLogin;
     }
-
-    if (switchPrompt) switchPrompt.textContent = isLogin ? 'Belum punya akun?' : 'Sudah punya akun?';
-    if (switchBtn) switchBtn.textContent = isLogin ? 'Daftar sekarang →' : 'Masuk →';
-
-    if (!isLogin) {
-      setRegisterStep(0, { focusInput: false, animate: false });
-    } else {
-      syncExtrasVisibility();
-    }
-
+    if (dom.switchPrompt) dom.switchPrompt.textContent = isLogin ? 'Belum punya akun?' : 'Sudah punya akun?';
+    if (dom.switchBtn) dom.switchBtn.textContent = isLogin ? 'Daftar sekarang →' : 'Masuk →';
+    if (!isLogin) setRegisterStep(0, { focusInput: false, animate: false });
+    else syncExtrasVisibility();
     syncHeights();
     if (changed || !animate) swapCopySmooth(animate && changed);
-
     showNotice('');
-    desk.sync();
+    desk?.sync();
     if (focusInput) {
       window.setTimeout(() => {
-        const targetInput = isLogin ? document.getElementById('login-email') : regNameInput;
-        targetInput?.focus({ preventScroll: true });
+        (isLogin ? document.getElementById('login-email') : dom.regNameInput)?.focus({ preventScroll: true });
       }, animate && !motion.matches ? 200 : 0);
     }
   }
 
-  function validateStep1() {
-    const cleanName = (regNameInput?.value || '').trim();
-    if (cleanName.length < 2) {
-      showNotice('Masukkan nama panggilan minimal 2 karakter.', 'error');
-      regNameInput?.focus();
-      return false;
-    }
-    return true;
+  return { syncHeights, setRegisterStep, switchTab };
+}
+
+async function initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal }) {
+  const clientId = getGoogleClientId();
+  if (!clientId) {
+    dom.googleFallbackBtn?.addEventListener('click', () => {
+      if (!dom.googleSetupPanel) return;
+      const willShow = dom.googleSetupPanel.hidden;
+      dom.googleSetupPanel.hidden = !willShow;
+      if (willShow) showNotice('Google Client ID belum diisi. Ikuti 3 langkah singkat di bawah untuk mengaktifkan Login Google.', 'info');
+    }, { signal });
+    return;
   }
-
-  function validateStep2() {
-    const cleanEmail = (regEmailInput?.value || '').trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      showNotice('Masukkan alamat email yang valid.', 'error');
-      regEmailInput?.focus();
-      return false;
-    }
-    return true;
-  }
-
-  function enterDashboard() {
-    if (navigating) return;
-    navigating = true;
-    showNotice('Paspor tercap · Membuka Meja Ekspedisi…', 'success');
-    if (currentMode !== 'login' || regStep !== 2) {
-      regStep = 2;
-      desk.sync();
-    }
-    desk.stamp();
-    const delay = motion.matches ? 40 : 560;
-    window.setTimeout(() => {
-      location.href = nextUrl;
-    }, delay);
-  }
-
-  regNext1?.addEventListener('click', () => {
-    if (validateStep1()) setRegisterStep(1);
-  }, { signal });
-  regBack2?.addEventListener('click', () => setRegisterStep(0), { signal });
-  regNext2?.addEventListener('click', () => {
-    if (validateStep2()) setRegisterStep(2);
-  }, { signal });
-  regBack3?.addEventListener('click', () => setRegisterStep(1), { signal });
-
-  regNameInput?.addEventListener('keydown', event => {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      if (validateStep1()) setRegisterStep(1);
-    }
-  }, { signal });
-  regEmailInput?.addEventListener('keydown', event => {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      if (validateStep2()) setRegisterStep(2);
-    }
-  }, { signal });
-
-  switchTab(currentMode, { focusInput: false, animate: false });
-  window.addEventListener('resize', syncHeights, { passive: true, signal });
-  if (document.fonts?.ready) {
-    document.fonts.ready.then(syncHeights);
-  }
-
-  async function initGoogleSignIn() {
-    const clientId = getGoogleClientId();
-    if (!clientId) {
-      googleFallbackBtn?.addEventListener('click', () => {
-        if (googleSetupPanel) {
-          const willShow = googleSetupPanel.hidden;
-          googleSetupPanel.hidden = !willShow;
-          if (willShow) {
-            showNotice('Google Client ID belum diisi. Ikuti 3 langkah singkat di bawah untuk mengaktifkan Login Google.', 'info');
-          }
-        }
-      }, { signal });
-      return;
-    }
-
-    if (googleBtnLabel) googleBtnLabel.textContent = 'Memuat Google Sign-In…';
-    if (googleFallbackBtn) googleFallbackBtn.disabled = true;
-
-    try {
-      const google = await loadGoogleIdentityScript();
-      google.accounts.id.initialize({
-        client_id: clientId,
-        ux_mode: 'popup',
-        auto_select: false,
-        callback: response => {
-          const result = loginWithGoogleCredential(response?.credential);
-          if (!result.ok) {
-            showNotice(result.error, 'error');
-            return;
-          }
-          enterDashboard();
-        },
-      });
-
-      if (googleSlot) {
-        googleSlot.hidden = false;
-        googleSlot.replaceChildren();
-        const width = Math.min(360, Math.max(240, Math.round(googleSlot.parentElement?.clientWidth || 320)));
-        google.accounts.id.renderButton(googleSlot, {
-          type: 'standard',
-          theme: 'outline',
-          size: 'large',
-          text: 'continue_with',
-          shape: 'rectangular',
-          logo_alignment: 'left',
-          locale: 'id',
-          width,
-        });
-      }
-      if (googleFallbackBtn) googleFallbackBtn.hidden = true;
-      if (googleSetupPanel) googleSetupPanel.hidden = true;
-    } catch (error) {
-      if (googleFallbackBtn) {
-        googleFallbackBtn.disabled = false;
-        googleFallbackBtn.hidden = false;
-      }
-      if (googleBtnLabel) googleBtnLabel.textContent = 'Coba ulang Google Sign-In';
-      showNotice(error instanceof Error ? error.message : 'Gagal memuat Google Sign-In.', 'error');
-      googleFallbackBtn?.addEventListener('click', () => {
-        initGoogleSignIn();
-      }, { once: true, signal });
-    }
-  }
-
-  initGoogleSignIn();
-
-  switchBtn?.addEventListener('click', () => switchTab(currentMode === 'login' ? 'register' : 'login'), { signal });
-
-  panelLogin?.addEventListener('submit', async event => {
-    event.preventDefault();
-    const formData = new FormData(panelLogin);
-    const result = await login({
-      email: formData.get('email'),
-      password: formData.get('password'),
+  if (dom.googleBtnLabel) dom.googleBtnLabel.textContent = 'Memuat Google Sign-In…';
+  if (dom.googleFallbackBtn) dom.googleFallbackBtn.disabled = true;
+  try {
+    const google = await loadGoogleIdentityScript();
+    google.accounts.id.initialize({
+      client_id: clientId, ux_mode: 'popup', auto_select: false,
+      callback: response => {
+        const result = loginWithGoogleCredential(response?.credential);
+        if (!result.ok) { showNotice(result.error, 'error'); return; }
+        enterDashboard();
+      },
     });
+    if (dom.googleSlot) {
+      dom.googleSlot.hidden = false;
+      dom.googleSlot.replaceChildren();
+      const width = Math.min(360, Math.max(240, Math.round(dom.googleSlot.parentElement?.clientWidth || 320)));
+      google.accounts.id.renderButton(dom.googleSlot, {
+        type: 'standard', theme: 'outline', size: 'large', text: 'continue_with',
+        shape: 'rectangular', logo_alignment: 'left', locale: 'id', width,
+      });
+    }
+    if (dom.googleFallbackBtn) dom.googleFallbackBtn.hidden = true;
+    if (dom.googleSetupPanel) dom.googleSetupPanel.hidden = true;
+  } catch (error) {
+    if (dom.googleFallbackBtn) { dom.googleFallbackBtn.disabled = false; dom.googleFallbackBtn.hidden = false; }
+    if (dom.googleBtnLabel) dom.googleBtnLabel.textContent = 'Coba ulang Google Sign-In';
+    showNotice(error instanceof Error ? error.message : 'Gagal memuat Google Sign-In.', 'error');
+    dom.googleFallbackBtn?.addEventListener('click', () => { void initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal }); }, { once: true, signal });
+  }
+}
+
+function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, signal }) {
+  const validateStep1 = () => {
+    if ((dom.regNameInput?.value || '').trim().length >= 2) return true;
+    showNotice('Masukkan nama panggilan minimal 2 karakter.', 'error');
+    dom.regNameInput?.focus();
+    return false;
+  };
+  const validateStep2 = () => {
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((dom.regEmailInput?.value || '').trim().toLowerCase())) return true;
+    showNotice('Masukkan alamat email yang valid.', 'error');
+    dom.regEmailInput?.focus();
+    return false;
+  };
+
+  dom.regNext1?.addEventListener('click', () => { if (validateStep1()) setRegisterStep(1); }, { signal });
+  dom.regBack2?.addEventListener('click', () => setRegisterStep(0), { signal });
+  dom.regNext2?.addEventListener('click', () => { if (validateStep2()) setRegisterStep(2); }, { signal });
+  dom.regBack3?.addEventListener('click', () => setRegisterStep(1), { signal });
+  dom.regNameInput?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (validateStep1()) setRegisterStep(1); } }, { signal });
+  dom.regEmailInput?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (validateStep2()) setRegisterStep(2); } }, { signal });
+  dom.switchBtn?.addEventListener('click', () => switchTab(state.currentMode === 'login' ? 'register' : 'login'), { signal });
+
+  dom.panelLogin?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const formData = new FormData(dom.panelLogin);
+    const result = await login({ email: formData.get('email'), password: formData.get('password') });
+    if (!result.ok) { showNotice(result.error, 'error'); return; }
+    enterDashboard();
+  }, { signal });
+
+  dom.panelRegister?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (state.regStep === 0) { if (validateStep1()) setRegisterStep(1); return; }
+    if (state.regStep === 1) { if (validateStep2()) setRegisterStep(2); return; }
+    const result = await register({ name: dom.regNameInput?.value, email: dom.regEmailInput?.value, password: dom.regPassInput?.value });
     if (!result.ok) {
+      if (/email/i.test(result.error)) setRegisterStep(1, { focusInput: true });
       showNotice(result.error, 'error');
       return;
     }
     enterDashboard();
   }, { signal });
 
-  // Auto-trim accidental leading/trailing spaces or tabs when pasting email/password from tables or chat
   for (const input of document.querySelectorAll('#login-email, #reg-email')) {
     input.addEventListener('paste', event => {
       const raw = event.clipboardData?.getData('text');
@@ -599,29 +491,51 @@ function mountAuthPage() {
       }
     }, { signal });
   }
+}
 
-  panelRegister?.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (regStep === 0) {
-      if (validateStep1()) setRegisterStep(1);
-      return;
-    }
-    if (regStep === 1) {
-      if (validateStep2()) setRegisterStep(2);
-      return;
-    }
-    const result = await register({
-      name: regNameInput?.value,
-      email: regEmailInput?.value,
-      password: regPassInput?.value,
-    });
-    if (!result.ok) {
-      if (/email/i.test(result.error)) setRegisterStep(1, { focusInput: true });
-      showNotice(result.error, 'error');
-      return;
-    }
-    enterDashboard();
-  }, { signal });
+function mountAuthPage() {
+  const params = new URLSearchParams(location.search);
+  const nextUrl = safeNextUrl(params.get('next'), '/dashboard');
+  if (params.get('logout') === '1') {
+    logout();
+    const cleaned = new URL(location.href);
+    cleaned.searchParams.delete('logout');
+    history.replaceState(history.state, '', cleaned);
+  }
+  if (getCurrentUser()) { location.replace(nextUrl); return; }
+
+  const { signal } = new AbortController();
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const dom = collectAuthPageDom();
+  const state = { currentMode: params.get('mode') === 'daftar' ? 'register' : 'login', regStep: 0, navigating: false, swapTimer: 0 };
+  if (dom.googleOriginCode && location.origin && location.origin !== 'null') dom.googleOriginCode.textContent = location.origin;
+
+  const showNotice = (message, tone = 'error') => {
+    if (!dom.notice) return;
+    dom.notice.textContent = message;
+    dom.notice.dataset.tone = tone;
+    dom.notice.hidden = !message;
+  };
+  let switchTabRef = null;
+  const desk = mountAuthDesk(() => ({ mode: state.currentMode, regStep: state.regStep }), mode => switchTabRef?.(mode), signal);
+  const { syncHeights, setRegisterStep, switchTab } = createAuthStepController({ dom, state, motion, desk, showNotice });
+  switchTabRef = switchTab;
+
+  const enterDashboard = () => {
+    if (state.navigating) return;
+    state.navigating = true;
+    showNotice('Paspor tercap · Membuka Meja Ekspedisi…', 'success');
+    if (state.currentMode !== 'login' || state.regStep !== 2) { state.regStep = 2; desk?.sync(); }
+    desk?.stamp();
+    window.setTimeout(() => { location.href = nextUrl; }, motion.matches ? 40 : 560);
+  };
+
+  bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, signal });
+  switchTab(state.currentMode, { focusInput: false, animate: false });
+  window.addEventListener('resize', syncHeights, { passive: true, signal });
+  if (document.fonts?.ready) document.fonts.ready.then(syncHeights);
+  if (params.get('reason') === 'auth') showNotice('Masuk terlebih dulu untuk membuka Ruang Ekspedisi dan menyimpan stempel Paspor.', 'info');
+  void initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal });
 }
 
 if (document.readyState === 'loading') {

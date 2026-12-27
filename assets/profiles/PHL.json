@@ -1,6 +1,35 @@
 {
+  "schemaVersion": 2,
   "id": "PHL",
-  "summary": "Susuri rumah dagang tua Vigan, dari jalan berbatu Calle Crisologo sampai bengkel guci burnay di Pagburnayan.",
+  "summary": "Susuri Jalan batu Vigan di Calle Crisologo, lalu lihat perajin membentuk guci burnay di Vigan. Di sepanjang jalan, pelajari sapaan sopan dan ucapan terima kasih untuk membuka percakapan dengan warga.",
+  "identity": {
+    "capital": {
+      "value": "Manila",
+      "sourceId": "s6"
+    },
+    "currency": {
+      "name": "Peso Filipina",
+      "code": "PHP",
+      "sourceId": "s5"
+    },
+    "languages": [
+      {
+        "name": "Filipino",
+        "code": "fil",
+        "sourceId": "s4"
+      },
+      {
+        "name": "Inggris",
+        "code": "en",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 122.465,
+      "lat": 11.198,
+      "sourceId": "s7"
+    }
+  },
   "location": {
     "name": "Kota Bersejarah Vigan",
     "coordinates": [
@@ -12,46 +41,88 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Manila",
-      "sourceUrl": "https://boi.gov.ph/wp-content/uploads/2026/02/Doing-Business-in-the-Philippines-2026.pdf#page=24"
+      "sourceId": "s6",
+      "sourceName": "Nations Online Project — Philippines",
+      "sourceQuote": "Located in the southwestern part of Luzon is the capital of the Philippines, Manila",
+      "sourceUrl": "https://www.nationsonline.org/oneworld/philippines.htm"
     },
     {
-      "label": "Bahasa resmi",
-      "value": "Filipino dan Inggris",
-      "sourceUrl": "https://officialgazette.gov.ph/constitutions/1987-constitution/"
-    },
-    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Peso Filipina (PHP)",
-      "sourceUrl": "https://boi.gov.ph/wp-content/uploads/2026/02/Doing-Business-in-the-Philippines-2026.pdf#page=24"
+      "sourceId": "s5",
+      "sourceName": "The LawPhil Project — Republic Act No. 7653",
+      "sourceQuote": "The unit of monetary value in the Philippines is the \"peso,\" which is represented by the sign \"P.\"",
+      "sourceUrl": "https://www.lawphil.net/statutes/repacts/ra1993/ra_7653_1993.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Filipino dan Inggris",
+      "sourceId": "s4",
+      "sourceName": "The LawPhil Project — 1987 Constitution",
+      "sourceQuote": "the official languages of the Philippines are Filipino and, until otherwise provided by law, English.",
+      "sourceUrl": "https://www.lawphil.net/consti/cons1987.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Kota Bersejarah Vigan, diinskiripsi UNESCO pada 1999",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre — Historic City of Vigan",
+      "sourceQuote": "Established in the 16th century, Vigan is the best-preserved example of a planned Spanish colonial town in Asia.",
+      "sourceUrl": "https://whc.unesco.org/en/list/502/"
+    },
+    {
+      "key": "bentuk-pemerintahan",
+      "label": "Bentuk pemerintahan",
+      "value": "Republik demokratis",
+      "sourceId": "s4",
+      "sourceName": "The LawPhil Project — 1987 Constitution",
+      "sourceQuote": "The Philippines is a democratic and republican State.",
+      "sourceUrl": "https://www.lawphil.net/consti/cons1987.html"
     }
   ],
   "sections": [
     {
       "id": "tempat",
-      "title": "Baca rumah Vigan dari jalan",
-      "body": "Dari Calle Crisologo, perhatikan rumah-rumah tua yang menghadap jalan. Banyak di antaranya dibangun untuk berdagang di lantai dasar dan tinggal di lantai atas. Kisi jalan dan bentuk rumah memperlihatkan pertemuan perencanaan kolonial Spanyol dengan teknik bangunan Asia. Di Plaza Salcedo, ruang terbuka memberi pandangan ke pusat kota dan katedral.",
+      "title": "Jalan batu Vigan dan rumah dagang",
+      "body": "Kota Bersejarah Vigan berdiri di delta Sungai Abra, di pesisir barat laut Luzon, Provinsi Ilocos Sur. UNESCO mencatat Vigan sebagai contoh paling utuh kota kolonial Spanyol terencana di Asia yang didirikan pada abad ke-16. Tata ruangnya mengikuti jaringan jalan kisi-kisi, dengan pusat sejarah yang dikenal sebagai distrik Mestizo.\n\nDi distrik Mestizo, tradisi Latin bertemu pengaruh Tionghoa, Ilocano, dan Filipina. Rumah-rumah tua menghadap jalan; pedagang Tionghoa menjalankan usaha dari toko, kantor, dan gudang di lantai dasar, lalu tinggal di lantai atas. Calle Crisologo memperlihatkan deretan fasad dan jalan berbatu yang menjadi ciri pusat kota lama itu.\n\nDi dekatnya, Plaza Salcedo membuka ruang terbuka ke arah katedral dan pusat kota. Kawasan yang diinskripsi UNESCO pada 1999 seluas 17,25 hektare ini menjaga pola jalan kisi dan tata ruang bersejarahnya. Kemunduran ekonomi Vigan setelah Perang Dunia II membuat hanya sedikit bangunan lama yang mengalami perubahan fungsi, sehingga banyak bangunan asli tetap bertahan.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre — Historic City of Vigan",
       "sourceUrl": "https://whc.unesco.org/en/list/502/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Established in the 16th century, Vigan is the best-preserved example of a planned Spanish colonial town in Asia."
     },
     {
       "id": "budaya",
-      "title": "Guci burnay di atas roda putar",
-      "body": "Perajin Pagburnayan membentuk guci burnay dari tanah liat. Di bengkel, gerak tangan mengarahkan tanah liat ketika roda berputar. National Museum of the Philippines mencatat bahwa pengetahuan pembuatan guci batu dibawa oleh pendatang Tionghoa dan diteruskan kepada perajin setempat di Vigan.",
+      "title": "Guci burnay di bengkel Vigan",
+      "body": "Perdagangan maritim membawa tembikar batu Tiongkok ke kepulauan Filipina. National Museum of the Philippines mencatat sekitar 70% temuan keramik di negara itu berasal dari Tiongkok, terutama dari kiln di Tiongkok selatan yang diperkirakan memproduksi barang untuk pasar internasional.\n\nGuci batu berkaca atau glazed stoneware jars ditemukan di berbagai provinsi, baik yang diangkat dari kapal karam dan situs arkeologi maupun yang diwariskan sebagai pusaka. Barang-barang itu menunjukkan kontak dagang dan budaya yang luas antara Tiongkok dan Filipina, kemungkinan sejak abad ke-10 hingga ke-14. Di antara kelompok seperti Ifugao, Tagbanua, dan Pala'wan, guci Tiongkok termasuk properti paling berharga.\n\nPengetahuan dan teknologi pembuatan stoneware juga diteruskan oleh pendatang Tionghoa kepada perajin setempat, terutama dalam produksi burnay di Vigan City, Ilocos Sur. National Museum menyebut koleksinya sebagai salah satu koleksi stoneware terbesar dari berbagai kelompok etnolinguistik di Filipina. Karena itu, bengkel burnay di Vigan menjadi jendela untuk melihat jejak pertukaran teknologi yang berlangsung berabad-abad.",
+      "sourceId": "s2",
+      "sourceName": "National Museum of the Philippines — Stoneware Jars",
       "sourceUrl": "https://www.nationalmuseum.gov.ph/2022/02/01/18444/",
-      "sourceName": "National Museum of the Philippines"
+      "sourceQuote": "The knowledge and technology of stoneware production were also transferred by Chinese migrants to local artisans, particularly in the production of burnay in Vigan City, Ilocos Sur."
     },
     {
       "id": "frasa",
-      "title": "Berterima kasih setelah dibantu",
-      "body": "Ucapkan salamat kepada orang yang menunjukkan jalan atau menjelaskan cara membuat guci. Gunakan salamat po untuk menyampaikan terima kasih dengan lebih sopan.",
-      "sourceUrl": "https://gs.uplb.edu.ph/wp-content/uploads/2025/02/Student-Handbook-07272018.pdf#page=23",
-      "sourceName": "Buku Panduan Mahasiswa, University of the Philippines Los Baños",
+      "title": "Sapaan sopan sebelum bertanya",
+      "body": "Di Filipina, sapaan sopan ditandai dengan partikel po dan opo. Panduan Universitas of the Philippines mencatat bahwa po dan opo adalah honorifik yang ditambahkan ke dalam ucapan untuk menunjukkan penghormatan dan kerendahan hati, dan banyak orang Filipina memakainya sejak kecil. Contohnya, “Magandang umaga po!” berarti selamat pagi, sedangkan “Hello, kamusta po kayo?” menanyakan kabar dengan hormat.\n\nSaat membutuhkan bantuan atau arah, awali dengan sopan. Panduan yang sama memasangkan “Saan po ang ___?” dengan pertanyaan tempat, “Pakiabot po.” untuk meminta tolong mengulurkan sesuatu, dan “Magkano po ito?” untuk menanyakan harga. Jangan lupa, “Salamat po!” dipakai untuk berterima kasih dan “Sorry po, pasensya na po!” untuk meminta maaf atau meminta waktu.\n\nPanduan itu juga mencatat ungkapan pendek seperti “Opo” dan “Hindi po” sebagai jawaban hormat, serta “Sandali lang po” untuk meminta orang menunggu sebentar. Di tempat umum seperti jalan Calle Crisologo atau pasar, sapa petugas lebih dahulu, baru ajukan pertanyaan. Kalimat singkat yang sama dipakai dalam latihan bab ini: menyapa penjaga toko, menanyakan lokasi, lalu berterima kasih sebelum berpamitan.",
+      "sourceId": "s3",
+      "sourceName": "University of the Philippines School of Urban and Regional Planning — SPRING",
+      "sourceUrl": "https://surp.upd.edu.ph/spring.html",
+      "sourceQuote": "Magandang umaga po! Good morning! Greeting",
       "phrase": {
-        "script": "Salamat!",
-        "meaning": "Terima kasih!",
-        "lang": "fil"
+        "script": "Magandang umaga po!",
+        "reading": "Magandang umaga po!",
+        "meaning": "Selamat pagi (sopan)",
+        "useWhen": "Menyapa penjaga toko atau petugas pada pagi hari.",
+        "lang": "fil",
+        "readingLang": "fil-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s3"
       }
     }
   ],
@@ -66,7 +137,8 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "width": 960,
       "height": 640,
-      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP"
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/PHL/plaza-salcedo.webp",
@@ -79,6 +151,7 @@
       "width": 960,
       "height": 539,
       "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "tempat"
     },
     {
@@ -92,19 +165,106 @@
       "width": 960,
       "height": 624,
       "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "budaya"
     },
     {
-      "src": "/landing/profile/photos/PHL/bantay.webp",
-      "alt": "Menara bata di ujung tangga batu dengan semak berbunga di kedua sisi",
-      "caption": "Menara lonceng Bantay, Ilocos Sur",
-      "author": "Jsinglador",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bantay_Belfry_and_Watchtower.jpg",
+      "src": "/landing/profile/photos/PHL/vigan-calesa.webp",
+      "alt": "Kalesa dan pejalan kaki di sepanjang Calle Crisologo, Vigan",
+      "caption": "Kalesa di Calle Crisologo, Vigan",
+      "author": "Patrickroque01",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vigan_heritage_village_Calle_Crisologo-Gen_Luna_calesa_(Vigan,_Ilocos_Sur;_11-14-2022).jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
-      "height": 636,
-      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP"
+      "height": 720,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "IDN",
+      "sourceId": "s6"
+    },
+    {
+      "id": "MYS",
+      "sourceId": "s6"
+    },
+    {
+      "id": "VNM",
+      "sourceId": "s6"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s6",
+    "sourceName": "Nations Online Project — Philippines",
+    "sourceQuote": "It shares maritime borders with China, Indonesia, Japan, Malaysia, Palau, Vietnam, and Taiwan."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNESCO World Heritage Centre — Historic City of Vigan",
+      "url": "https://whc.unesco.org/en/list/502/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "National Museum of the Philippines — Stoneware Jars",
+      "url": "https://www.nationalmuseum.gov.ph/2022/02/01/18444/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "University of the Philippines School of Urban and Regional Planning — SPRING",
+      "url": "https://surp.upd.edu.ph/spring.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "The LawPhil Project — 1987 Constitution of the Republic of the Philippines",
+      "url": "https://www.lawphil.net/consti/cons1987.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "The LawPhil Project — Republic Act No. 7653",
+      "url": "https://www.lawphil.net/statutes/repacts/ra1993/ra_7653_1993.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Nations Online Project — Philippines",
+      "url": "https://www.nationsonline.org/oneworld/philippines.htm",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Tagalog.com — Tulong",
+      "url": "https://www.tagalog.com/dictionary/tulong",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "CIEE — Philippines: CultureGrams Orientation Guide",
+      "url": "https://www.ciee.org/sites/default/files/documents/hsib-orientation/philippines.pdf",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

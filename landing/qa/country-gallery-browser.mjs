@@ -122,6 +122,76 @@ async function expectVisibleProfileLink(panel, viewport) {
   assert.ok(box && box.y >= 0 && box.y + box.height <= viewport.height + 1, 'Profile button must fit in the viewport');
 }
 
+async function verifyJapanGalleryFlow({ page, panel, japan, viewport, requested, report, activate, mobile }) {
+  const next = panel.locator(nextButton), previous = panel.locator(prevButton);
+  const seen = [await expectPhoto(page, japan, 0)];
+  const shownOutsidePanel = await page.locator('img[src]').evaluateAll(images => images.map(image => new URL(image.src).pathname));
+  const galleryOnly = japan.slice(1).filter(photo => !shownOutsidePanel.includes(photo.src));
+  assert.ok(galleryOnly.length > 0 && galleryOnly.every(photo => !requested.has(photo.src)), 'Gallery-only photos must wait for a selection');
+  await panel.evaluate(node => Promise.allSettled(node.getAnimations({ subtree: true }).map(animation => animation.finished)));
+  for (const button of [previous, next]) {
+    const box = await button.boundingBox();
+    assert.ok(box?.width >= 44 && box.height >= 44, 'Gallery arrows need 44 x 44 px touch targets. Measured ' + JSON.stringify(box));
+    assert.ok(await button.getAttribute('aria-label'), 'Gallery arrow requires accessible label');
+  }
+  assert.equal(await panel.locator('#country-gallery-count').getAttribute('aria-live'), 'polite');
+  await expectVisibleProfileLink(panel, viewport);
+  if (viewport.width === 1440) {
+    await activate(next); await expectPhoto(page, japan, 1);
+    await verifyDelayedPhoto(page, next, japan);
+    report.checks.delayedPhotoCannotOverrideSelection = true;
+    await activate(next); await expectPhoto(page, japan, 0);
+  }
+  for (const index of [1, 2, 3, 0]) {
+    await activate(next);
+    const observation = await expectPhoto(page, japan, index);
+    if (index) seen.push(observation);
+  }
+  report.checks.japanPhotos = seen;
+  await activate(previous); await expectPhoto(page, japan, 3);
+  await page.keyboard.press('ArrowRight'); await expectPhoto(page, japan, 0);
+  await page.keyboard.press('ArrowLeft'); await expectPhoto(page, japan, 3);
+  await page.keyboard.press('ArrowRight'); await expectPhoto(page, japan, 0);
+  report.checks.wrapAndKeyboard = true;
+  if (viewport.width === 375) {
+    await swipeLeft(page); await expectPhoto(page, japan, 1);
+    report.checks.trustedTouchSwipe = true;
+  }
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
+  const filename = viewport.width + '-country-gallery.jpg';
+  await page.screenshot({ path: join(output, filename), animations: 'disabled' });
+  report.checks.screenshot = filename;
+  void mobile;
+}
+
+async function verifyBhutanResetAndProfile({ page, panel, bhutan, viewport, report, activate, setIntentionalFailure }) {
+  const next = panel.locator(nextButton);
+  await page.keyboard.press('Escape');
+  await panel.waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => document.activeElement?.matches('.site-header [data-country-open]'));
+  await selectCountry(page, 'BTN', 'Bhutan');
+  await expectPhoto(page, bhutan, 0);
+  report.checks.focusAndNextCountryReset = true;
+  if (viewport.width === 375) {
+    const failureUrl = new URL(bhutan[1].src, landing).href;
+    setIntentionalFailure(failureUrl);
+    await page.route(failureUrl, route => route.abort('failed'), { times: 1 });
+    const failedPhoto = page.waitForEvent('requestfailed', request => request.url() === failureUrl);
+    await activate(next); await failedPhoto;
+    await page.waitForFunction(() => document.querySelector('#country-gallery-count')?.textContent.trim() === '2 / 4');
+    await panel.locator('#country-preview-photo [role="status"]').filter({ hasText: 'Foto tidak dapat dimuat.' }).waitFor();
+    await expectVisibleProfileLink(panel, viewport);
+    await activate(next); await expectPhoto(page, bhutan, 2);
+    report.checks.recoveryFromPhotoFailure = true;
+  }
+  const profile = panel.getByRole('link', { name: 'Buka profil Bhutan' });
+  const [profileResponse] = await Promise.all([page.waitForNavigation(), activate(profile)]);
+  assert.equal(profileResponse.status(), 200);
+  assert.equal(new URL(page.url()).pathname, '/profil/bhutan');
+  await page.getByRole('heading', { level: 1, name: 'Bhutan', exact: true }).waitFor();
+  report.checks.profile = { path: '/profil/bhutan', status: profileResponse.status() };
+}
+
 async function run(browser, viewport) {
   const mobile = viewport.width < 1024;
   const page = await browser.newPage({ viewport, isMobile: mobile, hasTouch: mobile });
@@ -129,112 +199,26 @@ async function run(browser, viewport) {
   const report = { viewport, browser: browser.version(), url: landing.href, checks: {}, faults: [], expectedFaults: [] };
   const requested = new Set();
   let intentionalFailure;
-  function recordFault(fault, url) {
-    const expected = intentionalFailure && url === intentionalFailure && !fault.exception;
-    (expected ? report.expectedFaults : report.faults).push(fault);
-  }
-  page.on('console', message => {
-    if (message.type() === 'error') recordFault({ console: message.text(), url: message.location().url }, message.location().url);
-  });
+  const recordFault = (fault, url) => ((intentionalFailure && url === intentionalFailure && !fault.exception) ? report.expectedFaults : report.faults).push(fault);
+  page.on('console', message => { if (message.type() === 'error') recordFault({ console: message.text(), url: message.location().url }, message.location().url); });
   page.on('pageerror', error => recordFault({ exception: error.message }));
   page.on('request', request => requested.add(new URL(request.url()).pathname));
   page.on('requestfailed', request => recordFault({ network: request.failure()?.errorText, url: request.url() }, request.url()));
-  page.on('response', response => {
-    if (response.status() >= 400) recordFault({ status: response.status(), url: response.url() }, response.url());
-  });
+  page.on('response', response => { if (response.status() >= 400) recordFault({ status: response.status(), url: response.url() }, response.url()); });
 
   try {
-    const japan = await readEditorial(page, 'JPN');
-    const bhutan = await readEditorial(page, 'BTN');
-    const entry = await page.goto(landing.href, { waitUntil: 'domcontentloaded' });
-    assert.equal(entry.status(), 200);
+    const japan = await readEditorial(page, 'JPN'), bhutan = await readEditorial(page, 'BTN');
+    assert.equal((await page.goto(landing.href, { waitUntil: 'domcontentloaded' })).status(), 200);
     await page.locator('#cloud-opening').waitFor({ state: 'hidden' });
     await page.locator('#world-stage[data-world-state="ready"]').waitFor();
     const panel = await selectCountry(page, 'JPN', 'Jepang');
-    const next = panel.locator(nextButton);
-    const previous = panel.locator(prevButton);
-    const seen = [await expectPhoto(page, japan, 0)];
-    const shownOutsidePanel = await page.locator('img[src]').evaluateAll(images => images.map(image => new URL(image.src).pathname));
-    const galleryOnly = japan.slice(1).filter(photo => !shownOutsidePanel.includes(photo.src));
-    assert.ok(galleryOnly.length > 0 && galleryOnly.every(photo => !requested.has(photo.src)),
-      'Gallery-only photos must wait for a selection');
-
-    await panel.evaluate(node => Promise.allSettled(node.getAnimations({ subtree: true }).map(animation => animation.finished)));
-    for (const button of [previous, next]) {
-      const box = await button.boundingBox();
-      assert.ok(box?.width >= 44 && box.height >= 44, 'Gallery arrows need 44 x 44 px touch targets. Measured ' + JSON.stringify(box));
-      assert.ok(await button.getAttribute('aria-label'), 'Gallery arrow requires accessible label');
-    }
-
-    assert.equal(await panel.locator('#country-gallery-count').getAttribute('aria-live'), 'polite');
     const activate = locator => mobile ? locator.tap() : locator.click();
-    await expectVisibleProfileLink(panel, viewport);
-    if (viewport.width === 1440) {
-      await activate(next);
-      await expectPhoto(page, japan, 1);
-      await verifyDelayedPhoto(page, next, japan);
-      report.checks.delayedPhotoCannotOverrideSelection = true;
-      await activate(next);
-      await expectPhoto(page, japan, 0);
-    }
-    for (const index of [1, 2, 3, 0]) {
-      await activate(next);
-      const observation = await expectPhoto(page, japan, index);
-      if (index) seen.push(observation);
-    }
-    report.checks.japanPhotos = seen;
-    await activate(previous);
-    await expectPhoto(page, japan, 3);
-    await page.keyboard.press('ArrowRight');
-    await expectPhoto(page, japan, 0);
-    await page.keyboard.press('ArrowLeft');
-    await expectPhoto(page, japan, 3);
-    await page.keyboard.press('ArrowRight');
-    await expectPhoto(page, japan, 0);
-    report.checks.wrapAndKeyboard = true;
-
-    if (viewport.width === 375) {
-      await swipeLeft(page);
-      await expectPhoto(page, japan, 1);
-      report.checks.trustedTouchSwipe = true;
-    }
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
-    const filename = viewport.width + '-country-gallery.jpg';
-    await page.screenshot({ path: join(output, filename), animations: 'disabled' });
-    report.checks.screenshot = filename;
-
-    await page.keyboard.press('Escape');
-    await panel.waitFor({ state: 'hidden' });
-    await page.waitForFunction(() => document.activeElement?.matches('.site-header [data-country-open]'));
-    await selectCountry(page, 'BTN', 'Bhutan');
-    await expectPhoto(page, bhutan, 0);
-    report.checks.focusAndNextCountryReset = true;
-
-    if (viewport.width === 375) {
-      intentionalFailure = new URL(bhutan[1].src, landing).href;
-      await page.route(intentionalFailure, route => route.abort('failed'), { times: 1 });
-      const failedPhoto = page.waitForEvent('requestfailed', request => request.url() === intentionalFailure);
-      await activate(next);
-      await failedPhoto;
-      await page.waitForFunction(() => document.querySelector('#country-gallery-count')?.textContent.trim() === '2 / 4');
-      await panel.locator('#country-preview-photo [role="status"]').filter({ hasText: 'Foto tidak dapat dimuat.' }).waitFor();
-      await expectVisibleProfileLink(panel, viewport);
-      await activate(next);
-      await expectPhoto(page, bhutan, 2);
-      report.checks.recoveryFromPhotoFailure = true;
-    }
-
-    const profile = panel.getByRole('link', { name: 'Buka profil Bhutan' });
-    const [profileResponse] = await Promise.all([page.waitForNavigation(), activate(profile)]);
-    assert.equal(profileResponse.status(), 200);
-    assert.equal(new URL(page.url()).pathname, '/profil/bhutan');
-    await page.getByRole('heading', { level: 1, name: 'Bhutan', exact: true }).waitFor();
-    report.checks.profile = { path: '/profil/bhutan', status: profileResponse.status() };
+    await verifyJapanGalleryFlow({ page, panel, japan, viewport, requested, report, activate, mobile });
+    await verifyBhutanResetAndProfile({ page, panel, bhutan, viewport, report, activate, setIntentionalFailure: u => { intentionalFailure = u; } });
     assert.deepEqual(report.faults, []);
     report.status = 'PASS';
   } catch (error) {
-    report.status = 'FAILED';
-    report.error = error.stack;
+    report.status = 'FAILED'; report.error = error.stack;
     await page.screenshot({ path: join(output, viewport.width + '-failure.jpg'), timeout: 10000 })
       .catch(screenshotError => { report.screenshotError = screenshotError.message; });
   } finally {
@@ -250,7 +234,7 @@ try {
   for (const viewport of viewports) {
     const report = await run(browser, viewport);
     reports.push(report);
-    console.log(viewport.width + ' px · ' + report.status, report.error ?? '');
+    process.stdout.write(`${viewport.width} px · ${report.status} ${report.error ?? ''}\n`);
     await writeFile(join(output, viewport.width + '-country-gallery.json'), JSON.stringify(report, null, 2) + '\n');
   }
 } finally {

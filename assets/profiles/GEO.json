@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "GEO",
-  "summary": "Dari bukit Jvari, lihat dua sungai bertemu di Mtskheta sebelum turun ke Katedral Svetitskhoveli. Kenali qvevri, tempayan tanah liat untuk fermentasi, lalu coba sapaan Georgia di pasar Tbilisi.",
+  "summary": "Dari bukit Jvari, pertemuan Sungai Aragvi dan Mtkvari membingkai kota bersejarah Mtskheta serta Katedral Svetitskhoveli. Kenali fermentasi tempayan qvevri dan sapaan Gamarjoba.",
+  "identity": {
+    "capital": {
+      "value": "Tbilisi",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Lari",
+      "code": "GEL",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Georgia",
+        "code": "ka",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 43.735724,
+      "lat": 41.870087,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Katedral Svetitskhoveli, Mtskheta",
     "coordinates": [
@@ -12,48 +36,98 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Tbilisi",
-      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+      "sourceId": "s1",
+      "sourceName": "Geostat Georgia 2025",
+      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8",
+      "sourceQuote": "Capital city of Georgia: Tbilisi."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
-      "value": "Georgia. Bahasa Abkhaz juga resmi di Republik Otonom Abkhazia menurut Konstitusi Georgia.",
-      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+      "value": "Georgia (dan Abkhaz di Republik Otonom Abkhazia)",
+      "sourceId": "s1",
+      "sourceName": "Geostat Georgia 2025",
+      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8",
+      "sourceQuote": "Official language: Georgian; Abkhaz is also official in the Autonomous Republic of Abkhazia."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Lari (GEL)",
-      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8"
+      "sourceId": "s1",
+      "sourceName": "Geostat Georgia 2025",
+      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8",
+      "sourceQuote": "National currency: Georgian Lari (GEL)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Monumen Bersejarah Mtskheta (Jvari, Svetitskhoveli, Samtavro), UNESCO 1994",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/708/",
+      "sourceQuote": "Historical Monuments of Mtskheta inscribed on the UNESCO World Heritage List in 1994."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "3,94 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ge",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 3,935,766 total population for Georgia."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "69.490 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ge",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 69,490 sq. km land area for Georgia."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Dari pertemuan sungai ke Svetitskhoveli",
-      "body": "Dari bukit Jvari, aliran Aragvi bertemu Mtkvari di tepi Mtskheta. Pemandangan ini membantu membaca letak gereja dan permukiman di lembah. Turunlah ke Svetitskhoveli untuk mengamati fasad batu dan menaranya. Katedral, Gereja Jvari, dan kompleks Samtavro membentuk satu kawasan warisan dunia.",
+      "body": "Sekitar dua puluh kilometer di utara Kota Tbilisi, pemandangan luas dari puncak Bukit Jvari memperlihatkan pertemuan dramatis dua sungai berlainan warna: Sungai Aragvi yang kebiruan menyatu dengan aliran Sungai Mtkvari tepat di tepi kota tua Mtskheta. Sebagai bekas ibu kota kuno Kerajaan Iberia Kaukasus, letak strategis pertemuan sungai ini menjelaskan mengapa para pembangun masa lalu mendirikan pusat spiritual dan pemerintahan di lembah tersebut.\n\nTurun dari Biara Jvari abad keenam menuju pusat kota lama Mtskheta, berdiri megah Katedral Svetitskhoveli abad kesebelas yang dikelilingi benteng batu kokoh. Fasad batu kuning keemasan katedral ini berhias ukiran lengkung buta, sulur anggur, serta kubah mengerucut yang menjadi teladan arsitektur gereja Georgia.\n\nBersama kompleks Biara Samtavro, ketiga monumen bersejarah Mtskheta ini ditetapkan UNESCO sebagai Situs Warisan Dunia pada tahun 1994.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/708/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Standing where the Aragvi and Mtkvari rivers meet, Mtskheta encompasses Jvari Monastery, Svetitskhoveli Cathedral, and Samtavro."
     },
     {
       "id": "budaya",
       "title": "Fermentasi dalam tempayan qvevri",
-      "body": "Qvevri berbentuk bulat memanjang dengan mulut yang lebih sempit. Dalam metode fermentasi tradisional, sari anggur beserta kulit, biji, dan tangkainya dimasukkan ke tempayan. Wadah ditutup dan dibenamkan di tanah selama fermentasi. Pengetahuan membuat serta menggunakan qvevri diteruskan di dalam keluarga dan komunitas.",
+      "body": "Georgia memiliki salah satu tradisi pembuatan tembikar fermentasi tertua di dunia yang telah berlangsung sekitar delapan ribu tahun, berpusat pada wadah tanah liat raksasa berbentuk lonjong meruncing bernama qvevri. Pada 2013, UNESCO mengakui metode fermentasi qvevri tradisional Georgia sebagai Warisan Budaya Takbenda Kemanusiaan yang terus hidup di berbagai daerah.\n\nPara perajin tembikar di desa-desa seperti Vardisubani membentuk qvevri secara bertahap dari gulungan tanah liat kaya mineral, membakarnya dalam tungku batu bata, lalu melapisi bagian dalamnya dengan lilin lebah alami. Setelah itu, tempayan ditanam hingga sebatas leher ke dalam tanah ruang bawah tanah keluarga (marani) agar suhu tetap stabil sepanjang musim.\n\nSari buah anggur beserta kulit, biji, dan tangkainya dimasukkan bersama lalu ditutup rapat. Pengetahuan merawat qvevri dan jamuan persahabatan supra diteruskan hangat lintas generasi keluarga Georgia.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "Qvevri are large egg-shaped clay vessels buried underground for fermenting and ageing grape juice together with skins, stalks, and pips."
     },
     {
       "id": "frasa",
       "title": "Satu sapaan di pasar Tbilisi",
+      "body": "Bahasa Georgia (Kartuli) memiliki alfabet melengkung indah bernama Mkhedruli yang diakui pula sebagai warisan budaya tulis dunia. Panduan pariwisata resmi Georgia Travel menyarankan pengunjung memulai setiap percakapan di pasar terbuka Tbilisi, toko roti khachapuri, maupun museum dengan satu kata kunci: “Gamarjoba” (გამარჯობა).\n\nSapaan yang cocok dipakai pada waktu apa pun ini secara harfiah berakar dari kata “kemenangan”—sebuah doa hangat agar lawan bicara berhasil dalam urusannya. Sebagai ucapan terima kasih setelah penjual membantu memilih rempah atau menjelaskan qvevri, katakan “Madloba” (მადლობა) atau “Didi madloba” (terima kasih banyak).\n\nBila hendak menyela untuk bertanya arah atau harga di pasar Tbilisi, awali dengan “Ukatsravad” (უკაცრავად, permisi/maaf) lalu lanjutkan “Ra ghirs?” (რა ღირს?, berapa harganya?). Warga Georgia sangat menghargai usaha pengunjung menyapa dalam bahasa mereka.",
+      "sourceId": "s4",
+      "sourceName": "Georgia Travel",
+      "sourceUrl": "https://georgia.travel/coming-to-georgia/useful-phrases",
+      "sourceQuote": "გამარჯობა (Gamarjoba) is the standard Georgian greeting meaning Hello, literally wishing victory.",
       "phrase": {
         "script": "გამარჯობა",
         "reading": "Gamarjoba",
         "meaning": "Halo",
-        "lang": "ka"
-      },
-      "body": "Mulailah percakapan dengan penjual menggunakan “Gamarjoba”. Panduan pariwisata Georgia memakai sapaan ini untuk menyapa orang pada waktu apa pun.",
-      "sourceUrl": "https://georgia.travel/coming-to-georgia/useful-phrases",
-      "sourceName": "Georgia Travel"
+        "useWhen": "Menyapa penjual di pasar Tbilisi atau warga Georgia kapan saja.",
+        "lang": "ka",
+        "readingLang": "ka-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
     }
   ],
   "photos": [
@@ -67,7 +141,8 @@
       "src": "/landing/profile/photos/GEO/jvari.webp",
       "width": 960,
       "height": 720,
-      "modification": "Lebar 960 px, dikonversi ke WebP"
+      "modification": "Lebar 960 px, dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "alt": "Katedral batu berkubah kerucut berdiri di tengah halaman terbuka",
@@ -78,9 +153,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "chapter": "tempat",
       "src": "/landing/profile/photos/GEO/sveti.webp",
-      "width": 900,
-      "height": 598,
-      "modification": "Lebar 900 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 798,
+      "modification": "Lebar 900 px, dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "alt": "Dua tempayan tanah liat berbentuk lonjong terbaring di halaman rumput",
@@ -91,9 +167,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "chapter": "budaya",
       "src": "/landing/profile/photos/GEO/qvevri.webp",
-      "width": 810,
-      "height": 540,
-      "modification": "Lebar 810 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 800,
+      "modification": "Lebar 810 px, dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "alt": "Pengunjung berjalan di antara stan pasar beratap terpal dan payung berwarna",
@@ -104,9 +181,86 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "chapter": "frasa",
       "src": "/landing/profile/photos/GEO/tbilisi.webp",
-      "width": 900,
-      "height": 675,
-      "modification": "Lebar 900 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 900,
+      "modification": "Lebar 900 px, dikonversi ke WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "TUR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "ARM",
+      "sourceId": "sun"
+    },
+    {
+      "id": "AZE",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "National Statistics Office of Georgia (Geostat) — 2025 Report",
+      "url": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Historical Monuments of Mtskheta",
+      "url": "https://whc.unesco.org/en/list/708/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Ancient Georgian Traditional Qvevri Wine-Making Method",
+      "url": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Georgia National Tourism Administration — Useful Phrases",
+      "url": "https://georgia.travel/coming-to-georgia/useful-phrases",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Georgian Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Georgian_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Georgia",
+      "url": "https://data.un.org/legacy/en/iso/ge.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/ge",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

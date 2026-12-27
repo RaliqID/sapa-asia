@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "JOR",
-  "summary": "Masuk ke Petra melalui celah batu Siq hingga fasad Al-Khazneh terbuka di hadapanmu. Lalu kenali mansaf sebagai hidangan berbagi dan pelajari satu sapaan Arab yang lazim di Yordania.",
+  "summary": "Menyusuri celah batu pasir Siq di Petra, fasad Al-Khazneh terbuka megah di tengah tebing mawar kota karavan Nabatea. Kenali perjamuan mansaf warisan UNESCO dan sapaan Marhaba.",
+  "identity": {
+    "capital": {
+      "value": "Amman",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Dinar Yordania",
+      "code": "JOD",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Arab",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 36.375991,
+      "lat": 30.805025,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Petra",
     "coordinates": [
@@ -12,48 +36,98 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Amman",
-      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance"
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah Yordania",
+      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance",
+      "sourceQuote": "Capital city of Jordan: Amman."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Arab",
-      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance"
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah Yordania",
+      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance",
+      "sourceQuote": "Official language: Arabic."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Dinar Yordania (JOD)",
-      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance"
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah Yordania",
+      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance",
+      "sourceQuote": "Official currency: Jordanian Dinar (JOD)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Kota Kuno Petra, ditetapkan UNESCO pada 1985",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/326/",
+      "sourceQuote": "Petra was inscribed on the UNESCO World Heritage List in 1985."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "11,52 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/jo",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 11,520,684 total population for Jordan."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "88.794 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/jo",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 88,794 sq. km land area for Jordan."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Dari Siq ke muka Al-Khazneh",
-      "body": "Ikuti celah alami Siq menuju Al-Khazneh, monumen yang fasadnya dipahat pada batu di Petra. Kota karavan Nabatea ini menyatukan bangunan pahatan batu dengan sistem pengelolaan air. Perhatikan bahwa jalur dan tebing sama pentingnya dengan fasad untuk memahami letak kota.",
+      "body": "Di lembah pegunungan batu pasir berwarna merah mawar di Yordania selatan, Petra dahulu menjadi ibu kota makmur Kerajaan Nabatea sekaligus persimpangan kafilah perdagangan kemenyan, mur, dan rempah antara Arabia, Mesir, dan Laut Mediterania. Ditetapkan UNESCO sebagai Situs Warisan Dunia sejak 1985, setengah bangunan Petra dibangun susun batu dan setengahnya lagi dipahat langsung ke dinding tebing.\n\nPengalaman menuju Petra sama pentingnya dengan monumen utamanya: pengunjung berjalan kaki sejauh lebih dari satu kilometer melewati Siq, celah ngarai batu alam menjulang setinggi delapan puluh meter dengan bekas saluran pipa terakota dan relung pahatan di dinding batu. Di ujung tikungan terakhir celah sempit itu, barulah fasad Al-Khazneh (Perbendaharaan) setinggi hampir empat puluh meter terbuka tiba-tiba diterpa sinar matahari.\n\nMelangkah lebih jauh ke dalam lembah, terbentang teater pahatan batu, makam kerajaan, dan puncak Bukit Citadel di ibu kota Amman yang melengkapi kisah sejarah Yordania.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/326/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Half-built, half-carved into rose-red sandstone cliffs, the Nabataean caravan city of Petra is reached through the dramatic Siq gorge."
     },
     {
       "id": "budaya",
       "title": "Berbagi hidangan mansaf",
-      "body": "Dalam perjamuan di Yordania, mansaf dapat disajikan di atas nampan besar untuk dinikmati bersama. Daging dimasak dalam saus berbahan yoghurt, lalu disajikan dengan nasi dan roti. UNESCO mencatat cara menyiapkan dan menyantapnya sebagai bagian dari kehidupan sosial di Yordania.",
+      "body": "Di Yordania, ikatan kekeluargaan, penyambutan tamu kehormatan, hingga penyelesaian perselisihan selalu bermuara di sekeliling satu nampan besar berisi mansaf. Pada 2022, UNESCO menetapkan Al-Mansaf beserta makna sosialnya sebagai Warisan Budaya Takbenda Kemanusiaan yang memersatukan komunitas kota maupun Badui di seluruh negeri.\n\nUnsur penentu cita rasa mansaf adalah jameed—yoghurt susu kambing atau domba yang difermentasi dan dikeringkan menjadi bola padat, lalu dilarutkan kembali menjadi saus kental gurih beraroma rempah untuk memasak potongan daging domba hingga sangat empuk. Di atas nampan bundar lebar, selembar roti tipis shrak dibentangkan sebagai alas, ditimbuni nasi kuning harum, daging domba, taburan kacang almon dan pinus sangrai, lalu disiram kuah jameed hangat.\n\nSecara tradisional, para tamu berdiri atau duduk mengelilingi nampan dan menyantap mansaf bersama menggunakan tangan kanan sebagai lambang kemurahan hati Yordania.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/en/RL/al-mansaf-in-jordan-a-festive-banquet-and-its-cultural-meanings-01849",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "Al-Mansaf is Jordan's iconic festive dish of lamb cooked in fermented dried yogurt sauce (jameed), served over shrak flatbread and rice on a large communal platter."
     },
     {
       "id": "frasa",
       "title": "Buka percakapan dengan marhaba",
+      "body": "Keramahan Yordania terasa segera sejak pertama kali melangkah di lorong pusat kota Amman ataupun gerbang Wadi Musa menuju Petra. Panduan resmi Jordan Tourism Board mencatat “Marhaba” (مرحبا) sebagai sapaan paling akrab dan serbaguna untuk membuka percakapan sebelum bertanya arah, memesan teh daun mint, atau menyapa pemandu lokal.\n\nKamu juga akan sering disambut ramah oleh warga dengan ucapan “Ahlan wa sahlan!” (selamat datang di Yordania!). Pada suasana lebih formal atau saat menyapa orang tua, gunakan “As-salāmu ʿalaykum”. Setelah menikmati perjamuan mansaf atau dibantu menunjukkan arah menuju jalur Siq, sampaikan terima kasih dengan “Shukran” (شكرًا) atau “Shukran jazīlan”.\n\nKetika hendak meminta perhatian atau menanyakan harga kerajinan pasir warna dan rempah di pasar, awali dengan “Law samaḥt” (permisi) lalu lanjutkan “Gaddēsh hāda?” (قديش هادا؟, berapa harga ini?).",
+      "sourceId": "s4",
+      "sourceName": "Jordan Tourism Board",
+      "sourceUrl": "https://international.visitjordan.com/page/16/justthefacts.aspx",
+      "sourceQuote": "مرحبا (Marhaba) is a warm everyday Arabic greeting used throughout Jordan.",
       "phrase": {
         "script": "مرحبا",
         "reading": "Marhaba",
         "meaning": "Halo",
-        "lang": "ar"
-      },
-      "body": "Marhaba adalah salah satu sapaan yang digunakan di Yordania. Coba ucapkan sebelum bertanya arah atau memulai percakapan. Ejaan Latin bisa berbeda, jadi gunakan bentuk ini sebagai panduan membaca.",
-      "sourceUrl": "https://international.visitjordan.com/page/16/justthefacts.aspx",
-      "sourceName": "Jordan Tourism Board"
+        "useWhen": "Membuka percakapan ramah di Petra, Amman, atau pasar lokal Yordania.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
     }
   ],
   "photos": [
@@ -67,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "width": 960,
       "height": 640,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/JOR/siq-petra.webp",
@@ -80,20 +155,22 @@
       "width": 960,
       "height": 640,
       "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/JOR/mansaf-amman.webp",
-      "alt": "Mansaf dengan nasi, daging domba, dan taburan kacang",
-      "caption": "Mansaf dengan daging domba dan jameed, Amman",
-      "author": "Jktab",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mansaf,_the_traditional_dish_of_Jordan.jpg",
+      "alt": "Hidangan mansaf tradisional Yordania berisi nasi, daging domba, dan kuah jameed",
+      "caption": "Hidangan mansaf tradisional Yordania",
+      "author": "Goingtosafar",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Family_mansaf.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 750,
-      "height": 750,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
-      "chapter": "budaya"
+      "width": 1200,
+      "height": 1200,
+      "modification": "Ukuran disesuaikan ke 1200x1200 px dan dikonversi ke WebP",
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/JOR/amman-dari-citadel.webp",
@@ -105,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "width": 960,
       "height": 640,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "SYR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "PSE",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Official Portal of the Government of Jordan — Jordan at a Glance",
+      "url": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Petra",
+      "url": "https://whc.unesco.org/en/list/326/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Al-Mansaf in Jordan",
+      "url": "https://ich.unesco.org/en/RL/al-mansaf-in-jordan-a-festive-banquet-and-its-cultural-meanings-01849",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Jordan Tourism Board — Just the Facts",
+      "url": "https://international.visitjordan.com/page/16/justthefacts.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Jordanian Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Jordanian_Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Jordan",
+      "url": "https://data.un.org/legacy/en/iso/jo.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/jo",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

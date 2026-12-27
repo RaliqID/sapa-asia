@@ -18,7 +18,6 @@ import {
   FogExp2,
   Group,
   HemisphereLight,
-  Line,
   LineBasicMaterial,
   LineLoop,
   MathUtils,
@@ -33,8 +32,6 @@ import {
   Raycaster,
   RingGeometry,
   Scene,
-  Shape,
-  ShapeGeometry,
   ShapeUtils,
   SphereGeometry,
   SRGBColorSpace,
@@ -145,168 +142,73 @@ function createFujiSculpture(worldPos) {
   return fuji;
 }
 
-function pointInRing(x, z, ring) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, zi] = ring[i];
-    const [xj, zj] = ring[j];
-    if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) {
-      inside = !inside;
-    }
+function triangulateIslandSurface(projected, area, baseVertex, topIndices) {
+  const islandPts = projected.slice();
+  const tris = ShapeUtils.triangulateShape(projected.map(([x, z]) => new Vector2(x, z)), []);
+  if (area <= 0.35) {
+    for (const [a, b, c] of tris) topIndices.push(baseVertex + a, baseVertex + c, baseVertex + b);
+    return islandPts;
   }
-  return inside;
+  const subdivEdge = (aIdx, bIdx, cIdx, depth) => {
+    const [ax, az] = islandPts[aIdx], [bx, bz] = islandPts[bIdx], [cx, cz] = islandPts[cIdx];
+    const maxLen = Math.max(Math.hypot(bx - ax, bz - az), Math.hypot(cx - bx, cz - bz), Math.hypot(ax - cx, az - cz));
+    if (depth <= 0 || maxLen < 0.32) { topIndices.push(baseVertex + aIdx, baseVertex + cIdx, baseVertex + bIdx); return; }
+    const ab = islandPts.length; islandPts.push([(ax + bx) * 0.5, (az + bz) * 0.5]);
+    const bc = islandPts.length; islandPts.push([(bx + cx) * 0.5, (bz + cz) * 0.5]);
+    const ca = islandPts.length; islandPts.push([(cx + ax) * 0.5, (cz + az) * 0.5]);
+    subdivEdge(aIdx, ab, ca, depth - 1); subdivEdge(ab, bIdx, bc, depth - 1);
+    subdivEdge(ca, bc, cIdx, depth - 1); subdivEdge(ab, bc, ca, depth - 1);
+  };
+  for (const [a, b, c] of tris) subdivEdge(a, b, c, 2);
+  return islandPts;
+}
+
+function appendIslandCliffSkirt({ projected, unproject, sampleElev, cCliffTop, cCliffBot, cliffPositions, cliffColors, cliffIndices }) {
+  const skirtBase = cliffPositions.length / 3, count = projected.length;
+  for (let i = 0; i < count; i++) {
+    const [x, z] = projected[i], [lon, lat] = unproject(x, z), y = heightAt(lon, lat, sampleElev);
+    cliffPositions.push(x, y, z, x, -0.26, z);
+    cliffColors.push(cCliffTop.r, cCliffTop.g, cCliffTop.b, cCliffBot.r, cCliffBot.g, cCliffBot.b);
+  }
+  for (let i = 0; i < count; i++) {
+    const t0 = skirtBase + i * 2, t1 = skirtBase + ((i + 1) % count) * 2;
+    cliffIndices.push(t0, t0 + 1, t1, t1, t0 + 1, t1 + 1);
+  }
 }
 
 function buildIslandMeshes(polygons, sampleElev) {
   const landGroup = new Group();
-  const topPositions = [];
-  const topColors = [];
-  const topIndices = [];
-  const cliffPositions = [];
-  const cliffColors = [];
-  const cliffIndices = [];
-  const coastLines = [];
-
-  // Sort by area and keep Japan's primary + notable islands (Honshu, Hokkaido, Kyushu, Shikoku, Okinawa, etc.)
-  const ranked = polygons
-    .map(coords => {
-      const outer = coords[0];
-      return { outer, area: polygonArea(outer) };
-    })
-    .filter(item => item.area > 0.008)
-    .sort((a, b) => b.area - a.area)
-    .slice(0, 26);
-
-  const cCliffTop = new Color('#26303d');
-  const cCliffBot = new Color('#0e121f');
+  const topPositions = [], topColors = [], topIndices = [], cliffPositions = [], cliffColors = [], cliffIndices = [], coastLines = [];
+  const ranked = polygons.map(coords => ({ outer: coords[0], area: polygonArea(coords[0]) }))
+    .filter(item => item.area > 0.008).sort((a, b) => b.area - a.area).slice(0, 26);
+  const cCliffTop = new Color('#26303d'), cCliffBot = new Color('#0e121f');
   const unproject = (x, z) => [LON0 + x / SCALE_X, LAT0 - z / SCALE_Z];
 
   for (const { outer, area } of ranked) {
     const projected = simplifyRing(outer.map(project), area > 1 ? 0.045 : 0.032);
     if (projected.length < 3) continue;
-
-    // Coastline highlight loop
-    const coastPts = projected.map(([x, z]) => {
-      const [lon, lat] = unproject(x, z);
-      return new Vector3(x, heightAt(lon, lat, sampleElev) + 0.012, z);
-    });
-    coastLines.push(coastPts);
-
-    // Subdivided interior terrain for large islands so mountains (Fuji, Alps, Hokkaido) rise smoothly
-    const shapePts = projected.map(([x, z]) => new Vector2(x, z));
-    const tris = ShapeUtils.triangulateShape(shapePts, []);
-
-    const baseVertex = topPositions.length / 3;
-    const islandPts = projected.slice();
-
-    // If major island, generate an interior grid + refine triangles via barycentric subdivision
-    if (area > 0.35) {
-      const subdivEdge = (aIdx, bIdx, cIdx, depth) => {
-        const ax = islandPts[aIdx][0], az = islandPts[aIdx][1];
-        const bx = islandPts[bIdx][0], bz = islandPts[bIdx][1];
-        const cx = islandPts[cIdx][0], cz = islandPts[cIdx][1];
-        const maxLen = Math.max(
-          Math.hypot(bx - ax, bz - az),
-          Math.hypot(cx - bx, cz - bz),
-          Math.hypot(ax - cx, az - cz),
-        );
-        if (depth <= 0 || maxLen < 0.32) {
-          topIndices.push(baseVertex + aIdx, baseVertex + cIdx, baseVertex + bIdx);
-          return;
-        }
-        const ab = islandPts.length;
-        islandPts.push([(ax + bx) * 0.5, (az + bz) * 0.5]);
-        const bc = islandPts.length;
-        islandPts.push([(bx + cx) * 0.5, (bz + cz) * 0.5]);
-        const ca = islandPts.length;
-        islandPts.push([(cx + ax) * 0.5, (cz + az) * 0.5]);
-        subdivEdge(aIdx, ab, ca, depth - 1);
-        subdivEdge(ab, bIdx, bc, depth - 1);
-        subdivEdge(ca, bc, cIdx, depth - 1);
-        subdivEdge(ab, bc, ca, depth - 1);
-      };
-      for (const [a, b, c] of tris) {
-        subdivEdge(a, b, c, 2);
-      }
-    } else {
-      for (const [a, b, c] of tris) {
-        topIndices.push(baseVertex + a, baseVertex + c, baseVertex + b);
-      }
-    }
-
+    coastLines.push(projected.map(([x, z]) => { const [lon, lat] = unproject(x, z); return new Vector3(x, heightAt(lon, lat, sampleElev) + 0.012, z); }));
+    const islandPts = triangulateIslandSurface(projected, area, topPositions.length / 3, topIndices);
     for (const [x, z] of islandPts) {
-      const [lon, lat] = unproject(x, z);
-      const y = heightAt(lon, lat, sampleElev);
-      const col = reliefColor(y, lon, lat);
-      topPositions.push(x, y, z);
-      topColors.push(col.r, col.g, col.b);
+      const [lon, lat] = unproject(x, z), y = heightAt(lon, lat, sampleElev), col = reliefColor(y, lon, lat);
+      topPositions.push(x, y, z); topColors.push(col.r, col.g, col.b);
     }
-
-    // Extruded cliff skirt down into the twilight sea
-    const skirtBase = cliffPositions.length / 3;
-    const count = projected.length;
-    for (let i = 0; i < count; i++) {
-      const [x, z] = projected[i];
-      const [lon, lat] = unproject(x, z);
-      const y = heightAt(lon, lat, sampleElev);
-      cliffPositions.push(x, y, z, x, -0.26, z);
-      cliffColors.push(cCliffTop.r, cCliffTop.g, cCliffTop.b, cCliffBot.r, cCliffBot.g, cCliffBot.b);
-    }
-    for (let i = 0; i < count; i++) {
-      const next = (i + 1) % count;
-      const t0 = skirtBase + i * 2;
-      const b0 = t0 + 1;
-      const t1 = skirtBase + next * 2;
-      const b1 = t1 + 1;
-      cliffIndices.push(t0, b0, t1, t1, b0, b1);
-    }
+    appendIslandCliffSkirt({ projected, unproject, sampleElev, cCliffTop, cCliffBot, cliffPositions, cliffColors, cliffIndices });
   }
 
-  const topGeo = new BufferGeometry();
-  topGeo.setAttribute('position', new Float32BufferAttribute(topPositions, 3));
-  topGeo.setAttribute('color', new Float32BufferAttribute(topColors, 3));
-  topGeo.setIndex(topIndices);
-  topGeo.computeVertexNormals();
-
-  const topMesh = new Mesh(
-    topGeo,
-    new MeshStandardMaterial({
-      vertexColors: true,
-      roughness: 0.84,
-      metalness: 0.08,
-      flatShading: false,
-      side: DoubleSide,
-    }),
+  const mkMesh = (pos, col, idx, mat) => {
+    const g = new BufferGeometry();
+    g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new Float32BufferAttribute(col, 3));
+    g.setIndex(idx); g.computeVertexNormals();
+    return new Mesh(g, mat);
+  };
+  landGroup.add(
+    mkMesh(topPositions, topColors, topIndices, new MeshStandardMaterial({ vertexColors: true, roughness: 0.84, metalness: 0.08, flatShading: false, side: DoubleSide })),
+    mkMesh(cliffPositions, cliffColors, cliffIndices, new MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0.05, side: DoubleSide })),
   );
-  landGroup.add(topMesh);
-
-  const cliffGeo = new BufferGeometry();
-  cliffGeo.setAttribute('position', new Float32BufferAttribute(cliffPositions, 3));
-  cliffGeo.setAttribute('color', new Float32BufferAttribute(cliffColors, 3));
-  cliffGeo.setIndex(cliffIndices);
-  cliffGeo.computeVertexNormals();
-
-  const cliffMesh = new Mesh(
-    cliffGeo,
-    new MeshStandardMaterial({
-      vertexColors: true,
-      roughness: 0.92,
-      metalness: 0.05,
-      side: DoubleSide,
-    }),
-  );
-  landGroup.add(cliffMesh);
-
-  const coastMat = new LineBasicMaterial({
-    color: 0xd9ad62,
-    transparent: true,
-    opacity: 0.42,
-  });
-  for (const pts of coastLines) {
-    const geo = new BufferGeometry().setFromPoints(pts);
-    landGroup.add(new LineLoop(geo, coastMat));
-  }
-
+  const coastMat = new LineBasicMaterial({ color: 0xd9ad62, transparent: true, opacity: 0.42 });
+  for (const pts of coastLines) landGroup.add(new LineLoop(new BufferGeometry().setFromPoints(pts), coastMat));
   return landGroup;
 }
 
@@ -707,7 +609,11 @@ export async function createJapanAtlas3D({
   canvas.addEventListener('pointerup', e => {
     if (!dragging) return;
     dragging = false;
-    try { canvas.releasePointerCapture(e.pointerId); } catch {}
+    try {
+      canvas.releasePointerCapture(e.pointerId);
+    } catch {
+      // Pointer capture may already be released by the browser.
+    }
     canvas.style.cursor = hoveredPlaceId ? 'pointer' : 'grab';
 
     if (dragMoved < 7 && !isDiving) {
@@ -752,82 +658,49 @@ export async function createJapanAtlas3D({
   let elapsed = 0;
   const projVec = new Vector3();
 
-  function tick(now) {
-    rafId = requestAnimationFrame(tick);
-    const dt = Math.min(0.05, Math.max(0.005, (now - lastTime) / 1000));
-    lastTime = now;
-    elapsed += dt;
-
-    // Smooth heavy damping
-    const damp = isDiving ? 1 - Math.exp(-dt * 5.8) : 1 - Math.exp(-dt * 3.8);
-    currentLook.lerp(targetLook, damp);
-    currentYaw = MathUtils.lerp(currentYaw, targetYaw, damp);
-    currentPitch = MathUtils.lerp(currentPitch, targetPitch, damp);
-    currentDist = MathUtils.lerp(currentDist, targetDist, damp);
-
-    // Subtle organic breathing when idle
-    const breatheYaw = reducedMotion || dragging ? 0 : Math.sin(elapsed * 0.28) * 0.015;
-    const yaw = currentYaw + breatheYaw;
-
-    const camX = currentLook.x + Math.sin(yaw) * Math.cos(currentPitch) * currentDist;
-    const camY = currentLook.y + Math.sin(currentPitch) * currentDist;
-    const camZ = currentLook.z + Math.cos(yaw) * Math.cos(currentPitch) * currentDist;
-    camera.position.set(camX, camY, camZ);
-    camera.lookAt(currentLook);
-
-    // Move warm point light smoothly with active destination
-    focusGlow.position.lerp(
-      placePositions[activeIndex].clone().add(new Vector3(0, 1.25, 0)),
-      1 - Math.exp(-dt * 4),
-    );
-
-    // Animate Shinkansen luminous pulse along route curve
+  function updateTrainAndBeacons(dt) {
     if (travelAnim) {
       travelAnim.progress += dt / travelAnim.duration;
-      if (travelAnim.progress >= 1) {
-        travelAnim = null;
-        trainGroup.visible = false;
-      } else {
-        const eased = travelAnim.progress < 0.5
-          ? 2 * travelAnim.progress * travelAnim.progress
-          : 1 - Math.pow(-2 * travelAnim.progress + 2, 2) / 2;
-        const totalSegs = travelAnim.segs.length;
-        const scaled = eased * totalSegs;
-        const segIdx = Math.min(totalSegs - 1, Math.floor(scaled));
-        const localT = scaled - segIdx;
-        const { curve, reverse } = travelAnim.segs[segIdx];
-        const pt = curve.getPoint(reverse ? 1 - localT : localT);
-        trainGroup.position.copy(pt);
-        const pulseScale = 0.85 + Math.sin(elapsed * 18) * 0.2;
-        trainHalo.scale.setScalar(pulseScale);
+      if (travelAnim.progress >= 1) { travelAnim = null; trainGroup.visible = false; }
+      else {
+        const p = travelAnim.progress;
+        const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const scaled = eased * travelAnim.segs.length, segIdx = Math.min(travelAnim.segs.length - 1, Math.floor(scaled));
+        const { curve, reverse } = travelAnim.segs[segIdx], localT = scaled - segIdx;
+        trainGroup.position.copy(curve.getPoint(reverse ? 1 - localT : localT));
+        trainHalo.scale.setScalar(0.85 + Math.sin(elapsed * 18) * 0.2);
       }
     }
-
-    // Animate beacons (active lift, hover scale, stamp gold glow, pulse ring)
     for (let i = 0; i < beacons.length; i++) {
-      const b = beacons[i];
-      const place = places[i];
-      const isActive = i === activeIndex && !isOverview;
-      const isHover = hoveredPlaceId === place.id;
-      const isStamped = visitedSet.has(place.id);
-
+      const b = beacons[i], place = places[i], isActive = i === activeIndex && !isOverview;
+      const isHover = hoveredPlaceId === place.id, isStamped = visitedSet.has(place.id);
       const targetOrbY = isActive ? b.baseOrbY + 0.06 + Math.sin(elapsed * 2.8) * 0.025 : (isHover ? b.baseOrbY + 0.04 : b.baseOrbY);
       b.orb.position.y = MathUtils.lerp(b.orb.position.y, targetOrbY, 0.14);
-
-      const targetScale = isActive ? 1.25 : (isHover ? 1.15 : 0.92);
-      b.orb.scale.setScalar(MathUtils.lerp(b.orb.scale.x, targetScale, 0.14));
-
+      b.orb.scale.setScalar(MathUtils.lerp(b.orb.scale.x, isActive ? 1.25 : (isHover ? 1.15 : 0.92), 0.14));
       b.orbMat.color.setHex(isStamped ? 0xf0be62 : (isActive ? 0xe8503c : 0xc84333));
       b.orbMat.emissive.setHex(isStamped ? 0xc78926 : (isActive ? 0xc83824 : 0x7a2117));
       b.orbMat.emissiveIntensity = isActive ? 1.2 : (isStamped ? 0.9 : 0.55);
-
       const wave = (elapsed * (isActive ? 0.85 : 0.45) + i * 0.21) % 1;
       b.pulse.scale.setScalar(0.8 + wave * (isActive ? 2.2 : 1.35));
       b.pulseMat.opacity = (1 - wave) * (isActive ? 0.62 : 0.28);
       b.pulseMat.color.setHex(isStamped ? 0xf0be62 : 0xe05542);
     }
+  }
 
-    // Drift dusk petals gently
+  function tick(now) {
+    rafId = requestAnimationFrame(tick);
+    const dt = Math.min(0.05, Math.max(0.005, (now - lastTime) / 1000));
+    lastTime = now; elapsed += dt;
+    const damp = isDiving ? 1 - Math.exp(-dt * 5.8) : 1 - Math.exp(-dt * 3.8);
+    currentLook.lerp(targetLook, damp);
+    currentYaw = MathUtils.lerp(currentYaw, targetYaw, damp);
+    currentPitch = MathUtils.lerp(currentPitch, targetPitch, damp);
+    currentDist = MathUtils.lerp(currentDist, targetDist, damp);
+    const yaw = currentYaw + (reducedMotion || dragging ? 0 : Math.sin(elapsed * 0.28) * 0.015);
+    camera.position.set(currentLook.x + Math.sin(yaw) * Math.cos(currentPitch) * currentDist, currentLook.y + Math.sin(currentPitch) * currentDist, currentLook.z + Math.cos(yaw) * Math.cos(currentPitch) * currentDist);
+    camera.lookAt(currentLook);
+    focusGlow.position.lerp(placePositions[activeIndex].clone().add(new Vector3(0, 1.25, 0)), 1 - Math.exp(-dt * 4));
+    updateTrainAndBeacons(dt);
     if (!reducedMotion) {
       const arr = petalGeo.attributes.position.array;
       for (let i = 0; i < petalCount; i++) {
@@ -837,25 +710,13 @@ export async function createJapanAtlas3D({
       }
       petalGeo.attributes.position.needsUpdate = true;
     }
-
     renderer.render(scene, camera);
-
-    // Project 3D pin screen coordinates for crisp HTML pin labels
     if (onProjectLabels) {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const projected = placePositions.map((pos, i) => {
-        const yOff = places[i].beaconType === 'peak' ? 0.68 : 0.52;
-        projVec.copy(pos).add(new Vector3(0, yOff, 0));
-        projVec.project(camera);
-        return {
-          id: places[i].id,
-          x: (projVec.x * 0.5 + 0.5) * w,
-          y: (-projVec.y * 0.5 + 0.5) * h,
-          visible: projVec.z < 1 && projVec.x > -1.08 && projVec.x < 1.08 && projVec.y > -1.08 && projVec.y < 1.08,
-        };
-      });
-      onProjectLabels(projected);
+      const w = window.innerWidth, h = window.innerHeight;
+      onProjectLabels(placePositions.map((pos, i) => {
+        projVec.copy(pos).add(new Vector3(0, places[i].beaconType === 'peak' ? 0.68 : 0.52, 0)).project(camera);
+        return { id: places[i].id, x: (projVec.x * 0.5 + 0.5) * w, y: (-projVec.y * 0.5 + 0.5) * h, visible: projVec.z < 1 && projVec.x > -1.08 && projVec.x < 1.08 && projVec.y > -1.08 && projVec.y < 1.08 };
+      }));
     }
   }
 

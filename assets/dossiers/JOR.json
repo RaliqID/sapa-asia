@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "JOR",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Jordan Tourism Board — Just the Facts",
+      "url": "https://international.visitjordan.com/page/16/justthefacts.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Petra",
+      "url": "https://whc.unesco.org/en/list/326/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Al-Mansaf in Jordan",
+      "url": "https://ich.unesco.org/en/RL/al-mansaf-in-jordan-a-festive-banquet-and-its-cultural-meanings-01849",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Jordanian Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Jordanian_Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Official Portal of the Government of Jordan",
+      "url": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Jordan",
+      "url": "https://data.un.org/legacy/en/iso/jo.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "JOR-ar-01",
+      "script": "مرحبا",
+      "reading": "Marhaba",
+      "meaning": "Halo",
+      "useWhen": "Membuka percakapan ramah di Petra, Amman, atau pasar lokal Yordania.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مرحبا (Marhaba) = Hello."
+    },
+    {
+      "id": "JOR-ar-02",
+      "script": "أهلًا وسهلًا",
+      "reading": "Ahlan wa sahlan",
+      "meaning": "Selamat datang",
+      "useWhen": "Menyambut atau membalas kehangatan tuan rumah di Yordania.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "أهلًا وسهلًا (Ahlan wa sahlan) = Welcome."
+    },
+    {
+      "id": "JOR-ar-03",
+      "script": "شكرًا",
+      "reading": "Shukran",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah dibantu atau dijamu mansaf dan teh mint.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d4",
+      "sourceQuote": "شكرًا (Shukran) = Thank you."
+    },
+    {
+      "id": "JOR-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Permisi atau tolong",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau harga di pasar.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "JOR-ar-05",
+      "script": "وين الخزنة؟",
+      "reading": "Weyn al-Khazneh?",
+      "meaning": "Di mana Al-Khazneh?",
+      "useWhen": "Menanyakan arah menuju Al-Khazneh, Siq, atau Citadel Amman.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "وين...? (Weyn...?) = Where is...?"
+    },
+    {
+      "id": "JOR-ar-06",
+      "script": "قديش هادا؟",
+      "reading": "Gaddēsh hāda?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga kerajinan lokal, syal shemagh, atau rempah di pasar.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "قديش هادا؟ (Gaddēsh hāda?) = How much is this?"
+    },
+    {
+      "id": "JOR-ar-07",
+      "script": "ساعدني لو سمحت!",
+      "reading": "Sāʿidnī law samaḥt!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam keadaan darurat.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "ساعدني لو سمحت = Please help me."
+    },
+    {
+      "id": "JOR-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Selamat jalan",
+      "useWhen": "Berpamitan sopan setelah kunjungan atau perjamuan.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "JOR-etq-01",
+      "situation": "Menyantap mansaf bersama dari satu nampan besar",
+      "do": "Gunakan tangan kanan (atau sendok bila disediakan untuk tamu) dan ambil nasi serta daging dari sisi nampan di hadapanmu.",
+      "dont": "Makan memakai tangan kiri atau menjangkau potongan di sisi tamu lain di seberang nampan.",
+      "category": "meja-makan",
+      "sourceId": "d3",
+      "sourceQuote": "Eat mansaf using the right hand from the section of the communal platter directly in front of you."
+    },
+    {
+      "id": "JOR-etq-02",
+      "situation": "Menerima jamuan kopi kapulaga (qahwa) dan teh daun sage di Petra atau Amman",
+      "do": "Terima cangkir dengan tangan kanan dan goyangkan ringan ke kiri-kanan bila sudah cukup minum kopi.",
+      "dont": "Menolak ajakan teh pertama dari tuan rumah secara ketus.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Accept Bedouin tea or cardamom coffee warmly with the right hand."
+    },
+    {
+      "id": "JOR-etq-03",
+      "situation": "Menyusuri ngarai Siq dan situs arkeologi Petra",
+      "do": "Berjalan kaki atau gunakan layanan resmi ramah satwa, bawa botol isi ulang, dan jaga tebing batu pasir tetap bersih.",
+      "dont": "Menggores batu pasir merah mawar atau memanjat monumen pahatan kuno.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Protect Petra's fragile sandstone carvings by staying on paths and never scratching rock surfaces."
+    },
+    {
+      "id": "JOR-etq-04",
+      "situation": "Berbusana di kota tua Amman dan pedesaan Yordania",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut serta alas kaki kuat untuk jalan batu berbukit.",
+      "dont": "Memakai pakaian terlalu terbuka saat memasuki lingkungan pasar tradisional atau dekat masjid.",
+      "category": "pakaian",
+      "sourceId": "d1",
+      "sourceQuote": "Modest dress covering shoulders and knees is appreciated across Jordan."
+    },
+    {
+      "id": "JOR-etq-05",
+      "situation": "Menyapa tuan rumah dan warga di Amman maupun Wadi Musa",
+      "do": "Buka dengan “Marhaba” atau “As-salāmu ʿalaykum” dan tunggu lawan jenis mengulurkan tangan sebelum berjabat tangan.",
+      "dont": "Memotret warga lokal di Petra atau pasar tanpa meminta izin lebih dahulu.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Open conversations with Marhaba and ask consent before photographing local people."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Petra",
+      "script": "البتراء",
+      "reading": "Pet-ra",
+      "meaning": "Kota kuno batu pasir merah mawar bekas ibu kota Kerajaan Nabatea",
+      "note": "Situs Warisan Dunia UNESCO sejak 1985.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Siq",
+      "script": "السيق",
+      "reading": "Siq",
+      "meaning": "Celah ngarai batu alam sempit sepanjang 1,2 km pintu masuk utama Petra",
+      "note": "Dinding tebingnya masih menyimpan bekas saluran pipa air terakota.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Al-Khazneh",
+      "script": "الخزنة",
+      "reading": "Al-Khaz-neh",
+      "meaning": "Monumen 'Perbendaharaan' setinggi 40 m yang dipahat di tebing ujung Siq",
+      "note": "Fasad paling ikonik peninggalan arsitektur Nabatea di Petra.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Nabatea",
+      "script": "الأنباط",
+      "reading": "Na-ba-te-a",
+      "meaning": "Kerajaan pedagang karavan Arab kuno pembangun Petra dan rekayasa air gurun",
+      "note": "Terampil mengumpulkan air hujan di tebing gurun untuk kota makmur.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Mansaf",
+      "script": "منسف",
+      "reading": "Man-saf",
+      "meaning": "Hidangan perjamuan nasional Yordania dari domba, saus jameed, nasi, dan roti",
+      "note": "Diakui UNESCO sebagai Warisan Budaya Takbenda pada 2022.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Jameed",
+      "script": "جميد",
+      "reading": "Ja-meed",
+      "meaning": "Yoghurt fermentasi kering berbentuk bola bahan kuah gurih khas mansaf",
+      "note": "Dilarutkan dalam kaldu hangat sehingga kaya rasa.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Roti Shrak",
+      "script": "خبز الشراك",
+      "reading": "Shrak",
+      "meaning": "Roti pipih sangat tipis yang dipanggang di pelat cembung saj alas mansaf",
+      "note": "Menyerap gurih kuah jameed di dasar nampan perjamuan.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Citadel Amman",
+      "script": "جبل القلعة",
+      "reading": "Ci-ta-del Am-man",
+      "meaning": "Bukit situs arkeologi di pusat Amman berlatar panorama kota tujuh bukit",
+      "note": "Menyimpan Kuil Herkules Romawi dan Istana Umayyah.",
+      "chapter": "tempat",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Dinar Yordania",
+      "script": "دينار أردني",
+      "reading": "Di-nar Yor-da-ni-a",
+      "meaning": "Mata uang resmi Kerajaan Hasyimiyah Yordania berkode ISO JOD",
+      "note": "Tercatat dalam portal resmi pemerintah Yordania.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Marhaba",
+      "script": "مرحبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "Sapaan hangat sehari-hari pembuka percakapan di Yordania",
+      "note": "Direkomendasikan Jordan Tourism Board untuk semua pengunjung.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكرًا",
+      "reading": "Shuk-ran",
+      "meaning": "Ucapan terima kasih sopan dalam bahasa Arab",
+      "note": "Shukran jazīlan berarti terima kasih banyak.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Gaddēsh hāda",
+      "script": "قديش هادا؟",
+      "reading": "Gad-desh ha-da",
+      "meaning": "Pertanyaan dialek Arab Yordania yang berarti berapa harga ini?",
+      "note": "Praktis digunakan saat berbelanja di Amman dan Wadi Musa.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "JOR.listen.01",
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Halo",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Halo” (Membuka percakapan ramah di Petra, Amman, atau pasar lokal Yordania)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "b",
+            "text": "أهلًا وسهلًا",
+            "reading": "Ahlan wa sahlan"
+          },
+          {
+            "id": "c",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Marhaba” berarti “Halo” dan dipakai saat membuka percakapan ramah di Petra, Amman, atau pasar lokal Yordania.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "JOR.listen.02",
+        "script": "أهلًا وسهلًا",
+        "reading": "Ahlan wa sahlan",
+        "meaning": "Selamat datang",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Selamat datang” (Menyambut atau membalas kehangatan tuan rumah di Yordania)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "أهلًا وسهلًا",
+            "reading": "Ahlan wa sahlan"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ahlan wa sahlan” berarti “Selamat datang” dan dipakai saat menyambut atau membalas kehangatan tuan rumah di Yordania.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "JOR.listen.03",
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah dibantu atau dijamu mansaf dan teh mint)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وين الخزنة؟",
+            "reading": "Weyn al-Khazneh?"
+          },
+          {
+            "id": "a",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukran” berarti “Terima kasih” dan dipakai saat berterima kasih setelah dibantu atau dijamu mansaf dan teh mint.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "JOR.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Permisi atau tolong",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Permisi atau tolong” (Meminta perhatian sebelum bertanya arah atau harga di pasar)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "وين الخزنة؟",
+            "reading": "Weyn al-Khazneh?"
+          },
+          {
+            "id": "c",
+            "text": "قديش هادا؟",
+            "reading": "Gaddēsh hāda?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Law samaḥt” berarti “Permisi atau tolong” dan dipakai saat meminta perhatian sebelum bertanya arah atau harga di pasar.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "JOR.listen.05",
+        "script": "وين الخزنة؟",
+        "reading": "Weyn al-Khazneh?",
+        "meaning": "Di mana Al-Khazneh?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Di mana Al-Khazneh?” (Menanyakan arah menuju Al-Khazneh, Siq, atau Citadel Amman)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "قديش هادا؟",
+            "reading": "Gaddēsh hāda?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          },
+          {
+            "id": "a",
+            "text": "وين الخزنة؟",
+            "reading": "Weyn al-Khazneh?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Weyn al-Khazneh?” berarti “Di mana Al-Khazneh?” dan dipakai saat menanyakan arah menuju Al-Khazneh, Siq, atau Citadel Amman.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "JOR.listen.06",
+        "script": "قديش هادا؟",
+        "reading": "Gaddēsh hāda?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga kerajinan lokal, syal shemagh, atau rempah di pasar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "قديش هادا؟",
+            "reading": "Gaddēsh hāda?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Gaddēsh hāda?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga kerajinan lokal, syal shemagh, atau rempah di pasar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "JOR.build.01",
+        "meaning": "Permisi, di mana Al-Khazneh?",
+        "speakText": "لو سمحت، وين الخزنة؟",
+        "speakLang": "ar-JO",
+        "answerOrder": [
+          "لو سمحت،",
+          "وين",
+          "الخزنة؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "الخزنة؟",
+            "gloss": "Al-Khazneh?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "JOR.build.02",
+        "meaning": "Halo, berapa harga ini?",
+        "speakText": "مرحبا، قديش هادا؟",
+        "speakLang": "ar-JO",
+        "answerOrder": [
+          "مرحبا،",
+          "قديش",
+          "هادا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هادا؟",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "قديش",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "JOR.build.03",
+        "meaning": "Terima kasih banyak, selamat jalan",
+        "speakText": "شكرًا جزيلاً، مع السلامة",
+        "speakLang": "ar-JO",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "selamat jalan"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "banyak,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "JOR.dlg.01",
+        "setting": "Mulut Ngarai Siq, Kota Kuno Petra",
+        "npcName": "Pemandu Warisan Petra",
+        "lead": "Sapa pemandu di Petra dengan Marhaba dan tanyakan jarak menuju Al-Khazneh.",
+        "turns": [
+          {
+            "npcLine": "Ahlan wa sahlan! Marhaba! Kita akan berjalan melewati celah batu Siq menuju jantung Petra.",
+            "hint": "Balas salam hangat dan perhatikan saluran air Nabatea.",
+            "choices": [
+              {
+                "label": "“Marhaba! Ahlan bik! Saluran air kuno yang dipahat di dinding batu Siq ini menakjubkan.”",
+                "correct": true,
+                "npcReply": "Benar, orang Nabatea sangat ahli menampung air hujan di gurun berbatu ini."
+              },
+              {
+                "label": "Menggores nama pada tebing batu pasir merah mawar.",
+                "correct": false,
+                "npcReply": "Dilarang keras menggores atau merusak dinding batu pasir Petra."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sebentar lagi kita mendekati tikungan terakhir ngarai batu ini.",
+            "hint": "Tanyakan lokasi Al-Khazneh dalam bahasa Arab Yordania.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, weyn al-Khazneh?”",
+                "correct": true,
+                "npcReply": "Tepat di balik tikungan depan! Lihat fasad merah mawar setinggi empat puluh meter itu terbuka."
+              },
+              {
+                "label": "“Gaddēsh hāda?”",
+                "correct": false,
+                "npcReply": "Gunakan “Weyn al-Khazneh?” untuk bertanya letak monumen."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menikmati keindahan Petra!",
+            "hint": "Ucapkan terima kasih dan selamat jalan.",
+            "choices": [
+              {
+                "label": "“Shukran jazīlan! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī law samaḥt!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "JOR.dlg.02",
+        "setting": "Jamuan Makan Mansaf, Amman",
+        "npcName": "Tuan Rumah Yordania",
+        "lead": "Hadiri jamuan nampan besar mansaf dan praktikkan etika makan bersama Yordania.",
+        "turns": [
+          {
+            "npcLine": "Ahlan wa sahlan! Nampan mansaf hangat dengan kuah jameed baru diangkat.",
+            "hint": "Sapa hangat dan ikuti tata krama nampan bersama.",
+            "choices": [
+              {
+                "label": "“Marhaba! Shukran!” lalu ambil nasi dan domba dari sisi nampan tepat di hadapanmu memakai tangan kanan.",
+                "correct": true,
+                "npcReply": "Sahtein! Kuah yoghurt jameed dan roti shrak di bawahnya adalah ciri khas mansaf."
+              },
+              {
+                "label": "Menjangkau lauk di sisi seberang tamu lain memakai tangan kiri.",
+                "correct": false,
+                "npcReply": "Gunakan tangan kanan dan ambil hidangan dari sisi yang paling dekat denganmu."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sesudah makan, silakan cicipi secangkir kopi kapulaga hangat.",
+            "hint": "Terima kopi dan ucapkan terima kasih.",
+            "choices": [
+              {
+                "label": "Terima cangkir dengan tangan kanan dan ucapkan “Shukran jazīlan!”.",
+                "correct": true,
+                "npcReply": "Sama-sama! Goyangkan sedikit cangkirnya nanti jika sudah cukup ya."
+              },
+              {
+                "label": "Menolak mentah-mentah tanpa ucapan terima kasih.",
+                "correct": false,
+                "npcReply": "Sambut keramahan tuan rumah Yordania dengan hangat."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah berkunjung ke rumah kami di Amman!",
+            "hint": "Ucapkan salam perpisahan.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Weyn al-Khazneh?”",
+                "correct": false,
+                "npcReply": "Ucapkan “Maʿa s-salāmah” saat pamit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Celah Batu Siq",
+        "Fasad Al-Khazneh Petra",
+        "Jamuan Mansaf Amman",
+        "Bukit Citadel Amman"
+      ],
+      "steps": [
+        {
+          "id": "JOR.route.01",
+          "prompt": "Pos 1 · Bangsa pedagang karavan kuno manakah yang memahat Kota Petra ke dalam tebing batu pasir merah mawar?",
+          "choices": [
+            {
+              "label": "Kerajaan Nabatea.",
+              "correct": true,
+              "reply": "Tepat! Orang Nabatea memadukan pahatan batu dan rekayasa air gurun yang unggul."
+            },
+            {
+              "label": "Kerajaan Dilmun.",
+              "correct": false,
+              "reply": "Petra adalah ibu kota kuno Kerajaan Nabatea."
+            }
+          ]
+        },
+        {
+          "id": "JOR.route.02",
+          "prompt": "Pos 2 · Apa nama celah ngarai batu alam panjang yang mengantarkan pengunjung menuju muka Al-Khazneh?",
+          "choices": [
+            {
+              "label": "Siq.",
+              "correct": true,
+              "reply": "Benar! Di ujung celah Siq inilah fasad Al-Khazneh terbuka dramatis."
+            },
+            {
+              "label": "Wadi.",
+              "correct": false,
+              "reply": "Celah ngarai pintu masuk utama Petra bernama Siq."
+            }
+          ]
+        },
+        {
+          "id": "JOR.route.03",
+          "prompt": "Pos 3 · Saus khas berbahan yoghurt fermentasi kering apakah yang memberi cita rasa utama pada hidangan mansaf?",
+          "choices": [
+            {
+              "label": "Jameed.",
+              "correct": true,
+              "reply": "Benar! Al-Mansaf diakui UNESCO sebagai Warisan Budaya Takbenda pada 2022."
+            },
+            {
+              "label": "Za’atar.",
+              "correct": false,
+              "reply": "Mansaf dimasak menggunakan saus yoghurt fermentasi kering bernama jameed."
+            }
+          ]
+        },
+        {
+          "id": "JOR.route.04",
+          "prompt": "Pos 4 · Sapaan Arab apakah yang lazim dipakai untuk membuka percakapan di Petra maupun Amman?",
+          "choices": [
+            {
+              "label": "“Marhaba” (مرحبا).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Petra dan Amman selesai untuk paspor Yordania."
+            },
+            {
+              "label": "“Gaddēsh hāda?”",
+              "correct": false,
+              "reply": "Gunakan “Marhaba” untuk membuka percakapan ramah."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "البتراء",
+      "title": "Yordania",
+      "city": "Petra & Amman",
+      "badge": "Yordania · Petra"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "JOR.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "JOR-ar-01"
+      },
+      {
+        "itemId": "JOR.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "JOR-ar-02"
+      },
+      {
+        "itemId": "JOR.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "JOR-ar-03"
+      },
+      {
+        "itemId": "JOR.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "JOR-ar-04"
+      },
+      {
+        "itemId": "JOR.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "JOR-ar-05"
+      },
+      {
+        "itemId": "JOR.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "JOR-ar-06"
+      },
+      {
+        "itemId": "JOR.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "JOR-ar-07"
+      },
+      {
+        "itemId": "JOR.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "JOR-ar-08"
+      },
+      {
+        "itemId": "JOR.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "JOR-ar-01"
+      },
+      {
+        "itemId": "JOR.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "JOR-ar-02"
+      },
+      {
+        "itemId": "JOR.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Petra"
+      },
+      {
+        "itemId": "JOR.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Siq"
+      },
+      {
+        "itemId": "JOR.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Al-Khazneh"
+      },
+      {
+        "itemId": "JOR.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Nabatea"
+      },
+      {
+        "itemId": "JOR.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Mansaf"
+      },
+      {
+        "itemId": "JOR.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Jameed"
+      },
+      {
+        "itemId": "JOR.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Roti Shrak"
+      },
+      {
+        "itemId": "JOR.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Citadel Amman"
+      },
+      {
+        "itemId": "JOR.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Dinar Yordania"
+      },
+      {
+        "itemId": "JOR.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhaba"
+      },
+      {
+        "itemId": "JOR.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "JOR.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Gaddēsh hāda"
+      }
+    ]
+  }
+}

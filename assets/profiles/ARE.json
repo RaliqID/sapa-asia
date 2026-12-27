@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "ARE",
-  "summary": "Di Oasis Al Ain, jalur teduh menyusuri kebun kurma. Ikuti saluran falaj untuk melihat bagaimana air dibagi di antara petak kebun.",
+  "summary": "Di tengah Kota Al Ain, jalur teduh di bawah seratus ribu lebih palem kurma melintasi saluran air gravitasi aflaj yang masih berfungsi. Kenali sistem pembagian air UNESCO ini dan frasa Arab.",
+  "identity": {
+    "capital": {
+      "value": "Abu Dhabi",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Dirham Uni Emirat Arab",
+      "code": "AED",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Arab",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 54.547256,
+      "lat": 23.466285,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Oasis Al Ain",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Abu Dhabi",
-      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet"
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah UEA (u.ae)",
+      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet",
+      "sourceQuote": "Capital of the United Arab Emirates: Abu Dhabi."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Arab",
-      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet"
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah UEA (u.ae)",
+      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet",
+      "sourceQuote": "Official language: Arabic."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Dirham Uni Emirat Arab (AED)",
-      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet"
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah UEA (u.ae)",
+      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet",
+      "sourceQuote": "Currency: UAE Dirham (AED)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Situs Budaya Al Ain (Hafit, Hili, Bidaa Bint Saud & Oasis), UNESCO 2011",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1343/",
+      "sourceQuote": "Cultural Sites of Al Ain were inscribed on the World Heritage List in 2011."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "11,51 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ae",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 11,513,149 total population for United Arab Emirates."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "71.020 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ae",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 71,020 sq. km land area for United Arab Emirates."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Ikuti jalur di bawah palem",
-      "body": "Oasis Al Ain berada di tengah kota, tetapi jalurnya dinaungi tajuk palem kurma. Dari jalan yang dibatasi tembok rendah, perhatikan petak kebun di baliknya. Oasis ini adalah salah satu komponen situs warisan dunia Al Ain.",
+      "body": "Berbeda dari bayangan cakrawala menara kaca pesisir Abu Dhabi dan Dubai, Kota Al Ain di kaki Pegunungan Hajar memperlihatkan akar kehidupan oasis Uni Emirat Arab yang telah bertahan ribuan tahun. Oasis Al Ain membentang seluas sekitar 1.200 hektare tepat di jantung kota, dinaungi lebih dari seratus empat puluh ribu pohon palem kurma dari puluhan varietas lokal beserta kebun mangga, jeruk, dan buah tin.\n\nMelangkah menyusuri jalur setapak teduh yang dibatasi dinding bata tanah rendah, udara panas gurun seketika turun drastis menjadi sejuk dan tenang. Di tepian oasis juga berdiri Benteng Al Jahili dari akhir abad ke-19 yang dahulu dibangun untuk melindungi para petani kurma serta sumber airnya.\n\nPada 2011, UNESCO menetapkan Situs Budaya Al Ain—mencakup oasis, makam Hafit, dan taman arkeologi Hili—sebagai Situs Warisan Dunia pertama di Uni Emirat Arab.",
+      "sourceId": "s4",
+      "sourceName": "Experience Abu Dhabi",
       "sourceUrl": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/free-things-to-do-al-ain",
-      "sourceName": "Experience Abu Dhabi"
+      "sourceQuote": "Al Ain Oasis covers 1,200 hectares of shaded pathways winding beneath more than 147,000 date palms as part of the UNESCO World Heritage site."
     },
     {
       "id": "budaya",
       "title": "Membagi air di kebun",
-      "body": "Lihat saluran sempit di sela palem. Sistem yang dikenal sebagai aflaj mengalirkan air dari sumber lewat gravitasi. Warisan yang dicatat UNESCO mencakup keterampilan membangun dan merawat saluran, serta aturan membagi giliran air di antara para petani.",
+      "body": "Rahasia kehijauan Oasis Al Ain di tengah iklim gurun terletak pada jaringan saluran sempit berkelok di sela batang palem yang disebut falaj (jamak: aflaj). Pada 2020, UNESCO menetapkan sistem irigasi tradisional Al-Aflaj di Uni Emirat Arab sebagai Warisan Budaya Takbenda Kemanusiaan bukan hanya karena rekayasa sipilnya, melainkan juga pengetahuan lisan dan keadilan sosial di baliknya.\n\nSaluran bawah tanah dan parit terbuka aflaj mengalirkan air tawar dari mata air kaki pegunungan secara alami memanfaatkan gaya gravitasi tanpa pompa listrik. Setiap petak kebun kurma memiliki pintu air kecil yang dibuka dan ditutup secara bergiliran sesuai jadwal pembagian waktu—dahulu diukur memakai bayangan matahari siang hari dan posisi bintang di malam hari.\n\nPetugas komunitas yang dipercaya petani merawat saluran bersama-sama agar setiap keluarga menerima hak air yang adil sepanjang musim.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/en/RL/al-aflaj-traditional-irrigation-network-system-in-the-uae-oral-traditions-knowledge-and-skills-of-construction-maintenance-and-equitable-water-distribution-01577",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "Al-Aflaj channels underground mountain spring water by gravity and relies on community rules for fair, time-measured distribution among farms."
     },
     {
       "id": "frasa",
       "title": "Berterima kasih setelah dibantu",
-      "body": "Saat seseorang menunjukkan jalur melintasi oasis atau menjelaskan fungsi saluran air, ucapkan “shukran”. Dalam bahasa Arab, kata ini berarti terima kasih.",
+      "body": "Meskipun masyarakat kota di Abu Dhabi dan Dubai sangat kosmopolitan dengan berbagai bahasa, mengucapkan kosakata sopan dalam bahasa Arab resmi Uni Emirat Arab selalu memancarkan penghormatan tulus kepada warga lokal (Emirati). Panduan Arabic Without Walls dari UC Davis menempatkan kata “Shukran” (شكرًا) sebagai ungkapan terima kasih paling mendasar setelah penjaga oasis menunjukkan pintu air falaj atau staf Benteng Al Jahili menjelaskan arsip foto sejarah.\n\nSaat membuka percakapan dengan petugas maupun penjaga kios kurma Al Ain, sapa dulu dengan “As-salāmu ʿalaykum” atau “Marhaba” (مرحبا). Di dialek Teluk Emirat, kamu juga sering mendengar sapaan hangat “Hala!” (halo/selamat datang).\n\nApabila perlu menanyakan arah menuju Benteng Al Jahili atau harga kurma segar, buka dengan “Law samaḥt” (permisi) lalu lanjutkan “Bikam hādhā?” (بكم هذا؟, berapa harga ini?).",
+      "sourceId": "s5",
+      "sourceName": "UC Davis · Arabic Without Walls",
       "sourceUrl": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
-      "sourceName": "University of California, Davis · Arabic Without Walls",
+      "sourceQuote": "شكرًا (Shukran) means Thank you in Arabic, paired warmly with greetings like As-salāmu ʿalaykum and Marhaba.",
       "phrase": {
         "script": "شكرًا",
-        "meaning": "Terima kasih",
-        "lang": "ar",
         "reading": "Shukran",
-        "readingLang": "ar-Latn"
+        "meaning": "Terima kasih",
+        "useWhen": "Berterima kasih setelah ditunjukkan jalur oasis atau dijelaskan saluran falaj.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s5"
       }
     }
   ],
@@ -66,9 +139,10 @@
       "alt": "Rumpun palem kurma dan air di sela petak kebun Oasis Al Ain",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Date_palm_tree_irrigation.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 840,
-      "height": 630,
-      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+      "width": 1200,
+      "height": 900,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/ARE/al-ain-palm.webp",
@@ -79,9 +153,10 @@
       "chapter": "tempat",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Date_farm_in_the_Al_Ain_Oasis,_United_Arab_Emirates_(16428891009).jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "width": 680,
-      "height": 455,
-      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+      "width": 1200,
+      "height": 803,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/ARE/al-ain-falaj.webp",
@@ -92,9 +167,10 @@
       "chapter": "budaya",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Falaj_irrigation_system_at_Al_Ain_Oasis.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 472,
-      "height": 840,
-      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+      "width": 1200,
+      "height": 2134,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/ARE/al-ain-fort.webp",
@@ -106,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 720,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "OMN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "QAT",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Official Portal of the UAE Government (u.ae) — Fact Sheet",
+      "url": "https://u.ae/en/about-the-uae/fact-sheet",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Cultural Sites of Al Ain",
+      "url": "https://whc.unesco.org/en/list/1343/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Al-Aflaj Traditional Irrigation System in the UAE",
+      "url": "https://ich.unesco.org/en/RL/al-aflaj-traditional-irrigation-network-system-in-the-uae-oral-traditions-knowledge-and-skills-of-construction-maintenance-and-equitable-water-distribution-01577",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Experience Abu Dhabi — Al Ain Oasis",
+      "url": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/free-things-to-do-al-ain",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UC Davis Arabic Without Walls — Unit 3 Flashcards",
+      "url": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/ae",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

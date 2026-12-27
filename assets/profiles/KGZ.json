@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "KGZ",
-  "summary": "Di Osh, gunung Sulaiman-Too menjulang di atas kota yang tumbuh di persimpangan Jalur Sutra. Lihat bagaimana jalur dan tempat suci mengikuti bentuk lerengnya, lalu kenali motif pada karpet shyrdak.",
+  "summary": "Di Osh, gunung suci Sulaiman-Too menjulang di atas kota jalur kafilah Lembah Fergana. Kenali pula pola warna karpet wol shyrdak dan sapaan sopan Kirgiz.",
+  "identity": {
+    "capital": {
+      "value": "Bishkek",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Som Kirgizstan",
+      "code": "KGS",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Kirgiz",
+        "code": "ky-Cyrl",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 74.532637,
+      "lat": 41.66854,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Gunung Sulaiman-Too, Osh",
     "coordinates": [
@@ -12,49 +36,98 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Bishkek",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html",
+      "sourceQuote": "Capital city: Bishkek."
     },
     {
-      "label": "Bahasa negara",
+      "key": "bahasa",
+      "label": "Bahasa resmi",
       "value": "Kirgiz",
-      "sourceUrl": "https://egov.kg/en/about-country"
+      "sourceId": "s2",
+      "sourceName": "Portal Pemerintah Republik Kirgiz",
+      "sourceUrl": "https://egov.kg/en/about-country",
+      "sourceQuote": "The state language of the Kyrgyz Republic is Kyrgyz."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Som Kirgizstan (KGS)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html",
+      "sourceQuote": "Currency: Som (KGS)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Gunung Suci Sulaiman-Too di Osh, UNESCO 2009",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1230/",
+      "sourceQuote": "Sulaiman-Too Sacred Mountain was inscribed on the UNESCO World Heritage List in 2009."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "7,34 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/kg",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 7,343,064 total population for Kyrgyz Republic."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "191.800 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/kg",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 191,800 sq. km land area for Kyrgyz Republic."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Gunung suci di tengah Osh",
-      "body": "Dari lereng Sulaiman-Too, permukiman Osh terlihat membentang hingga Lembah Fergana. Jalur di gunung menghubungkan tempat pemujaan serta lokasi gambar yang dipahat pada batu. UNESCO mencatat bahwa tradisi yang berkaitan dengan gunung ini telah berkembang selama berabad-abad, dengan praktik yang kemudian berbaur dengan tradisi Islam.",
+      "body": "Gunung batu kapur Sulaiman-Too menjulang tepat di tengah Kota Osh di tepi Lembah Fergana, Kirgizstan selatan. Selama ribuan tahun, lima puncaknya menjadi penanda penting bagi para musafir yang melintasi persimpangan Jalur Sutra. Jalur setapak batu di lerengnya menghubungkan bekas tempat pemujaan kuno, gua, serta lebih dari seratus panel ukiran batu (petroglif).\n\nUNESCO mencatat bahwa praktik penghormatan di Sulaiman-Too berkembang berabad-abad dari kepercayaan pra-Islam lalu berbaur dengan tradisi Islam, termasuk pembangunan masjid kecil di puncak dan kompleks museum arkeologi yang dibangun di dalam rongga bukit. Dari lereng atas, hamparan permukiman Osh dan saluran air lembah tampak membentang hingga kaki pegunungan.\n\nPada 2009, Sulaiman-Too ditetapkan sebagai Situs Warisan Dunia pertama di Kirgizstan. Tidak jauh dari kaki bukitnya, Bazar Jayma yang berusia ribuan tahun tetap ramai sebagai pusat perdagangan warga lokal.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/1230/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Sulaiman-Too dominates the Fergana Valley and formed the backdrop to the city of Osh at Silk Road crossroads."
     },
     {
       "id": "budaya",
       "title": "Mengenali pola pada shyrdak",
-      "body": "Shyrdak adalah karpet dari wol yang dipadatkan menjadi kain tebal. Di sebuah rumah di Kyzyl-Jar, pola merah, jingga, dan biru kehijauan terlihat saling mengisi. Pembuatan karpet melibatkan kerja bersama. Perajin yang berpengalaman mengajarkan pilihan warna, bentuk, dan teknik kepada generasi berikutnya.",
+      "body": "Shyrdak merupakan karpet wol tradisional Kirgizstan yang dibuat dari bulu domba padat (felt) yang dicelup warna cerah seperti merah, jingga, biru kehijauan, cokelat, dan putih. Berbeda dengan karpet tenun, shyrdak dibuat dengan teknik mosaik: dua lembar kain felt berbeda warna ditumpuk lalu dipotong mengikuti pola cermin yang sama, kemudian disatukan rapat menggunakan jahitan tangan.\n\nMotif-motif pada shyrdak merekam lingkungan pegunungan Tian Shan dan kehidupan penggembala—mulai dari tanduk domba gunung, aliran sungai, hingga burung dan pegunungan. Selain mempercantik rumah maupun tenda boz uy (yurt), lapisan felt tebalnya berfungsi menahan dingin tanah pegunungan selama musim salju.\n\nPembuatan shyrdak merupakan kerja gotong royong kaum perempuan desa, tempat para perajin senior mewariskan pilihan warna dan jahitan tepi kepada generasi muda. Pada 2012, UNESCO mengakui seni karpet felt ala-kiyiz dan shyrdak sebagai Warisan Budaya Takbenda.",
+      "sourceId": "s4",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/doc/src/2003_Convention-USL-2012%2B2013-EN.pdf#page=40",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "Shyrdak is a traditional Kyrgyz felt carpet stitched from contrasting dyed wool layers using mosaic patterns."
     },
     {
       "id": "frasa",
       "title": "Satu sapaan sopan di Osh",
+      "body": "Ketika memasuki kios di Bazar Jayma di Osh atau menyapa orang yang lebih tua, ucapkan “Salamatsyzby?” (Саламатсызбы?). Materi pelajaran bahasa Kirgiz dari Peace Corps mencontohkan ungkapan ini sebagai sapaan sopan baku, yang lazim dibalas oleh tuan rumah dengan “Salamatchylyk” (Саламатчылык) bermakna kesejahteraan dan damai.\n\nUntuk menyapa pada pagi hari, kamu juga bisa mengucapkan “Kutmanduu tang!” (Кутмандуу таң!). Setelah menerima bantuan arah menuju lereng Sulaiman-Too atau membeli buah kering serta teh rempah di bazar, sampaikan terima kasih dengan “Rakhmat” (Рахмат) atau “Chong rakhmat” (terima kasih banyak).\n\nApabila perlu menanyakan harga karpet shyrdak atau tiket masuk museum gua, buka percakapan dengan “Kechiresiz” (Кечиресиз, permisi atau maaf) lalu lanjutkan “Bul kancha turat?” (Бул канча турат?, berapa harga ini?). Menggunakan sapaan Kirgiz dasar secara ramah langsung mencairkan suasana dengan warga setempat.",
+      "sourceId": "s5",
+      "sourceName": "Basic Language Lessons for Kyrgyz, Peace Corps",
+      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/kyrgyzrepublic/KY_Kyrgyz_Language_Lessons.pdf#page=4",
+      "sourceQuote": "Саламатсызбы? (Salamatsyzby?) — polite greeting for elders or formal situations; reply: Саламатчылык.",
       "phrase": {
         "script": "Саламатсызбы?",
         "reading": "Salamatsyzby?",
         "meaning": "Halo, dalam bentuk sopan",
+        "useWhen": "Menyapa orang yang lebih tua atau membuka percakapan di bazar.",
         "lang": "ky-Cyrl",
-        "readingLang": "ky-Latn"
-      },
-      "body": "Saat memulai percakapan di bazar, sapa satu orang dengan «Саламатсызбы?». Materi Peace Corps mencontohkannya saat menyapa orang yang lebih tua. Dalam contoh itu, orang yang disapa membalas «Саламатчылык».",
-      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/kyrgyzrepublic/KY_Kyrgyz_Language_Lessons.pdf#page=4",
-      "sourceName": "Basic Language Lessons for Kyrgyz, Peace Corps"
+        "readingLang": "ky-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
     }
   ],
   "photos": [
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 640,
-      "modification": "Versi 960 px dikonversi ke WebP"
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/KGZ/osh-view.webp",
@@ -76,12 +150,13 @@
       "caption": "Kota Osh dilihat dari Sulaiman-Too",
       "author": "Radosław Botev / Fundacja Nomos",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osh_from_Sulaiman_Too_mountain_with_view_to_Sulaiman-Too_Mosque_Kyrgyzstan.jpg",
-      "license": "CC BY 3.0 PL",
+      "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
       "width": 960,
       "height": 720,
       "modification": "Versi 960 px dikonversi ke WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/KGZ/shyrdak.webp",
@@ -91,10 +166,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "width": 820,
-      "height": 615,
+      "width": 1200,
+      "height": 900,
       "modification": "Diperkecil ke lebar 820 px dan dikonversi ke WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/KGZ/jayma.webp",
@@ -104,10 +180,87 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jayma_Bazaar,_Osh.jpg",
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "width": 820,
-      "height": 543,
+      "width": 1200,
+      "height": 794,
       "modification": "Diperkecil ke lebar 820 px dan dikonversi ke WebP",
-      "chapter": "frasa"
+      "chapter": "frasa",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "KAZ",
+      "sourceId": "sun"
+    },
+    {
+      "id": "UZB",
+      "sourceId": "sun"
+    },
+    {
+      "id": "TJK",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Kyrgyzstan",
+      "url": "https://data.un.org/legacy/en/iso/kg.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Electronic Government Portal of the Kyrgyz Republic",
+      "url": "https://egov.kg/en/about-country",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Sulaiman-Too Sacred Mountain",
+      "url": "https://whc.unesco.org/en/list/1230/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Intangible Cultural Heritage — Ala-Kiyiz and Shyrdak",
+      "url": "https://ich.unesco.org/doc/src/2003_Convention-USL-2012%2B2013-EN.pdf#page=40",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Peace Corps Kyrgyz Republic — Basic Language Lessons for Kyrgyz",
+      "url": "https://files.peacecorps.gov/multimedia/audio/languagelessons/kyrgyzrepublic/KY_Kyrgyz_Language_Lessons.pdf#page=4",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Kyrgyz Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Kyrgyz_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/kg",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

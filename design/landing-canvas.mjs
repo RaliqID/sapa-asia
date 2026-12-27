@@ -19,20 +19,22 @@ let q=[],seq=0,library=null,libraryCount=0;
 const cache=new Map();
 const R=k=>({$ref:k});
 function cmd(command,params,as){q.push({command,params,...(as?{as}:{})});return as?R(as):null;}
-function create(type,parent,x,y,width,height,name,props={},text){const k='n'+(++seq);return cmd('node.create',{type,...(parent?{parent}:{}),x,y,width,...(height===null?{}:{height}),name,props,...(text!==undefined?{text}:{})},k);}
+function create(...args){const [type,parent,x,y,width,height,name,props={},text]=args;const k='n'+(++seq);return cmd('node.create',{type,...(parent?{parent}:{}),x,y,width,...(height===null?{}:{height}),name,props,...(text!==undefined?{text}:{})},k);}
 function color(v){const k=Object.keys(C).find(k=>C[k]===v);return k?{$var:'Semantic/'+k}:v;}
-function frame(parent,x,y,w,h,name,fill=C.sea,props={}){return create('frame',parent,x,y,w,h,name,{fill:color(fill),...props});}
-function text(parent,txt,x,y,w,size=16,fill=C.paper,style='Regular',family='Lato'){
+function frame(...args){const [parent,x,y,w,h,name,fill=C.sea,props={}]=args;return create('frame',parent,x,y,w,h,name,{fill:color(fill),...props});}
+function text(...args){
+ const [parent,txt,x,y,w,size=16,fill=C.paper,style='Regular',family='Lato']=args;
  return create('text',parent,x,y,w,null,txt.slice(0,70),{fontFamily:family,fontStyle:style,fontSize:size,lineHeight:size>=32?'115%':'150%',fill:color(fill),textAutoResize:'height'},txt);
 }
 const heading=(p,t,x,y,w,s=48,fill=C.paper)=>text(p,t,x,y,w,s,fill,'Regular','Playfair Display');
 const rule=(p,x,y,w,fill=C.border)=>frame(p,x,y,w,1,'Hairline',fill);
-function ellipse(parent,x,y,w,h,fill,stroke){return create('ellipse',parent,x,y,w,h,'Vector detail',{fill:color(fill),...(stroke?{stroke:color(stroke),strokeWeight:2}:{})});}
-function pathLine(p,x,y,w,h,svg,stroke=C.paper,weight=2,name='Vector icon'){const k='n'+(++seq);return cmd('node.create',{type:'vector',parent:p,x,y,width:w,height:h,path:svg,name,props:{fill:'none',stroke:color(stroke),strokeWeight:weight,strokeCap:'round',strokeJoin:'round'}},k);}
+function ellipse(...args){const [parent,x,y,w,h,fill,stroke]=args;return create('ellipse',parent,x,y,w,h,'Vector detail',{fill:color(fill),...(stroke?{stroke:color(stroke),strokeWeight:2}:{})});}
+function pathLine(...args){const [p,x,y,w,h,svg,stroke=C.paper,weight=2,name='Vector icon']=args;const k='n'+(++seq);return cmd('node.create',{type:'vector',parent:p,x,y,width:w,height:h,path:svg,name,props:{fill:'none',stroke:color(stroke),strokeWeight:weight,strokeCap:'round',strokeJoin:'round'}},k);}
 function searchIcon(p,x,y,fill=C.muted){ellipse(p,x,y,16,16,'none',fill);pathLine(p,x+13,y+13,8,8,'M0 0 L8 8',fill,2,'Search magnifier');}
 function cross(p,x,y,fill=C.paper){pathLine(p,x,y,12,12,'M0 0 L12 12 M12 0 L0 12',fill,2,'Close icon');}
 function compass(p,x,y){ellipse(p,x,y,28,28,'none',C.amber);pathLine(p,x+7,y+7,14,14,'M0 14 L7 0 L14 14 L7 10 Z',C.amber,1.5,'Sapa Asia compass mark');}
-function button(p,label,x,y,w=160,theme='dark',name){
+function button(...args){
+ const [p,label,x,y,w=160,theme='dark',name]=args;
  const ck=w+'/'+theme;
  if(!cache.has(ck)){
   const base=frame(library,24+(libraryCount%4)*352,140+Math.floor(libraryCount/4)*88,w,48,'Button / '+ck,theme==='amber'?C.amber:theme==='paper'?C.paper:C.raised,{cornerRadius:8,stroke:color(theme==='amber'?C.amber:theme==='paper'?C.lightMuted:C.border),strokeWeight:1,layout:'horizontal',padding:[0,12,0,12],mainAlign:'center',crossAlign:'center'});
@@ -52,7 +54,7 @@ async function save(){const result=await c.call('save_file',{path:FILE});manifes
 function nav(p,m){
  const w=m?375:1440;
  frame(p,0,0,w,m?72:88,'Header',C.sea);
- if(m){heading(p,'Sapa Asia',16,22,128,24);const b=button(p,'Cari negara',152,12,120);button(p,'Masuk',284,12,75,'paper');}
+ if(m){heading(p,'Sapa Asia',16,22,128,24);button(p,'Cari negara',152,12,120);button(p,'Masuk',284,12,75,'paper');}
  else{compass(p,48,28);heading(p,'Sapa Asia',88,22,240,30);const field=frame(p,504,20,432,48,'Cari negara',C.raised,{stroke:color(C.border),strokeWeight:1,cornerRadius:8});searchIcon(field,16,13);text(field,'Cari negara',48,12,340,16,C.muted);button(p,'Masuk',1264,20,128,'paper');}
  rule(p,m?16:48,m?71:87,m?343:1344,C.raised);
 }
@@ -129,7 +131,7 @@ async function commit(view,collection='frames'){
  if(view.help)data.help={...view.help,...(view.help.avatar?{avatar:id(view.help.avatar,ids)}:{}),...(view.help.button?{button:id(view.help.button,ids)}:{}),...(view.help.dismiss?{dismiss:id(view.help.dismiss,ids)}:{})};
  if(view.card)data.card=Object.fromEntries(Object.entries(view.card).map(([k,v])=>[k,id(v,ids)]));
  if(view.close)data.close=id(view.close,ids);if(view.action)data.action=id(view.action,ids);
- manifest[collection].push(data);await save();console.log('CHECKPOINT',data.name,data.id);return data;
+ manifest[collection].push(data);await save();process.stdout.write(`CHECKPOINT ${data.name} ${data.id}\n`);return data;
 }
 try{
  const fileData=fs.readFileSync(FILE);if(fileData.subarray(0,2).toString()!=='PK')throw new Error('Canonical file has no PK header');
@@ -187,6 +189,6 @@ try{
  await save();
  const inspection=await c.call('inspect_document',{depth:16,allPages:true});fs.writeFileSync(path.join(ROOT,'landing-inspection.json'),JSON.stringify(inspection,null,2));
  fs.mkdirSync(path.join(ROOT,'exports'),{recursive:true});
- for(const f of [...manifest.frames,...manifest.states]){const out=path.join(ROOT,'exports',f.name.replace(/[^a-z0-9]+/gi,'-')+'@2x.png');f.export=await c.call('export',{ids:[f.id],format:'png',scale:2,path:out,includeBoundingBox:true});const b=fs.readFileSync(out);f.export.width=b.readUInt32BE(16);f.export.height=b.readUInt32BE(20);if(f.export.width!==f.width*2||f.export.height!==f.height*2)throw new Error('PNG dimension mismatch '+f.name);console.log('EXPORT',f.name,f.export.bytes,f.export.width,f.export.height);}
- fs.writeFileSync(OUT,JSON.stringify(manifest,null,2));console.log(JSON.stringify({save:manifest.save,frames:manifest.frames.length,states:manifest.states.length,fontCheck:manifest.fontCheck,status:manifest.status}));
+ for(const f of [...manifest.frames,...manifest.states]){const out=path.join(ROOT,'exports',f.name.replace(/[^a-z0-9]+/gi,'-')+'@2x.png');f.export=await c.call('export',{ids:[f.id],format:'png',scale:2,path:out,includeBoundingBox:true});const b=fs.readFileSync(out);f.export.width=b.readUInt32BE(16);f.export.height=b.readUInt32BE(20);if(f.export.width!==f.width*2||f.export.height!==f.height*2)throw new Error('PNG dimension mismatch '+f.name);process.stdout.write(`EXPORT ${f.name} ${f.export.bytes} ${f.export.width} ${f.export.height}\n`);}
+ fs.writeFileSync(OUT,JSON.stringify(manifest,null,2));process.stdout.write(JSON.stringify({save:manifest.save,frames:manifest.frames.length,states:manifest.states.length,fontCheck:manifest.fontCheck,status:manifest.status})+'\n');
 }catch(error){fs.writeFileSync(path.join(ROOT,'landing-failure.txt'),error.stack);console.error(error);process.exitCode=1;}finally{c.close();}

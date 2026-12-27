@@ -176,9 +176,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
   const rig = new Group();
   rig.scale.setScalar(1.26);
 
-  // ==============================================================
   // 1. ORNATE BAROQUE CRIMSON, WALNUT & GILDED BRASS SLEIGH
-  // ==============================================================
   const sleigh = new Group();
   sleigh.position.set(0, 0, -0.65);
 
@@ -401,9 +399,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
   backFurRoll.position.set(0, 0.67, -0.87);
   sleigh.add(backFurRoll);
 
-  // ==============================================================
   // 1B. TWIN CAGED BRASS CARRIAGE LANTERNS (Left & Right Prow!)
-  // ==============================================================
   const lanternHalos = [];
   const lanternCapGeo = trackGeo(new ConeGeometry(0.065, 0.068, 6));
   const lanternBaseGeo = trackGeo(new CylinderGeometry(0.052, 0.038, 0.032, 6));
@@ -451,9 +447,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
   lanternLight.position.set(0, 0.56, 0.96);
   sleigh.add(lanternLight);
 
-  // ==============================================================
   // 1C. OVERFLOWING TOY SACK, RIBBONED GIFTS, CANDY CANE & MINI FIR
-  // ==============================================================
   const sack = new Mesh(trackGeo(new SphereGeometry(0.36, 16, 12)), pineMat);
   sack.scale.set(1.08, 0.96, 0.96);
   sack.position.set(-0.04, 0.36, -0.46);
@@ -528,9 +522,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
     sleigh.add(g);
   }
 
-  // ==============================================================
   // 2. ULTRA-DETAILED HEIRLOOM SANTA CLAUS (Spectacles, Capelet, Sculpted Beard, Wave!)
-  // ==============================================================
   const santa = new Group();
   santa.position.set(0, 0.24, 0.12);
 
@@ -696,9 +688,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
   sleigh.add(santa);
   rig.add(sleigh);
 
-  // ==============================================================
   // 3. SIX MAJESTIC SCULPTED REINDEER (3 Pairs, Branching Antlers, Articulated Legs)
-  // ==============================================================
   const deerTorsoGeo = trackGeo(new CapsuleGeometry(0.118, 0.36, 8, 12));
   const deerChestGeo = trackGeo(new SphereGeometry(0.136, 12, 10));
   const deerRumpGeo = trackGeo(new SphereGeometry(0.124, 12, 10));
@@ -934,9 +924,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
 
   group.add(rig);
 
-  // ==============================================================
   // 4. GRAND SCENIC FLIGHT ARC OVER ASIA
-  // ==============================================================
   const flightCurve = new CatmullRomCurve3(
     [
       new Vector3(centerX - 10.4, 5.0, centerZ - 1.8),
@@ -951,9 +939,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
     0.5,
   );
 
-  // ==============================================================
   // 4B. TWIN LUMINOUS GOLDEN STARDUST RIBBON WAKE BEHIND RUNNERS
-  // ==============================================================
   const TRAIL_POINTS = 52;
   const TRAIL_STEP = 0.056;
 
@@ -1027,9 +1013,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
     posAttr.needsUpdate = true;
   }
 
-  // ==============================================================
   // 5. DROPPED 3D WRAPPED PRESENTS WITH MINIATURE PARACHUTES
-  // ==============================================================
   const goldTint = new Color('#ffd97d');
   const frostTint = new Color('#fffdf6');
 
@@ -1249,9 +1233,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
     }
   }
 
-  // ==============================================================
   // 6. DRIFTING GOLDEN STARDUST MOTES
-  // ==============================================================
   const SPARK_COUNT = 42;
   const SPARK_LIFE = 2.4;
   const SPARK_INTERVAL = 0.058;

@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "OMN",
-  "summary": "Susuri Benteng Bahla di tengah oasis. Lihat bagaimana bata tanah membentuk menara dan bagaimana gerabah tetap menjadi bagian dari kehidupan kota.",
+  "summary": "Di tengah oasis palem kurma pedalaman Oman, Benteng Bahla menjulang dari dasar batu menuju menara bata tanah. Kenali tradisi bengkel gerabah Bahla dan sapaan hangat Marhaba.",
+  "identity": {
+    "capital": {
+      "value": "Muscat",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Rial Oman",
+      "code": "OMR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Arab",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 57.336553,
+      "lat": 22.120427,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Benteng Bahla",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Muscat",
-      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/"
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Oman",
+      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/",
+      "sourceQuote": "Capital city of Oman: Muscat."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Arab",
-      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/"
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Oman",
+      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/",
+      "sourceQuote": "Official language: Arabic."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Rial Oman (OMR)",
-      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/"
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Oman",
+      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/",
+      "sourceQuote": "Currency: Omani Rial (OMR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Benteng Bahla, ditetapkan UNESCO pada 1987",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/433/",
+      "sourceQuote": "Bahla Fort was inscribed on the UNESCO World Heritage List in 1987."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "5,49 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/om",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 5,494,691 total population for Oman."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "309.500 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/om",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 309,500 sq. km land area for Oman."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Dari dasar batu ke menara tanah",
-      "body": "Dari lereng Bahla terlihat bagaimana benteng menghadap permukiman dan rumpun palem. Dinding dan menaranya memakai bata tanah yang tidak dibakar, dengan batu sebagai fondasi. UNESCO menelusuri kemakmuran oasis ini ke masa Banu Nebhan, yang menjadikan Bahla ibu kota mereka.",
+      "body": "Di kaki Pegunungan Al Hajar di pedalaman Oman, Benteng Bahla menjulang berwarna keemasan di tengah hamparan hijau rumpun palem kurma dan permukiman tanah liat tua. Ditetapkan UNESCO sebagai Situs Warisan Dunia sejak 1987, benteng raksasa ini merupakan contoh paling luar biasa dari arsitektur pertahanan oasis di Semenanjung Arab.\n\nUNESCO menelusuri kejayaan oasis Bahla ke masa Dinasti Banu Nebhan antara abad ke-12 hingga ke-15 ketika Bahla berperan sebagai ibu kota wilayah sekaligus pusat perdagangan kemenyan dan hasil kebun. Struktur benteng memadukan fondasi batu karang gunung yang kokoh dengan dinding dan menara tinggi dari bata tanah jemur (mudbrick) yang dicampur jerami.\n\nDari pelataran atas benteng, pengunjung dapat menyaksikan jaringan tembok keliling oasis sepanjang lebih dari sepuluh kilometer, bekas pasar tradisional, serta saluran air aflaj yang menghidupi kebun kurma Bahla selama berabad-abad.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/433/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Bahla Fort rises on stone foundations with unbaked mudbrick walls and towers overlooking the historic oasis of Banu Nebhan."
     },
     {
       "id": "budaya",
       "title": "Gerabah dari bengkel Bahla",
-      "body": "Di Bahla, kerja dengan tanah liat berlanjut di luar dinding benteng. Gerabah merupakan bagian penting dari riwayat kota, dan pembuatnya masih berkarya di bengkel setempat. Foto arsip tahun 2001 memperlihatkan sebuah wadah besar di area bengkel di bawah palem.",
+      "body": "Tepat di luar dinding tebal Benteng Bahla, tanah liat lokal yang dahulu membentuk menara pertahanan juga menghidupkan salah satu pusat kerajinan gerabah tertua di Kesultanan Oman. Catatan Visit Oman menegaskan bahwa seni tembikar Bahla telah menyatu dengan riwayat kota dan hingga hari ini para perajin tetap memutar roda tembikar di bengkel-bengkel keluarga.\n\nTanah liat halus dari lembah sekitar disaring, diinjak hingga lentur, lalu dibentuk dengan tangan menjadi beragam wadah rumah tangga: mulai dari kendi pendingin air minum (jahlah) yang berpori alami agar air tetap sejuk di cuaca gurun, pembakar dupa kemenyan (majmar), hingga tempayan penyimpanan kurma berukuran besar.\n\nDi bawah teduhnya daun palem, gerabah dijemur di bawah terik matahari Oman lalu dibakar dalam tungku tradisional. Mengamati bengkel gerabah Bahla memberi wawasan langsung tentang kearifan material lokal masyarakat pedalaman Oman.",
+      "sourceId": "s3",
+      "sourceName": "Visit Oman",
       "sourceUrl": "https://visitoman.om/en/destination/bahla-6/bahla",
-      "sourceName": "Visit Oman"
+      "sourceQuote": "Bahla is Oman's historic pottery center where artisans continue shaping local clay into water jars and traditional vessels."
     },
     {
       "id": "frasa",
       "title": "Buka percakapan di pasar",
-      "body": "Saat melihat gerabah di pasar Bahla, ucapkan “marhaba” sebelum bertanya kepada penjual. Sapaan bahasa Arab ini berarti “halo”.",
+      "body": "Kesultanan Oman masyhur di seluruh Asia Barat atas kelembutan tutur dan keramahan warganya yang tidak tergesa-gesa. Ketika memasuki Pasar Bahla atau menyapa perajin gerabah di bengkel tanah liat, mulailah percakapan dengan sapaan hangat “Marhaba” (مرحبا, halo) atau salam resmi penuh hormat “As-salāmu ʿalaykum”.\n\nDi Oman, orang sering meluangkan beberapa detik untuk saling menanyakan kabar dengan ramah (“Kaifa ḥāluk?”) sebelum membahas urusan belanja atau arah jalan. Setelah tuan rumah menyajikan kopi Oman beraroma kapulaga dan air mawar (kahwa) bersama kurma manis, sampaikan terima kasih dengan “Shukran” (شكرًا) atau “Shukran jazīlan”.\n\nApabila hendak meminta izin bertanya lokasi benteng atau menanyakan harga kendi gerabah dan dupa kemenyan (luban), gunakan pembuka santun “Law samaḥt” (permisi) lalu lanjutkan “Bikam hādhā?” (بكم هذا؟, berapa harga ini?).",
+      "sourceId": "s4",
+      "sourceName": "Oman Business Guide, Switzerland Global Enterprise",
       "sourceUrl": "https://www.s-ge.com/en/downloads/11677/2025_E_x_x_Website_GatedContent_Text_CT9_EN-Oman-business-guide.pdf#page=8",
-      "sourceName": "Switzerland Global Enterprise, Oman Business Guide",
+      "sourceQuote": "مرحبا (Marhaba) is a warm Arabic greeting used to open polite conversation in Omani markets and workplaces.",
       "phrase": {
         "script": "مرحبا",
-        "meaning": "Halo",
-        "lang": "ar",
         "reading": "Marhaba",
-        "readingLang": "ar-Latn"
+        "meaning": "Halo",
+        "useWhen": "Membuka percakapan hangat di Pasar Bahla atau bengkel gerabah.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s4"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "width": 960,
       "height": 540,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/OMN/bahla-fort.webp",
@@ -81,7 +155,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "width": 960,
       "height": 506,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/OMN/bahla-pottery.webp",
@@ -94,7 +169,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 626,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/OMN/bahla-oasis.webp",
@@ -106,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "width": 960,
       "height": 576,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "ARE",
+      "sourceId": "sun"
+    },
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "YEM",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Foreign Ministry of Oman — State Key Facts",
+      "url": "https://www.fm.gov.om/en/about-oman/state/key-facts/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Bahla Fort",
+      "url": "https://whc.unesco.org/en/list/433/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Visit Oman — Bahla Heritage & Pottery",
+      "url": "https://visitoman.om/en/destination/bahla-6/bahla",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Switzerland Global Enterprise — Oman Business Guide",
+      "url": "https://www.s-ge.com/en/downloads/11677/2025_E_x_x_Website_GatedContent_Text_CT9_EN-Oman-business-guide.pdf#page=8",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Oman",
+      "url": "https://data.un.org/legacy/en/iso/om.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/om",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $repoRoot
@@ -71,6 +71,7 @@ try {
   $profileDirs = (Get-ChildItem -Path (Join-Path $distRoot 'profil') -Directory).Count
   $cardFiles = (Get-ChildItem -Path (Join-Path $distRoot 'landing\profile\data') -Filter '*.json' -File).Count
   $basicsFiles = (Get-ChildItem -Path (Join-Path $distRoot 'landing\profile\basics') -Filter '*.json' -File).Count
+  $dossierFiles = (Get-ChildItem -Path (Join-Path $distRoot 'landing\profile\dossier') -Filter '*.json' -File).Count
 
   if ($profileDirs -ne $expectedCountries) {
     throw "Jumlah profil HTML ($profileDirs) tidak cocok dengan katalog ($expectedCountries)."
@@ -80,6 +81,9 @@ try {
   }
   if ($basicsFiles -ne $expectedCountries) {
     throw "Jumlah paket Dasar JSON ($basicsFiles) tidak cocok dengan katalog ($expectedCountries)."
+  }
+  if ($dossierFiles -ne $expectedCountries) {
+    throw "Jumlah dossier JSON ($dossierFiles) tidak cocok dengan katalog ($expectedCountries)."
   }
 
   $distMjs = Get-ChildItem -Path (Join-Path $distRoot 'landing') -Recurse -Filter '*.mjs' -File |

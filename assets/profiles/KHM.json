@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "KHM",
-  "summary": "Dari kolam Angkor Wat ke wajah batu Bayon, ikuti jejak peradaban Khmer melalui tata ruang candi dan relief kehidupan sehari-hari.",
+  "summary": "Jelajahi Angkor Wat dan wajah batu Bayon di Siem Reap, lalu amati relief yang memahat kehidupan sehari-hari zaman Angkor. Pelajari sapaan Khmer dan ucapan terima kasih untuk membuka percakapan di candi.",
+  "identity": {
+    "capital": {
+      "value": "Phnom Penh",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Riel",
+      "code": "KHR",
+      "sourceId": "s2"
+    },
+    "languages": [
+      {
+        "name": "Khmer",
+        "code": "km",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 104.50487,
+      "lat": 12.647584,
+      "sourceId": "s9"
+    }
+  },
   "location": {
     "name": "Angkor",
     "coordinates": [
@@ -12,46 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Phnom Penh",
+      "sourceId": "s1",
+      "sourceName": "Press and Quick Reaction Unit, Office of the Council of Ministers — Constitution of Cambodia",
+      "sourceQuote": "Phnom Penh is the capital of the Kingdom of Cambodia.",
       "sourceUrl": "https://pressocm.gov.kh/en/archives/9539"
     },
     {
-      "label": "Bahasa resmi",
-      "value": "Khmer",
-      "sourceUrl": "https://pressocm.gov.kh/en/archives/9539"
-    },
-    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Riel (KHR)",
-      "sourceUrl": "https://www.mfaic.gov.kh/files/uploads/KBYZAKKJE8X7/Economic%20Diplomacy%20Dashboard%202023.pdf#page=6"
+      "sourceId": "s2",
+      "sourceName": "National Bank of Cambodia — Overview",
+      "sourceQuote": "As the monetary authority, the NBC is the sole issuer of the Khmer riel, the national currency.",
+      "sourceUrl": "https://nbc.gov.kh/en/about/overview"
+    },
+    {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Khmer",
+      "sourceId": "s1",
+      "sourceName": "Press and Quick Reaction Unit, Office of the Council of Ministers — Constitution of Cambodia",
+      "sourceQuote": "The official language and script is Khmer.",
+      "sourceUrl": "https://pressocm.gov.kh/en/archives/9539"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Angkor, diinskiripsi UNESCO pada 1992",
+      "sourceId": "s5",
+      "sourceName": "UNESCO World Heritage Centre — Angkor",
+      "sourceQuote": "Date of Inscription: 1992",
+      "sourceUrl": "https://whc.unesco.org/en/list/668/"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "17.280.543 jiwa (2024)",
+      "sourceId": "s3",
+      "sourceName": "National Institute of Statistics (NIS) Cambodia",
+      "sourceQuote": "Total Population in 2024 Based on projections 17,280,543 people",
+      "sourceUrl": "https://nis.gov.kh/en/main-page-2"
+    },
+    {
+      "key": "bentuk-pemerintahan",
+      "label": "Bentuk pemerintahan",
+      "value": "Monarki konstitusional",
+      "sourceId": "s1",
+      "sourceName": "Press and Quick Reaction Unit, Office of the Council of Ministers — Constitution of Cambodia",
+      "sourceQuote": "The King of Cambodia shall reign but shall not govern.",
+      "sourceUrl": "https://pressocm.gov.kh/en/archives/9539"
     }
   ],
   "sections": [
     {
       "id": "tempat",
-      "title": "Dari Angkor Wat ke wajah batu Bayon",
-      "body": "Angkor Wat berada di sebelah selatan Angkor Thom dan memiliki pintu masuk utama yang menghadap barat. Di Bayon, candi yang dibangun pada masa Jayavarman VII, perhatikan wajah-wajah tersenyum yang dipahat pada menara. Akar pohon yang menjulur di atas bangunan Ta Prohm memperlihatkan sisi lain dari kawasan Angkor.",
+      "title": "Dari kolam Angkor Wat ke Bayon",
+      "body": "Taman Arkeologi Angkor berada di Provinsi Siem Reap, Kamboja utara. Menurut APSARA National Authority, kawasan ini membentang sekitar 400 kilometer persegi dan berisi sisa-sisa ibu kota Kekaisaran Khmer dari abad ke-9 hingga ke-15. Di dalamnya berdiri Angkor Wat, Bayon di Angkor Thom, Preah Khan, dan Ta Prohm.\n\nAngkor Wat adalah candi paling terkenal di kawasan ini. Di Angkor Thom, Bayon memiliki banyak dekorasi pahatan yang memenuhi menara dan dindingnya. Tata letak ibu kota yang berganti-ganti mencerminkan tingkat keteraturan sosial dan hierarki dalam Kekaisaran Khmer.\n\nAngkor juga menjadi bukti nilai budaya, agama, dan simbolik yang tinggi. Kawasan ini masih dihuni; banyak desa dengan leluhur yang diperkirakan berasal dari masa Angkor tersebar di dalam taman, dan penduduknya hidup dari pertanian, terutama budidaya padi. UNESCO mendirikan program untuk menjaga situs simbolik ini beserta lingkungannya.",
+      "sourceId": "s4",
+      "sourceName": "APSARA National Authority — World Heritage Committee",
       "sourceUrl": "https://apsaraauthority.gov.kh/international-cooperation/world-heritage-committee/",
-      "sourceName": "APSARA National Authority"
+      "sourceQuote": "Angkor is one of the most important archaeological sites in South-East Asia."
     },
     {
       "id": "budaya",
       "title": "Membaca keseharian lewat relief Bayon",
-      "body": "Berhenti di galeri Bayon dan amati figur kecil yang memenuhi panel batu. Di samping adegan peperangan dan upacara, relief menggambarkan kegiatan sehari-hari masyarakat Khmer pada zaman Angkor. Perhatikan cara pemahat menempatkan beberapa kegiatan dalam satu rangkaian dinding.",
+      "body": "Bayon dibangun pada masa Raja Jayavarman VII dengan bentuk menyerupai gunung. Candi ini memiliki 54 menara, masing-masing dihiasi empat wajah tenang yang sering ditafsirkan sebagai perwujudan Avalokiteshvara atau mungkin raja itu sendiri.\n\nSelain arsitekturnya, Bayon terkenal karena relief rendah yang menghiasi dinding-dindingnya. Ukiran itu menggambarkan berbagai adegan kehidupan sehari-hari pada era Angkor, termasuk peperangan, adat sosial, pelayanan publik, dan praktik keagamaan.\n\nRelief tersebut berfungsi sebagai narasi sejarah yang menunjukkan kekayaan budaya dan kerumitan zamannya. Saat berjalan di galeri Bayon, perhatikan bagaimana pemahat menempatkan banyak tokoh dan kegiatan dalam satu panel batu yang panjang. Relief di Bayon menjadi salah satu cara terbaik untuk melihat bagaimana seni batu menceritakan kehidupan masyarakat biasa, bukan hanya kisah raja. Karena itu, berhenti sejenak di galeri Bayon membantu pengunjung memahami kehidupan masyarakat Angkor di luar kisah raja dan perang.",
+      "sourceId": "s6",
+      "sourceName": "APSARA National Authority — The Bas-Reliefs at Bayon Temple",
       "sourceUrl": "https://apsaraauthority.gov.kh/2024/08/31/the-bas-reliefs-at-bayon-temple/",
-      "sourceName": "APSARA National Authority"
+      "sourceQuote": "The Bayon Temple, a remarkable architectural feat of the Angkorian period, was constructed during the reign of King Jayavarman VII."
     },
     {
       "id": "frasa",
-      "title": "Berterima kasih dalam bahasa Khmer",
-      "body": "Gunakan ungkapan ini setelah pemandu menjelaskan sebuah relief atau seseorang menunjukkan arah. Panduan kosakata yang dihimpun di perpustakaan Kementerian Pertanian Kamboja memasangkannya dengan terima kasih.",
-      "sourceUrl": "https://elibrary.maff.gov.kh/assets/files/books/e7f17db443315864f19cffa6ebfd0f511547025098.pdf#page=5",
-      "sourceName": "Perpustakaan Kementerian Pertanian, Kehutanan, dan Perikanan Kamboja",
+      "title": "Sapaan Khmer di dekat candi",
+      "body": "Bahasa Khmer adalah bahasa resmi dan aksara Kamboja. Untuk menyapa secara informal, panduan bahasa Khmer mencantumkan “Hello (informal) Sua s'dai”, sedangkan sapaan formal “Chum reap sua” diucapkan dengan kedua telapak tangan dirapatkan, gerakan yang disebut sompiah.\n\nUcapan terima kasih adalah “Ar-koon”; untuk terima kasih banyak, panduan menyebut “ar-koon chran”. Jika perlu meminta tolong, gunakan “Som”, dan untuk meminta maaf atau menarik perhatian, ucapkan “Sohm toh”. Saat menanyakan arah, frasa “Where is” dipasangkan dengan “Noev ey na”.\n\nDi pasar, frasa “How much for this” dipasangkan dengan “Teu nis thlay pun mann”. Panduan yang sama mencantumkan angka 1 sampai 11 dan kata “Yes” (Baat untuk pria, Cha untuk wanita) serta “No” (Otay). Di sekitar candi, sapa pemandu dengan “Chum reap sua”, ajukan pertanyaan, lalu tutup dengan “Ar-koon”.",
+      "sourceId": "s7",
+      "sourceName": "Chumkriel Language School — An Introduction to Khmer Culture & Language",
+      "sourceUrl": "https://chumkriellanguageschool.org/wp-content/uploads/2023/02/An-Introduction-to-Khmer-Culture-and-Language.pdf",
+      "sourceQuote": "Thank you Ar-koon (thank you very much = ar-koon chran)",
       "phrase": {
         "script": "អរគុណ",
+        "reading": "Ar-koon",
         "meaning": "Terima kasih",
-        "lang": "km"
+        "useWhen": "Setelah pemandu menjelaskan relief atau menunjukkan arah.",
+        "lang": "km",
+        "readingLang": "km-Latn",
+        "register": "netral",
+        "category": "terima-kasih",
+        "sourceId": "s7"
       }
     }
   ],
@@ -66,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 641,
-      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP"
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/KHM/bayon.webp",
@@ -79,6 +155,7 @@
       "width": 960,
       "height": 720,
       "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "tempat"
     },
     {
@@ -86,25 +163,119 @@
       "alt": "Figur yang duduk dipahat pada dinding batu dengan ornamen di sisinya",
       "caption": "Detail relief di Bayon, Angkor Thom",
       "author": "Dudva",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bas_relief_in_Bayon%2C_Angkor_(4).JPG",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bas_relief_in_Bayon,_Angkor_(4).JPG",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "width": 700,
-      "height": 525,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "width": 960,
+      "height": 720,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "budaya"
     },
     {
-      "src": "/landing/profile/photos/KHM/ta-prohm.webp",
-      "alt": "Akar pohon menjulur di permukaan dinding dan di antara menara batu",
-      "caption": "Akar pohon di kompleks Ta Prohm",
-      "author": "RobAbroad",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ta_Prohm_Roots.jpg",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "width": 700,
-      "height": 467,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "src": "/landing/profile/photos/KHM/siem-reap-market.webp",
+      "alt": "Lorong dan kios di Pasar Old Market Krong Siem Reap",
+      "caption": "Pasar Old Market, Siem Reap",
+      "author": "Kiensvay",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Market_(Krong_Siem_Reap).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "THA",
+      "sourceId": "s8"
+    },
+    {
+      "id": "VNM",
+      "sourceId": "s8"
+    },
+    {
+      "id": "LAO",
+      "sourceId": "s8"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s8",
+    "sourceName": "Nations Online Project — Cambodia",
+    "sourceQuote": "it is bordered by Vietnam to the east and south, Laos in northeast, Thailand in west/northwest"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Press and Quick Reaction Unit, Office of the Council of Ministers — Constitution of the Kingdom of Cambodia",
+      "url": "https://pressocm.gov.kh/en/archives/9539",
+      "kind": "primary",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "National Bank of Cambodia — Overview",
+      "url": "https://nbc.gov.kh/en/about/overview",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "National Institute of Statistics (NIS) Cambodia",
+      "url": "https://nis.gov.kh/en/main-page-2",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "APSARA National Authority — World Heritage Committee",
+      "url": "https://apsaraauthority.gov.kh/international-cooperation/world-heritage-committee/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UNESCO World Heritage Centre — Angkor",
+      "url": "https://whc.unesco.org/en/list/668/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "APSARA National Authority — The Bas-Reliefs at Bayon Temple",
+      "url": "https://apsaraauthority.gov.kh/2024/08/31/the-bas-reliefs-at-bayon-temple/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Chumkriel Language School — An Introduction to Khmer Culture & Language",
+      "url": "https://chumkriellanguageschool.org/wp-content/uploads/2023/02/An-Introduction-to-Khmer-Culture-and-Language.pdf",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Nations Online Project — Cambodia",
+      "url": "https://www.nationsonline.org/oneworld/cambodia.htm",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s10",
+      "name": "APSARA National Authority — Tourism Info",
+      "url": "https://apsaraauthority.gov.kh/our-work/tourism-info/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

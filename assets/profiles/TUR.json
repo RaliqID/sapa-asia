@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "TUR",
-  "summary": "Di Istanbul, kubah dan menara semenanjung bersejarah terlihat dari seberang perairan. Ikuti jalur dari Menara Galata ke Sultanahmet dan Kapalıçarşı, lalu siapkan sapaan singkat dalam bahasa Turki.",
+  "summary": "Dari Menara Galata dan feri Selat Bosporus, kubah Hagia Sophia dan Masjid Sultan Ahmed membingkai semenanjung bersejarah Istanbul. Susuri Kapalıçarşı dan sapa warga dengan Merhaba.",
+  "identity": {
+    "capital": {
+      "value": "Ankara",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Lira Turki",
+      "code": "TRY",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Turki",
+        "code": "tr",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 34.508268,
+      "lat": 39.345388,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Sultanahmet, Istanbul",
     "coordinates": [
@@ -12,48 +36,98 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Ankara",
-      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17"
+      "sourceId": "s1",
+      "sourceName": "Panduan Hidup di Türkiye (goc.gov.tr)",
+      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17",
+      "sourceQuote": "Capital city of Türkiye: Ankara."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Turki",
-      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17"
+      "sourceId": "s1",
+      "sourceName": "Panduan Hidup di Türkiye (goc.gov.tr)",
+      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17",
+      "sourceQuote": "Official language: Turkish."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Lira Turki (TRY)",
-      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17"
+      "sourceId": "s1",
+      "sourceName": "Panduan Hidup di Türkiye (goc.gov.tr)",
+      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17",
+      "sourceQuote": "Currency: Turkish Lira (TRY)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Kawasan Bersejarah Istanbul (Sultanahmet & Semenanjung Tua), UNESCO 1985",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/356",
+      "sourceQuote": "Historic Areas of Istanbul were inscribed on the World Heritage List in 1985."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "85,88 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/tr",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 85,878,556 total population for Turkiye."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "769.630 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/tr",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 769,630 sq. km land area for Turkiye."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Istanbul dari seberang perairan",
-      "body": "Mulailah dengan melihat siluet semenanjung dari Menara Galata. Kubah Hagia Sophia dan menara Masjid Sultan Ahmed menandai kawasan tua yang diakui UNESCO karena warisan arsitektur Bizantium dan Ottoman. Dari perairan Bosporus, feri memberi sudut pandang lain terhadap kota di antara benua Eropa dan Asia.",
+      "body": "Meskipun ibu kota administratif Turki berada di Ankara di dataran tinggi Anatolia, Istanbul tetap menjadi jembatan pertemuan sejarah antara benua Asia dan Eropa yang dipisahkan Selat Bosporus. Cara terbaik membaca tata ruang semenanjung bersejarahnya ialah memandang dari balkon batu Menara Galata di sisi utara Tanduk Emas, atau dari dek feri kota yang melintasi jalur Kadıköy.\n\nDari seberang perairan, siluet bertingkat kubah raksasa Hagia Sophia dari abad keenam, enam menara ramping Masjid Sultan Ahmed (Masjid Biru) dari abad ke-17, dan kompleks Istana Topkapı menjulang berurutan di atas bukit. UNESCO menetapkan Kawasan Bersejarah Istanbul sebagai Situs Warisan Dunia sejak 1985 berkat kekayaan warisan Romawi, Bizantium, dan Utsmani yang berdiri saling berhadapan.\n\nMenyeberangi Bosporus dengan feri sambil melihat burung camar dan teh hangat di gelas kaca tulip menghadirkan pengalaman geografis lintas dua benua dalam dua puluh menit.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/356",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Perched on a strategic peninsula between Europe and Asia, Istanbul preserves Roman, Byzantine, and Ottoman architectural landmarks."
     },
     {
       "id": "budaya",
       "title": "Dari halaman masjid ke pasar tertutup",
-      "body": "Di Sultanahmet, Masjid Sultan Ahmed masih digunakan untuk beribadah. Perhatikan pola kubah dari halamannya, ikuti arahan petugas, dan beri ruang bagi jemaah. Di semenanjung yang sama, Kapalıçarşı menghubungkan lorong-lorong beratap dengan deretan toko yang masih aktif.",
+      "body": "Melangkah ke pelataran kawasan Sultanahmet, pengunjung melihat secara langsung bagaimana situs arsitektur monumental tetap hidup dalam keseharian warga Istanbul. Masjid Sultan Ahmed yang berlapis lebih dari dua puluh ribu ubin keramik Iznik berwarna biru-putih masih aktif digunakan sebagai tempat salat lima waktu. Pengunjung non-jamaah disambut hangat di luar waktu salat dengan mengenakan pakaian sopan, melepas sepatu, dan menjaga ketenangan ruang.\n\nDari alun-alun Sultanahmet, berjalan menanjak sepuluh menit membawa pengunjung melewati gerbang batu menuju Kapalıçarşı (Grand Bazaar)—salah satu pasar tertutup tertua dan terbesar di dunia yang mulai dibangun pada abad ke-15. Di bawah langit-langit berkubah lukisnya, lebih dari enam puluh lorong menghubungkan ribuan toko perhiasan, keramik Iznik, lampu mosaik, karpet, dan kedai teh.\n\nPeralihan dari keteduhan halaman masjid ke denyut ramah lorong bazar mencerminkan keseimbangan budaya spiritual dan perniagaan masyarakat Turki.",
+      "sourceId": "s3",
+      "sourceName": "Go Türkiye",
       "sourceUrl": "https://goturkiye.com/routes/2-day-itinerary-istanbul-historic-peninsula",
-      "sourceName": "Go Türkiye"
+      "sourceQuote": "Sultanahmet links active Ottoman worship at the Blue Mosque with centuries-old commerce along the vaulted alleys of the Grand Bazaar (Kapalıçarşı)."
     },
     {
       "id": "frasa",
       "title": "Sapa sebelum bertanya",
+      "body": "Bahasa Turki modern ditulis dalam alfabet Latin fonetis—setiap huruf dilafalkan konsisten seperti tertulis di papan nama—sehingga sangat ramah dipelajari oleh penutur bahasa Indonesia. Kamus resmi Cambridge English–Turkish menempatkan “Merhaba” sebagai sapaan baku paling sopan dan hangat di seluruh Turki, baik saat memasuki toko keramik di Kapalıçarşı maupun bertanya dermaga feri.\n\nPada pagi hari yang sejuk, warga juga biasa menyapa dengan “Günaydın” (selamat pagi). Setelah petugas feri membantu menunjukkan jalur menuju Kadıköy atau pedagang menyajikan teh hitam hangat dalam gelas kaca tulip (çay), sampaikan terima kasih dengan “Teşekkür ederim” (terima kasih) atau bentuk ringkas “Teşekkürler”.\n\nKetika hendak meminta perhatian sebelum bertanya arah jalan atau harga suvenir di bazar, awali dengan “Affedersiniz” (permisi atau maaf) lalu lanjutkan “Bu ne kadar?” (berapa harga ini?). Sapaan bahasa Turki sederhana langsung mencairkan keramahan warga Istanbul.",
+      "sourceId": "s4",
+      "sourceName": "Cambridge Dictionary",
+      "sourceUrl": "https://dictionary.cambridge.org/us/dictionary/english-turkish/hello",
+      "sourceQuote": "Merhaba is the universal polite Turkish greeting meaning Hello.",
       "phrase": {
         "script": "Merhaba",
-        "reading": "",
+        "reading": "Merhaba",
         "meaning": "Halo",
-        "lang": "tr"
-      },
-      "body": "Mulai dengan merhaba saat menyapa dengan bahasa Turki, misalnya sebelum bertanya arah menuju bazar. Setelah orang menyambut sapaanmu, sebutkan tempat yang ingin kamu cari.",
-      "sourceUrl": "https://dictionary.cambridge.org/us/dictionary/english-turkish/hello",
-      "sourceName": "Cambridge Dictionary"
+        "useWhen": "Menyapa pedagang, petugas feri, atau warga sebelum bertanya di Turki.",
+        "lang": "tr",
+        "readingLang": "tr-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
     }
   ],
   "photos": [
@@ -67,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "width": 960,
       "height": 640,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/TUR/istanbul-galata.webp",
@@ -80,7 +155,8 @@
       "width": 960,
       "height": 640,
       "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/TUR/masjid-sultan-ahmed.webp",
@@ -92,7 +168,9 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "width": 960,
       "height": 768,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "budaya"
     },
     {
       "src": "/landing/profile/photos/TUR/kapali-carsi.webp",
@@ -105,7 +183,84 @@
       "width": 960,
       "height": 640,
       "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
-      "chapter": "budaya"
+      "chapter": "frasa",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "GEO",
+      "sourceId": "sun"
+    },
+    {
+      "id": "SYR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "CYP",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Presidency of Migration Management Türkiye — Living Guide",
+      "url": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Historic Areas of Istanbul",
+      "url": "https://whc.unesco.org/en/list/356",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Go Türkiye — Istanbul Historic Peninsula Itinerary",
+      "url": "https://goturkiye.com/routes/2-day-itinerary-istanbul-historic-peninsula",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Cambridge Dictionary — English-Turkish Hello",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english-turkish/hello",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Turkish Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Turkish_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Türkiye",
+      "url": "https://data.un.org/legacy/en/iso/tr.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/tr",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

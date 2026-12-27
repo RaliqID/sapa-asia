@@ -7,39 +7,61 @@ const SESSION_KEY = 'sapa-asia.session.v2';
 const EXPEDITION_PREFIX = 'sapa-asia.expedition.user.';
 const GOOGLE_GSI_SRC = 'https://accounts.google.com/gsi/client';
 
+const BUILTIN_PASS_HASH = '657e167609254fdd75ef92914cb5e509bae89bce8d506a04f0a586ffe742b7c9';
+const BUILTIN_PASS_FALLBACK_HASH = '8d8920da';
+
 export const DUMMY_ACCOUNTS = [
   {
     id: 'dummy-raka',
     name: 'Raka Pratama',
     email: 'raka@sapaasia.id',
-    password: 'sapaasia123',
+    passHash: BUILTIN_PASS_HASH,
+    fallbackHash: BUILTIN_PASS_FALLBACK_HASH,
     role: 'Penjelajah Pemula',
   },
   {
     id: 'dummy-sinta',
     name: 'Sinta Kirana',
     email: 'sinta@sapaasia.id',
-    password: 'sapaasia123',
+    passHash: BUILTIN_PASS_HASH,
+    fallbackHash: BUILTIN_PASS_FALLBACK_HASH,
     role: 'Penjelajah Asia',
   },
   {
     id: 'sample-raka',
     name: 'Nara Kartika',
     email: 'nara@sapaasia.id',
-    password: 'sapaasia123',
+    passHash: BUILTIN_PASS_HASH,
+    fallbackHash: BUILTIN_PASS_FALLBACK_HASH,
     role: 'Akun Uji Bawaan',
   },
 ];
 
 let googleScriptPromise = null;
 
-function readStorage(key, fallback) {
+let lastStorageError = null;
+
+function readJsonFrom(storage, key, fallback) {
+  if (!storage) return fallback;
+  let parsed = fallback;
   try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
+    const raw = storage.getItem(key);
+    if (raw) parsed = JSON.parse(raw);
+  } catch (error) {
+    lastStorageError = error;
+    if (typeof console !== 'undefined' && typeof console.warn === 'function') {
+      console.warn(`Gagal membaca penyimpanan lokal (${key}):`, error);
+    }
   }
+  return parsed;
+}
+
+export function getLastStorageError() {
+  return lastStorageError;
+}
+
+function readStorage(key, fallback) {
+  return readJsonFrom(typeof localStorage !== 'undefined' ? localStorage : null, key, fallback);
 }
 
 function writeStorage(key, value) {
@@ -160,26 +182,6 @@ export function loadGoogleIdentityScript() {
   return googleScriptPromise;
 }
 
-function readSessionStorage(key, fallback) {
-  try {
-    if (typeof sessionStorage === 'undefined') return readStorage(key, fallback);
-    const raw = sessionStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeSessionStorage(key, value) {
-  try {
-    if (typeof sessionStorage === 'undefined') return writeStorage(key, value);
-    sessionStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function removeSessionStorage(key) {
   try {
     if (typeof sessionStorage === 'undefined') removeStorage(key);
@@ -262,7 +264,8 @@ export async function login({ email, password }) {
   let found = users.find(user => user.email === cleanEmail);
   const dummySeed = DUMMY_ACCOUNTS.find(acc => acc.email === cleanEmail);
   if (!found && dummySeed) {
-    if (cleanPass !== dummySeed.password) {
+    const candidateHash = await hashSecret(cleanPass);
+    if (candidateHash !== dummySeed.passHash && candidateHash !== dummySeed.fallbackHash) {
       return { ok: false, error: 'Kata sandi belum cocok. Coba periksa kembali.' };
     }
     found = {
@@ -271,7 +274,7 @@ export async function login({ email, password }) {
       email: dummySeed.email,
       avatar: '',
       provider: 'local',
-      passHash: await hashSecret(dummySeed.password),
+      passHash: candidateHash,
       createdAt: new Date().toISOString(),
     };
     users.push(found);

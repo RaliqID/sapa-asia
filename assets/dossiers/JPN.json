@@ -1,0 +1,786 @@
+{
+  "schemaVersion": 1,
+  "id": "JPN",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "NHK World-Japan — Easy Japanese, Lesson 1",
+      "url": "https://www3.nhk.or.jp/nhkworld/lesson/en/lessons/01.html",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "NHK World-Japan — Easy Japanese, Lesson 7",
+      "url": "https://www3.nhk.or.jp/nhkworld/lesson/en/lessons/07.html",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "NHK World-Japan — Easy Japanese, Lesson 10",
+      "url": "https://www3.nhk.or.jp/nhkworld/lesson/en/lessons/10.html",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "NHK World-Japan — Easy Japanese, Lesson 18 Vocabulary List",
+      "url": "https://www3.nhk.or.jp/nhkworld/lesson/english/vocabulary/list/18_02.html",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Japan National Tourism Organization (JNTO) — Japanese Language",
+      "url": "https://www.japan.travel/en/plan/japanese-language/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Japan National Tourism Organization (JNTO) — Japanese Manners Do’s and Don’ts",
+      "url": "https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "Japan National Tourism Organization (JNTO) — Etiquette",
+      "url": "https://www.japan.travel/en/ca/etiquette/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d8",
+      "name": "Senso-ji (Asakusa Kannon Sensoji) — Situs Resmi",
+      "url": "https://www.senso-ji.jp/english/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d9",
+      "name": "Japan National Tourism Organization (JNTO) — Shrine & Temple Visits: Best Practices",
+      "url": "https://www.japan.travel/en/us/blog/shrine-temple-visits-best-practices/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d10",
+      "name": "Japan National Tourism Organization (JNTO) — Asakusa",
+      "url": "https://www.japan.travel/en/destinations/kanto/tokyo/asakusa-and-around/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "JPN-ja-01",
+      "script": "すみません",
+      "reading": "Sumimasen",
+      "meaning": "Permisi",
+      "useWhen": "Menarik perhatian penjaga toko atau orang lain sebelum bertanya.",
+      "lang": "ja",
+      "readingLang": "ja-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "すみません。 Sumimasen. Excuse me."
+    },
+    {
+      "id": "JPN-ja-02",
+      "script": "おはようございます",
+      "reading": "Ohayo gozaimasu",
+      "meaning": "Sapaan pagi hari",
+      "useWhen": "Menyapa pemandu atau warga pada pagi hari.",
+      "lang": "ja",
+      "readingLang": "ja-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d5",
+      "sourceQuote": "Ohayo gozaimasu Selamat pagi"
+    },
+    {
+      "id": "JPN-ja-03",
+      "script": "ありがとうございます",
+      "reading": "Arigatou gozaimasu",
+      "meaning": "Terima kasih banyak",
+      "useWhen": "Setelah dibantu atau menerima sesuatu dari orang lain.",
+      "lang": "ja",
+      "readingLang": "ja-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "ありがとうございます。 Arigatoo gozaimasu. Thank you very much."
+    },
+    {
+      "id": "JPN-ja-04",
+      "script": "ごめんなさい",
+      "reading": "Gomen nasai",
+      "meaning": "Maaf",
+      "useWhen": "Saat menyela atau mengakui kesalahan kecil.",
+      "lang": "ja",
+      "readingLang": "ja-Latn",
+      "register": "netral",
+      "category": "maaf",
+      "sourceId": "d5",
+      "sourceQuote": "Gomen nasai Saya minta maaf"
+    },
+    {
+      "id": "JPN-ja-05",
+      "script": "～はどこですか",
+      "reading": "… wa doko desu ka",
+      "meaning": "Di mana ...?",
+      "useWhen": "Menanyakan letak stasiun, loket, atau toilet.",
+      "lang": "ja",
+      "readingLang": "ja-Latn",
+      "register": "sopan",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "To ask for directions, say \"[place] wa doko desu ka.\""
+    },
+    {
+      "id": "JPN-ja-06",
+      "script": "いくらですか",
+      "reading": "Ikura desu ka",
+      "meaning": "Berapa harganya?",
+      "useWhen": "Menanyakan harga barang di toko atau loket.",
+      "lang": "ja",
+      "readingLang": "ja-Latn",
+      "register": "sopan",
+      "category": "harga",
+      "sourceId": "d3",
+      "sourceQuote": "When asking how much something costs, say \"ikura desu ka\" or \"how much is it?\""
+    },
+    {
+      "id": "JPN-ja-07",
+      "script": "助けてください",
+      "reading": "Tasukete kudasai",
+      "meaning": "Tolong, bantu saya",
+      "useWhen": "Meminta pertolongan saat tersesat atau darurat.",
+      "lang": "ja",
+      "readingLang": "ja-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "もしもし、さくらさん。助けてください。 道に迷ってしまいました。"
+    },
+    {
+      "id": "JPN-ja-08",
+      "script": "ゆっくり話してください",
+      "reading": "Yukkuri hanashite kudasai",
+      "meaning": "Tolong bicara pelan-pelan",
+      "useWhen": "Meminta lawan bicara mengulang dengan lebih pelan.",
+      "lang": "ja",
+      "readingLang": "ja-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d2",
+      "sourceQuote": "ゆっくり話してください。 Yukkuri hanashite kudasai. Please speak slowly."
+    },
+    {
+      "id": "JPN-ja-09",
+      "script": "わかりません",
+      "reading": "Wakarimasen",
+      "meaning": "Saya tidak mengerti",
+      "useWhen": "Mengaku belum paham ucapan lawan bicara.",
+      "lang": "ja",
+      "readingLang": "ja-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d5",
+      "sourceQuote": "Wakarimasen Saya tidak mengerti"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "JPN.etq.01",
+      "situation": "Berdoa di aula utama Senso-ji.",
+      "do": "Rapatkan kedua telapak tangan dalam posisi doa Buddha dan beri ruang bagi jemaah lain.",
+      "dont": "Berdoa sambil berbicara keras atau mengganggu jemaah yang sedang beribadah.",
+      "category": "ibadah",
+      "sourceId": "d8",
+      "sourceQuote": "To pray at the main hall, place your hands together in the Buddhist prayer position and chant"
+    },
+    {
+      "id": "JPN.etq.02",
+      "situation": "Memotret orang di jalan atau area wisata.",
+      "do": "Minta izin lebih dulu sebelum memotret orang, termasuk yang memakai pakaian tradisional.",
+      "dont": "Memotret orang tanpa izin atau mengabaikan papan larangan foto.",
+      "category": "foto",
+      "sourceId": "d7",
+      "sourceQuote": "Do not take others’ photos without permission, including those in traditional attire, unless at a designated event for such purposes."
+    },
+    {
+      "id": "JPN.etq.03",
+      "situation": "Makan di kedai ramen atau restoran Jepang.",
+      "do": "Mulai makan setelah semua orang mendapat hidangan, lalu ucapkan terima kasih setelah selesai.",
+      "dont": "Menyisakan makanan di piring atau meminta membawa pulang sisa makanan.",
+      "category": "meja-makan",
+      "sourceId": "d6",
+      "sourceQuote": "menyisakan makanan di atas piring tidaklah sopan dan meminta untuk membawa pulang sisa makanan biasanya tidak pantas"
+    },
+    {
+      "id": "JPN.etq.04",
+      "situation": "Berkunjung ke rumah warga atau restoran bergaya Jepang.",
+      "do": "Lepaskan sepatu di depan pintu dan ucapkan “ojamashimasu” saat masuk.",
+      "dont": "Tetap memakai sepatu di dalam ruangan yang meminta sepatu dilepas.",
+      "category": "tamu",
+      "sourceId": "d6",
+      "sourceQuote": "Di sebagian besar rumah orang Jepang, Anda diharapkan melepaskan sepatu di depan pintu"
+    },
+    {
+      "id": "JPN.etq.05",
+      "situation": "Berjumpa warga setempat untuk pertama kali.",
+      "do": "Bungkukkan badan dengan sopan sebagai salam.",
+      "dont": "Memeluk atau mencium pipi; kontak fisik seperti itu tidak lazim dalam interaksi sehari-hari.",
+      "category": "sapaan",
+      "sourceId": "d6",
+      "sourceQuote": "Dalam sebagian besar situasi, membungkukkan tubuh dengan sopan dapat diterima sebagai pemberian salam yang patut."
+    },
+    {
+      "id": "JPN.etq.06",
+      "situation": "Memasuki aula wihara atau kuil.",
+      "do": "Berperilaku tenang, jaga suara, dan ikuti papan petunjuk yang terpasang.",
+      "dont": "Berbicara keras atau memotret di area yang dilarang.",
+      "category": "ibadah",
+      "sourceId": "d9",
+      "sourceQuote": "Don’t speak loudly or shout in temples and shrines and do be respectful of worshippers."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Kaminarimon",
+      "script": "Kaminarimon",
+      "reading": "Kaminarimon",
+      "meaning": "Gerbang merah masuk kawasan Asakusa",
+      "note": "Disebut juga gerbang petir; letaknya di ujung Jalan Nakamise.",
+      "chapter": "tempat",
+      "sourceId": "d10"
+    },
+    {
+      "term": "Nakamise",
+      "script": "Nakamise",
+      "reading": "Nakamise",
+      "meaning": "Jalan pertokoan tradisional menuju Sensoji",
+      "note": "Menjual kerajinan tangan, kimono katun, dan kudapan manis.",
+      "chapter": "tempat",
+      "sourceId": "d10"
+    },
+    {
+      "term": "Sensoji",
+      "script": "Sensoji",
+      "reading": "Sensoji",
+      "meaning": "Wihara Buddha tertua di Tokyo",
+      "note": "Didedikasikan untuk Kannon dan menarik 30 juta pengunjung per tahun.",
+      "chapter": "tempat",
+      "sourceId": "d8"
+    },
+    {
+      "term": "Tokyo Skytree",
+      "script": "Tokyo Skytree",
+      "reading": "Tokyo Skytree",
+      "meaning": "Menara setinggi 634 meter di Asakusa",
+      "note": "Terlihat dari pelataran Sensoji dan Taman Sumida.",
+      "chapter": "tempat",
+      "sourceId": "d10"
+    },
+    {
+      "term": "Taman Sumida",
+      "script": "Taman Sumida",
+      "reading": "Taman Sumida",
+      "meaning": "Taman di tepi Sungai Sumida",
+      "note": "Tempat memandang Tokyo Skytree, terutama saat musim semi.",
+      "chapter": "tempat",
+      "sourceId": "d10"
+    },
+    {
+      "term": "Kannon",
+      "script": "Kannon",
+      "reading": "Kannon",
+      "meaning": "Bodhisattva welas asih yang dipuja di Sensoji",
+      "note": "Patung Kannon ditemukan di jaring nelayan pada 628.",
+      "chapter": "budaya",
+      "sourceId": "d8"
+    },
+    {
+      "term": "Kannon-do",
+      "script": "Kannon-do",
+      "reading": "Kannon-do",
+      "meaning": "Aula utama tempat berdoa di Sensoji",
+      "note": "Doa dilakukan dengan merapatkan kedua telapak tangan.",
+      "chapter": "budaya",
+      "sourceId": "d8"
+    },
+    {
+      "term": "Namu Kanzeon Bosatsu",
+      "script": "Namu Kanzeon Bosatsu",
+      "reading": "Namu Kanzeon Bosatsu",
+      "meaning": "Ucapan hormat kepada Bodhisattva Kannon",
+      "note": "Dilafalkan saat berdoa di aula utama Sensoji.",
+      "chapter": "budaya",
+      "sourceId": "d8"
+    },
+    {
+      "term": "Periode Edo",
+      "script": "Periode Edo",
+      "reading": "Periode Edo",
+      "meaning": "Masa sejarah Jepang 1603-1867",
+      "note": "Pada masa ini kepercayaan kepada Kannon menyebar di kalangan rakyat.",
+      "chapter": "budaya",
+      "sourceId": "d8"
+    },
+    {
+      "term": "Tokugawa Ieyasu",
+      "script": "Tokugawa Ieyasu",
+      "reading": "Tokugawa Ieyasu",
+      "meaning": "Shogun pertama yang menetapkan Sensoji",
+      "note": "Pada 1590 ia menetapkan Sensoji sebagai wihara doa shogunate.",
+      "chapter": "budaya",
+      "sourceId": "d8"
+    },
+    {
+      "term": "Sumimasen",
+      "script": "すみません",
+      "reading": "Sumimasen",
+      "meaning": "Permisi untuk menarik perhatian",
+      "note": "Dipakai di skit pelajaran pertama NHK Easy Japanese.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Arigatoo gozaimasu",
+      "script": "ありがとうございます",
+      "reading": "Arigatoo gozaimasu",
+      "meaning": "Ucapan terima kasih yang sopan",
+      "note": "Disebut sebagai bonus phrase di pelajaran pertama NHK.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Tasukete kudasai",
+      "script": "助けてください",
+      "reading": "Tasukete kudasai",
+      "meaning": "Tolong, bantu saya",
+      "note": "Dipakai saat tersesat dalam pelajaran 18 NHK.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Yukkuri hanashite kudasai",
+      "script": "ゆっくり話してください",
+      "reading": "Yukkuri hanashite kudasai",
+      "meaning": "Tolong bicara pelan-pelan",
+      "note": "Frasa kunci pelajaran 7 NHK Easy Japanese.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "JPN.listen.01",
+        "script": "すみません",
+        "reading": "Sumimasen",
+        "meaning": "Permisi",
+        "lang": "ja-JP",
+        "prompt": "Ungkapan mana untuk menarik perhatian dengan sopan sebelum bertanya?",
+        "options": [
+          { "id": "a", "text": "すみません", "reading": "Sumimasen" },
+          { "id": "b", "text": "ありがとうございます", "reading": "Arigatou gozaimasu" }
+        ],
+        "correctId": "a",
+        "feedback": "Sumimasen dipakai membuka percakapan dengan sopan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "JPN.listen.02",
+        "script": "ありがとうございます",
+        "reading": "Arigatou gozaimasu",
+        "meaning": "Terima kasih banyak",
+        "lang": "ja-JP",
+        "prompt": "Ungkapan mana yang dipakai setelah dibantu?",
+        "options": [
+          { "id": "a", "text": "ごめんなさい", "reading": "Gomen nasai" },
+          { "id": "b", "text": "ありがとうございます", "reading": "Arigatou gozaimasu" }
+        ],
+        "correctId": "b",
+        "feedback": "Arigatou gozaimasu adalah ucapan terima kasih yang sopan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "JPN.listen.03",
+        "script": "おはようございます",
+        "reading": "Ohayo gozaimasu",
+        "meaning": "Sapaan pagi hari",
+        "lang": "ja-JP",
+        "prompt": "Sapaan mana yang dipakai pada pagi hari?",
+        "options": [
+          { "id": "a", "text": "おはようございます", "reading": "Ohayo gozaimasu" },
+          { "id": "b", "text": "こんにちは", "reading": "Konnichiwa" }
+        ],
+        "correctId": "a",
+        "feedback": "Ohayo gozaimasu dipasangkan JNTO dengan selamat pagi.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "JPN.listen.04",
+        "script": "ごめんなさい",
+        "reading": "Gomen nasai",
+        "meaning": "Maaf",
+        "lang": "ja-JP",
+        "prompt": "Ungkapan mana untuk meminta maaf?",
+        "options": [
+          { "id": "a", "text": "ありがとうございます", "reading": "Arigatou gozaimasu" },
+          { "id": "b", "text": "ごめんなさい", "reading": "Gomen nasai" }
+        ],
+        "correctId": "b",
+        "feedback": "Gomen nasai dipasangkan JNTO dengan saya minta maaf.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "JPN.listen.05",
+        "script": "いくらですか",
+        "reading": "Ikura desu ka",
+        "meaning": "Berapa harganya?",
+        "lang": "ja-JP",
+        "prompt": "Ungkapan mana untuk menanyakan harga barang?",
+        "options": [
+          { "id": "a", "text": "いくらですか", "reading": "Ikura desu ka" },
+          { "id": "b", "text": "～はどこですか", "reading": "… wa doko desu ka" }
+        ],
+        "correctId": "a",
+        "feedback": "Ikura desu ka berarti berapa harganya.",
+        "sourceId": "d3"
+      },
+      {
+        "id": "JPN.listen.06",
+        "script": "助けてください",
+        "reading": "Tasukete kudasai",
+        "meaning": "Tolong, bantu saya",
+        "lang": "ja-JP",
+        "prompt": "Ungkapan mana untuk meminta pertolongan?",
+        "options": [
+          { "id": "a", "text": "ゆっくり話してください", "reading": "Yukkuri hanashite kudasai" },
+          { "id": "b", "text": "助けてください", "reading": "Tasukete kudasai" }
+        ],
+        "correctId": "b",
+        "feedback": "Tasukete kudasai berarti tolong, bantu saya.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "JPN.listen.07",
+        "script": "ゆっくり話してください",
+        "reading": "Yukkuri hanashite kudasai",
+        "meaning": "Tolong bicara pelan-pelan",
+        "lang": "ja-JP",
+        "prompt": "Ungkapan mana untuk meminta lawan bicara bicara lebih pelan?",
+        "options": [
+          { "id": "a", "text": "ゆっくり話してください", "reading": "Yukkuri hanashite kudasai" },
+          { "id": "b", "text": "わかりません", "reading": "Wakarimasen" }
+        ],
+        "correctId": "a",
+        "feedback": "Yukkuri hanashite kudasai berarti tolong bicara pelan-pelan.",
+        "sourceId": "d2"
+      },
+      {
+        "id": "JPN.listen.08",
+        "script": "～はどこですか",
+        "reading": "… wa doko desu ka",
+        "meaning": "Di mana ...?",
+        "lang": "ja-JP",
+        "prompt": "Pola mana untuk menanyakan letak tempat?",
+        "options": [
+          { "id": "a", "text": "～はどこですか", "reading": "… wa doko desu ka" },
+          { "id": "b", "text": "いくらですか", "reading": "Ikura desu ka" }
+        ],
+        "correctId": "a",
+        "feedback": "Pola … wa doko desu ka berarti di mana.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "JPN.listen.09",
+        "script": "わかりません",
+        "reading": "Wakarimasen",
+        "meaning": "Saya tidak mengerti",
+        "lang": "ja-JP",
+        "prompt": "Ungkapan mana untuk mengatakan belum mengerti?",
+        "options": [
+          { "id": "a", "text": "わかりません", "reading": "Wakarimasen" },
+          { "id": "b", "text": "すみません", "reading": "Sumimasen" }
+        ],
+        "correctId": "a",
+        "feedback": "Wakarimasen dipasangkan JNTO dengan saya tidak mengerti.",
+        "sourceId": "d5"
+      }
+    ],
+    "build": [
+      {
+        "id": "JPN.build.01",
+        "meaning": "Permisi, di mana stasiun?",
+        "speakText": "すみません、えきはどこですか？",
+        "speakLang": "ja-JP",
+        "answerOrder": ["すみません、", "えきは", "どこですか？"],
+        "tiles": [
+          { "id": "JPN.build.01.t1", "text": "えきは", "gloss": "stasiun" },
+          { "id": "JPN.build.01.t2", "text": "どこですか？", "gloss": "di mana?" },
+          { "id": "JPN.build.01.t3", "text": "すみません、", "gloss": "Permisi," }
+        ]
+      },
+      {
+        "id": "JPN.build.02",
+        "meaning": "Permisi, berapa harganya?",
+        "speakText": "すみません、いくらですか？",
+        "speakLang": "ja-JP",
+        "answerOrder": ["すみません、", "いくら", "ですか？"],
+        "tiles": [
+          { "id": "JPN.build.02.t1", "text": "いくら", "gloss": "berapa" },
+          { "id": "JPN.build.02.t2", "text": "すみません、", "gloss": "Permisi," },
+          { "id": "JPN.build.02.t3", "text": "ですか？", "gloss": "kata tanya" }
+        ]
+      },
+      {
+        "id": "JPN.build.03",
+        "meaning": "Tolong bicara pelan-pelan.",
+        "speakText": "ゆっくり話してください。",
+        "speakLang": "ja-JP",
+        "answerOrder": ["ゆっくり", "話して", "ください。"],
+        "tiles": [
+          { "id": "JPN.build.03.t1", "text": "話して", "gloss": "bicaralah" },
+          { "id": "JPN.build.03.t2", "text": "ください。", "gloss": "tolong" },
+          { "id": "JPN.build.03.t3", "text": "ゆっくり", "gloss": "pelan-pelan" }
+        ]
+      },
+      {
+        "id": "JPN.build.04",
+        "meaning": "Halo, terima kasih banyak!",
+        "speakText": "こんにちは、ありがとうございます！",
+        "speakLang": "ja-JP",
+        "answerOrder": ["こんにちは、", "ありがとう", "ございます！"],
+        "tiles": [
+          { "id": "JPN.build.04.t1", "text": "ありがとう", "gloss": "terima kasih" },
+          { "id": "JPN.build.04.t2", "text": "こんにちは、", "gloss": "Halo," },
+          { "id": "JPN.build.04.t3", "text": "ございます！", "gloss": "sopan" }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "JPN.dlg.01",
+        "setting": "Toko suvenir di Jalan Nakamise, Asakusa",
+        "npcName": "Penjaga Toko Nakamise",
+        "lead": "Buka percakapan dengan sapaan sopan, tanyakan barang di rak, lalu tutup dengan terima kasih.",
+        "turns": [
+          {
+            "npcLine": "Irasshaimase! Ada yang bisa saya bantu di toko hari ini?",
+            "hint": "Buka percakapan dengan sapaan sopan terlebih dulu.",
+            "choices": [
+              {
+                "label": "“Sumimasen, boleh saya lihat kipas lipat di rak atas?”",
+                "correct": true,
+                "npcReply": "Tentu, silakan. Kipas ini buatan tangan Asakusa."
+              },
+              {
+                "label": "“Yang di atas itu harganya berapa?”",
+                "correct": false,
+                "npcReply": "Penjaga toko menunggu sapaan pembuka. Coba awali dengan “Sumimasen”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kipas lipat ini digambar dengan tangan di Asakusa. Ada lagi yang ingin ditanyakan?",
+            "hint": "Tanyakan harga dengan pola いくらですか.",
+            "choices": [
+              {
+                "label": "“Sumimasen, ikura desu ka?”",
+                "correct": true,
+                "npcReply": "Harganya tertera di label. Boleh dicoba dulu."
+              },
+              {
+                "label": "“Oishii desu ka?”",
+                "correct": false,
+                "npcReply": "Oishii menanyakan rasa makanan. Untuk harga, pakai “ikura desu ka”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kalau sudah melihat-lihat, apa yang sebaiknya diucapkan sebelum pamit?",
+            "hint": "Tutup interaksi dengan ucapan terima kasih yang sopan.",
+            "choices": [
+              {
+                "label": "“Arigatou gozaimasu, saya akan mempertimbangkannya.”",
+                "correct": true,
+                "npcReply": "Sama-sama. Selamat menikmati perjalanan di Asakusa."
+              },
+              {
+                "label": "Pergi begitu saja tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Ucapkan “Arigatou gozaimasu” agar interaksi berakhir ramah."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "JPN.dlg.02",
+        "setting": "Pos informasi di dekat Stasiun Asakusa",
+        "npcName": "Petugas Informasi Asakusa",
+        "lead": "Sapa petugas, tanyakan arah ke Stasiun Asakusa dan harga tiket, lalu berterima kasih.",
+        "turns": [
+          {
+            "npcLine": "Konnichiwa, ada yang bisa saya bantu?",
+            "hint": "Mulai dengan sapaan dan permisi.",
+            "choices": [
+              {
+                "label": "“Konnichiwa. Sumimasen, eki wa doko desu ka?”",
+                "correct": true,
+                "npcReply": "Stasiun Asakusa ada di ujung jalan itu, sekitar lima menit jalan kaki."
+              },
+              {
+                "label": "“Stasiun sebelah mana?”",
+                "correct": false,
+                "npcReply": "Awali dengan “Konnichiwa” dan “Sumimasen” agar pertanyaanmu terdengar sopan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Stasiunnya dilayani jalur Ginza, Asakusa, dan Tobu. Apakah ada yang perlu ditanyakan lagi?",
+            "hint": "Tanyakan harga tiket dengan pola いくらですか.",
+            "choices": [
+              {
+                "label": "“Sumimasen, kippu wa ikura desu ka?”",
+                "correct": true,
+                "npcReply": "Harga tiket bisa dicek di loket stasiun."
+              },
+              {
+                "label": "“Gomen nasai, wakarimasen.”",
+                "correct": false,
+                "npcReply": "Gomen nasai berarti maaf. Untuk harga tiket, tanyakan “ikura desu ka”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Apakah masih ada yang bisa saya bantu?",
+            "hint": "Tutup percakapan dengan ucapan terima kasih.",
+            "choices": [
+              {
+                "label": "“Iie, arigatou gozaimasu.”",
+                "correct": true,
+                "npcReply": "Sama-sama, selamat menikmati Asakusa."
+              },
+              {
+                "label": "Berbalik tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Ucapkan “Arigatou gozaimasu” sebelum berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": ["Kaminarimon", "Jalan Nakamise", "Pos Informasi", "Stasiun Asakusa"],
+      "steps": [
+        {
+          "id": "JPN.route.01",
+          "prompt": "Pos 1 · Nara baru keluar dari Kaminarimon dan lorong sedang ramai. Langkah pertama apa yang tepat?",
+          "choices": [
+            {
+              "label": "Amati papan petunjuk lalu hampiri petugas informasi di dekat persimpangan.",
+              "correct": true,
+              "reply": "Nara menemukan petugas informasi di ujung Nakamise."
+            },
+            {
+              "label": "Berjalan acak mengikuti kerumunan tanpa melihat arah.",
+              "correct": false,
+              "reply": "Kerumunan menuju aula kuil, bukan stasiun. Amati papan petunjuk dulu."
+            }
+          ]
+        },
+        {
+          "id": "JPN.route.02",
+          "prompt": "Pos 2 · Di depan petugas informasi, bagaimana Nara membuka pertanyaan tentang Stasiun Asakusa?",
+          "choices": [
+            {
+              "label": "“Sumimasen, eki wa doko desu ka?”",
+              "correct": true,
+              "reply": "Petugas menunjuk jalan keluar timur dengan ramah."
+            },
+            {
+              "label": "“Stasiun sebelah mana?” sambil menunjuk buru-buru.",
+              "correct": false,
+              "reply": "Sapa dulu dengan “Sumimasen” agar pertanyaanmu terdengar sopan."
+            }
+          ]
+        },
+        {
+          "id": "JPN.route.03",
+          "prompt": "Pos 3 · Petugas menyebut jaraknya lima menit berjalan kaki. Apa yang sebaiknya dilakukan Nara?",
+          "choices": [
+            {
+              "label": "Mengikuti arah yang ditunjuk sambil berkata “Arigatou gozaimasu.”",
+              "correct": true,
+              "reply": "Petugas mengangguk dan menunjuk jalan keluar timur."
+            },
+            {
+              "label": "Mengabaikan petunjuk dan kembali menyusuri Nakamise.",
+              "correct": false,
+              "reply": "Ikuti petunjuk petugas agar tidak tersesat lagi."
+            }
+          ]
+        },
+        {
+          "id": "JPN.route.04",
+          "prompt": "Pos 4 · Nara tiba di Stasiun Asakusa. Bagaimana cara berpamitan kepada petugas yang membantu?",
+          "choices": [
+            {
+              "label": "“Arigatou gozaimasu!” lalu masuk ke stasiun.",
+              "correct": true,
+              "reply": "Nara tiba di Stasiun Asakusa dan mendapat cap."
+            },
+            {
+              "label": "Pergi tanpa mengucapkan apa pun.",
+              "correct": false,
+              "reply": "Ucapkan “Arigatou gozaimasu” untuk menutup percakapan dengan baik."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "日本",
+      "title": "Jepang",
+      "city": "Asakusa, Tokyo",
+      "badge": "Jepang · Asakusa"
+    }
+  },
+  "review": {
+    "items": [
+      { "itemId": "JPN.rev.01", "skill": "recall", "difficulty": 1, "chapter": "tempat", "refId": "Kaminarimon" },
+      { "itemId": "JPN.rev.02", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Sensoji" },
+      { "itemId": "JPN.rev.03", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "Nakamise" },
+      { "itemId": "JPN.rev.04", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Tokyo Skytree" },
+      { "itemId": "JPN.rev.05", "skill": "recognition", "difficulty": 1, "chapter": "tempat", "refId": "Taman Sumida" },
+      { "itemId": "JPN.rev.06", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Kaminarimon" },
+      { "itemId": "JPN.rev.07", "skill": "recall", "difficulty": 1, "chapter": "budaya", "refId": "Kannon" },
+      { "itemId": "JPN.rev.08", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "Kannon-do" },
+      { "itemId": "JPN.rev.09", "skill": "recall", "difficulty": 2, "chapter": "budaya", "refId": "Periode Edo" },
+      { "itemId": "JPN.rev.10", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "Tokugawa Ieyasu" },
+      { "itemId": "JPN.rev.11", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "Namu Kanzeon Bosatsu" },
+      { "itemId": "JPN.rev.12", "skill": "recall", "difficulty": 2, "chapter": "budaya", "refId": "Kannon" },
+      { "itemId": "JPN.rev.13", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "JPN-ja-01" },
+      { "itemId": "JPN.rev.14", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "JPN-ja-03" },
+      { "itemId": "JPN.rev.15", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "JPN-ja-02" },
+      { "itemId": "JPN.rev.16", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "JPN-ja-04" },
+      { "itemId": "JPN.rev.17", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "JPN-ja-05" },
+      { "itemId": "JPN.rev.18", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "JPN-ja-06" },
+      { "itemId": "JPN.rev.19", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "JPN-ja-07" },
+      { "itemId": "JPN.rev.20", "skill": "production", "difficulty": 3, "chapter": "frasa", "refId": "JPN-ja-08" },
+      { "itemId": "JPN.rev.21", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "JPN-ja-09" },
+      { "itemId": "JPN.rev.22", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "Sumimasen" },
+      { "itemId": "JPN.rev.23", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "Arigatoo gozaimasu" },
+      { "itemId": "JPN.rev.24", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "Tasukete kudasai" }
+    ]
+  }
+}

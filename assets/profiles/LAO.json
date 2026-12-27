@@ -1,28 +1,81 @@
 {
-  "summary": "Ikuti liku Mekong dari bukit Phou Si, amati atap bertingkat Wat Xieng Thong, dan kenali persembahan pagi para umat Buddha di Luang Prabang.",
+  "schemaVersion": 2,
+  "id": "LAO",
+  "summary": "Luang Prabang berdiri di pertemuan Sungai Mekong dan Nam Khan, dengan Wat Xieng Thong sebagai kuil tua yang paling rumit di kota. Setelah menelusuri gang kayu dan atap rendahnya, kenali tenun motif Naga dan sapaan sabaidee yang dipakai warga setiap hari.",
+  "identity": {
+    "capital": { "value": "Vientiane", "sourceId": "s1" },
+    "currency": { "name": "Kip", "code": "LAK", "sourceId": "s2" },
+    "languages": [{ "name": "Lao", "code": "lo", "sourceId": "s2" }],
+    "coordinates": { "lon": 102.533912, "lat": 19.431821, "sourceId": "s8" }
+  },
   "location": {
     "name": "Kota Luang Prabang",
-    "coordinates": [
-      102.13333,
-      19.88889
-    ],
+    "coordinates": [102.13333, 19.88889],
     "sourceUrl": "https://whc.unesco.org/en/list/479/maps/",
     "sourceName": "UNESCO World Heritage Centre"
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Vientiane",
+      "sourceId": "s1",
+      "sourceName": "ASEAN 2024 · About Laos (Lao News Agency)",
+      "sourceQuote": "Its capital and largest city is Vientiane.",
       "sourceUrl": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx"
     },
     {
-      "label": "Bahasa resmi",
-      "value": "Lao",
-      "sourceUrl": "https://www.laocensus.gov.la/pdf/LAOS%20ITU-ITTLLDC%20Seminar%202023.pdf#page=3"
+      "key": "mata-uang",
+      "label": "Mata uang",
+      "value": "Kip (LAK)",
+      "sourceId": "s2",
+      "sourceName": "ASEAN 2024 · Entering Laos (Lao News Agency)",
+      "sourceQuote": "The Kip is the official currency of the Lao PDR",
+      "sourceUrl": "https://kpl.gov.la/asean2024/en/pages/entering-laos.aspx"
     },
     {
-      "label": "Mata uang",
-      "value": "Kip Laos (LAK)",
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Lao",
+      "sourceId": "s2",
+      "sourceName": "ASEAN 2024 · Entering Laos (Lao News Agency)",
+      "sourceQuote": "The national language is Lao, but English is commonly used in major tourist centers.",
+      "sourceUrl": "https://kpl.gov.la/asean2024/en/pages/entering-laos.aspx"
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "236.800 km²",
+      "sourceId": "s1",
+      "sourceName": "ASEAN 2024 · About Laos (Lao News Agency)",
+      "sourceQuote": "It has a total area of 236,800 km.",
+      "sourceUrl": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "7.588.447 jiwa (2023)",
+      "sourceId": "s1",
+      "sourceName": "ASEAN 2024 · About Laos (Lao News Agency)",
+      "sourceQuote": "Laos has a total population of 7.588.447 people (2023)",
+      "sourceUrl": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx"
+    },
+    {
+      "key": "bentuk-pemerintahan",
+      "label": "Bentuk pemerintahan",
+      "value": "Republik demokratis rakyat di bawah Partai Revolusioner Rakyat Lao",
+      "sourceId": "s1",
+      "sourceName": "ASEAN 2024 · About Laos (Lao News Agency)",
+      "sourceQuote": "Socialist regime or so-called people's democratic regime under the leadership of the Lao People's Revolutionary Party",
+      "sourceUrl": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx"
+    },
+    {
+      "key": "iklim",
+      "label": "Iklim",
+      "value": "Tropis ringan, suhu 10-40 °C di Lembah Mekong",
+      "sourceId": "s2",
+      "sourceName": "ASEAN 2024 · Entering Laos (Lao News Agency)",
+      "sourceQuote": "Laos generally enjoys a mild tropical climate, but it can get quite chilly in the cool season.",
       "sourceUrl": "https://kpl.gov.la/asean2024/en/pages/entering-laos.aspx"
     }
   ],
@@ -30,31 +83,42 @@
     {
       "id": "tempat",
       "title": "Dari bukit Phou Si ke Wat Xieng Thong",
-      "body": "Dari bukit Phou Si, ikuti alur Mekong yang membatasi kota tua. Di Wat Xieng Thong, perhatikan atap bertingkat yang menurun hampir sampai ke tanah. Bekas istana kerajaan dan halaman berpaviliunnya memberi sudut pandang lain tentang pusat sejarah Luang Prabang.",
-      "sourceUrl": "https://www.tourismlaos.org/northern-provinces/louangphabang-province/",
-      "sourceName": "Tourism Laos"
+      "body": "Luang Prabang terletak di Laos utara, di jantung wilayah pegunungan. Kota ini berdiri di atas semenanjung yang dibentuk Sungai Mekong dan Nam Khan; kedua sungai itu mengapit deretan rumah kayu, gang sempit, dan halaman kuil yang membentuk inti kota tua.\n\nHalaman resmi ASEAN 2024 yang dikelola Kantor Berita Lao menyebut Luang Prabang sebagai kota warisan dunia yang ditetapkan UNESCO. Halaman yang sama mendaftar Wat Xieng Thong, Wat Phosi taram, dan Wat Visunarat sebagai deretan kuil tua di kota ini. Selain kuil, ada Palace Museum, pasar malam, Tat Kuang Si Waterfall, dan Pak Ou Cave yang tersebar di sekitar kota.\n\nPerjalanan hari pertama biasanya dimulai dari jalan utama di depan kompleks istana, lalu menanjak ke bukit Phou Si di tengah kota tua untuk melihat pertemuan dua sungai. Setelah turun, telusuri gang di sekitar Wat Xieng Thong, tempat atap bertingkat kuil hampir menyentuh jalan. Kunjungi pasar malam pada sore hari, lalu sisihkan waktu untuk Tat Kuang Si Waterfall atau Pak Ou Cave di luar pusat kota.",
+      "sourceId": "s6",
+      "sourceName": "ASEAN 2024 · Travel in Laos (Lao News Agency)",
+      "sourceUrl": "https://kpl.gov.la/asean2024/en/pages/travel.aspx",
+      "sourceQuote": "Luang Prabang, a world heritage town certified by UNESCO and one of the most famous tourist destinations in Laos."
     },
     {
       "id": "budaya",
-      "title": "Persembahan pagi di Luang Prabang",
-      "body": "Pada pagi hari, umat setempat mempersembahkan nasi ketan, buah atau makanan sederhana kepada para biksu. Tourism Laos menjelaskan bahwa tak bat merupakan praktik keagamaan. Bila mengamati dari tepi jalan, beri ruang kepada peserta dan hindari mengganggu barisan.",
-      "sourceUrl": "https://www.tourismlaos.org/northern-provinces/louangphabang-province/",
-      "sourceName": "Tourism Laos"
+      "title": "Tenun motif Naga di alat kayu",
+      "body": "Dalam kepercayaan orang Lao, Naga adalah makhluk mitos berbentuk ular yang hidup di sungai dan dianggap leluhur yang menjaga mereka. Untuk menunjukkan rasa hormat, motif Naga ditambahkan pada berbagai benda, paling sering pada tekstil melalui tenun.\n\nMotif Naga ditenun dengan tangan memakai alat tenun kayu tradisional. Motifnya terbentuk saat proses menenun, bukan disulam atau dicetak. Benangnya bisa sutra, organza sutra, atau katun; tubuh Naga umumnya ditenun putih atau satu warna solid, sedangkan warna cerah dipakai untuk bagian jengger. UNESCO mencatat praktik berabad-abad ini diwariskan secara informal di dalam keluarga, pusat vokasi, pusat budaya, dan universitas.\n\nKain bermotif Naga dipakai sepanjang hidup warga: pada selimut bayi dan kain gendong untuk melindungi anak dari roh jahat, pada pakaian harian, upacara penting, hingga busana pengantin. Pada 2023 UNESCO memasukkan kerajinan tenun motif Naga masyarakat Lao ke Representative List of the Intangible Cultural Heritage of Humanity.",
+      "sourceId": "s5",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Traditional craft of Naga motif weaving in Lao communities",
+      "sourceUrl": "https://ich.unesco.org/en/RL/traditional-craft-of-naga-motif-weaving-in-lao-communities-01973",
+      "sourceQuote": "Naga motifs are woven by hand using a traditional wooden loom."
     },
     {
       "id": "frasa",
-      "title": "Menyapa dalam bahasa Lao",
-      "body": "Coba sapaan ini saat bertemu pemandu atau menyapa petugas resepsionis. Panduan untuk resepsionis dari Organisasi Perburuhan Internasional memasangkannya dengan “hello”.",
-      "sourceUrl": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_dialogue/%40sector/documents/instructionalmaterial/wcms_203966.pdf#page=30",
-      "sourceName": "English Language Guides for Receptionists, Organisasi Perburuhan Internasional",
+      "title": "Menyapa dengan sabaidee",
+      "body": "Di Laos, kata pertama yang paling berguna adalah sabaidee. Sumber belajar bahasa Lao memasangkannya dengan hello atau hi, dan mencatat bahwa sapaan ini bisa dipakai kapan saja sepanjang hari. Untuk pagi hari ada sabaidee ton sao, sedangkan untuk berpisah dipakai laa kon.\n\nSetelah menyapa, siapkan khop chai untuk berterima kasih dan kho thot untuk meminta maaf atau permisi. Saat bertanya harga di pasar, pakai thao dai, lalu tanggapi dengan sopan. Bila butuh pertolongan, ucapkan suay dae; bila belum paham, gunakan khoi bor khao jai atau minta lawan bicara melambatkan ucapannya.\n\nLatihan paling aman dilakukan di pasar malam Luang Prabang atau di depan gerbang kuil. Sapa penjaga kios dengan sabaidee, sebutkan barang yang dicari, lalu tanyakan harganya dengan thao dai. Tutup percakapan dengan khop chai sebelum berpindah ke kios berikutnya.",
+      "sourceId": "s7",
+      "sourceName": "Preply — Lao words for beginners",
+      "sourceUrl": "https://preply.com/en/blog/lao-words/",
+      "sourceQuote": "If you remember only one word from this list, make it ສະບາຍດີ ( sabaidee ): it works as hi in Laos at any time of day and is the most common way to say hello in Laotian.",
       "phrase": {
         "script": "ສະບາຍດີ",
-        "meaning": "Halo",
-        "lang": "lo"
+        "reading": "sabaidee",
+        "meaning": "Halo, sapaan umum",
+        "useWhen": "Menyapa petugas, pemandu, atau penjual kapan saja di Luang Prabang.",
+        "lang": "lo",
+        "readingLang": "lo-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s7"
       }
     }
   ],
-  "id": "LAO",
   "photos": [
     {
       "src": "/landing/profile/photos/LAO/mekong-phou-si.webp",
@@ -66,7 +130,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 540,
-      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP"
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/LAO/wat-xieng-thong.webp",
@@ -79,6 +144,7 @@
       "width": 960,
       "height": 571,
       "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "tempat"
     },
     {
@@ -89,9 +155,10 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alms_giving_ceremony_in_Luang_Prabang_1.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 700,
-      "height": 525,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "width": 960,
+      "height": 720,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "budaya"
     },
     {
@@ -104,7 +171,86 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "width": 960,
       "height": 720,
-      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP"
+      "modification": "Versi 960 piksel dari sumber dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    { "id": "THA", "sourceId": "s1" },
+    { "id": "VNM", "sourceId": "s1" },
+    { "id": "KHM", "sourceId": "s1" },
+    { "id": "MMR", "sourceId": "s1" },
+    { "id": "CHN", "sourceId": "s1" }
+  ],
+  "neighborsSource": {
+    "sourceId": "s1",
+    "sourceName": "ASEAN 2024 · About Laos (Lao News Agency)",
+    "sourceQuote": "Laos shares borders with Myanmar and China to the northwest, Vietnam to the east, Cambodia to the southeast, and Thailand to the west and southwest."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "ASEAN 2024 · About Laos (Lao News Agency)",
+      "url": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "ASEAN 2024 · Entering Laos (Lao News Agency)",
+      "url": "https://kpl.gov.la/asean2024/en/pages/entering-laos.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNdata — Lao People's Democratic Republic (UN Statistics Division)",
+      "url": "https://data.un.org/legacy/en/iso/la.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Intangible Cultural Heritage — Khaen music of the Lao people",
+      "url": "https://ich.unesco.org/en/RL/khaen-music-of-the-lao-people-01296",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional craft of Naga motif weaving in Lao communities",
+      "url": "https://ich.unesco.org/en/RL/traditional-craft-of-naga-motif-weaving-in-lao-communities-01973",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "ASEAN 2024 · Travel in Laos (Lao News Agency)",
+      "url": "https://kpl.gov.la/asean2024/en/pages/travel.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Preply — Lao words for beginners",
+      "url": "https://preply.com/en/blog/lao-words/",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Tourism Savannakhet — Be Informed and Respectful (Do's & Don'ts)",
+      "url": "https://www.tourismsavannakhet.org/_files/ugd/f826c8_5365600eba6e4ba6b05caae7f6b58b50.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

@@ -232,7 +232,7 @@ export function createLanguageRoom({
     stopAmbient3D();
     deskInitPromise = null;
     if (deskView3D) {
-      try { deskView3D.dispose(); } catch {}
+      try { deskView3D.dispose(); } catch { /* renderer already disposed */ }
       deskView3D = null;
     }
     mountedBannerHost = null;
@@ -273,7 +273,14 @@ export function createLanguageRoom({
       try {
         const { createExpeditionView } = await import('./expedition-table.mjs');
         if (mountedBannerHost !== host || state.phase !== 'lobby' || isMobile?.()) return;
-        const view = await createExpeditionView(host, canvas, { cinema: prefs.deskLighting === 'studio' });
+        const view = await createExpeditionView(host, canvas, {
+          cinema: prefs.deskLighting === 'studio',
+          initialTheme: {
+            mode: 'language-lobby',
+            explorerName: getUser()?.name || 'Penjelajah',
+            totalStamps: getSummary().masteredLanguages,
+          },
+        });
         if (mountedBannerHost !== host || state.phase !== 'lobby' || isMobile?.()) {
           view.dispose();
           return;
@@ -564,278 +571,99 @@ export function createLanguageRoom({
     `;
   }
 
-  function renderLessonStepBody(country, topic, entry) {
-    const key = topicKey(country.id, topic.id);
-
-    if (state.step === 'materi') {
-      const m = topic.materi;
-      return `
-        <div class="rb-sheet-head">
-          <span class="rb-kicker">Langkah 1 dari 4 · Materi &amp; Audio</span>
-          <h1 class="rb-sheet-title">${escapeHtml(topic.title)}</h1>
-          <p class="rb-sheet-lead">${escapeHtml(m.lead)}</p>
-        </div>
-
-        <div class="rb-phrase-hero">
-          <div>
-            <span class="rb-phrase-label">Frasa Kunci · ${escapeHtml(country.languageName)}</span>
-            <strong class="rb-phrase-script">${escapeHtml(m.phraseScript)}</strong>
-            <span class="rb-phrase-reading">${escapeHtml(m.phraseReading)} · “${escapeHtml(m.phraseMeaning)}”</span>
-          </div>
-          <button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(m.phraseScript)}" data-speak-lang="${escapeHtml(m.phraseLang)}">
-            ${SPEAKER_ICON}<span>Dengar suara</span>
-          </button>
-        </div>
-
-        <div class="rb-materi-blocks">
-          <div class="rb-materi-block">
-            <span class="rb-block-label">Kapan dipakai</span>
-            <p>${escapeHtml(m.whenToUse)}</p>
-          </div>
-          <div class="rb-materi-block">
-            <span class="rb-block-label">Cara ucapkan</span>
-            <p>${escapeHtml(m.pronunciationGuide)}</p>
-          </div>
-          <div class="rb-materi-block">
-            <span class="rb-block-label">Etika lokal · ${escapeHtml(m.etiquetteTitle)}</span>
-            <p>${escapeHtml(m.etiquetteBody)}</p>
-          </div>
-          <div class="rb-materi-block is-example">
-            <div class="rb-example-copy">
-              <span class="rb-block-label">Contoh kalimat utuh</span>
-              <strong>${escapeHtml(m.exampleScript)}</strong>
-              <small>${escapeHtml(m.exampleReading)} · “${escapeHtml(m.exampleMeaning)}”</small>
-            </div>
-            <button type="button" class="rb-audio-mini" data-speak-text="${escapeHtml(m.exampleScript)}" data-speak-lang="${escapeHtml(m.phraseLang)}" aria-label="Dengar contoh kalimat">
-              ${SPEAKER_ICON}
-            </button>
-          </div>
-        </div>
-
-        <div class="rb-sheet-actions">
-          <span class="rb-shortcut-hint">Tekan Spasi untuk memutar audio</span>
-          <button type="button" class="rb-btn-primary" id="rb-go-practice">Siap Latihan &#8594;</button>
-        </div>
-      `;
-    }
-
-    if (state.step === 'practice') {
-      if (state.practiceSub === 'listen') {
-        const q = topic.listen;
-        const pick = state.listenPick[key];
-        const earned = entry.listen;
-        return `
-          <div class="rb-sheet-head">
-            <div class="rb-sheet-head-row">
-              <button type="button" class="rb-inline-back" id="rb-back-materi">&#8592; Lihat materi lagi</button>
-              <span class="rb-xp-chip${earned ? ' is-earned' : ''}">${earned ? '✓ +20 XP' : '+20 XP'}</span>
-            </div>
-            <span class="rb-kicker">Langkah 2 dari 4 · Latihan 1/2 (Dengar &amp; Tangkap)</span>
-            <h1 class="rb-sheet-title">${escapeHtml(q.prompt)}</h1>
-          </div>
-
-          <div class="rb-option-list">
-            ${q.options.map((opt, idx) => {
-              const isSelected = pick?.optionId === opt.id;
-              const isCorrectShown = (isSelected && opt.correct) || (earned && !pick && opt.correct);
-              const isWrongShown = isSelected && !opt.correct;
-              return `
-                <div class="rb-option-row">
-                  <button type="button" class="rb-option-card${isCorrectShown ? ' is-correct' : ''}${isWrongShown ? ' is-wrong' : ''}" data-listen-opt="${escapeHtml(opt.id)}">
-                    <span class="rb-option-key">${idx + 1}</span>
-                    <span class="rb-option-copy">
-                      <strong>${escapeHtml(opt.script)}</strong>
-                      <small>${escapeHtml(opt.reading)}</small>
-                    </span>
-                    ${isCorrectShown ? '<span class="rb-option-ok">✓ Tepat</span>' : ''}
-                  </button>
-                  <button type="button" class="rb-audio-mini" data-speak-text="${escapeHtml(opt.script)}" data-speak-lang="${escapeHtml(opt.lang)}" aria-label="Dengar ${escapeHtml(opt.reading)}">
-                    ${SPEAKER_ICON}
-                  </button>
-                </div>
-              `;
-            }).join('')}
-          </div>
-
-          ${pick ? `<div class="rb-feedback ${pick.correct ? 'is-success' : 'is-wrong'}" role="status">${escapeHtml(pick.feedback)}</div>` : ''}
-
-          <div class="rb-sheet-actions">
-            <span class="rb-shortcut-hint">Tombol 1–3 untuk memilih cepat</span>
-            ${earned ? `<button type="button" class="rb-btn-primary" id="rb-go-build">Lanjut: Susun Kalimat &#8594;</button>` : ''}
-          </div>
-        `;
-      }
-
-      // Sub-round B: Build sentence
-      const b = topic.build;
-      const placedIds = state.buildTiles[key] || [];
-      const feedback = state.buildFeedback[key];
-      const earned = entry.build;
-      const placedTiles = placedIds.map(id => b.tiles.find(t => t.id === id)).filter(Boolean);
-
-      return `
-        <div class="rb-sheet-head">
-          <div class="rb-sheet-head-row">
-            <button type="button" class="rb-inline-back" id="rb-back-listen">&#8592; Kembali ke Dengar &amp; Tangkap</button>
-            <span class="rb-xp-chip${earned ? ' is-earned' : ''}">${earned ? '✓ +25 XP' : '+25 XP'}</span>
-          </div>
-          <span class="rb-kicker">Langkah 2 dari 4 · Latihan 2/2 (Susun Kalimat)</span>
-          <h1 class="rb-sheet-title">${escapeHtml(b.prompt)}</h1>
-        </div>
-
-        <div class="rb-target-box">
-          <div>
-            <span class="rb-phrase-label">Target Arti</span>
-            <strong>${escapeHtml(b.meaning)}</strong>
-          </div>
-          <button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(b.speakText)}" data-speak-lang="${escapeHtml(b.speakLang)}">
-            ${SPEAKER_ICON}<span>Dengar target</span>
-          </button>
-        </div>
-
-        <div class="rb-answer-tray${feedback?.kind === 'success' ? ' is-correct' : ''}${feedback?.kind === 'wrong' ? ' is-wrong' : ''}">
-          ${placedTiles.length ? placedTiles.map(tile => `
-            <button type="button" class="rb-word-tile is-placed" data-remove-tile="${escapeHtml(tile.id)}">
-              <strong>${escapeHtml(tile.text)}</strong>
-              <small>${escapeHtml(tile.gloss)}</small>
-            </button>
-          `).join('') : `<span class="rb-tray-empty">Ketuk ubin kata di bawah secara berurutan...</span>`}
-        </div>
-
-        <div class="rb-tile-bank">
-          ${b.tiles.map(tile => `
-            <button type="button" class="rb-word-tile" data-add-tile="${escapeHtml(tile.id)}" ${placedIds.includes(tile.id) ? 'disabled' : ''}>
-              <strong>${escapeHtml(tile.text)}</strong>
-              <small>${escapeHtml(tile.gloss)}</small>
-            </button>
-          `).join('')}
-        </div>
-
-        ${feedback ? `<div class="rb-feedback ${feedback.kind === 'success' ? 'is-success' : 'is-wrong'}" role="status">${escapeHtml(feedback.text)}</div>` : ''}
-
-        <div class="rb-sheet-actions">
-          <button type="button" class="rb-btn-secondary" id="rb-build-reset">Reset Ubin</button>
-          <div class="rb-action-group">
-            <button type="button" class="rb-btn-primary" id="rb-build-check" ${placedTiles.length < b.answerOrder.length ? 'disabled' : ''}>Periksa Susunan</button>
-            ${earned ? `<button type="button" class="rb-btn-primary" id="rb-go-dialogue">Lanjut: Simulasi Dialog &#8594;</button>` : ''}
-          </div>
-        </div>
-      `;
-    }
-
-    if (state.step === 'dialogue') {
-      const dlg = topic.dialogue;
-      const userName = getUser()?.name || 'Penjelajah';
-      const earned = entry.dialogue;
-      const replaying = Boolean(state.dialogueReplaying[key]);
-      const turnIdx = (earned && !replaying) ? dlg.turns.length : (state.dialogueTurn[key] || 0);
-      const activeTurn = dlg.turns[turnIdx] || null;
-      const hintOpen = Boolean(state.dialogueHintOpen[key]);
-
-      if (!state.dialogueLog[key]) {
-        if (earned && !replaying) {
-          const seeded = [];
-          for (const t of dlg.turns) {
-            const good = t.choices.find(c => c.correct) || t.choices[0];
-            seeded.push({ role: 'npc', sender: dlg.npcName, text: t.npcLine });
-            seeded.push({ role: 'user', sender: userName, text: good.label });
-            seeded.push({ role: 'npc', sender: dlg.npcName, text: good.npcReply });
-          }
-          state.dialogueLog[key] = seeded;
-        } else {
-          state.dialogueLog[key] = [{ role: 'npc', sender: dlg.npcName, text: dlg.turns[0].npcLine }];
-        }
-      }
-      const log = state.dialogueLog[key];
-
-      return `
-        <div class="rb-sheet-head">
-          <div class="rb-sheet-head-row">
-            <span class="rb-kicker">Langkah 3 dari 4 · Simulasi Dialog (${escapeHtml(dlg.npcName)})</span>
-            <span class="rb-xp-chip${earned ? ' is-earned' : ''}">${earned ? '✓ +20 XP' : '+20 XP'}</span>
-          </div>
-          <h1 class="rb-sheet-title">${escapeHtml(topic.situation)}</h1>
-          <p class="rb-sheet-lead">${escapeHtml(dlg.lead)}</p>
-        </div>
-
-        <div class="rb-chat-thread">
-          ${log.map(m => `
-            <div class="rb-chat-bubble ${m.role === 'user' ? 'is-user' : (m.warn ? 'is-warn' : 'is-npc')}">
-              <span class="rb-chat-sender">${escapeHtml(m.sender)}</span>
-              <p>${escapeHtml(m.text)}</p>
-            </div>
-          `).join('')}
-        </div>
-
-        ${activeTurn ? `
-          <div class="rb-hint-wrap">
-            <button type="button" class="rb-inline-back" id="rb-dialogue-hint">${hintOpen ? 'Sembunyikan petunjuk Nara' : 'Butuh petunjuk Nara?'}</button>
-            ${hintOpen ? `<p class="rb-hint-box">${escapeHtml(activeTurn.hint)}</p>` : ''}
-          </div>
-          <div class="rb-option-list">
-            ${activeTurn.choices.map((choice, idx) => `
-              <button type="button" class="rb-option-card" data-dialogue-choice="${idx}">
-                <span class="rb-option-key">${idx + 1}</span>
-                <span class="rb-option-copy"><strong>${escapeHtml(choice.label)}</strong></span>
-              </button>
-            `).join('')}
-          </div>
-        ` : `
-          <div class="rb-sheet-actions">
-            <button type="button" class="rb-btn-secondary" id="rb-dialogue-replay">Ulangi Dialog</button>
-            <button type="button" class="rb-btn-primary" id="rb-go-summary">Lihat Ringkasan &amp; Cap &#8594;</button>
-          </div>
-        `}
-      `;
-    }
-
-    // Step 4: Summary & Stamp
-    const doneInLang = countCompletedTopics(country.id);
-    const mastered = isLanguageMastered(country.id);
-    const topicIdx = country.topics.findIndex(t => t.id === topic.id);
-    const nextTopic = country.topics[topicIdx + 1] || null;
+  function renderMateriStep(country, topic) {
     const m = topic.materi;
+    return `
+      <div class="rb-sheet-head"><span class="rb-kicker">Langkah 1 dari 4 · Materi &amp; Audio</span><h1 class="rb-sheet-title">${escapeHtml(topic.title)}</h1><p class="rb-sheet-lead">${escapeHtml(m.lead)}</p></div>
+      <div class="rb-phrase-hero">
+        <div><span class="rb-phrase-label">Frasa Kunci · ${escapeHtml(country.languageName)}</span><strong class="rb-phrase-script">${escapeHtml(m.phraseScript)}</strong><span class="rb-phrase-reading">${escapeHtml(m.phraseReading)} · “${escapeHtml(m.phraseMeaning)}”</span></div>
+        <button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(m.phraseScript)}" data-speak-lang="${escapeHtml(m.phraseLang)}">${SPEAKER_ICON}<span>Dengar suara</span></button>
+      </div>
+      <div class="rb-materi-blocks">
+        <div class="rb-materi-block"><span class="rb-block-label">Kapan dipakai</span><p>${escapeHtml(m.whenToUse)}</p></div>
+        <div class="rb-materi-block"><span class="rb-block-label">Cara ucapkan</span><p>${escapeHtml(m.pronunciationGuide)}</p></div>
+        <div class="rb-materi-block"><span class="rb-block-label">Etika lokal · ${escapeHtml(m.etiquetteTitle)}</span><p>${escapeHtml(m.etiquetteBody)}</p></div>
+        <div class="rb-materi-block is-example">
+          <div class="rb-example-copy"><span class="rb-block-label">Contoh kalimat utuh</span><strong>${escapeHtml(m.exampleScript)}</strong><small>${escapeHtml(m.exampleReading)} · “${escapeHtml(m.exampleMeaning)}”</small></div>
+          <button type="button" class="rb-audio-mini" data-speak-text="${escapeHtml(m.exampleScript)}" data-speak-lang="${escapeHtml(m.phraseLang)}" aria-label="Dengar contoh kalimat">${SPEAKER_ICON}</button>
+        </div>
+      </div>
+      <div class="rb-sheet-actions"><span class="rb-shortcut-hint">Tekan Spasi untuk memutar audio</span><button type="button" class="rb-btn-primary" id="rb-go-practice">Siap Latihan &#8594;</button></div>`;
+  }
 
+  function renderPracticeStep(topic, entry, key) {
+    if (state.practiceSub === 'listen') {
+      const q = topic.listen, pick = state.listenPick[key], earned = entry.listen;
+      return `
+        <div class="rb-sheet-head"><div class="rb-sheet-head-row"><button type="button" class="rb-inline-back" id="rb-back-materi">&#8592; Lihat materi lagi</button><span class="rb-xp-chip${earned ? ' is-earned' : ''}">${earned ? '✓ +20 XP' : '+20 XP'}</span></div><span class="rb-kicker">Langkah 2 dari 4 · Latihan 1/2 (Dengar &amp; Tangkap)</span><h1 class="rb-sheet-title">${escapeHtml(q.prompt)}</h1></div>
+        <div class="rb-option-list">${q.options.map((opt, idx) => {
+          const isSelected = pick?.optionId === opt.id;
+          const isCorrectShown = (isSelected && opt.correct) || (earned && !pick && opt.correct);
+          const isWrongShown = isSelected && !opt.correct;
+          return `<div class="rb-option-row"><button type="button" class="rb-option-card${isCorrectShown ? ' is-correct' : ''}${isWrongShown ? ' is-wrong' : ''}" data-listen-opt="${escapeHtml(opt.id)}"><span class="rb-option-key">${idx + 1}</span><span class="rb-option-copy"><strong>${escapeHtml(opt.script)}</strong><small>${escapeHtml(opt.reading)}</small></span>${isCorrectShown ? '<span class="rb-option-ok">✓ Tepat</span>' : ''}</button><button type="button" class="rb-audio-mini" data-speak-text="${escapeHtml(opt.script)}" data-speak-lang="${escapeHtml(opt.lang)}" aria-label="Dengar ${escapeHtml(opt.reading)}">${SPEAKER_ICON}</button></div>`;
+        }).join('')}</div>
+        ${pick ? `<div class="rb-feedback ${pick.correct ? 'is-success' : 'is-wrong'}" role="status">${escapeHtml(pick.feedback)}</div>` : ''}
+        <div class="rb-sheet-actions"><span class="rb-shortcut-hint">Tombol 1–3 untuk memilih cepat</span>${earned ? `<button type="button" class="rb-btn-primary" id="rb-go-build">Lanjut: Susun Kalimat &#8594;</button>` : ''}</div>`;
+    }
+    const b = topic.build, placedIds = state.buildTiles[key] || [], feedback = state.buildFeedback[key], earned = entry.build;
+    const placedTiles = placedIds.map(id => b.tiles.find(t => t.id === id)).filter(Boolean);
+    return `
+      <div class="rb-sheet-head"><div class="rb-sheet-head-row"><button type="button" class="rb-inline-back" id="rb-back-listen">&#8592; Kembali ke Dengar &amp; Tangkap</button><span class="rb-xp-chip${earned ? ' is-earned' : ''}">${earned ? '✓ +25 XP' : '+25 XP'}</span></div><span class="rb-kicker">Langkah 2 dari 4 · Latihan 2/2 (Susun Kalimat)</span><h1 class="rb-sheet-title">${escapeHtml(b.prompt)}</h1></div>
+      <div class="rb-target-box"><div><span class="rb-phrase-label">Target Arti</span><strong>${escapeHtml(b.meaning)}</strong></div><button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(b.speakText)}" data-speak-lang="${escapeHtml(b.speakLang)}">${SPEAKER_ICON}<span>Dengar target</span></button></div>
+      <div class="rb-answer-tray${feedback?.kind === 'success' ? ' is-correct' : ''}${feedback?.kind === 'wrong' ? ' is-wrong' : ''}">${placedTiles.length ? placedTiles.map(tile => `<button type="button" class="rb-word-tile is-placed" data-remove-tile="${escapeHtml(tile.id)}"><strong>${escapeHtml(tile.text)}</strong><small>${escapeHtml(tile.gloss)}</small></button>`).join('') : `<span class="rb-tray-empty">Ketuk ubin kata di bawah secara berurutan...</span>`}</div>
+      <div class="rb-tile-bank">${b.tiles.map(tile => `<button type="button" class="rb-word-tile" data-add-tile="${escapeHtml(tile.id)}" ${placedIds.includes(tile.id) ? 'disabled' : ''}><strong>${escapeHtml(tile.text)}</strong><small>${escapeHtml(tile.gloss)}</small></button>`).join('')}</div>
+      ${feedback ? `<div class="rb-feedback ${feedback.kind === 'success' ? 'is-success' : 'is-wrong'}" role="status">${escapeHtml(feedback.text)}</div>` : ''}
+      <div class="rb-sheet-actions"><button type="button" class="rb-btn-secondary" id="rb-build-reset">Reset Ubin</button><div class="rb-action-group"><button type="button" class="rb-btn-primary" id="rb-build-check" ${placedTiles.length < b.answerOrder.length ? 'disabled' : ''}>Periksa Susunan</button>${earned ? `<button type="button" class="rb-btn-primary" id="rb-go-dialogue">Lanjut: Simulasi Dialog &#8594;</button>` : ''}</div></div>`;
+  }
+
+  function renderDialogueStep(topic, entry, key) {
+    const dlg = topic.dialogue, userName = getUser()?.name || 'Penjelajah', earned = entry.dialogue;
+    const replaying = Boolean(state.dialogueReplaying[key]);
+    const turnIdx = (earned && !replaying) ? dlg.turns.length : (state.dialogueTurn[key] || 0);
+    const activeTurn = dlg.turns[turnIdx] || null, hintOpen = Boolean(state.dialogueHintOpen[key]);
+    if (!state.dialogueLog[key]) {
+      if (earned && !replaying) {
+        const seeded = [];
+        for (const t of dlg.turns) {
+          const good = t.choices.find(c => c.correct) || t.choices[0];
+          seeded.push({ role: 'npc', sender: dlg.npcName, text: t.npcLine }, { role: 'user', sender: userName, text: good.label }, { role: 'npc', sender: dlg.npcName, text: good.npcReply });
+        }
+        state.dialogueLog[key] = seeded;
+      } else {
+        state.dialogueLog[key] = [{ role: 'npc', sender: dlg.npcName, text: dlg.turns[0].npcLine }];
+      }
+    }
+    return `
+      <div class="rb-sheet-head"><div class="rb-sheet-head-row"><span class="rb-kicker">Langkah 3 dari 4 · Simulasi Dialog (${escapeHtml(dlg.npcName)})</span><span class="rb-xp-chip${earned ? ' is-earned' : ''}">${earned ? '✓ +20 XP' : '+20 XP'}</span></div><h1 class="rb-sheet-title">${escapeHtml(topic.situation)}</h1><p class="rb-sheet-lead">${escapeHtml(dlg.lead)}</p></div>
+      <div class="rb-chat-thread">${state.dialogueLog[key].map(m => `<div class="rb-chat-bubble ${m.role === 'user' ? 'is-user' : (m.warn ? 'is-warn' : 'is-npc')}"><span class="rb-chat-sender">${escapeHtml(m.sender)}</span><p>${escapeHtml(m.text)}</p></div>`).join('')}</div>
+      ${activeTurn
+        ? `<div class="rb-hint-wrap"><button type="button" class="rb-inline-back" id="rb-dialogue-hint">${hintOpen ? 'Sembunyikan petunjuk Nara' : 'Butuh petunjuk Nara?'}</button>${hintOpen ? `<p class="rb-hint-box">${escapeHtml(activeTurn.hint)}</p>` : ''}</div><div class="rb-option-list">${activeTurn.choices.map((choice, idx) => `<button type="button" class="rb-option-card" data-dialogue-choice="${idx}"><span class="rb-option-key">${idx + 1}</span><span class="rb-option-copy"><strong>${escapeHtml(choice.label)}</strong></span></button>`).join('')}</div>`
+        : `<div class="rb-sheet-actions"><button type="button" class="rb-btn-secondary" id="rb-dialogue-replay">Ulangi Dialog</button><button type="button" class="rb-btn-primary" id="rb-go-summary">Lihat Ringkasan &amp; Cap &#8594;</button></div>`}`;
+  }
+
+  function renderSummaryStep(country, topic) {
+    const doneInLang = countCompletedTopics(country.id), mastered = isLanguageMastered(country.id);
+    const nextTopic = country.topics[country.topics.findIndex(t => t.id === topic.id) + 1] || null, m = topic.materi;
     return `
       <div class="rb-summary-hero">
-        <div class="rb-stamp-seal${mastered ? ' is-mastered' : ''}" aria-hidden="true">
-          <span>${escapeHtml(country.stampScript)}</span>
-          <small>${mastered ? 'TERCAP' : `0${topic.num}/0${country.topics.length}`}</small>
-        </div>
+        <div class="rb-stamp-seal${mastered ? ' is-mastered' : ''}" aria-hidden="true"><span>${escapeHtml(country.stampScript)}</span><small>${mastered ? 'TERCAP' : `0${topic.num}/0${country.topics.length}`}</small></div>
         <span class="rb-kicker">Langkah 4 dari 4 · Topik Tuntas</span>
         <h1 class="rb-sheet-title">${escapeHtml(topic.title)} selesai!</h1>
-        <p class="rb-sheet-lead">
-          ${mastered
-            ? `Selamat! Semua 3 topik ${escapeHtml(country.languageName)} sudah tuntas dan Cap Bahasa ${escapeHtml(country.name)} resmi tersimpan.`
-            : `Kamu menyelesaikan topik ${topic.num} dari ${country.topics.length} di ${escapeHtml(country.languageName)} (${doneInLang}/${country.topics.length} topik tuntas).`}
-        </p>
+        <p class="rb-sheet-lead">${mastered ? `Selamat! Semua 3 topik ${escapeHtml(country.languageName)} sudah tuntas dan Cap Bahasa ${escapeHtml(country.name)} resmi tersimpan.` : `Kamu menyelesaikan topik ${topic.num} dari ${country.topics.length} di ${escapeHtml(country.languageName)} (${doneInLang}/${country.topics.length} topik tuntas).`}</p>
       </div>
-
       <div class="rb-summary-recap">
-        <div class="rb-phrase-hero">
-          <div>
-            <span class="rb-phrase-label">Frasa yang baru dikuasai</span>
-            <strong class="rb-phrase-script">${escapeHtml(m.phraseScript)}</strong>
-            <span class="rb-phrase-reading">${escapeHtml(m.phraseReading)} · “${escapeHtml(m.phraseMeaning)}”</span>
-          </div>
-          <button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(m.phraseScript)}" data-speak-lang="${escapeHtml(m.phraseLang)}">
-            ${SPEAKER_ICON}<span>Dengar</span>
-          </button>
-        </div>
-        <div class="rb-recap-grid">
-          <div><small>XP Topik</small><strong>+${topic.xp} XP</strong></div>
-          <div><small>Progres ${escapeHtml(country.languageName)}</small><strong>${doneInLang} / ${country.topics.length} topik</strong></div>
-          <div><small>Status Cap</small><strong>${mastered ? 'Paspor Bahasa Tercap' : 'Dalam proses'}</strong></div>
-        </div>
+        <div class="rb-phrase-hero"><div><span class="rb-phrase-label">Frasa yang baru dikuasai</span><strong class="rb-phrase-script">${escapeHtml(m.phraseScript)}</strong><span class="rb-phrase-reading">${escapeHtml(m.phraseReading)} · “${escapeHtml(m.phraseMeaning)}”</span></div><button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(m.phraseScript)}" data-speak-lang="${escapeHtml(m.phraseLang)}">${SPEAKER_ICON}<span>Dengar</span></button></div>
+        <div class="rb-recap-grid"><div><small>XP Topik</small><strong>+${topic.xp} XP</strong></div><div><small>Progres ${escapeHtml(country.languageName)}</small><strong>${doneInLang} / ${country.topics.length} topik</strong></div><div><small>Status Cap</small><strong>${mastered ? 'Paspor Bahasa Tercap' : 'Dalam proses'}</strong></div></div>
       </div>
+      <div class="rb-sheet-actions"><button type="button" class="rb-btn-secondary" id="rb-summary-topics">Kembali ke Daftar Topik</button>${nextTopic ? `<button type="button" class="rb-btn-primary" id="rb-summary-next" data-next-topic="${escapeHtml(nextTopic.id)}">Lanjut: ${escapeHtml(nextTopic.title)} &#8594;</button>` : `<button type="button" class="rb-btn-primary" id="rb-summary-lobby">Pilih Bahasa Lain &#8594;</button>`}</div>`;
+  }
 
-      <div class="rb-sheet-actions">
-        <button type="button" class="rb-btn-secondary" id="rb-summary-topics">Kembali ke Daftar Topik</button>
-        ${nextTopic
-          ? `<button type="button" class="rb-btn-primary" id="rb-summary-next" data-next-topic="${escapeHtml(nextTopic.id)}">Lanjut: ${escapeHtml(nextTopic.title)} &#8594;</button>`
-          : `<button type="button" class="rb-btn-primary" id="rb-summary-lobby">Pilih Bahasa Lain &#8594;</button>`}
-      </div>
-    `;
+  function renderLessonStepBody(country, topic, entry) {
+    const key = topicKey(country.id, topic.id);
+    if (state.step === 'materi') return renderMateriStep(country, topic);
+    if (state.step === 'practice') return renderPracticeStep(topic, entry, key);
+    if (state.step === 'dialogue') return renderDialogueStep(topic, entry, key);
+    return renderSummaryStep(country, topic);
   }
 
   function renderLesson() {
@@ -884,99 +712,18 @@ export function createLanguageRoom({
     `;
   }
 
-  function bindEvents() {
-    // Common audio triggers
-    container.querySelectorAll('[data-speak-text]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        speak(btn.dataset.speakText, btn.dataset.speakLang, btn);
-      });
-    });
+  function bindLobbyEvents() {
+    container.querySelector('#rb-back-atlas')?.addEventListener('click', () => onNavigateAtlas?.());
+    container.querySelector('#rb-nara-guide')?.addEventListener('click', () => onStartTour?.());
+    container.querySelectorAll('[data-open-lang]').forEach(btn => btn.addEventListener('click', () => openLanguage(btn.dataset.openLang)));
+    container.querySelectorAll('[data-preview-lang]').forEach(btn => btn.addEventListener('click', () => { state.previewLangId = btn.dataset.previewLang; render(); }));
+    const closePreview = () => { state.previewLangId = null; render(); };
+    container.querySelector('#rb-preview-close')?.addEventListener('click', closePreview);
+    container.querySelector('#rb-preview-ok')?.addEventListener('click', closePreview);
+    container.querySelector('#rb-preview-backdrop')?.addEventListener('click', event => { if (event.target.id === 'rb-preview-backdrop') closePreview(); });
+  }
 
-    if (state.phase === 'lobby') {
-      container.querySelector('#rb-back-atlas')?.addEventListener('click', () => onNavigateAtlas?.());
-      container.querySelector('#rb-nara-guide')?.addEventListener('click', () => onStartTour?.());
-      container.querySelectorAll('[data-open-lang]').forEach(btn => {
-        btn.addEventListener('click', () => openLanguage(btn.dataset.openLang));
-      });
-      container.querySelectorAll('[data-preview-lang]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.previewLangId = btn.dataset.previewLang;
-          render();
-        });
-      });
-      container.querySelector('#rb-preview-close')?.addEventListener('click', () => {
-        state.previewLangId = null;
-        render();
-      });
-      container.querySelector('#rb-preview-ok')?.addEventListener('click', () => {
-        state.previewLangId = null;
-        render();
-      });
-      container.querySelector('#rb-preview-backdrop')?.addEventListener('click', event => {
-        if (event.target.id === 'rb-preview-backdrop') {
-          state.previewLangId = null;
-          render();
-        }
-      });
-      return;
-    }
-
-    if (state.phase === 'topics') {
-      container.querySelector('#rb-to-lobby')?.addEventListener('click', () => openLobby());
-      container.querySelectorAll('[data-switch-lang]').forEach(btn => {
-        btn.addEventListener('click', () => openLanguage(btn.dataset.switchLang));
-      });
-      container.querySelectorAll('[data-open-topic]').forEach(btn => {
-        btn.addEventListener('click', () => openTopic(state.countryId, btn.dataset.openTopic));
-      });
-      return;
-    }
-
-    // Lesson bindings
-    const country = currentCountry();
-    const topic = currentTopic();
-    const entry = entryFor(country.id, topic.id);
-    const key = topicKey(country.id, topic.id);
-
-    container.querySelector('#rb-to-topics')?.addEventListener('click', () => openLanguage(country.id));
-    container.querySelectorAll('[data-jump-step]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.step = btn.dataset.jumpStep;
-        if (state.step === 'practice' && entry.listen && !entry.build) state.practiceSub = 'build';
-        else if (state.step === 'practice') state.practiceSub = 'listen';
-        render();
-      });
-    });
-
-    container.querySelector('#rb-go-practice')?.addEventListener('click', () => {
-      state.step = 'practice';
-      state.practiceSub = 'listen';
-      render();
-    });
-    container.querySelector('#rb-back-materi')?.addEventListener('click', () => {
-      state.step = 'materi';
-      render();
-    });
-    container.querySelector('#rb-go-build')?.addEventListener('click', () => {
-      state.practiceSub = 'build';
-      render();
-    });
-    container.querySelector('#rb-back-listen')?.addEventListener('click', () => {
-      state.practiceSub = 'listen';
-      render();
-    });
-    container.querySelector('#rb-go-dialogue')?.addEventListener('click', () => {
-      state.step = 'dialogue';
-      render();
-    });
-    container.querySelector('#rb-go-summary')?.addEventListener('click', () => {
-      entry.completed = Boolean(entry.listen && entry.build && entry.dialogue) || entry.dialogue;
-      persistTopics();
-      state.step = 'summary';
-      render();
-    });
-
-    // Practice round 1: listen
+  function bindPracticeEvents(country, topic, entry, key) {
     container.querySelectorAll('[data-listen-opt]').forEach(btn => {
       btn.addEventListener('click', () => {
         const opt = topic.listen.options.find(o => o.id === btn.dataset.listenOpt);
@@ -992,8 +739,6 @@ export function createLanguageRoom({
         render();
       });
     });
-
-    // Practice round 2: build sentence
     container.querySelectorAll('[data-add-tile]').forEach(btn => {
       btn.addEventListener('click', () => {
         const cur = state.buildTiles[key] || [];
@@ -1010,24 +755,14 @@ export function createLanguageRoom({
         render();
       });
     });
-    container.querySelector('#rb-build-reset')?.addEventListener('click', () => {
-      state.buildTiles[key] = [];
-      state.buildFeedback[key] = null;
-      render();
-    });
+    container.querySelector('#rb-build-reset')?.addEventListener('click', () => { state.buildTiles[key] = []; state.buildFeedback[key] = null; render(); });
     container.querySelector('#rb-build-check')?.addEventListener('click', () => {
       const b = topic.build;
-      const assembled = (state.buildTiles[key] || [])
-        .map(id => b.tiles.find(t => t.id === id)?.text)
-        .filter(Boolean);
+      const assembled = (state.buildTiles[key] || []).map(id => b.tiles.find(t => t.id === id)?.text).filter(Boolean);
       const ok = assembled.length === b.answerOrder.length && assembled.every((w, i) => w === b.answerOrder[i]);
       if (assembled.length) recordLesson?.({ countryId: country.id, kind: 'training', title: `${topic.title} · Susun Kalimat` });
       if (ok) {
-        if (!entry.build) {
-          entry.build = true;
-          if (entry.listen && entry.build && entry.dialogue) entry.completed = true;
-          persistTopics();
-        }
+        if (!entry.build) { entry.build = true; if (entry.listen && entry.build && entry.dialogue) entry.completed = true; persistTopics(); }
         state.buildFeedback[key] = { kind: 'success', text: `Tepat! “${b.speakText}” artinya ${b.meaning.toLowerCase()}.` };
         if (getPrefs?.()?.autoSpeak) speak(b.speakText, b.speakLang);
       } else {
@@ -1035,63 +770,74 @@ export function createLanguageRoom({
       }
       render();
     });
+  }
 
-    // Dialogue step
-    container.querySelector('#rb-dialogue-hint')?.addEventListener('click', () => {
-      state.dialogueHintOpen[key] = !state.dialogueHintOpen[key];
-      render();
-    });
+  function bindDialogueAndSummaryEvents(country, topic, entry, key) {
+    container.querySelector('#rb-dialogue-hint')?.addEventListener('click', () => { state.dialogueHintOpen[key] = !state.dialogueHintOpen[key]; render(); });
     container.querySelectorAll('[data-dialogue-choice]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const dlg = topic.dialogue;
-        const userName = getUser()?.name || 'Penjelajah';
-        const replaying = Boolean(state.dialogueReplaying[key]);
+        const dlg = topic.dialogue, userName = getUser()?.name || 'Penjelajah', replaying = Boolean(state.dialogueReplaying[key]);
         const turnIdx = (entry.dialogue && !replaying) ? dlg.turns.length : (state.dialogueTurn[key] || 0);
         const activeTurn = dlg.turns[turnIdx];
-        if (!activeTurn) return;
-        const choice = activeTurn.choices[Number(btn.dataset.dialogueChoice)];
+        const choice = activeTurn?.choices[Number(btn.dataset.dialogueChoice)];
         if (!choice) return;
         const log = state.dialogueLog[key] || [{ role: 'npc', sender: dlg.npcName, text: dlg.turns[0].npcLine }];
         const nextLog = [...log, { role: 'user', sender: userName, text: choice.label }];
         if (choice.correct) {
           nextLog.push({ role: 'npc', sender: dlg.npcName, text: choice.npcReply });
-          const nextIdx = turnIdx + 1;
           state.dialogueHintOpen[key] = false;
-          if (nextIdx < dlg.turns.length) {
-            state.dialogueTurn[key] = nextIdx;
-            nextLog.push({ role: 'npc', sender: dlg.npcName, text: dlg.turns[nextIdx].npcLine });
+          if (turnIdx + 1 < dlg.turns.length) {
+            state.dialogueTurn[key] = turnIdx + 1;
+            nextLog.push({ role: 'npc', sender: dlg.npcName, text: dlg.turns[turnIdx + 1].npcLine });
           } else {
             state.dialogueTurn[key] = dlg.turns.length;
             state.dialogueReplaying[key] = false;
             recordLesson?.({ countryId: country.id, kind: 'dialogue', title: `${topic.title} · Simulasi Dialog` });
-            entry.dialogue = true;
-            entry.completed = true;
-            persistTopics();
+            entry.dialogue = true; entry.completed = true; persistTopics();
           }
-          state.dialogueLog[key] = nextLog;
-          render();
         } else {
           nextLog.push({ role: 'npc', sender: dlg.npcName, text: choice.npcReply, warn: true });
-          state.dialogueLog[key] = nextLog;
-          render();
         }
+        state.dialogueLog[key] = nextLog;
+        render();
       });
     });
     container.querySelector('#rb-dialogue-replay')?.addEventListener('click', () => {
-      state.dialogueReplaying[key] = true;
-      state.dialogueTurn[key] = 0;
-      state.dialogueHintOpen[key] = false;
+      state.dialogueReplaying[key] = true; state.dialogueTurn[key] = 0; state.dialogueHintOpen[key] = false;
       state.dialogueLog[key] = [{ role: 'npc', sender: topic.dialogue.npcName, text: topic.dialogue.turns[0].npcLine }];
       render();
     });
-
-    // Summary actions
     container.querySelector('#rb-summary-topics')?.addEventListener('click', () => openLanguage(country.id));
-    container.querySelector('#rb-summary-next')?.addEventListener('click', event => {
-      const nextId = event.currentTarget.dataset.nextTopic;
-      if (nextId) openTopic(country.id, nextId);
-    });
+    container.querySelector('#rb-summary-next')?.addEventListener('click', event => { if (event.currentTarget.dataset.nextTopic) openTopic(country.id, event.currentTarget.dataset.nextTopic); });
     container.querySelector('#rb-summary-lobby')?.addEventListener('click', () => openLobby());
+  }
+
+  function bindEvents() {
+    container.querySelectorAll('[data-speak-text]').forEach(btn => btn.addEventListener('click', () => speak(btn.dataset.speakText, btn.dataset.speakLang, btn)));
+    if (state.phase === 'lobby') { bindLobbyEvents(); return; }
+    if (state.phase === 'topics') {
+      container.querySelector('#rb-to-lobby')?.addEventListener('click', () => openLobby());
+      container.querySelectorAll('[data-switch-lang]').forEach(btn => btn.addEventListener('click', () => openLanguage(btn.dataset.switchLang)));
+      container.querySelectorAll('[data-open-topic]').forEach(btn => btn.addEventListener('click', () => openTopic(state.countryId, btn.dataset.openTopic)));
+      return;
+    }
+    const country = currentCountry(), topic = currentTopic(), entry = entryFor(country.id, topic.id), key = topicKey(country.id, topic.id);
+    container.querySelector('#rb-to-topics')?.addEventListener('click', () => openLanguage(country.id));
+    container.querySelectorAll('[data-jump-step]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.step = btn.dataset.jumpStep;
+        if (state.step === 'practice') state.practiceSub = entry.listen && !entry.build ? 'build' : 'listen';
+        render();
+      });
+    });
+    container.querySelector('#rb-go-practice')?.addEventListener('click', () => { state.step = 'practice'; state.practiceSub = 'listen'; render(); });
+    container.querySelector('#rb-back-materi')?.addEventListener('click', () => { state.step = 'materi'; render(); });
+    container.querySelector('#rb-go-build')?.addEventListener('click', () => { state.practiceSub = 'build'; render(); });
+    container.querySelector('#rb-back-listen')?.addEventListener('click', () => { state.practiceSub = 'listen'; render(); });
+    container.querySelector('#rb-go-dialogue')?.addEventListener('click', () => { state.step = 'dialogue'; render(); });
+    container.querySelector('#rb-go-summary')?.addEventListener('click', () => { entry.completed = Boolean(entry.listen && entry.build && entry.dialogue) || entry.dialogue; persistTopics(); state.step = 'summary'; render(); });
+    bindPracticeEvents(country, topic, entry, key);
+    bindDialogueAndSummaryEvents(country, topic, entry, key);
   }
 
   function render() {

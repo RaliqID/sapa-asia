@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "SYR",
-  "summary": "Lihat lengkung di halaman Masjid Umayyah untuk membaca arsitektur kota tua Damaskus. Kenali pula keterampilan perajin membentuk kaca bekas dengan tiupan.",
+  "summary": "Serambi berlengkung Masjid Umayyah, Istana Azm, dan lorong Souk al-Hamidiyah merangkum sejarah Kota Tua Damaskus. Kenali seni tiup kaca tradisional Damaskus dan sapaan bahasa Arab Suriah.",
+  "identity": {
+    "capital": {
+      "value": "Damaskus",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Pound Suriah",
+      "code": "SYP",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Arab",
+        "code": "ar-SY",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 38.277783,
+      "lat": 35.006636,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Kota Tua Damaskus",
     "coordinates": [
@@ -12,47 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Damaskus",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/sy.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/sy.html",
+      "sourceQuote": "Capital city: Damascus."
     },
     {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Arab",
+      "sourceId": "s4",
+      "sourceName": "Vancouver School Board Educator Guide",
+      "sourceUrl": "https://media.vsb.bc.ca/docs/758c406d-7f21-4a8f-b7f7-b94cc559a502_Syrian%20Refugees%20-%20A%20Guide%20for%20Educators%20%28PowerPoint%20Without%20Sound%20-%20June%2028%29_1.pdf#page=31",
+      "sourceQuote": "Arabic is the primary official language of Syria."
+    },
+    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Pound Suriah (SYP)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/sy.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/sy.html",
+      "sourceQuote": "Currency: Syrian Pound (SYP)."
     },
     {
+      "key": "warisan-dunia",
       "label": "Warisan dunia",
-      "value": "Kota Tua Damaskus, sejak 1979",
-      "sourceUrl": "https://whc.unesco.org/en/list/20"
+      "value": "Kota Tua Damaskus, ditetapkan UNESCO pada 1979",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/20",
+      "sourceQuote": "Ancient City of Damascus was inscribed on the UNESCO World Heritage List in 1979."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "25,73 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sy",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 25,731,836 total population for Syrian Arab Republic."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "183.630 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sy",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 183,630 sq. km land area for Syrian Arab Republic."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Halaman di pusat kota tua",
-      "body": "Serambi berlengkung Masjid Umayyah mengitari pelataran terbuka. UNESCO menempatkan masjid abad kedelapan itu sebagai salah satu bangunan penting kota tua. Lingkungan sekitarnya juga menyimpan jejak kota Romawi dan jaringan jalan dari berbagai masa.",
+      "body": "Berdiri sejak milenium ketiga SM di oasis subur Sungai Barada, Kota Tua Damaskus merupakan salah satu kota berpenghuni paling tua di dunia dan masuk daftar Situs Warisan Dunia UNESCO sejak 1979. Jaringan jalannya masih mempertahankan jejak poros lurus Romawi Via Recta yang bersambung dengan gerbang kota, rumah berhalaman tengah beraroma melati, dan pasar beratap Souk al-Hamidiyah.\n\nDi jantung kota bertembok ini berdiri Masjid Agung Umayyah dari awal abad kedelapan—salah satu masjid bersejarah terbesar dan paling berpengaruh dalam seni arsitektur Islam. Serambi bertiang batu berlengkung ganda mengitari pelataran marmer luas, dihiasi panel mosaik kaca berkilau emas dan hijau yang menggambarkan sungai serta taman rimbun.\n\nTidak jauh di selatan masjid, halaman teduh Istana Azm abad ke-18 memperlihatkan gaya batu bergaris hitam-putih ablaq dan kolam air mancur khas rumah bangsawan Damaskus.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/20",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Founded in the 3rd millennium BCE, the Ancient City of Damascus centers on the 8th-century Great Umayyad Mosque, Azm Palace, and historic souks."
     },
     {
       "id": "budaya",
       "title": "Membentuk kaca dengan tiupan",
-      "body": "Perajin memanaskan pecahan kaca hingga meleleh, lalu mengambilnya dengan pipa logam. Tiupan melalui pipa membentuk rongga, sementara alat membantu membentuk permukaan luar. Gelas, vas, dan lampu dapat dihias dengan motif yang digambar atau diukir. UNESCO mencatat kerajinan ini sebagai warisan yang memerlukan pelindungan mendesak.",
+      "body": "Di sudut bengkel tradisional kawasan Bab Sharqi di Kota Tua Damaskus, seni tiup kaca tangan yang berakar ribuan tahun di kawasan Syam masih bertahan melalui ketekunan segelintir keluarga perajin. Pada Desember 2023, UNESCO menetapkan seni tiup kaca tradisional Suriah ke dalam Daftar Warisan Budaya Takbenda yang Memerlukan Pelindungan Mendesak.\n\nProsesnya dimulai dengan mendaur ulang pecahan kaca bekas yang dilebur dalam tungku batu bata bersuhu di atas seribu derajat Celsius, kadang diberi oksida mineral agar menghasilkan warna biru kobalt, hijau zamrud, atau kuning madu. Perajin mengambil gumpalan kaca pijar di ujung pipa besi panjang, meniupnya perlahan hingga membentuk rongga, lalu membentuk bibir gelas, vas, dan lampu gantung menggunakan penjepit logam.\n\nKarya yang telah dingin dapat dihiasi motif lukis tangan atau ukiran halus sebagai cerminan keterampilan artisan Damaskus yang berharga.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "Traditional Syrian glassblowing melts recycled glass shards in brick kilns and shapes vessels by blowing air through hollow iron pipes."
     },
     {
       "id": "frasa",
       "title": "Berterima kasih setelah bertanya",
-      "body": "Jika seseorang menjelaskan cara membaca motif atau menunjukkan arah di pasar, gunakan shukran sebagai ucapan terima kasih. Panduan untuk pendidik Vancouver memasangkan tulisan Arab itu dengan arti dan cara membacanya.",
+      "body": "Dialek Arab Suriah (Syam) dikenal sangat merdu, hangat, dan mudah dipahami di seluruh penjuru Timur Tengah berkat kuatnya tradisi sastra dan keramahan warga Damaskus. Panduan pendidik terbitan Vancouver School Board memasangkan tulisan Arab “Shukran” (شكراً) sebagai ungkapan terima kasih utama yang patut segera diucapkan setelah seseorang menunjukkan lorong Souk al-Hamidiyah atau menjelaskan motif gelas kaca tiup tangan.\n\nUntuk membuka obrolan sehari-hari dengan ramah di pasar maupun kedai, ucapkan “Marhaba” (مرحبا, halo) atau “Ṣabāḥ el-kheyr” (selamat pagi). Tuan rumah atau pedagang di Damaskus biasanya membalas dengan hangat “Ahlan wa sahlan” (selamat datang) ataupun “Afwan” (sama-sama).\n\nKetika hendak meminta perhatian sebelum bertanya arah atau harga kain brokat Damaskus dan kaca hias di souk, awali dengan “Law samaḥt” (permisi) lalu lanjutkan “Addēsh hād?” (قديش هاد؟, berapa harga ini?).",
+      "sourceId": "s4",
+      "sourceName": "Vancouver School Board Educator Guide",
       "sourceUrl": "https://media.vsb.bc.ca/docs/758c406d-7f21-4a8f-b7f7-b94cc559a502_Syrian%20Refugees%20-%20A%20Guide%20for%20Educators%20%28PowerPoint%20Without%20Sound%20-%20June%2028%29_1.pdf#page=31",
-      "sourceName": "Vancouver School Board",
+      "sourceQuote": "شكراً (Shukran) means Thank you in Syrian Arabic.",
       "phrase": {
         "script": "شكراً",
         "reading": "Shukran",
         "meaning": "Terima kasih",
-        "lang": "ar-SY"
+        "useWhen": "Berterima kasih setelah dijelaskan motif kerajinan atau ditunjukkan arah.",
+        "lang": "ar-SY",
+        "readingLang": "ar-Latn-SY",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s4"
       }
     }
   ],
@@ -67,7 +141,8 @@
       "src": "/landing/profile/photos/SYR/umayyad.webp",
       "width": 960,
       "height": 720,
-      "modification": "Lebar 960 px, dikonversi ke WebP"
+      "modification": "Lebar 960 px, dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "alt": "Serambi lengkung dan tanaman berbunga di halaman berpola batu",
@@ -78,9 +153,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "chapter": "tempat",
       "src": "/landing/profile/photos/SYR/azem.webp",
-      "width": 810,
-      "height": 810,
-      "modification": "Lebar 810 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 1200,
+      "modification": "Lebar 810 px, dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "alt": "Seorang perajin meniup pipa logam dengan kaca berpijar di ujungnya",
@@ -91,22 +167,100 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "chapter": "budaya",
       "src": "/landing/profile/photos/SYR/glassblower.webp",
-      "width": 900,
-      "height": 675,
-      "modification": "Lebar 900 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 900,
+      "modification": "Lebar 900 px, dikonversi ke WebP",
+      "role": "chapter"
     },
     {
-      "alt": "Dua orang mendorong muatan berbungkus putih melewati lorong pasar",
-      "caption": "Aktivitas di Souk al-Hamidiyah, Damaskus",
-      "author": "Martijn.Munneke",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Souq_al-Hamidiyya_(2957712899).jpg",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "alt": "Lorong beratap besi yang ramai pedagang di Souq Al-Hamidiyah, Damaskus",
+      "caption": "Lorong Souq Al-Hamidiyah, Damaskus",
+      "author": "Bernard Gagnon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Hamidiyah_Souq_02.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "chapter": "frasa",
       "src": "/landing/profile/photos/SYR/syria-souk.webp",
-      "width": 330,
-      "height": 247,
-      "modification": "Lebar 330 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 900,
+      "modification": "Ukuran disesuaikan ke 1200x900 px dan dikonversi ke WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "LBN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "TUR",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Syrian Arab Republic",
+      "url": "https://data.un.org/legacy/en/iso/sy.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Ancient City of Damascus",
+      "url": "https://whc.unesco.org/en/list/20",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional Syrian Glassblowing",
+      "url": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Vancouver School Board — Guide for Educators (Syrian Arabic Phrases)",
+      "url": "https://media.vsb.bc.ca/docs/758c406d-7f21-4a8f-b7f7-b94cc559a502_Syrian%20Refugees%20-%20A%20Guide%20for%20Educators%20%28PowerPoint%20Without%20Sound%20-%20June%2028%29_1.pdf#page=31",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Syrian Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Syrian_Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNESCO Observatory of Syrian Cultural Heritage",
+      "url": "https://en.unesco.org/syrian-observatory/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/sy",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

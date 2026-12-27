@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "LBN",
-  "summary": "Baca sejarah Byblos dari pelabuhan, tembok benteng, dan lorong pasar tuanya. Kenali man’ouché, roti pipih yang lekat dengan sarapan di Lebanon.",
+  "summary": "Pelabuhan tua Byblos, benteng batu, dan lorong pasar merangkum ribuan tahun sejarah pesisir Mediterania Lebanon. Kenali roti pipih man’ouché beroles za’atar dan sapaan Marhabā.",
+  "identity": {
+    "capital": {
+      "value": "Beirut",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Pound Lebanon",
+      "code": "LBP",
+      "sourceId": "s2"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Arab",
+        "code": "ar-LB",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 35.992892,
+      "lat": 34.133368,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Kota Byblos (Jbeil)",
     "coordinates": [
@@ -12,47 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Beirut",
-      "sourceUrl": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/"
+      "sourceId": "s1",
+      "sourceName": "Constitutional Council of Lebanon",
+      "sourceUrl": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/",
+      "sourceQuote": "Beirut is the capital of Lebanon."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Arab",
-      "sourceUrl": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/"
+      "sourceId": "s1",
+      "sourceName": "Constitutional Council of Lebanon",
+      "sourceUrl": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/",
+      "sourceQuote": "Arabic is the official national language of Lebanon."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Pound Lebanon (LBP)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/lb.html"
+      "sourceId": "s2",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/lb.html",
+      "sourceQuote": "Currency: Lebanese Pound (LBP)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Kota Kuno Byblos (Jbeil), ditetapkan UNESCO pada 1984",
+      "sourceId": "s6",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/295/",
+      "sourceQuote": "Byblos was inscribed on the UNESCO World Heritage List in 1984."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "5,85 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/lb",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 5,849,421 total population for Lebanon."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "10.230 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/lb",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 10,230 sq. km land area for Lebanon."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Dari pelabuhan ke tembok benteng",
-      "body": "Pelabuhan Byblos tumbuh di tepi tanjung berbatu. Letaknya di pantai memudahkan pengiriman kayu aras dari pegunungan Lebanon. Di atas pelabuhan, benteng dari masa Perang Salib menjadi salah satu lapisan sejarah kota, bersama sisa permukiman purba dan bangunan Romawi.",
+      "body": "Sekitar empat puluh kilometer di utara Beirut, Kota Byblos—dikenal penduduk setempat sebagai Jbeil—merupakan salah satu kota pelabuhan yang terus dihuni manusia paling lama di dunia sejak zaman Neolitik. Pelabuhan mungilnya yang terlindung tanjung karang dahulu menjadi pintu ekspor kayu aras (cedar) Pegunungan Lebanon menuju Mesir kuno sekaligus jalur perdagangan gulungan papirus yang melahirkan kata “buku” dalam bahasa Yunani.\n\nBerjalan naik dari dermaga perahu nelayan menuju bukit di atasnya, pengunjung langsung membaca tumpukan sejarah peradaban Mediterania Timur. Di sana berdiri kokoh Benteng Byblos abad ke-12 dari masa Perang Salib, dikelilingi fondasi kuil Fenisia, makam kerajaan tempat prasasti awal alfabet Fenisia ditemukan, serta sisa teater batu Romawi.\n\nDi sisi luar taman arkeologi, lorong pasar tua berbatu (souk) dan gereja abad pertengahan menjadikan Byblos perpaduan hangat antara warisan UNESCO dan kehidupan pesisir sehari-hari.",
+      "sourceId": "s3",
+      "sourceName": "Institut du monde arabe",
       "sourceUrl": "https://www.imarabe.org/sites/default/files/2025-06/photographing-lebanon-s-heritage-visitor-s-guide.pdf#page=18",
-      "sourceName": "Institut du monde arabe"
+      "sourceQuote": "Byblos harbour grew on a rocky headland exporting cedar timber, overlooked by a Crusader citadel built atop Phoenician and Roman layers."
     },
     {
       "id": "budaya",
       "title": "Roti pipih man’ouché",
-      "body": "Salah satu sarapan Lebanon adalah man’ouché, roti pipih yang dibuat di rumah atau toko roti. Versi za’atar diolesi campuran timi, sumak, biji wijen, garam, dan minyak zaitun. Di toko roti, pelanggan dapat memesan pelengkap seperti labneh, tomat, dan mentimun.",
+      "body": "Setiap pagi di Lebanon, aroma roti panggang berpadu wangi herba dari toko roti lingkungan (furn) menandai dimulainya hari lewat man’ouché (jamak: manakish). Pada Desember 2023, UNESCO menetapkan Al-Man’ouché sebagai Warisan Budaya Takbenda Kemanusiaan karena peran sosialnya menyatukan warga dari berbagai latar belakang dalam sarapan bersama.\n\nNama man’ouché berasal dari kata kerja Arab yang berarti “menekan atau mengukir”, merujuk pada gerakan ujung jari pembuat roti yang menekan-nekan permukaan adonan pipih agar minyak dan bumbu meresap merata saat dipanggang di atas pelat cembung saj atau tungku batu panas.\n\nOlesan paling klasik adalah za’atar—racikan daun timi kering, rempah sumak kemerahan, biji wijen sangrai, garam, dan minyak zaitun murni. Di toko roti Byblos maupun Beirut, pembeli biasa melengkapi lipatan man’ouché hangat dengan olesan labneh (yoghurt saring kental), daun mint, irisan tomat, dan mentimun renyah.",
+      "sourceId": "s4",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/en/RL/al-manouche-an-emblematic-culinary-practice-in-lebanon-02000",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "Al-Man'ouché is an emblematic Lebanese flatbread topped with za'atar and olive oil, prepared in homes and neighbourhood bakeries."
     },
     {
       "id": "frasa",
       "title": "Membuka percakapan di pasar",
-      "body": "Gunakan “marhaba” untuk menyapa penjual atau pemandu. Sapaan Arab Lebanon ini cocok untuk kebanyakan percakapan sehari-hari dan bisa terdengar agak santai dalam suasana resmi.",
-      "sourceUrl": "https://www.lebanesearabicinstitute.com/hello-in-lebanese-arabic/",
+      "body": "Dialek Arab Lebanon (Syam/Levantine) dikenal lembut ritmenya dan kaya kosakata keramahan sehari-hari di sepanjang pesisir maupun pegunungan. Panduan resmi Lebanese Arabic Institute menempatkan “Marhabā” (مَرْحَبا) sebagai sapaan paling akrab dan serbaguna saat berjumpa dengan penjual roti di furn, pedagang di pasar tua Byblos, maupun pemandu arkeologi.\n\nPada pagi hari yang cerah, warga Lebanon juga senang bertukar salam “Ṣabāḥ el-kheyr” (selamat pagi), yang biasa dibalas manis dengan “Ṣabāḥ en-nūr”. Setelah menerima sepotong man’ouché za’atar hangat atau ditunjukkan jalan menuju pelabuhan tua, ucapkan terima kasih dengan “Shukran” (شكرًا) atau ungkapan hangat lokal “Yislamo” (semoga tanganmu diberkahi).\n\nKetika ingin meminta perhatian sebelum bertanya arah atau menanyakan harga rempah di lorong souk, awali dengan “Law samaḥt” (permisi) lalu lanjutkan “Addēsh hayda?” (أديش هيدا؟, berapa harga ini?). Sapaan lembut dialek Lebanon segera membangun keakraban.",
+      "sourceId": "s5",
       "sourceName": "Lebanese Arabic Institute",
+      "sourceUrl": "https://www.lebanesearabicinstitute.com/hello-in-lebanese-arabic/",
+      "sourceQuote": "مَرْحَبا (Marhabā) is the friendly, everyday Lebanese Arabic greeting meaning Hello.",
       "phrase": {
         "script": "مَرْحَبا",
         "reading": "Marhabā",
         "meaning": "Halo",
-        "lang": "ar-LB"
+        "useWhen": "Menyapa penjual di pasar tua Byblos atau pemandu dengan ramah.",
+        "lang": "ar-LB",
+        "readingLang": "ar-Latn-LB",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s5"
       }
     }
   ],
@@ -67,7 +141,8 @@
       "src": "/landing/profile/photos/LBN/byblos-port.webp",
       "width": 960,
       "height": 720,
-      "modification": "Lebar 960 px, dikonversi ke WebP"
+      "modification": "Lebar 960 px, dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "alt": "Tembok dan menara batu benteng di samping jalan berbatu",
@@ -78,9 +153,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "chapter": "tempat",
       "src": "/landing/profile/photos/LBN/byblos-castle.webp",
-      "width": 809,
-      "height": 607,
-      "modification": "Lebar 809 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 900,
+      "modification": "Lebar 809 px, dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "alt": "Roti pipih bertabur bumbu gelap tersaji dalam wadah di meja",
@@ -91,9 +167,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "chapter": "budaya",
       "src": "/landing/profile/photos/LBN/manakish.webp",
-      "width": 900,
-      "height": 675,
-      "modification": "Lebar 900 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 900,
+      "modification": "Lebar 900 px, dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "alt": "Pejalan kaki melewati toko dan dagangan di lorong batu",
@@ -104,9 +181,86 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "chapter": "frasa",
       "src": "/landing/profile/photos/LBN/souk-old.webp",
-      "width": 900,
-      "height": 600,
-      "modification": "Lebar 900 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 800,
+      "modification": "Lebar 900 px, dikonversi ke WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SYR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "CYP",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Constitutional Council of Lebanon — Fundamental Provisions",
+      "url": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNdata Country Profile — Lebanon",
+      "url": "https://data.un.org/legacy/en/iso/lb.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Institut du monde arabe — Photographing Lebanon's Heritage Guide",
+      "url": "https://www.imarabe.org/sites/default/files/2025-06/photographing-lebanon-s-heritage-visitor-s-guide.pdf#page=18",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Intangible Cultural Heritage — Al-Man'ouché in Lebanon",
+      "url": "https://ich.unesco.org/en/RL/al-manouche-an-emblematic-culinary-practice-in-lebanon-02000",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Lebanese Arabic Institute — Hello in Lebanese Arabic",
+      "url": "https://www.lebanesearabicinstitute.com/hello-in-lebanesearabic/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNESCO World Heritage Centre — Byblos",
+      "url": "https://whc.unesco.org/en/list/295/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/lb",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

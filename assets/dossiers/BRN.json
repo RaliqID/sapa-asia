@@ -1,0 +1,1059 @@
+{
+  "schemaVersion": 1,
+  "id": "BRN",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Brunei Tourism — Mini Guide to Brunei Darussalam",
+      "url": "https://www.bruneitourism.com/wp-content/uploads/2025/03/Mini-Guide-Brochure_English.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "Brunei Tourism — Useful Tips & Advice",
+      "url": "https://www.bruneitourism.com/useful-tips/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Brunei Tourism — Kampong Ayer",
+      "url": "https://www.bruneitourism.com/places/kampong-ayer/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Brunei Tourism — Kampong Ayer Cultural and Tourism Gallery",
+      "url": "https://www.bruneitourism.com/places/kampong-ayer-cultural-and-tourism-gallery/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Tourism Development Department Brunei — Kampong Ayer Cultural and Tourism Gallery",
+      "url": "https://www.tourism.gov.bn/v2-11-kactg/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Information Department, Prime Minister's Office — Brunei Darussalam In Seconds",
+      "url": "https://www.information.gov.bn/wp-content/uploads/2026/04/Brunei_In_Seconds_2018.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "Brunei Darussalam Central Bank — Currency Security Features",
+      "url": "https://www.bdcb.gov.bn/currency/security-features",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d8",
+      "name": "Department of Economic Planning and Statistics (DEPS) — Population",
+      "url": "https://www.deps.gov.bn/population-social-statistics/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "BRN-ms-01",
+      "script": "Selamat pagi",
+      "reading": "Selamat pagi",
+      "meaning": "Sapaan pagi hari",
+      "useWhen": "Menyapa pengemudi teksi air atau penjual pada pagi hari.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Good morning Selamat pagi"
+    },
+    {
+      "id": "BRN-ms-02",
+      "script": "Selamat petang",
+      "reading": "Selamat petang",
+      "meaning": "Sapaan sore hari",
+      "useWhen": "Menyapa warga pada sore hari.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Good afternoon Selamat petang"
+    },
+    {
+      "id": "BRN-ms-03",
+      "script": "Selamat malam",
+      "reading": "Selamat malam",
+      "meaning": "Sapaan malam hari",
+      "useWhen": "Menyapa warga saat malam hari.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Goodnight Selamat malam"
+    },
+    {
+      "id": "BRN-ms-04",
+      "script": "Terima kasih",
+      "reading": "Terima kasih",
+      "meaning": "Ungkapan terima kasih",
+      "useWhen": "Setelah dibantu atau menerima sesuatu.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Thank you Terima kasih"
+    },
+    {
+      "id": "BRN-ms-05",
+      "script": "Sama-sama",
+      "reading": "Sama-sama",
+      "meaning": "Sama-sama",
+      "useWhen": "Menjawab ucapan terima kasih.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "You're welcome Sama-sama"
+    },
+    {
+      "id": "BRN-ms-06",
+      "script": "Maafkan saya",
+      "reading": "Maafkan saya",
+      "meaning": "Permisi atau minta maaf",
+      "useWhen": "Menarik perhatian atau mengakui kesalahan kecil.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Excuse me Maafkan saya"
+    },
+    {
+      "id": "BRN-ms-07",
+      "script": "Belok ke kanan",
+      "reading": "Belok ke kanan",
+      "meaning": "Belok ke kanan",
+      "useWhen": "Menanyakan atau memberi petunjuk arah.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Turn right Belok ke kanan"
+    },
+    {
+      "id": "BRN-ms-08",
+      "script": "Jalan terus",
+      "reading": "Jalan terus",
+      "meaning": "Jalan lurus terus",
+      "useWhen": "Diminta pengemudi atau petugas untuk terus lurus.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Go straight Jalan terus"
+    },
+    {
+      "id": "BRN-ms-09",
+      "script": "Berapa?",
+      "reading": "Berapa?",
+      "meaning": "Berapa harganya?",
+      "useWhen": "Menanyakan harga di pasar atau kedai.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "How much? Berapa?"
+    },
+    {
+      "id": "BRN-ms-10",
+      "script": "Di mana tandas?",
+      "reading": "Di mana tandas?",
+      "meaning": "Di mana kamar kecil?",
+      "useWhen": "Saat mendesak mencari tandas di tempat umum.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "Di mana tandas?"
+    },
+    {
+      "id": "BRN-ms-11",
+      "script": "Saya mahu pergi ke...",
+      "reading": "Saya mahu pergi ke...",
+      "meaning": "Saya ingin pergi ke...",
+      "useWhen": "Menyampaikan tujuan kepada pengemudi teksi air.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "I want to go to ... Saya mahu pergi ke..."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "BRN.etq.01",
+      "situation": "Memasuki masjid sebagai pengunjung.",
+      "do": "Kenakan pakaian tertutup; perempuan menutup kepala, bahu, dan lutut.",
+      "dont": "Masuk ke masjid dengan pakaian terbuka.",
+      "category": "ibadah",
+      "sourceId": "d1",
+      "sourceQuote": "Women should cover their heads, shoulders, and knees, and some mosques provide robes and shawls to help visitors meet these standards."
+    },
+    {
+      "id": "BRN.etq.02",
+      "situation": "Berada di dalam masjid.",
+      "do": "Lepas alas kaki dan hindari melintas di depan orang yang sedang salat.",
+      "dont": "Memakai alas kaki atau menyentuh Al-Quran tanpa izin.",
+      "category": "ibadah",
+      "sourceId": "d1",
+      "sourceQuote": "It's customary to remove shoes before entering, and visitors should avoid passing in front of people who are praying or touching the Al-Quran."
+    },
+    {
+      "id": "BRN.etq.03",
+      "situation": "Bertemu kenalan lawan jenis.",
+      "do": "Tunggu sampai lawan bicara menawarkan tangan lebih dulu.",
+      "dont": "Menyodorkan tangan kepada lawan jenis yang belum menawarkannya.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "DON'T SHAKE HANDS with members of the opposite sex, unless offered first by the other person."
+    },
+    {
+      "id": "BRN.etq.04",
+      "situation": "Memotret di area masjid.",
+      "do": "Minta izin lebih dulu sebelum memotret.",
+      "dont": "Memotret jemaah atau bangunan ibadah tanpa izin.",
+      "category": "foto",
+      "sourceId": "d1",
+      "sourceQuote": "Photography is usually permitted, but visitors should ask for permission, especially in mosques."
+    },
+    {
+      "id": "BRN.etq.05",
+      "situation": "Makan siang di tempat umum saat Ramadan.",
+      "do": "Ikuti aturan takeaway atau delivery yang berlaku selama bulan puasa.",
+      "dont": "Makan di tempat umum pada siang hari Ramadan.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "restaurants only allow food takeaway or delivery at all times during the period of fasting"
+    },
+    {
+      "id": "BRN.etq.06",
+      "situation": "Mendengar azan atau saat salat Jumat.",
+      "do": "Jaga suara dan hormati waktu salat Jumat.",
+      "dont": "Membuat kebisingan saat azan berkumandang.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "DON'T MAKE LOUD NOISES when you hear the azan or the Muslim call to prayer."
+    },
+    {
+      "id": "BRN.etq.07",
+      "situation": "Membawa alkohol sebagai pendatang non-Muslim.",
+      "do": "Simpan hanya di area privat dan patuhi batas impor.",
+      "dont": "Mengonsumsi alkohol di tempat umum.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Alcohol consumption is only allowed in private areas, such as in hotel rooms, or place of residence of the importer."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Kampong Ayer",
+      "script": "Kampong Ayer",
+      "reading": "Kampong Ayer",
+      "meaning": "Permukiman air di atas Sungai Brunei",
+      "note": "Salah satu permukiman air terbesar di Asia Tenggara.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Sungai Brunei",
+      "script": "Sungai Brunei",
+      "reading": "Sungai Brunei",
+      "meaning": "Sungai yang mengalir di Bandar Seri Begawan",
+      "note": "Dilewati perahu menuju Kampong Ayer.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "rumah panggung",
+      "script": "rumah panggung",
+      "reading": "rumah panggung",
+      "meaning": "Rumah yang berdiri di atas tiang",
+      "note": "Membentuk hamparan permukiman Kampong Ayer.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "teksi air",
+      "script": "teksi air",
+      "reading": "teksi air",
+      "meaning": "Perahu penyeberang di Sungai Brunei",
+      "note": "Dipakai menuju perkampungan air.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Bandar Seri Begawan",
+      "script": "Bandar Seri Begawan",
+      "reading": "Bandar Seri Begawan",
+      "meaning": "Ibu kota Brunei Darussalam",
+      "note": "Terletak di Distrik Brunei-Muara.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Kampong Ayer Cultural and Tourism Gallery",
+      "script": "Kampong Ayer Cultural and Tourism Gallery",
+      "reading": "Kampong Ayer Cultural and Tourism Gallery",
+      "meaning": "Galeri kebudayaan di Kampong Ayer",
+      "note": "Dibuka pada 2009 di jantung kampung air.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "artefak",
+      "script": "artefak",
+      "reading": "artefak",
+      "meaning": "Benda pameran bersejarah di galeri",
+      "note": "Ditampilkan bersama foto dan pameran sejarah.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "kerajinan tangan",
+      "script": "kerajinan tangan",
+      "reading": "kerajinan tangan",
+      "meaning": "Keterampilan membuat barang dengan tangan",
+      "note": "Bagian dari tradisi tepi sungai yang dipamerkan.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "pameran",
+      "script": "pameran",
+      "reading": "pameran",
+      "meaning": "Tampilan koleksi di ruang galeri",
+      "note": "Menguraikan sejarah permukiman terapung.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Selamat pagi",
+      "script": "Selamat pagi",
+      "reading": "Selamat pagi",
+      "meaning": "Sapaan pagi hari",
+      "note": "Pasangan sumber: Good morning.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Terima kasih",
+      "script": "Terima kasih",
+      "reading": "Terima kasih",
+      "meaning": "Ungkapan terima kasih",
+      "note": "Pasangan sumber: Thank you.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Berapa?",
+      "script": "Berapa?",
+      "reading": "Berapa?",
+      "meaning": "Pertanyaan tentang harga",
+      "note": "Pasangan sumber: How much?.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Di mana tandas?",
+      "script": "Di mana tandas?",
+      "reading": "Di mana tandas?",
+      "meaning": "Pertanyaan letak kamar kecil",
+      "note": "Berguna saat mendesak di tempat umum.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "BRN.listen.01",
+        "script": "Selamat pagi",
+        "reading": "Selamat pagi",
+        "meaning": "Sapaan pagi hari",
+        "lang": "ms-BN",
+        "prompt": "Ungkapan mana yang berarti sapaan pagi hari?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Selamat pagi",
+            "reading": "Selamat pagi"
+          },
+          {
+            "id": "b",
+            "text": "Selamat malam",
+            "reading": "Selamat malam"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Mini Guide Brunei Tourism memasangkan Good morning dengan Selamat pagi.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BRN.listen.02",
+        "script": "Selamat petang",
+        "reading": "Selamat petang",
+        "meaning": "Sapaan sore hari",
+        "lang": "ms-BN",
+        "prompt": "Ungkapan mana yang berarti sapaan sore hari?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Selamat pagi",
+            "reading": "Selamat pagi"
+          },
+          {
+            "id": "b",
+            "text": "Selamat petang",
+            "reading": "Selamat petang"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Mini Guide Brunei Tourism memasangkan Good afternoon dengan Selamat petang.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BRN.listen.03",
+        "script": "Terima kasih",
+        "reading": "Terima kasih",
+        "meaning": "Ungkapan terima kasih",
+        "lang": "ms-BN",
+        "prompt": "Ungkapan mana yang berarti terima kasih?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Terima kasih",
+            "reading": "Terima kasih"
+          },
+          {
+            "id": "b",
+            "text": "Maafkan saya",
+            "reading": "Maafkan saya"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Mini Guide Brunei Tourism memasangkan Thank you dengan Terima kasih.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BRN.listen.04",
+        "script": "Maafkan saya",
+        "reading": "Maafkan saya",
+        "meaning": "Permisi atau minta maaf",
+        "lang": "ms-BN",
+        "prompt": "Ungkapan mana untuk meminta perhatian atau maaf?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sama-sama",
+            "reading": "Sama-sama"
+          },
+          {
+            "id": "b",
+            "text": "Maafkan saya",
+            "reading": "Maafkan saya"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Mini Guide Brunei Tourism memasangkan Excuse me dengan Maafkan saya.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BRN.listen.05",
+        "script": "Belok ke kanan",
+        "reading": "Belok ke kanan",
+        "meaning": "Belok ke kanan",
+        "lang": "ms-BN",
+        "prompt": "Ungkapan mana yang berarti belok ke kanan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Belok ke kanan",
+            "reading": "Belok ke kanan"
+          },
+          {
+            "id": "b",
+            "text": "Jalan terus",
+            "reading": "Jalan terus"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Mini Guide Brunei Tourism memasangkan Turn right dengan Belok ke kanan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BRN.listen.06",
+        "script": "Berapa?",
+        "reading": "Berapa?",
+        "meaning": "Berapa harganya?",
+        "lang": "ms-BN",
+        "prompt": "Ungkapan mana untuk menanyakan harga?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Di mana tandas?",
+            "reading": "Di mana tandas?"
+          },
+          {
+            "id": "b",
+            "text": "Berapa?",
+            "reading": "Berapa?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Mini Guide Brunei Tourism memasangkan How much? dengan Berapa?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BRN.listen.07",
+        "script": "Di mana tandas?",
+        "reading": "Di mana tandas?",
+        "meaning": "Di mana kamar kecil?",
+        "lang": "ms-BN",
+        "prompt": "Ungkapan mana untuk menanyakan letak kamar kecil?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Di mana tandas?",
+            "reading": "Di mana tandas?"
+          },
+          {
+            "id": "b",
+            "text": "Saya mahu pergi ke...",
+            "reading": "Saya mahu pergi ke..."
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Mini Guide Brunei Tourism memasangkan Where is the toilet? dengan Di mana tandas?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BRN.listen.08",
+        "script": "Saya mahu pergi ke...",
+        "reading": "Saya mahu pergi ke...",
+        "meaning": "Saya ingin pergi ke...",
+        "lang": "ms-BN",
+        "prompt": "Ungkapan mana untuk menyebut tujuan perjalanan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Terima kasih",
+            "reading": "Terima kasih"
+          },
+          {
+            "id": "b",
+            "text": "Saya mahu pergi ke...",
+            "reading": "Saya mahu pergi ke..."
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Mini Guide Brunei Tourism memasangkan I want to go to ... dengan Saya mahu pergi ke...",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "BRN.build.01",
+        "meaning": "Selamat pagi, terima kasih.",
+        "speakText": "Selamat pagi, terima kasih.",
+        "speakLang": "ms-BN",
+        "answerOrder": [
+          "Selamat pagi,",
+          "terima",
+          "kasih."
+        ],
+        "tiles": [
+          {
+            "id": "BRN.build.01.t1",
+            "text": "terima",
+            "gloss": "terima"
+          },
+          {
+            "id": "BRN.build.01.t2",
+            "text": "kasih.",
+            "gloss": "kasih"
+          },
+          {
+            "id": "BRN.build.01.t3",
+            "text": "Selamat pagi,",
+            "gloss": "selamat pagi,"
+          }
+        ]
+      },
+      {
+        "id": "BRN.build.02",
+        "meaning": "Saya ingin pergi ke bandar.",
+        "speakText": "Saya mahu pergi ke bandar.",
+        "speakLang": "ms-BN",
+        "answerOrder": [
+          "Saya",
+          "mahu pergi",
+          "ke bandar."
+        ],
+        "tiles": [
+          {
+            "id": "BRN.build.02.t1",
+            "text": "mahu pergi",
+            "gloss": "ingin pergi"
+          },
+          {
+            "id": "BRN.build.02.t2",
+            "text": "ke bandar.",
+            "gloss": "ke kota"
+          },
+          {
+            "id": "BRN.build.02.t3",
+            "text": "Saya",
+            "gloss": "saya"
+          }
+        ]
+      },
+      {
+        "id": "BRN.build.03",
+        "meaning": "Permisi, di mana kamar kecil?",
+        "speakText": "Maafkan saya, di mana tandas?",
+        "speakLang": "ms-BN",
+        "answerOrder": [
+          "Maafkan saya,",
+          "di mana",
+          "tandas?"
+        ],
+        "tiles": [
+          {
+            "id": "BRN.build.03.t1",
+            "text": "di mana",
+            "gloss": "di mana"
+          },
+          {
+            "id": "BRN.build.03.t2",
+            "text": "tandas?",
+            "gloss": "kamar kecil"
+          },
+          {
+            "id": "BRN.build.03.t3",
+            "text": "Maafkan saya,",
+            "gloss": "permisi,"
+          }
+        ]
+      },
+      {
+        "id": "BRN.build.04",
+        "meaning": "Belok ke kanan, jalan terus.",
+        "speakText": "Belok ke kanan, jalan terus.",
+        "speakLang": "ms-BN",
+        "answerOrder": [
+          "Belok ke kanan,",
+          "jalan",
+          "terus."
+        ],
+        "tiles": [
+          {
+            "id": "BRN.build.04.t1",
+            "text": "jalan",
+            "gloss": "jalan"
+          },
+          {
+            "id": "BRN.build.04.t2",
+            "text": "Belok ke kanan,",
+            "gloss": "belok ke kanan,"
+          },
+          {
+            "id": "BRN.build.04.t3",
+            "text": "terus.",
+            "gloss": "terus."
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "BRN.dlg.01",
+        "setting": "Pasar Tamu Kianggeh, Bandar Seri Begawan",
+        "npcName": "Penjual di Pasar Tamu",
+        "lead": "Sapa penjual pada pagi hari, tanyakan harga, lalu berterima kasih.",
+        "turns": [
+          {
+            "npcLine": "Selamat pagi! Ada yang ingin dibeli?",
+            "hint": "Balas sapaan pagi sebelum bertanya.",
+            "choices": [
+              {
+                "label": "“Selamat pagi. Berapa?”",
+                "correct": true,
+                "npcReply": "Penjual menyebut harga hasil bumi di mejanya."
+              },
+              {
+                "label": "“Di mana tandas?”",
+                "correct": false,
+                "npcReply": "Balas “Selamat pagi” lalu tanyakan harga dengan “Berapa?”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini sayur segar dari petani tempatan.",
+            "hint": "Hargai penjelasan penjual.",
+            "choices": [
+              {
+                "label": "“Terima kasih.”",
+                "correct": true,
+                "npcReply": "Penjual tersenyum dan berkata “Sama-sama”."
+              },
+              {
+                "label": "Pergi tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Ucapkan “Terima kasih” setelah penjual menjelaskan barangnya."
+              }
+            ]
+          },
+          {
+            "npcLine": "Mau tambah lagi?",
+            "hint": "Tutup percakapan dengan sopan.",
+            "choices": [
+              {
+                "label": "“Tidak, terima kasih.”",
+                "correct": true,
+                "npcReply": "Penjual mengangguk dan melayani pembeli berikutnya."
+              },
+              {
+                "label": "“Belok ke kanan.”",
+                "correct": false,
+                "npcReply": "Jawab tawaran dengan “Tidak, terima kasih.”"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BRN.dlg.02",
+        "setting": "Jeti teksi air di Sungai Brunei",
+        "npcName": "Pengemudi Teksi Air",
+        "lead": "Sapa pengemudi, sebutkan tujuan ke Kampong Ayer, lalu berterima kasih setelah tiba.",
+        "turns": [
+          {
+            "npcLine": "Selamat petang! Hendak ke mana?",
+            "hint": "Balas sapaan lalu sebutkan tujuan.",
+            "choices": [
+              {
+                "label": "“Selamat petang. Saya mahu pergi ke Kampong Ayer.”",
+                "correct": true,
+                "npcReply": "Pengemudi mempersilakan Nara naik perahu."
+              },
+              {
+                "label": "“Berapa?”",
+                "correct": false,
+                "npcReply": "Balas sapaan dulu lalu sebutkan tujuan dengan “Saya mahu pergi ke...”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Perahu akan menyeberang sebentar lagi.",
+            "hint": "Minta konfirmasi arah dengan sopan.",
+            "choices": [
+              {
+                "label": "“Maafkan saya, jalan terus ke jeti itu?”",
+                "correct": true,
+                "npcReply": "Pengemudi mengiyakan dan mengarahkan perahu."
+              },
+              {
+                "label": "“Di mana tandas?”",
+                "correct": false,
+                "npcReply": "Tanyakan arah dengan “Belok ke kanan” atau “Jalan terus”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kita sudah tiba di Kampong Ayer.",
+            "hint": "Berterima kasih sebelum turun.",
+            "choices": [
+              {
+                "label": "“Terima kasih!”",
+                "correct": true,
+                "npcReply": "Pengemudi membalas “Sama-sama”."
+              },
+              {
+                "label": "Turun tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Ucapkan “Terima kasih” sebelum turun dari perahu."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Jeti Sungai Brunei",
+        "Titian Kampong Ayer",
+        "Galeri Kampong Ayer"
+      ],
+      "steps": [
+        {
+          "id": "BRN.route.01",
+          "prompt": "Pos 1 · Nara tiba di jeti Sungai Brunei pada pagi hari. Apa langkah pertamanya?",
+          "choices": [
+            {
+              "label": "Menyapa pengemudi dengan “Selamat pagi” lalu menyebut tujuan.",
+              "correct": true,
+              "reply": "Pengemudi mengantar Nara menyeberang ke Kampong Ayer."
+            },
+            {
+              "label": "Langsung melompat ke perahu tanpa menyapa.",
+              "correct": false,
+              "reply": "Sapa pengemudi dengan “Selamat pagi” dan sebut tujuan dengan “Saya mahu pergi ke...”."
+            }
+          ]
+        },
+        {
+          "id": "BRN.route.02",
+          "prompt": "Pos 2 · Di titian kayu, Nara ingin tahu letak kamar kecil.",
+          "choices": [
+            {
+              "label": "“Maafkan saya, di mana tandas?”",
+              "correct": true,
+              "reply": "Warga menunjuk tandas di ujung titian."
+            },
+            {
+              "label": "“Berapa?”",
+              "correct": false,
+              "reply": "Tanyakan letak tandas dengan “Di mana tandas?”."
+            }
+          ]
+        },
+        {
+          "id": "BRN.route.03",
+          "prompt": "Pos 3 · Di depan galeri, Nara bertanya arah ke pintu masuk.",
+          "choices": [
+            {
+              "label": "Mengikuti petunjuk “Belok ke kanan” lalu “Jalan terus”.",
+              "correct": true,
+              "reply": "Nara sampai di pintu masuk galeri."
+            },
+            {
+              "label": "Mengabaikan petunjuk warga.",
+              "correct": false,
+              "reply": "Ikuti petunjuk arah yang diberikan warga."
+            }
+          ]
+        },
+        {
+          "id": "BRN.route.04",
+          "prompt": "Pos 4 · Nara selesai melihat galeri dan berterima kasih kepada penjaga.",
+          "choices": [
+            {
+              "label": "“Terima kasih. Sama-sama.”",
+              "correct": true,
+              "reply": "Nara mendapat cap dan meninggalkan galeri dengan sopan."
+            },
+            {
+              "label": "“Belok ke kiri.”",
+              "correct": false,
+              "reply": "Tutup kunjungan dengan “Terima kasih”."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "BN",
+      "title": "Brunei Darussalam",
+      "city": "Bandar Seri Begawan",
+      "badge": "Brunei Darussalam · Bandar Seri Begawan"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "BRN.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Kampong Ayer"
+      },
+      {
+        "itemId": "BRN.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Sungai Brunei"
+      },
+      {
+        "itemId": "BRN.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "rumah panggung"
+      },
+      {
+        "itemId": "BRN.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "teksi air"
+      },
+      {
+        "itemId": "BRN.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Bandar Seri Begawan"
+      },
+      {
+        "itemId": "BRN.rev.06",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Kampong Ayer"
+      },
+      {
+        "itemId": "BRN.rev.07",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kampong Ayer Cultural and Tourism Gallery"
+      },
+      {
+        "itemId": "BRN.rev.08",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "kerajinan tangan"
+      },
+      {
+        "itemId": "BRN.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "artefak"
+      },
+      {
+        "itemId": "BRN.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "pameran"
+      },
+      {
+        "itemId": "BRN.rev.11",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Kampong Ayer Cultural and Tourism Gallery"
+      },
+      {
+        "itemId": "BRN.rev.12",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "kerajinan tangan"
+      },
+      {
+        "itemId": "BRN.rev.13",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BRN-ms-01"
+      },
+      {
+        "itemId": "BRN.rev.14",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BRN-ms-04"
+      },
+      {
+        "itemId": "BRN.rev.15",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BRN-ms-07"
+      },
+      {
+        "itemId": "BRN.rev.16",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BRN-ms-09"
+      },
+      {
+        "itemId": "BRN.rev.17",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BRN-ms-02"
+      },
+      {
+        "itemId": "BRN.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BRN-ms-11"
+      },
+      {
+        "itemId": "BRN.rev.19",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BRN-ms-10"
+      },
+      {
+        "itemId": "BRN.rev.20",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Selamat pagi"
+      },
+      {
+        "itemId": "BRN.rev.21",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "Terima kasih"
+      },
+      {
+        "itemId": "BRN.rev.22",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BRN-ms-06"
+      },
+      {
+        "itemId": "BRN.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Berapa?"
+      },
+      {
+        "itemId": "BRN.rev.24",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "Di mana tandas?"
+      }
+    ]
+  }
+}

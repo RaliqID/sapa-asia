@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "AZE",
-  "summary": "Dari Menara Qız Qalası, ikuti dinding batu Baku hingga ke istana para penguasa Shirvan. Kenali pola dan teknik tenun karpet Azerbaijan di museum kota.",
+  "summary": "Di Kota Bertembok Baku (Icherisheher), Menara Qız Qalası dan Istana Shirvanshah menjaga jejak tepi Laut Kaspia. Kenali seni tenun karpet Azerbaijan dan sapaan hangat Salam.",
+  "identity": {
+    "capital": {
+      "value": "Baku",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Manat Azerbaijan",
+      "code": "AZN",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Azerbaijan",
+        "code": "az",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 47.210994,
+      "lat": 40.402387,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Kota Bertembok Baku",
     "coordinates": [
@@ -12,46 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Baku",
-      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56"
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56",
+      "sourceQuote": "Azerbaijan capital city: Baku."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
-      "value": "Azerbaijani",
-      "sourceUrl": "https://azerbaijan.travel/useful-vocabulary"
+      "value": "Azerbaijan (Azerbaijani)",
+      "sourceId": "s4",
+      "sourceName": "Azerbaijan Tourism Board",
+      "sourceUrl": "https://azerbaijan.travel/useful-vocabulary",
+      "sourceQuote": "Azerbaijani is the official state language of Azerbaijan."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Manat Azerbaijan (AZN)",
-      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56"
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56",
+      "sourceQuote": "Currency: Azerbaijan Manat (AZN)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Kota Bertembok Baku, Istana Shirvanshah, dan Menara Qız Qalası, UNESCO 2000",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/958/",
+      "sourceQuote": "Walled City of Baku with the Shirvanshah's Palace and Maiden Tower inscribed in 2000."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "10,24 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/az",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 10,243,620 total population for Azerbaijan."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "82.650 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/az",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 82,650 sq. km land area for Azerbaijan."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Menara dan istana di kota bertembok",
-      "body": "Mulailah dari Menara Qız Qalası. UNESCO menempatkan menara yang tampak sekarang pada abad ke-12 dan mencatat adanya struktur yang lebih tua di bawahnya. Di bagian lain kota bertembok, kompleks Istana Shirvanshah dari abad ke-15 mempertemukan halaman, gerbang, dan bangunan batu. Perhatikan lekuk dinding menara lalu bandingkan dengan deret lengkung istana.",
+      "body": "Di tepi barat Laut Kaspia, Kota Tua Bertembok Baku—dikenal warga sebagai Icherisheher—menjadi inti sejarah ibu kota Azerbaijan dengan lapisan budaya Zoroaster, Sasaniyah, Arab, Persia, Shirvani, hingga Utsmani. Dinding batu kapur berwana pasir melingkupi jaringan gang sempit, bekas penginapan kafilah (karavanserai), serta masjid-masjid tua.\n\nSalah satu penanda paling ikoniknya ialah Menara Qız Qalası (Menara Perawan) setinggi hampir tiga puluh meter dengan dinding silinder tebal beralur melingkar. UNESCO mencatat struktur menara yang tampak sekarang berasal dari abad ke-12, berdiri di atas fondasi bangunan yang jauh lebih tua dari abad ke-7 hingga ke-6 SM.\n\nBerjalan menanjak melalui gang batu menuju bagian atas kota bertembok membawa pengunjung ke Istana Shirvanshah abad ke-15—kompleks kediaman penguasa Shirvan lengkap dengan aula paviliun Divankhana, pelataran lengkung batu, dan makam berkubah.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/958/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Icherisheher preserves the 12th-century Maiden Tower built atop earlier foundations and the 15th-century Shirvanshah's Palace."
     },
     {
       "id": "budaya",
       "title": "Membedakan simpul dan silang benang",
-      "body": "Karpet Azerbaijan memakai ragam pola yang khas di wilayah pembuatannya. Untuk permukaan berbulu, penenun membuat simpul di sekeliling benang lungsin. Untuk permukaan rata, pola dibangun dengan menyilangkan benang. Coba perhatikan perbedaan tekstur itu ketika melihat koleksi karpet Baku.",
+      "body": "Seni menenun karpet telah menjadi bagian lekat kehidupan keluarga Azerbaijan selama berabad-abad hingga diakui UNESCO sebagai Warisan Budaya Takbenda pada 2010. Di Baku, sebuah museum khusus berbentuk gulungan karpet raksasa di tepi Laut Kaspia memamerkan ragam sekolah motif daerah—seperti Guba, Shirvan, Baku, Ganja, dan Karabakh.\n\nPengunjung dapat membedakan dua teknik tenun utama dengan menyimak tekstur permukaannya. Pada karpet berbulu empuk (xovlu), penenun mengikat ribuan simpul benang wol pewarna alami satu per satu di sekeliling benang lungsin vertikal lalu memangkasnya rata. Sebaliknya, pada karpet tenun rata tanpa bulu (xovsuz seperti kilim dan sumakh), pola geometris dibangun dengan menyilangkan benang pakan warna-warni secara rapat.\n\nSetiap motif bunga, buta (bentuk tetes air melengkung), hingga burung melambangkan doa kesuburan, perlindungan rumah, dan keharmonisan alam Kaukasus.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/en/RL/traditional-art-of-azerbaijani-carpet-weaving-in-the-republic-of-azerbaijan-00389",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "Azerbaijani carpet weaving includes both knotted pile carpets and flat-woven varieties using regional motifs passed across generations."
     },
     {
       "id": "frasa",
       "title": "Menyapa di awal percakapan",
-      "body": "Ucapan “Salam” berarti “halo” dalam bahasa Azerbaijan. Pakai saat mulai berbicara dengan penjaga museum atau ketika menyapa seseorang sebelum meminta petunjuk jalan.",
-      "sourceUrl": "https://azerbaijan.travel/useful-vocabulary",
+      "body": "Bahasa Azerbaijan termasuk rumpun bahasa Turkik Barat Daya dan ditulis dalam alfabet Latin modern yang mudah dibaca oleh penutur bahasa Indonesia. Panduan kosakata resmi Azerbaijan Tourism Board menempatkan “Salam” sebagai sapaan pertama yang luwes dan hangat untuk membuka percakapan dengan penjaga museum, penenun karpet, maupun tuan rumah.\n\nPada pagi hari di lorong Icherisheher, kamu juga dapat menyapa dengan “Sabahınız xeyir” (selamat pagi). Sesudah dibantu mencari gerbang Istana Shirvanshah atau disuguhi teh hitam dalam gelas ramping berbentuk buah pir (armudu), ucapkan terima kasih dengan “Çox sağ olun” (terima kasih banyak) atau “Təşəkkür edirəm”.\n\nKetika hendak bertanya arah atau menanyakan harga kerajinan karpet kecil di bazar, buka dengan “Bağışlayın” (permisi/maaf) lalu lanjutkan “Bu neçəyədir?” (berapa harga ini?). Sapaan berbahasa Azerbaijan selalu disambut dengan keramahan tulus.",
+      "sourceId": "s4",
       "sourceName": "Azerbaijan Tourism Board",
+      "sourceUrl": "https://azerbaijan.travel/useful-vocabulary",
+      "sourceQuote": "Salam means Hello in Azerbaijani, used politely to open conversations across Baku and regional towns.",
       "phrase": {
         "script": "Salam",
+        "reading": "Salam",
         "meaning": "Halo",
-        "lang": "az"
+        "useWhen": "Membuka percakapan ramah dengan penjaga museum atau warga di Baku.",
+        "lang": "az",
+        "readingLang": "az-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
       }
     }
   ],
@@ -66,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "width": 960,
       "height": 640,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/AZE/baku-palace.webp",
@@ -79,7 +155,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "width": 960,
       "height": 612,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/AZE/baku-carpets.webp",
@@ -90,9 +167,10 @@
       "chapter": "budaya",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Azerbaijani_carpets_in_Museum_of_Azerbaijani_carpet.JPG",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 500,
-      "height": 750,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "width": 1200,
+      "height": 1800,
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/AZE/baku-rooftops.webp",
@@ -104,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "width": 960,
       "height": 720,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "GEO",
+      "sourceId": "sun"
+    },
+    {
+      "id": "ARM",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UN World Statistics Pocketbook 2025 — Azerbaijan",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Walled City of Baku with the Shirvanshah's Palace and Maiden Tower",
+      "url": "https://whc.unesco.org/en/list/958/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional Art of Azerbaijani Carpet Weaving",
+      "url": "https://ich.unesco.org/en/RL/traditional-art-of-azerbaijani-carpet-weaving-in-the-republic-of-azerbaijan-00389",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Azerbaijan Tourism Board — Useful Vocabulary",
+      "url": "https://azerbaijan.travel/useful-vocabulary",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Azerbaijani Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Azerbaijani_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Azerbaijan",
+      "url": "https://data.un.org/legacy/en/iso/az.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/az",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

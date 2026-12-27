@@ -1,0 +1,7 @@
+﻿node --check
+OK exit=0 landing\profile\parity.mjs
+OK exit=0 scripts\audit-profile-parity.mjs
+OK exit=0 landing\test\profile-parity.test.mjs
+OK exit=0 landing\preview.mjs
+OK exit=0 scripts\build-static.mjs
+OK exit=0 landing\test\country-basics.test.mjs

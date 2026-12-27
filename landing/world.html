@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17342b">
-  <meta name="description" content="Jelajahi bentang alam Asia di atlas 3D, buka profil negara, dan coba perjalanan belajar bersama Nara.">
+  <meta name="description" content="Jelajahi bentang alam Asia di atlas 3D, buka profil 48 negara, dan coba perjalanan belajar bersama Nara.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Asia di Atas Awan · Sapa Asia">
+  <meta property="og:description" content="Atlas 3D interaktif 48 negara Asia, bacaan budaya, ruang bahasa, quest, dan Meja Ekspedisi 3D bersama Nara.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2317342b'/%3E%3Ccircle cx='16' cy='16' r='11.2' fill='none' stroke='%23ebad54' stroke-width='1.4'/%3E%3Cpath d='M21.4 10.6 18.2 18.2 10.6 21.4 13.8 13.8 21.4 10.6Z' fill='%23faf4e4'/%3E%3Cpath d='M21.4 10.6 18.2 18.2 16 16 13.8 13.8 21.4 10.6Z' fill='%23ebad54'/%3E%3C/svg%3E">
   <title>Asia di Atas Awan · Sapa Asia</title>
   <link rel="stylesheet" href="./world.css">
   <link rel="stylesheet" href="./holiday-theme.css">
@@ -156,22 +160,73 @@
             <a class="panorama-photo-credits" href="#sumber-visual">Kredit foto</a>
           </nav>
           <div class="chapter-caption chapter-caption--relief">
-            <p class="chapter-label">Bentang alam</p>
+            <div class="relief-card-head">
+              <p class="chapter-label">02 / 03 · Relief</p>
+              <span class="relief-coords">27.9° LU · 86.9° BT</span>
+            </div>
             <h2 id="surface-title">Di kaki Himalaya</h2>
-            <p>Ikuti punggung pegunungan hingga dataran di sisi selatannya.</p>
-            <a class="chapter-link" href="#tujuan">
-              Lihat atlas
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 4v15m-5-5 5 5 5-5"/>
-              </svg>
-            </a>
+            <figure class="relief-media">
+              <img src="./media/regions/himalaya-nepal.webp" alt="Barisan puncak Everest dan Lhotse di pegunungan Himalaya, Nepal" width="960" height="640" loading="lazy" decoding="async">
+              <figcaption>
+                <strong>Everest · 8.848 m</strong>
+                <span>Atap Dunia · Asia Selatan</span>
+              </figcaption>
+            </figure>
+            <div class="relief-scale" aria-label="Legenda ketinggian peta relief">
+              <span class="relief-scale-bar" aria-hidden="true"></span>
+              <div class="relief-scale-labels">
+                <span>Lembah &lt;500 m</span>
+                <span>Dataran 3.000 m</span>
+                <span>Puncak 8.848 m</span>
+              </div>
+            </div>
+            <div class="relief-note">
+              <img class="relief-nara" src="./media/nara-peak.webp" alt="" width="560" height="536" loading="lazy">
+              <p>Ikuti punggung pegunungan dari Nepal dan Bhutan hingga dataran sungai di sisi selatannya.</p>
+            </div>
+            <div class="relief-actions">
+              <a class="chapter-link relief-primary" href="#tujuan">
+                Buka atlas 48 negara
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v15m-5-5 5 5 5-5"/>
+                </svg>
+              </a>
+              <button class="relief-secondary" type="button" data-quick-country="NPL">Intip Nepal</button>
+            </div>
           </div>
           <div class="chapter-caption chapter-caption--atlas">
-            <p class="chapter-label">Atlas negara</p>
+            <div class="atlas-card-head">
+              <p class="chapter-label">03 / 03 · Atlas</p>
+              <span class="atlas-card-meta">48 Negara · 5 Kawasan</span>
+            </div>
             <h2 id="destinations-title">Ke mana dulu?</h2>
-            <p class="atlas-map-copy">Arahkan kursor untuk melihat batas. Pilih negara untuk membuka panel dan profilnya.</p>
-            <p class="atlas-touch-copy">Ketuk daratan untuk memilih negara dan membuka profilnya.</p>
-            <p class="atlas-search-copy">Cari negara untuk membuka panel dan profilnya.</p>
+            <p class="atlas-map-copy">Arahkan kursor ke daratan 3D untuk melihat batas, lalu klik negara mana pun untuk membuka profil lengkapnya.</p>
+            <p class="atlas-touch-copy">Ketuk daratan pada peta untuk memilih negara dan membuka profil lengkapnya.</p>
+            <p class="atlas-search-copy">Cari negara di bawah untuk membuka panel dan profil lengkapnya.</p>
+            <div class="atlas-quick-group" role="group" aria-label="Singgah cepat ke negara perwakilan kawasan">
+              <span class="atlas-quick-label">Singgah cepat</span>
+              <div class="atlas-quick-chips">
+                <button type="button" class="atlas-quick-chip" data-quick-country="IDN">Indonesia</button>
+                <button type="button" class="atlas-quick-chip" data-quick-country="JPN">Jepang</button>
+                <button type="button" class="atlas-quick-chip" data-quick-country="IND">India</button>
+                <button type="button" class="atlas-quick-chip" data-quick-country="UZB">Uzbekistan</button>
+                <button type="button" class="atlas-quick-chip" data-quick-country="TUR">Turki</button>
+              </div>
+            </div>
+            <div class="atlas-nara-tip">
+              <img src="./media/nara-map.webp" alt="" width="560" height="536" loading="lazy">
+              <span>48 profil lengkap dengan foto budaya, etika lokal, dan audio sapaan.</span>
+            </div>
+            <div class="atlas-card-actions">
+              <button class="atlas-card-search" type="button" data-country-open aria-haspopup="dialog" aria-controls="world-country-search">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="10.75" cy="10.75" r="5.75"/>
+                  <path d="m15 15 4.25 4.25"/>
+                </svg>
+                Cari 48 negara
+              </button>
+              <a id="atlas-dashboard-cta" class="atlas-card-dash" href="/masuk">Dashboard 3D</a>
+            </div>
           </div>
         </div>
         <p id="world-status" class="world-status" role="status">Menyiapkan benua 3D…</p>
@@ -408,7 +463,7 @@
                 <div class="desk-art desk-art--journal" data-artifact="journal">
                   <img src="/landing/profile/photos/JPN/nakamise.webp" alt="Lorong Nakamise di Asakusa, Tokyo" width="240" height="160" loading="lazy">
                   <div class="desk-art-copy">
-                    <span class="desk-art-kicker">Contoh halaman · Jepang</span>
+                    <span class="desk-art-kicker">Contoh 1 dari 48 negara · Jepang</span>
                     <strong>すみません</strong>
                     <small>Sumimasen · Permisi sopan sebelum bertanya</small>
                   </div>
@@ -418,7 +473,7 @@
                   <div class="desk-art-head">
                     <img src="./media/nara-wave.webp" alt="Nara, pemandu rute ekspedisi" width="560" height="536" loading="lazy">
                     <div>
-                      <span class="desk-art-kicker">Pemandu rute · Asakusa</span>
+                      <span class="desk-art-kicker">Contoh rute dari 48 negara · Asakusa</span>
                       <strong>Pin emas bergerak mengikuti dialogmu</strong>
                     </div>
                   </div>
@@ -462,9 +517,14 @@
     <section id="mulai" class="boarding-section" aria-labelledby="boarding-title">
       <div class="boarding-pass">
         <div class="boarding-main">
-          <p class="boarding-eyebrow">Tiket ekspedisi Sapa Asia</p>
+          <p class="boarding-eyebrow">Tiket ekspedisi Sapa Asia · 5 Kawasan</p>
           <h2 id="boarding-title">Mulai ekspedisimu</h2>
           <p class="boarding-holder-line">Pemegang Tiket: <strong id="boarding-holder">Penjelajah Baru</strong></p>
+          <dl class="boarding-specs" aria-label="Ringkasan ruang belajar Sapa Asia">
+            <div><dt>Cakupan</dt><dd>48 Negara Asia</dd></div>
+            <div><dt>Ruang 3D</dt><dd>Atlas &amp; Meja Ekspedisi</dd></div>
+            <div><dt>Pemandu</dt><dd>Nara · 4 Tahap</dd></div>
+          </dl>
           <div class="boarding-actions">
             <a id="boarding-primary-cta" class="boarding-cta-primary" href="/masuk">Masuk ke Dashboard →</a>
             <a id="boarding-register-cta" class="boarding-cta-demo" href="/masuk?mode=daftar">Daftar akun baru</a>
@@ -473,9 +533,12 @@
         <div class="boarding-stub">
           <img class="boarding-nara" src="./media/nara-wave.webp" alt="Nara siap memandu ekspedisi" width="560" height="536" loading="lazy">
           <button id="boarding-stamp-preview" class="boarding-stamp" type="button" aria-label="Coba tekan stempel Paspor Sapa Asia">
-            <span>アジア</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="m15.6 8.4-1.8 5.4-5.4 1.8 1.8-5.4 5.4-1.8Z" fill="currentColor" stroke="none"/>
+            </svg>
             <strong>SAPA ASIA</strong>
-            <small>TEKAN UNTUK CAP</small>
+            <small>48 NEGARA · CAP</small>
           </button>
         </div>
       </div>

@@ -1,0 +1,764 @@
+{
+  "schemaVersion": 1,
+  "id": "THA",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Portail Asie — Basic Thai Phrases for Travelers in Thailand",
+      "url": "https://portail-asie.com/en/basic-thai-phrases",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "Thailand.go.th — Do's and Don'ts in Thailand",
+      "url": "https://thailand.go.th/issue-focus-detail/009_151",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Royal Thai Embassy Budapest — Tips and Facts for Tourists",
+      "url": "https://budapest.thaiembassy.org/en/content/https-budapest-thaiembassy-org-en-page-17410-tips",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Thailand.go.th — Things You Should Know Before Traveling to Thailand",
+      "url": "https://thailand.go.th/issue-focus-detail/009_026",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Chulalongkorn University — Quick Win: Mastering the Thai Language",
+      "url": "https://chula.ac.th/en/highlight/194628",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNESCO Intangible Cultural Heritage — Songkran in Thailand, traditional Thai New Year festival",
+      "url": "https://ich.unesco.org/en/RL/songkran-in-thailand-01719",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "Thailand.go.th — Traveling to Cultural World Heritage Sites: Ayutthaya Historical City",
+      "url": "https://thailand.go.th/visit-thailand-detail/001_02_284",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d8",
+      "name": "Thailand.go.th — Popularity of Ayutthaya and its Three Famous Temples",
+      "url": "https://www.thailand.go.th/useful-information-detail/001_02_374",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "THA-th-01",
+      "script": "สวัสดี",
+      "reading": "Sawasdee",
+      "meaning": "Halo",
+      "useWhen": "Menyapa pemandu, petugas, atau penjaga toko saat pertama bertemu.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Hello: สวัสดี ( sawasdee kha/khrap )"
+    },
+    {
+      "id": "THA-th-02",
+      "script": "คุณสบายดีไหม",
+      "reading": "khun sabai di mai?",
+      "meaning": "Apa kabar?",
+      "useWhen": "Menanyakan kabar setelah bertukar sapaan.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "คุณสบายดีไหม ( sawasdee, khun sabai di mai? )"
+    },
+    {
+      "id": "THA-th-03",
+      "script": "ขอบคุณ",
+      "reading": "khop khun",
+      "meaning": "Terima kasih",
+      "useWhen": "Setelah dibantu atau menerima barang dari penjual.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Thank you: ขอบคุณ ( khop khun kha/khrap )"
+    },
+    {
+      "id": "THA-th-04",
+      "script": "ขอโทษ",
+      "reading": "kho thot",
+      "meaning": "Maaf",
+      "useWhen": "Saat menyela atau meminta maaf karena kesalahan kecil.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Excuse me / Sorry: ขอโทษ ( kho thot )"
+    },
+    {
+      "id": "THA-th-05",
+      "script": "ช่วยด้วย!",
+      "reading": "chuai duai!",
+      "meaning": "Tolong!",
+      "useWhen": "Saat membutuhkan pertolongan segera di tempat umum.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "Help me!: ช่วยด้วย! ( chuai duai! )"
+    },
+    {
+      "id": "THA-th-06",
+      "script": "ห้องน้ำอยู่ที่ไหน",
+      "reading": "hong nam yu thi nai?",
+      "meaning": "Di mana kamar kecil?",
+      "useWhen": "Saat mencari toilet di stasiun, kuil, atau restoran.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Where is the toilet?: ห้องน้ำอยู่ที่ไหน ( hong nam yu thi nai? )"
+    },
+    {
+      "id": "THA-th-07",
+      "script": "อันนี้ราคาเท่าไหร่",
+      "reading": "an ni rakha thao rai?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Saat menanyakan harga kain atau oleh-oleh di pasar.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Asking the price: อันนี้ราคาเท่าไหร่ ( an ni rakha thao rai? )"
+    },
+    {
+      "id": "THA-th-08",
+      "script": "ไม่เป็นไร",
+      "reading": "mai pen rai",
+      "meaning": "Tidak apa-apa",
+      "useWhen": "Saat membalas ucapan maaf atau menolak dengan halus.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "netral",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Closing politely: ไม่เป็นไร ขอบคุณ ( mai pen rai, khop khun )"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "THA.etq.01",
+      "situation": "Bertemu orang yang lebih tua atau berstatus lebih tinggi.",
+      "do": "Lakukan wai dengan merapatkan kedua telapak tangan di depan dada dan menunduk sedikit.",
+      "dont": "Menyapa dengan pelukan atau ciuman seperti kebiasaan di negara lain.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "A wai is a traditional Thai greeting often used for people of higher status or age."
+    },
+    {
+      "id": "THA.etq.02",
+      "situation": "Bertemu kenalan perempuan Thailand.",
+      "do": "Balas dengan anggukan kepala dan senyum agar terasa hangat.",
+      "dont": "Memeluk atau mencium pipi saat menyapa, terutama kepada perempuan.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Do not greet Thai people, especially ladies, with hugs or kisses."
+    },
+    {
+      "id": "THA.etq.03",
+      "situation": "Masuk ke ruang ibadah di kuil Buddha.",
+      "do": "Lepas alas kaki sebelum masuk dan kenakan pakaian yang menutup bahu serta lutut.",
+      "dont": "Memakai celana pendek atau rok mini di dalam kuil.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Dress properly when entering a Buddhist temple, Mini-skirts and shorts are not allowed."
+    },
+    {
+      "id": "THA.etq.04",
+      "situation": "Bertemu biksu di kuil.",
+      "do": "Jaga jarak yang sopan; perempuan menitipkan atau menerima barang melalui perantara.",
+      "dont": "Menyentuh biksu atau memberi dan menerima barang langsung dari tangan.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Ladies must not on any account touch a Buddhist monk, give things direct to him or receive things direct from him."
+    },
+    {
+      "id": "THA.etq.05",
+      "situation": "Berkunjung ke rumah warga.",
+      "do": "Lepas alas kaki di depan pintu sebelum melangkah masuk.",
+      "dont": "Masuk rumah dengan alas kaki masih terpasang.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "Shoes should be removed when entering houses or places of worship, such as chapels, temples, etc."
+    },
+    {
+      "id": "THA.etq.06",
+      "situation": "Diundang makan atau bertamu ke rumah warga.",
+      "do": "Bawa oleh-oleh kecil untuk menunjukkan niat baik kepada tuan rumah.",
+      "dont": "Datang bertamu tanpa membawa apa pun.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "When invited or visiting, guests should have a gift to show goodwill"
+    },
+    {
+      "id": "THA.etq.07",
+      "situation": "Makan bersama keluarga atau rekan di meja makan.",
+      "do": "Makan dengan sendok dan garpu serta hormati yang lebih tua sebelum mulai.",
+      "dont": "Berbicara atau mengunyah dengan suara keras saat makan.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Do not talk or chew loudly while eating."
+    },
+    {
+      "id": "THA.etq.08",
+      "situation": "Menghadiri acara syukuran seperti pernikahan atau ulang tahun.",
+      "do": "Pilih pakaian berbahan terang dan pantas untuk acara bahagia.",
+      "dont": "Mengenakan baju hitam ke acara syukuran.",
+      "category": "pakaian",
+      "sourceId": "d2",
+      "sourceQuote": "Do not wear black for auspicious events such as weddings, patient visits, birthdays, etc."
+    },
+    {
+      "id": "THA.etq.09",
+      "situation": "Melihat arca Buddha di kuil.",
+      "do": "Perlakukan arca sebagai benda yang dihormati dan ikuti aturan pengelola.",
+      "dont": "Menaiki arca atau menempatkannya di tempat yang rendah.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Buddha images are something that Thai people highly respect."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Ayutthaya",
+      "script": "Ayutthaya",
+      "reading": "Ayutthaya",
+      "meaning": "Kota bersejarah kerajaan Siam di Thailand tengah",
+      "note": "Ditetapkan sebagai situs warisan budaya pada 13 Desember 1991.",
+      "chapter": "tempat",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Wat Phra Si Sanphet",
+      "script": "Wat Phra Si Sanphet",
+      "reading": "Wat Phra Si Sanphet",
+      "meaning": "Kuil yang termasuk situs penting Ayutthaya",
+      "note": "Tercatat dalam daftar situs penting Phra Nakhon Si Ayutthaya Historical Park.",
+      "chapter": "tempat",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Wat Mahathat",
+      "script": "Wat Mahathat",
+      "reading": "Wat Mahathat",
+      "meaning": "Kuil dengan kepala arca Buddha dalam akar pohon",
+      "note": "Kepala arca batu pasir di sana terhimpit akar sejak kota runtuh.",
+      "chapter": "tempat",
+      "sourceId": "d8"
+    },
+    {
+      "term": "Wat Chaiwatthanaram",
+      "script": "Wat Chaiwatthanaram",
+      "reading": "Wat Chaiwatthanaram",
+      "meaning": "Kuil di daftar situs penting Ayutthaya",
+      "note": "Termasuk situs penting di kawasan Kota Bersejarah Ayutthaya.",
+      "chapter": "tempat",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Wat Ratchaburana",
+      "script": "Wat Ratchaburana",
+      "reading": "Wat Ratchaburana",
+      "meaning": "Kuil kuno di kawasan Phra Nakhon Si Ayutthaya",
+      "note": "Disebut bersama Wat Mahathat dan Wat Phra Ram di kawasan inti.",
+      "chapter": "tempat",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Wiharn Wat Mongkhon Bophit",
+      "script": "Wiharn Wat Mongkhon Bophit",
+      "reading": "Wiharn Wat Mongkhon Bophit",
+      "meaning": "Bangunan ibadah di kawasan Kota Bersejarah Ayutthaya",
+      "note": "Termasuk kawasan seluas 1.810 rai yang ditetapkan pada 1991.",
+      "chapter": "tempat",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Songkran",
+      "script": "Songkran",
+      "reading": "Songkran",
+      "meaning": "Festival tahun baru tradisional Thailand bulan April",
+      "note": "Dicatat UNESCO pada 2023 sebagai warisan budaya takbenda.",
+      "chapter": "budaya",
+      "sourceId": "d6"
+    },
+    {
+      "term": "wai",
+      "script": "wai",
+      "reading": "wai",
+      "meaning": "Sapaan tradisional dengan telapak tangan dirapatkan",
+      "note": "Dipakai untuk orang yang lebih tua atau berstatus lebih tinggi.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "biksu",
+      "script": "biksu",
+      "reading": "biksu",
+      "meaning": "Pemuka agama Buddha yang ditahbiskan",
+      "note": "Perempuan tidak boleh menyentuh biksu menurut tradisi Thailand.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "sawasdee",
+      "script": "สวัสดี",
+      "reading": "sawasdee",
+      "meaning": "Ungkapan sapaan halo dalam bahasa Thai",
+      "note": "Biasanya diikuti partikel khrap atau kha.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "khop khun",
+      "script": "ขอบคุณ",
+      "reading": "khop khun",
+      "meaning": "Ucapan terima kasih dalam bahasa Thai",
+      "note": "Sumber menuliskan bentuk sopannya khop khun kha/khrap.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "khrap",
+      "script": "khrap",
+      "reading": "khrap",
+      "meaning": "Partikel sopan untuk penutur laki-laki",
+      "note": "Diletakkan di akhir kalimat sopan, menurut sumber panduan frasa.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    },
+    {
+      "term": "kha",
+      "script": "kha",
+      "reading": "kha",
+      "meaning": "Partikel sopan untuk penutur perempuan",
+      "note": "Pasangan khrap yang dipakai penutur perempuan.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    },
+    {
+      "term": "mai pen rai",
+      "script": "mai pen rai",
+      "reading": "mai pen rai",
+      "meaning": "Ungkapan tidak apa-apa dan santai",
+      "note": "Dipakai untuk menutup percakapan dengan halus.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "THA.listen.01",
+        "script": "สวัสดี",
+        "reading": "Sawasdee",
+        "meaning": "Halo",
+        "lang": "th-TH",
+        "prompt": "Ungkapan mana yang berarti halo dalam bahasa Thai?",
+        "options": [
+          { "id": "a", "text": "สวัสดี", "reading": "Sawasdee" },
+          { "id": "b", "text": "ขอโทษ", "reading": "kho thot" }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Hello dengan สวัสดี (sawasdee kha/khrap).",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.02",
+        "script": "ขอบคุณ",
+        "reading": "khop khun",
+        "meaning": "Terima kasih",
+        "lang": "th-TH",
+        "prompt": "Ungkapan mana yang dipakai setelah dibantu penjaga toko?",
+        "options": [
+          { "id": "a", "text": "ไม่เป็นไร", "reading": "mai pen rai" },
+          { "id": "b", "text": "ขอบคุณ", "reading": "khop khun" }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan Thank you dengan ขอบคุณ (khop khun kha/khrap).",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.03",
+        "script": "ขอโทษ",
+        "reading": "kho thot",
+        "meaning": "Maaf",
+        "lang": "th-TH",
+        "prompt": "Ungkapan mana untuk meminta maaf atau menyela?",
+        "options": [
+          { "id": "a", "text": "ขอโทษ", "reading": "kho thot" },
+          { "id": "b", "text": "สวัสดี", "reading": "Sawasdee" }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Excuse me / Sorry dengan ขอโทษ (kho thot).",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.04",
+        "script": "ช่วยด้วย!",
+        "reading": "chuai duai!",
+        "meaning": "Tolong!",
+        "lang": "th-TH",
+        "prompt": "Ungkapan mana untuk meminta pertolongan saat darurat?",
+        "options": [
+          { "id": "a", "text": "อันนี้ราคาเท่าไหร่", "reading": "an ni rakha thao rai?" },
+          { "id": "b", "text": "ช่วยด้วย!", "reading": "chuai duai!" }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan Help me! dengan ช่วยด้วย! (chuai duai!).",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.05",
+        "script": "ห้องน้ำอยู่ที่ไหน",
+        "reading": "hong nam yu thi nai?",
+        "meaning": "Di mana kamar kecil?",
+        "lang": "th-TH",
+        "prompt": "Ungkapan mana untuk menanyakan letak toilet?",
+        "options": [
+          { "id": "a", "text": "ห้องน้ำอยู่ที่ไหน", "reading": "hong nam yu thi nai?" },
+          { "id": "b", "text": "คุณสบายดีไหม", "reading": "khun sabai di mai?" }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Where is the toilet? dengan ห้องน้ำอยู่ที่ไหน.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.06",
+        "script": "อันนี้ราคาเท่าไหร่",
+        "reading": "an ni rakha thao rai?",
+        "meaning": "Berapa harga ini?",
+        "lang": "th-TH",
+        "prompt": "Ungkapan mana untuk menanyakan harga barang?",
+        "options": [
+          { "id": "a", "text": "ขอบคุณ", "reading": "khop khun" },
+          { "id": "b", "text": "อันนี้ราคาเท่าไหร่", "reading": "an ni rakha thao rai?" }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan How much is this? dengan อันนี้ราคาเท่าไหร่.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.07",
+        "script": "ไม่เป็นไร",
+        "reading": "mai pen rai",
+        "meaning": "Tidak apa-apa",
+        "lang": "th-TH",
+        "prompt": "Ungkapan mana untuk membalas ucapan maaf dengan santai?",
+        "options": [
+          { "id": "a", "text": "ไม่เป็นไร", "reading": "mai pen rai" },
+          { "id": "b", "text": "ช่วยด้วย!", "reading": "chuai duai!" }
+        ],
+        "correctId": "a",
+        "feedback": "Sumber memasangkan Ungkapan itu dengan it's okay pada bagian menutup percakapan sopan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.08",
+        "script": "คุณสบายดีไหม",
+        "reading": "khun sabai di mai?",
+        "meaning": "Apa kabar?",
+        "lang": "th-TH",
+        "prompt": "Ungkapan mana untuk menanyakan kabar?",
+        "options": [
+          { "id": "a", "text": "ขอโทษ", "reading": "kho thot" },
+          { "id": "b", "text": "คุณสบายดีไหม", "reading": "khun sabai di mai?" }
+        ],
+        "correctId": "b",
+        "feedback": "Sumber memasangkan Hello, how are you? dengan คุณสบายดีไหม.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "THA.build.01",
+        "meaning": "Halo, apa kabar?",
+        "speakText": "สวัสดี คุณสบายดีไหม",
+        "speakLang": "th-TH",
+        "answerOrder": ["สวัสดี", "คุณ", "สบายดีไหม"],
+        "tiles": [
+          { "id": "THA.build.01.t1", "text": "คุณ", "gloss": "kamu" },
+          { "id": "THA.build.01.t2", "text": "สบายดีไหม", "gloss": "apa kabar" },
+          { "id": "THA.build.01.t3", "text": "สวัสดี", "gloss": "halo" }
+        ]
+      },
+      {
+        "id": "THA.build.02",
+        "meaning": "Maaf, di mana kamar kecil?",
+        "speakText": "ขอโทษ ห้องน้ำอยู่ที่ไหน",
+        "speakLang": "th-TH",
+        "answerOrder": ["ขอโทษ", "ห้องน้ำ", "อยู่ที่ไหน"],
+        "tiles": [
+          { "id": "THA.build.02.t1", "text": "อยู่ที่ไหน", "gloss": "di mana" },
+          { "id": "THA.build.02.t2", "text": "ขอโทษ", "gloss": "maaf" },
+          { "id": "THA.build.02.t3", "text": "ห้องน้ำ", "gloss": "kamar kecil" }
+        ]
+      },
+      {
+        "id": "THA.build.03",
+        "meaning": "Berapa harga ini?",
+        "speakText": "อันนี้ราคาเท่าไหร่",
+        "speakLang": "th-TH",
+        "answerOrder": ["อันนี้", "ราคา", "เท่าไหร่"],
+        "tiles": [
+          { "id": "THA.build.03.t1", "text": "เท่าไหร่", "gloss": "berapa" },
+          { "id": "THA.build.03.t2", "text": "อันนี้", "gloss": "ini" },
+          { "id": "THA.build.03.t3", "text": "ราคา", "gloss": "harga" }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "THA.dlg.01",
+        "setting": "Pasar malam di Ayutthaya",
+        "npcName": "Penjual Pasar Malam",
+        "lead": "Sapa penjual, tanyakan harga kain, lalu tutup dengan terima kasih.",
+        "turns": [
+          {
+            "npcLine": "Sawasdee khrap! Mau lihat kain Thai?",
+            "hint": "Balas sapaan penjual dengan sopan.",
+            "choices": [
+              {
+                "label": "Mengucapkan “สวัสดี” sambil tersenyum.",
+                "correct": true,
+                "npcReply": "Sawasdee khrap! Silakan lihat kain-kain ini."
+              },
+              {
+                "label": "Langsung bertanya harga tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Sapa penjual lebih dulu dengan สวัสดี agar percakapan terasa hangat."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kain sutra ini buatan lokal. Bagus sekali!",
+            "hint": "Tanyakan harga kain dengan frasa yang tepat.",
+            "choices": [
+              {
+                "label": "“อันนี้ราคาเท่าไหร่” — berapa harga ini?",
+                "correct": true,
+                "npcReply": "Harganya 350 baht, khrap."
+              },
+              {
+                "label": "“ห้องน้ำอยู่ที่ไหน” — di mana kamar kecil?",
+                "correct": false,
+                "npcReply": "Frasa itu menanyakan toilet; untuk harga pakai อันนี้ราคาเท่าไหร่."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ada lagi yang ingin dibeli?",
+            "hint": "Tutup percakapan dengan ucapan terima kasih.",
+            "choices": [
+              {
+                "label": "“ขอบคุณ” — terima kasih, lalu berpamitan.",
+                "correct": true,
+                "npcReply": "Khop khun khrap, selamat jalan!"
+              },
+              {
+                "label": "Pergi tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Ucapkan ขอบคุณ sebelum meninggalkan toko."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "THA.dlg.02",
+        "setting": "Pos informasi Kota Bersejarah Ayutthaya",
+        "npcName": "Petugas Pos Informasi",
+        "lead": "Sapa petugas, tanyakan letak toilet, lalu ucapkan terima kasih.",
+        "turns": [
+          {
+            "npcLine": "Sawasdee khrap! Ada yang bisa saya bantu?",
+            "hint": "Sapa balik lalu sampaikan kebutuhanmu.",
+            "choices": [
+              {
+                "label": "Mengucapkan “สวัสดี” lalu bertanya dengan sopan.",
+                "correct": true,
+                "npcReply": "Silakan, apa yang bisa saya bantu?"
+              },
+              {
+                "label": "Langsung menunjuk arah tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Awali dengan สวัสดี dan sampaikan pertanyaanmu."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kami bisa membantu mencari lokasi di kawasan kota tua.",
+            "hint": "Tanyakan letak kamar kecil dengan frasa ห้องน้ำอยู่ที่ไหน.",
+            "choices": [
+              {
+                "label": "“ห้องน้ำอยู่ที่ไหน” — di mana kamar kecil?",
+                "correct": true,
+                "npcReply": "Toilet ada di dekat gerbang masuk, ikuti jalur ke kiri."
+              },
+              {
+                "label": "“อันนี้ราคาเท่าไหร่” — berapa harga ini?",
+                "correct": false,
+                "npcReply": "Frasa itu untuk harga; tanyakan toilet dengan ห้องน้ำอยู่ที่ไหน."
+              }
+            ]
+          },
+          {
+            "npcLine": "Apakah masih ada yang bisa saya bantu?",
+            "hint": "Ucapkan terima kasih sebelum berpamitan.",
+            "choices": [
+              {
+                "label": "“ขอบคุณ” — terima kasih.",
+                "correct": true,
+                "npcReply": "Khop khun khrap, selamat menikmati Ayutthaya."
+              },
+              {
+                "label": "“ช่วยด้วย!” — tolong!",
+                "correct": false,
+                "npcReply": "Simpan ช่วยด้วย! untuk keadaan darurat; di sini cukup ขอบคุณ."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gerbang Kota Tua Ayutthaya",
+        "Wat Mahathat",
+        "Wat Phra Si Sanphet",
+        "Pasar Malam"
+      ],
+      "steps": [
+        {
+          "id": "THA.route.01",
+          "prompt": "Pos 1 · Nara tiba di gerbang kawasan kota tua Ayutthaya. Apa langkah pertama?",
+          "choices": [
+            {
+              "label": "Menyapa petugas informasi dengan สวัสดี lalu bertanya rute.",
+              "correct": true,
+              "reply": "Petugas membalas dengan wai dan menunjukkan peta kawasan."
+            },
+            {
+              "label": "Langsung masuk tanpa menyapa siapa pun.",
+              "correct": false,
+              "reply": "Sapa petugas lebih dulu agar mudah mendapat arahan."
+            }
+          ]
+        },
+        {
+          "id": "THA.route.02",
+          "prompt": "Pos 2 · Di depan Wat Mahathat, Nara ingin memotret kepala arca Buddha di sela akar pohon.",
+          "choices": [
+            {
+              "label": "Memotret dari jalur tanpa menaiki arca atau akar pohon.",
+              "correct": true,
+              "reply": "Nara mengabadikan kepala arca Buddha dengan hormat."
+            },
+            {
+              "label": "Menaiki akar pohon agar bisa berfoto lebih dekat.",
+              "correct": false,
+              "reply": "Arca Buddha dihormati; jangan menaiki atau menempatkannya di posisi rendah."
+            }
+          ]
+        },
+        {
+          "id": "THA.route.03",
+          "prompt": "Pos 3 · Nara membutuhkan toilet di dekat gerbang kawasan.",
+          "choices": [
+            {
+              "label": "Bertanya “ห้องน้ำอยู่ที่ไหน” kepada petugas.",
+              "correct": true,
+              "reply": "Petugas menunjuk toilet di dekat gerbang masuk."
+            },
+            {
+              "label": "Bertanya “อันนี้ราคาเท่าไหร่” kepada petugas.",
+              "correct": false,
+              "reply": "Frasa itu menanyakan harga; gunakan ห้องน้ำอยู่ที่ไหน."
+            }
+          ]
+        },
+        {
+          "id": "THA.route.04",
+          "prompt": "Pos 4 · Malam tiba dan Nara ingin membeli kain di pasar malam.",
+          "choices": [
+            {
+              "label": "Menanyakan “อันนี้ราคาเท่าไหร่” lalu menutup dengan “ขอบคุณ”.",
+              "correct": true,
+              "reply": "Nara pulang membawa kain dan mendapat cap Thailand."
+            },
+            {
+              "label": "Berteriak “ช่วยด้วย!” untuk menawar harga.",
+              "correct": false,
+              "reply": "ช่วยด้วย! berarti tolong; tanyakan harga dengan sopan."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "TH",
+      "title": "Thailand",
+      "city": "Ayutthaya",
+      "badge": "Thailand · Ayutthaya"
+    }
+  },
+  "review": {
+    "items": [
+      { "itemId": "THA.rev.01", "skill": "recall", "difficulty": 1, "chapter": "tempat", "refId": "Ayutthaya" },
+      { "itemId": "THA.rev.02", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Wat Phra Si Sanphet" },
+      { "itemId": "THA.rev.03", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "Wat Mahathat" },
+      { "itemId": "THA.rev.04", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Wat Chaiwatthanaram" },
+      { "itemId": "THA.rev.05", "skill": "recognition", "difficulty": 1, "chapter": "tempat", "refId": "Wat Ratchaburana" },
+      { "itemId": "THA.rev.06", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "Wiharn Wat Mongkhon Bophit" },
+      { "itemId": "THA.rev.07", "skill": "recall", "difficulty": 1, "chapter": "budaya", "refId": "Songkran" },
+      { "itemId": "THA.rev.08", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "wai" },
+      { "itemId": "THA.rev.09", "skill": "recall", "difficulty": 1, "chapter": "budaya", "refId": "biksu" },
+      { "itemId": "THA.rev.10", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "Songkran" },
+      { "itemId": "THA.rev.11", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "wai" },
+      { "itemId": "THA.rev.12", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "biksu" },
+      { "itemId": "THA.rev.13", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "THA-th-01" },
+      { "itemId": "THA.rev.14", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "THA-th-03" },
+      { "itemId": "THA.rev.15", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "THA-th-05" },
+      { "itemId": "THA.rev.16", "skill": "production", "difficulty": 3, "chapter": "frasa", "refId": "THA-th-07" },
+      { "itemId": "THA.rev.17", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "THA-th-02" },
+      { "itemId": "THA.rev.18", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "THA-th-06" },
+      { "itemId": "THA.rev.19", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "THA-th-04" },
+      { "itemId": "THA.rev.20", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "THA-th-08" },
+      { "itemId": "THA.rev.21", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "sawasdee" },
+      { "itemId": "THA.rev.22", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "khop khun" },
+      { "itemId": "THA.rev.23", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "khrap" },
+      { "itemId": "THA.rev.24", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "mai pen rai" }
+    ]
+  }
+}

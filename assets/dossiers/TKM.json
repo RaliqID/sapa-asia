@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "TKM",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Peace Corps Turkmenistan — Introduction to the Turkmen Language",
+      "url": "https://files.peacecorps.gov/multimedia/audio/languagelessons/turkmenistan/TK_Turkmen_Language_Lessons.pdf#page=4",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Ancient Merv",
+      "url": "https://whc.unesco.org/document/154517",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Traditional Turkmen Carpet Making",
+      "url": "https://ich.unesco.org/en/Decisions/14.COM/10.b.39",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Turkmen Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Turkmen_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "MFA Turkmenistan",
+      "url": "https://www.mfa.gov.tm/en/articles/2",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Turkmenistan",
+      "url": "https://data.un.org/legacy/en/iso/tm.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "TKM-tk-01",
+      "script": "Salam!",
+      "reading": "Sa-lam!",
+      "meaning": "Halo!",
+      "useWhen": "Membuka percakapan sehari-hari di bazar atau pertemuan ramah.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Salam! = Hello!"
+    },
+    {
+      "id": "TKM-tk-02",
+      "script": "Ertiriňiz haýyrly bolsun!",
+      "reading": "Er-ti-ri-ngiz ha-yyr-ly bol-sun!",
+      "meaning": "Selamat pagi!",
+      "useWhen": "Menyapa tuan rumah atau pemandu situs Merv pada pagi hari.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Ertiriňiz haýyrly bolsun = Good morning."
+    },
+    {
+      "id": "TKM-tk-03",
+      "script": "Sag boluň",
+      "reading": "Sag bo-lung",
+      "meaning": "Terima kasih (sopan)",
+      "useWhen": "Mengucapkan terima kasih setelah menerima bantuan atau jamuan.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Sag boluň = Thank you (polite)."
+    },
+    {
+      "id": "TKM-tk-04",
+      "script": "Bagyşlaň",
+      "reading": "Ba-gysh-lang",
+      "meaning": "Permisi atau maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya atau meminta maaf dengan sopan.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Bagyşlaň = Excuse me / Sorry."
+    },
+    {
+      "id": "TKM-tk-05",
+      "script": "Bazar nirede?",
+      "reading": "Ba-zar ni-re-de?",
+      "meaning": "Di mana bazar?",
+      "useWhen": "Menanyakan letak Bazar Tolkuchka atau museum.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Nirede? = Where is it?"
+    },
+    {
+      "id": "TKM-tk-06",
+      "script": "Bu näçe manat?",
+      "reading": "Bu na-che ma-nat?",
+      "meaning": "Berapa manat ini?",
+      "useWhen": "Menanyakan harga karpet kecil atau suvenir di bazar.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "Bu näçe? = How much is this?"
+    },
+    {
+      "id": "TKM-tk-07",
+      "script": "Kömek ediň!",
+      "reading": "Ko-mek e-ding!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam keadaan darurat.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Kömek ediň! = Please help!"
+    },
+    {
+      "id": "TKM-tk-08",
+      "script": "Hoş gal!",
+      "reading": "Hosh gal!",
+      "meaning": "Selamat tinggal",
+      "useWhen": "Berpamitan hangat saat meninggalkan kios atau rumah.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Hoş gal = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "TKM-etq-01",
+      "situation": "Memasuki rumah warga atau ruang berkarpet Turkmen",
+      "do": "Lepaskan sepatu di depan pintu dan hargai karpet yang menjadi kebanggaan keluarga.",
+      "dont": "Berjalan di atas karpet tenun rumah mengenakan alas kaki luar.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "Carpets hold high cultural value in Turkmen homes; remove footwear before stepping inside."
+    },
+    {
+      "id": "TKM-etq-02",
+      "situation": "Menyapa warga dan orang yang lebih tua",
+      "do": "Sapa orang tertua lebih dulu dengan “Salam!” dan sikap penuh hormat.",
+      "dont": "Memotong pembicaraan sesepuh atau menyapa dengan suara terlalu keras.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Greet elders first politely with Salam."
+    },
+    {
+      "id": "TKM-etq-03",
+      "situation": "Menghormati roti bundar chorek di meja makan",
+      "do": "Sobek roti dengan tangan dan letakkan selalu menghadap ke atas.",
+      "dont": "Memotong roti secara sembarangan atau meletakkannya di lantai.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Traditional bread (çörek) is broken by hand and never placed upside down."
+    },
+    {
+      "id": "TKM-etq-04",
+      "situation": "Memotret di Ashgabat dan situs bersejarah Merv",
+      "do": "Patuhi tanda larangan kamera pada bangunan pemerintah dan minta izin sebelum memotret pedagang bazar.",
+      "dont": "Memotret instalasi resmi atau petugas tanpa izin.",
+      "category": "foto",
+      "sourceId": "d4",
+      "sourceQuote": "Avoid photographing government installations and ask permission before photographing vendors."
+    },
+    {
+      "id": "TKM-etq-05",
+      "situation": "Mengunjungi Makam Sultan Sanjar dan situs ziarah Merv",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut serta jaga ketenangan ruang makam.",
+      "dont": "Memanjat dinding tanah kuno Great Kyz Kala yang rentan erosi.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Respect earthen monuments at Ancient Merv and dress modestly at the Mausoleum of Sultan Sanjar."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Merv Kuno",
+      "script": "Gadymy Merw",
+      "reading": "Ga-dy-my Merw",
+      "meaning": "Kompleks kota oasis Jalur Sutra warisan UNESCO di Turkmenistan",
+      "note": "Mencakup beberapa kota kuno berdampingan dari lintas era.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Makam Sultan Sanjar",
+      "script": "Soltan Sanjar kümmeti",
+      "reading": "Sul-tan San-jar",
+      "meaning": "Monumen berkubah besar era Dinasti Seljuk di Sultan Kala",
+      "note": "Dibangun pada abad ke-12 di pusat Merv.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Great Kyz Kala",
+      "script": "Uly Gyz Gala",
+      "reading": "Kyz Ka-la",
+      "meaning": "Benteng hunian berdinding tanah berlekuk vertikal di Merv",
+      "note": "Contoh menonjol arsitektur bata lumpur Asia Tengah.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Gurun Karakum",
+      "script": "Garagum çöli",
+      "reading": "Ka-ra-kum",
+      "meaning": "Gurun pasir luas yang membentang melintasi sebagian besar Turkmenistan",
+      "note": "Oasis Merv tumbuh berkat kanal air di tepinya.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Göl",
+      "script": "Göl",
+      "reading": "Gol",
+      "meaning": "Motif medali geometris berulang penanda suku pada karpet Turkmen",
+      "note": "Ditenun rapat dari wol berwarna merah tua dan krem.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Bazar Tolkuchka",
+      "script": "Altyn Asyr bazary",
+      "reading": "Tol-kuch-ka",
+      "meaning": "Pasar terbuka besar di Ashgabat terkenal akan karpet Turkmen",
+      "note": "Menjadi pusat pertemuan pedagang tekstil dan kerajinan.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Akhal-Teke",
+      "script": "Ahalteke aty",
+      "reading": "A-khal Te-ke",
+      "meaning": "Ras kuda khas Turkmenistan berbulu mengilap kebanggaan nasional",
+      "note": "Sering dikaitkan dengan motif tenun pelana tradisional.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Chorek",
+      "script": "Çörek",
+      "reading": "Cho-rek",
+      "meaning": "Roti pipih panggang tradisional pendamping teh dan jamuan",
+      "note": "Disobek tangan dan dihormati di setiap meja.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Manat",
+      "script": "Manat",
+      "reading": "Ma-nat",
+      "meaning": "Satuan mata uang resmi Turkmenistan berkode TMT",
+      "note": "Tercatat pada profil statistik UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Salam",
+      "script": "Salam",
+      "reading": "Sa-lam",
+      "meaning": "Sapaan umum bahasa Turkmen untuk membuka percakapan",
+      "note": "Dicontohkan dalam dialog awal Peace Corps.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Sag boluň",
+      "script": "Sag boluň",
+      "reading": "Sag bo-lung",
+      "meaning": "Ucapan terima kasih sopan bermakna semoga sehat",
+      "note": "Dipakai setelah dibantu atau selesai bertransaksi.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Bagyşlaň",
+      "script": "Bagyşlaň",
+      "reading": "Ba-gysh-lang",
+      "meaning": "Ungkapan sopan untuk permisi atau meminta maaf",
+      "note": "Digunakan sebelum mengajukan pertanyaan di tempat umum.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "TKM.listen.01",
+        "script": "Salam!",
+        "reading": "Sa-lam!",
+        "meaning": "Halo!",
+        "lang": "tk-Latn",
+        "prompt": "Manakah ungkapan untuk “Halo!” (Membuka percakapan sehari-hari di bazar atau pertemuan ramah)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Salam!",
+            "reading": "Sa-lam!"
+          },
+          {
+            "id": "b",
+            "text": "Ertiriňiz haýyrly bolsun!",
+            "reading": "Er-ti-ri-ngiz ha-yyr-ly bol-sun!"
+          },
+          {
+            "id": "c",
+            "text": "Sag boluň",
+            "reading": "Sag bo-lung"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Sa-lam!” berarti “Halo!” dan dipakai saat membuka percakapan sehari-hari di bazar atau pertemuan ramah.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TKM.listen.02",
+        "script": "Ertiriňiz haýyrly bolsun!",
+        "reading": "Er-ti-ri-ngiz ha-yyr-ly bol-sun!",
+        "meaning": "Selamat pagi!",
+        "lang": "tk-Latn",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi!” (Menyapa tuan rumah atau pemandu situs Merv pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Sag boluň",
+            "reading": "Sag bo-lung"
+          },
+          {
+            "id": "c",
+            "text": "Bagyşlaň",
+            "reading": "Ba-gysh-lang"
+          },
+          {
+            "id": "a",
+            "text": "Ertiriňiz haýyrly bolsun!",
+            "reading": "Er-ti-ri-ngiz ha-yyr-ly bol-sun!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Er-ti-ri-ngiz ha-yyr-ly bol-sun!” berarti “Selamat pagi!” dan dipakai saat menyapa tuan rumah atau pemandu situs Merv pada pagi hari.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "TKM.listen.03",
+        "script": "Sag boluň",
+        "reading": "Sag bo-lung",
+        "meaning": "Terima kasih (sopan)",
+        "lang": "tk-Latn",
+        "prompt": "Manakah ungkapan untuk “Terima kasih (sopan)” (Mengucapkan terima kasih setelah menerima bantuan atau jamuan)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Bazar nirede?",
+            "reading": "Ba-zar ni-re-de?"
+          },
+          {
+            "id": "a",
+            "text": "Sag boluň",
+            "reading": "Sag bo-lung"
+          },
+          {
+            "id": "b",
+            "text": "Bagyşlaň",
+            "reading": "Ba-gysh-lang"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Sag bo-lung” berarti “Terima kasih (sopan)” dan dipakai saat mengucapkan terima kasih setelah menerima bantuan atau jamuan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TKM.listen.04",
+        "script": "Bagyşlaň",
+        "reading": "Ba-gysh-lang",
+        "meaning": "Permisi atau maaf",
+        "lang": "tk-Latn",
+        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya atau meminta maaf dengan sopan)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bagyşlaň",
+            "reading": "Ba-gysh-lang"
+          },
+          {
+            "id": "b",
+            "text": "Bazar nirede?",
+            "reading": "Ba-zar ni-re-de?"
+          },
+          {
+            "id": "c",
+            "text": "Bu näçe manat?",
+            "reading": "Bu na-che ma-nat?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ba-gysh-lang” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya atau meminta maaf dengan sopan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "TKM.listen.05",
+        "script": "Bazar nirede?",
+        "reading": "Ba-zar ni-re-de?",
+        "meaning": "Di mana bazar?",
+        "lang": "tk-Latn",
+        "prompt": "Manakah ungkapan untuk “Di mana bazar?” (Menanyakan letak Bazar Tolkuchka atau museum)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Bu näçe manat?",
+            "reading": "Bu na-che ma-nat?"
+          },
+          {
+            "id": "c",
+            "text": "Kömek ediň!",
+            "reading": "Ko-mek e-ding!"
+          },
+          {
+            "id": "a",
+            "text": "Bazar nirede?",
+            "reading": "Ba-zar ni-re-de?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ba-zar ni-re-de?” berarti “Di mana bazar?” dan dipakai saat menanyakan letak Bazar Tolkuchka atau museum.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "TKM.listen.06",
+        "script": "Bu näçe manat?",
+        "reading": "Bu na-che ma-nat?",
+        "meaning": "Berapa manat ini?",
+        "lang": "tk-Latn",
+        "prompt": "Manakah ungkapan untuk “Berapa manat ini?” (Menanyakan harga karpet kecil atau suvenir di bazar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Hoş gal!",
+            "reading": "Hosh gal!"
+          },
+          {
+            "id": "a",
+            "text": "Bu näçe manat?",
+            "reading": "Bu na-che ma-nat?"
+          },
+          {
+            "id": "b",
+            "text": "Kömek ediň!",
+            "reading": "Ko-mek e-ding!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bu na-che ma-nat?” berarti “Berapa manat ini?” dan dipakai saat menanyakan harga karpet kecil atau suvenir di bazar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "TKM.build.01",
+        "meaning": "Permisi, berapa manat ini?",
+        "speakText": "Bagyşlaň, bu näçe manat?",
+        "speakLang": "tr-TR",
+        "answerOrder": [
+          "Bagyşlaň,",
+          "bu näçe",
+          "manat?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "manat?",
+            "gloss": "manat?"
+          },
+          {
+            "id": "t2",
+            "text": "Bagyşlaň,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "bu näçe",
+            "gloss": "ini berapa"
+          }
+        ]
+      },
+      {
+        "id": "TKM.build.02",
+        "meaning": "Halo, di mana bazar?",
+        "speakText": "Salam, bazar nirede?",
+        "speakLang": "tr-TR",
+        "answerOrder": [
+          "Salam,",
+          "bazar",
+          "nirede?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "nirede?",
+            "gloss": "di mana?"
+          },
+          {
+            "id": "t2",
+            "text": "Salam,",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "bazar",
+            "gloss": "bazar"
+          }
+        ]
+      },
+      {
+        "id": "TKM.build.03",
+        "meaning": "Terima kasih, selamat tinggal",
+        "speakText": "Sag boluň, hoş gal!",
+        "speakLang": "tr-TR",
+        "answerOrder": [
+          "Sag",
+          "boluň,",
+          "hoş gal!"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "hoş gal!",
+            "gloss": "selamat tinggal!"
+          },
+          {
+            "id": "t2",
+            "text": "Sag",
+            "gloss": "sehat"
+          },
+          {
+            "id": "t3",
+            "text": "boluň,",
+            "gloss": "jadilah (sopan),"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "TKM.dlg.01",
+        "setting": "Lapak karpet di Bazar Tolkuchka, Ashgabat",
+        "npcName": "Pedagang Karpet Ashgabat",
+        "lead": "Sapa pedagang karpet Turkmen dan tanyakan harga tenunan bermotif göl.",
+        "turns": [
+          {
+            "npcLine": "Salam! Silakan lihat karpet tenun wol bermotif göl kami.",
+            "hint": "Balas salam Turkmen dengan ramah.",
+            "choices": [
+              {
+                "label": "“Salam! Ertiriňiz haýyrly bolsun! Motif geometrisnya rapi sekali.”",
+                "correct": true,
+                "npcReply": "Sag boluň! Setiap simpul wol ditenun tangan mengikuti pola warisan keluarga."
+              },
+              {
+                "label": "Menginjak bentangan karpet memakai sepatu berdebu.",
+                "correct": false,
+                "npcReply": "Mohon tidak menginjak karpet tenun dengan sepatu luar."
+              }
+            ]
+          },
+          {
+            "npcLine": "Alas dinding kecil ini mudah dilipat dan dibawa sebagai kenang-kenangan.",
+            "hint": "Tanyakan harganya dalam manat.",
+            "choices": [
+              {
+                "label": "“Bagyşlaň, bu näçe manat?”",
+                "correct": true,
+                "npcReply": "Harganya dua ratus manat, lengkap dengan catatan motif göl-nya."
+              },
+              {
+                "label": "“Bazar nirede?”",
+                "correct": false,
+                "npcReply": "Kamu sudah di bazar; tanyakan “Bu näçe manat?” untuk harga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini bungkusannya, terima kasih banyak!",
+            "hint": "Ucapkan terima kasih sopan dan salam perpisahan.",
+            "choices": [
+              {
+                "label": "“Sag boluň! Hoş gal!”",
+                "correct": true,
+                "npcReply": "Hoş gal! Selamat berkunjung ke Merv Kuno."
+              },
+              {
+                "label": "“Kömek ediň!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Sag boluň” untuk berterima kasih."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TKM.dlg.02",
+        "setting": "Kompleks Sultan Kala, Merv Kuno",
+        "npcName": "Pemandu Situs Merv",
+        "lead": "Kenali dua monumen utama Merv Kuno sambil menjaga kelestarian dinding tanah.",
+        "turns": [
+          {
+            "npcLine": "Salam! Di hadapan kita menjulang kubah bata Makam Sultan Sanjar.",
+            "hint": "Balas salam dan tunjukkan rasa ingin tahu dengan sopan.",
+            "choices": [
+              {
+                "label": "“Salam! Bagyşlaň, Great Kyz Kala ada di sebelah mana?”",
+                "correct": true,
+                "npcReply": "Berada tidak jauh di luar tembok Sultan Kala dengan dinding tanah berlekuk vertikal."
+              },
+              {
+                "label": "Memanjat tembok bata lumpur kuno untuk berfoto.",
+                "correct": false,
+                "npcReply": "Dinding tanah kuno sangat rentan erosi; amati dari jalur bawah."
+              }
+            ]
+          },
+          {
+            "npcLine": "Jangan lupa berpakaian sopan saat memasuki ruang dalam makam.",
+            "hint": "Tanggapi dengan sopan dalam bahasa Turkmen.",
+            "choices": [
+              {
+                "label": "“Sag boluň atas pengingatnya, saya akan menjaga ketenangan di dalam.”",
+                "correct": true,
+                "npcReply": "Bagus sekali! Pengunjung yang tertib membantu merawat situs Jalur Sutra ini."
+              },
+              {
+                "label": "Berbicara keras di dalam ruang makam.",
+                "correct": false,
+                "npcReply": "Makam Sultan Sanjar merupakan tempat ziarah yang tenang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah menjelajahi oasis Merv bersama kami.",
+            "hint": "Tutup tur dengan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Sag boluň! Hoş gal!”",
+                "correct": true,
+                "npcReply": "Hoş gal! Semoga perjalananmu di Turkmenistan menyenangkan."
+              },
+              {
+                "label": "“Bu näçe manat?”",
+                "correct": false,
+                "npcReply": "Ucapkan “Sag boluň” dan “Hoş gal” untuk berterima kasih dan berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Sultan Kala & Makam Sultan Sanjar",
+        "Benteng Great Kyz Kala",
+        "Museum Karpet Ashgabat",
+        "Bazar Tolkuchka"
+      ],
+      "steps": [
+        {
+          "id": "TKM.route.01",
+          "prompt": "Pos 1 · Di Sultan Kala, Merv Kuno, bangunan berkubah ganda peninggalan abad ke-12 apa yang menjadi penanda utama?",
+          "choices": [
+            {
+              "label": "Makam Sultan Sanjar dari era Dinasti Seljuk.",
+              "correct": true,
+              "reply": "Tepat! Kubah batanya terlihat jelas dari seberang oasis."
+            },
+            {
+              "label": "Menara mercusuar pantai.",
+              "correct": false,
+              "reply": "Penanda utama Sultan Kala adalah Makam Sultan Sanjar."
+            }
+          ]
+        },
+        {
+          "id": "TKM.route.02",
+          "prompt": "Pos 2 · Kamu melangkah ke Great Kyz Kala dengan dinding tanah berlekuk vertikal. Aturan konservasi apa yang wajib diikuti?",
+          "choices": [
+            {
+              "label": "Mengamati dari jalur luar dan tidak memanjat dinding bata lumpur kuno.",
+              "correct": true,
+              "reply": "Benar! Dinding tanah berusia lebih dari seribu tahun mudah rusak bila dipanjat."
+            },
+            {
+              "label": "Naik ke atas dinding tanah agar foto lebih tinggi.",
+              "correct": false,
+              "reply": "Dilarang memanjat struktur bata lumpur kuno di Merv."
+            }
+          ]
+        },
+        {
+          "id": "TKM.route.03",
+          "prompt": "Pos 3 · Kembali ke Ashgabat, kamu melihat karpet tenun merah tua dengan medali geometris berulang. Apa nama motif khas itu?",
+          "choices": [
+            {
+              "label": "Motif göl pada karpet tenun tangan Turkmen warisan UNESCO.",
+              "correct": true,
+              "reply": "Tepat! Tiap motif göl mencerminkan identitas suku Turkmen."
+            },
+            {
+              "label": "Pola batik lilin cair.",
+              "correct": false,
+              "reply": "Karpet Turkmen dikenal dengan medali geometris tenun wol bernama göl."
+            }
+          ]
+        },
+        {
+          "id": "TKM.route.04",
+          "prompt": "Pos 4 · Di Bazar Tolkuchka, kamu menutup percakapan dengan ucapan terima kasih sopan. Frasa mana yang tepat?",
+          "choices": [
+            {
+              "label": "“Sag boluň! Hoş gal!”",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Merv dan Ashgabat tuntas untuk paspor Turkmenistan."
+            },
+            {
+              "label": "“Bazar nirede?”",
+              "correct": false,
+              "reply": "Ucapkan “Sag boluň” untuk berterima kasih."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "TÜRKMEN",
+      "title": "Turkmenistan",
+      "city": "Merv & Ashgabat",
+      "badge": "Turkmenistan · Merv"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "TKM.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TKM-tk-01"
+      },
+      {
+        "itemId": "TKM.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TKM-tk-02"
+      },
+      {
+        "itemId": "TKM.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TKM-tk-03"
+      },
+      {
+        "itemId": "TKM.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TKM-tk-04"
+      },
+      {
+        "itemId": "TKM.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TKM-tk-05"
+      },
+      {
+        "itemId": "TKM.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TKM-tk-06"
+      },
+      {
+        "itemId": "TKM.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "TKM-tk-07"
+      },
+      {
+        "itemId": "TKM.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "TKM-tk-08"
+      },
+      {
+        "itemId": "TKM.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TKM-tk-01"
+      },
+      {
+        "itemId": "TKM.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TKM-tk-02"
+      },
+      {
+        "itemId": "TKM.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Merv Kuno"
+      },
+      {
+        "itemId": "TKM.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Makam Sultan Sanjar"
+      },
+      {
+        "itemId": "TKM.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Great Kyz Kala"
+      },
+      {
+        "itemId": "TKM.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Gurun Karakum"
+      },
+      {
+        "itemId": "TKM.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Göl"
+      },
+      {
+        "itemId": "TKM.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Bazar Tolkuchka"
+      },
+      {
+        "itemId": "TKM.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Akhal-Teke"
+      },
+      {
+        "itemId": "TKM.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Chorek"
+      },
+      {
+        "itemId": "TKM.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Manat"
+      },
+      {
+        "itemId": "TKM.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Salam"
+      },
+      {
+        "itemId": "TKM.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Sag boluň"
+      },
+      {
+        "itemId": "TKM.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Bagyşlaň"
+      }
+    ]
+  }
+}

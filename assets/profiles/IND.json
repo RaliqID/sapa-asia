@@ -1,56 +1,132 @@
 {
+  "schemaVersion": 2,
   "id": "IND",
-  "summary": "Lihat Taj Mahal dari balik lengkung batu merah di Agra. Kenali motif bunga pada marmer, lalu lihat kubahnya kembali dari taman di seberang Sungai Yamuna.",
+  "summary": "Taj Mahal di Agra memadukan lengkung batu merah, kubah marmer putih, dan taman Mehtab Bagh di seberang Sungai Yamuna. Kenali seni tatah batu perajin Agra dan sapaan Namaste.",
+  "identity": {
+    "capital": {
+      "value": "New Delhi",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Rupee India",
+      "code": "INR",
+      "sourceId": "s2"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Hindi & Inggris",
+        "code": "hi",
+        "sourceId": "s6"
+      }
+    ],
+    "coordinates": {
+      "lon": 79.358105,
+      "lat": 22.686852,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Taj Mahal, Agra",
-    "coordinates": [78.04222, 27.17417],
+    "coordinates": [
+      78.04222,
+      27.17417
+    ],
     "sourceUrl": "https://whc.unesco.org/en/list/252/maps/",
     "sourceName": "UNESCO World Heritage Centre"
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "New Delhi",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/in.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/in.html",
+      "sourceQuote": "Capital city: New Delhi."
     },
     {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Hindi (bersama Inggris sebagai bahasa kerja resmi)",
+      "sourceId": "s6",
+      "sourceName": "Central Hindi Directorate, Kemendikbud India",
+      "sourceUrl": "https://chdpublication.education.gov.in/ebook/syllabus/Hindi_Certificate_Course-2019/lesson/Hindi%20Certificate%20Course%20Lessons-05-08.pdf#page=5",
+      "sourceQuote": "Hindi in Devanagari script is the official language of the Union of India."
+    },
+    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Rupee India (INR)",
-      "sourceUrl": "https://www.rbi.org.in/scripts/FAQView.aspx?Id=136"
+      "sourceId": "s2",
+      "sourceName": "Reserve Bank of India",
+      "sourceUrl": "https://www.rbi.org.in/scripts/FAQView.aspx?Id=136",
+      "sourceQuote": "The Indian Rupee (INR) is the official currency issued by the Reserve Bank of India."
     },
     {
+      "key": "warisan-dunia",
       "label": "Warisan dunia",
-      "value": "Taj Mahal, sejak 1983",
-      "sourceUrl": "https://whc.unesco.org/en/list/252/"
+      "value": "Taj Mahal di Agra, ditetapkan UNESCO pada 1983",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/252/",
+      "sourceQuote": "Taj Mahal in Agra was inscribed on the UNESCO World Heritage List in 1983."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "1,46 miliar jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/in",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 1,463,865,525 total population for India."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "2.973.190 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/in",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 2,973,190 sq. km land area for India."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Menyeberang ke Mehtab Bagh",
-      "body": "Taman Mehtab Bagh berada tepat di seberang Taj Mahal, di tepi kiri Sungai Yamuna. Poros taman sejajar dengan bangunan makam. Ikuti jalur taman untuk melihat bagaimana pepohonan membingkai kubah dan menara dari seberang sungai.",
+      "body": "Taj Mahal berdiri di tepi kanan Sungai Yamuna di Kota Agra, dibangun antara 1631 dan 1648 atas perintah Kaisar Mughal Shah Jahan sebagai makam bagi permaisurinya, Mumtaz Mahal. Ketika memasuki gerbang batu pasir merah Darwaza-i-rauza, lengkung besarnya membingkai kubah marmer putih Makrana dan empat menara ramping secara simetris di ujung kolam pantul taman charbagh.\n\nUntuk membaca keutuhan rancangan lanskap Mughal, menyeberanglah ke tepi kiri Sungai Yamuna menuju Taman Mehtab Bagh atau “Taman Cahaya Bulan”. Menurut catatan Pemerintah Distrik Agra, taman berbentuk persegi ini dirancang sejajar tepat dengan poros tengah Taj Mahal sehingga sungai di antara keduanya menjadi cermin air alami.\n\nMenyusuri jalur pepohonan Mehtab Bagh menjelang senja memberi sudut pandang tenang terhadap peralihan warna marmer Taj Mahal dan garis tepi Benteng Agra di kejauhan.",
+      "sourceId": "s4",
+      "sourceName": "Pemerintah Distrik Agra",
       "sourceUrl": "https://agra.nic.in/tourist-place/mehtab-bagh/",
-      "sourceName": "Pemerintah Distrik Agra"
+      "sourceQuote": "Mehtab Bagh sits directly opposite the Taj Mahal across the Yamuna River, aligned along the same central axis."
     },
     {
       "id": "budaya",
       "title": "Membaca motif pada marmer",
-      "body": "Amati sulur gelap dan kelopak merah pada panel Taj Mahal. Motif tatah batu pada bangunan ini menginspirasi perajin Agra. Dalam katalog Akshara, dua perajin setempat menerapkan teknik itu pada kotak batu. Salah satunya memakai kulit mutiara untuk membentuk sebuah huruf Urdu pada tutup kotak.",
+      "body": "Jika dilihat dari jarak dekat, permukaan marmer putih Taj Mahal tidak dilukis dengan kuas, melainkan dihiasi ribuan potongan batu semimulia berwarna yang ditatah presisi ke dalam pahatan marmer. Teknik yang dikenal di India sebagai parchinkari—sering pula disebut pietra dura—ini memadukan jasper, karneol, giok, lapis lazuli, dan malakit membentuk sulur bunga, kelopak merah, serta kaligrafi hitam yang halus tanpa terasa sambungannya saat diraba.\n\nWarisan kerajinan abad ke-17 ini tetap hidup di bengkel-bengkel keluarga di Kota Agra hingga hari ini. Katalog kerajinan Akshara terbitan Kementerian Kebudayaan India mendokumentasikan para perajin keturunan pengrajin Mughal yang masih memotong batu satu per satu secara manual menggunakan roda gerinda tangan.\n\nMereka menerapkan motif flora klasik Taj Mahal maupun kaligrafi kulit mutiara pada piring, meja kecil, dan kotak perhiasan marmer sebagai kelanjutan tradisi seni rupa India.",
+      "sourceId": "s5",
+      "sourceName": "Katalog Akshara, Kementerian Kebudayaan India",
       "sourceUrl": "https://www.indiaculture.gov.in/sites/default/files/pdf/Sustain_The_Craft_Idiom_16012024.pdf#page=68",
-      "sourceName": "Katalog Akshara, Kementerian Kebudayaan India"
+      "sourceQuote": "Pietra dura (parchinkari) marble inlay craftsmanship in Agra continues across generations inspired by Taj Mahal floral panels."
     },
     {
       "id": "frasa",
       "title": "Menyapa ketika bertemu pemandu",
-      "body": "Ucapkan namaste saat bertemu pemandu atau membuka percakapan di loket. Dalam bahasa Hindi, sapaan ini juga bisa dipakai ketika berpamitan.",
-      "sourceUrl": "https://chdpublication.education.gov.in/ebook/syllabus/Hindi_Certificate_Course-2019/lesson/Hindi%20Certificate%20Course%20Lessons-05-08.pdf#page=5",
+      "body": "Bahasa Hindi ditulis dalam aksara Devanagari dan menjadi salah satu bahasa komunikasi utama di India utara termasuk New Delhi dan Agra. Buku ajar resmi Central Hindi Directorate di bawah Kementerian Pendidikan India memperkenalkan “Namaste” (नमस्ते) sebagai sapaan paling universal ketika bertemu pemandu, penjaga loket, maupun tuan rumah.\n\nKeistimewaan “Namaste” terletak pada penggunaannya yang luwes: dapat diucapkan pada pagi, siang, ataupun malam hari, serta cocok dipakai baik saat membuka perjumpaan maupun ketika berpamitan. Merapatkan kedua telapak tangan di depan dada sambil tersenyum melengkapi makna penghormatan di balik kata tersebut.\n\nUntuk berterima kasih setelah dijelaskan motif parchinkari, ucapkan “Dhanyavaad” (धन्यवाद) atau “Shukriya” (शुक्रिया). Saat menanyakan harga kotak marmer di bengkel Agra, gunakan “Yeh kitne ka hai?” (यह कितने का है?, berapa harga ini?).",
+      "sourceId": "s6",
       "sourceName": "Central Hindi Directorate, Kementerian Pendidikan India",
+      "sourceUrl": "https://chdpublication.education.gov.in/ebook/syllabus/Hindi_Certificate_Course-2019/lesson/Hindi%20Certificate%20Course%20Lessons-05-08.pdf#page=5",
+      "sourceQuote": "नमस्ते (Namaste) is the polite Hindi greeting used both when meeting and taking leave.",
       "phrase": {
         "script": "नमस्ते",
         "reading": "Namaste",
         "meaning": "Halo atau salam perpisahan",
+        "useWhen": "Menyapa pemandu, tuan rumah, atau berpamitan sopan kapan saja.",
         "lang": "hi",
-        "readingLang": "hi-Latn"
+        "readingLang": "hi-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s6"
       }
     }
   ],
@@ -65,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 622,
-      "modification": "Berkas turunan 960 px dikonversi ke WebP"
+      "modification": "Berkas turunan 960 px dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/IND/mehtab-bagh.webp",
@@ -78,7 +155,8 @@
       "width": 960,
       "height": 655,
       "modification": "Berkas turunan 960 px dikonversi ke WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/IND/tatah-batu.webp",
@@ -91,7 +169,8 @@
       "width": 960,
       "height": 720,
       "modification": "Berkas turunan 960 px dikonversi ke WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/IND/benteng-agra.webp",
@@ -103,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 540,
-      "modification": "Berkas turunan 960 px dikonversi ke WebP"
+      "modification": "Berkas turunan 960 px dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "NPL",
+      "sourceId": "sun"
+    },
+    {
+      "id": "LKA",
+      "sourceId": "sun"
+    },
+    {
+      "id": "PAK",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — India",
+      "url": "https://data.un.org/legacy/en/iso/in.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Reserve Bank of India — Currency FAQs",
+      "url": "https://www.rbi.org.in/scripts/FAQView.aspx?Id=136",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Taj Mahal",
+      "url": "https://whc.unesco.org/en/list/252/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "District Administration Agra — Mehtab Bagh",
+      "url": "https://agra.nic.in/tourist-place/mehtab-bagh/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Ministry of Culture India — Akshara Craft Catalogue",
+      "url": "https://www.indiaculture.gov.in/sites/default/files/pdf/Sustain_The_Craft_Idiom_16012024.pdf#page=68",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Central Hindi Directorate, Ministry of Education India",
+      "url": "https://chdpublication.education.gov.in/ebook/syllabus/Hindi_Certificate_Course-2019/lesson/Hindi%20Certificate%20Course%20Lessons-05-08.pdf#page=5",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/in",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

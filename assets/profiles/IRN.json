@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "IRN",
-  "summary": "Siluet Persepolis memperkenalkan teras istana Persia kuno. Baca jejak upacara di relief Apadana, lalu kenali susunan haft-sin yang menyambut Nowruz di Iran.",
+  "summary": "Teras batu Persepolis dan tangga relief Apadana merekam upacara kerajaan Persia kuno. Kenali meja haft-sin perayaan Nowruz serta sapaan ramah bahasa Persia.",
+  "identity": {
+    "capital": {
+      "value": "Teheran",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Rial Iran",
+      "code": "IRR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Persia (Farsi)",
+        "code": "fa",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 54.931495,
+      "lat": 32.166225,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Persepolis",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Teheran",
-      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=143"
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=143",
+      "sourceQuote": "Iran capital city: Tehran."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Persia (Farsi)",
-      "sourceUrl": "https://media.unesco.org/sites/default/files/webform/r2e002/1682115803c420149d27837b1a5aebdb50cdcc67.pdf#page=12"
+      "sourceId": "s2",
+      "sourceName": "UNESCO Country Information",
+      "sourceUrl": "https://media.unesco.org/sites/default/files/webform/r2e002/1682115803c420149d27837b1a5aebdb50cdcc67.pdf#page=12",
+      "sourceQuote": "The official language of Iran is Persian (Farsi)."
     },
     {
+      "key": "mata-uang",
+      "label": "Mata uang",
+      "value": "Rial Iran (IRR)",
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=143",
+      "sourceQuote": "Currency: Iranian Rial (IRR)."
+    },
+    {
+      "key": "warisan-dunia",
       "label": "Warisan dunia",
-      "value": "Persepolis, sejak 1979",
-      "sourceUrl": "https://whc.unesco.org/en/list/114"
+      "value": "Persepolis, ditetapkan UNESCO pada 1979",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/114",
+      "sourceQuote": "Persepolis was inscribed on the UNESCO World Heritage List in 1979."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "92,42 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ir",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 92,417,681 total population for Iran, Islamic Rep.."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "1.622.500 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ir",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 1,622,500 sq. km land area for Iran, Islamic Rep.."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Upacara yang terpahat di Apadana",
-      "body": "Darius I mulai membangun Persepolis pada 518 SM. Istana, aula, dan gerbang berdiri di atas teras yang sama. Di tangga timur Apadana, barisan tokoh pada relief mengarahkan pandangan dari dasar tangga menuju aula penerimaan.",
+      "body": "Sekitar enam puluh kilometer di timur laut Shiraz, teras batu kapur raksasa Persepolis—dikenal di Iran sebagai Takht-e Jamshid—berdiri menyandar pada lereng Gunung Rahmat. Darius I mulai membangun kompleks ini pada 518 SM sebagai ibu kota seremonial Kekaisaran Akhemeniyah, lalu diteruskan oleh Xerxes I dan Artaxerxes I hingga meliputi Gerbang Segala Bangsa, Istana Seratus Tiang, dan Aula Apadana.\n\nDi tangga timur Aula Apadana, pahatan relief batu menampilkan barisan panjang utusan dari dua puluh tiga wilayah kekaisaran yang datang membawa persembahan khas daerah masing-masing sambil bergandengan tangan dengan pengawal istana. Setiap detail janggut, jubah, kereta kuda, dan hewan pahatan masih terbaca tajam hingga kini.\n\nPada 1979, UNESCO menetapkan Persepolis sebagai Situs Warisan Dunia. Melihat siluet tiang-tiang batu tinggi menjelang matahari terbenam memperlihatkan skala arsitektur Persia kuno secara nyata.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/114",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Founded by Darius I in 518 BC, Persepolis was the ceremonial capital of the Achaemenid Empire centered on the Apadana palace terrace."
     },
     {
       "id": "budaya",
       "title": "Tujuh unsur di meja haft-sin",
-      "body": "Menjelang Nowruz, keluarga di Iran menyiapkan haft-sin. Nama susunan ini merujuk pada tujuh unsur yang berawalan huruf sin dalam bahasa Persia. Di antaranya ada sabzeh atau tunas hijau dan sir atau bawang putih. Keluarga dapat menambahkan unsur lain seperti cermin dan lilin.",
+      "body": "Setiap datangnya ekuinoks musim semi sekitar 21 Maret, masyarakat Iran merayakan Nowruz—tahun baru yang telah diwariskan lebih dari tiga ribu tahun dan diakui UNESCO sebagai Warisan Budaya Takbenda. Persiapan rumah tangga mencapai puncaknya dengan menata meja simbolik bernama haft-sin.\n\nNama haft-sin secara harfiah berarti “tujuh sin”, merujuk pada tujuh benda alami yang dalam bahasa Persia semuanya diawali huruf sin (س). Di antaranya adalah sabzeh (tunas gandum hijau lambang pembaruan), samanu (puding gandum manis lambang kemakmuran), sib (apel lambang kesehatan), sir (bawang putih lambang obat), senjed (buah zaitun liar lambang cinta), somaq (rempah sumak lambang fajar), dan serkeh (cuka lambang kesabaran).\n\nKeluarga Iran sering melengkapi meja haft-sin dengan cermin, lilin, telur hias, serta buku puisi penyair klasik Hafez untuk dibacakan bersama saat pergantian tahun.",
+      "sourceId": "s4",
+      "sourceName": "Inventaris Warisan Budaya Takbenda Iran, UNESCO",
       "sourceUrl": "https://ich.unesco.org/doc/src/30758.pdf#page=6",
-      "sourceName": "Inventaris Warisan Budaya Takbenda Iran, UNESCO"
+      "sourceQuote": "For Nowruz, Iranian families arrange the haft-sin table featuring seven symbolic items starting with the Persian letter sin."
     },
     {
       "id": "frasa",
       "title": "Sapaan pertama dalam bahasa Persia",
-      "body": "Salam berarti halo. Gunakan sapaan singkat ini ketika membuka percakapan dalam bahasa Persia, misalnya sebelum bertanya tentang relief atau koleksi museum.",
-      "sourceUrl": "https://openbooks.lib.msu.edu/persian/open/download?type=pdf#page=56",
+      "body": "Bahasa Persia (Farsi) adalah bahasa resmi Iran yang ditulis dari kanan ke kiri memakai aksara Persia dan memiliki tradisi kesopanan tutur yang halus bernama taarof. Buku teks terbuka Basic Persian dari Michigan State University Libraries menempatkan kata “Salam” (سلام) sebagai sapaan pertama yang luwes dan sopan untuk membuka percakapan di mana saja.\n\nUcapkan “Salam” kepada penjaga situs Persepolis, pedagang rempah di bazar Shiraz, maupun tuan rumah sebelum bertanya atau memesan teh. Jika ingin menyapa pada pagi hari, tambahkan “Sobh bekheyr” (صبح بخیر, selamat pagi). Untuk mengucapkan terima kasih yang hangat, orang Iran sehari-hari menggunakan “Mamnun” (ممنون) atau “Kheyli mamnun” (terima kasih banyak).\n\nApabila hendak menyela atau menanyakan jalan menuju museum, awali dengan “Bebakhshid” (ببخشید, permisi/maaf). Satu sapaan “Salam” dengan senyum tulus langsung mencairkan suasana di Iran.",
+      "sourceId": "s5",
       "sourceName": "Basic Persian, Michigan State University Libraries",
+      "sourceUrl": "https://openbooks.lib.msu.edu/persian/open/download?type=pdf#page=56",
+      "sourceQuote": "سلام (Salam) is the universal polite greeting meaning Hello in Persian.",
       "phrase": {
         "script": "سلام",
         "reading": "Salam",
         "meaning": "Halo",
+        "useWhen": "Membuka percakapan sopan kapan saja di Iran.",
         "lang": "fa",
-        "readingLang": "fa-Latn"
+        "readingLang": "fa-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 641,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/IRN/irn-apadana.webp",
@@ -81,7 +155,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "width": 960,
       "height": 636,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/IRN/irn-haft.webp",
@@ -92,9 +167,10 @@
       "chapter": "budaya",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haft_Sin_on_the_occasion_of_Eid_in_Iran.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 555,
-      "height": 740,
-      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+      "width": 1200,
+      "height": 1600,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/IRN/irn-pillars.webp",
@@ -106,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "width": 960,
       "height": 720,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "TUR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRQ",
+      "sourceId": "sun"
+    },
+    {
+      "id": "TKM",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UN World Statistics Pocketbook 2025 — Iran",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=143",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Country Information — Islamic Republic of Iran",
+      "url": "https://media.unesco.org/sites/default/files/webform/r2e002/1682115803c420149d27837b1a5aebdb50cdcc67.pdf#page=12",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Persepolis",
+      "url": "https://whc.unesco.org/en/list/114",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Intangible Cultural Heritage — Nowruz & Haft-Sin",
+      "url": "https://ich.unesco.org/doc/src/30758.pdf#page=6",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Michigan State University Libraries — Basic Persian",
+      "url": "https://openbooks.lib.msu.edu/persian/open/download?type=pdf#page=56",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Persian Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Persian_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/ir",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

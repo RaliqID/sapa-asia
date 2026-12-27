@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "PAK",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Rekhta Urdu Dictionary — Shukriya",
+      "url": "https://www.rekhtadictionary.com/meaning-of-shukriya?lang=ur",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Fort and Shalamar Gardens in Lahore",
+      "url": "https://whc.unesco.org/en/list/171/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Walled City of Lahore Authority — Picture Wall",
+      "url": "https://walledcitylahore.gop.pk/picture-wall/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Urdu Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Urdu_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UNdata Country Profile — Pakistan",
+      "url": "https://data.un.org/legacy/en/iso/pk.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Government of Pakistan Portal",
+      "url": "https://pakistan.gov.pk/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "PAK-ur-01",
+      "script": "شکریہ",
+      "reading": "Shukriya",
+      "meaning": "Terima kasih",
+      "useWhen": "Mengucapkan terima kasih setelah menerima petunjuk atau bantuan.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شکریہ (Shukriya) = Thank you."
+    },
+    {
+      "id": "PAK-ur-02",
+      "script": "السلام علیکم",
+      "reading": "Assalamu alaikum",
+      "meaning": "Salam sejahtera untuk Anda",
+      "useWhen": "Sapaan sopan baku ketika bertemu warga atau petugas di Pakistan.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "السلام علیکم (Assalamu alaikum) = Standard polite greeting."
+    },
+    {
+      "id": "PAK-ur-03",
+      "script": "آداب",
+      "reading": "Aadaab",
+      "meaning": "Salam hormat",
+      "useWhen": "Sapaan sopan tradisional berbahasa Urdu yang penuh kesantunan.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "آداب (Aadaab) = Courteous Urdu greeting."
+    },
+    {
+      "id": "PAK-ur-04",
+      "script": "معاف کیجیے",
+      "reading": "Maaf kijiye",
+      "meaning": "Permisi atau mohon maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "معاف کیجیے (Maaf kijiye) = Excuse me / Sorry."
+    },
+    {
+      "id": "PAK-ur-05",
+      "script": "شاہی قلعہ کہاں ہے؟",
+      "reading": "Shahi Qila kahan hai?",
+      "meaning": "Di mana Benteng Lahore?",
+      "useWhen": "Menanyakan letak Benteng Lahore, taman, atau stasiun.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "کہاں ہے؟ (Kahan hai?) = Where is it?"
+    },
+    {
+      "id": "PAK-ur-06",
+      "script": "یہ کتنے کا ہے؟",
+      "reading": "Yeh kitne ka hai?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga kerajinan, tekstil, atau makanan di bazar Lahore.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "یہ کتنے کا ہے؟ = How much is this?"
+    },
+    {
+      "id": "PAK-ur-07",
+      "script": "براہ کرم مدد کریں!",
+      "reading": "Bara-e-karam madad karein!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan sopan dalam situasi mendesak.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "مدد کریں (Madad karein) = Please help."
+    },
+    {
+      "id": "PAK-ur-08",
+      "script": "خدا حافظ",
+      "reading": "Khuda hafiz",
+      "meaning": "Sampai jumpa",
+      "useWhen": "Berpamitan sopan setelah kunjungan atau percakapan.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "خدا حافظ (Khuda hafiz) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "PAK-etq-01",
+      "situation": "Menyambut keramahan dan jamuan teh warga Pakistan",
+      "do": "Terima secangkir chai hangat atau hidangan kecil dengan tangan kanan dan puji keramahan tuan rumah.",
+      "dont": "Menolak mentah-mentah tawaran pertama tuan rumah dengan nada dingin.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Hospitality (mehman-nawazi) is deeply cherished in Pakistan; accept tea warmly with the right hand."
+    },
+    {
+      "id": "PAK-etq-02",
+      "situation": "Mengunjungi Masjid Badshahi dekat Benteng Lahore atau ruang ibadah",
+      "do": "Lepaskan alas kaki di pintu masuk, berpakaian sopan tertutup, dan jaga suara tetap pelan.",
+      "dont": "Memasuki pelataran salat memakai sepatu atau mengganggu jamaah.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Dress modestly and remove footwear at mosques and sacred shrines."
+    },
+    {
+      "id": "PAK-etq-03",
+      "situation": "Menyapa orang yang lebih tua",
+      "do": "Sapa orang tertua lebih dulu dengan “Assalamu alaikum” dan gunakan kata ganti hormat “Aap” dalam bahasa Urdu.",
+      "dont": "Memanggil orang yang lebih tua dengan kata ganti akrab “Tum” tanpa keakraban.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Use Assalamu alaikum and the polite pronoun Aap when speaking to elders."
+    },
+    {
+      "id": "PAK-etq-04",
+      "situation": "Makan dan menyerahkan uang atau hadiah",
+      "do": "Gunakan tangan kanan saat menyantap roti naan maupun saat menyerahkan uang pembayaran.",
+      "dont": "Memberikan barang atau makanan memakai tangan kiri.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Use the right hand for eating and handing over money or gifts."
+    },
+    {
+      "id": "PAK-etq-05",
+      "situation": "Memotret di kota bertembok Lahore dan bazar",
+      "do": "Minta izin lebih dulu sebelum memotret warga lokal dan jaga jarak dari permukaan mosaik Picture Wall.",
+      "dont": "Menyentuh ubin glasir bersejarah atau memotret keluarga tanpa persetujuan.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Ask consent before photographing residents and do not touch restored glazed tiles on the Picture Wall."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Benteng Lahore",
+      "script": "شاہی قلعہ",
+      "reading": "Sha-hi Qi-la",
+      "meaning": "Kompleks benteng dan istana Mughal di pusat Kota Lahore",
+      "note": "Bersama Taman Shalamar menjadi Situs Warisan Dunia UNESCO 1981.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Gerbang Alamgiri",
+      "script": "عالمگیری دروازہ",
+      "reading": "A-lam-gi-ri",
+      "meaning": "Gerbang utama monumental Benteng Lahore menghadap Hazuri Bagh",
+      "note": "Dibangun pada masa Kaisar Aurangzeb pada abad ke-17.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Taman Shalamar",
+      "script": "شالامار باغ",
+      "reading": "Sha-la-mar",
+      "meaning": "Taman air tiga teras era Shah Jahan di Lahore dengan ratusan pancuran",
+      "note": "Berjarak sekitar tujuh kilometer dari Benteng Lahore.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Picture Wall",
+      "script": "مصور دیوار",
+      "reading": "Pic-ture Wall",
+      "meaning": "Dinding mosaik ubin glasir sepanjang 450 meter di Benteng Lahore",
+      "note": "Tersusun dalam tiga tingkat panel hias zaman Jahangir dan Shah Jahan.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Kashi kari",
+      "script": "کاشی کاری",
+      "reading": "Ka-shi ka-ri",
+      "meaning": "Seni mosaik ubin keramik berglasir aneka warna khas arsitektur Lahore",
+      "note": "Membentuk motif flora, geometri, hingga gajah di Picture Wall.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Diwan-e-Aam",
+      "script": "دیوانِ عام",
+      "reading": "Di-wan-e-Aam",
+      "meaning": "Aula terbuka bertiang empat puluh di pelataran Benteng Lahore",
+      "note": "Tempat penguasa Mughal menemui rakyat dan tamu kerajaan.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Nastaliq",
+      "script": "نستعلیق",
+      "reading": "Nas-ta-liq",
+      "meaning": "Gaya kaligrafi miring dan luwes tempat penulisan aksara Urdu",
+      "note": "Menjadi ciri visual khas buku, papan nama, dan sastra Pakistan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Rupee Pakistan",
+      "script": "پاکستانی روپیہ",
+      "reading": "Ru-pee Pa-kis-tan",
+      "meaning": "Mata uang resmi Pakistan berkode ISO PKR",
+      "note": "Tercatat dalam profil negara UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Shukriya",
+      "script": "شکریہ",
+      "reading": "Shu-kri-ya",
+      "meaning": "Ucapan terima kasih sopan dalam bahasa Urdu",
+      "note": "Bahut shukriya berarti terima kasih banyak.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Aadaab",
+      "script": "آداب",
+      "reading": "Aa-daab",
+      "meaning": "Salam hormat klasik berbahasa Urdu penuh kesantunan",
+      "note": "Lazim disertai mengangkat tangan kanan perlahan ke arah dahi.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Mehman-nawazi",
+      "script": "مہمان نوازی",
+      "reading": "Meh-man na-wa-zi",
+      "meaning": "Tradisi menjamu tamu dengan hangat dan penuh kemurahan hati",
+      "note": "Tamu kerap disuguhi chai dan penganan segera setelah tiba.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Khuda hafiz",
+      "script": "خدا حافظ",
+      "reading": "Khu-da ha-fiz",
+      "meaning": "Salam perpisahan sopan bermakna semoga Tuhan melindungimu",
+      "note": "Penutup percakapan akrab dan resmi di Pakistan.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "PAK.listen.01",
+        "script": "شکریہ",
+        "reading": "Shukriya",
+        "meaning": "Terima kasih",
+        "lang": "ur",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih setelah menerima petunjuk atau bantuan)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "شکریہ",
+            "reading": "Shukriya"
+          },
+          {
+            "id": "b",
+            "text": "السلام علیکم",
+            "reading": "Assalamu alaikum"
+          },
+          {
+            "id": "c",
+            "text": "آداب",
+            "reading": "Aadaab"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukriya” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih setelah menerima petunjuk atau bantuan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PAK.listen.02",
+        "script": "السلام علیکم",
+        "reading": "Assalamu alaikum",
+        "meaning": "Salam sejahtera untuk Anda",
+        "lang": "ur",
+        "prompt": "Manakah ungkapan untuk “Salam sejahtera untuk Anda” (Sapaan sopan baku ketika bertemu warga atau petugas di Pakistan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "آداب",
+            "reading": "Aadaab"
+          },
+          {
+            "id": "c",
+            "text": "معاف کیجیے",
+            "reading": "Maaf kijiye"
+          },
+          {
+            "id": "a",
+            "text": "السلام علیکم",
+            "reading": "Assalamu alaikum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Assalamu alaikum” berarti “Salam sejahtera untuk Anda” dan dipakai saat sapaan sopan baku ketika bertemu warga atau petugas di Pakistan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "PAK.listen.03",
+        "script": "آداب",
+        "reading": "Aadaab",
+        "meaning": "Salam hormat",
+        "lang": "ur",
+        "prompt": "Manakah ungkapan untuk “Salam hormat” (Sapaan sopan tradisional berbahasa Urdu yang penuh kesantunan)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "شاہی قلعہ کہاں ہے؟",
+            "reading": "Shahi Qila kahan hai?"
+          },
+          {
+            "id": "a",
+            "text": "آداب",
+            "reading": "Aadaab"
+          },
+          {
+            "id": "b",
+            "text": "معاف کیجیے",
+            "reading": "Maaf kijiye"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Aadaab” berarti “Salam hormat” dan dipakai saat sapaan sopan tradisional berbahasa Urdu yang penuh kesantunan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "PAK.listen.04",
+        "script": "معاف کیجیے",
+        "reading": "Maaf kijiye",
+        "meaning": "Permisi atau mohon maaf",
+        "lang": "ur",
+        "prompt": "Manakah ungkapan untuk “Permisi atau mohon maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "معاف کیجیے",
+            "reading": "Maaf kijiye"
+          },
+          {
+            "id": "b",
+            "text": "شاہی قلعہ کہاں ہے؟",
+            "reading": "Shahi Qila kahan hai?"
+          },
+          {
+            "id": "c",
+            "text": "یہ کتنے کا ہے؟",
+            "reading": "Yeh kitne ka hai?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Maaf kijiye” berarti “Permisi atau mohon maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "PAK.listen.05",
+        "script": "شاہی قلعہ کہاں ہے؟",
+        "reading": "Shahi Qila kahan hai?",
+        "meaning": "Di mana Benteng Lahore?",
+        "lang": "ur",
+        "prompt": "Manakah ungkapan untuk “Di mana Benteng Lahore?” (Menanyakan letak Benteng Lahore, taman, atau stasiun)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "یہ کتنے کا ہے؟",
+            "reading": "Yeh kitne ka hai?"
+          },
+          {
+            "id": "c",
+            "text": "براہ کرم مدد کریں!",
+            "reading": "Bara-e-karam madad karein!"
+          },
+          {
+            "id": "a",
+            "text": "شاہی قلعہ کہاں ہے؟",
+            "reading": "Shahi Qila kahan hai?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shahi Qila kahan hai?” berarti “Di mana Benteng Lahore?” dan dipakai saat menanyakan letak Benteng Lahore, taman, atau stasiun.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "PAK.listen.06",
+        "script": "یہ کتنے کا ہے؟",
+        "reading": "Yeh kitne ka hai?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ur",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga kerajinan, tekstil, atau makanan di bazar Lahore)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "خدا حافظ",
+            "reading": "Khuda hafiz"
+          },
+          {
+            "id": "a",
+            "text": "یہ کتنے کا ہے؟",
+            "reading": "Yeh kitne ka hai?"
+          },
+          {
+            "id": "b",
+            "text": "براہ کرم مدد کریں!",
+            "reading": "Bara-e-karam madad karein!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Yeh kitne ka hai?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga kerajinan, tekstil, atau makanan di bazar Lahore.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "PAK.build.01",
+        "meaning": "Permisi, di mana Benteng Lahore?",
+        "speakText": "معاف کیجیے، شاہی قلعہ کہاں ہے؟",
+        "speakLang": "ur-PK",
+        "answerOrder": [
+          "معاف کیجیے،",
+          "شاہی قلعہ",
+          "کہاں ہے؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "کہاں ہے؟",
+            "gloss": "di mana?"
+          },
+          {
+            "id": "t2",
+            "text": "معاف کیجیے،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "شاہی قلعہ",
+            "gloss": "Benteng Lahore"
+          }
+        ]
+      },
+      {
+        "id": "PAK.build.02",
+        "meaning": "Berapa harga ini?",
+        "speakText": "یہ کتنے کا ہے؟",
+        "speakLang": "ur-PK",
+        "answerOrder": [
+          "یہ",
+          "کتنے کا",
+          "ہے؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ہے؟",
+            "gloss": "adalah?"
+          },
+          {
+            "id": "t2",
+            "text": "یہ",
+            "gloss": "ini"
+          },
+          {
+            "id": "t3",
+            "text": "کتنے کا",
+            "gloss": "berapa harganya"
+          }
+        ]
+      },
+      {
+        "id": "PAK.build.03",
+        "meaning": "Terima kasih banyak, sampai jumpa",
+        "speakText": "بہت شکریہ، خدا حافظ",
+        "speakLang": "ur-PK",
+        "answerOrder": [
+          "بہت",
+          "شکریہ،",
+          "خدا حافظ"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "خدا حافظ",
+            "gloss": "sampai jumpa"
+          },
+          {
+            "id": "t2",
+            "text": "بہت",
+            "gloss": "banyak"
+          },
+          {
+            "id": "t3",
+            "text": "شکریہ،",
+            "gloss": "terima kasih,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "PAK.dlg.01",
+        "setting": "Hazuri Bagh di depan Gerbang Alamgiri, Lahore",
+        "npcName": "Pemandu Kota Tua Lahore",
+        "lead": "Sapa pemandu di Hazuri Bagh dan tanyakan letak Picture Wall dalam bahasa Urdu.",
+        "turns": [
+          {
+            "npcLine": "Assalamu alaikum! Selamat datang di depan Gerbang Alamgiri, Benteng Lahore.",
+            "hint": "Balas salam dengan sopan.",
+            "choices": [
+              {
+                "label": "“Wa alaikum assalam! Aadaab! Gerbang dan pelataran ini megah sekali.”",
+                "correct": true,
+                "npcReply": "Shukriya! Mari kita masuk ke Diwan-e-Aam lalu menyusuri sisi luar menuju Picture Wall."
+              },
+              {
+                "label": "Langsung melompati pagar pembatas panel ubin glasir.",
+                "correct": false,
+                "npcReply": "Tetap di jalur pengunjung agar mosaik kashi kari abad ke-17 tetap terjaga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Picture Wall tersusun atas tiga tingkat panel ubin keramik dari zaman Jahangir dan Shah Jahan.",
+            "hint": "Tanyakan cara menuju Benteng Lahore dalam bahasa Urdu bila tersesat.",
+            "choices": [
+              {
+                "label": "“Maaf kijiye, Shahi Qila kahan hai?”",
+                "correct": true,
+                "npcReply": "Tepat sekali! Warga Lahore akan langsung menunjuk arah dengan senang hati."
+              },
+              {
+                "label": "“Yeh kitne ka hai?”",
+                "correct": false,
+                "npcReply": "Gunakan “kahan hai?” untuk menanyakan arah lokasi."
+              }
+            ]
+          },
+          {
+            "npcLine": "Nanti sore, jangan lewatkan tiga teras pancuran air di Taman Shalamar.",
+            "hint": "Ucapkan terima kasih dan pamit sopan dalam bahasa Urdu.",
+            "choices": [
+              {
+                "label": "“Bahut shukriya! Khuda hafiz!”",
+                "correct": true,
+                "npcReply": "Khuda hafiz! Selamat menikmati sore di Lahore."
+              },
+              {
+                "label": "“Bara-e-karam madad karein!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukriya” dan “Khuda hafiz” saat berterima kasih dan pamit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "PAK.dlg.02",
+        "setting": "Kedai Keramik Kashi Kari, Kota Bertembok Lahore",
+        "npcName": "Pengrajin Ubin Lahore",
+        "lead": "Sambut keramahan tuan rumah dan beli ubin hias kecil dengan tata krama Urdu.",
+        "turns": [
+          {
+            "npcLine": "Assalamu alaikum! Duduklah dulu, saya pesankan chai hangat untuk tamu kami.",
+            "hint": "Hargai tradisi mehman-nawazi tuan rumah.",
+            "choices": [
+              {
+                "label": "“Wa alaikum assalam! Bahut shukriya!” dan terima cangkir memakai tangan kanan.",
+                "correct": true,
+                "npcReply": "Silakan lihat ubin kashi kari bermotif bunga biru pirus buatan kami."
+              },
+              {
+                "label": "Menolak teh dengan ketus dan langsung memegang barang dengan tangan kiri.",
+                "correct": false,
+                "npcReply": "Keramahan tamu amat dihargai di Pakistan; sambut dengan ramah dan gunakan tangan kanan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ubin hias kecil ini terinspirasi dari motif Picture Wall di Benteng Lahore.",
+            "hint": "Tanyakan harganya memakai bahasa Urdu.",
+            "choices": [
+              {
+                "label": "“Maaf kijiye, yeh kitne ka hai?”",
+                "correct": true,
+                "npcReply": "Delapan ratus rupee Pakistan saja."
+              },
+              {
+                "label": "“Shahi Qila kahan hai?”",
+                "correct": false,
+                "npcReply": "Gunakan “Yeh kitne ka hai?” untuk menanyakan harga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah berkunjung ke bengkel kami!",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Shukriya! Khuda hafiz!”",
+                "correct": true,
+                "npcReply": "Khuda hafiz!"
+              },
+              {
+                "label": "“Aadaab” saja tanpa terima kasih.",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukriya” dan “Khuda hafiz” saat menutup belanja."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gerbang Alamgiri",
+        "Diwan-e-Aam",
+        "Picture Wall",
+        "Taman Shalamar"
+      ],
+      "steps": [
+        {
+          "id": "PAK.route.01",
+          "prompt": "Pos 1 · Dua penguasa Mughal manakah yang memprakarsai dan merampungkan Picture Wall di Benteng Lahore?",
+          "choices": [
+            {
+              "label": "Kaisar Jahangir dan Kaisar Shah Jahan.",
+              "correct": true,
+              "reply": "Tepat! Dinding sepanjang 450 meter itu dihiasi tiga tingkat panel kashi kari."
+            },
+            {
+              "label": "Darius I dan Xerxes I.",
+              "correct": false,
+              "reply": "Picture Wall dibangun pada masa Jahangir dan diselesaikan Shah Jahan."
+            }
+          ]
+        },
+        {
+          "id": "PAK.route.02",
+          "prompt": "Pos 2 · Berapa tingkat teras taman dan kolam air yang menyusun Taman Shalamar di Lahore?",
+          "choices": [
+            {
+              "label": "Tiga teras menurun lengkap dengan saluran air dan ratusan pancuran.",
+              "correct": true,
+              "reply": "Benar! Rancangan tiga terasnya memadukan arsitektur Mughal dan rekayasa air."
+            },
+            {
+              "label": "Satu lapangan batu kering tanpa kolam.",
+              "correct": false,
+              "reply": "Taman Shalamar terkenal dengan tiga teras berkolam dan pancuran air."
+            }
+          ]
+        },
+        {
+          "id": "PAK.route.03",
+          "prompt": "Pos 3 · Apa nama gaya kaligrafi mengalir yang lazim dipakai untuk menulis bahasa Urdu?",
+          "choices": [
+            {
+              "label": "Gaya Nastaliq.",
+              "correct": true,
+              "reply": "Benar! Nastaliq menjadi ciri visual penulisan bahasa Urdu di Pakistan."
+            },
+            {
+              "label": "Aksara Thaana.",
+              "correct": false,
+              "reply": "Bahasa Urdu ditulis menggunakan gaya kaligrafi Nastaliq."
+            }
+          ]
+        },
+        {
+          "id": "PAK.route.04",
+          "prompt": "Pos 4 · Kata Urdu apakah yang kamu ucapkan setelah menerima bantuan arah?",
+          "choices": [
+            {
+              "label": "“Shukriya” (شکریہ).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Lahore selesai untuk paspor Pakistan."
+            },
+            {
+              "label": "“Kahan hai?”",
+              "correct": false,
+              "reply": "Gunakan “Shukriya” untuk mengucapkan terima kasih."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "لاہور",
+      "title": "Pakistan",
+      "city": "Lahore & Islamabad",
+      "badge": "Pakistan · Lahore"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "PAK.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PAK-ur-01"
+      },
+      {
+        "itemId": "PAK.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PAK-ur-02"
+      },
+      {
+        "itemId": "PAK.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PAK-ur-03"
+      },
+      {
+        "itemId": "PAK.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PAK-ur-04"
+      },
+      {
+        "itemId": "PAK.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PAK-ur-05"
+      },
+      {
+        "itemId": "PAK.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PAK-ur-06"
+      },
+      {
+        "itemId": "PAK.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "PAK-ur-07"
+      },
+      {
+        "itemId": "PAK.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "PAK-ur-08"
+      },
+      {
+        "itemId": "PAK.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PAK-ur-01"
+      },
+      {
+        "itemId": "PAK.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PAK-ur-02"
+      },
+      {
+        "itemId": "PAK.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Benteng Lahore"
+      },
+      {
+        "itemId": "PAK.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Gerbang Alamgiri"
+      },
+      {
+        "itemId": "PAK.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Taman Shalamar"
+      },
+      {
+        "itemId": "PAK.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Picture Wall"
+      },
+      {
+        "itemId": "PAK.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kashi kari"
+      },
+      {
+        "itemId": "PAK.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Diwan-e-Aam"
+      },
+      {
+        "itemId": "PAK.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Nastaliq"
+      },
+      {
+        "itemId": "PAK.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rupee Pakistan"
+      },
+      {
+        "itemId": "PAK.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukriya"
+      },
+      {
+        "itemId": "PAK.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Aadaab"
+      },
+      {
+        "itemId": "PAK.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Mehman-nawazi"
+      },
+      {
+        "itemId": "PAK.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Khuda hafiz"
+      }
+    ]
+  }
+}

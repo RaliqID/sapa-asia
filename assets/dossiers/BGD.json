@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "BGD",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Bangladesh Culture Guide — Air Force Culture and Language Center",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo152038/pdf/GOVPUB-D301-PURL-gpo152038.pdf#page=78",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Ruins of the Buddhist Vihara at Paharpur",
+      "url": "https://whc.unesco.org/en/list/322/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO World Heritage Volunteers — Paharpur",
+      "url": "https://whc.unesco.org/document/200182#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Bengali Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Bengali_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UNdata Country Profile — Bangladesh",
+      "url": "https://data.un.org/legacy/en/iso/bd.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Bangladesh National Portal",
+      "url": "https://bangladesh.gov.bd/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "BGD-bn-01",
+      "script": "ধন্যবাদ",
+      "reading": "Dhonnobad",
+      "meaning": "Terima kasih",
+      "useWhen": "Mengucapkan terima kasih setelah ditunjukkan arah atau dijelaskan relief.",
+      "lang": "bn-BD",
+      "readingLang": "bn-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "ধন্যবাদ (Dhonnobad) = Thank you."
+    },
+    {
+      "id": "BGD-bn-02",
+      "script": "নমস্কার",
+      "reading": "Nomoshkar",
+      "meaning": "Halo atau salam hormat",
+      "useWhen": "Sapaan sopan tradisional dalam bahasa Bangla.",
+      "lang": "bn-BD",
+      "readingLang": "bn-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "নমস্কার (Nomoshkar) = Polite greeting in Bangla."
+    },
+    {
+      "id": "BGD-bn-03",
+      "script": "সুপ্রভাত",
+      "reading": "Shuprobhat",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa pemandu atau petugas museum pada pagi hari.",
+      "lang": "bn-BD",
+      "readingLang": "bn-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "সুপ্রভাত (Shuprobhat) = Good morning."
+    },
+    {
+      "id": "BGD-bn-04",
+      "script": "মাফ করবেন",
+      "reading": "Maf korben",
+      "meaning": "Permisi atau maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "bn-BD",
+      "readingLang": "bn-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "মাফ করবেন (Maf korben) = Excuse me / Sorry."
+    },
+    {
+      "id": "BGD-bn-05",
+      "script": "জাদুঘর কোথায়?",
+      "reading": "Jadughor kothay?",
+      "meaning": "Di mana museum?",
+      "useWhen": "Menanyakan letak museum arkeologi atau tempat tujuan.",
+      "lang": "bn-BD",
+      "readingLang": "bn-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "কোথায়? (Kothay?) = Where?"
+    },
+    {
+      "id": "BGD-bn-06",
+      "script": "এটা কত টাকা?",
+      "reading": "Eta koto taka?",
+      "meaning": "Ini berapa taka?",
+      "useWhen": "Menanyakan harga tiket, kerajinan tanah liat, atau minuman.",
+      "lang": "bn-BD",
+      "readingLang": "bn-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "এটা কত টাকা? (Eta koto taka?) = How much is this?"
+    },
+    {
+      "id": "BGD-bn-07",
+      "script": "দয়া করে সাহায্য করুন!",
+      "reading": "Doya kore shahajjo korun!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan sopan dalam situasi mendesak.",
+      "lang": "bn-BD",
+      "readingLang": "bn-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "সাহায্য করুন (Shahajjo korun) = Please help."
+    },
+    {
+      "id": "BGD-bn-08",
+      "script": "বিদায়",
+      "reading": "Biday",
+      "meaning": "Sampai jumpa",
+      "useWhen": "Berpamitan setelah selesai berkunjung atau berbincang.",
+      "lang": "bn-BD",
+      "readingLang": "bn-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "বিদায় (Biday) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "BGD-etq-01",
+      "situation": "Memberi dan menerima barang atau makanan",
+      "do": "Gunakan tangan kanan saat menyerahkan uang, menerima teh, atau menyantap hidangan.",
+      "dont": "Menyerahkan makanan atau uang dengan tangan kiri karena dianggap kurang sopan.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "Use the right hand for eating and handing or receiving items in Bangladesh."
+    },
+    {
+      "id": "BGD-etq-02",
+      "situation": "Mengunjungi situs Vihara Paharpur dan rumah ibadah",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut serta lepas alas kaki bila memasuki ruang ibadah aktif.",
+      "dont": "Memanjat dinding bata kuno atau menyentuh panel terakota asli yang rapuh.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Protect fragile terracotta plaques and dress modestly at heritage and religious sites."
+    },
+    {
+      "id": "BGD-etq-03",
+      "situation": "Menyapa warga dan orang yang lebih tua",
+      "do": "Beri salam hangat “Assalamu alaikum” atau “Nomoshkar” dan tambahkan akhiran hormat bila berbicara dengan sesepuh.",
+      "dont": "Memanggil orang yang jauh lebih tua hanya dengan nama depan tanpa sapaan hormat.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Greet elders respectfully using Assalamu alaikum or Nomoshkar."
+    },
+    {
+      "id": "BGD-etq-04",
+      "situation": "Bertamu ke rumah warga Bangladesh",
+      "do": "Lepaskan alas kaki di pintu masuk dan cicipi teh susu hangat (cha) serta penganan ringan yang dihidangkan.",
+      "dont": "Menolak suguhan secara dingin tanpa mengucapkan terima kasih.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Hospitality is central in Bangladesh; guests are warmly offered tea and snacks."
+    },
+    {
+      "id": "BGD-etq-05",
+      "situation": "Memotret di pasar atau desa sekitar Naogaon",
+      "do": "Tersenyum, sapa warga, dan minta izin singkat sebelum mengarahkan kamera ke wajah seseorang.",
+      "dont": "Memotret keluarga atau pekerja desa secara diam-diam tanpa permisi.",
+      "category": "foto",
+      "sourceId": "d4",
+      "sourceQuote": "Ask permission warmly before photographing residents in local towns and markets."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Vihara Somapura",
+      "script": "সোমপুর মহাবিহার",
+      "reading": "So-ma-pu-ra",
+      "meaning": "Kompleks biara Buddha bata abad ke-8 di Paharpur warisan UNESCO",
+      "note": "Salah satu biara terbesar di selatan Himalaya pada masa Dinasti Pala.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Paharpur",
+      "script": "পাহাড়পুর",
+      "reading": "Pa-har-pur",
+      "meaning": "Desa di Distrik Naogaon tempat reruntuhan Vihara Somapura berdiri",
+      "note": "Berasal dari kata pahar (bukit) karena stupa bata tampak seperti bukit.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Dinasti Pala",
+      "script": "পাল সাম্রাজ্য",
+      "reading": "Pa-la",
+      "meaning": "Kerajaan kuno Bengal abad ke-8 hingga ke-12 pendiri Vihara Somapura",
+      "note": "Terkenal sebagai pelindung pendidikan, seni pahat, dan arsitektur bata.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Panel terakota",
+      "script": "পোড়ামাটির ফলক",
+      "reading": "Te-ra-ko-ta",
+      "meaning": "Lempeng relief tanah liat bakar bergambar flora, fauna, dan warga",
+      "note": "Menghiasi bagian bawah dinding stupa utama Paharpur.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Denah salib",
+      "script": "ক্রুশাকার নকশা",
+      "reading": "De-nah sa-lib",
+      "meaning": "Pola empat lengan simetris pada bangunan stupa utama Paharpur",
+      "note": "Terlihat jelas dari foto udara kompleks.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Bilik biara",
+      "script": "ভিক্ষু কক্ষ",
+      "reading": "Bi-lik bi-a-ra",
+      "meaning": "177 kamar kecil mengelilingi pelataran luas tempat tinggal biksu",
+      "note": "Membentuk batas segi empat kokoh di sekeliling halaman utama.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Taka",
+      "script": "টাকা",
+      "reading": "Ta-ka",
+      "meaning": "Mata uang resmi Bangladesh dengan kode BDT",
+      "note": "Tercatat pada profil negara UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Bangla",
+      "script": "বাংলা",
+      "reading": "Bang-la",
+      "meaning": "Bahasa resmi nasional Bangladesh beraksara Bengali",
+      "note": "Juga dikenal secara internasional sebagai bahasa Bengali.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Dhonnobad",
+      "script": "ধন্যবাদ",
+      "reading": "Dhon-no-bad",
+      "meaning": "Ucapan terima kasih baku dalam bahasa Bangla",
+      "note": "Dipakai setelah dibantu atau menerima informasi.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Nomoshkar",
+      "script": "নমস্কার",
+      "reading": "No-mosh-kar",
+      "meaning": "Sapaan hormat tradisional dalam bahasa Bangla",
+      "note": "Kerap diucapkan sambil menangkupkan kedua telapak tangan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Cha",
+      "script": "চা",
+      "reading": "Cha",
+      "meaning": "Teh panas manis atau teh susu yang menjadi minuman jamuan khas",
+      "note": "Disajikan hangat di rumah maupun kedai pinggir jalan.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Jadughor",
+      "script": "জাদুঘর",
+      "reading": "Ja-du-ghor",
+      "meaning": "Museum dalam bahasa Bangla (harfiah: rumah keajaiban)",
+      "note": "Museum Paharpur menyimpan ratusan panel terakota asli.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "BGD.listen.01",
+        "script": "ধন্যবাদ",
+        "reading": "Dhonnobad",
+        "meaning": "Terima kasih",
+        "lang": "bn-BD",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih setelah ditunjukkan arah atau dijelaskan relief)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ধন্যবাদ",
+            "reading": "Dhonnobad"
+          },
+          {
+            "id": "b",
+            "text": "নমস্কার",
+            "reading": "Nomoshkar"
+          },
+          {
+            "id": "c",
+            "text": "সুপ্রভাত",
+            "reading": "Shuprobhat"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Dhonnobad” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih setelah ditunjukkan arah atau dijelaskan relief.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BGD.listen.02",
+        "script": "নমস্কার",
+        "reading": "Nomoshkar",
+        "meaning": "Halo atau salam hormat",
+        "lang": "bn-BD",
+        "prompt": "Manakah ungkapan untuk “Halo atau salam hormat” (Sapaan sopan tradisional dalam bahasa Bangla)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "সুপ্রভাত",
+            "reading": "Shuprobhat"
+          },
+          {
+            "id": "c",
+            "text": "মাফ করবেন",
+            "reading": "Maf korben"
+          },
+          {
+            "id": "a",
+            "text": "নমস্কার",
+            "reading": "Nomoshkar"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Nomoshkar” berarti “Halo atau salam hormat” dan dipakai saat sapaan sopan tradisional dalam bahasa Bangla.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BGD.listen.03",
+        "script": "সুপ্রভাত",
+        "reading": "Shuprobhat",
+        "meaning": "Selamat pagi",
+        "lang": "bn-BD",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa pemandu atau petugas museum pada pagi hari)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "জাদুঘর কোথায়?",
+            "reading": "Jadughor kothay?"
+          },
+          {
+            "id": "a",
+            "text": "সুপ্রভাত",
+            "reading": "Shuprobhat"
+          },
+          {
+            "id": "b",
+            "text": "মাফ করবেন",
+            "reading": "Maf korben"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shuprobhat” berarti “Selamat pagi” dan dipakai saat menyapa pemandu atau petugas museum pada pagi hari.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "BGD.listen.04",
+        "script": "মাফ করবেন",
+        "reading": "Maf korben",
+        "meaning": "Permisi atau maaf",
+        "lang": "bn-BD",
+        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "মাফ করবেন",
+            "reading": "Maf korben"
+          },
+          {
+            "id": "b",
+            "text": "জাদুঘর কোথায়?",
+            "reading": "Jadughor kothay?"
+          },
+          {
+            "id": "c",
+            "text": "এটা কত টাকা?",
+            "reading": "Eta koto taka?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Maf korben” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "BGD.listen.05",
+        "script": "জাদুঘর কোথায়?",
+        "reading": "Jadughor kothay?",
+        "meaning": "Di mana museum?",
+        "lang": "bn-BD",
+        "prompt": "Manakah ungkapan untuk “Di mana museum?” (Menanyakan letak museum arkeologi atau tempat tujuan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "এটা কত টাকা?",
+            "reading": "Eta koto taka?"
+          },
+          {
+            "id": "c",
+            "text": "দয়া করে সাহায্য করুন!",
+            "reading": "Doya kore shahajjo korun!"
+          },
+          {
+            "id": "a",
+            "text": "জাদুঘর কোথায়?",
+            "reading": "Jadughor kothay?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Jadughor kothay?” berarti “Di mana museum?” dan dipakai saat menanyakan letak museum arkeologi atau tempat tujuan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "BGD.listen.06",
+        "script": "এটা কত টাকা?",
+        "reading": "Eta koto taka?",
+        "meaning": "Ini berapa taka?",
+        "lang": "bn-BD",
+        "prompt": "Manakah ungkapan untuk “Ini berapa taka?” (Menanyakan harga tiket, kerajinan tanah liat, atau minuman)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "বিদায়",
+            "reading": "Biday"
+          },
+          {
+            "id": "a",
+            "text": "এটা কত টাকা?",
+            "reading": "Eta koto taka?"
+          },
+          {
+            "id": "b",
+            "text": "দয়া করে সাহায্য করুন!",
+            "reading": "Doya kore shahajjo korun!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Eta koto taka?” berarti “Ini berapa taka?” dan dipakai saat menanyakan harga tiket, kerajinan tanah liat, atau minuman.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "BGD.build.01",
+        "meaning": "Permisi, di mana museum?",
+        "speakText": "মাফ করবেন, জাদুঘর কোথায়?",
+        "speakLang": "bn-BD",
+        "answerOrder": [
+          "মাফ করবেন,",
+          "জাদুঘর",
+          "কোথায়?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "কোথায়?",
+            "gloss": "di mana?"
+          },
+          {
+            "id": "t2",
+            "text": "মাফ করবেন,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "জাদুঘর",
+            "gloss": "museum"
+          }
+        ]
+      },
+      {
+        "id": "BGD.build.02",
+        "meaning": "Ini berapa taka?",
+        "speakText": "এটা কত টাকা?",
+        "speakLang": "bn-BD",
+        "answerOrder": [
+          "এটা",
+          "কত",
+          "টাকা?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "টাকা?",
+            "gloss": "taka?"
+          },
+          {
+            "id": "t2",
+            "text": "এটা",
+            "gloss": "ini"
+          },
+          {
+            "id": "t3",
+            "text": "কত",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "BGD.build.03",
+        "meaning": "Selamat pagi, terima kasih",
+        "speakText": "সুপ্রভাত, ধন্যবাদ",
+        "speakLang": "bn-BD",
+        "answerOrder": [
+          "সুপ্রভাত,",
+          "অনেক",
+          "ধন্যবাদ"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ধন্যবাদ",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t2",
+            "text": "সুপ্রভাত,",
+            "gloss": "Selamat pagi,"
+          },
+          {
+            "id": "t3",
+            "text": "অনেক",
+            "gloss": "banyak"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "BGD.dlg.01",
+        "setting": "Pelataran Vihara Somapura, Paharpur",
+        "npcName": "Pemandu Situs Paharpur",
+        "lead": "Sapa pemandu Paharpur, tanyakan letak museum arkeologi, dan ucapkan terima kasih dalam bahasa Bangla.",
+        "turns": [
+          {
+            "npcLine": "Shuprobhat! Selamat datang di Reruntuhan Vihara Somapura, Paharpur.",
+            "hint": "Balas salam pagi dengan sopan.",
+            "choices": [
+              {
+                "label": "“Shuprobhat! Nomoshkar! Panel terakota di dinding bata ini menakjubkan.”",
+                "correct": true,
+                "npcReply": "Benar, ada ribuan relief bunga, burung, dan kehidupan rakyat dari masa Dinasti Pala."
+              },
+              {
+                "label": "Memanjat tembok bata kuno untuk berfoto.",
+                "correct": false,
+                "npcReply": "Mohon tidak memanjat dinding kuno atau menyentuh panel terakota yang rapuh."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ratusan panel terakota asli juga tersimpan di museum dekat gerbang timur.",
+            "hint": "Tanyakan lokasi museum dengan bahasa Bangla.",
+            "choices": [
+              {
+                "label": "“Maf korben, jadughor kothay?”",
+                "correct": true,
+                "npcReply": "Berjalan lurus keluar pintu pelataran lalu belok kiri seratus meter."
+              },
+              {
+                "label": "“Eta koto taka?”",
+                "correct": false,
+                "npcReply": "Gunakan “Jadughor kothay?” untuk menanyakan di mana letak museum."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat berkunjung ke museum Paharpur!",
+            "hint": "Ucapkan terima kasih dalam bahasa Bangla.",
+            "choices": [
+              {
+                "label": "“Dhonnobad! Biday!”",
+                "correct": true,
+                "npcReply": "Shagotom! Sampai jumpa lagi."
+              },
+              {
+                "label": "“Doya kore shahajjo korun!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Dhonnobad” untuk menyampaikan terima kasih."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BGD.dlg.02",
+        "setting": "Kios Tembikar & Teh Hangat di Naogaon",
+        "npcName": "Perajin Tanah Liat Bengal",
+        "lead": "Beli suvenir replika terakota dan terapkan etika tangan kanan di Bangladesh.",
+        "turns": [
+          {
+            "npcLine": "Nomoshkar! Mari lihat replika panel terakota bermotif burung dan teratai.",
+            "hint": "Sapa balik dan tanyakan harganya.",
+            "choices": [
+              {
+                "label": "“Nomoshkar! Maf korben, eta koto taka?”",
+                "correct": true,
+                "npcReply": "Dua ratus taka untuk satu panel buatan tangan."
+              },
+              {
+                "label": "Langsung mengambil barang sambil menaruh uang pakai tangan kiri.",
+                "correct": false,
+                "npcReply": "Sapa lebih dahulu dan gunakan tangan kanan saat menyerahkan uang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Silakan cicipi secangkir cha panas sambil saya bungkuskan.",
+            "hint": "Terima teh dengan etika yang tepat.",
+            "choices": [
+              {
+                "label": "Terima cangkir memakai tangan kanan dan ucapkan “Dhonnobad!”.",
+                "correct": true,
+                "npcReply": "Sama-sama! Ini bungkusan terakotanya."
+              },
+              {
+                "label": "Ambil cangkir memakai tangan kiri tanpa ucapan.",
+                "correct": false,
+                "npcReply": "Gunakan tangan kanan saat menerima minuman atau makanan di Bangladesh."
+              }
+            ]
+          },
+          {
+            "npcLine": "Hati-hati di perjalanan kembali ke Dhaka.",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Dhonnobad! Biday!”",
+                "correct": true,
+                "npcReply": "Biday!"
+              },
+              {
+                "label": "“Jadughor kothay?”",
+                "correct": false,
+                "npcReply": "Ucapkan “Dhonnobad” dan “Biday” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gerbang Pelataran Paharpur",
+        "Stupa Utama Denah Salib",
+        "Barisan Panel Terakota",
+        "Museum Arkeologi"
+      ],
+      "steps": [
+        {
+          "id": "BGD.route.01",
+          "prompt": "Pos 1 · Dari foto udara, empat lengan bangunan utama Vihara Somapura membentuk denah menyerupai apa?",
+          "choices": [
+            {
+              "label": "Denah menyerupai salib yang dikelilingi 177 bilik biara.",
+              "correct": true,
+              "reply": "Tepat! Denah simetris ini menjadi ciri arsitektur masa Dinasti Pala."
+            },
+            {
+              "label": "Lingkaran tunggal tanpa bilik.",
+              "correct": false,
+              "reply": "Empat lengan stupa utama membentuk denah salib di tengah pelataran segi empat."
+            }
+          ]
+        },
+        {
+          "id": "BGD.route.02",
+          "prompt": "Pos 2 · Bahan apakah yang digunakan perajin Bengal untuk membuat relief bunga dan burung di dinding bawah Paharpur?",
+          "choices": [
+            {
+              "label": "Panel terakota dari tanah liat sungai yang dibakar.",
+              "correct": true,
+              "reply": "Benar! Ribuan lempeng terakota merekam flora, fauna, dan kehidupan sehari-hari."
+            },
+            {
+              "label": "Lempeng kaca patri berwarna.",
+              "correct": false,
+              "reply": "Relief Paharpur dibuat dari panel tanah liat bakar (terakota)."
+            }
+          ]
+        },
+        {
+          "id": "BGD.route.03",
+          "prompt": "Pos 3 · Saat menerima teh atau membayar tiket di Naogaon, etika tangan manakah yang dihormati?",
+          "choices": [
+            {
+              "label": "Menggunakan tangan kanan.",
+              "correct": true,
+              "reply": "Benar! Tangan kanan selalu dipakai untuk memberi, menerima, dan makan."
+            },
+            {
+              "label": "Menyerahkan dengan tangan kiri.",
+              "correct": false,
+              "reply": "Di Bangladesh, memberi dan menerima dengan tangan kanan adalah tata krama utama."
+            }
+          ]
+        },
+        {
+          "id": "BGD.route.04",
+          "prompt": "Pos 4 · Kata Bangla apakah yang kamu ucapkan setelah petugas membantu menjelaskan isi museum?",
+          "choices": [
+            {
+              "label": "“Dhonnobad” (ধন্যবাদ).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Paharpur selesai untuk paspor Bangladesh."
+            },
+            {
+              "label": "“Kothay?”",
+              "correct": false,
+              "reply": "Gunakan “Dhonnobad” untuk mengucapkan terima kasih."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "পাহাড়পুর",
+      "title": "Bangladesh",
+      "city": "Paharpur & Dhaka",
+      "badge": "Bangladesh · Paharpur"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "BGD.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BGD-bn-01"
+      },
+      {
+        "itemId": "BGD.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BGD-bn-02"
+      },
+      {
+        "itemId": "BGD.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BGD-bn-03"
+      },
+      {
+        "itemId": "BGD.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BGD-bn-04"
+      },
+      {
+        "itemId": "BGD.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BGD-bn-05"
+      },
+      {
+        "itemId": "BGD.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BGD-bn-06"
+      },
+      {
+        "itemId": "BGD.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "BGD-bn-07"
+      },
+      {
+        "itemId": "BGD.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "BGD-bn-08"
+      },
+      {
+        "itemId": "BGD.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BGD-bn-01"
+      },
+      {
+        "itemId": "BGD.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BGD-bn-02"
+      },
+      {
+        "itemId": "BGD.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Vihara Somapura"
+      },
+      {
+        "itemId": "BGD.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Paharpur"
+      },
+      {
+        "itemId": "BGD.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Dinasti Pala"
+      },
+      {
+        "itemId": "BGD.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Panel terakota"
+      },
+      {
+        "itemId": "BGD.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Denah salib"
+      },
+      {
+        "itemId": "BGD.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Bilik biara"
+      },
+      {
+        "itemId": "BGD.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Taka"
+      },
+      {
+        "itemId": "BGD.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Bangla"
+      },
+      {
+        "itemId": "BGD.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Dhonnobad"
+      },
+      {
+        "itemId": "BGD.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Nomoshkar"
+      },
+      {
+        "itemId": "BGD.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Cha"
+      },
+      {
+        "itemId": "BGD.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Jadughor"
+      }
+    ]
+  }
+}

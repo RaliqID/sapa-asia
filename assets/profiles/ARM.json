@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "ARM",
-  "summary": "Di Lembah Azat, tebing menaungi Biara Geghard yang sebagian ruangnya dipahat langsung dari batu. Lihat bagaimana lavash dibuat dalam tungku tanah liat, lalu coba sapaan Armenia saat berjumpa dengan penjual di Yerevan.",
+  "summary": "Di tebing curam Lembah Azat, Biara Geghard memadukan gereja pahatan batu utuh dengan susunan batu vulkanik. Kenali tradisi memanggang roti lavash di tungku tonir dan sapaan Armenia.",
+  "identity": {
+    "capital": {
+      "value": "Yerevan",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Dram",
+      "code": "AMD",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Armenia (Hayeren)",
+        "code": "hy",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 44.800564,
+      "lat": 40.459077,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Biara Geghard dan Lembah Azat Hulu",
     "coordinates": [
@@ -12,48 +36,98 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Yerevan",
-      "sourceUrl": "https://www.mfa.am/en/overview"
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Armenia",
+      "sourceUrl": "https://www.mfa.am/en/overview",
+      "sourceQuote": "Capital of Armenia: Yerevan."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Armenia (Hayeren)",
-      "sourceUrl": "https://www.mfa.am/en/overview"
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Armenia",
+      "sourceUrl": "https://www.mfa.am/en/overview",
+      "sourceQuote": "Official language: Armenian (Hayeren)."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Dram (AMD)",
-      "sourceUrl": "https://www.mfa.am/en/overview"
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Armenia",
+      "sourceUrl": "https://www.mfa.am/en/overview",
+      "sourceQuote": "National currency: Armenian Dram (AMD)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Biara Geghard dan Lembah Azat Hulu, ditetapkan UNESCO pada 2000",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/0960/",
+      "sourceQuote": "Monastery of Geghard and the Upper Azat Valley inscribed on the World Heritage List in 2000."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "3,09 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/am",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 3,086,600 total population for Armenia."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "28.199 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/am",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 28,199 sq. km land area for Armenia."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Memasuki ruang batu di Geghard",
-      "body": "Mulailah dari halaman biara untuk melihat atap kerucut, tembok batu, dan tebing Lembah Azat di belakangnya. Sejumlah gereja dan makam di Geghard dipahat langsung pada batu. Ruang dan lorong yang dipahat itu berdampingan dengan bangunan dari susunan batu di luar tebing.",
+      "body": "Sekitar empat puluh kilometer di sebelah tenggara Yerevan, ngarai berbatu Lembah Azat membuka jalan menuju Biara Geghard—kompleks biara abad pertengahan yang memeluk tebing batu gelap. Dari halaman depan, pengunjung melihat gereja utama Katoghike dari abad ke-13 dengan kubah kerucut batu vulkanik khas Armenia berdiri berlatar tebing curam dan barisan khachkar (prasasti batu berukir salib).\n\nKeistimewaan Geghard baru terasa penuh ketika melangkah lebih dalam ke sisi gunung: beberapa kapel, aula berkubah, serta ruang makam bangsawan abad ke-13 dipahat langsung dari atas ke bawah ke dalam satu bongkahan batu tebing pejal. Sinar matahari yang masuk lewat lubang melingkar di puncak kubah batu menerangi dinding berukir dan menciptakan gaung akustik yang bening.\n\nUNESCO menetapkan Biara Geghard dan Lembah Azat Hulu sebagai Situs Warisan Dunia pada tahun 2000 sebagai puncak arsitektur abad pertengahan Armenia.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/0960/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Geghard Monastery combines free-standing medieval Armenian churches with chapels and tombs hollowed directly out of the Azat Valley cliff face."
     },
     {
       "id": "budaya",
       "title": "Membentangkan lavash di atas tonir",
-      "body": "Adonan lavash ditipiskan, dibentangkan di atas bantalan, lalu ditempelkan ke dinding tungku tanah liat. Persiapan dan pemanggangan tradisional dilakukan bersama. Roti pipih yang sudah matang dapat digulung bersama keju, sayuran hijau, atau daging.",
+      "body": "Di dapur desa hingga rumah makan tradisional Armenia, roti pipih tipis bernama lavash menjadi jantung kebersamaan meja makan. UNESCO menetapkan persiapan, makna, dan penyajian lavash sebagai Warisan Budaya Takbenda Kemanusiaan pada 2014 karena prosesnya merekatkan solidaritas keluarga dan tetangga.\n\nAdonan gandum digiling hingga sangat tipis, lalu diputar lincah di udara sebelum dibentangkan di atas bantal khusus berbentuk lonjong. Dengan satu gerakan cekatan, pembuat roti menempelkan adonan itu ke dinding dalam tonir—tungku tanah liat silinder yang ditanam di dalam tanah dan dipanaskan bara kayu—hingga matang dalam waktu kurang dari satu menit.\n\nLavash hangat dapat langsung digulung bersama keju lokal, daun tarragon segar, rempah, atau daging panggang. Jika dikeringkan, roti ini bisa disimpan berbulan-bulan lalu diperciki sedikit air agar kembali lentur saat disantap.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "Lavash is a thin Armenian flatbread stretched over a padded cushion and slapped against the hot clay walls of an underground tonir oven."
     },
     {
       "id": "frasa",
       "title": "Menyapa penjual di Yerevan",
+      "body": "Bahasa Armenia (Hayeren) merupakan cabang tersendiri dalam rumpun Indo-Eropa dengan alfabet unik ciptaan Mesrop Mashtots sejak abad kelima yang masih dipakai hingga sekarang. Panduan Bahasa Armenia dari Peace Corps memperkenalkan “Barev dzez” (Բարև ձեզ) sebagai sapaan sopan paling tepat ketika menyapa penjual buah kering di Pasar GUM Yerevan, orang yang lebih tua, maupun sekelompok orang sekaligus.\n\nDalam obrolan akrab bersama teman sebaya, sapaan cukup dipersingkat menjadi “Barev” (Բարև). Sesudah mencicipi buah aprikot kering manis atau menerima petunjuk arah di pusat Kota Yerevan, ucapkan terima kasih dengan “Shnorhakalutyun” (Շնորհակալություն) atau bentuk singkat akrab “Mersi”.\n\nKetika hendak menanyakan harga roti lavash hangat, buah delima segar, atau kerajinan batu obsidian di pasar tradisional, awali dengan “Neroghutyun” (Ներողություն, permisi atau maaf) lalu tanyakan “Sa inch arje?” (Սա ի՞նչ արժե, berapa harga ini?).",
+      "sourceId": "s4",
+      "sourceName": "Peace Corps Armenia, An Introduction to Armenian",
+      "sourceUrl": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Armenian/AR_Armenian_Language_Lessons.pdf#page=8",
+      "sourceQuote": "Բարև ձեզ (Barev dzez) is the polite Armenian greeting used for strangers, elders, or groups.",
       "phrase": {
         "script": "Բարև ձեզ",
         "reading": "Barev dzez",
         "meaning": "Halo",
-        "lang": "hy"
-      },
-      "body": "Ucapkan “Barev dzez” saat menyapa penjual yang baru kamu temui di pasar Yerevan. Ini bentuk sopan untuk menyapa satu orang dan juga bisa dipakai untuk menyapa beberapa orang.",
-      "sourceUrl": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Armenian/AR_Armenian_Language_Lessons.pdf#page=8",
-      "sourceName": "Peace Corps Armenia, An Introduction to Armenian"
+        "useWhen": "Menyapa penjual di Pasar GUM Yerevan atau orang yang baru ditemui.",
+        "lang": "hy",
+        "readingLang": "hy-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
     }
   ],
   "photos": [
@@ -65,9 +139,10 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "src": "/landing/profile/photos/ARM/geghard.webp",
-      "width": 864,
-      "height": 574,
-      "modification": "Lebar 864 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 798,
+      "modification": "Lebar 864 px, dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "alt": "Altar diterangi lampu kuning di balik deretan lengkung batu",
@@ -78,9 +153,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "chapter": "tempat",
       "src": "/landing/profile/photos/ARM/interior.webp",
-      "width": 900,
-      "height": 600,
-      "modification": "Lebar 900 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 800,
+      "modification": "Lebar 900 px, dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "alt": "Api menyala di dasar tungku tanah liat bundar yang ditanam di lantai",
@@ -91,9 +167,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "chapter": "budaya",
       "src": "/landing/profile/photos/ARM/lavash.webp",
-      "width": 900,
-      "height": 675,
-      "modification": "Lebar 900 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 900,
+      "modification": "Lebar 900 px, dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "alt": "Penjual berdiri di belakang meja buah kering dan deretan untaian makanan yang digantung",
@@ -104,9 +181,86 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "chapter": "frasa",
       "src": "/landing/profile/photos/ARM/market.webp",
-      "width": 900,
-      "height": 675,
-      "modification": "Lebar 900 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 900,
+      "modification": "Lebar 900 px, dikonversi ke WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "GEO",
+      "sourceId": "sun"
+    },
+    {
+      "id": "AZE",
+      "sourceId": "sun"
+    },
+    {
+      "id": "TUR",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Ministry of Foreign Affairs of the Republic of Armenia — Overview",
+      "url": "https://www.mfa.am/en/overview",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Monastery of Geghard and the Upper Azat Valley",
+      "url": "https://whc.unesco.org/en/list/0960/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Lavash Traditional Bread in Armenia",
+      "url": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Peace Corps Armenia — An Introduction to Armenian",
+      "url": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Armenian/AR_Armenian_Language_Lessons.pdf#page=8",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Armenian Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Armenian_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Armenia",
+      "url": "https://data.un.org/legacy/en/iso/am.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/am",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

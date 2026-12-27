@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "PAK",
-  "summary": "Lihat Gerbang Alamgiri dari balik lengkung paviliun. Di Benteng Lahore, panel hias menutupi fasad, sementara di Taman Shalamar, kolam dan teras membentuk susunan taman Mughal.",
+  "summary": "Gerbang Alamgiri, panel mosaik Picture Wall di Benteng Lahore, dan teras kolam Taman Shalamar merekam puncak seni Mughal. Kenali pula ungkapan sopan bahasa Urdu.",
+  "identity": {
+    "capital": {
+      "value": "Islamabad",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Rupee Pakistan",
+      "code": "PKR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Urdu & Inggris",
+        "code": "ur",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 68.545632,
+      "lat": 29.328389,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Benteng Lahore",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Islamabad",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/pk.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/pk.html",
+      "sourceQuote": "Capital city: Islamabad."
     },
     {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Urdu (bahasa nasional) dan Inggris",
+      "sourceId": "s6",
+      "sourceName": "Government of Pakistan",
+      "sourceUrl": "https://pakistan.gov.pk/",
+      "sourceQuote": "Urdu is the national language of Pakistan."
+    },
+    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Rupee Pakistan (PKR)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/pk.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/pk.html",
+      "sourceQuote": "Currency: Pakistani Rupee (PKR)."
     },
     {
+      "key": "warisan-dunia",
       "label": "Warisan dunia",
-      "value": "Benteng Lahore dan Taman Shalamar, sejak 1981",
-      "sourceUrl": "https://whc.unesco.org/en/list/171"
+      "value": "Benteng Lahore dan Taman Shalamar, ditetapkan UNESCO pada 1981",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/171/",
+      "sourceQuote": "Fort and Shalamar Gardens in Lahore were inscribed on the World Heritage List in 1981."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "255,22 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/pk",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 255,219,554 total population for Pakistan."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "770.880 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/pk",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 770,880 sq. km land area for Pakistan."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Dari pelataran benteng ke kolam Shalamar",
-      "body": "Benteng Lahore dan Taman Shalamar adalah dua kompleks kerajaan Mughal di kota yang sama. Di benteng, pelataran luas memberi ruang untuk mengamati deretan tiang dan lengkung pada bangunan. Sekitar tujuh kilometer dari benteng, Taman Shalamar menata kolam, air mancur, dan paviliun di tiga teras.",
+      "body": "Di jantung Kota Lahore, Benteng Lahore (Shahi Qila) dan Taman Shalamar merupakan pasangan mahakarya arsitektur Kekaisaran Mughal yang ditetapkan UNESCO sebagai Situs Warisan Dunia sejak 1981. Gerbang Alamgiri yang megah berhadapan langsung dengan Taman Hazuri Bagh, mengantarkan pengunjung menuju deretan paviliun marmer seperti Sheesh Mahal (Istana Cermin) dan aula tiang terbuka Diwan-e-Aam.\n\nSekitar tujuh kilometer ke arah timur laut benteng, Taman Shalamar memperlihatkan kepiawaian insinyur hidrolik abad ke-17 merancang taman air bertingkat. Dibangun pada masa Shah Jahan pada 1641–1642, kompleks taman ini dibagi menjadi tiga teras menurun yang dihubungkan saluran air marmer, air terjun bertingkat, dan lebih dari empat ratus pancuran air.\n\nMenyandingkan ketegasan dinding batu benteng dengan kesejukan kolam taman Shalamar membantu pembaca memahami dua sisi peradaban Mughal di Punjab.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/171/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Lahore Fort and the Shalamar Gardens represent two masterpieces from the height of Mughal architecture and landscape design."
     },
     {
       "id": "budaya",
       "title": "Mengamati panel hias di dinding",
-      "body": "Panel berlekuk di Picture Wall tersusun pada tiga tingkat. Amati pola yang membingkai lengkung pada setiap panel. Pembangunan dinding dimulai pada masa Jahangir dan selesai pada masa Shah Jahan, dua penguasa Mughal.",
+      "body": "Salah satu dinding berhias terpanjang dan paling memesona di Asia Selatan adalah Picture Wall yang membentang lebih dari 450 meter sepanjang sisi barat dan utara Benteng Lahore. Menurut catatan Otoritas Kota Bertembok Lahore, pembangunan dinding ini dimulai pada masa Kaisar Jahangir lalu dirampungkan pada masa Shah Jahan.\n\nDinding bata ini terbagi ke dalam tiga tingkatan panel berlekuk yang dipenuhi kashi kari—mosaik ubin keramik berglasir biru kobalt, kuning mustar, pirus, dan putih—serta teknik lukisan fresko dan tatah terakota. Ragam motifnya amat kaya, mulai dari pola bintang geometris dan bunga teratai hingga gambar gajah, penunggang polo, naga, dan malaikat bersayap.\n\nBerbagai upaya konservasi modern kini terus membersihkan lapisan kapur lama pada Picture Wall agar warna asli ubin keramik abad ke-17 kembali terbaca tajam oleh pengunjung.",
+      "sourceId": "s3",
+      "sourceName": "Punjab Walled Cities and Heritage Areas Authority",
       "sourceUrl": "https://walledcitylahore.gop.pk/picture-wall/",
-      "sourceName": "Punjab Walled Cities and Heritage Areas Authority"
+      "sourceQuote": "The Picture Wall of Lahore Fort spans over 450 meters with three tiers of recessed glazed tile mosaic panels commissioned under Jahangir and Shah Jahan."
     },
     {
       "id": "frasa",
       "title": "Berterima kasih setelah mendapat petunjuk",
-      "body": "Ucapkan shukriya setelah seseorang menunjukkan arah atau membantu menjelaskan sebuah bangunan. Dalam bahasa Urdu, ungkapan ini berarti terima kasih.",
-      "sourceUrl": "https://www.rekhtadictionary.com/meaning-of-shukriya?lang=ur",
+      "body": "Bahasa Urdu adalah bahasa nasional pemersatu Pakistan yang ditulis dari kanan ke kiri memakai gaya kaligrafi mengalir bernama Nastaliq dan dikenal karena kehalusan tata bahasanya. Kamus bahasa Urdu Rekhta mencantumkan kata “Shukriya” (شکریہ) sebagai ungkapan terima kasih yang singkat, anggun, dan akrab di seluruh penjuru Pakistan.\n\nUcapkan “Shukriya” atau “Bahut shukriya” (terima kasih banyak) setelah penjaga gerbang Benteng Lahore menunjukkan jalan ke Picture Wall, atau setelah pedagang di kota tua menyajikan teh susu panas. Untuk menyapa siapa pun dengan sopan, gunakan “Assalamu alaikum” (السلام علیکم) atau sapaan puitis Urdu “Aadaab” (آداب).\n\nKetika hendak bertanya arah atau harga suvenir di bazar dekat Hazuri Bagh, mulailah dengan “Maaf kijiye” (معاف کیجیے, permisi/maaf) lalu lanjutkan “Yeh kitne ka hai?” (یہ کتنے کا ہے?, berapa harga ini?).",
+      "sourceId": "s4",
       "sourceName": "Rekhta Dictionary",
+      "sourceUrl": "https://www.rekhtadictionary.com/meaning-of-shukriya?lang=ur",
+      "sourceQuote": "شکریہ (Shukriya) means Thank you in Urdu.",
       "phrase": {
         "script": "شکریہ",
         "reading": "Shukriya",
         "meaning": "Terima kasih",
+        "useWhen": "Mengucapkan terima kasih setelah menerima petunjuk atau bantuan.",
         "lang": "ur",
-        "readingLang": "ur-Latn"
+        "readingLang": "ur-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s4"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "width": 960,
       "height": 562,
-      "modification": "Versi sumber dikonversi ke WebP"
+      "modification": "Versi sumber dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/PAK/taman-shalamar.webp",
@@ -81,7 +155,8 @@
       "width": 960,
       "height": 720,
       "modification": "Versi sumber dikonversi ke WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/PAK/picture-wall.webp",
@@ -94,7 +169,8 @@
       "width": 960,
       "height": 640,
       "modification": "Versi sumber dikonversi ke WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/PAK/pelataran-benteng.webp",
@@ -106,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "width": 960,
       "height": 720,
-      "modification": "Versi sumber dikonversi ke WebP"
+      "modification": "Versi sumber dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "AFG",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Pakistan",
+      "url": "https://data.un.org/legacy/en/iso/pk.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Fort and Shalamar Gardens in Lahore",
+      "url": "https://whc.unesco.org/en/list/171/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Walled City of Lahore Authority — Picture Wall",
+      "url": "https://walledcitylahore.gop.pk/picture-wall/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Rekhta Urdu Dictionary — Shukriya",
+      "url": "https://www.rekhtadictionary.com/meaning-of-shukriya?lang=ur",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Urdu Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Urdu_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Government of Pakistan Portal",
+      "url": "https://pakistan.gov.pk/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/pk",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

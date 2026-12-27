@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "KOR",
-  "summary": "Jelajahi Seoul dari gerbang Gwanghwamun ke paviliun tepi kolam Gyeonghoeru. Di Bukchon, atap rumah hanok memberi sudut pandang lain tentang kota yang dulu menjadi pusat istana Joseon.",
+  "summary": "Berdiri di tepi kolam di dalam Istana Gyeongbokgung, Paviliun Gyeonghoeru menjadi contoh arsitektur Joseon yang masih asli. Di gerbang istana yang sama, prosesi pergantian penjaga diperagakan, dan ucapan terima kasih gamsahamnida dipakai saat menyapa pemilik toko di Bukchon.",
+  "identity": {
+    "capital": {
+      "value": "Seoul",
+      "sourceId": "s5"
+    },
+    "currency": {
+      "name": "Won",
+      "code": "KRW",
+      "sourceId": "s4"
+    },
+    "languages": [
+      {
+        "name": "Korea",
+        "code": "ko",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 128.129504,
+      "lat": 36.384924,
+      "sourceId": "s8"
+    }
+  },
   "location": {
     "name": "Istana Gyeongbokgung, Seoul",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Seoul",
-      "sourceUrl": "https://www.korea.net/koreanet/fileDownload?fileUrl=pdfdata%2F2023%2F04%2F2023FactsaboutKorea_en.pdf#page=17"
+      "sourceId": "s5",
+      "sourceName": "Korea Tourism Organization (VisitKorea) — Korea Travel Itinerary",
+      "sourceQuote": "Seoul, Korea’s capital for over 600 years",
+      "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595359"
     },
     {
-      "label": "Bahasa",
+      "key": "mata-uang",
+      "label": "Mata uang",
+      "value": "Won (KRW)",
+      "sourceId": "s4",
+      "sourceName": "Korea Tourism Organization (VisitKorea) — Korean Currency & Exchange Info",
+      "sourceQuote": "Korea's official monetary unit is the won (￦).",
+      "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140040"
+    },
+    {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
       "value": "Korea",
+      "sourceId": "s1",
+      "sourceName": "Korea.net — Overview of Korea",
+      "sourceQuote": "Korea uses its native language, Korean, and it is written in Hangeul",
       "sourceUrl": "https://www.korea.net/AboutKorea/OverviewofKorea"
     },
     {
-      "label": "Mata uang",
-      "value": "Won (KRW)",
-      "sourceUrl": "https://www.korea.net/koreanet/fileDownload?fileUrl=pdfdata%2F2023%2F04%2F2023FactsaboutKorea_en.pdf#page=17"
+      "key": "luas",
+      "label": "Luas",
+      "value": "100.459 km² (2025)",
+      "sourceId": "s1",
+      "sourceName": "Korea.net — Overview of Korea",
+      "sourceQuote": "occupies approximately 100,459 square kilometers (38,790 square miles) as of 2025",
+      "sourceUrl": "https://www.korea.net/AboutKorea/OverviewofKorea"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "51,77 juta jiwa (2023)",
+      "sourceId": "s1",
+      "sourceName": "Korea.net — Overview of Korea",
+      "sourceQuote": "As of 2023, Korea’s population is approximately 51.77 million",
+      "sourceUrl": "https://www.korea.net/AboutKorea/OverviewofKorea"
+    },
+    {
+      "key": "iklim",
+      "label": "Iklim",
+      "value": "Sedang, empat musim",
+      "sourceId": "s1",
+      "sourceName": "Korea.net — Overview of Korea",
+      "sourceQuote": "Korea has a temperate climate with four clearly defined seasons",
+      "sourceUrl": "https://www.korea.net/AboutKorea/OverviewofKorea"
     }
   ],
   "sections": [
     {
       "id": "tempat",
-      "title": "Paviliun jamuan di Gyeongbokgung",
-      "body": "Di kompleks Istana Gyeongbokgung, Gyeonghoeru berdiri di tepi kolam. Paviliun ini digunakan untuk jamuan resmi, termasuk saat istana menerima utusan asing. Perhatikan bagaimana kolam membingkai paviliun dan pegunungan di sekitarnya.",
-      "sourceUrl": "https://english.visitseoul.net/PalaceArea/GyeongbokgungPalace/ENN000608",
-      "sourceName": "Visit Seoul"
+      "title": "Paviliun Gyeonghoeru di tepi kolam",
+      "body": "Istana Gyeongbokgung dibangun pada 1395 sebagai istana resmi Dinasti Joseon oleh Yi Seong-gye, yang kemudian menjadi Raja Taejo dan pendiri rezim baru. Karena letaknya di utara dibandingkan Changdeokgung, istana ini biasa disebut Northern Palace. Kompleksnya berdiri di jantung Seoul, dikelilingi gerbang, halaman, dan aula tempat raja memerintah.\n\nDi antara bangunan yang bertahan, VisitKorea mencatat Gyeonghoeru sebagai paviliun asli yang menjadi contoh utama arsitektur Joseon. Paviliun ini berdiri di tepi kolam, sehingga bayangan atapnya terpantul di permukaan air ketika langit cerah. Di dekatnya terdapat Paviliun Hyangwonjeong beserta kolamnya, yang juga dipertahankan hingga kini.\n\nKarena keindahannya, kawasan Gyeonghoeru kerap dipakai sebagai latar acara budaya istana dan pembukaan khusus pada malam hari. Wisatawan dapat menyusuri jalur pejalan kaki di antara halaman istana, lalu berhenti di tepi kolam untuk memandang paviliun. Sebagian besar acara di istana terbatas pada periode tertentu, jadi jadwal kunjungan sebaiknya dicek di laman resmi pariwisata Korea sebelum berangkat.",
+      "sourceId": "s2",
+      "sourceName": "Korea Tourism Organization (VisitKorea) — Gyeongbokgung Palace",
+      "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740",
+      "sourceQuote": "Gyeongbokgung Palace retains the original Gyeonghoeru Pavilion, a prime example of Joseon architecture, and the Hyangwonjeong Pavilion and pond."
     },
     {
       "id": "budaya",
       "title": "Pergantian penjaga di gerbang istana",
-      "body": "Pada masa Joseon, penjaga istana bertugas menjaga pintu masuk dan mengawasi orang yang datang. Di Gyeongbokgung, pergantian giliran itu diperagakan kembali. Seragam dan alat musik membantu pengunjung mengenali prosesi sebelum masuk ke kompleks istana.",
-      "sourceUrl": "https://english.visitseoul.net/culture/Changing-of-the-Royal-Guard-at-Gyeongbokgung-Palace-en_/8256",
-      "sourceName": "Visit Seoul"
+      "body": "Salah satu acara yang dijaga di istana Seoul adalah Palace Royal Guard Changing Ceremony. Upacara ini digelar di Gyeongbokgung dan Deoksugung, dua istana dari masa Joseon. VisitKorea menjelaskan bahwa puluhan orang berpakaian penjaga gerbang istana menjalankan ritual pada waktu yang dijadwalkan, diiringi Chwitadae, band istana.\n\nPementasan ulang itu disusun berdasarkan catatan sejarah, sehingga menghadirkan kembali budaya dan keagungan penjaga istana Dinasti Joseon. Di Gyeongbokgung, upacara berlangsung di area Gerbang Heungnyemun dengan jadwal Rabu sampai Senin pukul 10.00 dan 14.00; istana tutup pada Selasa. Pengunjung tidak dipungut biaya untuk menonton prosesi ini.\n\nSelain upacara rutin, istana menggelar berbagai acara budaya sepanjang tahun, seperti festival budaya istana serta pembukaan malam dan kunjungan khusus ke Paviliun Gyeonghoeru. Karena sebagian besar acara terbatas pada periode tertentu, wisatawan dianjurkan memeriksa jadwal lebih dulu. Petugas juga mengingatkan pengunjung untuk mematuhi jalur dan garis batas selama prosesi berlangsung.",
+      "sourceId": "s3",
+      "sourceName": "Korea Tourism Organization (VisitKorea) — Experience Royal Palace Life",
+      "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=124533",
+      "sourceQuote": "Dozens of people dressed as guards of the palace gates perform the ritual at scheduled times, accompanied by a Chwitadae (royal court band)."
     },
     {
       "id": "frasa",
       "title": "Mengucapkan terima kasih",
-      "body": "Gunakan gamsahamnida setelah seseorang memberi petunjuk atau membantu. Buku percakapan National Institute of Korean Language mencantumkannya sebagai salah satu ungkapan dasar untuk berterima kasih.",
-      "sourceUrl": "https://www.korean.go.kr/attachFile/edu/forein03.pdf#page=3",
-      "sourceName": "National Institute of Korean Language",
+      "body": "Ucapan terima kasih yang paling sering dipakai wisatawan di Korea adalah “gamsahamnida”. Buku percakapan KBS World Radio Let's Learn Korean bab 1 memasangkan 고맙습니다.(감사합니다.) [Gomapseumnida. (Gamsahamnida.)] dengan arti “Thank you”. Bentuk sopan ini dipakai kepada orang yang lebih tua, staf toko, atau petugas yang baru membantu.\n\nBab yang sama memuat sapaan 안녕하세요 [Annyeong-haseyo.] untuk hello, permintaan maaf 미안합니다.(죄송합니다.) [Mianhamnida. (Joesong-hamnida.)] untuk sorry, serta 실례합니다. [Sillyehamnida.] untuk excuse me. Saat masuk ke toko di gang hanok Bukchon, sapa pemiliknya dengan annyeonghaseyo; setelah ia menunjukkan barang atau arah, tutup dengan gamsahamnida.\n\nUntuk keperluan praktis di jalan, ingat 얼마예요? [Eolmayeyo?] yang oleh KBS dipasangkan dengan “How much is it?”. KBS juga mencatat 안녕히 가세요 [Annyeong-hi gaseyo.] sebagai salam perpisahan dari tuan rumah kepada tamunya. Frasa-frasa ini muncul lagi di latihan ekspedisi: menyapa pemandu istana, menanyakan letak Paviliun Gyeonghoeru, lalu mengucapkan terima kasih.",
+      "sourceId": "s6",
+      "sourceName": "KBS World Radio — Let's Learn Korean, Chapter 1: Basic Conversation",
+      "sourceUrl": "https://rki.kbs.co.kr/learn_korean/lessons/e_index.htm?learn_id=0201",
+      "sourceQuote": "고맙습니다.(감사합니다.) [Gomapseumnida. (Gamsahamnida.)] Thank you.",
       "phrase": {
         "script": "감사합니다",
         "reading": "Gamsahamnida",
         "meaning": "Terima kasih",
+        "useWhen": "Setelah pemandu atau warga membantu memberi petunjuk.",
         "lang": "ko",
-        "readingLang": "ko-Latn"
+        "readingLang": "ko-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s6"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "width": 960,
       "height": 723,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/KOR/gwanghwamun.webp",
@@ -81,6 +155,7 @@
       "width": 960,
       "height": 638,
       "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "tempat"
     },
     {
@@ -94,6 +169,7 @@
       "width": 960,
       "height": 640,
       "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "budaya"
     },
     {
@@ -106,7 +182,93 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 640,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "JPN",
+      "sourceId": "s1"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "s1"
+    },
+    {
+      "id": "PRK",
+      "sourceId": "s1"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s1",
+    "sourceName": "Korea.net — Overview of Korea",
+    "sourceQuote": "It is bordered by China and Russia to the north and Japan to the south"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Korea.net — Overview of Korea",
+      "url": "https://www.korea.net/AboutKorea/OverviewofKorea",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Korea Tourism Organization (VisitKorea) — Gyeongbokgung Palace",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Korea Tourism Organization (VisitKorea) — Experience Royal Palace Life",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=124533",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Korea Tourism Organization (VisitKorea) — Korean Currency & Exchange Info: Korean Currency",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140040",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Korea Tourism Organization (VisitKorea) — Korea Travel Itinerary",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595359",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "KBS World Radio — Let's Learn Korean, Chapter 1: Basic Conversation",
+      "url": "https://rki.kbs.co.kr/learn_korean/lessons/e_index.htm?learn_id=0201",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Seoul Metropolitan Government — Bukchon and Insa-dong, where traditional Korean beauty still lives and breathes",
+      "url": "https://english.seoul.go.kr/first-time-visitors-hoping-explore-insa-dong-first-visit-tourist-information-center-cultural-tour-gu",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Korea Tourism Organization (VisitKorea) — About Korean Food",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140727",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

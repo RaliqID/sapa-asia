@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "1440x900: blok lengkap, tabs keyboard, kuis benar/salah/retry, galeri panah, salin/simpan frasa persist, tahap misi/dasar, tetangga, tanpa error console/request",
+    "1024x768: blok lengkap, tabs keyboard, kuis benar/salah/retry, galeri panah, salin/simpan frasa persist, tahap misi/dasar, tetangga, tanpa error console/request",
+    "768x1024: blok lengkap, tabs keyboard, kuis benar/salah/retry, galeri panah, salin/simpan frasa persist, tahap misi/dasar, tetangga, tanpa error console/request",
+    "375x812: blok lengkap, tabs keyboard, kuis benar/salah/retry, galeri panah, salin/simpan frasa persist, tahap misi/dasar, tetangga, tanpa error console/request",
+    "state loading: skeleton + aria-busy + data sinkron judul tampil, lalu ready",
+    "state error: blok error + #pf-retry memulihkan ke ready",
+    "state partial: notice + data ada tetap tampil, retry memulihkan",
+    "state empty: ID asing -> kartu empty + Cari negara fokus search + kembali ke peta",
+    "state partial card gagal: tabs basics tetap tampil, retry memulihkan"
+  ],
+  "screenshots": [
+    "1440-jpn.png",
+    "1440-tha.png",
+    "1024-jpn.png",
+    "1024-tha.png",
+    "768-jpn.png",
+    "768-tha.png",
+    "375-jpn.png",
+    "375-tha.png"
+  ],
+  "errors": [],
+  "status": "PASS"
+}

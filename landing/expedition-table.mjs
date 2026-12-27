@@ -1,5 +1,6 @@
-﻿import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
+import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
 import { getCurrentUser, loadUserExpedition, logout, saveUserExpedition } from './auth.mjs';
+import { createDynamicDeskTextures } from './desk-textures.mjs';
 
 const activityNames = ['journal', 'mission', 'passport'];
 const activityModels = new Map([
@@ -52,42 +53,33 @@ function disposeScene(scene) {
 }
 
 function lightStage({ Color, DirectionalLight, FogExp2, HemisphereLight, PointLight }, scene, cinema = false) {
-  if (cinema) {
-    scene.background = new Color('#1e1610');
-    scene.fog = new FogExp2('#1e1610', 0.032);
-    scene.add(new HemisphereLight('#ffe7c2', '#3a2c22', 1.35));
-    const sun = new DirectionalLight('#ffebd0', 2.15);
-    sun.position.set(-5.4, 9.2, -2.6);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
-    sun.shadow.camera.left = sun.shadow.camera.bottom = -8.5;
-    sun.shadow.camera.right = sun.shadow.camera.top = 8.5;
-    sun.shadow.normalBias = 0.018;
-    sun.shadow.bias = -0.00013;
-    scene.add(sun);
-    const rim = new DirectionalLight('#8cd6be', 0.52);
-    rim.position.set(6.5, 4.5, 7.5);
-    scene.add(rim);
-    const lamp = new PointLight('#ffd38a', 22, 22, 1.35);
-    lamp.position.set(0, 4.9, 1.4);
-    scene.add(lamp);
-    return lamp;
-  }
-  scene.background = new Color('#9e6f49');
-  scene.add(new HemisphereLight('#fff2da', '#8e6f4d', 2.25));
-  const sun = new DirectionalLight('#fff1d4', 3.0);
-  sun.position.set(-5.7, 8.8, -3.2);
+  const cfg = cinema
+    ? { bg: '#1e1610', hemi: ['#ffe7c2', '#3a2c22', 1.35], sunColor: '#ffebd0', sunIntensity: 2.15, sunPos: [-5.4, 9.2, -2.6], shadowSpan: 8.5, rimColor: '#8cd6be', rimIntensity: 0.52, rimPos: [6.5, 4.5, 7.5] }
+    : { bg: '#9e6f49', hemi: ['#fff2da', '#8e6f4d', 2.25], sunColor: '#fff1d4', sunIntensity: 3.0, sunPos: [-5.7, 8.8, -3.2], shadowSpan: 8, rimColor: '#e6f4ec', rimIntensity: 0.45, rimPos: [6, 5, 7] };
+
+  scene.background = new Color(cfg.bg);
+  if (cinema) scene.fog = new FogExp2(cfg.bg, 0.032);
+  scene.add(new HemisphereLight(...cfg.hemi));
+
+  const sun = new DirectionalLight(cfg.sunColor, cfg.sunIntensity);
+  sun.position.set(...cfg.sunPos);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.camera.left = sun.shadow.camera.bottom = -8;
-  sun.shadow.camera.right = sun.shadow.camera.top = 8;
+  sun.shadow.camera.left = sun.shadow.camera.bottom = -cfg.shadowSpan;
+  sun.shadow.camera.right = sun.shadow.camera.top = cfg.shadowSpan;
   sun.shadow.normalBias = 0.018;
   sun.shadow.bias = -0.00013;
   scene.add(sun);
-  const rim = new DirectionalLight('#e6f4ec', 0.45);
-  rim.position.set(6, 5, 7);
+
+  const rim = new DirectionalLight(cfg.rimColor, cfg.rimIntensity);
+  rim.position.set(...cfg.rimPos);
   scene.add(rim);
-  return null;
+
+  if (!cinema) return null;
+  const lamp = new PointLight('#ffd38a', 22, 22, 1.35);
+  lamp.position.set(0, 4.9, 1.4);
+  scene.add(lamp);
+  return lamp;
 }
 
 async function loadDeskModel(renderer) {
@@ -137,307 +129,238 @@ function createMissionMarker({ Mesh, MeshStandardMaterial, MeshBasicMaterial, Sp
   return { mesh, halo, anchors };
 }
 
+function applyDeskStampAnimation(stampGroup, stampRest, stampRestRot, t) {
+  if (!stampGroup || !stampRest || !stampRestRot) return;
+  if (t < 0 || t >= 1) {
+    stampGroup.position.copy(stampRest);
+    stampGroup.rotation.copy(stampRestRot);
+    return;
+  }
+  if (t < 0.30) {
+    const k = 1 - (1 - t / 0.30) ** 3;
+    stampGroup.position.set(stampRest.x * (1 - k), stampRest.y + Math.sin(k * Math.PI * 0.5) * 1.15, stampRest.z * (1 - k));
+    stampGroup.rotation.z = stampRestRot.z + 0.12 * k;
+  } else if (t < 0.48) {
+    const k = ((t - 0.30) / 0.18) ** 2;
+    stampGroup.position.set(0, stampRest.y + 1.15 - 0.90 * k, 0);
+    stampGroup.rotation.z = stampRestRot.z + 0.12 * (1 - k);
+  } else if (t < 0.68) {
+    stampGroup.position.set(0, stampRest.y + 0.25, 0);
+    stampGroup.rotation.z = stampRestRot.z;
+  } else {
+    const k = 1 - (1 - (t - 0.68) / 0.32) ** 3;
+    stampGroup.position.set(stampRest.x * k, stampRest.y + 0.25 + Math.sin(k * Math.PI) * 0.72 - 0.25 * k, stampRest.z * k);
+    stampGroup.rotation.z = stampRestRot.z;
+  }
+}
+
+function setupDeskModelAndProps(three, scene, model, cinema) {
+  const { DoubleSide, Group, Mesh, MeshBasicMaterial, RingGeometry } = three;
+  scene.add(model);
+  model.scale.setScalar(10);
+  const woodMesh = model.getObjectByName('wood');
+  if (woodMesh) woodMesh.scale.set(cinema ? 4.2 : 2.2, 1, cinema ? 4.4 : 2.8);
+  scene.updateMatrixWorld(true);
+
+  const activities = activityNames.map(name => {
+    const group = model.getObjectByName(name);
+    if (!group) throw new Error('Missing desk activity: ' + name);
+    group.traverse(child => { if (child.isMesh) child.userData.deskTarget = name; });
+    return { name, group, restY: group.position.y, currentLift: 0 };
+  });
+
+  const stampGroup = model.getObjectByName('stamp');
+  const stampRest = stampGroup ? stampGroup.position.clone() : null;
+  const stampRestRot = stampGroup ? stampGroup.rotation.clone() : null;
+  stampGroup?.traverse(child => { if (child.isMesh) child.userData.deskTarget = 'stamp'; });
+
+  const pencilGroup = model.getObjectByName('pencil');
+  const pencilRest = pencilGroup ? pencilGroup.position.clone() : null;
+  const pencilRestRotZ = pencilGroup ? pencilGroup.rotation.z : 0;
+
+  model.traverse(object => {
+    if (!object.isMesh) return;
+    object.castShadow = object.userData.castShadow !== false;
+    object.receiveShadow = true;
+  });
+
+  const lampLight = lightStage(three, scene, cinema);
+  const { mesh: marker, halo, anchors } = createMissionMarker(three, model, model.getObjectByName('mission'));
+  let stampRipple = null;
+  if (cinema) {
+    const passportGroup = model.getObjectByName('passport');
+    if (passportGroup) {
+      stampRipple = new Group();
+      const ringMat = new MeshBasicMaterial({ color: '#f2bd6b', transparent: true, opacity: 0, side: DoubleSide, depthWrite: false });
+      const ringMesh = new Mesh(new RingGeometry(0.18, 0.27, 32), ringMat);
+      ringMesh.rotation.x = -Math.PI / 2;
+      stampRipple.add(ringMesh);
+      stampRipple.position.set(0, 0.24, 0);
+      stampRipple.userData.mat = ringMat;
+      passportGroup.add(stampRipple);
+    }
+  }
+  return { activities, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, marker, halo, anchors, stampRipple };
+}
+
+function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, projected }, dt, reducedMotion, nowSec) {
+  const { activities, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, marker, halo, anchors, stampRipple } = props;
+  const smooth = reducedMotion ? 1 : Math.min(1, 1 - Math.exp(-dt * 8.5));
+  anim.currentPos.lerp(anim.targetPos, smooth);
+  anim.currentLook.lerp(anim.targetLook, smooth);
+  camera.position.copy(anim.currentPos);
+  camera.lookAt(anim.currentLook);
+  const zoomSettled = Math.abs(camera.zoom - anim.targetZoom) <= 0.001;
+  if (camera.zoom !== anim.targetZoom) {
+    camera.zoom = zoomSettled ? anim.targetZoom : camera.zoom + (anim.targetZoom - camera.zoom) * smooth;
+    camera.updateProjectionMatrix();
+  }
+
+  const pinSmooth = reducedMotion ? 1 : Math.min(1, 1 - Math.exp(-dt * 7));
+  anim.missionProgress += (anim.targetMission - anim.missionProgress) * pinSmooth;
+  if (Math.abs(anim.targetMission - anim.missionProgress) < 0.002) anim.missionProgress = anim.targetMission;
+  const clamped = Math.max(0, Math.min(2, anim.missionProgress));
+  if (clamped <= 1) marker.position.lerpVectors(anchors[0], anchors[1], clamped);
+  else marker.position.lerpVectors(anchors[1], anchors[2], clamped - 1);
+
+  if (!reducedMotion) {
+    marker.position.y += Math.sin(nowSec * 3.6) * 0.035;
+    const pulse = 1 + Math.sin(nowSec * 3.6) * 0.16;
+    halo.scale.set(pulse, pulse, 1);
+    halo.material.opacity = 0.52 + Math.sin(nowSec * 3.6) * 0.24;
+  } else {
+    halo.scale.set(1, 1, 1);
+    halo.material.opacity = 0.68;
+  }
+
+  let needsMore = anim.currentPos.distanceToSquared(anim.targetPos) > 0.0002
+    || anim.currentLook.distanceToSquared(anim.targetLook) > 0.0002
+    || !zoomSettled || Math.abs(anim.targetMission - anim.missionProgress) > 0.002;
+
+  for (const item of activities) {
+    const isHovered = anim.hoveredTarget === item.name || (anim.hoveredTarget === 'stamp' && item.name === 'passport');
+    const targetLift = isHovered ? 0.16 : (!anim.overviewMode && anim.activeModel === item.name ? 0.07 : 0);
+    item.currentLift += (targetLift - item.currentLift) * smooth;
+    if (Math.abs(targetLift - item.currentLift) < 0.001) item.currentLift = targetLift;
+    else needsMore = true;
+    item.group.position.y = item.restY + item.currentLift;
+  }
+  if (pencilGroup && pencilRest) {
+    const writePose = !anim.overviewMode && anim.activeModel === 'journal';
+    const targetX = pencilRest.x + (writePose ? 0.28 : 0);
+    pencilGroup.position.x += (targetX - pencilGroup.position.x) * smooth;
+    pencilGroup.position.z += (pencilRest.z + (writePose ? -0.35 : 0) - pencilGroup.position.z) * smooth;
+    pencilGroup.rotation.z += (pencilRestRotZ + (writePose ? 0.18 : 0) - pencilGroup.rotation.z) * smooth;
+    if (Math.abs(targetX - pencilGroup.position.x) > 0.002) needsMore = true;
+  }
+  if (anim.stampAnim >= 0) {
+    const prev = anim.stampAnim;
+    anim.stampAnim = reducedMotion ? 1 : Math.min(1, anim.stampAnim + dt / 1.05);
+    applyDeskStampAnimation(stampGroup, stampRest, stampRestRot, anim.stampAnim);
+    if (prev < 0.47 && anim.stampAnim >= 0.47 && stampRipple) anim.rippleTime = 0;
+    if (anim.stampAnim >= 1) anim.stampAnim = -1;
+    else needsMore = true;
+  }
+  if (stampRipple && anim.rippleTime >= 0) {
+    anim.rippleTime += dt / 0.85;
+    const k = Math.min(1, anim.rippleTime);
+    const scale = 0.7 + k * 2.1;
+    stampRipple.scale.set(scale, 1, scale);
+    stampRipple.userData.mat.opacity = (1 - k) * 0.85;
+    if (anim.rippleTime >= 1) { anim.rippleTime = -1; stampRipple.userData.mat.opacity = 0; }
+    else needsMore = true;
+  }
+  if (lampLight) {
+    lampLight.position.x += (anim.currentLook.x - lampLight.position.x) * smooth;
+    lampLight.position.z += ((anim.currentLook.z + 1.2) - lampLight.position.z) * smooth;
+    if (!reducedMotion) lampLight.intensity = 21 + Math.sin(nowSec * 1.4) * 1.2;
+  }
+
+  camera.updateMatrixWorld();
+  for (const { name, group } of activities) {
+    group.getWorldPosition(projected);
+    projected.y = 0.35;
+    projected.z -= 1.85;
+    projected.project(camera);
+    const rawX = 50 + projected.x * 50, rawY = 50 - projected.y * 50;
+    const pill = host.querySelector(`[data-hotspot="${name}"]`);
+    const inFrame = rawX >= 4 && rawX <= 96 && rawY >= 14 && rawY <= 88;
+    if (pill) pill.hidden = !(inFrame && (cinema ? anim.overviewMode : (anim.overviewMode || name === anim.activeModel)));
+    host.style.setProperty('--desk-' + name + '-x', Math.max(12, Math.min(88, rawX)).toFixed(2) + '%');
+    host.style.setProperty('--desk-' + name + '-y', Math.max(18, Math.min(86, rawY)).toFixed(2) + '%');
+  }
+  renderer.render(scene, camera);
+  return needsMore || !reducedMotion;
+}
+
 export async function createExpeditionView(host, canvas, options = {}) {
   const cinema = Boolean(options?.cinema);
   const context = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' });
   if (!context) throw new Error('WebGL 2 unavailable');
   const three = await import('./vendor/three.module.js');
-  const {
-    ACESFilmicToneMapping, DoubleSide, Group, Mesh, MeshBasicMaterial, PerspectiveCamera, PCFShadowMap, Raycaster, RingGeometry, Scene, Vector2, Vector3, WebGLRenderer,
-  } = three;
+  const { ACESFilmicToneMapping, PerspectiveCamera, PCFShadowMap, Raycaster, Scene, Vector2, Vector3, WebGLRenderer } = three;
 
   const renderer = new WebGLRenderer({ canvas, context });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = cinema ? 1.06 : 1.02;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
-
   const scene = new Scene();
   try {
     const model = await loadDeskModel(renderer);
-    scene.add(model);
-    // Blender source uses metres; scene layout uses decimetres.
-    model.scale.setScalar(10);
-    const woodMesh = model.getObjectByName('wood');
-    if (woodMesh) {
-      if (cinema) woodMesh.scale.set(4.2, 1, 4.4);
-      else woodMesh.scale.set(2.2, 1, 2.8);
-    }
-    scene.updateMatrixWorld(true);
-
-    const activities = activityNames.map(name => {
-      const group = model.getObjectByName(name);
-      if (!group) throw new Error('Missing desk activity: ' + name);
-      group.traverse(child => {
-        if (child.isMesh) child.userData.deskTarget = name;
-      });
-      return { name, group, restY: group.position.y, currentLift: 0 };
-    });
-
-    const stampGroup = model.getObjectByName('stamp');
-    const stampRest = stampGroup ? stampGroup.position.clone() : null;
-    const stampRestRot = stampGroup ? stampGroup.rotation.clone() : null;
-    if (stampGroup) {
-      stampGroup.traverse(child => {
-        if (child.isMesh) child.userData.deskTarget = 'stamp';
-      });
-    }
-
-    const pencilGroup = model.getObjectByName('pencil');
-    const pencilRest = pencilGroup ? pencilGroup.position.clone() : null;
-    const pencilRestRotZ = pencilGroup ? pencilGroup.rotation.z : 0;
-
-    model.traverse(object => {
-      if (!object.isMesh) return;
-      object.castShadow = object.userData.castShadow !== false;
-      object.receiveShadow = true;
-    });
-
-    const lampLight = lightStage(three, scene, cinema);
-    const { mesh: marker, halo, anchors } = createMissionMarker(three, model, model.getObjectByName('mission'));
-
-    // Golden stamp-impact ripple ring over the passport cover (cinema mode)
-    let stampRipple = null;
-    if (cinema) {
-      const passportGroup = model.getObjectByName('passport');
-      if (passportGroup) {
-        stampRipple = new Group();
-        const ringMat = new MeshBasicMaterial({
-          color: '#f2bd6b',
-          transparent: true,
-          opacity: 0,
-          side: DoubleSide,
-          depthWrite: false,
-        });
-        const ringMesh = new Mesh(new RingGeometry(0.18, 0.27, 32), ringMat);
-        ringMesh.rotation.x = -Math.PI / 2;
-        stampRipple.add(ringMesh);
-        stampRipple.position.set(0, 0.24, 0);
-        stampRipple.userData.mat = ringMat;
-        passportGroup.add(stampRipple);
-      }
-    }
-
+    const props = setupDeskModelAndProps(three, scene, model, cinema);
     const camera = new PerspectiveCamera(cinema ? 32 : 34, 16 / 9, 0.1, 75);
+    const dynamicTextures = createDynamicDeskTextures(three, renderer, model, () => {
+      if (canvas.clientWidth > 0 && canvas.clientHeight > 0) renderer.render(scene, camera);
+    });
+    if (options?.initialTheme) dynamicTextures.applyTheme(options.initialTheme);
     const currentPos = new Vector3(...cameraPresets.overview.pos);
     const currentLook = new Vector3(...cameraPresets.overview.look);
-    const targetPos = currentPos.clone();
-    const targetLook = currentLook.clone();
-    const projected = new Vector3();
-    const raycaster = new Raycaster();
-    const pointer = new Vector2();
-
-    let missionProgress = 0; // 0..2
-    let targetMission = 0;
-    let activeModel = 'journal';
-    let overviewMode = false;
-    let hoveredTarget = null;
-    let aimX = 0;
-    let aimY = 0;
-    let targetZoom = 1;
-    let stampAnim = -1; // -1 inactive, 0..1 active
-    let rippleTime = -1;
-
-    function sampleMissionPosition(t, out) {
-      const clamped = Math.max(0, Math.min(2, t));
-      if (clamped <= 1) return out.lerpVectors(anchors[0], anchors[1], clamped);
-      return out.lerpVectors(anchors[1], anchors[2], clamped - 1);
-    }
-
-    function updateHotspotProjections() {
-      for (const { name, group } of activities) {
-        group.getWorldPosition(projected);
-        projected.y = 0.25;
-        projected.project(camera);
-        const rawX = 50 + projected.x * 50;
-        const rawY = 50 - projected.y * 50;
-        const pill = host.querySelector(`[data-hotspot="${name}"]`);
-        const inFrame = rawX >= 4 && rawX <= 96 && rawY >= 16 && rawY <= 88;
-        const visibleInZoom = cinema ? overviewMode : (overviewMode || name === activeModel);
-        if (pill) pill.hidden = !(inFrame && visibleInZoom);
-        host.style.setProperty('--desk-' + name + '-x', Math.max(12, Math.min(88, rawX)).toFixed(2) + '%');
-        host.style.setProperty('--desk-' + name + '-y', Math.max(20, Math.min(86, rawY)).toFixed(2) + '%');
-      }
-    }
-
-    function applyStampAnim(t) {
-      if (!stampGroup || !stampRest || !stampRestRot) return;
-      if (t < 0 || t >= 1) {
-        stampGroup.position.copy(stampRest);
-        stampGroup.rotation.copy(stampRestRot);
-        return;
-      }
-      // 0..0.30 lift & glide over passport center (0, 0)
-      // 0.30..0.48 press briskly onto passport cover
-      // 0.48..0.68 hold firmly
-      // 0.68..1.00 lift & glide back home
-      const overX = 0;
-      const overZ = 0;
-      if (t < 0.30) {
-        const k = 1 - (1 - t / 0.30) ** 3;
-        stampGroup.position.set(
-          stampRest.x + (overX - stampRest.x) * k,
-          stampRest.y + Math.sin(k * Math.PI * 0.5) * 1.15,
-          stampRest.z + (overZ - stampRest.z) * k,
-        );
-        stampGroup.rotation.z = stampRestRot.z + 0.12 * k;
-      } else if (t < 0.48) {
-        const k = ((t - 0.30) / 0.18) ** 2;
-        stampGroup.position.set(overX, stampRest.y + 1.15 - 0.90 * k, overZ);
-        stampGroup.rotation.z = stampRestRot.z + 0.12 * (1 - k);
-      } else if (t < 0.68) {
-        stampGroup.position.set(overX, stampRest.y + 0.25, overZ);
-        stampGroup.rotation.z = stampRestRot.z;
-      } else {
-        const k = 1 - (1 - (t - 0.68) / 0.32) ** 3;
-        stampGroup.position.set(
-          overX + (stampRest.x - overX) * k,
-          stampRest.y + 0.25 + Math.sin(k * Math.PI) * 0.72 - 0.25 * k,
-          overZ + (stampRest.z - overZ) * k,
-        );
-        stampGroup.rotation.z = stampRestRot.z;
-      }
-    }
+    const anim = {
+      currentPos, currentLook, targetPos: currentPos.clone(), targetLook: currentLook.clone(),
+      missionProgress: 0, targetMission: 0, activeModel: 'journal', overviewMode: false,
+      hoveredTarget: null, aimX: 0, aimY: 0, targetZoom: 1, stampAnim: -1, rippleTime: -1,
+    };
+    const projected = new Vector3(), raycaster = new Raycaster(), pointer = new Vector2();
 
     return {
       resize() {
-        const width = canvas.clientWidth;
-        const height = canvas.clientHeight;
-        if (width < 1 || height < 1) return;
-        camera.aspect = width / height;
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (w < 1 || h < 1) return;
+        camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
-        renderer.setSize(width, height, false);
+        renderer.setSize(w, h, false);
       },
       setTargets({ activity, missionStep, overview, hover, pointerAim, customCamera }) {
-        activeModel = activityModels.get(activity) ?? activity ?? 'journal';
-        targetMission = Math.max(0, Math.min(2, Number(missionStep) || 0));
-        overviewMode = Boolean(overview);
-        if (hover !== undefined) hoveredTarget = hover;
-        if (pointerAim) {
-          aimX = pointerAim.x;
-          aimY = pointerAim.y;
-        }
-        const preset = customCamera ?? cameraPresets[overviewMode ? 'overview' : (activeModel in cameraPresets ? activeModel : 'overview')];
-        targetZoom = customCamera?.zoom ?? 1;
-        const aimScaleX = cinema ? 0.56 : 0.42;
-        const aimScaleY = cinema ? 0.28 : 0.22;
-        targetPos.set(preset.pos[0] + aimX * aimScaleX, preset.pos[1] - aimY * aimScaleY, preset.pos[2] + aimY * 0.3);
-        targetLook.set(preset.look[0] + aimX * 0.14, preset.look[1], preset.look[2] + aimY * 0.08);
+        anim.activeModel = activityModels.get(activity) ?? activity ?? 'journal';
+        anim.targetMission = Math.max(0, Math.min(2, Number(missionStep) || 0));
+        anim.overviewMode = Boolean(overview);
+        if (hover !== undefined) anim.hoveredTarget = hover;
+        if (pointerAim) { anim.aimX = pointerAim.x; anim.aimY = pointerAim.y; }
+        const preset = customCamera ?? cameraPresets[anim.overviewMode ? 'overview' : (anim.activeModel in cameraPresets ? anim.activeModel : 'overview')];
+        anim.targetZoom = customCamera?.zoom ?? 1;
+        anim.targetPos.set(preset.pos[0] + anim.aimX * (cinema ? 0.56 : 0.42), preset.pos[1] - anim.aimY * (cinema ? 0.28 : 0.22), preset.pos[2] + anim.aimY * 0.3);
+        anim.targetLook.set(preset.look[0] + anim.aimX * 0.14, preset.look[1], preset.look[2] + anim.aimY * 0.08);
       },
-      triggerStamp() {
-        stampAnim = 0;
+      triggerStamp() { anim.stampAnim = 0; },
+      setCountryTheme(theme) {
+        dynamicTextures.applyTheme(theme);
+        if (canvas.clientWidth > 0 && canvas.clientHeight > 0) renderer.render(scene, camera);
       },
       pickObject(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
         if (rect.width < 1 || rect.height < 1) return null;
-        pointer.set(
-          ((clientX - rect.left) / rect.width) * 2 - 1,
-          1 - ((clientY - rect.top) / rect.height) * 2,
-        );
+        pointer.set(((clientX - rect.left) / rect.width) * 2 - 1, 1 - ((clientY - rect.top) / rect.height) * 2);
         raycaster.setFromCamera(pointer, camera);
-        const hits = raycaster.intersectObjects(model.children, true);
-        for (const hit of hits) {
+        for (const hit of raycaster.intersectObjects(model.children, true)) {
           if (hit.object?.userData?.deskTarget) return hit.object.userData.deskTarget;
         }
         return null;
       },
-      step(dt, reducedMotion, nowSec) {
-        const smooth = reducedMotion ? 1 : Math.min(1, 1 - Math.exp(-dt * 8.5));
-        currentPos.lerp(targetPos, smooth);
-        currentLook.lerp(targetLook, smooth);
-        camera.position.copy(currentPos);
-        camera.lookAt(currentLook);
-        const zoomSettled = Math.abs(camera.zoom - targetZoom) <= 0.001;
-        if (camera.zoom !== targetZoom) {
-          camera.zoom = zoomSettled ? targetZoom : camera.zoom + (targetZoom - camera.zoom) * smooth;
-          camera.updateProjectionMatrix();
-        }
-
-        const pinSmooth = reducedMotion ? 1 : Math.min(1, 1 - Math.exp(-dt * 7));
-        missionProgress += (targetMission - missionProgress) * pinSmooth;
-        if (Math.abs(targetMission - missionProgress) < 0.002) missionProgress = targetMission;
-        sampleMissionPosition(missionProgress, marker.position);
-
-        if (!reducedMotion) {
-          marker.position.y += Math.sin(nowSec * 3.6) * 0.035;
-          const pulse = 1 + Math.sin(nowSec * 3.6) * 0.16;
-          halo.scale.set(pulse, pulse, 1);
-          halo.material.opacity = 0.52 + Math.sin(nowSec * 3.6) * 0.24;
-        } else {
-          halo.scale.set(1, 1, 1);
-          halo.material.opacity = 0.68;
-        }
-
-        let needsMore = currentPos.distanceToSquared(targetPos) > 0.0002
-          || currentLook.distanceToSquared(targetLook) > 0.0002
-          || !zoomSettled
-          || Math.abs(targetMission - missionProgress) > 0.002;
-
-        for (const item of activities) {
-          const isHovered = hoveredTarget === item.name || (hoveredTarget === 'stamp' && item.name === 'passport');
-          const isSelected = !overviewMode && activeModel === item.name;
-          const targetLift = isHovered ? 0.16 : (isSelected ? 0.07 : 0);
-          item.currentLift += (targetLift - item.currentLift) * smooth;
-          if (Math.abs(targetLift - item.currentLift) < 0.001) item.currentLift = targetLift;
-          else needsMore = true;
-          item.group.position.y = item.restY + item.currentLift;
-        }
-
-        if (pencilGroup && pencilRest) {
-          const writePose = !overviewMode && activeModel === 'journal';
-          const targetX = pencilRest.x + (writePose ? 0.28 : 0);
-          const targetZ = pencilRest.z + (writePose ? -0.35 : 0);
-          const targetRot = pencilRestRotZ + (writePose ? 0.18 : 0);
-          pencilGroup.position.x += (targetX - pencilGroup.position.x) * smooth;
-          pencilGroup.position.z += (targetZ - pencilGroup.position.z) * smooth;
-          pencilGroup.rotation.z += (targetRot - pencilGroup.rotation.z) * smooth;
-          if (Math.abs(targetX - pencilGroup.position.x) > 0.002) needsMore = true;
-        }
-
-        if (stampAnim >= 0) {
-          const prevAnim = stampAnim;
-          stampAnim = reducedMotion ? 1 : Math.min(1, stampAnim + dt / 1.05);
-          applyStampAnim(stampAnim);
-          if (prevAnim < 0.47 && stampAnim >= 0.47 && stampRipple) {
-            rippleTime = 0;
-          }
-          if (stampAnim >= 1) stampAnim = -1;
-          else needsMore = true;
-        }
-
-        if (stampRipple && rippleTime >= 0) {
-          rippleTime += dt / 0.85;
-          const k = Math.min(1, rippleTime);
-          const scale = 0.7 + k * 2.1;
-          stampRipple.scale.set(scale, 1, scale);
-          stampRipple.userData.mat.opacity = (1 - k) * 0.85;
-          if (rippleTime >= 1) {
-            rippleTime = -1;
-            stampRipple.userData.mat.opacity = 0;
-          } else {
-            needsMore = true;
-          }
-        }
-
-        if (lampLight) {
-          lampLight.position.x += (currentLook.x - lampLight.position.x) * smooth;
-          lampLight.position.z += ((currentLook.z + 1.2) - lampLight.position.z) * smooth;
-          if (!reducedMotion) {
-            lampLight.intensity = 21 + Math.sin(nowSec * 1.4) * 1.2;
-          }
-        }
-
-        camera.updateMatrixWorld();
-        updateHotspotProjections();
-        renderer.render(scene, camera);
-        return needsMore || !reducedMotion;
-      },
+      step: (dt, reducedMotion, nowSec) => stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, projected }, dt, reducedMotion, nowSec),
       get stats() { return renderer.info.render; },
-      dispose() {
-        disposeScene(scene);
-        renderer.dispose();
-      },
+      dispose() { dynamicTextures.dispose(); disposeScene(scene); renderer.dispose(); },
     };
   } catch (error) {
     disposeScene(scene);
@@ -446,796 +369,362 @@ export async function createExpeditionView(host, canvas, options = {}) {
   }
 }
 
-function mountExpeditionDesk() {
-  const isDashboard = document.body?.dataset?.page === 'dashboard';
-  const user = getCurrentUser();
-  if (isDashboard && !user) {
-    const next = encodeURIComponent(location.pathname + location.search);
-    location.replace('/masuk?reason=auth&next=' + next);
+function collectLegacyDeskDom(host, canvas, desk) {
+  const byId = id => document.getElementById(id);
+  return {
+    host, canvas, desk,
+    dashGreeting: byId('dash-greeting'), dashUserBadge: byId('dash-user-badge'),
+    dashLevel: byId('dash-level'), dashTotalXp: byId('dash-total-xp'),
+    dashTotalStamps: byId('dash-total-stamps'), logoutBtn: byId('dashboard-logout-btn'),
+    countryTabs: byId('expedition-country-tabs'), countryBadge: byId('expedition-country-badge'),
+    xpLabel: byId('expedition-xp-label'), xpSteps: byId('expedition-xp-steps'),
+    xpFill: byId('expedition-xp-fill'), overviewBtn: byId('desk-overview-btn'),
+    hoverBadge: byId('desk-hover-badge'), journalLead: byId('journal-lead'),
+    journalPhoto: byId('journal-photo'), journalPhotoCaption: byId('journal-photo-caption'),
+    journalBody: byId('journal-body'), trainingLead: byId('training-lead'),
+    trainingRoundBadge: byId('training-round-badge'), trainingStage: byId('training-stage'),
+    dialogueLead: byId('dialogue-lead'), dialogueTurnBadge: byId('dialogue-turn-badge'),
+    dialogueStage: byId('dialogue-stage'), missionLead: byId('mission-lead'),
+    missionStepBadge: byId('mission-step-badge'), missionStage: byId('mission-stage'),
+    passportStage: byId('passport-stage'), stampBtn: byId('passport-stamp-btn'),
+    resetBtn: byId('passport-reset'), progressNote: byId('passport-progress-note'),
+  };
+}
+
+function populateLegacyDashUser(user, dom) {
+  if (!user) return;
+  if (dom.dashGreeting) dom.dashGreeting.textContent = `Halo, ${user.name}!`;
+  const dashEyebrow = document.querySelector('.dash-eyebrow');
+  if (dashEyebrow && user.provider === 'google') dashEyebrow.textContent = `Ruang Ekspedisi Akun · Google (${user.email})`;
+  if (!dom.dashUserBadge) return;
+  dom.dashUserBadge.replaceChildren();
+  if (user.avatar) {
+    const avatar = document.createElement('img');
+    avatar.className = 'dash-user-avatar'; avatar.src = user.avatar; avatar.alt = '';
+    avatar.width = 24; avatar.height = 24; avatar.referrerPolicy = 'no-referrer';
+    dom.dashUserBadge.appendChild(avatar);
+  }
+  const label = document.createElement('span');
+  label.textContent = user.name;
+  dom.dashUserBadge.appendChild(label);
+}
+
+function renderLegacyDeskHeaderAndJournal(dom, state, country, p, metrics) {
+  if (dom.countryBadge) dom.countryBadge.textContent = `Ekspedisi Interaktif · ${country.badge}`;
+  if (dom.xpLabel) dom.xpLabel.innerHTML = `Progres ${escapeHtml(country.name)} · <strong>${metrics.xp} / 100 XP</strong>`;
+  if (dom.xpSteps) dom.xpSteps.textContent = `${metrics.stamps} / ${expeditionCountries.length} stempel`;
+  if (dom.xpFill) dom.xpFill.style.transform = `scaleX(${(metrics.xp / 100).toFixed(3)})`;
+  if (dom.dashTotalXp) dom.dashTotalXp.textContent = `${metrics.grandXp} / ${expeditionCountries.length * 100} XP`;
+  if (dom.dashTotalStamps) dom.dashTotalStamps.textContent = `${metrics.stamps} / ${expeditionCountries.length} stempel`;
+  if (dom.dashLevel) dom.dashLevel.textContent = metrics.grandXp >= 300 ? 'Master Ekspedisi' : metrics.grandXp >= 200 ? 'Duta Budaya' : metrics.grandXp >= 100 ? 'Perintis Asia' : 'Penjelajah Pemula';
+
+  if (dom.countryTabs) {
+    for (const btn of dom.countryTabs.querySelectorAll('[data-exp-country]')) {
+      const cid = btn.dataset.expCountry, cObj = expeditionCountriesById.get(cid), cState = state.allProgress[cid];
+      btn.setAttribute('aria-pressed', String(cid === country.id));
+      btn.dataset.stamped = String(Boolean(cState?.stamped));
+      btn.textContent = cState?.stamped ? `${cObj.name} ✓` : cObj.name;
+    }
+  }
+  for (const key of Object.keys(xpValues)) {
+    const tab = dom.desk.querySelector(`.desk-step-tab[data-task="${key}"]`);
+    if (tab) tab.dataset.done = String(p[key]);
+  }
+  const passportTab = dom.desk.querySelector('.desk-step-tab[data-task="passport"]');
+  if (passportTab) passportTab.dataset.done = String(p.stamped);
+
+  const j = country.journal;
+  if (dom.journalLead) dom.journalLead.textContent = j.lead;
+  if (dom.journalPhoto) { dom.journalPhoto.src = country.photo; dom.journalPhoto.alt = country.photoAlt; }
+  if (dom.journalPhotoCaption) dom.journalPhotoCaption.textContent = country.city;
+  for (const tab of dom.desk.querySelectorAll('[data-journal-tab]')) tab.setAttribute('aria-selected', String(tab.dataset.journalTab === state.activeJournalTab));
+  if (!dom.journalBody) return;
+  if (state.activeJournalTab === 'place') {
+    dom.journalBody.innerHTML = `<h4>${escapeHtml(j.placeTitle)}</h4><p>${escapeHtml(j.placeBody)}</p><div class="mini-actions"><button class="desk-next-btn" type="button" data-open-journal-tab="culture">Lanjut ke Budaya →</button></div>`;
+  } else if (state.activeJournalTab === 'culture') {
+    dom.journalBody.innerHTML = `<h4>${escapeHtml(j.cultureTitle)}</h4><p>${escapeHtml(j.cultureBody)}</p><div class="mini-actions"><button class="desk-next-btn" type="button" data-open-journal-tab="phrase">Buka Frasa (+20 XP) →</button></div>`;
+  } else {
+    dom.journalBody.innerHTML = `<h4><span lang="${escapeHtml(j.phraseLang.split('-')[0])}">${escapeHtml(j.phraseScript)}</span> · <i>${escapeHtml(j.phraseReading)}</i></h4><p><strong>${escapeHtml(j.phraseMeaning)}.</strong> ${escapeHtml(j.phraseNote)}</p><div class="phrase-audio-row"><button class="phrase-audio-btn" type="button" data-speak-text="${escapeHtml(j.phraseScript)}" data-speak-lang="${escapeHtml(j.phraseLang)}" aria-pressed="false">${speakerIcon}<span data-speak-label>Dengar pengucapan</span></button><button class="desk-next-btn" type="button" data-go-activity="training" style="margin-block-start:0">Lanjut ke Latihan →</button><span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span></div>`;
+  }
+}
+
+function renderLegacyTrainingDom(dom, country, p, m) {
+  const tr = country.training;
+  if (dom.trainingLead) dom.trainingLead.textContent = tr.lead;
+  if (dom.trainingRoundBadge) {
+    dom.trainingRoundBadge.textContent = p.training ? 'Selesai · +25 XP' : `Ronde ${m.trainingRound} dari 2`;
+    dom.trainingRoundBadge.dataset.done = String(p.training);
+  }
+  if (!dom.trainingStage) return;
+  if (m.trainingRound === 1) {
+    const cards = tr.round1.options.map(opt => `<div class="phrase-option-wrap"><button class="phrase-option-btn" type="button" data-r1-opt="${escapeHtml(opt.id)}"><strong lang="${escapeHtml(opt.lang.split('-')[0])}">${escapeHtml(opt.script)}</strong><span>${escapeHtml(opt.reading)}</span></button><button class="mini-speak-btn" type="button" data-speak-text="${escapeHtml(opt.script)}" data-speak-lang="${escapeHtml(opt.lang)}" aria-label="Dengar ${escapeHtml(opt.reading)}" aria-pressed="false">${speakerIcon}</button></div>`).join('');
+    dom.trainingStage.innerHTML = `<p class="mini-prompt">${escapeHtml(tr.round1.prompt)}</p><div class="phrase-option-grid">${cards}</div>${m.trainingRound1Feedback ? `<p class="mini-feedback" data-ok="${m.trainingRound1Ok}" role="status">${escapeHtml(m.trainingRound1Feedback)}</p>` : ''}<span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span>`;
     return;
   }
+  const r2 = tr.round2, usedIds = new Set(m.builtTiles.map(t => t.id));
+  const slotText = p.training ? r2.answerOrder.join(' ') : m.builtTiles.map(t => t.text).join(' ');
+  const tilesHtml = r2.tiles.map(tile => `<button class="word-tile" type="button" data-tile-id="${escapeHtml(tile.id)}" ${usedIds.has(tile.id) || p.training ? 'disabled' : ''}><strong>${escapeHtml(tile.text)}</strong><small>${escapeHtml(tile.gloss)}</small></button>`).join('');
+  dom.trainingStage.innerHTML = `<p class="mini-prompt">${escapeHtml(r2.prompt)}</p><div class="tile-answer-box" data-solved="${p.training}">${slotText ? `<strong>${escapeHtml(slotText)}</strong>` : '<span class="tile-placeholder">Ketuk ubin kata di bawah secara berurutan…</span>'}</div><div class="word-tile-row">${tilesHtml}</div>${m.trainingRound2Feedback ? `<p class="mini-feedback" data-ok="${p.training}" role="status">${escapeHtml(m.trainingRound2Feedback)}</p>` : ''}<div class="mini-actions">${!p.training && m.builtTiles.length ? '<button class="mini-ghost-btn" type="button" data-tile-clear>Ulangi susunan</button>' : ''}${p.training ? `<button class="phrase-audio-btn" type="button" data-speak-text="${escapeHtml(r2.speakText)}" data-speak-lang="${escapeHtml(r2.speakLang)}" aria-pressed="false">${speakerIcon}<span data-speak-label>Dengar kalimat utuh</span></button><button class="desk-next-btn" type="button" data-go-activity="dialogue" style="margin-block-start:0">Lanjut ke Dialog →</button>` : ''}<span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span></div>`;
+}
 
-  const host = document.getElementById('expedition-scene');
-  const canvas = document.getElementById('expedition-canvas');
-  const desk = host?.closest('.expedition-grid');
-  if (!desk || !canvas) return;
-
-  const userId = user?.id ?? 'guest';
-  const dashGreeting = document.getElementById('dash-greeting');
-  const dashUserBadge = document.getElementById('dash-user-badge');
-  const dashLevel = document.getElementById('dash-level');
-  const dashTotalXp = document.getElementById('dash-total-xp');
-  const dashTotalStamps = document.getElementById('dash-total-stamps');
-  const logoutBtn = document.getElementById('dashboard-logout-btn');
-
-  if (user) {
-    if (dashGreeting) dashGreeting.textContent = `Halo, ${user.name}!`;
-    const dashEyebrow = document.querySelector('.dash-eyebrow');
-    if (dashEyebrow && user.provider === 'google') {
-      dashEyebrow.textContent = `Ruang Ekspedisi Akun · Google (${user.email})`;
-    }
-    if (dashUserBadge) {
-      dashUserBadge.replaceChildren();
-      if (user.avatar) {
-        const avatar = document.createElement('img');
-        avatar.className = 'dash-user-avatar';
-        avatar.src = user.avatar;
-        avatar.alt = '';
-        avatar.width = 24;
-        avatar.height = 24;
-        avatar.referrerPolicy = 'no-referrer';
-        dashUserBadge.appendChild(avatar);
-      }
-      const label = document.createElement('span');
-      label.textContent = user.name;
-      dashUserBadge.appendChild(label);
-    }
+function renderLegacyDialogueAndMissionDom(dom, country, p, m) {
+  const dlg = country.dialogue;
+  if (dom.dialogueLead) dom.dialogueLead.textContent = dlg.lead;
+  if (dom.dialogueTurnBadge) {
+    dom.dialogueTurnBadge.textContent = p.dialogue ? 'Selesai · +20 XP' : `Giliran ${m.dialogueTurn + 1} dari ${dlg.turns.length}`;
+    dom.dialogueTurnBadge.dataset.done = String(p.dialogue);
   }
-
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const controller = new AbortController();
-  const { signal } = controller;
-
-  logoutBtn?.addEventListener('click', () => {
-    logout();
-    location.href = '/landing/';
-  }, { signal });
-
-  const countryIds = expeditionCountries.map(c => c.id);
-  const allProgress = loadUserExpedition(userId, countryIds);
-  const saveProgress = () => saveUserExpedition(userId, allProgress);
-  const urlCountry = new URLSearchParams(location.search).get('negara')?.toUpperCase();
-  let activeCountryId = expeditionCountriesById.has(urlCountry) ? urlCountry : 'JPN';
-  let activeJournalTab = allProgress[activeCountryId].journal ? 'phrase' : 'place';
-  let overviewMode = true;
-  let hovered3D = null;
-  let pointerAim = { x: 0, y: 0 };
-
-  // Per-session ephemeral mini-game states (keyed by countryId)
-  const miniState = new Map();
-  function getMini(countryId) {
-    if (!miniState.has(countryId)) {
-      const done = allProgress[countryId];
-      miniState.set(countryId, {
-        trainingRound: done.training ? 2 : 1,
-        trainingRound1Feedback: '',
-        trainingRound1Ok: done.training,
-        builtTiles: [],
-        trainingRound2Feedback: '',
-        dialogueTurn: done.dialogue ? 2 : 0,
-        dialogueLog: [],
-        dialogueError: '',
-        missionFeedback: '',
-      });
-    }
-    return miniState.get(countryId);
-  }
-
-  // DOM references
-  const countryTabs = document.getElementById('expedition-country-tabs');
-  const countryBadge = document.getElementById('expedition-country-badge');
-  const xpLabel = document.getElementById('expedition-xp-label');
-  const xpSteps = document.getElementById('expedition-xp-steps');
-  const xpFill = document.getElementById('expedition-xp-fill');
-  const overviewBtn = document.getElementById('desk-overview-btn');
-  const hoverBadge = document.getElementById('desk-hover-badge');
-
-  const journalLead = document.getElementById('journal-lead');
-  const journalPhoto = document.getElementById('journal-photo');
-  const journalPhotoCaption = document.getElementById('journal-photo-caption');
-  const journalBody = document.getElementById('journal-body');
-  const trainingLead = document.getElementById('training-lead');
-  const trainingRoundBadge = document.getElementById('training-round-badge');
-  const trainingStage = document.getElementById('training-stage');
-  const dialogueLead = document.getElementById('dialogue-lead');
-  const dialogueTurnBadge = document.getElementById('dialogue-turn-badge');
-  const dialogueStage = document.getElementById('dialogue-stage');
-  const missionLead = document.getElementById('mission-lead');
-  const missionStepBadge = document.getElementById('mission-step-badge');
-  const missionStage = document.getElementById('mission-stage');
-  const passportStage = document.getElementById('passport-stage');
-  const stampBtn = document.getElementById('passport-stamp-btn');
-  const resetBtn = document.getElementById('passport-reset');
-  const progressNote = document.getElementById('passport-progress-note');
-
-  let view;
-  let pending = false;
-  let visible = false;
-  let fallback = false;
-  let rafId = 0;
-  let lastTick = 0;
-
-  function activeCountry() {
-    return expeditionCountriesById.get(activeCountryId) ?? expeditionCountries[0];
-  }
-
-  function currentActivity() {
-    return desk.querySelector('[data-desk-activity]:checked')?.value ?? 'journal';
-  }
-
-  function selectActivity(name) {
-    const radio = desk.querySelector(`[data-desk-activity][value="${name}"]`);
-    if (!radio) return;
-    radio.checked = true;
-    overviewMode = false;
-    if (overviewBtn) overviewBtn.setAttribute('aria-pressed', 'false');
-    radio.dispatchEvent(new Event('change', { bubbles: true }));
-  }
-
-  function countryXp(id) {
-    const p = allProgress[id];
-    return Object.keys(xpValues).reduce((sum, key) => sum + (p[key] ? xpValues[key] : 0), 0);
-  }
-
-  function countryDoneCount(id) {
-    const p = allProgress[id];
-    return Object.keys(xpValues).filter(key => p[key]).length;
-  }
-
-  function totalStamps() {
-    return expeditionCountries.filter(c => allProgress[c.id].stamped).length;
-  }
-
-  function sync3DTargets() {
-    if (!view) return;
-    const p = allProgress[activeCountryId];
-    view.setTargets({
-      activity: currentActivity(),
-      missionStep: p.missionStep,
-      overview: overviewMode,
-      hover: hovered3D,
-      pointerAim,
-    });
-    ensureLoop();
-  }
-
-  function tick(now) {
-    rafId = 0;
-    if (!visible || !view) return;
-    const dt = lastTick ? Math.min(0.05, (now - lastTick) / 1000) : 0.016;
-    lastTick = now;
-    const keepGoing = view.step(dt, motion.matches, now / 1000);
-    host.dataset.deskRender = 'ready';
-    host.dataset.deskTriangles = String(view.stats.triangles);
-    if (keepGoing && visible) {
-      rafId = requestAnimationFrame(tick);
-    }
-  }
-
-  function ensureLoop() {
-    if (!visible || !view || rafId) return;
-    lastTick = performance.now();
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function syncHeaderAndCards() {
-    const country = activeCountry();
-    const p = allProgress[country.id];
-    const xp = countryXp(country.id);
-    const stamps = totalStamps();
-
-    if (countryBadge) countryBadge.textContent = `Ekspedisi Interaktif · ${country.badge}`;
-    if (xpLabel) xpLabel.innerHTML = `Progres ${escapeHtml(country.name)} · <strong>${xp} / 100 XP</strong>`;
-    if (xpSteps) xpSteps.textContent = `${stamps} / ${expeditionCountries.length} stempel`;
-    if (xpFill) xpFill.style.transform = `scaleX(${(xp / 100).toFixed(3)})`;
-
-    const grandXp = expeditionCountries.reduce((sum, c) => sum + countryXp(c.id), 0);
-    if (dashTotalXp) dashTotalXp.textContent = `${grandXp} / ${expeditionCountries.length * 100} XP`;
-    if (dashTotalStamps) dashTotalStamps.textContent = `${stamps} / ${expeditionCountries.length} stempel`;
-    if (dashLevel) {
-      dashLevel.textContent = grandXp >= 300
-        ? 'Master Ekspedisi'
-        : grandXp >= 200
-          ? 'Duta Budaya'
-          : grandXp >= 100
-            ? 'Perintis Asia'
-            : 'Penjelajah Pemula';
-    }
-
-    if (countryTabs) {
-      for (const btn of countryTabs.querySelectorAll('[data-exp-country]')) {
-        const cid = btn.dataset.expCountry;
-        const cObj = expeditionCountriesById.get(cid);
-        const cState = allProgress[cid];
-        btn.setAttribute('aria-pressed', String(cid === country.id));
-        btn.dataset.stamped = String(Boolean(cState?.stamped));
-        btn.textContent = cState?.stamped ? `${cObj.name} ✓` : cObj.name;
-      }
-    }
-
-    for (const key of Object.keys(xpValues)) {
-      const tab = desk.querySelector(`.desk-step-tab[data-task="${key}"]`);
-      if (tab) tab.dataset.done = String(p[key]);
-    }
-    const passportTab = desk.querySelector('.desk-step-tab[data-task="passport"]');
-    if (passportTab) passportTab.dataset.done = String(p.stamped);
-  }
-
-  function renderJournal() {
-    const country = activeCountry();
-    const j = country.journal;
-    if (journalLead) journalLead.textContent = j.lead;
-    if (journalPhoto) {
-      journalPhoto.src = country.photo;
-      journalPhoto.alt = country.photoAlt;
-    }
-    if (journalPhotoCaption) journalPhotoCaption.textContent = country.city;
-
-    for (const tab of desk.querySelectorAll('[data-journal-tab]')) {
-      tab.setAttribute('aria-selected', String(tab.dataset.journalTab === activeJournalTab));
-    }
-
-    if (!journalBody) return;
-    if (activeJournalTab === 'place') {
-      journalBody.innerHTML = `
-        <h4>${escapeHtml(j.placeTitle)}</h4>
-        <p>${escapeHtml(j.placeBody)}</p>
-        <div class="mini-actions">
-          <button class="desk-next-btn" type="button" data-open-journal-tab="culture">Lanjut ke Budaya →</button>
-        </div>`;
-    } else if (activeJournalTab === 'culture') {
-      journalBody.innerHTML = `
-        <h4>${escapeHtml(j.cultureTitle)}</h4>
-        <p>${escapeHtml(j.cultureBody)}</p>
-        <div class="mini-actions">
-          <button class="desk-next-btn" type="button" data-open-journal-tab="phrase">Buka Frasa (+20 XP) →</button>
-        </div>`;
-    } else {
-      journalBody.innerHTML = `
-        <h4><span lang="${escapeHtml(j.phraseLang.split('-')[0])}">${escapeHtml(j.phraseScript)}</span> · <i>${escapeHtml(j.phraseReading)}</i></h4>
-        <p><strong>${escapeHtml(j.phraseMeaning)}.</strong> ${escapeHtml(j.phraseNote)}</p>
-        <div class="phrase-audio-row">
-          <button class="phrase-audio-btn" type="button" data-speak-text="${escapeHtml(j.phraseScript)}" data-speak-lang="${escapeHtml(j.phraseLang)}" aria-pressed="false">
-            ${speakerIcon}<span data-speak-label>Dengar pengucapan</span>
-          </button>
-          <button class="desk-next-btn" type="button" data-go-activity="training" style="margin-block-start:0">Lanjut ke Latihan →</button>
-          <span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span>
-        </div>`;
-    }
-  }
-
-  function renderTraining() {
-    const country = activeCountry();
-    const p = allProgress[country.id];
-    const m = getMini(country.id);
-    const tr = country.training;
-    if (trainingLead) trainingLead.textContent = tr.lead;
-    if (trainingRoundBadge) {
-      trainingRoundBadge.textContent = p.training ? 'Selesai · +25 XP' : `Ronde ${m.trainingRound} dari 2`;
-      trainingRoundBadge.dataset.done = String(p.training);
-    }
-    if (!trainingStage) return;
-
-    if (m.trainingRound === 1) {
-      const cards = tr.round1.options.map(opt => `
-        <div class="phrase-option-wrap">
-          <button class="phrase-option-btn" type="button" data-r1-opt="${escapeHtml(opt.id)}">
-            <strong lang="${escapeHtml(opt.lang.split('-')[0])}">${escapeHtml(opt.script)}</strong>
-            <span>${escapeHtml(opt.reading)}</span>
-          </button>
-          <button class="mini-speak-btn" type="button" data-speak-text="${escapeHtml(opt.script)}" data-speak-lang="${escapeHtml(opt.lang)}" aria-label="Dengar ${escapeHtml(opt.reading)}" aria-pressed="false">${speakerIcon}</button>
-        </div>`).join('');
-      trainingStage.innerHTML = `
-        <p class="mini-prompt">${escapeHtml(tr.round1.prompt)}</p>
-        <div class="phrase-option-grid">${cards}</div>
-        ${m.trainingRound1Feedback ? `<p class="mini-feedback" data-ok="${m.trainingRound1Ok}" role="status">${escapeHtml(m.trainingRound1Feedback)}</p>` : ''}
-        <span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span>`;
-      return;
-    }
-
-    const r2 = tr.round2;
-    const usedIds = new Set(m.builtTiles.map(t => t.id));
-    const slotText = p.training
-      ? r2.answerOrder.join(' ')
-      : m.builtTiles.map(t => t.text).join(' ');
-    const tilesHtml = r2.tiles.map(tile => `
-      <button class="word-tile" type="button" data-tile-id="${escapeHtml(tile.id)}" ${usedIds.has(tile.id) || p.training ? 'disabled' : ''}>
-        <strong>${escapeHtml(tile.text)}</strong>
-        <small>${escapeHtml(tile.gloss)}</small>
-      </button>`).join('');
-
-    trainingStage.innerHTML = `
-      <p class="mini-prompt">${escapeHtml(r2.prompt)}</p>
-      <div class="tile-answer-box" data-solved="${p.training}">
-        ${slotText ? `<strong>${escapeHtml(slotText)}</strong>` : '<span class="tile-placeholder">Ketuk ubin kata di bawah secara berurutan…</span>'}
-      </div>
-      <div class="word-tile-row">${tilesHtml}</div>
-      ${m.trainingRound2Feedback ? `<p class="mini-feedback" data-ok="${p.training}" role="status">${escapeHtml(m.trainingRound2Feedback)}</p>` : ''}
-      <div class="mini-actions">
-        ${!p.training && m.builtTiles.length ? '<button class="mini-ghost-btn" type="button" data-tile-clear>Ulangi susunan</button>' : ''}
-        ${p.training ? `
-          <button class="phrase-audio-btn" type="button" data-speak-text="${escapeHtml(r2.speakText)}" data-speak-lang="${escapeHtml(r2.speakLang)}" aria-pressed="false">
-            ${speakerIcon}<span data-speak-label>Dengar kalimat utuh</span>
-          </button>
-          <button class="desk-next-btn" type="button" data-go-activity="dialogue" style="margin-block-start:0">Lanjut ke Dialog →</button>
-        ` : ''}
-        <span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span>
-      </div>`;
-  }
-
-  function renderDialogue() {
-    const country = activeCountry();
-    const p = allProgress[country.id];
-    const m = getMini(country.id);
-    const dlg = country.dialogue;
-    if (dialogueLead) dialogueLead.textContent = dlg.lead;
-    if (dialogueTurnBadge) {
-      dialogueTurnBadge.textContent = p.dialogue ? 'Selesai · +20 XP' : `Giliran ${m.dialogueTurn + 1} dari ${dlg.turns.length}`;
-      dialogueTurnBadge.dataset.done = String(p.dialogue);
-    }
-    if (!dialogueStage) return;
-
+  if (dom.dialogueStage) {
     const currentTurn = dlg.turns[Math.min(m.dialogueTurn, dlg.turns.length - 1)];
     const bubbles = [];
     if (p.dialogue && !m.dialogueLog.length) {
       for (const turn of dlg.turns) {
         const right = turn.choices.find(c => c.correct);
         bubbles.push({ from: 'npc', name: dlg.npcName, text: turn.npcLine });
-        if (right) {
-          bubbles.push({ from: 'user', name: 'Kamu & Nara', text: right.label });
-          bubbles.push({ from: 'npc', name: dlg.npcName, text: right.npcReply });
-        }
+        if (right) { bubbles.push({ from: 'user', name: 'Kamu & Nara', text: right.label }, { from: 'npc', name: dlg.npcName, text: right.npcReply }); }
       }
     } else {
       bubbles.push(...m.dialogueLog);
-      if (!p.dialogue) {
-        const alreadyPrompted = bubbles.at(-1)?.text === currentTurn.npcLine;
-        if (!alreadyPrompted) bubbles.push({ from: 'npc', name: dlg.npcName, text: currentTurn.npcLine });
-      }
+      if (!p.dialogue && bubbles.at(-1)?.text !== currentTurn.npcLine) bubbles.push({ from: 'npc', name: dlg.npcName, text: currentTurn.npcLine });
     }
-
-    const threadHtml = bubbles.slice(-4).map(msg => `
-      <div class="chat-bubble chat-bubble--${msg.from}">
-        <span class="chat-sender">${escapeHtml(msg.name)}</span>
-        <p>${escapeHtml(msg.text)}</p>
-      </div>`).join('');
-
+    const threadHtml = bubbles.slice(-4).map(msg => `<div class="chat-bubble chat-bubble--${msg.from}"><span class="chat-sender">${escapeHtml(msg.name)}</span><p>${escapeHtml(msg.text)}</p></div>`).join('');
     const choicesHtml = p.dialogue
-      ? `<div class="mini-actions">
-           <p class="mini-feedback" data-ok="true" role="status">Percakapan selesai (+20 XP)! Warga lokal sangat menghargai kesopananmu.</p>
-           <button class="desk-next-btn" type="button" data-go-activity="mission" style="margin-block-start:0">Lanjut ke Rute Nara →</button>
-         </div>`
-      : `<div class="chat-choices">
-           ${currentTurn.choices.map((ch, idx) => `
-             <button class="chat-choice-btn" type="button" data-dlg-choice="${idx}">${escapeHtml(ch.label)}</button>`).join('')}
-         </div>
-         ${m.dialogueError ? `<p class="mini-feedback" data-ok="false" role="status">${escapeHtml(m.dialogueError)}</p>` : ''}`;
-
-    dialogueStage.innerHTML = `<div class="chat-thread">${threadHtml}</div>${choicesHtml}`;
+      ? `<div class="mini-actions"><p class="mini-feedback" data-ok="true" role="status">Percakapan selesai (+20 XP)! Warga lokal sangat menghargai kesopananmu.</p><button class="desk-next-btn" type="button" data-go-activity="mission" style="margin-block-start:0">Lanjut ke Rute Nara →</button></div>`
+      : `<div class="chat-choices">${currentTurn.choices.map((ch, idx) => `<button class="chat-choice-btn" type="button" data-dlg-choice="${idx}">${escapeHtml(ch.label)}</button>`).join('')}</div>${m.dialogueError ? `<p class="mini-feedback" data-ok="false" role="status">${escapeHtml(m.dialogueError)}</p>` : ''}`;
+    dom.dialogueStage.innerHTML = `<div class="chat-thread">${threadHtml}</div>${choicesHtml}`;
   }
 
-  function renderMission() {
-    const country = activeCountry();
-    const p = allProgress[country.id];
-    const m = getMini(country.id);
-    const ms = country.mission;
-    if (missionLead) missionLead.textContent = ms.lead;
-    if (missionStepBadge) {
-      missionStepBadge.textContent = p.mission ? 'Tujuan tercapai · +35 XP' : `Pos ${p.missionStep + 1} dari 3`;
-      missionStepBadge.dataset.done = String(p.mission);
-    }
-    if (!missionStage) return;
-
-    const checkpointsHtml = ms.checkpoints.map((label, idx) => {
-      const state = idx < p.missionStep ? 'done' : idx === p.missionStep ? 'current' : 'pending';
-      return `<li data-pos-state="${state}"><span>${escapeHtml(label)}</span></li>`;
-    }).join('');
-
-    const stepObj = ms.steps[Math.min(p.missionStep, ms.steps.length - 1)];
-    const actionArea = p.mission
-      ? `<div class="nara-example-scene">
-           <img src="/landing/media/nara-wave.webp" alt="" width="560" height="536">
-           <p><strong>Misi selesai (+35 XP)!</strong> Nara sudah tiba di ${escapeHtml(ms.checkpoints[2])} dan pin 3D di meja kayu telah mencapai titik akhir.</p>
-         </div>
-         <div class="mini-actions">
-           <button class="desk-next-btn" type="button" data-go-activity="passport" style="margin-block-start:0">Buka Paspor &amp; Cap Stempel →</button>
-         </div>`
-      : `<div class="nara-example-scene">
-           <img src="/landing/media/nara-wave.webp" alt="" width="560" height="536">
-           <p>${escapeHtml(stepObj.prompt)}</p>
-         </div>
-         <div class="chat-choices">
-           ${stepObj.choices.map((ch, idx) => `
-             <button class="chat-choice-btn" type="button" data-mission-choice="${idx}">${escapeHtml(ch.label)}</button>`).join('')}
-         </div>
-         ${m.missionFeedback ? `<p class="mini-feedback" data-ok="${m.missionFeedback.startsWith('Bagus') || m.missionFeedback.startsWith('Mantap') || m.missionFeedback.startsWith('Tepat')}" role="status">${escapeHtml(m.missionFeedback)}</p>` : ''}`;
-
-    missionStage.innerHTML = `
-      <ol class="route-track" aria-label="Jalur 3 pos di peta 3D">${checkpointsHtml}</ol>
-      ${actionArea}`;
+  const ms = country.mission;
+  if (dom.missionLead) dom.missionLead.textContent = ms.lead;
+  if (dom.missionStepBadge) {
+    dom.missionStepBadge.textContent = p.mission ? 'Tujuan tercapai · +35 XP' : `Pos ${p.missionStep + 1} dari 3`;
+    dom.missionStepBadge.dataset.done = String(p.mission);
   }
+  if (!dom.missionStage) return;
+  const checkpointsHtml = ms.checkpoints.map((label, idx) => `<li data-pos-state="${idx < p.missionStep ? 'done' : idx === p.missionStep ? 'current' : 'pending'}"><span>${escapeHtml(label)}</span></li>`).join('');
+  const stepObj = ms.steps[Math.min(p.missionStep, ms.steps.length - 1)];
+  const actionArea = p.mission
+    ? `<div class="nara-example-scene"><img src="/landing/media/nara-wave.webp" alt="" width="560" height="536"><p><strong>Misi selesai (+35 XP)!</strong> Nara sudah tiba di ${escapeHtml(ms.checkpoints[2])} dan pin 3D di meja kayu telah mencapai titik akhir.</p></div><div class="mini-actions"><button class="desk-next-btn" type="button" data-go-activity="passport" style="margin-block-start:0">Buka Paspor &amp; Cap Stempel →</button></div>`
+    : `<div class="nara-example-scene"><img src="/landing/media/nara-wave.webp" alt="" width="560" height="536"><p>${escapeHtml(stepObj.prompt)}</p></div><div class="chat-choices">${stepObj.choices.map((ch, idx) => `<button class="chat-choice-btn" type="button" data-mission-choice="${idx}">${escapeHtml(ch.label)}</button>`).join('')}</div>${m.missionFeedback ? `<p class="mini-feedback" data-ok="${m.missionFeedback.startsWith('Bagus') || m.missionFeedback.startsWith('Mantap') || m.missionFeedback.startsWith('Tepat')}" role="status">${escapeHtml(m.missionFeedback)}</p>` : ''}`;
+  dom.missionStage.innerHTML = `<ol class="route-track" aria-label="Jalur 3 pos di peta 3D">${checkpointsHtml}</ol>${actionArea}`;
+}
 
-  function renderPassport() {
-    const country = activeCountry();
-    const p = allProgress[country.id];
-    const xp = countryXp(country.id);
-    const done = countryDoneCount(country.id);
-    const canStamp = xp === 100 && !p.stamped;
-
-    if (stampBtn) {
-      stampBtn.disabled = !canStamp;
-      stampBtn.dataset.ready = String(canStamp);
-      stampBtn.textContent = p.stamped
-        ? `Stempel ${country.name} Tercetak ✓`
-        : canStamp
-          ? `Cap Stempel ${country.name} Sekarang!`
-          : `Selesaikan 4 tahap dulu (${done}/4)`;
-    }
-    if (resetBtn) resetBtn.hidden = xp === 0 && !p.stamped && p.missionStep === 0;
-    if (progressNote) {
-      progressNote.textContent = p.stamped
-        ? `Stempel ${country.name} sudah tercetak di Paspor! Coba pilih negara lain di atas untuk mengoleksi ketiga stempel.`
-        : canStamp
-          ? `100 XP terkumpul! Klik tombol “Cap Stempel ${country.name} Sekarang!” untuk menjalankan stempel kayu 3D di meja.`
-          : `Progres dan koleksi 3 stempel tersimpan otomatis di peramban ini.`;
-    }
-    if (!passportStage) return;
-
-    const slotsHtml = expeditionCountries.map(c => {
-      const st = allProgress[c.id];
-      const cxp = countryXp(c.id);
-      const state = st.stamped ? 'stamped' : (cxp === 100 ? 'ready' : 'locked');
-      return `
-        <button type="button" class="passport-slot" data-slot-country="${c.id}" data-slot-state="${state}" data-active="${c.id === country.id}">
-          <span class="passport-slot-seal">
-            <span lang="${escapeHtml(c.journal.phraseLang.split('-')[0])}">${escapeHtml(c.stampScript)}</span>
-            <strong>${escapeHtml(c.stampTitle)}</strong>
-            <small>${st.stamped ? 'TERCAP · 100 XP' : cxp === 100 ? 'SIAP DICAP' : `${cxp} / 100 XP`}</small>
-          </span>
-          <span class="passport-slot-city">${escapeHtml(c.city)}</span>
-        </button>`;
-    }).join('');
-
-    const rows = [
-      ['journal', 'Jurnal (baca Frasa)', 20],
-      ['training', 'Latihan (2 ronde)', 25],
-      ['dialogue', 'Dialog (2 giliran)', 20],
-      ['mission', 'Rute Nara (3 pos)', 35],
-    ].map(([k, label, val]) => `
-      <div data-done="${p[k]}"><dt>${label}</dt><dd>${p[k] ? `✓ +${val} XP` : `${val} XP`}</dd></div>`).join('');
-
-    passportStage.innerHTML = `
-      <div class="passport-collection">${slotsHtml}</div>
-      <div class="passport-detail-bar">
-        <dl class="passport-xp-inline">${rows}</dl>
-        <a class="passport-profile-link" href="${escapeHtml(country.profileHref)}">Buka profil penuh ${escapeHtml(country.name)} →</a>
-      </div>`;
+function renderLegacyPassportDom(dom, state, country, p, { xp, done, countryXp }) {
+  const canStamp = xp === 100 && !p.stamped;
+  if (dom.stampBtn) {
+    dom.stampBtn.disabled = !canStamp;
+    dom.stampBtn.dataset.ready = String(canStamp);
+    dom.stampBtn.textContent = p.stamped ? `Stempel ${country.name} Tercetak ✓` : canStamp ? `Cap Stempel ${country.name} Sekarang!` : `Selesaikan 4 tahap dulu (${done}/4)`;
   }
+  if (dom.resetBtn) dom.resetBtn.hidden = xp === 0 && !p.stamped && p.missionStep === 0;
+  if (dom.progressNote) {
+    dom.progressNote.textContent = p.stamped
+      ? `Stempel ${country.name} sudah tercetak di Paspor! Coba pilih negara lain di atas untuk mengoleksi ketiga stempel.`
+      : canStamp
+        ? `100 XP terkumpul! Klik tombol “Cap Stempel ${country.name} Sekarang!” untuk menjalankan stempel kayu 3D di meja.`
+        : `Progres dan koleksi 3 stempel tersimpan otomatis di peramban ini.`;
+  }
+  if (!dom.passportStage) return;
+  const slotsHtml = expeditionCountries.map(c => {
+    const st = state.allProgress[c.id], cxp = countryXp(c.id), slotState = st.stamped ? 'stamped' : (cxp === 100 ? 'ready' : 'locked');
+    return `<button type="button" class="passport-slot" data-slot-country="${c.id}" data-slot-state="${slotState}" data-active="${c.id === country.id}"><span class="passport-slot-seal"><span lang="${escapeHtml(c.journal.phraseLang.split('-')[0])}">${escapeHtml(c.stampScript)}</span><strong>${escapeHtml(c.stampTitle)}</strong><small>${st.stamped ? 'TERCAP · 100 XP' : cxp === 100 ? 'SIAP DICAP' : `${cxp} / 100 XP`}</small></span><span class="passport-slot-city">${escapeHtml(c.city)}</span></button>`;
+  }).join('');
+  const rows = [['journal', 'Jurnal (baca Frasa)', 20], ['training', 'Latihan (2 ronde)', 25], ['dialogue', 'Dialog (2 giliran)', 20], ['mission', 'Rute Nara (3 pos)', 35]]
+    .map(([k, label, val]) => `<div data-done="${p[k]}"><dt>${label}</dt><dd>${p[k] ? `✓ +${val} XP` : `${val} XP`}</dd></div>`).join('');
+  dom.passportStage.innerHTML = `<div class="passport-collection">${slotsHtml}</div><div class="passport-detail-bar"><dl class="passport-xp-inline">${rows}</dl><a class="passport-profile-link" href="${escapeHtml(country.profileHref)}">Buka profil penuh ${escapeHtml(country.name)} →</a></div>`;
+}
 
-  function renderAllUI() {
-    syncHeaderAndCards();
-    renderJournal();
+function handleLegacyDeskClick(event, { state, activeCountry, getMini, completeTask, selectActivity, saveProgress, renderAllUI, renderTraining, renderDialogue, renderMission }) {
+  const jTab = event.target.closest('[data-journal-tab], [data-open-journal-tab]');
+  if (jTab) { state.activeJournalTab = jTab.dataset.journalTab ?? jTab.dataset.openJournalTab; if (state.activeJournalTab === 'phrase') completeTask('journal'); renderAllUI(); return; }
+  const goAct = event.target.closest('[data-go-activity]');
+  if (goAct) { selectActivity(goAct.dataset.goActivity); return; }
+  const r1Btn = event.target.closest('[data-r1-opt]');
+  if (r1Btn) {
+    const country = activeCountry(), m = getMini(country.id), opt = country.training.round1.options.find(o => o.id === r1Btn.dataset.r1Opt);
+    if (!opt) return;
+    m.trainingRound1Ok = opt.correct; m.trainingRound1Feedback = opt.feedback;
+    if (opt.correct) { m.trainingRound = 2; m.trainingRound2Feedback = ''; }
     renderTraining();
-    renderDialogue();
-    renderMission();
-    renderPassport();
-    sync3DTargets();
+    return;
   }
-
-  function completeTask(taskName) {
-    const p = allProgress[activeCountryId];
-    if (!p[taskName]) {
-      p[taskName] = true;
-      saveProgress();
-    }
+  const tileBtn = event.target.closest('[data-tile-id]');
+  if (tileBtn) {
+    const country = activeCountry(), m = getMini(country.id), r2 = country.training.round2, tile = r2.tiles.find(t => t.id === tileBtn.dataset.tileId);
+    if (!tile || m.builtTiles.some(t => t.id === tile.id)) return;
+    m.builtTiles.push(tile);
+    if (m.builtTiles.length === r2.answerOrder.length) {
+      if (m.builtTiles.every((t, idx) => t.text === r2.answerOrder[idx])) { m.trainingRound2Feedback = 'Sempurna (+25 XP)! Susunan kalimat sopanmu tepat.'; completeTask('training'); renderAllUI(); }
+      else { m.trainingRound2Feedback = 'Urutannya belum tepat. Klik “Ulangi susunan” lalu mulai dari kata sapaan.'; renderTraining(); }
+    } else { m.trainingRound2Feedback = ''; renderTraining(); }
+    return;
   }
+  if (event.target.closest('[data-tile-clear]')) { const m = getMini(state.activeCountryId); m.builtTiles = []; m.trainingRound2Feedback = ''; renderTraining(); return; }
+  const dlgBtn = event.target.closest('[data-dlg-choice]');
+  if (dlgBtn) {
+    const country = activeCountry(), m = getMini(country.id), dlg = country.dialogue, turn = dlg.turns[m.dialogueTurn], choice = turn?.choices[Number(dlgBtn.dataset.dlgChoice)];
+    if (!choice) return;
+    if (!choice.correct) { m.dialogueError = choice.npcReply; renderDialogue(); return; }
+    if (!m.dialogueLog.length || m.dialogueLog.at(-1)?.text !== turn.npcLine) m.dialogueLog.push({ from: 'npc', name: dlg.npcName, text: turn.npcLine });
+    m.dialogueLog.push({ from: 'user', name: 'Kamu & Nara', text: choice.label }, { from: 'npc', name: dlg.npcName, text: choice.npcReply });
+    m.dialogueError = ''; m.dialogueTurn++;
+    if (m.dialogueTurn >= dlg.turns.length) { completeTask('dialogue'); renderAllUI(); } else renderDialogue();
+    return;
+  }
+  const msBtn = event.target.closest('[data-mission-choice]');
+  if (msBtn) {
+    const country = activeCountry(), p = state.allProgress[country.id], m = getMini(country.id), choice = country.mission.steps[p.missionStep]?.choices[Number(msBtn.dataset.missionChoice)];
+    if (!choice) return;
+    m.missionFeedback = choice.reply;
+    if (choice.correct) { p.missionStep = Math.min(2, p.missionStep + 1); if (p.missionStep >= 2) p.mission = true; saveProgress(); renderAllUI(); }
+    else renderMission();
+    return;
+  }
+  const slotBtn = event.target.closest('[data-slot-country]');
+  if (slotBtn) { state.activeCountryId = slotBtn.dataset.slotCountry; state.activeJournalTab = state.allProgress[state.activeCountryId].journal ? 'phrase' : 'place'; renderAllUI(); }
+}
 
-  // Country tab switching
-  countryTabs?.addEventListener('click', event => {
-    const btn = event.target.closest('[data-exp-country]');
-    if (!btn) return;
-    activeCountryId = btn.dataset.expCountry;
-    activeJournalTab = allProgress[activeCountryId].journal ? 'phrase' : 'place';
-    renderAllUI();
-  }, { signal });
+const LEGACY_TARGET_LABELS = {
+  journal: 'Klik 3D: Jurnal & Latihan', mission: 'Klik 3D: Peta Misi & Dialog',
+  passport: 'Klik 3D: Paspor Ekspedisi', stamp: 'Klik 3D: Stempel Kayu',
+};
 
-  // Overview toggle button on 3D canvas
-  overviewBtn?.addEventListener('click', () => {
-    overviewMode = !overviewMode;
-    overviewBtn.setAttribute('aria-pressed', String(overviewMode));
-    overviewBtn.textContent = overviewMode ? 'Fokus objek aktif' : 'Lihat seluruh meja';
+function bindLegacyDeskCanvasAndLifecycle({ dom, state, motion, controller, signal, countryXp, selectActivity, sync3DTargets, ensureLoop }) {
+  dom.canvas.addEventListener('pointermove', event => {
+    if (!state.view || event.pointerType === 'touch') return;
+    const rect = dom.canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) state.pointerAim = { x: ((event.clientX - rect.left) / rect.width) * 2 - 1, y: ((event.clientY - rect.top) / rect.height) * 2 - 1 };
+    const hit = state.view.pickObject(event.clientX, event.clientY);
+    state.hovered3D = hit;
+    dom.canvas.style.cursor = hit ? 'pointer' : 'grab';
+    if (dom.hoverBadge) dom.hoverBadge.textContent = hit ? LEGACY_TARGET_LABELS[hit] : 'Klik objek 3D di meja';
     sync3DTargets();
   }, { signal });
-
-  // Stamp trigger button (triggers real 3D wooden stamp slam!)
-  stampBtn?.addEventListener('click', () => {
-    const p = allProgress[activeCountryId];
-    if (countryXp(activeCountryId) < 100 || p.stamped) return;
-    overviewMode = false;
-    if (overviewBtn) {
-      overviewBtn.setAttribute('aria-pressed', 'false');
-      overviewBtn.textContent = 'Lihat seluruh meja';
-    }
-    p.stamped = true;
-    saveProgress();
-    view?.triggerStamp?.();
-    renderAllUI();
-  }, { signal });
-
-  // Reset active country simulation
-  resetBtn?.addEventListener('click', () => {
-    allProgress[activeCountryId] = defaultCountryState();
-    miniState.delete(activeCountryId);
-    activeJournalTab = 'place';
-    saveProgress();
-    renderAllUI();
-  }, { signal });
-
-  // Delegate clicks across interactive reading panel
-  desk.addEventListener('click', event => {
-    const jTab = event.target.closest('[data-journal-tab], [data-open-journal-tab]');
-    if (jTab) {
-      activeJournalTab = jTab.dataset.journalTab ?? jTab.dataset.openJournalTab;
-      if (activeJournalTab === 'phrase') completeTask('journal');
-      renderAllUI();
-      return;
-    }
-
-    const goAct = event.target.closest('[data-go-activity]');
-    if (goAct) {
-      selectActivity(goAct.dataset.goActivity);
-      return;
-    }
-
-    const r1Btn = event.target.closest('[data-r1-opt]');
-    if (r1Btn) {
-      const country = activeCountry();
-      const m = getMini(country.id);
-      const opt = country.training.round1.options.find(o => o.id === r1Btn.dataset.r1Opt);
-      if (!opt) return;
-      m.trainingRound1Ok = opt.correct;
-      m.trainingRound1Feedback = opt.feedback;
-      if (opt.correct) {
-        m.trainingRound = 2;
-        m.trainingRound2Feedback = '';
-      }
-      renderTraining();
-      return;
-    }
-
-    const tileBtn = event.target.closest('[data-tile-id]');
-    if (tileBtn) {
-      const country = activeCountry();
-      const m = getMini(country.id);
-      const r2 = country.training.round2;
-      const tile = r2.tiles.find(t => t.id === tileBtn.dataset.tileId);
-      if (!tile || m.builtTiles.some(t => t.id === tile.id)) return;
-      m.builtTiles.push(tile);
-      if (m.builtTiles.length === r2.answerOrder.length) {
-        const match = m.builtTiles.every((t, idx) => t.text === r2.answerOrder[idx]);
-        if (match) {
-          m.trainingRound2Feedback = 'Sempurna (+25 XP)! Susunan kalimat sopanmu tepat.';
-          completeTask('training');
-          renderAllUI();
-        } else {
-          m.trainingRound2Feedback = 'Urutannya belum tepat. Klik “Ulangi susunan” lalu mulai dari kata sapaan.';
-          renderTraining();
-        }
-      } else {
-        m.trainingRound2Feedback = '';
-        renderTraining();
-      }
-      return;
-    }
-
-    if (event.target.closest('[data-tile-clear]')) {
-      const m = getMini(activeCountryId);
-      m.builtTiles = [];
-      m.trainingRound2Feedback = '';
-      renderTraining();
-      return;
-    }
-
-    const dlgBtn = event.target.closest('[data-dlg-choice]');
-    if (dlgBtn) {
-      const country = activeCountry();
-      const m = getMini(country.id);
-      const dlg = country.dialogue;
-      const turn = dlg.turns[m.dialogueTurn];
-      const choice = turn?.choices[Number(dlgBtn.dataset.dlgChoice)];
-      if (!choice) return;
-      if (!choice.correct) {
-        m.dialogueError = choice.npcReply;
-        renderDialogue();
-        return;
-      }
-      if (!m.dialogueLog.length || m.dialogueLog.at(-1)?.text !== turn.npcLine) {
-        m.dialogueLog.push({ from: 'npc', name: dlg.npcName, text: turn.npcLine });
-      }
-      m.dialogueLog.push({ from: 'user', name: 'Kamu & Nara', text: choice.label });
-      m.dialogueLog.push({ from: 'npc', name: dlg.npcName, text: choice.npcReply });
-      m.dialogueError = '';
-      m.dialogueTurn++;
-      if (m.dialogueTurn >= dlg.turns.length) {
-        completeTask('dialogue');
-        renderAllUI();
-      } else {
-        renderDialogue();
-      }
-      return;
-    }
-
-    const msBtn = event.target.closest('[data-mission-choice]');
-    if (msBtn) {
-      const country = activeCountry();
-      const p = allProgress[country.id];
-      const m = getMini(country.id);
-      const stepObj = country.mission.steps[p.missionStep];
-      const choice = stepObj?.choices[Number(msBtn.dataset.missionChoice)];
-      if (!choice) return;
-      m.missionFeedback = choice.reply;
-      if (choice.correct) {
-        p.missionStep = Math.min(2, p.missionStep + 1);
-        if (p.missionStep >= 2) p.mission = true;
-        saveProgress();
-        renderAllUI();
-      } else {
-        renderMission();
-      }
-      return;
-    }
-
-    const slotBtn = event.target.closest('[data-slot-country]');
-    if (slotBtn) {
-      activeCountryId = slotBtn.dataset.slotCountry;
-      activeJournalTab = allProgress[activeCountryId].journal ? 'phrase' : 'place';
-      renderAllUI();
-      return;
-    }
-  }, { signal });
-
-  // Activity radio changes
-  desk.addEventListener('change', event => {
-    if (!event.target.matches('[data-desk-activity]')) return;
-    overviewMode = false;
-    if (overviewBtn) {
-      overviewBtn.setAttribute('aria-pressed', 'false');
-      overviewBtn.textContent = 'Lihat seluruh meja';
-    }
+  dom.canvas.addEventListener('pointerleave', () => {
+    state.hovered3D = null; state.pointerAim = { x: 0, y: 0 }; dom.canvas.style.cursor = '';
+    if (dom.hoverBadge) dom.hoverBadge.textContent = 'Klik objek 3D di meja';
     sync3DTargets();
   }, { signal });
-
-  // Direct 3D canvas hover, parallax & click interaction!
-  const targetLabels = {
-    journal: 'Klik 3D: Jurnal & Latihan',
-    mission: 'Klik 3D: Peta Misi & Dialog',
-    passport: 'Klik 3D: Paspor Ekspedisi',
-    stamp: 'Klik 3D: Stempel Kayu',
-  };
-
-  canvas.addEventListener('pointermove', event => {
-    if (!view || event.pointerType === 'touch') return;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width > 0 && rect.height > 0) {
-      pointerAim = {
-        x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
-        y: ((event.clientY - rect.top) / rect.height) * 2 - 1,
-      };
-    }
-    const hit = view.pickObject(event.clientX, event.clientY);
-    hovered3D = hit;
-    canvas.style.cursor = hit ? 'pointer' : 'grab';
-    if (hoverBadge) hoverBadge.textContent = hit ? targetLabels[hit] : 'Klik objek 3D di meja';
-    sync3DTargets();
-  }, { signal });
-
-  canvas.addEventListener('pointerleave', () => {
-    hovered3D = null;
-    pointerAim = { x: 0, y: 0 };
-    canvas.style.cursor = '';
-    if (hoverBadge) hoverBadge.textContent = 'Klik objek 3D di meja';
-    sync3DTargets();
-  }, { signal });
-
-  canvas.addEventListener('click', event => {
-    if (!view) return;
-    const hit = view.pickObject(event.clientX, event.clientY);
+  dom.canvas.addEventListener('click', event => {
+    if (!state.view) return;
+    const hit = state.view.pickObject(event.clientX, event.clientY);
     if (!hit) return;
     if (hit === 'stamp') {
       selectActivity('passport');
-      if (countryXp(activeCountryId) === 100 && !allProgress[activeCountryId].stamped) {
-        stampBtn?.click();
-      } else {
-        view.triggerStamp();
-        ensureLoop();
-      }
+      if (countryXp(state.activeCountryId) === 100 && !state.allProgress[state.activeCountryId].stamped) dom.stampBtn?.click();
+      else { state.view.triggerStamp(); ensureLoop(); }
       return;
     }
     selectActivity(hit);
   }, { signal });
 
-  function release() {
-    cancelAnimationFrame(rafId);
-    rafId = 0;
-    view?.dispose();
-    view = undefined;
-  }
-
-  function showPoster() {
-    fallback = true;
-    release();
-    host.dataset.deskRender = 'poster';
-  }
-
+  const release = () => { cancelAnimationFrame(state.rafId); state.rafId = 0; state.view?.dispose(); state.view = undefined; };
+  const showPoster = () => { state.fallback = true; release(); dom.host.dataset.deskRender = 'poster'; };
   async function reveal(entry) {
-    visible = entry.isIntersecting;
-    if (!visible) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-      return;
-    }
-    if (fallback) return;
-    if (view) {
-      view.resize();
-      sync3DTargets();
-      return;
-    }
-    if (pending) return;
-    pending = true;
+    state.visible = entry.isIntersecting;
+    if (!state.visible) { cancelAnimationFrame(state.rafId); state.rafId = 0; return; }
+    if (state.fallback) return;
+    if (state.view) { state.view.resize(); sync3DTargets(); return; }
+    if (state.pending) return;
+    state.pending = true;
     try {
-      const mounted = await createExpeditionView(host, canvas);
-      if (signal.aborted || fallback) {
-        mounted.dispose();
-        return;
-      }
-      view = mounted;
-      view.resize();
-      sync3DTargets();
-    } catch {
-      if (!signal.aborted) showPoster();
-    } finally {
-      pending = false;
-    }
+      const mounted = await createExpeditionView(dom.host, dom.canvas);
+      if (signal.aborted || state.fallback) { mounted.dispose(); return; }
+      state.view = mounted; state.view.resize(); sync3DTargets();
+    } catch { if (!signal.aborted) showPoster(); } finally { state.pending = false; }
   }
 
-  const sizeObserver = new ResizeObserver(() => {
-    if (!view || !visible) return;
-    view.resize();
-    sync3DTargets();
-  });
-  sizeObserver.observe(host);
+  const sizeObserver = new ResizeObserver(() => { if (state.view && state.visible) { state.view.resize(); sync3DTargets(); } });
+  sizeObserver.observe(dom.host);
   const intersection = new IntersectionObserver(([entry]) => void reveal(entry));
-  intersection.observe(host);
-
+  intersection.observe(dom.host);
   motion.addEventListener('change', () => sync3DTargets(), { signal });
-  canvas.addEventListener('webglcontextlost', event => {
-    event.preventDefault();
-    showPoster();
-  }, { signal });
-  window.addEventListener('pageshow', event => {
-    if (event.persisted && view) {
-      view.resize();
-      sync3DTargets();
-    }
-  }, { signal });
-  window.addEventListener('pagehide', event => {
-    if (event.persisted) return;
-    controller.abort();
-    sizeObserver.disconnect();
-    intersection.disconnect();
-    release();
-  }, { signal });
+  dom.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); showPoster(); }, { signal });
+  window.addEventListener('pageshow', e => { if (e.persisted && state.view) { state.view.resize(); sync3DTargets(); } }, { signal });
+  window.addEventListener('pagehide', e => { if (!e.persisted) { controller.abort(); sizeObserver.disconnect(); intersection.disconnect(); release(); } }, { signal });
+}
 
+function mountExpeditionDesk() {
+  const isDashboard = document.body?.dataset?.page === 'dashboard';
+  const user = getCurrentUser();
+  if (isDashboard && !user) { location.replace('/masuk?reason=auth&next=' + encodeURIComponent(location.pathname + location.search)); return; }
+  const host = document.getElementById('expedition-scene');
+  const canvas = document.getElementById('expedition-canvas');
+  const desk = host?.closest('.expedition-grid');
+  if (!desk || !canvas) return;
+
+  const dom = collectLegacyDeskDom(host, canvas, desk);
+  populateLegacyDashUser(user, dom);
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const controller = new AbortController(), { signal } = controller;
+  dom.logoutBtn?.addEventListener('click', () => { logout(); location.href = '/landing/'; }, { signal });
+
+  const userId = user?.id ?? 'guest';
+  const allProgress = loadUserExpedition(userId, expeditionCountries.map(c => c.id));
+  const saveProgress = () => saveUserExpedition(userId, allProgress);
+  const urlCountry = new URLSearchParams(location.search).get('negara')?.toUpperCase();
+  const initialId = expeditionCountriesById.has(urlCountry) ? urlCountry : 'JPN';
+  const state = {
+    allProgress, activeCountryId: initialId, activeJournalTab: allProgress[initialId].journal ? 'phrase' : 'place',
+    overviewMode: true, hovered3D: null, pointerAim: { x: 0, y: 0 }, miniState: new Map(),
+    view: undefined, pending: false, visible: false, fallback: false, rafId: 0, lastTick: 0,
+  };
+
+  const activeCountry = () => expeditionCountriesById.get(state.activeCountryId) ?? expeditionCountries[0];
+  const currentActivity = () => desk.querySelector('[data-desk-activity]:checked')?.value ?? 'journal';
+  const countryXp = id => Object.keys(xpValues).reduce((s, k) => s + (allProgress[id][k] ? xpValues[k] : 0), 0);
+  const getMini = id => {
+    if (!state.miniState.has(id)) {
+      const done = allProgress[id];
+      state.miniState.set(id, { trainingRound: done.training ? 2 : 1, trainingRound1Feedback: '', trainingRound1Ok: done.training, builtTiles: [], trainingRound2Feedback: '', dialogueTurn: done.dialogue ? 2 : 0, dialogueLog: [], dialogueError: '', missionFeedback: '' });
+    }
+    return state.miniState.get(id);
+  };
+  const tick = now => {
+    state.rafId = 0;
+    if (!state.visible || !state.view) return;
+    const dt = state.lastTick ? Math.min(0.05, (now - state.lastTick) / 1000) : 0.016;
+    state.lastTick = now;
+    const keepGoing = state.view.step(dt, motion.matches, now / 1000);
+    host.dataset.deskRender = 'ready';
+    host.dataset.deskTriangles = String(state.view.stats.triangles);
+    if (keepGoing && state.visible) state.rafId = requestAnimationFrame(tick);
+  };
+  const ensureLoop = () => { if (state.visible && state.view && !state.rafId) { state.lastTick = performance.now(); state.rafId = requestAnimationFrame(tick); } };
+  const sync3DTargets = () => {
+    if (!state.view) return;
+    state.view.setTargets({ activity: currentActivity(), missionStep: allProgress[state.activeCountryId].missionStep, overview: state.overviewMode, hover: state.hovered3D, pointerAim: state.pointerAim });
+    ensureLoop();
+  };
+  const selectActivity = name => {
+    const radio = desk.querySelector(`[data-desk-activity][value="${name}"]`);
+    if (!radio) return;
+    radio.checked = true; state.overviewMode = false;
+    if (dom.overviewBtn) dom.overviewBtn.setAttribute('aria-pressed', 'false');
+    radio.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  const renderTraining = () => renderLegacyTrainingDom(dom, activeCountry(), allProgress[state.activeCountryId], getMini(state.activeCountryId));
+  const renderDialogue = () => renderLegacyDialogueAndMissionDom(dom, activeCountry(), allProgress[state.activeCountryId], getMini(state.activeCountryId));
+  const renderAllUI = () => {
+    const country = activeCountry(), p = allProgress[country.id], m = getMini(country.id);
+    const xp = countryXp(country.id), done = Object.keys(xpValues).filter(k => p[k]).length;
+    const stamps = expeditionCountries.filter(c => allProgress[c.id].stamped).length;
+    const grandXp = expeditionCountries.reduce((sum, c) => sum + countryXp(c.id), 0);
+    renderLegacyDeskHeaderAndJournal(dom, state, country, p, { xp, stamps, grandXp });
+    renderLegacyTrainingDom(dom, country, p, m);
+    renderLegacyDialogueAndMissionDom(dom, country, p, m);
+    renderLegacyPassportDom(dom, state, country, p, { xp, done, countryXp });
+    sync3DTargets();
+  };
+  const completeTask = name => { const p = allProgress[state.activeCountryId]; if (!p[name]) { p[name] = true; saveProgress(); } };
+
+  dom.countryTabs?.addEventListener('click', e => { const b = e.target.closest('[data-exp-country]'); if (b) { state.activeCountryId = b.dataset.expCountry; state.activeJournalTab = allProgress[state.activeCountryId].journal ? 'phrase' : 'place'; renderAllUI(); } }, { signal });
+  dom.overviewBtn?.addEventListener('click', () => { state.overviewMode = !state.overviewMode; dom.overviewBtn.setAttribute('aria-pressed', String(state.overviewMode)); dom.overviewBtn.textContent = state.overviewMode ? 'Fokus objek aktif' : 'Lihat seluruh meja'; sync3DTargets(); }, { signal });
+  dom.stampBtn?.addEventListener('click', () => { const p = allProgress[state.activeCountryId]; if (countryXp(state.activeCountryId) < 100 || p.stamped) return; state.overviewMode = false; if (dom.overviewBtn) { dom.overviewBtn.setAttribute('aria-pressed', 'false'); dom.overviewBtn.textContent = 'Lihat seluruh meja'; } p.stamped = true; saveProgress(); state.view?.triggerStamp?.(); renderAllUI(); }, { signal });
+  dom.resetBtn?.addEventListener('click', () => { allProgress[state.activeCountryId] = defaultCountryState(); state.miniState.delete(state.activeCountryId); state.activeJournalTab = 'place'; saveProgress(); renderAllUI(); }, { signal });
+  desk.addEventListener('click', e => handleLegacyDeskClick(e, { state, activeCountry, getMini, completeTask, selectActivity, saveProgress, renderAllUI, renderTraining, renderDialogue, renderMission: renderDialogue }), { signal });
+  desk.addEventListener('change', e => { if (!e.target.matches('[data-desk-activity]')) return; state.overviewMode = false; if (dom.overviewBtn) { dom.overviewBtn.setAttribute('aria-pressed', 'false'); dom.overviewBtn.textContent = 'Lihat seluruh meja'; } sync3DTargets(); }, { signal });
+  bindLegacyDeskCanvasAndLifecycle({ dom, state, motion, controller, signal, countryXp, selectActivity, sync3DTargets, ensureLoop });
   renderAllUI();
 }
 

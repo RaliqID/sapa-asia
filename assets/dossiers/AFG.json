@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "AFG",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Indiana University CeLCAR — Dari Phrasebook",
+      "url": "https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf#page=9",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Cultural Landscape of the Bamiyan Valley",
+      "url": "https://whc.unesco.org/en/list/208",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO — The Future of the Bamiyan Buddha Statues",
+      "url": "https://whc.unesco.org/document/222817#page=69",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Dari Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dari_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UN World Statistics Pocketbook 2025",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Afghanistan",
+      "url": "https://data.un.org/legacy/en/iso/af.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "AFG-prs-01",
+      "script": "تشکر",
+      "reading": "Tashakor",
+      "meaning": "Terima kasih",
+      "useWhen": "Mengucapkan terima kasih setelah dibantu atau dijelaskan foto arsip.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "تشکر (Tashakor) = Thank you."
+    },
+    {
+      "id": "AFG-prs-02",
+      "script": "سلام علیکم",
+      "reading": "Salam alaykum",
+      "meaning": "Salam sejahtera untuk Anda",
+      "useWhen": "Menyapa tuan rumah, sesepuh, atau pembicara secara sopan.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "سلام علیکم (Salam alaykum) = Peace be upon you (polite greeting)."
+    },
+    {
+      "id": "AFG-prs-03",
+      "script": "صبح بخیر",
+      "reading": "Sobh ba khayr",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa seseorang pada pagi hari sebelum memulai kegiatan.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "صبح بخیر (Sobh ba khayr) = Good morning."
+    },
+    {
+      "id": "AFG-prs-04",
+      "script": "ببخشین",
+      "reading": "Bebakhshen",
+      "meaning": "Permisi atau maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "ببخشین (Bebakhshen) = Excuse me / Sorry."
+    },
+    {
+      "id": "AFG-prs-05",
+      "script": "این کجا است؟",
+      "reading": "In koja ast?",
+      "meaning": "Di mana tempat ini?",
+      "useWhen": "Menanyakan letak suatu lokasi atau bangunan pada peta.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "کجا است؟ (Koja ast?) = Where is it?"
+    },
+    {
+      "id": "AFG-prs-06",
+      "script": "قیمت این چند است؟",
+      "reading": "Qimat-e in chand ast?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga barang kerajinan atau buah di bazar.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "چند است؟ (Chand ast?) = How much is it?"
+    },
+    {
+      "id": "AFG-prs-07",
+      "script": "لطفاً کمک کنید!",
+      "reading": "Lotfan komak koned!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera saat menghadapi keadaan mendesak.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "لطفاً کمک کنید (Lotfan komak koned) = Please help."
+    },
+    {
+      "id": "AFG-prs-08",
+      "script": "خداحافظ",
+      "reading": "Khoda hafez",
+      "meaning": "Sampai jumpa",
+      "useWhen": "Berpamitan sopan setelah selesai berkunjung atau berbincang.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "خداحافظ (Khoda hafez) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "AFG-etq-01",
+      "situation": "Menyapa dengan hormat kepada tuan rumah atau sesepuh",
+      "do": "Ucapkan “Salam alaykum” sambil meletakkan tangan kanan di dada sebagai tanda hormat tulus.",
+      "dont": "Langsung mengulurkan jabat tangan kepada lawan jenis jika ia tidak lebih dulu mengulurkan tangan.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Placing the right hand on the chest while saying Salam alaykum is a respectful greeting."
+    },
+    {
+      "id": "AFG-etq-02",
+      "situation": "Bertamu dan menerima jamuan teh hijau (chai sabz)",
+      "do": "Lepaskan sepatu sebelum menginjak karpet ruang tamu dan terima cangkir teh dengan tangan kanan.",
+      "dont": "Menolak jamuan teh pertama secara kaku atau menunjuk dengan telapak kaki ke arah tamu lain.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Remove shoes before stepping on carpets and accept tea using the right hand."
+    },
+    {
+      "id": "AFG-etq-03",
+      "situation": "Menyantap roti pipih naan di atas hamparan dastarkhan",
+      "do": "Sobek roti dengan tangan kanan dan pastikan tidak menginjak atau menjatuhkan roti.",
+      "dont": "Menyisakan remah roti di lantai atau makan menggunakan tangan kiri.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Bread is deeply respected; eat with the right hand and never place bread on the floor."
+    },
+    {
+      "id": "AFG-etq-04",
+      "situation": "Berbusana saat mengunjungi situs sejarah atau wilayah permukiman",
+      "do": "Kenakan pakaian longgar dan tertutup yang menghormati norma kesopanan setempat.",
+      "dont": "Mengenakan pakaian ketat atau terbuka ketika mengunjungi situs budaya dan lingkungan keluarga.",
+      "category": "pakaian",
+      "sourceId": "d4",
+      "sourceQuote": "Modest, loose-fitting attire is expected across communities and cultural sites."
+    },
+    {
+      "id": "AFG-etq-05",
+      "situation": "Memotret di sekitar situs warisan atau pasar warga",
+      "do": "Minta izin jelas sebelum memotret orang dan utamakan memotret lanskap atau arsitektur.",
+      "dont": "Memotret warga lokal, terutama keluarga, tanpa persetujuan mereka.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Always ask consent before photographing local residents around heritage sites."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Lembah Bamiyan",
+      "script": "دره بامیان",
+      "reading": "Ba-mi-yan",
+      "meaning": "Lembah bersejarah di pegunungan Hindu Kush warisan dunia UNESCO",
+      "note": "Menyimpan ceruk tebing, ratusan gua biara, dan reruntuhan benteng.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Hindu Kush",
+      "script": "هندوکش",
+      "reading": "Hin-du Kush",
+      "meaning": "Jajaran pegunungan tinggi yang membentang melintasi Afganistan",
+      "note": "Lembah Bamiyan menjadi jalur lintas penting di pegunungan ini.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Shahr-e Gholghola",
+      "script": "شهر غلغله",
+      "reading": "Shahr-e Ghol-gho-la",
+      "meaning": "Reruntuhan benteng puncak bukit di kawasan Lembah Bamiyan",
+      "note": "Termasuk dalam zona lindung Lanskap Budaya UNESCO 2003.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Minyak pengering",
+      "script": "روغن نقاشی",
+      "reading": "Min-yak pe-nge-ring",
+      "meaning": "Media cat minyak nabati yang ditemukan pada mural gua Bamiyan",
+      "note": "Teridentifikasi oleh tim konservasi UNESCO pada lukisan abad ke-7.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Seni Gandhara",
+      "script": "هنر گندهارا",
+      "reading": "Gan-dha-ra",
+      "meaning": "Gaya seni rupa kuno perpaduan India, Yunani-Romawi, dan Asia Tengah",
+      "note": "Tampak kuat pada pahatan dan mural gua Bamiyan.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Lapis lazuli",
+      "script": "لاجورد",
+      "reading": "La-pis la-zu-li",
+      "meaning": "Batu mineral biru tua khas Badakhshan yang dijadikan pigmen lukisan",
+      "note": "Memberi warna biru cemerlang pada mural kuno Jalur Sutra.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Afghani",
+      "script": "افغانی",
+      "reading": "Af-gha-ni",
+      "meaning": "Mata uang resmi Afganistan dengan kode ISO AFN",
+      "note": "Tercatat dalam UN World Statistics Pocketbook 2025.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Tashakor",
+      "script": "تشکر",
+      "reading": "Ta-sha-kor",
+      "meaning": "Ucapan terima kasih dalam bahasa Dari",
+      "note": "Besyar tashakor berarti terima kasih banyak.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Bebakhshen",
+      "script": "ببخشین",
+      "reading": "Be-bakh-shen",
+      "meaning": "Kata sopan untuk permisi atau meminta maaf dalam bahasa Dari",
+      "note": "Diucapkan sebelum menanyakan arah atau menyela.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Khoda hafez",
+      "script": "خداحافظ",
+      "reading": "Kho-da ha-fez",
+      "meaning": "Salam perpisahan sopan bermakna semoga Tuhan menjagamu",
+      "note": "Lazim diucapkan saat berpamitan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Chai sabz",
+      "script": "چای سبز",
+      "reading": "Chai sabz",
+      "meaning": "Teh hijau hangat beraroma kapulaga yang disuguhkan kepada tamu",
+      "note": "Simbol keramahan di rumah maupun kedai teh.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Dastarkhan",
+      "script": "دسترخوان",
+      "reading": "Das-tar-khan",
+      "meaning": "Kain hamparan tempat menyajikan hidangan dan roti naan bersama",
+      "note": "Tidak boleh dilangkahi saat makan bersama.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "AFG.listen.01",
+        "script": "تشکر",
+        "reading": "Tashakor",
+        "meaning": "Terima kasih",
+        "lang": "prs",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih setelah dibantu atau dijelaskan foto arsip)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "تشکر",
+            "reading": "Tashakor"
+          },
+          {
+            "id": "b",
+            "text": "سلام علیکم",
+            "reading": "Salam alaykum"
+          },
+          {
+            "id": "c",
+            "text": "صبح بخیر",
+            "reading": "Sobh ba khayr"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Tashakor” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih setelah dibantu atau dijelaskan foto arsip.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AFG.listen.02",
+        "script": "سلام علیکم",
+        "reading": "Salam alaykum",
+        "meaning": "Salam sejahtera untuk Anda",
+        "lang": "prs",
+        "prompt": "Manakah ungkapan untuk “Salam sejahtera untuk Anda” (Menyapa tuan rumah, sesepuh, atau pembicara secara sopan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "صبح بخیر",
+            "reading": "Sobh ba khayr"
+          },
+          {
+            "id": "c",
+            "text": "ببخشین",
+            "reading": "Bebakhshen"
+          },
+          {
+            "id": "a",
+            "text": "سلام علیکم",
+            "reading": "Salam alaykum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Salam alaykum” berarti “Salam sejahtera untuk Anda” dan dipakai saat menyapa tuan rumah, sesepuh, atau pembicara secara sopan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AFG.listen.03",
+        "script": "صبح بخیر",
+        "reading": "Sobh ba khayr",
+        "meaning": "Selamat pagi",
+        "lang": "prs",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa seseorang pada pagi hari sebelum memulai kegiatan)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "این کجا است؟",
+            "reading": "In koja ast?"
+          },
+          {
+            "id": "a",
+            "text": "صبح بخیر",
+            "reading": "Sobh ba khayr"
+          },
+          {
+            "id": "b",
+            "text": "ببخشین",
+            "reading": "Bebakhshen"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Sobh ba khayr” berarti “Selamat pagi” dan dipakai saat menyapa seseorang pada pagi hari sebelum memulai kegiatan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "AFG.listen.04",
+        "script": "ببخشین",
+        "reading": "Bebakhshen",
+        "meaning": "Permisi atau maaf",
+        "lang": "prs",
+        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ببخشین",
+            "reading": "Bebakhshen"
+          },
+          {
+            "id": "b",
+            "text": "این کجا است؟",
+            "reading": "In koja ast?"
+          },
+          {
+            "id": "c",
+            "text": "قیمت این چند است؟",
+            "reading": "Qimat-e in chand ast?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bebakhshen” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AFG.listen.05",
+        "script": "این کجا است؟",
+        "reading": "In koja ast?",
+        "meaning": "Di mana tempat ini?",
+        "lang": "prs",
+        "prompt": "Manakah ungkapan untuk “Di mana tempat ini?” (Menanyakan letak suatu lokasi atau bangunan pada peta)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "قیمت این چند است؟",
+            "reading": "Qimat-e in chand ast?"
+          },
+          {
+            "id": "c",
+            "text": "لطفاً کمک کنید!",
+            "reading": "Lotfan komak koned!"
+          },
+          {
+            "id": "a",
+            "text": "این کجا است؟",
+            "reading": "In koja ast?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “In koja ast?” berarti “Di mana tempat ini?” dan dipakai saat menanyakan letak suatu lokasi atau bangunan pada peta.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "AFG.listen.06",
+        "script": "قیمت این چند است؟",
+        "reading": "Qimat-e in chand ast?",
+        "meaning": "Berapa harga ini?",
+        "lang": "prs",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga barang kerajinan atau buah di bazar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "خداحافظ",
+            "reading": "Khoda hafez"
+          },
+          {
+            "id": "a",
+            "text": "قیمت این چند است؟",
+            "reading": "Qimat-e in chand ast?"
+          },
+          {
+            "id": "b",
+            "text": "لطفاً کمک کنید!",
+            "reading": "Lotfan komak koned!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Qimat-e in chand ast?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga barang kerajinan atau buah di bazar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "AFG.build.01",
+        "meaning": "Halo, terima kasih banyak",
+        "speakText": "سلام، بسیار تشکر",
+        "speakLang": "fa-AF",
+        "answerOrder": [
+          "سلام،",
+          "بسیار",
+          "تشکر"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "تشکر",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t2",
+            "text": "سلام،",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "بسیار",
+            "gloss": "banyak"
+          }
+        ]
+      },
+      {
+        "id": "AFG.build.02",
+        "meaning": "Permisi, di mana tempat ini?",
+        "speakText": "ببخشین، این کجا است؟",
+        "speakLang": "fa-AF",
+        "answerOrder": [
+          "ببخشین،",
+          "این",
+          "کجا است؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "کجا است؟",
+            "gloss": "di mana?"
+          },
+          {
+            "id": "t2",
+            "text": "ببخشین،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "این",
+            "gloss": "ini"
+          }
+        ]
+      },
+      {
+        "id": "AFG.build.03",
+        "meaning": "Terima kasih, sampai jumpa",
+        "speakText": "تشکر، خداحافظ",
+        "speakLang": "fa-AF",
+        "answerOrder": [
+          "بسیار",
+          "تشکر،",
+          "خداحافظ"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "خداحافظ",
+            "gloss": "sampai jumpa"
+          },
+          {
+            "id": "t2",
+            "text": "بسیار",
+            "gloss": "banyak"
+          },
+          {
+            "id": "t3",
+            "text": "تشکر،",
+            "gloss": "terima kasih,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "AFG.dlg.01",
+        "setting": "Ruang Pameran Arsip Lembah Bamiyan",
+        "npcName": "Kurator Arsip Bamiyan",
+        "lead": "Sapa kurator pameran foto arsip Bamiyan dan tanyakan kisah mural cat minyaknya.",
+        "turns": [
+          {
+            "npcLine": "Salam alaykum! Mari lihat foto arsip Lembah Bamiyan tahun 1974 dan 1975.",
+            "hint": "Balas salam sopan dalam bahasa Dari.",
+            "choices": [
+              {
+                "label": "Letakkan tangan kanan di dada dan ucapkan “Wa alaykum salam! Sobh ba khayr.”",
+                "correct": true,
+                "npcReply": "Selamat datang! Di sisi ini tersimpan detail pigmen gua dari abad ketujuh."
+              },
+              {
+                "label": "Langsung memotong pembicaraan tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Mulailah dengan salam sopan “Salam alaykum” sebelum bertanya."
+              }
+            ]
+          },
+          {
+            "npcLine": "Riset UNESCO menemukan media khusus pada sampel mural abad ke-7 di Bamiyan.",
+            "hint": "Tanyakan dengan frasa permisi Dari yang tepat.",
+            "choices": [
+              {
+                "label": "“Bebakhshen, apakah pigmen gua itu memakai minyak pengering nabati?”",
+                "correct": true,
+                "npcReply": "Benar! Itu salah satu bukti tertua lukisan cat minyak di dunia."
+              },
+              {
+                "label": "“Qimat-e in chand ast?”",
+                "correct": false,
+                "npcReply": "Frasa itu menanyakan harga; gunakan “Bebakhshen” untuk menyela pertanyaan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Semoga foto arsip ini membantu mengenal warisan sejarah Bamiyan.",
+            "hint": "Ucapkan terima kasih dan pamit sopan.",
+            "choices": [
+              {
+                "label": "“Besyar tashakor! Khoda hafez!”",
+                "correct": true,
+                "npcReply": "Khoda hafez! Terima kasih telah menyimak arsip Lembah Bamiyan."
+              },
+              {
+                "label": "“Lotfan komak koned!”",
+                "correct": false,
+                "npcReply": "Gunakan “Tashakor” dan “Khoda hafez” saat berterima kasih dan pamit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AFG.dlg.02",
+        "setting": "Kedai Teh Hangat (Chai-khana)",
+        "npcName": "Tuan Rumah Kedai Teh",
+        "lead": "Terima jamuan teh hijau dan tanyakan harga rempah dengan tata krama Dari.",
+        "turns": [
+          {
+            "npcLine": "Salam! Silakan duduk di karpet, saya tuangkan chai sabz hangat.",
+            "hint": "Ingat etika sepatu dan tangan kanan saat menerima teh.",
+            "choices": [
+              {
+                "label": "Lepaskan alas kaki, terima cangkir dengan tangan kanan, dan ucapkan “Tashakor!”.",
+                "correct": true,
+                "npcReply": "Silakan dinikmati bersama roti naan hangat."
+              },
+              {
+                "label": "Tetap memakai sepatu di atas karpet dan menolak tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Lepaskan sepatu sebelum naik ke karpet dan sambut jamuan dengan ramah."
+              }
+            ]
+          },
+          {
+            "npcLine": "Di rak depan kami juga menjual teh hijau kapulaga kemasan.",
+            "hint": "Tanyakan harganya dalam bahasa Dari.",
+            "choices": [
+              {
+                "label": "“Bebakhshen, qimat-e in chand ast?”",
+                "correct": true,
+                "npcReply": "Seratus lima puluh Afghani untuk satu bungkus teh kapulaga."
+              },
+              {
+                "label": "“In koja ast?”",
+                "correct": false,
+                "npcReply": "Gunakan “Qimat-e in chand ast?” untuk menanyakan harga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini bungkus tehnya, hati-hati di jalan.",
+            "hint": "Ucapkan terima kasih dan salam perpisahan.",
+            "choices": [
+              {
+                "label": "“Tashakor! Khoda hafez!”",
+                "correct": true,
+                "npcReply": "Khoda hafez!"
+              },
+              {
+                "label": "“Sobh ba khayr!”",
+                "correct": false,
+                "npcReply": "Gunakan “Tashakor” dan “Khoda hafez” saat selesai berbelanja."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Tebing Ceruk Bamiyan",
+        "Arsip Mural Gua",
+        "Benteng Shahr-e Gholghola",
+        "Chai-khana Lembah"
+      ],
+      "steps": [
+        {
+          "id": "AFG.route.01",
+          "prompt": "Pos 1 · Kamu menatap tebing batu pasir Lembah Bamiyan. Jajaran pegunungan tinggi apa yang membingkai lembah ini?",
+          "choices": [
+            {
+              "label": "Pegunungan Hindu Kush di persimpangan cabang Jalur Sutra.",
+              "correct": true,
+              "reply": "Tepat! Lembah ini berada pada ketinggian sekitar 2.500 meter di Hindu Kush."
+            },
+            {
+              "label": "Dataran pantai berpasir selatan.",
+              "correct": false,
+              "reply": "Lembah Bamiyan dikelilingi pegunungan Hindu Kush."
+            }
+          ]
+        },
+        {
+          "id": "AFG.route.02",
+          "prompt": "Pos 2 · Kajian konservasi UNESCO terhadap lukisan dinding gua abad ke-7 menemukan teknik khusus apa?",
+          "choices": [
+            {
+              "label": "Penggunaan minyak pengering nabati yang menjadi bukti awal lukisan cat minyak.",
+              "correct": true,
+              "reply": "Benar! Temuan minyak kenari dan biji opium di Bamiyan sangat penting bagi sejarah seni."
+            },
+            {
+              "label": "Cat semprot sintetis modern.",
+              "correct": false,
+              "reply": "Peneliti UNESCO menemukan minyak pengering nabati dari abad ketujuh."
+            }
+          ]
+        },
+        {
+          "id": "AFG.route.03",
+          "prompt": "Pos 3 · Selain tebing ceruk, peninggalan benteng apa yang ikut masuk kawasan Lanskap Budaya Bamiyan?",
+          "choices": [
+            {
+              "label": "Reruntuhan benteng Shahr-e Gholghola di puncak bukit lembah.",
+              "correct": true,
+              "reply": "Tepat! Lanskap budaya mencakup tebing ceruk, gua biara, dan benteng lembah."
+            },
+            {
+              "label": "Pelabuhan kapal laut kuno.",
+              "correct": false,
+              "reply": "Kawasan ini meliputi reruntuhan benteng Shahr-e Gholghola."
+            }
+          ]
+        },
+        {
+          "id": "AFG.route.04",
+          "prompt": "Pos 4 · Setelah penjelasan selesai, ungkapan bahasa Dari apa yang berarti terima kasih?",
+          "choices": [
+            {
+              "label": "“Tashakor” (تشکر).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Lembah Bamiyan tuntas untuk paspor Afganistan."
+            },
+            {
+              "label": "“Koja ast?”",
+              "correct": false,
+              "reply": "Gunakan “Tashakor” untuk mengucapkan terima kasih dalam bahasa Dari."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "بامیان",
+      "title": "Afganistan",
+      "city": "Bamiyan & Kabul",
+      "badge": "Afganistan · Bamiyan"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "AFG.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AFG-prs-01"
+      },
+      {
+        "itemId": "AFG.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AFG-prs-02"
+      },
+      {
+        "itemId": "AFG.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AFG-prs-03"
+      },
+      {
+        "itemId": "AFG.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AFG-prs-04"
+      },
+      {
+        "itemId": "AFG.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AFG-prs-05"
+      },
+      {
+        "itemId": "AFG.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AFG-prs-06"
+      },
+      {
+        "itemId": "AFG.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "AFG-prs-07"
+      },
+      {
+        "itemId": "AFG.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "AFG-prs-08"
+      },
+      {
+        "itemId": "AFG.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AFG-prs-01"
+      },
+      {
+        "itemId": "AFG.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AFG-prs-02"
+      },
+      {
+        "itemId": "AFG.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Lembah Bamiyan"
+      },
+      {
+        "itemId": "AFG.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Hindu Kush"
+      },
+      {
+        "itemId": "AFG.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Shahr-e Gholghola"
+      },
+      {
+        "itemId": "AFG.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Minyak pengering"
+      },
+      {
+        "itemId": "AFG.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Seni Gandhara"
+      },
+      {
+        "itemId": "AFG.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Lapis lazuli"
+      },
+      {
+        "itemId": "AFG.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Afghani"
+      },
+      {
+        "itemId": "AFG.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Tashakor"
+      },
+      {
+        "itemId": "AFG.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Bebakhshen"
+      },
+      {
+        "itemId": "AFG.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Khoda hafez"
+      },
+      {
+        "itemId": "AFG.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Chai sabz"
+      },
+      {
+        "itemId": "AFG.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Dastarkhan"
+      }
+    ]
+  }
+}

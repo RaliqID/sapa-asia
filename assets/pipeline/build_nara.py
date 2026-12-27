@@ -6,6 +6,7 @@ import bpy
 import bmesh
 import math
 import json
+import sys
 from pathlib import Path
 from mathutils import Vector
 
@@ -251,4 +252,4 @@ for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':
         area.spaces.active.region_3d.view_perspective='CAMERA'
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'source'/'nara-greeting-v001.blend'))
-print(json.dumps({'asset':'Nara','objects':len(GEO.objects),'source':str(ROOT/'source'/'nara-greeting-v001.blend'),'materials':10,'render_ready':True}))
+sys.stdout.write(json.dumps({'asset':'Nara','objects':len(GEO.objects),'source':str(ROOT/'source'/'nara-greeting-v001.blend'),'materials':10,'render_ready':True}) + '\n')

@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "MYS",
-  "summary": "Di Melaka, telusuri jejak kota pelabuhan dari Dataran Merah ke tepi sungai, lalu masuk ke rumah keluarga Peranakan di Jalan Tun Tan Cheng Lock.",
+  "summary": "Di Melaka, telusuri jejak kota pelabuhan dari Dataran Merah menuju tepi Sungai Melaka. Masuki pula rumah keluarga Peranakan di Baba & Nyonya Heritage Museum.",
+  "identity": {
+    "capital": {
+      "value": "Kuala Lumpur",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Ringgit Malaysia",
+      "code": "MYR",
+      "sourceId": "s3"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Melayu",
+        "code": "ms",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 113.83708,
+      "lat": 2.528667,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Kota Bersejarah Melaka",
     "coordinates": [
@@ -12,61 +36,113 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
-      "value": "Kuala Lumpur. Pusat administrasi federal berada di Putrajaya.",
-      "sourceUrl": "https://www.kln.gov.my/web/fin_helsinki/post/federal-territory-day-hari-wilayah-persekutuan"
+      "value": "Kuala Lumpur (pusat administrasi di Putrajaya)",
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Malaysia",
+      "sourceUrl": "https://www.kln.gov.my/web/fin_helsinki/post/federal-territory-day-hari-wilayah-persekutuan",
+      "sourceQuote": "Kuala Lumpur is the federal capital of Malaysia and Putrajaya serves as the federal administrative centre."
     },
     {
-      "label": "Bahasa nasional",
+      "key": "bahasa",
+      "label": "Bahasa resmi",
       "value": "Bahasa Melayu",
-      "sourceUrl": "https://jac.gov.my/sites/default/files/documents/Federal%20Constitution.pdf#page=123"
+      "sourceId": "s2",
+      "sourceName": "Perlembagaan Persekutuan Malaysia",
+      "sourceUrl": "https://jac.gov.my/sites/default/files/documents/Federal%20Constitution.pdf#page=123",
+      "sourceQuote": "The national language shall be the Malay language."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Ringgit Malaysia (MYR)",
-      "sourceUrl": "https://www.bnm.gov.my/currency"
+      "sourceId": "s3",
+      "sourceName": "Bank Negara Malaysia",
+      "sourceUrl": "https://www.bnm.gov.my/currency",
+      "sourceQuote": "The Malaysian Ringgit (MYR) is the official currency issued by Bank Negara Malaysia."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Melaka dan George Town, ditetapkan UNESCO pada 2008",
+      "sourceId": "s4",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1223/",
+      "sourceQuote": "Melaka and George Town, Historic Cities of the Straits of Malacca were inscribed in 2008."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "35,98 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/my",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 35,977,838 total population for Malaysia."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "328.550 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/my",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 328,550 sq. km land area for Malaysia."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Dari Dataran Merah ke Sungai Melaka",
-      "body": "Di Dataran Merah, Stadthuys dan Christ Church memperlihatkan jejak masa pemerintahan Belanda. Dari dataran itu, turun ke tepi Sungai Melaka untuk melihat jalur air yang membelah bekas kota dagang. UNESCO mencatat Melaka bersama George Town sebagai situs warisan dunia pada 2008.",
+      "body": "Di jantung kota lama Melaka, Dataran Merah menjadi titik awal yang mudah dikenali karena deretan dinding bata berwarna terakota. Bangunan Stadthuys dan Christ Church yang menghadap alun-alun ini memperlihatkan jejak tata kota masa pemerintahan Belanda sejak abad ke-17 dan ke-18. Dari halaman berbatu itu, pengunjung dapat menelusuri jejak sejarah Kesultanan Melaka, Portugis, Belanda, hingga Inggris dalam satu jarak jalan kaki.\n\nMelangkah beberapa menit ke tepi Sungai Melaka, jalur air yang membelah kota tua memperlihatkan peran sungai sebagai nadi perdagangan Selat Melaka. Gudang-gudang lama dan rumah toko di kanan-kiri sungai kini berdampingan dengan jalur pejalan kaki serta dermaga perahu wisata. Arsitektur fasadnya memadukan pengaruh Melayu, Tionghoa, India, dan Eropa yang tumbuh berdampingan selama lebih dari lima abad.\n\nPada 2008, UNESCO menetapkan Melaka bersama George Town sebagai Situs Warisan Dunia di bawah kategori Kota Bersejarah Selat Melaka. Kawasan di sekitar Bukit St. Paul, Jalan Hang Jebat (Jonker Walk), dan Jalan Tun Tan Cheng Lock menyimpan jejak permukiman multikultural yang masih aktif digunakan warga setempat hingga kini.",
+      "sourceId": "s4",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/1223/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Melaka and George Town have developed over 500 years of trading and cultural exchanges between East and West."
     },
     {
       "id": "budaya",
       "title": "Melihat rumah keluarga Chan",
-      "body": "Baba & Nyonya Heritage Museum menempati tiga rumah deret yang dibeli keluarga Chan pada 1861. Empat generasi tinggal di sana sebelum rumah itu dibuka sebagai museum pada 1985. Lewat panel pintu berukir dan perabot yang dipamerkan, pengunjung bisa melihat bagaimana satu keluarga Peranakan menata rumahnya.",
+      "body": "Di Jalan Tun Tan Cheng Lock, Baba & Nyonya Heritage Museum menempati tiga rumah deret panjang yang dibeli keluarga Chan pada 1861. Empat generasi keluarga Peranakan tinggal di kompleks ini sebelum akhirnya dibuka sebagai museum rumah pada Maret 1985. Tata ruangnya mempertahankan urutan khas rumah toko Melaka, mulai dari beranda depan, ruang tamu resmi, sumur udara terbuka, hingga ruang makan keluarga.\n\nKomunitas Baba dan Nyonya lahir dari perjumpaan budaya pedagang Tionghoa perantauan dengan masyarakat Melayu lokal di pesisir Selat Melaka. Hal itu tercermin jelas pada perabot kayu hitam berukir tatahan mutiara, ubin keramik Eropa berwarna cerah, serta kebaya encim dan kain sarung batik yang biasa dikenakan kaum perempuan Nyonya.\n\nTradisi kuliner Peranakan juga memadukan bumbu rempah Nusantara seperti serai, lengkuas, dan belacan dengan teknik memasak Tionghoa. Mengamati panel pintu berukir, tangga kayu berlapis emas, dan meja perjamuan di rumah keluarga Chan membantu pengunjung memahami bagaimana pertukaran budaya di kota pelabuhan membentuk identitas keseharian.",
+      "sourceId": "s5",
+      "sourceName": "Baba & Nyonya Heritage Museum",
       "sourceUrl": "https://www.babanyonyamuseum.com/a-house-museum/",
-      "sourceName": "Baba & Nyonya Heritage Museum"
+      "sourceQuote": "The Baba & Nyonya Heritage Museum is a combination of three lots acquired by the Chan family in 1861."
     },
     {
       "id": "frasa",
       "title": "Menanyakan kabar dalam bahasa Melayu",
-      "body": "Gunakan “Apa khabar?” saat menyapa seseorang dan ingin menanyakan keadaannya. Dewan Bahasa dan Pustaka memberi contoh “Hai, apa khabar?” dan menjelaskan bahwa ungkapan itu bisa dipakai sebagai sapaan.",
-      "sourceUrl": "https://prpm.dbp.gov.my/Cari1?d=175768&keyword=khabar",
+      "body": "Dalam bahasa Melayu di Malaysia, sapaan “Apa khabar?” dipakai secara luas saat bertemu kenalan maupun saat memulai obrolan ramah di pasar dan kedai makan. Pusat Rujukan Persuratan Melayu milik Dewan Bahasa dan Pustaka mencatat contoh “Hai, apa khabar?” sebagai sapaan baku untuk menanyakan keadaan lawan bicara. Jawabannya yang paling lazim ialah “Khabar baik, terima kasih.”\n\nSelain sapaan kabar, ungkapan waktu seperti “Selamat pagi” dipakai sejak fajar hingga menjelang tengah hari. Saat meminta izin atau menarik perhatian petugas di Melaka maupun Kuala Lumpur, ucapkan “Maaf, tumpang tanya” sebelum menanyakan arah atau lokasi halte. Kata “tumpang tanya” menandakan kesantunan khas Melayu yang merendahkan nada permohonan.\n\nDi kawasan ramai seperti Jonker Walk, tambahkan “Terima kasih” sesudah menerima pesanan atau bantuan, dan gunakan “Berapa harga ini?” saat berbelanja di kios kerajinan. Walaupun kosakata Melayu Malaysia dekat dengan bahasa Indonesia, memperhatikan ejaan seperti “khabar”, “tumpang tanya”, dan “sila” membuat percakapan dengan warga setempat terasa lebih akrab.",
+      "sourceId": "s6",
       "sourceName": "Dewan Bahasa dan Pustaka Malaysia",
+      "sourceUrl": "https://prpm.dbp.gov.my/Cari1?d=175768&keyword=khabar",
+      "sourceQuote": "Hai, apa khabar? Ungkapan sapaan untuk menanyakan keadaan seseorang.",
       "phrase": {
         "script": "Apa khabar?",
+        "reading": "a-pa kha-bar",
         "meaning": "Apa kabar?",
-        "lang": "ms"
+        "useWhen": "Menyapa kenalan atau membuka obrolan ramah dengan warga lokal.",
+        "lang": "ms",
+        "readingLang": "ms-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s6"
       }
     }
   ],
   "photos": [
     {
       "src": "/landing/profile/photos/MYS/dataran-merah.webp",
-      "alt": "Menara jam merah di antara Christ Church dan Stadthuys di Dataran Merah",
-      "caption": "Dataran Merah, Melaka",
-      "author": "Jerine Lay dan MrPanyGoff (karya turunan)",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dutch_Square_-_Malacca.jpg",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "width": 936,
-      "height": 712,
-      "modification": "File dikonversi ke WebP"
+      "alt": "Deretan bangunan bata merah Stadthuys dan Gereja Kristus di Dataran Merah Melaka",
+      "caption": "Dataran Merah dan Stadthuys, Melaka",
+      "author": "Marcin Konsek",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Malakka,_Ko%C5%9Bci%C3%B3%C5%82_Chrystusowy_(02).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 1800,
+      "modification": "Ukuran disesuaikan ke 1200x1800 px dan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/MYS/sungai-melaka.webp",
@@ -79,7 +155,8 @@
       "width": 960,
       "height": 540,
       "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/MYS/museum-baba-nyonya.webp",
@@ -92,7 +169,8 @@
       "width": 960,
       "height": 744,
       "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/MYS/jonker-walk.webp",
@@ -104,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "width": 960,
       "height": 720,
-      "modification": "Versi 960 px dikonversi ke WebP"
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SGP",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IDN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "THA",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Kementerian Luar Negeri Malaysia",
+      "url": "https://www.kln.gov.my/web/fin_helsinki/post/federal-territory-day-hari-wilayah-persekutuan",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Suruhanjaya Pelantikan Kehakiman Malaysia (Perlembagaan Persekutuan)",
+      "url": "https://jac.gov.my/sites/default/files/documents/Federal%20Constitution.pdf#page=123",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Bank Negara Malaysia",
+      "url": "https://www.bnm.gov.my/currency",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1223/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Baba & Nyonya Heritage Museum",
+      "url": "https://www.babanyonyamuseum.com/a-house-museum/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Dewan Bahasa dan Pustaka Malaysia (PRPM)",
+      "url": "https://prpm.dbp.gov.my/Cari1?d=175768&keyword=khabar",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/my",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

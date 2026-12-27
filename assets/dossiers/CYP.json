@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "CYP",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Visit-CY — Useful Greek Phrases for Cyprus",
+      "url": "https://visit-cy.com/guides/useful-greek-phrases-for-your-cyprus-trip",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Paphos",
+      "url": "https://whc.unesco.org/en/list/79/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Lefkara Laces",
+      "url": "https://ich.unesco.org/doc/src/ITH-09-4.COM-CONF.209-13-Rev.2-EN.pdf#page=48",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Visit Cyprus — Paphos Mosaics",
+      "url": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/pafos-paphos-mosaics/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "European Union Portal — Cyprus",
+      "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Cyprus",
+      "url": "https://data.un.org/legacy/en/iso/cy.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "CYP-el-01",
+      "script": "Καλημέρα",
+      "reading": "Kalimera",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa warga di gang Pano Lefkara atau petugas Paphos pada pagi hari.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Καλημέρα (Kalimera) = Good morning."
+    },
+    {
+      "id": "CYP-el-02",
+      "script": "Καλησπέρα",
+      "reading": "Kalispera",
+      "meaning": "Selamat sore atau malam",
+      "useWhen": "Menyapa tuan rumah kedai atau warga pada sore hari.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Καλησπέρα (Kalispera) = Good evening."
+    },
+    {
+      "id": "CYP-el-03",
+      "script": "Ευχαριστώ",
+      "reading": "Efcharisto",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah dibantu atau disajikan kopi Siprus.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Ευχαριστώ (Efcharisto) = Thank you."
+    },
+    {
+      "id": "CYP-el-04",
+      "script": "Συγγνώμη",
+      "reading": "Signomi",
+      "meaning": "Permisi atau maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Συγγνώμη (Signomi) = Excuse me / Sorry."
+    },
+    {
+      "id": "CYP-el-05",
+      "script": "Πού είναι το μουσείο;",
+      "reading": "Pou ine to musio?",
+      "meaning": "Di mana museum?",
+      "useWhen": "Menanyakan letak museum, taman arkeologi, atau halte bus.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Πού είναι...; (Pou ine...?) = Where is...?"
+    },
+    {
+      "id": "CYP-el-06",
+      "script": "Πόσο κάνει αυτό;",
+      "reading": "Poso kani afto?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga sulaman renda Lefkara atau keju halloumi.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Πόσο κάνει αυτό; (Poso kani afto?) = How much does this cost?"
+    },
+    {
+      "id": "CYP-el-07",
+      "script": "Βοήθεια, παρακαλώ!",
+      "reading": "Voithia, parakalo!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam keadaan darurat.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "Βοήθεια (Voithia) = Help!"
+    },
+    {
+      "id": "CYP-el-08",
+      "script": "Αντίο",
+      "reading": "Adio",
+      "meaning": "Sampai jumpa",
+      "useWhen": "Berpamitan sopan setelah berkunjung ke desa atau situs.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Αντίο (Adio) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "CYP-etq-01",
+      "situation": "Menyaksikan lantai mosaik Romawi di Kato Paphos",
+      "do": "Tetap berjalan di atas jembatan kayu pandang dan hindari menjatuhkan benda ke permukaan mosaik.",
+      "dont": "Melangkah keluar pagar pembatas ke atas lantai batu tesserae berusia hampir dua ribu tahun.",
+      "category": "foto",
+      "sourceId": "d4",
+      "sourceQuote": "Stay on elevated viewing walkways to preserve the Roman tesserae mosaics at Kato Paphos."
+    },
+    {
+      "id": "CYP-etq-02",
+      "situation": "Menyapa perajin renda di gang Desa Pano Lefkara",
+      "do": "Ucapkan “Kalimera” ramah, tanyakan izin sebelum memotret, dan hargai waktu pengerjaan renda tangan.",
+      "dont": "Memotret wajah perajin senior dari dekat tanpa izin atau membandingkan harga dengan produk mesin.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Greet Lefkara craftswomen warmly with Kalimera and ask consent before photographing them."
+    },
+    {
+      "id": "CYP-etq-03",
+      "situation": "Mengunjungi gereja atau biara bersejarah di Siprus",
+      "do": "Kenakan busana sopan menutup bahu dan lutut serta matikan suara ponsel sebelum masuk ruang ibadah.",
+      "dont": "Memakai pakaian pantai atau memotret ikon kuno memakai lampu kilat.",
+      "category": "ibadah",
+      "sourceId": "d1",
+      "sourceQuote": "Cover shoulders and knees and switch off flash photography inside historic churches and monasteries."
+    },
+    {
+      "id": "CYP-etq-04",
+      "situation": "Makan malam santai (meze) di kedai taverna",
+      "do": "Nikmati hidangan kecil bergiliran bersama teman dengan ritme santai yang disebut “siga-siga” (pelan-pelan).",
+      "dont": "Memburu-buru pelayan saat penyajian meze yang memang dirancang untuk dinikmati perlahan.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "Cypriot meze dining unfolds unhurriedly in the spirit of siga-siga."
+    },
+    {
+      "id": "CYP-etq-05",
+      "situation": "Bertamu atau duduk di kafe desa (kafeneio)",
+      "do": "Sapa orang sekitar saat datang dan terima ajakan tuan rumah menikmati kopi atau buah manis (glyko).",
+      "dont": "Menolak keramahan warga desa dengan sikap kaku tanpa ucapan “Efcharisto”.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Cypriot philoxenia (hospitality) welcomes guests warmly with coffee and fruit preserves."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Kato Paphos",
+      "script": "Κάτω Πάφος",
+      "reading": "Ka-to Pa-fos",
+      "meaning": "Taman arkeologi tepi laut di Siprus barat kaya vila mosaik Romawi",
+      "note": "Bagian dari Situs Warisan Dunia UNESCO Paphos sejak 1980.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Rumah Dionysos",
+      "script": "Οικία του Διονύσου",
+      "reading": "Di-o-ny-sos",
+      "meaning": "Vila Romawi abad ke-2 di Kato Paphos dengan lantai mosaik Empat Musim",
+      "note": "Salah satu koleksi mosaik terawat di Mediterania Timur.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Tesserae",
+      "script": "Ψηφίδες",
+      "reading": "Tes-se-rae",
+      "meaning": "Kubus batu marmer dan kaca warna kecil penyusun gambar mosaik",
+      "note": "Disusun rapat membentuk tokoh mitologi dan bingkai geometris.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Lefkaritika",
+      "script": "Λευκαρίτικα",
+      "reading": "Lef-ka-ri-ti-ka",
+      "meaning": "Renda sulam tangan geometris khas Desa Pano Lefkara sejak abad ke-14",
+      "note": "Diakui UNESCO sebagai Warisan Budaya Takbenda pada 2009.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Pano Lefkara",
+      "script": "Πάνω Λεύκαρα",
+      "reading": "Pa-no Lef-ka-ra",
+      "meaning": "Desa perbukitan batu kapur di Siprus pusat kerajinan renda dan perak",
+      "note": "Terkenal akan gang batu rapi dan perajin yang menyulam di depan rumah.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Halloumi",
+      "script": "Χαλλούμι",
+      "reading": "Hal-lou-mi",
+      "meaning": "Keju tradisional Siprus bertekstur kenyal yang lezat dipanggang",
+      "note": "Hidangan ikonik dalam sajian meze Siprus.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Philoxenia",
+      "script": "Φιλοξενία",
+      "reading": "Fi-lo-kse-ni-a",
+      "meaning": "Nilai keramahan dan persahabatan terhadap tamu dalam budaya Siprus",
+      "note": "Harfiah bermakna cinta kepada orang asing atau tamu.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Euro",
+      "script": "Ευρώ",
+      "reading": "Eu-ro",
+      "meaning": "Mata uang resmi Republik Siprus berkode ISO EUR",
+      "note": "Siprus adalah anggota Uni Eropa dan Zona Euro.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Kalimera",
+      "script": "Καλημέρα",
+      "reading": "Ka-li-me-ra",
+      "meaning": "Sapaan pagi bahasa Yunani bermakna selamat pagi",
+      "note": "Sapaan hangat yang langsung akrab di Lefkara dan Paphos.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Efcharisto",
+      "script": "Ευχαριστώ",
+      "reading": "Ef-kha-ris-to",
+      "meaning": "Ucapan terima kasih dalam bahasa Yunani",
+      "note": "Efcharisto poli berarti terima kasih banyak.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Signomi",
+      "script": "Συγγνώμη",
+      "reading": "Sig-no-mi",
+      "meaning": "Kata sopan untuk permisi atau maaf dalam bahasa Yunani",
+      "note": "Dipakai sebelum bertanya lokasi atau harga.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Kafeneio",
+      "script": "Καφενείο",
+      "reading": "Ka-fe-ni-o",
+      "meaning": "Kedai kopi tradisional desa tempat warga berkumpul dan mengobrol",
+      "note": "Pusat kehidupan sosial santai di desa-desa Siprus.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "CYP.listen.01",
+        "script": "Καλημέρα",
+        "reading": "Kalimera",
+        "meaning": "Selamat pagi",
+        "lang": "el",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa warga di gang Pano Lefkara atau petugas Paphos pada pagi hari)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Καλημέρα",
+            "reading": "Kalimera"
+          },
+          {
+            "id": "b",
+            "text": "Καλησπέρα",
+            "reading": "Kalispera"
+          },
+          {
+            "id": "c",
+            "text": "Ευχαριστώ",
+            "reading": "Efcharisto"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Kalimera” berarti “Selamat pagi” dan dipakai saat menyapa warga di gang Pano Lefkara atau petugas Paphos pada pagi hari.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CYP.listen.02",
+        "script": "Καλησπέρα",
+        "reading": "Kalispera",
+        "meaning": "Selamat sore atau malam",
+        "lang": "el",
+        "prompt": "Manakah ungkapan untuk “Selamat sore atau malam” (Menyapa tuan rumah kedai atau warga pada sore hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Ευχαριστώ",
+            "reading": "Efcharisto"
+          },
+          {
+            "id": "c",
+            "text": "Συγγνώμη",
+            "reading": "Signomi"
+          },
+          {
+            "id": "a",
+            "text": "Καλησπέρα",
+            "reading": "Kalispera"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Kalispera” berarti “Selamat sore atau malam” dan dipakai saat menyapa tuan rumah kedai atau warga pada sore hari.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CYP.listen.03",
+        "script": "Ευχαριστώ",
+        "reading": "Efcharisto",
+        "meaning": "Terima kasih",
+        "lang": "el",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah dibantu atau disajikan kopi Siprus)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Πού είναι το μουσείο;",
+            "reading": "Pou ine to musio?"
+          },
+          {
+            "id": "a",
+            "text": "Ευχαριστώ",
+            "reading": "Efcharisto"
+          },
+          {
+            "id": "b",
+            "text": "Συγγνώμη",
+            "reading": "Signomi"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Efcharisto” berarti “Terima kasih” dan dipakai saat berterima kasih setelah dibantu atau disajikan kopi Siprus.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CYP.listen.04",
+        "script": "Συγγνώμη",
+        "reading": "Signomi",
+        "meaning": "Permisi atau maaf",
+        "lang": "el",
+        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Συγγνώμη",
+            "reading": "Signomi"
+          },
+          {
+            "id": "b",
+            "text": "Πού είναι το μουσείο;",
+            "reading": "Pou ine to musio?"
+          },
+          {
+            "id": "c",
+            "text": "Πόσο κάνει αυτό;",
+            "reading": "Poso kani afto?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Signomi” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CYP.listen.05",
+        "script": "Πού είναι το μουσείο;",
+        "reading": "Pou ine to musio?",
+        "meaning": "Di mana museum?",
+        "lang": "el",
+        "prompt": "Manakah ungkapan untuk “Di mana museum?” (Menanyakan letak museum, taman arkeologi, atau halte bus)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Πόσο κάνει αυτό;",
+            "reading": "Poso kani afto?"
+          },
+          {
+            "id": "c",
+            "text": "Βοήθεια, παρακαλώ!",
+            "reading": "Voithia, parakalo!"
+          },
+          {
+            "id": "a",
+            "text": "Πού είναι το μουσείο;",
+            "reading": "Pou ine to musio?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Pou ine to musio?” berarti “Di mana museum?” dan dipakai saat menanyakan letak museum, taman arkeologi, atau halte bus.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CYP.listen.06",
+        "script": "Πόσο κάνει αυτό;",
+        "reading": "Poso kani afto?",
+        "meaning": "Berapa harga ini?",
+        "lang": "el",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga sulaman renda Lefkara atau keju halloumi)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Αντίο",
+            "reading": "Adio"
+          },
+          {
+            "id": "a",
+            "text": "Πόσο κάνει αυτό;",
+            "reading": "Poso kani afto?"
+          },
+          {
+            "id": "b",
+            "text": "Βοήθεια, παρακαλώ!",
+            "reading": "Voithia, parakalo!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Poso kani afto?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga sulaman renda Lefkara atau keju halloumi.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "CYP.build.01",
+        "meaning": "Permisi, di mana museum?",
+        "speakText": "Συγγνώμη, πού είναι το μουσείο;",
+        "speakLang": "el-CY",
+        "answerOrder": [
+          "Συγγνώμη,",
+          "πού είναι",
+          "το μουσείο;"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "το μουσείο;",
+            "gloss": "museum?"
+          },
+          {
+            "id": "t2",
+            "text": "Συγγνώμη,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "πού είναι",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "CYP.build.02",
+        "meaning": "Selamat pagi, berapa harga ini?",
+        "speakText": "Καλημέρα, πόσο κάνει αυτό;",
+        "speakLang": "el-CY",
+        "answerOrder": [
+          "Καλημέρα,",
+          "πόσο κάνει",
+          "αυτό;"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "αυτό;",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "Καλημέρα,",
+            "gloss": "Selamat pagi,"
+          },
+          {
+            "id": "t3",
+            "text": "πόσο κάνει",
+            "gloss": "berapa harga"
+          }
+        ]
+      },
+      {
+        "id": "CYP.build.03",
+        "meaning": "Terima kasih banyak, sampai jumpa",
+        "speakText": "Ευχαριστώ πολύ, αντίο",
+        "speakLang": "el-CY",
+        "answerOrder": [
+          "Ευχαριστώ",
+          "πολύ,",
+          "αντίο"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "αντίο",
+            "gloss": "sampai jumpa"
+          },
+          {
+            "id": "t2",
+            "text": "Ευχαριστώ",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "πολύ,",
+            "gloss": "banyak,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "CYP.dlg.01",
+        "setting": "Gang Batu Pano Lefkara, Siprus",
+        "npcName": "Perajin Renda Lefkara",
+        "lead": "Sapa perajin renda Lefkara pada pagi hari dan tanyakan harga taplak linen sulam tangan.",
+        "turns": [
+          {
+            "npcLine": "Kalimera! Selamat pagi di Pano Lefkara! Saya sedang menyulam pola potamos.",
+            "hint": "Balas salam pagi dan hargai kerajinan tangannya.",
+            "choices": [
+              {
+                "label": "“Kalimera! Signomi, pola geometris renda Lefkara ini halus sekali. Bolehkah saya memotret kainnya?”",
+                "correct": true,
+                "npcReply": "Tentu saja! Teknik tarik benang dan cutwork ini sudah diwariskan sejak abad ke-14."
+              },
+              {
+                "label": "Memotret wajah perajin dari dekat tanpa menyapa atau meminta izin.",
+                "correct": false,
+                "npcReply": "Ucapkan “Kalimera” dulu dan minta izin sebelum memotret."
+              }
+            ]
+          },
+          {
+            "npcLine": "Alas gelas linen bersulam tangan ini memakan waktu dua hari pengerjaan.",
+            "hint": "Tanyakan harganya memakai bahasa Yunani.",
+            "choices": [
+              {
+                "label": "“Signomi, poso kani afto?”",
+                "correct": true,
+                "npcReply": "Lima belas euro untuk satu lembar renda asli buatan tangan."
+              },
+              {
+                "label": "“Pou ine to musio?”",
+                "correct": false,
+                "npcReply": "Gunakan “Poso kani afto?” untuk menanyakan harga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini bungkusannya, terima kasih sudah berkunjung ke desa kami!",
+            "hint": "Ucapkan terima kasih dan pamit sopan.",
+            "choices": [
+              {
+                "label": "“Efcharisto poli! Adio!”",
+                "correct": true,
+                "npcReply": "Parakalo! Adio!"
+              },
+              {
+                "label": "“Voithia, parakalo!”",
+                "correct": false,
+                "npcReply": "Gunakan “Efcharisto” dan “Adio” saat berterima kasih dan pamit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CYP.dlg.02",
+        "setting": "Taman Arkeologi Kato Paphos, Siprus",
+        "npcName": "Pemandu Situs Paphos",
+        "lead": "Kunjungi Rumah Dionysos dan tanyakan arah museum arkeologi setempat.",
+        "turns": [
+          {
+            "npcLine": "Kalimera! Di bawah atap pelindung ini terbentang lantai mosaik Empat Musim di Rumah Dionysos.",
+            "hint": "Balas salam dan jaga aturan perlindungan mosaik.",
+            "choices": [
+              {
+                "label": "“Kalimera!” lalu mengamati mosaik dari atas jembatan kayu tanpa melewati pagar.",
+                "correct": true,
+                "npcReply": "Bagus sekali! Ribuan kubus batu tesserae ini sudah bertahan sejak abad ke-2 Masehi."
+              },
+              {
+                "label": "Melangkah turun ke atas lantai mosaik untuk berfoto lebih dekat.",
+                "correct": false,
+                "npcReply": "Pengunjung wajib tetap berada di jembatan pandang agar mosaik kuno tidak rusak."
+              }
+            ]
+          },
+          {
+            "npcLine": "Jika tertarik benda tembikar Romawi, kunjungi juga museum arkeologi Paphos.",
+            "hint": "Tanyakan arah museum dalam bahasa Yunani.",
+            "choices": [
+              {
+                "label": "“Signomi, pou ine to musio?”",
+                "correct": true,
+                "npcReply": "Di pusat kota Paphos atas, sekitar sepuluh menit dengan bus lokal."
+              },
+              {
+                "label": "“Poso kani afto?”",
+                "correct": false,
+                "npcReply": "Gunakan “Pou ine to musio?” untuk bertanya letak museum."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menikmati suasana pesisir Paphos!",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Efcharisto! Adio!”",
+                "correct": true,
+                "npcReply": "Adio!"
+              },
+              {
+                "label": "“Kalispera” saat masih pagi.",
+                "correct": false,
+                "npcReply": "Ucapkan “Efcharisto” dan “Adio” saat pamit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Taman Arkeologi Kato Paphos",
+        "Mosaik Rumah Dionysos",
+        "Desa Pano Lefkara",
+        "Kafeneio Desa"
+      ],
+      "steps": [
+        {
+          "id": "CYP.route.01",
+          "prompt": "Pos 1 · Karya seni kuno apakah yang menghiasi lantai vila Romawi Rumah Dionysos di Kato Paphos?",
+          "choices": [
+            {
+              "label": "Mosaik lantai dari ribuan kubus batu warna (tesserae) bergambar mitologi dan Empat Musim.",
+              "correct": true,
+              "reply": "Tepat! Kato Paphos adalah Situs Warisan Dunia UNESCO sejak 1980."
+            },
+            {
+              "label": "Panel terakota Bengal.",
+              "correct": false,
+              "reply": "Rumah Dionysos di Kato Paphos masyhur akan lantai mosaik Romawinya."
+            }
+          ]
+        },
+        {
+          "id": "CYP.route.02",
+          "prompt": "Pos 2 · Seni kerajinan tangan abad ke-14 dari Desa Pano Lefkara yang diakui UNESCO adalah?",
+          "choices": [
+            {
+              "label": "Renda sulam tangan Lefkaritika dengan teknik tarik benang dan cutwork.",
+              "correct": true,
+              "reply": "Benar! Renda Lefkara diakui UNESCO sebagai Warisan Budaya Takbenda 2009."
+            },
+            {
+              "label": "Karpet wol felt shyrdak.",
+              "correct": false,
+              "reply": "Desa Pano Lefkara terkenal atas renda sulam tangan Lefkaritika."
+            }
+          ]
+        },
+        {
+          "id": "CYP.route.03",
+          "prompt": "Pos 3 · Dua bahasa resmi Republik Siprus menurut Portal Resmi Uni Eropa adalah?",
+          "choices": [
+            {
+              "label": "Bahasa Yunani dan bahasa Turki.",
+              "correct": true,
+              "reply": "Benar! Dan mata uang resminya adalah Euro (EUR)."
+            },
+            {
+              "label": "Bahasa Arab dan Ibrani.",
+              "correct": false,
+              "reply": "Bahasa resmi Republik Siprus ialah Yunani dan Turki."
+            }
+          ]
+        },
+        {
+          "id": "CYP.route.04",
+          "prompt": "Pos 4 · Sapaan pagi bahasa Yunani apakah yang ramah diucapkan di gang Desa Lefkara?",
+          "choices": [
+            {
+              "label": "“Kalimera” (Καλημέρα).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Paphos dan Lefkara selesai untuk paspor Siprus."
+            },
+            {
+              "label": "“Signomi.”",
+              "correct": false,
+              "reply": "Gunakan “Kalimera” untuk mengucapkan selamat pagi."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "ΠΑΦΟΣ",
+      "title": "Siprus",
+      "city": "Paphos & Lefkara",
+      "badge": "Siprus · Paphos"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "CYP.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CYP-el-01"
+      },
+      {
+        "itemId": "CYP.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CYP-el-02"
+      },
+      {
+        "itemId": "CYP.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CYP-el-03"
+      },
+      {
+        "itemId": "CYP.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CYP-el-04"
+      },
+      {
+        "itemId": "CYP.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CYP-el-05"
+      },
+      {
+        "itemId": "CYP.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CYP-el-06"
+      },
+      {
+        "itemId": "CYP.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "CYP-el-07"
+      },
+      {
+        "itemId": "CYP.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "CYP-el-08"
+      },
+      {
+        "itemId": "CYP.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CYP-el-01"
+      },
+      {
+        "itemId": "CYP.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CYP-el-02"
+      },
+      {
+        "itemId": "CYP.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Kato Paphos"
+      },
+      {
+        "itemId": "CYP.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Rumah Dionysos"
+      },
+      {
+        "itemId": "CYP.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Tesserae"
+      },
+      {
+        "itemId": "CYP.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Lefkaritika"
+      },
+      {
+        "itemId": "CYP.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Pano Lefkara"
+      },
+      {
+        "itemId": "CYP.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Halloumi"
+      },
+      {
+        "itemId": "CYP.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Philoxenia"
+      },
+      {
+        "itemId": "CYP.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Euro"
+      },
+      {
+        "itemId": "CYP.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Kalimera"
+      },
+      {
+        "itemId": "CYP.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Efcharisto"
+      },
+      {
+        "itemId": "CYP.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Signomi"
+      },
+      {
+        "itemId": "CYP.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Kafeneio"
+      },
+      {
+        "itemId": "CYP.rev.23",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tesserae"
+      }
+    ]
+  }
+}

@@ -35,7 +35,7 @@ const panel = page.locator('#country-preview');
 
 function record(step, evidence) {
   report.checks.push({ step, evidence });
-  console.log(step, evidence);
+  process.stdout.write(`${step} ${evidence ?? ''}\n`);
 }
 
 async function shot(name) {

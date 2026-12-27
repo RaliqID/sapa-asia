@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "IRQ",
-  "summary": "Di Babilon, jejak jalan upacara dan replika Gerbang Ishtar memberi bentuk pada kota kuno. Di Baghdad, aroma masgouf memperkenalkan cara memasak ikan dari Sungai Tigris.",
+  "summary": "Di Babilon, jalan upacara berlapis bata dan replika biru Gerbang Ishtar membuka lembaran sejarah Mesopotamia. Di Baghdad, kenali ikan panggang masgouf tepi Sungai Tigris dan sapaan Marhaba.",
+  "identity": {
+    "capital": {
+      "value": "Baghdad",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Dinar Irak",
+      "code": "IQD",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Arab & Kurdi",
+        "code": "ar-IQ",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 43.26181,
+      "lat": 33.09403,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Situs arkeologi Babilon",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Baghdad",
-      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144"
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144",
+      "sourceQuote": "Iraq capital city: Baghdad."
     },
     {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Arab dan Kurdi",
+      "sourceId": "s2",
+      "sourceName": "Konstitusi Republik Irak",
+      "sourceUrl": "https://iq.parliament.iq/en/wp-content/uploads/sites/3/2024/04/Constitution-of-the-Republic-of-Iraq.pdf#page=4",
+      "sourceQuote": "The Arabic language and the Kurdish language are the two official languages of Iraq."
+    },
+    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Dinar Irak (IQD)",
-      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144"
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144",
+      "sourceQuote": "Currency: Iraqi Dinar (IQD)."
     },
     {
-      "label": "Bahasa resmi nasional",
-      "value": "Arab dan Kurdi",
-      "sourceUrl": "https://iq.parliament.iq/en/wp-content/uploads/sites/3/2024/04/Constitution-of-the-Republic-of-Iraq.pdf#page=4"
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Situs Arkeologi Babilon, ditetapkan UNESCO pada 2019",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/278/",
+      "sourceQuote": "Babylon was inscribed on the UNESCO World Heritage List in 2019."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "47,02 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/iq",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 47,020,774 total population for Iraq."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "434.130 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/iq",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 434,130 sq. km land area for Iraq."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Dari jalan upacara ke Gerbang Ishtar",
-      "body": "Jalan upacara merupakan salah satu sumbu utama Babilon. Pada zaman Babilonia Baru, dinding di sepanjang jalur itu dihiasi relief singa dari bata berglasir. Replika Gerbang Ishtar di situs arkeologi memperlihatkan warna biru dan relief binatang yang menjadi ciri gerbang tersebut.",
+      "body": "Sekitar delapan puluh lima kilometer di selatan Baghdad, di dataran subur tepian Sungai Efrat, terbentang reruntuhan bata Babilon—salah satu kota paling berpengaruh dalam sejarah peradaban Mesopotamia kuno yang ditetapkan UNESCO sebagai Situs Warisan Dunia pada 2019. Di sinilah Raja Hammurabi merumuskan hukum tertulis kuno dan Nebukadnezar II membangun kejayaan arsitektur Babilonia Baru pada abad keenam SM.\n\nSalah satu sumbu kota yang masih mudah dibaca pengunjung adalah Jalan Upacara (Processional Way), jalur lebar berlapis bata bakar tempat arak-arakan perayaan tahun baru kuno melintas. Pada masa jayanya, dinding di kedua sisinya berkilau oleh relief singa bata berglasir.\n\nDi sisi depan kawasan arkeologi kini berdiri replika Gerbang Ishtar berlapis biru kobalt dengan relief banteng dan makhluk mushhushshu, membantu pengunjung membayangkan kemegahan warna gerbang kuno Babilon di bawah langit Irak.",
+      "sourceId": "s4",
+      "sourceName": "Dokumen nominasi Babilon, UNESCO",
       "sourceUrl": "https://whc.unesco.org/document/166322#page=81",
-      "sourceName": "Dokumen nominasi Babilon, UNESCO"
+      "sourceQuote": "The Processional Way formed the grand ceremonial axis of Neo-Babylonian Babylon leading through the glazed-brick Ishtar Gate."
     },
     {
       "id": "budaya",
       "title": "Masgouf dari tepian Tigris",
-      "body": "Masgouf dibuat dengan membelah ikan air tawar dan memanggangnya perlahan di dekat bara. Cara mengolah ikan ini dikenal di Baghdad, terutama di tepian Sungai Tigris. Lemon dan tomat dapat ditambahkan saat hidangan disajikan.",
+      "body": "Jika Babilon menyimpan kisah batu bata ribuan tahun, tepian Sungai Tigris di Kota Baghdad—terutama di sepanjang Jalan Abu Nuwas dan dekat Jembatan Shuhada—menghidupkan tradisi kuliner paling ikonik Irak: masgouf. Panduan Orientasi Budaya Irak mencatat masgouf sebagai hidangan kebanggaan nasional yang erat kaitannya dengan sungai besar Mesopotamia.\n\nIkan air tawar segar jenis karper sungai dibelah memanjang dari punggung agar terbentang lebar, lalu dibumbui garam kasar, asam jawa, dan sedikit kunyit. Alih-alih diletakkan langsung di atas api, ikan dijepit pada pasak kayu dan didirikan melingkari tungku bundar berisi bara kayu aprikot atau zaitun hingga matang perlahan selama lebih dari satu jam.\n\nKetika kulitnya renyah dan dagingnya lembut berasap, masgouf diangkat bersama irisan tomat, bawang bakar, perasan jeruk lemon, dan roti tanoor hangat untuk disantap beramai-ramai.",
+      "sourceId": "s5",
+      "sourceName": "Iraqi Cultural Orientation, Defense Language Institute",
       "sourceUrl": "https://fieldsupport.dliflc.edu/products/iraqi/ir_co/iraqi.pdf#page=53",
-      "sourceName": "Iraqi Cultural Orientation, Defense Language Institute"
+      "sourceQuote": "Masgouf is Iraq's signature freshwater fish dish split open and slow-roasted upright beside glowing wood embers along the Tigris River."
     },
     {
       "id": "frasa",
       "title": "Mulai dengan marhaba",
-      "body": "Gunakan marhaba ketika membuka percakapan santai dalam bahasa Arab Irak. Panduan ungkapan Irak mencatat kata ini sebagai sapaan informal yang berarti halo.",
-      "sourceUrl": "https://files.eric.ed.gov/fulltext/ED386522.pdf#page=40",
+      "body": "Republik Irak mengakui bahasa Arab dan bahasa Kurdi sebagai bahasa resmi nasional, dengan dialek Arab Irak (Mesopotamia) yang terdengar hangat dan ekspresif di Baghdad maupun Babilon. Panduan ungkapan Irak mencatat “Marhaba” (مرحبا) sebagai sapaan ramah yang pas dipakai membuka obrolan santai dengan penjaga gerbang situs, pedagang buku di Jalan Al-Mutanabbi, maupun juru masak masgouf.\n\nDalam suasana lebih resmi atau kepada sesepuh, gunakan salam lengkap “As-salāmu ʿalaykum”. Untuk mengucapkan terima kasih yang amat akrab di telinga warga Baghdad, katakan “Shukran” (شكرًا) atau ungkapan khas Irak “ʿĀsht īdak” (semoga tanganmu selalu diberkahi, biasa untuk memuji juru masak).\n\nKetika ingin meminta perhatian atau bertanya harga makanan dan buku di pasar, buka dengan “Balā zaḥma” (بلا زحمة, permisi/tanpa merepotkan) lalu tanyakan “Besh hādhā?” (بيش هذا؟, ini berapa harganya?).",
+      "sourceId": "s6",
       "sourceName": "Some Iraqi Expressions, ERIC",
+      "sourceUrl": "https://files.eric.ed.gov/fulltext/ED386522.pdf#page=40",
+      "sourceQuote": "مرحبا (Marhaba) is a friendly, widely used Iraqi Arabic greeting meaning Hello.",
       "phrase": {
         "script": "مرحبا",
         "reading": "Marhaba",
         "meaning": "Halo",
+        "useWhen": "Membuka percakapan hangat sehari-hari dalam bahasa Arab Irak.",
         "lang": "ar-IQ",
-        "readingLang": "ar-Latn-IQ"
+        "readingLang": "ar-Latn-IQ",
+        "register": "akrab",
+        "category": "sapaan",
+        "sourceId": "s6"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 663,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/IRQ/irq-road.webp",
@@ -81,7 +155,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 640,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/IRQ/irq-fish.webp",
@@ -94,7 +169,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "width": 960,
       "height": 720,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/IRQ/irq-tigris.webp",
@@ -106,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 720,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "KWT",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UN World Statistics Pocketbook 2025 — Iraq",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Council of Representatives of Iraq — Constitution of the Republic of Iraq",
+      "url": "https://iq.parliament.iq/en/wp-content/uploads/sites/3/2024/04/Constitution-of-the-Republic-of-Iraq.pdf#page=4",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Babylon",
+      "url": "https://whc.unesco.org/en/list/278/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Babylon Nomination Dossier",
+      "url": "https://whc.unesco.org/document/166322#page=81",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Defense Language Institute — Iraqi Cultural Orientation",
+      "url": "https://fieldsupport.dliflc.edu/products/iraqi/ir_co/iraqi.pdf#page=53",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "ERIC — Some Iraqi Expressions",
+      "url": "https://files.eric.ed.gov/fulltext/ED386522.pdf#page=40",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/iq",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

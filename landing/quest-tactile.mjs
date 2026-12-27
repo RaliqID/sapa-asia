@@ -49,7 +49,7 @@ export function bindSwipeCard(cardEl, { onChoose, disabled = false } = {}) {
     startY = event.clientY;
     dx = 0;
     lockedAxis = null;
-    try { cardEl.setPointerCapture(pointerId); } catch {}
+    try { cardEl.setPointerCapture(pointerId); } catch { /* pointer capture optional on synthetic events */ }
   });
 
   cardEl.addEventListener('pointermove', event => {
@@ -70,7 +70,7 @@ export function bindSwipeCard(cardEl, { onChoose, disabled = false } = {}) {
   const finishDrag = event => {
     if (!dragging || event.pointerId !== pointerId) return;
     dragging = false;
-    try { cardEl.releasePointerCapture(pointerId); } catch {}
+    try { cardEl.releasePointerCapture(pointerId); } catch { /* pointer may already be released */ }
     pointerId = null;
     const finalDx = dx;
     dx = 0;

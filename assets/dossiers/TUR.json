@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "TUR",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Cambridge Dictionary — English-Turkish Hello",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english-turkish/hello",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Historic Areas of Istanbul",
+      "url": "https://whc.unesco.org/en/list/356",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Go Türkiye — Historic Peninsula Guide",
+      "url": "https://goturkiye.com/routes/2-day-itinerary-istanbul-historic-peninsula",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Turkish Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Turkish_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Presidency of Migration Management Türkiye",
+      "url": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Türkiye",
+      "url": "https://data.un.org/legacy/en/iso/tr.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "TUR-tr-01",
+      "script": "Merhaba",
+      "reading": "Merhaba",
+      "meaning": "Halo",
+      "useWhen": "Menyapa pedagang, petugas feri, atau warga sebelum bertanya di Turki.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Merhaba = Hello."
+    },
+    {
+      "id": "TUR-tr-02",
+      "script": "Günaydın",
+      "reading": "Gü-nay-dın",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa pemilik kedai simit atau staf penginapan pada pagi hari.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Günaydın = Good morning."
+    },
+    {
+      "id": "TUR-tr-03",
+      "script": "Teşekkür ederim",
+      "reading": "Te-shek-kür e-de-rim",
+      "meaning": "Terima kasih",
+      "useWhen": "Mengucapkan terima kasih sopan setelah dibantu atau disuguhi teh.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d4",
+      "sourceQuote": "Teşekkür ederim = Thank you."
+    },
+    {
+      "id": "TUR-tr-04",
+      "script": "Affedersiniz",
+      "reading": "Af-fe-der-si-niz",
+      "meaning": "Permisi atau mohon maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Affedersiniz = Excuse me / Sorry."
+    },
+    {
+      "id": "TUR-tr-05",
+      "script": "Kapalıçarşı nerede?",
+      "reading": "Ka-pa-lı-char-shı ne-re-de?",
+      "meaning": "Di mana Grand Bazaar?",
+      "useWhen": "Menanyakan arah menuju pasar tertutup, masjid, atau dermaga feri.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Nerede? = Where is it?"
+    },
+    {
+      "id": "TUR-tr-06",
+      "script": "Bu ne kadar?",
+      "reading": "Bu ne ka-dar?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga keramik Iznik, lokum, atau rempah di bazar.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "Bu ne kadar? = How much is this?"
+    },
+    {
+      "id": "TUR-tr-07",
+      "script": "Lütfen yardım edin!",
+      "reading": "Lüt-fen yar-dım e-din!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan sopan dalam keadaan mendesak.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Yardım edin! = Help!"
+    },
+    {
+      "id": "TUR-tr-08",
+      "script": "Hoşça kalın",
+      "reading": "Hosh-cha ka-lın",
+      "meaning": "Selamat tinggal (sopan)",
+      "useWhen": "Berpamitan kepada tuan rumah atau pedagang yang tetap di tempat.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "Hoşça kalın = Goodbye (stay well)."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "TUR-etq-01",
+      "situation": "Memasuki Masjid Sultan Ahmed dan masjid bersejarah di Istanbul",
+      "do": "Kunjungi di luar waktu salat, lepas sepatu (masukkan ke kantong sepatu), kenakan busana sopan, dan selendang kepala bagi wanita.",
+      "dont": "Berjalan di depan orang yang sedang salat atau menyalakan lampu kilat di ruang ibadah.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Remove shoes, dress modestly with headscarves for women, and avoid visiting during prayer times."
+    },
+    {
+      "id": "TUR-etq-02",
+      "situation": "Berbelanja di Kapalıçarşı (Grand Bazaar)",
+      "do": "Tawar dengan senyum ramah dan santai; menerima secangkir teh apel atau teh hitam tidak mewajibkanmu membeli.",
+      "dont": "Menawar terlalu rendah jika kamu memang tidak berniat membeli barang tersebut.",
+      "category": "uang-tawar",
+      "sourceId": "d3",
+      "sourceQuote": "Friendly bargaining is customary in the Grand Bazaar, and hospitality tea carries no obligation to buy."
+    },
+    {
+      "id": "TUR-etq-03",
+      "situation": "Bertamu ke rumah warga Turki",
+      "do": "Lepaskan sepatu di pintu masuk dan kenakan sandal rumah (terlik) yang biasanya disediakan tuan rumah.",
+      "dont": "Menginjak karpet rumah memakai sepatu luar atau menolak suguhan teh dengan ketus.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Remove street shoes at the door and accept house slippers and tea warmly."
+    },
+    {
+      "id": "TUR-etq-04",
+      "situation": "Menyapa orang yang lebih tua dan petugas",
+      "do": "Gunakan akhiran hormat “Siz” serta panggil sopan dengan “Bey” (Bapak) atau “Hanım” (Ibu) setelah nama depan.",
+      "dont": "Memanggil orang yang jauh lebih tua hanya dengan nama depan tanpa sapaan hormat.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Use respectful titles Bey and Hanım and polite Siz verb forms with elders."
+    },
+    {
+      "id": "TUR-etq-05",
+      "situation": "Makan di lokanta atau kafe lokal Istanbul",
+      "do": "Ucapkan “Elinize sağlık” (semoga tanganmu sehat) untuk memuji juru masak, dan habiskan roti dengan hormat.",
+      "dont": "Membuang roti sisa ke lantai karena roti sangat dihormati dalam tradisi Turki.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Compliment meals with Elinize sağlık and never discard bread disrespectfully."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Sultanahmet",
+      "script": "Sultanahmet",
+      "reading": "Sul-tan-ah-met",
+      "meaning": "Kawasan inti semenanjung bersejarah Istanbul lokasi Hagia Sophia dan Masjid Biru",
+      "note": "Bagian dari Situs Warisan Dunia UNESCO Istanbul sejak 1985.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Selat Bosporus",
+      "script": "İstanbul Boğazı",
+      "reading": "Bos-po-rus",
+      "meaning": "Selat perairan sempit pemisah benua Eropa dan Asia di tengah Istanbul",
+      "note": "Dilintasi feri penumpang harian seperti jalur Eminönü–Kadıköy.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Menara Galata",
+      "script": "Galata Kulesi",
+      "reading": "Ga-la-ta",
+      "meaning": "Menara pengawas batu abad ke-14 di sisi utara Tanduk Emas",
+      "note": "Titik pandang panorama terbaik menuju siluet kubah Sultanahmet.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Kapalıçarşı",
+      "script": "Kapalıçarşı",
+      "reading": "Ka-pa-lı-char-shı",
+      "meaning": "Grand Bazaar Istanbul, pasar tertutup abad ke-15 dengan ribuan toko",
+      "note": "Namanya secara harfiah berarti 'pasar beratap'.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Ubin Iznik",
+      "script": "İznik çinisi",
+      "reading": "Iz-nik",
+      "meaning": "Keramik lukis tangan warna biru kobalt dan pirus penghias Masjid Sultan Ahmed",
+      "note": "Memberi julukan Masjid Biru bagi Masjid Sultan Ahmed.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Çay",
+      "script": "Çay",
+      "reading": "Chay",
+      "meaning": "Teh hitam seduh panas dalam gelas kaca ramping berbentuk bunga tulip",
+      "note": "Disajikan di dek feri Bosporus, rumah, hingga lorong Grand Bazaar.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Simit",
+      "script": "Simit",
+      "reading": "Si-mit",
+      "meaning": "Roti cincin renyah bertabur biji wijen panggang camilan pagi khas Istanbul",
+      "note": "Nikmat disantap hangat di atas feri bersama segelas çay.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Lira Turki",
+      "script": "Türk lirası",
+      "reading": "Li-ra Tur-ki",
+      "meaning": "Mata uang resmi Republik Turki berkode ISO TRY",
+      "note": "Tercatat dalam panduan resmi pemerintah Türkiye.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Merhaba",
+      "script": "Merhaba",
+      "reading": "Mer-ha-ba",
+      "meaning": "Sapaan baku bahasa Turki bermakna halo untuk segala suasana",
+      "note": "Digunakan sebelum menanyakan arah maupun harga.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Teşekkür ederim",
+      "script": "Teşekkür ederim",
+      "reading": "Te-shek-kür e-de-rim",
+      "meaning": "Ucapan terima kasih sopan dalam bahasa Turki",
+      "note": "Biasa dijawab dengan Rica ederim (sama-sama).",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Affedersiniz",
+      "script": "Affedersiniz",
+      "reading": "Af-fe-der-si-niz",
+      "meaning": "Kata sopan bahasa Turki untuk permisi atau mohon maaf",
+      "note": "Berguna saat menyapa petugas feri atau warga di jalan ramai.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Hoşça kalın",
+      "script": "Hoşça kalın",
+      "reading": "Hosh-cha ka-lın",
+      "meaning": "Salam perpisahan sopan dari tamu yang hendak pergi",
+      "note": "Tuan rumah membalas dengan Güle güle (pergilah dengan senyum).",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "TUR.listen.01",
+        "script": "Merhaba",
+        "reading": "Merhaba",
+        "meaning": "Halo",
+        "lang": "tr",
+        "prompt": "Manakah ungkapan untuk “Halo” (Menyapa pedagang, petugas feri, atau warga sebelum bertanya di Turki)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Merhaba",
+            "reading": "Merhaba"
+          },
+          {
+            "id": "b",
+            "text": "Günaydın",
+            "reading": "Gü-nay-dın"
+          },
+          {
+            "id": "c",
+            "text": "Teşekkür ederim",
+            "reading": "Te-shek-kür e-de-rim"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Merhaba” berarti “Halo” dan dipakai saat menyapa pedagang, petugas feri, atau warga sebelum bertanya di Turki.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TUR.listen.02",
+        "script": "Günaydın",
+        "reading": "Gü-nay-dın",
+        "meaning": "Selamat pagi",
+        "lang": "tr",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa pemilik kedai simit atau staf penginapan pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Teşekkür ederim",
+            "reading": "Te-shek-kür e-de-rim"
+          },
+          {
+            "id": "c",
+            "text": "Affedersiniz",
+            "reading": "Af-fe-der-si-niz"
+          },
+          {
+            "id": "a",
+            "text": "Günaydın",
+            "reading": "Gü-nay-dın"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Gü-nay-dın” berarti “Selamat pagi” dan dipakai saat menyapa pemilik kedai simit atau staf penginapan pada pagi hari.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "TUR.listen.03",
+        "script": "Teşekkür ederim",
+        "reading": "Te-shek-kür e-de-rim",
+        "meaning": "Terima kasih",
+        "lang": "tr",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih sopan setelah dibantu atau disuguhi teh)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Kapalıçarşı nerede?",
+            "reading": "Ka-pa-lı-char-shı ne-re-de?"
+          },
+          {
+            "id": "a",
+            "text": "Teşekkür ederim",
+            "reading": "Te-shek-kür e-de-rim"
+          },
+          {
+            "id": "b",
+            "text": "Affedersiniz",
+            "reading": "Af-fe-der-si-niz"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Te-shek-kür e-de-rim” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih sopan setelah dibantu atau disuguhi teh.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "TUR.listen.04",
+        "script": "Affedersiniz",
+        "reading": "Af-fe-der-si-niz",
+        "meaning": "Permisi atau mohon maaf",
+        "lang": "tr",
+        "prompt": "Manakah ungkapan untuk “Permisi atau mohon maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Affedersiniz",
+            "reading": "Af-fe-der-si-niz"
+          },
+          {
+            "id": "b",
+            "text": "Kapalıçarşı nerede?",
+            "reading": "Ka-pa-lı-char-shı ne-re-de?"
+          },
+          {
+            "id": "c",
+            "text": "Bu ne kadar?",
+            "reading": "Bu ne ka-dar?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Af-fe-der-si-niz” berarti “Permisi atau mohon maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "TUR.listen.05",
+        "script": "Kapalıçarşı nerede?",
+        "reading": "Ka-pa-lı-char-shı ne-re-de?",
+        "meaning": "Di mana Grand Bazaar?",
+        "lang": "tr",
+        "prompt": "Manakah ungkapan untuk “Di mana Grand Bazaar?” (Menanyakan arah menuju pasar tertutup, masjid, atau dermaga feri)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Bu ne kadar?",
+            "reading": "Bu ne ka-dar?"
+          },
+          {
+            "id": "c",
+            "text": "Lütfen yardım edin!",
+            "reading": "Lüt-fen yar-dım e-din!"
+          },
+          {
+            "id": "a",
+            "text": "Kapalıçarşı nerede?",
+            "reading": "Ka-pa-lı-char-shı ne-re-de?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ka-pa-lı-char-shı ne-re-de?” berarti “Di mana Grand Bazaar?” dan dipakai saat menanyakan arah menuju pasar tertutup, masjid, atau dermaga feri.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "TUR.listen.06",
+        "script": "Bu ne kadar?",
+        "reading": "Bu ne ka-dar?",
+        "meaning": "Berapa harga ini?",
+        "lang": "tr",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga keramik Iznik, lokum, atau rempah di bazar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Hoşça kalın",
+            "reading": "Hosh-cha ka-lın"
+          },
+          {
+            "id": "a",
+            "text": "Bu ne kadar?",
+            "reading": "Bu ne ka-dar?"
+          },
+          {
+            "id": "b",
+            "text": "Lütfen yardım edin!",
+            "reading": "Lüt-fen yar-dım e-din!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bu ne ka-dar?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga keramik Iznik, lokum, atau rempah di bazar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "TUR.build.01",
+        "meaning": "Permisi, di mana Grand Bazaar?",
+        "speakText": "Affedersiniz, Kapalıçarşı nerede?",
+        "speakLang": "tr-TR",
+        "answerOrder": [
+          "Affedersiniz,",
+          "Kapalıçarşı",
+          "nerede?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "nerede?",
+            "gloss": "di mana?"
+          },
+          {
+            "id": "t2",
+            "text": "Affedersiniz,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "Kapalıçarşı",
+            "gloss": "Grand Bazaar"
+          }
+        ]
+      },
+      {
+        "id": "TUR.build.02",
+        "meaning": "Halo, berapa harga ini?",
+        "speakText": "Merhaba, bu ne kadar?",
+        "speakLang": "tr-TR",
+        "answerOrder": [
+          "Merhaba,",
+          "bu",
+          "ne kadar?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ne kadar?",
+            "gloss": "berapa harganya?"
+          },
+          {
+            "id": "t2",
+            "text": "Merhaba,",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "bu",
+            "gloss": "ini"
+          }
+        ]
+      },
+      {
+        "id": "TUR.build.03",
+        "meaning": "Terima kasih, selamat tinggal",
+        "speakText": "Teşekkür ederim, hoşça kalın",
+        "speakLang": "tr-TR",
+        "answerOrder": [
+          "Teşekkür",
+          "ederim,",
+          "hoşça kalın"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "hoşça kalın",
+            "gloss": "selamat tinggal"
+          },
+          {
+            "id": "t2",
+            "text": "Teşekkür",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "ederim,",
+            "gloss": "saya sampaikan,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "TUR.dlg.01",
+        "setting": "Pelataran Masjid Sultan Ahmed menuju Kapalıçarşı, Istanbul",
+        "npcName": "Pemandu Semenanjung Tua Istanbul",
+        "lead": "Sapa pemandu di Sultanahmet, patuhi etika Masjid Biru, dan tanyakan arah Grand Bazaar.",
+        "turns": [
+          {
+            "npcLine": "Merhaba! Günaydın! Selamat datang di halaman Masjid Sultan Ahmed.",
+            "hint": "Balas salam dan siapkan etika masuk masjid.",
+            "choices": [
+              {
+                "label": "“Merhaba! Günaydın!” lalu melepas sepatu di pintu dan mengenakan busana sopan.",
+                "correct": true,
+                "npcReply": "Teşekkür ederim! Lihat ubin keramik Iznik biru yang menghiasi dinding dalam kubah."
+              },
+              {
+                "label": "Masuk memakai sepatu sambil menyalakan flash ke arah jamaah salat.",
+                "correct": false,
+                "npcReply": "Lepaskan sepatu, matikan lampu kilat, dan kunjungi di luar waktu salat."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sesudah dari sini, kamu bisa berjalan menanjak ke pasar tertutup abad ke-15.",
+            "hint": "Tanyakan arah Grand Bazaar dalam bahasa Turki.",
+            "choices": [
+              {
+                "label": "“Affedersiniz, Kapalıçarşı nerede?”",
+                "correct": true,
+                "npcReply": "Ikuti jalur trem ke atas bukit selama sepuluh menit hingga gerbang utama."
+              },
+              {
+                "label": "“Bu ne kadar?”",
+                "correct": false,
+                "npcReply": "Gunakan “Kapalıçarşı nerede?” untuk bertanya arah."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menjelajahi lorong Kapalıçarşı!",
+            "hint": "Ucapkan terima kasih dan pamit sopan dalam bahasa Turki.",
+            "choices": [
+              {
+                "label": "“Teşekkür ederim! Hoşça kalın!”",
+                "correct": true,
+                "npcReply": "Rica ederim! Güle güle!"
+              },
+              {
+                "label": "“Lütfen yardım edin!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Teşekkür ederim” dan “Hoşça kalın” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TUR.dlg.02",
+        "setting": "Kedai Keramik Iznik di Lorong Kapalıçarşı",
+        "npcName": "Pedagang Keramik Istanbul",
+        "lead": "Sapa pedagang di Grand Bazaar, terima teh gelas tulip dengan santai, dan tanyakan harga piring Iznik.",
+        "turns": [
+          {
+            "npcLine": "Merhaba! Duduklah dulu, saya pesankan çay hangat dalam gelas tulip sambil melihat keramik.",
+            "hint": "Tanggapi keramahan teh dengan ramah.",
+            "choices": [
+              {
+                "label": "“Merhaba! Teşekkür ederim!” dan nikmati teh hangat tanpa merasa terbebani.",
+                "correct": true,
+                "npcReply": "Ini piring keramik Iznik lukis tangan bermotif bunga tulip khas Utsmani."
+              },
+              {
+                "label": "Khawatir lalu menolak kasar karena mengira minum teh wajib membeli.",
+                "correct": false,
+                "npcReply": "Teh di Kapalıçarşı adalah keramahan murni; terima dengan ramah tanpa tekanan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kamu tertarik dengan piring hias kecil berwarna biru pirus ini?",
+            "hint": "Tanyakan harganya memakai bahasa Turki.",
+            "choices": [
+              {
+                "label": "“Affedersiniz, bu ne kadar?”",
+                "correct": true,
+                "npcReply": "Empat ratus lima puluh lira Turki, sudah dibungkus aman untuk koper."
+              },
+              {
+                "label": "“Kapalıçarşı nerede?”",
+                "correct": false,
+                "npcReply": "Gunakan “Bu ne kadar?” untuk bertanya harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah mampir ke toko kami!",
+            "hint": "Ucapkan terima kasih dan selamat tinggal.",
+            "choices": [
+              {
+                "label": "“Teşekkür ederim! Hoşça kalın!”",
+                "correct": true,
+                "npcReply": "Güle güle!"
+              },
+              {
+                "label": "“Günaydın!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Hoşça kalın” saat pamit dari pemilik toko."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Feri Bosporus Kadıköy",
+        "Menara Galata",
+        "Masjid Sultan Ahmed",
+        "Lorong Kapalıçarşı"
+      ],
+      "steps": [
+        {
+          "id": "TUR.route.01",
+          "prompt": "Pos 1 · Selat perairan apakah di Istanbul yang memisahkan sisi Eropa dan sisi Asia?",
+          "choices": [
+            {
+              "label": "Selat Bosporus.",
+              "correct": true,
+              "reply": "Tepat! Feri jalur Kadıköy menyeberangi selat ini setiap hari."
+            },
+            {
+              "label": "Sungai Yamuna.",
+              "correct": false,
+              "reply": "Istanbul dibelah oleh Selat Bosporus antara Eropa dan Asia."
+            }
+          ]
+        },
+        {
+          "id": "TUR.route.02",
+          "prompt": "Pos 2 · Apa ibu kota administratif Republik Turki?",
+          "choices": [
+            {
+              "label": "Ankara.",
+              "correct": true,
+              "reply": "Benar! Istanbul adalah pusat sejarah terbesar, sedangkan ibu kota resminya Ankara."
+            },
+            {
+              "label": "Istanbul.",
+              "correct": false,
+              "reply": "Ibu kota resmi Turki adalah Ankara, bukan Istanbul."
+            }
+          ]
+        },
+        {
+          "id": "TUR.route.03",
+          "prompt": "Pos 3 · Apa sebutan bahasa Turki untuk pasar tertutup bersejarah Grand Bazaar di semenanjung Istanbul?",
+          "choices": [
+            {
+              "label": "Kapalıçarşı.",
+              "correct": true,
+              "reply": "Benar! Dibangun sejak abad ke-15 dengan puluhan lorong berkubah."
+            },
+            {
+              "label": "Al-Balad.",
+              "correct": false,
+              "reply": "Grand Bazaar disebut Kapalıçarşı dalam bahasa Turki."
+            }
+          ]
+        },
+        {
+          "id": "TUR.route.04",
+          "prompt": "Pos 4 · Sapaan bahasa Turki apakah yang tepat dipakai sebelum bertanya arah kepada warga?",
+          "choices": [
+            {
+              "label": "“Merhaba” atau “Günaydın” di pagi hari.",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Istanbul selesai untuk paspor Turki."
+            },
+            {
+              "label": "“Ne kadar?” langsung tanpa sapaan.",
+              "correct": false,
+              "reply": "Awali percakapan sopan dengan “Merhaba”."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "İSTANBUL",
+      "title": "Turki",
+      "city": "Istanbul & Ankara",
+      "badge": "Turki · Istanbul"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "TUR.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TUR-tr-01"
+      },
+      {
+        "itemId": "TUR.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TUR-tr-02"
+      },
+      {
+        "itemId": "TUR.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TUR-tr-03"
+      },
+      {
+        "itemId": "TUR.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TUR-tr-04"
+      },
+      {
+        "itemId": "TUR.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TUR-tr-05"
+      },
+      {
+        "itemId": "TUR.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TUR-tr-06"
+      },
+      {
+        "itemId": "TUR.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "TUR-tr-07"
+      },
+      {
+        "itemId": "TUR.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "TUR-tr-08"
+      },
+      {
+        "itemId": "TUR.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TUR-tr-01"
+      },
+      {
+        "itemId": "TUR.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TUR-tr-02"
+      },
+      {
+        "itemId": "TUR.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Sultanahmet"
+      },
+      {
+        "itemId": "TUR.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Selat Bosporus"
+      },
+      {
+        "itemId": "TUR.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Menara Galata"
+      },
+      {
+        "itemId": "TUR.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Kapalıçarşı"
+      },
+      {
+        "itemId": "TUR.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Ubin Iznik"
+      },
+      {
+        "itemId": "TUR.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Çay"
+      },
+      {
+        "itemId": "TUR.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Simit"
+      },
+      {
+        "itemId": "TUR.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Lira Turki"
+      },
+      {
+        "itemId": "TUR.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Merhaba"
+      },
+      {
+        "itemId": "TUR.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Teşekkür ederim"
+      },
+      {
+        "itemId": "TUR.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Affedersiniz"
+      },
+      {
+        "itemId": "TUR.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Hoşça kalın"
+      }
+    ]
+  }
+}

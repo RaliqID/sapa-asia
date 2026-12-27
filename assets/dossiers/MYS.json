@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "MYS",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Dewan Bahasa dan Pustaka Malaysia (PRPM)",
+      "url": "https://prpm.dbp.gov.my/Cari1?d=175768&keyword=khabar",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "Tourism Malaysia — Culture and Heritage",
+      "url": "https://www.malaysia.travel/explore/culture-heritage",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO World Heritage Centre — Melaka and George Town",
+      "url": "https://whc.unesco.org/en/list/1223/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Baba & Nyonya Heritage Museum",
+      "url": "https://www.babanyonyamuseum.com/a-house-museum/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Wikivoyage — Malay Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Malay_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Bank Negara Malaysia — Malaysian Currency",
+      "url": "https://www.bnm.gov.my/currency",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "MYS-ms-01",
+      "script": "Apa khabar?",
+      "reading": "a-pa kha-bar",
+      "meaning": "Apa kabar?",
+      "useWhen": "Menyapa kenalan atau membuka obrolan ramah dengan warga lokal.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Hai, apa khabar?"
+    },
+    {
+      "id": "MYS-ms-02",
+      "script": "Selamat pagi",
+      "reading": "se-la-mat pa-gi",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa penjaga kedai, pemandu, atau tamu pada pagi hari.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d5",
+      "sourceQuote": "Good morning: Selamat pagi."
+    },
+    {
+      "id": "MYS-ms-03",
+      "script": "Terima kasih",
+      "reading": "te-ri-ma ka-sih",
+      "meaning": "Terima kasih",
+      "useWhen": "Mengucapkan syukur setelah menerima bantuan atau pesanan.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d5",
+      "sourceQuote": "Thank you: Terima kasih."
+    },
+    {
+      "id": "MYS-ms-04",
+      "script": "Maafkan saya",
+      "reading": "ma-af-kan sa-ya",
+      "meaning": "Maafkan saya",
+      "useWhen": "Meminta maaf saat menyela atau melakukan kesalahan kecil.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d5",
+      "sourceQuote": "Excuse me / Sorry: Maafkan saya."
+    },
+    {
+      "id": "MYS-ms-05",
+      "script": "Tumpang tanya, di mana stesen?",
+      "reading": "tum-pang ta-nya, di ma-na ste-sen",
+      "meaning": "Permisi tanya, di mana stasiun?",
+      "useWhen": "Menanyakan lokasi stasiun atau halte secara sopan.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "sopan",
+      "category": "arah",
+      "sourceId": "d5",
+      "sourceQuote": "Tumpang tanya: May I ask / Excuse me."
+    },
+    {
+      "id": "MYS-ms-06",
+      "script": "Berapa harga ini?",
+      "reading": "be-ra-pa har-ga i-ni",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga barang di Jonker Walk atau pasar malam.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d5",
+      "sourceQuote": "How much is this?: Berapa harga ini?"
+    },
+    {
+      "id": "MYS-ms-07",
+      "script": "Tolong saya!",
+      "reading": "to-long sa-ya",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam kondisi darurat.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d5",
+      "sourceQuote": "Help!: Tolong!"
+    },
+    {
+      "id": "MYS-ms-08",
+      "script": "Sama-sama",
+      "reading": "sa-ma sa-ma",
+      "meaning": "Sama-sama",
+      "useWhen": "Membalas ucapan terima kasih dengan ramah.",
+      "lang": "ms",
+      "readingLang": "ms-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d5",
+      "sourceQuote": "You're welcome: Sama-sama."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "MYS-etq-01",
+      "situation": "Menyapa dengan salam Melayu tradisional",
+      "do": "Sentuh ringan kedua telapak tangan lalu bawa tangan kanan ke dada dengan senyum.",
+      "dont": "Memaksa berjabat tangan erat dengan lawan jenis yang memilih memberi salam tanpa kontak.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "A gentle salam handshake followed by touching the chest shows respect in Malaysia."
+    },
+    {
+      "id": "MYS-etq-02",
+      "situation": "Memasuki rumah warga, masjid, atau rumah ibadah",
+      "do": "Lepas alas kaki di pintu masuk dan kenakan pakaian sopan yang menutup bahu serta lutut.",
+      "dont": "Masuk ke ruang salat atau rumah pribadi masih mengenakan sepatu dari luar.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Remove shoes before entering Malaysian homes and places of worship."
+    },
+    {
+      "id": "MYS-etq-03",
+      "situation": "Menyerahkan barang, uang, atau makanan",
+      "do": "Gunakan tangan kanan atau kedua tangan saat menyerahkan pembayaran dan hadiah.",
+      "dont": "Menyerahkan makanan atau uang pembayaran hanya dengan tangan kiri.",
+      "category": "uang-tawar",
+      "sourceId": "d2",
+      "sourceQuote": "Use the right hand when eating, giving, or receiving items."
+    },
+    {
+      "id": "MYS-etq-04",
+      "situation": "Menunjuk arah atau seseorang di ruang publik",
+      "do": "Gunakan ibu jari kanan dengan keempat jari lain terlipat saat menunjuk arah.",
+      "dont": "Menunjuk langsung ke wajah orang lain dengan jari telunjuk.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "Pointing with the right thumb over a closed fist is considered polite."
+    },
+    {
+      "id": "MYS-etq-05",
+      "situation": "Makan di kedai kopi (kopitiam) atau warung lokal",
+      "do": "Gunakan tangan kanan bila bersantap langsung tanpa sendok, dan hormati label halal.",
+      "dont": "Membawa makanan nonhalal ke area makan yang melayani pelanggan Muslim.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Respect halal dining customs across multicultural Malaysian eateries."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Stadthuys",
+      "script": "Stadthuys",
+      "reading": "Stadthuys",
+      "meaning": "Balai kota bersejarah peninggalan Belanda di Melaka",
+      "note": "Berdiri di Dataran Merah sejak abad ke-17.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Selat Melaka",
+      "script": "Selat Melaka",
+      "reading": "Se-lat Me-la-ka",
+      "meaning": "Jalur pelayaran dagang utama antara Asia Timur dan Barat",
+      "note": "Membentuk pertumbuhan kota pelabuhan Melaka dan George Town.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Jonker Walk",
+      "script": "Jalan Hang Jebat",
+      "reading": "Jon-ker Walk",
+      "meaning": "Jalan pasar malam bersejarah di pusat kota lama Melaka",
+      "note": "Ramai kios kuliner dan kerajinan setiap akhir pekan.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Peranakan",
+      "script": "Peranakan",
+      "reading": "Pe-ra-na-kan",
+      "meaning": "Komunitas keturunan perpaduan budaya Tionghoa dan Melayu",
+      "note": "Juga dikenal sebagai Baba dan Nyonya di Melaka.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Baba & Nyonya",
+      "script": "Baba & Nyonya",
+      "reading": "Ba-ba dan Nyo-nya",
+      "meaning": "Sebutan untuk pria dan wanita keturunan Peranakan Melaka",
+      "note": "Rumah keluarga Chan menjadi museum warisan komunitas ini.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Kebaya Nyonya",
+      "script": "Kebaya Nyonya",
+      "reading": "Ke-ba-ya Nyo-nya",
+      "meaning": "Busana sulam tradisional perempuan Peranakan",
+      "note": "Biasanya dipadukan dengan kain sarung batik.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Sumur udara",
+      "script": "Airwell",
+      "reading": "Su-mur u-da-ra",
+      "meaning": "Ruang terbuka di tengah rumah deret untuk cahaya alami",
+      "note": "Menjaga kesejukan bagian dalam rumah toko bersejarah.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Ringgit",
+      "script": "Ringgit Malaysia",
+      "reading": "Ring-git",
+      "meaning": "Satuan mata uang resmi Malaysia berkode MYR",
+      "note": "Diterbitkan oleh Bank Negara Malaysia.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Tumpang tanya",
+      "script": "Tumpang tanya",
+      "reading": "Tum-pang ta-nya",
+      "meaning": "Ungkapan sopan sebelum mengajukan pertanyaan arah",
+      "note": "Lazim diucapkan saat menyapa petugas atau pejalan kaki.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Khabar baik",
+      "script": "Khabar baik",
+      "reading": "Kha-bar ba-ik",
+      "meaning": "Jawaban baku untuk menandakan keadaan baik-baik saja",
+      "note": "Dipakai untuk membalas sapaan Apa khabar?",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Kopitiam",
+      "script": "Kopitiam",
+      "reading": "Ko-pi-tiam",
+      "meaning": "Kedai kopi tradisional tempat warga sarapan dan berbincang",
+      "note": "Menyajikan kopi lokal, roti bakar, dan aneka sarapan.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Sila",
+      "script": "Sila",
+      "reading": "Si-la",
+      "meaning": "Kata sopan bermakna silakan untuk mempersilakan tamu",
+      "note": "Sering terlihat pada papan petunjuk resmi di Malaysia.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "MYS.listen.01",
+        "script": "Apa khabar?",
+        "reading": "a-pa kha-bar",
+        "meaning": "Apa kabar?",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Apa kabar?” (Menyapa kenalan atau membuka obrolan ramah dengan warga lokal)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Apa khabar?",
+            "reading": "a-pa kha-bar"
+          },
+          {
+            "id": "b",
+            "text": "Selamat pagi",
+            "reading": "se-la-mat pa-gi"
+          },
+          {
+            "id": "c",
+            "text": "Terima kasih",
+            "reading": "te-ri-ma ka-sih"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “a-pa kha-bar” berarti “Apa kabar?” dan dipakai saat menyapa kenalan atau membuka obrolan ramah dengan warga lokal.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MYS.listen.02",
+        "script": "Selamat pagi",
+        "reading": "se-la-mat pa-gi",
+        "meaning": "Selamat pagi",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa penjaga kedai, pemandu, atau tamu pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Terima kasih",
+            "reading": "te-ri-ma ka-sih"
+          },
+          {
+            "id": "c",
+            "text": "Maafkan saya",
+            "reading": "ma-af-kan sa-ya"
+          },
+          {
+            "id": "a",
+            "text": "Selamat pagi",
+            "reading": "se-la-mat pa-gi"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “se-la-mat pa-gi” berarti “Selamat pagi” dan dipakai saat menyapa penjaga kedai, pemandu, atau tamu pada pagi hari.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "MYS.listen.03",
+        "script": "Terima kasih",
+        "reading": "te-ri-ma ka-sih",
+        "meaning": "Terima kasih",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan syukur setelah menerima bantuan atau pesanan)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Tumpang tanya, di mana stesen?",
+            "reading": "tum-pang ta-nya, di ma-na ste-sen"
+          },
+          {
+            "id": "a",
+            "text": "Terima kasih",
+            "reading": "te-ri-ma ka-sih"
+          },
+          {
+            "id": "b",
+            "text": "Maafkan saya",
+            "reading": "ma-af-kan sa-ya"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “te-ri-ma ka-sih” berarti “Terima kasih” dan dipakai saat mengucapkan syukur setelah menerima bantuan atau pesanan.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "MYS.listen.04",
+        "script": "Maafkan saya",
+        "reading": "ma-af-kan sa-ya",
+        "meaning": "Maafkan saya",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Maafkan saya” (Meminta maaf saat menyela atau melakukan kesalahan kecil)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Maafkan saya",
+            "reading": "ma-af-kan sa-ya"
+          },
+          {
+            "id": "b",
+            "text": "Tumpang tanya, di mana stesen?",
+            "reading": "tum-pang ta-nya, di ma-na ste-sen"
+          },
+          {
+            "id": "c",
+            "text": "Berapa harga ini?",
+            "reading": "be-ra-pa har-ga i-ni"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “ma-af-kan sa-ya” berarti “Maafkan saya” dan dipakai saat meminta maaf saat menyela atau melakukan kesalahan kecil.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "MYS.listen.05",
+        "script": "Tumpang tanya, di mana stesen?",
+        "reading": "tum-pang ta-nya, di ma-na ste-sen",
+        "meaning": "Permisi tanya, di mana stasiun?",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Permisi tanya, di mana stasiun?” (Menanyakan lokasi stasiun atau halte secara sopan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Berapa harga ini?",
+            "reading": "be-ra-pa har-ga i-ni"
+          },
+          {
+            "id": "c",
+            "text": "Tolong saya!",
+            "reading": "to-long sa-ya"
+          },
+          {
+            "id": "a",
+            "text": "Tumpang tanya, di mana stesen?",
+            "reading": "tum-pang ta-nya, di ma-na ste-sen"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “tum-pang ta-nya, di ma-na ste-sen” berarti “Permisi tanya, di mana stasiun?” dan dipakai saat menanyakan lokasi stasiun atau halte secara sopan.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "MYS.listen.06",
+        "script": "Berapa harga ini?",
+        "reading": "be-ra-pa har-ga i-ni",
+        "meaning": "Berapa harga ini?",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga barang di Jonker Walk atau pasar malam)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Sama-sama",
+            "reading": "sa-ma sa-ma"
+          },
+          {
+            "id": "a",
+            "text": "Berapa harga ini?",
+            "reading": "be-ra-pa har-ga i-ni"
+          },
+          {
+            "id": "b",
+            "text": "Tolong saya!",
+            "reading": "to-long sa-ya"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “be-ra-pa har-ga i-ni” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga barang di Jonker Walk atau pasar malam.",
+        "sourceId": "d5"
+      }
+    ],
+    "build": [
+      {
+        "id": "MYS.build.01",
+        "meaning": "Halo, apa kabar?",
+        "speakText": "Hai, apa khabar?",
+        "speakLang": "ms-MY",
+        "answerOrder": [
+          "Hai,",
+          "apa",
+          "khabar?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "apa",
+            "gloss": "apa"
+          },
+          {
+            "id": "t2",
+            "text": "khabar?",
+            "gloss": "kabar?"
+          },
+          {
+            "id": "t3",
+            "text": "Hai,",
+            "gloss": "Halo,"
+          }
+        ]
+      },
+      {
+        "id": "MYS.build.02",
+        "meaning": "Permisi tanya, di mana stasiun?",
+        "speakText": "Tumpang tanya, di mana stesen?",
+        "speakLang": "ms-MY",
+        "answerOrder": [
+          "Tumpang tanya,",
+          "di mana",
+          "stesen?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "stesen?",
+            "gloss": "stasiun?"
+          },
+          {
+            "id": "t2",
+            "text": "Tumpang tanya,",
+            "gloss": "Permisi tanya,"
+          },
+          {
+            "id": "t3",
+            "text": "di mana",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "MYS.build.03",
+        "meaning": "Berapa harga ini?",
+        "speakText": "Berapa harga ini?",
+        "speakLang": "ms-MY",
+        "answerOrder": [
+          "Berapa",
+          "harga",
+          "ini?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ini?",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "Berapa",
+            "gloss": "berapa"
+          },
+          {
+            "id": "t3",
+            "text": "harga",
+            "gloss": "harga"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "MYS.dlg.01",
+        "setting": "Beranda Baba & Nyonya Heritage Museum, Melaka",
+        "npcName": "Pemandu Museum Melaka",
+        "lead": "Sapa pemandu museum di Jalan Tun Tan Cheng Lock dan tanyakan aturan kunjungan dengan sopan.",
+        "turns": [
+          {
+            "npcLine": "Selamat pagi! Selamat datang ke rumah keluarga Chan.",
+            "hint": "Balas salam pagi dengan ramah.",
+            "choices": [
+              {
+                "label": "“Selamat pagi! Apa khabar? Boleh saya lihat ruang tamunya?”",
+                "correct": true,
+                "npcReply": "Khabar baik! Sila masuk dan perhatikan ukiran kayu di pintu depan."
+              },
+              {
+                "label": "Langsung masuk melewati batas tali tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Maaf, sila ikut laluan pelawat dan sapa petugas terlebih dahulu."
+              }
+            ]
+          },
+          {
+            "npcLine": "Di ruang dalam ada koleksi perabot Peranakan dari abad ke-19.",
+            "hint": "Tanyakan dengan santun menggunakan tumpang tanya.",
+            "choices": [
+              {
+                "label": "“Tumpang tanya, bolehkah saya mengambil gambar di ruangan ini?”",
+                "correct": true,
+                "npcReply": "Terima kasih kerana bertanya. Gambar tanpa kilat hanya dibenarkan di halaman depan."
+              },
+              {
+                "label": "Menyalakan lampu kilat kamera tepat di depan lukisan lama.",
+                "correct": false,
+                "npcReply": "Maaf, lampu kilat dapat merusak koleksi bersejarah kami."
+              }
+            ]
+          },
+          {
+            "npcLine": "Itulah sejarah empat generasi keluarga Baba Nyonya di Melaka.",
+            "hint": "Tutup percakapan dengan ucapan terima kasih.",
+            "choices": [
+              {
+                "label": "“Terima kasih banyak atas penerangannya!”",
+                "correct": true,
+                "npcReply": "Sama-sama! Selamat meneruskan perjalanan ke Sungai Melaka."
+              },
+              {
+                "label": "Pergi tanpa mengucapkan apa pun.",
+                "correct": false,
+                "npcReply": "Mengucapkan “Terima kasih” selalu dihargai sesudah tur selesai."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MYS.dlg.02",
+        "setting": "Kios jajanan di Jonker Walk, Melaka",
+        "npcName": "Penjaga Kios Jonker",
+        "lead": "Pesan camilan lokal di pasar malam Melaka dengan frasa Melayu yang tepat.",
+        "turns": [
+          {
+            "npcLine": "Ya dik, mahu cuba kuih nyonya hari ini?",
+            "hint": "Tanyakan harga barang dengan sopan.",
+            "choices": [
+              {
+                "label": "“Tumpang tanya, berapa harga ini sekotak?”",
+                "correct": true,
+                "npcReply": "Sekotak lapan ringgit sahaja, baru siap pagi tadi."
+              },
+              {
+                "label": "“Cepat bungkus!” tanpa menanyakan harga.",
+                "correct": false,
+                "npcReply": "Sebaiknya tanyakan harga dulu dengan sopan: “Berapa harga ini?”"
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini kotaknya, lapan ringgit ya.",
+            "hint": "Ingat etika tangan saat menyerahkan uang di Malaysia.",
+            "choices": [
+              {
+                "label": "Serahkan uang dengan tangan kanan sambil tersenyum.",
+                "correct": true,
+                "npcReply": "Terima kasih ya! Ini baki wangnya."
+              },
+              {
+                "label": "Ulurkan uang dengan tangan kiri sambil menoleh ke arah lain.",
+                "correct": false,
+                "npcReply": "Di Malaysia, menyerahkan uang dengan tangan kanan dinilai jauh lebih sopan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menikmati kuih nyonya!",
+            "hint": "Balas dengan ucapan penutup yang hangat.",
+            "choices": [
+              {
+                "label": "“Terima kasih banyak, pak cik!”",
+                "correct": true,
+                "npcReply": "Sama-sama! Datang lagi ke Melaka ya."
+              },
+              {
+                "label": "“Maafkan saya.”",
+                "correct": false,
+                "npcReply": "“Maafkan saya” untuk meminta maaf; ucapkan “Terima kasih” setelah menerima pesanan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Dataran Merah (Stadthuys)",
+        "Jembatan Sungai Melaka",
+        "Jalan Tun Tan Cheng Lock",
+        "Jonker Walk"
+      ],
+      "steps": [
+        {
+          "id": "MYS.route.01",
+          "prompt": "Pos 1 · Kamu tiba di Dataran Merah di depan Stadthuys. Ke mana arah menuju sungai bersejarah?",
+          "choices": [
+            {
+              "label": "Turun melewati Christ Church menuju jalur pejalan kaki tepi Sungai Melaka.",
+              "correct": true,
+              "reply": "Tepat! Jalur tepi Sungai Melaka hanya berjarak beberapa langkah dari Dataran Merah."
+            },
+            {
+              "label": "Meninggalkan kawasan kota lama ke jalan raya pinggiran kota.",
+              "correct": false,
+              "reply": "Sungai Melaka mengalir persis di sisi Dataran Merah."
+            }
+          ]
+        },
+        {
+          "id": "MYS.route.02",
+          "prompt": "Pos 2 · Kamu menyeberangi jembatan Sungai Melaka menuju kawasan rumah deret Peranakan. Jalan mana yang kamu tuju?",
+          "choices": [
+            {
+              "label": "Belok menuju Jalan Tun Tan Cheng Lock (Heeren Street) untuk mengunjungi Baba & Nyonya Heritage Museum.",
+              "correct": true,
+              "reply": "Benar! Deretan rumah bersejarah Peranakan berada di sepanjang jalan ini."
+            },
+            {
+              "label": "Kembali ke halte bus tanpa menyeberangi sungai.",
+              "correct": false,
+              "reply": "Kawasan Peranakan berada tepat di seberang jembatan sungai."
+            }
+          ]
+        },
+        {
+          "id": "MYS.route.03",
+          "prompt": "Pos 3 · Sebelum masuk ke museum rumah keluarga Chan, aturan apa yang perlu kamu perhatikan?",
+          "choices": [
+            {
+              "label": "Sapa petugas dengan “Selamat pagi” dan ikuti panduan zona foto.",
+              "correct": true,
+              "reply": "Sikap sopan membuka percakapan yang hangat dengan pemandu lokal."
+            },
+            {
+              "label": "Langsung masuk membawa minuman terbuka ke ruang koleksi.",
+              "correct": false,
+              "reply": "Simpan makanan dan minuman sebelum memasuki rumah museum bersejarah."
+            }
+          ]
+        },
+        {
+          "id": "MYS.route.04",
+          "prompt": "Pos 4 · Menjelang sore kamu melangkah ke jalan paralel di sebelahnya, Jonker Walk. Apa yang kamu ucapkan saat bertanya harga suvenir?",
+          "choices": [
+            {
+              "label": "“Tumpang tanya, berapa harga ini?” lalu bayar dengan tangan kanan.",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi kota pelabuhan Melaka selesai dan siap dicap di paspor."
+            },
+            {
+              "label": "Menunjuk dengan telunjuk ke wajah penjual tanpa menyapa.",
+              "correct": false,
+              "reply": "Hindari menunjuk dengan telunjuk; gunakan sapaan sopan terlebih dulu."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "ملاک",
+      "title": "Malaysia",
+      "city": "Melaka & Kuala Lumpur",
+      "badge": "Malaysia · Melaka"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "MYS.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MYS-ms-01"
+      },
+      {
+        "itemId": "MYS.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MYS-ms-02"
+      },
+      {
+        "itemId": "MYS.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MYS-ms-03"
+      },
+      {
+        "itemId": "MYS.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MYS-ms-04"
+      },
+      {
+        "itemId": "MYS.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MYS-ms-05"
+      },
+      {
+        "itemId": "MYS.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MYS-ms-06"
+      },
+      {
+        "itemId": "MYS.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "MYS-ms-07"
+      },
+      {
+        "itemId": "MYS.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "MYS-ms-08"
+      },
+      {
+        "itemId": "MYS.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MYS-ms-01"
+      },
+      {
+        "itemId": "MYS.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MYS-ms-02"
+      },
+      {
+        "itemId": "MYS.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Stadthuys"
+      },
+      {
+        "itemId": "MYS.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Selat Melaka"
+      },
+      {
+        "itemId": "MYS.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Jonker Walk"
+      },
+      {
+        "itemId": "MYS.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Peranakan"
+      },
+      {
+        "itemId": "MYS.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Baba & Nyonya"
+      },
+      {
+        "itemId": "MYS.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kebaya Nyonya"
+      },
+      {
+        "itemId": "MYS.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Sumur udara"
+      },
+      {
+        "itemId": "MYS.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Ringgit"
+      },
+      {
+        "itemId": "MYS.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Tumpang tanya"
+      },
+      {
+        "itemId": "MYS.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Khabar baik"
+      },
+      {
+        "itemId": "MYS.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Kopitiam"
+      },
+      {
+        "itemId": "MYS.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Sila"
+      }
+    ]
+  }
+}

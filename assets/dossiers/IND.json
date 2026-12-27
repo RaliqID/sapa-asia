@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "IND",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Central Hindi Directorate — Hindi Certificate Course",
+      "url": "https://chdpublication.education.gov.in/ebook/syllabus/Hindi_Certificate_Course-2019/lesson/Hindi%20Certificate%20Course%20Lessons-05-08.pdf#page=5",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Taj Mahal",
+      "url": "https://whc.unesco.org/en/list/252/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Ministry of Culture India — Akshara Craft Catalogue",
+      "url": "https://www.indiaculture.gov.in/sites/default/files/pdf/Sustain_The_Craft_Idiom_16012024.pdf#page=68",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "District Administration Agra — Mehtab Bagh",
+      "url": "https://agra.nic.in/tourist-place/mehtab-bagh/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Wikivoyage — Hindi Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Hindi_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Reserve Bank of India — Currency FAQs",
+      "url": "https://www.rbi.org.in/scripts/FAQView.aspx?Id=136",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "IND-hi-01",
+      "script": "नमस्ते",
+      "reading": "Namaste",
+      "meaning": "Halo atau salam perpisahan",
+      "useWhen": "Menyapa pemandu, tuan rumah, atau berpamitan sopan kapan saja.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "नमस्ते (Namaste) = Polite greeting and farewell."
+    },
+    {
+      "id": "IND-hi-02",
+      "script": "सुप्रभात",
+      "reading": "Suprabhat",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa secara formal pada pagi hari.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d5",
+      "sourceQuote": "सुप्रभात (Suprabhat) = Good morning."
+    },
+    {
+      "id": "IND-hi-03",
+      "script": "धन्यवाद",
+      "reading": "Dhanyavaad",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah dibantu atau mendapat penjelasan.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "धन्यवाद (Dhanyavaad) = Thank you."
+    },
+    {
+      "id": "IND-hi-04",
+      "script": "माफ़ कीजिए",
+      "reading": "Maaf kijiye",
+      "meaning": "Permisi atau mohon maaf",
+      "useWhen": "Meminta perhatian di tempat ramai atau meminta maaf dengan sopan.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d5",
+      "sourceQuote": "माफ़ कीजिए (Maaf kijiye) = Excuse me / Sorry."
+    },
+    {
+      "id": "IND-hi-05",
+      "script": "मेहताब बाग़ कहाँ है?",
+      "reading": "Mehtab Bagh kahan hai?",
+      "meaning": "Di mana Mehtab Bagh?",
+      "useWhen": "Menanyakan arah lokasi tujuan di Agra atau kota lain.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d5",
+      "sourceQuote": "कहाँ है? (Kahan hai?) = Where is it?"
+    },
+    {
+      "id": "IND-hi-06",
+      "script": "यह कितने का है?",
+      "reading": "Yeh kitne ka hai?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga kerajinan marmer, kain, atau makanan di pasar.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d5",
+      "sourceQuote": "यह कितने का है? = How much is this?"
+    },
+    {
+      "id": "IND-hi-07",
+      "script": "कृपया मदद कीजिए!",
+      "reading": "Kripaya madad kijiye!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam keadaan darurat.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d5",
+      "sourceQuote": "कृपया मदद कीजिए = Please help me."
+    },
+    {
+      "id": "IND-hi-08",
+      "script": "फिर मिलेंगे",
+      "reading": "Phir milenge",
+      "meaning": "Sampai bertemu lagi",
+      "useWhen": "Berpamitan hangat kepada teman baru atau perajin lokal.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d5",
+      "sourceQuote": "फिर मिलेंगे (Phir milenge) = We will meet again."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "IND-etq-01",
+      "situation": "Memasuki pelataran marmer Taj Mahal, kuil, atau masjid",
+      "do": "Lepaskan alas kaki atau kenakan penutup sepatu khusus di pelataran marmer serta berpakaian sopan.",
+      "dont": "Menginjak lantai marmer suci dengan sepatu jalanan atau membuat keributan di ruang makam.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Shoe covers or barefoot entry and quiet respect are required on the marble mausoleum platform."
+    },
+    {
+      "id": "IND-etq-02",
+      "situation": "Menyapa tuan rumah, pemandu, atau orang lebih tua",
+      "do": "Rapatkan kedua telapak tangan di depan dada sambil mengangguk ringan dan mengucapkan “Namaste”.",
+      "dont": "Menyentuh kepala orang lain atau menunjuk arca maupun orang dengan kaki.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Namaste with palms pressed together is a respectful greeting avoiding unnecessary contact."
+    },
+    {
+      "id": "IND-etq-03",
+      "situation": "Makan dan menyerahkan barang atau uang",
+      "do": "Gunakan tangan kanan saat menyantap hidangan maupun saat menyerahkan uang kepada penjual.",
+      "dont": "Menggunakan tangan kiri untuk makan bersama atau menyerahkan benda langsung.",
+      "category": "meja-makan",
+      "sourceId": "d5",
+      "sourceQuote": "Eat and pass items or money using the right hand."
+    },
+    {
+      "id": "IND-etq-04",
+      "situation": "Menawar harga di pasar atau bengkel kerajinan",
+      "do": "Tawar dengan sopan dan senyum bila tidak ada label harga tetap, dan hargai kerja manual perajin.",
+      "dont": "Menawar terlalu rendah dengan nada meremehkan hasil karya tangan.",
+      "category": "uang-tawar",
+      "sourceId": "d3",
+      "sourceQuote": "Respect the manual skill of Agra marble craftspeople and bargain politely where customary."
+    },
+    {
+      "id": "IND-etq-05",
+      "situation": "Bertamu ke rumah keluarga di India",
+      "do": "Lepas alas kaki di teras pintu masuk dan nikmati teh rempah masala chai yang ditawarkan.",
+      "dont": "Langsung melangkah masuk memakai sepatu tanpa menanyakan kebiasaan tuan rumah.",
+      "category": "tamu",
+      "sourceId": "d5",
+      "sourceQuote": "Remove footwear at the doorstep when visiting Indian homes."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Taj Mahal",
+      "script": "ताजमहल",
+      "reading": "Taj Ma-hal",
+      "meaning": "Makam marmer putih Mughal abad ke-17 di tepi Sungai Yamuna, Agra",
+      "note": "Ditetapkan UNESCO sebagai Situs Warisan Dunia sejak 1983.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Mehtab Bagh",
+      "script": "मेहताब बाग़",
+      "reading": "Meh-tab Bagh",
+      "meaning": "Taman Cahaya Bulan di seberang Sungai Yamuna sejajar poros Taj Mahal",
+      "note": "Menyajikan sudut pandang lanskap utuh tanpa keramaian berlebih.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Sungai Yamuna",
+      "script": "यमुना नदी",
+      "reading": "Ya-mu-na",
+      "meaning": "Sungai besar di India utara yang memisahkan Taj Mahal dan Mehtab Bagh",
+      "note": "Berperan vital dalam rancangan taman tepi sungai era Mughal.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Charbagh",
+      "script": "चारबाग़",
+      "reading": "Char-bagh",
+      "meaning": "Tata taman klasik Mughal berpola empat kuadran berpotongan kanal air",
+      "note": "Menjadi jalur pandang utama dari gerbang merah ke kubah Taj Mahal.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Parchinkari",
+      "script": "पर्चिनकारी",
+      "reading": "Par-chin-ka-ri",
+      "meaning": "Seni tatah batu semimulia ke dalam permukaan marmer khas Agra",
+      "note": "Membentuk motif flora dan kaligrafi abadi pada panel Taj Mahal.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Marmer Makrana",
+      "script": "मकराना संगमरमर",
+      "reading": "Ma-kra-na",
+      "meaning": "Marmer putih tembus cahaya dari Rajasthan bahan utama Taj Mahal",
+      "note": "Warnanya tampak berubah lembut mengikuti cahaya pagi dan senja.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Benteng Agra",
+      "script": "आगरा का क़िला",
+      "reading": "Ben-teng A-gra",
+      "meaning": "Kompleks istana batu pasir merah Mughal dekat Taj Mahal",
+      "note": "Memiliki Gerbang Amar Singh yang ikonik.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Rupee India",
+      "script": "भारतीय रुपया",
+      "reading": "Ru-pee",
+      "meaning": "Mata uang resmi Republik India berkode INR",
+      "note": "Diterbitkan oleh Reserve Bank of India.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Devanagari",
+      "script": "देवनागरी",
+      "reading": "De-va-na-ga-ri",
+      "meaning": "Sistem aksara garis atas yang digunakan untuk menulis bahasa Hindi",
+      "note": "Setiap kata dihubungkan oleh garis horizontal shirorekha.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Namaste",
+      "script": "नमस्ते",
+      "reading": "Na-mas-te",
+      "meaning": "Sapaan sopan bahasa Hindi untuk menyapa sekaligus berpamitan",
+      "note": "Disertai merapatkan kedua telapak tangan di depan dada.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Dhanyavaad",
+      "script": "धन्यवाद",
+      "reading": "Dhan-ya-vaad",
+      "meaning": "Ucapan terima kasih formal dalam bahasa Hindi",
+      "note": "Shukriya juga lazim dipakai dalam percakapan sehari-hari.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Masala chai",
+      "script": "मसाला चाय",
+      "reading": "Ma-sa-la chai",
+      "meaning": "Teh susu rebus beraroma kapulaga, jahe, dan kayu manis",
+      "note": "Minuman penyambut hangat yang akrab di seluruh India.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "IND.listen.01",
+        "script": "नमस्ते",
+        "reading": "Namaste",
+        "meaning": "Halo atau salam perpisahan",
+        "lang": "hi",
+        "prompt": "Manakah ungkapan untuk “Halo atau salam perpisahan” (Menyapa pemandu, tuan rumah, atau berpamitan sopan kapan saja)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "नमस्ते",
+            "reading": "Namaste"
+          },
+          {
+            "id": "b",
+            "text": "सुप्रभात",
+            "reading": "Suprabhat"
+          },
+          {
+            "id": "c",
+            "text": "धन्यवाद",
+            "reading": "Dhanyavaad"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Namaste” berarti “Halo atau salam perpisahan” dan dipakai saat menyapa pemandu, tuan rumah, atau berpamitan sopan kapan saja.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IND.listen.02",
+        "script": "सुप्रभात",
+        "reading": "Suprabhat",
+        "meaning": "Selamat pagi",
+        "lang": "hi",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa secara formal pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "धन्यवाद",
+            "reading": "Dhanyavaad"
+          },
+          {
+            "id": "c",
+            "text": "माफ़ कीजिए",
+            "reading": "Maaf kijiye"
+          },
+          {
+            "id": "a",
+            "text": "सुप्रभात",
+            "reading": "Suprabhat"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Suprabhat” berarti “Selamat pagi” dan dipakai saat menyapa secara formal pada pagi hari.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "IND.listen.03",
+        "script": "धन्यवाद",
+        "reading": "Dhanyavaad",
+        "meaning": "Terima kasih",
+        "lang": "hi",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah dibantu atau mendapat penjelasan)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "मेहताब बाग़ कहाँ है?",
+            "reading": "Mehtab Bagh kahan hai?"
+          },
+          {
+            "id": "a",
+            "text": "धन्यवाद",
+            "reading": "Dhanyavaad"
+          },
+          {
+            "id": "b",
+            "text": "माफ़ कीजिए",
+            "reading": "Maaf kijiye"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Dhanyavaad” berarti “Terima kasih” dan dipakai saat berterima kasih setelah dibantu atau mendapat penjelasan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IND.listen.04",
+        "script": "माफ़ कीजिए",
+        "reading": "Maaf kijiye",
+        "meaning": "Permisi atau mohon maaf",
+        "lang": "hi",
+        "prompt": "Manakah ungkapan untuk “Permisi atau mohon maaf” (Meminta perhatian di tempat ramai atau meminta maaf dengan sopan)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "माफ़ कीजिए",
+            "reading": "Maaf kijiye"
+          },
+          {
+            "id": "b",
+            "text": "मेहताब बाग़ कहाँ है?",
+            "reading": "Mehtab Bagh kahan hai?"
+          },
+          {
+            "id": "c",
+            "text": "यह कितने का है?",
+            "reading": "Yeh kitne ka hai?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Maaf kijiye” berarti “Permisi atau mohon maaf” dan dipakai saat meminta perhatian di tempat ramai atau meminta maaf dengan sopan.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "IND.listen.05",
+        "script": "मेहताब बाग़ कहाँ है?",
+        "reading": "Mehtab Bagh kahan hai?",
+        "meaning": "Di mana Mehtab Bagh?",
+        "lang": "hi",
+        "prompt": "Manakah ungkapan untuk “Di mana Mehtab Bagh?” (Menanyakan arah lokasi tujuan di Agra atau kota lain)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "यह कितने का है?",
+            "reading": "Yeh kitne ka hai?"
+          },
+          {
+            "id": "c",
+            "text": "कृपया मदद कीजिए!",
+            "reading": "Kripaya madad kijiye!"
+          },
+          {
+            "id": "a",
+            "text": "मेहताब बाग़ कहाँ है?",
+            "reading": "Mehtab Bagh kahan hai?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Mehtab Bagh kahan hai?” berarti “Di mana Mehtab Bagh?” dan dipakai saat menanyakan arah lokasi tujuan di Agra atau kota lain.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "IND.listen.06",
+        "script": "यह कितने का है?",
+        "reading": "Yeh kitne ka hai?",
+        "meaning": "Berapa harga ini?",
+        "lang": "hi",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga kerajinan marmer, kain, atau makanan di pasar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "फिर मिलेंगे",
+            "reading": "Phir milenge"
+          },
+          {
+            "id": "a",
+            "text": "यह कितने का है?",
+            "reading": "Yeh kitne ka hai?"
+          },
+          {
+            "id": "b",
+            "text": "कृपया मदद कीजिए!",
+            "reading": "Kripaya madad kijiye!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Yeh kitne ka hai?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga kerajinan marmer, kain, atau makanan di pasar.",
+        "sourceId": "d5"
+      }
+    ],
+    "build": [
+      {
+        "id": "IND.build.01",
+        "meaning": "Permisi, di mana Mehtab Bagh?",
+        "speakText": "माफ़ कीजिए, मेहताब बाग़ कहाँ है?",
+        "speakLang": "hi-IN",
+        "answerOrder": [
+          "माफ़ कीजिए,",
+          "मेहताब बाग़",
+          "कहाँ है?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "कहाँ है?",
+            "gloss": "di mana?"
+          },
+          {
+            "id": "t2",
+            "text": "माफ़ कीजिए,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "मेहताब बाग़",
+            "gloss": "Mehtab Bagh"
+          }
+        ]
+      },
+      {
+        "id": "IND.build.02",
+        "meaning": "Berapa harga ini?",
+        "speakText": "यह कितने का है?",
+        "speakLang": "hi-IN",
+        "answerOrder": [
+          "यह",
+          "कितने का",
+          "है?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "है?",
+            "gloss": "adalah?"
+          },
+          {
+            "id": "t2",
+            "text": "यह",
+            "gloss": "ini"
+          },
+          {
+            "id": "t3",
+            "text": "कितने का",
+            "gloss": "berapa harganya"
+          }
+        ]
+      },
+      {
+        "id": "IND.build.03",
+        "meaning": "Halo, terima kasih banyak",
+        "speakText": "नमस्ते, बहुत धन्यवाद",
+        "speakLang": "hi-IN",
+        "answerOrder": [
+          "नमस्ते,",
+          "बहुत",
+          "धन्यवाद"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "धन्यवाद",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t2",
+            "text": "नमस्ते,",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "बहुत",
+            "gloss": "banyak"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "IND.dlg.01",
+        "setting": "Bengkel Tatah Marmer Parchinkari, Agra",
+        "npcName": "Perajin Marmer Agra",
+        "lead": "Sapa perajin marmer Agra, pelajari teknik parchinkari, dan tanyakan harga kotak kecil.",
+        "turns": [
+          {
+            "npcLine": "Namaste! Selamat datang di bengkel tatah marmer keluarga kami di Agra.",
+            "hint": "Balas salam Hindi dengan gestur tangan yang tepat.",
+            "choices": [
+              {
+                "label": "Rapatkan telapak tangan di dada dan ucapkan “Namaste! Motif bunganya halus sekali.”",
+                "correct": true,
+                "npcReply": "Dhanyavaad! Ini teknik parchinkari menggunakan batu karneol, jasper, dan malakit."
+              },
+              {
+                "label": "Langsung memotret perajin tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Sapa dulu dengan “Namaste” dan minta izin sebelum memotret."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kotak batu marmer kecil ini membutuhkan lima hari pemotongan batu dengan tangan.",
+            "hint": "Tanyakan harganya memakai bahasa Hindi.",
+            "choices": [
+              {
+                "label": "“Maaf kijiye, yeh kitne ka hai?”",
+                "correct": true,
+                "npcReply": "Seribu dua ratus rupee India untuk satu kotak bertatah batu asli."
+              },
+              {
+                "label": "“Mehtab Bagh kahan hai?”",
+                "correct": false,
+                "npcReply": "Gunakan “Yeh kitne ka hai?” untuk menanyakan harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah mendukung perajin Agra!",
+            "hint": "Bayar dengan tangan kanan, ucapkan terima kasih, dan pamit.",
+            "choices": [
+              {
+                "label": "Serahkan uang dengan tangan kanan lalu ucapkan “Dhanyavaad! Namaste!”",
+                "correct": true,
+                "npcReply": "Phir milenge! Selamat menikmati senja di Mehtab Bagh."
+              },
+              {
+                "label": "Serahkan uang dengan tangan kiri tanpa salam.",
+                "correct": false,
+                "npcReply": "Gunakan tangan kanan dan tutup dengan “Dhanyavaad” atau “Namaste”."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "IND.dlg.02",
+        "setting": "Gerbang Batu Merah Taj Mahal, Agra",
+        "npcName": "Pemandu Situs Agra",
+        "lead": "Ikuti tata krama pelataran marmer Taj Mahal dan tanyakan arah ke Mehtab Bagh.",
+        "turns": [
+          {
+            "npcLine": "Suprabhat! Kita akan naik ke teras marmer putih Taj Mahal.",
+            "hint": "Ingat etika alas kaki di atas pelataran marmer.",
+            "choices": [
+              {
+                "label": "“Suprabhat! Namaste!” lalu mengenakan penutup sepatu yang disediakan petugas.",
+                "correct": true,
+                "npcReply": "Bagus sekali, itu menjaga kilau marmer Makrana tetap bersih."
+              },
+              {
+                "label": "Naik ke pelataran marmer memakai sepatu berdebu tanpa penutup.",
+                "correct": false,
+                "npcReply": "Pengunjung wajib melepas sepatu atau memakai penutup sepatu di teras marmer."
+              }
+            ]
+          },
+          {
+            "npcLine": "Nanti sore, pemandangan paling tenang ada di taman seberang Sungai Yamuna.",
+            "hint": "Tanyakan lokasi taman tersebut dalam bahasa Hindi.",
+            "choices": [
+              {
+                "label": "“Maaf kijiye, Mehtab Bagh kahan hai?”",
+                "correct": true,
+                "npcReply": "Di tepi kiri Sungai Yamuna, lurus sejajar dengan poros tengah Taj Mahal."
+              },
+              {
+                "label": "“Kripaya madad kijiye!”",
+                "correct": false,
+                "npcReply": "Gunakan “Mehtab Bagh kahan hai?” untuk menanyakan letak taman."
+              }
+            ]
+          },
+          {
+            "npcLine": "Semoga foto siluet senja dari seberang sungai berkesan!",
+            "hint": "Ucapkan terima kasih dan sampai jumpa.",
+            "choices": [
+              {
+                "label": "“Dhanyavaad! Phir milenge!”",
+                "correct": true,
+                "npcReply": "Namaste!"
+              },
+              {
+                "label": "“Maaf kijiye!”",
+                "correct": false,
+                "npcReply": "Gunakan “Dhanyavaad” dan “Phir milenge” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gerbang Batu Merah Agra",
+        "Pelataran Marmer Taj Mahal",
+        "Bengkel Parchinkari",
+        "Taman Mehtab Bagh"
+      ],
+      "steps": [
+        {
+          "id": "IND.route.01",
+          "prompt": "Pos 1 · Kamu menyeberangi Sungai Yamuna untuk melihat Taj Mahal dari seberang. Apa nama taman yang sejajar dengan poros bangunannya?",
+          "choices": [
+            {
+              "label": "Mehtab Bagh (Taman Cahaya Bulan).",
+              "correct": true,
+              "reply": "Tepat! Poros taman dirancang sejajar sempurna dengan kubah Taj Mahal."
+            },
+            {
+              "label": "Taman Shalamar.",
+              "correct": false,
+              "reply": "Taman di seberang Sungai Yamuna di Agra bernama Mehtab Bagh."
+            }
+          ]
+        },
+        {
+          "id": "IND.route.02",
+          "prompt": "Pos 2 · Bagaimana motif bunga merah dan gelap pada dinding marmer Taj Mahal dibuat?",
+          "choices": [
+            {
+              "label": "Teknik tatah batu semimulia (parchinkari) ke dalam pahatan marmer.",
+              "correct": true,
+              "reply": "Benar! Katalog Akshara mencatat tradisi ini masih diteruskan perajin Agra."
+            },
+            {
+              "label": "Stiker cetak tahan air.",
+              "correct": false,
+              "reply": "Motifnya dibuat dengan tatah batu semimulia parchinkari."
+            }
+          ]
+        },
+        {
+          "id": "IND.route.03",
+          "prompt": "Pos 3 · Kata Hindi apa yang dapat dipakai baik ketika menyapa maupun saat berpamitan?",
+          "choices": [
+            {
+              "label": "“Namaste” (नमस्ते) disertai merapatkan telapak tangan.",
+              "correct": true,
+              "reply": "Benar! Sapaan ini luwes dan penuh hormat."
+            },
+            {
+              "label": "“Kitne ka hai?”",
+              "correct": false,
+              "reply": "Gunakan “Namaste” untuk salam bertemu sekaligus berpamitan."
+            }
+          ]
+        },
+        {
+          "id": "IND.route.04",
+          "prompt": "Pos 4 · Sebelum menapaki teras marmer Taj Mahal, langkah etika apa yang wajib dilakukan?",
+          "choices": [
+            {
+              "label": "Melepas alas kaki atau mengenakan penutup sepatu resmi.",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Agra selesai untuk paspor India."
+            },
+            {
+              "label": "Menyentuh dan menggores batu hiasnya.",
+              "correct": false,
+              "reply": "Jaga kebersihan marmer dengan penutup sepatu dan tidak merusak tatah batu."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "आगरा",
+      "title": "India",
+      "city": "Agra & New Delhi",
+      "badge": "India · Agra"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "IND.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IND-hi-01"
+      },
+      {
+        "itemId": "IND.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IND-hi-02"
+      },
+      {
+        "itemId": "IND.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IND-hi-03"
+      },
+      {
+        "itemId": "IND.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IND-hi-04"
+      },
+      {
+        "itemId": "IND.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IND-hi-05"
+      },
+      {
+        "itemId": "IND.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IND-hi-06"
+      },
+      {
+        "itemId": "IND.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "IND-hi-07"
+      },
+      {
+        "itemId": "IND.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "IND-hi-08"
+      },
+      {
+        "itemId": "IND.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IND-hi-01"
+      },
+      {
+        "itemId": "IND.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IND-hi-02"
+      },
+      {
+        "itemId": "IND.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Taj Mahal"
+      },
+      {
+        "itemId": "IND.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Mehtab Bagh"
+      },
+      {
+        "itemId": "IND.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Sungai Yamuna"
+      },
+      {
+        "itemId": "IND.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Charbagh"
+      },
+      {
+        "itemId": "IND.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Parchinkari"
+      },
+      {
+        "itemId": "IND.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Marmer Makrana"
+      },
+      {
+        "itemId": "IND.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Benteng Agra"
+      },
+      {
+        "itemId": "IND.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rupee India"
+      },
+      {
+        "itemId": "IND.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Devanagari"
+      },
+      {
+        "itemId": "IND.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Namaste"
+      },
+      {
+        "itemId": "IND.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Dhanyavaad"
+      },
+      {
+        "itemId": "IND.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Masala chai"
+      },
+      {
+        "itemId": "IND.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Parchinkari"
+      }
+    ]
+  }
+}

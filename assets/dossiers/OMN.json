@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "OMN",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Oman Business Guide — S-GE",
+      "url": "https://www.s-ge.com/en/downloads/11677/2025_E_x_x_Website_GatedContent_Text_CT9_EN-Oman-business-guide.pdf#page=8",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Bahla Fort",
+      "url": "https://whc.unesco.org/en/list/433/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Visit Oman — Bahla Destination Guide",
+      "url": "https://visitoman.om/en/destination/bahla-6/bahla",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Foreign Ministry of Oman — Key Facts",
+      "url": "https://www.fm.gov.om/en/about-oman/state/key-facts/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Oman",
+      "url": "https://data.un.org/legacy/en/iso/om.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "OMN-ar-01",
+      "script": "مرحبا",
+      "reading": "Marhaba",
+      "meaning": "Halo",
+      "useWhen": "Membuka percakapan hangat di Pasar Bahla atau bengkel gerabah.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مرحبا (Marhaba) = Hello."
+    },
+    {
+      "id": "OMN-ar-02",
+      "script": "السلام عليكم",
+      "reading": "As-salāmu ʿalaykum",
+      "meaning": "Salam sejahtera untuk Anda",
+      "useWhen": "Menyapa tuan rumah, sesepuh, atau penjaga benteng dengan penuh hormat.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "السلام عليكم = Formal peaceful greeting."
+    },
+    {
+      "id": "OMN-ar-03",
+      "script": "شكرًا",
+      "reading": "Shukran",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah dibantu atau disuguhi kopi kahwa Oman.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d4",
+      "sourceQuote": "شكرًا (Shukran) = Thank you."
+    },
+    {
+      "id": "OMN-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Permisi atau tolong",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau harga di souq.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "OMN-ar-05",
+      "script": "أين القلعة؟",
+      "reading": "Ayna al-qalʿah?",
+      "meaning": "Di mana benteng?",
+      "useWhen": "Menanyakan arah jalan menuju Benteng Bahla atau pasar tua.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "أين القلعة؟ = Where is the fort?"
+    },
+    {
+      "id": "OMN-ar-06",
+      "script": "بكم هذا؟",
+      "reading": "Bikam hādhā?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga kendi gerabah, dupa luban, atau kurma di pasar.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "بكم هذا؟ (Bikam hādhā?) = How much is this?"
+    },
+    {
+      "id": "OMN-ar-07",
+      "script": "ساعدني من فضلك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan sopan dalam situasi mendesak.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "ساعدني من فضلك = Please help me."
+    },
+    {
+      "id": "OMN-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Selamat jalan",
+      "useWhen": "Berpamitan sopan setelah selesai berkunjung.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "OMN-etq-01",
+      "situation": "Menerima jamuan kopi Oman (kahwa) dan kurma di Bahla",
+      "do": "Terima cangkir kecil dengan tangan kanan dan goyangkan ringan ke kiri-kanan apabila sudah cukup.",
+      "dont": "Menerima cangkir dengan tangan kiri atau menolak suguhan pertama tanpa senyum dan terima kasih.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "Accept Omani kahwa and dates with the right hand as a cherished emblem of hospitality."
+    },
+    {
+      "id": "OMN-etq-02",
+      "situation": "Berbusana di pasar Bahla, pedesaan oasis, dan masjid",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut agar menghormati budaya lokal Oman.",
+      "dont": "Memakai pakaian pantai atau terlalu terbuka di perkampungan oasis maupun souq.",
+      "category": "pakaian",
+      "sourceId": "d3",
+      "sourceQuote": "Dress modestly covering shoulders and knees across Omani towns, souqs, and heritage forts."
+    },
+    {
+      "id": "OMN-etq-03",
+      "situation": "Mengunjungi bengkel gerabah Bahla",
+      "do": "Sapa perajin dengan “Marhaba” dan minta izin sebelum memotret tangan atau wajah mereka saat bekerja.",
+      "dont": "Menyentuh gerabah tanah liat basah yang sedang dijemur di halaman bengkel.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Ask permission before photographing Bahla potters and avoid touching drying clay vessels."
+    },
+    {
+      "id": "OMN-etq-04",
+      "situation": "Menawar di pasar tradisional Oman",
+      "do": "Tawar dengan suara tenang, sabar, dan penuh senyum tanpa sikap mendesak.",
+      "dont": "Meninggikan suara atau menunjukkan ketidaksabaran di hadapan pedagang.",
+      "category": "uang-tawar",
+      "sourceId": "d1",
+      "sourceQuote": "Maintain a calm, unhurried, and courteous tone during negotiations in Oman."
+    },
+    {
+      "id": "OMN-etq-05",
+      "situation": "Mengunjungi Masjid Agung Sultan Qaboos atau masjid bersejarah",
+      "do": "Patuhi jam kunjungan publik, lepas alas kaki, dan tutup kepala bagi pengunjung wanita saat masuk ruang ibadah.",
+      "dont": "Berbicara lantang atau memotret jamaah saat salat.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Follow visiting hours, dress modestly, and keep quiet in Omani mosques."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Benteng Bahla",
+      "script": "قلعة بهلاء",
+      "reading": "Ben-teng Bah-la",
+      "meaning": "Benteng bata tanah jemur raksasa di tengah oasis pedalaman Oman",
+      "note": "Situs Warisan Dunia UNESCO sejak 1987.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Banu Nebhan",
+      "script": "بنو نبهان",
+      "reading": "Ba-nu Neb-han",
+      "meaning": "Dinasti sejarah Oman abad ke-12 hingga ke-15 yang menjadikan Bahla ibu kota",
+      "note": "Membangun kemakmuran oasis dan tembok pertahanan Bahla.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Jahlah",
+      "script": "جحلة",
+      "reading": "Jah-lah",
+      "meaning": "Kendi air gerabah berpori buatan Bahla yang mendinginkan air secara alami",
+      "note": "Sangat cocok untuk iklim panas gurun di Semenanjung Arab.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Majmar",
+      "script": "مجمر",
+      "reading": "Maj-mar",
+      "meaning": "Wadah gerabah berhias untuk membakar dupa kemenyan khas Oman",
+      "note": "Dibuat oleh perajin tanah liat di Bahla.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Luban",
+      "script": "لبان",
+      "reading": "Lu-ban",
+      "meaning": "Getah kemenyan harum dari pohon Boswellia komoditas kuno Oman",
+      "note": "Dibakar untuk mengharumkan rumah dan menyambut tamu kehormatan.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Kahwa Oman",
+      "script": "قهوة عمانية",
+      "reading": "Kah-wa O-man",
+      "meaning": "Kopi tradisional Oman beraroma kapulaga dan sedikit air mawar",
+      "note": "Selalu disajikan bersama buah kurma manis.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Aflaj",
+      "script": "الأفلاج",
+      "reading": "Af-laj",
+      "meaning": "Sistem irigasi saluran air gravitasi kuno penyuplai kebun kurma Oman",
+      "note": "Menopang kehidupan oasis Bahla selama berabad-abad.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Rial Oman",
+      "script": "ريال عماني",
+      "reading": "Ri-al O-man",
+      "meaning": "Mata uang resmi Kesultanan Oman dengan kode ISO OMR",
+      "note": "Satu rial terbagi atas 1.000 baisa.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Marhaba",
+      "script": "مرحبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "Sapaan hangat dan ramah pembuka percakapan di pasar Oman",
+      "note": "Bisa dilanjutkan dengan menanyakan kabar secara sopan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكرًا",
+      "reading": "Shuk-ran",
+      "meaning": "Ucapan terima kasih dalam bahasa Arab",
+      "note": "Shukran jazīlan berarti terima kasih banyak.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Law samaḥt",
+      "script": "لو سمحت",
+      "reading": "Law sa-maht",
+      "meaning": "Ungkapan sopan untuk permisi atau tolong sebelum bertanya",
+      "note": "Menjaga kesantunan tutur khas masyarakat Oman.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Maʿa s-salāmah",
+      "script": "مع السلامة",
+      "reading": "Ma-a s-sa-la-mah",
+      "meaning": "Salam perpisahan bermakna semoga selamat sampai tujuan",
+      "note": "Penutup ramah saat meninggalkan pasar atau bengkel gerabah.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "OMN.listen.01",
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Halo",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Halo” (Membuka percakapan hangat di Pasar Bahla atau bengkel gerabah)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "b",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          },
+          {
+            "id": "c",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Marhaba” berarti “Halo” dan dipakai saat membuka percakapan hangat di Pasar Bahla atau bengkel gerabah.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "OMN.listen.02",
+        "script": "السلام عليكم",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "Salam sejahtera untuk Anda",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Salam sejahtera untuk Anda” (Menyapa tuan rumah, sesepuh, atau penjaga benteng dengan penuh hormat)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “As-salāmu ʿalaykum” berarti “Salam sejahtera untuk Anda” dan dipakai saat menyapa tuan rumah, sesepuh, atau penjaga benteng dengan penuh hormat.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "OMN.listen.03",
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah dibantu atau disuguhi kopi kahwa Oman)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "أين القلعة؟",
+            "reading": "Ayna al-qalʿah?"
+          },
+          {
+            "id": "a",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukran” berarti “Terima kasih” dan dipakai saat berterima kasih setelah dibantu atau disuguhi kopi kahwa Oman.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "OMN.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Permisi atau tolong",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Permisi atau tolong” (Meminta perhatian sebelum bertanya arah atau harga di souq)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "أين القلعة؟",
+            "reading": "Ayna al-qalʿah?"
+          },
+          {
+            "id": "c",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Law samaḥt” berarti “Permisi atau tolong” dan dipakai saat meminta perhatian sebelum bertanya arah atau harga di souq.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "OMN.listen.05",
+        "script": "أين القلعة؟",
+        "reading": "Ayna al-qalʿah?",
+        "meaning": "Di mana benteng?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Di mana benteng?” (Menanyakan arah jalan menuju Benteng Bahla atau pasar tua)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "أين القلعة؟",
+            "reading": "Ayna al-qalʿah?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ayna al-qalʿah?” berarti “Di mana benteng?” dan dipakai saat menanyakan arah jalan menuju Benteng Bahla atau pasar tua.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "OMN.listen.06",
+        "script": "بكم هذا؟",
+        "reading": "Bikam hādhā?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga kendi gerabah, dupa luban, atau kurma di pasar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bikam hādhā?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga kendi gerabah, dupa luban, atau kurma di pasar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "OMN.build.01",
+        "meaning": "Permisi, di mana benteng?",
+        "speakText": "لو سمحت، أين القلعة؟",
+        "speakLang": "ar-OM",
+        "answerOrder": [
+          "لو سمحت،",
+          "أين",
+          "القلعة؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "القلعة؟",
+            "gloss": "benteng?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "أين",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "OMN.build.02",
+        "meaning": "Halo, berapa harga ini?",
+        "speakText": "مرحبا، بكم هذا؟",
+        "speakLang": "ar-OM",
+        "answerOrder": [
+          "مرحبا،",
+          "بكم",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "بكم",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "OMN.build.03",
+        "meaning": "Terima kasih, selamat jalan",
+        "speakText": "شكرًا، مع السلامة",
+        "speakLang": "ar-OM",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "selamat jalan"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "banyak,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "OMN.dlg.01",
+        "setting": "Bengkel Gerabah Tanah Liat, Bahla",
+        "npcName": "Perajin Gerabah Bahla",
+        "lead": "Sapa perajin gerabah di Bahla, tanyakan harga pembakar dupa majmar, dan jaga etika bengkel.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! Selamat datang di bengkel gerabah keluarga kami di bawah kebun palem Bahla.",
+            "hint": "Balas salam hangat dan jaga jarak dari gerabah basah.",
+            "choices": [
+              {
+                "label": "“Marhaba! As-salāmu ʿalaykum! Kendi jahlah di rak itu rapi sekali.”",
+                "correct": true,
+                "npcReply": "Wa ʿalaykumu s-salām! Kendi tanah liat ini membuat air tetap sejuk alami."
+              },
+              {
+                "label": "Menekan-nekan tempayan tanah liat basah yang sedang dijemur.",
+                "correct": false,
+                "npcReply": "Hati-hati, jangan menyentuh gerabah yang belum dibakar agar bentuknya tidak rusak."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kami juga membuat majmar kecil untuk membakar kemenyan luban Oman.",
+            "hint": "Tanyakan harganya memakai bahasa Arab.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, bikam hādhā?”",
+                "correct": true,
+                "npcReply": "Empat rial Oman saja untuk satu majmar tanah liat."
+              },
+              {
+                "label": "“Ayna al-qalʿah?”",
+                "correct": false,
+                "npcReply": "Gunakan “Bikam hādhā?” untuk menanyakan harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini bungkusannya, jangan lupa naik ke Benteng Bahla di dekat sini.",
+            "hint": "Ucapkan terima kasih dan salam perpisahan.",
+            "choices": [
+              {
+                "label": "“Shukran jazīlan! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī min faḍlik!”",
+                "correct": false,
+                "npcReply": "Gunakan “Shukran” dan “Maʿa s-salāmah” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "OMN.dlg.02",
+        "setting": "Gerbang Pasar Tua menuju Benteng Bahla",
+        "npcName": "Penjaga Pasar Bahla",
+        "lead": "Tanyakan jalan menuju gerbang Benteng Bahla dan terima jamuan kopi kahwa dengan santun.",
+        "turns": [
+          {
+            "npcLine": "As-salāmu ʿalaykum! Silakan duduk sejenak, cicipi kopi kahwa dan kurma Bahla.",
+            "hint": "Terima dengan tangan kanan dan sapa hangat.",
+            "choices": [
+              {
+                "label": "“Wa ʿalaykumu s-salām! Shukran!” lalu terima cangkir dengan tangan kanan.",
+                "correct": true,
+                "npcReply": "Silakan dinikmati, ini kurma dari kebun oasis Bahla."
+              },
+              {
+                "label": "Mengambil kurma dengan tangan kiri lalu langsung berjalan pergi.",
+                "correct": false,
+                "npcReply": "Gunakan tangan kanan dan hargai jeda keramahan tuan rumah Oman."
+              }
+            ]
+          },
+          {
+            "npcLine": "Setelah istirahat, kamu mau menuju gerbang utama benteng?",
+            "hint": "Tanyakan letak benteng dalam bahasa Arab.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, ayna al-qalʿah?”",
+                "correct": true,
+                "npcReply": "Lurus mengikuti tembok bata tanah dua ratus meter di depan sana."
+              },
+              {
+                "label": "“Bikam hādhā?”",
+                "correct": false,
+                "npcReply": "Gunakan “Ayna al-qalʿah?” untuk menanyakan arah ke benteng."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menikmati pemandangan oasis dari menara benteng!",
+            "hint": "Ucapkan terima kasih dan selamat jalan.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Law samaḥt!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat pamit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Oasis Palem Bahla",
+        "Menara Benteng Bahla",
+        "Bengkel Gerabah Bahla",
+        "Pasar Kemenyan Luban"
+      ],
+      "steps": [
+        {
+          "id": "OMN.route.01",
+          "prompt": "Pos 1 · Bahan bangunan tradisional apakah yang membentuk dinding dan menara Benteng Bahla di atas fondasi batunya?",
+          "choices": [
+            {
+              "label": "Bata tanah jemur tidak dibakar (mudbrick).",
+              "correct": true,
+              "reply": "Tepat! Arsitektur bata tanah Bahla diakui UNESCO sejak 1987."
+            },
+            {
+              "label": "Balok marmer putih.",
+              "correct": false,
+              "reply": "Dinding Benteng Bahla dibangun dari bata tanah jemur di atas dasar batu."
+            }
+          ]
+        },
+        {
+          "id": "OMN.route.02",
+          "prompt": "Pos 2 · Kerajinan tangan khas apakah yang terus hidup di bengkel-bengkel di luar dinding Benteng Bahla?",
+          "choices": [
+            {
+              "label": "Gerabah tanah liat seperti kendi pendingin jahlah dan pembakar dupa majmar.",
+              "correct": true,
+              "reply": "Benar! Bahla adalah pusat kerajinan tembikar bersejarah Oman."
+            },
+            {
+              "label": "Kain sutra tenun mesin.",
+              "correct": false,
+              "reply": "Bahla masyhur sebagai pusat kerajinan gerabah tanah liat."
+            }
+          ]
+        },
+        {
+          "id": "OMN.route.03",
+          "prompt": "Pos 3 · Dinasti sejarah Oman manakah yang menjadikan oasis Bahla sebagai ibu kota mereka?",
+          "choices": [
+            {
+              "label": "Banu Nebhan.",
+              "correct": true,
+              "reply": "Benar! UNESCO mencatat kemakmuran oasis Bahla sejak masa Banu Nebhan."
+            },
+            {
+              "label": "Dinasti Pala.",
+              "correct": false,
+              "reply": "Kemakmuran oasis Bahla erat dengan Dinasti Banu Nebhan."
+            }
+          ]
+        },
+        {
+          "id": "OMN.route.04",
+          "prompt": "Pos 4 · Kata sapaan Arab apakah yang tepat diucapkan sebelum bertanya kepada penjual di Pasar Bahla?",
+          "choices": [
+            {
+              "label": "“Marhaba” (مرحبا) atau “As-salāmu ʿalaykum”.",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Bahla selesai untuk paspor Oman."
+            },
+            {
+              "label": "“Bikam hādhā?” langsung tanpa salam.",
+              "correct": false,
+              "reply": "Buka percakapan terlebih dulu dengan “Marhaba”."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "بهلاء",
+      "title": "Oman",
+      "city": "Bahla & Muscat",
+      "badge": "Oman · Bahla"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "OMN.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "OMN-ar-01"
+      },
+      {
+        "itemId": "OMN.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "OMN-ar-02"
+      },
+      {
+        "itemId": "OMN.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "OMN-ar-03"
+      },
+      {
+        "itemId": "OMN.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "OMN-ar-04"
+      },
+      {
+        "itemId": "OMN.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "OMN-ar-05"
+      },
+      {
+        "itemId": "OMN.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "OMN-ar-06"
+      },
+      {
+        "itemId": "OMN.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "OMN-ar-07"
+      },
+      {
+        "itemId": "OMN.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "OMN-ar-08"
+      },
+      {
+        "itemId": "OMN.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "OMN-ar-01"
+      },
+      {
+        "itemId": "OMN.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "OMN-ar-02"
+      },
+      {
+        "itemId": "OMN.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Benteng Bahla"
+      },
+      {
+        "itemId": "OMN.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Banu Nebhan"
+      },
+      {
+        "itemId": "OMN.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Jahlah"
+      },
+      {
+        "itemId": "OMN.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Majmar"
+      },
+      {
+        "itemId": "OMN.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Luban"
+      },
+      {
+        "itemId": "OMN.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kahwa Oman"
+      },
+      {
+        "itemId": "OMN.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Aflaj"
+      },
+      {
+        "itemId": "OMN.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rial Oman"
+      },
+      {
+        "itemId": "OMN.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhaba"
+      },
+      {
+        "itemId": "OMN.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "OMN.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Law samaḥt"
+      },
+      {
+        "itemId": "OMN.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Maʿa s-salāmah"
+      }
+    ]
+  }
+}

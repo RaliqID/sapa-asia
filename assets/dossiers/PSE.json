@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "PSE",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "An-Najah National University — Arabic Guidebook 2022",
+      "url": "https://www-cdn.najah.edu/media/filer_public/1f/89/1f89463b-6b57-4eec-bbd6-8011c2dc89cc/guidebook_2022.pdf#page=10",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Ancient Jericho / Tell es-Sultan",
+      "url": "https://whc.unesco.org/en/list/1687",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Art of Embroidery in Palestine",
+      "url": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722?RL=01722",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "The Metropolitan Museum of Art — Tatreez in Time",
+      "url": "https://www.metmuseum.org/de/perspectives/tatreez-in-time",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Palestinian Basic Law",
+      "url": "https://tscc.pna.ps/en/pages?id=palestinian_basic_law",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — State of Palestine",
+      "url": "https://data.un.org/legacy/en/iso/ps.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "PSE-ar-01",
+      "script": "شكراً",
+      "reading": "Shukran",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah dijelaskan motif tatreez atau peta situs.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شكراً (Shukran) = Thank you."
+    },
+    {
+      "id": "PSE-ar-02",
+      "script": "مرحبا",
+      "reading": "Marhaba",
+      "meaning": "Halo",
+      "useWhen": "Menyapa pedagang, perajin sulam, atau warga dengan ramah.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مرحبا (Marhaba) = Hello."
+    },
+    {
+      "id": "PSE-ar-03",
+      "script": "أهلاً وسهلاً",
+      "reading": "Ahlan wa sahlan",
+      "meaning": "Selamat datang",
+      "useWhen": "Menyambut tamu atau membalas sambutan hangat tuan rumah.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "أهلاً وسهلاً (Ahlan wa sahlan) = Welcome."
+    },
+    {
+      "id": "PSE-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Permisi atau tolong",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau harga di pasar.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "PSE-ar-05",
+      "script": "وين السوق؟",
+      "reading": "Weyn es-sūq?",
+      "meaning": "Di mana pasar?",
+      "useWhen": "Menanyakan jalan menuju pasar tua, mata air, atau pusat kerajinan.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "وين (Weyn) = Where in Levantine Arabic."
+    },
+    {
+      "id": "PSE-ar-06",
+      "script": "قديش هادا؟",
+      "reading": "Addēsh hāda?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga sulaman tatreez, minyak zaitun, atau makanan.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "قديش هادا؟ (Addēsh hāda?) = How much is this?"
+    },
+    {
+      "id": "PSE-ar-07",
+      "script": "ساعدني لو سمحت!",
+      "reading": "Sāʿidnī law samaḥt!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam keadaan darurat.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "ساعدني لو سمحت = Please help me."
+    },
+    {
+      "id": "PSE-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Selamat jalan",
+      "useWhen": "Berpamitan sopan setelah selesai berkunjung atau belajar sulam.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "PSE-etq-01",
+      "situation": "Menyambut jamuan teh daun sage (maramiya) atau kopi kapulaga",
+      "do": "Terima gelas dengan tangan kanan, nikmati dengan santai, dan ucapkan “Shukran” dengan senyum tulus.",
+      "dont": "Menolak keramahan tuan rumah secara dingin atau terburu-buru pergi tanpa menyapa.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Accept Palestinian tea with sage or Arabic coffee warmly using the right hand."
+    },
+    {
+      "id": "PSE-etq-02",
+      "situation": "Mengunjungi koperasi perempuan perajin sulam tatreez",
+      "do": "Hargai ketekunan sulaman tangan yang memakan waktu mingguan dan minta izin sebelum memotret perajin.",
+      "dont": "Menawar terlalu rendah hingga meremehkan nilai seni warisan tangan.",
+      "category": "uang-tawar",
+      "sourceId": "d3",
+      "sourceQuote": "Value the intensive handcraft behind Palestinian tatreez embroidery and ask consent before photographing artisans."
+    },
+    {
+      "id": "PSE-etq-03",
+      "situation": "Berbusana di situs warisan sejarah, kota tua, dan rumah ibadah",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut serta patuhi aturan di masjid maupun gereja bersejarah.",
+      "dont": "Berpakaian terlalu terbuka saat berkunjung ke kawasan keagamaan atau desa tradisional.",
+      "category": "ibadah",
+      "sourceId": "d1",
+      "sourceQuote": "Modest dress is expected at religious landmarks and historic neighborhoods."
+    },
+    {
+      "id": "PSE-etq-04",
+      "situation": "Mengunjungi gundukan arkeologi Tell es-Sultan di Yerikho",
+      "do": "Berjalan di jalur kayu dan pagar pengaman resmi agar dinding bata lumpur ribuan tahun tidak tergerus.",
+      "dont": "Menginjak parit penggalian kuno atau memungut fragmen tembikar.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Stay on designated walkways at Tell es-Sultan to protect fragile Neolithic and Bronze Age earth structures."
+    },
+    {
+      "id": "PSE-etq-05",
+      "situation": "Berbagi meja makan bersama keluarga atau warga setempat",
+      "do": "Gunakan tangan kanan saat menyantap roti pipih, minyak zaitun, dan hidangan utama maqluba.",
+      "dont": "Memulai makan sebelum tuan rumah mempersilakan atau menyisakan roti di lantai.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "Wait for the host's invitation and eat using the right hand with respect for bread."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Tell es-Sultan",
+      "script": "تل السلطان",
+      "reading": "Tell es-Sul-tan",
+      "meaning": "Gundukan arkeologi Yerikho Kuno yang dihuni sejak zaman Neolitik",
+      "note": "Ditetapkan UNESCO sebagai Situs Warisan Dunia pada 2023.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "‘Ain es-Sultan",
+      "script": "عين السلطان",
+      "reading": "Ain es-Sul-tan",
+      "meaning": "Mata air tawar alami di samping Tell es-Sultan penopang oasis Yerikho",
+      "note": "Mengaliri permukiman manusia selama ribuan tahun.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Tatreez",
+      "script": "تطريز",
+      "reading": "Ta-treez",
+      "meaning": "Seni sulam tusuk silang tradisional Palestina dengan motif regional khas",
+      "note": "Diakui UNESCO sebagai Warisan Budaya Takbenda pada 2021.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Thob",
+      "script": "ثوب",
+      "reading": "Thob",
+      "meaning": "Busana panjang tradisional wanita Palestina berhias panel sulam tatreez",
+      "note": "Warna dan motifnya mencerminkan asal kota atau desa pemakainya.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Qabbeh",
+      "script": "قبة",
+      "reading": "Qab-beh",
+      "meaning": "Panel persegi bersulam paling rapat di bagian dada busana thob",
+      "note": "Menjadi pusat perhatian artistik pada thob kawasan Betlehem.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Tahriri",
+      "script": "تحريري",
+      "reading": "Tah-ri-ri",
+      "meaning": "Teknik sulam benang kord metalik emas dan perak khas kawasan Betlehem",
+      "note": "Tampak istimewa pada thob al-malek bersejarah abad ke-19.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Lembah Yordan",
+      "script": "غور الأردن",
+      "reading": "Lem-bah Yor-dan",
+      "meaning": "Lembah subur di bawah permukaan laut tempat oasis Yerikho berada",
+      "note": "Beriklim hangat sepanjang tahun sehingga kaya kurma dan buah.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Maramiya",
+      "script": "مريمية",
+      "reading": "Ma-ra-mi-ya",
+      "meaning": "Teh hitam hangat beraroma daun sage khas jamuan Palestina",
+      "note": "Disajikan hangat untuk menyambut tamu yang baru tiba.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكراً",
+      "reading": "Shuk-ran",
+      "meaning": "Ucapan terima kasih sopan dalam bahasa Arab",
+      "note": "Tercatat dalam panduan bahasa Universitas Nasional An-Najah.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Marhaba",
+      "script": "مرحبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "Sapaan hangat sehari-hari bermakna halo",
+      "note": "Umum diucapkan saat menyapa warga atau perajin lokal.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Ahlan wa sahlan",
+      "script": "أهلاً وسهلاً",
+      "reading": "Ah-lan wa sah-lan",
+      "meaning": "Ucapan selamat datang penuh kehangatan kepada tamu",
+      "note": "Mencerminkan tradisi keramahan kuat masyarakat Palestina.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Maqluba",
+      "script": "مقلوبة",
+      "reading": "Maq-lu-ba",
+      "meaning": "Hidangan nasi rempah, sayur, dan daging yang dibalik dari panci saat saji",
+      "note": "Namanya secara harfiah berarti 'terbalik' dan disantap bersama.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "PSE.listen.01",
+        "script": "شكراً",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar-PS",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah dijelaskan motif tatreez atau peta situs)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "شكراً",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "c",
+            "text": "أهلاً وسهلاً",
+            "reading": "Ahlan wa sahlan"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukran” berarti “Terima kasih” dan dipakai saat berterima kasih setelah dijelaskan motif tatreez atau peta situs.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PSE.listen.02",
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Halo",
+        "lang": "ar-PS",
+        "prompt": "Manakah ungkapan untuk “Halo” (Menyapa pedagang, perajin sulam, atau warga dengan ramah)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "أهلاً وسهلاً",
+            "reading": "Ahlan wa sahlan"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Marhaba” berarti “Halo” dan dipakai saat menyapa pedagang, perajin sulam, atau warga dengan ramah.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PSE.listen.03",
+        "script": "أهلاً وسهلاً",
+        "reading": "Ahlan wa sahlan",
+        "meaning": "Selamat datang",
+        "lang": "ar-PS",
+        "prompt": "Manakah ungkapan untuk “Selamat datang” (Menyambut tamu atau membalas sambutan hangat tuan rumah)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          },
+          {
+            "id": "a",
+            "text": "أهلاً وسهلاً",
+            "reading": "Ahlan wa sahlan"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ahlan wa sahlan” berarti “Selamat datang” dan dipakai saat menyambut tamu atau membalas sambutan hangat tuan rumah.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PSE.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Permisi atau tolong",
+        "lang": "ar-PS",
+        "prompt": "Manakah ungkapan untuk “Permisi atau tolong” (Meminta perhatian sebelum bertanya arah atau harga di pasar)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          },
+          {
+            "id": "c",
+            "text": "قديش هادا؟",
+            "reading": "Addēsh hāda?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Law samaḥt” berarti “Permisi atau tolong” dan dipakai saat meminta perhatian sebelum bertanya arah atau harga di pasar.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PSE.listen.05",
+        "script": "وين السوق؟",
+        "reading": "Weyn es-sūq?",
+        "meaning": "Di mana pasar?",
+        "lang": "ar-PS",
+        "prompt": "Manakah ungkapan untuk “Di mana pasar?” (Menanyakan jalan menuju pasar tua, mata air, atau pusat kerajinan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "قديش هادا؟",
+            "reading": "Addēsh hāda?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          },
+          {
+            "id": "a",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Weyn es-sūq?” berarti “Di mana pasar?” dan dipakai saat menanyakan jalan menuju pasar tua, mata air, atau pusat kerajinan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PSE.listen.06",
+        "script": "قديش هادا؟",
+        "reading": "Addēsh hāda?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ar-PS",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga sulaman tatreez, minyak zaitun, atau makanan)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "قديش هادا؟",
+            "reading": "Addēsh hāda?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Addēsh hāda?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga sulaman tatreez, minyak zaitun, atau makanan.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "PSE.build.01",
+        "meaning": "Permisi, di mana pasar?",
+        "speakText": "لو سمحت، وين السوق؟",
+        "speakLang": "ar-PS",
+        "answerOrder": [
+          "لو سمحت،",
+          "وين",
+          "السوق؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "السوق؟",
+            "gloss": "pasar?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "PSE.build.02",
+        "meaning": "Halo, berapa harga ini?",
+        "speakText": "مرحبا، قديش هادا؟",
+        "speakLang": "ar-PS",
+        "answerOrder": [
+          "مرحبا،",
+          "قديش",
+          "هادا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هادا؟",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "قديش",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "PSE.build.03",
+        "meaning": "Terima kasih, selamat jalan",
+        "speakText": "شكراً، مع السلامة",
+        "speakLang": "ar-PS",
+        "answerOrder": [
+          "شكراً",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "selamat jalan"
+          },
+          {
+            "id": "t2",
+            "text": "شكراً",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "banyak,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "PSE.dlg.01",
+        "setting": "Koperasi Sulam Tatreez, Betlehem",
+        "npcName": "Perajin Sulam Palestina",
+        "lead": "Sapa perajin sulam tatreez, pelajari panel dada qabbeh, dan ucapkan terima kasih dalam bahasa Arab.",
+        "turns": [
+          {
+            "npcLine": "Ahlan wa sahlan! Marhaba! Mari lihat motif sulam tatreez khas kawasan Betlehem ini.",
+            "hint": "Balas salam dan hargai karya tangan mereka.",
+            "choices": [
+              {
+                "label": "“Marhaba! Panel dada qabbeh dengan sulaman benang emas ini rapi sekali.”",
+                "correct": true,
+                "npcReply": "Shukran! Setiap motif geometris punya cerita daerah yang diwariskan turun-temurun."
+              },
+              {
+                "label": "Memotret perajin tanpa izin sambil menawar sangat rendah.",
+                "correct": false,
+                "npcReply": "Minta izin sebelum memotret dan hargai kerja manual sulam tangan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kami juga menyulam pembatas buku kecil bermotif bintang delapan sudut.",
+            "hint": "Tanyakan harganya memakai dialek Arab Palestina.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, addēsh hāda?”",
+                "correct": true,
+                "npcReply": "Tiga puluh shekel untuk satu pembatas buku bersulam tangan."
+              },
+              {
+                "label": "“Weyn es-sūq?”",
+                "correct": false,
+                "npcReply": "Gunakan “Addēsh hāda?” untuk bertanya harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah mendukung perajin perempuan kami!",
+            "hint": "Ucapkan terima kasih dan selamat jalan.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī law samaḥt!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "PSE.dlg.02",
+        "setting": "Jalur Pengunjung Tell es-Sultan, Yerikho",
+        "npcName": "Pemandu Arkeologi Yerikho",
+        "lead": "Sapa pemandu di Tell es-Sultan dan pelajari peran mata air ‘Ain es-Sultan.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! Kamu sedang berdiri di samping gundukan Tell es-Sultan dari zaman Neolitik.",
+            "hint": "Balas salam dan jaga etika pelestarian situs.",
+            "choices": [
+              {
+                "label": "“Marhaba!” lalu tetap berdiri di atas jalur kayu resmi tanpa menginjak tembok galian.",
+                "correct": true,
+                "npcReply": "Bagus sekali! Di sebelah jalan sana mengalir mata air ‘Ain es-Sultan yang menghidupi oasis ini."
+              },
+              {
+                "label": "Turun masuk ke parit penggalian bata lumpur untuk berfoto dekat.",
+                "correct": false,
+                "npcReply": "Tetap di jalur pengaman resmi agar dinding Neolitik dan Zaman Perunggu terjaga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sesudah dari situs, kamu bisa berjalan menuju pasar kurma di pusat Yerikho.",
+            "hint": "Tanyakan lokasi pasar dalam bahasa Arab.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, weyn es-sūq?”",
+                "correct": true,
+                "npcReply": "Lurus ke arah tenggara sekitar sepuluh menit melewati kebun palem."
+              },
+              {
+                "label": "“Addēsh hāda?”",
+                "correct": false,
+                "npcReply": "Gunakan “Weyn es-sūq?” untuk menanyakan lokasi pasar."
+              }
+            ]
+          },
+          {
+            "npcLine": "Semoga kunjunganmu ke Yerikho berkesan!",
+            "hint": "Ucapkan terima kasih.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Ahlan wa sahlan! Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Law samaḥt.”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” untuk berterima kasih."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Mata Air ‘Ain es-Sultan",
+        "Tembok Tell es-Sultan",
+        "Arsip Penggalian 1930-an",
+        "Galeri Sulam Tatreez"
+      ],
+      "steps": [
+        {
+          "id": "PSE.route.01",
+          "prompt": "Pos 1 · Sumber air alami apakah di samping Tell es-Sultan yang menopang permukiman Yerikho selama ribuan tahun?",
+          "choices": [
+            {
+              "label": "Mata air tawar ‘Ain es-Sultan.",
+              "correct": true,
+              "reply": "Tepat! Mata air inilah yang memungkinkan lahirnya permukiman Neolitik menetap."
+            },
+            {
+              "label": "Danau es pegunungan.",
+              "correct": false,
+              "reply": "Oasis Yerikho dialiri mata air abadi ‘Ain es-Sultan."
+            }
+          ]
+        },
+        {
+          "id": "PSE.route.02",
+          "prompt": "Pos 2 · Apa nama seni sulam tusuk silang tradisional Palestina yang diakui UNESCO pada 2021?",
+          "choices": [
+            {
+              "label": "Tatreez pada pakaian panjang thob.",
+              "correct": true,
+              "reply": "Benar! Motifnya menceritakan asal daerah dan kisah penyulamnya."
+            },
+            {
+              "label": "Kashi kari.",
+              "correct": false,
+              "reply": "Seni sulam tradisional Palestina disebut tatreez."
+            }
+          ]
+        },
+        {
+          "id": "PSE.route.03",
+          "prompt": "Pos 3 · Bagian khusus apakah pada pakaian thob yang dipenuhi sulaman paling rapat di dada?",
+          "choices": [
+            {
+              "label": "Panel dada qabbeh.",
+              "correct": true,
+              "reply": "Benar! Tampak jelas pada thob al-malek kawasan Betlehem di The Met."
+            },
+            {
+              "label": "Roshan.",
+              "correct": false,
+              "reply": "Panel dada bersulam pada thob disebut qabbeh."
+            }
+          ]
+        },
+        {
+          "id": "PSE.route.04",
+          "prompt": "Pos 4 · Kata Arab apakah yang dicatat panduan An-Najah National University untuk mengucapkan terima kasih?",
+          "choices": [
+            {
+              "label": "“Shukran” (شكراً).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Yerikho dan Betlehem selesai untuk paspor Palestina."
+            },
+            {
+              "label": "“Weyn es-sūq?”",
+              "correct": false,
+              "reply": "Gunakan “Shukran” untuk mengucapkan terima kasih."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "أريحا",
+      "title": "Palestina",
+      "city": "Yerikho & Betlehem",
+      "badge": "Palestina · Yerikho"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "PSE.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PSE-ar-01"
+      },
+      {
+        "itemId": "PSE.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PSE-ar-02"
+      },
+      {
+        "itemId": "PSE.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PSE-ar-03"
+      },
+      {
+        "itemId": "PSE.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PSE-ar-04"
+      },
+      {
+        "itemId": "PSE.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PSE-ar-05"
+      },
+      {
+        "itemId": "PSE.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PSE-ar-06"
+      },
+      {
+        "itemId": "PSE.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "PSE-ar-07"
+      },
+      {
+        "itemId": "PSE.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "PSE-ar-08"
+      },
+      {
+        "itemId": "PSE.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PSE-ar-01"
+      },
+      {
+        "itemId": "PSE.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PSE-ar-02"
+      },
+      {
+        "itemId": "PSE.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Tell es-Sultan"
+      },
+      {
+        "itemId": "PSE.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "‘Ain es-Sultan"
+      },
+      {
+        "itemId": "PSE.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Tatreez"
+      },
+      {
+        "itemId": "PSE.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Thob"
+      },
+      {
+        "itemId": "PSE.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Qabbeh"
+      },
+      {
+        "itemId": "PSE.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tahriri"
+      },
+      {
+        "itemId": "PSE.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Lembah Yordan"
+      },
+      {
+        "itemId": "PSE.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Maramiya"
+      },
+      {
+        "itemId": "PSE.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "PSE.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhaba"
+      },
+      {
+        "itemId": "PSE.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Ahlan wa sahlan"
+      },
+      {
+        "itemId": "PSE.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Maqluba"
+      }
+    ]
+  }
+}

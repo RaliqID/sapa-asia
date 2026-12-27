@@ -1,0 +1,936 @@
+{
+  "schemaVersion": 1,
+  "id": "ARE",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "UC Davis — Arabic Without Walls",
+      "url": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Cultural Sites of Al Ain",
+      "url": "https://whc.unesco.org/en/list/1343/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Al-Aflaj Traditional Irrigation System in UAE",
+      "url": "https://ich.unesco.org/en/RL/al-aflaj-traditional-irrigation-network-system-in-the-uae-oral-traditions-knowledge-and-skills-of-construction-maintenance-and-equitable-water-distribution-01577",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Experience Abu Dhabi — Al Ain Oasis",
+      "url": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/free-things-to-do-al-ain",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Official Portal of the UAE Government (u.ae)",
+      "url": "https://u.ae/en/about-the-uae/fact-sheet",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "ARE-ar-01",
+      "script": "شكرًا",
+      "reading": "Shukran",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah ditunjukkan jalur oasis atau dijelaskan saluran falaj.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شكرًا (Shukran) = Thank you."
+    },
+    {
+      "id": "ARE-ar-02",
+      "script": "السلام عليكم",
+      "reading": "As-salāmu ʿalaykum",
+      "meaning": "Salam sejahtera untuk Anda",
+      "useWhen": "Menyapa tuan rumah, petugas oasis, atau sesepuh di UEA.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d6",
+      "sourceQuote": "السلام عليكم = Formal peaceful greeting."
+    },
+    {
+      "id": "ARE-ar-03",
+      "script": "مرحبا",
+      "reading": "Marhaba",
+      "meaning": "Halo",
+      "useWhen": "Menyapa ramah penjaga toko, pemandu, atau teman di Abu Dhabi dan Al Ain.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مرحبا (Marhaba) = Hello."
+    },
+    {
+      "id": "ARE-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Permisi atau tolong",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau harga di pasar.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d6",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "ARE-ar-05",
+      "script": "أين الواحة؟",
+      "reading": "Ayna al-wāḥah?",
+      "meaning": "Di mana oasis?",
+      "useWhen": "Menanyakan jalan menuju Oasis Al Ain atau Benteng Al Jahili.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d6",
+      "sourceQuote": "أين الواحة؟ = Where is the oasis?"
+    },
+    {
+      "id": "ARE-ar-06",
+      "script": "بكم هذا؟",
+      "reading": "Bikam hādhā?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga kurma, kopi gahwa, atau suvenir di pasar.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d6",
+      "sourceQuote": "بكم هذا؟ = How much is this?"
+    },
+    {
+      "id": "ARE-ar-07",
+      "script": "ساعدني من فضلك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam keadaan darurat.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d6",
+      "sourceQuote": "ساعدني من فضلك = Please help me."
+    },
+    {
+      "id": "ARE-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Selamat jalan",
+      "useWhen": "Berpamitan sopan setelah selesai berkunjung.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d6",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "ARE-etq-01",
+      "situation": "Berjalan di jalur Oasis Al Ain dan saluran air falaj",
+      "do": "Tetap di jalur pejalan kaki berpagar dan hargai petak kebun kurma yang masih aktif dikelola petani lokal.",
+      "dont": "Memetik buah kurma dari kebun warga atau membuang benda ke saluran air falaj.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Al Ain Oasis is a working agricultural landscape; keep aflaj channels clean and respect private farm plots."
+    },
+    {
+      "id": "ARE-etq-02",
+      "situation": "Menerima jamuan kopi Emirat (gahwa) dan kurma di majlis",
+      "do": "Terima cangkir kecil dengan tangan kanan dan goyangkan ringan ke kiri-kanan bila sudah cukup.",
+      "dont": "Menerima cangkir dengan tangan kiri atau menyilangkan kaki mengarahkan telapak sepatu ke tamu.",
+      "category": "tamu",
+      "sourceId": "d5",
+      "sourceQuote": "Receive Emirati gahwa and dates with the right hand and tilt the cup gently when finished."
+    },
+    {
+      "id": "ARE-etq-03",
+      "situation": "Mengunjungi Masjid Agung Sheikh Zayed atau masjid setempat",
+      "do": "Kenakan pakaian sopan longgar menutup seluruh lengan dan kaki (plus kerudung bagi wanita), serta jaga ketenangan.",
+      "dont": "Berpose tidak pantas atau mengganggu jamaah saat berfoto di halaman masjid.",
+      "category": "ibadah",
+      "sourceId": "d5",
+      "sourceQuote": "Dress modestly and behave respectfully when visiting mosques across the UAE."
+    },
+    {
+      "id": "ARE-etq-04",
+      "situation": "Memotret warga lokal dan ruang publik",
+      "do": "Minta izin jelas sebelum memotret orang setempat dan patuhi rambu larangan kamera di bangunan pemerintah.",
+      "dont": "Memotret warga atau keluarga lokal tanpa persetujuan mereka.",
+      "category": "foto",
+      "sourceId": "d5",
+      "sourceQuote": "Always obtain consent before photographing local residents in the UAE."
+    },
+    {
+      "id": "ARE-etq-05",
+      "situation": "Berbusana di pasar tradisional dan kawasan bersejarah Al Ain",
+      "do": "Pilih busana sopan menutup bahu dan lutut yang nyaman untuk berjalan di bawah teduhnya oasis.",
+      "dont": "Memakai pakaian pantai di luar area pantai atau kolam renang.",
+      "category": "pakaian",
+      "sourceId": "d5",
+      "sourceQuote": "Wear respectful attire covering shoulders and knees in souqs, forts, and cultural venues."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Oasis Al Ain",
+      "script": "واحة العين",
+      "reading": "Al Ain",
+      "meaning": "Oasis kebun kurma seluas 1.200 hektare di Abu Dhabi warisan UNESCO",
+      "note": "Menaungi lebih dari 147.000 pohon palem kurma yang teduh.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Al-Aflaj",
+      "script": "الأفلاج",
+      "reading": "Al-Af-laj",
+      "meaning": "Sistem jaringan irigasi gravitasi kuno dan aturan pembagian air kebun UEA",
+      "note": "Bentuk tunggalnya falaj; Warisan Budaya Takbenda UNESCO 2020.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Benteng Al Jahili",
+      "script": "قلعة الجاهلي",
+      "reading": "Al Ja-hi-li",
+      "meaning": "Benteng bata tanah bersejarah abad ke-19 di dekat Oasis Al Ain",
+      "note": "Dahulu menjaga sumber air dan petani kurma oasis.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Makam Hafit",
+      "script": "مدافن حفيت",
+      "reading": "Ha-fit",
+      "meaning": "Makam batu kubah Zaman Perunggu di kaki Gunung Jebel Hafeet, Al Ain",
+      "note": "Salah satu komponen Situs Warisan Dunia Al Ain.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Gahwa Emirat",
+      "script": "قهوة إماراتية",
+      "reading": "Gah-wa",
+      "meaning": "Kopi Arab sangrai ringan beraroma kapulaga dan safron penanda keramahan",
+      "note": "Disajikan bersama kurma lokal hasil kebun oasis.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Kurma Khalas",
+      "script": "تمر خلاص",
+      "reading": "Kha-las",
+      "meaning": "Salah satu varietas kurma manis lembut terkenal yang tumbuh di Al Ain",
+      "note": "Bagian dari lebih dari seratus varietas palem di Oasis Al Ain.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Dirham UEA",
+      "script": "درهم إماراتي",
+      "reading": "Dir-ham",
+      "meaning": "Mata uang resmi Uni Emirat Arab dengan kode ISO AED",
+      "note": "Tercatat dalam lembar fakta resmi pemerintah UEA (u.ae).",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكرًا",
+      "reading": "Shuk-ran",
+      "meaning": "Ucapan terima kasih sopan dalam bahasa Arab",
+      "note": "Tercatat dalam bahan ajar UC Davis Arabic Without Walls.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Marhaba",
+      "script": "مرحبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "Sapaan hangat sehari-hari bermakna halo",
+      "note": "Akrab dipakai bersama sapaan Teluk Hala.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Al-wāḥah",
+      "script": "الواحة",
+      "reading": "Al-wa-hah",
+      "meaning": "Kata bahasa Arab yang berarti oasis",
+      "note": "Berguna saat menanyakan arah menuju Oasis Al Ain.",
+      "chapter": "frasa",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Law samaḥt",
+      "script": "لو سمحت",
+      "reading": "Law sa-maht",
+      "meaning": "Ungkapan sopan untuk permisi atau tolong sebelum bertanya",
+      "note": "Membantu membuka percakapan santun dengan petugas.",
+      "chapter": "frasa",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Maʿa s-salāmah",
+      "script": "مع السلامة",
+      "reading": "Ma-a s-sa-la-mah",
+      "meaning": "Salam perpisahan bermakna selamat jalan",
+      "note": "Penutup kunjungan yang santun dan ramah.",
+      "chapter": "frasa",
+      "sourceId": "d6"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "ARE.listen.01",
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah ditunjukkan jalur oasis atau dijelaskan saluran falaj)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          },
+          {
+            "id": "c",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukran” berarti “Terima kasih” dan dipakai saat berterima kasih setelah ditunjukkan jalur oasis atau dijelaskan saluran falaj.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ARE.listen.02",
+        "script": "السلام عليكم",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "Salam sejahtera untuk Anda",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Salam sejahtera untuk Anda” (Menyapa tuan rumah, petugas oasis, atau sesepuh di UEA)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “As-salāmu ʿalaykum” berarti “Salam sejahtera untuk Anda” dan dipakai saat menyapa tuan rumah, petugas oasis, atau sesepuh di UEA.",
+        "sourceId": "d6"
+      },
+      {
+        "id": "ARE.listen.03",
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Halo",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Halo” (Menyapa ramah penjaga toko, pemandu, atau teman di Abu Dhabi dan Al Ain)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "أين الواحة؟",
+            "reading": "Ayna al-wāḥah?"
+          },
+          {
+            "id": "a",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Marhaba” berarti “Halo” dan dipakai saat menyapa ramah penjaga toko, pemandu, atau teman di Abu Dhabi dan Al Ain.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ARE.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Permisi atau tolong",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Permisi atau tolong” (Meminta perhatian sebelum bertanya arah atau harga di pasar)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "أين الواحة؟",
+            "reading": "Ayna al-wāḥah?"
+          },
+          {
+            "id": "c",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Law samaḥt” berarti “Permisi atau tolong” dan dipakai saat meminta perhatian sebelum bertanya arah atau harga di pasar.",
+        "sourceId": "d6"
+      },
+      {
+        "id": "ARE.listen.05",
+        "script": "أين الواحة؟",
+        "reading": "Ayna al-wāḥah?",
+        "meaning": "Di mana oasis?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Di mana oasis?” (Menanyakan jalan menuju Oasis Al Ain atau Benteng Al Jahili)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "أين الواحة؟",
+            "reading": "Ayna al-wāḥah?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ayna al-wāḥah?” berarti “Di mana oasis?” dan dipakai saat menanyakan jalan menuju Oasis Al Ain atau Benteng Al Jahili.",
+        "sourceId": "d6"
+      },
+      {
+        "id": "ARE.listen.06",
+        "script": "بكم هذا؟",
+        "reading": "Bikam hādhā?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga kurma, kopi gahwa, atau suvenir di pasar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bikam hādhā?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga kurma, kopi gahwa, atau suvenir di pasar.",
+        "sourceId": "d6"
+      }
+    ],
+    "build": [
+      {
+        "id": "ARE.build.01",
+        "meaning": "Permisi, di mana oasis?",
+        "speakText": "لو سمحت، أين الواحة؟",
+        "speakLang": "ar-AE",
+        "answerOrder": [
+          "لو سمحت،",
+          "أين",
+          "الواحة؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "الواحة؟",
+            "gloss": "oasis?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "أين",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "ARE.build.02",
+        "meaning": "Halo, berapa harga ini?",
+        "speakText": "مرحبا، بكم هذا؟",
+        "speakLang": "ar-AE",
+        "answerOrder": [
+          "مرحبا،",
+          "بكم",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "بكم",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "ARE.build.03",
+        "meaning": "Terima kasih, selamat jalan",
+        "speakText": "شكرًا، مع السلامة",
+        "speakLang": "ar-AE",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "selamat jalan"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "banyak,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "ARE.dlg.01",
+        "setting": "Jalur Kebun Kurma & Saluran Falaj, Oasis Al Ain",
+        "npcName": "Pemandu Eko-Oasis Al Ain",
+        "lead": "Sapa pemandu di Oasis Al Ain, pahami sistem saluran air falaj, dan ucapkan terima kasih.",
+        "turns": [
+          {
+            "npcLine": "As-salāmu ʿalaykum! Selamat datang di jalur teduh Oasis Al Ain.",
+            "hint": "Balas salam dan tunjukkan kepedulian terhadap kebun petani.",
+            "choices": [
+              {
+                "label": "“Wa ʿalaykumu s-salām! Saluran air falaj di antara pohon palem ini mengalir lancar sekali.”",
+                "correct": true,
+                "npcReply": "Benar, air mengalir dengan gravitasi dan dibagi bergiliran secara adil antarpetak kebun."
+              },
+              {
+                "label": "Melangkah masuk ke kebun warga untuk memetik kurma langsung dari pohon.",
+                "correct": false,
+                "npcReply": "Petak kebun dimiliki petani lokal; tetap berjalan di jalur umum dan jaga saluran bersih."
+              }
+            ]
+          },
+          {
+            "npcLine": "Jika kamu mau menuju gerbang utama atau bertanya letak oasis dari Benteng Al Jahili, bagaimana kalimatnya?",
+            "hint": "Tanyakan lokasi oasis dalam bahasa Arab.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, ayna al-wāḥah?”",
+                "correct": true,
+                "npcReply": "Tepat sekali! Petugas Benteng Al Jahili akan langsung menunjuk gerbang barat oasis."
+              },
+              {
+                "label": "“Bikam hādhā?”",
+                "correct": false,
+                "npcReply": "Gunakan “Ayna al-wāḥah?” untuk bertanya di mana oasis berada."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih telah belajar tentang sistem irigasi aflaj!",
+            "hint": "Ucapkan terima kasih dan selamat jalan.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Afwan! Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī min faḍlik!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ARE.dlg.02",
+        "setting": "Kios Kurma Al Ain dekat Benteng Al Jahili",
+        "npcName": "Penjual Kurma Al Ain",
+        "lead": "Cicipi kurma Khalas lokal, tanyakan harganya, dan ucapkan terima kasih dalam bahasa Arab.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! Mari cicipi kurma Khalas segar dan secangkir gahwa hangat.",
+            "hint": "Terima dengan tangan kanan dan sapa hangat.",
+            "choices": [
+              {
+                "label": "“Marhaba! Shukran!” lalu ambil kurma dan cangkir memakai tangan kanan.",
+                "correct": true,
+                "npcReply": "Kurma ini dipanen langsung dari kebun oasis yang diairi saluran falaj."
+              },
+              {
+                "label": "Mengambil kurma dengan tangan kiri tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Sapa dengan “Marhaba” dan gunakan tangan kanan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kami menyediakan kotak kurma segar untuk oleh-oleh.",
+            "hint": "Tanyakan harganya memakai bahasa Arab.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, bikam hādhā?”",
+                "correct": true,
+                "npcReply": "Empat puluh dirham Uni Emirat Arab untuk satu kotak."
+              },
+              {
+                "label": "“Ayna al-wāḥah?”",
+                "correct": false,
+                "npcReply": "Gunakan “Bikam hādhā?” untuk bertanya harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini kotaknya, selamat menikmati sore di Al Ain!",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Law samaḥt.”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gerbang Oasis Al Ain",
+        "Saluran Gravitasi Falaj",
+        "Kebun Palem Kurma",
+        "Benteng Al Jahili"
+      ],
+      "steps": [
+        {
+          "id": "ARE.route.01",
+          "prompt": "Pos 1 · Apa nama sistem irigasi saluran gravitasi kuno yang mengairi kebun kurma Al Ain dan diakui UNESCO 2020?",
+          "choices": [
+            {
+              "label": "Al-Aflaj (tunggal: falaj).",
+              "correct": true,
+              "reply": "Tepat! Sistem ini menggabungkan rekayasa gravitasi dengan aturan pembagian air yang adil."
+            },
+            {
+              "label": "Tonir.",
+              "correct": false,
+              "reply": "Sistem irigasi tradisional Uni Emirat Arab disebut Al-Aflaj."
+            }
+          ]
+        },
+        {
+          "id": "ARE.route.02",
+          "prompt": "Pos 2 · Apa ibu kota resmi Uni Emirat Arab?",
+          "choices": [
+            {
+              "label": "Abu Dhabi.",
+              "correct": true,
+              "reply": "Benar! Al Ain berada di wilayah Emirat Abu Dhabi."
+            },
+            {
+              "label": "Dubai.",
+              "correct": false,
+              "reply": "Ibu kota resmi Uni Emirat Arab adalah Abu Dhabi."
+            }
+          ]
+        },
+        {
+          "id": "ARE.route.03",
+          "prompt": "Pos 3 · Benteng bata tanah bersejarah abad ke-19 di tepian Oasis Al Ain yang dahulu melindungi petani kurma adalah?",
+          "choices": [
+            {
+              "label": "Benteng Al Jahili.",
+              "correct": true,
+              "reply": "Benar! Kini benteng ini menjadi pusat pameran budaya di Al Ain."
+            },
+            {
+              "label": "Benteng Bahla.",
+              "correct": false,
+              "reply": "Benteng di Al Ain bernama Benteng Al Jahili."
+            }
+          ]
+        },
+        {
+          "id": "ARE.route.04",
+          "prompt": "Pos 4 · Kata Arab apakah yang berarti 'terima kasih' saat seseorang membantumu di oasis?",
+          "choices": [
+            {
+              "label": "“Shukran” (شكرًا).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Oasis Al Ain selesai untuk paspor Uni Emirat Arab."
+            },
+            {
+              "label": "“Ayna al-wāḥah?”",
+              "correct": false,
+              "reply": "Gunakan “Shukran” untuk berterima kasih."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "العين",
+      "title": "Uni Emirat Arab",
+      "city": "Al Ain & Abu Dhabi",
+      "badge": "UEA · Al Ain"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "ARE.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ARE-ar-01"
+      },
+      {
+        "itemId": "ARE.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ARE-ar-02"
+      },
+      {
+        "itemId": "ARE.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ARE-ar-03"
+      },
+      {
+        "itemId": "ARE.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ARE-ar-04"
+      },
+      {
+        "itemId": "ARE.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ARE-ar-05"
+      },
+      {
+        "itemId": "ARE.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ARE-ar-06"
+      },
+      {
+        "itemId": "ARE.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "ARE-ar-07"
+      },
+      {
+        "itemId": "ARE.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "ARE-ar-08"
+      },
+      {
+        "itemId": "ARE.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ARE-ar-01"
+      },
+      {
+        "itemId": "ARE.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ARE-ar-02"
+      },
+      {
+        "itemId": "ARE.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Oasis Al Ain"
+      },
+      {
+        "itemId": "ARE.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Al-Aflaj"
+      },
+      {
+        "itemId": "ARE.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Benteng Al Jahili"
+      },
+      {
+        "itemId": "ARE.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Makam Hafit"
+      },
+      {
+        "itemId": "ARE.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Gahwa Emirat"
+      },
+      {
+        "itemId": "ARE.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kurma Khalas"
+      },
+      {
+        "itemId": "ARE.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Dirham UEA"
+      },
+      {
+        "itemId": "ARE.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "ARE.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhaba"
+      },
+      {
+        "itemId": "ARE.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Al-wāḥah"
+      },
+      {
+        "itemId": "ARE.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Law samaḥt"
+      },
+      {
+        "itemId": "ARE.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Maʿa s-salāmah"
+      },
+      {
+        "itemId": "ARE.rev.23",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Oasis Al Ain"
+      },
+      {
+        "itemId": "ARE.rev.24",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Al-Aflaj"
+      }
+    ]
+  }
+}

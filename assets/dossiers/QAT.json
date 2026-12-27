@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "QAT",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "UC Davis — Arabic Without Walls",
+      "url": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Al Zubarah Archaeological Site",
+      "url": "https://whc.unesco.org/en/list/1402/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Qatar Museums — Al Zubarah Heritage Site",
+      "url": "https://qm.org.qa/en/visit/heritage-sites/al-zubarah/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Ministry of Foreign Affairs Qatar",
+      "url": "https://mofa.gov.qa/en/state-of-qatar/Key-Facts-and-Information/general-information",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Qatar",
+      "url": "https://data.un.org/legacy/en/iso/qa.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "QAT-ar-01",
+      "script": "أهلًا وسهلًا",
+      "reading": "Ahlan wa sahlan",
+      "meaning": "Halo atau selamat datang",
+      "useWhen": "Menyambut teman atau membalas sapaan hangat di Souq Waqif, Doha.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "أهلًا وسهلًا (Ahlan wa sahlan) = Hello / Welcome."
+    },
+    {
+      "id": "QAT-ar-02",
+      "script": "السلام عليكم",
+      "reading": "As-salāmu ʿalaykum",
+      "meaning": "Salam sejahtera untuk Anda",
+      "useWhen": "Menyapa tuan rumah, petugas museum, atau sesepuh di Qatar.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "السلام عليكم = Formal peaceful greeting."
+    },
+    {
+      "id": "QAT-ar-03",
+      "script": "شكرًا",
+      "reading": "Shukran",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah dibantu atau disuguhi gahwa dan kurma.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شكرًا (Shukran) = Thank you."
+    },
+    {
+      "id": "QAT-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Permisi atau tolong",
+      "useWhen": "Meminta perhatian sebelum bertanya arah dermaga atau harga barang.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "QAT-ar-05",
+      "script": "أين سوق واقف؟",
+      "reading": "Ayna Sūq Wāqif?",
+      "meaning": "Di mana Souq Waqif?",
+      "useWhen": "Menanyakan arah ke Souq Waqif, Corniche, atau museum di Doha.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "أين...? (Ayna...?) = Where is...?"
+    },
+    {
+      "id": "QAT-ar-06",
+      "script": "بكم هذا؟",
+      "reading": "Bikam hādhā?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga rempah, tekstil, atau cenderamata di pasar Doha.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "بكم هذا؟ = How much is this?"
+    },
+    {
+      "id": "QAT-ar-07",
+      "script": "ساعدني من فضلك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam keadaan darurat.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "ساعدني من فضلك = Please help me."
+    },
+    {
+      "id": "QAT-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Selamat jalan",
+      "useWhen": "Berpamitan sopan setelah selesai berkunjung.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "QAT-etq-01",
+      "situation": "Berbusana di Souq Waqif, museum, dan pusat perbelanjaan Doha",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut sebagai penghargaan terhadap budaya Qatar.",
+      "dont": "Memakai busana pantai atau pakaian terlalu terbuka di ruang publik perkotaan.",
+      "category": "pakaian",
+      "sourceId": "d5",
+      "sourceQuote": "Modest dress covering shoulders and knees is expected in public spaces and museums in Qatar."
+    },
+    {
+      "id": "QAT-etq-02",
+      "situation": "Memotret warga lokal dan bangunan resmi di Doha",
+      "do": "Minta izin jelas sebelum memotret orang dan utamakan memotret arsitektur, perahu dhow, atau lanskap.",
+      "dont": "Memotret warga Qatar, terutama keluarga, atau fasilitas keamanan tanpa izin.",
+      "category": "foto",
+      "sourceId": "d5",
+      "sourceQuote": "Always ask consent before photographing local people and respect restricted photography signs."
+    },
+    {
+      "id": "QAT-etq-03",
+      "situation": "Menerima jamuan kopi Arab (gahwa) dan kurma di majlis",
+      "do": "Terima cangkir dengan tangan kanan dan goyangkan ringan ke kiri-kanan apabila sudah cukup.",
+      "dont": "Menggunakan tangan kiri untuk menerima makanan atau menunjuk dengan telapak kaki.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "Accept Qatari gahwa and dates with the right hand; shake the cup gently when finished."
+    },
+    {
+      "id": "QAT-etq-04",
+      "situation": "Mengunjungi situs penggalian arkeologi Al Zubarah",
+      "do": "Ikuti jalur jalan resmi di antara dinding reruntuhan abad ke-18 dan bawa cukup air minum.",
+      "dont": "Memanjat tembok batu kapur tua atau mengambil artefak dari permukaan pasir.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Follow marked paths at Al Zubarah and never climb fragile coral-and-limestone ruins."
+    },
+    {
+      "id": "QAT-etq-05",
+      "situation": "Menghormati ruang ibadah dan bulan Ramadan",
+      "do": "Jaga sikap tenang di sekitar masjid serta hormati aturan tidak makan atau minum di ruang terbuka pada siang hari bulan Ramadan.",
+      "dont": "Makan atau minum sembarangan di jalanan umum saat siang hari Ramadan.",
+      "category": "ibadah",
+      "sourceId": "d5",
+      "sourceQuote": "Respect prayer spaces and observe daytime public etiquette during Ramadan."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Al Zubarah",
+      "script": "الزبارة",
+      "reading": "Al Zu-ba-rah",
+      "meaning": "Situs arkeologi kota perdagangan dan penyelaman mutiara abad ke-18",
+      "note": "Situs Warisan Dunia UNESCO pertama di Qatar (2013).",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Dhow",
+      "script": "داو",
+      "reading": "Dhow",
+      "meaning": "Perahu layar kayu tradisional Teluk yang dahulu dipakai menyelam mutiara",
+      "note": "Kini berlabuh indah di Corniche Doha berlatar West Bay.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Souq Waqif",
+      "script": "سوق واقف",
+      "reading": "Souq Wa-qif",
+      "meaning": "Pasar tradisional bersejarah di jantung Doha yang dipugar bergaya arsitektur Qatar",
+      "note": "Pusat kuliner, rempah, kain, dan pertemuan warga saat senja.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Corniche Doha",
+      "script": "كورنيش الدوحة",
+      "reading": "Cor-niche Do-ha",
+      "meaning": "Jalur pejalan kaki lengkung di tepi Teluk Doha sepanjang tujuh kilometer",
+      "note": "Menghubungkan Museum Seni Islam, dermaga dhow, dan West Bay.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Madbasa",
+      "script": "مدبسة",
+      "reading": "Mad-ba-sa",
+      "meaning": "Ruang tekan tradisional beralur tempat membuat sirup kurma (dibs)",
+      "note": "Buktinya ditemukan utuh dalam penggalian kota tua Al Zubarah.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Fijri",
+      "script": "فجري",
+      "reading": "Fij-ri",
+      "meaning": "Tradisi nyanyian bahari berirama para penyelam mutiara Teluk",
+      "note": "Mengiringi kerja dayung dan penarikan jangkar di atas perahu dhow.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Gahwa",
+      "script": "قهوة عربية",
+      "reading": "Gah-wa",
+      "meaning": "Kopi Arab sangrai ringan beraroma kapulaga dan safron khas jamuan Qatar",
+      "note": "Disajikan hangat bersama kurma dalam majlis penyambutan tamu.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Riyal Qatar",
+      "script": "ريال قطري",
+      "reading": "Ri-yal Qa-tar",
+      "meaning": "Mata uang resmi Negara Qatar dengan kode ISO QAR",
+      "note": "Tercatat pada informasi resmi Kementerian Luar Negeri Qatar.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Ahlan wa sahlan",
+      "script": "أهلًا وسهلًا",
+      "reading": "Ah-lan wa sah-lan",
+      "meaning": "Sapaan hangat bahasa Arab bermakna halo atau selamat datang",
+      "note": "Dijawab ramah dengan Ahlan bik.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكرًا",
+      "reading": "Shuk-ran",
+      "meaning": "Ucapan terima kasih dalam bahasa Arab",
+      "note": "Dipakai setiap selesai dibantu di museum, pasar, maupun dermaga.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Law samaḥt",
+      "script": "لو سمحت",
+      "reading": "Law sa-maht",
+      "meaning": "Ungkapan sopan untuk permisi atau tolong sebelum bertanya",
+      "note": "Membuat pertanyaan arah di Doha terdengar santun.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Maʿa s-salāmah",
+      "script": "مع السلامة",
+      "reading": "Ma-a s-sa-la-mah",
+      "meaning": "Salam perpisahan bermakna selamat jalan dalam kedamaian",
+      "note": "Lazim diucapkan saat berpamitan.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "QAT.listen.01",
+        "script": "أهلًا وسهلًا",
+        "reading": "Ahlan wa sahlan",
+        "meaning": "Halo atau selamat datang",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Halo atau selamat datang” (Menyambut teman atau membalas sapaan hangat di Souq Waqif, Doha)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "أهلًا وسهلًا",
+            "reading": "Ahlan wa sahlan"
+          },
+          {
+            "id": "b",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          },
+          {
+            "id": "c",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ahlan wa sahlan” berarti “Halo atau selamat datang” dan dipakai saat menyambut teman atau membalas sapaan hangat di Souq Waqif, Doha.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "QAT.listen.02",
+        "script": "السلام عليكم",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "Salam sejahtera untuk Anda",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Salam sejahtera untuk Anda” (Menyapa tuan rumah, petugas museum, atau sesepuh di Qatar)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “As-salāmu ʿalaykum” berarti “Salam sejahtera untuk Anda” dan dipakai saat menyapa tuan rumah, petugas museum, atau sesepuh di Qatar.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "QAT.listen.03",
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah dibantu atau disuguhi gahwa dan kurma)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "أين سوق واقف؟",
+            "reading": "Ayna Sūq Wāqif?"
+          },
+          {
+            "id": "a",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukran” berarti “Terima kasih” dan dipakai saat berterima kasih setelah dibantu atau disuguhi gahwa dan kurma.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "QAT.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Permisi atau tolong",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Permisi atau tolong” (Meminta perhatian sebelum bertanya arah dermaga atau harga barang)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "أين سوق واقف؟",
+            "reading": "Ayna Sūq Wāqif?"
+          },
+          {
+            "id": "c",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Law samaḥt” berarti “Permisi atau tolong” dan dipakai saat meminta perhatian sebelum bertanya arah dermaga atau harga barang.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "QAT.listen.05",
+        "script": "أين سوق واقف؟",
+        "reading": "Ayna Sūq Wāqif?",
+        "meaning": "Di mana Souq Waqif?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Di mana Souq Waqif?” (Menanyakan arah ke Souq Waqif, Corniche, atau museum di Doha)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "أين سوق واقف؟",
+            "reading": "Ayna Sūq Wāqif?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ayna Sūq Wāqif?” berarti “Di mana Souq Waqif?” dan dipakai saat menanyakan arah ke Souq Waqif, Corniche, atau museum di Doha.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "QAT.listen.06",
+        "script": "بكم هذا؟",
+        "reading": "Bikam hādhā?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga rempah, tekstil, atau cenderamata di pasar Doha)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bikam hādhā?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga rempah, tekstil, atau cenderamata di pasar Doha.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "QAT.build.01",
+        "meaning": "Permisi, di mana Souq Waqif?",
+        "speakText": "لو سمحت، أين سوق واقف؟",
+        "speakLang": "ar-QA",
+        "answerOrder": [
+          "لو سمحت،",
+          "أين",
+          "سوق واقف؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "سوق واقف؟",
+            "gloss": "Souq Waqif?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "أين",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "QAT.build.02",
+        "meaning": "Permisi, berapa harga ini?",
+        "speakText": "لو سمحت، بكم هذا؟",
+        "speakLang": "ar-QA",
+        "answerOrder": [
+          "لو سمحت،",
+          "بكم",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "بكم",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "QAT.build.03",
+        "meaning": "Selamat datang, terima kasih",
+        "speakText": "أهلًا وسهلًا، شكرًا",
+        "speakLang": "ar-QA",
+        "answerOrder": [
+          "أهلًا",
+          "وسهلًا،",
+          "شكرًا"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "شكرًا",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t2",
+            "text": "أهلًا",
+            "gloss": "halo/selamat"
+          },
+          {
+            "id": "t3",
+            "text": "وسهلًا،",
+            "gloss": "datang,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "QAT.dlg.01",
+        "setting": "Jalur Pejalan Kaki Souq Waqif, Doha",
+        "npcName": "Teman & Pemandu Doha",
+        "lead": "Sambut teman di Souq Waqif dengan Ahlan wa sahlan dan tanyakan arah dermaga perahu dhow.",
+        "turns": [
+          {
+            "npcLine": "As-salāmu ʿalaykum! Akhirnya kita bertemu di lorong Souq Waqif!",
+            "hint": "Balas salam dan sambut dengan ungkapan selamat datang.",
+            "choices": [
+              {
+                "label": "“Wa ʿalaykumu s-salām! Ahlan wa sahlan! Suasana pasar sore ini hangat sekali.”",
+                "correct": true,
+                "npcReply": "Ahlan bik! Setelah dari sini kita berjalan ke Corniche melihat perahu kayu dhow."
+              },
+              {
+                "label": "Memotret keluarga lokal yang sedang berjalan tanpa izin.",
+                "correct": false,
+                "npcReply": "Sapa temanmu dulu dan hormati privasi warga lokal dari kamera."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kalau terpisah di keramaian pasar, ingat kalimat menanyakan lokasi Souq Waqif.",
+            "hint": "Ucapkan pertanyaan lokasi Souq Waqif dalam bahasa Arab.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, ayna Sūq Wāqif?”",
+                "correct": true,
+                "npcReply": "Tepat sekali! Setiap petugas atau warga Doha akan langsung mengarahkanmu."
+              },
+              {
+                "label": "“Bikam hādhā?”",
+                "correct": false,
+                "npcReply": "Gunakan “Ayna Sūq Wāqif?” untuk bertanya lokasi."
+              }
+            ]
+          },
+          {
+            "npcLine": "Mari kita nikmati angin malam di dermaga dhow!",
+            "hint": "Ucapkan terima kasih dan selamat jalan saat berpisah nanti.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī min faḍlik!”",
+                "correct": false,
+                "npcReply": "Gunakan “Shukran” dan “Maʿa s-salāmah” saat menutup pertemuan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "QAT.dlg.02",
+        "setting": "Benteng & Situs Arkeologi Al Zubarah, Qatar",
+        "npcName": "Kurator Al Zubarah",
+        "lead": "Pelajari jejak penyelaman mutiara di Al Zubarah dengan etika kunjungan yang baik.",
+        "turns": [
+          {
+            "npcLine": "Ahlan wa sahlan! Selamat datang di Benteng dan Situs Arkeologi Al Zubarah.",
+            "hint": "Balas sambutan dengan ramah.",
+            "choices": [
+              {
+                "label": "“Ahlan bik! Shukran! Saya ingin melihat bekas ruang madbasa dan denah kota pesisirnya.”",
+                "correct": true,
+                "npcReply": "Silakan ikuti jalur resmi di sebelah barat; pasir gurun menjaga denah abad ke-18 ini tetap utuh."
+              },
+              {
+                "label": "Memanjat tembok batu kapur reruntuhan untuk berfoto.",
+                "correct": false,
+                "npcReply": "Mohon tetap berjalan di jalur resmi agar dinding batu kapur kuno tidak rusak."
+              }
+            ]
+          },
+          {
+            "npcLine": "Di ruang pamer benteng kami juga menjual buku sejarah penyelaman mutiara Teluk.",
+            "hint": "Tanyakan harganya memakai bahasa Arab.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, bikam hādhā?”",
+                "correct": true,
+                "npcReply": "Lima puluh riyal Qatar untuk satu buku bergambar."
+              },
+              {
+                "label": "“Ayna Sūq Wāqif?”",
+                "correct": false,
+                "npcReply": "Gunakan “Bikam hādhā?” untuk menanyakan harga buku."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah berkunjung ke situs warisan dunia Qatar!",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Ahlan wa sahlan!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Benteng Al Zubarah",
+        "Reruntuhan Kota Pesisir",
+        "Dermaga Dhow Corniche",
+        "Souq Waqif Doha"
+      ],
+      "steps": [
+        {
+          "id": "QAT.route.01",
+          "prompt": "Pos 1 · Kegiatan ekonomi maritim utama apakah yang memakmurkan kota pesisir Al Zubarah pada abad ke-18?",
+          "choices": [
+            {
+              "label": "Penyelaman dan perdagangan mutiara alami Teluk.",
+              "correct": true,
+              "reply": "Tepat! Al Zubarah terhubung dengan jalur perdagangan hingga India dan Tiongkok."
+            },
+            {
+              "label": "Pertambangan emas pegunungan.",
+              "correct": false,
+              "reply": "Al Zubarah masyhur sebagai pusat perdagangan dan penyelaman mutiara."
+            }
+          ]
+        },
+        {
+          "id": "QAT.route.02",
+          "prompt": "Pos 2 · Apa nama perahu layar kayu tradisional yang hingga kini tertambat di Corniche Doha?",
+          "choices": [
+            {
+              "label": "Perahu kayu dhow.",
+              "correct": true,
+              "reply": "Benar! Dhow menjadi ikon hidup warisan maritim Qatar."
+            },
+            {
+              "label": "Dhoni.",
+              "correct": false,
+              "reply": "Di Teluk dan Doha, perahu kayu tradisional disebut dhow."
+            }
+          ]
+        },
+        {
+          "id": "QAT.route.03",
+          "prompt": "Pos 3 · Ungkapan Arab apakah yang berarti 'halo' sekaligus 'selamat datang' saat menyambut teman di Souq Waqif?",
+          "choices": [
+            {
+              "label": "“Ahlan wa sahlan” (أهلًا وسهلًا).",
+              "correct": true,
+              "reply": "Benar! Dan biasa dibalas ramah dengan “Ahlan bik”."
+            },
+            {
+              "label": "“Bikam hādhā?”",
+              "correct": false,
+              "reply": "Gunakan “Ahlan wa sahlan” untuk menyambut dengan hangat."
+            }
+          ]
+        },
+        {
+          "id": "QAT.route.04",
+          "prompt": "Pos 4 · Mata uang resmi Negara Qatar adalah?",
+          "choices": [
+            {
+              "label": "Riyal Qatar (QAR).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Al Zubarah dan Doha selesai untuk paspor Qatar."
+            },
+            {
+              "label": "Dinar Kuwait (KWD).",
+              "correct": false,
+              "reply": "Mata uang resmi Qatar adalah Riyal Qatar (QAR)."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "الزبارة",
+      "title": "Qatar",
+      "city": "Al Zubarah & Doha",
+      "badge": "Qatar · Al Zubarah"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "QAT.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "QAT-ar-01"
+      },
+      {
+        "itemId": "QAT.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "QAT-ar-02"
+      },
+      {
+        "itemId": "QAT.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "QAT-ar-03"
+      },
+      {
+        "itemId": "QAT.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "QAT-ar-04"
+      },
+      {
+        "itemId": "QAT.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "QAT-ar-05"
+      },
+      {
+        "itemId": "QAT.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "QAT-ar-06"
+      },
+      {
+        "itemId": "QAT.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "QAT-ar-07"
+      },
+      {
+        "itemId": "QAT.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "QAT-ar-08"
+      },
+      {
+        "itemId": "QAT.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "QAT-ar-01"
+      },
+      {
+        "itemId": "QAT.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "QAT-ar-02"
+      },
+      {
+        "itemId": "QAT.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Al Zubarah"
+      },
+      {
+        "itemId": "QAT.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Dhow"
+      },
+      {
+        "itemId": "QAT.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Souq Waqif"
+      },
+      {
+        "itemId": "QAT.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Corniche Doha"
+      },
+      {
+        "itemId": "QAT.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Madbasa"
+      },
+      {
+        "itemId": "QAT.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Fijri"
+      },
+      {
+        "itemId": "QAT.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Gahwa"
+      },
+      {
+        "itemId": "QAT.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Riyal Qatar"
+      },
+      {
+        "itemId": "QAT.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Ahlan wa sahlan"
+      },
+      {
+        "itemId": "QAT.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "QAT.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Law samaḥt"
+      },
+      {
+        "itemId": "QAT.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Maʿa s-salāmah"
+      }
+    ]
+  }
+}

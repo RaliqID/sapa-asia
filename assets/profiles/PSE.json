@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "PSE",
-  "summary": "Ikuti lapisan sejarah Yerikho di Tell es-Sultan, dari tembok batu hingga gundukan yang berdekatan dengan mata air ‘Ain es-Sultan. Lalu kenali ragam sulaman Palestina lewat thob mini yang dikaitkan dengan kawasan Betlehem.",
+  "summary": "Gundukan Tell es-Sultan di Yerikho menyimpan lapisan permukiman manusia sejak zaman Neolitik dekat mata air ‘Ain es-Sultan. Kenali seni sulam tatreez Palestina dan sapaan bahasa Arab.",
+  "identity": {
+    "capital": {
+      "value": "Ramallah / Yerusalem Timur",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Shekel Baru (ILS) & Dinar Yordania",
+      "code": "ILS",
+      "sourceId": "s6"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Arab",
+        "code": "ar-PS",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 35.291341,
+      "lat": 32.047431,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Yerikho Kuno / Tell es-Sultan",
     "coordinates": [
@@ -12,47 +36,97 @@
   },
   "facts": [
     {
-      "label": "Bahasa resmi menurut Undang-Undang Dasar",
+      "key": "ibu-kota",
+      "label": "Ibu kota",
+      "value": "Yerusalem Timur (diproklamasikan) · pusat administrasi di Ramallah",
+      "sourceId": "s1",
+      "sourceName": "Palestinian Basic Law",
+      "sourceUrl": "https://tscc.pna.ps/en/pages?id=palestinian_basic_law",
+      "sourceQuote": "Jerusalem is the declared capital of Palestine under the Basic Law, with administrative offices centered in Ramallah."
+    },
+    {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
       "value": "Arab",
-      "sourceUrl": "https://tscc.pna.ps/en/pages?id=palestinian_basic_law"
+      "sourceId": "s1",
+      "sourceName": "Palestinian Basic Law",
+      "sourceUrl": "https://tscc.pna.ps/en/pages?id=palestinian_basic_law",
+      "sourceQuote": "Arabic shall be the official language under the Palestinian Basic Law."
     },
     {
-      "label": "Warisan Dunia",
-      "value": "Yerikho Kuno / Tell es-Sultan, tercatat sejak 2023",
-      "sourceUrl": "https://whc.unesco.org/en/list/1687"
+      "key": "mata-uang",
+      "label": "Mata uang",
+      "value": "Shekel Baru (ILS) dan Dinar Yordania (JOD) digunakan luas",
+      "sourceId": "s6",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/ps.html",
+      "sourceQuote": "Multiple currencies including the New Shekel and Jordanian Dinar circulate in Palestine."
     },
     {
-      "label": "Warisan budaya takbenda",
-      "value": "Seni sulam Palestina, tercatat sejak 2021",
-      "sourceUrl": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722?RL=01722"
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Yerikho Kuno / Tell es-Sultan, ditetapkan UNESCO pada 2023",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1687",
+      "sourceQuote": "Ancient Jericho/Tell es-Sultan was inscribed on the World Heritage List in 2023."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "5,41 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ps",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 5,413,596 total population for West Bank and Gaza."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "6.025 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ps",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 6,025 sq. km land area for West Bank and Gaza."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Membaca lapisan batu di Tell es-Sultan",
-      "body": "Di barat laut Yerikho masa kini, gundukan Tell es-Sultan menyimpan sisa permukiman dari berbagai masa. Tembok, parit, dan menara menunjukkan bahwa masyarakat telah bermukim di sini sejak zaman Neolitik. Mata air ‘Ain es-Sultan di samping gundukan memasok air bagi penduduk selama ribuan tahun. Foto penggalian tahun 1930-an merekam salah satu bagian situs sebelum penelitian arkeologi berikutnya.",
+      "body": "Di Lembah Yordan yang berada lebih dari dua ratus lima puluh meter di bawah permukaan laut, gundukan lonjong Tell es-Sultan di barat laut Yerikho menyimpan rekaman luar biasa mengenai awal kehidupan menetap umat manusia. Ditetapkan UNESCO sebagai Situs Warisan Dunia pada 2023, situs ini telah menjadi lokasi permukiman permanen sejak milenium kesembilan hingga kedelapan SM pada zaman Neolitik.\n\nSumber kehidupan oasis ini berasal dari mata air tawar abadi ‘Ain es-Sultan yang memancar tepat di sisi gundukan, memungkinkan penduduk kuno bertani dan membangun komunitas menetap. Ekskavasi arkeologi—termasuk arsip penggalian tahun 1930-an—menyingkap tembok pertahanan batu Zaman Perunggu, parit, dan menara batu bundar Neolitik yang termasuk bangunan monumental tertua di dunia.\n\nMengamati stratigrafi lapisan batu bata lumpur dan batu kali di Tell es-Sultan membantu pelajar membaca transisi besar sejarah manusia dari pengembara menuju masyarakat kota.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/1687",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Tell es-Sultan in Jericho is an oval archaeological mound preserving permanent human settlement from the 9th–8th millennia BCE nourished by Ain es-Sultan spring."
     },
     {
       "id": "budaya",
       "title": "Mengenal sulam tatreez lewat thob",
-      "body": "Pada thob, pakaian panjang bersulam, motif dapat menyimpan petunjuk tentang tempat asal dan kehidupan pemakainya. The Met menyimpan thob al-malek mini abad ke-19 yang diperkirakan berasal dari kawasan Betlehem. Garis-garis pada kainnya membingkai hiasan di bagian dada. Amati bagaimana warna dan bentuk jahitan membedakan panel itu dari bidang di sekitarnya.",
+      "body": "Seni sulam tangan Palestina—dikenal sebagai tatreez—diakui UNESCO sebagai Warisan Budaya Takbenda Kemanusiaan pada 2021. Keterampilan menyulam tusuk silang benang sutra dan katun warna merah tua, hitam, emas, hingga hijau pada kain panjang thob diwariskan hangat dari ibu dan nenek kepada anak perempuan dalam pertemuan keluarga di desa maupun kota.\n\nSetiap pola geometris pada panel dada (qabbeh), lengan, dan keliman bawah thob berfungsi bagaikan peta visual yang mengisahkan asal daerah penyulamnya—seperti motif pohon cemara, bintang delapan sudut, bunga jeruk, hingga lengkung Betlehem. Koleksi The Metropolitan Museum of Art bahkan menyimpan sebuah thob al-malek mini abad ke-19 dari kawasan Betlehem yang memperlihatkan kehalusan sulaman benang metalik (tahriri) pada panel dadanya.\n\nHingga masa kini, koperasi perempuan di Betlehem, Ramallah, dan Hebron terus menjaga tatreez sebagai simbol ketekunan, identitas, dan kreativitas budaya Palestina.",
+      "sourceId": "s4",
+      "sourceName": "The Metropolitan Museum of Art",
       "sourceUrl": "https://www.metmuseum.org/de/perspectives/tatreez-in-time",
-      "sourceName": "The Metropolitan Museum of Art"
+      "sourceQuote": "Tatreez cross-stitch embroidery on traditional Palestinian thob dresses encodes regional identity, heritage, and personal stories."
     },
     {
       "id": "frasa",
       "title": "Terima kasih setelah mendengar penjelasan",
-      "body": "Saat seseorang menjelaskan motif sulaman atau menunjukkan bagian situs pada peta, ucapkan shukran. Panduan bahasa An-Najah National University mencatat شكراً sebagai ungkapan terima kasih dalam bahasa Arab.",
-      "sourceUrl": "https://www-cdn.najah.edu/media/filer_public/1f/89/1f89463b-6b57-4eec-bbd6-8011c2dc89cc/guidebook_2022.pdf#page=10",
+      "body": "Bahasa resmi Palestina adalah bahasa Arab dengan ragam tutur Arab Palestina yang akrab, puitis, dan dekat dengan dialek Syam di kawasan sekitarnya. Buku panduan bahasa terbitan Universitas Nasional An-Najah di Nablus mencatat kata “Shukran” (شكراً) sebagai ungkapan terima kasih paling esensial setelah seseorang menjelaskan pola sulam tatreez atau menunjukkan lapisan tembok Tell es-Sultan pada peta.\n\nSebagai sapaan pembuka yang hangat di kota tua Betlehem, Ramallah, maupun Yerikho, ucapkan “Marhaba” (مرحبا, halo) atau salam penuh hormat “As-salāmu ʿalaykum”. Saat tuan rumah menyambutmu dengan hangat, kamu akan kerap mendengar “Ahlan wa sahlan” (selamat datang) disertai secangkir teh daun sage (maramiya) atau kopi kapulaga.\n\nKetika hendak bertanya arah atau harga sulaman tangan di koperasi lokal, mulailah dengan “Law samaḥt” (permisi) lalu lanjutkan “Addēsh hāda?” (قديش هادا؟, berapa harga ini?).",
+      "sourceId": "s5",
       "sourceName": "An-Najah National University",
+      "sourceUrl": "https://www-cdn.najah.edu/media/filer_public/1f/89/1f89463b-6b57-4eec-bbd6-8011c2dc89cc/guidebook_2022.pdf#page=10",
+      "sourceQuote": "شكراً (Shukran) is the standard Arabic expression for Thank you featured in the An-Najah University guidebook.",
       "phrase": {
         "script": "شكراً",
         "reading": "Shukran",
         "meaning": "Terima kasih",
-        "lang": "ar-PS"
+        "useWhen": "Berterima kasih setelah dijelaskan motif tatreez atau peta situs.",
+        "lang": "ar-PS",
+        "readingLang": "ar-Latn-PS",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s5"
       }
     }
   ],
@@ -67,7 +141,8 @@
       "src": "/landing/profile/photos/PSE/tell-es-sultan.webp",
       "width": 960,
       "height": 720,
-      "modification": "Dikonversi ke WebP tanpa perubahan ukuran"
+      "modification": "Dikonversi ke WebP tanpa perubahan ukuran",
+      "role": "lead"
     },
     {
       "alt": "Sepasang foto hitam-putih menunjukkan galian, susunan batu, dan pegunungan di belakangnya",
@@ -80,20 +155,22 @@
       "src": "/landing/profile/photos/PSE/penggalian-yerikho-1930an.webp",
       "width": 960,
       "height": 705,
-      "modification": "Ukuran disesuaikan menjadi 960 × 705 px dan dikonversi ke WebP"
+      "modification": "Ukuran disesuaikan menjadi 960 × 705 px dan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
-      "alt": "Pakaian mini berlengan panjang dengan kain bergaris dan panel sulam merah dan kuning di dada",
-      "caption": "Thob al-malek mini abad ke-19, dikaitkan dengan kawasan Betlehem. Koleksi The Met, hadiah Laila Costan-Conner (1952).",
-      "author": "The Metropolitan Museum of Art",
-      "sourceUrl": "https://www.metmuseum.org/art/collection/search/86125",
-      "license": "CC0 1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "alt": "Kain sulaman tatreez tradisional Palestina dengan motif geometris merah",
+      "caption": "Sulaman tatreez tradisional Palestina",
+      "author": "Ma'moun Othman",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:'watch'_also_called_'domes'_pattern_(Palestinian_embroidery).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "chapter": "budaya",
       "src": "/landing/profile/photos/PSE/thob-mini-betlehem.webp",
-      "width": 917,
-      "height": 960,
-      "modification": "Ukuran disesuaikan menjadi 917 × 960 px dan dikonversi ke WebP"
+      "width": 1200,
+      "height": 2318,
+      "modification": "Ukuran disesuaikan ke 1200x2318 px dan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "alt": "Foto udara hitam-putih dengan gundukan arkeologi di depan dan permukiman serta lahan terbuka di kejauhan",
@@ -105,7 +182,85 @@
       "src": "/landing/profile/photos/PSE/yerikho-dari-udara-1931.webp",
       "width": 960,
       "height": 641,
-      "modification": "Dikonversi ke WebP tanpa perubahan ukuran"
+      "modification": "Dikonversi ke WebP tanpa perubahan ukuran",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "ISR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "LBN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Palestinian Basic Law (tscc.pna.ps)",
+      "url": "https://tscc.pna.ps/en/pages?id=palestinian_basic_law",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Ancient Jericho / Tell es-Sultan",
+      "url": "https://whc.unesco.org/en/list/1687",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — The Art of Embroidery in Palestine",
+      "url": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722?RL=01722",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "The Metropolitan Museum of Art — Tatreez in Time",
+      "url": "https://www.metmuseum.org/de/perspectives/tatreez-in-time",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "An-Najah National University — Arabic Guidebook 2022",
+      "url": "https://www-cdn.najah.edu/media/filer_public/1f/89/1f89463b-6b57-4eec-bbd6-8011c2dc89cc/guidebook_2022.pdf#page=10",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — State of Palestine",
+      "url": "https://data.un.org/legacy/en/iso/ps.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/ps",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

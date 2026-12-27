@@ -120,24 +120,6 @@
   border-color: #ebad57;
 }
 
-.me-title-pill {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / .18);
-  background: rgb(19 42 34 / .92);
-  color: #ffffff;
-  font-size: 12.5px;
-  box-shadow: 0 8px 18px rgb(0 0 0 / .22);
-}
-.me-title-pill span {
-  color: #f3c67c;
-  font-weight: 600;
-  font-size: 11.5px;
-}
-
 .me-summary-pill {
   padding: 7px 12px;
   border-radius: 999px;
@@ -848,4 +830,325 @@ html[data-theme="dark"] .me-stamp-slot.is-inked {
   background: #15382b;
   border-color: #2f755b;
   color: #9fe6cb;
+}
+
+/* --- P13: 48-COUNTRY LIVE DESK SWITCHER + NARA COMPANION + 4-STAGE RIBBON --- */
+.me-country-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  border: 1px solid rgb(234 179 84 / .32);
+  background: rgb(16 36 29 / .92);
+  box-shadow: 0 8px 20px rgb(0 0 0 / .22);
+  max-width: 100%;
+}
+
+.me-country-select {
+  height: 30px;
+  max-width: 210px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(250 244 228 / .2);
+  background: #0f241c;
+  color: #faf4e4;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.me-country-select:focus {
+  outline: none;
+  border-color: #eab354;
+}
+
+.me-quick-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.me-quick-chip {
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #cfe0d8;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .16s ease, color .16s ease;
+}
+.me-quick-chip:hover {
+  background: rgb(250 244 228 / .12);
+  color: #ffffff;
+}
+.me-quick-chip.is-active {
+  background: #eab354;
+  color: #11241e;
+}
+
+.me-nara-bar {
+  position: absolute;
+  left: clamp(14px, 2vw, 24px);
+  bottom: 122px;
+  z-index: 16;
+  width: min(440px, calc(100% - 32px));
+  transition: bottom .24s ease;
+}
+.me-studio[data-open="true"] .me-nara-bar {
+  bottom: 18px;
+  width: min(430px, calc(100% - 500px));
+}
+.me-nara-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  border: 1px solid rgb(234 179 84 / .36);
+  background: rgb(16 36 29 / .94);
+  color: #faf4e4;
+  box-shadow: 0 12px 28px rgb(0 0 0 / .28);
+}
+.me-nara-card img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eab354;
+  background: #1f4437;
+  flex-shrink: 0;
+}
+.me-nara-copy {
+  flex: 1;
+  min-width: 0;
+}
+.me-nara-copy strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #f3c87b;
+}
+.me-nara-copy p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #e2ede8;
+}
+.me-nara-action {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #eab354;
+  color: #11241e;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .14s ease;
+}
+.me-nara-action:hover {
+  background: #f5c66e;
+  transform: translateY(-1px);
+}
+
+.me-country-stage-card {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #d5c5a2;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.me-country-stage-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.me-country-stage-head h3 {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.08;
+  color: #122922;
+}
+.me-country-stage-head h3 small {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: #567066;
+}
+.me-stage-score {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e6f4ee;
+  color: #145b43;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.me-focus-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e4d8bd;
+  background: #faf4e4;
+}
+.me-focus-greeting strong {
+  display: block;
+  font-size: 18px;
+  color: #122922;
+}
+.me-focus-greeting span {
+  display: block;
+  font-size: 12px;
+  color: #3d594e;
+}
+
+.me-stage-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.me-stage-list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid #e2d6bc;
+  background: #fcfaf4;
+  font-size: 12px;
+  color: #3d594e;
+}
+.me-stage-list li span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: #e5d8ba;
+  color: #5d3b0b;
+  font-size: 10.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.me-stage-list li[data-done="true"] {
+  border-color: #2f7a5e;
+  background: #e7f6ef;
+  color: #114734;
+}
+.me-stage-list li[data-done="true"] span {
+  background: #17694c;
+  color: #ffffff;
+}
+
+.me-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.me-btn-primary {
+  gap: 6px;
+}
+.me-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #2d4c42;
+  font-size: 12.2px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.me-btn-ghost:hover {
+  background: rgb(23 46 39 / .08);
+  color: #122922;
+}
+
+@media (max-width: 1180px) {
+  .me-quick-chips { display: none; }
+}
+
+@media (max-width: 900px) {
+  .me-nara-bar {
+    position: static;
+    width: calc(100% - 28px);
+    margin: 12px auto 0;
+  }
+  .me-studio[data-open="true"] .me-nara-bar {
+    width: calc(100% - 28px);
+  }
+  .me-nara-card {
+    flex-wrap: wrap;
+  }
+  .me-country-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .me-country-select {
+    flex: 1;
+    max-width: none;
+  }
+}
+
+html[data-theme="dark"] .me-country-stage-card {
+  background: #12231c;
+  border-color: #2f4f42;
+  color: #f3eee3;
+}
+html[data-theme="dark"] .me-country-stage-head h3 {
+  color: #f3eee3;
+}
+html[data-theme="dark"] .me-country-stage-head h3 small {
+  color: #9fb8ad;
+}
+html[data-theme="dark"] .me-stage-score {
+  background: rgb(35 130 96 / .25);
+  color: #8be2c5;
+}
+html[data-theme="dark"] .me-focus-greeting {
+  background: #193129;
+  border-color: #2f4f42;
+}
+html[data-theme="dark"] .me-focus-greeting strong {
+  color: #ffffff;
+}
+html[data-theme="dark"] .me-focus-greeting span {
+  color: #c5d6ce;
+}
+html[data-theme="dark"] .me-stage-list li {
+  background: #172c24;
+  border-color: #2f4f42;
+  color: #bfd3ca;
+}
+html[data-theme="dark"] .me-stage-list li span {
+  background: #244136;
+  color: #f3c67c;
+}
+html[data-theme="dark"] .me-stage-list li[data-done="true"] {
+  background: #15382b;
+  border-color: #2f755b;
+  color: #9fe6cb;
+}
+html[data-theme="dark"] .me-btn-ghost {
+  color: #bfd3ca;
+}
+html[data-theme="dark"] .me-btn-ghost:hover {
+  background: rgb(255 255 255 / .08);
+  color: #ffffff;
 }

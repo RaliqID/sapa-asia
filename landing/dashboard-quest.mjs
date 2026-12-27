@@ -1687,7 +1687,7 @@ export function createDashboardQuest({
           </nav>
           <label class="qt-inline-search">
             ${SVG_SEARCH}
-            <input type="search" value="${escapeHtml(state.lobbyQuery)}" placeholder="Cari negara, ibu kota, atau ISO..." data-qt-lobby-search autocomplete="off" />
+            <input type="search" value="${escapeHtml(state.lobbyQuery)}" placeholder="Cari negara atau ISO…" data-qt-lobby-search autocomplete="off" />
           </label>
         </div>
 

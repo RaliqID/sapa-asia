@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "YEM",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Old City of Sana'a",
+      "url": "https://whc.unesco.org/en/list/385/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Folk Culture — Qamariya Windows of Sana'a",
+      "url": "https://folkculturebh.org/en/index.php?id=1134&issue=54&page=article",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "UNESCO WHC — Socotra Archipelago",
+      "url": "https://whc.unesco.org/en/list/1263/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Constitution of the Republic of Yemen (UNODC)",
+      "url": "https://sherloc.unodc.org/cld/uploads/res/document/a/Constitution_of_The_Republic_of_Yemen_2001.pdf#page=2",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Yemen",
+      "url": "https://data.un.org/legacy/en/iso/ye.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "YEM-ar-01",
+      "script": "صَبَاحُ الْخَيْرِ",
+      "reading": "Ṣabāḥ al-khayr",
+      "meaning": "Selamat pagi",
+      "useWhen": "Membuka percakapan pagi hari di pasar atau bengkel qamariya.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "صَبَاحُ الْخَيْرِ (Ṣabāḥ al-khayr) = Good morning."
+    },
+    {
+      "id": "YEM-ar-02",
+      "script": "السلام عليكم",
+      "reading": "As-salāmu ʿalaykum",
+      "meaning": "Salam sejahtera untuk Anda",
+      "useWhen": "Menyapa tuan rumah, sesepuh, atau pemandu kota tua secara sopan.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "السلام عليكم = Peace be upon you."
+    },
+    {
+      "id": "YEM-ar-03",
+      "script": "شكرًا",
+      "reading": "Shukran",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah dibantu atau disuguhi minuman qishr.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شكرًا (Shukran) = Thank you."
+    },
+    {
+      "id": "YEM-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Permisi atau tolong",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau harga barang.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "YEM-ar-05",
+      "script": "أين باب اليمن؟",
+      "reading": "Ayna Bāb al-Yaman?",
+      "meaning": "Di mana Bab al-Yaman?",
+      "useWhen": "Menanyakan arah menuju gerbang kota tua atau pasar tradisional.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "أين...? (Ayna...?) = Where is...?"
+    },
+    {
+      "id": "YEM-ar-06",
+      "script": "بكم هذا؟",
+      "reading": "Bikam hādhā?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga rempah, kopi Yaman, atau kaca hias qamariya.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "بكم هذا؟ = How much is this?"
+    },
+    {
+      "id": "YEM-ar-07",
+      "script": "ساعدني من فضلك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam keadaan darurat.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "ساعدني من فضلك = Please help me."
+    },
+    {
+      "id": "YEM-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Selamat jalan",
+      "useWhen": "Berpamitan sopan setelah selesai berkunjung.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "YEM-etq-01",
+      "situation": "Bertamu ke ruang duduk atas (mafraj) rumah menara Sana’a",
+      "do": "Lepaskan alas kaki di pintu masuk, sapa orang tertua terlebih dahulu, dan terima cangkir qishr dengan tangan kanan.",
+      "dont": "Langsung masuk ke ruang pribadi keluarga di lantai bawah tanpa diantar tuan rumah.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "Remove shoes and accept hospitality warmly in the upper mafraj reception room."
+    },
+    {
+      "id": "YEM-etq-02",
+      "situation": "Menyantap hidangan hangat seperti saltah dan roti malawah",
+      "do": "Gunakan tangan kanan saat menyobek roti hangat dan menyantap dari tepi wadah batu yang paling dekat.",
+      "dont": "Makan memakai tangan kiri atau menaruh roti di lantai.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "Share Yemeni stews and flatbreads using the right hand."
+    },
+    {
+      "id": "YEM-etq-03",
+      "situation": "Berbusana di kota tua dan wilayah pedesaan Yaman",
+      "do": "Kenakan busana sopan longgar menutup bahu dan kaki sesuai norma masyarakat setempat.",
+      "dont": "Memakai pakaian ketat atau terbuka di pasar maupun kawasan bersejarah.",
+      "category": "pakaian",
+      "sourceId": "d2",
+      "sourceQuote": "Conservative, modest attire is expected across historic Yemeni quarters and souqs."
+    },
+    {
+      "id": "YEM-etq-04",
+      "situation": "Memotret di lorong pasar Bab al-Yaman",
+      "do": "Minta izin secara santun sebelum memotret pedagang atau perajin dan utamakan memotret arsitektur rumah menara.",
+      "dont": "Memotret warga lokal, terutama perempuan dan keluarga, tanpa persetujuan.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Ask consent before photographing people and focus on architectural heritage."
+    },
+    {
+      "id": "YEM-etq-05",
+      "situation": "Menghormati masjid bersejarah di Kota Tua Sana’a",
+      "do": "Jaga suasana tenang di sekitar gerbang masjid dan patuhi pembatasan masuk bagi pengunjung non-jamaah.",
+      "dont": "Memaksa masuk ruang salat atau memotret jamaah sedang beribadah.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Respect historic mosques and keep calm around prayer spaces in Old Sana'a."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Kota Tua Sana’a",
+      "script": "صنعاء القديمة",
+      "reading": "Sa-na-a",
+      "meaning": "Kota bersejarah di ketinggian 2.200 m terkenal atas ribuan rumah menara",
+      "note": "Situs Warisan Dunia UNESCO sejak 1986.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Bab al-Yaman",
+      "script": "باب اليمن",
+      "reading": "Bab al-Ya-man",
+      "meaning": "Gerbang lengkung ikonik di selatan Kota Tua Sana’a menuju pasar utama",
+      "note": "Menjadi titik temu ramai pejalan kaki dan pedagang sejak berabad-abad.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Qamariya",
+      "script": "قمرية",
+      "reading": "Qa-ma-ri-ya",
+      "meaning": "Jendela setengah lingkaran berbingkai gipsum dan kaca warna di Sana’a",
+      "note": "Memancarkan cahaya warna-warni ke dalam ruangan tanpa silau.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Mafraj",
+      "script": "مفرج",
+      "reading": "Maf-raj",
+      "meaning": "Ruang tamu tertinggi di puncak rumah menara Sana’a berjendela qamariya",
+      "note": "Tempat keluarga menyambut tamu sambil memandang panorama pegunungan.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Kepulauan Socotra",
+      "script": "سقطرى",
+      "reading": "So-co-tra",
+      "meaning": "Kepulauan warisan alam UNESCO milik Yaman di Samudra Hindia",
+      "note": "Terkenal akan flora endemik unik seperti pohon darah naga.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Qishr",
+      "script": "قشر",
+      "reading": "Qishr",
+      "meaning": "Minuman hangat tradisional Yaman dari seduhan kulit ceri kopi dan jahe",
+      "note": "Harum rempah dan lazim disuguhkan kepada tamu di Sana’a.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Kopi Mocha",
+      "script": "قهوة المخا",
+      "reading": "Ko-pi Mo-cha",
+      "meaning": "Kopi legendaris Yaman yang dahulu diekspor lewat pelabuhan Al-Mukha",
+      "note": "Melahirkan istilah kopi mocha yang dikenal di seluruh dunia.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Rial Yaman",
+      "script": "ريال يمني",
+      "reading": "Ri-al Ya-man",
+      "meaning": "Mata uang resmi Republik Yaman dengan kode ISO YER",
+      "note": "Tercatat dalam profil statistik UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Ṣabāḥ al-khayr",
+      "script": "صَبَاحُ الْخَيْرِ",
+      "reading": "Sa-bah al-khayr",
+      "meaning": "Sapaan bahasa Arab bermakna selamat pagi",
+      "note": "Biasa dijawab dengan Ṣabāḥ an-nūr.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكرًا",
+      "reading": "Shuk-ran",
+      "meaning": "Ucapan terima kasih sopan dalam bahasa Arab",
+      "note": "Dipakai setelah dibantu atau disuguhi minuman hangat.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Law samaḥt",
+      "script": "لو سمحت",
+      "reading": "Law sa-maht",
+      "meaning": "Ungkapan sopan untuk permisi atau tolong sebelum bertanya",
+      "note": "Menjaga kesantunan saat berbicara di lorong pasar.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Maʿa s-salāmah",
+      "script": "مع السلامة",
+      "reading": "Ma-a s-sa-la-mah",
+      "meaning": "Salam perpisahan bermakna selamat jalan",
+      "note": "Penutup percakapan sopan di pasar dan rumah warga.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "YEM.listen.01",
+        "script": "صَبَاحُ الْخَيْرِ",
+        "reading": "Ṣabāḥ al-khayr",
+        "meaning": "Selamat pagi",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Membuka percakapan pagi hari di pasar atau bengkel qamariya)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "صَبَاحُ الْخَيْرِ",
+            "reading": "Ṣabāḥ al-khayr"
+          },
+          {
+            "id": "b",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          },
+          {
+            "id": "c",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ṣabāḥ al-khayr” berarti “Selamat pagi” dan dipakai saat membuka percakapan pagi hari di pasar atau bengkel qamariya.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "YEM.listen.02",
+        "script": "السلام عليكم",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "Salam sejahtera untuk Anda",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Salam sejahtera untuk Anda” (Menyapa tuan rumah, sesepuh, atau pemandu kota tua secara sopan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “As-salāmu ʿalaykum” berarti “Salam sejahtera untuk Anda” dan dipakai saat menyapa tuan rumah, sesepuh, atau pemandu kota tua secara sopan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "YEM.listen.03",
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Terima kasih",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah dibantu atau disuguhi minuman qishr)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "أين باب اليمن؟",
+            "reading": "Ayna Bāb al-Yaman?"
+          },
+          {
+            "id": "a",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shukran” berarti “Terima kasih” dan dipakai saat berterima kasih setelah dibantu atau disuguhi minuman qishr.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "YEM.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Permisi atau tolong",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Permisi atau tolong” (Meminta perhatian sebelum bertanya arah atau harga barang)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "أين باب اليمن؟",
+            "reading": "Ayna Bāb al-Yaman?"
+          },
+          {
+            "id": "c",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Law samaḥt” berarti “Permisi atau tolong” dan dipakai saat meminta perhatian sebelum bertanya arah atau harga barang.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "YEM.listen.05",
+        "script": "أين باب اليمن؟",
+        "reading": "Ayna Bāb al-Yaman?",
+        "meaning": "Di mana Bab al-Yaman?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Di mana Bab al-Yaman?” (Menanyakan arah menuju gerbang kota tua atau pasar tradisional)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "أين باب اليمن؟",
+            "reading": "Ayna Bāb al-Yaman?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ayna Bāb al-Yaman?” berarti “Di mana Bab al-Yaman?” dan dipakai saat menanyakan arah menuju gerbang kota tua atau pasar tradisional.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "YEM.listen.06",
+        "script": "بكم هذا؟",
+        "reading": "Bikam hādhā?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ar",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga rempah, kopi Yaman, atau kaca hias qamariya)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bikam hādhā?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga rempah, kopi Yaman, atau kaca hias qamariya.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "YEM.build.01",
+        "meaning": "Permisi, di mana Bab al-Yaman?",
+        "speakText": "لو سمحت، أين باب اليمن؟",
+        "speakLang": "ar-YE",
+        "answerOrder": [
+          "لو سمحت،",
+          "أين",
+          "باب اليمن؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "باب اليمن؟",
+            "gloss": "Bab al-Yaman?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "أين",
+            "gloss": "di mana"
+          }
+        ]
+      },
+      {
+        "id": "YEM.build.02",
+        "meaning": "Selamat pagi, berapa harga ini?",
+        "speakText": "صباح الخير، بكم هذا؟",
+        "speakLang": "ar-YE",
+        "answerOrder": [
+          "صباح الخير،",
+          "بكم",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "ini?"
+          },
+          {
+            "id": "t2",
+            "text": "صباح الخير،",
+            "gloss": "Selamat pagi,"
+          },
+          {
+            "id": "t3",
+            "text": "بكم",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "YEM.build.03",
+        "meaning": "Terima kasih banyak, selamat jalan",
+        "speakText": "شكرًا جزيلاً، مع السلامة",
+        "speakLang": "ar-YE",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "selamat jalan"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "banyak,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "YEM.dlg.01",
+        "setting": "Bengkel Kaca Warna Qamariya dekat Bab al-Yaman, Sana’a",
+        "npcName": "Perajin Qamariya Sana’a",
+        "lead": "Sapa perajin qamariya pada pagi hari dan pelajari motif kaca warna rumah menara Sana’a.",
+        "turns": [
+          {
+            "npcLine": "Ṣabāḥ al-khayr! Lihat kisi gipsum setengah lingkaran yang sedang diisi kaca merah dan biru ini.",
+            "hint": "Balas salam pagi Arab dengan tepat.",
+            "choices": [
+              {
+                "label": "“Ṣabāḥ an-nūr! Cahaya warna dari jendela qamariya ini indah sekali.”",
+                "correct": true,
+                "npcReply": "Shukran! Dahulu bentuk lamanya memakai lempeng alabaster tipis sebelum kaca patri berwarna."
+              },
+              {
+                "label": "Memotret keluarga yang melintas di gang tanpa meminta izin.",
+                "correct": false,
+                "npcReply": "Balas salam pagi dan utamakan memotret karya arsitektur setelah meminta izin."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kami juga membuat hiasan qamariya mini untuk meja belajar.",
+            "hint": "Tanyakan harganya memakai bahasa Arab.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, bikam hādhā?”",
+                "correct": true,
+                "npcReply": "Lima ribu rial Yaman untuk satu panel hias kecil."
+              },
+              {
+                "label": "“Ayna Bāb al-Yaman?”",
+                "correct": false,
+                "npcReply": "Gunakan “Bikam hādhā?” untuk bertanya harga barang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini bungkusannya, hati-hati kacanya ya!",
+            "hint": "Ucapkan terima kasih dan salam perpisahan.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī min faḍlik!”",
+                "correct": false,
+                "npcReply": "Gunakan “Shukran” dan “Maʿa s-salāmah” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "YEM.dlg.02",
+        "setting": "Ruang Mafraj & Kedai Kopi Qishr, Kota Tua Sana’a",
+        "npcName": "Tuan Rumah Kota Tua Sana’a",
+        "lead": "Nikmati seduhan qishr beraroma jahe di ruang mafraj dan tanyakan arah ke Bab al-Yaman.",
+        "turns": [
+          {
+            "npcLine": "As-salāmu ʿalaykum! Silakan duduk di mafraj, ini cangkir qishr hangat untukmu.",
+            "hint": "Ingat etika alas kaki dan tangan kanan.",
+            "choices": [
+              {
+                "label": "Lepaskan sepatu di pintu, ucapkan “Wa ʿalaykumu s-salām! Shukran!” dan terima dengan tangan kanan.",
+                "correct": true,
+                "npcReply": "Dari jendela atas ini kita bisa melihat deretan atap rumah menara Sana’a."
+              },
+              {
+                "label": "Memakai sepatu jalanan di atas karpet mafraj.",
+                "correct": false,
+                "npcReply": "Lepaskan alas kaki sebelum masuk ruang duduk keluarga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sesudah istirahat, kamu ingin melihat pasar rempah di dekat gerbang selatan?",
+            "hint": "Tanyakan arah ke Bab al-Yaman dalam bahasa Arab.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, ayna Bāb al-Yaman?”",
+                "correct": true,
+                "npcReply": "Ikuti gang utama ke arah selatan sekitar lima menit berjalan kaki."
+              },
+              {
+                "label": "“Bikam hādhā?”",
+                "correct": false,
+                "npcReply": "Gunakan “Ayna Bāb al-Yaman?” untuk menanyakan lokasi gerbang."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat mempelajari warisan arsitektur Sana’a!",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Ṣabāḥ al-khayr!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Shukran” dan “Maʿa s-salāmah” saat pamit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gerbang Bab al-Yaman",
+        "Deretan Rumah Menara",
+        "Jendela Kaca Qamariya",
+        "Pasar Tua Sana’a"
+      ],
+      "steps": [
+        {
+          "id": "YEM.route.01",
+          "prompt": "Pos 1 · Apa nama bukaan setengah lingkaran berkaca warna atau alabaster di atas jendela rumah tua Sana’a?",
+          "choices": [
+            {
+              "label": "Qamariya.",
+              "correct": true,
+              "reply": "Tepat! Namanya berasal dari kata qamar (bulan) dan menyaring cahaya jadi warna indah."
+            },
+            {
+              "label": "Roshan.",
+              "correct": false,
+              "reply": "Jendela setengah lingkaran berkaca warna khas Sana’a disebut qamariya."
+            }
+          ]
+        },
+        {
+          "id": "YEM.route.02",
+          "prompt": "Pos 2 · Selain Kota Tua Sana’a, warisan alam UNESCO terkenal milik Yaman di Samudra Hindia adalah?",
+          "choices": [
+            {
+              "label": "Kepulauan Socotra (sejak 2008).",
+              "correct": true,
+              "reply": "Benar! Socotra terkenal akan keanekaragaman hayati endemiknya."
+            },
+            {
+              "label": "Atol Malé.",
+              "correct": false,
+              "reply": "Warisan alam UNESCO milik Yaman adalah Kepulauan Socotra."
+            }
+          ]
+        },
+        {
+          "id": "YEM.route.03",
+          "prompt": "Pos 3 · Apa ciri khas arsitektur rumah-rumah tradisional di Kota Tua Sana’a?",
+          "choices": [
+            {
+              "label": "Rumah menara bertingkat berbahan tanah padat dan bata dengan hiasan plester putih.",
+              "correct": true,
+              "reply": "Benar! Terdapat lebih dari 6.000 rumah menara bersejarah di Kota Tua Sana’a."
+            },
+            {
+              "label": "Rumah panggung kayu bambu di atas danau.",
+              "correct": false,
+              "reply": "Sana’a terkenal atas ribuan rumah menara tanah bertingkat berhias gipsum putih."
+            }
+          ]
+        },
+        {
+          "id": "YEM.route.04",
+          "prompt": "Pos 4 · Sapaan bahasa Arab apakah yang berarti 'selamat pagi'?",
+          "choices": [
+            {
+              "label": "“Ṣabāḥ al-khayr” (صَبَاحُ الْخَيْرِ).",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Sana’a selesai untuk paspor Yaman."
+            },
+            {
+              "label": "“Maʿa s-salāmah.”",
+              "correct": false,
+              "reply": "Gunakan “Ṣabāḥ al-khayr” untuk mengucapkan selamat pagi."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "صنعاء",
+      "title": "Yaman",
+      "city": "Sana’a & Socotra",
+      "badge": "Yaman · Sana’a"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "YEM.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "YEM-ar-01"
+      },
+      {
+        "itemId": "YEM.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "YEM-ar-02"
+      },
+      {
+        "itemId": "YEM.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "YEM-ar-03"
+      },
+      {
+        "itemId": "YEM.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "YEM-ar-04"
+      },
+      {
+        "itemId": "YEM.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "YEM-ar-05"
+      },
+      {
+        "itemId": "YEM.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "YEM-ar-06"
+      },
+      {
+        "itemId": "YEM.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "YEM-ar-07"
+      },
+      {
+        "itemId": "YEM.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "YEM-ar-08"
+      },
+      {
+        "itemId": "YEM.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "YEM-ar-01"
+      },
+      {
+        "itemId": "YEM.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "YEM-ar-02"
+      },
+      {
+        "itemId": "YEM.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Kota Tua Sana’a"
+      },
+      {
+        "itemId": "YEM.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Bab al-Yaman"
+      },
+      {
+        "itemId": "YEM.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Qamariya"
+      },
+      {
+        "itemId": "YEM.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Mafraj"
+      },
+      {
+        "itemId": "YEM.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Kepulauan Socotra"
+      },
+      {
+        "itemId": "YEM.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Qishr"
+      },
+      {
+        "itemId": "YEM.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kopi Mocha"
+      },
+      {
+        "itemId": "YEM.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rial Yaman"
+      },
+      {
+        "itemId": "YEM.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Ṣabāḥ al-khayr"
+      },
+      {
+        "itemId": "YEM.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "YEM.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Law samaḥt"
+      },
+      {
+        "itemId": "YEM.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Maʿa s-salāmah"
+      },
+      {
+        "itemId": "YEM.rev.23",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Qamariya"
+      }
+    ]
+  }
+}

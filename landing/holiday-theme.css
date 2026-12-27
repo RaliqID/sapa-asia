@@ -157,12 +157,6 @@
 }
 
 @media (max-width: 600px) {
-  .site-header .wordmark.has-holiday-hat .sapa-santa-hat {
-    top: -4px;
-    left: -5px;
-    width: 17px;
-    height: 15px;
-  }
   .sapa-holiday-card {
     top: auto;
     bottom: 14px;

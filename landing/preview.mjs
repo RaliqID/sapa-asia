@@ -8,6 +8,7 @@ import { createNaraStudyHandler } from './nara-study-api.mjs';
 const host = '127.0.0.1';
 const compress = promisify(gzip);
 const profileDataPath = /^\/landing\/profile\/(data|basics)\/([A-Z]{3})\.json$/;
+const profileDossierPath = /^\/landing\/profile\/dossier\/([A-Z]{3})\.json$/;
 const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp)$/;
 const countryPhotoPath = /^\/landing\/(media\/countries\/[A-Z]{3}\.webp)$/;
 const routes = new Map([
@@ -32,11 +33,16 @@ const routes = new Map([
   ['/landing/auth-config.mjs', ['auth-config.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/auth-page.mjs', ['auth-page.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-app.mjs', ['dashboard-app.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-shell-helpers.mjs', ['dashboard-shell-helpers.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-navigation.mjs', ['dashboard-navigation.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-prefs.mjs', ['dashboard-prefs.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-profile-drawer.mjs', ['dashboard-profile-drawer.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-inspector-view.mjs', ['dashboard-inspector-view.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-inspector.mjs', ['dashboard-inspector.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-activity.mjs', ['dashboard-activity.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-country-starter.mjs', ['dashboard-country-starter.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-journal-view.mjs', ['dashboard-journal-view.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-learning.mjs', ['dashboard-learning.mjs', 'text/javascript; charset=utf-8']],
-  ['/landing/dashboard-onboarding.mjs', ['dashboard-onboarding.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-basics.mjs', ['dashboard-basics.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-quest.mjs', ['dashboard-quest.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/quest-daily.mjs', ['quest-daily.mjs', 'text/javascript; charset=utf-8']],
@@ -56,9 +62,13 @@ const routes = new Map([
   ['/landing/holiday-snow-3d.mjs', ['holiday-snow-3d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-celestial-3d.mjs', ['world-celestial-3d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-atmosphere.mjs', ['world-atmosphere.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/world-plane-flight.mjs', ['world-plane-flight.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-ecosystem.mjs', ['world-ecosystem.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/world-landmarks.mjs', ['world-landmarks.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-country-geometry.mjs', ['world-country-geometry.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-table.mjs', ['expedition-table.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/desk-textures.mjs', ['desk-textures.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/nara-companion.mjs', ['nara-companion.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-data.mjs', ['expedition-data.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/asia-facts.mjs', ['asia-facts.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/media/expedition-poster.webp', ['media/expedition-poster.webp', 'image/webp']],
@@ -172,6 +182,105 @@ function listen(server, port) {
   });
 }
 
+async function serveProfilRoute(pathname, method, response) {
+  const jpTopic = /^\/profil\/jepang\/(jelajah|budaya|bahasa)\/?$/.exec(pathname)?.[1];
+  if (jpTopic) {
+    try {
+      const { renderJapanTopicPage } = await import('./profile/japan-topics.mjs');
+      const rendered = renderJapanTopicPage(jpTopic);
+      if (rendered) {
+        response.writeHead(rendered.status, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Content-Length': Buffer.byteLength(rendered.html),
+        });
+        response.end(method === 'HEAD' ? undefined : rendered.html);
+        return;
+      }
+    } catch {
+      response.writeHead(500).end();
+      return;
+    }
+  }
+  const slug = /^\/profil\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(pathname)?.[1] ?? '';
+  try {
+    const { renderCountryProfile } = await import('./profile.mjs');
+    const { status, html } = await renderCountryProfile(slug);
+    response.writeHead(status, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Content-Length': Buffer.byteLength(html),
+    });
+    response.end(method === 'HEAD' ? undefined : html);
+  } catch {
+    response.writeHead(500).end();
+  }
+}
+
+function writeJsonResponse(response, method, status, body) {
+  const bytes = Buffer.isBuffer(body) ? body : Buffer.from(body, 'utf8');
+  response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': bytes.length });
+  response.end(method === 'HEAD' ? undefined : bytes);
+}
+
+async function serveProfileJsonRoute(pathname, method, response) {
+  if (pathname === '/landing/profile/index.json') {
+    try {
+      const { renderProfileIndex } = await import('./profile.mjs');
+      writeJsonResponse(response, method, 200, JSON.stringify(await renderProfileIndex()));
+    } catch { response.writeHead(500).end(); }
+    return true;
+  }
+  const profileData = profileDataPath.exec(pathname);
+  if (profileData) {
+    try {
+      const [, kind, countryId] = profileData;
+      const { renderCountryCard, renderCountryBasics } = await import('./profile.mjs');
+      const data = await (kind === 'basics' ? renderCountryBasics : renderCountryCard)(countryId);
+      if (!data) response.writeHead(404).end();
+      else writeJsonResponse(response, method, 200, JSON.stringify(data));
+    } catch { response.writeHead(500).end(); }
+    return true;
+  }
+  const dossierId = profileDossierPath.exec(pathname)?.[1];
+  if (!dossierId) return false;
+  try {
+    const body = await readFile(new URL(`../assets/dossiers/${dossierId}.json`, import.meta.url));
+    writeJsonResponse(response, method, 200, body);
+  } catch (error) {
+    if (error.code === 'ENOENT') writeJsonResponse(response, method, 404, JSON.stringify({ error: 'dossier tidak ditemukan', id: dossierId }));
+    else response.writeHead(500).end();
+  }
+  return true;
+}
+
+async function serveStaticPreviewRoute(pathname, request, response) {
+  const photo = profilePhotoPath.exec(pathname)?.[1];
+  const countryPhoto = countryPhotoPath.exec(pathname)?.[1];
+  const route = photo ? [photo, 'image/webp'] : (countryPhoto ? [countryPhoto, 'image/webp'] : routes.get(pathname));
+  if (!route) { response.writeHead(404).end(); return; }
+  const [file, contentType] = route;
+  let encoding = 'identity';
+  if (pathname === '/assets/geo/asia-admin0.geojson') {
+    response.setHeader('Vary', 'Accept-Encoding');
+    encoding = atlasEncoding(request.headers['accept-encoding']);
+    if (!encoding) { response.writeHead(406).end(); return; }
+  }
+  try {
+    let body = await readFile(new URL(file, import.meta.url));
+    if (file === 'auth.html') {
+      const googleClientId = await resolveGoogleClientId();
+      if (googleClientId) body = Buffer.from(injectGoogleClientId(body.toString('utf8'), googleClientId), 'utf8');
+    }
+    if (encoding === 'gzip') {
+      body = await compress(body, { level: 4 });
+      response.setHeader('Content-Encoding', 'gzip');
+    }
+    response.writeHead(200, { 'Content-Type': contentType, 'Content-Length': body.length });
+    response.end(request.method === 'HEAD' ? undefined : body);
+  } catch (error) {
+    response.writeHead(error.code === 'ENOENT' ? (file === 'favicon.ico' ? 204 : 404) : 500).end();
+  }
+}
+
 export async function startPreviewServer({ port = 0, tokenRouterKey = process.env.TOKENROUTER_API_KEY } = {}) {
   const preferred = Number(port);
   if (!Number.isInteger(preferred) || preferred < 0 || preferred > 65535) {
@@ -183,150 +292,21 @@ export async function startPreviewServer({ port = 0, tokenRouterKey = process.en
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
     const pathname = request.url?.split('?', 1)[0];
-    if (pathname === '/api/nara-study') {
-      await naraStudy(request, response);
-      return;
-    }
-    if (request.method !== 'GET' && request.method !== 'HEAD') {
-      response.writeHead(405, { Allow: 'GET, HEAD' }).end();
-      return;
-    }
-
-    if (pathname === '/' || pathname === '/landing' || pathname === '/landing/index.html') {
-      response.writeHead(302, { Location: '/landing/' }).end();
-      return;
-    }
-
-    if (pathname === '/profil' || pathname?.startsWith('/profil/')) {
-      const jpTopic = /^\/profil\/jepang\/(jelajah|budaya|bahasa)\/?$/.exec(pathname)?.[1];
-      if (jpTopic) {
-        try {
-          const { renderJapanTopicPage } = await import('./profile/japan-topics.mjs');
-          const rendered = renderJapanTopicPage(jpTopic);
-          if (rendered) {
-            response.writeHead(rendered.status, {
-              'Content-Type': 'text/html; charset=utf-8',
-              'Content-Length': Buffer.byteLength(rendered.html),
-            });
-            response.end(request.method === 'HEAD' ? undefined : rendered.html);
-            return;
-          }
-        } catch {
-          response.writeHead(500).end();
-          return;
-        }
-      }
-      const slug = /^\/profil\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(pathname)?.[1] ?? '';
-      try {
-        const { renderCountryProfile } = await import('./profile.mjs');
-        const { status, html } = await renderCountryProfile(slug);
-        response.writeHead(status, {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Content-Length': Buffer.byteLength(html),
-        });
-        response.end(request.method === 'HEAD' ? undefined : html);
-      } catch {
-        response.writeHead(500).end();
-      }
-      return;
-    }
-
-    if (pathname === '/landing/profile/index.json') {
-      try {
-        const { renderProfileIndex } = await import('./profile.mjs');
-        const body = JSON.stringify(await renderProfileIndex());
-        response.writeHead(200, {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Content-Length': Buffer.byteLength(body),
-        });
-        response.end(request.method === 'HEAD' ? undefined : body);
-      } catch {
-        response.writeHead(500).end();
-      }
-      return;
-    }
-
-    const profileData = profileDataPath.exec(pathname);
-    if (profileData) {
-      try {
-        const [, kind, countryId] = profileData;
-        const { renderCountryCard, renderCountryBasics } = await import('./profile.mjs');
-        const render = kind === 'basics' ? renderCountryBasics : renderCountryCard;
-        const data = await render(countryId);
-        if (!data) {
-          response.writeHead(404).end();
-          return;
-        }
-        const body = JSON.stringify(data);
-        response.writeHead(200, {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Content-Length': Buffer.byteLength(body),
-        });
-        response.end(request.method === 'HEAD' ? undefined : body);
-      } catch {
-        response.writeHead(500).end();
-      }
-      return;
-    }
-
-    const photo = profilePhotoPath.exec(pathname)?.[1];
-    const countryPhoto = countryPhotoPath.exec(pathname)?.[1];
-    const route = photo
-      ? [photo, 'image/webp']
-      : (countryPhoto ? [countryPhoto, 'image/webp'] : routes.get(pathname));
-    if (!route) {
-      response.writeHead(404).end();
-      return;
-    }
-
-    const [file, contentType] = route;
-    let encoding = 'identity';
-    if (pathname === '/assets/geo/asia-admin0.geojson') {
-      response.setHeader('Vary', 'Accept-Encoding');
-      encoding = atlasEncoding(request.headers['accept-encoding']);
-      if (!encoding) {
-        response.writeHead(406).end();
-        return;
-      }
-    }
-
-    try {
-      let body = await readFile(new URL(file, import.meta.url));
-      if (file === 'auth.html') {
-        const googleClientId = await resolveGoogleClientId();
-        if (googleClientId) {
-          body = Buffer.from(injectGoogleClientId(body.toString('utf8'), googleClientId), 'utf8');
-        }
-      }
-      if (encoding === 'gzip') {
-        body = await compress(body, { level: 4 });
-        response.setHeader('Content-Encoding', 'gzip');
-      }
-      response.writeHead(200, { 'Content-Type': contentType, 'Content-Length': body.length });
-      response.end(request.method === 'HEAD' ? undefined : body);
-    } catch (error) {
-      if (error.code === 'ENOENT') {
-        response.writeHead(file === 'favicon.ico' ? 204 : 404).end();
-      } else {
-        response.writeHead(500).end();
-      }
-    }
+    if (pathname === '/api/nara-study') { await naraStudy(request, response); return; }
+    if (request.method !== 'GET' && request.method !== 'HEAD') { response.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
+    if (pathname === '/' || pathname === '/landing' || pathname === '/landing/index.html') { response.writeHead(302, { Location: '/landing/' }).end(); return; }
+    if (pathname === '/profil' || pathname?.startsWith('/profil/')) { await serveProfilRoute(pathname, request.method, response); return; }
+    if (await serveProfileJsonRoute(pathname, request.method, response)) return;
+    await serveStaticPreviewRoute(pathname, request, response);
   });
 
   for (let portToTry = preferred; portToTry <= Math.min(preferred + 9, 65535); portToTry++) {
-    try {
-      await listen(server, portToTry);
-      break;
-    } catch (error) {
-      if (error.code !== 'EADDRINUSE') throw error;
-    }
+    try { await listen(server, portToTry); break; } catch (error) { if (error.code !== 'EADDRINUSE') throw error; }
   }
   if (!server.listening) await listen(server, 0);
 
   const url = 'http://' + host + ':' + server.address().port + '/landing/';
-  const close = () => new Promise((resolve, reject) => {
-    server.close((error) => error ? reject(error) : resolve());
-  });
+  const close = () => new Promise((resolve, reject) => server.close(error => (error ? reject(error) : resolve())));
   return { server, url, close };
 }
 
@@ -341,6 +321,6 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
       if (error.code !== 'ENOENT') cli.stderr.write('Konfigurasi .env tidak dapat dibaca.\n');
     }
   }
-  const { url } = await startPreviewServer({ port: cli.env.PORT ?? 3000, tokenRouterKey });
+  const { url } = await startPreviewServer({ port: cli.env.PORT ?? 0, tokenRouterKey });
   cli.stdout.write(url + '\n');
 }

@@ -1,0 +1,41 @@
+﻿Audit Paritas Konten P0 ┬╖ 48 negara
+Status: LENGKAP 0 ┬╖ PARSIAL 48 ┬╖ KOSONG 0
+parityScore: 0.0000 (0.0%)
+Laporan: assets/reports/profile-parity.json
+
+Blok terlemah (10 dari 13):
+blok        lulus     skor     aturan gagal (negara)
+record      0/48      0.0%     PR-01:48
+identity    0/48      0.0%     PR-02:48
+facts       0/48      0.0%     PR-04:48
+sections    0/48      0.0%     PR-05:48
+phrases     0/48      0.0%     PR-06:48 PR-07:48
+etiquette   0/48      0.0%     PR-08:48
+photos      0/48      0.0%     PR-09:48
+neighbors   0/48      0.0%     PR-10:48
+exercises   0/48      0.0%     PR-11:48 PR-12:48 PR-13:48 PR-14:48 PR-15:48
+glossary    0/48      0.0%     PR-16:48
+
+Aturan P0:
+  PR-01  0/48 lulus ┬╖ Record profil + dossier ada, id = katalog
+  PR-02  0/48 lulus ┬╖ identity + location ada dan bersumber
+  PR-03 36/48 lulus ┬╖ summary 120-280 char, >= 2 kalimat, menyebut entitas bab
+  PR-04  0/48 lulus ┬╖ facts >= 5, key enum unik, label kanonik, bersumber
+  PR-05  0/48 lulus ┬╖ 3 bab P0, body >= 120 kata, >= 3 paragraf, bersumber
+  PR-06  0/48 lulus ┬╖ phrases >= 6, field wajib, kategori wajib, bersumber
+  PR-07  0/48 lulus ┬╖ phrases[0] sama dengan sections[frasa].phrase
+  PR-08  0/48 lulus ┬╖ etiquette >= 5, >= 3 kategori, do + dont bersumber
+  PR-09  0/48 lulus ┬╖ photos >= 4, lead + chapter per bab, lisensi allowlist
+  PR-10  0/48 lulus ┬╖ neighbors >= 3 id katalog valid + sumber
+  PR-11  0/48 lulus ┬╖ exercises.listen >= 6 item, 1 opsi benar
+  PR-12  0/48 lulus ┬╖ exercises.build >= 3 item, answerOrder = permutasi tiles
+  PR-13  0/48 lulus ┬╖ exercises.dialogue >= 2 skenario x 3 giliran, 1 pilihan benar
+  PR-14  0/48 lulus ┬╖ exercises.route >= 3 checkpoint + >= 4 langkah
+  PR-15  0/48 lulus ┬╖ exercises.stamp 4 field terisi
+  PR-16  0/48 lulus ┬╖ glossary >= 10 item bersumber
+  PR-17  0/48 lulus ┬╖ review.items >= 20, itemId unik, refId valid, cakupan bab
+  PR-18  0/48 lulus ┬╖ sources >= 6, >= 3 host, >= 1 institutional, sourceQuote terisi
+  PR-19 48/48 lulus ┬╖ semua sourceUrl/licenseUrl/sources[].url https valid
+  PR-20 [P1/P2] Ambang tier P1/P2 (tidak dievaluasi pada P0)
+
+EXIT CODE: 1

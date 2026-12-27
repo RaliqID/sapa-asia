@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "AFG",
-  "summary": "Ladang, tebing, dan pegunungan Hindu Kush membingkai Lembah Bamiyan. Foto arsip mural dan ceruk pada tebing memperlihatkan bagaimana seniman bekerja dengan batu dan warna.",
+  "summary": "Ladang, tebing batu pasir, dan pegunungan Hindu Kush membingkai Lembah Bamiyan. Foto arsip mural gua dan sapaan bahasa Dari membuka sejarah jalur lintas Asia Selatan dan Tengah.",
+  "identity": {
+    "capital": {
+      "value": "Kabul",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Afghani",
+      "code": "AFN",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Dari & Pashto",
+        "code": "prs",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 66.496586,
+      "lat": 34.164262,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Tebing Bamiyan",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Kabul",
-      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43"
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43",
+      "sourceQuote": "Afghanistan capital city: Kabul."
     },
     {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Dari dan Pashto",
+      "sourceId": "s4",
+      "sourceName": "Indiana University CeLCAR",
+      "sourceUrl": "https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf#page=9",
+      "sourceQuote": "Dari is one of the two official languages of Afghanistan alongside Pashto."
+    },
+    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Afghani (AFN)",
-      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43"
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43",
+      "sourceQuote": "Currency: Afghani (AFN)."
     },
     {
+      "key": "warisan-dunia",
       "label": "Warisan dunia",
-      "value": "Lanskap budaya Lembah Bamiyan, sejak 2003",
-      "sourceUrl": "https://whc.unesco.org/en/list/208"
+      "value": "Lanskap Budaya dan Peninggalan Arkeologi Lembah Bamiyan, UNESCO 2003",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/208",
+      "sourceQuote": "Cultural Landscape and Archaeological Remains of the Bamiyan Valley inscribed in 2003."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "43,84 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/af",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 43,844,111 total population for Afghanistan."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "652.230 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/af",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 652,230 sq. km land area for Afghanistan."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Ceruk pada tebing Bamiyan",
-      "body": "Dua ceruk besar masih terlihat di tebing setelah patung Buddha di dalamnya dihancurkan pada 2001. Di sekitar ceruk terdapat rangkaian gua yang pernah menjadi biara dan tempat ibadah. Tebing ini merupakan salah satu bagian dari lanskap budaya yang juga mencakup peninggalan benteng di lembah.",
+      "body": "Lembah Bamiyan terletak di dataran tinggi pegunungan Hindu Kush pada ketinggian sekitar 2.500 meter di pusat Afganistan. Sepanjang abad pertama hingga ketiga belas, lembah subur yang dibelah aliran sungai dan ladang hijau ini menjadi persinggahan penting para pedagang dan peziarah di cabang selatan Jalur Sutra yang menghubungkan India, Asia Tengah, dan Persia.\n\nPada dinding tebing batu pasir di sisi utara lembah, dua ceruk raksasa yang pernah menaungi patung Buddha setinggi 38 dan 55 meter masih tampak jelas meski patung utamanya dihancurkan pada 2001. Di sekitar ceruk besar itu membentang ratusan gua pahatan yang dahulu digunakan sebagai ruang biara, tempat bertapa, dan tempat ibadah komunitas biksu.\n\nLanskap budaya yang ditetapkan UNESCO sebagai Situs Warisan Dunia sejak 2003 ini tidak hanya mencakup tebing ceruk, melainkan juga reruntuhan benteng Shahr-e Gholghola dan Shahr-e Zohak di puncak bukit lembah.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/208",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "The Bamiyan Valley represents artistic and religious developments from the 1st to the 13th centuries along the Silk Roads."
     },
     {
       "id": "budaya",
       "title": "Warna di dinding gua",
-      "body": "Sebagian gua Bamiyan dihias dengan lukisan dinding bertema keagamaan. Kajian konservasi UNESCO dan peneliti Jepang menemukan minyak pengering pada sejumlah sampel dari kelompok lukisan sekitar pertengahan abad ketujuh. Foto arsip ceruk timur merekam detail mural di atas patung sebelum kehancuran 2001.",
+      "body": "Banyak gua di lereng tebing Bamiyan dihiasi lukisan dinding keagamaan yang memperlihatkan perpaduan langka antara seni Gandhara dari India utara, gaya Sasaniyah Persia, serta unsur estetika Asia Tengah. Foto arsip tahun 1975 masih merekam detail wajah, jubah, serta warna cerah pada langit-langit kubah di atas ceruk timur sebelum kehancuran 2001.\n\nPenelitian konservasi bersama UNESCO dan lembaga riset warisan budaya Jepang membawa temuan bersejarah mengenai teknik lukis Bamiyan. Analisis laboratorium atas sampel pigmen dari gua-gua abad ketujuh menunjukkan penggunaan minyak pengering nabati seperti minyak kenari dan biji opium—menjadikannya salah satu bukti lukisan cat minyak tertua yang diketahui di dunia.\n\nSelain kekayaan pigmen warna mineral seperti lapis lazuli biru dari Badakhshan, dokumentasi arsip dan konservasi fragmen batu terus dilakukan untuk menjaga ingatan sejarah seni rupa kuno Afganistan bagi generasi pelajar dunia.",
+      "sourceId": "s3",
+      "sourceName": "The Future of the Bamiyan Buddha Statues, UNESCO",
       "sourceUrl": "https://whc.unesco.org/document/222817#page=69",
-      "sourceName": "The Future of the Bamiyan Buddha Statues, UNESCO"
+      "sourceQuote": "Conservation research by UNESCO and Japanese specialists identified drying oils in mid-7th century Bamiyan cave murals."
     },
     {
       "id": "frasa",
       "title": "Berterima kasih dalam bahasa Dari",
-      "body": "Tashakor berarti terima kasih. Ucapkan setelah seseorang membantu, misalnya ketika mereka menjelaskan isi foto arsip atau menunjukkan tempat pada peta.",
-      "sourceUrl": "https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf#page=9",
+      "body": "Bahasa Dari—ragam bahasa Persia yang dituturkan luas di Afganistan—memiliki tata krama tutur yang sangat hangat dan menghargai keramahan antarmanusia. Buku frasa bahasa Dari terbitan Indiana University mencatat kata “Tashakor” (تشکر) sebagai ungkapan terima kasih yang singkat, sopan, dan mudah diingat oleh pemelajar baru.\n\nKamu dapat mengucapkan “Tashakor” segera setelah seseorang menjelaskan foto arsip tebing Bamiyan, menuangkan teh hijau hangat, atau menunjukkan letak bangunan pada peta. Bila ingin menekankan rasa terima kasih yang lebih mendalam, tambahkan “Besyar tashakor” (بسیار تشکر) yang berarti terima kasih banyak.\n\nUntuk membuka percakapan sebelum bertanya, gunakan salam “Salam alaykum” (سلام علیکم) atau sapaan akrab “Salam” (سلام), lalu sisipkan “Bebakhshen” (ببخشین, permisi atau maaf) ketika hendak menyela. Menunjukkan kesopanan melalui beberapa kata Dari selalu membuka jembatan percakapan yang bersahabat.",
+      "sourceId": "s4",
       "sourceName": "Dari Phrasebook for Refugee Assistance, Indiana University",
+      "sourceUrl": "https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf#page=9",
+      "sourceQuote": "تشکر (Tashakor) means Thank you in Dari.",
       "phrase": {
         "script": "تشکر",
         "reading": "Tashakor",
         "meaning": "Terima kasih",
+        "useWhen": "Mengucapkan terima kasih setelah dibantu atau dijelaskan foto arsip.",
         "lang": "prs",
-        "readingLang": "prs-Latn"
+        "readingLang": "prs-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s4"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "width": 960,
       "height": 649,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/AFG/afg-niche.webp",
@@ -79,9 +153,10 @@
       "chapter": "tempat",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Western_Buddha_Niche_Bamyan.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 740,
-      "height": 555,
-      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+      "width": 1200,
+      "height": 900,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/AFG/afg-mural.webp",
@@ -94,7 +169,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 691,
-      "modification": "Berkas turunan dikonversi ke WebP"
+      "modification": "Berkas turunan dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/AFG/afg-fort.webp",
@@ -104,9 +180,87 @@
       "alt": "Sisa menara dan dinding benteng di atas lereng menghadap lahan pertanian",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:14-_Gholghola_Wall.jpg",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 840,
-      "height": 560,
-      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP"
+      "width": 1200,
+      "height": 800,
+      "modification": "Berkas turunan diperkecil dan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "PAK",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "UZB",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UN World Statistics Pocketbook 2025 — Afghanistan",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Cultural Landscape of the Bamiyan Valley",
+      "url": "https://whc.unesco.org/en/list/208",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO — The Future of the Bamiyan Buddha Statues",
+      "url": "https://whc.unesco.org/document/222817#page=69",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Indiana University CeLCAR — Dari Phrasebook",
+      "url": "https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf#page=9",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UNdata Country Profile — Afghanistan",
+      "url": "https://data.un.org/legacy/en/iso/af.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Dari Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dari_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/af",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

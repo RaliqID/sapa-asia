@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "ISR",
-  "summary": "Lihat bagaimana Istana Utara Masada bertumpu pada teras-teras batu di atas gurun. Telusuri pula cara benteng itu menyimpan air hujan di lerengnya.",
+  "summary": "Di tepi gurun menghadap Laut Mati, Istana Utara Masada bertumpu pada tiga teras tebing batu dan dua belas waduk tadah hujan. Kenali rekayasa air kuno ini dan frasa bahasa Ibrani.",
+  "identity": {
+    "capital": {
+      "value": "Yerusalem",
+      "sourceId": "s6"
+    },
+    "currency": {
+      "name": "Shekel baru Israel",
+      "code": "ILS",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Ibrani (dan Arab berstatus khusus)",
+        "code": "he",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 34.847915,
+      "lat": 30.911148,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Benteng Masada",
     "coordinates": [
@@ -12,63 +36,113 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
+      "label": "Ibu kota",
+      "value": "Yerusalem (status internasional diperdebatkan; banyak kedutaan di Tel Aviv)",
+      "sourceId": "s6",
+      "sourceName": "UNdata & Referensi Geografis",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/il.html",
+      "sourceQuote": "Seat of government is Jerusalem while international diplomatic status remains disputed."
+    },
+    {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Ibrani (bahasa Arab berstatus khusus)",
+      "sourceId": "s2",
+      "sourceName": "The Knesset Basic Law",
+      "sourceUrl": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawNationState.pdf#page=2",
+      "sourceQuote": "The state's language is Hebrew; the Arabic language has a special status in the state."
+    },
+    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Shekel baru Israel (ILS)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/il.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/il.html",
+      "sourceQuote": "Currency: New Israeli Shekel (ILS)."
     },
     {
-      "label": "Bahasa negara",
-      "value": "Ibrani (bahasa Arab berstatus khusus)",
-      "sourceUrl": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawNationState.pdf#page=2"
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Benteng Masada, ditetapkan UNESCO pada 2001",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1040/",
+      "sourceQuote": "Masada was inscribed on the UNESCO World Heritage List in 2001."
     },
     {
-      "label": "Warisan Dunia",
-      "value": "Masada (sejak 2001)",
-      "sourceUrl": "https://whc.unesco.org/en/list/1040/"
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "10,12 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/il",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 10,122,800 total population for Israel."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "21.640 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/il",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 21,640 sq. km land area for Israel."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Tiga teras di tepi tebing",
-      "body": "Masada berdiri di dataran tinggi gurun yang menghadap Laut Mati. Di sisi utaranya, Istana Utara Herodes dibangun di atas tiga teras batu dengan ketinggian berbeda. Dinding penahan menyangga susunan itu, sementara lantai ruang di teras atas dihiasi mosaik geometris.",
+      "body": "Masada berdiri terpencil di puncak dataran tinggi batu curam di Gurun Yudea, menjulang lebih dari empat ratus meter di atas permukaan Laut Mati. Ditetapkan UNESCO sebagai Situs Warisan Dunia sejak 2001, kompleks istana-benteng yang dibangun Raja Herodes Agung antara 37 hingga 31 SM ini memperlihatkan keberanian arsitektur Romawi awal menaklukkan topografi ekstrem.\n\nBagian paling menakjubkan terletak di ujung utara tebing: Istana Utara Herodes bertumpu pada tiga teras batu berundak yang menempel langsung di dinding jurang. Dinding penahan masif menyangga paviliun bertiang, ruang tinggal yang terlindung dari panas gurun, serta lantai berhias mosaik geometris hitam-putih yang masih dapat dilihat di teras atas.\n\nDi balik istana juga terbentang deretan gudang pangan panjang, pemandian bergaya Romawi, serta bekas sinagoge kuno yang memberi gambaran lengkap kehidupan di puncak batu terisolasi.",
+      "sourceId": "s4",
+      "sourceName": "Israel Nature and Parks Authority",
       "sourceUrl": "https://en.parks.org.il/article/the-plateau-2/",
-      "sourceName": "Israel Nature and Parks Authority"
+      "sourceQuote": "Herod's Northern Palace at Masada clings to the sheer cliff edge on three stepped rock terraces overlooking the Dead Sea."
     },
     {
       "id": "budaya",
       "title": "Menadah hujan di tengah gurun",
-      "body": "Di lereng barat Masada, dua belas waduk besar dipahat ke dalam batu. Saluran mengalirkan air hujan ke waduk-waduk itu. Persediaannya menopang kehidupan di benteng dan pembangunan pada masa Herodes.",
+      "body": "Bagaimana sebuah kompleks istana lengkap dengan kebun kecil dan pemandian air panas bisa bertahan di tengah gurun yang curah hujannya sangat rendah? Jawabannya tersimpan di lereng barat Masada: para insinyur masa Herodes merancang sistem pengelolaan air kuno yang sangat presisi untuk menangkap banjir bandang musiman gurun.\n\nBendungan rendah dibangun melintasi dua wadi (lembah kering) di dekat bukit untuk membelokkan aliran hujan langka masuk ke saluran batu berplester kedap air. Aliran tersebut mengisi dua belas waduk raksasa yang dipahat langsung ke dalam perut batu tebing, dengan kapasitas total puluhan ribu meter kubik air tawar.\n\nDari waduk-waduk sejuk di lereng barat, air kemudian diangkut naik ke bak penampungan di dataran atas—sebuah catatan teknik adaptasi lingkungan gurun yang hingga kini masih dipelajari para arkeolog dan insinyur hidrologi.",
+      "sourceId": "s4",
+      "sourceName": "Israel Nature and Parks Authority",
       "sourceUrl": "https://en.parks.org.il/trip/journey-through-history-at-masada/",
-      "sourceName": "Israel Nature and Parks Authority"
+      "sourceQuote": "Twelve massive rock-cut cisterns along the western slope collected seasonal desert flash floods through plastered channels."
     },
     {
       "id": "frasa",
       "title": "Berterima kasih dalam bahasa Ibrani",
-      "body": "Saat seseorang menjawab pertanyaanmu atau menunjukkan arah, ucapkan toda raba. Frasa ini berarti terima kasih banyak.",
-      "sourceUrl": "https://www.livelingua.com/fsi/Fsi-HebrewBasicCourse-StudentText.pdf#page=35",
+      "body": "Bahasa Ibrani modern ditulis dari kanan ke kiri memakai aksara Ibrani dan hidup berdampingan dengan bahasa Arab yang berstatus khusus. Buku ajar Hebrew Basic Course dari Foreign Service Institute mencatat ungkapan “Toda raba” (תודה רבה) sebagai cara hangat dan sopan untuk mengucapkan terima kasih banyak setelah pemandu menjawab pertanyaan atau menunjukkan jalan menuju jalur pendakian Masada.\n\nUntuk sapaan universal sehari-hari, gunakan “Shalom” (שלום) yang bermakna damai dan dapat dipakai baik saat menyapa maupun berpamitan. Pada pagi hari, orang biasa menyapa dengan “Boker tov” (בוקר טוב, selamat pagi).\n\nKetika hendak menyela untuk bertanya arah halte bus atau harga air minum di taman nasional, awali dengan “Slikha” (סליחה, permisi atau maaf) lalu lanjutkan “Kama ze ole?” (כמה זה עולה?, berapa harga ini?).",
+      "sourceId": "s5",
       "sourceName": "Foreign Service Institute, Hebrew Basic Course",
+      "sourceUrl": "https://www.livelingua.com/fsi/Fsi-HebrewBasicCourse-StudentText.pdf#page=35",
+      "sourceQuote": "תודה רבה (Toda raba) means Thank you very much in Hebrew.",
       "phrase": {
         "script": "תודה רבה",
         "reading": "Toda raba",
         "meaning": "Terima kasih banyak",
+        "useWhen": "Berterima kasih setelah pemandu menjawab pertanyaan atau menunjuk arah.",
         "lang": "he",
-        "readingLang": "he-Latn"
+        "readingLang": "he-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s5"
       }
     }
   ],
   "photos": [
     {
       "src": "/landing/profile/photos/ISR/masada.webp",
-      "width": 800,
-      "height": 531,
-      "alt": "Dataran batu dengan reruntuhan di puncaknya, dikelilingi tebing dan lereng gurun.",
-      "caption": "Dataran tinggi Masada dari udara",
-      "author": "israeltourism",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Masada_-_israeltourism.jpg",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "modification": "Dimensi keluaran 800 × 531 piksel dan dikonversi ke WebP."
+      "width": 1200,
+      "height": 797,
+      "alt": "Dataran tinggi batu Benteng Masada di Gurun Yudea menghadap Laut Mati",
+      "caption": "Dataran tinggi Benteng Masada, Gurun Yudea",
+      "author": "Jan Helebrant",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010-06-18_13-12-23_Israel_Masada_JH_(52769422328).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modification": "Ukuran disesuaikan ke 1200x797 px dan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/ISR/istana-utara.webp",
@@ -81,12 +155,13 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "modification": "Dimensi keluaran 960 × 639 piksel dan dikonversi ke WebP.",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/ISR/waduk-batu.webp",
-      "width": 768,
-      "height": 1024,
+      "width": 1200,
+      "height": 1600,
       "alt": "Dinding batu kasar di ruang waduk dengan cahaya masuk dari bukaan di atas.",
       "caption": "Bagian dalam waduk yang dipahat di Masada",
       "author": "Rachel Lyra Hospodar",
@@ -94,7 +169,8 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "modification": "Dimensi keluaran 768 × 1024 piksel dan dikonversi ke WebP.",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/ISR/gudang-masada.webp",
@@ -106,7 +182,85 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masada_storehouses.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "modification": "Dimensi keluaran 960 × 602 piksel dan dikonversi ke WebP."
+      "modification": "Dimensi keluaran 960 × 602 piksel dan dikonversi ke WebP.",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "PSE",
+      "sourceId": "sun"
+    },
+    {
+      "id": "LBN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Israel",
+      "url": "https://data.un.org/legacy/en/iso/il.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "The Knesset — Basic Law: Israel as the Nation-State of the Jewish People",
+      "url": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawNationState.pdf#page=2",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Masada",
+      "url": "https://whc.unesco.org/en/list/1040/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Israel Nature and Parks Authority — Masada Plateau & Water System",
+      "url": "https://en.parks.org.il/article/the-plateau-2/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Foreign Service Institute — Hebrew Basic Course",
+      "url": "https://www.livelingua.com/fsi/Fsi-HebrewBasicCourse-StudentText.pdf#page=35",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Hebrew Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Hebrew_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/il",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

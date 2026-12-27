@@ -1,54 +1,150 @@
 {
+  "schemaVersion": 2,
   "id": "VNM",
-  "summary": "Susuri tepian kota tua Hội An menuju Chùa Cầu, jembatan beratap di atas saluran air. Saat malam, lampion mewarnai deretan rumah toko.",
+  "summary": "Susuri kota tua Hội An menuju jembatan beratap Chùa Cầu yang dibangun sekitar 1593, lalu nikmati festival lampion di tepi Sungai Thu Bon. Di sela perjalanan, pelajari sapaan Xin chào dan cara bertanya harga dengan Bao nhiêu?",
+  "identity": {
+    "capital": {
+      "value": "Hanoi",
+      "sourceId": "s3"
+    },
+    "currency": {
+      "name": "Đồng",
+      "code": "VND",
+      "sourceId": "s5"
+    },
+    "languages": [
+      {
+        "name": "Vietnam",
+        "code": "vi",
+        "sourceId": "s10"
+      }
+    ],
+    "coordinates": {
+      "lon": 105.387292,
+      "lat": 21.715416,
+      "sourceId": "s8"
+    }
+  },
   "location": {
     "name": "Kota tua Hội An, Đà Nẵng",
-    "coordinates": [108.3333333, 15.8833333],
+    "coordinates": [
+      108.3333333,
+      15.8833333
+    ],
     "sourceUrl": "https://whc.unesco.org/en/list/948/maps/",
     "sourceName": "UNESCO World Heritage Centre"
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Hanoi",
-      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=269"
+      "sourceId": "s3",
+      "sourceName": "Viet Nam Government Portal — Geography",
+      "sourceQuote": "Country name : Socialist Republic of Vietnam Capital : Hanoi",
+      "sourceUrl": "https://vietnam.gov.vn/geography-68963"
     },
     {
-      "label": "Bahasa resmi",
-      "value": "Vietnam",
-      "sourceUrl": "https://assets.publishing.service.gov.uk/media/6a3a740deaee00074150f25f/Vietnam_Toponymic_Factfile.pdf#page=1"
-    },
-    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Đồng (VND)",
-      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=269"
+      "sourceId": "s5",
+      "sourceName": "Vietnam Tourism — Currency and payments in Vietnam",
+      "sourceQuote": "The official currency in Vietnam is the Vietnam đồng, symbolised by ₫ or VND.",
+      "sourceUrl": "https://vietnam.travel/things-to-do/currency-and-payments-vietnam/"
+    },
+    {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Bahasa Vietnam",
+      "sourceId": "s10",
+      "sourceName": "Viet Nam Government Portal — Culture",
+      "sourceQuote": "the Vietnamese language and the quoc ngu script have seized a dominating position",
+      "sourceUrl": "https://vietnam.gov.vn/culture-68969"
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "331.690 km²",
+      "sourceId": "s3",
+      "sourceName": "Viet Nam Government Portal — Geography",
+      "sourceQuote": "Mainland area: 331,690 km2",
+      "sourceUrl": "https://vietnam.gov.vn/geography-68963"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "100.987.686 jiwa (2024)",
+      "sourceId": "s6",
+      "sourceName": "World Bank Open Data",
+      "sourceQuote": "\"countryiso3code\":\"VNM\",\"date\":\"2024\",\"value\":100987686",
+      "sourceUrl": "https://api.worldbank.org/v2/country/VNM/indicator/SP.POP.TOTL?format=json&date=2024"
+    },
+    {
+      "key": "bentuk-pemerintahan",
+      "label": "Bentuk pemerintahan",
+      "value": "Republik Sosialis",
+      "sourceId": "s3",
+      "sourceName": "Viet Nam Government Portal — Geography",
+      "sourceQuote": "Socialist Republic of Vietnam",
+      "sourceUrl": "https://vietnam.gov.vn/geography-68963"
+    },
+    {
+      "key": "hari-kemerdekaan",
+      "label": "Hari kemerdekaan",
+      "value": "2 September 1945",
+      "sourceId": "s7",
+      "sourceName": "Viet Nam Government Portal — Declaration of Independence",
+      "sourceQuote": "In September 2, 1945, at Ba Đình square, President Hồ Chí Minh sonorously read the Declaration of Independence of the Democratic Republic of Vietnam.",
+      "sourceUrl": "https://vietnam.gov.vn/national-flag-emblem-anthem-declaration-of-independence-68960"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Kota tua Hội An, ditetapkan UNESCO pada 1999",
+      "sourceId": "s1",
+      "sourceName": "Vietnam Tourism — The best ways to explore the ancient town of Hoi An",
+      "sourceQuote": "a UNESCO world cultural heritage site since 1999",
+      "sourceUrl": "https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/"
     }
   ],
   "sections": [
     {
       "id": "tempat",
-      "title": "Jembatan beratap Chùa Cầu",
-      "body": "Chùa Cầu melintasi saluran air di kota tua Hội An. Jembatan ini dibuka kembali pada Agustus 2024 setelah dipugar. Dari tepi saluran, perhatikan atap genteng dan lengkungan batu di bawah jembatan.",
+      "title": "Jembatan Chùa Cầu di Hội An",
+      "body": "Chùa Cầu berdiri di kota tua Hội An, Đà Nẵng, sebagai jembatan beratap di atas saluran air. Menurut catatan Vietnam Tourism, sekitar tahun 1593 komunitas Jepang membangun jembatan ini untuk menghubungkan kawasan mereka dengan kawasan pedagang Tionghoa. Sebagian cerita menyebut jembatan juga dimaksudkan untuk meredam Namazu, ikan lele raksasa mitos Jepang yang dipercaya menyebabkan gempa bumi.\n\nPusat Pelestarian Warisan Budaya Hội An mencatat bangunan ini telah berusia 400 tahun dan setidaknya dipugar tujuh kali pada 1763, 1817, 1875, 1915, 1962, 1986, dan 1996. Pemugaran terakhir diresmikan pada 3 Agustus 2024, bertepatan dengan 20 tahun pertukaran budaya Hội An–Jepang. Hội An sendiri masuk daftar Warisan Dunia UNESCO sejak 1999; rencana jalan kotanya masih seperti semula dan 844 dari 1.107 bangunan di kawasan itu terdaftar dalam daftar tersebut.\n\nGambar Chùa Cầu juga muncul pada uang kertas 20.000 VND, tanda bangunan ini dianggap penting bagi kota. Saat berjalan dari tepi Sungai Thu Bon, perhatikan atap genteng, lengkungan di bawah badan jembatan, dan rumah-rumah beratap kuning di sekitarnya; jembatan ini menjadi titik awal yang praktis untuk menelusuri kota tua dengan berjalan kaki.",
+      "sourceId": "s2",
+      "sourceName": "Hoi An World Cultural Heritage Conservation Center — Information on the restoration results of the Japanese Covered Bridge",
       "sourceUrl": "https://hoianheritage.danang.gov.vn/en/specialised-exchanges/research-exchange/information-on-the-restoration-results-of-the-japanese-covered-bridge-hoi-an-12.html",
-      "sourceName": "Pusat Pelestarian Warisan Budaya Hội An"
+      "sourceQuote": "The inauguration ceremony will take place on August 3, 2024 at the Japanese Covered Bridge relic"
     },
     {
       "id": "budaya",
-      "title": "Lampion pada malam festival",
-      "body": "Saat festival lampion bulanan di Hội An, sebagian penerangan listrik dikurangi sehingga cahaya lampion lebih terlihat. Di toko kota tua, lampion bermotif bunga dan sulur digantung berdekatan dalam berbagai bentuk.",
+      "title": "Lampion di kota tua Hội An",
+      "body": "Lampion menjadi simbol paling dikenal Hội An. Menurut Vietnam Tourism, lampion mulai diperkenalkan pedagang Tionghoa dan Jepang ratusan tahun lalu, lalu terus digantung dan dibuat di kota ini. Di malam festival bulan purnama, yaitu hari ke-14 setiap bulan lunar, kota mengurangi pemakaian listrik sehingga cahaya lampion lilin lebih menonjol.\n\nSaat festival, warga melepas lampion ke Sungai Thu Bon untuk membawa keberuntungan; pengunjung bisa naik perahu atau mengapungkan lampion sambil membuat harapan. Perayaan terbesar biasanya jatuh pada festival pertama Tahun Baru Imlek. Toko-toko di kota tua menjual lampion dengan motif bunga dan sulur dalam berbagai bentuk, dan deretan ruko kuning menjadi latar yang khas.\n\nDi sekitar kota tua, pengunjung bisa berjalan kaki menyusuri jalan berbatu yang bebas kendaraan. Hội An dahulu adalah pelabuhan dagang utama Asia Tenggara antara abad ke-15 dan ke-19; dari perdagangan itu lahir rumah-rumah toko dan tradisi kerajinan, termasuk lampion, yang masih hidup hingga sekarang. Luangkan waktu malam untuk melihat cahaya lampion memantul di air, lalu mampir ke kedai untuk berbincang dengan penjual.",
+      "sourceId": "s1",
+      "sourceName": "Vietnam Tourism — The best ways to explore the ancient town of Hoi An",
       "sourceUrl": "https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/",
-      "sourceName": "Vietnam National Authority of Tourism"
+      "sourceQuote": "At night, the town reduces its electricity usage, so the candle-lit lanterns steal the show."
     },
     {
       "id": "frasa",
-      "title": "Berterima kasih saat bertanya arah",
-      "body": "Ucapkan cảm ơn setelah seseorang menunjukkan jalan ke Chùa Cầu atau membantu memilih lampion.",
-      "sourceUrl": "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers/",
-      "sourceName": "Vietnam National Authority of Tourism",
+      "title": "Menyapa dengan Xin chào",
+      "body": "Halaman frasa Vietnam Tourism memasangkan tiap ungkapan dengan ejaan baca sederhana. Sapaan pembuka adalah “Xin chào” (dibaca Sin chow) yang berarti halo, lalu “Khỏe không?” (kweh kohng?) untuk menanyakan kabar. Untuk berterima kasih, ucapkan “Cảm ơn” (gauhm uhhn); untuk meminta maaf, “Tôi xin lỗi” (sin loy).\n\nSaat menanyakan harga di pasar, pakai “Bao nhiêu?” (bow nyew) atau “Bao nhiêu tiền?” untuk menanyakan jumlah uangnya. Untuk menutup percakapan, ucapkan “Tạm biệt” (tam byet) yang berarti selamat tinggal. Kalau tidak mengerti, “Tôi không hiểu” (toy kohng hugh) dan “Biết nói tiếng Anh không?” bisa dipakai.\n\nEtiket lokal menambahkan catatan penting: orang Vietnam jarang berkata “excuse me”; mereka memanggil dengan sebutan sesuai usia seperti “Em ơi” (adik), “Chị ơi” (kakak perempuan), “Anh ơi” (kakak laki-laki), atau “Cô ơi” dan “Chú ơi” untuk yang sebaya orang tua. Bila ragu, kata “bạn ơi” cukup untuk memanggil dengan ramah. Halaman etiket menyarankan senyum sebagai pembuka karena sapaan sederhana dan ucapan terima kasih biasanya dibalas senyum.",
+      "sourceId": "s4",
+      "sourceName": "Vietnam Tourism — Vietnamese Phrases",
+      "sourceUrl": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+      "sourceQuote": "Xin chào /Sin chow!/ Hello",
       "phrase": {
-        "script": "Cảm ơn",
-        "meaning": "Terima kasih",
-        "lang": "vi"
+        "script": "Xin chào",
+        "reading": "Sin chow",
+        "meaning": "Halo",
+        "useWhen": "Menyapa penjaga toko atau warga saat pertama bertemu.",
+        "lang": "vi",
+        "readingLang": "vi-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s4"
       }
     }
   ],
@@ -63,7 +159,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 558,
-      "modification": "Versi 960 px dikonversi ke WebP"
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/VNM/chua-cau.webp",
@@ -73,35 +170,137 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_03.jpg",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "width": 848,
-      "height": 636,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "width": 960,
+      "height": 720,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "tempat"
     },
     {
       "src": "/landing/profile/photos/VNM/toko-lampion.webp",
-      "alt": "Lampion menyala dengan warna dan motif berbeda tergantung rapat di sebuah toko",
-      "caption": "Toko lampion saat festival bulan purnama di Hội An",
+      "alt": "Lampion warna-warni bergantung rapat di langit-langit sebuah toko lampion",
+      "caption": "Toko lampion di kota tua Hội An",
       "author": "Christophe95",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lantern_Shop_in_Hoi_An_1.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 768,
-      "height": 576,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "width": 960,
+      "height": 720,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
       "chapter": "budaya"
     },
     {
       "src": "/landing/profile/photos/VNM/hoi-an-malam.webp",
       "alt": "Cahaya lampion dan papan kedai memantul di air di depan deretan bangunan pada malam hari",
-      "caption": "Kedai di kota tua Hội An pada malam hari",
+      "caption": "Papan kedai di kota tua Hội An saat malam hari",
       "author": "Alexkom000",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-12-20_Hoi_An_Old_Town_at_night_1.jpg",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "width": 960,
       "height": 640,
-      "modification": "Versi 960 px dikonversi ke WebP"
+      "modification": "Versi 960 px dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "CHN",
+      "sourceId": "s3"
+    },
+    {
+      "id": "LAO",
+      "sourceId": "s3"
+    },
+    {
+      "id": "KHM",
+      "sourceId": "s3"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s3",
+    "sourceName": "Viet Nam Government Portal — Geography",
+    "sourceQuote": "China borders it to the north, Laos and Cambodia to the west"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Vietnam Tourism — The best ways to explore the ancient town of Hoi An",
+      "url": "https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Hoi An World Cultural Heritage Conservation Center — Information on the restoration results of the Japanese Covered Bridge",
+      "url": "https://hoianheritage.danang.gov.vn/en/specialised-exchanges/research-exchange/information-on-the-restoration-results-of-the-japanese-covered-bridge-hoi-an-12.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Viet Nam Government Portal — Geography",
+      "url": "https://vietnam.gov.vn/geography-68963",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Vietnam Tourism — Vietnamese Phrases",
+      "url": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Vietnam Tourism — Currency and payments in Vietnam",
+      "url": "https://vietnam.travel/things-to-do/currency-and-payments-vietnam/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "World Bank Open Data — Population, total (Viet Nam, 2024)",
+      "url": "https://api.worldbank.org/v2/country/VNM/indicator/SP.POP.TOTL?format=json&date=2024",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Viet Nam Government Portal — National flag, emblem, anthem, declaration of independence",
+      "url": "https://vietnam.gov.vn/national-flag-emblem-anthem-declaration-of-independence-68960",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Vietnam Tourism — Vietnamese etiquette for travellers",
+      "url": "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s10",
+      "name": "Viet Nam Government Portal — Culture",
+      "url": "https://vietnam.gov.vn/culture-68969",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s11",
+      "name": "Vietnam Tourism — 20 Vietnamese Phrases Every Traveler Should Know",
+      "url": "https://www.vietnamtourism.com/en/20-vietnamese-phrases-every-traveler-should-know-with-pronunciation",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

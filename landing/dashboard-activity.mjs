@@ -127,7 +127,7 @@ export function createDashboardActivity({ userId, storage, now = () => new Date(
       }
       days = saved;
       return !pendingClear && Object.keys(pending).length === 0;
-    } catch (error) {
+    } catch {
       return false;
     }
   }
@@ -139,7 +139,7 @@ export function createDashboardActivity({ userId, storage, now = () => new Date(
       pending = {};
       pendingClear = false;
       return true;
-    } catch (error) {
+    } catch {
       return false;
     }
   }

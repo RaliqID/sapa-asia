@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "LKA",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Department of Official Languages Sri Lanka — Trilingual Dictionary",
+      "url": "https://languagesdept.gov.lk/web/images/PDF/2020/Trilingual_Dictionary.pdf#page=57",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Old Town of Galle and its Fortifications",
+      "url": "https://whc.unesco.org/en/list/451/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO Conservation Report — Galle",
+      "url": "https://whc.unesco.org/document/180038#page=3",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Sinhala Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Sinhala_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UNdata Country Profile — Sri Lanka",
+      "url": "https://data.un.org/legacy/en/iso/lk.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNGEGN Geographical Names — Galle",
+      "url": "https://ungegn.un.org/dashboard/cities/details?id=3161",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "LKA-si-01",
+      "script": "ආයුබෝවන්",
+      "reading": "Ayubowan",
+      "meaning": "Semoga panjang umur",
+      "useWhen": "Menyapa sopan saat bertemu tuan rumah, pemandu, atau warga.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "ආයුබෝවන් (Ayubowan) = Welcome / May you live long."
+    },
+    {
+      "id": "LKA-si-02",
+      "script": "සුභ උදෑසනක්",
+      "reading": "Subha udesanak",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa secara ramah pada pagi hari di Galle atau Kolombo.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "සුභ උදෑසනක් (Subha udesanak) = Good morning."
+    },
+    {
+      "id": "LKA-si-03",
+      "script": "ස්තුතියි",
+      "reading": "Istuti",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah dibantu atau disuguhi teh Ceylon.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "ස්තුතියි (Istuti) = Thank you."
+    },
+    {
+      "id": "LKA-si-04",
+      "script": "සමාවෙන්න",
+      "reading": "Samawenna",
+      "meaning": "Permisi atau maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "සමාවෙන්න (Samawenna) = Excuse me / Sorry."
+    },
+    {
+      "id": "LKA-si-05",
+      "script": "ප්‍රදීපාගාරය කොහෙද?",
+      "reading": "Pradeepagaraya koheda?",
+      "meaning": "Di mana mercusuar?",
+      "useWhen": "Menanyakan arah jalan menuju Mercusuar Galle atau stasiun.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "කොහෙද? (Koheda?) = Where is it?"
+    },
+    {
+      "id": "LKA-si-06",
+      "script": "මේක කීයද?",
+      "reading": "Meka keeyada?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga teh Ceylon, kayu manis, atau kerajinan renda.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "මේක කීයද? (Meka keeyada?) = How much is this?"
+    },
+    {
+      "id": "LKA-si-07",
+      "script": "කරුණාකර උදව් කරන්න!",
+      "reading": "Karunakara udaw karanna!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan sopan saat menghadapi situasi darurat.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "උදව් කරන්න (Udaw karanna) = Please help."
+    },
+    {
+      "id": "LKA-si-08",
+      "script": "ගිහින් එන්නම්",
+      "reading": "Gihin ennam",
+      "meaning": "Saya pamit, sampai jumpa",
+      "useWhen": "Berpamitan sopan kepada tuan rumah (harfiah: pergi dan akan kembali).",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "ගිහින් එන්නම් (Gihin ennam) = Polite goodbye (I will go and return)."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "LKA-etq-01",
+      "situation": "Mengunjungi vihara Buddha atau kuil di Sri Lanka",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut, lepas alas kaki dan topi, serta jaga sikap hormat di depan arca Buddha.",
+      "dont": "Berfoto membelakangi arca Buddha karena tindakan itu dianggap tidak sopan di Sri Lanka.",
+      "category": "ibadah",
+      "sourceId": "d4",
+      "sourceQuote": "Never pose with your back turned to a Buddha statue; dress modestly and remove shoes and hats at temples."
+    },
+    {
+      "id": "LKA-etq-02",
+      "situation": "Menyapa tuan rumah atau pemandu",
+      "do": "Rapatkan kedua telapak tangan sambil tersenyum dan ucapkan “Ayubowan” (atau “Vanakkam” di komunitas Tamil).",
+      "dont": "Menyentuh kepala anak-anak atau orang lain karena kepala dianggap bagian tubuh paling terhormat.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Greet respectfully with Ayubowan and pressed palms; avoid touching anyone's head."
+    },
+    {
+      "id": "LKA-etq-03",
+      "situation": "Menyantap nasi kari dan menyerahkan uang",
+      "do": "Gunakan tangan kanan saat makan maupun saat memberi dan menerima uang atau hadiah.",
+      "dont": "Menyerahkan barang atau makanan dengan tangan kiri.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Use the right hand for eating and exchanging money or gifts."
+    },
+    {
+      "id": "LKA-etq-04",
+      "situation": "Menyusuri permukiman dan beranda di Kota Tua Galle",
+      "do": "Hormati privasi penghuni rumah beranda dan minta izin bila hendak memotret bagian dalam halaman rumah.",
+      "dont": "Masuk ke beranda rumah pribadi tanpa undangan pemiliknya.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "Galle Fort is a living residential neighborhood; respect private verandas and ask before photographing residents."
+    },
+    {
+      "id": "LKA-etq-05",
+      "situation": "Memahami gerak kepala khas Asia Selatan saat berbicara",
+      "do": "Pahami bahwa gelengan lembut miring ke samping sering berarti persetujuan ramah (“ya” atau “baik”).",
+      "dont": "Langsung menganggap goyangan kepala miring warga sebagai penolakan kasar.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "A gentle side-to-side head wobble commonly signals friendly agreement or acknowledgement."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Benteng Galle",
+      "script": "ගාල්ල කොටුව",
+      "reading": "Ga-lle Ko-tu-wa",
+      "meaning": "Kota berbenteng batu karang dan granit di pesisir barat daya Sri Lanka",
+      "note": "Ditetapkan UNESCO sebagai Situs Warisan Dunia pada 1988.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Mercusuar Galle",
+      "script": "ගාල්ල ප්‍රදීපාගාරය",
+      "reading": "Mer-cu-su-ar Ga-lle",
+      "meaning": "Menara suar putih ikonik di bastion tenggara Benteng Galle",
+      "note": "Memandu kapal yang melintasi jalur Samudra Hindia.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Groote Kerk",
+      "script": "ඕලන්ද පල්ලිය",
+      "reading": "Groo-te Kerk",
+      "meaning": "Gereja bersejarah abad ke-18 di dalam kawasan Kota Tua Galle",
+      "note": "Salah satu bangunan kolonial tertua yang terawat di Sri Lanka.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Beranda tropis",
+      "script": "ආලින්දය",
+      "reading": "Be-ran-da Ga-lle",
+      "meaning": "Ruang teduh bertiang di depan rumah Galle penahan panas dan hujan",
+      "note": "Mewujudkan pertemuan arsitektur Eropa dan tradisi Asia Selatan.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Teh Ceylon",
+      "script": "සිලෝන් තේ",
+      "reading": "Teh Cey-lon",
+      "meaning": "Teh hitam harum perkebunan dataran tinggi Sri Lanka yang mendunia",
+      "note": "Nama Ceylon merujuk pada nama historis pulau Sri Lanka.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Kayu manis",
+      "script": "කුරුඳු",
+      "reading": "Ku-run-du",
+      "meaning": "Rempah kulit kayu aromatik asli Sri Lanka komoditas dagang bersejarah",
+      "note": "Pelabuhan Galle dahulu menjadi pusat ekspor kayu manis.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Rupee Sri Lanka",
+      "script": "ශ්‍රී ලංකා රුපියල",
+      "reading": "Ru-pee Sri Lan-ka",
+      "meaning": "Mata uang resmi Sri Lanka berkode ISO LKR",
+      "note": "Tercatat pada profil statistik UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Sinhala",
+      "script": "සිංහල",
+      "reading": "Sin-ha-la",
+      "meaning": "Salah satu bahasa resmi Sri Lanka beraksara lengkung bulat khas",
+      "note": "Berstatus resmi bersama bahasa Tamil.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Ayubowan",
+      "script": "ආයුබෝවන්",
+      "reading": "A-yu-bo-wan",
+      "meaning": "Sapaan sambutan bahasa Sinhala bermakna semoga panjang umur",
+      "note": "Diucapkan sambil merapatkan kedua telapak tangan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Istuti",
+      "script": "ස්තුතියි",
+      "reading": "Is-tu-ti",
+      "meaning": "Ucapan terima kasih dalam bahasa Sinhala",
+      "note": "Bohoma istuti berarti terima kasih banyak.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Gihin ennam",
+      "script": "ගිහින් එන්නම්",
+      "reading": "Gi-hin en-nam",
+      "meaning": "Salam perpisahan hangat bermakna saya pergi dan akan kembali",
+      "note": "Lebih ramah dibandingkan sekadar mengatakan selamat tinggal.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Bastion",
+      "script": "කොටු පවුර",
+      "reading": "Bas-ti-on",
+      "meaning": "Menara sudut menonjol pada dinding Benteng Galle menghadap laut",
+      "note": "Menjadi titik pandang utama matahari terbenam di pesisir Galle.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "LKA.listen.01",
+        "script": "ආයුබෝවන්",
+        "reading": "Ayubowan",
+        "meaning": "Semoga panjang umur",
+        "lang": "si",
+        "prompt": "Manakah ungkapan untuk “Semoga panjang umur” (Menyapa sopan saat bertemu tuan rumah, pemandu, atau warga)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ආයුබෝවන්",
+            "reading": "Ayubowan"
+          },
+          {
+            "id": "b",
+            "text": "සුභ උදෑසනක්",
+            "reading": "Subha udesanak"
+          },
+          {
+            "id": "c",
+            "text": "ස්තුතියි",
+            "reading": "Istuti"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Ayubowan” berarti “Semoga panjang umur” dan dipakai saat menyapa sopan saat bertemu tuan rumah, pemandu, atau warga.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LKA.listen.02",
+        "script": "සුභ උදෑසනක්",
+        "reading": "Subha udesanak",
+        "meaning": "Selamat pagi",
+        "lang": "si",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa secara ramah pada pagi hari di Galle atau Kolombo)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "ස්තුතියි",
+            "reading": "Istuti"
+          },
+          {
+            "id": "c",
+            "text": "සමාවෙන්න",
+            "reading": "Samawenna"
+          },
+          {
+            "id": "a",
+            "text": "සුභ උදෑසනක්",
+            "reading": "Subha udesanak"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Subha udesanak” berarti “Selamat pagi” dan dipakai saat menyapa secara ramah pada pagi hari di Galle atau Kolombo.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LKA.listen.03",
+        "script": "ස්තුතියි",
+        "reading": "Istuti",
+        "meaning": "Terima kasih",
+        "lang": "si",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah dibantu atau disuguhi teh Ceylon)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ප්‍රදීපාගාරය කොහෙද?",
+            "reading": "Pradeepagaraya koheda?"
+          },
+          {
+            "id": "a",
+            "text": "ස්තුතියි",
+            "reading": "Istuti"
+          },
+          {
+            "id": "b",
+            "text": "සමාවෙන්න",
+            "reading": "Samawenna"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Istuti” berarti “Terima kasih” dan dipakai saat berterima kasih setelah dibantu atau disuguhi teh Ceylon.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LKA.listen.04",
+        "script": "සමාවෙන්න",
+        "reading": "Samawenna",
+        "meaning": "Permisi atau maaf",
+        "lang": "si",
+        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "සමාවෙන්න",
+            "reading": "Samawenna"
+          },
+          {
+            "id": "b",
+            "text": "ප්‍රදීපාගාරය කොහෙද?",
+            "reading": "Pradeepagaraya koheda?"
+          },
+          {
+            "id": "c",
+            "text": "මේක කීයද?",
+            "reading": "Meka keeyada?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Samawenna” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "LKA.listen.05",
+        "script": "ප්‍රදීපාගාරය කොහෙද?",
+        "reading": "Pradeepagaraya koheda?",
+        "meaning": "Di mana mercusuar?",
+        "lang": "si",
+        "prompt": "Manakah ungkapan untuk “Di mana mercusuar?” (Menanyakan arah jalan menuju Mercusuar Galle atau stasiun)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "මේක කීයද?",
+            "reading": "Meka keeyada?"
+          },
+          {
+            "id": "c",
+            "text": "කරුණාකර උදව් කරන්න!",
+            "reading": "Karunakara udaw karanna!"
+          },
+          {
+            "id": "a",
+            "text": "ප්‍රදීපාගාරය කොහෙද?",
+            "reading": "Pradeepagaraya koheda?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Pradeepagaraya koheda?” berarti “Di mana mercusuar?” dan dipakai saat menanyakan arah jalan menuju Mercusuar Galle atau stasiun.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "LKA.listen.06",
+        "script": "මේක කීයද?",
+        "reading": "Meka keeyada?",
+        "meaning": "Berapa harga ini?",
+        "lang": "si",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga teh Ceylon, kayu manis, atau kerajinan renda)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ගිහින් එන්නම්",
+            "reading": "Gihin ennam"
+          },
+          {
+            "id": "a",
+            "text": "මේක කීයද?",
+            "reading": "Meka keeyada?"
+          },
+          {
+            "id": "b",
+            "text": "කරුණාකර උදව් කරන්න!",
+            "reading": "Karunakara udaw karanna!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Meka keeyada?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga teh Ceylon, kayu manis, atau kerajinan renda.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "LKA.build.01",
+        "meaning": "Permisi, di mana mercusuar?",
+        "speakText": "සමාවෙන්න, ප්‍රදීපාගාරය කොහෙද?",
+        "speakLang": "si-LK",
+        "answerOrder": [
+          "සමාවෙන්න,",
+          "ප්‍රදීපාගාරය",
+          "කොහෙද?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "කොහෙද?",
+            "gloss": "di mana?"
+          },
+          {
+            "id": "t2",
+            "text": "සමාවෙන්න,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "ප්‍රදීපාගාරය",
+            "gloss": "mercusuar"
+          }
+        ]
+      },
+      {
+        "id": "LKA.build.02",
+        "meaning": "Halo, berapa harga ini?",
+        "speakText": "ආයුබෝවන්, මේක කීයද?",
+        "speakLang": "si-LK",
+        "answerOrder": [
+          "ආයුබෝවන්,",
+          "මේක",
+          "කීයද?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "කීයද?",
+            "gloss": "berapa harganya?"
+          },
+          {
+            "id": "t2",
+            "text": "ආයුබෝවන්,",
+            "gloss": "Halo,"
+          },
+          {
+            "id": "t3",
+            "text": "මේක",
+            "gloss": "ini"
+          }
+        ]
+      },
+      {
+        "id": "LKA.build.03",
+        "meaning": "Terima kasih banyak, saya pamit",
+        "speakText": "බොහොම ස්තුතියි, ගිහින් එන්නම්",
+        "speakLang": "si-LK",
+        "answerOrder": [
+          "බොහොම",
+          "ස්තුතියි,",
+          "ගිහින් එන්නම්"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ගිහින් එන්නම්",
+            "gloss": "saya pamit"
+          },
+          {
+            "id": "t2",
+            "text": "බොහොම",
+            "gloss": "banyak"
+          },
+          {
+            "id": "t3",
+            "text": "ස්තුතියි,",
+            "gloss": "terima kasih,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "LKA.dlg.01",
+        "setting": "Dinding Bastion & Jalan Rumah Beranda, Kota Tua Galle",
+        "npcName": "Pemandu Kota Tua Galle",
+        "lead": "Sapa pemandu di Benteng Galle dan tanyakan arah Mercusuar Galle dalam bahasa Sinhala.",
+        "turns": [
+          {
+            "npcLine": "Ayubowan! Subha udesanak! Selamat datang di Benteng Galle.",
+            "hint": "Balas salam bahasa Sinhala dengan gestur hormat.",
+            "choices": [
+              {
+                "label": "Rapatkan telapak tangan dan ucapkan “Ayubowan! Beranda rumah di sini teduh sekali.”",
+                "correct": true,
+                "npcReply": "Bohoma istuti! Perpaduan tata jalan Eropa dan beranda tropis membuat rumah tetap sejuk."
+              },
+              {
+                "label": "Masuk ke beranda rumah pribadi warga tanpa izin untuk berfoto.",
+                "correct": false,
+                "npcReply": "Kota Tua Galle adalah permukiman aktif; hormati privasi rumah warga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Menara suar putih di ujung tenggara dinding benteng sangat indah di pagi hari.",
+            "hint": "Tanyakan arah mercusuar dalam bahasa Sinhala.",
+            "choices": [
+              {
+                "label": "“Samawenna, pradeepagaraya koheda?”",
+                "correct": true,
+                "npcReply": "Ikuti jalan kisi lurus ke arah laut lalu naik ke dinding bastion tenggara."
+              },
+              {
+                "label": "“Meka keeyada?”",
+                "correct": false,
+                "npcReply": "Gunakan “koheda?” untuk bertanya di mana letak lokasi."
+              }
+            ]
+          },
+          {
+            "npcLine": "Nikmati angin Samudra Hindia dari dinding benteng!",
+            "hint": "Ucapkan terima kasih dan pamit sopan dalam bahasa Sinhala.",
+            "choices": [
+              {
+                "label": "“Bohoma istuti! Gihin ennam!”",
+                "correct": true,
+                "npcReply": "Ayubowan! Sampai jumpa lagi."
+              },
+              {
+                "label": "“Karunakara udaw karanna!”",
+                "correct": false,
+                "npcReply": "Gunakan “Istuti” dan “Gihin ennam” saat berterima kasih dan berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "LKA.dlg.02",
+        "setting": "Kedai Teh Ceylon & Kayu Manis, Galle",
+        "npcName": "Penjual Teh & Rempah Galle",
+        "lead": "Beli sekotak teh Ceylon dan kayu manis sambil mempraktikkan sapaan Sinhala.",
+        "turns": [
+          {
+            "npcLine": "Ayubowan! Mari cium aroma kayu manis asli Sri Lanka dan teh Ceylon pegunungan.",
+            "hint": "Sapa balik dan tanyakan harganya.",
+            "choices": [
+              {
+                "label": "“Ayubowan! Samawenna, meka keeyada?”",
+                "correct": true,
+                "npcReply": "Seribu lima ratus rupee Sri Lanka untuk satu kotak teh dan kayu manis."
+              },
+              {
+                "label": "Mengambil kotak tanpa menyapa dan menyerahkan uang dengan tangan kiri.",
+                "correct": false,
+                "npcReply": "Sapa dengan “Ayubowan” dan selalu gunakan tangan kanan saat bertransaksi."
+              }
+            ]
+          },
+          {
+            "npcLine": "Penjual mengangguk miring lembut ke samping sambil tersenyum membungkuskan teh.",
+            "hint": "Apa arti gerak kepala lembut itu di Sri Lanka?",
+            "choices": [
+              {
+                "label": "Tanda persetujuan ramah, lalu terima bungkus dengan tangan kanan dan ucapkan “Istuti!”.",
+                "correct": true,
+                "npcReply": "Terima kasih! Semoga tehnya nikmat diseduh di rumah."
+              },
+              {
+                "label": "Mengira penjual marah dan membatalkan pembelian.",
+                "correct": false,
+                "npcReply": "Gelengan miring lembut adalah isyarat ramah yang berarti 'baik' atau 'ya'."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menikmati sore di Kota Tua Galle!",
+            "hint": "Pamit ramah dalam bahasa Sinhala.",
+            "choices": [
+              {
+                "label": "“Bohoma istuti! Gihin ennam!”",
+                "correct": true,
+                "npcReply": "Ayubowan!"
+              },
+              {
+                "label": "“Subha udesanak!”",
+                "correct": false,
+                "npcReply": "Gunakan “Gihin ennam” ketika berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Dinding Batu Benteng Galle",
+        "Mercusuar Galle",
+        "Deretan Rumah Beranda",
+        "Gereja Groote Kerk"
+      ],
+      "steps": [
+        {
+          "id": "LKA.route.01",
+          "prompt": "Pos 1 · Keunikan arsitektur apakah yang dicatat UNESCO pada Kota Tua dan Benteng Galle?",
+          "choices": [
+            {
+              "label": "Perpaduan tata kota berpola kisi Eropa dengan tradisi bangunan tropis Asia Selatan.",
+              "correct": true,
+              "reply": "Tepat! Tampak jelas pada dinding batu karang dan beranda teduh sepanjang jalan."
+            },
+            {
+              "label": "Menara kaca pencakar langit modern.",
+              "correct": false,
+              "reply": "Galle terkenal atas interaksi arsitektur Eropa abad ke-17 dan tradisi tropis Asia Selatan."
+            }
+          ]
+        },
+        {
+          "id": "LKA.route.02",
+          "prompt": "Pos 2 · Apa arti harfiah sapaan bahasa Sinhala 'Ayubowan' (ආයුබෝවන්)?",
+          "choices": [
+            {
+              "label": "Semoga panjang umur.",
+              "correct": true,
+              "reply": "Benar! Kamus Departemen Bahasa Resmi Sri Lanka mencatat makna doa tersebut."
+            },
+            {
+              "label": "Berapa harganya?",
+              "correct": false,
+              "reply": "Ayubowan adalah salam sambutan bermakna semoga panjang umur."
+            }
+          ]
+        },
+        {
+          "id": "LKA.route.03",
+          "prompt": "Pos 3 · Etika fotografi penting apa yang harus dijaga bila mengunjungi vihara Buddha di Sri Lanka?",
+          "choices": [
+            {
+              "label": "Tidak berfoto membelakangi arca Buddha serta melepas alas kaki dan topi.",
+              "correct": true,
+              "reply": "Benar! Berpose membelakangi arca Buddha dianggap tidak hormat di Sri Lanka."
+            },
+            {
+              "label": "Boleh naik ke altar untuk berfoto.",
+              "correct": false,
+              "reply": "Jaga jarak hormat dan hindari membelakangi arca saat berfoto."
+            }
+          ]
+        },
+        {
+          "id": "LKA.route.04",
+          "prompt": "Pos 4 · Bagaimana cara pamit sopan dalam bahasa Sinhala setelah berkunjung?",
+          "choices": [
+            {
+              "label": "“Bohoma istuti! Gihin ennam!”",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Benteng Galle selesai untuk paspor Sri Lanka."
+            },
+            {
+              "label": "“Pradeepagaraya koheda?”",
+              "correct": false,
+              "reply": "Ucapkan “Istuti” dan “Gihin ennam” saat berpamitan."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "ගාල්ල",
+      "title": "Sri Lanka",
+      "city": "Galle & Kolombo",
+      "badge": "Sri Lanka · Galle"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "LKA.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LKA-si-01"
+      },
+      {
+        "itemId": "LKA.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LKA-si-02"
+      },
+      {
+        "itemId": "LKA.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LKA-si-03"
+      },
+      {
+        "itemId": "LKA.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LKA-si-04"
+      },
+      {
+        "itemId": "LKA.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LKA-si-05"
+      },
+      {
+        "itemId": "LKA.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LKA-si-06"
+      },
+      {
+        "itemId": "LKA.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "LKA-si-07"
+      },
+      {
+        "itemId": "LKA.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "LKA-si-08"
+      },
+      {
+        "itemId": "LKA.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LKA-si-01"
+      },
+      {
+        "itemId": "LKA.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LKA-si-02"
+      },
+      {
+        "itemId": "LKA.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Benteng Galle"
+      },
+      {
+        "itemId": "LKA.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Mercusuar Galle"
+      },
+      {
+        "itemId": "LKA.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Groote Kerk"
+      },
+      {
+        "itemId": "LKA.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Beranda tropis"
+      },
+      {
+        "itemId": "LKA.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Teh Ceylon"
+      },
+      {
+        "itemId": "LKA.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kayu manis"
+      },
+      {
+        "itemId": "LKA.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rupee Sri Lanka"
+      },
+      {
+        "itemId": "LKA.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Sinhala"
+      },
+      {
+        "itemId": "LKA.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Ayubowan"
+      },
+      {
+        "itemId": "LKA.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Istuti"
+      },
+      {
+        "itemId": "LKA.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Gihin ennam"
+      },
+      {
+        "itemId": "LKA.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Bastion"
+      }
+    ]
+  }
+}

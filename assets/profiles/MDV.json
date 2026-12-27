@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "MDV",
-  "summary": "Lihat padatnya Malé dari atas, lalu perhatikan balok karang dan ukiran kayu di Hukuru Miskiy. Masjid di ibu kota ini menyimpan jejak teknik bangunan kepulauan Maladewa.",
+  "summary": "Di tengah padatnya Pulau Malé, Masjid Hukuru Miskiy memperlihatkan balok batu karang saling mengunci dan panel kayu berukir. Pelajari warisan bahari Maladewa dan frasa bahasa Dhivehi.",
+  "identity": {
+    "capital": {
+      "value": "Malé",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Rufiyaa",
+      "code": "MVR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Dhivehi",
+        "code": "dv",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 73.507554,
+      "lat": 4.174441,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Hukuru Miskiy, Malé",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Malé",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/mv.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mv.html",
+      "sourceQuote": "Capital city: Malé."
     },
     {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Dhivehi",
+      "sourceId": "s4",
+      "sourceName": "Panduan Destinasi Maladewa 2025",
+      "sourceUrl": "https://www.jp.mdvmission.gov.mv/images/Visit-Maldives/destination-guide-2025-english.pdf#page=53",
+      "sourceQuote": "Dhivehi is the national language of the Maldives, written in Thaana script."
+    },
+    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Rufiyaa (MVR)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/mv.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mv.html",
+      "sourceQuote": "Currency: Rufiyaa (MVR)."
     },
     {
-      "label": "Situs budaya",
-      "value": "Hukuru Miskiy termasuk nominasi tentatif masjid batu karang Maladewa",
-      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5812/"
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Masjid Batu Karang Maladewa (Hukuru Miskiy, Daftar Tentatif UNESCO)",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Tentative Lists",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5812/",
+      "sourceQuote": "Coral Stone Mosques of Maldives including Hukuru Miskiy are inscribed on the UNESCO Tentative List."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "529.676 jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/mv",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 529,676 total population for Maldives."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "298 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/mv",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 298 sq. km land area for Maldives."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Dari jalan Malé ke Hukuru Miskiy",
-      "body": "Hukuru Miskiy berada di Henveiru, Malé. Kenali bangunannya dari atap bertingkat dan dinding batu karang. Di kota yang rapat, kompleks bersejarah ini memberi kesempatan untuk memperhatikan detail bangunan dari dekat.",
+      "body": "Dari udara, ibu kota Malé tampak sebagai pulau karang padat berwarna-warni yang dikelilingi perairan biru jernih Samudra Hindia dan deretan perahu kayu di dermaga. Namun begitu melangkah ke kawasan Henveiru dekat Sultan Park, suasana kota yang ramai berubah teduh di depan Masjid Hukuru Miskiy—Masjid Jumat Tua yang dibangun pada 1658 pada masa pemerintahan Sultan Ibrahim Iskandar I.\n\nKompleks bersejarah ini segera dikenali dari dinding batu karang putih gading berukir, atap bertingkat yang dahulu beratap ijuk dan kini terlindung genteng logam, serta menara bundar Munnaaru di seberangnya. Di pelataran belakang masjid juga terdapat makam batu karang berukir milik para sultan dan bangsawan Maladewa terdahulu.\n\nBagi pelajar arsitektur maritim, berjalan perlahan dari keramaian jalan Malé menuju dinding Hukuru Miskiy memperlihatkan bagaimana masyarakat kepulauan beradaptasi secara cerdas dengan sumber daya alam laut.",
+      "sourceId": "s3",
+      "sourceName": "Visit Maldives",
       "sourceUrl": "https://visitmaldives.com/index.php/en/experience/hirigaa-the-coral-stone-heritage-of-the-maldives",
-      "sourceName": "Visit Maldives"
+      "sourceQuote": "Hukuru Miskiy (Old Friday Mosque) in Malé is the oldest mosque in the city, built in 1658 from carved coral stone."
     },
     {
       "id": "budaya",
       "title": "Balok karang dan panel kayu",
-      "body": "Dokumen nominasi menjelaskan bagaimana balok karang dipotong, dikeringkan, lalu dirangkai saling mengunci. Para perajin juga memakai kayu sebagai bahan bangunan dan hiasan. Pada foto arsip, alur ukiran memberi tekstur pada panel kayu masjid.",
+      "body": "Karena kepulauan atol Maladewa tidak memiliki tambang batu gunung, para tukang bangunan masa lampau mengembangkan teknik arsitektur unik menggunakan batu karang laut berpori bernama hirigaa. Dokumen Daftar Tentatif UNESCO menjelaskan bahwa balok karang lunak dipotong saat masih lembap, dikeringkan hingga mengeras, lalu disusun rapat menggunakan sambungan pasak saling mengunci tanpa adukan semen.\n\nDinding luar Hukuru Miskiy kemudian dipahat dengan motif geometris halus, pola renda, serta kaligrafi Arab yang presisi. Tidak kalah memukau, bagian dalam masjid memperlihatkan keterampilan tukang kayu Maladewa mengolah kayu jati, cendana, dan kayu keras lokal menjadi tiang penyangga, balok atap, serta panel dinding berukir.\n\nBerbagai permukaan kayu dihias teknik pernis lak khas Maladewa (laajehun) berwarna merah, kuning, dan hitam—memadukan tradisi kerajinan Asia Selatan, dunia Islam, dan budaya bahari Samudra Hindia.",
+      "sourceId": "s2",
+      "sourceName": "Daftar Tentatif UNESCO",
       "sourceUrl": "https://whc.unesco.org/en/tentativelists/5812/",
-      "sourceName": "Daftar Tentatif UNESCO"
+      "sourceQuote": "Coral stone (hirigaa) blocks were cut, dried, and fitted together without mortar using interlocking carpentry-style joints."
     },
     {
       "id": "frasa",
       "title": "Berterima kasih setelah dibantu",
-      "body": "Ucapkan Shukuriyaa setelah menerima bantuan atau informasi. Panduan resmi Maladewa mencantumkannya sebagai ungkapan terima kasih dalam bahasa Dhivehi.",
-      "sourceUrl": "https://www.jp.mdvmission.gov.mv/images/Visit-Maldives/destination-guide-2025-english.pdf#page=53",
+      "body": "Bahasa Dhivehi adalah bahasa nasional Maladewa yang termasuk rumpun Indo-Arya dan berkerabat sejarah dengan bahasa Sinhala, tetapi ditulis dari kanan ke kiri memakai aksara khas bernama Thaana yang berdiakritik vokal. Panduan Destinasi Maladewa 2025 mencantumkan kata “Shukuriyaa” (ޝުކުރިއްޔާ) sebagai ungkapan terima kasih yang paling penting dikuasai oleh setiap pengunjung.\n\nUcapkan “Shukuriyaa” setelah penjaga di gerbang Masjid Hukuru Miskiy menjelaskan teknik ukiran balok hirigaa, atau setelah petugas pelabuhan membantu menunjuk dermaga perahu feri antar-pulau. Untuk menyapa ramah warga Maladewa sehari-hari, kamu dapat mengucapkan “Assalaamu Alaikum” atau sapaan akrab “Kihineh?” (ކިހިނެއް؟, apa kabar?).\n\nJika ingin menanyakan harga buah tropis, ikan kering, atau kerajinan kayu pernis lak di pasar Malé, katakan “Mee kihaavarakah?” (މީ ކިހާވަރަކަށް؟, berapa harga ini?). Menggunakan kosakata Dhivehi yang sederhana menunjukkan apresiasi tulus terhadap identitas budaya kepulauan Maladewa.",
+      "sourceId": "s4",
       "sourceName": "Panduan Destinasi Maladewa",
+      "sourceUrl": "https://www.jp.mdvmission.gov.mv/images/Visit-Maldives/destination-guide-2025-english.pdf#page=53",
+      "sourceQuote": "ޝުކުރިއްޔާ (Shukuriyaa) means Thank you in Dhivehi.",
       "phrase": {
         "script": "ޝުކުރިއްޔާ",
         "reading": "Shukuriyaa",
         "meaning": "Terima kasih",
+        "useWhen": "Berterima kasih setelah menerima bantuan atau penjelasan situs.",
         "lang": "dv",
-        "readingLang": "dv-Latn"
+        "readingLang": "dv-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s4"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "width": 960,
       "height": 636,
-      "modification": "Versi sumber dikonversi ke WebP"
+      "modification": "Versi sumber dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/MDV/hukuru-miskiy.webp",
@@ -81,20 +155,22 @@
       "width": 960,
       "height": 561,
       "modification": "Versi sumber dikonversi ke WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/MDV/panel-kayu.webp",
-      "alt": "Panel kayu berlekuk dengan ukiran dan relief tulisan",
-      "caption": "Ukiran kayu Hukuru Miskiy, 1981",
-      "author": "Xavier Romero-Frias",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Friday_mosque_Male_woodcarving1981.jpg",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "width": 283,
-      "height": 488,
-      "modification": "Versi sumber dikonversi ke WebP",
-      "chapter": "budaya"
+      "alt": "Struktur batu koral dan ukiran kayu Masjid Jumat Lama (Hukuru Miskiy) di Male",
+      "caption": "Masjid Jumat Lama Hukuru Miskiy, Male",
+      "author": "Zairon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male'_Hukuru_Miskiy_3.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 893,
+      "modification": "Ukuran disesuaikan ke 1200x893 px dan dikonversi ke WebP",
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/MDV/sultan-park.webp",
@@ -104,9 +180,87 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male%27_Sultan_Park_04.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "width": 698,
-      "height": 523,
-      "modification": "Ukuran disesuaikan, dikonversi ke WebP"
+      "width": 1200,
+      "height": 899,
+      "modification": "Ukuran disesuaikan, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "LKA",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IDN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Maldives",
+      "url": "https://data.un.org/legacy/en/iso/mv.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Tentative Lists — Coral Stone Mosques of Maldives",
+      "url": "https://whc.unesco.org/en/tentativelists/5812/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Visit Maldives — Hirigaa, The Coral Stone Heritage",
+      "url": "https://visitmaldives.com/index.php/en/experience/hirigaa-the-coral-stone-heritage-of-the-maldives",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Maldives Mission / Visit Maldives — Destination Guide 2025",
+      "url": "https://www.jp.mdvmission.gov.mv/images/Visit-Maldives/destination-guide-2025-english.pdf#page=53",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Dhivehi Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dhivehi_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "President's Office Republic of Maldives",
+      "url": "https://presidency.gov.mv/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/mv",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

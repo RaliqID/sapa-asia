@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "NPL",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Nepal Tourism Board — Cultural Etiquette",
+      "url": "https://trade.ntb.gov.np/travel-essentials/cultural-etiquette/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Kathmandu Valley",
+      "url": "https://whc.unesco.org/en/list/121/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Nepal Tourism Board — Indra Jatra",
+      "url": "https://ntb.gov.np/en/indra-jatra",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Nepal Tourism Board — Around Kathmandu",
+      "url": "https://trade.ntb.gov.np/tourist-destination/around-kathmandu/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Wikivoyage — Nepali Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Nepali_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Nepal",
+      "url": "https://data.un.org/legacy/en/iso/np.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "NPL-ne-01",
+      "script": "नमस्ते",
+      "reading": "Namaste",
+      "meaning": "Salam atau halo",
+      "useWhen": "Menyapa tuan rumah, pemandu, atau warga sambil menangkupkan tangan.",
+      "lang": "ne",
+      "readingLang": "ne-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "नमस्ते (Namaste) = Respectful greeting in Nepal."
+    },
+    {
+      "id": "NPL-ne-02",
+      "script": "शुभ प्रभात",
+      "reading": "Shubha prabhat",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa secara ramah pada pagi hari.",
+      "lang": "ne",
+      "readingLang": "ne-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d5",
+      "sourceQuote": "शुभ प्रभात (Shubha prabhat) = Good morning."
+    },
+    {
+      "id": "NPL-ne-03",
+      "script": "धन्यवाद",
+      "reading": "Dhanyabaad",
+      "meaning": "Terima kasih",
+      "useWhen": "Berterima kasih setelah menerima bantuan atau hidangan.",
+      "lang": "ne",
+      "readingLang": "ne-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d5",
+      "sourceQuote": "धन्यवाद (Dhanyabaad) = Thank you."
+    },
+    {
+      "id": "NPL-ne-04",
+      "script": "माफ गर्नुहोस्",
+      "reading": "Maaf garnuhos",
+      "meaning": "Permisi atau mohon maaf",
+      "useWhen": "Meminta perhatian di jalan ramai atau meminta maaf dengan sopan.",
+      "lang": "ne",
+      "readingLang": "ne-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d5",
+      "sourceQuote": "माफ गर्नुहोस् (Maaf garnuhos) = Excuse me / Sorry."
+    },
+    {
+      "id": "NPL-ne-05",
+      "script": "दरबार स्क्वायर कहाँ छ?",
+      "reading": "Durbar Square kaha chha?",
+      "meaning": "Di mana Durbar Square?",
+      "useWhen": "Menanyakan arah jalan menuju alun-alun atau situs tujuan.",
+      "lang": "ne",
+      "readingLang": "ne-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d5",
+      "sourceQuote": "कहाँ छ? (Kaha chha?) = Where is it?"
+    },
+    {
+      "id": "NPL-ne-06",
+      "script": "यो कति हो?",
+      "reading": "Yo kati ho?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga teh, kertas lokta, atau kerajinan di pasar.",
+      "lang": "ne",
+      "readingLang": "ne-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d5",
+      "sourceQuote": "यो कति हो? (Yo kati ho?) = How much is this?"
+    },
+    {
+      "id": "NPL-ne-07",
+      "script": "कृपया मद्दत गर्नुहोस्!",
+      "reading": "Kripaya maddat garnuhos!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam kondisi darurat.",
+      "lang": "ne",
+      "readingLang": "ne-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d5",
+      "sourceQuote": "मद्दत गर्नुहोस् (Maddat garnuhos) = Please help."
+    },
+    {
+      "id": "NPL-ne-08",
+      "script": "फेरि भेटौँला",
+      "reading": "Pheri bhetaula",
+      "meaning": "Sampai jumpa lagi",
+      "useWhen": "Berpamitan hangat kepada tuan rumah atau pemandu.",
+      "lang": "ne",
+      "readingLang": "ne-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d5",
+      "sourceQuote": "फेरि भेटौँला (Pheri bhetaula) = We shall meet again."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "NPL-etq-01",
+      "situation": "Berkunjung ke pelataran Kumari Ghar",
+      "do": "Jaga ketenangan dan ikuti aturan tegas larangan memotret apabila Kumari tampil di jendela.",
+      "dont": "Mengarahkan kamera ke arah Kumari karena pemotretan terhadap Kumari dilarang keras.",
+      "category": "foto",
+      "sourceId": "d4",
+      "sourceQuote": "Photography of the Kumari at Kumari Ghar is strictly prohibited; observe quietly and respectfully."
+    },
+    {
+      "id": "NPL-etq-02",
+      "situation": "Memasuki kuil Hindu atau stupa Buddha di Lembah Kathmandu",
+      "do": "Lepaskan sepatu dan sabuk kulit bila diminta, kenakan pakaian sopan, dan berjalan searah jarum jam mengelilingi stupa.",
+      "dont": "Melangkahi sesajen di tangga kuil atau memotret bagian dalam altar tanpa izin.",
+      "category": "ibadah",
+      "sourceId": "d1",
+      "sourceQuote": "Remove leather shoes before entering temples and walk clockwise around Buddhist stupas."
+    },
+    {
+      "id": "NPL-etq-03",
+      "situation": "Menyapa warga dan sesepuh Nepal",
+      "do": "Rapatkan kedua telapak tangan di depan dada dan ucapkan “Namaste” dengan senyum hangat.",
+      "dont": "Menyentuh kepala orang lain atau melangkahi kaki orang yang sedang duduk.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Greet with Namaste and avoid stepping over people or food."
+    },
+    {
+      "id": "NPL-etq-04",
+      "situation": "Menyantap dal bhat dan berbagi makanan",
+      "do": "Makan menggunakan tangan kanan dan hindari mencicipi makanan dari piring bersama memakai sendok yang sudah masuk mulut (jutho).",
+      "dont": "Mengambil air minum bersama dengan menempelkan bibir ke botol atau gelas umum.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "Eat with the right hand and respect jutho (ritual food purity) by not sharing utensils that touched the mouth."
+    },
+    {
+      "id": "NPL-etq-05",
+      "situation": "Memberi dan menerima barang atau uang",
+      "do": "Gunakan tangan kanan—atau tangan kanan ditopang tangan kiri di siku—untuk menunjukkan rasa hormat.",
+      "dont": "Menyerahkan uang kembalian atau hadiah hanya memakai tangan kiri.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Use the right hand, often supported by the left hand at the wrist or elbow, when giving or receiving items."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Durbar Square",
+      "script": "दरबार स्क्वायर",
+      "reading": "Dur-bar Square",
+      "meaning": "Alun-alun istana bersejarah di Basantapur, pusat lama Kathmandu",
+      "note": "Salah satu dari tujuh zona monumen UNESCO Lembah Kathmandu.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Hanuman Dhoka",
+      "script": "हनुमान ढोका",
+      "reading": "Ha-nu-man Dho-ka",
+      "meaning": "Kompleks istana kerajaan kuno di Alun-alun Durbar Kathmandu",
+      "note": "Namanya berasal dari patung Hanuman di samping gerbang utamanya.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Kumari Ghar",
+      "script": "कुमारी घर",
+      "reading": "Ku-ma-ri Ghar",
+      "meaning": "Rumah bata berukir kayu kediaman Kumari di sisi selatan Durbar Square",
+      "note": "Pemotretan terhadap Kumari dilarang keras.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Indra Jatra",
+      "script": "इन्द्र जात्रा",
+      "reading": "In-dra Ja-tra",
+      "meaning": "Festival delapan hari komunitas Newar dengan arak-arakan kereta hias",
+      "note": "Menandai akhir musim hujan di Lembah Kathmandu.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Newar",
+      "script": "नेवार",
+      "reading": "Ne-war",
+      "meaning": "Komunitas asli Lembah Kathmandu yang masyhur atas ukiran kayu dan festivalnya",
+      "note": "Mewariskan arsitektur pagoda bata dan kayu khas Nepal.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Lakhey",
+      "script": "लाखे",
+      "reading": "La-khey",
+      "meaning": "Penari bertopeng merah berambut panjang yang tampil saat Indra Jatra",
+      "note": "Menari diiringi tabuhan genderang di lorong kota lama.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Jutho",
+      "script": "जुठो",
+      "reading": "Ju-tho",
+      "meaning": "Konsep kebersihan ritual makanan agar tidak tersentuh bekas mulut orang lain",
+      "note": "Pengunjung tidak menempelkan bibir pada wadah minum bersama.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Dal bhat",
+      "script": "दाल भात",
+      "reading": "Dal bhat",
+      "meaning": "Hidangan pokok Nepal berupa sup lentil (dal), nasi (bhat), dan sayur",
+      "note": "Lazim disantap dua kali sehari memakai tangan kanan.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Rupee Nepal",
+      "script": "नेपाली रुपैयाँ",
+      "reading": "Ru-pee Ne-pal",
+      "meaning": "Mata uang resmi Nepal dengan kode ISO NPR",
+      "note": "Tercatat dalam profil statistik UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Namaste",
+      "script": "नमस्ते",
+      "reading": "Na-mas-te",
+      "meaning": "Sapaan hormat bahasa Nepali sambil merapatkan telapak tangan",
+      "note": "Menyapa sekaligus menghormati martabat lawan bicara.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Dhanyabaad",
+      "script": "धन्यवाद",
+      "reading": "Dhan-ya-baad",
+      "meaning": "Ucapan terima kasih dalam bahasa Nepali",
+      "note": "Diucapkan setelah menerima bantuan atau suguhan teh.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Pheri bhetaula",
+      "script": "फेरि भेटौँला",
+      "reading": "Phe-ri bhe-tau-la",
+      "meaning": "Ungkapan berpamitan hangat bermakna sampai bertemu lagi",
+      "note": "Penutup percakapan yang ramah di Nepal.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "NPL.listen.01",
+        "script": "नमस्ते",
+        "reading": "Namaste",
+        "meaning": "Salam atau halo",
+        "lang": "ne",
+        "prompt": "Manakah ungkapan untuk “Salam atau halo” (Menyapa tuan rumah, pemandu, atau warga sambil menangkupkan tangan)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "नमस्ते",
+            "reading": "Namaste"
+          },
+          {
+            "id": "b",
+            "text": "शुभ प्रभात",
+            "reading": "Shubha prabhat"
+          },
+          {
+            "id": "c",
+            "text": "धन्यवाद",
+            "reading": "Dhanyabaad"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Namaste” berarti “Salam atau halo” dan dipakai saat menyapa tuan rumah, pemandu, atau warga sambil menangkupkan tangan.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "NPL.listen.02",
+        "script": "शुभ प्रभात",
+        "reading": "Shubha prabhat",
+        "meaning": "Selamat pagi",
+        "lang": "ne",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa secara ramah pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "धन्यवाद",
+            "reading": "Dhanyabaad"
+          },
+          {
+            "id": "c",
+            "text": "माफ गर्नुहोस्",
+            "reading": "Maaf garnuhos"
+          },
+          {
+            "id": "a",
+            "text": "शुभ प्रभात",
+            "reading": "Shubha prabhat"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Shubha prabhat” berarti “Selamat pagi” dan dipakai saat menyapa secara ramah pada pagi hari.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "NPL.listen.03",
+        "script": "धन्यवाद",
+        "reading": "Dhanyabaad",
+        "meaning": "Terima kasih",
+        "lang": "ne",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah menerima bantuan atau hidangan)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "दरबार स्क्वायर कहाँ छ?",
+            "reading": "Durbar Square kaha chha?"
+          },
+          {
+            "id": "a",
+            "text": "धन्यवाद",
+            "reading": "Dhanyabaad"
+          },
+          {
+            "id": "b",
+            "text": "माफ गर्नुहोस्",
+            "reading": "Maaf garnuhos"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Dhanyabaad” berarti “Terima kasih” dan dipakai saat berterima kasih setelah menerima bantuan atau hidangan.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "NPL.listen.04",
+        "script": "माफ गर्नुहोस्",
+        "reading": "Maaf garnuhos",
+        "meaning": "Permisi atau mohon maaf",
+        "lang": "ne",
+        "prompt": "Manakah ungkapan untuk “Permisi atau mohon maaf” (Meminta perhatian di jalan ramai atau meminta maaf dengan sopan)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "माफ गर्नुहोस्",
+            "reading": "Maaf garnuhos"
+          },
+          {
+            "id": "b",
+            "text": "दरबार स्क्वायर कहाँ छ?",
+            "reading": "Durbar Square kaha chha?"
+          },
+          {
+            "id": "c",
+            "text": "यो कति हो?",
+            "reading": "Yo kati ho?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Maaf garnuhos” berarti “Permisi atau mohon maaf” dan dipakai saat meminta perhatian di jalan ramai atau meminta maaf dengan sopan.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "NPL.listen.05",
+        "script": "दरबार स्क्वायर कहाँ छ?",
+        "reading": "Durbar Square kaha chha?",
+        "meaning": "Di mana Durbar Square?",
+        "lang": "ne",
+        "prompt": "Manakah ungkapan untuk “Di mana Durbar Square?” (Menanyakan arah jalan menuju alun-alun atau situs tujuan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "यो कति हो?",
+            "reading": "Yo kati ho?"
+          },
+          {
+            "id": "c",
+            "text": "कृपया मद्दत गर्नुहोस्!",
+            "reading": "Kripaya maddat garnuhos!"
+          },
+          {
+            "id": "a",
+            "text": "दरबार स्क्वायर कहाँ छ?",
+            "reading": "Durbar Square kaha chha?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Durbar Square kaha chha?” berarti “Di mana Durbar Square?” dan dipakai saat menanyakan arah jalan menuju alun-alun atau situs tujuan.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "NPL.listen.06",
+        "script": "यो कति हो?",
+        "reading": "Yo kati ho?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ne",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga teh, kertas lokta, atau kerajinan di pasar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "फेरि भेटौँला",
+            "reading": "Pheri bhetaula"
+          },
+          {
+            "id": "a",
+            "text": "यो कति हो?",
+            "reading": "Yo kati ho?"
+          },
+          {
+            "id": "b",
+            "text": "कृपया मद्दत गर्नुहोस्!",
+            "reading": "Kripaya maddat garnuhos!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Yo kati ho?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga teh, kertas lokta, atau kerajinan di pasar.",
+        "sourceId": "d5"
+      }
+    ],
+    "build": [
+      {
+        "id": "NPL.build.01",
+        "meaning": "Permisi, di mana Durbar Square?",
+        "speakText": "माफ गर्नुहोस्, दरबार स्क्वायर कहाँ छ?",
+        "speakLang": "ne-NP",
+        "answerOrder": [
+          "माफ गर्नुहोस्,",
+          "दरबार स्क्वायर",
+          "कहाँ छ?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "कहाँ छ?",
+            "gloss": "di mana?"
+          },
+          {
+            "id": "t2",
+            "text": "माफ गर्नुहोस्,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "दरबार स्क्वायर",
+            "gloss": "Durbar Square"
+          }
+        ]
+      },
+      {
+        "id": "NPL.build.02",
+        "meaning": "Berapa harga ini?",
+        "speakText": "यो कति हो?",
+        "speakLang": "ne-NP",
+        "answerOrder": [
+          "यो",
+          "कति",
+          "हो?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "हो?",
+            "gloss": "adalah?"
+          },
+          {
+            "id": "t2",
+            "text": "यो",
+            "gloss": "ini"
+          },
+          {
+            "id": "t3",
+            "text": "कति",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "NPL.build.03",
+        "meaning": "Terima kasih, sampai jumpa lagi",
+        "speakText": "धन्यवाद, फेरि भेटौँला",
+        "speakLang": "ne-NP",
+        "answerOrder": [
+          "धेरै",
+          "धन्यवाद,",
+          "फेरि भेटौँला"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "फेरि भेटौँला",
+            "gloss": "sampai jumpa lagi"
+          },
+          {
+            "id": "t2",
+            "text": "धेरै",
+            "gloss": "banyak"
+          },
+          {
+            "id": "t3",
+            "text": "धन्यवाद,",
+            "gloss": "terima kasih,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "NPL.dlg.01",
+        "setting": "Pelataran Kumari Ghar, Basantapur Durbar Square",
+        "npcName": "Pemandu Kota Lama Kathmandu",
+        "lead": "Sapa pemandu di Basantapur dan patuhi tata krama khusus di Kumari Ghar.",
+        "turns": [
+          {
+            "npcLine": "Namaste! Selamat datang di Hanuman Dhoka dan Kumari Ghar.",
+            "hint": "Balas salam Nepali dengan gestur yang benar.",
+            "choices": [
+              {
+                "label": "Rapatkan kedua telapak tangan dan ucapkan “Namaste! Ukiran kayu jendelanya indah sekali.”",
+                "correct": true,
+                "npcReply": "Dhanyabaad! Itu karya ukir kayu tradisional komunitas Newar."
+              },
+              {
+                "label": "Langsung mengangkat kamera siap memotret jendela tempat Kumari muncul.",
+                "correct": false,
+                "npcReply": "Perhatikan, memotret Kumari dilarang keras; simpan kamera saat Kumari tampil."
+              }
+            ]
+          },
+          {
+            "npcLine": "Setiap September, kereta Kumari diarak keliling kota lama saat festival Indra Jatra.",
+            "hint": "Tanyakan lokasi alun-alun utama bila terpisah dari rombongan.",
+            "choices": [
+              {
+                "label": "“Maaf garnuhos, Durbar Square kaha chha?”",
+                "correct": true,
+                "npcReply": "Begitulah cara bertanya arah yang sopan kepada warga Kathmandu."
+              },
+              {
+                "label": "“Yo kati ho?”",
+                "correct": false,
+                "npcReply": "“Yo kati ho?” untuk menanyakan harga; gunakan “kaha chha?” untuk arah."
+              }
+            ]
+          },
+          {
+            "npcLine": "Semoga kunjunganmu di Lembah Kathmandu menyenangkan!",
+            "hint": "Ucapkan terima kasih dan pamit.",
+            "choices": [
+              {
+                "label": "“Dhanyabaad! Pheri bhetaula!”",
+                "correct": true,
+                "npcReply": "Pheri bhetaula! Namaste!"
+              },
+              {
+                "label": "“Kripaya maddat garnuhos!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Dhanyabaad” dan “Pheri bhetaula” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "NPL.dlg.02",
+        "setting": "Kios Kertas Lokta & Teh Himalaya, Kathmandu",
+        "npcName": "Penjual Kerajinan Newar",
+        "lead": "Tanyakan harga buku catatan kertas lokta dan serahkan pembayaran dengan sopan.",
+        "turns": [
+          {
+            "npcLine": "Namaste! Shubha prabhat! Lihat buku catatan dari serat kulit kayu lokta ini.",
+            "hint": "Balas salam dan tanyakan harganya.",
+            "choices": [
+              {
+                "label": "“Namaste! Yo kati ho?”",
+                "correct": true,
+                "npcReply": "Empat ratus rupee Nepal untuk satu buku berjilid benang tangan."
+              },
+              {
+                "label": "Menawar sambil menunjuk barang dengan kaki.",
+                "correct": false,
+                "npcReply": "Hindari menunjuk barang dengan kaki dan mulailah dengan “Namaste”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini bungkusannya, terima kasih sudah berkunjung.",
+            "hint": "Bayar memakai tangan yang dihormati di Nepal.",
+            "choices": [
+              {
+                "label": "Serahkan uang dengan tangan kanan ditopang tangan kiri lalu ucapkan “Dhanyabaad!”.",
+                "correct": true,
+                "npcReply": "Terima kasih! Semoga bukunya bermanfaat untuk catatan perjalanan."
+              },
+              {
+                "label": "Melempar uang memakai tangan kiri.",
+                "correct": false,
+                "npcReply": "Serahkan uang dengan tangan kanan sebagai bentuk hormat."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sampai bertemu lagi di Kathmandu!",
+            "hint": "Balas salam perpisahan dalam bahasa Nepali.",
+            "choices": [
+              {
+                "label": "“Pheri bhetaula! Namaste!”",
+                "correct": true,
+                "npcReply": "Namaste!"
+              },
+              {
+                "label": "“Maaf garnuhos.”",
+                "correct": false,
+                "npcReply": "Gunakan “Pheri bhetaula” untuk mengucapkan sampai jumpa lagi."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Pelataran Hanuman Dhoka",
+        "Kumari Ghar",
+        "Rute Kereta Indra Jatra",
+        "Pasar Basantapur"
+      ],
+      "steps": [
+        {
+          "id": "NPL.route.01",
+          "prompt": "Pos 1 · Komunitas asli Lembah Kathmandu manakah yang mewariskan ukiran kayu Kumari Ghar dan perayaan Indra Jatra?",
+          "choices": [
+            {
+              "label": "Komunitas Newar.",
+              "correct": true,
+              "reply": "Tepat! Arsitektur bata-kayu dan festival delapan hari Indra Jatra adalah warisan Newar."
+            },
+            {
+              "label": "Bangsa Mughal.",
+              "correct": false,
+              "reply": "Ukiran kayu Kumari Ghar dan Indra Jatra merupakan warisan komunitas Newar."
+            }
+          ]
+        },
+        {
+          "id": "NPL.route.02",
+          "prompt": "Pos 2 · Aturan fotografi khusus apa yang wajib dipatuhi pengunjung di pelataran Kumari Ghar?",
+          "choices": [
+            {
+              "label": "Dilarang keras memotret Kumari ketika tampil di jendela.",
+              "correct": true,
+              "reply": "Benar! Nikmati momen itu dengan hormat tanpa kamera."
+            },
+            {
+              "label": "Wajib memakai lampu kilat agar foto terang.",
+              "correct": false,
+              "reply": "Pemotretan terhadap Kumari dilarang keras."
+            }
+          ]
+        },
+        {
+          "id": "NPL.route.03",
+          "prompt": "Pos 3 · Apa yang dimaksud konsep 'jutho' saat makan bersama di Nepal?",
+          "choices": [
+            {
+              "label": "Menjaga wadah makan atau minum bersama agar tidak tersentuh bekas mulut orang lain.",
+              "correct": true,
+              "reply": "Benar! Itu adalah etika kebersihan ritual di meja makan Nepal."
+            },
+            {
+              "label": "Nama jembatan kayu menuju gunung.",
+              "correct": false,
+              "reply": "Jutho adalah aturan kebersihan makanan dan minuman bersama."
+            }
+          ]
+        },
+        {
+          "id": "NPL.route.04",
+          "prompt": "Pos 4 · Bagaimana gestur yang menyertai sapaan 'Namaste' di Nepal?",
+          "choices": [
+            {
+              "label": "Merapatkan kedua telapak tangan di depan dada sambil tersenyum.",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Kathmandu selesai untuk paspor Nepal."
+            },
+            {
+              "label": "Menyentuh kepala lawan bicara.",
+              "correct": false,
+              "reply": "Rapatkan kedua telapak tangan di depan dada saat mengucapkan Namaste."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "काठमाडौँ",
+      "title": "Nepal",
+      "city": "Kathmandu",
+      "badge": "Nepal · Kathmandu"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "NPL.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "NPL-ne-01"
+      },
+      {
+        "itemId": "NPL.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "NPL-ne-02"
+      },
+      {
+        "itemId": "NPL.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "NPL-ne-03"
+      },
+      {
+        "itemId": "NPL.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "NPL-ne-04"
+      },
+      {
+        "itemId": "NPL.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "NPL-ne-05"
+      },
+      {
+        "itemId": "NPL.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "NPL-ne-06"
+      },
+      {
+        "itemId": "NPL.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "NPL-ne-07"
+      },
+      {
+        "itemId": "NPL.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "NPL-ne-08"
+      },
+      {
+        "itemId": "NPL.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "NPL-ne-01"
+      },
+      {
+        "itemId": "NPL.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "NPL-ne-02"
+      },
+      {
+        "itemId": "NPL.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Durbar Square"
+      },
+      {
+        "itemId": "NPL.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Hanuman Dhoka"
+      },
+      {
+        "itemId": "NPL.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Kumari Ghar"
+      },
+      {
+        "itemId": "NPL.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Indra Jatra"
+      },
+      {
+        "itemId": "NPL.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Newar"
+      },
+      {
+        "itemId": "NPL.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Lakhey"
+      },
+      {
+        "itemId": "NPL.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Jutho"
+      },
+      {
+        "itemId": "NPL.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Dal bhat"
+      },
+      {
+        "itemId": "NPL.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Rupee Nepal"
+      },
+      {
+        "itemId": "NPL.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Namaste"
+      },
+      {
+        "itemId": "NPL.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Dhanyabaad"
+      },
+      {
+        "itemId": "NPL.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Pheri bhetaula"
+      }
+    ]
+  }
+}

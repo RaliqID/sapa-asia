@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "SGP",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "NUS Centre for Language Studies — Phrase Book",
+      "url": "https://fass.nus.edu.sg/cls/wp-content/uploads/sites/32/2020/10/CLS-Phrase-Book.pdf#page=22",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO ICH — Hawker Culture in Singapore",
+      "url": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "NParks — Singapore Botanic Gardens",
+      "url": "https://sbg.nparks.gov.sg/attractions/heritage-trees-and-landscapes/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "National Environment Agency (NEA) — Clean Tables Campaign",
+      "url": "https://www.nea.gov.sg/our-services/public-cleanliness/clean-tables-campaign",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Singapore Statutes Online — Constitution",
+      "url": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-&ViewType=Within",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Wikivoyage — Malay Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Malay_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "SGP-ms-01",
+      "script": "Terima kasih",
+      "reading": "te-ri-ma ka-sih",
+      "meaning": "Terima kasih",
+      "useWhen": "Mengucapkan terima kasih setelah menerima pesanan di kios hawker.",
+      "lang": "ms",
+      "readingLang": "ms",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Terima kasih = Thank you."
+    },
+    {
+      "id": "SGP-ms-02",
+      "script": "Selamat pagi",
+      "reading": "se-la-mat pa-gi",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa penjual sarapan atau petugas taman pada pagi hari.",
+      "lang": "ms",
+      "readingLang": "ms",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Selamat pagi = Good morning."
+    },
+    {
+      "id": "SGP-ms-03",
+      "script": "Apa khabar?",
+      "reading": "a-pa kha-bar",
+      "meaning": "Apa kabar?",
+      "useWhen": "Menanyakan kabar kenalan dalam suasana ramah.",
+      "lang": "ms",
+      "readingLang": "ms",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Apa khabar? = How are you?"
+    },
+    {
+      "id": "SGP-ms-04",
+      "script": "Maaf, tumpang lalu",
+      "reading": "ma-af, tum-pang la-lu",
+      "meaning": "Permisi, numpang lewat",
+      "useWhen": "Melewati lorong sempit di hawker centre atau gerbong MRT.",
+      "lang": "ms",
+      "readingLang": "ms",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d6",
+      "sourceQuote": "Tumpang lalu: Excuse me (passing through)."
+    },
+    {
+      "id": "SGP-ms-05",
+      "script": "Di mana stesen MRT?",
+      "reading": "di ma-na ste-sen M-R-T",
+      "meaning": "Di mana stasiun MRT?",
+      "useWhen": "Menanyakan arah menuju stasiun MRT terdekat.",
+      "lang": "ms",
+      "readingLang": "ms",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d6",
+      "sourceQuote": "Di mana stesen: Where is the station?"
+    },
+    {
+      "id": "SGP-ms-06",
+      "script": "Berapa harganya?",
+      "reading": "be-ra-pa har-ga-nya",
+      "meaning": "Berapa harganya?",
+      "useWhen": "Menanyakan harga hidangan atau minuman di pusat jajanan.",
+      "lang": "ms",
+      "readingLang": "ms",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Berapa harganya? = How much does it cost?"
+    },
+    {
+      "id": "SGP-ms-07",
+      "script": "Tolong bantu saya",
+      "reading": "to-long ban-tu sa-ya",
+      "meaning": "Tolong bantu saya",
+      "useWhen": "Meminta pertolongan petugas dalam kondisi darurat.",
+      "lang": "ms",
+      "readingLang": "ms",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d6",
+      "sourceQuote": "Tolong: Help / Please."
+    },
+    {
+      "id": "SGP-ms-08",
+      "script": "Sama-sama",
+      "reading": "sa-ma sa-ma",
+      "meaning": "Sama-sama",
+      "useWhen": "Membalas ucapan terima kasih dari penjual atau pengunjung lain.",
+      "lang": "ms",
+      "readingLang": "ms",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Sama-sama = You are welcome."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "SGP-etq-01",
+      "situation": "Selesai makan di hawker centre seperti Maxwell",
+      "do": "Kembalikan baki dan piring kotor ke rak pengembalian (tray return) sesuai label halal atau umum.",
+      "dont": "Meninggalkan baki dan sisa tisu berserakan di atas meja makan.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Diners at hawker centres are required to return trays and used crockery to designated stations."
+    },
+    {
+      "id": "SGP-etq-02",
+      "situation": "Melihat bungkus tisu di atas meja hawker centre",
+      "do": "Hormati kebiasaan lokal (chope) bahwa meja tersebut sudah ditandai pengunjung yang sedang mengantre.",
+      "dont": "Memindahkan tisu milik orang lain dan langsung menduduki kursi tersebut.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "In Singapore hawker culture, placing a tissue packet reserves a seat while ordering."
+    },
+    {
+      "id": "SGP-etq-03",
+      "situation": "Naik eskalator dan kereta MRT",
+      "do": "Berdiri di sisi kiri eskalator agar sisi kanan terbuka bagi penumpang yang terburu-buru, dan antre di sisi pintu MRT.",
+      "dont": "Makan, minum, atau menghalangi penumpang yang keluar dari pintu MRT.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Keep left on escalators and observe strict no-eating rules on Singapore MRT trains."
+    },
+    {
+      "id": "SGP-etq-04",
+      "situation": "Berkunjung ke masjid, kuil, atau kelenteng di Chinatown",
+      "do": "Kenakan pakaian sopan dan ikuti petunjuk melepas alas kaki di ruang ibadah.",
+      "dont": "Berbicara keras atau memotret jemaah tanpa izin di area doa.",
+      "category": "ibadah",
+      "sourceId": "d5",
+      "sourceQuote": "Singapore's multicultural heritage places of worship expect respectful dress and quiet conduct."
+    },
+    {
+      "id": "SGP-etq-05",
+      "situation": "Berjalan di taman warisan seperti Botanic Gardens",
+      "do": "Buang sampah pada tempatnya dan ikuti jalur pejalan kaki yang tersedia.",
+      "dont": "Memetik tanaman koleksi atau memberi makan satwa liar di taman.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Do not pluck plants or feed wildlife inside Singapore Botanic Gardens."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Bandstand",
+      "script": "Bandstand",
+      "reading": "Band-stand",
+      "meaning": "Paviliun segi delapan ikonik di Singapore Botanic Gardens",
+      "note": "Dibangun pada 1930 di area Tanglin.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Swan Lake",
+      "script": "Swan Lake",
+      "reading": "Swan Lake",
+      "meaning": "Danau buatan tertua di dalam kompleks Singapore Botanic Gardens",
+      "note": "Berada tidak jauh dari bukit Bandstand.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Hawker centre",
+      "script": "Hawker centre",
+      "reading": "Ho-ker sen-ter",
+      "meaning": "Pusat jajanan beratap dengan ruang makan bersama lintas budaya",
+      "note": "Masuk daftar Warisan Budaya Takbenda UNESCO 2020.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Chope",
+      "script": "Chope",
+      "reading": "Cop",
+      "meaning": "Kebiasaan menandai kursi makan kosong memakai bungkus tisu",
+      "note": "Lazim ditemui saat jam makan siang di hawker centre.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Tray return",
+      "script": "Tray return",
+      "reading": "Trei ri-tern",
+      "meaning": "Rak pengembalian baki dan alat makan setelah bersantap",
+      "note": "Dipisah antara rak halal dan nonhalal.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Ruko Chinatown",
+      "script": "Shophouse",
+      "reading": "Shop-haus",
+      "meaning": "Rumah toko bertingkat dua hingga tiga bergaya warisan pesisir",
+      "note": "Lantai bawah untuk niaga dan lantai atas untuk hunian.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Marina Bay",
+      "script": "Marina Bay",
+      "reading": "Ma-ri-na Bei",
+      "meaning": "Kawasan teluk tepi air modern di pusat kota Singapura",
+      "note": "Menghubungkan Merlion Park dan jalur pejalan kaki teluk.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Bahasa Kebangsaan",
+      "script": "Bahasa Melayu",
+      "reading": "Ba-ha-sa Me-la-yu",
+      "meaning": "Status bahasa Melayu sebagai bahasa nasional Singapura",
+      "note": "Salah satu dari empat bahasa resmi dalam konstitusi.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Tumpang lalu",
+      "script": "Tumpang lalu",
+      "reading": "Tum-pang la-lu",
+      "meaning": "Ungkapan sopan saat meminta jalan di tempat ramai",
+      "note": "Sering dipakai di lorong pasar dan transportasi umum.",
+      "chapter": "frasa",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Kopi O",
+      "script": "Kopi O",
+      "reading": "Ko-pi O",
+      "meaning": "Kopi hitam panas dengan gula di kedai hawker Singapura",
+      "note": "Bagian dari kosakata harian pemesanan minuman lokal.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "MRT",
+      "script": "Mass Rapid Transit",
+      "reading": "Em-Ar-Ti",
+      "meaning": "Jaringan kereta cepat perkotaan penghubung utama Singapura",
+      "note": "Menghubungkan Botanic Gardens, Chinatown, dan Marina Bay.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Terima kasih",
+      "script": "Terima kasih",
+      "reading": "Te-ri-ma ka-sih",
+      "meaning": "Ungkapan terima kasih dalam bahasa Melayu Singapura",
+      "note": "Diucapkan setelah menerima hidangan atau bantuan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "SGP.listen.01",
+        "script": "Terima kasih",
+        "reading": "te-ri-ma ka-sih",
+        "meaning": "Terima kasih",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih setelah menerima pesanan di kios hawker)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Terima kasih",
+            "reading": "te-ri-ma ka-sih"
+          },
+          {
+            "id": "b",
+            "text": "Selamat pagi",
+            "reading": "se-la-mat pa-gi"
+          },
+          {
+            "id": "c",
+            "text": "Apa khabar?",
+            "reading": "a-pa kha-bar"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “te-ri-ma ka-sih” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih setelah menerima pesanan di kios hawker.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "SGP.listen.02",
+        "script": "Selamat pagi",
+        "reading": "se-la-mat pa-gi",
+        "meaning": "Selamat pagi",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa penjual sarapan atau petugas taman pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Apa khabar?",
+            "reading": "a-pa kha-bar"
+          },
+          {
+            "id": "c",
+            "text": "Maaf, tumpang lalu",
+            "reading": "ma-af, tum-pang la-lu"
+          },
+          {
+            "id": "a",
+            "text": "Selamat pagi",
+            "reading": "se-la-mat pa-gi"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “se-la-mat pa-gi” berarti “Selamat pagi” dan dipakai saat menyapa penjual sarapan atau petugas taman pada pagi hari.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "SGP.listen.03",
+        "script": "Apa khabar?",
+        "reading": "a-pa kha-bar",
+        "meaning": "Apa kabar?",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Apa kabar?” (Menanyakan kabar kenalan dalam suasana ramah)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Di mana stesen MRT?",
+            "reading": "di ma-na ste-sen M-R-T"
+          },
+          {
+            "id": "a",
+            "text": "Apa khabar?",
+            "reading": "a-pa kha-bar"
+          },
+          {
+            "id": "b",
+            "text": "Maaf, tumpang lalu",
+            "reading": "ma-af, tum-pang la-lu"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “a-pa kha-bar” berarti “Apa kabar?” dan dipakai saat menanyakan kabar kenalan dalam suasana ramah.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "SGP.listen.04",
+        "script": "Maaf, tumpang lalu",
+        "reading": "ma-af, tum-pang la-lu",
+        "meaning": "Permisi, numpang lewat",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Permisi, numpang lewat” (Melewati lorong sempit di hawker centre atau gerbong MRT)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Maaf, tumpang lalu",
+            "reading": "ma-af, tum-pang la-lu"
+          },
+          {
+            "id": "b",
+            "text": "Di mana stesen MRT?",
+            "reading": "di ma-na ste-sen M-R-T"
+          },
+          {
+            "id": "c",
+            "text": "Berapa harganya?",
+            "reading": "be-ra-pa har-ga-nya"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “ma-af, tum-pang la-lu” berarti “Permisi, numpang lewat” dan dipakai saat melewati lorong sempit di hawker centre atau gerbong MRT.",
+        "sourceId": "d6"
+      },
+      {
+        "id": "SGP.listen.05",
+        "script": "Di mana stesen MRT?",
+        "reading": "di ma-na ste-sen M-R-T",
+        "meaning": "Di mana stasiun MRT?",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Di mana stasiun MRT?” (Menanyakan arah menuju stasiun MRT terdekat)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Berapa harganya?",
+            "reading": "be-ra-pa har-ga-nya"
+          },
+          {
+            "id": "c",
+            "text": "Tolong bantu saya",
+            "reading": "to-long ban-tu sa-ya"
+          },
+          {
+            "id": "a",
+            "text": "Di mana stesen MRT?",
+            "reading": "di ma-na ste-sen M-R-T"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “di ma-na ste-sen M-R-T” berarti “Di mana stasiun MRT?” dan dipakai saat menanyakan arah menuju stasiun MRT terdekat.",
+        "sourceId": "d6"
+      },
+      {
+        "id": "SGP.listen.06",
+        "script": "Berapa harganya?",
+        "reading": "be-ra-pa har-ga-nya",
+        "meaning": "Berapa harganya?",
+        "lang": "ms",
+        "prompt": "Manakah ungkapan untuk “Berapa harganya?” (Menanyakan harga hidangan atau minuman di pusat jajanan)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Sama-sama",
+            "reading": "sa-ma sa-ma"
+          },
+          {
+            "id": "a",
+            "text": "Berapa harganya?",
+            "reading": "be-ra-pa har-ga-nya"
+          },
+          {
+            "id": "b",
+            "text": "Tolong bantu saya",
+            "reading": "to-long ban-tu sa-ya"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “be-ra-pa har-ga-nya” berarti “Berapa harganya?” dan dipakai saat menanyakan harga hidangan atau minuman di pusat jajanan.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "SGP.build.01",
+        "meaning": "Selamat pagi, apa kabar?",
+        "speakText": "Selamat pagi, apa khabar?",
+        "speakLang": "ms-SG",
+        "answerOrder": [
+          "Selamat pagi,",
+          "apa",
+          "khabar?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "khabar?",
+            "gloss": "kabar?"
+          },
+          {
+            "id": "t2",
+            "text": "Selamat pagi,",
+            "gloss": "Selamat pagi,"
+          },
+          {
+            "id": "t3",
+            "text": "apa",
+            "gloss": "apa"
+          }
+        ]
+      },
+      {
+        "id": "SGP.build.02",
+        "meaning": "Di mana stasiun MRT?",
+        "speakText": "Di mana stesen MRT?",
+        "speakLang": "ms-SG",
+        "answerOrder": [
+          "Di mana",
+          "stesen",
+          "MRT?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "MRT?",
+            "gloss": "MRT?"
+          },
+          {
+            "id": "t2",
+            "text": "Di mana",
+            "gloss": "di mana"
+          },
+          {
+            "id": "t3",
+            "text": "stesen",
+            "gloss": "stasiun"
+          }
+        ]
+      },
+      {
+        "id": "SGP.build.03",
+        "meaning": "Maaf, numpang lewat",
+        "speakText": "Maaf, tumpang lalu",
+        "speakLang": "ms-SG",
+        "answerOrder": [
+          "Maaf,",
+          "tumpang",
+          "lalu"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "lalu",
+            "gloss": "lewat"
+          },
+          {
+            "id": "t2",
+            "text": "Maaf,",
+            "gloss": "Maaf,"
+          },
+          {
+            "id": "t3",
+            "text": "tumpang",
+            "gloss": "numpang"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "SGP.dlg.01",
+        "setting": "Maxwell Food Centre, Chinatown, Singapura",
+        "npcName": "Penjaga Kios Maxwell",
+        "lead": "Pesan makanan di Maxwell Food Centre dan patuhi aturan kebersihan meja setempat.",
+        "turns": [
+          {
+            "npcLine": "Selamat pagi! Mahu pesan apa hari ini?",
+            "hint": "Sapa balik dan tanyakan harga menu.",
+            "choices": [
+              {
+                "label": "“Selamat pagi! Berapa harganya satu porsi nasi lemak ini?”",
+                "correct": true,
+                "npcReply": "Lima dolar Singapura saja. Mau makan di sini atau bungkus?"
+              },
+              {
+                "label": "Langsung menyerobot antrean pelanggan lain.",
+                "correct": false,
+                "npcReply": "Mohon antre dengan tertib di belakang pelanggan lain ya."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini bakinya, hati-hati kuahnya masih panas.",
+            "hint": "Ucapkan terima kasih dan cari meja yang benar-benar kosong.",
+            "choices": [
+              {
+                "label": "“Terima kasih!” lalu pilih meja kosong tanpa bungkus tisu di atasnya.",
+                "correct": true,
+                "npcReply": "Sama-sama! Meja di dekat tiang kanan masih kosong."
+              },
+              {
+                "label": "Singkirkan bungkus tisu di meja dekat pintu lalu langsung duduk.",
+                "correct": false,
+                "npcReply": "Bungkus tisu itu tanda chope dari pengunjung yang sedang memesan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sudah selesai makan? Jangan lupa rak baki di ujung lorong.",
+            "hint": "Lakukan aturan tray return dengan benar.",
+            "choices": [
+              {
+                "label": "Bawa baki ke rak pengembalian sesuai label halal/umum dan ucapkan “Terima kasih”.",
+                "correct": true,
+                "npcReply": "Mantap! Meja jadi bersih untuk pengunjung selanjutnya."
+              },
+              {
+                "label": "Tinggalkan baki kotor di meja lalu keluar.",
+                "correct": false,
+                "npcReply": "Di Singapura, pengunjung wajib mengembalikan baki ke rak pengembalian."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SGP.dlg.02",
+        "setting": "Gerbang Tanglin, Singapore Botanic Gardens",
+        "npcName": "Petugas Taman NParks",
+        "lead": "Tanyakan rute ke Bandstand dan stasiun MRT terdekat dengan sopan.",
+        "turns": [
+          {
+            "npcLine": "Selamat pagi, ada yang bisa saya bantu di Botanic Gardens?",
+            "hint": "Sapa petugas dan tanyakan jalan ke Bandstand.",
+            "choices": [
+              {
+                "label": "“Selamat pagi, apa khabar? Di mana arah menuju Bandstand?”",
+                "correct": true,
+                "npcReply": "Khabar baik! Ikuti jalan teduh lurus dari Swan Lake naik ke bukit kecil."
+              },
+              {
+                "label": "Memetik bunga anggrek di pinggir jalan setapak.",
+                "correct": false,
+                "npcReply": "Mohon tidak memetik tanaman koleksi di kebun raya warisan ini."
+              }
+            ]
+          },
+          {
+            "npcLine": "Dari Bandstand kamu juga bisa lanjut ke stasiun MRT Botanic Gardens.",
+            "hint": "Tanyakan posisi stasiun MRT memakai frasa Melayu.",
+            "choices": [
+              {
+                "label": "“Di mana stesen MRT terdekat dari pintu ini?”",
+                "correct": true,
+                "npcReply": "Stasiun Napier ada di dekat Tanglin Gate, tinggal jalan lima menit."
+              },
+              {
+                "label": "“Berapa harganya?”",
+                "correct": false,
+                "npcReply": "Taman utama gratis; gunakan “Di mana stesen MRT?” untuk bertanya lokasi stasiun."
+              }
+            ]
+          },
+          {
+            "npcLine": "Jangan lupa berdiri di sisi kiri saat naik eskalator MRT ya.",
+            "hint": "Balas dengan ucapan terima kasih.",
+            "choices": [
+              {
+                "label": "“Terima kasih banyak atas petunjuknya!”",
+                "correct": true,
+                "npcReply": "Sama-sama! Selamat menikmati taman."
+              },
+              {
+                "label": "“Maaf, tumpang lalu.”",
+                "correct": false,
+                "npcReply": "Gunakan “Terima kasih” untuk berterima kasih atas bantuan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Tanglin Gate & Swan Lake",
+        "Bandstand Botanic Gardens",
+        "Chinatown Shophouses",
+        "Maxwell Food Centre"
+      ],
+      "steps": [
+        {
+          "id": "SGP.route.01",
+          "prompt": "Pos 1 · Kamu masuk lewat Tanglin Gate di Singapore Botanic Gardens. Bangunan bersejarah 1930 mana yang menjadi penanda tengah taman?",
+          "choices": [
+            {
+              "label": "Paviliun segi delapan Bandstand di puncak hamparan rumput.",
+              "correct": true,
+              "reply": "Tepat! Bandstand berdiri sejak 1930 dan menjadi penanda ikonik taman."
+            },
+            {
+              "label": "Gedung perkantoran di luar area kebun raya.",
+              "correct": false,
+              "reply": "Cari paviliun segi delapan putih di tengah hamparan rumput taman."
+            }
+          ]
+        },
+        {
+          "id": "SGP.route.02",
+          "prompt": "Pos 2 · Dari taman kamu naik MRT menuju kawasan Chinatown. Aturan apa yang berlaku di eskalator dan kereta MRT?",
+          "choices": [
+            {
+              "label": "Berdiri di sisi kiri eskalator serta tidak makan atau minum di dalam kereta.",
+              "correct": true,
+              "reply": "Benar! Itu aturan harian yang dijaga ketat di seluruh jaringan MRT."
+            },
+            {
+              "label": "Berdiri berjajar di kanan eskalator sambil minum kopi.",
+              "correct": false,
+              "reply": "Sisi kanan eskalator dibiarkan kosong dan MRT melarang makan maupun minum."
+            }
+          ]
+        },
+        {
+          "id": "SGP.route.03",
+          "prompt": "Pos 3 · Tiba di Maxwell Food Centre, sebuah meja memiliki bungkus tisu di atasnya. Apa tindakan yang tepat?",
+          "choices": [
+            {
+              "label": "Cari meja lain yang benar-benar kosong karena tisu menandakan kursi sudah di-chope.",
+              "correct": true,
+              "reply": "Tepat! Kamu menghormati kebiasaan lokal hawker centre."
+            },
+            {
+              "label": "Ambil tisu tersebut dan langsung duduk di sana.",
+              "correct": false,
+              "reply": "Tisu adalah tanda chope milik pengunjung yang sedang memesan makanan."
+            }
+          ]
+        },
+        {
+          "id": "SGP.route.04",
+          "prompt": "Pos 4 · Selesai makan di Maxwell Food Centre, apa langkah penutupmu sebelum pulang?",
+          "choices": [
+            {
+              "label": "Ucapkan “Terima kasih” dan kembalikan baki ke rak tray return sesuai label.",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Singapura tuntas dan siap dicap di paspor."
+            },
+            {
+              "label": "Biarkan piring dan baki di meja.",
+              "correct": false,
+              "reply": "Pengunjung wajib mengembalikan baki ke rak pengembalian."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "SG",
+      "title": "Singapura",
+      "city": "Botanic Gardens & Maxwell",
+      "badge": "Singapura · Maxwell"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "SGP.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SGP-ms-01"
+      },
+      {
+        "itemId": "SGP.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SGP-ms-02"
+      },
+      {
+        "itemId": "SGP.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SGP-ms-03"
+      },
+      {
+        "itemId": "SGP.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SGP-ms-04"
+      },
+      {
+        "itemId": "SGP.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SGP-ms-05"
+      },
+      {
+        "itemId": "SGP.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SGP-ms-06"
+      },
+      {
+        "itemId": "SGP.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "SGP-ms-07"
+      },
+      {
+        "itemId": "SGP.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "SGP-ms-08"
+      },
+      {
+        "itemId": "SGP.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SGP-ms-01"
+      },
+      {
+        "itemId": "SGP.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SGP-ms-02"
+      },
+      {
+        "itemId": "SGP.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Bandstand"
+      },
+      {
+        "itemId": "SGP.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Swan Lake"
+      },
+      {
+        "itemId": "SGP.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Hawker centre"
+      },
+      {
+        "itemId": "SGP.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Chope"
+      },
+      {
+        "itemId": "SGP.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tray return"
+      },
+      {
+        "itemId": "SGP.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Ruko Chinatown"
+      },
+      {
+        "itemId": "SGP.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Marina Bay"
+      },
+      {
+        "itemId": "SGP.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Bahasa Kebangsaan"
+      },
+      {
+        "itemId": "SGP.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Tumpang lalu"
+      },
+      {
+        "itemId": "SGP.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Kopi O"
+      },
+      {
+        "itemId": "SGP.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "MRT"
+      },
+      {
+        "itemId": "SGP.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Terima kasih"
+      }
+    ]
+  }
+}

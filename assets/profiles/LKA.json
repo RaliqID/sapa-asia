@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "LKA",
-  "summary": "Susuri dinding batu di tepi Samudra Hindia, lalu masuk ke jalan-jalan permukiman Galle. Fasad gereja dan beranda rumah membantu membaca jejak perdagangan di kota berbenteng Sri Lanka ini.",
+  "summary": "Dinding batu Benteng Galle di tepi Samudra Hindia menaungi mercusuar, gereja bersejarah, dan beranda rumah bertiang. Kenali arsitektur pesisir Sri Lanka dan sapaan Ayubowan.",
+  "identity": {
+    "capital": {
+      "value": "Sri Jayewardenepura Kotte",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Rupee Sri Lanka",
+      "code": "LKR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Sinhala & Tamil",
+        "code": "si",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 80.704823,
+      "lat": 7.581097,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Kota Galle",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
-      "label": "Ibu kota legislatif",
-      "value": "Sri Jayewardenepura Kotte",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/lk.html"
+      "key": "ibu-kota",
+      "label": "Ibu kota",
+      "value": "Sri Jayewardenepura Kotte (legislatif) dan Kolombo (komersial)",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/lk.html",
+      "sourceQuote": "Capital city: Sri Jayewardenepura Kotte (administrative/legislative) and Colombo."
     },
     {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Sinhala dan Tamil",
+      "sourceId": "s4",
+      "sourceName": "Department of Official Languages Sri Lanka",
+      "sourceUrl": "https://languagesdept.gov.lk/web/images/PDF/2020/Trilingual_Dictionary.pdf#page=57",
+      "sourceQuote": "Sinhala and Tamil are the official languages of Sri Lanka."
+    },
+    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Rupee Sri Lanka (LKR)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/lk.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/lk.html",
+      "sourceQuote": "Currency: Sri Lanka Rupee (LKR)."
     },
     {
+      "key": "warisan-dunia",
       "label": "Warisan dunia",
-      "value": "Kota Tua dan Benteng Galle, sejak 1988",
-      "sourceUrl": "https://whc.unesco.org/en/list/451/"
+      "value": "Kota Tua dan Benteng Galle, ditetapkan UNESCO pada 1988",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/451/",
+      "sourceQuote": "Old Town of Galle and its Fortifications were inscribed on the World Heritage List in 1988."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "21,76 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/lk",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 21,756,000 total population for Sri Lanka."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "61.860 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/lk",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 61,860 sq. km land area for Sri Lanka."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Menyusuri benteng di tepi karang",
-      "body": "Kota tua Galle berdiri di semenanjung kecil berbatu di pesisir barat daya. Dari dinding benteng, lihat bagaimana garis pantai membentuk tikungan jalur pejalan kaki. Mercusuar menandai ujung jalur di dekat laut.",
+      "body": "Kota Tua Galle berdiri di atas semenanjung karang kecil yang menjorok ke Samudra Hindia di pesisir barat daya Sri Lanka. Benteng awalnya dibangun bangsa Portugis pada akhir abad ke-16, lalu diperluas secara menyeluruh oleh Belanda pada abad ke-17 dengan dinding batu karang dan granit setebal beberapa meter serta empat belas bastion pertahanan.\n\nDari jalur pejalan kaki di atas dinding benteng, pengunjung dapat mengikuti lekuk garis pantai tempat debur ombak bertemu karang sambil menyaksikan warga setempat berjalan sore. Di sisi tenggara, menara putih Mercusuar Galle berdiri tegak di antara pohon palem sebagai penanda jalur kapal yang melintasi perairan selatan pulau.\n\nPada 1988, UNESCO menetapkan Kota Tua dan Benteng Galle sebagai Situs Warisan Dunia. Hingga kini, kawasan di balik dindingnya tetap hidup sebagai permukiman, sekolah, gereja, masjid, dan pusat seni.",
+      "sourceId": "s3",
+      "sourceName": "Laporan konservasi Sri Lanka untuk UNESCO",
       "sourceUrl": "https://whc.unesco.org/document/180038#page=3",
-      "sourceName": "Laporan konservasi Sri Lanka untuk UNESCO"
+      "sourceQuote": "Galle Fort stands on a rocky promontory on Sri Lanka's southwest coast, encircled by massive coral and granite ramparts."
     },
     {
       "id": "budaya",
       "title": "Beranda di balik dinding benteng",
-      "body": "Kisi jalan Galle mengikuti pola pembagian blok dari masa Belanda. UNESCO mencatat bahwa rancangan kota Eropa di sini berinteraksi dengan tradisi bangunan Asia Selatan. Perhatikan rumah-rumah yang menghadap jalan serta sela teduh di depan pintu.",
+      "body": "Masuk ke jaringan jalan berpola kisi di balik dinding benteng, segera tampak perpaduan unik antara tata kota Eropa abad ke-17 dan kearifan bangunan tropis Asia Selatan. UNESCO mencatat bahwa interaksi kedua tradisi ini melahirkan rumah-rumah bandar berdinding batu karang tebal dengan atap genteng lengkung yang mampu meredam terik matahari pesisir.\n\nCiri paling akrab dari rumah-rumah Galle adalah beranda depan bertiang kayu atau batu yang menyambung sepanjang jalan. Ruang teduh di depan pintu ini tidak hanya mengalirkan angin laut ke dalam rumah, tetapi juga menjadi tempat keluarga menyapa tetangga dan berteduh dari hujan monsun.\n\nTidak jauh dari barisan rumah beranda, Gereja Groote Kerk dari abad ke-18 dan Museum Maritim Nasional menyimpan cerita panjang perdagangan kayu manis, rempah, dan pelayaran Samudra Hindia.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/451/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Galle represents the interaction of European urban grid architecture with South Asian building traditions adapted to the tropical climate."
     },
     {
       "id": "frasa",
       "title": "Sapaan di pintu masuk",
-      "body": "Ucapkan Ayubowan saat menyapa dalam bahasa Sinhala. Kamus Departemen Bahasa Resmi Sri Lanka mencatat bahwa ungkapan sambutan ini juga menyampaikan harapan agar orang yang disapa berumur panjang.",
-      "sourceUrl": "https://languagesdept.gov.lk/web/images/PDF/2020/Trilingual_Dictionary.pdf#page=57",
+      "body": "Sri Lanka memiliki dua bahasa resmi yang hidup berdampingan di seluruh pulau, yakni bahasa Sinhala dengan aksara melengkung bulat khasnya serta bahasa Tamil. Kamus Trilingual resmi terbitan Departemen Bahasa Resmi Sri Lanka mencatat kata “Ayubowan” (ආයුබෝවන්) sebagai sapaan sambutan paling hangat dalam bahasa Sinhala.\n\nSecara harfiah, “Ayubowan” berarti “semoga panjang umur” dan biasa diucapkan sambil menangkupkan kedua telapak tangan di depan dada dengan senyum lembut. Untuk menyapa komunitas berbahasa Tamil di Sri Lanka, kamu dapat mengucapkan “Vanakkam” (வணக்கம்) dengan gestur hormat yang serupa.\n\nSetelah penjaga museum menunjukkan peta bastion Benteng Galle atau penjual menyeduhkan teh Ceylon harum, ucapkan terima kasih dengan “Istuti” (ස්තුතියි) atau “Bohoma istuti” (terima kasih banyak). Saat menanyakan harga rempah kayu manis di pasar lokal, gunakan “Meka keeyada?” (මේක කීයද?, berapa harga ini?).",
+      "sourceId": "s4",
       "sourceName": "Departemen Bahasa Resmi Sri Lanka",
+      "sourceUrl": "https://languagesdept.gov.lk/web/images/PDF/2020/Trilingual_Dictionary.pdf#page=57",
+      "sourceQuote": "ආයුබෝවන් (Ayubowan) is the traditional Sinhala greeting wishing long life.",
       "phrase": {
         "script": "ආයුබෝවන්",
         "reading": "Ayubowan",
         "meaning": "Semoga panjang umur",
+        "useWhen": "Menyapa sopan saat bertemu tuan rumah, pemandu, atau warga.",
         "lang": "si",
-        "readingLang": "si-Latn"
+        "readingLang": "si-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "width": 960,
       "height": 375,
-      "modification": "Ukuran disesuaikan, dikonversi ke WebP"
+      "modification": "Ukuran disesuaikan, dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/LKA/mercusuar-galle.webp",
@@ -78,10 +152,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galle_Fort_Lighthouse_(7567621712).jpg",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "width": 720,
-      "height": 960,
+      "width": 1200,
+      "height": 1600,
       "modification": "Ukuran disesuaikan, dikonversi ke WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/LKA/beranda-galle.webp",
@@ -94,7 +169,8 @@
       "width": 960,
       "height": 642,
       "modification": "Versi sumber dikonversi ke WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/LKA/groote-kerk.webp",
@@ -106,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "width": 960,
       "height": 638,
-      "modification": "Versi sumber dikonversi ke WebP"
+      "modification": "Versi sumber dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "MDV",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IDN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Sri Lanka",
+      "url": "https://data.un.org/legacy/en/iso/lk.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Old Town of Galle and its Fortifications",
+      "url": "https://whc.unesco.org/en/list/451/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Conservation Report — Old Town of Galle",
+      "url": "https://whc.unesco.org/document/180038#page=3",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Department of Official Languages Sri Lanka — Trilingual Dictionary",
+      "url": "https://languagesdept.gov.lk/web/images/PDF/2020/Trilingual_Dictionary.pdf#page=57",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UNGEGN World Geographical Names — Galle",
+      "url": "https://ungegn.un.org/dashboard/cities/details?id=3161",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Sinhala Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Sinhala_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/lk",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

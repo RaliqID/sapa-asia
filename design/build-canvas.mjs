@@ -20,13 +20,13 @@ const manifest={title:'Sapa Asia — Product UI v0.1',file:FILE,mode:'headless i
 const ref=name=>({$ref:name});
 const add=(command,params,as)=>{commands.push({command,params,...(as?{as}:{})});return as?ref(as):null;};
 const key=p=>p+'_'+(++counter);
-function node(type,parent,x,y,w,h,name,props={},text){const k=key(type);add('node.create',{type,...(parent?{parent}:{}),x,y,width:w,...(h!==null?{height:h}:{}),name,...(text!==undefined?{text}:{}),props},k);return ref(k);}
-function box(p,x,y,w,h,fill=C.white,radius=0,stroke){return node('frame',p,x,y,w,h,'Surface',{fill:paint(fill),cornerRadius:radius,...(stroke?{stroke:paint(stroke),strokeWeight:1}:{})});}
+function node(...args){const [type,parent,x,y,w,h,name,props={},text]=args;const k=key(type);add('node.create',{type,...(parent?{parent}:{}),x,y,width:w,...(h!==null?{height:h}:{}),name,...(text!==undefined?{text}:{}),props},k);return ref(k);}
+function box(...args){const [p,x,y,w,h,fill=C.white,radius=0,stroke]=args;return node('frame',p,x,y,w,h,'Surface',{fill:paint(fill),cornerRadius:radius,...(stroke?{stroke:paint(stroke),strokeWeight:1}:{})});}
 function paint(color){const entry=Object.entries(C).find(([,v])=>v===color);return entry?{$var:'Semantic/'+entry[0]}:color;}
-function txt(p,text,x,y,w,size=16,color=C.ink,style='Regular',family=FONT.body){return node('text',p,x,y,w,null,text.slice(0,65),{fontFamily:family,fontStyle:style,fontSize:size,lineHeight:size>=32?'120%':'150%',fill:paint(color),textAutoResize:'height'},text);}
+function txt(...args){const [p,text,x,y,w,size=16,color=C.ink,style='Regular',family=FONT.body]=args;return node('text',p,x,y,w,null,text.slice(0,65),{fontFamily:family,fontStyle:style,fontSize:size,lineHeight:size>=32?'120%':'150%',fill:paint(color),textAutoResize:'height'},text);}
 const title=(p,text,x,y,w,size=40,color=C.ink)=>txt(p,text,x,y,w,size,color,'Regular',FONT.display);
 function line(p,x,y,w,color=C.line){return box(p,x,y,w,1,color);}
-function ellipse(p,x,y,w,h,fill,stroke){return node('ellipse',p,x,y,w,h,'Vector detail',{fill:paint(fill),...(stroke?{stroke:paint(stroke),strokeWeight:2}:{})});}
+function ellipse(...args){const [p,x,y,w,h,fill,stroke]=args;return node('ellipse',p,x,y,w,h,'Vector detail',{fill:paint(fill),...(stroke?{stroke:paint(stroke),strokeWeight:2}:{})});}
 function poly(p,points,fill,stroke,weight=1,name='Original vector'){
  const xs=points.map(v=>v[0]),ys=points.map(v=>v[1]);const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
  const k=key('vector');add('node.create',{type:'vector',parent:p,x,y,width:Math.max(w,1),height:Math.max(h,1),name,path:'M'+points.map(v=>`${v[0]-x} ${v[1]-y}`).join(' L')+' Z',props:{fill:paint(fill),...(stroke?{stroke:paint(stroke),strokeWeight:weight}:{})}},k);return ref(k);
@@ -35,7 +35,8 @@ function strokePath(p,points,color,weight=1,name='Contour'){
  const xs=points.map(v=>v[0]),ys=points.map(v=>v[1]);const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
  const k=key('path'); add('node.create',{type:'vector',parent:p,x,y,width:Math.max(w,1),height:Math.max(h,1),name,path:'M'+points.map(v=>`${v[0]-x} ${v[1]-y}`).join(' L'),props:{fill:'none',stroke:paint(color),strokeWeight:weight}},k);return ref(k);
 }
-function button(p,label,x,y,w=240,variant='primary',actionName){
+function button(...args){
+ const [p,label,x,y,w=240,variant='primary',actionName]=args;
  if(reuseButtons){
   const cacheKey=w+'/'+variant;
   if(!buttonCache.has(cacheKey)){
@@ -77,7 +78,7 @@ function footer(p,m,h,privateView=false){
 function demo(p,m,y){txt(p,'Contoh Indonesia · Materi ilustratif, belum ditinjau',m?16:64,y,m?343:900,14,C.muted);}
 function sectionLabel(p,text,x,y,w=500){txt(p,text,x,y,w,14,C.muted,'Semibold');}
 function field(p,label,x,y,w,text){txt(p,label,x,y,w,16,C.ink,'Semibold');const f=box(p,x,y+32,w,52,C.white,8,C.muted);txt(f,text,16,12,w-32,16,C.muted);return f;}
-function note(p,heading,body,x,y,w=343,color=C.sea){const n=box(p,x,y,w,148,C.soft,8);txt(n,heading,16,16,w-32,18,color,'Semibold');txt(n,body,16,52,w-32,16,C.ink);return n;}
+function note(...args){const [p,heading,body,x,y,w=343,color=C.sea]=args;const n=box(p,x,y,w,148,C.soft,8);txt(n,heading,16,16,w-32,18,color,'Semibold');txt(n,body,16,52,w-32,16,C.ink);return n;}
 function stageRail(p,m,selected=0){
  const names=['Jurnal','Latihan','Dialog','Misi'];
  if(m){names.forEach((n,i)=>{const x=16+i*87;box(p,x,130,82,44,i===selected?C.sea:C.soft,4);txt(p,n,x+8,140,70,14,i===selected?C.paper:C.ink,i===selected?'Semibold':'Regular');});}
@@ -151,7 +152,7 @@ async function finish(kind='main'){
  const mapIds=await flush('Design '+current.name);const frame=idOf(current.ref,mapIds);
  const data={name:current.name,id:frame,width:current.w,height:current.height,page:manifest.pages[current.m?'02 · Mobile':'01 · Desktop'],nodes:mapIds};
  (kind==='main'?manifest.mainFrames:manifest.states).push(data);
- console.log('FRAME',data.name,frame,data.width+'x'+data.height);
+ process.stdout.write(`FRAME ${data.name} ${frame} ${data.width}x${data.height}\n`);
  await c.call('save_file',{path:FILE});
  return data;
 }
@@ -216,7 +217,7 @@ function dashboard(m,index){
 }
 function journal(m,index){
  const h=m?1560:1248,p=rootFrame('04 Journal / Budaya '+(m?'Mobile':'Desktop'),m,h,index);header(p,m);stageRail(p,m,0);
- const x=m?16:336,w=m?343:472;
+ const x=m?16:336;
  if(!m){title(p,'Jurnal Indonesia',64,216,240,28);['Tempat','Budaya','Frasa'].forEach((n,i)=>{small(p,n,64,288+i*64,224,i===1);});txt(p,'Bab 2 dari 3\nPosisi baca disimpan.',64,520,224,16,C.muted);}
  else small(p,'Daftar isi · Budaya',16,200,343);
  const start=m?280:216;
@@ -417,8 +418,8 @@ try{
  fs.writeFileSync(path.join(ROOT,'document-manifest.json'),JSON.stringify(manifest,null,2));
  const inspect=await c.call('inspect_document',{depth:12,allPages:true});fs.writeFileSync(path.join(ROOT,'document-inspection.json'),JSON.stringify(inspect,null,2));
  fs.mkdirSync(path.join(ROOT,'exports'),{recursive:true});
- for(const f of manifest.mainFrames){const filename=f.name.replace(/[^a-z0-9]+/gi,'-').replace(/-$/,'')+'@2x.png';const out=path.join(ROOT,'exports',filename);const result=await c.call('export',{ids:[f.id],format:'png',scale:2,path:out,includeBoundingBox:true});const bytes=fs.readFileSync(out);f.export={...result,width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20)};if(f.export.width!==f.width*2||f.export.height!==f.height*2)throw new Error('Wrong export dimensions '+f.name);console.log('EXPORTED',f.name,result.bytes);}
+ for(const f of manifest.mainFrames){const filename=f.name.replace(/[^a-z0-9]+/gi,'-').replace(/-$/,'')+'@2x.png';const out=path.join(ROOT,'exports',filename);const result=await c.call('export',{ids:[f.id],format:'png',scale:2,path:out,includeBoundingBox:true});const bytes=fs.readFileSync(out);f.export={...result,width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20)};if(f.export.width!==f.width*2||f.export.height!==f.height*2)throw new Error('Wrong export dimensions '+f.name);process.stdout.write(`EXPORTED ${f.name} ${result.bytes}\n`);}
  for(const f of [manifest.states.find(f=>f.name==='Audio dead'),manifest.states.find(f=>f.name==='Reward stamp')]){const out=path.join(ROOT,'exports','State-'+f.name.replaceAll(' ','-')+'@2x.png');f.export=await c.call('export',{ids:[f.id],format:'png',scale:2,path:out});}
  fs.writeFileSync(path.join(ROOT,'document-manifest.json'),JSON.stringify(manifest,null,2));
- console.log('DONE',JSON.stringify({mainFrames:manifest.mainFrames.length,states:manifest.states.length,save:manifest.save,fontCheck:manifest.fontCheck}));
+ process.stdout.write(`DONE ${JSON.stringify({mainFrames:manifest.mainFrames.length,states:manifest.states.length,save:manifest.save,fontCheck:manifest.fontCheck})}\n`);
 }catch(error){fs.writeFileSync(path.join(ROOT,'build-failure.txt'),error.stack);console.error(error);process.exitCode=1;}finally{c.close();}

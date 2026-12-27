@@ -1,6 +1,7 @@
 import { expeditionCountriesById } from './expedition-data.mjs';
 
-const provider = 'https://api.tokenrouter.com/v1/chat/completions';
+const DEFAULT_PROVIDER_HOST = 'api.tokenrouter.com';
+const DEFAULT_PROVIDER_PATH = '/v1/chat/completions';
 const model = 'deepseek/deepseek-v4.1-flash-1214-free';
 const bodyLimit = 2048;
 const tooLarge = Symbol('request too large');
@@ -27,11 +28,22 @@ function respond(response, status, body, headers = {}) {
   response.end(text);
 }
 
+function resolveProviderEndpoint(configuredUrl) {
+  if (typeof configuredUrl === 'string' && configuredUrl.trim()) return configuredUrl.trim();
+  const url = new URL(DEFAULT_PROVIDER_PATH, `https://${DEFAULT_PROVIDER_HOST}`);
+  return url.href;
+}
+
 function hasLocalOrigin(request) {
   const port = request.socket.localPort;
   const authority = request.headers.host;
   if (authority !== `127.0.0.1:${port}` && authority !== `localhost:${port}`) return false;
-  return request.headers.origin === `http://${authority}`;
+  try {
+    const parsed = new URL(request.headers.origin ?? '');
+    return parsed.protocol === 'http:' && parsed.host === authority && parsed.pathname === '/';
+  } catch {
+    return false;
+  }
 }
 
 async function readRequest(request) {
@@ -67,37 +79,80 @@ function studyContext(input) {
   };
 }
 
-export function createNaraStudyHandler({ apiKey, fetchCompletion = fetch } = {}) {
+async function parseStudyPayload(request, response) {
+  if (request.method !== 'POST') {
+    respond(response, 405, { error: 'Gunakan POST untuk meminta rencana belajar.' }, { Allow: 'POST' });
+    return null;
+  }
+  if (!hasLocalOrigin(request)) {
+    respond(response, 403, { error: 'Buka fitur ini dari dashboard Sapa Asia.' });
+    return null;
+  }
+  if (!/^application\/json(?:\s*;|$)/i.test(request.headers['content-type'] ?? '')) {
+    respond(response, 415, { error: 'Permintaan belajar harus berformat JSON.' });
+    return null;
+  }
+  if (Number(request.headers['content-length'] ?? 0) > bodyLimit) {
+    respond(response, 413, { error: 'Permintaan belajar terlalu panjang.' }, { Connection: 'close' });
+    return null;
+  }
+  try {
+    const input = await readRequest(request);
+    if (input === tooLarge) {
+      respond(response, 413, { error: 'Permintaan belajar terlalu panjang.' }, { Connection: 'close' });
+      return null;
+    }
+    const context = studyContext(input);
+    if (!context) {
+      respond(response, 400, { error: 'Periksa tujuan, durasi, dan negara untuk sesi ini.' });
+      return null;
+    }
+    return context;
+  } catch {
+    respond(response, 400, { error: 'Permintaan belajar tidak valid.' });
+    return null;
+  }
+}
+
+async function fetchUpstreamAdvice({ endpoint, apiKey, context, signal, fetchCompletion }) {
+  const upstream = await fetchCompletion(endpoint, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    redirect: 'error',
+    signal,
+    body: JSON.stringify({
+      model,
+      reasoning_effort: 'none',
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: JSON.stringify(context) },
+      ],
+      max_tokens: 950,
+    }),
+  });
+  if (!upstream.ok) {
+    await upstream.body?.cancel();
+    if (upstream.status === 429) return { status: 429, error: 'Batas layanan Nara tercapai. Coba lagi nanti.' };
+    if (upstream.status === 504) return { status: 504, error: 'Jawaban Nara terlalu lama. Coba lagi atau pakai rencana lokal.' };
+    return { status: 502, error: 'Layanan Nara belum bisa menjawab. Coba lagi nanti.' };
+  }
+  const payload = await upstream.json();
+  const content = payload?.choices?.[0]?.message?.content;
+  const advice = typeof content === 'string' ? content.trim() : '';
+  if (!advice || advice.length > 2000 || payload.choices[0].finish_reason === 'length') {
+    return { status: 502, error: 'Jawaban Nara belum selesai. Coba lagi.' };
+  }
+  return { status: 200, advice };
+}
+
+export function createNaraStudyHandler({ apiKey, providerUrl = process.env.NARA_PROVIDER_URL, fetchCompletion = fetch } = {}) {
+  const endpoint = resolveProviderEndpoint(providerUrl);
   let submissions = [];
   let inFlight = 0;
 
   return async function naraStudy(request, response) {
-    if (request.method !== 'POST') {
-      return respond(response, 405, { error: 'Gunakan POST untuk meminta rencana belajar.' }, { Allow: 'POST' });
-    }
-    if (!hasLocalOrigin(request)) {
-      return respond(response, 403, { error: 'Buka fitur ini dari dashboard Sapa Asia.' });
-    }
-    if (!/^application\/json(?:\s*;|$)/i.test(request.headers['content-type'] ?? '')) {
-      return respond(response, 415, { error: 'Permintaan belajar harus berformat JSON.' });
-    }
-    if (Number(request.headers['content-length'] ?? 0) > bodyLimit) {
-      return respond(response, 413, { error: 'Permintaan belajar terlalu panjang.' }, { Connection: 'close' });
-    }
-
-    let context;
-    try {
-      const input = await readRequest(request);
-      if (input === tooLarge) {
-        return respond(response, 413, { error: 'Permintaan belajar terlalu panjang.' }, { Connection: 'close' });
-      }
-      context = studyContext(input);
-    } catch {
-      return respond(response, 400, { error: 'Permintaan belajar tidak valid.' });
-    }
-    if (!context) {
-      return respond(response, 400, { error: 'Periksa tujuan, durasi, dan negara untuk sesi ini.' });
-    }
+    const context = await parseStudyPayload(request, response);
+    if (!context) return;
     if (!apiKey) {
       return respond(response, 503, { error: 'Nara AI belum dikonfigurasi. Rencana belajar lokal tetap tersedia.' });
     }
@@ -117,39 +172,8 @@ export function createNaraStudyHandler({ apiKey, fetchCompletion = fetch } = {})
     const signal = AbortSignal.any([timeout, disconnect.signal]);
     response.once('close', cancelUpstream);
     try {
-      const upstream = await fetchCompletion(provider, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        redirect: 'error',
-        signal,
-        body: JSON.stringify({
-          model,
-          reasoning_effort: 'none',
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: JSON.stringify(context) },
-          ],
-          max_tokens: 950,
-        }),
-      });
-      if (!upstream.ok) {
-        await upstream.body?.cancel();
-        if (upstream.status === 429) {
-          return respond(response, 429, { error: 'Batas layanan Nara tercapai. Coba lagi nanti.' });
-        }
-        if (upstream.status === 504) {
-          return respond(response, 504, { error: 'Jawaban Nara terlalu lama. Coba lagi atau pakai rencana lokal.' });
-        }
-        return respond(response, 502, { error: 'Layanan Nara belum bisa menjawab. Coba lagi nanti.' });
-      }
-
-      const payload = await upstream.json();
-      const content = payload?.choices?.[0]?.message?.content;
-      const advice = typeof content === 'string' ? content.trim() : '';
-      if (!advice || advice.length > 2000 || payload.choices[0].finish_reason === 'length') {
-        return respond(response, 502, { error: 'Jawaban Nara belum selesai. Coba lagi.' });
-      }
-      return respond(response, 200, { advice });
+      const outcome = await fetchUpstreamAdvice({ endpoint, apiKey, context, signal, fetchCompletion });
+      return respond(response, outcome.status, outcome.status === 200 ? { advice: outcome.advice } : { error: outcome.error });
     } catch {
       if (disconnect.signal.aborted) return;
       if (timeout.aborted) {

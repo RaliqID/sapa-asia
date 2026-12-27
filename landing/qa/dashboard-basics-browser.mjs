@@ -40,6 +40,94 @@ async function readAll(page, root) {
   return countries.size;
 }
 
+async function verifyBasicsReadingFlow({ page, root, inspector, width, id, name, viewport, report, activate, capture, setIntentionalFailure }) {
+  const xp = page.locator('#topbar-xp-value');
+  const xpBefore = await xp.textContent();
+  if (width === 375 && !fallback) {
+    let releasePackage;
+    const held = new Promise(resolve => { releasePackage = resolve; });
+    await page.route('**/landing/profile/basics/MNG.json', async route => { await held; await route.fulfill({ status: 503, body: 'Unavailable' }); }, { times: 1 });
+    setIntentionalFailure(true);
+    try {
+      await activate(inspector.getByRole('button', { name: 'Baca Dasar', exact: true }));
+      await root.locator('[data-basics-state="loading"]').waitFor();
+      await capture('loading');
+    } finally { releasePackage(); }
+    await root.locator('[data-basics-state="error"]').waitFor();
+    await capture('error');
+    await activate(root.getByRole('button', { name: 'Coba lagi', exact: true }));
+    await root.locator('[data-basics-state="ready"]').waitFor();
+    setIntentionalFailure(false);
+    report.checks.push('Bacaan tertahan tampil memuat. HTTP 503 menampilkan error. Coba lagi memuat paket asli.');
+  } else {
+    await activate(inspector.getByRole('button', { name: 'Baca Dasar', exact: true }));
+  }
+  await root.locator('[data-basics-state="ready"]').waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('tab'), 'basics');
+  assert.equal(new URL(page.url()).searchParams.get('negara'), id);
+  await root.getByRole('heading', { level: 1, name, exact: true }).waitFor();
+  assert.equal(await root.locator('.basics-nara').count(), width === 375 ? 1 : 0);
+  await root.locator('.basics-photo--hero img').evaluate(image => image.decode());
+  await capture('bacaan');
+  for (const topic of topics) {
+    const jump = root.locator(`[data-basics-jump="${topic}"]`);
+    await jump.focus(); await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id), `basics-${topic}`);
+    const focus = await root.locator(`#basics-${topic}`).boundingBox();
+    assert.ok(focus && focus.y >= 0 && focus.y < viewport.height, topic);
+  }
+  await capture('frasa');
+  assert.equal(await xp.textContent(), xpBefore);
+  await page.reload();
+  await root.locator('[data-basics-state="ready"]').waitFor();
+  await activate(root.getByRole('button', { name: 'Kembali ke Atlas', exact: true }).last());
+  await inspector.getByRole('heading', { name, exact: true }).waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('negara'), id);
+  assert.equal(new URL(page.url()).searchParams.get('tab'), 'atlas');
+  await page.waitForFunction(() => document.activeElement?.id === 'insp-read-basics');
+  assert.equal(await xp.textContent(), xpBefore);
+  await page.waitForLoadState('networkidle');
+  report.checks.push('Pilihan negara membuka bacaan yang tepat, empat topik menerima fokus, reload dan kembali mempertahankan negara, XP tetap.');
+}
+
+async function verifyBasicsPartialAndCoverage({ page, root, id, report, activate, capture }) {
+  await page.route('**/landing/profile/basics/LKA.json', async route => {
+    const response = await route.fetch();
+    const data = await response.json();
+    data.complete = false;
+    data.subjects = data.subjects.filter(topic => topic.id !== 'frasa');
+    await route.fulfill({ response, json: data });
+  }, { times: 1 });
+  await page.goto(`${origin}/dashboard?tab=basics&negara=${id}`);
+  await root.locator('[data-basics-state="partial"]').waitFor();
+  assert.equal(await root.locator('[data-basics-section]').count(), 3);
+  await capture('parsial');
+  await page.waitForLoadState('networkidle');
+  await page.route('**/landing/profile/basics/LKA.json', async route => {
+    const response = await route.fetch();
+    const data = await response.json();
+    assert.equal(data.complete, true);
+    data.photo = null;
+    data.subjects.find(topic => topic.id === 'frasa').phrase = null;
+    data.profileHref = '/profil/oman';
+    await route.fulfill({ response, json: data });
+  }, { times: 1 });
+  await page.goto(`${origin}/dashboard?tab=basics&negara=${id}`);
+  await root.locator('[data-basics-state="partial"]').waitFor();
+  assert.equal(await root.locator('[data-basics-section]').count(), 4);
+  assert.equal(await root.getByRole('link', { name: 'Profil lengkap', exact: true }).first().getAttribute('href'), '/profil/sri-lanka');
+  await activate(root.getByRole('button', { name: 'Coba lagi', exact: true }));
+  await root.locator('[data-basics-state="ready"]').waitFor();
+  await page.waitForLoadState('networkidle');
+  report.browserCoverage = await readAll(page, root);
+  report.checks.push('Paket parsial diberi label meski klaim lengkap dikirim. Tautan salah diganti dengan profil negara yang tepat, dan Coba lagi memulihkan isi.');
+  report.checks.push('Semua 48 negara dibaca dalam browser, dengan empat rujukan, frasa, foto, dan profil yang sesuai.');
+  await page.goto(`${origin}/dashboard?tab=basics`);
+  await root.locator('[data-basics-state="empty"]').waitFor();
+  await capture('tanpa-negara');
+  report.checks.push('Tanpa pilihan negara, pengguna ditawari jalan kembali ke Atlas.');
+}
+
 async function verify(width) {
   assert.ok(heights.has(width), `Unsupported viewport ${width}`);
   const id = width === 375 ? 'MNG' : width === 768 ? 'OMN' : 'LKA';
@@ -55,8 +143,7 @@ async function verify(width) {
   page.on('pageerror', error => report.errors.push(error.message));
   page.on('console', message => {
     if (message.type() !== 'error') return;
-    const url = message.location().url;
-    const error = message.text();
+    const url = message.location().url, error = message.text();
     if ((intentionalFailure && url.endsWith('/MNG.json') && error.includes('503'))
       || (fallback && url.endsWith('/vendor/three.core.js') && error.startsWith('THREE.WebGLRenderer:'))) {
       report.controlledFailures.push({ url, error });
@@ -71,14 +158,13 @@ async function verify(width) {
   });
   const activate = locator => touch ? locator.tap() : locator.click();
   page.setDefaultTimeout(12000);
-
-  async function capture(label) {
+  const capture = async label => {
     await page.evaluate(() => document.fonts.ready);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${label}: overflow`);
-    const name = `${width}-${label}.png`;
-    await page.screenshot({ path: join(output, name), animations: 'disabled' });
-    report.screenshots.push(name);
-  }
+    const file = `${width}-${label}.png`;
+    await page.screenshot({ path: join(output, file), animations: 'disabled' });
+    report.screenshots.push(file);
+  };
 
   try {
     await page.goto(origin + '/dashboard');
@@ -92,96 +178,8 @@ async function verify(width) {
     await inspector.getByRole('heading', { name, exact: true }).waitFor();
     await page.locator(`#atlas-stage[data-atlas-state="${fallback ? 'poster' : 'ready'}"]`).waitFor({ timeout: 25000 });
     await page.waitForLoadState('networkidle');
-    const xp = page.locator('#topbar-xp-value');
-    const xpBefore = await xp.textContent();
-    if (width === 375 && !fallback) {
-      let releasePackage;
-      const held = new Promise(resolve => { releasePackage = resolve; });
-      await page.route('**/landing/profile/basics/MNG.json', async route => {
-        await held;
-        await route.fulfill({ status: 503, body: 'Unavailable' });
-      }, { times: 1 });
-      intentionalFailure = true;
-      try {
-        await activate(inspector.getByRole('button', { name: 'Baca Dasar', exact: true }));
-        await root.locator('[data-basics-state="loading"]').waitFor();
-        await capture('loading');
-      } finally {
-        releasePackage();
-      }
-      await root.locator('[data-basics-state="error"]').waitFor();
-      await capture('error');
-      await activate(root.getByRole('button', { name: 'Coba lagi', exact: true }));
-      await root.locator('[data-basics-state="ready"]').waitFor();
-      intentionalFailure = false;
-      report.checks.push('Bacaan tertahan tampil memuat. HTTP 503 menampilkan error. Coba lagi memuat paket asli.');
-    } else {
-      await activate(inspector.getByRole('button', { name: 'Baca Dasar', exact: true }));
-    }
-    await root.locator('[data-basics-state="ready"]').waitFor();
-    assert.equal(new URL(page.url()).searchParams.get('tab'), 'basics');
-    assert.equal(new URL(page.url()).searchParams.get('negara'), id);
-    await root.getByRole('heading', { level: 1, name, exact: true }).waitFor();
-    assert.equal(await root.locator('.basics-nara').count(), width === 375 ? 1 : 0);
-    await root.locator('.basics-photo--hero img').evaluate(image => image.decode());
-    await capture('bacaan');
-    for (const topic of topics) {
-      const jump = root.locator(`[data-basics-jump="${topic}"]`);
-      await jump.focus();
-      await page.keyboard.press('Enter');
-      assert.equal(await page.evaluate(() => document.activeElement.id), `basics-${topic}`);
-      const focus = await root.locator(`#basics-${topic}`).boundingBox();
-      assert.ok(focus && focus.y >= 0 && focus.y < viewport.height, topic);
-    }
-    await capture('frasa');
-    assert.equal(await xp.textContent(), xpBefore);
-    await page.reload();
-    await root.locator('[data-basics-state="ready"]').waitFor();
-    await activate(root.getByRole('button', { name: 'Kembali ke Atlas', exact: true }).last());
-    await inspector.getByRole('heading', { name, exact: true }).waitFor();
-    assert.equal(new URL(page.url()).searchParams.get('negara'), id);
-    assert.equal(new URL(page.url()).searchParams.get('tab'), 'atlas');
-    await page.waitForFunction(() => document.activeElement?.id === 'insp-read-basics');
-    assert.equal(await xp.textContent(), xpBefore);
-    await page.waitForLoadState('networkidle');
-    report.checks.push('Pilihan negara membuka bacaan yang tepat, empat topik menerima fokus, reload dan kembali mempertahankan negara, XP tetap.');
-    if (width === 1440 && !fallback) {
-      await page.route('**/landing/profile/basics/LKA.json', async route => {
-        const response = await route.fetch();
-        const data = await response.json();
-        data.complete = false;
-        data.subjects = data.subjects.filter(topic => topic.id !== 'frasa');
-        await route.fulfill({ response, json: data });
-      }, { times: 1 });
-      await page.goto(`${origin}/dashboard?tab=basics&negara=${id}`);
-      await root.locator('[data-basics-state="partial"]').waitFor();
-      assert.equal(await root.locator('[data-basics-section]').count(), 3);
-      await capture('parsial');
-      await page.waitForLoadState('networkidle');
-      await page.route('**/landing/profile/basics/LKA.json', async route => {
-        const response = await route.fetch();
-        const data = await response.json();
-        assert.equal(data.complete, true);
-        data.photo = null;
-        data.subjects.find(topic => topic.id === 'frasa').phrase = null;
-        data.profileHref = '/profil/oman';
-        await route.fulfill({ response, json: data });
-      }, { times: 1 });
-      await page.goto(`${origin}/dashboard?tab=basics&negara=${id}`);
-      await root.locator('[data-basics-state="partial"]').waitFor();
-      assert.equal(await root.locator('[data-basics-section]').count(), 4);
-      assert.equal(await root.getByRole('link', { name: 'Profil lengkap', exact: true }).first().getAttribute('href'), '/profil/sri-lanka');
-      await activate(root.getByRole('button', { name: 'Coba lagi', exact: true }));
-      await root.locator('[data-basics-state="ready"]').waitFor();
-      await page.waitForLoadState('networkidle');
-      report.browserCoverage = await readAll(page, root);
-      report.checks.push('Paket parsial diberi label meski klaim lengkap dikirim. Tautan salah diganti dengan profil negara yang tepat, dan Coba lagi memulihkan isi.');
-      report.checks.push('Semua 48 negara dibaca dalam browser, dengan empat rujukan, frasa, foto, dan profil yang sesuai.');
-      await page.goto(`${origin}/dashboard?tab=basics`);
-      await root.locator('[data-basics-state="empty"]').waitFor();
-      await capture('tanpa-negara');
-      report.checks.push('Tanpa pilihan negara, pengguna ditawari jalan kembali ke Atlas.');
-    }
+    await verifyBasicsReadingFlow({ page, root, inspector, width, id, name, viewport, report, activate, capture, setIntentionalFailure: v => { intentionalFailure = v; } });
+    if (width === 1440 && !fallback) await verifyBasicsPartialAndCoverage({ page, root, id, report, activate, capture });
     await page.waitForLoadState('networkidle');
     assert.deepEqual(report.errors, []);
     assert.deepEqual(report.failedRequests, []);
@@ -193,7 +191,7 @@ async function verify(width) {
     await context.close();
   }
   await writeFile(join(output, `${width}-basics.json`), JSON.stringify(report, null, 2) + '\n');
-  console.log(`${report.status} ${width} ${report.failure ?? ''}`);
+  process.stdout.write(`${report.status} ${width} ${report.failure ?? ''}\n`);
   return report;
 }
 

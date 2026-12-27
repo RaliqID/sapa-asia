@@ -33,7 +33,7 @@ test('all 48 published Basics packages retain country-specific text, provenance,
     assert.deepEqual(data.subjects.map(subject => subject.id), subjects);
     const [geography, place, culture, phrase] = data.subjects;
     assert.equal(geography.source.url, catalogue.classification.url);
-    assert.equal(geography.facts.length, 3);
+    assert.ok(geography.facts.length >= 3, id);
     assert.deepEqual(geography.facts, editorial.facts);
     assert.deepEqual(place.location, editorial.location);
     assert.deepEqual(phrase.phrase, editorial.sections.find(section => section.id === 'frasa').phrase);

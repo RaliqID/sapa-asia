@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "KAZ",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Sharmanov National Medical University — Kazakh Phrase Guide",
+      "url": "https://amu.edu.kz/upload/files/mezhdunarodnyy/Brand%20Book.pdf#page=16",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Mausoleum of Khoja Ahmed Yasawi",
+      "url": "https://whc.unesco.org/en/list/1103/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Kazakh Traditional Art of Dombra Kuy",
+      "url": "https://ich.unesco.org/en/d%C3%A9cisions/9.COM/10.23",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Kazakh Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Kazakh_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Government of Kazakhstan",
+      "url": "https://www.gov.kz/article/232335?lang=en",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Kazakhstan",
+      "url": "https://data.un.org/legacy/en/iso/kz.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "KAZ-kk-01",
+      "script": "Сәлеметсіз бе?",
+      "reading": "Sälemetsiz be?",
+      "meaning": "Halo, dalam bentuk sopan",
+      "useWhen": "Menyapa petugas, tuan rumah, atau orang yang baru ditemui.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Сәлеметсіз бе? (Sälemetsiz be?) = Formal hello."
+    },
+    {
+      "id": "KAZ-kk-02",
+      "script": "Қайырлы таң!",
+      "reading": "Qayırlı tañ!",
+      "meaning": "Selamat pagi!",
+      "useWhen": "Menyapa rekan atau penjaga penginapan pada pagi hari.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Қайырлы таң (Qayırlı tañ) = Good morning."
+    },
+    {
+      "id": "KAZ-kk-03",
+      "script": "Рақмет",
+      "reading": "Raqmet",
+      "meaning": "Terima kasih",
+      "useWhen": "Mengucapkan terima kasih setelah dibantu atau dijamu teh.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d4",
+      "sourceQuote": "Рақмет (Raqmet) = Thank you."
+    },
+    {
+      "id": "KAZ-kk-04",
+      "script": "Кешіріңіз",
+      "reading": "Keşiriñiz",
+      "meaning": "Permisi atau maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Кешіріңіз (Keşiriñiz) = Excuse me / Sorry."
+    },
+    {
+      "id": "KAZ-kk-05",
+      "script": "Бұл қайда?",
+      "reading": "Bul qayda?",
+      "meaning": "Di manakah tempat ini?",
+      "useWhen": "Menanyakan letak mausoleum, museum, atau stasiun kereta.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Қайда? (Qayda?) = Where?"
+    },
+    {
+      "id": "KAZ-kk-06",
+      "script": "Қанша тұрады?",
+      "reading": "Qanşa turadı?",
+      "meaning": "Berapa harganya?",
+      "useWhen": "Menanyakan harga barang di pasar tradisional atau kios suvenir.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "Қанша тұрады? = How much does it cost?"
+    },
+    {
+      "id": "KAZ-kk-07",
+      "script": "Көмектесіңізші!",
+      "reading": "Kömektesiñizşi!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan sopan saat menghadapi kesulitan darurat.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Көмектесіңізші = Please help!"
+    },
+    {
+      "id": "KAZ-kk-08",
+      "script": "Сау болыңыз",
+      "reading": "Saw bolıñız",
+      "meaning": "Sampai jumpa (sopan)",
+      "useWhen": "Berpamitan sopan setelah kunjungan atau percakapan.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "Сау болыңыз (Saw bolıñız) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "KAZ-etq-01",
+      "situation": "Bertamu ke rumah keluarga Kazakhstan",
+      "do": "Lepas alas kaki di pintu masuk dan terima jamuan teh serta roti baursak di meja dastarkhan.",
+      "dont": "Menolak cangkir teh pertama tanpa mencicipi karena keramahan tamu sangat dijunjung tinggi.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Hospitality around the dastarkhan table is central; accept tea warmly and remove shoes indoors."
+    },
+    {
+      "id": "KAZ-etq-02",
+      "situation": "Menghormati roti di meja makan",
+      "do": "Letakkan roti menghadap ke atas dan ambil secukupnya dengan tangan kanan.",
+      "dont": "Membuang roti atau meletakkannya terbalik karena roti dianggap lambang rezeki.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Bread is deeply respected in Kazakhstan and should never be wasted or placed upside down."
+    },
+    {
+      "id": "KAZ-etq-03",
+      "situation": "Menyapa orang yang lebih tua",
+      "do": "Sapa orang tertua lebih dahulu dengan “Sälemetsiz be?” dan jabat tangan memakai kedua tangan bila disambut.",
+      "dont": "Mendahului duduk di kursi kehormatan (tör) sebelum dipersilakan tuan rumah.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Address elders first with Sälemetsiz be? and wait to be seated."
+    },
+    {
+      "id": "KAZ-etq-04",
+      "situation": "Mengunjungi Mausoleum Khoja Ahmed Yasawi dan Masjid Hilvet",
+      "do": "Kenakan pakaian sopan menutup bahu dan lutut serta jaga suara tetap pelan di ruang ziarah.",
+      "dont": "Memotret peziarah yang sedang berdoa atau menyentuh dinding keramik kuno.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Modest dress and quiet behaviour are expected at the Mausoleum of Khoja Ahmed Yasawi."
+    },
+    {
+      "id": "KAZ-etq-05",
+      "situation": "Menonton pertunjukan dombra kuy",
+      "do": "Simak pengantar cerita lisan dan tepuk tangan setelah komposisi selesai.",
+      "dont": "Berbicara keras saat pemain dombra memulai kisah pembuka.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "Dombra kuy performances often begin with spoken legends introducing the music."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Turkistan",
+      "script": "Түркістан",
+      "reading": "Tur-ki-stan",
+      "meaning": "Kota bersejarah di selatan Kazakhstan lokasi Mausoleum Yasawi",
+      "note": "Pusat ziarah dan jalur kafilah Asia Tengah.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Bannai",
+      "script": "Баннаи",
+      "reading": "Ban-na-i",
+      "meaning": "Teknik hiasan dinding memadukan bata polos dan bata glasir",
+      "note": "Membentuk pola geometris dan kaligrafi pada fasad mausoleum.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Masjid Hilvet",
+      "script": "Қылует мешіті",
+      "reading": "Hil-vet",
+      "meaning": "Ruang ibadah bawah tanah berkolom kayu dekat Mausoleum Yasawi",
+      "note": "Berkaitan dengan tradisi kontemplasi sufi abad ke-12.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Dombra",
+      "script": "Домбыра",
+      "reading": "Dom-by-ra",
+      "meaning": "Alat musik petik berdawai dua berleher panjang khas Kazakhstan",
+      "note": "Dimainkan secara solo maupun dalam ansambel rakyat.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Kuy",
+      "script": "Күй",
+      "reading": "Kuy",
+      "meaning": "Komposisi instrumental pendek pembawa kisah pada alat musik dombra",
+      "note": "Diakui UNESCO sebagai Warisan Budaya Takbenda 2014.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Dastarkhan",
+      "script": "Дастархан",
+      "reading": "Das-tar-khan",
+      "meaning": "Hamparan meja jamuan tempat menyajikan teh, roti, dan hidangan tamu",
+      "note": "Melambangkan kemurahan hati tuan rumah Asia Tengah.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Baursak",
+      "script": "Бауырсақ",
+      "reading": "Ba-ur-sak",
+      "meaning": "Roti goreng empuk berbentuk bantal yang disajikan bersama teh",
+      "note": "Hampir selalu hadir di meja perjamuan keluarga Kazakh.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Nauryz",
+      "script": "Наурыз",
+      "reading": "Nau-ryz",
+      "meaning": "Perayaan tahun baru musim semi yang dirayakan pada Maret",
+      "note": "Dimeriahkan musik dombra, jamuan bersama, dan permainan rakyat.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Tenge",
+      "script": "Теңге",
+      "reading": "Ten-ge",
+      "meaning": "Satuan mata uang resmi Kazakhstan berkode KZT",
+      "note": "Tercatat dalam profil statistik UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Sälemetsiz be",
+      "script": "Сәлеметсіз бе?",
+      "reading": "Sä-le-met-siz be",
+      "meaning": "Sapaan formal sopan dalam bahasa Kazakh",
+      "note": "Dipakai kepada petugas, tamu, dan orang yang lebih tua.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Raqmet",
+      "script": "Рақмет",
+      "reading": "Raq-met",
+      "meaning": "Ucapan terima kasih dalam bahasa Kazakh",
+      "note": "Dapat diperkuat menjadi Köp raqmet (terima kasih banyak).",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Tör",
+      "script": "Төр",
+      "reading": "Tor",
+      "meaning": "Tempat duduk kehormatan terjauh dari pintu bagi tamu utama",
+      "note": "Tamu menunggu dipersilakan tuan rumah sebelum duduk di sini.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "KAZ.listen.01",
+        "script": "Сәлеметсіз бе?",
+        "reading": "Sälemetsiz be?",
+        "meaning": "Halo, dalam bentuk sopan",
+        "lang": "kk-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Halo, dalam bentuk sopan” (Menyapa petugas, tuan rumah, atau orang yang baru ditemui)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Сәлеметсіз бе?",
+            "reading": "Sälemetsiz be?"
+          },
+          {
+            "id": "b",
+            "text": "Қайырлы таң!",
+            "reading": "Qayırlı tañ!"
+          },
+          {
+            "id": "c",
+            "text": "Рақмет",
+            "reading": "Raqmet"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Sälemetsiz be?” berarti “Halo, dalam bentuk sopan” dan dipakai saat menyapa petugas, tuan rumah, atau orang yang baru ditemui.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KAZ.listen.02",
+        "script": "Қайырлы таң!",
+        "reading": "Qayırlı tañ!",
+        "meaning": "Selamat pagi!",
+        "lang": "kk-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi!” (Menyapa rekan atau penjaga penginapan pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Рақмет",
+            "reading": "Raqmet"
+          },
+          {
+            "id": "c",
+            "text": "Кешіріңіз",
+            "reading": "Keşiriñiz"
+          },
+          {
+            "id": "a",
+            "text": "Қайырлы таң!",
+            "reading": "Qayırlı tañ!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Qayırlı tañ!” berarti “Selamat pagi!” dan dipakai saat menyapa rekan atau penjaga penginapan pada pagi hari.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KAZ.listen.03",
+        "script": "Рақмет",
+        "reading": "Raqmet",
+        "meaning": "Terima kasih",
+        "lang": "kk-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih setelah dibantu atau dijamu teh)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Бұл қайда?",
+            "reading": "Bul qayda?"
+          },
+          {
+            "id": "a",
+            "text": "Рақмет",
+            "reading": "Raqmet"
+          },
+          {
+            "id": "b",
+            "text": "Кешіріңіз",
+            "reading": "Keşiriñiz"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Raqmet” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih setelah dibantu atau dijamu teh.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KAZ.listen.04",
+        "script": "Кешіріңіз",
+        "reading": "Keşiriñiz",
+        "meaning": "Permisi atau maaf",
+        "lang": "kk-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Кешіріңіз",
+            "reading": "Keşiriñiz"
+          },
+          {
+            "id": "b",
+            "text": "Бұл қайда?",
+            "reading": "Bul qayda?"
+          },
+          {
+            "id": "c",
+            "text": "Қанша тұрады?",
+            "reading": "Qanşa turadı?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Keşiriñiz” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KAZ.listen.05",
+        "script": "Бұл қайда?",
+        "reading": "Bul qayda?",
+        "meaning": "Di manakah tempat ini?",
+        "lang": "kk-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Di manakah tempat ini?” (Menanyakan letak mausoleum, museum, atau stasiun kereta)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Қанша тұрады?",
+            "reading": "Qanşa turadı?"
+          },
+          {
+            "id": "c",
+            "text": "Көмектесіңізші!",
+            "reading": "Kömektesiñizşi!"
+          },
+          {
+            "id": "a",
+            "text": "Бұл қайда?",
+            "reading": "Bul qayda?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bul qayda?” berarti “Di manakah tempat ini?” dan dipakai saat menanyakan letak mausoleum, museum, atau stasiun kereta.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KAZ.listen.06",
+        "script": "Қанша тұрады?",
+        "reading": "Qanşa turadı?",
+        "meaning": "Berapa harganya?",
+        "lang": "kk-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Berapa harganya?” (Menanyakan harga barang di pasar tradisional atau kios suvenir)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Сау болыңыз",
+            "reading": "Saw bolıñız"
+          },
+          {
+            "id": "a",
+            "text": "Қанша тұрады?",
+            "reading": "Qanşa turadı?"
+          },
+          {
+            "id": "b",
+            "text": "Көмектесіңізші!",
+            "reading": "Kömektesiñizşi!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Qanşa turadı?” berarti “Berapa harganya?” dan dipakai saat menanyakan harga barang di pasar tradisional atau kios suvenir.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "KAZ.build.01",
+        "meaning": "Halo sopan, terima kasih",
+        "speakText": "Сәлеметсіз бе? Көп рақмет",
+        "speakLang": "kk-KZ",
+        "answerOrder": [
+          "Сәлеметсіз бе?",
+          "Көп",
+          "рақмет"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "рақмет",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t2",
+            "text": "Сәлеметсіз бе?",
+            "gloss": "Halo (sopan)"
+          },
+          {
+            "id": "t3",
+            "text": "Көп",
+            "gloss": "banyak"
+          }
+        ]
+      },
+      {
+        "id": "KAZ.build.02",
+        "meaning": "Permisi, berapa harganya?",
+        "speakText": "Кешіріңіз, қанша тұрады?",
+        "speakLang": "kk-KZ",
+        "answerOrder": [
+          "Кешіріңіз,",
+          "қанша",
+          "тұрады?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "тұрады?",
+            "gloss": "harganya?"
+          },
+          {
+            "id": "t2",
+            "text": "Кешіріңіз,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "қанша",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "KAZ.build.03",
+        "meaning": "Terima kasih, sampai jumpa",
+        "speakText": "Рақмет, сау болыңыз",
+        "speakLang": "kk-KZ",
+        "answerOrder": [
+          "Рақмет,",
+          "сау",
+          "болыңыз"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "болыңыз",
+            "gloss": "jadilah (sopan)"
+          },
+          {
+            "id": "t2",
+            "text": "Рақмет,",
+            "gloss": "Terima kasih,"
+          },
+          {
+            "id": "t3",
+            "text": "сау",
+            "gloss": "sehat/selamat"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "KAZ.dlg.01",
+        "setting": "Pelataran Mausoleum Khoja Ahmed Yasawi, Turkistan",
+        "npcName": "Pemandu Situs Turkistan",
+        "lead": "Sapa pemandu di Turkistan dan tanyakan arah ke Masjid Hilvet dengan sopan.",
+        "turns": [
+          {
+            "npcLine": "Sälemetsiz be! Selamat datang di kompleks Mausoleum Khoja Ahmed Yasawi.",
+            "hint": "Balas salam formal Kazakh.",
+            "choices": [
+              {
+                "label": "“Sälemetsiz be! Qayırlı tañ! Pola bata birunya indah sekali.”",
+                "correct": true,
+                "npcReply": "Raqmet! Itu teknik bannai dari akhir abad ke-14 pada masa Timur."
+              },
+              {
+                "label": "Langsung menyentuh keramik kuno tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Sapa dulu dengan “Sälemetsiz be?” dan mohon tidak menyentuh bata glasir kuno."
+              }
+            ]
+          },
+          {
+            "npcLine": "Di dekat mausoleum terdapat ruang ibadah bawah tanah Masjid Hilvet.",
+            "hint": "Tanyakan lokasi dengan frasa Kazakh yang sopan.",
+            "choices": [
+              {
+                "label": "“Keşiriñiz, Masjid Hilvet bul qayda?”",
+                "correct": true,
+                "npcReply": "Berjalan seratus meter ke arah selatan di sisi halaman taman."
+              },
+              {
+                "label": "“Qanşa turadı?”",
+                "correct": false,
+                "npcReply": "“Qanşa turadı?” untuk menanyakan harga; gunakan “bul qayda?” untuk lokasi."
+              }
+            ]
+          },
+          {
+            "npcLine": "Selamat menikmati tur bersejarah di Turkistan!",
+            "hint": "Ucapkan terima kasih dan sampai jumpa.",
+            "choices": [
+              {
+                "label": "“Köp raqmet! Saw bolıñız!”",
+                "correct": true,
+                "npcReply": "Saw bolıñız! Semoga perjalananmu berkesan."
+              },
+              {
+                "label": "“Kömektesiñizşi!”",
+                "correct": false,
+                "npcReply": "Ucapkan “Raqmet” dan “Saw bolıñız” saat berterima kasih dan berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "KAZ.dlg.02",
+        "setting": "Jamuan teh dastarkhan bersama pemusik dombra",
+        "npcName": "Tuan Rumah Kazakh",
+        "lead": "Hadiri jamuan teh dan dengarkan permainan dombra kuy dengan tata krama setempat.",
+        "turns": [
+          {
+            "npcLine": "Sälemetsiz be! Silakan masuk, mari duduk di ruang tamu.",
+            "hint": "Ingat etika sepatu dan tempat duduk kehormatan.",
+            "choices": [
+              {
+                "label": "Lepas sepatu di pintu masuk, ucapkan “Sälemetsiz be?” dan tunggu dipersilakan duduk.",
+                "correct": true,
+                "npcReply": "Silakan duduk di kursi kehormatan tör, ini teh hangat dan roti baursak."
+              },
+              {
+                "label": "Masuk memakai sepatu dan langsung duduk di kursi paling tengah.",
+                "correct": false,
+                "npcReply": "Lepaskan alas kaki di pintu dan tunggu tuan rumah mempersilakan duduk."
+              }
+            ]
+          },
+          {
+            "npcLine": "Silakan cicipi roti baursak dan teh susu hangatnya.",
+            "hint": "Hargai jamuan roti dan ucapkan terima kasih.",
+            "choices": [
+              {
+                "label": "Ambil roti dengan tangan kanan dan ucapkan “Raqmet!”.",
+                "correct": true,
+                "npcReply": "Sekarang saya akan memainkan satu komposisi dombra kuy tentang padang stepa."
+              },
+              {
+                "label": "Letakkan roti terbalik di pinggir meja lalu tolak tehnya.",
+                "correct": false,
+                "npcReply": "Roti sangat dihormati di Kazakhstan; jangan diletakkan terbalik atau ditolak mentah-mentah."
+              }
+            ]
+          },
+          {
+            "npcLine": "Terima kasih sudah menyimak cerita dombra kuy kami.",
+            "hint": "Tutup kunjungan dengan terima kasih dan pamit sopan.",
+            "choices": [
+              {
+                "label": "“Köp raqmet! Saw bolıñız!”",
+                "correct": true,
+                "npcReply": "Saw bolıñız! Pintu kami selalu terbuka."
+              },
+              {
+                "label": "“Keşiriñiz.”",
+                "correct": false,
+                "npcReply": "Gunakan “Raqmet” dan “Saw bolıñız” saat berpamitan."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gerbang Mausoleum Yasawi",
+        "Fasad Bata Bannai",
+        "Masjid Hilvet",
+        "Panggung Dombra Kuy"
+      ],
+      "steps": [
+        {
+          "id": "KAZ.route.01",
+          "prompt": "Pos 1 · Kamu tiba di Mausoleum Khoja Ahmed Yasawi di Turkistan. Apa nama teknik susunan bata polos dan bata glasir biru pada dindingnya?",
+          "choices": [
+            {
+              "label": "Teknik bannai khas arsitektur zaman Timur.",
+              "correct": true,
+              "reply": "Tepat! Kaligrafi geometris dari bata glasir membuat fasadnya ikonik."
+            },
+            {
+              "label": "Dinding kaca baja modern.",
+              "correct": false,
+              "reply": "Mausoleum abad ke-14 ini menggunakan teknik bata glasir bannai."
+            }
+          ]
+        },
+        {
+          "id": "KAZ.route.02",
+          "prompt": "Pos 2 · Kamu hendak mengunjungi Masjid Hilvet di dekatnya. Sikap apa yang perlu dijaga?",
+          "choices": [
+            {
+              "label": "Berpakaian sopan dan menjaga ketenangan di ruang ibadah bawah tanah.",
+              "correct": true,
+              "reply": "Benar! Itu menghormati peziarah dan kesucian situs."
+            },
+            {
+              "label": "Berbicara lantang dan menyalakan flash ke arah jamaah.",
+              "correct": false,
+              "reply": "Jaga ketenangan dan hormati jamaah yang sedang beribadah."
+            }
+          ]
+        },
+        {
+          "id": "KAZ.route.03",
+          "prompt": "Pos 3 · Di ruang budaya, seorang pemusik membawa alat musik petik berdawai dua. Apa nama tradisinya?",
+          "choices": [
+            {
+              "label": "Dombra kuy, komposisi solo yang membawa cerita dan legenda.",
+              "correct": true,
+              "reply": "Benar! Dombra kuy diakui UNESCO sebagai Warisan Budaya Takbenda."
+            },
+            {
+              "label": "Alat musik tiup logam.",
+              "correct": false,
+              "reply": "Dombra adalah alat musik petik berleher panjang dengan dua senar."
+            }
+          ]
+        },
+        {
+          "id": "KAZ.route.04",
+          "prompt": "Pos 4 · Selesai jamuan teh dastarkhan, kalimat apa yang tepat untuk berterima kasih dan pamit?",
+          "choices": [
+            {
+              "label": "“Köp raqmet! Saw bolıñız!”",
+              "correct": true,
+              "reply": "Sempurna! Ekspedisi Turkistan selesai untuk paspor Kazakhstan."
+            },
+            {
+              "label": "“Qanşa turadı?”",
+              "correct": false,
+              "reply": "Ucapkan “Köp raqmet” dan “Saw bolıñız” saat pamit."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "ҚАЗАҚ",
+      "title": "Kazakhstan",
+      "city": "Turkistan & Astana",
+      "badge": "Kazakhstan · Turkistan"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "KAZ.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-01"
+      },
+      {
+        "itemId": "KAZ.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-02"
+      },
+      {
+        "itemId": "KAZ.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-03"
+      },
+      {
+        "itemId": "KAZ.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-04"
+      },
+      {
+        "itemId": "KAZ.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-05"
+      },
+      {
+        "itemId": "KAZ.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-06"
+      },
+      {
+        "itemId": "KAZ.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-07"
+      },
+      {
+        "itemId": "KAZ.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-08"
+      },
+      {
+        "itemId": "KAZ.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-01"
+      },
+      {
+        "itemId": "KAZ.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-02"
+      },
+      {
+        "itemId": "KAZ.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Turkistan"
+      },
+      {
+        "itemId": "KAZ.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Bannai"
+      },
+      {
+        "itemId": "KAZ.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Masjid Hilvet"
+      },
+      {
+        "itemId": "KAZ.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Dombra"
+      },
+      {
+        "itemId": "KAZ.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kuy"
+      },
+      {
+        "itemId": "KAZ.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Dastarkhan"
+      },
+      {
+        "itemId": "KAZ.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Baursak"
+      },
+      {
+        "itemId": "KAZ.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Nauryz"
+      },
+      {
+        "itemId": "KAZ.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Tenge"
+      },
+      {
+        "itemId": "KAZ.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Sälemetsiz be"
+      },
+      {
+        "itemId": "KAZ.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Raqmet"
+      },
+      {
+        "itemId": "KAZ.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Tör"
+      }
+    ]
+  }
+}

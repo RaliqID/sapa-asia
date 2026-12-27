@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { countrySlug } from './profile/slug.mjs';
 import { createCountryIndex } from './world-country-geometry.mjs';
 import { buildCountryBasics } from './country-basics.mjs';
@@ -6,8 +6,17 @@ import { buildCountryBasics } from './country-basics.mjs';
 const catalogueUrl = new URL('../assets/geo/country-catalog.json', import.meta.url);
 const geometryUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.url);
 const editorialUrl = new URL('../assets/profiles/', import.meta.url);
+const dossierDirUrl = new URL('../assets/dossiers/', import.meta.url);
 const readJson = async url => JSON.parse(await readFile(url, 'utf8'));
-const [catalogue, geography] = await Promise.all([readJson(catalogueUrl), readJson(geometryUrl)]);
+const readDossierIds = async () => {
+  try {
+    const files = await readdir(dossierDirUrl);
+    return new Set(files.filter(f => /^[A-Z]{3}\.json$/.test(f)).map(f => f.slice(0, 3)));
+  } catch {
+    return new Set();
+  }
+};
+const [catalogue, geography, dossierIds] = await Promise.all([readJson(catalogueUrl), readJson(geometryUrl), readDossierIds()]);
 const countries = catalogue.countries;
 const countriesBySlug = new Map(countries.map(country => [countrySlug(country.name), country]));
 const countriesById = new Map(countries.map(country => [country.id, country]));
@@ -225,6 +234,7 @@ function pageTemplate({ title, back, body, extraHead = '' }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17342b">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2317342b'/%3E%3Ccircle cx='16' cy='16' r='11.2' fill='none' stroke='%23ebad54' stroke-width='1.4'/%3E%3Cpath d='M21.4 10.6 18.2 18.2 10.6 21.4 13.8 13.8 21.4 10.6Z' fill='%23faf4e4'/%3E%3Cpath d='M21.4 10.6 18.2 18.2 16 16 13.8 13.8 21.4 10.6Z' fill='%23ebad54'/%3E%3C/svg%3E">
   <title>${html(title)} · Sapa Asia</title>
   <link rel="stylesheet" href="/landing/profile/profile.css">
   <script type="module" src="/landing/profile/phrase-audio.mjs"></script>${extraHead}
@@ -306,8 +316,7 @@ function phraseMarkup(phrase) {
 }
 
 function storySections(sections, storyPhotos, country) {
-  const expeditionIds = new Set(['JPN', 'IDN', 'SGP']);
-  const hasExpedition = expeditionIds.has(country.id);
+  const hasExpedition = dossierIds.has(country.id);
   return `<div class="story-chapters">${sections.map(section => {
     const photos = storyPhotos.filter(photo => photo.chapter === section.id);
     return `<section id="${section.id}" class="story-chapter" aria-labelledby="title-${section.id}" tabindex="-1">

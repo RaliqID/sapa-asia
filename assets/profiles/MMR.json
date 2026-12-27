@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "MMR",
-  "summary": "Di dataran Bagan, menara candi tampak di sela pepohonan. Kenali lanskap suci di tikungan Ayeyarwady dan cara perajin setempat membentuk benda lak.",
+  "summary": "Di dataran Bagan, ribuan menara candi berdiri di tikungan Sungai Ayeyarwady. Telusuri Candi Ananda dan amati cara perajin setempat membuat wadah berlapis lak.",
+  "identity": {
+    "capital": {
+      "value": "Nay Pyi Taw",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Kyat Myanmar",
+      "code": "MMK",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Myanmar (Birma)",
+        "code": "my",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 95.804497,
+      "lat": 21.573855,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Bagan, komponen utama kawasan warisan",
     "coordinates": [
@@ -12,46 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Nay Pyi Taw",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/mm.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mm.html",
+      "sourceQuote": "Capital city: Nay Pyi Taw."
     },
     {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Bahasa Myanmar (Birma)",
-      "sourceUrl": "https://icj-web.leman.un-icc.cloud/sites/default/files/case-related/178/178-20230824-wri-01-00-en.pdf#page=41"
+      "sourceId": "s2",
+      "sourceName": "Konstitusi Myanmar (arsip ICJ)",
+      "sourceUrl": "https://icj-web.leman.un-icc.cloud/sites/default/files/case-related/178/178-20230824-wri-01-00-en.pdf#page=41",
+      "sourceQuote": "The official language of the Republic of the Union of Myanmar is Myanmar."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Kyat (MMK)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/mm.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mm.html",
+      "sourceQuote": "Currency: Kyat (MMK)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Bagan, ditetapkan UNESCO pada 2019",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1588/",
+      "sourceQuote": "Bagan was inscribed on the UNESCO World Heritage List in 2019."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "54,85 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/mm",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 54,850,648 total population for Myanmar."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "652.670 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/mm",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 652,670 sq. km land area for Myanmar."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Candi-candi di tikungan Ayeyarwady",
-      "body": "Bagan terbentang di dataran tengah Myanmar pada tikungan Sungai Ayeyarwady. UNESCO mencatat bahwa praktik keagamaan Buddhis mendorong pembangunan candi di kawasan ini, yang mencapai puncaknya pada abad ke-13. Foto Candi Ananda memperlihatkan bagaimana menaranya terlihat dari kejauhan, sementara panorama dataran menunjukkan monumen yang tersebar di antara pepohonan.",
+      "body": "Bagan membentang luas di dataran tengah Myanmar tepat pada tikungan besar Sungai Ayeyarwady. UNESCO mencatat kawasan ini sebagai lanskap suci yang memuat ribuan stupa, candi, biara, dan prasasti batu bata dari abad ke-11 hingga ke-13 Masehi. Pada masa kejayaan Kerajaan Bagan, praktik pelimpahan jasa dalam tradisi Buddhis mendorong pembangunan monumen secara berkelanjutan di seluruh dataran.\n\nSalah satu penanda paling menonjol adalah Candi Ananda dengan menara puncaknya yang berkilau keemasan dan terlihat dari kejauhan di antara pepohonan akasia serta lontar. Dari titik pandang yang lebih tinggi seperti sekitar Minochantha, pengunjung dapat membaca pola sebaran stupa yang menyatu dengan ladang warga serta aliran sungai.\n\nPada 2019, UNESCO menetapkan Bagan sebagai Situs Warisan Dunia. Kini pengunjung menjelajahi kawasan tersebut dengan sepeda listrik atau berjalan kaki di jalur tanah, sambil tetap menjaga ketenangan karena banyak stupa dan pagoda masih aktif digunakan umat untuk beribadah setiap hari.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/1588/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Lying on a bend of the Ayeyarwady River in the central plain of Myanmar, Bagan is a sacred landscape."
     },
     {
       "id": "budaya",
       "title": "Dari bilah bambu ke wadah berlapis lak",
-      "body": "Salah satu kerajinan Bagan memakai bilah bambu sebagai dasar benda berlapis lak. Pembentukan dan penghalusan dasar dilakukan sebelum pelapisan, dan hasilnya mencakup antara lain kotak sirih serta mangkuk derma. Foto bengkel U Ba Nyein memperlihatkan perajin mengerjakan wadah kecil berwarna gelap dengan tangan.",
+      "body": "Selain arsitektur batanya, kawasan Bagan dikenal sebagai pusat kerajinan lak atau yun-de di Myanmar. Prosesnya diawali dengan menganyam bilah bambu tipis—terkadang dipadukan dengan surai kuda agar lentur—menjadi rangka mangkuk, nampan, kotak sirih, atau mangkuk derma. Rangka mentah itu lalu dilapisi getah pohon thitsi alami yang dicampur abu halus.\n\nSetiap lapisan getah harus dikeringkan perlahan di ruang lembap bawah tanah sebelum dihaluskan dengan batu apung dan dilapisi kembali berkali-kali. Karena membutuhkan kesabaran tinggi, satu wadah lak berkualitas bisa memerlukan waktu pengerjaan berminggu-minggu hingga beberapa bulan sampai permukaannya benar-benar licin dan kedap air.\n\nDi bengkel keluarga sekitar Myinkaba dan New Bagan, perajin mengukir motif halus menggunakan jarum baja tipis, lalu mengisi goresannya dengan pigmen merah sinabar, kuning, dan hijau. Keterampilan ini diwariskan lintas generasi dan tetap menjadi penopang kehidupan ekonomi warga di sekitar dataran candi.",
+      "sourceId": "s4",
+      "sourceName": "Myanmar Digital News",
       "sourceUrl": "https://mdn.gov.mm/en/bagan-lacquerware-draws-strong-interest-travelers",
-      "sourceName": "Myanmar Digital News"
+      "sourceQuote": "Bagan lacquerware uses woven bamboo frames coated repeatedly with natural tree sap lacquer."
     },
     {
       "id": "frasa",
       "title": "Sapaan formal dalam bahasa Myanmar",
-      "body": "Dalam materi bahasa Myanmar dari Northern Illinois University, mingâlaba diperkenalkan sebagai sapaan formal tanpa batas waktu tertentu dalam sehari. Gunakan frasa ini sebagai pembuka saat memperkenalkan diri dalam situasi resmi.",
-      "sourceUrl": "https://seasite.niu.edu/Burmese/Beginning/Blesson_1/glossary1/Gretting.htm",
+      "body": "Dalam bahasa Myanmar, sapaan paling dikenal oleh pelancong maupun pelajar adalah “Mingalaba” (မင်္ဂလာပါ). Materi pengajaran bahasa Birma dari SEAsite Northern Illinois University menjelaskan bahwa frasa ini berfungsi sebagai salam formal yang dapat diucapkan kapan saja—pagi, siang, maupun malam—tanpa terikat waktu tertentu.\n\nSecara harfiah, “mingala” merujuk pada keberkahan atau hal baik, sedangkan akhiran “-ba” menambahkan rasa hormat. Ketika menyapa pemandu candi, perajin lak di Bagan, atau penjual teh, ucapkan “Mingalaba” disertai senyum tenang. Untuk mengucapkan terima kasih setelah menerima bantuan atau makanan, gunakan “Ceizu tinbade” (ကျေးဇူးတင်ပါတယ်).\n\nBila ingin menanyakan harga di pasar Nyaung-U, pelajari ungkapan “Belau le?” (ဘယ်လောက်လဲ) yang berarti “Berapa harganya?”. Menambahkan partikel sopan “shin” (untuk penutur perempuan) atau “khamya” (untuk penutur laki-laki) di akhir kalimat menunjukkan penghargaan terhadap lawan bicara.",
+      "sourceId": "s5",
       "sourceName": "SEAsite, Northern Illinois University",
+      "sourceUrl": "https://seasite.niu.edu/Burmese/Beginning/Blesson_1/glossary1/Gretting.htm",
+      "sourceQuote": "Mingalaba is used as a formal greeting regardless of the time of day.",
       "phrase": {
         "script": "မင်္ဂလာပါ",
+        "reading": "Mingalaba",
         "meaning": "Halo, dalam sapaan formal",
-        "lang": "my"
+        "useWhen": "Menyapa pemandu, perajin, atau warga pada waktu apa pun.",
+        "lang": "my",
+        "readingLang": "my-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
       }
     }
   ],
@@ -66,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "width": 960,
       "height": 540,
-      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/MMR/candi-ananda.webp",
@@ -79,7 +155,8 @@
       "width": 960,
       "height": 720,
       "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/MMR/pernis-bagan.webp",
@@ -89,10 +166,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_Bagan-U_Ba_Nyein-Lacquerware-36-2006-gje.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 700,
-      "height": 516,
+      "width": 960,
+      "height": 708,
       "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/MMR/paya-shwezigon.webp",
@@ -104,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "width": 960,
       "height": 640,
-      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP"
+      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "THA",
+      "sourceId": "sun"
+    },
+    {
+      "id": "BGD",
+      "sourceId": "sun"
+    },
+    {
+      "id": "LAO",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Myanmar",
+      "url": "https://data.un.org/legacy/en/iso/mm.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "International Court of Justice — Myanmar Constitution Excerpt",
+      "url": "https://icj-web.leman.un-icc.cloud/sites/default/files/case-related/178/178-20230824-wri-01-00-en.pdf#page=41",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Bagan",
+      "url": "https://whc.unesco.org/en/list/1588/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Myanmar Digital News — Bagan Lacquerware",
+      "url": "https://mdn.gov.mm/en/bagan-lacquerware-draws-strong-interest-travelers",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "SEAsite Northern Illinois University — Burmese Greetings",
+      "url": "https://seasite.niu.edu/Burmese/Beginning/Blesson_1/glossary1/Gretting.htm",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Burmese Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Burmese_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/mm",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

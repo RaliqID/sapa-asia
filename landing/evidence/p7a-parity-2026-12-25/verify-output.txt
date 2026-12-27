@@ -1,0 +1,77 @@
+﻿[1/5] Memeriksa Node.js...
+      Node.js v24.18.0
+[2/5] Memeriksa sintaks modul ESM (.mjs)...
+      62 berkas .mjs valid.
+[3/5] Menjalankan suite tes Node...
+Γ£ö Google Identity Services JWT decoding, validation, and account login (25.9789ms)
+Γ£ö all 48 published Basics packages retain country-specific text, provenance, and four objectives (151.3524ms)
+Γ£ö a missing editorial section remains partial instead of inventing copy or proficiency (0.8829ms)
+Γ£ö preview serves Basics for all 48 IDs and exercises GET, HEAD, assets, and the unknown route (532.1827ms)
+Γ£ö activity starts empty, retains the local date, and deduplicates repeats (7.9588ms)
+Γ£ö streak counts across month and year boundaries, respects missing days and ignores future dates (1.4969ms)
+Γ£ö calendar isolates accounts and refreshes surviving tabs after clear (0.6457ms)
+Γ£ö unavailable storage keeps this tab usable and merges pending activity when storage returns (0.5774ms)
+Γ£ö invalid calendar entries are skipped and malformed stored JSON can recover (0.5878ms)
+Γ£ö first correct trial stages grant XP once across days and a passport stamp at both stages (1.4243ms)
+Γ£ö partial and invalid legacy records cannot yield a passport stamp or grant unrelated XP (0.559ms)
+Γ£ö every catalog country can independently earn a stamp and reach the last level (45.5887ms)
+Γ£ö all 48 profile cards power two distinct, sourced starter rounds (92.8728ms)
+Γ£ö starter can teach geographic content when gallery is unavailable (4.6405ms)
+Γ£ö unavailable catalog or unknown country never yields an invented quiz (0.7426ms)
+Γ£ö preview exposes study guidance locally and keeps server code private (226.7484ms)
+Γ£ö Nara sends only lesson context to TokenRouter and sanitizes failures (52.5281ms)
+Γ£ö closing a study request promptly frees its provider slot (25.8742ms)
+Γ£ö preview negotiates lossless GeoJSON gzip for GET and HEAD (408.0695ms)
+Γä╣ GeoJSON bytes 2609779 ΓåÆ 958815; SHA-256 701d744ad14f6b441d885684912c1e0172323dce123a4dd429dfc4e653e7119b
+Γ£ö fixture lengkap lulus semua aturan P0 (18.034ms)
+Γ£ö registry memuat PR-01..PR-20 dan blok P0 hanya memakai aturan yang dievaluasi (0.5513ms)
+Γ£ö summarize memakai skor blok terlemah dan melaporkan per negara (9.622ms)
+Γ£ö profil lama tanpa identity + dossier null menghasilkan PARSIAL, bukan crash (1.1833ms)
+Γ£ö JSON rusak menghasilkan pelanggaran PR-01 tanpa melempar error (3.8776ms)
+Γ£ö PR-01 menolak id profil yang tidak cocok dengan katalog (2.9177ms)
+Γ£ö PR-03 menolak summary pendek (2.1551ms)
+Γ£ö PR-04 menolak fakta tanpa sourceId valid (4.1061ms)
+Γ£ö PR-04 menolak label non-kanonik dan key duplikat (4.4222ms)
+Γ£ö PR-05 menolak body bab terlalu pendek (2.1466ms)
+Γ£ö PR-06 menolak frasa tanpa transliterasi (reading null) (1.9665ms)
+Γ£ö PR-06 menolak kategori wajib yang tidak terpenuhi (3.2959ms)
+Γ£ö PR-07 menolak phrases[0] yang berbeda dari frasa bab (1.7909ms)
+Γ£ö PR-09 menolak lisensi di luar allowlist dan bab tanpa foto (3.7951ms)
+Γ£ö PR-09 menolak foto tanpa role lead atau role chapter kurang (1.4616ms)
+Γ£ö PR-12 menolak answerOrder yang bukan permutasi tiles[].text (1.8841ms)
+Γ£ö PR-17 menolak refId yang tidak valid (1.9395ms)
+Γ£ö PR-18 menolak tanpa sumber institutional dan sumberQuote kosong (2.0895ms)
+Γ£ö PR-19 menolak URL non-https (1.7975ms)
+Γ£ö summaryEntities menarik kata bermakna dari judul bab (0.3469ms)
+Γ£ö smoke: audit tidak crash pada data repo dan mengeluarkan JSON 48 negara (205.2283ms)
+PASS ┬╖ 48 ID katalog, 48 ID GeoJSON dan 48 slug unik
+PASS ┬╖ 48 profil HTTP 200 dengan judul, nama, kawasan, siluet dan tautan kembali yang cocok
+PASS ┬╖ 48 peta bertitik cerita dan 0 titik acuan
+PASS ┬╖ peta Jepang memakai titik acuan saat lokasi hilang atau di luar Jepang
+PASS ┬╖ 48 data pratinjau cocok dengan profil, 192 foto terverifikasi secara HTTP
+PASS ┬╖ Metadata galeri panel cocok dengan 192 foto dari 48 profil
+CAKUPAN ┬╖ 48 profil editorial lengkap, 0 parsial
+Γ£ö C:\Users\raso8\projects\Sapa Asia\landing\test\profile.test.mjs (5295.9266ms)
+PASS ┬╖ 9 geographic fixtures, dateline, polygon hole, outline and terrain interpolation
+Γ£ö C:\Users\raso8\projects\Sapa Asia\landing\test\world-country-geometry.test.mjs (347.0552ms)
+PASS ┬╖ 8 kasus lintasan kamera
+PASS ┬╖ katalog negara asli dan pencarian
+PASS ┬╖ ketukan, geseran, pointer berbeda, dan pembatalan peta
+PASS ┬╖ kamera atlas gerakan minimal dan tautan kembali negara
+PASS ┬╖ gerak kamera mengikuti waktu frame, berbalik, dan berhenti pada tiga bab
+Γ£ö C:\Users\raso8\projects\Sapa Asia\landing\test\world.test.mjs (172.8283ms)
+Γä╣ tests 43
+Γä╣ suites 0
+Γä╣ pass 43
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 5368.7186
+[4/5] Menjalankan build statis...
+BUILD OK ┬╖ 48 profil HTML, 3 ruang Jepang, 48 kartu JSON, 48 paket Dasar, dossier: 0/48, index (48/48 lengkap) -> dist/
+[5/5] Memverifikasi artefak dist/ dan batas keamanan...
+
+VERIFY PASS · 62 modul valid · 10 suite tes lulus · 48 negara lengkap di dist/ · 0 kebocoran rahasia.
+
+EXIT CODE: 0

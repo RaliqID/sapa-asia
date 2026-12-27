@@ -14,28 +14,33 @@ const landingFiles = [
   'auth.css',
   'dashboard.css',
   'holiday-theme.css',
+  'dashboard-tour.css',
+  'dashboard-quest.css',
+  'dashboard-language.css',
+  'dashboard-expedition.css',
   'world.mjs',
   'auth.mjs',
   'auth-config.mjs',
   'auth-page.mjs',
   'dashboard-app.mjs',
+  'dashboard-shell-helpers.mjs',
+  'dashboard-navigation.mjs',
+  'dashboard-prefs.mjs',
+  'dashboard-profile-drawer.mjs',
+  'dashboard-inspector-view.mjs',
+  'dashboard-inspector.mjs',
   'dashboard-activity.mjs',
   'dashboard-country-starter.mjs',
   'dashboard-journal-view.mjs',
   'dashboard-learning.mjs',
-  'dashboard-onboarding.mjs',
   'dashboard-basics.mjs',
   'dashboard-quest.mjs',
-  'dashboard-quest.css',
   'quest-daily.mjs',
   'quest-tactile.mjs',
   'quest-scenery.mjs',
   'dashboard-language.mjs',
-  'dashboard-language.css',
   'dashboard-expedition.mjs',
-  'dashboard-expedition.css',
   'dashboard-tour.mjs',
-  'dashboard-tour.css',
   'showcase-desk.mjs',
   'landing-interactive.mjs',
   'anatomy-flythrough.mjs',
@@ -44,12 +49,16 @@ const landingFiles = [
   'mobile-guard.mjs',
   'holiday-theme.mjs',
   'world-atmosphere.mjs',
+  'world-plane-flight.mjs',
   'world-ecosystem.mjs',
   'holiday-santa-3d.mjs',
   'holiday-snow-3d.mjs',
   'world-celestial-3d.mjs',
+  'world-landmarks.mjs',
   'world-country-geometry.mjs',
   'expedition-table.mjs',
+  'desk-textures.mjs',
+  'nara-companion.mjs',
   'expedition-data.mjs',
   'asia-facts.mjs',
   'world-elevation.json',
@@ -98,14 +107,7 @@ async function resolveGoogleClientId() {
   return '';
 }
 
-async function main() {
-  await rm(dist, { recursive: true, force: true });
-  await mkdir(join(dist, 'landing', 'profile', 'data'), { recursive: true });
-  await mkdir(join(dist, 'landing', 'profile', 'basics'), { recursive: true });
-  await mkdir(join(dist, 'assets', 'geo'), { recursive: true });
-
-  // Root redirect page to /landing/
-  const rootIndex = `<!doctype html>
+const ROOT_REDIRECT_HTML = `<!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
@@ -118,9 +120,9 @@ async function main() {
 </body>
 </html>
 `;
-  await writeFile(join(dist, 'index.html'), rootIndex, 'utf8');
 
-  // Copy landing runtime files + /landing/index.html
+async function copyStaticPagesAndAssets() {
+  await writeFile(join(dist, 'index.html'), ROOT_REDIRECT_HTML, 'utf8');
   for (const file of landingFiles) {
     await copyFile(join(root, 'landing', file), join(dist, 'landing', file));
   }
@@ -140,30 +142,20 @@ async function main() {
   await copyFile(join(root, 'landing', 'dashboard.html'), join(dist, 'dashboard', 'index.html'));
   await copyIfExists(join(root, 'landing', 'favicon.ico'), join(dist, 'landing', 'favicon.ico'));
   await copyIfExists(join(root, 'landing', 'favicon.ico'), join(dist, 'favicon.ico'));
-
-  // Copy landing asset directories
   for (const dir of landingDirs) {
     await cp(join(root, 'landing', dir), join(dist, 'landing', dir), { recursive: true });
   }
-
-  // Copy geodata
   for (const file of geoFiles) {
     await copyFile(join(root, 'assets', 'geo', file), join(dist, 'assets', 'geo', file));
   }
+}
 
-  // Pre-render profile index, 48 country cards, and 48 country profiles
-  const catalog = JSON.parse(await readFile(join(root, 'assets', 'geo', 'country-catalog.json'), 'utf8'));
-  const profileIndex = await renderProfileIndex();
-  await writeFile(
-    join(dist, 'landing', 'profile', 'index.json'),
-    JSON.stringify(profileIndex, null, 2) + '\n',
-    'utf8',
-  );
-
+async function buildCountryArtifacts(countries) {
   let profilesBuilt = 0;
   let cardsBuilt = 0;
   let basicsBuilt = 0;
-  for (const country of catalog.countries) {
+  let dossiersBuilt = 0;
+  for (const country of countries) {
     const slug = countrySlug(country.name);
     const [{ status, html }, card, basics] = await Promise.all([
       renderCountryProfile(slug),
@@ -175,22 +167,33 @@ async function main() {
     await mkdir(profileDir, { recursive: true });
     await writeFile(join(profileDir, 'index.html'), html, 'utf8');
     profilesBuilt++;
-
-    await writeFile(
-      join(dist, 'landing', 'profile', 'data', `${country.id}.json`),
-      JSON.stringify(card),
-      'utf8',
-    );
+    await writeFile(join(dist, 'landing', 'profile', 'data', `${country.id}.json`), JSON.stringify(card), 'utf8');
     cardsBuilt++;
-    await writeFile(
-      join(dist, 'landing', 'profile', 'basics', `${country.id}.json`),
-      JSON.stringify(basics),
-      'utf8',
-    );
+    await writeFile(join(dist, 'landing', 'profile', 'basics', `${country.id}.json`), JSON.stringify(basics), 'utf8');
     basicsBuilt++;
+    const copied = await copyIfExists(
+      join(root, 'assets', 'dossiers', `${country.id}.json`),
+      join(dist, 'landing', 'profile', 'dossier', `${country.id}.json`),
+    );
+    if (copied) dossiersBuilt++;
   }
+  return { profilesBuilt, cardsBuilt, basicsBuilt, dossiersBuilt };
+}
 
-  // Pre-render Japan's 3 dedicated deep-dive rooms
+async function main() {
+  await rm(dist, { recursive: true, force: true });
+  await mkdir(join(dist, 'landing', 'profile', 'data'), { recursive: true });
+  await mkdir(join(dist, 'landing', 'profile', 'basics'), { recursive: true });
+  await mkdir(join(dist, 'landing', 'profile', 'dossier'), { recursive: true });
+  await mkdir(join(dist, 'assets', 'geo'), { recursive: true });
+
+  await copyStaticPagesAndAssets();
+
+  const catalog = JSON.parse(await readFile(join(root, 'assets', 'geo', 'country-catalog.json'), 'utf8'));
+  const profileIndex = await renderProfileIndex();
+  await writeFile(join(dist, 'landing', 'profile', 'index.json'), JSON.stringify(profileIndex, null, 2) + '\n', 'utf8');
+
+  const counts = await buildCountryArtifacts(catalog.countries);
   for (const topic of JAPAN_TOPICS) {
     const rendered = renderJapanTopicPage(topic);
     if (!rendered || rendered.status !== 200) throw new Error(`Gagal render ruang Jepang: ${topic}`);
@@ -198,11 +201,10 @@ async function main() {
     await mkdir(topicDir, { recursive: true });
     await writeFile(join(topicDir, 'index.html'), rendered.html, 'utf8');
   }
-
   const { html: notFoundHtml } = await renderCountryProfile('tidak-ditemukan');
   await writeFile(join(dist, '404.html'), notFoundHtml, 'utf8');
 
-  console.log(`BUILD OK · ${profilesBuilt} profil HTML, ${JAPAN_TOPICS.length} ruang Jepang, ${cardsBuilt} kartu JSON, ${basicsBuilt} paket Dasar, index (${profileIndex.completeCount}/${profileIndex.total} lengkap) -> dist/`);
+  process.stdout.write(`BUILD OK · ${counts.profilesBuilt} profil HTML, ${JAPAN_TOPICS.length} ruang Jepang, ${counts.cardsBuilt} kartu JSON, ${counts.basicsBuilt} paket Dasar, dossier: ${counts.dossiersBuilt}/${catalog.countries.length}, index (${profileIndex.completeCount}/${profileIndex.total} lengkap) -> dist/\n`);
 }
 
 await main();

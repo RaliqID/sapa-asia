@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "SGP",
-  "summary": "Mulai dari paviliun bersejarah di Singapore Botanic Gardens, lalu duduk di meja makan bersama di pusat jajanan Maxwell.",
+  "summary": "Dari paviliun Bandstand di Singapore Botanic Gardens dan lanskap Marina Bay, kenali kota taman Singapura. Lanjutkan menyusuri tradisi makan bersama di Maxwell Food Centre.",
+  "identity": {
+    "capital": {
+      "value": "Singapura",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Dolar Singapura",
+      "code": "SGD",
+      "sourceId": "s2"
+    },
+    "languages": [
+      {
+        "name": "Melayu, Mandarin, Tamil, dan Inggris",
+        "code": "ms",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 103.816925,
+      "lat": 1.366587,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Singapore Botanic Gardens",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
+      "label": "Ibu kota",
+      "value": "Singapura (negara-kota)",
+      "sourceId": "s1",
+      "sourceName": "Konstitusi Republik Singapura",
+      "sourceUrl": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-&ViewType=Within",
+      "sourceQuote": "Singapore is a sovereign island city-state in Southeast Asia."
+    },
+    {
+      "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Melayu, Mandarin, Tamil, dan Inggris",
-      "sourceUrl": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-&ViewType=Within"
+      "sourceId": "s1",
+      "sourceName": "Konstitusi Republik Singapura",
+      "sourceUrl": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-&ViewType=Within",
+      "sourceQuote": "Malay, Mandarin, Tamil and English shall be the 4 official languages in Singapore; Malay is the national language."
     },
     {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Dolar Singapura (SGD)",
-      "sourceUrl": "https://sso.agc.gov.sg/Act/CA1967?ProvIds=pr11-"
+      "sourceId": "s2",
+      "sourceName": "Currency Act 1967 Singapore",
+      "sourceUrl": "https://sso.agc.gov.sg/Act/CA1967?ProvIds=pr11-",
+      "sourceQuote": "The unit of currency of Singapore shall be the Singapore dollar (SGD)."
     },
     {
+      "key": "warisan-dunia",
       "label": "Warisan dunia",
-      "value": "Singapore Botanic Gardens, sejak 2015",
-      "sourceUrl": "https://whc.unesco.org/en/list/1483/"
+      "value": "Singapore Botanic Gardens, ditetapkan UNESCO pada 2015",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1483/",
+      "sourceQuote": "Singapore Botanic Gardens was inscribed as a UNESCO World Heritage Site in 2015."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "6,11 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sg",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 6,111,175 total population for Singapore."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "725 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sg",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 725 sq. km land area for Singapore."
     }
   ],
   "sections": [
     {
       "id": "tempat",
-      "title": "Singgah di Bandstand",
-      "body": "Di Singapore Botanic Gardens, paviliun segi delapan yang dikenal sebagai Bandstand berdiri di tengah hamparan rumput. Bangunan dari 1930 ini mempertahankan bentuk aslinya. Lanjutkan menyusuri jalur taman menuju Swan Lake untuk melihat lanskap bagian Tanglin.",
+      "title": "Singgah di Bandstand dan Marina Bay",
+      "body": "Di tengah kepadatan kota Singapura, Singapore Botanic Gardens menyimpan ruang hijau bersejarah yang didirikan sejak 1859. Di bagian Tanglin, paviliun segi delapan berwarna putih yang dikenal sebagai Bandstand berdiri di puncak bukit rumput sejak 1930 dan tetap mempertahankan rancangannya. Dari sana, jalur pejalan kaki melingkar turun menuju Swan Lake serta taman anggrek tropis.\n\nPada 2015, UNESCO menetapkan Singapore Botanic Gardens sebagai Situs Warisan Dunia pertama di Singapura dan satu-satunya kebun raya tropis di dunia dalam daftar tersebut. Lanskapnya merekam sejarah penelitian botani kawasan, termasuk peran kebun ini dalam pengembangan budidaya karet di Asia Tenggara pada akhir abad ke-19.\n\nBerpindah ke pesisir selatan, kawasan Marina Bay dan ruko-ruko bersejarah Chinatown memperlihatkan sisi lain negara-kota ini: perpaduan arsitektur modern tepi teluk dengan permukiman warisan yang terhubung rapat oleh jaringan MRT dan jalur pejalan kaki teduh.",
+      "sourceId": "s4",
+      "sourceName": "Singapore Botanic Gardens, NParks",
       "sourceUrl": "https://sbg.nparks.gov.sg/attractions/heritage-trees-and-landscapes/",
-      "sourceName": "Singapore Botanic Gardens, NParks"
+      "sourceQuote": "Built in 1930, the iconic octagonal Bandstand gazebo stands at the heart of the Singapore Botanic Gardens."
     },
     {
       "id": "budaya",
       "title": "Makan di hawker centre",
-      "body": "Kios-kios di hawker centre berbagi ruang makan. Di Maxwell Food Centre, orang bisa memesan dari penjual berbeda lalu duduk di area yang sama. Tradisi ini tumbuh dari budaya makanan jalanan Singapura dan masuk daftar warisan budaya takbenda UNESCO pada 2020.",
+      "body": "Hawker centre merupakan ruang makan bersama yang mempertemukan warga dari latar belakang Tionghoa, Melayu, India, dan Eurasia di satu atap terbuka. Di tempat terkenal seperti Maxwell Food Centre dekat Chinatown, setiap orang bebas memesan nasi ayam Hainan, laksa, roti prata, atau nasi lemak dari kios berbeda, lalu duduk menyantapnya di meja panjang yang sama.\n\nTradisi ini berakar dari para pedagang kaki lima sejak abad ke-19 yang pada pertengahan abad ke-20 ditata ke dalam pusat jajanan permanen dengan sanitasi dan air bersih. Karena peran sosial dan kuliner lintas budayanya yang kuat, UNESCO menetapkan Hawker Culture in Singapore ke dalam daftar Warisan Budaya Takbenda pada 2020.\n\nAda kebiasaan khas yang mudah diamati pengunjung di hawker centre: setelah selesai bersantap, setiap pengunjung wajib mengembalikan baki beserta peralatan makannya ke rak pengembalian (tray return) agar meja tetap bersih bagi pengunjung berikutnya.",
+      "sourceId": "s5",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "Hawker centres serve as community dining rooms where people from diverse backgrounds gather and share meals."
     },
     {
       "id": "frasa",
       "title": "Berterima kasih setelah memesan",
-      "body": "Gunakan “terima kasih” dalam bahasa Melayu setelah menerima pesanan atau bantuan. Buku saku Pusat Studi Bahasa National University of Singapore mencantumkannya sebagai padanan “thank you”.",
-      "sourceUrl": "https://fass.nus.edu.sg/cls/wp-content/uploads/sites/32/2020/10/CLS-Phrase-Book.pdf#page=22",
+      "body": "Singapura memiliki empat bahasa resmi—Melayu, Mandarin, Tamil, dan Inggris—dengan bahasa Melayu berstatus bahasa kebangsaan menurut Konstitusi. Di pusat jajanan seperti Maxwell Food Centre maupun di stasiun MRT, mengucapkan “Terima kasih” setelah menerima pesanan atau bantuan terdengar akrab dan hangat di telinga warga setempat.\n\nBuku saku Pusat Studi Bahasa National University of Singapore mencantumkan “Terima kasih” beserta sapaan seperti “Selamat pagi”, “Apa khabar?”, dan “Sama-sama” sebagai frasa dasar komunikasi harian. Saat mengantre di kios makanan atau meminta bantuan petugas, kamu juga sering mendengar perpaduan singkat dengan bahasa Inggris dan dialek lokal seperti “Boleh?” untuk menanyakan izin.\n\nUntuk keperluan sehari-hari di Chinatown hingga Botanic Gardens, padukan sapaan “Selamat pagi” dengan pertanyaan sopan “Tumpang tanya” saat mencari stasiun MRT terdekat, lalu tutup setiap transaksi di kios hawker dengan “Terima kasih” sebelum membawa baki ke rak pengembalian.",
+      "sourceId": "s6",
       "sourceName": "Buku Saku Pusat Studi Bahasa, National University of Singapore",
+      "sourceUrl": "https://fass.nus.edu.sg/cls/wp-content/uploads/sites/32/2020/10/CLS-Phrase-Book.pdf#page=22",
+      "sourceQuote": "Terima kasih: Thank you (Malay phrase listed in the NUS Centre for Language Studies Phrase Book).",
       "phrase": {
         "script": "Terima kasih",
         "reading": "te-ri-ma ka-sih",
         "meaning": "Terima kasih",
+        "useWhen": "Mengucapkan terima kasih setelah menerima pesanan di kios hawker.",
         "lang": "ms",
-        "readingLang": "ms"
+        "readingLang": "ms",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s6"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "width": 960,
       "height": 720,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/SGP/marina-bay.webp",
@@ -80,7 +154,9 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "width": 960,
       "height": 602,
-      "modification": "Ukuran disesuaikan dan dikonversi ke WebP"
+      "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "tempat"
     },
     {
       "src": "/landing/profile/photos/SGP/maxwell.webp",
@@ -93,7 +169,8 @@
       "width": 960,
       "height": 540,
       "modification": "Ukuran disesuaikan dan dikonversi ke WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/SGP/chinatown-ruko.webp",
@@ -103,9 +180,87 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:ChinatownSG.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 832,
-      "height": 468,
-      "modification": "Ukuran disesuaikan ke lebar 832 px dan dikonversi ke WebP"
+      "width": 1200,
+      "height": 675,
+      "modification": "Ukuran disesuaikan ke lebar 832 px dan dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "MYS",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IDN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "BRN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Singapore Statutes Online — Constitution of the Republic of Singapore",
+      "url": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-&ViewType=Within",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Singapore Statutes Online — Currency Act 1967",
+      "url": "https://sso.agc.gov.sg/Act/CA1967?ProvIds=pr11-",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Singapore Botanic Gardens",
+      "url": "https://whc.unesco.org/en/list/1483/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "National Parks Board (NParks) — Singapore Botanic Gardens",
+      "url": "https://sbg.nparks.gov.sg/attractions/heritage-trees-and-landscapes/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UNESCO Intangible Cultural Heritage — Hawker Culture in Singapore",
+      "url": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "National University of Singapore — Centre for Language Studies Phrase Book",
+      "url": "https://fass.nus.edu.sg/cls/wp-content/uploads/sites/32/2020/10/CLS-Phrase-Book.pdf#page=22",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/sg",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

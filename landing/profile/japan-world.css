@@ -127,9 +127,10 @@ body.world-jpn .section-nav {
   align-items: center;
   gap: 8px;
   padding: 8px 14px 8px 10px;
-  border-radius: 10px;
-  background: rgb(16 14 14 / .88);
-  border: 1px solid rgb(255 248 236 / .20);
+  border-radius: 999px;
+  background: rgb(16 14 14 / .52);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 248 236 / .18);
   color: #faf3e6;
   font: 600 .78rem / 1 var(--body);
   letter-spacing: .04em;
@@ -147,9 +148,10 @@ body.world-jpn .section-nav {
   align-items: center;
   gap: 2px;
   padding: 4px;
-  border-radius: 10px;
-  background: rgb(16 14 14 / .90);
-  border: 1px solid rgb(255 248 236 / .18);
+  border-radius: 999px;
+  background: rgb(16 14 14 / .56);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 248 236 / .16);
 }
 .jp-atmo-btn {
   padding: 6px 11px;
@@ -193,10 +195,10 @@ body.world-jpn .section-nav {
   position: fixed;
   top: 0;
   left: 0;
-  width: 520px;
-  height: 520px;
-  margin-left: -260px;
-  margin-top: -260px;
+  width: min(520px, 100vw);
+  height: min(520px, 100vw);
+  margin-left: calc(min(520px, 100vw) / -2);
+  margin-top: calc(min(520px, 100vw) / -2);
   border-radius: 50%;
   pointer-events: none;
   z-index: 42;
@@ -305,6 +307,7 @@ body.world-jpn {
   opacity: .24;
   transform-box: fill-box;
   transform-origin: center;
+  animation: jp-soft-pulse 2.2s ease-in-out infinite;
 }
 .jp-mizuhiki-bead-core {
   fill: var(--jp-vermilion);
@@ -350,6 +353,7 @@ body.world-jpn {
   width: 100%;
   height: 100%;
   background: linear-gradient(180deg, transparent, #f06052, #f2c978);
+  animation: jp-stem-flow 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 @keyframes jp-stem-flow {
   0% { transform: translateY(0%); }
@@ -677,6 +681,7 @@ body.world-jpn .map-point circle:first-child {
   fill: rgb(174 46 36 / .28);
   transform-box: fill-box;
   transform-origin: center;
+  animation: jp-soft-pulse 2.8s ease-in-out infinite;
 }
 body.world-jpn .map-point circle:last-child { fill: var(--jp-vermilion); }
 body.world-jpn .map-compass { fill: var(--jp-muted); stroke: var(--jp-muted); font-size: 10px; font-weight: 700; }
@@ -809,8 +814,7 @@ body.world-jpn .photo-gallery {
   opacity: 0;
   transition: transform .95s cubic-bezier(0.22, 1, 0.36, 1), opacity .75s ease;
 }
-.jp-reveal-in .jp-mask-inner,
-.jp-mask-wrap.is-revealed .jp-mask-inner {
+.jp-reveal-in .jp-mask-inner {
   transform: translate3d(0, 0, 0);
   opacity: 1;
 }
@@ -892,6 +896,7 @@ body.world-jpn #budaya .jp-chapter-col {
   inset: -6px;
   border-radius: 50%;
   border: 1.5px solid var(--jp-gold);
+  animation: jp-soft-pulse 2.2s ease-in-out infinite;
 }
 .jp-hotspot-pin:hover,
 .jp-hotspot-pin.is-active {
@@ -1263,122 +1268,7 @@ body.world-jpn .photo-in-story .photo-caption {
   .jp-door { min-height: 260px; flex: none !important; }
 }
 
-/* EDITORIAL ROUTE STRIP (Clean hairline rows, ZERO card boxes) */
-.jp-route-list {
-  margin-top: 18px;
-  border-top: 1px solid var(--jp-rule-strong);
-}
-.jp-route-item {
-  border-bottom: 1px solid var(--jp-rule);
-}
-.jp-route-trigger {
-  width: 100%;
-  padding: 14px 0;
-  border: 0;
-  background: transparent;
-  color: var(--jp-ink);
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  text-align: left;
-  cursor: pointer;
-}
-.jp-route-num {
-  font-size: .74rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  color: var(--jp-vermilion);
-  width: 28px;
-  flex-shrink: 0;
-}
-.jp-route-name {
-  flex: 1;
-  font-family: var(--display);
-  font-size: 1.42rem;
-  line-height: 1.1;
-}
-.jp-route-plus {
-  font-size: 1rem;
-  color: var(--jp-muted);
-  transition: transform .25s ease;
-}
-.jp-route-item.is-open .jp-route-plus {
-  transform: rotate(45deg);
-  color: var(--jp-vermilion);
-}
-.jp-route-panel {
-  padding: 0 0 16px 40px;
-  font-size: .9rem;
-  line-height: 1.62;
-  color: var(--jp-muted);
-  animation: jp-soft-in .32s ease;
-}
-.jp-route-panel small {
-  display: block;
-  margin-top: 6px;
-  font-size: .78rem;
-  color: var(--jp-vermilion);
-}
-
-/* AUTHENTIC VERTICAL WASHI OMIKUJI SLIP (Minimalist Japanese print aesthetic) */
-.jp-omikuji-strip {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid var(--jp-rule);
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-}
-.jp-omikuji-draw {
-  padding: 11px 18px;
-  border: 1.5px solid var(--jp-vermilion);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--jp-vermilion);
-  font: 700 .8rem / 1 var(--body);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color .2s ease, color .2s ease;
-}
-.jp-omikuji-draw:hover {
-  background: var(--jp-vermilion);
-  color: #fffaf0;
-}
-.jp-omikuji-slip {
-  flex: 1;
-  border-left: 2px solid var(--jp-vermilion);
-  padding-left: 16px;
-  animation: jp-soft-in .4s ease;
-}
-.jp-omikuji-slip-head {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 4px;
-}
-.jp-omikuji-slip-head strong {
-  font-family: var(--display);
-  font-size: 1.55rem;
-  font-weight: 400;
-  color: var(--jp-vermilion);
-}
-.jp-omikuji-slip-head span {
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--jp-ink);
-}
-.jp-omikuji-slip p {
-  font-size: .88rem;
-  line-height: 1.58;
-  color: var(--jp-muted);
-}
-
-/* TYPOGRAPHIC PHRASE STAGE + ARCHITECTURAL OJIGI STRIP */
+/* TYPOGRAPHIC PHRASE STAGE */
 body.world-jpn .phrase {
   width: 100%;
   margin: 0;
@@ -1437,134 +1327,6 @@ body.world-jpn .phrase-audio-btn:hover { transform: translateY(-1px); opacity: .
   transition: border-color .18s ease, color .18s ease;
 }
 .jp-slow-btn:hover { border-color: var(--jp-vermilion); color: var(--jp-vermilion); }
-
-.jp-phrase-ledger {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  border-bottom: 1px solid var(--jp-rule);
-}
-.jp-ledger-btn {
-  padding: 18px 18px 18px 0;
-  border: 0;
-  border-right: 1px solid var(--jp-rule);
-  background: transparent;
-  color: var(--jp-ink);
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  transition: color .18s ease;
-}
-.jp-ledger-btn:not(:first-child) { padding-left: 20px; }
-.jp-ledger-btn:last-child { border-right: 0; }
-.jp-ledger-btn:hover strong { color: var(--jp-vermilion); }
-.jp-ledger-btn strong { font-size: 1.15rem; font-weight: 600; transition: color .18s ease; }
-.jp-ledger-btn span { font-size: .8rem; color: var(--jp-muted); }
-
-/* Architectural 3-Column Ojigi Etiquette Strip (ZERO stick-figure!) */
-.jp-ojigi-strip {
-  margin-top: 8px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 3vw, 36px);
-  padding-top: 22px;
-  border-top: 1px solid var(--jp-rule);
-}
-.jp-ojigi-col {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.jp-ojigi-deg {
-  font-family: var(--display);
-  font-size: 2.3rem;
-  line-height: 1;
-  color: var(--jp-vermilion);
-}
-.jp-ojigi-col strong {
-  font-size: .84rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--jp-ink);
-}
-.jp-ojigi-col p {
-  font-size: .88rem;
-  line-height: 1.58;
-  color: var(--jp-muted);
-}
-
-/* MINIMALIST GOSHUIN COLOPHON (Stamped directly onto washi, ZERO dashed card) */
-.jp-colophon {
-  margin-top: 16px;
-  padding: clamp(32px, 5vw, 52px) 0;
-  border-top: 1px solid var(--jp-rule-strong);
-  border-bottom: 1px solid var(--jp-rule);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.jp-colophon-left {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-.jp-colophon-copy h3 {
-  margin: 0 0 4px;
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--jp-ink);
-}
-.jp-colophon-copy p {
-  margin: 0;
-  font-size: .88rem;
-  color: var(--jp-muted);
-}
-.jp-goshuin-mark {
-  position: relative;
-  width: 68px;
-  height: 68px;
-  border: 2px solid var(--jp-rule-strong);
-  border-radius: 4px;
-  display: grid;
-  place-items: center;
-  writing-mode: vertical-rl;
-  font-family: var(--display);
-  font-size: 1.45rem;
-  color: var(--jp-muted);
-  cursor: pointer;
-  background: transparent;
-  flex-shrink: 0;
-  transition: transform .4s cubic-bezier(0.22, 1, 0.36, 1), border-color .3s ease, color .3s ease;
-}
-.jp-goshuin-mark.is-inked {
-  border-color: var(--jp-vermilion);
-  color: var(--jp-vermilion);
-  transform: rotate(-5deg) scale(1.06);
-}
-.jp-goshuin-mark.is-stamping::after {
-  content: '';
-  position: absolute;
-  inset: -6px;
-  border: 2px solid var(--jp-vermilion);
-  border-radius: 6px;
-  animation: jp-stamp-burst .75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@keyframes jp-stamp-burst {
-  0% { opacity: .9; transform: scale(.85); }
-  100% { opacity: 0; transform: scale(1.75); }
-}
-.jp-colophon-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
 
 body.world-jpn .expedition-link {
   margin: 0;
@@ -1747,24 +1509,18 @@ body.world-jpn .footer a {
   .jp-hero-scroll-cue,
   .jp-lantern-glow { display: none !important; }
   .jp-facts-grid,
-  .jp-portal-grid,
   body.world-jpn .profile-sidebar,
   body.world-jpn .story-chapter,
   body.world-jpn #budaya.story-chapter,
-  body.world-jpn .phrase,
-  .jp-phrase-ledger,
-  .jp-ojigi-strip {
+  body.world-jpn .phrase {
     grid-template-columns: 1fr;
   }
-  .jp-fact-cell,
-  .jp-portal-card {
+  .jp-fact-cell {
     border-right: 0;
     border-bottom: 1px solid var(--jp-rule);
     padding: 18px 0 !important;
   }
   body.world-jpn .phrase-audio-row { grid-column: 1; grid-row: auto; }
-  .jp-ledger-btn { border-right: 0; border-bottom: 1px solid var(--jp-rule); padding: 14px 0 !important; }
-  .jp-omikuji-strip { flex-direction: column; }
   body.world-jpn .photo-supporting img { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 560px) {

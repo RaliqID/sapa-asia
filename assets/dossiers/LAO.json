@@ -1,0 +1,757 @@
+{
+  "schemaVersion": 1,
+  "id": "LAO",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Preply — Lao words for beginners",
+      "url": "https://preply.com/en/blog/lao-words/",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "Tourism Savannakhet — Be Informed and Respectful (Do's & Don'ts)",
+      "url": "https://www.tourismsavannakhet.org/_files/ugd/f826c8_5365600eba6e4ba6b05caae7f6b58b50.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional craft of Naga motif weaving in Lao communities",
+      "url": "https://ich.unesco.org/en/RL/traditional-craft-of-naga-motif-weaving-in-lao-communities-01973",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "UNESCO Intangible Cultural Heritage — Khaen music of the Lao people",
+      "url": "https://ich.unesco.org/en/RL/khaen-music-of-the-lao-people-01296",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "ASEAN 2024 · About Laos (Lao News Agency)",
+      "url": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "ASEAN 2024 · Travel in Laos (Lao News Agency)",
+      "url": "https://kpl.gov.la/asean2024/en/pages/travel.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "Cultural Atlas — Lao Culture: Etiquette",
+      "url": "https://theculturalatlas.org/lao-culture/lao-culture-etiquette",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "LAO-lo-01",
+      "script": "ສະບາຍດີ",
+      "reading": "sabaidee",
+      "meaning": "Halo, sapaan umum",
+      "useWhen": "Menyapa petugas, pemandu, atau penjual kapan saja.",
+      "lang": "lo",
+      "readingLang": "lo-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "ສະບາຍດີ ( sabaidee , hello / hi)"
+    },
+    {
+      "id": "LAO-lo-02",
+      "script": "ສະບາຍດີຕອນເຊົ້າ",
+      "reading": "sabaidee ton sao",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa warga atau pemandu pada pagi hari.",
+      "lang": "lo",
+      "readingLang": "lo-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "ສະບາຍດີຕອນເຊົ້າ ( sabaidee ton sao , good morning)"
+    },
+    {
+      "id": "LAO-lo-03",
+      "script": "ຂອບໃຈ",
+      "reading": "khop chai",
+      "meaning": "Terima kasih",
+      "useWhen": "Setelah dibantu atau menerima barang dari penjual.",
+      "lang": "lo",
+      "readingLang": "lo-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "ຂອບໃຈ ( khop chai , thank you)"
+    },
+    {
+      "id": "LAO-lo-04",
+      "script": "ຂໍໂທດ",
+      "reading": "kho thot",
+      "meaning": "Maaf, permisi",
+      "useWhen": "Saat menyela pembicaraan atau meminta maaf kecil.",
+      "lang": "lo",
+      "readingLang": "lo-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "ຂໍໂທດ ( kho thot , sorry / excuse me)"
+    },
+    {
+      "id": "LAO-lo-05",
+      "script": "ກະລຸນາ",
+      "reading": "karunaa",
+      "meaning": "Tolong, silakan",
+      "useWhen": "Menambahkan permintaan agar terdengar sopan.",
+      "lang": "lo",
+      "readingLang": "lo-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "ກະລຸນາ ( karunaa , please)"
+    },
+    {
+      "id": "LAO-lo-06",
+      "script": "ເທົ່າໃດ",
+      "reading": "thao dai",
+      "meaning": "Berapa harganya?",
+      "useWhen": "Menanyakan harga barang di pasar atau kios.",
+      "lang": "lo",
+      "readingLang": "lo-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "ເທົ່າໃດ ( thao dai , how much?)"
+    },
+    {
+      "id": "LAO-lo-07",
+      "script": "ຊ່ວຍແດ່",
+      "reading": "suay dae",
+      "meaning": "Tolong bantu saya",
+      "useWhen": "Meminta pertolongan saat bingung atau tersesat.",
+      "lang": "lo",
+      "readingLang": "lo-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "ຊ່ວຍແດ່ ( suay dae , could you help me?)"
+    },
+    {
+      "id": "LAO-lo-08",
+      "script": "ຂ້ອຍບໍ່ເຂົ້າໃຈ",
+      "reading": "khoi bor khao jai",
+      "meaning": "Saya tidak paham",
+      "useWhen": "Saat lawan bicara terlalu cepat atau sulit dimengerti.",
+      "lang": "lo",
+      "readingLang": "lo-Latn",
+      "register": "netral",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "ຂ້ອຍບໍ່ເຂົ້າໃຈ ( khoi bor khao jai , I don’t understand)"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "LAO.etq.01",
+      "situation": "Berjalan melewati orang yang sedang duduk, terutama orang yang lebih tua.",
+      "do": "Rendahkan badan sedikit saat melewati orang yang duduk, lalu beri sapaan singkat.",
+      "dont": "Berjalan tegak di depan orang yang lebih tua tanpa menunduk atau menyapa.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "It is polite to gently crouch down when walking past someone who is seated, especially older people."
+    },
+    {
+      "id": "LAO.etq.02",
+      "situation": "Bertemu biksu atau samanera di jalan atau di halaman kuil.",
+      "do": "Beri hormat dengan anggukan kepala dan jaga jarak yang sopan.",
+      "dont": "Menyodorkan tangan untuk bersalaman dengan biksu atau samanera.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Do not offer shake hands to monk and novice."
+    },
+    {
+      "id": "LAO.etq.03",
+      "situation": "Seorang perempuan ingin memberi sesuatu kepada biksu.",
+      "do": "Letakkan pemberian di meja atau kain agar diambil sendiri oleh biksu.",
+      "dont": "Duduk di samping biksu atau menyerahkan barang langsung ke tangannya.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Women should not sit next to or hand anything directly to Buddhist monks"
+    },
+    {
+      "id": "LAO.etq.04",
+      "situation": "Masuk ke tempat religious atau bangunan budaya yang penting.",
+      "do": "Kenakan pakaian yang menutup bahu dan lutut sebelum masuk.",
+      "dont": "Masuk dengan celana pendek atau rok pendek.",
+      "category": "pakaian",
+      "sourceId": "d2",
+      "sourceQuote": "Women in shorts or short skirts are required to put on a Lao skirt as a top layer before entering religious or culturally important places."
+    },
+    {
+      "id": "LAO.etq.05",
+      "situation": "Berjalan di desa atau di pusat kota.",
+      "do": "Berpakaian sopan dan tertutup sesuai kebiasaan warga setempat.",
+      "dont": "Memakai tank top atau bikini di desa maupun di kota.",
+      "category": "pakaian",
+      "sourceId": "d2",
+      "sourceQuote": "tank tops and bikinis are not appropriate attire to wear in villages or in town."
+    },
+    {
+      "id": "LAO.etq.06",
+      "situation": "Ingin memotret orang lain, terutama anak-anak.",
+      "do": "Minta izin lebih dulu sebelum mengarahkan kamera.",
+      "dont": "Memotret anak-anak atau orang asing tanpa bertanya.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Always ask before taking photographs of other people, especially children."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Luang Prabang",
+      "script": "Luang Prabang",
+      "reading": "Luang Prabang",
+      "meaning": "Kota warisan dunia di Laos utara",
+      "note": "Ditetapkan UNESCO sebagai kota warisan dunia.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Wat Xieng Thong",
+      "script": "Wat Xieng Thong",
+      "reading": "Wat Xieng Thong",
+      "meaning": "Kuil tua di Luang Prabang",
+      "note": "Salah satu kuil tua yang disebut halaman resmi ASEAN 2024.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Wat Phosi taram",
+      "script": "Wat Phosi taram",
+      "reading": "Wat Phosi taram",
+      "meaning": "Kuil tua di Luang Prabang",
+      "note": "Tercantum bersama Wat Xieng Thong di halaman wisata resmi.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Wat Visunarat",
+      "script": "Wat Visunarat",
+      "reading": "Wat Visunarat",
+      "meaning": "Kuil tua di Luang Prabang",
+      "note": "Bagian dari deretan kuil tua kota.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Palace Museum",
+      "script": "Palace Museum",
+      "reading": "Palace Museum",
+      "meaning": "Museum istana di Luang Prabang",
+      "note": "Disebut sebagai salah satu daya tarik kota.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "night market",
+      "script": "night market",
+      "reading": "night market",
+      "meaning": "Pasar malam di pusat kota",
+      "note": "Tempat latihan menyapa dan menanyakan harga.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Tat Kuang Si Waterfall",
+      "script": "Tat Kuang Si Waterfall",
+      "reading": "Tat Kuang Si Waterfall",
+      "meaning": "Air terjun di sekitar Luang Prabang",
+      "note": "Tujuan wisata alam yang disebut halaman wisata resmi.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Pak Ou Cave",
+      "script": "Pak Ou Cave",
+      "reading": "Pak Ou Cave",
+      "meaning": "Gua di sekitar Luang Prabang",
+      "note": "Tujuan wisata alam lain di sekitar kota.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Mekong",
+      "script": "Mekong",
+      "reading": "Mekong",
+      "meaning": "Sungai besar di Laos",
+      "note": "Disebut dalam catatan tentang jembatan persahabatan Laos-Thailand.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Naga",
+      "script": "Naga",
+      "reading": "Naga",
+      "meaning": "Makhluk mitos berbentuk ular di sungai",
+      "note": "Dipercaya sebagai leluhur yang menjaga orang Lao.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "khaen",
+      "script": "khaen",
+      "reading": "khaen",
+      "meaning": "Instrumen musik tiup bambu Lao",
+      "note": "Terdaftar di UNESCO pada 2017.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "sabaidee",
+      "script": "ສະບາຍດີ",
+      "reading": "sabaidee",
+      "meaning": "Sapaan halo dalam bahasa Lao",
+      "note": "Bisa dipakai kapan saja sepanjang hari.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "khop chai",
+      "script": "ຂອບໃຈ",
+      "reading": "khop chai",
+      "meaning": "Ucapan terima kasih",
+      "note": "Dipakai setelah dibantu atau menerima sesuatu.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "thao dai",
+      "script": "ເທົ່າໃດ",
+      "reading": "thao dai",
+      "meaning": "Pertanyaan berapa harganya",
+      "note": "Dipakai saat menawar di pasar.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "kho thot",
+      "script": "ຂໍໂທດ",
+      "reading": "kho thot",
+      "meaning": "Maaf atau permisi",
+      "note": "Dipakai saat menyela atau meminta maaf.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "kip",
+      "script": "ກີບ",
+      "reading": "kip",
+      "meaning": "Mata uang resmi Laos",
+      "note": "Disebut dalam daftar kosakata pasar.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "LAO.listen.01",
+        "script": "ສະບາຍດີ",
+        "reading": "sabaidee",
+        "meaning": "Halo, sapaan umum",
+        "lang": "lo-LA",
+        "prompt": "Ungkapan mana yang berarti halo dan bisa dipakai kapan saja?",
+        "options": [
+          { "id": "a", "text": "ສະບາຍດີ", "reading": "sabaidee" },
+          { "id": "b", "text": "ຂອບໃຈ", "reading": "khop chai" }
+        ],
+        "correctId": "a",
+        "feedback": "Benar. Sumber memasangkan ສະບາຍດີ dengan hello atau hi.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LAO.listen.02",
+        "script": "ສະບາຍດີຕອນເຊົ້າ",
+        "reading": "sabaidee ton sao",
+        "meaning": "Selamat pagi",
+        "lang": "lo-LA",
+        "prompt": "Ungkapan mana yang dipakai untuk menyapa pada pagi hari?",
+        "options": [
+          { "id": "a", "text": "ລາກ່ອນ", "reading": "laa kon" },
+          { "id": "b", "text": "ສະບາຍດີຕອນເຊົ້າ", "reading": "sabaidee ton sao" }
+        ],
+        "correctId": "b",
+        "feedback": "Benar. Sumber memasangkan sabaidee ton sao dengan good morning.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LAO.listen.03",
+        "script": "ຂອບໃຈ",
+        "reading": "khop chai",
+        "meaning": "Terima kasih",
+        "lang": "lo-LA",
+        "prompt": "Ungkapan mana yang diucapkan setelah menerima bantuan?",
+        "options": [
+          { "id": "a", "text": "ຂອບໃຈ", "reading": "khop chai" },
+          { "id": "b", "text": "ຂໍໂທດ", "reading": "kho thot" }
+        ],
+        "correctId": "a",
+        "feedback": "Benar. Sumber memasangkan ຂອບໃຈ dengan thank you.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LAO.listen.04",
+        "script": "ຂໍໂທດ",
+        "reading": "kho thot",
+        "meaning": "Maaf, permisi",
+        "lang": "lo-LA",
+        "prompt": "Ungkapan mana untuk meminta maaf atau permisi?",
+        "options": [
+          { "id": "a", "text": "ກະລຸນາ", "reading": "karunaa" },
+          { "id": "b", "text": "ຂໍໂທດ", "reading": "kho thot" }
+        ],
+        "correctId": "b",
+        "feedback": "Benar. Sumber memasangkan ຂໍໂທດ dengan sorry atau excuse me.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LAO.listen.05",
+        "script": "ກະລຸນາ",
+        "reading": "karunaa",
+        "meaning": "Tolong, silakan",
+        "lang": "lo-LA",
+        "prompt": "Kata mana yang ditambahkan agar permintaan terdengar sopan?",
+        "options": [
+          { "id": "a", "text": "ກະລຸນາ", "reading": "karunaa" },
+          { "id": "b", "text": "ເທົ່າໃດ", "reading": "thao dai" }
+        ],
+        "correctId": "a",
+        "feedback": "Benar. Sumber memasangkan ກະລຸນາ dengan please.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LAO.listen.06",
+        "script": "ເທົ່າໃດ",
+        "reading": "thao dai",
+        "meaning": "Berapa harganya?",
+        "lang": "lo-LA",
+        "prompt": "Ungkapan mana untuk menanyakan harga di pasar?",
+        "options": [
+          { "id": "a", "text": "ຂ້ອຍບໍ່ເຂົ້າໃຈ", "reading": "khoi bor khao jai" },
+          { "id": "b", "text": "ເທົ່າໃດ", "reading": "thao dai" }
+        ],
+        "correctId": "b",
+        "feedback": "Benar. Sumber memasangkan ເທົ່າໃດ dengan how much.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LAO.listen.07",
+        "script": "ຊ່ວຍແດ່",
+        "reading": "suay dae",
+        "meaning": "Tolong bantu saya",
+        "lang": "lo-LA",
+        "prompt": "Ungkapan mana untuk meminta pertolongan?",
+        "options": [
+          { "id": "a", "text": "ຊ່ວຍແດ່", "reading": "suay dae" },
+          { "id": "b", "text": "ສະບາຍດີ", "reading": "sabaidee" }
+        ],
+        "correctId": "a",
+        "feedback": "Benar. Sumber memasangkan ຊ່ວຍແດ່ dengan could you help me.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LAO.listen.08",
+        "script": "ຂ້ອຍບໍ່ເຂົ້າໃຈ",
+        "reading": "khoi bor khao jai",
+        "meaning": "Saya tidak paham",
+        "lang": "lo-LA",
+        "prompt": "Ungkapan mana yang dipakai saat tidak memahami ucapan lawan bicara?",
+        "options": [
+          { "id": "a", "text": "ຂອບໃຈ", "reading": "khop chai" },
+          { "id": "b", "text": "ຂ້ອຍບໍ່ເຂົ້າໃຈ", "reading": "khoi bor khao jai" }
+        ],
+        "correctId": "b",
+        "feedback": "Benar. Sumber memasangkan ungkapan ini dengan I don’t understand.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "LAO.build.01",
+        "meaning": "Halo, terima kasih banyak",
+        "speakText": "ສະບາຍດີ, ຂອບໃຈຫຼາຍ",
+        "speakLang": "lo-LA",
+        "answerOrder": ["ສະບາຍດີ,", "ຂອບໃຈ", "ຫຼາຍ"],
+        "tiles": [
+          { "id": "LAO.build.01.t1", "text": "ຂອບໃຈ", "gloss": "terima kasih" },
+          { "id": "LAO.build.01.t2", "text": "ຫຼາຍ", "gloss": "sangat, banyak" },
+          { "id": "LAO.build.01.t3", "text": "ສະບາຍດີ,", "gloss": "halo," }
+        ]
+      },
+      {
+        "id": "LAO.build.02",
+        "meaning": "Saya tidak paham",
+        "speakText": "ຂ້ອຍ ບໍ່ ເຂົ້າໃຈ",
+        "speakLang": "lo-LA",
+        "answerOrder": ["ຂ້ອຍ", "ບໍ່", "ເຂົ້າໃຈ"],
+        "tiles": [
+          { "id": "LAO.build.02.t1", "text": "ບໍ່", "gloss": "tidak" },
+          { "id": "LAO.build.02.t2", "text": "ເຂົ້າໃຈ", "gloss": "paham, mengerti" },
+          { "id": "LAO.build.02.t3", "text": "ຂ້ອຍ", "gloss": "saya" }
+        ]
+      },
+      {
+        "id": "LAO.build.03",
+        "meaning": "Maaf, saya tidak paham",
+        "speakText": "ຂໍໂທດ, ຂ້ອຍ ບໍ່ ເຂົ້າໃຈ",
+        "speakLang": "lo-LA",
+        "answerOrder": ["ຂໍໂທດ,", "ຂ້ອຍ", "ບໍ່", "ເຂົ້າໃຈ"],
+        "tiles": [
+          { "id": "LAO.build.03.t1", "text": "ບໍ່", "gloss": "tidak" },
+          { "id": "LAO.build.03.t2", "text": "ຂໍໂທດ,", "gloss": "maaf," },
+          { "id": "LAO.build.03.t3", "text": "ເຂົ້າໃຈ", "gloss": "paham" },
+          { "id": "LAO.build.03.t4", "text": "ຂ້ອຍ", "gloss": "saya" }
+        ]
+      },
+      {
+        "id": "LAO.build.04",
+        "meaning": "Halo, saya tidak paham",
+        "speakText": "ສະບາຍດີ, ຂ້ອຍ ບໍ່ ເຂົ້າໃຈ",
+        "speakLang": "lo-LA",
+        "answerOrder": ["ສະບາຍດີ,", "ຂ້ອຍ", "ບໍ່", "ເຂົ້າໃຈ"],
+        "tiles": [
+          { "id": "LAO.build.04.t1", "text": "ເຂົ້າໃຈ", "gloss": "paham" },
+          { "id": "LAO.build.04.t2", "text": "ສະບາຍດີ,", "gloss": "halo," },
+          { "id": "LAO.build.04.t3", "text": "ບໍ່", "gloss": "tidak" },
+          { "id": "LAO.build.04.t4", "text": "ຂ້ອຍ", "gloss": "saya" }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "LAO.dlg.01",
+        "setting": "Kios kain di pasar malam Luang Prabang",
+        "npcName": "Penjaga Kios Tenun",
+        "lead": "Sapa penjaga kios dengan sabaidee, lalu tanyakan harga kain motif Naga.",
+        "turns": [
+          {
+            "npcLine": "Sabaidee! Silakan lihat kain yang digelar di depan.",
+            "hint": "Balas sapaan dengan sabaidee sebelum bertanya.",
+            "choices": [
+              {
+                "label": "“Sabaidee. Saya lihat kain motif Naga ini, boleh?”",
+                "correct": true,
+                "npcReply": "Silakan. Motif Naga ini ditenun dengan tangan memakai alat kayu."
+              },
+              {
+                "label": "“Thao dai?” tanpa menyapa.",
+                "correct": false,
+                "npcReply": "Balas dulu dengan sabaidee, baru tanyakan harga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Kain ini ditenun dari katun dan sutra, dikerjakan beberapa hari.",
+            "hint": "Tanyakan harga dengan sopan.",
+            "choices": [
+              {
+                "label": "“Khop chai. Thao dai kain ini?”",
+                "correct": true,
+                "npcReply": "Harganya tertera di label kain. Mau lihat warna lain?"
+              },
+              {
+                "label": "“Khoi bor khao jai.” lalu diam.",
+                "correct": false,
+                "npcReply": "Jika paham, tanyakan harganya dengan thao dai."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ada lagi yang ingin ditanyakan?",
+            "hint": "Tutup percakapan dengan ucapan terima kasih.",
+            "choices": [
+              {
+                "label": "“Khop chai. Saya akan mempertimbangkannya.”",
+                "correct": true,
+                "npcReply": "Khop chai, silakan kembali lagi."
+              },
+              {
+                "label": "Pergi tanpa berkata apa-apa.",
+                "correct": false,
+                "npcReply": "Tutup percakapan dengan khop chai agar sopan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "LAO.dlg.02",
+        "setting": "Gerbang Wat Xieng Thong, Luang Prabang",
+        "npcName": "Petugas Tiket Kuil",
+        "lead": "Sapa petugas, tanyakan harga tiket, lalu berterima kasih.",
+        "turns": [
+          {
+            "npcLine": "Sabaidee, selamat mengunjungi Wat Xieng Thong.",
+            "hint": "Mulai dengan sapaan sabaidee dan permisi.",
+            "choices": [
+              {
+                "label": "“Sabaidee, kho thot. Thao dai tiket masuknya?”",
+                "correct": true,
+                "npcReply": "Harga tiket tertera di papan dekat loket."
+              },
+              {
+                "label": "“Saya mau masuk saja.”",
+                "correct": false,
+                "npcReply": "Awali dengan sabaidee dan kho thot, lalu tanyakan harga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Petugas menunjuk papan harga di samping loket.",
+            "hint": "Tunjukkan bahwa kamu memahami, lalu beri terima kasih.",
+            "choices": [
+              {
+                "label": "“Khao jai. Khop chai.”",
+                "correct": true,
+                "npcReply": "Silakan masuk lewat pintu samping."
+              },
+              {
+                "label": "“Suay dae!” sambil menunjuk papan.",
+                "correct": false,
+                "npcReply": "Jika sudah paham harga, cukup ucapkan khao jai lalu khop chai."
+              }
+            ]
+          },
+          {
+            "npcLine": "Petugas mengingatkan untuk melepas alas kaki di depan aula.",
+            "hint": "Jawab dengan sopan, lalu berterima kasih.",
+            "choices": [
+              {
+                "label": "“Khop chai atas informasinya.”",
+                "correct": true,
+                "npcReply": "Sabaidee, selamat menikmati kuil."
+              },
+              {
+                "label": "Masuk sambil memakai sandal.",
+                "correct": false,
+                "npcReply": "Patuhi arahan petugas, lalu ucapkan khop chai."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": ["Gerbang Wat Xieng Thong", "Pasar malam Luang Prabang", "Bukit Phou Si"],
+      "steps": [
+        {
+          "id": "LAO.route.01",
+          "prompt": "Pos 1 · Nara tiba di gerbang Wat Xieng Thong. Apa langkah terbaik?",
+          "choices": [
+            {
+              "label": "Menyapa petugas dengan “Sabaidee” lalu bertanya harga tiket dengan “Thao dai?”",
+              "correct": true,
+              "reply": "Petugas menyebut harga tiket dan arah loket."
+            },
+            {
+              "label": "Langsung masuk tanpa menyapa petugas.",
+              "correct": false,
+              "reply": "Sapa dulu dengan sabaidee agar terdengar sopan."
+            }
+          ]
+        },
+        {
+          "id": "LAO.route.02",
+          "prompt": "Pos 2 · Nara hendak melepas sepatu sebelum masuk aula kuil. Apa yang perlu dikatakan?",
+          "choices": [
+            {
+              "label": "“Kho thot” untuk meminta izin melewati jemaah.",
+              "correct": true,
+              "reply": "Jemaah mengangguk dan memberi ruang."
+            },
+            {
+              "label": "“Khop chai” sambil menunjuk jemaah.",
+              "correct": false,
+              "reply": "Gunakan kho thot saat meminta izin lewat."
+            }
+          ]
+        },
+        {
+          "id": "LAO.route.03",
+          "prompt": "Pos 3 · Di kios pasar malam, Nara ingin tahu harga kain. Apa ucapannya?",
+          "choices": [
+            {
+              "label": "“Sabaidee. Thao dai kain ini?”",
+              "correct": true,
+              "reply": "Penjaga kios menyebut harga kain."
+            },
+            {
+              "label": "“Khoi bor khao jai” sambil menunjuk.",
+              "correct": false,
+              "reply": "Untuk menanyakan harga, pakai thao dai."
+            }
+          ]
+        },
+        {
+          "id": "LAO.route.04",
+          "prompt": "Pos 4 · Nara naik ke bukit Phou Si dan ingin bertanya jalan pulang. Apa yang dikatakan?",
+          "choices": [
+            {
+              "label": "“Kho thot, suay dae.” lalu bertanya arah.",
+              "correct": true,
+              "reply": "Warga setempat menunjukkan jalur turun menuju sungai."
+            },
+            {
+              "label": "Langsung berjalan menebak arah.",
+              "correct": false,
+              "reply": "Minta bantuan dengan suay dae sebelum memilih jalan."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "ລາວ",
+      "title": "Laos",
+      "city": "Luang Prabang",
+      "badge": "Laos · Luang Prabang"
+    }
+  },
+  "review": {
+    "items": [
+      { "itemId": "LAO.rev.01", "skill": "recall", "difficulty": 1, "chapter": "tempat", "refId": "Luang Prabang" },
+      { "itemId": "LAO.rev.02", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Wat Xieng Thong" },
+      { "itemId": "LAO.rev.03", "skill": "recognition", "difficulty": 1, "chapter": "tempat", "refId": "Palace Museum" },
+      { "itemId": "LAO.rev.04", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "night market" },
+      { "itemId": "LAO.rev.05", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Tat Kuang Si Waterfall" },
+      { "itemId": "LAO.rev.06", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "Pak Ou Cave" },
+      { "itemId": "LAO.rev.07", "skill": "recognition", "difficulty": 1, "chapter": "tempat", "refId": "Wat Visunarat" },
+      { "itemId": "LAO.rev.08", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "Naga" },
+      { "itemId": "LAO.rev.09", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "khaen" },
+      { "itemId": "LAO.rev.10", "skill": "recall", "difficulty": 2, "chapter": "budaya", "refId": "Naga" },
+      { "itemId": "LAO.rev.11", "skill": "recognition", "difficulty": 2, "chapter": "budaya", "refId": "Wat Phosi taram" },
+      { "itemId": "LAO.rev.12", "skill": "production", "difficulty": 3, "chapter": "budaya", "refId": "khaen" },
+      { "itemId": "LAO.rev.13", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "LAO-lo-01" },
+      { "itemId": "LAO.rev.14", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "LAO-lo-02" },
+      { "itemId": "LAO.rev.15", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "LAO-lo-03" },
+      { "itemId": "LAO.rev.16", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "LAO-lo-04" },
+      { "itemId": "LAO.rev.17", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "LAO-lo-05" },
+      { "itemId": "LAO.rev.18", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "LAO-lo-06" },
+      { "itemId": "LAO.rev.19", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "LAO-lo-07" },
+      { "itemId": "LAO.rev.20", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "LAO-lo-08" },
+      { "itemId": "LAO.rev.21", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "sabaidee" },
+      { "itemId": "LAO.rev.22", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "khop chai" },
+      { "itemId": "LAO.rev.23", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "thao dai" },
+      { "itemId": "LAO.rev.24", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "kip" }
+    ]
+  }
+}

@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "KGZ",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Peace Corps Kyrgyz Republic — Basic Kyrgyz Lessons",
+      "url": "https://files.peacecorps.gov/multimedia/audio/languagelessons/kyrgyzrepublic/KY_Kyrgyz_Language_Lessons.pdf#page=4",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Sulaiman-Too Sacred Mountain",
+      "url": "https://whc.unesco.org/en/list/1230/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Ala-Kiyiz and Shyrdak Felt Carpets",
+      "url": "https://ich.unesco.org/doc/src/2003_Convention-USL-2012%2B2013-EN.pdf#page=40",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Kyrgyz Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Kyrgyz_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "eGov Kyrgyz Republic",
+      "url": "https://egov.kg/en/about-country",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Kyrgyzstan",
+      "url": "https://data.un.org/legacy/en/iso/kg.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "KGZ-ky-01",
+      "script": "Саламатсызбы?",
+      "reading": "Salamatsyzby?",
+      "meaning": "Halo, dalam bentuk sopan",
+      "useWhen": "Menyapa orang yang lebih tua atau membuka percakapan di bazar.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Саламатсызбы? (Salamatsyzby?) = Polite hello."
+    },
+    {
+      "id": "KGZ-ky-02",
+      "script": "Кутмандуу таң!",
+      "reading": "Kutmanduu tang!",
+      "meaning": "Selamat pagi!",
+      "useWhen": "Menyapa tuan rumah atau pemandu pada pagi hari.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Кутмандуу таң! = Good morning!"
+    },
+    {
+      "id": "KGZ-ky-03",
+      "script": "Рахмат",
+      "reading": "Rakhmat",
+      "meaning": "Terima kasih",
+      "useWhen": "Mengucapkan terima kasih setelah dibantu atau disuguhi teh.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Рахмат (Rakhmat) = Thank you."
+    },
+    {
+      "id": "KGZ-ky-04",
+      "script": "Кечиресиз",
+      "reading": "Kechiresiz",
+      "meaning": "Permisi atau maaf",
+      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Кечиресиз (Kechiresiz) = Excuse me / Sorry."
+    },
+    {
+      "id": "KGZ-ky-05",
+      "script": "Базар кайда?",
+      "reading": "Bazar kayda?",
+      "meaning": "Di mana bazar?",
+      "useWhen": "Menanyakan jalan menuju Bazar Jayma atau lokasi tujuan.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Кайда? (Kayda?) = Where?"
+    },
+    {
+      "id": "KGZ-ky-06",
+      "script": "Бул канча турат?",
+      "reading": "Bul kancha turat?",
+      "meaning": "Berapa harga ini?",
+      "useWhen": "Menanyakan harga kerajinan shyrdak atau makanan di pasar.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "Бул канча турат? = How much does this cost?"
+    },
+    {
+      "id": "KGZ-ky-07",
+      "script": "Жардам бериңиз!",
+      "reading": "Jardam beringiz!",
+      "meaning": "Tolong bantu saya!",
+      "useWhen": "Meminta pertolongan segera dalam kondisi mendesak.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Жардам бериңиз! = Please help!"
+    },
+    {
+      "id": "KGZ-ky-08",
+      "script": "Жакшы калыңыз",
+      "reading": "Jakshy kalyngyz",
+      "meaning": "Selamat tinggal (sopan)",
+      "useWhen": "Berpamitan kepada tuan rumah yang tetap tinggal.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Жакшы калыңыз = Goodbye (stay well)."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "KGZ-etq-01",
+      "situation": "Bertamu ke rumah atau tenda boz uy (yurt)",
+      "do": "Lepaskan sepatu di pintu masuk dan terima mangkuk teh hangat yang diisi setengah sebagai tanda perhatian tuan rumah.",
+      "dont": "Heran atau mengeluh bila cangkir teh diisi tidak penuh karena tuan rumah sengaja menuang ulang agar tetap panas.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Tea is poured in small amounts so hosts can continually refill it warm for honoured guests."
+    },
+    {
+      "id": "KGZ-etq-02",
+      "situation": "Menyapa orang tua di bazar atau desa",
+      "do": "Buka dengan “Salamatsyzby?” dan gunakan tangan kanan atau kedua tangan saat berjabat tangan.",
+      "dont": "Menyapa orang yang jauh lebih tua dengan panggilan santai tanpa hormat.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Use Salamatsyzby? when greeting elders respectfully."
+    },
+    {
+      "id": "KGZ-etq-03",
+      "situation": "Menyantap roti pipih (nan) di meja makan",
+      "do": "Sobek roti dengan tangan dan letakkan bagian atasnya menghadap ke atas.",
+      "dont": "Menaruh roti di lantai atau membuang remah roti sembarangan.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Flatbread (nan) is torn by hand and treated with deep respect at Kyrgyz tables."
+    },
+    {
+      "id": "KGZ-etq-04",
+      "situation": "Mendaki dan mengunjungi situs Sulaiman-Too",
+      "do": "Berpakaian sopan, berjalan di jalur batu resmi, dan jaga kebersihan di sekitar masjid serta petroglif.",
+      "dont": "Menggores batu atau memotret peziarah yang sedang berdoa dari jarak terlalu dekat.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Respect sacred paths, rock carvings, and worshippers on Sulaiman-Too."
+    },
+    {
+      "id": "KGZ-etq-05",
+      "situation": "Melihat perajin membuat karpet shyrdak",
+      "do": "Minta izin sebelum memotret proses menjahit dan hargai waktu pengerjaan tangan mereka.",
+      "dont": "Menginjak karpet felt yang sedang digelar untuk dijahit memakai sepatu luar.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Ask permission before photographing shyrdak craftswomen and keep shoes off felt carpets."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Sulaiman-Too",
+      "script": "Сулайман-Тоо",
+      "reading": "Su-lai-man Too",
+      "meaning": "Gunung batu kapur suci di tengah Kota Osh warisan UNESCO",
+      "note": "Menjadi penanda jalur kafilah Lembah Fergana.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Lembah Fergana",
+      "script": "Фергана өрөөнү",
+      "reading": "Fer-ga-na",
+      "meaning": "Lembah subur persimpangan jalur perdagangan Asia Tengah",
+      "note": "Terlihat luas dari puncak Sulaiman-Too.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Bazar Jayma",
+      "script": "Жайма базар",
+      "reading": "Jay-ma ba-zar",
+      "meaning": "Pasar tradisional panjang di tepi sungai Kota Osh",
+      "note": "Salah satu pasar Jalur Sutra tertua yang masih aktif.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Shyrdak",
+      "script": "Шырдак",
+      "reading": "Shyr-dak",
+      "meaning": "Karpet wol felt mosaik dijahit tangan khas Kirgizstan",
+      "note": "Masuk daftar Warisan Budaya Takbenda UNESCO 2012.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Ala-kiyiz",
+      "script": "Ала-кийиз",
+      "reading": "A-la ki-yiz",
+      "meaning": "Karpet wol felt bermotif tekan warna yang dicampur basah",
+      "note": "Pasangan tradisi kerajinan wol bersama shyrdak.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Boz uy",
+      "script": "Боз үй",
+      "reading": "Boz uy",
+      "meaning": "Tenda bundar berkerangka kayu dan lapisan wol hunian Kirgiz",
+      "note": "Bagian dalam lantainya dilapisi karpet shyrdak hangat.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Petroglif",
+      "script": "Петроглифтер",
+      "reading": "Pe-tro-glif",
+      "meaning": "Ukiran gambar kuno pada permukaan batu di lereng Sulaiman-Too",
+      "note": "Merekam jejak manusia, hewan, dan simbol matahari kuno.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Som",
+      "script": "Сом",
+      "reading": "Som",
+      "meaning": "Satuan mata uang resmi Republik Kirgiz berkode KGS",
+      "note": "Tercatat dalam profil statistik UNdata.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Salamatsyzby",
+      "script": "Саламатсызбы?",
+      "reading": "Sa-la-mat-syz-by",
+      "meaning": "Sapaan sopan bahasa Kirgiz kepada orang lebih tua",
+      "note": "Biasa dijawab dengan Salamatchylyk.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Rakhmat",
+      "script": "Рахмат",
+      "reading": "Rakh-mat",
+      "meaning": "Ucapan terima kasih dalam bahasa Kirgiz",
+      "note": "Chong rakhmat berarti terima kasih banyak.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Nan",
+      "script": "Нан",
+      "reading": "Nan",
+      "meaning": "Roti pipih panggang yang sangat dihormati di meja makan",
+      "note": "Disobek dengan tangan dan dibagi bersama seluruh tamu.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Kechiresiz",
+      "script": "Кечиресиз",
+      "reading": "Ke-chi-re-siz",
+      "meaning": "Kata sopan untuk permisi atau meminta maaf",
+      "note": "Diucapkan sebelum menanyakan lokasi atau harga.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "KGZ.listen.01",
+        "script": "Саламатсызбы?",
+        "reading": "Salamatsyzby?",
+        "meaning": "Halo, dalam bentuk sopan",
+        "lang": "ky-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Halo, dalam bentuk sopan” (Menyapa orang yang lebih tua atau membuka percakapan di bazar)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Саламатсызбы?",
+            "reading": "Salamatsyzby?"
+          },
+          {
+            "id": "b",
+            "text": "Кутмандуу таң!",
+            "reading": "Kutmanduu tang!"
+          },
+          {
+            "id": "c",
+            "text": "Рахмат",
+            "reading": "Rakhmat"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Salamatsyzby?” berarti “Halo, dalam bentuk sopan” dan dipakai saat menyapa orang yang lebih tua atau membuka percakapan di bazar.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KGZ.listen.02",
+        "script": "Кутмандуу таң!",
+        "reading": "Kutmanduu tang!",
+        "meaning": "Selamat pagi!",
+        "lang": "ky-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Selamat pagi!” (Menyapa tuan rumah atau pemandu pada pagi hari)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Рахмат",
+            "reading": "Rakhmat"
+          },
+          {
+            "id": "c",
+            "text": "Кечиресиз",
+            "reading": "Kechiresiz"
+          },
+          {
+            "id": "a",
+            "text": "Кутмандуу таң!",
+            "reading": "Kutmanduu tang!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Kutmanduu tang!” berarti “Selamat pagi!” dan dipakai saat menyapa tuan rumah atau pemandu pada pagi hari.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KGZ.listen.03",
+        "script": "Рахмат",
+        "reading": "Rakhmat",
+        "meaning": "Terima kasih",
+        "lang": "ky-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih setelah dibantu atau disuguhi teh)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Базар кайда?",
+            "reading": "Bazar kayda?"
+          },
+          {
+            "id": "a",
+            "text": "Рахмат",
+            "reading": "Rakhmat"
+          },
+          {
+            "id": "b",
+            "text": "Кечиресиз",
+            "reading": "Kechiresiz"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Rakhmat” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih setelah dibantu atau disuguhi teh.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KGZ.listen.04",
+        "script": "Кечиресиз",
+        "reading": "Kechiresiz",
+        "meaning": "Permisi atau maaf",
+        "lang": "ky-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Кечиресиз",
+            "reading": "Kechiresiz"
+          },
+          {
+            "id": "b",
+            "text": "Базар кайда?",
+            "reading": "Bazar kayda?"
+          },
+          {
+            "id": "c",
+            "text": "Бул канча турат?",
+            "reading": "Bul kancha turat?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Kechiresiz” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KGZ.listen.05",
+        "script": "Базар кайда?",
+        "reading": "Bazar kayda?",
+        "meaning": "Di mana bazar?",
+        "lang": "ky-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Di mana bazar?” (Menanyakan jalan menuju Bazar Jayma atau lokasi tujuan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Бул канча турат?",
+            "reading": "Bul kancha turat?"
+          },
+          {
+            "id": "c",
+            "text": "Жардам бериңиз!",
+            "reading": "Jardam beringiz!"
+          },
+          {
+            "id": "a",
+            "text": "Базар кайда?",
+            "reading": "Bazar kayda?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bazar kayda?” berarti “Di mana bazar?” dan dipakai saat menanyakan jalan menuju Bazar Jayma atau lokasi tujuan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KGZ.listen.06",
+        "script": "Бул канча турат?",
+        "reading": "Bul kancha turat?",
+        "meaning": "Berapa harga ini?",
+        "lang": "ky-Cyrl",
+        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga kerajinan shyrdak atau makanan di pasar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Жакшы калыңыз",
+            "reading": "Jakshy kalyngyz"
+          },
+          {
+            "id": "a",
+            "text": "Бул канча турат?",
+            "reading": "Bul kancha turat?"
+          },
+          {
+            "id": "b",
+            "text": "Жардам бериңиз!",
+            "reading": "Jardam beringiz!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Tepat. “Bul kancha turat?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga kerajinan shyrdak atau makanan di pasar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "KGZ.build.01",
+        "meaning": "Halo sopan, terima kasih banyak",
+        "speakText": "Саламатсызбы? Чоң рахмат",
+        "speakLang": "ky-KG",
+        "answerOrder": [
+          "Саламатсызбы?",
+          "Чоң",
+          "рахмат"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "рахмат",
+            "gloss": "terima kasih"
+          },
+          {
+            "id": "t2",
+            "text": "Саламатсызбы?",
+            "gloss": "Halo (sopan)"
+          },
+          {
+            "id": "t3",
+            "text": "Чоң",
+            "gloss": "banyak"
+          }
+        ]
+      },
+      {
+        "id": "KGZ.build.02",
+        "meaning": "Berapa harga ini?",
+        "speakText": "Бул канча турат?",
+        "speakLang": "ky-KG",
+        "answerOrder": [
+          "Бул",
+          "канча",
+          "турат?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "турат?",
+            "gloss": "berharga?"
+          },
+          {
+            "id": "t2",
+            "text": "Бул",
+            "gloss": "ini"
+          },
+          {
+            "id": "t3",
+            "text": "канча",
+            "gloss": "berapa"
+          }
+        ]
+      },
+      {
+        "id": "KGZ.build.03",
+        "meaning": "Permisi, di mana bazar?",
+        "speakText": "Кечиресиз, базар кайда?",
+        "speakLang": "ky-KG",
+        "answerOrder": [
+          "Кечиресиз,",
+          "базар",
+          "кайда?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "кайда?",
+            "gloss": "di mana?"
+          },
+          {
+            "id": "t2",
+            "text": "Кечиресиз,",
+            "gloss": "Permisi,"
+          },
+          {
+            "id": "t3",
+            "text": "базар",
+            "gloss": "bazar"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "KGZ.dlg.01",
+        "setting": "Lorong Bazar Jayma, Osh",
+        "npcName": "Pedagang Karpet Shyrdak",
+        "lead": "Sapa pedagang di Bazar Jayma dan tanyakan harga alas wol shyrdak kecil.",
+        "turns": [
+          {
+            "npcLine": "Salamatsyzby! Mari lihat karpet felt shyrdak buatan desa Aksy.",
+            "hint": "Balas salam sopan bahasa Kirgiz.",
+            "choices": [
+              {
+                "label": "“Salamatsyzby! Pola warna merah dan birunya indah sekali.”",
+                "correct": true,
+                "npcReply": "Salamatchylyk! Semua dijahit tangan dari dua lapis wol domba."
+              },
+              {
+                "label": "Menginjak karpet yang terhampar dengan sepatu kotor.",
+                "correct": false,
+                "npcReply": "Hati-hati, jaga karpet wol tetap bersih dari alas kaki luar."
+              }
+            ]
+          },
+          {
+            "npcLine": "Alas duduk shyrdak ini hangat sekali untuk musim dingin.",
+            "hint": "Tanyakan harganya memakai frasa Kirgiz.",
+            "choices": [
+              {
+                "label": "“Kechiresiz, bul kancha turat?”",
+                "correct": true,
+                "npcReply": "Seribu dua ratus som Kirgizstan saja."
+              },
+              {
+                "label": "“Bazar kayda?”",
+                "correct": false,
+                "npcReply": "Kamu sudah di bazar; gunakan “Bul kancha turat?” untuk bertanya harga."
+              }
+            ]
+          },
+          {
+            "npcLine": "Ini bungkusannya, terima kasih sudah mampir.",
+            "hint": "Ucapkan terima kasih dan pamit sopan.",
+            "choices": [
+              {
+                "label": "“Chong rakhmat! Jakshy kalyngyz!”",
+                "correct": true,
+                "npcReply": "Jakshy baryngyz! Selamat melanjutkan perjalanan ke Sulaiman-Too."
+              },
+              {
+                "label": "“Jardam beringiz!”",
+                "correct": false,
+                "npcReply": "Gunakan “Rakhmat” dan “Jakshy kalyngyz” saat berterima kasih dan berpamitan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "KGZ.dlg.02",
+        "setting": "Pintu jalur pendakian Sulaiman-Too, Osh",
+        "npcName": "Penjaga Museum Sulaiman-Too",
+        "lead": "Tanyakan rute ke puncak Sulaiman-Too dan bazar terdekat dengan sopan.",
+        "turns": [
+          {
+            "npcLine": "Kutmanduu tang! Mau naik melihat pemandangan Lembah Fergana?",
+            "hint": "Balas salam pagi dengan ramah.",
+            "choices": [
+              {
+                "label": "“Kutmanduu tang! Salamatsyzby? Di mana jalur menuju museum gua?”",
+                "correct": true,
+                "npcReply": "Salamatchylyk! Ikuti tangga batu di sisi kanan menuju rongga bukit."
+              },
+              {
+                "label": "Langsung melompati pagar pembatas situs petroglif.",
+                "correct": false,
+                "npcReply": "Mohon tetap berada di jalur batu resmi untuk menjaga ukiran kuno."
+              }
+            ]
+          },
+          {
+            "npcLine": "Dari atas kamu juga bisa melihat atap panjang Bazar Jayma.",
+            "hint": "Tanyakan arah ke bazar memakai bahasa Kirgiz.",
+            "choices": [
+              {
+                "label": "“Kechiresiz, Bazar Jayma kayda?”",
+                "correct": true,
+                "npcReply": "Turun lewat pintu timur lalu berjalan sepuluh menit ke tepi sungai."
+              },
+              {
+                "label": "“Bul kancha turat?”",
+                "correct": false,
+                "npcReply": "Gunakan “kayda?” untuk menanyakan lokasi tempat."
+              }
+            ]
+          },
+          {
+            "npcLine": "Nikmati pemandangan Osh dari puncak ya.",
+            "hint": "Ucapkan terima kasih.",
+            "choices": [
+              {
+                "label": "“Chong rakhmat!”",
+                "correct": true,
+                "npcReply": "Sama-sama! Selamat mendaki Sulaiman-Too."
+              },
+              {
+                "label": "“Kechiresiz.”",
+                "correct": false,
+                "npcReply": "Ucapkan “Rakhmat” untuk menyampaikan terima kasih."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Kaki Bukit Sulaiman-Too",
+        "Museum Gua & Petroglif",
+        "Tepi Sungai Osh",
+        "Bazar Jayma"
+      ],
+      "steps": [
+        {
+          "id": "KGZ.route.01",
+          "prompt": "Pos 1 · Kamu mendaki Sulaiman-Too di tengah Kota Osh. Lembah subur luas apa yang terlihat dari lereng atas?",
+          "choices": [
+            {
+              "label": "Lembah Fergana yang berada di persimpangan Jalur Sutra.",
+              "correct": true,
+              "reply": "Tepat! Gunung ini menjadi penanda kafilah selama ribuan tahun."
+            },
+            {
+              "label": "Pantai laut terbuka.",
+              "correct": false,
+              "reply": "Kirgizstan dikelilingi pegunungan dan Sulaiman-Too menghadap Lembah Fergana."
+            }
+          ]
+        },
+        {
+          "id": "KGZ.route.02",
+          "prompt": "Pos 2 · Di lereng bukit kamu menemui panel ukiran batu kuno (petroglif). Apa sikap pengunjung yang benar?",
+          "choices": [
+            {
+              "label": "Amati dari jalur resmi tanpa menyentuh atau menggores permukaan batu.",
+              "correct": true,
+              "reply": "Benar! Kelestarian situs warisan UNESCO bergantung pada ketertiban pengunjung."
+            },
+            {
+              "label": "Menulis nama di samping ukiran batu kuno.",
+              "correct": false,
+              "reply": "Dilarang keras menyentuh atau merusak petroglif bersejarah."
+            }
+          ]
+        },
+        {
+          "id": "KGZ.route.03",
+          "prompt": "Pos 3 · Kamu turun menuju Bazar Jayma dan melihat karpet wol mosaik berwarna merah dan biru. Apa nama kerajinan khas itu?",
+          "choices": [
+            {
+              "label": "Shyrdak, karpet felt wol jahitan tangan warisan UNESCO.",
+              "correct": true,
+              "reply": "Tepat! Shyrdak juga melapisi lantai tenda boz uy."
+            },
+            {
+              "label": "Anyaman bambu tipis.",
+              "correct": false,
+              "reply": "Kerajinan khas Kirgizstan ini adalah karpet wol felt bernama shyrdak."
+            }
+          ]
+        },
+        {
+          "id": "KGZ.route.04",
+          "prompt": "Pos 4 · Kamu bertukar salam sopan dengan pedagang bazar dan berterima kasih. Pasangan frasa mana yang tepat?",
+          "choices": [
+            {
+              "label": "“Salamatsyzby?” saat menyapa dan “Chong rakhmat!” saat berterima kasih.",
+              "correct": true,
+              "reply": "Luar biasa! Ekspedisi Osh dan Sulaiman-Too tuntas untuk paspor Kirgizstan."
+            },
+            {
+              "label": "“Jardam beringiz!” saat menyapa.",
+              "correct": false,
+              "reply": "Gunakan “Salamatsyzby?” untuk menyapa dan “Rakhmat” untuk terima kasih."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "КЫРГЫЗ",
+      "title": "Kirgizstan",
+      "city": "Osh & Sulaiman-Too",
+      "badge": "Kirgizstan · Osh"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "KGZ.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-01"
+      },
+      {
+        "itemId": "KGZ.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-02"
+      },
+      {
+        "itemId": "KGZ.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-03"
+      },
+      {
+        "itemId": "KGZ.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-04"
+      },
+      {
+        "itemId": "KGZ.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-05"
+      },
+      {
+        "itemId": "KGZ.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-06"
+      },
+      {
+        "itemId": "KGZ.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-07"
+      },
+      {
+        "itemId": "KGZ.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-08"
+      },
+      {
+        "itemId": "KGZ.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-01"
+      },
+      {
+        "itemId": "KGZ.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-02"
+      },
+      {
+        "itemId": "KGZ.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Sulaiman-Too"
+      },
+      {
+        "itemId": "KGZ.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Lembah Fergana"
+      },
+      {
+        "itemId": "KGZ.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Bazar Jayma"
+      },
+      {
+        "itemId": "KGZ.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Shyrdak"
+      },
+      {
+        "itemId": "KGZ.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Ala-kiyiz"
+      },
+      {
+        "itemId": "KGZ.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Boz uy"
+      },
+      {
+        "itemId": "KGZ.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Petroglif"
+      },
+      {
+        "itemId": "KGZ.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Som"
+      },
+      {
+        "itemId": "KGZ.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Salamatsyzby"
+      },
+      {
+        "itemId": "KGZ.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Rakhmat"
+      },
+      {
+        "itemId": "KGZ.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Nan"
+      },
+      {
+        "itemId": "KGZ.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Kechiresiz"
+      }
+    ]
+  }
+}

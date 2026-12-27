@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "BTN",
-  "summary": "Ikuti jembatan kayu menuju Punakha Dzong, benteng Bhutan di pertemuan dua sungai. Di balik dinding putihnya, lihat bagaimana pelataran dan kuil berbagi ruang dengan pusat pemerintahan distrik.",
+  "summary": "Ikuti jembatan kayu beratap di atas Mo Chhu menuju Punakha Dzong, benteng putih Bhutan di pertemuan dua sungai. Kenali tata ruang dzong dan sapaan hangat bahasa Dzongkha.",
+  "identity": {
+    "capital": {
+      "value": "Thimphu",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Ngultrum",
+      "code": "BTN",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Dzongkha",
+        "code": "dz",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 90.040294,
+      "lat": 27.536685,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Punakha Dzong",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Thimphu",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/bt.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bt.html",
+      "sourceQuote": "Capital city: Thimphu."
     },
     {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Dzongkha",
+      "sourceId": "s4",
+      "sourceName": "Dzongkha Development Commission",
+      "sourceUrl": "https://www.dzongkha.gov.bt/uploads/files/publications/phrasebook_text_final_d4a21539ba1c7e3afdc3518fe56262e0.pdf#page=119",
+      "sourceQuote": "Dzongkha is the national language of Bhutan."
+    },
+    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Ngultrum (BTN)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/bt.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bt.html",
+      "sourceQuote": "Currency: Ngultrum (BTN)."
     },
     {
-      "label": "Situs budaya",
-      "value": "Punakha Dzong tercantum dalam Daftar Tentatif UNESCO",
-      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5695/"
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Punakha Dzong (Daftar Tentatif UNESCO sebagai pusat otoritas keagamaan dan sipil)",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Tentative Lists",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5695/",
+      "sourceQuote": "Punakha Dzong is listed on Bhutan's UNESCO Tentative List among five major dzongs."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "796.682 jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bt",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 796,682 total population for Bhutan."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "38.140 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bt",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 38,140 sq. km land area for Bhutan."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Menyeberangi Mo Chhu",
-      "body": "Punakha Dzong berdiri di dekat pertemuan Pho Chhu dan Mo Chhu. Dari seberang sungai, dinding benteng tampak menyusuri tepi air. Jembatan kayu beratap di atas Mo Chhu mengarah ke kompleks benteng.",
+      "body": "Punakha Dzong berdiri megah di ujung daratan sempit tempat pertemuan dua sungai glasial Bhutan: Pho Chhu dan Mo Chhu. Dibangun pada 1637 oleh Zhabdrung Ngawang Namgyal, kompleks ini dahulu berfungsi sebagai pusat pemerintahan kerajaan hingga pertengahan abad ke-20 dan hingga kini tetap menjadi kediaman musim dingin badan kebiarawan pusat Bhutan.\n\nUntuk mencapai gerbang utamanya, pengunjung menyeberangi Bazam—jembatan kayu kantilever tradisional beratap sirap yang membentang di atas arus jernih Sungai Mo Chhu. Dari tepi seberang sungai, dinding kapur putih yang miring sedikit ke dalam berpadu indah dengan garis merah marun pada bagian atas dan atap keemasan yang memantulkan sinar matahari lembah.\n\nSaat musim semi tiba, deretan pohon jacaranda di halaman luar mekar berwarna ungu lembut, kontras dengan tembok putih benteng dan latar perbukitan Himalaya yang hijau.",
+      "sourceId": "s3",
+      "sourceName": "Bhutan Travel",
       "sourceUrl": "https://bhutan.travel/journal/editorial/why-bhutan-is-an-all-year-round-destination",
-      "sourceName": "Bhutan Travel"
+      "sourceQuote": "Punakha Dzong stands at the confluence of the Pho Chhu and Mo Chhu rivers, approached across a traditional covered wooden bridge."
     },
     {
       "id": "budaya",
       "title": "Pelataran benteng dan ruang ibadah",
-      "body": "Dalam arsitektur dzong Bhutan, bangunan mengelilingi pelataran berlapis batu. Di pelataran bagian dalam, menara utse menaungi ruang ibadah. Catatan Bhutan untuk Daftar Tentatif UNESCO menjelaskan bahwa kompleks Punakha dan empat dzong lain juga menampung kantor distrik serta tempat tinggal komunitas biarawan.",
+      "body": "Dalam tradisi arsitektur Bhutan, dzong bukan sekadar benteng pertahanan, melainkan jantung kehidupan sosial yang menyatukan pemerintahan sipil dan komunitas biara dalam satu kompleks berdinding tebal. Dokumen nominasi Daftar Tentatif UNESCO menjelaskan bahwa Punakha dan empat dzong utama lainnya menampung kantor distrik sekaligus tempat tinggal ratusan biarawan.\n\nTata ruang bagian dalamnya terbagi ke dalam beberapa pelataran berlapis batu yang dipisahkan oleh menara pusat menjulang bernama utse. Pelataran luar umumnya melayani urusan administrasi warga dan tempat berlangsungnya festival tari topeng tshechu, sedangkan pelataran dalam menaungi kuil, perpustakaan naskah suci, serta ruang ibadah yang tenang.\n\nSeluruh struktur kayu di pintu, pilar, dan balkon dikerjakan tanpa paku logam dengan teknik sambungan pasak tradisional, lalu dihiasi ukiran serta lukisan simbol keberuntungan Bhutan yang penuh warna.",
+      "sourceId": "s2",
+      "sourceName": "Daftar Tentatif UNESCO",
       "sourceUrl": "https://whc.unesco.org/en/tentativelists/5695/",
-      "sourceName": "Daftar Tentatif UNESCO"
+      "sourceQuote": "Traditional Bhutanese dzongs unite monastic quarters, sacred temples around the utse tower, and district administrative offices."
     },
     {
       "id": "frasa",
       "title": "Menyapa ketika baru tiba",
-      "body": "Kuzü zangpo adalah sapaan dalam bahasa Dzongkha. Buku frasa Dzongkha mencontohkannya saat seseorang baru tiba dan hendak menanyakan penginapan.",
-      "sourceUrl": "https://www.dzongkha.gov.bt/uploads/files/publications/phrasebook_text_final_d4a21539ba1c7e3afdc3518fe56262e0.pdf#page=119",
+      "body": "Bahasa nasional Bhutan adalah bahasa Dzongkha—secara harfiah berarti “bahasa yang dituturkan di dalam dzong”—yang ditulis menggunakan aksara Tibet klasik di seluruh lembah kerajaan. Buku frasa resmi terbitan Dzongkha Development Commission menempatkan “Kuzü zangpo” (ཀུ་ཟུ་བཟང་པོ།) sebagai sapaan utama ketika baru tiba di penginapan, toko, maupun pelataran benteng.\n\nSecara makna, “kuzü zangpo” mendoakan agar tubuh dan kesehatan lawan bicara senantiasa dalam keadaan baik. Untuk menunjukkan penghormatan ekstra kepada orang yang lebih tua, petugas, atau biarawan di Punakha Dzong, tambahkan partikel sopan “la” di belakangnya menjadi “Kuzü zangpo la”.\n\nSetelah menerima bantuan penunjuk arah menuju jembatan Sungai Mo Chhu atau disuguhi teh mentega hangat suja, ucapkan terima kasih dengan “Kadrinchey la” (བཀའ་དྲིན་ཆེ་ལགས།). Saat berbelanja kain tenun lokal atau bertanya harga di pasar, ucapkan “Di gadem chi mo?” (འདི་ག་དེམ་ཅིག་སྨོ།, berapa harga ini?).",
+      "sourceId": "s4",
       "sourceName": "Dzongkha Development Commission",
+      "sourceUrl": "https://www.dzongkha.gov.bt/uploads/files/publications/phrasebook_text_final_d4a21539ba1c7e3afdc3518fe56262e0.pdf#page=119",
+      "sourceQuote": "ཀུ་ཟུ་བཟང་པོ། (kuzü zangpo) — standard Dzongkha greeting wishing good health.",
       "phrase": {
         "script": "ཀུ་ཟུ་བཟང་པོ།",
         "reading": "kuzü zangpo",
         "meaning": "Halo",
+        "useWhen": "Menyapa tuan rumah, pemandu, atau petugas ketika baru tiba.",
         "lang": "dz",
-        "readingLang": "dz-Latn"
+        "readingLang": "dz-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "width": 960,
       "height": 639,
-      "modification": "Format diubah menjadi WebP"
+      "modification": "Format diubah menjadi WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/BTN/jembatan-mo-chhu.webp",
@@ -81,7 +155,8 @@
       "width": 960,
       "height": 638,
       "modification": "Format diubah menjadi WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/BTN/pintu-punakha.webp",
@@ -91,10 +166,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong,_Bhutan_22_-_Door.jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 697,
-      "height": 960,
+      "width": 1200,
+      "height": 1653,
       "modification": "Ukuran disesuaikan, format diubah menjadi WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/BTN/punakha-dari-jembatan.webp",
@@ -106,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "width": 960,
       "height": 638,
-      "modification": "Format diubah menjadi WebP"
+      "modification": "Format diubah menjadi WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "NPL",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Bhutan",
+      "url": "https://data.un.org/legacy/en/iso/bt.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Tentative Lists — Dzongs: the centre of temporal and religious authorities (Punakha Dzong)",
+      "url": "https://whc.unesco.org/en/tentativelists/5695/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Department of Tourism Bhutan — Bhutan Travel",
+      "url": "https://bhutan.travel/journal/editorial/why-bhutan-is-an-all-year-round-destination",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Dzongkha Development Commission — Official Phrasebook",
+      "url": "https://www.dzongkha.gov.bt/uploads/files/publications/phrasebook_text_final_d4a21539ba1c7e3afdc3518fe56262e0.pdf#page=119",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Dzongkha Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dzongkha_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Royal Government of Bhutan Portal",
+      "url": "https://www.gov.bt/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/bt",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

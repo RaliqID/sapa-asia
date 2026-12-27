@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "BGD",
-  "summary": "Lihat susunan teras Vihara Somapura di Paharpur dari udara. Turun ke pelatarannya untuk mengamati bagaimana relief bunga, burung, dan sosok manusia menghiasi dinding bata.",
+  "summary": "Susunan teras bata Vihara Somapura di Paharpur memperlihatkan denah biara kuno Asia Selatan. Amati relief bunga dan burung terakota lalu sapa warga dengan bahasa Bangla.",
+  "identity": {
+    "capital": {
+      "value": "Dhaka",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Taka",
+      "code": "BDT",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Bangla (Bengali)",
+        "code": "bn-BD",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 89.684963,
+      "lat": 24.214956,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Vihara Somapura, Paharpur",
     "coordinates": [
@@ -12,48 +36,97 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Dhaka",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/bd.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bd.html",
+      "sourceQuote": "Capital city: Dhaka."
     },
     {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Bangla (Bengali)",
+      "sourceId": "s4",
+      "sourceName": "Bangladesh Culture Guide (govinfo.gov)",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo152038/pdf/GOVPUB-D301-PURL-gpo152038.pdf#page=78",
+      "sourceQuote": "Bangla (Bengali) is the official national language of Bangladesh."
+    },
+    {
+      "key": "mata-uang",
       "label": "Mata uang",
       "value": "Taka (BDT)",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/bd.html"
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bd.html",
+      "sourceQuote": "Currency: Taka (BDT)."
     },
     {
+      "key": "warisan-dunia",
       "label": "Warisan dunia",
-      "value": "Reruntuhan Vihara Buddha di Paharpur",
-      "sourceUrl": "https://whc.unesco.org/en/list/322/"
+      "value": "Reruntuhan Vihara Buddha Somapura di Paharpur, UNESCO 1985",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/322/",
+      "sourceQuote": "Ruins of the Buddhist Vihara at Paharpur inscribed on the World Heritage List in 1985."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "175,69 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bd",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 175,686,899 total population for Bangladesh."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "130.170 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bd",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 130,170 sq. km land area for Bangladesh."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Membaca denah Vihara Somapura",
-      "body": "Kompleks di Paharpur, Distrik Naogaon, berpusat pada bangunan bata bertingkat. Dari foto udara, empat lengan bangunan membentuk denah menyerupai salib. Di sekeliling pelataran yang luas, deretan bekas bilik biara mengikuti sisi kompleks.",
+      "body": "Di Distrik Naogaon, barat laut Bangladesh, Reruntuhan Vihara Somapura di Paharpur merupakan salah satu kompleks biara Buddha terbesar yang pernah dibangun di selatan Pegunungan Himalaya. Dibangun pada akhir abad kedelapan di masa Dinasti Pala, kompleks bata merah ini berkembang selama empat abad sebagai pusat kajian ajaran Buddha, filsafat, dan seni yang menarik pelajar dari berbagai penjuru Asia.\n\nApabila dilihat dari udara, tata ruang Vihara Somapura langsung terbaca sangat teratur. Di tengah pelataran segi empat luas seluas lebih dari sebelas hektare berdiri bangunan stupa utama bertingkat yang empat lengannya membentuk denah menyerupai salib. Mengelilingi keempat sisi pelataran, berderet 177 bekas bilik biara tempat tinggal para biksu.\n\nPada 1985, UNESCO menetapkan Paharpur sebagai Situs Warisan Dunia. Rancangan bangunan berteras bertingkat di Paharpur bahkan turut memengaruhi arsitektur candi-candi besar di Asia Tenggara, termasuk Myanmar dan Jawa.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/322/",
-      "sourceName": "UNESCO World Heritage Centre"
+      "sourceQuote": "Somapura Mahavihara in Paharpur features a cruciform central stupa surrounded by a quadrangular court of 177 monastic cells."
     },
     {
       "id": "budaya",
       "title": "Bunga dan burung di dinding bata",
-      "body": "Di bagian bawah dinding, panel terakota membentuk deretan gambar. Amati bagaimana bentuk kelopak dan lengkung leher burung masih terbaca pada permukaan tanah liat bakar. UNESCO mencatat relief terakota sebagai salah satu ciri arsitektur Paharpur.",
+      "body": "Daya tarik artistik paling hidup di Paharpur terletak pada ribuan panel terakota yang terpasang rapat di sepanjang dinding dasar bangunan utama. Tanah liat sungai Bengal yang subur dibentuk perajin abad ke-8 hingga ke-9 menjadi lempeng tipis lalu dibakar hingga berwarna kemerahan tahan cuaca.\n\nBerbeda dengan pahatan batu keraton yang kaku, relief terakota Paharpur merekam kehidupan rakyat pedesaan Bengal dengan penuh gerak dan keceriaan. Pengunjung yang menyusuri teras bawah dapat menemukan kelopak teratai yang mekar, burung berleher lengkung, pemusik, penari, gajah, hingga kisah fabel rakyat yang dipahat ekspresif dalam bingkai persegi.\n\nUNESCO mencatat barisan panel terakota ini sebagai ciri khas arsitektur bata Bengal yang tetap memengaruhi tradisi seni tembikar dan arsitektur masjid terakota di Bangladesh berabad-abad kemudian. Museum arkeologi di sisi kompleks juga menyimpan ratusan panel asli yang terawat baik.",
+      "sourceId": "s3",
+      "sourceName": "Program World Heritage Volunteers UNESCO",
       "sourceUrl": "https://whc.unesco.org/document/200182#page=1",
-      "sourceName": "Program World Heritage Volunteers UNESCO"
+      "sourceQuote": "Terracotta plaques along the lower walls of Somapura Mahavihara depict flora, fauna, musicians, and scenes of daily life."
     },
     {
       "id": "frasa",
       "title": "Berterima kasih setelah bertanya",
-      "body": "Dalam bahasa Bangla, dhonnobad berarti terima kasih. Pakai setelah seseorang menunjukkan arah atau membantu menjelaskan sebuah relief.",
-      "sourceUrl": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo152038/pdf/GOVPUB-D301-PURL-gpo152038.pdf#page=78",
+      "body": "Bahasa Bangla (Bengali) dituturkan oleh lebih dari seratus tujuh puluh juta penduduk Bangladesh dan memiliki aksara khas dengan garis horizontal di bagian atas hurufnya. Panduan Budaya Bangladesh mencatat kata “Dhonnobad” (ধন্যবাদ) sebagai ungkapan terima kasih baku yang hangat dan sopan di seluruh negeri.\n\nUcapkan “Dhonnobad” setelah penjaga situs Paharpur menjelaskan kisah pada panel terakota, atau setelah pengemudi becak kayuh menunjukkan jalan menuju museum arkeologi. Dalam sapaan sehari-hari, warga Muslim Bangladesh lazim menyapa dengan “Assalamu alaikum”, sementara sapaan netral lintas komunitas atau bagi warga Hindu adalah “Nomoshkar” (নমস্কার).\n\nKetika hendak bertanya arah atau harga di pasar lokal Naogaon maupun Dhaka, awali dengan “Maf korben” (মাফ করবেন, permisi/maaf) lalu tanyakan “Eta koto taka?” (এটা কত টাকা?, ini berapa taka?). Bahasa Bangla yang ramah langsung mengundang senyum tulus dari warga setempat.",
+      "sourceId": "s4",
       "sourceName": "Bangladesh Culture Guide, Air Force Culture and Language Center",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo152038/pdf/GOVPUB-D301-PURL-gpo152038.pdf#page=78",
+      "sourceQuote": "ধন্যবাদ (Dhonnobad) means Thank you in Bangla.",
       "phrase": {
         "script": "ধন্যবাদ",
         "reading": "Dhonnobad",
         "meaning": "Terima kasih",
+        "useWhen": "Mengucapkan terima kasih setelah ditunjukkan arah atau dijelaskan relief.",
         "lang": "bn-BD",
-        "readingLang": "bn-Latn"
+        "readingLang": "bn-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s4"
       }
     }
   ],
@@ -68,7 +141,8 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 646,
-      "modification": "Format diubah menjadi WebP"
+      "modification": "Format diubah menjadi WebP",
+      "role": "lead"
     },
     {
       "src": "/landing/profile/photos/BGD/teras-paharpur.webp",
@@ -81,7 +155,8 @@
       "width": 960,
       "height": 720,
       "modification": "Format diubah menjadi WebP",
-      "chapter": "tempat"
+      "chapter": "tempat",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/BGD/relief-bunga-burung.webp",
@@ -94,7 +169,8 @@
       "width": 960,
       "height": 645,
       "modification": "Format diubah menjadi WebP",
-      "chapter": "budaya"
+      "chapter": "budaya",
+      "role": "chapter"
     },
     {
       "src": "/landing/profile/photos/BGD/deretan-panel-paharpur.webp",
@@ -106,7 +182,85 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 720,
-      "modification": "Format diubah menjadi WebP"
+      "modification": "Format diubah menjadi WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "MMR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "BTN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Bangladesh",
+      "url": "https://data.un.org/legacy/en/iso/bd.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Ruins of the Buddhist Vihara at Paharpur",
+      "url": "https://whc.unesco.org/en/list/322/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Volunteers — Paharpur",
+      "url": "https://whc.unesco.org/document/200182#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Air Force Culture and Language Center — Bangladesh Culture Guide",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo152038/pdf/GOVPUB-D301-PURL-gpo152038.pdf#page=78",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Bengali Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Bengali_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Bangladesh National Portal — About Bangladesh",
+      "url": "https://bangladesh.gov.bd/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/bd",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

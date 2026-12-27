@@ -1,6 +1,30 @@
 {
+  "schemaVersion": 2,
   "id": "CYP",
-  "summary": "Dari reruntuhan Kato Paphos di pesisir barat Siprus, ikuti motif mosaik Romawi di Rumah Dionysos. Kenali pola renda Lefkara dan coba sapaan pagi berbahasa Yunani di kampung itu.",
+  "summary": "Reruntuhan Kato Paphos menyimpan lantai mosaik Romawi Rumah Dionysos di pesisir barat Siprus. Kenali seni sulam renda Lefkara yang diakui UNESCO dan sapaan pagi Kalimera.",
+  "identity": {
+    "capital": {
+      "value": "Nikosia",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Euro",
+      "code": "EUR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bahasa Yunani & Turki",
+        "code": "el",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 33.084182,
+      "lat": 34.913329,
+      "sourceId": "sun"
+    }
+  },
   "location": {
     "name": "Suaka Afrodit di Kouklia (Palaipaphos)",
     "coordinates": [
@@ -12,48 +36,98 @@
   },
   "facts": [
     {
+      "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Nikosia",
-      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Uni Eropa",
+      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en",
+      "sourceQuote": "Capital city of Cyprus: Nicosia."
     },
     {
-      "label": "Bahasa resmi Republik Siprus",
+      "key": "bahasa",
+      "label": "Bahasa resmi",
       "value": "Yunani dan Turki",
-      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Uni Eropa",
+      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en",
+      "sourceQuote": "Official languages of the Republic of Cyprus: Greek and Turkish."
     },
     {
-      "label": "Mata uang Republik Siprus",
+      "key": "mata-uang",
+      "label": "Mata uang",
       "value": "Euro (EUR)",
-      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en"
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Uni Eropa",
+      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en",
+      "sourceQuote": "Currency of the Republic of Cyprus: Euro (EUR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Situs Arkeologi Paphos (Kato Paphos & Palaipaphos), UNESCO 1980",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/79/",
+      "sourceQuote": "Paphos was inscribed on the UNESCO World Heritage List in 1980."
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "1,37 juta jiwa (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/cy",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 1,370,754 total population for Cyprus."
+    },
+    {
+      "key": "luas",
+      "label": "Luas",
+      "value": "9.240 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/cy",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 9,240 sq. km land area for Cyprus."
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Membaca lantai mosaik Kato Paphos",
-      "body": "Di balik dinding dan kolom yang tersisa di Kato Paphos, lantai mosaik menunjukkan bagaimana vila Romawi dihias. Perhatikan bidang bergambar pada Rumah Dionysos. Di sana, bingkai berpola menyatukan panel yang mengangkat mitologi, panen anggur, dan perburuan.",
+      "body": "Di pesisir barat daya Pulau Siprus, Taman Arkeologi Kato Paphos bersama Suaka Afrodit di Kouklia (Palaipaphos) ditetapkan UNESCO sebagai Situs Warisan Dunia sejak 1980. Dahulu menjadi ibu kota Siprus pada masa Helenistik dan Romawi, kawasan terbuka tepi Laut Mediterania ini menyimpan fondasi vila bangsawan, teater batu Odeon, dan makam bawah tanah.\n\nDaya tarik utamanya terhampar tepat di bawah kaki pengunjung, dilindungi atap kayu dari jalur jembatan pandang: deretan lantai mosaik batu warna (tesserae) dari abad ke-2 hingga ke-5 Masehi yang terjaga amat baik. Di Rumah Dionysos, ribuan kubus marmer dan kaca warna disusun cermat membentuk panel Empat Musim, kisah mitologi Yunani, panen anggur, serta bingkai pola geometris rumit.\n\nMenelusuri jembatan pandang Rumah Dionysos memperlihatkan betapa tingginya selera seni rupa masyarakat pesisir Mediterania Timur pada zaman Romawi.",
+      "sourceId": "s3",
+      "sourceName": "Visit Cyprus",
       "sourceUrl": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/pafos-paphos-mosaics/",
-      "sourceName": "Visit Cyprus"
+      "sourceQuote": "The Roman villas of Kato Paphos preserve some of the finest floor mosaics in the Eastern Mediterranean, notably in the House of Dionysos."
     },
     {
       "id": "budaya",
       "title": "Menyulam pola renda Lefkara",
-      "body": "Renda Lefkara dibuat dengan tangan, antara lain dengan menarik benang untuk membentuk tepian, memotong bagian kain, dan mengisi pola dengan sulaman. Motif geometris tampak jelas dari susunan bidang terbuka dan benang padat. Tradisi pembuatan renda ini tercatat setidaknya sejak abad ke-14.",
+      "body": "Beranjak ke lereng perbukitan batu kapur di antara Larnaca dan Limassol, desa berbatu Pano Lefkara masyhur sejak abad ke-14 berkat tradisi renda sulam tangan bernama Lefkaritika. Pada 2009, UNESCO memasukkan seni renda Lefkara ke dalam Daftar Representatif Warisan Budaya Takbenda Kemanusiaan.\n\nPara perajin perempuan desa menyulam di atas kain linen polos menggunakan benang katun warna putih, gading, atau cokelat lembut melalui paduan teknik rumit: menarik benang untuk membentuk kisi tepian, memotong sebagian petak kain (cutwork), lalu mengisi ruangnya dengan jahitan satin geometris yang simetris—seperti motif sungai (potamos) dan kelopak bunga.\n\nHingga hari ini, pengunjung yang menyusuri gang-gang sempit berbatu Pano Lefkara pada pagi hari masih sering menjumpai perajin senior duduk di depan pintu rumah kayu sambil menyulam perlahan bersama tetangga.",
+      "sourceId": "s4",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
       "sourceUrl": "https://ich.unesco.org/doc/src/ITH-09-4.COM-CONF.209-13-Rev.2-EN.pdf#page=48",
-      "sourceName": "UNESCO Intangible Cultural Heritage"
+      "sourceQuote": "Lefkara lace (Lefkaritika) combines cutwork, drawn-thread work, and satin-stitch geometric motifs practiced in Pano Lefkara since at least the 14th century."
     },
     {
       "id": "frasa",
       "title": "Mengucapkan selamat pagi di Lefkara",
+      "body": "Republik Siprus memiliki dua bahasa resmi, yakni bahasa Yunani dan bahasa Turki, dengan bahasa Yunani Siprus paling banyak dituturkan di kawasan Paphos maupun Desa Lefkara. Panduan frasa Visit-CY menempatkan “Kalimera” (Καλημέρα) sebagai sapaan pagi yang paling akrab diucapkan saat berpapasan dengan warga di gang batu Pano Lefkara atau penjaga taman arkeologi Kato Paphos.\n\nMenjelang sore hari, ganti sapaan menjadi “Kalispera” (Καλησπέρα, selamat sore). Setelah mencicipi kopi Siprus hangat di kafe desa (kafeneio) atau mendapatkan penjelasan mengenai teknik cutwork renda Lefkara, ucapkan terima kasih dengan “Efcharisto” (Ευχαριστώ) atau “Efcharisto poli” (terima kasih banyak).\n\nKetika hendak meminta perhatian sebelum bertanya arah atau harga renda linen di toko kerajinan, mulailah dengan “Signomi” (Συγγνώμη, permisi atau maaf) lalu tanyakan “Poso kani afto?” (Πόσο κάνει αυτό;, berapa harga ini?).",
+      "sourceId": "s5",
+      "sourceName": "Panduan frasa Visit-CY",
+      "sourceUrl": "https://visit-cy.com/guides/useful-greek-phrases-for-your-cyprus-trip",
+      "sourceQuote": "Καλημέρα (Kalimera) is the friendly Greek morning greeting used throughout Cyprus.",
       "phrase": {
         "script": "Καλημέρα",
         "reading": "Kalimera",
         "meaning": "Selamat pagi",
-        "lang": "el"
-      },
-      "body": "Ketika berjumpa dengan orang di gang Lefkara pada pagi hari, kamu bisa menyapa dengan “Kalimera”. Panduan frasa untuk Siprus mencatat kalimera sebagai sapaan pagi dalam bahasa Yunani.",
-      "sourceUrl": "https://visit-cy.com/guides/useful-greek-phrases-for-your-cyprus-trip",
-      "sourceName": "Panduan frasa Visit-CY"
+        "useWhen": "Menyapa warga di gang Pano Lefkara atau petugas Paphos pada pagi hari.",
+        "lang": "el",
+        "readingLang": "el-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
     }
   ],
   "photos": [
@@ -67,7 +141,8 @@
       "src": "/landing/profile/photos/CYP/paphos.webp",
       "width": 960,
       "height": 496,
-      "modification": "Lebar 960 px, dikonversi ke WebP"
+      "modification": "Lebar 960 px, dikonversi ke WebP",
+      "role": "lead"
     },
     {
       "alt": "Panel mosaik lantai bergambar wajah dan benda-benda dipisahkan bingkai geometris",
@@ -78,9 +153,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "chapter": "tempat",
       "src": "/landing/profile/photos/CYP/mosaic.webp",
-      "width": 728,
-      "height": 546,
-      "modification": "Lebar 728 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 900,
+      "modification": "Lebar 728 px, dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "alt": "Renda putih bermotif geometris bertumpuk dengan kain sulaman berwarna",
@@ -91,9 +167,10 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "chapter": "budaya",
       "src": "/landing/profile/photos/CYP/lace.webp",
-      "width": 729,
-      "height": 486,
-      "modification": "Lebar 729 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 800,
+      "modification": "Lebar 729 px, dikonversi ke WebP",
+      "role": "chapter"
     },
     {
       "alt": "Gang berbatu dinaungi lengkungan dengan pot-pot bunga merah di kedua sisi",
@@ -104,9 +181,86 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "chapter": "frasa",
       "src": "/landing/profile/photos/CYP/lefkara.webp",
-      "width": 514,
-      "height": 775,
-      "modification": "Lebar 514 px, dikonversi ke WebP"
+      "width": 1200,
+      "height": 1812,
+      "modification": "Lebar 514 px, dikonversi ke WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "TUR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "LBN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "SYR",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "European Union Official Portal — Cyprus",
+      "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Paphos",
+      "url": "https://whc.unesco.org/en/list/79/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Visit Cyprus — Paphos Mosaics",
+      "url": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/pafos-paphos-mosaics/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Intangible Cultural Heritage — Lefkara Laces (Lefkaritika)",
+      "url": "https://ich.unesco.org/doc/src/ITH-09-4.COM-CONF.209-13-Rev.2-EN.pdf#page=48",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Visit-CY — Useful Greek Phrases for Cyprus",
+      "url": "https://visit-cy.com/guides/useful-greek-phrases-for-your-cyprus-trip",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Cyprus",
+      "url": "https://data.un.org/legacy/en/iso/cy.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/cy",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
     }
   ]
 }

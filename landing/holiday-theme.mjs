@@ -69,127 +69,84 @@ function attachLogoSantaHats() {
   }
 }
 
+function makeSnowFlake(width, height, randomY = false) {
+  const layer = Math.random();
+  return {
+    x: Math.random() * width,
+    y: randomY ? Math.random() * height : -12 - Math.random() * 40,
+    r: 0.9 + layer * 1.5,
+    vy: 12 + layer * 22,
+    vx: -5 + Math.random() * 11,
+    phase: Math.random() * Math.PI * 2,
+    sway: 8 + layer * 14,
+    alpha: 0.18 + layer * 0.30,
+  };
+}
+
+function drawSnowFrame(ctx, st, now, dt) {
+  ctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
+  ctx.clearRect(0, 0, st.width, st.height);
+  const t = now * 0.001;
+  for (let i = 0; i < st.flakes.length; i++) {
+    const f = st.flakes[i];
+    f.y += f.vy * dt;
+    f.x += (f.vx + Math.sin(t * 0.85 + f.phase) * f.sway) * dt;
+    if (f.y > st.height + 12) { st.flakes[i] = makeSnowFlake(st.width, st.height, false); continue; }
+    if (f.x < -14) f.x = st.width + 12;
+    else if (f.x > st.width + 14) f.x = -12;
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 253, 248, ${f.alpha.toFixed(2)})`;
+    ctx.fill();
+  }
+}
+
 function mountSnowCanvas() {
-  // Dashboard uses real 3D volumetric snow landing on the Asia continent (holiday-snow-3d.mjs)
   if (document.body.dataset.page === 'dashboard-studio') return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches) return;
-
   const canvas = document.createElement('canvas');
   canvas.id = 'sapa-holiday-snow';
   canvas.className = 'sapa-holiday-snow';
   canvas.setAttribute('aria-hidden', 'true');
   document.body.appendChild(canvas);
-
   const ctx = canvas.getContext('2d');
-  if (!ctx) {
-    canvas.remove();
-    return;
-  }
-
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let flakes = [];
-  let rafId = 0;
-  let lastNow = 0;
-
-  function makeFlake(randomY = false) {
-    const layer = Math.random();
-    return {
-      x: Math.random() * width,
-      y: randomY ? Math.random() * height : -12 - Math.random() * 40,
-      r: 1.15 + layer * 2.4,
-      vy: 14 + layer * 26,
-      vx: -6 + Math.random() * 14,
-      phase: Math.random() * Math.PI * 2,
-      sway: 10 + layer * 18,
-      alpha: 0.34 + layer * 0.48,
-      sparkle: layer > 0.78,
-    };
-  }
-
-  function resize() {
-    width = Math.max(1, window.innerWidth);
-    height = Math.max(1, window.innerHeight);
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    const desired = width <= 900 ? 28 : 48;
-    if (flakes.length < desired) {
-      while (flakes.length < desired) flakes.push(makeFlake(true));
-    } else if (flakes.length > desired) {
-      flakes.length = desired;
-    }
-  }
-
-  function tick(now) {
-    rafId = 0;
+  if (!ctx) { canvas.remove(); return; }
+  const st = { width: 0, height: 0, dpr: 1, flakes: [], rafId: 0, lastNow: 0 };
+  const resize = () => {
+    st.width = Math.max(1, window.innerWidth);
+    st.height = Math.max(1, window.innerHeight);
+    st.dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(st.width * st.dpr);
+    canvas.height = Math.round(st.height * st.dpr);
+    const desired = st.width <= 900 ? 16 : 26;
+    while (st.flakes.length < desired) st.flakes.push(makeSnowFlake(st.width, st.height, true));
+    if (st.flakes.length > desired) st.flakes.length = desired;
+  };
+  const tick = now => {
+    st.rafId = 0;
     if (document.hidden || reduced.matches) return;
-    const dt = lastNow ? Math.min(0.06, (now - lastNow) / 1000) : 0.016;
-    lastNow = now;
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, width, height);
-
-    const t = now * 0.001;
-    for (let i = 0; i < flakes.length; i++) {
-      const f = flakes[i];
-      f.y += f.vy * dt;
-      f.x += (f.vx + Math.sin(t * 0.85 + f.phase) * f.sway) * dt;
-      if (f.y > height + 12) {
-        flakes[i] = makeFlake(false);
-        continue;
-      }
-      if (f.x < -14) f.x = width + 12;
-      else if (f.x > width + 14) f.x = -12;
-
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 253, 248, ${f.alpha.toFixed(2)})`;
-      ctx.fill();
-
-      if (f.r > 2.2) {
-        ctx.strokeStyle = `rgba(145, 178, 168, ${(f.alpha * 0.34).toFixed(2)})`;
-        ctx.lineWidth = 0.7;
-        ctx.stroke();
-      }
-      if (f.sparkle) {
-        ctx.fillStyle = `rgba(234, 179, 84, ${(f.alpha * 0.32).toFixed(2)})`;
-        ctx.fillRect(f.x - 0.5, f.y - f.r * 1.35, 1, f.r * 2.7);
-        ctx.fillRect(f.x - f.r * 1.35, f.y - 0.5, f.r * 2.7, 1);
-      }
-    }
-
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function start() {
-    if (!rafId && !document.hidden && !reduced.matches) {
-      lastNow = 0;
-      rafId = requestAnimationFrame(tick);
-    }
-  }
-
+    const dt = st.lastNow ? Math.min(0.06, (now - st.lastNow) / 1000) : 0.016;
+    st.lastNow = now;
+    drawSnowFrame(ctx, st, now, dt);
+    st.rafId = requestAnimationFrame(tick);
+  };
+  const start = () => {
+    if (!st.rafId && !document.hidden && !reduced.matches) { st.lastNow = 0; st.rafId = requestAnimationFrame(tick); }
+  };
   resize();
   start();
   window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    } else {
-      start();
-    }
+    if (document.hidden && st.rafId) { cancelAnimationFrame(st.rafId); st.rafId = 0; }
+    else start();
   });
   reduced.addEventListener('change', () => {
     if (reduced.matches) {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = 0;
-      ctx.clearRect(0, 0, width, height);
-    } else {
-      start();
-    }
+      if (st.rafId) cancelAnimationFrame(st.rafId);
+      st.rafId = 0;
+      ctx.clearRect(0, 0, st.width, st.height);
+    } else start();
   });
 }
 

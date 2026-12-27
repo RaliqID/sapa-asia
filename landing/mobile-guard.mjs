@@ -9,7 +9,7 @@ export function isMobileDevice() {
 }
 
 export function watchMobileDevice(listener) {
-  if (typeof window === 'undefined' || !window.matchMedia) return () => {};
+  if (typeof window === 'undefined' || !window.matchMedia) return () => false;
   const mq = window.matchMedia(MOBILE_QUERY);
   const handler = () => listener(isMobileDevice());
   mq.addEventListener('change', handler);
