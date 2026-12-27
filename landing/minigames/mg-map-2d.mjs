@@ -589,12 +589,12 @@ export function drawFullMap2D(canvas, state = {}) {
 
       drawHouseRoof(ctx, h, hx, hy, rw, rd, isVisited, isSel);
 
-      // Crisp pill label above roof
+      // Crisp pill label above roof (below roof for culinary-house to keep center Balai pill clear at 1.0x)
       ctx.font = '700 11px sans-serif';
       ctx.textAlign = 'center';
       const tw = ctx.measureText(shortName).width + 12;
       const lx = hx - tw * 0.5;
-      const ly = hy - rd * 0.5 - 20;
+      const ly = h.id === 'culinary-house' ? hy + rd * 0.5 + 4 : hy - rd * 0.5 - 20;
       ctx.fillStyle = isSel ? 'rgba(240, 165, 56, 0.96)' : 'rgba(12, 28, 24, 0.86)';
       ctx.beginPath();
       ctx.roundRect(lx, ly, tw, 16, 6);

@@ -184,3 +184,22 @@ test('Nara guides players through all 5 stages including the island', () => {
   });
   assert.equal(after.view, 'expedition');
 });
+
+test('Nara adaptive study coach prioritizes due SRS and builds honest offline advice', async () => {
+  const { buildAdaptiveCoachPlan, buildOfflineAiAdvice } = await import('../dashboard-learning.mjs');
+  const duePlan = buildAdaptiveCoachPlan({
+    telemetry: { exploredCount: 2, completedTopics: 0, totalTopics: 36, srsDue: 4, questConqueredCount: 0, litLanterns: 0, foundArtifacts: 0, deskStamps: 0 },
+    minutes: 10,
+    countryName: 'Korea Selatan',
+  });
+  assert.equal(duePlan[0].target, 'srs');
+  assert.equal(duePlan.length, 3);
+  const advice = buildOfflineAiAdvice({
+    telemetry: { exploredCount: 10, completedTopics: 3, totalTopics: 36, srsDue: 0 },
+    minutes: 15,
+    goal: 'Persiapan lomba geografi',
+    countryName: 'Thailand',
+  });
+  assert.match(advice, /Persiapan lomba geografi/);
+  assert.match(advice, /15 menit/);
+});
