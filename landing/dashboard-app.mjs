@@ -9,7 +9,8 @@ import { createDashboardJournal } from './dashboard-journal-view.mjs';
 import { createDashboardBasics } from './dashboard-basics.mjs';
 import { createDashboardQuest, getQuestBonusXp, getQuestConqueredIds, resetQuestState } from './dashboard-quest.mjs';
 import { createDashboardMinigame } from './dashboard-minigame.mjs';
-import { getMinigameBonusXp, getMinigameSummary, resetMinigameState } from './minigames/mg-storage.mjs';
+import { getMinigameBonusXp, getMinigameSummary, loadMinigameState, resetMinigameState } from './minigames/mg-storage.mjs';
+import { getSrsStats } from './srs-deck.mjs';
 import { createLanguageRoom, getLanguageTopicXp } from './dashboard-language.mjs';
 import { clearExpeditionNotes, createExpeditionArchive } from './dashboard-expedition.mjs';
 import { createNaraDashboardTour } from './dashboard-tour.mjs';
@@ -166,6 +167,8 @@ function createDashboardSubsystems(ctx) {
   });
   const languageRoom = createLanguageRoom({
     container: dom.ruangBahasaRoot, getUser, getPrefs: () => prefs, isMobile: atlas.isMobile, speak, recordLesson,
+    getCatalog: () => state.catalog,
+    getSavedPhraseIds,
     syncLegacyProgress(legacyMap) {
       for (const [cid, val] of Object.entries(legacyMap)) if (progress[cid]) Object.assign(progress[cid], val);
       persistProgress();
@@ -289,8 +292,32 @@ function handleDashboardReset({ userId, state, atlas, sub, renderTopStats }) {
   else sub.rooms.render(state.view);
 }
 
+function collectPassportMetrics({ getUser, state, extras, activity, sub }) {
+  const userId = getUser().id;
+  const snap = activity.snapshot();
+  const visited = new Set([...(extras.visitedCountries || []), ...(snap.journey?.stamps || [])]);
+  const regionsExplored = new Set(state.catalog.filter(c => visited.has(c.id)).map(c => c.region)).size;
+  const lang = sub.languageRoom.getSummary();
+  const island = getMinigameSummary(userId);
+  const medals = Object.values(loadMinigameState(userId).medals || {}).filter(m => m !== 'none').length;
+  const stampedIds = getQuestConqueredIds(userId);
+  return {
+    regionsExplored,
+    completedTopics: lang.completedTopics,
+    totalTopics: lang.totalTopics,
+    srsReviews: getSrsStats(userId).totalReviews,
+    questConqueredCount: stampedIds.length,
+    litLanterns: island.litCount,
+    minigameMedals: medals,
+    foundArtifacts: island.artifactCount,
+    totalStamps: sub.expeditionArchive.getCounts?.().totalStamps || 0,
+    stampedIds,
+  };
+}
+
 function createDashboardProfileWiring({ dom, state, prefs, progress, extras, activity, atlas, sub, getUser, setUser, getDisplayName, setDisplayName, persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats }) {
   return createProfileDrawer({
+    getPassportMetrics: () => collectPassportMetrics({ getUser, state, extras, activity, sub }),
     triggerBtn: dom.profileTriggerBtn, backdrop: dom.profileBackdrop, drawer: dom.profileDrawer,
     drawerHead: dom.profileDrawerHead, drawerBody: dom.profileDrawerBody,
     state, prefs, progress, extras, getUser, setUser, getDisplayName,

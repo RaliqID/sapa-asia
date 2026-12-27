@@ -7,6 +7,7 @@ import {
   emptyProgressEntry,
   escapeHtml,
 } from './dashboard-prefs.mjs';
+import { downloadPassportCardPng, evaluateAchievements } from './passport-card.mjs';
 
 function buildDrawerHeadHtml({ user, displayName, tone, editingIdentity, isPassportTab }) {
   const providerLabel = user.provider === 'google' ? 'Akun Google' : 'Akun Email';
@@ -61,8 +62,28 @@ function buildIdentityEditHtml({ displayName, prefs, editingIdentity, feedback }
   `;
 }
 
+function buildAchievementsHtml(achievements) {
+  const tiles = achievements.items.map(item => `
+    <li class="passport-badge${item.unlocked ? ' is-unlocked' : ''}" title="${escapeHtml(item.desc)}">
+      <span class="passport-badge-stage">${escapeHtml(item.stage)}</span>
+      <strong>${escapeHtml(item.title)}</strong>
+      <small>${item.unlocked ? 'Terbuka' : escapeHtml(item.desc)}</small>
+    </li>`).join('');
+  return `
+    <section class="passport-badges" aria-label="Lencana ekspedisi lintas 5 tahap">
+      <div class="passport-badges-head">
+        <h3>Lencana Ekspedisi</h3>
+        <span>${achievements.unlockedCount}/${achievements.totalCount} terbuka</span>
+      </div>
+      <ul class="passport-badge-grid">${tiles}</ul>
+      <button type="button" class="passport-action-btn" id="passport-download-card">
+        <span><strong>Unduh Kartu Paspor (PNG)</strong><small>Bagikan ringkasan ekspedisi 5 tahapmu</small></span><span aria-hidden="true">&#8595;</span>
+      </button>
+    </section>`;
+}
+
 function buildPassportTabHtml({ displayName, prefs, state, progress, stats }) {
-  const { journey, totalXp, xpPct, exploredCount, questSnap, stampedCount, streak } = stats;
+  const { journey, totalXp, xpPct, exploredCount, questSnap, stampedCount, streak, achievements } = stats;
   const stampsHtml = expeditionCountries.map(c => {
     const done = Boolean(progress[c.id]?.stamped);
     return `<button type="button" class="passport-stamp-chip${done ? ' is-stamped' : ''}" data-passport-country="${c.id}"><span class="passport-stamp-dot" aria-hidden="true">${done ? '&#10003;' : '&#9675;'}</span><span>${escapeHtml(c.name)}</span></button>`;
@@ -86,6 +107,7 @@ function buildPassportTabHtml({ displayName, prefs, state, progress, stats }) {
       </div>
       <div class="passport-stamps-row" aria-label="Stempel negara ekspedisi">${stampsHtml}</div>
     </section>
+    ${buildAchievementsHtml(achievements)}
     <div class="passport-quick-actions">
       <button type="button" class="passport-action-btn" id="passport-goto-calendar"><span><strong>Kalender &amp; Jejak Belajar</strong><small>Lihat riwayat belajar harianmu</small></span><span aria-hidden="true">&#8594;</span></button>
       <button type="button" class="passport-action-btn" id="passport-start-tour"><span><strong>Ulangi Tur Nara</strong><small>Kenalan ulang dengan ruang Dashboard</small></span><span aria-hidden="true">&#8594;</span></button>
@@ -171,7 +193,7 @@ function buildSettingsTabHtml({ prefs, isMobile, isLocalEmail, state }) {
 }
 
 function bindPassportTabEvents(ctx) {
-  const { drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, startTour, render } = ctx;
+  const { drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, startTour, render, passportCardData } = ctx;
   drawerBody.querySelectorAll('[data-avatar-tone]').forEach(btn => {
     btn.addEventListener('click', () => { prefs.avatarTone = btn.dataset.avatarTone; persistPrefs(); syncUserIdentityChrome(); render(); });
   });
@@ -189,6 +211,7 @@ function bindPassportTabEvents(ctx) {
     btn.addEventListener('click', () => { close(); setView('desk', { countryId: btn.dataset.passportCountry, focus: true }); });
   });
   document.getElementById('passport-goto-calendar')?.addEventListener('click', () => { close(); setView('calendar', { focus: true }); });
+  document.getElementById('passport-download-card')?.addEventListener('click', () => downloadPassportCardPng(passportCardData()));
   document.getElementById('passport-start-tour')?.addEventListener('click', () => { close(); startTour(); });
   document.getElementById('passport-open-settings')?.addEventListener('click', () => { state.profileTab = 'prefs'; render(); });
   document.getElementById('account-logout-btn')?.addEventListener('click', () => { logout(); window.location.assign('/masuk'); });
@@ -223,7 +246,7 @@ function bindSettingsTabEvents(ctx) {
 }
 
 function renderPassportDrawerTab(deps, render, close) {
-  const { drawerBody, state, prefs, progress, extras, getDisplayName, getActivitySnapshot, getQuestSummary, getLanguageXp, setUser, syncUserIdentityChrome, persistPrefs, setView, startTour } = deps;
+  const { drawerBody, state, prefs, progress, extras, getDisplayName, getActivitySnapshot, getQuestSummary, getLanguageXp, getPassportMetrics, setUser, syncUserIdentityChrome, persistPrefs, setView, startTour } = deps;
   const questSnap = getQuestSummary?.() ?? { completedToday: 0, totalMissions: 3, totalXp: 0 };
   const snap = getActivitySnapshot();
   const journey = snap.journey;
@@ -234,11 +257,30 @@ function renderPassportDrawerTab(deps, render, close) {
   const xpPct = journey.nextLevelXp > journey.levelStartXp
     ? Math.max(8, Math.min(100, Math.round(((combinedXp - journey.levelStartXp) / (journey.nextLevelXp - journey.levelStartXp)) * 100)))
     : 100;
+  const metrics = getPassportMetrics?.() || {};
+  const achievements = evaluateAchievements({ ...metrics, streak: snap.streak, exploredCount });
+  const passportCardData = () => ({
+    displayName: getDisplayName(),
+    level: journey.level,
+    levelName: journey.levelName,
+    totalXp,
+    exploredCount,
+    completedTopics: metrics.completedTopics || 0,
+    totalTopics: metrics.totalTopics || 36,
+    srsReviews: metrics.srsReviews || 0,
+    questConqueredCount: metrics.questConqueredCount || 0,
+    litLanterns: metrics.litLanterns || 0,
+    foundArtifacts: metrics.foundArtifacts || 0,
+    unlockedBadges: achievements.unlockedCount,
+    totalBadges: achievements.totalCount,
+    streak: snap.streak,
+    stampedIds: metrics.stampedIds || [],
+  });
   drawerBody.innerHTML = buildPassportTabHtml({
     displayName: getDisplayName(), prefs, state, progress,
-    stats: { journey, totalXp, xpPct, exploredCount, questSnap, stampedCount, streak: snap.streak },
+    stats: { journey, totalXp, xpPct, exploredCount, questSnap, stampedCount, streak: snap.streak, achievements },
   });
-  bindPassportTabEvents({ drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, startTour, render });
+  bindPassportTabEvents({ drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, startTour, render, passportCardData });
 }
 
 export function createProfileDrawer(deps) {

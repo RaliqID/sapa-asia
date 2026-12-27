@@ -33,13 +33,16 @@ export function computeExpeditionOverview({
   conqueredIds = [],
   savedPhraseIds = [],
   langSummary = null,
+  minigameSummary = null,
   deskStampsCount = 0,
 }) {
   const visitedSet = new Set([...visitedIds, ...conqueredIds]);
   const conqueredSet = new Set(conqueredIds);
   const completedTopics = langSummary?.completedTopics || 0;
-  const totalTopics = langSummary?.totalTopics || 9;
+  const totalTopics = langSummary?.totalTopics || 36;
   const masteredLanguages = langSummary?.masteredLanguages || 0;
+  const litLanterns = minigameSummary?.litCount || 0;
+  const totalLanterns = minigameSummary?.totalLanterns || 10;
   const totalStamps = Math.max(deskStampsCount, conqueredSet.size + masteredLanguages);
 
   return {
@@ -49,12 +52,15 @@ export function computeExpeditionOverview({
     completedTopics,
     totalTopics,
     masteredLanguages,
+    litLanterns,
+    totalLanterns,
     totalStamps,
     stages: {
       atlas: { step: '01', done: visitedSet.size > 0, badge: `${visitedSet.size}/48` },
       desk: { step: '02', done: completedTopics > 0, badge: `${completedTopics}/${totalTopics}` },
       quest: { step: '03', done: conqueredSet.size > 0, badge: `${conqueredSet.size}/48` },
-      expedition: { step: '04', done: totalStamps > 0, badge: `${totalStamps} cap` },
+      minigame: { step: '04', done: litLanterns > 0, badge: `${litLanterns}/${totalLanterns}` },
+      expedition: { step: '05', done: totalStamps > 0, badge: `${totalStamps} cap` },
     },
   };
 }
@@ -89,7 +95,7 @@ export function getNextExpeditionAction({
     return {
       pose: 'wave',
       kicker: `Tahap 02 · ${countryName}`,
-      title: 'Latih sapaan & dialog lokal',
+      title: 'Latih sapaan, dialog & Dek SRS',
       cta: 'Masuk Ruang Bahasa',
       view: 'desk',
       countryId: activeId,
@@ -100,7 +106,7 @@ export function getNextExpeditionAction({
     return {
       pose: 'peak',
       kicker: `Tahap 03 · Quest ${countryName}`,
-      title: 'Taklukkan 5 pos untuk pin emas',
+      title: 'Taklukkan 10 pos untuk pin emas',
       cta: 'Main Quest Negara',
       view: 'quest',
       countryId: activeId,
@@ -111,7 +117,7 @@ export function getNextExpeditionAction({
     return {
       pose: 'wave',
       kicker: 'Tahap 02 · Ruang Bahasa',
-      title: 'Coba 1 topik sapaan & audio',
+      title: 'Coba 1 dari 12 bahasa Asia',
       cta: 'Buka Ruang Bahasa',
       view: 'desk',
       countryId: 'JPN',
@@ -122,17 +128,28 @@ export function getNextExpeditionAction({
     return {
       pose: 'peak',
       kicker: 'Tahap 03 · Quest 48 Negara',
-      title: 'Selesaikan 5 pos di satu negara',
+      title: 'Selesaikan 10 pos di satu negara',
       cta: 'Buka Quest',
       view: 'quest',
       countryId: activeId || [...visitedSet][0] || 'IDN',
     };
   }
 
+  if ((overview.litLanterns || 0) === 0) {
+    return {
+      pose: 'peak',
+      kicker: 'Tahap 04 · Pulau Festival 3D',
+      title: 'Jelajahi kepulauan 3D & 5 mini-game',
+      cta: 'Masuk Pulau 3D',
+      view: 'minigame',
+      countryId: null,
+    };
+  }
+
   return {
     pose: 'stamp',
-    kicker: `Tahap 04 · ${overview.totalStamps} Cap Terkumpul`,
-    title: 'Buka Meja 3D & cap paspormu',
+    kicker: `Tahap 05 · ${overview.totalStamps} Cap Terkumpul`,
+    title: 'Buka Meja 3D & unduh Paspor PNG',
     cta: 'Buka Meja 3D',
     view: 'expedition',
     countryId: activeId || [...conqueredSet][0] || 'IDN',

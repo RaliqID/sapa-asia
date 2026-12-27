@@ -1,6 +1,7 @@
 import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
 import { ASIA_FACTS } from './asia-facts.mjs';
 import { computeExpeditionOverview, getAtlasNaraMood, getNaraPose, getNextExpeditionAction } from './nara-companion.mjs';
+import { getSrsBonusXp } from './srs-deck.mjs';
 import {
   REGIONS,
   STAGES,
@@ -523,7 +524,8 @@ export function renderDashboardStatsChrome({ dom, state, extras, currentCountry,
   const minigameSummary = typeof getMinigameSummary === 'function' ? getMinigameSummary(userId) : { badgeLabel: '0/10' };
   const snap = activity.snapshot();
   const journey = snap.journey;
-  const combinedJourneyXp = journey.xp + questXp + langXp + minigameXp;
+  const srsXp = getSrsBonusXp(userId);
+  const combinedJourneyXp = journey.xp + questXp + langXp + minigameXp + srsXp;
   const xpMax = Math.max(1, langSummary.maxXp);
   const showLanguageXp = state.view === 'desk';
   const journeyPct = journey.nextLevelXp > journey.levelStartXp
@@ -538,6 +540,7 @@ export function renderDashboardStatsChrome({ dom, state, extras, currentCountry,
     conqueredIds,
     savedPhraseIds: extras.savedPhrases || [],
     langSummary,
+    minigameSummary,
     deskStampsCount: archiveCounts.totalStamps || 0,
   });
 

@@ -2104,6 +2104,107 @@ html[data-theme="dark"] .dispatch-kicker{ color: #ffd17b; }
   color: #4f645b;
 }
 
+.passport-badges {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #d8c9a7;
+  background: #fffdf8;
+}
+.passport-badges-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.passport-badges-head h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #12261f;
+}
+.passport-badges-head span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #7d561b;
+}
+.passport-badge-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.passport-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px dashed #cdbd99;
+  background: #f6f0e1;
+  color: #5f6f66;
+  opacity: 0.82;
+}
+.passport-badge strong {
+  font-size: 12.5px;
+  color: inherit;
+}
+.passport-badge small {
+  font-size: 11px;
+  line-height: 1.35;
+}
+.passport-badge-stage {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a6420;
+}
+.passport-badge.is-unlocked {
+  border-style: solid;
+  border-color: #1b6347;
+  background: #e7f4ee;
+  color: #12261f;
+  opacity: 1;
+}
+.passport-badge.is-unlocked small {
+  color: #1b6347;
+  font-weight: 700;
+}
+html[data-theme="dark"] .passport-badges {
+  background: #14291f;
+  border-color: #2f5144;
+}
+html[data-theme="dark"] .passport-badges-head h3 {
+  color: #f1ede0;
+}
+html[data-theme="dark"] .passport-badges-head span,
+html[data-theme="dark"] .passport-badge-stage {
+  color: #ebad57;
+}
+html[data-theme="dark"] .passport-badge {
+  background: #1a3328;
+  border-color: #38594b;
+  color: #a6beb3;
+}
+html[data-theme="dark"] .passport-badge.is-unlocked {
+  background: #1f4a39;
+  border-color: #3f9a76;
+  color: #f4f0e3;
+}
+html[data-theme="dark"] .passport-badge.is-unlocked small {
+  color: #8ee4bf;
+}
+@media (max-width: 420px) {
+  .passport-badge-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .profile-drawer-body {
   padding: 18px 20px 24px;
   overflow-y: auto;

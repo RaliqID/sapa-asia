@@ -1,6 +1,17 @@
 import { deskLanguageCatalog, expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
+import { loadDossierLanguageCourse } from './language-courses.mjs';
+import {
+  buildSrsDeckCards,
+  getSrsStats,
+  loadSrsStore,
+  pickSrsQueue,
+  recordSrsReview,
+  renderSrsStudioHtml,
+  resetSrsStore,
+} from './srs-deck.mjs';
 
 const TOPIC_STORAGE_PREFIX = 'sapa-asia.lang-topics.v1.';
+const TOPIC_IDS = ['greetings', 'directions', 'ordering'];
 
 const SPEAKER_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>`;
 
@@ -31,14 +42,16 @@ function loadTopicProgress(userId) {
   } catch {
     stored = null;
   }
-  for (const country of expeditionCountries) {
-    result[country.id] = {};
-    for (const topic of country.topics || []) {
-      const raw = stored?.[country.id]?.[topic.id];
+  for (const item of deskLanguageCatalog) {
+    const c = expeditionCountriesById.get(item.id);
+    const ids = c?.topics?.length ? c.topics.map(t => t.id) : TOPIC_IDS;
+    result[item.id] = {};
+    for (const tid of ids) {
+      const raw = stored?.[item.id]?.[tid];
       const listen = Boolean(raw?.listen);
       const build = Boolean(raw?.build);
       const dialogue = Boolean(raw?.dialogue);
-      result[country.id][topic.id] = {
+      result[item.id][tid] = {
         listen,
         build,
         dialogue,
@@ -82,9 +95,9 @@ export function getPracticedLanguageTopics(userId) {
 export function getLanguageTopicXp(userId) {
   const data = loadTopicProgress(userId);
   let total = 0;
-  for (const country of expeditionCountries) {
-    for (const topic of country.topics || []) {
-      const e = data[country.id]?.[topic.id];
+  for (const item of deskLanguageCatalog) {
+    for (const tid of TOPIC_IDS) {
+      const e = data[item.id]?.[tid];
       if (!e) continue;
       if (e.listen) total += TOPIC_XP.listen;
       if (e.build) total += TOPIC_XP.build;
@@ -98,6 +111,8 @@ export function createLanguageRoom({
   container,
   getUser,
   getPrefs,
+  getCatalog = () => [],
+  getSavedPhraseIds = () => [],
   isMobile,
   speak,
   recordLesson,
@@ -108,13 +123,19 @@ export function createLanguageRoom({
 }) {
   let topicProgress = loadTopicProgress(getUser()?.id);
   const state = {
-    phase: 'lobby', // 'lobby' | 'topics' | 'lesson'
+    phase: 'lobby', // 'lobby' | 'topics' | 'lesson' | 'srs'
     countryId: expeditionCountries[0].id,
     topicId: expeditionCountries[0].topics[0].id,
     step: 'materi', // 'materi' | 'practice' | 'dialogue' | 'summary'
     practiceSub: 'listen', // 'listen' | 'build'
     previewLangId: null,
-    // Ephemeral interaction state keyed by `${countryId}:${topicId}`
+    loadingLangId: null,
+    loadError: null,
+    srsFilter: 'Semua',
+    srsIndex: 0,
+    srsRevealed: false,
+    srsSessionCount: 0,
+    srsFeedback: '',
     listenPick: {},
     buildTiles: {},
     buildFeedback: {},
@@ -158,14 +179,14 @@ export function createLanguageRoom({
 
   function countCompletedTopics(countryId) {
     const c = expeditionCountriesById.get(countryId);
-    if (!c?.topics) return 0;
-    return c.topics.filter(t => entryFor(countryId, t.id).completed).length;
+    const ids = c?.topics?.length ? c.topics.map(t => t.id) : TOPIC_IDS;
+    return ids.filter(tid => entryFor(countryId, tid).completed).length;
   }
 
   function isLanguageMastered(countryId) {
     const c = expeditionCountriesById.get(countryId);
-    if (!c?.topics?.length) return false;
-    return countCompletedTopics(countryId) >= c.topics.length;
+    const total = c?.topics?.length || TOPIC_IDS.length;
+    return countCompletedTopics(countryId) >= total;
   }
 
   function getSummary() {
@@ -173,12 +194,11 @@ export function createLanguageRoom({
     let totalTopics = 0;
     let totalXp = 0;
     let masteredLanguages = 0;
-    for (const c of expeditionCountries) {
-      const topics = c.topics || [];
-      totalTopics += topics.length;
+    for (const item of deskLanguageCatalog) {
+      totalTopics += TOPIC_IDS.length;
       let doneInLang = 0;
-      for (const t of topics) {
-        const e = entryFor(c.id, t.id);
+      for (const tid of TOPIC_IDS) {
+        const e = entryFor(item.id, tid);
         if (e.listen) totalXp += TOPIC_XP.listen;
         if (e.build) totalXp += TOPIC_XP.build;
         if (e.dialogue) totalXp += TOPIC_XP.dialogue;
@@ -187,7 +207,7 @@ export function createLanguageRoom({
           doneInLang += 1;
         }
       }
-      if (topics.length > 0 && doneInLang >= topics.length) masteredLanguages += 1;
+      if (doneInLang >= TOPIC_IDS.length) masteredLanguages += 1;
     }
     const maxXp = totalTopics * (TOPIC_XP.listen + TOPIC_XP.build + TOPIC_XP.dialogue);
     return {
@@ -196,7 +216,7 @@ export function createLanguageRoom({
       totalXp,
       maxXp,
       masteredLanguages,
-      totalLanguages: expeditionCountries.length,
+      totalLanguages: deskLanguageCatalog.length,
     };
   }
 
@@ -313,17 +333,48 @@ export function createLanguageRoom({
   function openLobby() {
     state.phase = 'lobby';
     state.previewLangId = null;
+    state.loadError = null;
     render();
   }
 
-  function openLanguage(countryId, { autoLesson = false } = {}) {
-    if (!expeditionCountriesById.has(countryId)) return;
-    state.countryId = countryId;
+  function openSrsDeck() {
+    state.phase = 'srs';
+    state.srsRevealed = false;
+    state.srsFeedback = '';
+    destroyAmbient3D();
+    render();
+  }
+
+  async function openLanguage(countryId, { autoLesson = false } = {}) {
+    const id = String(countryId || '').toUpperCase();
+    if (!expeditionCountriesById.has(id)) {
+      const meta = deskLanguageCatalog.find(item => item.id === id);
+      if (!meta) return;
+      state.loadingLangId = id;
+      state.loadError = null;
+      render();
+      try {
+        const loaded = await loadDossierLanguageCourse(id);
+        state.loadingLangId = null;
+        if (!loaded) {
+          state.loadError = `Materi kursus ${meta.languageName} belum tersedia.`;
+          render();
+          return;
+        }
+      } catch {
+        state.loadingLangId = null;
+        state.loadError = `Gagal memuat dossier ${meta.languageName}. Coba lagi.`;
+        render();
+        return;
+      }
+    }
+    state.countryId = id;
     state.previewLangId = null;
-    const recommended = firstUnfinishedTopic(countryId);
+    state.loadError = null;
+    const recommended = firstUnfinishedTopic(id);
     state.topicId = recommended.id;
     if (autoLesson) {
-      openTopic(countryId, recommended.id);
+      openTopic(id, recommended.id);
       return;
     }
     state.phase = 'topics';
@@ -475,24 +526,46 @@ export function createLanguageRoom({
             </div>
           </section>
 
+          <section class="rb-srs-promo" aria-label="Dek Hafalan Cerdas 48 Bahasa">
+            <div class="rb-srs-promo-copy">
+              <span class="rb-kicker">Spaced Repetition (SM-2) · 48 Negara Asia</span>
+              <h2>Dek Hafalan Cerdas 48 Bahasa</h2>
+              <p>Latih ingatan jangka panjang seluruh 48 frasa Asia &amp; frasa tersimpanmu dengan jadwal ulasan adaptif +5 XP per kartu.</p>
+            </div>
+            <div class="rb-srs-promo-right">
+              ${(() => {
+                const srs = getSrsStats(getUser()?.id);
+                return `<div class="rb-srs-promo-meta"><span>Dikuasai <strong>${srs.masteredCount}/48</strong></span><span>Ulasan <strong>${srs.totalReviews}×</strong></span></div>`;
+              })()}
+              <button type="button" class="rb-btn-primary" id="rb-open-srs">Buka Dek Hafalan 48 Negara &#8594;</button>
+            </div>
+          </section>
+
+          ${state.loadError ? `<div class="rb-feedback is-wrong" role="alert">${escapeHtml(state.loadError)}</div>` : ''}
+
           <section class="rb-section rb-section--soon" id="rb-soon-section" aria-labelledby="rb-soon-heading">
             <div class="rb-section-head">
               <div>
-                <h2 class="rb-section-title" id="rb-soon-heading">Bahasa Asia lainnya</h2>
-                <p class="rb-section-sub">Kursus penuh segera hadir — ketuk kartu mana pun untuk mendengar cuplikan sapaan dasarnya.</p>
+                <h2 class="rb-section-title" id="rb-soon-heading">9 Bahasa Asia Lainnya · Aktif Penuh dari Dossier</h2>
+                <p class="rb-section-sub">Setiap bahasa memiliki 3 topik lengkap (Materi &amp; Audio, Latihan Dengar &amp; Susun Kalimat, serta Simulasi Dialog).</p>
               </div>
             </div>
             <div class="rb-soon-grid">
-              ${soonCatalog.map(item => `
-                <button type="button" class="rb-soon-card" data-preview-lang="${escapeHtml(item.id)}">
+              ${soonCatalog.map(item => {
+                const done = countCompletedTopics(item.id);
+                const loading = state.loadingLangId === item.id;
+                const mastered = done >= TOPIC_IDS.length;
+                return `
+                <button type="button" class="rb-soon-card rb-soon-card--live${mastered ? ' is-mastered' : ''}" data-open-lang="${escapeHtml(item.id)}" ${loading ? 'disabled' : ''}>
                   <div class="rb-soon-top">
                     <span class="rb-soon-native">${escapeHtml(item.nativeName)}</span>
-                    <span class="rb-soon-tag">Segera hadir</span>
+                    <span class="rb-soon-tag is-live">${loading ? 'Memuat…' : mastered ? '✓ 3/3 Tuntas' : `${done}/3 Topik`}</span>
                   </div>
                   <strong class="rb-soon-name">${escapeHtml(item.languageName)}</strong>
                   <span class="rb-soon-country">${escapeHtml(item.countryName)} · ${escapeHtml(item.preview?.reading || '')}</span>
-                </button>
-              `).join('')}
+                  <span class="rb-soon-cta">${loading ? 'Menyiapkan materi…' : done > 0 ? 'Lanjutkan kursus →' : 'Mulai 3 topik →'}</span>
+                </button>`;
+              }).join('')}
             </div>
           </section>
         </div>
@@ -712,10 +785,83 @@ export function createLanguageRoom({
     `;
   }
 
+  function getSrsContext() {
+    const uid = getUser()?.id;
+    const allCards = buildSrsDeckCards({
+      catalog: getCatalog?.() || [],
+      savedPhraseIds: getSavedPhraseIds?.() || [],
+      regionFilter: 'Semua',
+    });
+    const filtered = buildSrsDeckCards({
+      catalog: getCatalog?.() || [],
+      savedPhraseIds: getSavedPhraseIds?.() || [],
+      regionFilter: state.srsFilter,
+    });
+    const store = loadSrsStore(uid);
+    const queue = pickSrsQueue({
+      cards: filtered,
+      store,
+      onlyDue: state.srsFilter === 'Jatuh Tempo',
+    });
+    const stats = getSrsStats(uid, allCards.length || 48);
+    return { allCards, queue, stats };
+  }
+
+  function renderSrsView() {
+    const { allCards, queue, stats } = getSrsContext();
+    return renderSrsStudioHtml({
+      cards: allCards,
+      queue,
+      stats,
+      regionFilter: state.srsFilter,
+      cardIndex: state.srsIndex,
+      revealed: state.srsRevealed,
+      sessionCount: state.srsSessionCount,
+      lastFeedback: state.srsFeedback,
+      speakerIcon: SPEAKER_ICON,
+    });
+  }
+
+  function bindSrsEvents() {
+    container.querySelector('#rb-to-lobby')?.addEventListener('click', () => openLobby());
+    container.querySelectorAll('[data-srs-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.srsFilter = btn.dataset.srsFilter || 'Semua';
+        state.srsIndex = 0;
+        state.srsRevealed = false;
+        state.srsFeedback = '';
+        render();
+      });
+    });
+    container.querySelector('#rb-srs-reveal')?.addEventListener('click', () => {
+      state.srsRevealed = true;
+      render();
+    });
+    container.querySelectorAll('[data-srs-rate]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const { queue } = getSrsContext();
+        const active = queue[Math.min(state.srsIndex, Math.max(0, queue.length - 1))];
+        if (!active) return;
+        const quality = Number(btn.dataset.srsRate);
+        const res = recordSrsReview(getUser()?.id, active.id, quality);
+        state.srsSessionCount += 1;
+        state.srsRevealed = false;
+        state.srsIndex = queue.length > 1 ? (state.srsIndex + 1) % queue.length : 0;
+        state.srsFeedback = quality >= 3
+          ? `${active.countryName} (${active.reading}) dijadwalkan ${res.card.intervalDays} hari lagi · +${res.xpGain} XP.`
+          : `${active.countryName} (${active.reading}) akan muncul kembali sebentar lagi untuk diulang.`;
+        recordLesson?.({ countryId: active.countryId, kind: 'journal', title: `Dek SRS · ${active.countryName}` });
+        onStatsChange?.();
+        render();
+      });
+    });
+  }
+
   function bindLobbyEvents() {
     container.querySelector('#rb-back-atlas')?.addEventListener('click', () => onNavigateAtlas?.());
     container.querySelector('#rb-nara-guide')?.addEventListener('click', () => onStartTour?.());
-    container.querySelectorAll('[data-open-lang]').forEach(btn => btn.addEventListener('click', () => openLanguage(btn.dataset.openLang)));
+    container.querySelector('#rb-open-srs')?.addEventListener('click', () => openSrsDeck());
+    container.querySelectorAll('[data-open-lang]').forEach(btn => btn.addEventListener('click', () => void openLanguage(btn.dataset.openLang)));
     container.querySelectorAll('[data-preview-lang]').forEach(btn => btn.addEventListener('click', () => { state.previewLangId = btn.dataset.previewLang; render(); }));
     const closePreview = () => { state.previewLangId = null; render(); };
     container.querySelector('#rb-preview-close')?.addEventListener('click', closePreview);
@@ -815,9 +961,10 @@ export function createLanguageRoom({
   function bindEvents() {
     container.querySelectorAll('[data-speak-text]').forEach(btn => btn.addEventListener('click', () => speak(btn.dataset.speakText, btn.dataset.speakLang, btn)));
     if (state.phase === 'lobby') { bindLobbyEvents(); return; }
+    if (state.phase === 'srs') { bindSrsEvents(); return; }
     if (state.phase === 'topics') {
       container.querySelector('#rb-to-lobby')?.addEventListener('click', () => openLobby());
-      container.querySelectorAll('[data-switch-lang]').forEach(btn => btn.addEventListener('click', () => openLanguage(btn.dataset.switchLang)));
+      container.querySelectorAll('[data-switch-lang]').forEach(btn => btn.addEventListener('click', () => void openLanguage(btn.dataset.switchLang)));
       container.querySelectorAll('[data-open-topic]').forEach(btn => btn.addEventListener('click', () => openTopic(state.countryId, btn.dataset.openTopic)));
       return;
     }
@@ -846,6 +993,9 @@ export function createLanguageRoom({
       container.innerHTML = renderLobby();
       bindEvents();
       requestAnimationFrame(() => void mountAmbient3DBanner());
+    } else if (state.phase === 'srs') {
+      container.innerHTML = renderSrsView();
+      bindEvents();
     } else if (state.phase === 'topics') {
       container.innerHTML = renderTopicsHub();
       bindEvents();
@@ -884,6 +1034,7 @@ export function createLanguageRoom({
 
   function resetAll() {
     clearLanguageTopicProgress(getUser()?.id);
+    resetSrsStore(getUser()?.id);
     topicProgress = loadTopicProgress(getUser()?.id);
     state.listenPick = {};
     state.buildTiles = {};
@@ -892,6 +1043,10 @@ export function createLanguageRoom({
     state.dialogueLog = {};
     state.dialogueHintOpen = {};
     state.dialogueReplaying = {};
+    state.srsIndex = 0;
+    state.srsRevealed = false;
+    state.srsSessionCount = 0;
+    state.srsFeedback = '';
     state.phase = 'lobby';
     syncLegacyProgress?.(getLegacySummary());
     render();
@@ -900,6 +1055,7 @@ export function createLanguageRoom({
   return {
     render,
     openLobby,
+    openSrsDeck,
     openLanguage,
     openTopic,
     getSummary,
