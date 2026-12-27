@@ -8,8 +8,9 @@ const DAILY_TABOOS = [
   'Menunjuk langsung wajah orang yang lebih tua dengan jari telunjuk saat meminta bantuan.',
   'Menolak jamuan minum dari tuan rumah secara ketus tanpa ucapan terima kasih.',
   'Memotret warga lokal dari jarak sangat dekat tanpa meminta izin terlebih dahulu.',
-  'Menancapkan sumpit tegak lurus di tengah mangkuk nasi saat sedang beristirahat makan.',
 ];
+const CHOPSTICK_TABOO = 'Menancapkan sumpit tegak lurus di tengah mangkuk nasi saat sedang beristirahat makan.';
+const CHOPSTICK_COUNTRY_IDS = new Set(['JPN', 'KOR', 'CHN', 'MNG', 'PRK', 'VNM', 'SGP', 'THA', 'MYS']);
 
 function hashDateSeed(dateKey) {
   let h = 2166136261;
@@ -75,7 +76,10 @@ function buildDailyRounds(picked, valid, rng, asiaFacts, getCountryPhoto) {
     ...audioDecoys.map(d => ({ id: d.id, label: `${d.name} — "${asiaFacts[d.id]?.meaning || 'Halo'}"`, sub: `Bahasa ${asiaFacts[d.id]?.language || d.region}`, correct: false })),
   ], rng);
   const isPositiveCard = rng() >= 0.45;
-  const tabooLine = DAILY_TABOOS[Math.floor(rng() * DAILY_TABOOS.length)];
+  const tabooPool = (etiqCountry.region === 'Asia Timur' || CHOPSTICK_COUNTRY_IDS.has(etiqCountry.id))
+    ? [...DAILY_TABOOS, CHOPSTICK_TABOO]
+    : DAILY_TABOOS;
+  const tabooLine = tabooPool[Math.floor(rng() * tabooPool.length)];
   return [
     { kind: 'daily-map', title: 'Ronde 1 · Radar Peta Asia', country: mapCountry, photo: getCountryPhoto(mapCountry.id), clues: [`Ibu kota: ${mapFact.capital}`, `Kawasan: ${mapCountry.region}`, `Sapaan khas: "${audioOrMeaning(mapFact)}"`], attempts: 0, lastWrong: null, lastGuessId: null, solved: false, firstTry: true },
     { kind: 'daily-audio', title: 'Ronde 2 · Telinga Penjelajah', country: audioCountry, photo: getCountryPhoto(audioCountry.id), script: audioFact.script, reading: audioFact.reading, lang: audioFact.lang || 'en-US', language: audioFact.language, meaning: audioFact.meaning, options: audioOptions, pickedId: null, speaking: false, slowMode: false, solved: false, firstTry: true, feedback: '' },
