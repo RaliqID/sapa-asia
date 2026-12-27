@@ -194,6 +194,7 @@ export function createLanguageRoom({
     let totalTopics = 0;
     let totalXp = 0;
     let masteredLanguages = 0;
+    const perCountryDone = {};
     for (const item of deskLanguageCatalog) {
       totalTopics += TOPIC_IDS.length;
       let doneInLang = 0;
@@ -207,12 +208,14 @@ export function createLanguageRoom({
           doneInLang += 1;
         }
       }
+      perCountryDone[item.id] = doneInLang;
       if (doneInLang >= TOPIC_IDS.length) masteredLanguages += 1;
     }
     const maxXp = totalTopics * (TOPIC_XP.listen + TOPIC_XP.build + TOPIC_XP.dialogue);
     return {
       completedTopics,
       totalTopics,
+      perCountryDone,
       totalXp,
       maxXp,
       masteredLanguages,
@@ -535,7 +538,7 @@ export function createLanguageRoom({
             <div class="rb-srs-promo-right">
               ${(() => {
                 const srs = getSrsStats(getUser()?.id);
-                return `<div class="rb-srs-promo-meta"><span>Dikuasai <strong>${srs.masteredCount}/48</strong></span><span>Ulasan <strong>${srs.totalReviews}×</strong></span></div>`;
+                return `<div class="rb-srs-promo-meta"><span>Dikuasai <strong>${srs.masteredCount}/48</strong></span><span>Siap diulas <strong>${srs.dueCount}</strong></span><span>Ulasan <strong>${srs.totalReviews}×</strong></span></div>`;
               })()}
               <button type="button" class="rb-btn-primary" id="rb-open-srs">Buka Dek Hafalan 48 Negara &#8594;</button>
             </div>
@@ -549,22 +552,37 @@ export function createLanguageRoom({
                 <h2 class="rb-section-title" id="rb-soon-heading">9 Bahasa Asia Lainnya · Aktif Penuh dari Dossier</h2>
                 <p class="rb-section-sub">Setiap bahasa memiliki 3 topik lengkap (Materi &amp; Audio, Latihan Dengar &amp; Susun Kalimat, serta Simulasi Dialog).</p>
               </div>
+              <div class="rb-lobby-filters" role="group" aria-label="Saring status kursus bahasa">
+                ${[['all', `Semua (${soonCatalog.length})`], ['todo', 'Belum tuntas'], ['done', 'Sudah tuntas']].map(([fk, fl]) => (
+                  `<button type="button" class="rb-filter-chip${(state.soonFilter || 'all') === fk ? ' is-active' : ''}" data-soon-filter="${fk}">${fl}</button>`
+                )).join('')}
+              </div>
             </div>
             <div class="rb-soon-grid">
-              ${soonCatalog.map(item => {
+              ${soonCatalog.filter(item => {
+                const done = countCompletedTopics(item.id);
+                if (state.soonFilter === 'done') return done >= TOPIC_IDS.length;
+                if (state.soonFilter === 'todo') return done < TOPIC_IDS.length;
+                return true;
+              }).map(item => {
                 const done = countCompletedTopics(item.id);
                 const loading = state.loadingLangId === item.id;
                 const mastered = done >= TOPIC_IDS.length;
                 return `
-                <button type="button" class="rb-soon-card rb-soon-card--live${mastered ? ' is-mastered' : ''}" data-open-lang="${escapeHtml(item.id)}" ${loading ? 'disabled' : ''}>
+                <article class="rb-soon-card rb-soon-card--live${mastered ? ' is-mastered' : ''}">
                   <div class="rb-soon-top">
                     <span class="rb-soon-native">${escapeHtml(item.nativeName)}</span>
-                    <span class="rb-soon-tag is-live">${loading ? 'Memuat…' : mastered ? '✓ 3/3 Tuntas' : `${done}/3 Topik`}</span>
+                    <div class="rb-soon-tools">
+                      ${item.preview?.script ? `<button type="button" class="rb-soon-audio" data-speak-preview="${escapeHtml(item.id)}" aria-label="Dengar sapaan ${escapeHtml(item.languageName)}" title="Dengar sapaan">${SPEAKER_ICON}</button>` : ''}
+                      <span class="rb-soon-tag is-live">${loading ? 'Memuat…' : mastered ? '✓ 3/3 Tuntas' : `${done}/3 Topik`}</span>
+                    </div>
                   </div>
-                  <strong class="rb-soon-name">${escapeHtml(item.languageName)}</strong>
-                  <span class="rb-soon-country">${escapeHtml(item.countryName)} · ${escapeHtml(item.preview?.reading || '')}</span>
-                  <span class="rb-soon-cta">${loading ? 'Menyiapkan materi…' : done > 0 ? 'Lanjutkan kursus →' : 'Mulai 3 topik →'}</span>
-                </button>`;
+                  <button type="button" class="rb-soon-open" data-open-lang="${escapeHtml(item.id)}" ${loading ? 'disabled' : ''}>
+                    <strong class="rb-soon-name">${escapeHtml(item.languageName)}</strong>
+                    <span class="rb-soon-country">${escapeHtml(item.countryName)} · ${escapeHtml(item.preview?.reading || '')}</span>
+                    <span class="rb-soon-cta">${loading ? 'Menyiapkan materi…' : done > 0 ? 'Lanjutkan kursus →' : 'Mulai 3 topik →'}</span>
+                  </button>
+                </article>`;
               }).join('')}
             </div>
           </section>
@@ -861,6 +879,13 @@ export function createLanguageRoom({
     container.querySelector('#rb-back-atlas')?.addEventListener('click', () => onNavigateAtlas?.());
     container.querySelector('#rb-nara-guide')?.addEventListener('click', () => onStartTour?.());
     container.querySelector('#rb-open-srs')?.addEventListener('click', () => openSrsDeck());
+    container.querySelectorAll('[data-soon-filter]').forEach(btn => btn.addEventListener('click', () => { state.soonFilter = btn.dataset.soonFilter || 'all'; render(); }));
+    container.querySelectorAll('[data-speak-preview]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = deskLanguageCatalog.find(entry => entry.id === btn.dataset.speakPreview);
+        if (item?.preview?.script) speak?.(item.preview.script, item.preview.lang || 'en-US', btn);
+      });
+    });
     container.querySelectorAll('[data-open-lang]').forEach(btn => btn.addEventListener('click', () => void openLanguage(btn.dataset.openLang)));
     container.querySelectorAll('[data-preview-lang]').forEach(btn => btn.addEventListener('click', () => { state.previewLangId = btn.dataset.previewLang; render(); }));
     const closePreview = () => { state.previewLangId = null; render(); };

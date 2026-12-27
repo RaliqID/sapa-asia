@@ -10,12 +10,12 @@ import { createDashboardBasics } from './dashboard-basics.mjs';
 import { createDashboardQuest, getQuestBonusXp, getQuestConqueredIds, resetQuestState } from './dashboard-quest.mjs';
 import { createDashboardMinigame } from './dashboard-minigame.mjs';
 import { getMinigameBonusXp, getMinigameSummary, loadMinigameState, resetMinigameState } from './minigames/mg-storage.mjs';
-import { getSrsStats } from './srs-deck.mjs';
+import { getSrsBonusXp, getSrsStats } from './srs-deck.mjs';
 import { createLanguageRoom, getLanguageTopicXp } from './dashboard-language.mjs';
 import { clearExpeditionNotes, createExpeditionArchive } from './dashboard-expedition.mjs';
 import { createNaraDashboardTour } from './dashboard-tour.mjs';
 import {
-  AVATAR_TONES, STAGES, computeTotalXp, ensureProgressEntry, firstUnfinishedStage,
+  AVATAR_TONES, ensureProgressEntry, firstUnfinishedStage,
   loadExtras, loadUserPrefs, normalizeProgress, saveExtras, saveUserPrefs, speakPhrase,
 } from './dashboard-prefs.mjs';
 import { createProfileDrawer } from './dashboard-profile-drawer.mjs';
@@ -101,7 +101,7 @@ async function loadDashboardCatalog({ dom, state, atlas, sub, renderGlobalSearch
   }
 }
 
-function createSecondaryLearningRooms({ dom, state, prefs, progress, activity, inspector, getUser, getDisplayName, currentCountry, speak, recordLesson, getSavedPhraseIds, setView, selectMapCountry, openDiscover, openQuestCountry }) {
+function createSecondaryLearningRooms({ dom, state, prefs, extras, activity, inspector, getUser, getDisplayName, currentCountry, speak, recordLesson, setView, selectMapCountry, openDiscover, openQuestCountry, getSub }) {
   const journal = createDashboardJournal({
     home: null, calendar: document.getElementById('dashboard-calendar'),
     getActivity: activity.snapshot,
@@ -137,14 +137,31 @@ function createSecondaryLearningRooms({ dom, state, prefs, progress, activity, i
     speak,
   });
   const rooms = createLearningRooms({
-    quests: null, game: null, coach: dom.viewPanels.coach,
-    openDesk: (countryId, stageId) => setView('desk', { countryId, stageId, focus: true }),
-    openQuickGame: countryId => setView('desk', { countryId, focus: true }),
-    openAtlas: () => setView('atlas', { focus: true }),
-    openPassport: () => setView('calendar', { focus: true }),
-    getProgress: () => progress, getCountry: currentCountry, getStages: () => STAGES,
-    getXp: () => computeTotalXp(progress), getSavedCount: () => getSavedPhraseIds().length,
-    getUserId: () => getUser().id, recordLesson, speak,
+    coach: dom.viewPanels.coach,
+    openView: target => setView(target || 'desk', { focus: true }),
+    openSrs: () => { setView('desk', { focus: true }); getSub()?.languageRoom?.openSrsDeck?.(); },
+    getCoachTelemetry: () => {
+      const uid = getUser().id;
+      const snap = activity.snapshot();
+      const s = getSub();
+      const lang = s?.languageRoom?.getSummary?.() || { completedTopics: 0, totalTopics: 36 };
+      const srs = getSrsStats(uid);
+      const island = getMinigameSummary(uid);
+      const visited = new Set([...(extras.visitedCountries || []), ...(snap.journey?.stamps || [])]);
+      return {
+        countryId: state.selectedMapId || state.countryId || 'IDN',
+        exploredCount: visited.size,
+        completedTopics: lang.completedTopics || 0,
+        totalTopics: lang.totalTopics || 36,
+        srsDue: srs.dueCount || 0,
+        srsMastered: srs.masteredCount || 0,
+        questConqueredCount: getQuestConqueredIds(uid).length,
+        litLanterns: island.litCount || 0,
+        foundArtifacts: island.artifactCount || 0,
+        deskStamps: s?.expeditionArchive?.getCounts?.().totalStamps || 0,
+      };
+    },
+    getCountryName: () => state.catalogById.get(state.selectedMapId)?.name || currentCountry()?.name || 'Asia',
   });
   return { journal, starter, basics, rooms };
 }
@@ -227,7 +244,7 @@ function createDashboardSubsystems(ctx) {
       if (state.profileOpen) getProfileDrawer()?.render();
     },
   });
-  const secondary = createSecondaryLearningRooms({ ...ctx, inspector, getSavedPhraseIds, openQuestCountry });
+  const secondary = createSecondaryLearningRooms({ ...ctx, inspector, openQuestCountry, getSub: () => ({ languageRoom, expeditionArchive }) });
   naraTour = createNaraDashboardTour({
     getUserId: () => getUser().id, isMobile: atlas.isMobile,
     ensureAtlasView: () => { if (state.view !== 'atlas') setView('atlas', { fromHistory: true }); },
@@ -301,11 +318,17 @@ function collectPassportMetrics({ getUser, state, extras, activity, sub }) {
   const island = getMinigameSummary(userId);
   const medals = Object.values(loadMinigameState(userId).medals || {}).filter(m => m !== 'none').length;
   const stampedIds = getQuestConqueredIds(userId);
+  const srs = getSrsStats(userId);
   return {
     regionsExplored,
     completedTopics: lang.completedTopics,
     totalTopics: lang.totalTopics,
-    srsReviews: getSrsStats(userId).totalReviews,
+    languageTopicCounts: lang.perCountryDone || {},
+    srsReviews: srs.totalReviews,
+    srsMastered: srs.masteredCount,
+    srsDue: srs.dueCount,
+    srsXp: getSrsBonusXp(userId),
+    minigameXp: getMinigameBonusXp(userId),
     questConqueredCount: stampedIds.length,
     litLanterns: island.litCount,
     minigameMedals: medals,
@@ -331,6 +354,7 @@ function createDashboardProfileWiring({ dom, state, prefs, progress, extras, act
       else if (state.view === 'expedition') { sub.expeditionArchive.destroy3D(); sub.expeditionArchive.render(); }
     },
     onResetDone: () => handleDashboardReset({ userId: getUser().id, state, atlas, sub, renderTopStats }),
+    openSrsDeck: () => { setView('desk', { focus: true }); sub.languageRoom.openSrsDeck?.(); },
   });
 }
 
@@ -410,7 +434,10 @@ function bootDashboard() {
   });
   menuCtrl = createWorkspaceMenuController({ dom, state, motion, profileDrawer, setView, currentCountry, progress });
   bindAtlasPointerEvents({ atlasCanvas: dom.atlasCanvas, atlasInspector: dom.atlasInspector, atlasHoverTip: dom.atlasHoverTip, state, getWorld3D: atlas.getWorld3D, selectMapCountry });
-  const renderGlobalSearch = bindGlobalSearch({ input: dom.globalSearchInput, results: dom.globalSearchResults, state, isMobile: atlas.isMobile, selectMapCountry });
+  const renderGlobalSearch = bindGlobalSearch({
+    input: dom.globalSearchInput, results: dom.globalSearchResults, state, isMobile: atlas.isMobile,
+    selectMapCountry, setView, openQuestCountry: id => { setView('quest', { focus: true }); sub.questController?.openCountry?.(id); },
+  });
   bindGlobalKeyboardShortcuts({ dom, state, prefs, selectMapCountry, closeProfileDrawer: profileDrawer.close, getLanguageRoom: () => sub.languageRoom, getExpeditionArchive: () => sub.expeditionArchive });
   wireDashboardGlobalControls({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView });
 

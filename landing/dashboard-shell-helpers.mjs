@@ -194,7 +194,13 @@ export function runCameraDiveAnimation({ prevPanel, nextPanel, dashMainEl, whipV
   return { anims, timer };
 }
 
-export function bindGlobalSearch({ input, results, state, isMobile, selectMapCountry }) {
+export function bindGlobalSearch({ input, results, state, isMobile, selectMapCountry, setView, openQuestCountry }) {
+  let activeIdx = 0;
+  function clearMenu() { if (results) results.hidden = true; if (input) input.value = ''; activeIdx = 0; }
+  function syncActiveRow() {
+    const rows = results?.querySelectorAll('.search-result-row') || [];
+    rows.forEach((row, idx) => row.classList.toggle('is-active', idx === activeIdx));
+  }
   function render() {
     if (!input || !results) return;
     const q = input.value.trim().toLowerCase();
@@ -209,24 +215,43 @@ export function bindGlobalSearch({ input, results, state, isMobile, selectMapCou
       return;
     }
     const mobile = isMobile();
-    results.innerHTML = matches.slice(0, 7).map(c => `
-      <button type="button" class="search-result-item" data-search-pick="${c.id}">
-        <span class="search-result-main"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.region)} · ${escapeHtml(c.id)}</small></span>
-        <span class="search-result-tags">
-          ${expeditionCountriesById.has(c.id) ? `<span class="tag tag--brass">${mobile ? 'Bahasa' : 'Ruang Bahasa'}</span>` : ''}
-          ${state.completeIds.has(c.id) ? '<span class="tag tag--mint">Lengkap</span>' : `<span class="tag tag--muted">${mobile ? 'Lihat 2D' : 'Zoom 3D'}</span>`}
-        </span>
-      </button>
-    `).join('');
+    const visible = matches.slice(0, 7);
+    activeIdx = Math.min(activeIdx, Math.max(0, visible.length - 1));
+    results.innerHTML = visible.map((c, idx) => `
+      <div class="search-result-row${idx === activeIdx ? ' is-active' : ''}">
+        <button type="button" class="search-result-item" data-search-pick="${c.id}">
+          <span class="search-result-main"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.region)} · ${escapeHtml(c.id)}</small></span>
+          <span class="search-result-tags">
+            ${state.completeIds.has(c.id) ? '<span class="tag tag--mint">Lengkap</span>' : `<span class="tag tag--muted">${mobile ? 'Peta 2D' : 'Atlas 3D'}</span>`}
+          </span>
+        </button>
+        <div class="search-quick-acts" aria-label="Aksi cepat ${escapeHtml(c.name)}">
+          <button type="button" class="search-quick-btn" data-search-go="basics:${c.id}" title="Bacaan Dasar ${escapeHtml(c.name)}">Bacaan</button>
+          <button type="button" class="search-quick-btn" data-search-go="quest:${c.id}" title="Quest 10-Pos ${escapeHtml(c.name)}">Quest</button>
+          ${expeditionCountriesById.has(c.id) ? `<button type="button" class="search-quick-btn is-accent" data-search-go="desk:${c.id}" title="Kursus Bahasa ${escapeHtml(c.name)}">Bahasa</button>` : ''}
+        </div>
+      </div>`).join('');
     results.hidden = false;
     results.querySelectorAll('[data-search-pick]').forEach(btn => {
-      btn.addEventListener('click', () => { results.hidden = true; input.value = ''; void selectMapCountry(btn.dataset.searchPick); });
+      btn.addEventListener('click', () => { const id = btn.dataset.searchPick; clearMenu(); void selectMapCountry(id); });
+    });
+    results.querySelectorAll('[data-search-go]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [mode, cid] = btn.dataset.searchGo.split(':');
+        clearMenu();
+        if (mode === 'basics') setView?.('basics', { mapId: cid, focus: true });
+        else if (mode === 'quest') openQuestCountry?.(cid);
+        else if (mode === 'desk') setView?.('desk', { countryId: cid, focus: true });
+      });
     });
   }
-  input?.addEventListener('input', render);
+  input?.addEventListener('input', () => { activeIdx = 0; render(); });
   input?.addEventListener('focus', render);
   input?.addEventListener('keydown', event => {
-    if (event.key === 'Enter') { const first = results?.querySelector('[data-search-pick]'); if (first) { event.preventDefault(); first.click(); } }
+    const rows = results?.querySelectorAll('.search-result-row') || [];
+    if (event.key === 'ArrowDown' && rows.length) { event.preventDefault(); activeIdx = (activeIdx + 1) % rows.length; syncActiveRow(); }
+    else if (event.key === 'ArrowUp' && rows.length) { event.preventDefault(); activeIdx = (activeIdx - 1 + rows.length) % rows.length; syncActiveRow(); }
+    else if (event.key === 'Enter') { const pick = (rows[activeIdx] || results)?.querySelector('[data-search-pick]'); if (pick) { event.preventDefault(); pick.click(); } }
     else if (event.key === 'Escape' && results && !results.hidden) { event.preventDefault(); results.hidden = true; }
   });
   document.addEventListener('click', event => { if (!event.target.closest('#global-search-box') && results) results.hidden = true; });
@@ -387,7 +412,7 @@ export function createWorkspaceMenuController({ dom, state, motion, profileDrawe
     }
   });
   document.querySelectorAll('[data-nav-view]').forEach(btn => {
-    btn.addEventListener('click', () => { closeWorkspaceMenu(); setView(btn.dataset.navView, { focus: true }); });
+    btn.addEventListener('click', () => { closeWorkspaceMenu({ immediate: true }); setView(btn.dataset.navView, { focus: true }); });
   });
 
   const openSidebarForTour = () => {

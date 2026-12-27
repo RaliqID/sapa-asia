@@ -1,5 +1,5 @@
 import { changeLocalPassword, logout, updateCurrentUserProfile } from './auth.mjs';
-import { expeditionCountries } from './expedition-data.mjs';
+import { deskLanguageCatalog, expeditionCountries } from './expedition-data.mjs';
 import {
   AVATAR_TONES,
   SPEAKER_ICON,
@@ -82,11 +82,11 @@ function buildAchievementsHtml(achievements) {
     </section>`;
 }
 
-function buildPassportTabHtml({ displayName, prefs, state, progress, stats }) {
-  const { journey, totalXp, xpPct, exploredCount, questSnap, stampedCount, streak, achievements } = stats;
-  const stampsHtml = expeditionCountries.map(c => {
-    const done = Boolean(progress[c.id]?.stamped);
-    return `<button type="button" class="passport-stamp-chip${done ? ' is-stamped' : ''}" data-passport-country="${c.id}"><span class="passport-stamp-dot" aria-hidden="true">${done ? '&#10003;' : '&#9675;'}</span><span>${escapeHtml(c.name)}</span></button>`;
+function buildPassportTabHtml({ displayName, prefs, state, stats }) {
+  const { journey, totalXp, xpPct, exploredCount, metrics, streak, achievements } = stats;
+  const stampsHtml = deskLanguageCatalog.map(item => {
+    const done = (metrics.languageTopicCounts?.[item.id] || 0) >= 3;
+    return `<button type="button" class="passport-stamp-chip${done ? ' is-stamped' : ''}" data-passport-country="${escapeHtml(item.id)}"><span class="passport-stamp-dot" aria-hidden="true">${done ? '&#10003;' : '&#9675;'}</span><span>${escapeHtml(item.countryName)}</span></button>`;
   }).join('');
   return `
     ${buildIdentityEditHtml({ displayName, prefs, editingIdentity: state.editingIdentity, feedback: state.profileFeedback })}
@@ -101,11 +101,15 @@ function buildPassportTabHtml({ displayName, prefs, state, progress, stats }) {
       <div class="passport-xp-track" aria-hidden="true"><i style="width:${xpPct}%"></i></div>
       <div class="passport-stat-grid">
         <div class="passport-stat"><span>Negara dijelajahi</span><strong>${exploredCount} <small>/ 48</small></strong></div>
-        <div class="passport-stat"><span>Quest hari ini</span><strong>${questSnap.completedToday} <small>/ ${questSnap.totalMissions}</small></strong></div>
-        <div class="passport-stat"><span>Stempel Bahasa</span><strong>${stampedCount} <small>/ ${expeditionCountries.length}</small></strong></div>
-        <div class="passport-stat"><span>Runtutan aktif</span><strong>${streak} <small>hari</small></strong></div>
+        <div class="passport-stat"><span>Topik Bahasa</span><strong>${metrics.completedTopics || 0} <small>/ ${metrics.totalTopics || 36}</small></strong></div>
+        <div class="passport-stat"><span>Quest 48 Negara</span><strong>${metrics.questConqueredCount || 0} <small>/ 48</small></strong></div>
+        <div class="passport-stat"><span>Pulau Festival 3D</span><strong>${metrics.litLanterns || 0}/10 <small>· ${metrics.foundArtifacts || 0}/15</small></strong></div>
       </div>
-      <div class="passport-stamps-row" aria-label="Stempel negara ekspedisi">${stampsHtml}</div>
+      <div class="passport-srs-strip">
+        <div><strong>Dek Hafalan SRS</strong><small>${metrics.srsMastered || 0}/48 dikuasai · ${metrics.srsDue || 0} jatuh tempo · ${streak} hari</small></div>
+        <button type="button" class="passport-srs-btn" id="passport-open-srs">Latih SRS &#8594;</button>
+      </div>
+      <div class="passport-stamps-row" aria-label="Progres 12 Bahasa Asia">${stampsHtml}</div>
     </section>
     ${buildAchievementsHtml(achievements)}
     <div class="passport-quick-actions">
@@ -193,7 +197,7 @@ function buildSettingsTabHtml({ prefs, isMobile, isLocalEmail, state }) {
 }
 
 function bindPassportTabEvents(ctx) {
-  const { drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, startTour, render, passportCardData } = ctx;
+  const { drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, openSrsDeck, startTour, render, passportCardData } = ctx;
   drawerBody.querySelectorAll('[data-avatar-tone]').forEach(btn => {
     btn.addEventListener('click', () => { prefs.avatarTone = btn.dataset.avatarTone; persistPrefs(); syncUserIdentityChrome(); render(); });
   });
@@ -210,6 +214,7 @@ function bindPassportTabEvents(ctx) {
   drawerBody.querySelectorAll('[data-passport-country]').forEach(btn => {
     btn.addEventListener('click', () => { close(); setView('desk', { countryId: btn.dataset.passportCountry, focus: true }); });
   });
+  document.getElementById('passport-open-srs')?.addEventListener('click', () => { close(); openSrsDeck?.(); });
   document.getElementById('passport-goto-calendar')?.addEventListener('click', () => { close(); setView('calendar', { focus: true }); });
   document.getElementById('passport-download-card')?.addEventListener('click', () => downloadPassportCardPng(passportCardData()));
   document.getElementById('passport-start-tour')?.addEventListener('click', () => { close(); startTour(); });
@@ -246,18 +251,17 @@ function bindSettingsTabEvents(ctx) {
 }
 
 function renderPassportDrawerTab(deps, render, close) {
-  const { drawerBody, state, prefs, progress, extras, getDisplayName, getActivitySnapshot, getQuestSummary, getLanguageXp, getPassportMetrics, setUser, syncUserIdentityChrome, persistPrefs, setView, startTour } = deps;
+  const { drawerBody, state, prefs, progress, extras, getDisplayName, getActivitySnapshot, getQuestSummary, getLanguageXp, getPassportMetrics, setUser, syncUserIdentityChrome, persistPrefs, setView, openSrsDeck, startTour } = deps;
   const questSnap = getQuestSummary?.() ?? { completedToday: 0, totalMissions: 3, totalXp: 0 };
   const snap = getActivitySnapshot();
   const journey = snap.journey;
-  const combinedXp = journey.xp + questSnap.totalXp + (getLanguageXp?.() || 0);
-  const totalXp = Math.max(combinedXp, computeTotalXp(progress) + questSnap.totalXp);
-  const stampedCount = expeditionCountries.filter(c => progress[c.id]?.stamped).length;
+  const metrics = getPassportMetrics?.() || {};
+  const combinedXp = journey.xp + questSnap.totalXp + (getLanguageXp?.() || 0) + (metrics.minigameXp || 0) + (metrics.srsXp || 0);
+  const totalXp = Math.max(combinedXp, computeTotalXp(progress) + questSnap.totalXp + (metrics.minigameXp || 0) + (metrics.srsXp || 0));
   const exploredCount = new Set([...(extras.visitedCountries || []), ...(journey.stamps || [])]).size;
   const xpPct = journey.nextLevelXp > journey.levelStartXp
     ? Math.max(8, Math.min(100, Math.round(((combinedXp - journey.levelStartXp) / (journey.nextLevelXp - journey.levelStartXp)) * 100)))
     : 100;
-  const metrics = getPassportMetrics?.() || {};
   const achievements = evaluateAchievements({ ...metrics, streak: snap.streak, exploredCount });
   const passportCardData = () => ({
     displayName: getDisplayName(),
@@ -277,10 +281,10 @@ function renderPassportDrawerTab(deps, render, close) {
     stampedIds: metrics.stampedIds || [],
   });
   drawerBody.innerHTML = buildPassportTabHtml({
-    displayName: getDisplayName(), prefs, state, progress,
-    stats: { journey, totalXp, xpPct, exploredCount, questSnap, stampedCount, streak: snap.streak, achievements },
+    displayName: getDisplayName(), prefs, state,
+    stats: { journey, totalXp, xpPct, exploredCount, metrics, streak: snap.streak, achievements },
   });
-  bindPassportTabEvents({ drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, startTour, render, passportCardData });
+  bindPassportTabEvents({ drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, openSrsDeck, startTour, render, passportCardData });
 }
 
 export function createProfileDrawer(deps) {
