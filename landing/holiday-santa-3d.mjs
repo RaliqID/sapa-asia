@@ -723,126 +723,44 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
 
   const reindeerUnits = [];
 
-  function buildReindeer({ x, z, isRudolph, phaseOffset, saddleMat }) {
-    const deer = new Group();
-    deer.position.set(x, 0.08, z);
-
-    // Sculpted 3-part muscular body
-    const body = new Mesh(deerTorsoGeo, deerCoatMat);
-    body.rotation.x = Math.PI / 2;
-    body.castShadow = true;
-    deer.add(body);
-
-    const chest = new Mesh(deerChestGeo, deerRuffMat);
-    chest.scale.set(0.94, 1.0, 1.08);
-    chest.position.set(0, -0.01, 0.17);
-    deer.add(chest);
-
-    const rump = new Mesh(deerRumpGeo, deerDarkMat);
-    rump.scale.set(0.94, 0.96, 1.06);
-    rump.position.set(0, 0.01, -0.17);
-    deer.add(rump);
-
-    // Gold-bordered embroidered velvet harness blanket
-    const saddleTrim = new Mesh(deerSaddleTrimGeo, brassBrightMat);
-    saddleTrim.rotation.x = Math.PI / 2;
-    saddleTrim.rotation.y = Math.PI;
-    saddleTrim.position.set(0, 0.012, -0.01);
-    deer.add(saddleTrim);
-
-    const saddle = new Mesh(deerSaddleGeo, saddleMat);
-    saddle.rotation.x = Math.PI / 2;
-    saddle.rotation.y = Math.PI;
-    saddle.position.set(0, 0.018, -0.01);
-    deer.add(saddle);
-
-    const breastStrap = new Mesh(breastStrapGeo, leatherMat);
-    breastStrap.rotation.x = Math.PI / 2;
-    breastStrap.rotation.z = -0.08;
-    breastStrap.position.set(0, 0.02, 0.16);
-    deer.add(breastStrap);
-
-    const tail = new Mesh(deerTailGeo, furMat);
-    tail.rotation.x = -0.78;
-    tail.position.set(0, 0.09, -0.31);
-    deer.add(tail);
-
-    const neck = new Mesh(deerNeckGeo, deerCoatMat);
-    neck.position.set(0, 0.19, 0.25);
-    neck.rotation.x = 0.34;
-    neck.castShadow = true;
-    deer.add(neck);
-
-    const harnessCollar = new Mesh(collarGeo, crimsonMat);
-    harnessCollar.position.set(0, 0.14, 0.23);
-    harnessCollar.rotation.x = Math.PI / 2 + 0.34;
-    deer.add(harnessCollar);
-
-    // Row of 3 gleaming brass sleigh bells on collar
-    for (const [bx, by, bz] of [[0, 0.04, 0.32], [-0.075, 0.08, 0.29], [0.075, 0.08, 0.29]]) {
-      const bell = new Mesh(bellGeo, brassBrightMat);
-      bell.position.set(bx, by, bz);
-      deer.add(bell);
-    }
-
-    // Sculpted noble head, two-tone ears, eyes & multi-tine branching antlers
+  function buildReindeerHead(isRudolph) {
     const headGroup = new Group();
     headGroup.position.set(0, 0.34, 0.34);
-
     const crown = new Mesh(deerCrownGeo, deerCoatMat);
     crown.castShadow = true;
     headGroup.add(crown);
-
     const muzzle = new Mesh(deerMuzzleGeo, deerCoatMat);
     muzzle.rotation.x = Math.PI / 2 + 0.18;
     muzzle.position.set(0, -0.025, 0.115);
     headGroup.add(muzzle);
-
     for (const side of [-1, 1]) {
       const ear = new Mesh(deerEarGeo, deerCoatMat);
-      ear.position.set(side * 0.074, 0.072, -0.03);
-      ear.rotation.z = side * -0.74;
-      ear.rotation.x = -0.22;
+      ear.position.set(side * 0.074, 0.072, -0.03); ear.rotation.set(-0.22, 0, side * -0.74);
       headGroup.add(ear);
-
       const innerEar = new Mesh(deerInnerEarGeo, deerInnerEarMat);
-      innerEar.position.set(side * 0.072, 0.068, -0.015);
-      innerEar.rotation.z = side * -0.74;
-      innerEar.rotation.x = -0.22;
+      innerEar.position.set(side * 0.072, 0.068, -0.015); innerEar.rotation.set(-0.22, 0, side * -0.74);
       headGroup.add(innerEar);
-
       const eye = new Mesh(deerEyeGeo, eyeMat);
       eye.position.set(side * 0.064, 0.018, 0.064);
       headGroup.add(eye);
-
-      // 4-point branching antler pair
       const antlerSide = new Group();
       antlerSide.position.set(side * 0.042, 0.076, -0.015);
       antlerSide.scale.x = side;
       antlerSide.add(new Mesh(antlerBeamGeo, antlerMat));
-
-      const browTine = new Mesh(antlerBrowGeo, antlerMat);
-      browTine.position.set(0.04, 0.10, 0.045);
-      browTine.rotation.set(0.95, 0, -0.22);
-      antlerSide.add(browTine);
-
-      const midTine = new Mesh(antlerMidGeo, antlerMat);
-      midTine.position.set(0.08, 0.21, 0.03);
-      midTine.rotation.set(0.62, 0, -0.35);
-      antlerSide.add(midTine);
-
-      const crownTine = new Mesh(antlerCrownGeo, antlerMat);
-      crownTine.position.set(0.135, 0.34, -0.03);
-      crownTine.rotation.set(-0.35, 0, -0.45);
-      antlerSide.add(crownTine);
-
+      for (const [geo, pos, rot] of [
+        [antlerBrowGeo, [0.04, 0.10, 0.045], [0.95, 0, -0.22]],
+        [antlerMidGeo, [0.08, 0.21, 0.03], [0.62, 0, -0.35]],
+        [antlerCrownGeo, [0.135, 0.34, -0.03], [-0.35, 0, -0.45]],
+      ]) {
+        const tine = new Mesh(geo, antlerMat);
+        tine.position.set(...pos); tine.rotation.set(...rot);
+        antlerSide.add(tine);
+      }
       headGroup.add(antlerSide);
     }
-
     const nose = new Mesh(noseGeo, isRudolph ? rudolphNoseMat : hoofMat);
     nose.position.set(0, -0.032, 0.218);
     headGroup.add(nose);
-
     let glowSprite = null;
     if (isRudolph) {
       glowSprite = new Sprite(rudolphHaloMat);
@@ -850,10 +768,10 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
       glowSprite.scale.set(0.62, 0.62, 1);
       headGroup.add(glowSprite);
     }
+    return { headGroup, glowSprite };
+  }
 
-    deer.add(headGroup);
-
-    // 4 articulated 2-joint bounding legs + hooves
+  function buildReindeerLegs(deer) {
     const legs = [];
     const legSpecs = [
       { lx: -0.082, lz: 0.175, front: true, sideBias: 0 },
@@ -864,25 +782,43 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
     for (const spec of legSpecs) {
       const upperPivot = new Group();
       upperPivot.position.set(spec.lx, -0.04, spec.lz);
-      const upper = new Mesh(deerUpperLegGeo, deerCoatMat);
-      upper.position.y = -0.085;
-      upperPivot.add(upper);
-
-      const kneePivot = new Group();
-      kneePivot.position.y = -0.165;
-      const lower = new Mesh(deerLowerLegGeo, deerDarkMat);
-      lower.position.y = -0.09;
-      kneePivot.add(lower);
-
-      const hoof = new Mesh(deerHoofGeo, hoofMat);
-      hoof.position.y = -0.19;
-      kneePivot.add(hoof);
-
-      upperPivot.add(kneePivot);
-      deer.add(upperPivot);
+      const upper = new Mesh(deerUpperLegGeo, deerCoatMat); upper.position.y = -0.085; upperPivot.add(upper);
+      const kneePivot = new Group(); kneePivot.position.y = -0.165;
+      const lower = new Mesh(deerLowerLegGeo, deerDarkMat); lower.position.y = -0.09; kneePivot.add(lower);
+      const hoof = new Mesh(deerHoofGeo, hoofMat); hoof.position.y = -0.19; kneePivot.add(hoof);
+      upperPivot.add(kneePivot); deer.add(upperPivot);
       legs.push({ upperPivot, kneePivot, front: spec.front, sideBias: spec.sideBias });
     }
+    return legs;
+  }
 
+  function buildReindeer({ x, z, isRudolph, phaseOffset, saddleMat }) {
+    const deer = new Group();
+    deer.position.set(x, 0.08, z);
+    const body = new Mesh(deerTorsoGeo, deerCoatMat);
+    body.rotation.x = Math.PI / 2; body.castShadow = true; deer.add(body);
+    const chest = new Mesh(deerChestGeo, deerRuffMat);
+    chest.scale.set(0.94, 1.0, 1.08); chest.position.set(0, -0.01, 0.17); deer.add(chest);
+    const rump = new Mesh(deerRumpGeo, deerDarkMat);
+    rump.scale.set(0.94, 0.96, 1.06); rump.position.set(0, 0.01, -0.17); deer.add(rump);
+    const saddleTrim = new Mesh(deerSaddleTrimGeo, brassBrightMat);
+    saddleTrim.rotation.set(Math.PI / 2, Math.PI, 0); saddleTrim.position.set(0, 0.012, -0.01); deer.add(saddleTrim);
+    const saddle = new Mesh(deerSaddleGeo, saddleMat);
+    saddle.rotation.set(Math.PI / 2, Math.PI, 0); saddle.position.set(0, 0.018, -0.01); deer.add(saddle);
+    const breastStrap = new Mesh(breastStrapGeo, leatherMat);
+    breastStrap.rotation.set(Math.PI / 2, 0, -0.08); breastStrap.position.set(0, 0.02, 0.16); deer.add(breastStrap);
+    const tail = new Mesh(deerTailGeo, furMat);
+    tail.rotation.x = -0.78; tail.position.set(0, 0.09, -0.31); deer.add(tail);
+    const neck = new Mesh(deerNeckGeo, deerCoatMat);
+    neck.position.set(0, 0.19, 0.25); neck.rotation.x = 0.34; neck.castShadow = true; deer.add(neck);
+    const harnessCollar = new Mesh(collarGeo, crimsonMat);
+    harnessCollar.position.set(0, 0.14, 0.23); harnessCollar.rotation.x = Math.PI / 2 + 0.34; deer.add(harnessCollar);
+    for (const [bx, by, bz] of [[0, 0.04, 0.32], [-0.075, 0.08, 0.29], [0.075, 0.08, 0.29]]) {
+      const bell = new Mesh(bellGeo, brassBrightMat); bell.position.set(bx, by, bz); deer.add(bell);
+    }
+    const { headGroup, glowSprite } = buildReindeerHead(isRudolph);
+    deer.add(headGroup);
+    const legs = buildReindeerLegs(deer);
     rig.add(deer);
     reindeerUnits.push({ deer, headGroup, legs, baseY: 0.08, phaseOffset, glowSprite });
   }

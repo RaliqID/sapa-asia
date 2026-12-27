@@ -88,11 +88,11 @@ const SVG_GLOBE = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" s
 
 // Silent UI SFX stub (no synthetic click beeps; spoken phrase pronunciation uses Web Speech API separately)
 function createSfxEngine() {
-  const noop = () => {};
+  const noop = () => undefined;
   return { tick: noop, snap: noop, dialTick: noop, chimeSoft: noop, clink: noop, correct: noop, wrong: noop, stamp: noop };
 }
 
-// ---- Real Geographic Distance & Bearing ----
+
 function haversineKm(lon1, lat1, lon2, lat2) {
   const R = 6371;
   const toRad = d => (d * Math.PI) / 180;
@@ -122,7 +122,23 @@ function compassBearing(lon1, lat1, lon2, lat2) {
   return { deg: Math.round(deg), ...dirs[Math.round(deg / 45) % 8] };
 }
 
-// ---- 7 Flagship Hands-On Interactive Etiquette Mini-Games ----
+
+function twoStepEtiquette(host, photo, steps) {
+  return {
+    kind: 'two-step-action',
+    host,
+    photo,
+    steps: steps.map(([badge, prompt, ok, bad]) => ({
+      badge,
+      prompt,
+      actions: [
+        { id: ok[0], label: ok[1], best: true, reaction: ok[2] },
+        { id: bad[0], label: bad[1], best: false, reaction: bad[2] },
+      ],
+    })),
+  };
+}
+
 const BESPOKE_ETIQUETTE = {
   JPN: {
     kind: 'chopsticks',
@@ -173,101 +189,41 @@ const BESPOKE_ETIQUETTE = {
       { id: 'forehead', label: 'Di atas dahi (khusus biksu / altar)', best: false, reaction: 'Terlalu tinggi: posisi dahi dikhususkan untuk menghormati biksu atau altar kuil.' },
     ],
   },
-  IDN: {
-    kind: 'two-step-action',
-    host: 'Ibu Sari · Rumah Joglo Yogyakarta',
-    photo: '/landing/profile/photos/IDN/malioboro.webp',
-    steps: [
-      {
-        badge: 'LANGKAH 1 / 2 · TERAS RUMAH',
-        prompt: 'Kamu tiba di depan pintu rumah keluarga Jawa dan melihat rak sandal rapi di teras.',
-        actions: [
-          { id: 'shoes-off', label: 'Lepas sepatu di teras + ucap permisi', best: true, reaction: 'Ibu Sari tersenyum hangat: melepas alas kaki menjaga kebersihan rumah tuan rumah.' },
-          { id: 'shoes-on', label: 'Masuk langsung memakai sepatu luar', best: false, reaction: 'Sebaiknya lepas alas kaki di teras dulu sebelum melangkah masuk.' },
-        ],
-      },
-      {
-        badge: 'LANGKAH 2 / 2 · JAMUAN TEH',
-        prompt: 'Tuan rumah menyodorkan gelas teh hangat dan kue tradisional tepat di hadapanmu.',
-        actions: [
-          { id: 'right-hand', label: 'Terima memakai tangan kanan sambil tersenyum', best: true, reaction: 'Sempurna! Tangan kanan selalu diutamakan saat memberi dan menerima jamuan di Nusantara.' },
-          { id: 'left-hand', label: 'Raih cepat memakai tangan kiri saja', best: false, reaction: 'Di Indonesia, gunakan tangan kanan untuk menunjukkan rasa hormat saat menerima pemberian.' },
-        ],
-      },
-    ],
-  },
-  KOR: {
-    kind: 'two-step-action',
-    host: 'Nenek Min · Rumah Hanok Bukchon',
-    photo: '/landing/profile/photos/KOR/bukchon.webp',
-    steps: [
-      {
-        badge: 'LANGKAH 1 / 2 · TERIMA TEH',
-        prompt: 'Nenek Min menyuguhkan cangkir teh jelai hangat dengan kedua tangannya.',
-        actions: [
-          { id: 'two-hands', label: 'Terima cangkir dengan dua tangan', best: true, reaction: 'Nenek Min tersenyum bangga: menerima pemberian senior dengan dua tangan sangat dihormati di Korea.' },
-          { id: 'one-hand', label: 'Ambil santai pakai satu tangan', best: false, reaction: 'Untuk yang lebih tua, selalu pakai dua tangan atau sangga siku kanan dengan tangan kiri.' },
-        ],
-      },
-      {
-        badge: 'LANGKAH 2 / 2 · KERETA SEOUL',
-        prompt: 'Di kereta bawah tanah Seoul yang agak sepi, kamu melihat kursi prioritas merah muda kosong.',
-        actions: [
-          { id: 'keep-free', label: 'Biarkan kosong untuk penumpang prioritas', best: true, reaction: 'Teladan! Kursi prioritas di Seoul dijaga sangat ketat bahkan saat gerbong lengang.' },
-          { id: 'sit-anyway', label: 'Duduk saja mumpung belum ada yang naik', best: false, reaction: 'Warga Korea selalu membiarkan kursi prioritas tetap kosong untuk lansia dan ibu hamil.' },
-        ],
-      },
-    ],
-  },
-  CHN: {
-    kind: 'two-step-action',
-    host: 'Tuan Wei · Kedai Teh Beijing',
-    photo: '/landing/profile/photos/CHN/gerbang-harmoni.webp',
-    steps: [
-      {
-        badge: 'LANGKAH 1 / 2 · KARTU NAMA',
-        prompt: 'Rekan lokal menyerahkan kartu nama dan bingkisan teh melati kepadamu.',
-        actions: [
-          { id: 'both-hands', label: 'Terima dengan kedua tangan dan baca sejenak', best: true, reaction: 'Tuan Wei mengangguk hormat: menerima dengan dua tangan dan melirik isi kartu menunjukkan penghargaan.' },
-          { id: 'pocket-fast', label: 'Ambil satu tangan lalu langsung masuk saku', best: false, reaction: 'Di China, serahkan dan terima kartu nama atau hadiah memakai kedua tangan.' },
-        ],
-      },
-      {
-        badge: 'LANGKAH 2 / 2 · JAMUAN TEH',
-        prompt: 'Tuan rumah menuangkan teh hangat ke cangkirmu. Bagaimana cara berterima kasih tanpa memotong obrolan?',
-        actions: [
-          { id: 'finger-tap', label: 'Ketuk meja pelan dengan dua jari (Kou Shou Li)', best: true, reaction: 'Keren banget! Mengetuk meja dua kali dengan jari adalah isyarat terima kasih klasik saat dituangi teh.' },
-          { id: 'wave-stop', label: 'Tutup atas cangkir dengan telapak tangan', best: false, reaction: 'Cukup ketuk meja pelan dengan dua jari sambil tersenyum untuk berterima kasih.' },
-        ],
-      },
-    ],
-  },
-  IND: {
-    kind: 'two-step-action',
-    host: 'Ibu Priya · Halaman Rumah Jaipur',
-    photo: '/landing/media/countries/IND.webp',
-    steps: [
-      {
-        badge: 'LANGKAH 1 / 2 · SAPAAN TAMU',
-        prompt: 'Keluarga tuan rumah menyambutmu di gerbang dengan mengatupkan kedua telapak tangan.',
-        actions: [
-          { id: 'namaste', label: 'Katupkan tangan di dada sambil ucap Namaste', best: true, reaction: 'Ibu Priya tersenyum hangat: salam Namaste penuh rasa hormat dan keakraban.' },
-          { id: 'shoes-in', label: 'Langsung melangkah masuk kuil keluarga tanpa salam', best: false, reaction: 'Membalas Namaste dan melepas alas kaki sebelum masuk rumah selalu membuat tuan rumah senang.' },
-        ],
-      },
-      {
-        badge: 'LANGKAH 2 / 2 · SAJIAN MAKAN',
-        prompt: 'Roti naan hangat dan manisan tradisional dihidangkan di piring bersama.',
-        actions: [
-          { id: 'right-only', label: 'Ambil dan makan menggunakan tangan kanan', best: true, reaction: 'Tepat sekali! Tangan kanan digunakan saat makan dan menerima hidangan di India.' },
-          { id: 'left-eat', label: 'Ambil makanan menggunakan tangan kiri', best: false, reaction: 'Dalam tradisi setempat, tangan kanan selalu dipakai untuk menyantap dan menerima makanan.' },
-        ],
-      },
-    ],
-  },
+  IDN: twoStepEtiquette('Ibu Sari · Rumah Joglo Yogyakarta', '/landing/profile/photos/IDN/malioboro.webp', [
+    ['LANGKAH 1 / 2 · TERAS RUMAH', 'Kamu tiba di depan pintu rumah keluarga Jawa dan melihat rak sandal rapi di teras.',
+      ['shoes-off', 'Lepas sepatu di teras + ucap permisi', 'Ibu Sari tersenyum hangat: melepas alas kaki menjaga kebersihan rumah tuan rumah.'],
+      ['shoes-on', 'Masuk langsung memakai sepatu luar', 'Sebaiknya lepas alas kaki di teras dulu sebelum melangkah masuk.']],
+    ['LANGKAH 2 / 2 · JAMUAN TEH', 'Tuan rumah menyodorkan gelas teh hangat dan kue tradisional tepat di hadapanmu.',
+      ['right-hand', 'Terima memakai tangan kanan sambil tersenyum', 'Sempurna! Tangan kanan selalu diutamakan saat memberi dan menerima jamuan di Nusantara.'],
+      ['left-hand', 'Raih cepat memakai tangan kiri saja', 'Di Indonesia, gunakan tangan kanan untuk menunjukkan rasa hormat saat menerima pemberian.']],
+  ]),
+  KOR: twoStepEtiquette('Nenek Min · Rumah Hanok Bukchon', '/landing/profile/photos/KOR/bukchon.webp', [
+    ['LANGKAH 1 / 2 · TERIMA TEH', 'Nenek Min menyuguhkan cangkir teh jelai hangat dengan kedua tangannya.',
+      ['two-hands', 'Terima cangkir dengan dua tangan', 'Nenek Min tersenyum bangga: menerima pemberian senior dengan dua tangan sangat dihormati di Korea.'],
+      ['one-hand', 'Ambil santai pakai satu tangan', 'Untuk yang lebih tua, selalu pakai dua tangan atau sangga siku kanan dengan tangan kiri.']],
+    ['LANGKAH 2 / 2 · KERETA SEOUL', 'Di kereta bawah tanah Seoul yang agak sepi, kamu melihat kursi prioritas merah muda kosong.',
+      ['keep-free', 'Biarkan kosong untuk penumpang prioritas', 'Teladan! Kursi prioritas di Seoul dijaga sangat ketat bahkan saat gerbong lengang.'],
+      ['sit-anyway', 'Duduk saja mumpung belum ada yang naik', 'Warga Korea selalu membiarkan kursi prioritas tetap kosong untuk lansia dan ibu hamil.']],
+  ]),
+  CHN: twoStepEtiquette('Tuan Wei · Kedai Teh Beijing', '/landing/profile/photos/CHN/gerbang-harmoni.webp', [
+    ['LANGKAH 1 / 2 · KARTU NAMA', 'Rekan lokal menyerahkan kartu nama dan bingkisan teh melati kepadamu.',
+      ['both-hands', 'Terima dengan kedua tangan dan baca sejenak', 'Tuan Wei mengangguk hormat: menerima dengan dua tangan dan melirik isi kartu menunjukkan penghargaan.'],
+      ['pocket-fast', 'Ambil satu tangan lalu langsung masuk saku', 'Di China, serahkan dan terima kartu nama atau hadiah memakai kedua tangan.']],
+    ['LANGKAH 2 / 2 · JAMUAN TEH', 'Tuan rumah menuangkan teh hangat ke cangkirmu. Bagaimana cara berterima kasih tanpa memotong obrolan?',
+      ['finger-tap', 'Ketuk meja pelan dengan dua jari (Kou Shou Li)', 'Keren banget! Mengetuk meja dua kali dengan jari adalah isyarat terima kasih klasik saat dituangi teh.'],
+      ['wave-stop', 'Tutup atas cangkir dengan telapak tangan', 'Cukup ketuk meja pelan dengan dua jari sambil tersenyum untuk berterima kasih.']],
+  ]),
+  IND: twoStepEtiquette('Ibu Priya · Halaman Rumah Jaipur', '/landing/media/countries/IND.webp', [
+    ['LANGKAH 1 / 2 · SAPAAN TAMU', 'Keluarga tuan rumah menyambutmu di gerbang dengan mengatupkan kedua telapak tangan.',
+      ['namaste', 'Katupkan tangan di dada sambil ucap Namaste', 'Ibu Priya tersenyum hangat: salam Namaste penuh rasa hormat dan keakraban.'],
+      ['shoes-in', 'Langsung melangkah masuk kuil keluarga tanpa salam', 'Membalas Namaste dan melepas alas kaki sebelum masuk rumah selalu membuat tuan rumah senang.']],
+    ['LANGKAH 2 / 2 · SAJIAN MAKAN', 'Roti naan hangat dan manisan tradisional dihidangkan di piring bersama.',
+      ['right-only', 'Ambil dan makan menggunakan tangan kanan', 'Tepat sekali! Tangan kanan digunakan saat makan dan menerima hidangan di India.'],
+      ['left-eat', 'Ambil makanan menggunakan tangan kiri', 'Dalam tradisi setempat, tangan kanan selalu dipakai untuk menyantap dan menerima makanan.']],
+  ]),
 };
 
-// ---- Bespoke Boss Encounters (Pos 5) ----
+
 const BESPOKE_BOSS = {
   JPN: {
     kind: 'bow',
@@ -282,7 +238,7 @@ const BESPOKE_BOSS = {
   },
 };
 
-// ---- Realistic Etiquette Contrasts for Rapid True/False Cards (All 48 Countries) ----
+
 const REALISTIC_TABOOS = [
   'Masuk ke ruang keluarga atau rumah ibadah setempat tanpa melepas alas kaki meski tuan rumah melepasnya.',
   'Menyerahkan uang atau menerima hidangan tuan rumah menggunakan tangan kiri secara terburu-buru.',
@@ -291,7 +247,7 @@ const REALISTIC_TABOOS = [
   'Menolak jamuan sambutan pertama dengan wajah masam tanpa mengucapkan terima kasih.',
 ];
 
-// ---- Distinct Meaning Decoys ----
+
 const DISTINCT_MEANING_DECOYS = [
   'Terima kasih banyak',
   'Sampai jumpa besok',
@@ -322,7 +278,7 @@ function pickDistinctDecoys(realMeaning, poolFacts, count = 2) {
   return chosen;
 }
 
-// ---- Split Reading Into Tactile Word/Syllable Tiles for Pos 02 Phase B ----
+
 function splitGreetingTiles(reading) {
   // Take first variant if there is a slash ("Nomoshkar / Salām")
   const primary = String(reading || 'Halo').split('/')[0].trim();
@@ -351,7 +307,7 @@ function splitGreetingTiles(reading) {
   return parts;
 }
 
-// ---- Helpers & Persistence ----
+
 function localDateKey(date = new Date()) {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -514,9 +470,7 @@ function hasSystemVoice(langCode) {
   return voices.some(v => (v.lang || '').toLowerCase().startsWith(prefix));
 }
 
-// =========================================================================
 // MAIN QUEST CONTROLLER — LOBI 48 NEGARA + JALUR 5 POS INTERAKTIF
-// =========================================================================
 export function createDashboardQuest({
   root,
   getUserId,
@@ -526,15 +480,14 @@ export function createDashboardQuest({
   onXpEarned,
   onOpenCountryInAtlas,
   onOpenBasics,
-  onOpenDesk,
   onStartTour,
 }) {
   if (!root) {
     return {
-      render() {},
-      openCountry() {},
+      render() { return null; },
+      openCountry() { return null; },
       getSummary: () => ({ completedToday: 0, totalMissions: DAILY_QUEST_GOAL, totalXp: 0 }),
-      destroy() {},
+      destroy() { return null; },
     };
   }
 
@@ -923,7 +876,7 @@ export function createDashboardQuest({
 
   function cleanupDiorama() {
     if (activeDiorama) {
-      try { activeDiorama.dispose(); } catch {}
+      try { activeDiorama.dispose(); } catch { /* already disposed */ }
       activeDiorama = null;
     }
   }
@@ -931,7 +884,7 @@ export function createDashboardQuest({
   function cleanupActiveMap() {
     cleanupDiorama();
     if (activeMapCleanup) {
-      try { activeMapCleanup(); } catch {}
+      try { activeMapCleanup(); } catch { /* already cleaned */ }
       activeMapCleanup = null;
     }
     if (speakTimer) {
@@ -940,7 +893,6 @@ export function createDashboardQuest({
     }
   }
 
-  // ---- Start Interactive Stage for Any of the 7 Stops ----
   async function openStop(stopIdx, country, pool) {
     state.materialDrawerOpen = false;
     const store = readQuestStore(currentUserId());
@@ -955,9 +907,10 @@ export function createDashboardQuest({
       return;
     }
     if (stopIdx === BOSS_STOP_IDX && !isBossUnlocked(doneStars)) {
-      const remaining = [0, 1, 2, 3, 4, 5].filter(i => !doneStars.includes(i)).map(i => `Pos 0${i + 1}`);
+      const reqIdx = Array.from({ length: BOSS_STOP_IDX }, (_, i) => i);
+      const remaining = reqIdx.filter(i => !doneStars.includes(i)).map(i => `Pos ${String(i + 1).padStart(2, '0')}`);
       state.lockedNotice = `Selesaikan ${remaining.join(', ')} lebih dulu untuk membuka Ujian Cap Paspor!`;
-      state.selectedStopIdx = [0, 1, 2, 3, 4, 5].find(i => !doneStars.includes(i)) ?? 0;
+      state.selectedStopIdx = reqIdx.find(i => !doneStars.includes(i)) ?? 0;
       sfx.wrong();
       render();
       return;
@@ -1366,7 +1319,6 @@ export function createDashboardQuest({
       });
 
       const decoyCap1 = ASIA_FACTS[others[0]?.id]?.capital || 'Manila';
-      const decoyCap2 = ASIA_FACTS[others[1]?.id]?.capital || 'Astana';
       beats.push({
         kicker: 'PUSAT KOTA & KAWASAN',
         photo: getStopPhotos(country.id)[7],
@@ -1634,57 +1586,6 @@ export function createDashboardQuest({
     render();
   }
 
-  // ---- Build Landscape Horizontal Expedition Tree SVG (Left -> Right, 4 Tiers, 9 Bezier Branches) ----
-  function buildTrailSvg(doneStars, activeIdx) {
-    const pts = TRAIL_POINTS;
-    const hCubic = (a, b) => {
-      const midX = (a.x + b.x) * 0.5;
-      return `M ${a.x} ${a.y} C ${midX} ${a.y}, ${midX} ${b.y}, ${b.x} ${b.y}`;
-    };
-
-    const edges = TREE_EDGES.map(([from, to], idx) => ({
-      id: `qt-hedge-${idx}`,
-      from,
-      to,
-      d: hCubic(pts[from], pts[to]),
-      done: doneStars.includes(from) && doneStars.includes(to),
-      lit: doneStars.includes(from),
-      active: activeIdx === from || activeIdx === to,
-    }));
-
-    const activeBeadEdge = edges.find(e => e.active && e.done)
-      || edges.find(e => e.active)
-      || edges[1];
-
-    return `
-      <svg class="qt-path-svg qt-tree-svg" viewBox="0 0 ${TREE_W} ${TREE_H}" fill="none" aria-hidden="true">
-        <defs>
-          ${edges.map(e => `<path id="${e.id}" d="${e.d}" />`).join('')}
-        </defs>
-        <g class="qt-tree-tier-guides" opacity=".32">
-          <line x1="224" y1="16" x2="224" y2="${TREE_H - 16}" stroke="currentColor" stroke-dasharray="3 6" />
-          <line x1="470" y1="16" x2="470" y2="${TREE_H - 16}" stroke="currentColor" stroke-dasharray="3 6" />
-          <line x1="706" y1="16" x2="706" y2="${TREE_H - 16}" stroke="currentColor" stroke-dasharray="3 6" />
-        </g>
-        ${edges.map(e => `
-          <g class="qt-tree-edge ${e.done ? 'is-done' : e.lit ? 'is-lit' : ''} ${e.active ? 'is-active' : ''}" data-qt-edge-from="${e.from}" data-qt-edge-to="${e.to}">
-            <path class="qt-tree-base" d="${e.d}" />
-            <path class="qt-tree-dash" d="${e.d}" />
-            ${(e.done || e.lit) ? `<path class="qt-tree-power" d="${e.d}" />` : ''}
-          </g>
-        `).join('')}
-        ${activeBeadEdge ? `
-          <circle class="qt-path-traveler" r="4.5">
-            <animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto">
-              <mpath href="#${activeBeadEdge.id}" />
-            </animateMotion>
-          </circle>
-        ` : ''}
-      </svg>
-    `;
-  }
-
-  // ---- Render Balai Ekspedisi (Engraved Cartographic Lobby — 3 Clean Zones) ----
   function renderLobbyView(pool, store, todayDone) {
     const q = state.lobbyQuery.trim().toLowerCase();
     const atlasSelectedId = typeof getSelectedCountryId === 'function' ? getSelectedCountryId() : null;
@@ -1879,7 +1780,7 @@ export function createDashboardQuest({
     `;
   }
 
-  // ---- Render Layar 2: Tiba di Negara (Arrival Beat — ala Nomadic Tribe) ----
+
   function renderArrivalView(country, store) {
     const fact = ASIA_FACTS[country.id];
     const starsCount = getCountryStars(store, country.id).length;
@@ -1940,7 +1841,7 @@ export function createDashboardQuest({
     `;
   }
 
-  // ---- Build Rich Authentic Study Brief for Any Selected Stop (0..6) ----
+
   function buildStopStudyBrief(stopIdx, country, doneStars, pool) {
     const fact = ASIA_FACTS[country.id];
     const basics = basicsDataCache.get(country.id);
@@ -2101,7 +2002,7 @@ export function createDashboardQuest({
     };
   }
 
-  // ---- Render Layar 3: Pohon Rute Landscape 7 Pos + Lembar Materi Lengkap ----
+
   function renderTrailView(country, store, pool = []) {
     const stops = buildCountryStops(country);
     const doneStars = getCountryStars(store, country.id);
@@ -2130,17 +2031,6 @@ export function createDashboardQuest({
     const treeKey = `${country.id}:${starsCount}`;
     const treeSettled = state.treeAnimatedKey === treeKey;
     state.treeAnimatedKey = treeKey;
-    const naraMsg = state.lockedNotice
-      ? state.lockedNotice
-      : state.justCelebrated
-        ? (state.justCelebrated.isFullStamp
-            ? `Paspor ${country.name} tercap! +${state.justCelebrated.xp} XP.`
-            : bossOpen && starsCount === BOSS_STOP_IDX
-              ? `Semua 6 pos tuntas! Ujian Cap Paspor sekarang terbuka.`
-              : `Bintang Pos 0${state.justCelebrated.stopIdx + 1} diraih! Lanjut ke ${activeStop.title}.`)
-        : starsCount === TOTAL_STOPS
-          ? `Kamu sudah jadi ${rankLabel} ${country.name}!`
-          : `Pos ${activeStop.num} (${TRAIL_POINTS[state.selectedStopIdx]?.branch || 'Ekspedisi'}): baca bekal materinya di bawah lalu mulai bermain.`;
 
     const dossierTab = state.dossierTab || 'geo';
     let dossierBodyHtml = '';
@@ -2406,7 +2296,7 @@ export function createDashboardQuest({
     `;
   }
 
-  // ---- Grand Passport Stamp Celebration Modal (5/5 Bintang!) ----
+
   function renderCelebrationModal() {
     const c = state.celebrationModal;
     if (!c) return '';
@@ -2464,7 +2354,7 @@ export function createDashboardQuest({
     `;
   }
 
-  // ---- Shared Post-Stop Action Footer (Continue Flow OR Back to Trail) ----
+
   function renderClaimFooter(stopIdx, country, customLabel = null) {
     const isBoss = stopIdx === BOSS_STOP_IDX;
     const isFlawless = (state.activePlay?.mistakes || 0) === 0;
@@ -2521,7 +2411,7 @@ export function createDashboardQuest({
     return { pct: play.solved ? 100 : 50, label: play.solved ? 'Selesai' : 'Praktik' };
   }
 
-  // ---- Render Full-Stage Focused Interactive Play View ----
+
   function renderPlayView(country) {
     const play = state.activePlay;
     const fact = ASIA_FACTS[country.id];
@@ -3203,7 +3093,7 @@ export function createDashboardQuest({
     `;
   }
 
-  // ---- Country Picker Modal (48 Countries with Star Progress) ----
+
   function renderPicker(pool, store) {
     if (!state.pickerOpen) return '';
     const q = state.pickerQuery.trim().toLowerCase();
@@ -3972,7 +3862,7 @@ export function createDashboardQuest({
         const next = root.querySelector('[data-qt-lobby-search]');
         if (next) {
           next.focus();
-          try { next.setSelectionRange(pos, pos); } catch {}
+          try { next.setSelectionRange(pos, pos); } catch { /* selection unsupported */ }
         }
       });
     }
@@ -4172,7 +4062,7 @@ export function createDashboardQuest({
         const next = root.querySelector('[data-qt-search]');
         if (next) {
           next.focus();
-          try { next.setSelectionRange(pos, pos); } catch {}
+          try { next.setSelectionRange(pos, pos); } catch { /* selection unsupported */ }
         }
       });
     }

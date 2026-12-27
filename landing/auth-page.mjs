@@ -122,11 +122,21 @@ function bindAuthDeskEvents({ canvas, getView, isDisposed, getState, onSelectMod
   }, { signal });
 }
 
+const AUTH_INITIAL_THEME = {
+  mode: 'asia',
+  explorerName: 'SAPA ASIA',
+  visitedIds: ['IDN', 'THA', 'JPN', 'KOR', 'VNM', 'IND', 'SAU', 'TUR'],
+  conqueredIds: ['IDN', 'JPN', 'THA'],
+  visitedCount: 48,
+  conqueredCount: 48,
+  totalStamps: 48,
+  isStamped: true,
+};
+
 function mountAuthDesk(getState, onSelectMode, signal) {
   const stage = document.getElementById('auth-desk-stage');
   const canvas = document.getElementById('auth-desk-canvas');
   if (!stage || !canvas) return null;
-
   if (isMobileDevice()) {
     canvas.remove();
     document.getElementById('auth-desk-poster')?.remove();
@@ -134,86 +144,41 @@ function mountAuthDesk(getState, onSelectMode, signal) {
     document.querySelector('.auth-desk-cue')?.setAttribute('hidden', '');
     return null;
   }
-
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let view = null;
-  let rafId = 0;
-  let lastTick = 0;
-  let pointerAim = { x: 0, y: 0 };
-  let hovered = null;
-  let disposed = false;
-
-  function tick(now) {
-    rafId = 0;
-    if (!view || disposed || document.hidden) return;
-    const dt = lastTick ? Math.min(0.05, (now - lastTick) / 1000) : 0.016;
-    lastTick = now;
-    const keepGoing = view.step(dt, motion.matches, now / 1000);
+  const st = { view: null, rafId: 0, lastTick: 0, pointerAim: { x: 0, y: 0 }, hovered: null, disposed: false };
+  const tick = now => {
+    st.rafId = 0;
+    if (!st.view || st.disposed || document.hidden) return;
+    const dt = st.lastTick ? Math.min(0.05, (now - st.lastTick) / 1000) : 0.016;
+    st.lastTick = now;
+    const keepGoing = st.view.step(dt, motion.matches, now / 1000);
     stage.dataset.deskRender = 'ready';
-    if (keepGoing && !disposed) rafId = requestAnimationFrame(tick);
-  }
-  const ensureLoop = () => {
-    if (!view || disposed || rafId || document.hidden) return;
-    lastTick = performance.now();
-    rafId = requestAnimationFrame(tick);
+    if (keepGoing && !st.disposed) st.rafId = requestAnimationFrame(tick);
   };
+  const ensureLoop = () => { if (st.view && !st.disposed && !st.rafId && !document.hidden) { st.lastTick = performance.now(); st.rafId = requestAnimationFrame(tick); } };
   const sync = () => {
-    if (!view || disposed) return;
+    if (!st.view || st.disposed) return;
     const { mode, regStep } = getState();
-    view.setTargets({
-      activity: getActivityForState(mode, regStep),
-      missionStep: regStep === 1 ? 1.2 : 0.4,
-      overview: false,
-      hover: hovered,
-      pointerAim,
-      customCamera: getCameraForState(mode, regStep),
-    });
+    st.view.setTargets({ activity: getActivityForState(mode, regStep), missionStep: regStep === 1 ? 1.2 : 0.4, overview: false, hover: st.hovered, pointerAim: st.pointerAim, customCamera: getCameraForState(mode, regStep) });
     ensureLoop();
   };
-  const stamp = () => {
-    if (!view || disposed) return;
-    view.triggerStamp?.();
-    ensureLoop();
-  };
+  const stamp = () => { if (st.view && !st.disposed) { st.view.triggerStamp?.(); ensureLoop(); } };
 
   import('./expedition-table.mjs')
-    .then(({ createExpeditionView }) => createExpeditionView(stage, canvas, {
-      cinema: true,
-      initialTheme: {
-        mode: 'asia',
-        explorerName: 'SAPA ASIA',
-        visitedIds: ['IDN', 'THA', 'JPN', 'KOR', 'VNM', 'IND', 'SAU', 'TUR'],
-        conqueredIds: ['IDN', 'JPN', 'THA'],
-        visitedCount: 48,
-        conqueredCount: 48,
-        totalStamps: 48,
-        isStamped: true,
-      },
-    }))
+    .then(({ createExpeditionView }) => createExpeditionView(stage, canvas, { cinema: true, initialTheme: AUTH_INITIAL_THEME }))
     .then(mounted => {
-      if (signal.aborted || disposed) { mounted.dispose(); return; }
-      view = mounted;
-      view.resize();
-      sync();
+      if (signal.aborted || st.disposed) { mounted.dispose(); return; }
+      st.view = mounted; st.view.resize(); sync();
     })
     .catch(() => { stage.dataset.deskRender = 'poster'; });
 
   bindAuthDeskEvents({
-    canvas,
-    getView: () => view,
-    isDisposed: () => disposed,
-    getState,
-    onSelectMode,
-    onAim: aim => { pointerAim = aim; },
-    onHover: hit => { hovered = hit; },
-    sync,
-    stamp,
-    ensureLoop,
-    onHide: () => { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } },
-    onDispose: () => { disposed = true; if (rafId) cancelAnimationFrame(rafId); view?.dispose(); view = null; },
+    canvas, getView: () => st.view, isDisposed: () => st.disposed, getState, onSelectMode,
+    onAim: aim => { st.pointerAim = aim; }, onHover: hit => { st.hovered = hit; }, sync, stamp, ensureLoop,
+    onHide: () => { if (st.rafId) { cancelAnimationFrame(st.rafId); st.rafId = 0; } },
+    onDispose: () => { st.disposed = true; if (st.rafId) cancelAnimationFrame(st.rafId); st.view?.dispose(); st.view = null; },
     signal,
   });
-
   return { sync, stamp };
 }
 

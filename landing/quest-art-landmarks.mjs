@@ -103,9 +103,7 @@ export function drawCulturalLandmark(ctx, kind, cx, cy, scale, pal, dark, label 
   const snow = dark ? '#d2e4de' : '#fdfbf5';
   const gold = dark ? '#e5b75a' : '#c68a27';
 
-  // =========================================================================
   // 1. JAPAN (UKIYO-E WOODBLOCK ARCHITECTURAL ENGRAVINGS)
-  // =========================================================================
   if (kind === 'torii') {
     // Grand Itsukushima / Fushimi Vermilion Torii with nemaki stone bases, curved kasagi & pine framing
     drawGroundIntegration(ctx, 34, ink, dark, 16);
@@ -401,9 +399,7 @@ export function drawCulturalLandmark(ctx, kind, cx, cy, scale, pal, dark, label 
     drawMiniPineBough(ctx, 29, 14, 0.72, pal.foliage, ink);
   }
 
-  // =========================================================================
   // 2. SILK ROAD / AFGHANISTAN / CENTRAL ASIA / MUGHAL / MIDDLE EAST
-  // =========================================================================
   else if (kind === 'iwan') {
     // Monumental Herat / Samarkand Blue-Tiled Pishtaq Iwan & Ribbed Melon Dome + Twin Minarets
     drawGroundIntegration(ctx, 40, ink, dark, 17);
@@ -726,9 +722,7 @@ export function drawCulturalLandmark(ctx, kind, cx, cy, scale, pal, dark, label 
     ctx.fillRect(-1.5, -8, 3, 5.5);
   }
 
-  // =========================================================================
   // 3. NUSANTARA & SOUTHEAST ASIA (CANDI, RUMAH ADAT, PHINISI, WAT, ANGKOR)
-  // =========================================================================
   else if (kind === 'candi') {
     // Borobudur-Inspired Terraced Volcanic Stone Candi Monument with Bell Stupas
     drawGroundIntegration(ctx, 40, ink, dark, 17);
@@ -910,9 +904,7 @@ export function drawCulturalLandmark(ctx, kind, cx, cy, scale, pal, dark, label 
     }
   }
 
-  // =========================================================================
   // 4. KOREA & CHINA (HANOK PALACE, GREAT WALL)
-  // =========================================================================
   else if (kind === 'hanok') {
     // Gyeongbokgung / Gwanghwamun Dancheong Palace Gate with Stone Arch & Double Roof
     drawGroundIntegration(ctx, 38, ink, dark, 17);
@@ -974,9 +966,7 @@ export function drawCulturalLandmark(ctx, kind, cx, cy, scale, pal, dark, label 
     ctx.fillRect(1.2, -12, 2.8, 4.5);
   }
 
-  // =========================================================================
   // 5. MASTER CARTOGRAPHIC TERRAIN ENGRAVINGS (HIMALAYA, KARST, DUNES, FLORA)
-  // =========================================================================
   else if (kind === 'himalaya' || kind === 'inkpeak' || kind === 'volcano' || kind === 'karst') {
     // Swiss / National Geographic Pen-and-Ink Mountain Range with Crisp Hachure Shading
     const peaks = kind === 'karst'
@@ -1124,9 +1114,7 @@ export function drawCulturalLandmark(ctx, kind, cx, cy, scale, pal, dark, label 
     }
   }
 
-  // =========================================================================
   // 6. ICONIC COUNTRY-SPECIFIC WONDERS (AFGHANISTAN, JAPAN, ARABIA, SEA)
-  // =========================================================================
   else if (kind === 'bandeamir') {
     // Band-e Amir Turquoise Alpine Lakes & Red-Ochre Canyon Cliffs (Afghanistan)
     drawGroundIntegration(ctx, 42, ink, dark, 17);

@@ -203,40 +203,9 @@ function setupDeskModelAndProps(three, scene, model, cinema) {
   return { activities, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, marker, halo, anchors, stampRipple };
 }
 
-function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, projected }, dt, reducedMotion, nowSec) {
-  const { activities, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, marker, halo, anchors, stampRipple } = props;
-  const smooth = reducedMotion ? 1 : Math.min(1, 1 - Math.exp(-dt * 8.5));
-  anim.currentPos.lerp(anim.targetPos, smooth);
-  anim.currentLook.lerp(anim.targetLook, smooth);
-  camera.position.copy(anim.currentPos);
-  camera.lookAt(anim.currentLook);
-  const zoomSettled = Math.abs(camera.zoom - anim.targetZoom) <= 0.001;
-  if (camera.zoom !== anim.targetZoom) {
-    camera.zoom = zoomSettled ? anim.targetZoom : camera.zoom + (anim.targetZoom - camera.zoom) * smooth;
-    camera.updateProjectionMatrix();
-  }
-
-  const pinSmooth = reducedMotion ? 1 : Math.min(1, 1 - Math.exp(-dt * 7));
-  anim.missionProgress += (anim.targetMission - anim.missionProgress) * pinSmooth;
-  if (Math.abs(anim.targetMission - anim.missionProgress) < 0.002) anim.missionProgress = anim.targetMission;
-  const clamped = Math.max(0, Math.min(2, anim.missionProgress));
-  if (clamped <= 1) marker.position.lerpVectors(anchors[0], anchors[1], clamped);
-  else marker.position.lerpVectors(anchors[1], anchors[2], clamped - 1);
-
-  if (!reducedMotion) {
-    marker.position.y += Math.sin(nowSec * 3.6) * 0.035;
-    const pulse = 1 + Math.sin(nowSec * 3.6) * 0.16;
-    halo.scale.set(pulse, pulse, 1);
-    halo.material.opacity = 0.52 + Math.sin(nowSec * 3.6) * 0.24;
-  } else {
-    halo.scale.set(1, 1, 1);
-    halo.material.opacity = 0.68;
-  }
-
-  let needsMore = anim.currentPos.distanceToSquared(anim.targetPos) > 0.0002
-    || anim.currentLook.distanceToSquared(anim.targetLook) > 0.0002
-    || !zoomSettled || Math.abs(anim.targetMission - anim.missionProgress) > 0.002;
-
+function stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec) {
+  const { activities, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, stampRipple } = props;
+  let needsMore = false;
   for (const item of activities) {
     const isHovered = anim.hoveredTarget === item.name || (anim.hoveredTarget === 'stamp' && item.name === 'passport');
     const targetLift = isHovered ? 0.16 : (!anim.overviewMode && anim.activeModel === item.name ? 0.07 : 0);
@@ -275,7 +244,10 @@ function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, pro
     lampLight.position.z += ((anim.currentLook.z + 1.2) - lampLight.position.z) * smooth;
     if (!reducedMotion) lampLight.intensity = 21 + Math.sin(nowSec * 1.4) * 1.2;
   }
+  return needsMore;
+}
 
+function projectDeskHotspots(host, cinema, camera, activities, anim, projected) {
   camera.updateMatrixWorld();
   for (const { name, group } of activities) {
     group.getWorldPosition(projected);
@@ -289,8 +261,42 @@ function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, pro
     host.style.setProperty('--desk-' + name + '-x', Math.max(12, Math.min(88, rawX)).toFixed(2) + '%');
     host.style.setProperty('--desk-' + name + '-y', Math.max(18, Math.min(86, rawY)).toFixed(2) + '%');
   }
+}
+
+function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, projected }, dt, reducedMotion, nowSec) {
+  const { marker, halo, anchors, activities } = props;
+  const smooth = reducedMotion ? 1 : Math.min(1, 1 - Math.exp(-dt * 8.5));
+  anim.currentPos.lerp(anim.targetPos, smooth);
+  anim.currentLook.lerp(anim.targetLook, smooth);
+  camera.position.copy(anim.currentPos);
+  camera.lookAt(anim.currentLook);
+  const zoomSettled = Math.abs(camera.zoom - anim.targetZoom) <= 0.001;
+  if (camera.zoom !== anim.targetZoom) {
+    camera.zoom = zoomSettled ? anim.targetZoom : camera.zoom + (anim.targetZoom - camera.zoom) * smooth;
+    camera.updateProjectionMatrix();
+  }
+  const pinSmooth = reducedMotion ? 1 : Math.min(1, 1 - Math.exp(-dt * 7));
+  anim.missionProgress += (anim.targetMission - anim.missionProgress) * pinSmooth;
+  if (Math.abs(anim.targetMission - anim.missionProgress) < 0.002) anim.missionProgress = anim.targetMission;
+  const clamped = Math.max(0, Math.min(2, anim.missionProgress));
+  if (clamped <= 1) marker.position.lerpVectors(anchors[0], anchors[1], clamped);
+  else marker.position.lerpVectors(anchors[1], anchors[2], clamped - 1);
+  if (!reducedMotion) {
+    marker.position.y += Math.sin(nowSec * 3.6) * 0.035;
+    const pulse = 1 + Math.sin(nowSec * 3.6) * 0.16;
+    halo.scale.set(pulse, pulse, 1);
+    halo.material.opacity = 0.52 + Math.sin(nowSec * 3.6) * 0.24;
+  } else {
+    halo.scale.set(1, 1, 1);
+    halo.material.opacity = 0.68;
+  }
+  const cameraActive = anim.currentPos.distanceToSquared(anim.targetPos) > 0.0002
+    || anim.currentLook.distanceToSquared(anim.targetLook) > 0.0002
+    || !zoomSettled || Math.abs(anim.targetMission - anim.missionProgress) > 0.002;
+  const propsActive = stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec);
+  projectDeskHotspots(host, cinema, camera, activities, anim, projected);
   renderer.render(scene, camera);
-  return needsMore || !reducedMotion;
+  return cameraActive || propsActive || !reducedMotion;
 }
 
 export async function createExpeditionView(host, canvas, options = {}) {

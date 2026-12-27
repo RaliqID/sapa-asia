@@ -64,101 +64,68 @@ export function computeNextDailyStreak(prevChallenge, todayKey) {
   return 1;
 }
 
+function buildDailyRounds(picked, valid, rng, asiaFacts, getCountryPhoto) {
+  const [mapCountry, audioCountry, etiqCountry] = picked;
+  const mapFact = asiaFacts[mapCountry.id];
+  const audioFact = asiaFacts[audioCountry.id];
+  const etiqFact = asiaFacts[etiqCountry.id];
+  const audioDecoys = seededShuffle(valid.filter(c => c.id !== audioCountry.id), rng).slice(0, 2);
+  const audioOptions = seededShuffle([
+    { id: audioCountry.id, label: `${audioCountry.name} — "${audioFact.meaning}"`, sub: `Bahasa ${audioFact.language}`, correct: true },
+    ...audioDecoys.map(d => ({ id: d.id, label: `${d.name} — "${asiaFacts[d.id]?.meaning || 'Halo'}"`, sub: `Bahasa ${asiaFacts[d.id]?.language || d.region}`, correct: false })),
+  ], rng);
+  const isPositiveCard = rng() >= 0.45;
+  const tabooLine = DAILY_TABOOS[Math.floor(rng() * DAILY_TABOOS.length)];
+  return [
+    { kind: 'daily-map', title: 'Ronde 1 · Radar Peta Asia', country: mapCountry, photo: getCountryPhoto(mapCountry.id), clues: [`Ibu kota: ${mapFact.capital}`, `Kawasan: ${mapCountry.region}`, `Sapaan khas: "${audioOrMeaning(mapFact)}"`], attempts: 0, lastWrong: null, lastGuessId: null, solved: false, firstTry: true },
+    { kind: 'daily-audio', title: 'Ronde 2 · Telinga Penjelajah', country: audioCountry, photo: getCountryPhoto(audioCountry.id), script: audioFact.script, reading: audioFact.reading, lang: audioFact.lang || 'en-US', language: audioFact.language, meaning: audioFact.meaning, options: audioOptions, pickedId: null, speaking: false, slowMode: false, solved: false, firstTry: true, feedback: '' },
+    {
+      kind: 'daily-etiquette', title: 'Ronde 3 · Refleks Etika', country: etiqCountry, photo: getCountryPhoto(etiqCountry.id),
+      statement: isPositiveCard ? trimCopy(etiqFact.etiquette, 136) : tabooLine, shouldDo: isPositiveCard,
+      explain: isPositiveCard
+        ? `Santun! Di ${etiqCountry.name} (${etiqFact.capital}), kebiasaan ini menunjukkan rasa hormat pada tuan rumah.`
+        : `Tepat untuk dihindari! Di ${etiqCountry.name}, sikap yang dianjurkan: ${trimCopy(etiqFact.etiquette, 110)}`,
+      verdict: null, solved: false, firstTry: true, feedback: '',
+    },
+  ];
+}
+
 export function buildDailySession(pool, dateKey, asiaFacts, getCountryPhoto) {
   const valid = pool.filter(c => asiaFacts[c.id]);
   if (valid.length < 4) return null;
   const rng = createRng(hashDateSeed(`sapa-asia-daily-${dateKey}`));
   const picked = seededShuffle(valid, rng);
-
-  const mapCountry = picked[0];
-  const audioCountry = picked[1];
-  const etiqCountry = picked[2];
-
-  const mapFact = asiaFacts[mapCountry.id];
-  const audioFact = asiaFacts[audioCountry.id];
-  const etiqFact = asiaFacts[etiqCountry.id];
-
-  const audioDecoys = seededShuffle(valid.filter(c => c.id !== audioCountry.id), rng).slice(0, 2);
-  const audioOptions = seededShuffle([
-    {
-      id: audioCountry.id,
-      label: `${audioCountry.name} — "${audioFact.meaning}"`,
-      sub: `Bahasa ${audioFact.language}`,
-      correct: true,
-    },
-    ...audioDecoys.map(d => ({
-      id: d.id,
-      label: `${d.name} — "${asiaFacts[d.id]?.meaning || 'Halo'}"`,
-      sub: `Bahasa ${asiaFacts[d.id]?.language || d.region}`,
-      correct: false,
-    })),
-  ], rng);
-
-  const isPositiveCard = rng() >= 0.45;
-  const tabooLine = DAILY_TABOOS[Math.floor(rng() * DAILY_TABOOS.length)];
-
   return {
     dateKey,
-    roundIdx: 0, // 0: Radar Peta, 1: Telinga Penjelajah, 2: Refleks Etika, 3: Selesai
+    roundIdx: 0,
     score: 0,
     completed: false,
     xpAwarded: 0,
-    rounds: [
-      {
-        kind: 'daily-map',
-        title: 'Ronde 1 · Radar Peta Asia',
-        country: mapCountry,
-        photo: getCountryPhoto(mapCountry.id),
-        clues: [
-          `Ibu kota: ${mapFact.capital}`,
-          `Kawasan: ${mapCountry.region}`,
-          `Sapaan khas: "${audioOrMeaning(mapFact)}"`,
-        ],
-        attempts: 0,
-        lastWrong: null,
-        lastGuessId: null,
-        solved: false,
-        firstTry: true,
-      },
-      {
-        kind: 'daily-audio',
-        title: 'Ronde 2 · Telinga Penjelajah',
-        country: audioCountry,
-        photo: getCountryPhoto(audioCountry.id),
-        script: audioFact.script,
-        reading: audioFact.reading,
-        lang: audioFact.lang || 'en-US',
-        language: audioFact.language,
-        meaning: audioFact.meaning,
-        options: audioOptions,
-        pickedId: null,
-        speaking: false,
-        slowMode: false,
-        solved: false,
-        firstTry: true,
-        feedback: '',
-      },
-      {
-        kind: 'daily-etiquette',
-        title: 'Ronde 3 · Refleks Etika',
-        country: etiqCountry,
-        photo: getCountryPhoto(etiqCountry.id),
-        statement: isPositiveCard ? trimCopy(etiqFact.etiquette, 136) : tabooLine,
-        shouldDo: isPositiveCard,
-        explain: isPositiveCard
-          ? `Santun! Di ${etiqCountry.name} (${etiqFact.capital}), kebiasaan ini menunjukkan rasa hormat pada tuan rumah.`
-          : `Tepat untuk dihindari! Di ${etiqCountry.name}, sikap yang dianjurkan: ${trimCopy(etiqFact.etiquette, 110)}`,
-        verdict: null,
-        solved: false,
-        firstTry: true,
-        feedback: '',
-      },
-    ],
+    rounds: buildDailyRounds(picked, valid, rng, asiaFacts, getCountryPhoto),
   };
 }
 
 function audioOrMeaning(fact) {
   return `${fact.reading} (${fact.meaning})`;
+}
+
+function renderDailyStageCard({ photo, alt, tag, caption, contentHtml, footerHtml, escapeHtml }) {
+  return `
+    <div class="qt-stage-card qt-anim-stage">
+      <div class="qt-stage-photo">
+        <img src="${escapeHtml(photo)}" alt="${escapeHtml(alt)}" width="440" height="524" decoding="async" />
+        <div class="qt-stage-scrim"></div>
+        <div class="qt-stage-photo-meta">
+          <span class="qt-stage-tag">${escapeHtml(tag)}</span>
+          <p class="qt-stage-caption">${escapeHtml(caption)}</p>
+        </div>
+      </div>
+      <div class="qt-stage-body">
+        <div class="qt-step-content">${contentHtml}</div>
+        <div class="qt-stage-footer">${footerHtml}</div>
+      </div>
+    </div>
+  `;
 }
 
 export function renderDailyView(daily, { escapeHtml, svgs, streak = 0, alreadyClaimedToday = false }) {
@@ -265,103 +232,69 @@ export function renderDailyView(daily, { escapeHtml, svgs, streak = 0, alreadyCl
       </div>
     `;
   } else if (r.kind === 'daily-audio') {
-    body = `
-      <div class="qt-stage-card qt-anim-stage">
-        <div class="qt-stage-photo">
-          <img src="${escapeHtml(r.photo)}" alt="Suasana negara Asia" width="440" height="524" decoding="async" />
-          <div class="qt-stage-scrim"></div>
-          <div class="qt-stage-photo-meta">
-            <span class="qt-stage-tag">Tantangan Harian · Ronde 2 / 3</span>
-            <p class="qt-stage-caption">Dengar sapaan aslinya lalu cocokkan negara & artinya</p>
+    body = renderDailyStageCard({
+      photo: r.photo,
+      alt: 'Suasana negara Asia',
+      tag: 'Tantangan Harian · Ronde 2 / 3',
+      caption: 'Dengar sapaan aslinya lalu cocokkan negara & artinya',
+      escapeHtml,
+      contentHtml: `
+        <p class="qt-stage-eyebrow">${escapeHtml(r.title)}</p>
+        <h2>Sapaan apakah yang terdengar ini?</h2>
+        <div class="qt-audio-hero ${r.speaking ? 'is-speaking' : ''}">
+          <div class="qt-script-block">
+            <strong class="qt-script-main">${escapeHtml(r.script)}</strong>
+            <span class="qt-script-read">${escapeHtml(r.reading)}</span>
+          </div>
+          <div class="qt-audio-right">
+            <div class="qt-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="qt-audio-btns">
+              <button type="button" class="qt-audio-btn is-primary" data-qt-daily-play="normal">${svgs.play}<span>Dengar</span></button>
+              <button type="button" class="qt-audio-btn" data-qt-daily-play="slow">0.75×</button>
+            </div>
           </div>
         </div>
-        <div class="qt-stage-body">
-          <div class="qt-step-content">
-            <p class="qt-stage-eyebrow">${escapeHtml(r.title)}</p>
-            <h2>Sapaan apakah yang terdengar ini?</h2>
-            <div class="qt-audio-hero ${r.speaking ? 'is-speaking' : ''}">
-              <div class="qt-script-block">
-                <strong class="qt-script-main">${escapeHtml(r.script)}</strong>
-                <span class="qt-script-read">${escapeHtml(r.reading)}</span>
-              </div>
-              <div class="qt-audio-right">
-                <div class="qt-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-                <div class="qt-audio-btns">
-                  <button type="button" class="qt-audio-btn is-primary" data-qt-daily-play="normal">${svgs.play}<span>Dengar</span></button>
-                  <button type="button" class="qt-audio-btn" data-qt-daily-play="slow">0.75×</button>
-                </div>
-              </div>
-            </div>
-            <div class="qt-options-list">
-              ${r.options.map(opt => {
-                const isPicked = r.pickedId === opt.id;
-                const cls = isPicked ? (opt.correct ? 'is-good' : 'is-warn') : (r.solved && opt.correct ? 'is-good' : '');
-                return `
-                  <button type="button" class="qt-opt-btn ${cls}" data-qt-daily-audio-opt="${escapeHtml(opt.id)}" ${r.solved ? 'disabled' : ''}>
-                    <span><strong>${escapeHtml(opt.label)}</strong><small>${escapeHtml(opt.sub)}</small></span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-            ${r.feedback ? `<p class="qt-feedback ${r.solved ? 'is-good' : 'is-warn'}"><span>${escapeHtml(r.feedback)}</span></p>` : ''}
-          </div>
-          <div class="qt-stage-footer">
-            ${r.solved ? `
-              <button type="button" class="qt-btn-primary" data-qt-daily-next>
-                <span>Lanjut Ronde 3 · Refleks Etika</span>
-                ${svgs.arrowR}
-              </button>
-            ` : `<span class="qt-footer-hint">Putar audio lalu pilih negara & arti yang tepat</span>`}
-          </div>
+        <div class="qt-options-list">
+          ${r.options.map(opt => {
+            const isPicked = r.pickedId === opt.id;
+            const cls = isPicked ? (opt.correct ? 'is-good' : 'is-warn') : (r.solved && opt.correct ? 'is-good' : '');
+            return `<button type="button" class="qt-opt-btn ${cls}" data-qt-daily-audio-opt="${escapeHtml(opt.id)}" ${r.solved ? 'disabled' : ''}><span><strong>${escapeHtml(opt.label)}</strong><small>${escapeHtml(opt.sub)}</small></span></button>`;
+          }).join('')}
         </div>
-      </div>
-    `;
+        ${r.feedback ? `<p class="qt-feedback ${r.solved ? 'is-good' : 'is-warn'}"><span>${escapeHtml(r.feedback)}</span></p>` : ''}
+      `,
+      footerHtml: r.solved
+        ? `<button type="button" class="qt-btn-primary" data-qt-daily-next><span>Lanjut Ronde 3 · Refleks Etika</span>${svgs.arrowR}</button>`
+        : `<span class="qt-footer-hint">Putar audio lalu pilih negara & arti yang tepat</span>`,
+    });
   } else if (r.kind === 'daily-etiquette') {
-    body = `
-      <div class="qt-stage-card qt-anim-stage">
-        <div class="qt-stage-photo">
-          <img src="${escapeHtml(r.photo)}" alt="${escapeHtml(r.country.name)}" width="440" height="524" decoding="async" />
-          <div class="qt-stage-scrim"></div>
-          <div class="qt-stage-photo-meta">
-            <span class="qt-stage-tag">${escapeHtml(r.country.name)} · Ronde 3 / 3</span>
-            <p class="qt-stage-caption">Geser kartu kiri/kanan atau pilih sikap paling santun</p>
-          </div>
-        </div>
-        <div class="qt-stage-body">
-          <div class="qt-step-content">
-            <p class="qt-stage-eyebrow">${escapeHtml(r.title)} · ${escapeHtml(r.country.name)}</p>
-            <div class="qt-swipe-deck">
-              <div class="qt-swipe-card ${r.verdict === 'right' ? 'is-good' : r.verdict === 'wrong' ? 'is-warn' : ''}" data-qt-daily-swipe tabindex="0" aria-label="Kartu etika: geser kiri untuk Pantang, geser kanan untuk Santun">
-                <div class="qt-swipe-stamp-cue">
-                  <span class="qt-swipe-cue-left">← Geser kiri: Pantang</span>
-                  <span class="qt-swipe-cue-right">Geser kanan: Santun →</span>
-                </div>
-                <p>${escapeHtml(r.statement)}</p>
-              </div>
-              <div class="qt-judge-btns">
-                <button type="button" class="qt-judge-btn is-avoid" data-qt-daily-judge="avoid" ${r.solved ? 'disabled' : ''}>
-                  ${svgs.close}
-                  <span>Pantang (Hindari)</span>
-                </button>
-                <button type="button" class="qt-judge-btn is-do" data-qt-daily-judge="do" ${r.solved ? 'disabled' : ''}>
-                  ${svgs.check}
-                  <span>Santun (Lakukan)</span>
-                </button>
-              </div>
+    body = renderDailyStageCard({
+      photo: r.photo,
+      alt: r.country.name,
+      tag: `${r.country.name} · Ronde 3 / 3`,
+      caption: 'Geser kartu kiri/kanan atau pilih sikap paling santun',
+      escapeHtml,
+      contentHtml: `
+        <p class="qt-stage-eyebrow">${escapeHtml(r.title)} · ${escapeHtml(r.country.name)}</p>
+        <div class="qt-swipe-deck">
+          <div class="qt-swipe-card ${r.verdict === 'right' ? 'is-good' : r.verdict === 'wrong' ? 'is-warn' : ''}" data-qt-daily-swipe tabindex="0" aria-label="Kartu etika: geser kiri untuk Pantang, geser kanan untuk Santun">
+            <div class="qt-swipe-stamp-cue">
+              <span class="qt-swipe-cue-left">← Geser kiri: Pantang</span>
+              <span class="qt-swipe-cue-right">Geser kanan: Santun →</span>
             </div>
-            ${r.feedback ? `<p class="qt-feedback ${r.solved ? 'is-good' : 'is-warn'}"><span>${escapeHtml(r.feedback)}</span></p>` : ''}
+            <p>${escapeHtml(r.statement)}</p>
           </div>
-          <div class="qt-stage-footer">
-            ${r.solved ? `
-              <button type="button" class="qt-btn-primary" data-qt-daily-next>
-                <span>Selesaikan Tantangan (+${DAILY_CHALLENGE_XP} XP)</span>
-                ${svgs.arrowR}
-              </button>
-            ` : `<span class="qt-footer-hint">Geser kartu atau tekan tombol Pantang / Santun</span>`}
+          <div class="qt-judge-btns">
+            <button type="button" class="qt-judge-btn is-avoid" data-qt-daily-judge="avoid" ${r.solved ? 'disabled' : ''}>${svgs.close}<span>Pantang (Hindari)</span></button>
+            <button type="button" class="qt-judge-btn is-do" data-qt-daily-judge="do" ${r.solved ? 'disabled' : ''}>${svgs.check}<span>Santun (Lakukan)</span></button>
           </div>
         </div>
-      </div>
-    `;
+        ${r.feedback ? `<p class="qt-feedback ${r.solved ? 'is-good' : 'is-warn'}"><span>${escapeHtml(r.feedback)}</span></p>` : ''}
+      `,
+      footerHtml: r.solved
+        ? `<button type="button" class="qt-btn-primary" data-qt-daily-next><span>Selesaikan Tantangan (+${DAILY_CHALLENGE_XP} XP)</span>${svgs.arrowR}</button>`
+        : `<span class="qt-footer-hint">Geser kartu atau tekan tombol Pantang / Santun</span>`,
+    });
   }
 
   return `

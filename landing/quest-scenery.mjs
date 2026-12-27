@@ -38,9 +38,7 @@ const countriesUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.ur
 const contextUrl = new URL('../assets/geo/asia-context.geojson', import.meta.url);
 const elevationUrl = new URL('./world-elevation.json', import.meta.url);
 
-// =========================================================================
 // 8 CULTURAL 2D ILLUSTRATED ART WORLDS (COVERING ALL 48 ASIAN COUNTRIES)
-// =========================================================================
 const ART_PROFILES = {
   ukiyoe: {
     label: 'Seni 2D Ukiyo-e · Peta Negara · Geser Kiri–Kanan',
@@ -324,7 +322,7 @@ const ART_PROFILES = {
   },
 };
 
-function resolveArtKey(countryId = '', region = '') {
+export function getCountrySceneryTheme(countryId = '', region = '') {
   return getCountryWorldSpec(countryId, region).art || 'silkroad';
 }
 
@@ -338,10 +336,6 @@ export function getMaxUnlockedStopIdx(doneStars = []) {
     if (!doneStars.includes(i)) return i;
   }
   return PANORAMA_POINTS.length - 1;
-}
-
-export function getCountrySceneryTheme(countryId, region = '') {
-  return resolveArtKey(countryId, region);
 }
 
 export function getSceneryThemeLabel(themeKey = 'silkroad') {
@@ -433,10 +427,8 @@ export function buildRoadCruiserHtml() {
   `;
 }
 
-// =========================================================================
 // HAND-CRAFTED 2D ILLUSTRATED CULTURAL LANDMARKS & SEA PATTERNS
 // (Crisp woodblock / editorial line-art with layered highlights & ink strokes)
-// =========================================================================
 let cachedPaperPatternCanvas = null;
 function getPaperGrainCanvas() {
   if (cachedPaperPatternCanvas) return cachedPaperPatternCanvas;
@@ -531,9 +523,7 @@ function drawSeaPattern(ctx, vw, vh, scrollX, patternType, strokeColor) {
   ctx.restore();
 }
 
-// =========================================================================
 // REAL GEOJSON + ELEVATION DATA LOADER (CACHED ONCE PER SESSION)
-// =========================================================================
 function createElevationSampler({ bounds: [west, south, east, north], width, height, elevation }) {
   const bin = atob(elevation);
   const bytes = new Uint8Array(bin.length);
@@ -625,9 +615,7 @@ function loadCartographyData() {
   return cartoPromise;
 }
 
-// =========================================================================
 // PRINCIPAL-AXIS LANDSCAPE PROJECTION & CRISP VECTOR CONTOUR EXTRACTION
-// =========================================================================
 function buildCountryProjection(record) {
   const parts = [];
   let maxArea = 0;
@@ -951,9 +939,7 @@ function formatCoordTick(val, isLat) {
   return `${str} ${val >= 0 ? 'T' : 'B'}`;
 }
 
-// =========================================================================
 // INTERACTIVE 2D CULTURAL ART MAP + PANNING + GLIDING CAMPER + CLOUDS
-// =========================================================================
 export function attachZoomPanoramaController(host, {
   countryId = 'JPN',
   countryName = '',
@@ -976,7 +962,7 @@ export function attachZoomPanoramaController(host, {
   const northNeedle = host.querySelector('[data-qt-north-needle]');
   if (!scroller || !world) return { update() {}, panToStop() {}, panBy() {}, dispose() {} };
 
-  const artKey = resolveArtKey(countryId, region);
+  const artKey = getCountrySceneryTheme(countryId, region);
   const profile = ART_PROFILES[artKey] || ART_PROFILES.silkroad;
   const landmarkKinds = customizeLandmarks(artKey, countryId, region);
 

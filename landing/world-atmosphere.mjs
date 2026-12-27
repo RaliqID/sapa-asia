@@ -363,15 +363,8 @@ function buildPlaneWingsAndGear(plane, mats, trackGeo) {
   addMesh(trackGeo(new CylinderGeometry(0.04, 0.04, 0.034, 12)), tireMat, [0, -0.075, -1.16], { rz: Math.PI / 2 });
 }
 
-export function createExpeditionPlane(centerX, centerZ) {
-  const group = new Group();
-  group.name = 'Sapa Asia Red Propeller Plane';
-  const geometries = [];
-  const materials = [];
-  const trackGeo = g => { geometries.push(g); return g; };
-  const trackMat = m => { materials.push(m); return m; };
-
-  const mats = {
+function createPlaneMaterials(trackMat) {
+  return {
     redMat: trackMat(new MeshStandardMaterial({ color: '#c4312b', roughness: 0.3, metalness: 0.12 })),
     redDeepMat: trackMat(new MeshStandardMaterial({ color: '#8f1f1b', roughness: 0.36, metalness: 0.16 })),
     creamMat: trackMat(new MeshStandardMaterial({ color: '#fbf5e6', roughness: 0.34, metalness: 0.06 })),
@@ -383,7 +376,32 @@ export function createExpeditionPlane(centerX, centerZ) {
     portLightMat: trackMat(new MeshBasicMaterial({ color: '#ff4e3e' })),
     starboardLightMat: trackMat(new MeshBasicMaterial({ color: '#39d17f' })),
   };
+}
 
+function applyExpeditionPlanePose(plane, propHub, mats, s, dt) {
+  s.crossVec.crossVectors(s.tangent, s.nextTangent);
+  const targetBank = MathUtils.clamp(s.crossVec.y * 12.5, -0.58, 0.58);
+  const bankLerp = dt > 0 ? 1 - Math.exp(-dt * 4.6) : 1;
+  s.currentBank = MathUtils.lerp(s.currentBank, targetBank, bankLerp);
+  plane.position.set(s.pos.x, s.pos.y + Math.sin(s.elapsed * 2.15) * 0.14, s.pos.z);
+  s.lookTarget.copy(plane.position).add(s.tangent);
+  s.rotMat.lookAt(s.lookTarget, plane.position, s.upVec);
+  s.targetQuat.setFromRotationMatrix(s.rotMat);
+  s.rollQuat.setFromAxisAngle(s.zAxis, -s.currentBank);
+  plane.quaternion.copy(s.targetQuat).multiply(s.rollQuat);
+  propHub.rotation.z = s.propAngle;
+  const beacon = Math.sin(s.elapsed * 6.4) > 0.65 ? 1 : 0.48;
+  mats.portLightMat.color.setRGB(beacon, 0.31 * beacon, 0.24 * beacon);
+  mats.starboardLightMat.color.setRGB(0.22 * beacon, 0.82 * beacon, 0.5 * beacon);
+}
+
+export function createExpeditionPlane(centerX, centerZ) {
+  const group = new Group();
+  group.name = 'Sapa Asia Red Propeller Plane';
+  const geometries = [], materials = [];
+  const trackGeo = g => { geometries.push(g); return g; };
+  const trackMat = m => { materials.push(m); return m; };
+  const mats = createPlaneMaterials(trackMat);
   const plane = new Group();
   plane.scale.setScalar(0.84);
   const propHub = buildPlaneFuselageAndProp(plane, mats, trackGeo);
@@ -393,68 +411,38 @@ export function createExpeditionPlane(centerX, centerZ) {
   const flight = createFreeRoamFlight(centerX, centerZ);
   const wingTrails = createPlaneWingtipTrails(group, trackGeo, trackMat);
   const smoke = createPlaneSmokeSystem(group, trackMat);
-  const pos = new Vector3();
-  const tangent = new Vector3();
-  const nextTangent = new Vector3();
-  const backDir = new Vector3();
-  const upVec = new Vector3(0, 1, 0);
-  const crossVec = new Vector3();
-  const rotMat = new Matrix4();
-  const lookTarget = new Vector3();
-  const targetQuat = new Quaternion();
-  const rollQuat = new Quaternion();
-  const zAxis = new Vector3(0, 0, 1);
-  let elapsed = 0;
-  let propAngle = 0;
-  let currentBank = 0;
-
-  function applyPose(dt) {
-    crossVec.crossVectors(tangent, nextTangent);
-    const targetBank = MathUtils.clamp(crossVec.y * 12.5, -0.58, 0.58);
-    const bankLerp = dt > 0 ? 1 - Math.exp(-dt * 4.6) : 1;
-    currentBank = MathUtils.lerp(currentBank, targetBank, bankLerp);
-
-    const bob = Math.sin(elapsed * 2.15) * 0.14;
-    plane.position.set(pos.x, pos.y + bob, pos.z);
-    lookTarget.copy(plane.position).add(tangent);
-    rotMat.lookAt(lookTarget, plane.position, upVec);
-    targetQuat.setFromRotationMatrix(rotMat);
-    rollQuat.setFromAxisAngle(zAxis, -currentBank);
-    plane.quaternion.copy(targetQuat).multiply(rollQuat);
-    propHub.rotation.z = propAngle;
-
-    const beacon = Math.sin(elapsed * 6.4) > 0.65 ? 1 : 0.48;
-    mats.portLightMat.color.setRGB(beacon, 0.31 * beacon, 0.24 * beacon);
-    mats.starboardLightMat.color.setRGB(0.22 * beacon, 0.82 * beacon, 0.5 * beacon);
-  }
-
-  flight.sample(pos, tangent, nextTangent);
-  applyPose(0);
-  backDir.copy(tangent).negate();
-  wingTrails.resetToPlane(plane, backDir);
-  smoke.seedBehind(plane.position, tangent);
+  const s = {
+    pos: new Vector3(), tangent: new Vector3(), nextTangent: new Vector3(), backDir: new Vector3(),
+    upVec: new Vector3(0, 1, 0), crossVec: new Vector3(), rotMat: new Matrix4(), lookTarget: new Vector3(),
+    targetQuat: new Quaternion(), rollQuat: new Quaternion(), zAxis: new Vector3(0, 0, 1),
+    elapsed: 0, propAngle: 0, currentBank: 0,
+  };
+  flight.sample(s.pos, s.tangent, s.nextTangent);
+  applyExpeditionPlanePose(plane, propHub, mats, s, 0);
+  s.backDir.copy(s.tangent).negate();
+  wingTrails.resetToPlane(plane, s.backDir);
+  smoke.seedBehind(plane.position, s.tangent);
 
   return {
     group,
     getPosition: target => target.copy(plane.position),
     setPhase(u) {
-      flight.sampleDeterministic(u, pos, tangent, nextTangent);
-      applyPose(0);
-      backDir.copy(tangent).negate();
-      wingTrails.resetToPlane(plane, backDir);
+      flight.sampleDeterministic(u, s.pos, s.tangent, s.nextTangent);
+      applyExpeditionPlanePose(plane, propHub, mats, s, 0);
+      s.backDir.copy(s.tangent).negate();
+      wingTrails.resetToPlane(plane, s.backDir);
     },
     update(dt) {
-      elapsed += dt;
-      propAngle = (propAngle + dt * 38) % (Math.PI * 2);
+      s.elapsed += dt;
+      s.propAngle = (s.propAngle + dt * 38) % (Math.PI * 2);
       flight.step(dt);
-      flight.sample(pos, tangent, nextTangent);
-      applyPose(dt);
+      flight.sample(s.pos, s.tangent, s.nextTangent);
+      applyExpeditionPlanePose(plane, propHub, mats, s, dt);
       wingTrails.update(dt, plane);
-      smoke.update(dt, plane.position, tangent);
+      smoke.update(dt, plane.position, s.tangent);
     },
     dispose() {
-      wingTrails.dispose();
-      smoke.dispose();
+      wingTrails.dispose(); smoke.dispose();
       for (const g of geometries) g.dispose();
       for (const m of materials) m.dispose();
     },

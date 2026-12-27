@@ -3,7 +3,7 @@
 // and bespoke 12-landmark roster with authentic local place names (zero generic fallbacks).
 
 export const COUNTRY_WORLDS = {
-  // === ASIA TIMUR (5) ===
+
   JPN: {
     art: 'ukiyoe',
     landmarks: [
@@ -90,7 +90,6 @@ export const COUNTRY_WORLDS = {
     ],
   },
 
-  // === ASIA TENGGARA (11) ===
   IDN: {
     art: 'nusantara',
     landmarks: [
@@ -279,7 +278,6 @@ export const COUNTRY_WORLDS = {
     ],
   },
 
-  // === ASIA SELATAN (9) ===
   AFG: {
     art: 'silkroad',
     landmarks: [
@@ -434,7 +432,6 @@ export const COUNTRY_WORLDS = {
     ],
   },
 
-  // === ASIA TENGAH (5) ===
   UZB: {
     art: 'samarkand',
     landmarks: [
@@ -521,7 +518,6 @@ export const COUNTRY_WORLDS = {
     ],
   },
 
-  // === ASIA BARAT & KAUKASUS (18) ===
   SAU: {
     art: 'levant',
     landmarks: [
