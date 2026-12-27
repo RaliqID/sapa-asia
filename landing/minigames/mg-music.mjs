@@ -1,6 +1,7 @@
 // Firelit Tavern & Winter Village Soundtrack Engine (volume slider, playlist & order modes)
 
 const FIRELIT_TAVERN_URL = new URL('../media/minigame/music/firelit-tavern.mp3', import.meta.url).href;
+const MASTER_GAIN = 1.8;
 
 export const VILLAGE_MUSIC_TRACKS = [
   { id: 'firelit-tavern', title: 'Firelit Tavern', rate: 1.0, gain: 0.72 },
@@ -25,7 +26,7 @@ export function createVillageMusicEngine() {
 
   function targetVolume() {
     if (!active || !enabled || volume <= 0.005 || document.hidden) return 0;
-    const base = volume * currentTrack().gain * (nightMode ? 0.85 : 1.0);
+    const base = volume * currentTrack().gain * MASTER_GAIN * (nightMode ? 0.85 : 1.0);
     return Math.min(1, ducked ? base * 0.24 : base);
   }
 

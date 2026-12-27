@@ -3420,8 +3420,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       window.addEventListener('keydown', onKeyDown);
       window.addEventListener('keyup', onKeyUp);
       window.addEventListener('blur', clearMovementInputs);
+      window.addEventListener('pointerdown', () => music.unlockAndPlay(), { capture: true, passive: true });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) clearMovementInputs();
+        else music.unlockAndPlay();
       });
       wireCanvasAndTouch();
     }

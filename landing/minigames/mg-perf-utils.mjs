@@ -177,14 +177,12 @@ export function createInstancedClouds(scene, preset, cloudSeeds) {
   return {
     mesh: inst,
     cloudMat,
-    setVisible(flag) {
-      inst.visible = Boolean(flag);
-    },
     update(dt, elapsed) {
-      if (!inst.visible) return;
       for (const cl of cloudEntries) {
-        cl.x += cl.speed * dt;
-        if (cl.x > 250) cl.x = -250;
+        const r = Math.hypot(cl.x, cl.z) || 1;
+        const a = Math.atan2(cl.z, cl.x) + (cl.speed / r) * dt;
+        cl.x = Math.cos(a) * r;
+        cl.z = Math.sin(a) * r;
       }
       accum += dt;
       if (accum >= 0.032) {

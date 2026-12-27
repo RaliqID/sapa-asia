@@ -26,6 +26,7 @@ Indeks dokumen untuk manusia dan AI agent. Mulai dari `AGENTS.md` di root.
 | [`PROFILE-PANEL-AUDIT.md`](../PROFILE-PANEL-AUDIT.md) | Audit panel v1 + paritas 48 negara + audit landmark 3D (gap list P0/P1/P2) |
 | [`PROFILE-CONTENT-CONTRACT.md`](../PROFILE-CONTENT-CONTRACT.md) | Kontrak konten kanonik 48 profil: blok B1–B12, hukum kesetaraan, skema, audit paritas, P0/P1/P2 |
 | [`PROFILE-PANEL-RESEARCH.md`](../PROFILE-PANEL-RESEARCH.md) | Riset online: referensi UI, retensi 1 tahun, sumber data legal, ide interaktif, 48 landmark |
+| [`MINIGAME-OVERHAUL-PLAN.md`](MINIGAME-OVERHAUL-PLAN.md) | Rencana overhaul Pulau Festival 3D: musik, duduk, WASD, aksesori, cuaca/langit/awan, HUD, minimap, pointer lock, loading & transisi (dibaca sebelum menyentuh minigame 3D) |
 | [`docs/arahan/`](arahan/) | Materi arahan asli (guidebook lomba, video referensi) |
 
 ## Memori repo (root)

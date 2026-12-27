@@ -250,7 +250,7 @@ const SUNNY_SKY_PRESETS = {
     zenith: 0x2a6fb3,
     mid: 0x62a8db,
     horizon: 0xd9ecfa,
-    cloudDark: 0xbcd4e8,
+    cloudDark: 0x9dbad6,
     cloudLight: 0xffffff,
     fog: 0xcfe4f2,
     sun: 0xfff3d4,
@@ -537,16 +537,16 @@ const OVERCAST_SKY_FRAG = /* glsl */`
       : mix(uMid, uZenith, (ny - 0.34) / 0.66);
 
     if (d.y > -0.04) {
-      vec2 proj = d.xz / (max(d.y, 0.09) + 0.18);
+      vec2 proj = d.xz / (max(d.y, 0.06) + 0.15);
       vec2 drift = vec2(uTime * 0.016, uTime * 0.009);
       float c1 = sFbm(proj * 1.15 + drift);
       float c2 = sFbm(proj * 2.35 - drift * 1.35 + vec2(4.2, 7.1));
-      float cloudCover = smoothstep(0.16, 0.78, c1 * 0.68 + c2 * 0.46);
-      float billow = smoothstep(0.32, 0.88, c1 * 0.55 + c2 * 0.55);
-      vec3 cloudCol = mix(uCloudDark, uCloudLight, smoothstep(0.25, 0.85, c2 * 0.72 + (1.0 - ny) * 0.38));
-      cloudCol = mix(cloudCol, uCloudDark * 0.78, billow * 0.45);
-      float horizonFade = smoothstep(-0.02, 0.24, d.y);
-      baseSky = mix(baseSky, cloudCol, clamp(cloudCover * uCloudOpacity * horizonFade, 0.0, 0.94));
+      float cloudCover = smoothstep(0.05, 0.46, c1 * 0.64 + c2 * 0.50);
+      float billow = smoothstep(0.28, 0.84, c1 * 0.55 + c2 * 0.55);
+      vec3 cloudCol = mix(uCloudDark, uCloudLight, smoothstep(0.22, 0.82, c2 * 0.72 + (1.0 - ny) * 0.32));
+      cloudCol = mix(cloudCol, uCloudDark * 0.8, billow * 0.5);
+      float horizonFade = smoothstep(-0.02, 0.05, d.y);
+      baseSky = mix(baseSky, cloudCol, clamp(cloudCover * uCloudOpacity * horizonFade, 0.0, 0.97));
     }
 
     gl_FragColor = vec4(baseSky, 1.0);
@@ -2144,6 +2144,11 @@ function createCloudsAndSnow(scene, preset) {
     [0, 37, -118, 15.0, 0.9],
     [0, 37, 165, 15.5, 0.94],
   ];
+  for (let i = 0; i < 22; i++) {
+    const a = (i / 22) * Math.PI * 2;
+    const r = 235 + (i % 3) * 16;
+    cloudSeeds.push([Math.cos(a) * r, 46 + (i % 4) * 5, Math.sin(a) * r, 18 + (i % 3) * 2.5, 0.85 + (i % 5) * 0.06]);
+  }
 
   const instClouds = createInstancedClouds(scene, preset, cloudSeeds);
   const snowTex = createSnowflakeTexture();
@@ -2152,7 +2157,6 @@ function createCloudsAndSnow(scene, preset) {
   return {
     cloudMat: instClouds.cloudMat,
     snowTex,
-    setCloudsVisible: instClouds.setVisible,
     setSnowAmount: gpuSnow.setSnowAmount,
     update(dt, elapsed, focusPos, pixelRatio = 1) {
       instClouds.update(dt, elapsed);
@@ -2916,7 +2920,6 @@ export function createFestivalWorld3D({
     snowUniform.value = snowRatio;
     atmosphere.setSnowAmount(snowRatio * (0.4 + 0.6 * (gfxState.detailDensity || 1)));
     snowdrifts.setCoverage(snowRatio * (gfxState.detailDensity || 1));
-    atmosphere.setCloudsVisible(currentWeather !== 'lampion');
   }
 
   function applyGraphicsSettings(next = {}) {
@@ -3115,7 +3118,7 @@ export function createFestivalWorld3D({
     atmosphere.cloudMat.emissive.lerp(tmpColor, blend);
 
     nightFactor += (targetSky.night - nightFactor) * blend;
-    const cloudOpacityGoal = currentWeather === 'salju' ? 0.92 : (currentWeather === 'cerah' ? 0.28 : 0.16);
+    const cloudOpacityGoal = currentWeather === 'lampion' ? 0.82 : 0.96;
     skyDome.update(targetSky, blend, nightFactor, elapsed, cloudOpacityGoal);
     atmosphere.update(dt, elapsed, focusPos, currentDpr);
     ocean.update(dt, elapsed, targetSky, blend, nightFactor);
