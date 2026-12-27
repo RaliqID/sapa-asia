@@ -68,6 +68,7 @@ const routes = new Map([
   ['/landing/minigames/mg-map-2d.mjs', ['minigames/mg-map-2d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-quests.mjs', ['minigames/mg-quests.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-modals-ext.mjs', ['minigames/mg-modals-ext.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-modals-play.mjs', ['minigames/mg-modals-play.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-character-3d.mjs', ['minigames/mg-character-3d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-world-3d.mjs', ['minigames/mg-world-3d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-music.mjs', ['minigames/mg-music.mjs', 'text/javascript; charset=utf-8']],

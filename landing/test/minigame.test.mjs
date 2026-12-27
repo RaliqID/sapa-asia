@@ -309,6 +309,7 @@ test('preview server registers and serves all minigame module routes including 2
       '/landing/minigames/mg-map-2d.mjs',
       '/landing/minigames/mg-quests.mjs',
       '/landing/minigames/mg-modals-ext.mjs',
+      '/landing/minigames/mg-modals-play.mjs',
     ];
     for (const r of routes) {
       const res = await fetch(new URL(r, srv.url));
@@ -480,4 +481,28 @@ test('Round 5: 3-tab RPG quest/trophy UI and topographic 2D map POI hit-testing'
   const hallPxY = 350 + (-18) * api.pxPerMeter;
   const hit = api.hitTest(hallPxX, hallPxY);
   assert.equal(hit?.id, 'grand-hall');
+});
+
+test('mg-voice checks /api/capabilities and skips /api/gemini-voice POST when geminiVoice is false', async () => {
+  const { createNpcVoiceEngine } = await import('../minigames/mg-voice.mjs');
+  const origFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async url => {
+    calls.push(String(url));
+    return {
+      ok: true,
+      async json() {
+        return { naraStudyAi: false, geminiVoice: false };
+      },
+    };
+  };
+  try {
+    const voice = createNpcVoiceEngine();
+    await voice.speakCharacter('npc-nara', 'Selamat datang di Pulau Festival!', { force: true });
+    await voice.speakCharacter('npc-tea-master', 'Mari seduh teh bersama!', { force: true });
+    assert.deepEqual(calls, ['/api/capabilities'], 'Should check /api/capabilities once and never POST /api/gemini-voice offline');
+    assert.equal(voice.getState().engine, 'browser');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });
