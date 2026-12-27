@@ -1,5 +1,21 @@
 import { ASIA_FACTS } from '../asia-facts.mjs';
 
+const stepChoices = (label, items) => ({
+  label,
+  options: items.map(([id, text, ok, color]) => ({ id, label: text, ok, color })),
+});
+
+const kitchenOrder = (id, country, stallName, dish, guest, request, steps, etiquetteNote) => ({
+  id,
+  country,
+  stallName,
+  dish,
+  guest,
+  request,
+  steps: steps.map(([label, items]) => stepChoices(label, items)),
+  etiquetteNote,
+});
+
 export const KITCHEN_RECIPES = [
   {
     id: 'JPN',
@@ -176,181 +192,76 @@ export const KITCHEN_RECIPES = [
     ],
     etiquetteNote: 'Kesegaran herba dan perasan jeruk nipis menyeimbangkan kaldu rempah yang dimasak perlahan di Hanoi.',
   },
-  {
-    id: 'THA',
-    country: 'Thailand',
-    stallName: 'Kios Malam Bangkok',
-    dish: 'Pad Thai Asam Jawa',
-    guest: 'Mas Chai · Pengemudi Tuk-Tuk',
-    request: 'Tumis mi beras dengan saus asam jawa, kacang tanah sangrai, dan siapkan alat makan sesuai kebiasaan lokal.',
-    steps: [
-      {
-        label: '1. Pilih Mi & Saus',
-        options: [
-          { id: 'tam', label: 'Mi Beras & Saus Asam Jawa', ok: true, color: 0xb8662c },
-          { id: 'krim', label: 'Saus Krim Putih', ok: false, color: 0xeee8d6 },
-          { id: 'miso', label: 'Sup Miso Tahu', ok: false, color: 0xc29356 },
-        ],
-      },
-      {
-        label: '2. Pilih Taburan Khas',
-        options: [
-          { id: 'peanut', label: 'Kacang Sangrai, Tauge & Jeruk Nipis', ok: true, color: 0xd9a24e },
-          { id: 'keju', label: 'Parutan Keju', ok: false, color: 0xedd57b },
-          { id: 'kismis', label: 'Kismis & Kayu Manis', ok: false, color: 0x7b4c38 },
-        ],
-      },
-      {
-        label: '3. Etiket Alat Makan di Thailand',
-        options: [
-          { id: 'spoon', label: 'Sendok di tangan kanan, garpu pendorong di kiri', ok: true, color: 0x3b805b },
-          { id: 'fork', label: 'Garpu langsung dimasukkan ke mulut untuk nasi', ok: false, color: 0x9b3a32 },
-          { id: 'knife', label: 'Pisau besar untuk memotong mi beras', ok: false, color: 0x757b82 },
-        ],
-      },
+  kitchenOrder(
+    'THA',
+    'Thailand',
+    'Kios Malam Bangkok',
+    'Pad Thai Asam Jawa',
+    'Mas Chai · Pengemudi Tuk-Tuk',
+    'Tumis mi beras dengan saus asam jawa, kacang tanah sangrai, dan siapkan alat makan sesuai kebiasaan lokal.',
+    [
+      ['1. Pilih Mi & Saus', [['tam', 'Mi Beras & Saus Asam Jawa', true, 0xb8662c], ['krim', 'Saus Krim Putih', false, 0xeee8d6], ['miso', 'Sup Miso Tahu', false, 0xc29356]]],
+      ['2. Pilih Taburan Khas', [['peanut', 'Kacang Sangrai, Tauge & Jeruk Nipis', true, 0xd9a24e], ['keju', 'Parutan Keju', false, 0xedd57b], ['kismis', 'Kismis & Kayu Manis', false, 0x7b4c38]]],
+      ['3. Etiket Alat Makan di Thailand', [['spoon', 'Sendok di tangan kanan, garpu pendorong di kiri', true, 0x3b805b], ['fork', 'Garpu langsung dimasukkan ke mulut untuk nasi', false, 0x9b3a32], ['knife', 'Pisau besar untuk memotong mi beras', false, 0x757b82]]],
     ],
-    etiquetteNote: 'Di Thailand, sendok digunakan untuk menyuap makanan sedangkan garpu membantu mendorong makanan ke sendok.',
-  },
-  {
-    id: 'IND',
-    country: 'India',
-    stallName: 'Kedai Rempah Jaipur',
-    dish: 'Biryani Rempah & Masala Chai',
-    guest: 'Ibu Meera · Penenun Sutra',
-    request: 'Sajikan nasi basmati berbumbu kunyit-kapulaga bersama segelas Masala Chai hangat yang harum.',
-    steps: [
-      {
-        label: '1. Pilih Beras Utama',
-        options: [
-          { id: 'basmati', label: 'Beras Basmati Panjang & Kunyit', ok: true, color: 0xe8b948 },
-          { id: 'ketan', label: 'Beras Ketan Hitam', ok: false, color: 0x453b4a },
-          { id: 'soba', label: 'Mi Soba Dingin', ok: false, color: 0x9e9584 },
-        ],
-      },
-      {
-        label: '2. Pilih Seduhan Pendamping',
-        options: [
-          { id: 'chai', label: 'Masala Chai Susu, Jahe & Kapulaga', ok: true, color: 0xb8763e },
-          { id: 'soda', label: 'Air Soda Mint Dingin', ok: false, color: 0x96d1c6 },
-          { id: 'dashi', label: 'Kaldu Rumput Laut', ok: false, color: 0x6f8c68 },
-        ],
-      },
-      {
-        label: '3. Etiket Menyantap Hidangan',
-        options: [
-          { id: 'right-hand', label: 'Sajikan untuk dinikmati dengan tangan kanan', ok: true, color: 0x3b805b },
-          { id: 'left-hand', label: 'Arahkan makan memakai tangan kiri', ok: false, color: 0x9b3a32 },
-          { id: 'blow', label: 'Tiup keras uap teh tamu sebelum disajikan', ok: false, color: 0x7e5446 },
-        ],
-      },
+    'Di Thailand, sendok digunakan untuk menyuap makanan sedangkan garpu membantu mendorong makanan ke sendok.',
+  ),
+  kitchenOrder(
+    'IND',
+    'India',
+    'Kedai Rempah Jaipur',
+    'Biryani Rempah & Masala Chai',
+    'Ibu Meera · Penenun Sutra',
+    'Sajikan nasi basmati berbumbu kunyit-kapulaga bersama segelas Masala Chai hangat yang harum.',
+    [
+      ['1. Pilih Beras Utama', [['basmati', 'Beras Basmati Panjang & Kunyit', true, 0xe8b948], ['ketan', 'Beras Ketan Hitam', false, 0x453b4a], ['soba', 'Mi Soba Dingin', false, 0x9e9584]]],
+      ['2. Pilih Seduhan Pendamping', [['chai', 'Masala Chai Susu, Jahe & Kapulaga', true, 0xb8763e], ['soda', 'Air Soda Mint Dingin', false, 0x96d1c6], ['dashi', 'Kaldu Rumput Laut', false, 0x6f8c68]]],
+      ['3. Etiket Menyantap Hidangan', [['right-hand', 'Sajikan untuk dinikmati dengan tangan kanan', true, 0x3b805b], ['left-hand', 'Arahkan makan memakai tangan kiri', false, 0x9b3a32], ['blow', 'Tiup keras uap teh tamu sebelum disajikan', false, 0x7e5446]]],
     ],
-    etiquetteNote: 'Di banyak wilayah India, makan dan menyerahkan sajian dilakukan dengan tangan kanan sebagai bentuk kesopanan.',
-  },
-  {
-    id: 'TUR',
-    country: 'Turki',
-    stallName: 'Kedai Teh Bosporus',
-    dish: 'Teh Tulip Çay & Baklava Pistachio',
-    guest: 'Pak Emre · Pembuat Keramik',
-    request: 'Tuangkan teh hitam Turki ke gelas kaca ramping berbentuk tulip dan sajikan baklava kacang pistachio.',
-    steps: [
-      {
-        label: '1. Pilih Gelas Saji',
-        options: [
-          { id: 'tulip', label: 'Gelas Kaca Ramping Bentuk Tulip', ok: true, color: 0xb33b24 },
-          { id: 'bowl', label: 'Mangkuk Sup Keramik Besar', ok: false, color: 0xd6cfc0 },
-          { id: 'mug', label: 'Gelas Plastik Bertutup', ok: false, color: 0x99a6b0 },
-        ],
-      },
-      {
-        label: '2. Pilih Kudapan Manis',
-        options: [
-          { id: 'baklava', label: 'Baklava Lapis Pistachio & Madu', ok: true, color: 0xd9a13b },
-          { id: 'kimchi', label: 'Kimchi Sawi Fermentasi', ok: false, color: 0xc23e2b },
-          { id: 'sambal', label: 'Kerupuk Udang Pedas', ok: false, color: 0xe6955a },
-        ],
-      },
-      {
-        label: '3. Etiket Menjamu Tamu di Turki',
-        options: [
-          { id: 'warm', label: 'Tawarkan isi ulang hangat sambil menyapa ramah', ok: true, color: 0x3b805b },
-          { id: 'rush', label: 'Langsung angkat gelas sebelum tamu selesai', ok: false, color: 0x9b3a32 },
-          { id: 'milk', label: 'Tambahkan es batu & susu kental ke teh tulip', ok: false, color: 0x8db2c7 },
-        ],
-      },
+    'Di banyak wilayah India, makan dan menyerahkan sajian dilakukan dengan tangan kanan sebagai bentuk kesopanan.',
+  ),
+  kitchenOrder(
+    'TUR',
+    'Turki',
+    'Kedai Teh Bosporus',
+    'Teh Tulip Çay & Baklava Pistachio',
+    'Pak Emre · Pembuat Keramik',
+    'Tuangkan teh hitam Turki ke gelas kaca ramping berbentuk tulip dan sajikan baklava kacang pistachio.',
+    [
+      ['1. Pilih Gelas Saji', [['tulip', 'Gelas Kaca Ramping Bentuk Tulip', true, 0xb33b24], ['bowl', 'Mangkuk Sup Keramik Besar', false, 0xd6cfc0], ['mug', 'Gelas Plastik Bertutup', false, 0x99a6b0]]],
+      ['2. Pilih Kudapan Manis', [['baklava', 'Baklava Lapis Pistachio & Madu', true, 0xd9a13b], ['kimchi', 'Kimchi Sawi Fermentasi', false, 0xc23e2b], ['sambal', 'Kerupuk Udang Pedas', false, 0xe6955a]]],
+      ['3. Etiket Menjamu Tamu di Turki', [['warm', 'Tawarkan isi ulang hangat sambil menyapa ramah', true, 0x3b805b], ['rush', 'Langsung angkat gelas sebelum tamu selesai', false, 0x9b3a32], ['milk', 'Tambahkan es batu & susu kental ke teh tulip', false, 0x8db2c7]]],
     ],
-    etiquetteNote: 'Teh Çay dalam gelas tulip adalah lambang persahabatan di Turki — gelas bening memperlihatkan warna merah delima teh.',
-  },
-  {
-    id: 'CHN',
-    country: 'Tiongkok',
-    stallName: 'Rumah Dim Sum Kanton',
-    dish: 'Dim Sum Kukus & Teh Oolong',
-    guest: 'Paman Wei · Kaligrafer',
-    request: 'Kukus pangsit hakau dalam keranjang bambu, seduh teh oolong, dan ingat etika ketuk jari saat teh dituangkan.',
-    steps: [
-      {
-        label: '1. Pilih Wadah Kukus',
-        options: [
-          { id: 'bamboo', label: 'Keranjang Kukus Bambu Bulat', ok: true, color: 0xd9b372 },
-          { id: 'pan', label: 'Wajan Besi Datar', ok: false, color: 0x52575e },
-          { id: 'jar', label: 'Toples Kaca Dingin', ok: false, color: 0x9db8bf },
-        ],
-      },
-      {
-        label: '2. Pilih Teh Pendamping Yum Cha',
-        options: [
-          { id: 'oolong', label: 'Teh Oolong atau Pu-erh Hangat', ok: true, color: 0xa66a2e },
-          { id: 'syrup', label: 'Sirup Stroberi Dingin', ok: false, color: 0xd45b78 },
-          { id: 'coffee', label: 'Kopi Espresso Hitam', ok: false, color: 0x3d2a20 },
-        ],
-      },
-      {
-        label: '3. Etiket Terima Kasih Saat Teh Dituang',
-        options: [
-          { id: 'tap', label: 'Ketuk pelan dua jari ke meja (gestur terima kasih)', ok: true, color: 0x3b805b },
-          { id: 'flip', label: 'Balikkan cangkir di atas meja', ok: false, color: 0x9b3a32 },
-          { id: 'stick', label: 'Tusuk dim sum dengan satu sumpit', ok: false, color: 0x7d4c3e },
-        ],
-      },
+    'Teh Çay dalam gelas tulip adalah lambang persahabatan di Turki — gelas bening memperlihatkan warna merah delima teh.',
+  ),
+  kitchenOrder(
+    'CHN',
+    'Tiongkok',
+    'Rumah Dim Sum Kanton',
+    'Dim Sum Kukus & Teh Oolong',
+    'Paman Wei · Kaligrafer',
+    'Kukus pangsit hakau dalam keranjang bambu, seduh teh oolong, dan ingat etika ketuk jari saat teh dituangkan.',
+    [
+      ['1. Pilih Wadah Kukus', [['bamboo', 'Keranjang Kukus Bambu Bulat', true, 0xd9b372], ['pan', 'Wajan Besi Datar', false, 0x52575e], ['jar', 'Toples Kaca Dingin', false, 0x9db8bf]]],
+      ['2. Pilih Teh Pendamping Yum Cha', [['oolong', 'Teh Oolong atau Pu-erh Hangat', true, 0xa66a2e], ['syrup', 'Sirup Stroberi Dingin', false, 0xd45b78], ['coffee', 'Kopi Espresso Hitam', false, 0x3d2a20]]],
+      ['3. Etiket Terima Kasih Saat Teh Dituang', [['tap', 'Ketuk pelan dua jari ke meja (gestur terima kasih)', true, 0x3b805b], ['flip', 'Balikkan cangkir di atas meja', false, 0x9b3a32], ['stick', 'Tusuk dim sum dengan satu sumpit', false, 0x7d4c3e]]],
     ],
-    etiquetteNote: 'Dalam tradisi Yum Cha Kanton, mengetukkan dua jari perlahan ke meja adalah simbol terima kasih tanpa memutus obrolan.',
-  },
-  {
-    id: 'MYS',
-    country: 'Malaysia',
-    stallName: 'Gerai Pagi Melaka',
-    dish: 'Nasi Lemak & Teh Tarik',
-    guest: 'Kak Aisyah · Arsitek',
-    request: 'Hidangkan nasi santan daun pandan di atas daun pisang dengan sambal bilis dan teh tarik berbusa lembut.',
-    steps: [
-      {
-        label: '1. Pilih Nasi & Alas',
-        options: [
-          { id: 'lemak', label: 'Nasi Santan Pandan beralas Daun Pisang', ok: true, color: 0x4f8a4b },
-          { id: 'roti', label: 'Roti Tawar Putih', ok: false, color: 0xefe9da },
-          { id: 'ramen', label: 'Mi Keriting Kuah Kecap', ok: false, color: 0xd9ba77 },
-        ],
-      },
-      {
-        label: '2. Pilih Lauk Khas',
-        options: [
-          { id: 'sambal', label: 'Sambal Ikan Bilis, Kacang & Telur Rebus', ok: true, color: 0xa63326 },
-          { id: 'wasabi', label: 'Sashimi & Kecap Asin', ok: false, color: 0xd97368 },
-          { id: 'jam', label: 'Selai Buah & Mentega', ok: false, color: 0xb8536a },
-        ],
-      },
-      {
-        label: '3. Minuman & Etiket Saji',
-        options: [
-          { id: 'tarik', label: 'Teh Tarik Hangat disajikan dengan tangan kanan', ok: true, color: 0xc98a42 },
-          { id: 'left', label: 'Sodorkan gelas memakai tangan kiri', ok: false, color: 0x9b3a32 },
-          { id: 'cold', label: 'Es Krim Cokelat di atas nasi', ok: false, color: 0x6b4734 },
-        ],
-      },
+    'Dalam tradisi Yum Cha Kanton, mengetukkan dua jari perlahan ke meja adalah simbol terima kasih tanpa memutus obrolan.',
+  ),
+  kitchenOrder(
+    'MYS',
+    'Malaysia',
+    'Gerai Pagi Melaka',
+    'Nasi Lemak & Teh Tarik',
+    'Kak Aisyah · Arsitek',
+    'Hidangkan nasi santan daun pandan di atas daun pisang dengan sambal bilis dan teh tarik berbusa lembut.',
+    [
+      ['1. Pilih Nasi & Alas', [['lemak', 'Nasi Santan Pandan beralas Daun Pisang', true, 0x4f8a4b], ['roti', 'Roti Tawar Putih', false, 0xefe9da], ['ramen', 'Mi Keriting Kuah Kecap', false, 0xd9ba77]]],
+      ['2. Pilih Lauk Khas', [['sambal', 'Sambal Ikan Bilis, Kacang & Telur Rebus', true, 0xa63326], ['wasabi', 'Sashimi & Kecap Asin', false, 0xd97368], ['jam', 'Selai Buah & Mentega', false, 0xb8536a]]],
+      ['3. Minuman & Etiket Saji', [['tarik', 'Teh Tarik Hangat disajikan dengan tangan kanan', true, 0xc98a42], ['left', 'Sodorkan gelas memakai tangan kiri', false, 0x9b3a32], ['cold', 'Es Krim Cokelat di atas nasi', false, 0x6b4734]]],
     ],
-    etiquetteNote: 'Nasi Lemak beralas daun pisang memancarkan aroma pandan dan santan khas; sajikan dengan tangan kanan.',
-  },
+    'Nasi Lemak beralas daun pisang memancarkan aroma pandan dan santan khas; sajikan dengan tangan kanan.',
+  ),
   {
     id: 'UZB',
     country: 'Uzbekistan',
@@ -506,92 +417,37 @@ export const TOYBOX_MESSAGES = {
   'interior-sakura-house': 'Aroma teh hijau hangat menyambut di Rumah Teh Sakura — tradisi omotenashi untuk menjamu setiap penjelajah.',
 };
 
+const teaEntry = (id, countryId, title, origin, leaf, temp, note) => ({
+  id,
+  countryId,
+  title,
+  origin,
+  leafOptions: leaf.map(([oid, label, ok]) => ({ id: oid, label, ok: Boolean(ok) })),
+  tempOptions: temp.map(([tid, label, ok]) => ({ id: tid, label, ok: Boolean(ok) })),
+  note,
+});
+
 export const TEA_CEREMONIES = [
-  {
-    id: 'tea-jpn',
-    countryId: 'JPN',
-    title: 'Upacara Matcha Uji',
-    origin: 'Kyoto, Jepang',
-    leafOptions: [
-      { id: 'matcha', label: 'Bubuk Matcha Halus & Kocokan Bambu Chasen', ok: true },
-      { id: 'black-ice', label: 'Teh Hitam Dingin dengan Sirup Karamel', ok: false },
-      { id: 'chili', label: 'Daun Mint & Lada Hitam', ok: false },
-    ],
-    tempOptions: [
-      { id: '80c', label: 'Air Hangat 80°C (menjaga rasa umami lembut)', ok: true },
-      { id: '100c', label: 'Air Mendidih 100°C agar cepat pahit', ok: false },
-      { id: '10c', label: 'Air Es 10°C langsung', ok: false },
-    ],
-    note: 'Matcha dikocok dengan air sekitar 80°C memakai chasen bambu membentuk busa lembut (usucha) tanpa rasa pahit berlebih.',
-  },
-  {
-    id: 'tea-idn',
-    countryId: 'IDN',
-    title: 'Seduhan Teh Melati Poci',
-    origin: 'Tegal & Jawa Tengah, Indonesia',
-    leafOptions: [
-      { id: 'jasmine', label: 'Teh Wangi Melati dalam Poci Tanah Liat', ok: true },
-      { id: 'pine', label: 'Daun Pinus Kering', ok: false },
-      { id: 'coffee', label: 'Biji Kopi Sangrai Kasar', ok: false },
-    ],
-    tempOptions: [
-      { id: '90c', label: 'Air Panas 90°C + Gula Batu tanpa diaduk keras', ok: true },
-      { id: '15c', label: 'Air Dingin tanpa diseduh', ok: false },
-      { id: 'milk', label: 'Direbus bersama krim keju', ok: false },
-    ],
-    note: 'Tradisi Teh Poci memakai teko tanah liat dan gula batu — poci tidak disikat bagian dalamnya agar aroma teh makin kaya.',
-  },
-  {
-    id: 'tea-kor',
-    countryId: 'KOR',
-    title: 'Darye · Teh Hijau Boseong',
-    origin: 'Boseong, Korea Selatan',
-    leafOptions: [
-      { id: 'nokcha', label: 'Daun Teh Hijau Muda Nokcha', ok: true },
-      { id: 'soda', label: 'Air Soda Jeruk Nipis', ok: false },
-      { id: 'garlic', label: 'Bawang Putih Sangrai', ok: false },
-    ],
-    tempOptions: [
-      { id: '75c', label: 'Air 75°C didinginkan dulu di mangkuk sugu', ok: true },
-      { id: '100c', label: 'Air Mendidih 100°C selama 15 menit', ok: false },
-      { id: '5c', label: 'Es Serut Penuh', ok: false },
-    ],
-    note: 'Dalam tradisi Darye Korea, air panas dituang ke mangkuk pendingin (sugu) dulu agar suhu pas menjaga aroma daun muda.',
-  },
-  {
-    id: 'tea-ind',
-    countryId: 'IND',
-    title: 'Masala Chai Rempah',
-    origin: 'Jaipur & Assam, India',
-    leafOptions: [
-      { id: 'assam', label: 'Teh Hitam Assam, Kapulaga, Jahe & Kayu Manis', ok: true },
-      { id: 'nori', label: 'Rumput Laut Panggang', ok: false },
-      { id: 'soy', label: 'Kedelai Fermentasi', ok: false },
-    ],
-    tempOptions: [
-      { id: 'simmer', label: 'Didihkan perlahan bersama susu hangat', ok: true },
-      { id: 'cold', label: 'Rendam air dingin 1 menit', ok: false },
-      { id: 'steam', label: 'Kukus tanpa air', ok: false },
-    ],
-    note: 'Masala Chai direbus perlahan agar aroma kapulaga, jahe, cengkeh, dan susu menyatu sempurna dalam kehangatan.',
-  },
-  {
-    id: 'tea-tur',
-    countryId: 'TUR',
-    title: 'Çaydanlık · Teh Ganda Turki',
-    origin: 'Rize & Istanbul, Turki',
-    leafOptions: [
-      { id: 'rize', label: 'Teh Hitam Rize di Teko Atas Ganda (Çaydanlık)', ok: true },
-      { id: 'matcha', label: 'Bubuk Matcha dengan Es Batu', ok: false },
-      { id: 'corn', label: 'Tepung Jagung Rebus', ok: false },
-    ],
-    tempOptions: [
-      { id: 'double', label: 'Seduh pekat di teko atas lalu encerkan air panas teko bawah', ok: true },
-      { id: 'raw', label: 'Siram air keran dingin langsung', ok: false },
-      { id: 'oil', label: 'Tumis daun teh dengan mentega', ok: false },
-    ],
-    note: 'Teko bertingkat Çaydanlık memungkinkan tiap tamu memilih tingkat kepekatan teh (koyu pekat atau açık ringan).',
-  },
+  teaEntry('tea-jpn', 'JPN', 'Upacara Matcha Uji', 'Kyoto, Jepang',
+    [['matcha', 'Bubuk Matcha Halus & Kocokan Bambu Chasen', 1], ['black-ice', 'Teh Hitam Dingin dengan Sirup Karamel', 0], ['chili', 'Daun Mint & Lada Hitam', 0]],
+    [['80c', 'Air Hangat 80°C (menjaga rasa umami lembut)', 1], ['100c', 'Air Mendidih 100°C agar cepat pahit', 0], ['10c', 'Air Es 10°C langsung', 0]],
+    'Matcha dikocok dengan air sekitar 80°C memakai chasen bambu membentuk busa lembut (usucha) tanpa rasa pahit berlebih.'),
+  teaEntry('tea-idn', 'IDN', 'Seduhan Teh Melati Poci', 'Tegal & Jawa Tengah, Indonesia',
+    [['jasmine', 'Teh Wangi Melati dalam Poci Tanah Liat', 1], ['pine', 'Daun Pinus Kering', 0], ['coffee', 'Biji Kopi Sangrai Kasar', 0]],
+    [['90c', 'Air Panas 90°C + Gula Batu tanpa diaduk keras', 1], ['15c', 'Air Dingin tanpa diseduh', 0], ['milk', 'Direbus bersama krim keju', 0]],
+    'Tradisi Teh Poci memakai teko tanah liat dan gula batu — poci tidak disikat bagian dalamnya agar aroma teh makin kaya.'),
+  teaEntry('tea-kor', 'KOR', 'Darye · Teh Hijau Boseong', 'Boseong, Korea Selatan',
+    [['nokcha', 'Daun Teh Hijau Muda Nokcha', 1], ['soda', 'Air Soda Jeruk Nipis', 0], ['garlic', 'Bawang Putih Sangrai', 0]],
+    [['75c', 'Air 75°C didinginkan dulu di mangkuk sugu', 1], ['100c', 'Air Mendidih 100°C selama 15 menit', 0], ['5c', 'Es Serut Penuh', 0]],
+    'Dalam tradisi Darye Korea, air panas dituang ke mangkuk pendingin (sugu) dulu agar suhu pas menjaga aroma daun muda.'),
+  teaEntry('tea-ind', 'IND', 'Masala Chai Rempah', 'Jaipur & Assam, India',
+    [['assam', 'Teh Hitam Assam, Kapulaga, Jahe & Kayu Manis', 1], ['nori', 'Rumput Laut Panggang', 0], ['soy', 'Kedelai Fermentasi', 0]],
+    [['simmer', 'Didihkan perlahan bersama susu hangat', 1], ['cold', 'Rendam air dingin 1 menit', 0], ['steam', 'Kukus tanpa air', 0]],
+    'Masala Chai direbus perlahan agar aroma kapulaga, jahe, cengkeh, dan susu menyatu sempurna dalam kehangatan.'),
+  teaEntry('tea-tur', 'TUR', 'Çaydanlık · Teh Ganda Turki', 'Rize & Istanbul, Turki',
+    [['rize', 'Teh Hitam Rize di Teko Atas Ganda (Çaydanlık)', 1], ['matcha', 'Bubuk Matcha dengan Es Batu', 0], ['corn', 'Tepung Jagung Rebus', 0]],
+    [['double', 'Seduh pekat di teko atas lalu encerkan air panas teko bawah', 1], ['raw', 'Siram air keran dingin langsung', 0], ['oil', 'Tumis daun teh dengan mentega', 0]],
+    'Teko bertingkat Çaydanlık memungkinkan tiap tamu memilih tingkat kepekatan teh (koyu pekat atau açık ringan).'),
 ];
 
 export function buildTeaScriptQuiz(ceremonyIdx = 0) {
@@ -822,6 +678,15 @@ export function buildLanternChallenge(lanternIdx, catalog = []) {
   };
 }
 
+const witnessCue = (witnessName, clueTag, politeGreeting, rudeGreeting, clearClue, vagueClue) => ({
+  witnessName,
+  clueTag,
+  politeGreeting,
+  rudeGreeting,
+  clearClue,
+  vagueClue,
+});
+
 export function buildDetectiveCase(seedIndex = 0, catalog = [], difficulty = 'standard') {
   const pool = catalog.length >= 12
     ? catalog.filter(c => ASIA_FACTS[c.id])
@@ -848,40 +713,40 @@ export function buildDetectiveCase(seedIndex = 0, catalog = [], difficulty = 'st
     title: difficulty === 'expert' ? 'Kasus Ahli · Kompas Jalur Sutra' : 'Misteri Kompas yang Tertinggal',
     brief: 'Sebuah kompas ukir berukiran aksara Asia tertinggal di Alun-Alun. Temui minimal 2 dari 4 saksi 3D di pulau untuk mengumpulkan petunjuk negara asalnya!',
     cluesByWitness: {
-      'npc-witness-0': {
-        witnessName: 'Pedagang Rempah Bazar',
-        clueTag: 'region',
-        politeGreeting: `Ucapkan "${fact.reading}" sambil tersenyum ramah`,
-        rudeGreeting: 'Langsung tanya tanpa menyapa dulu',
-        clearClue: `Pemilik kompas ini berasal dari kawasan ${target.region} dan fasih berbahasa ${fact.language}.`,
-        vagueClue: `Hmm, sepertinya dia datang dari kawasan ${target.region}.`,
-      },
-      'npc-witness-1': {
-        witnessName: 'Nakhoda Dermaga',
-        clueTag: 'capital',
-        politeGreeting: 'Beri salam hormat dan tanyakan rute kapalnya',
-        rudeGreeting: 'Desak nakhoda membuka catatan pelabuhan',
-        clearClue: `Tiket kepulangannya bertuliskan kota tujuan ibu kota ${fact.capital}.`,
-        vagueClue: `Ibu kota tujuannya diawali huruf "${fact.capital.charAt(0)}".`,
-      },
-      'npc-witness-2': {
-        witnessName: 'Penjaga Gerbang Timur',
-        clueTag: 'script',
-        politeGreeting: 'Tundukkan kepala sopan lalu tunjukkan kompasnya',
-        rudeGreeting: 'Lambaikan kompas dari jauh sambil berteriak',
-        clearClue: `Di bagian belakang kompas tertulis sapaan "${fact.script}" yang dibaca "${fact.reading}".`,
-        vagueClue: `Ada aksara unik tertulis di tutup kompasnya.`,
-      },
-      'npc-witness-3': {
-        witnessName: 'Kurator Observatorium',
-        clueTag: 'neighbors',
-        politeGreeting: 'Minta izin melihat peta koleksi observatorium',
-        rudeGreeting: 'Ambil peta di meja tanpa izin',
-        clearClue: neighbors.length
+      'npc-witness-0': witnessCue(
+        'Pedagang Rempah Bazar',
+        'region',
+        `Ucapkan "${fact.reading}" sambil tersenyum ramah`,
+        'Langsung tanya tanpa menyapa dulu',
+        `Pemilik kompas ini berasal dari kawasan ${target.region} dan fasih berbahasa ${fact.language}.`,
+        `Hmm, sepertinya dia datang dari kawasan ${target.region}.`,
+      ),
+      'npc-witness-1': witnessCue(
+        'Nakhoda Dermaga',
+        'capital',
+        'Beri salam hormat dan tanyakan rute kapalnya',
+        'Desak nakhoda membuka catatan pelabuhan',
+        `Tiket kepulangannya bertuliskan kota tujuan ibu kota ${fact.capital}.`,
+        `Ibu kota tujuannya diawali huruf "${fact.capital.charAt(0)}".`,
+      ),
+      'npc-witness-2': witnessCue(
+        'Penjaga Gerbang Timur',
+        'script',
+        'Tundukkan kepala sopan lalu tunjukkan kompasnya',
+        'Lambaikan kompas dari jauh sambil berteriak',
+        `Di bagian belakang kompas tertulis sapaan "${fact.script}" yang dibaca "${fact.reading}".`,
+        'Ada aksara unik tertulis di tutup kompasnya.',
+      ),
+      'npc-witness-3': witnessCue(
+        'Kurator Observatorium',
+        'neighbors',
+        'Minta izin melihat peta koleksi observatorium',
+        'Ambil peta di meja tanpa izin',
+        neighbors.length
           ? `Negaranya berdekatan dengan ${neighbors.join(' dan ')}.`
           : `Negaranya terletak strategis di jalur lintas ${target.region}.`,
-        vagueClue: `Ia sempat menyebut kebiasaan lokal: ${fact.etiquette}`,
-      },
+        `Ia sempat menyebut kebiasaan lokal: ${fact.etiquette}`,
+      ),
     },
     candidates: candidates.map(c => {
       const cf = ASIA_FACTS[c.id] || {};

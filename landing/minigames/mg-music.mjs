@@ -1,5 +1,3 @@
-// Firelit Tavern & Winter Village Soundtrack Engine (volume slider, playlist & order modes)
-
 const FIRELIT_TAVERN_URL = new URL('../media/minigame/music/firelit-tavern.mp3', import.meta.url).href;
 
 export const VILLAGE_MUSIC_TRACKS = [
@@ -7,6 +5,21 @@ export const VILLAGE_MUSIC_TRACKS = [
   { id: 'winter-hearth', title: 'Perapian Salju', rate: 0.92, gain: 0.66 },
   { id: 'lantern-breeze', title: 'Angin Lentera', rate: 1.06, gain: 0.68 },
 ];
+
+function computeMusicGoalVolume({ active, enabled, volume, gain, nightMode, ducked }) {
+  if (!active || !enabled || volume <= 0.005 || document.hidden) return 0;
+  const base = volume * gain * (nightMode ? 0.85 : 1.0);
+  return Math.min(1, ducked ? base * 0.24 : base);
+}
+
+function nextPlaylistIndex(cur, dir, orderMode, len) {
+  if (orderMode === 'shuffle' && len > 1) {
+    let next = cur;
+    while (next === cur) next = Math.floor(Math.random() * len);
+    return next;
+  }
+  return (cur + dir + len) % len;
+}
 
 export function createVillageMusicEngine() {
   let audio = null;
@@ -17,56 +30,11 @@ export function createVillageMusicEngine() {
   let ducked = false;
   let volume = 0.5;
   let trackIndex = 0;
-  let orderMode = 'order'; // 'order' | 'shuffle' | 'repeat'
+  let orderMode = 'order';
 
-  function currentTrack() {
-    return VILLAGE_MUSIC_TRACKS[trackIndex % VILLAGE_MUSIC_TRACKS.length];
-  }
-
-  function targetVolume() {
-    if (!active || !enabled || volume <= 0.005 || document.hidden) return 0;
-    const base = volume * currentTrack().gain * (nightMode ? 0.85 : 1.0);
-    return Math.min(1, ducked ? base * 0.24 : base);
-  }
-
-  function applyTrackProps() {
-    if (!audio) return;
-    const t = currentTrack();
-    audio.playbackRate = t.rate;
-    audio.loop = orderMode === 'repeat';
-  }
-
-  function advanceTrack(dir = 1) {
-    const len = VILLAGE_MUSIC_TRACKS.length;
-    if (orderMode === 'shuffle' && len > 1) {
-      let next = trackIndex;
-      while (next === trackIndex) next = Math.floor(Math.random() * len);
-      trackIndex = next;
-    } else {
-      trackIndex = (trackIndex + dir + len) % len;
-    }
-    applyTrackProps();
-    if (audio) {
-      audio.currentTime = 0;
-      if (active && enabled && volume > 0.005) {
-        void audio.play().then(() => animateVolume()).catch(() => undefined);
-      }
-    }
-    return trackIndex;
-  }
-
-  function ensureAudio() {
-    if (audio) return audio;
-    const el = new Audio(FIRELIT_TAVERN_URL);
-    el.preload = 'none';
-    el.volume = 0;
-    el.addEventListener('ended', () => {
-      if (orderMode !== 'repeat') advanceTrack(1);
-    });
-    audio = el;
-    applyTrackProps();
-    return el;
-  }
+  const currentTrack = () => VILLAGE_MUSIC_TRACKS[trackIndex % VILLAGE_MUSIC_TRACKS.length];
+  const targetVolume = () => computeMusicGoalVolume({ active, enabled, volume, gain: currentTrack().gain, nightMode, ducked });
+  const applyTrackProps = () => { if (audio) { audio.playbackRate = currentTrack().rate; audio.loop = orderMode === 'repeat'; } };
 
   function animateVolume() {
     if (fadeRaf) cancelAnimationFrame(fadeRaf);
@@ -86,99 +54,54 @@ export function createVillageMusicEngine() {
     fadeRaf = requestAnimationFrame(step);
   }
 
-  function unlockAndPlay() {
-    if (!active || !enabled || volume <= 0.005 || document.hidden) return;
-    const el = ensureAudio();
+  function advanceTrack(dir = 1) {
+    trackIndex = nextPlaylistIndex(trackIndex, dir, orderMode, VILLAGE_MUSIC_TRACKS.length);
     applyTrackProps();
-    if (el.paused) {
-      void el.play().then(() => animateVolume()).catch(() => undefined);
-    } else {
-      animateVolume();
-    }
-  }
-
-  function setActive(flag) {
-    active = Boolean(flag);
-    if (!active) animateVolume();
-    else if (enabled && volume > 0.005) unlockAndPlay();
-  }
-
-  function setEnabled(flag) {
-    enabled = Boolean(flag);
-    if (enabled && active && volume > 0.005) unlockAndPlay();
-    else animateVolume();
-  }
-
-  function setVolume(nextVol) {
-    volume = Math.max(0, Math.min(1, Number(nextVol) || 0));
-    enabled = volume > 0.005;
-    if (enabled && active) unlockAndPlay();
-    else animateVolume();
-  }
-
-  function setTrack(idx) {
-    const len = VILLAGE_MUSIC_TRACKS.length;
-    trackIndex = ((Number(idx) || 0) % len + len) % len;
-    applyTrackProps();
-    if (audio && active && enabled && volume > 0.005) {
+    if (audio) {
       audio.currentTime = 0;
-      void audio.play().then(() => animateVolume()).catch(() => undefined);
+      if (active && enabled && volume > 0.005) void audio.play().then(() => animateVolume()).catch(() => undefined);
     }
     return trackIndex;
   }
 
-  function setOrderMode(mode) {
-    if (['order', 'shuffle', 'repeat'].includes(mode)) {
-      orderMode = mode;
-      applyTrackProps();
-    }
+  function ensureAudio() {
+    if (audio) return audio;
+    const el = new Audio(FIRELIT_TAVERN_URL);
+    el.preload = 'none';
+    el.volume = 0;
+    el.addEventListener('ended', () => { if (orderMode !== 'repeat') advanceTrack(1); });
+    audio = el;
+    applyTrackProps();
+    return el;
   }
 
-  function setNightMode(flag) {
-    nightMode = Boolean(flag);
-    animateVolume();
-  }
-
-  function setDucking(flag) {
-    ducked = Boolean(flag);
-    animateVolume();
-  }
-
-  function dispose() {
-    active = false;
-    ducked = false;
-    if (fadeRaf) {
-      cancelAnimationFrame(fadeRaf);
-      fadeRaf = 0;
-    }
-    if (audio) {
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-      audio = null;
-    }
+  function unlockAndPlay() {
+    if (!active || !enabled || volume <= 0.005 || document.hidden) return;
+    const el = ensureAudio();
+    applyTrackProps();
+    if (el.paused) void el.play().then(() => animateVolume()).catch(() => undefined);
+    else animateVolume();
   }
 
   return {
     unlockAndPlay,
-    setActive,
-    setEnabled,
-    setVolume,
-    setTrack,
+    setActive(flag) { active = Boolean(flag); if (!active) animateVolume(); else if (enabled && volume > 0.005) unlockAndPlay(); },
+    setEnabled(flag) { enabled = Boolean(flag); if (enabled && active && volume > 0.005) unlockAndPlay(); else animateVolume(); },
+    setVolume(nextVol) { volume = Math.max(0, Math.min(1, Number(nextVol) || 0)); enabled = volume > 0.005; if (enabled && active) unlockAndPlay(); else animateVolume(); },
+    setTrack(idx) {
+      const len = VILLAGE_MUSIC_TRACKS.length;
+      trackIndex = ((Number(idx) || 0) % len + len) % len;
+      applyTrackProps();
+      if (audio && active && enabled && volume > 0.005) { audio.currentTime = 0; void audio.play().then(() => animateVolume()).catch(() => undefined); }
+      return trackIndex;
+    },
     nextTrack: () => advanceTrack(1),
     prevTrack: () => advanceTrack(-1),
-    setOrderMode,
-    setNightMode,
-    setDucking,
-    getState: () => ({
-      enabled,
-      volume,
-      trackIndex,
-      track: currentTrack(),
-      trackCount: VILLAGE_MUSIC_TRACKS.length,
-      orderMode,
-    }),
+    setOrderMode(mode) { if (['order', 'shuffle', 'repeat'].includes(mode)) { orderMode = mode; applyTrackProps(); } },
+    setNightMode(flag) { nightMode = Boolean(flag); animateVolume(); },
+    setDucking(flag) { ducked = Boolean(flag); animateVolume(); },
+    getState: () => ({ enabled, volume, trackIndex, track: currentTrack(), trackCount: VILLAGE_MUSIC_TRACKS.length, orderMode }),
     isEnabled: () => enabled && volume > 0.005,
-    dispose,
+    dispose() { active = false; ducked = false; if (fadeRaf) { cancelAnimationFrame(fadeRaf); fadeRaf = 0; } if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); audio = null; } },
   };
 }

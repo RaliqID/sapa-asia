@@ -166,56 +166,11 @@ function createSecondaryLearningRooms({ dom, state, prefs, extras, activity, ins
   return { journal, starter, basics, rooms };
 }
 
-function createDashboardSubsystems(ctx) {
-  const { dom, state, prefs, progress, extras, motion, inlineAtlas, activity, atlas, getUser, speak, recordLesson, persistProgress, persistExtras, renderTopStats, getProfileDrawer, getMenuCtrl, setView, selectMapCountry, openDiscover } = ctx;
+function createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, renderTopStats, getProfileDrawer, setView, selectMapCountry, openQuestCountry }) {
   let questController = null;
-  let naraTour = null;
-  const openQuestCountry = countryId => { setView('quest', { focus: true }); questController?.openCountry(countryId); };
-  const getSavedPhraseIds = () => {
-    const set = new Set(extras.savedPhrases);
-    for (const c of expeditionCountries) if (progress[c.id]?.journal) set.add(c.id);
-    return [...set].filter(id => id in ASIA_FACTS || expeditionCountriesById.has(id));
-  };
-  const inspector = createInspectorController({
-    atlasInspector: dom.atlasInspector, globalSearchInput: dom.globalSearchInput, inlineAtlas, motion,
-    state, prefs, progress, extras, getWorld3D: atlas.getWorld3D,
-    isConquered: id => getQuestConqueredIds(getUser().id).includes(id),
-    persistExtras, renderTopStats, selectMapCountry, setView, openDiscover, openQuestCountry, speak,
-  });
-  const languageRoom = createLanguageRoom({
-    container: dom.ruangBahasaRoot, getUser, getPrefs: () => prefs, isMobile: atlas.isMobile, speak, recordLesson,
-    getCatalog: () => state.catalog,
-    getSavedPhraseIds,
-    syncLegacyProgress(legacyMap) {
-      for (const [cid, val] of Object.entries(legacyMap)) if (progress[cid]) Object.assign(progress[cid], val);
-      persistProgress();
-    },
-    onNavigateAtlas: () => setView('atlas', { focus: true }),
-    onStartTour: () => naraTour?.startDeskTour({ force: true }),
-    onStatsChange: renderTopStats,
-  });
-  const expeditionArchive = createExpeditionArchive({
-    container: dom.mejaEkspedisiRoot, getUser, getPrefs: () => prefs, getCatalog: () => state.catalog,
-    getSelectedCountryId: () => state.selectedMapId || null,
-    getVisitedIds: () => extras.visitedCountries || [], getSavedPhraseIds,
-    getDossier: id => inspector.dossierCache.get(id) || null,
-    getQuestConqueredIds: () => getQuestConqueredIds(getUser().id),
-    getQuestBonusXp: () => getQuestBonusXp(getUser().id),
-    getActivitySnapshot: () => activity.snapshot(),
-    getLanguageSummary: () => languageRoom.getSummary(),
-    getLanguageLegacyProgress: () => languageRoom.getLegacySummary(),
-    isMobile: atlas.isMobile, speak,
-    onNavigateAtlas: () => setView('atlas', { focus: true }),
-    onOpenCountryInAtlas: id => { setView('atlas', { focus: false }); void selectMapCountry(id); },
-    onOpenLanguage: id => setView('desk', id && expeditionCountriesById.has(id) ? { countryId: id, focus: true } : { focus: true }),
-    onOpenQuest: id => (id ? openQuestCountry(id) : setView('quest', { focus: true })),
-    onOpenBasics: id => setView('basics', { mapId: id, focus: true }),
-    onStatsChange: renderTopStats,
-    onStartTour: () => naraTour?.startExpeditionTour(),
-  });
   questController = createDashboardQuest({
     root: dom.viewPanels.quest, getUserId: () => getUser().id, getCatalog: () => state.catalog,
-    getSelectedCountryId: () => state.selectedMapId || state.countryId || null, speak,
+    getSelectedCountryId: () => state.selectedMapId || state.countryId || null, speak: state.speakRef,
     onXpEarned({ countryId: questCountryId, missionId, title, conquered }) {
       recordLesson({ kind: 'quest', id: `quest-${missionId}`, countryId: questCountryId || state.selectedMapId || state.countryId || 'JPN', title: `Quest · ${title}` });
       if (Array.isArray(conquered)) atlas.setConqueredCountries(conquered);
@@ -225,17 +180,12 @@ function createDashboardSubsystems(ctx) {
     onOpenCountryInAtlas(countryId) { setView('atlas', { focus: false }); atlas.setConqueredCountries(getQuestConqueredIds(getUser().id)); void selectMapCountry(countryId); },
     onOpenBasics: id => setView('basics', { mapId: id, focus: true }),
     onOpenDesk: () => setView('desk', { focus: true }),
-    onStartTour: () => naraTour?.startQuestTour(),
+    onStartTour: () => state.naraTourRef?.startQuestTour(),
   });
   const minigameController = createDashboardMinigame({
-    root: dom.viewPanels.minigame,
-    getUserId: () => getUser().id,
-    getCatalog: () => state.catalog,
-    speak,
+    root: dom.viewPanels.minigame, getUserId: () => getUser().id, getCatalog: () => state.catalog, speak: state.speakRef,
     onExit() {
-      const target = state.returnFromMinigame && state.returnFromMinigame !== 'minigame'
-        ? state.returnFromMinigame
-        : 'atlas';
+      const target = state.returnFromMinigame && state.returnFromMinigame !== 'minigame' ? state.returnFromMinigame : 'atlas';
       setView(target, { focus: true });
     },
     onXpEarned({ gameKey, title }) {
@@ -244,18 +194,62 @@ function createDashboardSubsystems(ctx) {
       if (state.profileOpen) getProfileDrawer()?.render();
     },
   });
+  return { questController, minigameController, openQuestCountry };
+}
+
+function createDashboardSubsystems(ctx) {
+  const { dom, state, prefs, progress, extras, motion, inlineAtlas, activity, atlas, getUser, speak, recordLesson, persistProgress, renderTopStats, getProfileDrawer, getMenuCtrl, setView, selectMapCountry, openDiscover } = ctx;
+  state.speakRef = speak;
+  let qm = null;
+  let naraTour = null;
+  const openQuestCountry = countryId => { setView('quest', { focus: true }); qm?.questController?.openCountry(countryId); };
+  const getSavedPhraseIds = () => {
+    const set = new Set(extras.savedPhrases);
+    for (const c of expeditionCountries) if (progress[c.id]?.journal) set.add(c.id);
+    return [...set].filter(id => id in ASIA_FACTS || expeditionCountriesById.has(id));
+  };
+  const inspector = createInspectorController({
+    atlasInspector: dom.atlasInspector, globalSearchInput: dom.globalSearchInput, inlineAtlas, motion,
+    state, prefs, progress, extras, getWorld3D: atlas.getWorld3D,
+    isConquered: id => getQuestConqueredIds(getUser().id).includes(id),
+    persistExtras: ctx.persistExtras, renderTopStats, selectMapCountry, setView, openDiscover, openQuestCountry, speak,
+  });
+  const languageRoom = createLanguageRoom({
+    container: dom.ruangBahasaRoot, getUser, getPrefs: () => prefs, isMobile: atlas.isMobile, speak, recordLesson,
+    getCatalog: () => state.catalog, getSavedPhraseIds,
+    syncLegacyProgress(legacyMap) { for (const [cid, val] of Object.entries(legacyMap)) if (progress[cid]) Object.assign(progress[cid], val); persistProgress(); },
+    onNavigateAtlas: () => setView('atlas', { focus: true }),
+    onStartTour: () => naraTour?.startDeskTour({ force: true }),
+    onStatsChange: renderTopStats,
+  });
+  const expeditionArchive = createExpeditionArchive({
+    container: dom.mejaEkspedisiRoot, getUser, getPrefs: () => prefs, getCatalog: () => state.catalog,
+    getSelectedCountryId: () => state.selectedMapId || null, getVisitedIds: () => extras.visitedCountries || [],
+    getSavedPhraseIds, getDossier: id => inspector.dossierCache.get(id) || null,
+    getQuestConqueredIds: () => getQuestConqueredIds(getUser().id), getQuestBonusXp: () => getQuestBonusXp(getUser().id),
+    getActivitySnapshot: () => activity.snapshot(), getLanguageSummary: () => languageRoom.getSummary(),
+    getLanguageLegacyProgress: () => languageRoom.getLegacySummary(), isMobile: atlas.isMobile, speak,
+    onNavigateAtlas: () => setView('atlas', { focus: true }),
+    onOpenCountryInAtlas: id => { setView('atlas', { focus: false }); void selectMapCountry(id); },
+    onOpenLanguage: id => setView('desk', id && expeditionCountriesById.has(id) ? { countryId: id, focus: true } : { focus: true }),
+    onOpenQuest: id => (id ? openQuestCountry(id) : setView('quest', { focus: true })),
+    onOpenBasics: id => setView('basics', { mapId: id, focus: true }),
+    onStatsChange: renderTopStats, onStartTour: () => naraTour?.startExpeditionTour(),
+  });
+  qm = createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, renderTopStats, getProfileDrawer, setView, selectMapCountry, openQuestCountry });
   const secondary = createSecondaryLearningRooms({ ...ctx, inspector, openQuestCountry, getSub: () => ({ languageRoom, expeditionArchive }) });
   naraTour = createNaraDashboardTour({
     getUserId: () => getUser().id, isMobile: atlas.isMobile,
     ensureAtlasView: () => { if (state.view !== 'atlas') setView('atlas', { fromHistory: true }); },
     ensureDeskOverview: () => { if (state.view !== 'desk') setView('desk', { fromHistory: true }); if (languageRoom.getPhase() !== 'lobby') languageRoom.openLobby(); },
     ensureExpeditionOverview: () => { if (state.view !== 'expedition') setView('expedition', { fromHistory: true }); expeditionArchive.openOverview(); },
-    ensureQuestLobby: () => { if (state.view !== 'quest') setView('quest', { fromHistory: true }); questController?.ensureLobby?.(); },
+    ensureQuestLobby: () => { if (state.view !== 'quest') setView('quest', { fromHistory: true }); qm.questController?.ensureLobby?.(); },
     openSidebarForTour: () => getMenuCtrl()?.openSidebarForTour(),
     closeSidebarForTour: () => getMenuCtrl()?.closeSidebarForTour(),
   });
-  const stopDeskLoop = () => { languageRoom.stopAmbient3D?.(); expeditionArchive.stop3D?.(); minigameController.stop3D?.(); };
-  return { inspector, languageRoom, expeditionArchive, questController, minigameController, ...secondary, naraTour, stopDeskLoop };
+  state.naraTourRef = naraTour;
+  const stopDeskLoop = () => { languageRoom.stopAmbient3D?.(); expeditionArchive.stop3D?.(); qm.minigameController.stop3D?.(); };
+  return { inspector, languageRoom, expeditionArchive, questController: qm.questController, minigameController: qm.minigameController, ...secondary, naraTour, stopDeskLoop };
 }
 
 function wireDashboardGlobalControls({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView }) {
@@ -358,6 +352,36 @@ function createDashboardProfileWiring({ dom, state, prefs, progress, extras, act
   });
 }
 
+function createWorkspaceRouteWriter({ state }) {
+  return method => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', state.view);
+    const cid = JOURNEY_VIEWS.has(state.view) ? state.selectedMapId : state.countryId;
+    if (cid) url.searchParams.set('negara', cid); else url.searchParams.delete('negara');
+    if (state.view === 'desk') url.searchParams.set('tahap', state.stageId); else url.searchParams.delete('tahap');
+    if (url.href !== window.location.href) history[method](history.state, '', url);
+  };
+}
+
+function wireDashboardInteractions({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView, writeWorkspaceRoute }) {
+  bindAtlasPointerEvents({ atlasCanvas: dom.atlasCanvas, atlasInspector: dom.atlasInspector, atlasHoverTip: dom.atlasHoverTip, state, getWorld3D: atlas.getWorld3D, selectMapCountry });
+  const renderGlobalSearch = bindGlobalSearch({
+    input: dom.globalSearchInput, results: dom.globalSearchResults, state, isMobile: atlas.isMobile,
+    selectMapCountry, setView, openQuestCountry: id => { setView('quest', { focus: true }); sub.questController?.openCountry?.(id); },
+  });
+  bindGlobalKeyboardShortcuts({ dom, state, prefs, selectMapCountry, closeProfileDrawer: profileDrawer.close, getLanguageRoom: () => sub.languageRoom, getExpeditionArchive: () => sub.expeditionArchive });
+  wireDashboardGlobalControls({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView });
+  renderTopStatsAfterMount({ dom, state, prefs, atlas, sub, renderGlobalSearch, writeWorkspaceRoute });
+}
+
+function renderTopStatsAfterMount({ dom, state, prefs, atlas, sub, renderGlobalSearch, writeWorkspaceRoute }) {
+  atlas.syncMobile2DChrome();
+  dom.appShell.dataset.guidance = prefs.guidance ?? 'guided'; dom.appShell.hidden = false;
+  if (document.activeElement === dom.globalSearchInput) renderGlobalSearch();
+  document.fonts?.ready?.then(() => atlas.syncRegionBarThumb(true));
+  void loadDashboardCatalog({ dom, state, atlas, sub, renderGlobalSearch, writeWorkspaceRoute });
+}
+
 function bootDashboard() {
   const user = getCurrentUser();
   if (!user) { window.location.replace(`/masuk?reason=auth&next=${encodeURIComponent(window.location.pathname + window.location.search)}`); return; }
@@ -389,22 +413,13 @@ function bootDashboard() {
     getQuestBonusXp, getLanguageTopicXp, getMinigameBonusXp, getMinigameSummary, userId: currentUser.id,
   });
   const recordLesson = event => { const r = activity.record(event); renderTopStats(); return r; };
-  const writeWorkspaceRoute = method => {
-    const url = new URL(window.location.href);
-    url.searchParams.set('tab', state.view);
-    const cid = JOURNEY_VIEWS.has(state.view) ? state.selectedMapId : state.countryId;
-    if (cid) url.searchParams.set('negara', cid); else url.searchParams.delete('negara');
-    if (state.view === 'desk') url.searchParams.set('tahap', state.stageId); else url.searchParams.delete('tahap');
-    if (url.href !== window.location.href) history[method](history.state, '', url);
-  };
-
+  const writeWorkspaceRoute = createWorkspaceRouteWriter({ state });
   const atlas = createAtlasManager({
     dom, state, prefs, motion, getSelectMapCountry: () => selectMapCountryRef,
     getConqueredIds: () => getQuestConqueredIds(currentUser.id), persistPrefs,
     onDestroyDesk3D: () => { sub?.languageRoom?.destroyAmbient3D?.(); sub?.expeditionArchive?.destroy3D?.(); },
   });
   const setView = createViewController({ dom, state, progress, motion, atlas, writeWorkspaceRoute, renderTopStats, getSubsystems: () => sub });
-  const openDiscover = id => setView('discover', { mapId: id, focus: true });
   const selectMapCountry = async countryId => {
     if (countryId) window.__sapaCloseHolidayCard?.();
     state.selectedMapId = countryId || null; state.regionListOpen = false;
@@ -419,12 +434,11 @@ function bootDashboard() {
     await sub.inspector.renderAtlasInspector();
   };
   selectMapCountryRef = selectMapCountry;
-
   sub = createDashboardSubsystems({
     dom, state, prefs, progress, extras, motion, inlineAtlas, activity, atlas,
     getUser: () => currentUser, getDisplayName: () => displayName, currentCountry, speak, recordLesson,
     persistProgress, persistExtras, renderTopStats, getProfileDrawer: () => profileDrawer, getMenuCtrl: () => menuCtrl,
-    setView, selectMapCountry, openDiscover,
+    setView, selectMapCountry, openDiscover: id => setView('discover', { mapId: id, focus: true }),
   });
   profileDrawer = createDashboardProfileWiring({
     dom, state, prefs, progress, extras, activity, atlas, sub,
@@ -433,21 +447,10 @@ function bootDashboard() {
     persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats,
   });
   menuCtrl = createWorkspaceMenuController({ dom, state, motion, profileDrawer, setView, currentCountry, progress });
-  bindAtlasPointerEvents({ atlasCanvas: dom.atlasCanvas, atlasInspector: dom.atlasInspector, atlasHoverTip: dom.atlasHoverTip, state, getWorld3D: atlas.getWorld3D, selectMapCountry });
-  const renderGlobalSearch = bindGlobalSearch({
-    input: dom.globalSearchInput, results: dom.globalSearchResults, state, isMobile: atlas.isMobile,
-    selectMapCountry, setView, openQuestCountry: id => { setView('quest', { focus: true }); sub.questController?.openCountry?.(id); },
-  });
-  bindGlobalKeyboardShortcuts({ dom, state, prefs, selectMapCountry, closeProfileDrawer: profileDrawer.close, getLanguageRoom: () => sub.languageRoom, getExpeditionArchive: () => sub.expeditionArchive });
-  wireDashboardGlobalControls({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView });
-
-  renderTopStats(); atlas.syncMobile2DChrome();
-  dom.appShell.dataset.guidance = prefs.guidance ?? 'guided'; dom.appShell.hidden = false;
+  renderTopStats();
   setView(state.view, { fromHistory: true });
   if (state.view === 'atlas') sub.naraTour.scheduleAutoStart(700);
-  if (document.activeElement === dom.globalSearchInput) renderGlobalSearch();
-  document.fonts?.ready?.then(() => atlas.syncRegionBarThumb(true));
-  void loadDashboardCatalog({ dom, state, atlas, sub, renderGlobalSearch, writeWorkspaceRoute });
+  wireDashboardInteractions({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView, writeWorkspaceRoute });
 }
 
 bootDashboard();

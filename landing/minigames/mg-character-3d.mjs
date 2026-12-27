@@ -32,290 +32,190 @@ function resolveCharacterFile(key) {
   return CHARACTER_MODELS[key] || CHARACTER_MODELS.explorer;
 }
 
+function makeWearableHats() {
+  const caping = new THREE.Group();
+  const capCone = new THREE.Mesh(new THREE.ConeGeometry(0.68, 0.36, 16), new THREE.MeshStandardMaterial({ color: 0xd9b36c, roughness: 0.85 }));
+  capCone.position.y = 2.18;
+  const capTrim = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.035, 8, 20), new THREE.MeshStandardMaterial({ color: 0x1b4336, roughness: 0.6 }));
+  capTrim.rotation.x = Math.PI / 2; capTrim.position.y = 2.02;
+  caping.add(capCone, capTrim); caping.visible = false;
+
+  const sakuraHat = new THREE.Group();
+  const kasaCone = new THREE.Mesh(new THREE.ConeGeometry(0.76, 0.26, 18), new THREE.MeshStandardMaterial({ color: 0x4b2f23, roughness: 0.75 }));
+  kasaCone.position.y = 2.16;
+  const blossom = new THREE.Mesh(new THREE.DodecahedronGeometry(0.11, 0), new THREE.MeshStandardMaterial({ color: 0xffa8c8, emissive: 0xd65a8a, emissiveIntensity: 0.35 }));
+  blossom.position.set(0.36, 2.16, 0.28);
+  sakuraHat.add(kasaCone, blossom); sakuraHat.visible = false;
+  return { caping, sakuraHat };
+}
+
+function makeWearableBackItems() {
+  const goldLantern = new THREE.Group();
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.035, 8, 16), new THREE.MeshStandardMaterial({ color: 0xffd566, emissive: 0xffae2b, emissiveIntensity: 1.2, metalness: 0.65, roughness: 0.2 }));
+  halo.position.set(0.46, 0.96, -0.18);
+  goldLantern.add(halo); goldLantern.visible = false;
+
+  const kiteGlider = new THREE.Group();
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.62, 0.05), new THREE.MeshStandardMaterial({ color: 0xebad57, roughness: 0.55 }));
+  wing.position.set(0, 1.48, -0.44); wing.rotation.x = 0.22;
+  const spar = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.06, 0.08), new THREE.MeshStandardMaterial({ color: 0x5c361e, roughness: 0.8 }));
+  spar.position.set(0, 1.52, -0.45);
+  kiteGlider.add(wing, spar); kiteGlider.visible = false;
+
+  const curatorCape = new THREE.Group();
+  const capeBody = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.64, 1.08, 10, 1, true, Math.PI * 0.65, Math.PI * 0.7), new THREE.MeshStandardMaterial({ color: 0x163d31, side: THREE.DoubleSide, roughness: 0.72 }));
+  capeBody.position.set(0, 1.12, -0.1);
+  const clasp = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.045, 8, 16), new THREE.MeshStandardMaterial({ color: 0xeab654, metalness: 0.55, roughness: 0.35 }));
+  clasp.rotation.x = Math.PI / 2; clasp.position.set(0, 1.64, 0);
+  curatorCape.add(capeBody, clasp); curatorCape.visible = false;
+  return { goldLantern, kiteGlider, curatorCape };
+}
+
 function buildAvatarAccessories() {
   const slot = new THREE.Group();
   slot.name = 'AvatarAccessories';
-  const map = new Map();
-
-  // 1. Caping Nusantara (woven bamboo conical hat)
-  const caping = new THREE.Group();
-  const capCone = new THREE.Mesh(
-    new THREE.ConeGeometry(0.68, 0.36, 16),
-    new THREE.MeshStandardMaterial({ color: 0xd9b36c, roughness: 0.85 }),
-  );
-  capCone.position.y = 2.18;
-  const capTrim = new THREE.Mesh(
-    new THREE.TorusGeometry(0.66, 0.035, 8, 20),
-    new THREE.MeshStandardMaterial({ color: 0x1b4336, roughness: 0.6 }),
-  );
-  capTrim.rotation.x = Math.PI / 2;
-  capTrim.position.y = 2.02;
-  caping.add(capCone, capTrim);
-  caping.visible = false;
-  slot.add(caping);
-  map.set('caping', caping);
-
-  // 2. Topi Kasa Sakura (wide red-gold rimmed traveler hat + pink blossom)
-  const sakuraHat = new THREE.Group();
-  const kasaCone = new THREE.Mesh(
-    new THREE.ConeGeometry(0.76, 0.26, 18),
-    new THREE.MeshStandardMaterial({ color: 0x4b2f23, roughness: 0.75 }),
-  );
-  kasaCone.position.y = 2.16;
-  const blossom = new THREE.Mesh(
-    new THREE.DodecahedronGeometry(0.11, 0),
-    new THREE.MeshStandardMaterial({ color: 0xffa8c8, emissive: 0xd65a8a, emissiveIntensity: 0.35 }),
-  );
-  blossom.position.set(0.36, 2.16, 0.28);
-  sakuraHat.add(kasaCone, blossom);
-  sakuraHat.visible = false;
-  slot.add(sakuraHat);
-  map.set('sakura-hat', sakuraHat);
-
-  // 3. Lentera Pinggang Emas (radiant ornate golden lantern crown + halo)
-  const goldLantern = new THREE.Group();
-  const halo = new THREE.Mesh(
-    new THREE.TorusGeometry(0.24, 0.035, 8, 16),
-    new THREE.MeshStandardMaterial({ color: 0xffd566, emissive: 0xffae2b, emissiveIntensity: 1.2, metalness: 0.65, roughness: 0.2 }),
-  );
-  halo.position.set(0.46, 0.96, -0.18);
-  goldLantern.add(halo);
-  goldLantern.visible = false;
-  slot.add(goldLantern);
-  map.set('gold-lantern', goldLantern);
-
-  // 4. Sayap Glider Layang-Layang Asia (back wooden-cloth kite glider)
-  const kiteGlider = new THREE.Group();
-  const wingGeo = new THREE.BoxGeometry(1.55, 0.62, 0.05);
-  const wingMat = new THREE.MeshStandardMaterial({ color: 0xebad57, roughness: 0.55 });
-  const wing = new THREE.Mesh(wingGeo, wingMat);
-  wing.position.set(0, 1.48, -0.44);
-  wing.rotation.x = 0.22;
-  const spar = new THREE.Mesh(
-    new THREE.BoxGeometry(1.65, 0.06, 0.08),
-    new THREE.MeshStandardMaterial({ color: 0x5c361e, roughness: 0.8 }),
-  );
-  spar.position.set(0, 1.52, -0.45);
-  kiteGlider.add(wing, spar);
-  kiteGlider.visible = false;
-  slot.add(kiteGlider);
-  map.set('kite-glider', kiteGlider);
-
-  // 5. Mantel Kurator Sapa Asia (emerald-brass shoulder cape)
-  const curatorCape = new THREE.Group();
-  const capeBody = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.32, 0.64, 1.08, 10, 1, true, Math.PI * 0.65, Math.PI * 0.7),
-    new THREE.MeshStandardMaterial({ color: 0x163d31, side: THREE.DoubleSide, roughness: 0.72 }),
-  );
-  capeBody.position.set(0, 1.12, -0.1);
-  const clasp = new THREE.Mesh(
-    new THREE.TorusGeometry(0.34, 0.045, 8, 16),
-    new THREE.MeshStandardMaterial({ color: 0xeab654, metalness: 0.55, roughness: 0.35 }),
-  );
-  clasp.rotation.x = Math.PI / 2;
-  clasp.position.set(0, 1.64, 0);
-  curatorCape.add(capeBody, clasp);
-  curatorCape.visible = false;
-  slot.add(curatorCape);
-  map.set('curator-cape', curatorCape);
-
+  const hats = makeWearableHats();
+  const back = makeWearableBackItems();
+  const entries = [
+    ['caping', hats.caping],
+    ['sakura-hat', hats.sakuraHat],
+    ['gold-lantern', back.goldLantern],
+    ['kite-glider', back.kiteGlider],
+    ['curator-cape', back.curatorCape],
+  ];
+  const map = new Map(entries);
+  for (const [, grp] of entries) slot.add(grp);
   return { slot, map };
+}
+
+function createExplorerStageMeshes() {
+  const shadowDisc = new THREE.Mesh(new THREE.CircleGeometry(0.66, 20), new THREE.MeshBasicMaterial({ color: 0x0b1f19, transparent: true, opacity: 0.3, depthWrite: false }));
+  shadowDisc.rotation.x = -Math.PI / 2; shadowDisc.position.y = 0.04;
+  const swimRing = new THREE.Mesh(new THREE.RingGeometry(0.56, 0.92, 24), new THREE.MeshBasicMaterial({ color: 0xbaf2ff, side: THREE.DoubleSide, transparent: true, opacity: 0.65, depthWrite: false }));
+  swimRing.rotation.x = -Math.PI / 2; swimRing.position.y = 0.36; swimRing.visible = false;
+  const lanternMat = new THREE.MeshStandardMaterial({ color: 0xffd278, emissive: 0xffa633, emissiveIntensity: 0.55, roughness: 0.25 });
+  const hipLantern = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), lanternMat);
+  hipLantern.position.set(0.46, 0.95, -0.18);
+  const lanternLight = new THREE.PointLight(0xffb84d, 0.9, 10, 1.8);
+  lanternLight.position.set(0.46, 1.05, -0.2);
+  return { shadowDisc, swimRing, hipLantern, lanternLight, lanternMat };
+}
+
+function updateCharacterClipState(currentChar, modelSlot, anim) {
+  const { dt, elapsed, horizSpeed, grounded, gliding, swimming, vy, reduced, seated, emoteTimer, photoPose } = anim;
+  if (!currentChar) return;
+  if (!reduced) currentChar.mixer.update(dt);
+  if (seated) {
+    modelSlot.position.y = -0.34;
+    modelSlot.rotation.x = 0;
+    currentChar.play('sit', 0.14);
+    return;
+  }
+  if (swimming) {
+    modelSlot.position.y = -0.28 + Math.sin(elapsed * 4.5) * 0.05;
+    modelSlot.rotation.x = horizSpeed > 0.6 ? 0.42 : 0.12;
+    currentChar.play(horizSpeed > 0.6 ? 'walk' : 'idle', 0.16);
+    return;
+  }
+  if ((emoteTimer > 0 || photoPose !== 'normal') && horizSpeed < 0.4 && grounded) {
+    modelSlot.position.y = photoPose === 'sit' ? -0.28 : 0;
+    modelSlot.rotation.x = 0;
+    return;
+  }
+  modelSlot.position.y = 0;
+  if (!grounded) {
+    currentChar.play(vy > 0.5 ? 'jump' : 'fall', 0.12);
+    modelSlot.rotation.x = gliding ? 0.22 : 0;
+  } else if (horizSpeed > 10.6) {
+    currentChar.play('sprint', 0.14);
+    modelSlot.rotation.x = 0.06;
+  } else if (horizSpeed > 0.5) {
+    currentChar.play('walk', 0.14);
+    modelSlot.rotation.x = 0.02;
+  } else {
+    currentChar.play('idle', 0.18);
+  }
+}
+
+function createExplorerRuntimeState(characterOrTone) {
+  return {
+    currentChar: null,
+    currentCharKey: characterOrTone || 'explorer',
+    loadSeq: 0,
+    activeAccessory: 'none',
+    photoPose: 'normal',
+    seated: false,
+    emoteTimer: 0,
+  };
 }
 
 export function buildStylizedExplorer(characterOrTone = 'explorer', accessoryKey = 'none') {
   const root = new THREE.Group();
   root.name = 'ExplorerAvatar';
-
-  const shadowDisc = new THREE.Mesh(
-    new THREE.CircleGeometry(0.66, 20),
-    new THREE.MeshBasicMaterial({ color: 0x0b1f19, transparent: true, opacity: 0.3, depthWrite: false }),
-  );
-  shadowDisc.rotation.x = -Math.PI / 2;
-  shadowDisc.position.y = 0.04;
-  root.add(shadowDisc);
-
-  const swimRing = new THREE.Mesh(
-    new THREE.RingGeometry(0.56, 0.92, 24),
-    new THREE.MeshBasicMaterial({
-      color: 0xbaf2ff,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.65,
-      depthWrite: false,
-    }),
-  );
-  swimRing.rotation.x = -Math.PI / 2;
-  swimRing.position.y = 0.36;
-  swimRing.visible = false;
-  root.add(swimRing);
-
+  const { shadowDisc, swimRing, hipLantern, lanternLight, lanternMat } = createExplorerStageMeshes();
   const modelSlot = new THREE.Group();
-  root.add(modelSlot);
-
   const accessories = buildAvatarAccessories();
-  root.add(accessories.slot);
-
-  const lanternMat = new THREE.MeshStandardMaterial({
-    color: 0xffd278,
-    emissive: 0xffa633,
-    emissiveIntensity: 0.55,
-    roughness: 0.25,
-  });
-  const hipLantern = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), lanternMat);
-  hipLantern.position.set(0.46, 0.95, -0.18);
-  root.add(hipLantern);
-
-  const lanternLight = new THREE.PointLight(0xffb84d, 0.9, 10, 1.8);
-  lanternLight.position.set(0.46, 1.05, -0.2);
-  root.add(lanternLight);
-
-  let currentChar = null;
-  let currentCharKey = characterOrTone || 'explorer';
-  let loadSeq = 0;
-  let activeAccessory = 'none';
-  let photoPose = 'normal';
-  let seated = false;
-  let emoteTimer = 0;
+  root.add(shadowDisc, swimRing, modelSlot, accessories.slot, hipLantern, lanternLight);
+  const st = createExplorerRuntimeState(characterOrTone);
 
   function setAccessory(nextAcc = 'none') {
-    activeAccessory = nextAcc || 'none';
-    for (const [key, grp] of accessories.map.entries()) {
-      grp.visible = key === activeAccessory;
-    }
-    const isGold = activeAccessory === 'gold-lantern';
-    hipLantern.scale.setScalar(isGold ? 1.45 : 1.0);
+    st.activeAccessory = nextAcc || 'none';
+    for (const [key, grp] of accessories.map.entries()) grp.visible = key === st.activeAccessory;
+    hipLantern.scale.setScalar(st.activeAccessory === 'gold-lantern' ? 1.45 : 1.0);
   }
 
   function setPose(nextPose = 'normal') {
-    photoPose = ['normal', 'wave', 'sit', 'lantern'].includes(nextPose) ? nextPose : 'normal';
-    if (photoPose === 'wave') currentChar?.play('emote-yes', 0.12);
-    else if (photoPose === 'sit') currentChar?.play('sit', 0.12);
-    else if (photoPose === 'lantern') currentChar?.play('interact-right', 0.12);
-  }
-
-  function setSeated(flag) {
-    seated = Boolean(flag);
-    if (seated) currentChar?.play('sit', 0.14);
-    else if (photoPose === 'normal') currentChar?.play('idle', 0.14);
+    st.photoPose = ['normal', 'wave', 'sit', 'lantern'].includes(nextPose) ? nextPose : 'normal';
+    if (st.photoPose === 'wave') st.currentChar?.play('emote-yes', 0.12);
+    else if (st.photoPose === 'sit') st.currentChar?.play('sit', 0.12);
+    else if (st.photoPose === 'lantern') st.currentChar?.play('interact-right', 0.12);
   }
 
   async function applyModel(nextKey) {
-    const seq = ++loadSeq;
-    currentCharKey = nextKey || 'explorer';
-    const file = resolveCharacterFile(currentCharKey);
+    const seq = ++st.loadSeq;
+    st.currentCharKey = nextKey || 'explorer';
     try {
-      const loaded = await loadAnimatedGlbCharacter(file, { targetHeight: 2.1 });
-      if (seq !== loadSeq) return;
+      const loaded = await loadAnimatedGlbCharacter(resolveCharacterFile(st.currentCharKey), { targetHeight: 2.1 });
+      if (seq !== st.loadSeq) return;
       while (modelSlot.children.length) modelSlot.remove(modelSlot.children[0]);
       modelSlot.add(loaded.holder);
-      currentChar = loaded;
-      if (seated) currentChar.play('sit', 0.08);
-      else if (photoPose === 'wave') currentChar.play('emote-yes', 0.08);
-      else if (photoPose === 'sit') currentChar.play('sit', 0.08);
-      else if (photoPose === 'lantern') currentChar.play('interact-right', 0.08);
+      st.currentChar = loaded;
+      if (st.seated || st.photoPose === 'sit') st.currentChar.play('sit', 0.08);
+      else if (st.photoPose === 'wave') st.currentChar.play('emote-yes', 0.08);
+      else if (st.photoPose === 'lantern') st.currentChar.play('interact-right', 0.08);
     } catch {
       const palette = AVATAR_CLOAKS[nextKey] || AVATAR_CLOAKS.forest;
-      const fallback = new THREE.Mesh(
-        new THREE.CapsuleGeometry(0.38, 1.1, 6, 12),
-        new THREE.MeshStandardMaterial({ color: palette.body, roughness: 0.7 }),
-      );
-      fallback.position.y = 0.95;
-      fallback.castShadow = true;
-      modelSlot.add(fallback);
+      const fallback = new THREE.Mesh(new THREE.CapsuleGeometry(0.38, 1.1, 6, 12), new THREE.MeshStandardMaterial({ color: palette.body, roughness: 0.7 }));
+      fallback.position.y = 0.95; fallback.castShadow = true; modelSlot.add(fallback);
     }
   }
 
   setAccessory(accessoryKey);
-  const ready = applyModel(currentCharKey);
-
+  const ready = applyModel(st.currentCharKey);
   return {
-    root,
-    ready,
-    parts: { shadowDisc, swimRing, hipLantern, modelSlot, accessories: accessories.slot },
-    setTone(nextKey) {
-      return applyModel(nextKey);
-    },
-    setCharacter(nextKey) {
-      return applyModel(nextKey);
-    },
-    getCharacter: () => currentCharKey,
-    setAccessory,
-    getAccessory: () => activeAccessory,
-    setPose,
-    getPose: () => photoPose,
-    setSeated,
-    isSeated: () => seated,
+    root, ready, parts: { shadowDisc, swimRing, hipLantern, modelSlot, accessories: accessories.slot },
+    setTone: applyModel, setCharacter: applyModel, getCharacter: () => st.currentCharKey,
+    setAccessory, getAccessory: () => st.activeAccessory, setPose, getPose: () => st.photoPose,
+    setSeated(flag) { st.seated = Boolean(flag); if (st.seated) st.currentChar?.play('sit', 0.14); else if (st.photoPose === 'normal') st.currentChar?.play('idle', 0.14); },
+    isSeated: () => st.seated,
     setLanternIntensity(nightFactor) {
-      const goldBoost = activeAccessory === 'gold-lantern' ? 1.45 : 1.0;
-      lanternLight.intensity = (0.55 + nightFactor * 2.4) * goldBoost;
-      lanternMat.emissiveIntensity = (0.45 + nightFactor * 1.5) * goldBoost;
+      const boost = st.activeAccessory === 'gold-lantern' ? 1.45 : 1.0;
+      lanternLight.intensity = (0.55 + nightFactor * 2.4) * boost;
+      lanternMat.emissiveIntensity = (0.45 + nightFactor * 1.5) * boost;
     },
     updateAnim(dt, elapsed, { horizSpeed, grounded, gliding, swimming, vy, reduced }) {
-      const raiseLantern = photoPose === 'lantern';
-      const sitDrop = seated || (photoPose === 'sit' && horizSpeed < 0.4 && grounded) ? -0.32 : (swimming ? -0.25 : 0);
+      const raise = st.photoPose === 'lantern';
+      const sitDrop = st.seated || (st.photoPose === 'sit' && horizSpeed < 0.4 && grounded) ? -0.32 : (swimming ? -0.25 : 0);
       hipLantern.rotation.y = elapsed * 1.6;
-      hipLantern.position.set(
-        raiseLantern ? 0.56 : 0.46,
-        (raiseLantern ? 1.72 : 0.95) + sitDrop + Math.sin(elapsed * 3.2) * 0.05,
-        raiseLantern ? 0.34 : -0.18,
-      );
-      accessories.slot.position.y = sitDrop;
-      swimRing.visible = Boolean(swimming);
-      shadowDisc.visible = !swimming;
-      if (swimming) {
-        const pulse = 0.92 + Math.sin(elapsed * 5.2) * 0.18;
-        swimRing.scale.setScalar(pulse);
-        swimRing.material.opacity = 0.42 + Math.sin(elapsed * 4.0) * 0.16;
-      }
+      hipLantern.position.set(raise ? 0.56 : 0.46, (raise ? 1.72 : 0.95) + sitDrop + Math.sin(elapsed * 3.2) * 0.05, raise ? 0.34 : -0.18);
+      accessories.slot.position.y = sitDrop; swimRing.visible = Boolean(swimming); shadowDisc.visible = !swimming;
+      if (swimming) { swimRing.scale.setScalar(0.92 + Math.sin(elapsed * 5.2) * 0.18); swimRing.material.opacity = 0.42 + Math.sin(elapsed * 4.0) * 0.16; }
       const gliderGrp = accessories.map.get('kite-glider');
-      if (gliderGrp && gliderGrp.visible) {
-        gliderGrp.scale.set(gliding ? 1.45 : 0.72, gliding ? 1.25 : 0.72, 1);
-        gliderGrp.position.y = gliding ? 0.45 : 0;
-      }
-      if (!currentChar) return;
-      if (!reduced) currentChar.mixer.update(dt);
-      if (seated) {
-        modelSlot.position.y = -0.34;
-        modelSlot.rotation.x = 0;
-        currentChar.play('sit', 0.14);
-        return;
-      }
-      if (swimming) {
-        modelSlot.position.y = -0.28 + Math.sin(elapsed * 4.5) * 0.05;
-        modelSlot.rotation.x = horizSpeed > 0.6 ? 0.42 : 0.12;
-        currentChar.play(horizSpeed > 0.6 ? 'walk' : 'idle', 0.16);
-        return;
-      }
-      if (emoteTimer > 0 && horizSpeed < 0.4 && grounded) {
-        emoteTimer = Math.max(0, emoteTimer - dt);
-        modelSlot.position.y = 0;
-        modelSlot.rotation.x = 0;
-        return;
-      }
-      if (photoPose !== 'normal' && horizSpeed < 0.4 && grounded) {
-        modelSlot.position.y = photoPose === 'sit' ? -0.28 : 0;
-        modelSlot.rotation.x = 0;
-        return;
-      }
-      modelSlot.position.y = 0;
-      if (!grounded) {
-        currentChar.play(vy > 0.5 ? 'jump' : 'fall', 0.12);
-        modelSlot.rotation.x = gliding ? 0.22 : 0;
-      } else if (horizSpeed > 10.6) {
-        currentChar.play('sprint', 0.14);
-        modelSlot.rotation.x = 0.06;
-      } else if (horizSpeed > 0.5) {
-        currentChar.play('walk', 0.14);
-        modelSlot.rotation.x = 0.02;
-      } else {
-        currentChar.play('idle', 0.18);
-        modelSlot.rotation.x = 0;
-      }
+      if (gliderGrp && gliderGrp.visible) { gliderGrp.scale.set(gliding ? 1.45 : 0.72, gliding ? 1.25 : 0.72, 1); gliderGrp.position.y = gliding ? 0.45 : 0; }
+      if (st.emoteTimer > 0 && horizSpeed < 0.4 && grounded) st.emoteTimer = Math.max(0, st.emoteTimer - dt);
+      updateCharacterClipState(st.currentChar, modelSlot, { dt, elapsed, horizSpeed, grounded, gliding, swimming, vy, reduced, seated: st.seated, emoteTimer: st.emoteTimer, photoPose: st.photoPose });
     },
-    playEmote(clipName = 'emote-yes', duration = 1.35) {
-      emoteTimer = Math.max(0, Number(duration) || 1.35);
-      currentChar?.play(clipName, 0.12);
-    },
+    playEmote(clipName = 'emote-yes', duration = 1.35) { st.emoteTimer = Math.max(0, Number(duration) || 1.35); st.currentChar?.play(clipName, 0.12); },
   };
 }
 
@@ -468,217 +368,124 @@ export function createThirdPersonController({
     const stepDt = Math.min(dt, 0.05);
     if (boundaryToastCooldown > 0) boundaryToastCooldown = Math.max(0, boundaryToastCooldown - stepDt);
     let horizSpeed = 0;
-
     if (currentSeat) {
-      const moveLen = Math.hypot(moveInput.x, moveInput.z);
-      if (!locked && moveLen > 0.15) {
-        standUp();
-      } else {
-        vel.set(0, 0, 0);
-        facingYaw = currentSeat.ry ?? facingYaw;
-      }
+      if (!locked && Math.hypot(moveInput.x, moveInput.z) > 0.15) standUp();
+      else { vel.set(0, 0, 0); facingYaw = currentSeat.ry ?? facingYaw; }
     }
-
     if (!locked && !currentSeat) {
-      const len = Math.hypot(moveInput.x, moveInput.z);
-      const speed = swimming
-        ? (moveInput.sprint ? SWIM_SPRINT_SPEED : SWIM_SPEED)
-        : (moveInput.sprint ? SPRINT_SPEED : WALK_SPEED);
-      const sinY = Math.sin(camState.yaw);
-      const cosY = Math.cos(camState.yaw);
-      let wishX = 0;
-      let wishZ = 0;
-      if (len > 0.04) {
-        const nx = moveInput.x / Math.max(1, len);
-        const nz = moveInput.z / Math.max(1, len);
-        wishX = (nx * cosY + nz * sinY) * speed;
-        wishZ = (-nx * sinY + nz * cosY) * speed;
-      }
-
-      if (catapultFlight) {
-        // Preserve strong forward catapult arc while allowing smooth steering when holding Space to glide
-        const steerRate = gliding ? 2.6 : 1.1;
-        const steerBlend = 1 - Math.exp(-steerRate * stepDt);
-        if (len > 0.04) {
-          vel.x += (wishX * 1.15 - vel.x) * steerBlend;
-          vel.z += (wishZ * 1.15 - vel.z) * steerBlend;
-        } else {
-          const drag = Math.exp(-0.18 * stepDt);
-          vel.x *= drag;
-          vel.z *= drag;
-        }
-      } else {
-        const accel = grounded ? 14 : (swimming ? 7.5 : 6.5);
-        const blend = 1 - Math.exp(-accel * stepDt);
-        vel.x += (wishX - vel.x) * blend;
-        vel.z += (wishZ - vel.z) * blend;
-      }
-
-      if (swimming) {
-        gliding = false;
-        vel.y = 0;
-        pos.x += vel.x * stepDt;
-        pos.z += vel.z * stepDt;
-        if (resolveObstacles) resolveObstacles(pos, vel);
-        const groundSwim = sampleGround(pos.x, pos.z);
-        if (groundSwim.walkable && groundSwim.height >= 0.28) {
-          // Walk smoothly back onto beach/shore!
-          swimming = false;
-          grounded = true;
-          pos.y = groundSwim.height;
-          jumpsLeft = 2;
-        } else {
-          pos.y = WATER_SURFACE_Y + Math.sin(elapsed * 4.2) * 0.06;
-        }
-      } else {
-        gliding = !grounded && vel.y < -0.4 && moveInput.jumpHeld;
-        const gravScale = gliding ? (catapultFlight ? 0.14 : 0.24) : (catapultFlight ? 0.82 : 1.0);
-        vel.y += GRAVITY * gravScale * stepDt;
-        const fallCap = catapultFlight ? CATAPULT_GLIDE_FALL : GLIDE_MAX_FALL;
-        if (gliding && vel.y < fallCap) vel.y = fallCap;
-
-        pos.x += vel.x * stepDt;
-        pos.z += vel.z * stepDt;
-        pos.y += vel.y * stepDt;
-
-        if (resolveObstacles) resolveObstacles(pos, vel);
-        else if (checkObstacle?.(pos.x, pos.z, pos.y)) {
-          pos.x -= vel.x * stepDt;
-          pos.z -= vel.z * stepDt;
-        }
-
-        const wasGrounded = grounded;
-        const groundHere = sampleGround(pos.x, pos.z);
-        const snapTol = wasGrounded ? 0.48 : 0.12;
-
-        if (groundHere.walkable && pos.y <= groundHere.height + snapTol && vel.y <= 0) {
-          if (!wasGrounded && vel.y < -4.5) onLand?.();
-          pos.y = groundHere.height;
-          vel.y = 0;
-          grounded = true;
-          catapultFlight = false;
-          coyoteTime = 0.14;
-          jumpsLeft = 2;
-          gliding = false;
-        } else if (!groundHere.walkable && pos.y <= WATER_SURFACE_Y + 0.18) {
-          // Splash into ocean water — swim freely instead of dying!
-          const enteredWater = !swimming;
-          swimming = true;
-          grounded = false;
-          catapultFlight = false;
-          gliding = false;
-          vel.y = 0;
-          pos.y = WATER_SURFACE_Y;
-          jumpsLeft = 2;
-          if (enteredWater) onSwimStart?.();
-        } else {
-          grounded = false;
-          coyoteTime = Math.max(0, coyoteTime - stepDt);
-        }
-      }
-
-      // Enforce outer ocean swim/flight boundary (keeps player within the archipelago waters)
-      const radialDist = Math.hypot(pos.x, pos.z);
-      if (radialDist > oceanBoundaryRadius) {
-        const nx = pos.x / radialDist;
-        const nz = pos.z / radialDist;
-        pos.x = nx * oceanBoundaryRadius;
-        pos.z = nz * oceanBoundaryRadius;
-        const outDot = vel.x * nx + vel.z * nz;
-        if (outDot > 0) {
-          vel.x -= nx * outDot * 1.25;
-          vel.z -= nz * outDot * 1.25;
-        }
-        if (boundaryToastCooldown <= 0) {
-          boundaryToastCooldown = 3.5;
-          onBoundaryHit?.();
-        }
-      }
-
-      const wishMag = Math.hypot(wishX, wishZ);
-      horizSpeed = Math.hypot(vel.x, vel.z);
-      if (grounded && horizSpeed > 1.4) {
-        stepAccum += stepDt;
-        const interval = moveInput.sprint ? 0.25 : 0.37;
-        if (stepAccum >= interval) {
-          stepAccum = 0;
-          onStep?.(moveInput.sprint);
-        }
-      } else {
-        stepAccum = 0.2;
-      }
-      if (wishMag > 0.35) {
-        const targetFace = Math.atan2(wishX, wishZ);
-        let diff = targetFace - facingYaw;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        facingYaw += diff * Math.min(1, stepDt * 12);
-      } else if (catapultFlight && horizSpeed > 2.0) {
-        const targetFace = Math.atan2(vel.x, vel.z);
-        let diff = targetFace - facingYaw;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        facingYaw += diff * Math.min(1, stepDt * 6);
-      }
+      const motion = updateMovementStep(stepDt, elapsed);
+      horizSpeed = motion.horizSpeed;
     } else if (!currentSeat) {
       vel.set(0, 0, 0);
     }
-
-    if (showcaseActive) {
-      facingYaw = showcaseBaseYaw + showcaseSpin;
-    }
-
+    if (showcaseActive) facingYaw = showcaseBaseYaw + showcaseSpin;
     avatar.updateAnim(stepDt, elapsed, { horizSpeed: showcaseActive ? 0 : horizSpeed, grounded, gliding, swimming, vy: vel.y, reduced: reducedMotion });
     avatar.root.position.copy(pos);
     avatar.root.rotation.y = facingYaw;
-
     const gShadow = sampleGround(pos.x, pos.z);
     const heightAbove = Math.max(0, pos.y - gShadow.height);
     avatar.parts.shadowDisc.position.y = Math.max(-heightAbove + 0.04, -6);
     avatar.parts.shadowDisc.scale.setScalar(Math.max(0.35, 1 - heightAbove * 0.11));
+    updateFollowCamera(stepDt);
+  }
 
+  function updateMovementStep(stepDt, elapsed) {
+    const len = Math.hypot(moveInput.x, moveInput.z);
+    const speed = swimming ? (moveInput.sprint ? SWIM_SPRINT_SPEED : SWIM_SPEED) : (moveInput.sprint ? SPRINT_SPEED : WALK_SPEED);
+    const sinY = Math.sin(camState.yaw); const cosY = Math.cos(camState.yaw);
+    const nx = len > 0.04 ? moveInput.x / Math.max(1, len) : 0;
+    const nz = len > 0.04 ? moveInput.z / Math.max(1, len) : 0;
+    const wishX = len > 0.04 ? (nx * cosY + nz * sinY) * speed : 0;
+    const wishZ = len > 0.04 ? (-nx * sinY + nz * cosY) * speed : 0;
+    if (catapultFlight) {
+      const blend = 1 - Math.exp(-(gliding ? 2.6 : 1.1) * stepDt);
+      if (len > 0.04) { vel.x += (wishX * 1.15 - vel.x) * blend; vel.z += (wishZ * 1.15 - vel.z) * blend; }
+      else { const drag = Math.exp(-0.18 * stepDt); vel.x *= drag; vel.z *= drag; }
+    } else {
+      const blend = 1 - Math.exp(-(grounded ? 14 : (swimming ? 7.5 : 6.5)) * stepDt);
+      vel.x += (wishX - vel.x) * blend; vel.z += (wishZ - vel.z) * blend;
+    }
+    if (swimming) stepSwimState(stepDt, elapsed);
+    else stepAirGroundState(stepDt);
+    clampOceanRim();
+    const horizSpeed = Math.hypot(vel.x, vel.z);
+    if (grounded && horizSpeed > 1.4) {
+      stepAccum += stepDt;
+      if (stepAccum >= (moveInput.sprint ? 0.25 : 0.37)) { stepAccum = 0; onStep?.(moveInput.sprint); }
+    } else stepAccum = 0.2;
+    const wishMag = Math.hypot(wishX, wishZ);
+    const targetFace = wishMag > 0.35 ? Math.atan2(wishX, wishZ) : (catapultFlight && horizSpeed > 2.0 ? Math.atan2(vel.x, vel.z) : null);
+    if (targetFace !== null) {
+      let diff = targetFace - facingYaw;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      facingYaw += diff * Math.min(1, stepDt * (wishMag > 0.35 ? 12 : 6));
+    }
+    return { horizSpeed };
+  }
+
+  function stepSwimState(stepDt, elapsed) {
+    gliding = false; vel.y = 0;
+    pos.x += vel.x * stepDt; pos.z += vel.z * stepDt;
+    if (resolveObstacles) resolveObstacles(pos, vel);
+    const groundSwim = sampleGround(pos.x, pos.z);
+    if (groundSwim.walkable && groundSwim.height >= 0.28) {
+      swimming = false; grounded = true; pos.y = groundSwim.height; jumpsLeft = 2;
+    } else pos.y = WATER_SURFACE_Y + Math.sin(elapsed * 4.2) * 0.06;
+  }
+
+  function stepAirGroundState(stepDt) {
+    gliding = !grounded && vel.y < -0.4 && moveInput.jumpHeld;
+    vel.y += GRAVITY * (gliding ? (catapultFlight ? 0.14 : 0.24) : (catapultFlight ? 0.82 : 1.0)) * stepDt;
+    const fallCap = catapultFlight ? CATAPULT_GLIDE_FALL : GLIDE_MAX_FALL;
+    if (gliding && vel.y < fallCap) vel.y = fallCap;
+    pos.x += vel.x * stepDt; pos.z += vel.z * stepDt; pos.y += vel.y * stepDt;
+    if (resolveObstacles) resolveObstacles(pos, vel);
+    else if (checkObstacle?.(pos.x, pos.z, pos.y)) { pos.x -= vel.x * stepDt; pos.z -= vel.z * stepDt; }
+    const wasGrounded = grounded;
+    const groundHere = sampleGround(pos.x, pos.z);
+    const snapTol = wasGrounded ? 0.48 : 0.12;
+    if (groundHere.walkable && pos.y <= groundHere.height + snapTol && vel.y <= 0) {
+      if (!wasGrounded && vel.y < -4.5) onLand?.();
+      pos.y = groundHere.height; vel.y = 0; grounded = true; catapultFlight = false; coyoteTime = 0.14; jumpsLeft = 2; gliding = false;
+    } else if (!groundHere.walkable && pos.y <= WATER_SURFACE_Y + 0.18) {
+      const enteredWater = !swimming;
+      swimming = true; grounded = false; catapultFlight = false; gliding = false; vel.y = 0; pos.y = WATER_SURFACE_Y; jumpsLeft = 2;
+      if (enteredWater) onSwimStart?.();
+    } else { grounded = false; coyoteTime = Math.max(0, coyoteTime - stepDt); }
+  }
+
+  function clampOceanRim() {
+    const radialDist = Math.hypot(pos.x, pos.z);
+    if (radialDist <= oceanBoundaryRadius) return;
+    const nx = pos.x / radialDist; const nz = pos.z / radialDist;
+    pos.x = nx * oceanBoundaryRadius; pos.z = nz * oceanBoundaryRadius;
+    const outDot = vel.x * nx + vel.z * nz;
+    if (outDot > 0) { vel.x -= nx * outDot * 1.25; vel.z -= nz * outDot * 1.25; }
+    if (boundaryToastCooldown <= 0) { boundaryToastCooldown = 3.5; onBoundaryHit?.(); }
+  }
+
+  function updateFollowCamera(stepDt) {
     camState.yaw += (camState.targetYaw - camState.yaw) * Math.min(1, stepDt * 10);
     camState.pitch += (camState.targetPitch - camState.pitch) * Math.min(1, stepDt * 10);
-
     if (showcaseActive) {
       const dist = 3.85;
-      const fx = Math.sin(showcaseBaseYaw);
-      const fz = Math.cos(showcaseBaseYaw);
-      const rx = Math.cos(showcaseBaseYaw);
-      const rz = -Math.sin(showcaseBaseYaw);
-      const shiftRight = showcaseOffsetRight;
-      desiredCam.set(
-        pos.x + fx * dist + rx * shiftRight,
-        pos.y + 1.48 + showcaseOffsetY,
-        pos.z + fz * dist + rz * shiftRight,
-      );
-      desiredLook.set(
-        pos.x + rx * shiftRight,
-        pos.y + 1.12 + showcaseOffsetY,
-        pos.z + rz * shiftRight,
-      );
+      const fx = Math.sin(showcaseBaseYaw); const fz = Math.cos(showcaseBaseYaw);
+      const rx = Math.cos(showcaseBaseYaw); const rz = -Math.sin(showcaseBaseYaw);
+      desiredCam.set(pos.x + fx * dist + rx * showcaseOffsetRight, pos.y + 1.48 + showcaseOffsetY, pos.z + fz * dist + rz * showcaseOffsetRight);
+      desiredLook.set(pos.x + rx * showcaseOffsetRight, pos.y + 1.12 + showcaseOffsetY, pos.z + rz * showcaseOffsetRight);
     } else if (cameraOverride) {
-      desiredCam.copy(cameraOverride.position);
-      desiredLook.copy(cameraOverride.lookAt);
+      desiredCam.copy(cameraOverride.position); desiredLook.copy(cameraOverride.lookAt);
     } else {
       const dynamicDist = catapultFlight ? camState.dist * 1.25 : camState.dist;
-      const horizDist = dynamicDist * Math.cos(camState.pitch);
-      const vertDist = dynamicDist * Math.sin(camState.pitch);
-      desiredCam.set(
-        pos.x + Math.sin(camState.yaw) * horizDist,
-        pos.y + 1.9 + vertDist,
-        pos.z + Math.cos(camState.yaw) * horizDist,
-      );
+      desiredCam.set(pos.x + Math.sin(camState.yaw) * dynamicDist * Math.cos(camState.pitch), pos.y + 1.9 + dynamicDist * Math.sin(camState.pitch), pos.z + Math.cos(camState.yaw) * dynamicDist * Math.cos(camState.pitch));
       const camGround = Math.max(0.2, sampleGround(desiredCam.x, desiredCam.z).height);
       if (desiredCam.y < camGround + 1.4) desiredCam.y = camGround + 1.4;
       desiredLook.set(pos.x, pos.y + (currentSeat ? 1.25 : 1.65), pos.z);
     }
-
     const camAlpha = reducedMotion ? 1 : 1 - Math.exp(-((cameraOverride || showcaseActive) ? 7.5 : 8.5) * stepDt);
-    smoothCam.lerp(desiredCam, camAlpha);
-    smoothLook.lerp(desiredLook, camAlpha);
-    camera.position.copy(smoothCam);
-    camera.lookAt(smoothLook);
+    smoothCam.lerp(desiredCam, camAlpha); smoothLook.lerp(desiredLook, camAlpha);
+    camera.position.copy(smoothCam); camera.lookAt(smoothLook);
   }
 
   return {
