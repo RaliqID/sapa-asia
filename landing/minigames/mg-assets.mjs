@@ -58,8 +58,7 @@ const PACK_MAP = {
 };
 
 export const MINIGAME_PRELOAD_LIST = [
-  { name: 'festival-island.glb', kind: 'static', stage: 'Memuat pulau 3D Blender & aset KayKit...' },
-  { name: 'planks.glb', kind: 'static', stage: 'Memuat dermaga & alun-alun desa...' },
+  { name: 'planks.glb', kind: 'static', stage: 'Memuat dermaga & alun-alun kepulauan 2x...' },
   { name: 'fountain.glb', kind: 'static', stage: 'Memuat air mancur alun-alun...' },
   { name: 'wall-wood.glb', kind: 'static', stage: 'Memuat rumah kayu festival...' },
   { name: 'wall-wood-door.glb', kind: 'static', stage: 'Memuat rumah kayu festival...' },

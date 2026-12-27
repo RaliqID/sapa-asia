@@ -62,6 +62,12 @@ const routes = new Map([
   ['/landing/dashboard-minigame.mjs', ['dashboard-minigame.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-storage.mjs', ['minigames/mg-storage.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-assets.mjs', ['minigames/mg-assets.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-perf-utils.mjs', ['minigames/mg-perf-utils.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-world-extras.mjs', ['minigames/mg-world-extras.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-minimap.mjs', ['minigames/mg-minimap.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-map-2d.mjs', ['minigames/mg-map-2d.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-quests.mjs', ['minigames/mg-quests.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-modals-ext.mjs', ['minigames/mg-modals-ext.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-character-3d.mjs', ['minigames/mg-character-3d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-world-3d.mjs', ['minigames/mg-world-3d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-music.mjs', ['minigames/mg-music.mjs', 'text/javascript; charset=utf-8']],
@@ -188,7 +194,7 @@ function injectGoogleClientId(html, clientId) {
   );
 }
 
-function listen(server, port) {
+function listen(server, port, bindHost = host) {
   return new Promise((resolve, reject) => {
     const onError = (error) => {
       server.off('listening', onListening);
@@ -198,7 +204,7 @@ function listen(server, port) {
       server.off('error', onError);
       resolve();
     };
-    server.once('error', onError).once('listening', onListening).listen(port, host);
+    server.once('error', onError).once('listening', onListening).listen(port, bindHost);
   });
 }
 
@@ -319,6 +325,7 @@ async function serveStaticPreviewRoute(pathname, request, response) {
 
 export async function startPreviewServer({
   port = 0,
+  host: bindHost = host,
   tokenRouterKey = process.env.TOKENROUTER_API_KEY,
   geminiApiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY,
   geminiTtsModel = process.env.GEMINI_TTS_MODEL,
@@ -347,11 +354,11 @@ export async function startPreviewServer({
   });
 
   for (let portToTry = preferred; portToTry <= Math.min(preferred + 9, 65535); portToTry++) {
-    try { await listen(server, portToTry); break; } catch (error) { if (error.code !== 'EADDRINUSE') throw error; }
+    try { await listen(server, portToTry, bindHost); break; } catch (error) { if (error.code !== 'EADDRINUSE') throw error; }
   }
-  if (!server.listening) await listen(server, 0);
+  if (!server.listening) await listen(server, 0, bindHost);
 
-  const url = 'http://' + host + ':' + server.address().port + '/landing/';
+  const url = 'http://' + bindHost + ':' + server.address().port + '/landing/';
   const close = () => new Promise((resolve, reject) => server.close(error => (error ? reject(error) : resolve())));
   return { server, url, close };
 }
@@ -371,6 +378,13 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
       if (error.code !== 'ENOENT') cli.stderr.write('Konfigurasi .env tidak dapat dibaca.\n');
     }
   }
-  const { url } = await startPreviewServer({ port: cli.env.PORT ?? 0, tokenRouterKey, geminiApiKey, geminiTtsModel });
+  const bindHost = cli.env.HOST?.trim() || (cli.env.K_SERVICE ? '0.0.0.0' : host);
+  const { url } = await startPreviewServer({
+    port: cli.env.PORT ?? 0,
+    host: bindHost,
+    tokenRouterKey,
+    geminiApiKey,
+    geminiTtsModel,
+  });
   cli.stdout.write(url + '\n');
 }
