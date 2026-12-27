@@ -49,7 +49,7 @@ import {
   buildLanternChallenge,
   buildTeaScriptQuiz,
 } from './minigames/mg-games-data.mjs';
-import { createIslandMinimap } from './minigames/mg-minimap.mjs';
+import { createIslandMinimap, isPinRemoval } from './minigames/mg-minimap.mjs';
 import { drawFullMap2D } from './minigames/mg-map-2d.mjs';
 import {
   buildStructuredNpcDialog,
@@ -121,7 +121,28 @@ const FAST_TRAVEL_STATIONS = [
   { id: 'catapult-west', label: 'Katapel Tebing Barat', game: 'Lontar terbang ke Dermaga Tenggara', x: -182.0, z: 74.0, yaw: Math.PI / 2 },
 ];
 
+const MOVEMENT_CODES = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight'];
 const DIRECTIONS_ID = ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'];
+
+export function shouldAcceptMovementKey(code, { playState = false, repeat = false } = {}) {
+  return Boolean(playState) && !repeat && MOVEMENT_CODES.includes(code);
+}
+
+export function resetMovementState({ keysDown, joy, drag, moveInput } = {}) {
+  keysDown?.clear?.();
+  if (joy) {
+    joy.pointerId = null;
+    joy.dx = 0;
+    joy.dy = 0;
+  }
+  if (drag) drag.pointerId = null;
+  if (moveInput) {
+    moveInput.x = 0;
+    moveInput.z = 0;
+    moveInput.sprint = false;
+    moveInput.jumpHeld = false;
+  }
+}
 
 function directionFromAngle(rad) {
   const deg = ((Math.atan2(Math.sin(rad), -Math.cos(rad)) * 180) / Math.PI + 360) % 360;
@@ -186,7 +207,14 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   let mapSelectedPoi = null;
   const mapFilters = { houses: true, catapults: true, lanterns: true, npcs: true };
   let ambienceOpen = false;
+  let exitTriggerEl = null;
   let charLockerTab = 'character';
+  let objectiveOpen = true;
+  let pointerLocked = false;
+  let lockLostAt = 0;
+  let lockAcquiredAt = 0;
+  let preloadFailures = 0;
+  let pointerLockAvailable = typeof document !== 'undefined' && 'pointerLockElement' in document;
   let boundaryToastCooldown = 0;
   let charPortraits = new Map();
   let portraitsLoading = false;
@@ -210,6 +238,106 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       controller.moveInput.sprint = false;
       controller.moveInput.jumpHeld = false;
     }
+  }
+
+  function isUiOpen() {
+    return Boolean(activeModal || menuOpen || pauseOpen || photoMode || controller?.isShowcaseMode?.());
+  }
+
+  function isPlayState() {
+    return active && !isUiOpen();
+  }
+
+  function isTouchDevice() {
+    return typeof window.matchMedia === 'function' && window.matchMedia('(hover: none)').matches;
+  }
+
+  function blurHudFocus() {
+    const activeEl = document.activeElement;
+    if (!activeEl || activeEl === document.body) return;
+    const tag = activeEl.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || activeEl.isContentEditable) return;
+    activeEl.blur?.();
+  }
+
+  function releasePointerLock() {
+    if (!document.pointerLockElement) return;
+    try {
+      document.exitPointerLock?.();
+    } catch (error) {
+      console.warn('[minigame] Gagal melepas pointer lock', error);
+    }
+  }
+
+  function requestPointerLock() {
+    const canvas = root.querySelector('[data-mg-canvas]');
+    if (!canvas || !pointerLockAvailable || isTouchDevice() || !isPlayState() || loading3D || !controller) return;
+    if (document.pointerLockElement === canvas) return;
+    if (typeof canvas.requestPointerLock !== 'function') {
+      pointerLockAvailable = false;
+      syncHudDynamicParts();
+      return;
+    }
+    try {
+      const result = canvas.requestPointerLock();
+      if (result && typeof result.catch === 'function') {
+        result.catch(error => {
+          console.warn('[minigame] Pointer lock ditolak, klik dunia untuk mengunci kamera.', error);
+          syncHudDynamicParts();
+        });
+      }
+    } catch (error) {
+      console.warn('[minigame] Pointer lock ditolak, klik dunia untuk mengunci kamera.', error);
+      syncHudDynamicParts();
+    }
+  }
+
+  function onPointerLockChange() {
+    const canvas = root.querySelector('[data-mg-canvas]');
+    const locked = Boolean(canvas && document.pointerLockElement === canvas);
+    pointerLocked = locked;
+    if (locked) {
+      lockAcquiredAt = performance.now();
+      clearMovementInputs();
+      blurHudFocus();
+      syncHudDynamicParts();
+      return;
+    }
+    if (active && !isUiOpen()) {
+      lockLostAt = performance.now();
+      openPause('main');
+      return;
+    }
+    syncHudDynamicParts();
+  }
+
+  function onPointerLockError() {
+    pointerLocked = false;
+    syncHudDynamicParts();
+  }
+
+  function onMouseMove(event) {
+    if (!controller || !isPlayState()) return;
+    const canvas = root.querySelector('[data-mg-canvas]');
+    if (!canvas || document.pointerLockElement !== canvas) return;
+    const dx = Number(event.movementX) || 0;
+    const dy = Number(event.movementY) || 0;
+    if (performance.now() - lockAcquiredAt < 90 && Math.abs(dx) > 180) return;
+    controller.orbitBy(-dx * 0.0065, dy * 0.004);
+  }
+
+  function openPause(view = 'main') {
+    clearMovementInputs();
+    setCharacterShowcase(false);
+    activeModal = null;
+    menuOpen = false;
+    ambienceOpen = false;
+    pauseOpen = true;
+    pauseView = view;
+    controller?.setLocked(true);
+    releasePointerLock();
+    renderModalLayer();
+    renderHudOverlay();
   }
 
   function ensureCharacterPortraits() {
@@ -358,27 +486,31 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       <div class="mg-stage" data-mg-stage>
         <canvas class="mg-canvas" data-mg-canvas aria-label="Dunia 3D Third-Person Pulau Festival Asia"></canvas>
         <div class="mg-loading" data-mg-loading role="status" aria-live="polite">
-          <button type="button" class="mg-back-btn mg-back-btn--floating" data-mg-exit aria-label="Kembali ke dashboard">
+          <div class="mg-loading-clouds" aria-hidden="true">
+            <span class="mg-load-cloud mg-load-cloud--back"></span>
+            <span class="mg-load-cloud mg-load-cloud--mid"></span>
+            <span class="mg-load-cloud mg-load-cloud--front"></span>
+          </div>
+          <button type="button" class="mg-round-hud-btn mg-loading-back" data-mg-exit aria-label="Kembali ke dashboard" title="Kembali">
             ${SVG_BACK}
-            <span>Kembali</span>
           </button>
           <div class="mg-loading-card">
-            <span class="mg-kicker">Pulau Festival Asia · 3D Third-Person</span>
-            <h2>Memuat Aset 3D Pulau…</h2>
-            <p class="mg-load-stage" data-mg-load-stage>Menyiapkan aset desa, jembatan, dan karakter 3D...</p>
-            <div class="mg-load-bar" aria-hidden="true">
+            <span class="mg-loading-mark">Sapa Asia</span>
+            <span class="mg-loading-sub">Pulau Festival Asia</span>
+            <p class="mg-loading-tagline">Asia di atas awan</p>
+            <div class="mg-load-bar" role="progressbar" aria-label="Kemajuan memuat dunia 3D" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-mg-load-bar>
               <div class="mg-load-fill" data-mg-load-fill style="width: 0%"></div>
             </div>
             <div class="mg-load-meta">
-              <span data-mg-load-count>0 / ${MINIGAME_PRELOAD_LIST.length} aset 3D</span>
+              <span class="mg-load-stage" data-mg-load-stage>Menyiapkan pulau dan karakter 3D...</span>
               <strong data-mg-load-pct>0%</strong>
             </div>
-            <p class="mg-load-hint">Aset 3D dioptimalkan dengan mesh merge &amp; shader pre-compile agar bebas freeze.</p>
+            <span class="mg-load-count" data-mg-load-count>0 / ${MINIGAME_PRELOAD_LIST.length} aset 3D</span>
           </div>
         </div>
         <div class="mg-ctx-lost" data-mg-ctx-lost hidden role="alert">
-          <div class="mg-loading-card">
-            <span class="mg-kicker">Pemulihan GPU WebGL</span>
+          <div class="mg-loading-card mg-loading-card--state">
+            <span class="mg-loading-sub">Pemulihan GPU WebGL</span>
             <h2>Konteks 3D terputus sementara</h2>
             <p class="mg-load-stage">Driver grafis perangkat mereset sesi WebGL. Klik tombol di bawah untuk memulihkan dunia 3D tanpa kehilangan progres.</p>
             <button type="button" class="mg-btn mg-btn--primary" data-mg-retry-3d>Pulihkan Pulau 3D</button>
@@ -387,8 +519,12 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         <div class="mg-fallback" data-mg-fallback hidden></div>
         <div class="mg-hud" data-mg-hud hidden></div>
         <div class="mg-minimap-box" data-mg-minimap-box hidden>
-          <canvas class="mg-minimap-canvas" data-mg-minimap width="136" height="136" aria-label="Minimap 5 pulau — klik untuk menaruh pin tujuan"></canvas>
-          <span class="mg-minimap-cap">Klik peta untuk Pin</span>
+          <button type="button" class="mg-minimap-mapbtn" data-mg-minimap-open aria-label="Buka peta lengkap dan pasang tujuan (M)" title="Buka peta lengkap (M)"><kbd>M</kbd></button>
+          <canvas class="mg-minimap-canvas" data-mg-minimap width="168" height="168" aria-label="Minimap kepulauan: chevron terang menandai posisi kamu, pin amber menandai tujuan"></canvas>
+          <div class="mg-minimap-legend" aria-hidden="true">
+            <span><i class="mg-leg-mark mg-leg-mark--you"></i>Kamu</span>
+            <span><i class="mg-leg-mark mg-leg-mark--pin"></i>Tujuan</span>
+          </div>
         </div>
         <div class="mg-touch-controls" data-mg-touch hidden>
           <div class="mg-joystick" data-mg-joy aria-label="Kendali gerak karakter">
@@ -402,23 +538,24 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         <div class="mg-cloud-curtain" data-mg-cloud-curtain hidden role="status" aria-live="polite">
           <div class="mg-cloud-wing mg-cloud-wing--left" aria-hidden="true">
             <svg class="mg-cloud-edge" viewBox="0 0 180 600" preserveAspectRatio="none">
-              <path fill="#8aa4be" d="M0,0 L86,0 C138,30 162,74 134,118 C176,154 178,216 136,258 C176,304 170,370 128,410 C172,454 168,524 126,568 L94,600 L0,600 Z"/>
-              <path fill="#bfd3e6" d="M0,0 L68,0 C114,34 132,82 106,126 C146,164 144,226 108,268 C148,314 142,376 104,416 C144,460 138,530 98,572 L72,600 L0,600 Z"/>
-              <path fill="#e3eef8" d="M0,0 L46,0 C86,40 96,92 72,134 C108,176 104,234 74,276 C112,324 106,386 70,426 C106,472 98,538 64,580 L46,600 L0,600 Z"/>
+              <path fill="#bcd4ca" d="M0,0 L96,0 C148,34 158,84 128,126 C170,166 170,228 128,268 C170,314 164,378 122,416 C166,460 160,526 118,568 L92,600 L0,600 Z"/>
+              <path fill="#eaf4ef" d="M0,0 L70,0 C112,38 124,88 100,130 C138,170 136,230 102,270 C142,318 136,378 100,418 C140,462 134,528 96,570 L70,600 L0,600 Z"/>
+              <path fill="#ffffff" d="M0,0 L44,0 C82,42 92,92 68,134 C104,178 100,234 70,276 C108,324 102,384 68,424 C104,470 96,534 64,576 L46,600 L0,600 Z"/>
             </svg>
           </div>
           <div class="mg-cloud-wing mg-cloud-wing--right" aria-hidden="true">
             <svg class="mg-cloud-edge" viewBox="0 0 180 600" preserveAspectRatio="none">
-              <path fill="#8aa4be" d="M180,0 L94,0 C42,30 18,74 46,118 C4,154 2,216 44,258 C4,304 10,370 52,410 C8,454 12,524 54,568 L86,600 L180,600 Z"/>
-              <path fill="#bfd3e6" d="M180,0 L112,0 C66,34 48,82 74,126 C34,164 36,226 72,268 C32,314 38,376 76,416 C36,460 42,530 82,572 L108,600 L180,600 Z"/>
-              <path fill="#e3eef8" d="M180,0 L134,0 C94,40 84,92 108,134 C72,176 76,234 106,276 C68,324 74,386 110,426 C74,472 82,538 116,580 L134,600 L180,600 Z"/>
+              <path fill="#bcd4ca" d="M180,0 L84,0 C32,34 22,84 52,126 C10,166 10,228 52,268 C10,314 16,378 58,416 C14,460 20,526 62,568 L88,600 L180,600 Z"/>
+              <path fill="#eaf4ef" d="M180,0 L110,0 C68,38 56,88 80,130 C42,170 44,230 78,270 C38,318 44,378 80,418 C40,462 46,528 84,570 L110,600 L180,600 Z"/>
+              <path fill="#ffffff" d="M180,0 L136,0 C98,42 88,92 112,134 C76,178 80,234 110,276 C72,324 78,384 112,424 C76,470 84,534 116,576 L134,600 L180,600 Z"/>
             </svg>
           </div>
           <div class="mg-cloud-loader" data-mg-cloud-loader>
+            <span class="mg-cloud-mark">Sapa Asia</span>
             <span class="mg-cloud-spinner" aria-hidden="true"></span>
             <strong data-mg-cloud-title>Menerapkan Pengaturan Grafis…</strong>
             <span class="mg-cloud-sub" data-mg-cloud-sub>Menyesuaikan resolusi, bayangan &amp; salju 3D</span>
-            <div class="mg-cloud-bar" aria-hidden="true">
+            <div class="mg-cloud-bar" role="progressbar" aria-label="Kemajuan menerapkan grafis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-mg-cloud-bar>
               <div class="mg-cloud-bar-fill" data-mg-cloud-fill style="width: 0%"></div>
             </div>
           </div>
@@ -430,13 +567,28 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   function updateLoadingUi({ percent = 0, loaded = 0, total = MINIGAME_PRELOAD_LIST.length, stage = 'Memuat aset 3D...' } = {}) {
     const pct = Math.max(0, Math.min(100, Math.round(percent)));
     const fill = root.querySelector('[data-mg-load-fill]');
+    const barEl = root.querySelector('[data-mg-load-bar]');
     const pctEl = root.querySelector('[data-mg-load-pct]');
     const countEl = root.querySelector('[data-mg-load-count]');
     const stageEl = root.querySelector('[data-mg-load-stage]');
     if (fill) fill.style.width = `${pct}%`;
+    if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
     if (pctEl) pctEl.textContent = `${pct}%`;
     if (countEl) countEl.textContent = `${loaded} / ${total} aset 3D`;
     if (stageEl && stage) stageEl.textContent = stage;
+  }
+
+  async function finishLoadingOverlay(loading) {
+    if (!loading) return;
+    if (reducedMotion.matches) {
+      loading.classList.remove('is-done');
+      loading.hidden = true;
+      return;
+    }
+    loading.classList.add('is-done');
+    await new Promise(resolve => window.setTimeout(resolve, 500));
+    loading.classList.remove('is-done');
+    loading.hidden = true;
   }
 
   function renderFallback2D() {
@@ -501,7 +653,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     if (pin && controller) {
       const dist = Math.max(1, Math.round(Math.hypot(pin.x - controller.pos.x, pin.z - controller.pos.z)));
       const ang = Math.atan2(pin.x - controller.pos.x, pin.z - controller.pos.z);
-      return `Pin Peta: ${dist}m · ${directionFromAngle(ang)}`;
+      return `Tujuan: ${dist}m · ${directionFromAngle(ang)}`;
     }
     const activeQ = getActiveQuest(getStore());
     if (activeQ && !activeQ.claimed && controller) {
@@ -553,35 +705,87 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     `;
   }
 
+  function objectiveSig(st) {
+    const quests = computeQuestStates(st);
+    const activeQ = getActiveQuest(st);
+    const allClaimed = quests.length > 0 && quests.every(q => q.claimed);
+    return `${allClaimed ? 'done' : (activeQ?.id || 'none')}|${activeQ?.current ?? 0}|${activeQ?.target ?? 0}|${activeQ?.claimed ? 1 : 0}|${currentZone}`;
+  }
+
+  function buildObjectiveBodyHtml(st) {
+    const quests = computeQuestStates(st);
+    const allClaimed = quests.length > 0 && quests.every(q => q.claimed);
+    const activeQ = getActiveQuest(st);
+    const taskBtn = '<button type="button" class="mg-objective-link" data-mg-open-tasks>Buka Tugas (T)</button>';
+    if (allClaimed || !activeQ) {
+      return `<p class="mg-objective-text">Semua bab selesai. Buka Tugas untuk rangkuman.</p>${taskBtn}`;
+    }
+    const status = activeQ.claimed ? 'Selesai' : `${activeQ.current}/${activeQ.target}`;
+    return `
+      <span class="mg-objective-kicker">${escapeHtml(activeQ.chapter)}<span class="mg-objective-zone" data-mg-zone-name>${escapeHtml(currentZone)}</span></span>
+      <strong class="mg-objective-title">${escapeHtml(activeQ.title)}</strong>
+      <p class="mg-objective-text">${escapeHtml(activeQ.objective)}</p>
+      <p class="mg-objective-where">${escapeHtml(activeQ.where)}</p>
+      <div class="mg-objective-foot">
+        <span class="mg-objective-radar" data-mg-radar-text>${escapeHtml(computeRadarLabel())}</span>
+        <span class="mg-objective-progress">${escapeHtml(status)}</span>
+      </div>
+      ${taskBtn}
+    `;
+  }
+
+  function toggleObjectivePanel(force = null) {
+    objectiveOpen = typeof force === 'boolean' ? force : !objectiveOpen;
+    const panel = root.querySelector('[data-mg-objective-panel]');
+    const edge = root.querySelector('.mg-objective-edge');
+    const collapse = root.querySelector('.mg-objective-collapse');
+    if (panel) panel.hidden = !objectiveOpen;
+    if (edge) {
+      edge.hidden = objectiveOpen;
+      edge.setAttribute('aria-expanded', objectiveOpen ? 'true' : 'false');
+    }
+    if (collapse) collapse.setAttribute('aria-expanded', objectiveOpen ? 'true' : 'false');
+    const activeEl = document.activeElement;
+    if (!objectiveOpen && activeEl && panel?.contains(activeEl)) edge?.focus();
+    else if (objectiveOpen && activeEl === edge) collapse?.focus();
+  }
+
+  function buildLiveBadgesHtml() {
+    const parts = [];
+    if (lanternTrialActive) {
+      parts.push(`<span class="mg-chip mg-chip--trial">Mode Festival: ${lanternTrialSeconds.toFixed(1)}d</span>`);
+    }
+    if (sparkComboLive > 0) {
+      parts.push(`<span class="mg-chip mg-chip--spark">Spark Kombo: ${sparkComboLive}/10</span>`);
+    }
+    if (activeCourier) {
+      parts.push(`<span class="mg-chip mg-chip--courier">Kurir: ${escapeHtml(activeCourier.item)}</span>`);
+    }
+    return parts.join('');
+  }
+
   function syncHudDynamicParts() {
     if (photoMode || webglFailed) return;
-    const zoneEl = root.querySelector('[data-mg-zone-name]');
-    if (zoneEl && zoneEl.textContent !== currentZone) zoneEl.textContent = currentZone;
+    const objBody = root.querySelector('[data-mg-objective-body]');
+    if (objBody) {
+      const st = getStore();
+      const sig = objectiveSig(st);
+      if (objBody.dataset.sig !== sig) {
+        objBody.dataset.sig = sig;
+        objBody.innerHTML = buildObjectiveBodyHtml(st);
+      }
+    }
 
     const radarEl = root.querySelector('[data-mg-radar-text]');
     const nextRadar = computeRadarLabel();
     if (radarEl && radarEl.textContent !== nextRadar) radarEl.textContent = nextRadar;
 
-    const questBar = root.querySelector('[data-mg-quest-tracker]');
-    if (questBar) {
-      const st = getStore();
-      const q = getActiveQuest(st);
-      if (q) {
-        const dist = controller
-          ? Math.max(1, Math.round(Math.hypot(q.targetX - controller.pos.x, q.targetZ - controller.pos.z)))
-          : 0;
-        const statusText = q.claimed
-          ? 'Semua Bab Selesai'
-          : (q.complete ? 'Siap Klaim XP!' : `${q.current}/${q.target} · ${dist}m`);
-        const sig = `${q.id}|${statusText}`;
-        if (questBar.dataset.sig !== sig) {
-          questBar.dataset.sig = sig;
-          questBar.innerHTML = `
-            <span class="mg-qt-kicker">${escapeHtml(q.chapter)} · ${escapeHtml(statusText)}</span>
-            <strong>${escapeHtml(q.title)}</strong>
-          `;
-        }
-      }
+    const lockedNow = Boolean(document.pointerLockElement);
+    const stageEl = root.querySelector('[data-mg-stage]');
+    if (stageEl) stageEl.classList.toggle('is-pointer-locked', lockedNow);
+    const lockHint = root.querySelector('[data-mg-lock-hint]');
+    if (lockHint) {
+      lockHint.hidden = !(pointerLockAvailable && !lockedNow && isPlayState() && !isTouchDevice() && !photoMode);
     }
 
     const promptSlot = root.querySelector('[data-mg-prompt-slot]');
@@ -602,24 +806,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       }
     }
 
-    const liveBadges = root.querySelector('[data-mg-live-badges]');
-    if (liveBadges) {
-      const parts = [];
-      if (lanternTrialActive) {
-        parts.push(`<span class="mg-chip mg-chip--trial">Mode Festival: ${lanternTrialSeconds.toFixed(1)}d</span>`);
-      }
-      if (sparkComboLive > 0) {
-        parts.push(`<span class="mg-chip mg-chip--spark">Spark Kombo: ${sparkComboLive}/10</span>`);
-      }
-      if (activeCourier) {
-        parts.push(`<span class="mg-chip mg-chip--courier">Kurir: ${escapeHtml(activeCourier.item)}</span>`);
-      }
-      const nextHtml = parts.join('');
-      if (liveBadges.dataset.sig !== nextHtml) {
-        liveBadges.dataset.sig = nextHtml;
-        liveBadges.innerHTML = nextHtml;
-      }
-    }
   }
 
   function syncCanvasFilter() {
@@ -682,51 +868,57 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
 
     const readyQuestCount = computeQuestStates(store).filter(q => q.complete && !q.claimed).length
       + computeAchievementStates(store).filter(a => a.unlocked && !a.claimed).length;
-    const weatherLbl = store.weatherMode === 'cerah' ? 'Cerah' : (store.weatherMode === 'lampion' ? 'Lampion' : 'Salju');
+    const weatherLbl = WEATHER_THEMES[store.weatherMode]?.label || 'Berawan';
     const skyLbl = store.skyMood === 'senja' ? 'Senja' : (store.skyMood === 'malam' ? 'Malam' : 'Pagi');
+    const snowDisabled = store.weatherMode === 'cerah';
 
     hud.innerHTML = `
       <div class="mg-hud-top">
         <div class="mg-hud-left">
-          <button type="button" class="mg-back-btn" data-mg-exit aria-label="Kembali ke dashboard">
-            ${SVG_BACK}
-            <span>Kembali</span>
-          </button>
-          <div class="mg-hud-left-stack">
-            <div class="mg-zone-card">
-              <div class="mg-zone-title">
-                <span class="mg-zone-icon">${SVG_COMPASS}</span>
-                <div>
-                  <span class="mg-zone-kicker">Kepulauan Festival 2x · 6 Rumah Terbuka</span>
-                  <strong data-mg-zone-name>${escapeHtml(currentZone)}</strong>
-                </div>
-              </div>
-              <div class="mg-stat-chips">
-                <span class="mg-chip">${SVG_LANTERN} ${store.litLanterns.length}/${TOTAL_LANTERNS}</span>
-                <span class="mg-chip">${SVG_ARTIFACT} ${store.foundArtifacts.length}/${TOTAL_ARTIFACTS}</span>
-                <span class="mg-chip mg-chip--xp">+${store.totalXp} XP</span>
-                <span class="mg-live-badges" data-mg-live-badges></span>
-              </div>
-            </div>
-            <button type="button" class="mg-quest-tracker" data-mg-open-tasks data-mg-quest-tracker title="Buka Tugas & Prestasi (T)"></button>
+          <div class="mg-hud-round-stack">
+            <button type="button" class="mg-round-hud-btn" data-mg-exit aria-label="Kembali ke dashboard" title="Kembali">
+              ${SVG_BACK}
+            </button>
+            <button type="button" class="mg-round-hud-btn" data-mg-open-pause aria-label="Buka Pengaturan (Esc)" title="Pengaturan (Esc)">
+              ${SVG_GEAR}
+              <span class="mg-round-kbd" aria-hidden="true">Esc</span>
+            </button>
+            <button type="button" class="mg-round-hud-btn" data-mg-open-chars aria-label="Ganti karakter dan aksesori 3D" title="Karakter">
+              ${SVG_USER}
+            </button>
           </div>
+          <div class="mg-objective-panel" data-mg-objective-panel ${objectiveOpen ? '' : 'hidden'}>
+            <div class="mg-objective-head">
+              <span class="mg-objective-label">${SVG_COMPASS}<span>Objektif</span></span>
+              <button type="button" class="mg-objective-collapse" data-mg-toggle-objective aria-expanded="${objectiveOpen ? 'true' : 'false'}" aria-controls="mg-objective-body" aria-label="Tutup panel objektif">
+                ${SVG_CHEVRON}
+              </button>
+            </div>
+            <div class="mg-objective-body" id="mg-objective-body" data-mg-objective-body data-sig="${escapeHtml(objectiveSig(store))}">
+              ${buildObjectiveBodyHtml(store)}
+            </div>
+          </div>
+          <button type="button" class="mg-objective-edge" data-mg-toggle-objective aria-expanded="false" aria-controls="mg-objective-body" aria-label="Buka panel objektif (Tab)" ${objectiveOpen ? 'hidden' : ''}>
+            ${SVG_TASKS}
+            <kbd>Tab</kbd>
+          </button>
         </div>
 
         <div class="mg-hud-dock" role="toolbar" aria-label="Menu cepat Pulau Festival">
           <div class="mg-ambience-wrap">
-            <button type="button" class="mg-dock-btn ${ambienceOpen ? 'is-open' : ''}" data-mg-toggle-ambience aria-expanded="${ambienceOpen ? 'true' : 'false'}" aria-label="Atur cuaca dan waktu pulau">
+            <button type="button" class="mg-dock-btn ${ambienceOpen ? 'is-open' : ''}" data-mg-toggle-ambience aria-expanded="${ambienceOpen ? 'true' : 'false'}" aria-label="Atur suasana awan, waktu, dan salju">
               ${SVG_AMBIENCE}
-              <span>${weatherLbl} · ${skyLbl}</span>
+              <span>Suasana · ${escapeHtml(weatherLbl)}, ${skyLbl}</span>
               ${SVG_CHEVRON}
             </button>
             ${ambienceOpen ? `
-              <div class="mg-ambience-pop" role="dialog" aria-label="Suasana cuaca dan waktu">
+              <div class="mg-ambience-pop" role="dialog" aria-label="Suasana awan, waktu, dan salju">
                 <div class="mg-amb-row">
-                  <span class="mg-amb-lbl">Cuaca</span>
-                  <div class="mg-amb-seg" role="group" aria-label="Pilih cuaca">
+                  <span class="mg-amb-lbl">Awan</span>
+                  <div class="mg-amb-seg" role="group" aria-label="Pilih lapisan awan">
                     ${Object.values(WEATHER_THEMES).map(w => `
                       <button type="button" class="mg-amb-opt ${store.weatherMode === w.id ? 'is-active' : ''}" data-mg-weather="${w.id}">
-                        ${w.id === 'salju' ? 'Salju' : (w.id === 'cerah' ? 'Cerah' : 'Lampion')}
+                        ${escapeHtml(w.label)}
                       </button>
                     `).join('')}
                   </div>
@@ -741,6 +933,13 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
                     `).join('')}
                   </div>
                 </div>
+                <div class="mg-amb-row">
+                  <span class="mg-amb-lbl">Salju</span>
+                  <button type="button" class="mg-amb-opt ${store.snowEnabled && !snowDisabled ? 'is-active' : ''}" data-mg-snow-toggle aria-pressed="${store.snowEnabled ? 'true' : 'false'}" ${snowDisabled ? 'disabled' : ''}>
+                    ${store.snowEnabled ? 'Aktif' : 'Mati'}
+                  </button>
+                  ${snowDisabled ? '<span class="mg-amb-note">Tersedia saat Berawan</span>' : ''}
+                </div>
               </div>
             ` : ''}
           </div>
@@ -752,21 +951,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
             <span>Tugas</span>
             ${readyQuestCount > 0 ? `<em class="mg-dock-badge">${readyQuestCount}</em>` : '<kbd>T</kbd>'}
           </button>
-
-          <button type="button" class="mg-dock-btn" data-mg-open-chars aria-label="Ganti karakter dan aksesori 3D">
-            ${SVG_USER}
-            <span>Karakter</span>
-          </button>
-
-          <button type="button" class="mg-dock-btn" data-mg-toggle-menu aria-label="Buka Peta 2D Fullscreen">
-            ${SVG_MAP}
-            <span>Peta</span>
-            <kbd>M</kbd>
-          </button>
-
-          <button type="button" class="mg-dock-btn mg-dock-btn--icon" data-mg-open-pause aria-label="Pengaturan" title="Pengaturan (Esc)">
-            ${SVG_GEAR}
-          </button>
         </div>
       </div>
 
@@ -775,20 +959,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       </div>
 
       <div class="mg-hud-bottom">
-        <div class="mg-radar-pill">
-          <span class="mg-radar-dot" aria-hidden="true"></span>
-          <span data-mg-radar-text>${escapeHtml(computeRadarLabel())}</span>
-        </div>
         <div class="mg-prompt-slot" data-mg-prompt-slot data-item-key="${nearestItem && !activeModal && !menuOpen && !pauseOpen ? escapeHtml(nearestItem.id) : ''}">
           ${buildPromptHtml()}
         </div>
-        <div class="mg-controls-hint" aria-hidden="true">
-          <span><kbd>WASD</kbd> Jalan / Renang</span>
-          <span><kbd>Spasi</kbd> Lompat / Terbang</span>
-          <span><kbd>E</kbd> Interaksi / Duduk</span>
-          <span><kbd>T</kbd> Tugas</span>
-          <span><kbd>M</kbd> Peta 2D</span>
-        </div>
+        <div class="mg-lock-hint" data-mg-lock-hint hidden>Klik dunia untuk lanjut</div>
       </div>
     `;
     syncHudDynamicParts();
@@ -820,8 +994,54 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     activeModal = modalData;
     menuOpen = false;
     pauseOpen = false;
+    releasePointerLock();
     controller?.setLocked(true);
     if (cameraOverride) controller?.setCameraOverride(cameraOverride);
+    renderModalLayer();
+    renderHudOverlay();
+  }
+
+  function openExitConfirm(trigger = null) {
+    exitTriggerEl = trigger || document.activeElement;
+    openModal({ type: 'confirm-exit' });
+    root.querySelector('[data-mg-confirm-stay]')?.focus();
+  }
+
+  function cancelExitConfirm({ relock = false } = {}) {
+    if (activeModal?.type !== 'confirm-exit') return;
+    const trigger = exitTriggerEl;
+    exitTriggerEl = null;
+    closeModal();
+    if (trigger && trigger.isConnected) trigger.focus?.();
+    else blurHudFocus();
+    if (relock) requestPointerLock();
+  }
+
+  function confirmExitToDashboard() {
+    exitTriggerEl = null;
+    activeModal = null;
+    releasePointerLock();
+    onExit?.();
+  }
+
+  function toggleFullMap(nextOpen = !menuOpen) {
+    const opening = Boolean(nextOpen);
+    setCharacterShowcase(false);
+    clearMovementInputs();
+    ambienceOpen = false;
+    mapSelectedPoi = null;
+    if (opening) {
+      activeModal = null;
+      mapFastTravelOpen = false;
+      releasePointerLock();
+      pauseOpen = false;
+      menuOpen = true;
+      controller?.setLocked(true);
+    } else {
+      menuOpen = false;
+      controller?.setLocked(false);
+      requestPointerLock();
+    }
     renderModalLayer();
     renderHudOverlay();
   }
@@ -840,6 +1060,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     pendingGraphics = null;
     controller?.setLocked(false);
     controller?.setCameraOverride(null);
+    blurHudFocus();
     world?.kitchenStall?.setBowlLayers([], false);
     world?.souvenirKiosk?.setTrayCoins(0);
     renderModalLayer();
@@ -862,23 +1083,33 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   async function applyGraphicsWithCloudTransition(nextGfx) {
     if (applyingGraphics || !nextGfx) return;
     applyingGraphics = true;
+    clearMovementInputs();
+    releasePointerLock();
+    const applyBtn = root.querySelector('[data-mg-gfx-apply]');
+    if (applyBtn) {
+      applyBtn.disabled = true;
+      applyBtn.setAttribute('aria-busy', 'true');
+    }
     const curtain = root.querySelector('[data-mg-cloud-curtain]');
     const fill = root.querySelector('[data-mg-cloud-fill]');
+    const bar = root.querySelector('[data-mg-cloud-bar]');
     const titleEl = root.querySelector('[data-mg-cloud-title]');
     const subEl = root.querySelector('[data-mg-cloud-sub]');
     const wait = ms => new Promise(resolve => window.setTimeout(resolve, reducedMotion.matches ? Math.min(40, ms) : ms));
-
     const setStep = (pct, title, sub) => {
       if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute('aria-valuenow', String(pct));
       if (titleEl && title) titleEl.textContent = title;
       if (subEl && sub) subEl.textContent = sub;
     };
+    const previousGfx = { ...getStore().graphics };
+    let applied = null;
 
     try {
       if (curtain) {
         curtain.hidden = false;
         curtain.classList.remove('is-opening', 'is-loading');
-        setStep(12, 'Menerapkan Pengaturan Grafis…', 'Menutup layar dengan awan salju…');
+        setStep(12, 'Menerapkan Pengaturan Grafis...', 'Menutup layar dengan awan...');
         // Force layout reflow so left & right cloud wings animate smoothly inward
         void curtain.offsetWidth;
         curtain.classList.add('is-closed');
@@ -887,17 +1118,16 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       if (!active) return;
 
       if (curtain) curtain.classList.add('is-loading');
-      setStep(42, 'Memuat Ulang Kualitas Grafis…', 'Menyesuaikan resolusi, bayangan & jarak pandang…');
+      setStep(42, 'Memuat Ulang Kualitas Grafis...', 'Menyesuaikan resolusi, bayangan & jarak pandang...');
       await wait(240);
       if (!active) return;
 
-      // Save & apply graphics while clouds completely veil the screen
-      const st = getStore();
-      st.graphics = { ...nextGfx, version: 2 };
-      const saved = persistStore(st);
+      const nextGraphics = { ...nextGfx, version: 2 };
+      world?.applyGraphicsSettings(nextGraphics);
+      applied = nextGraphics;
+      const saved = persistStore({ ...getStore(), graphics: nextGraphics });
       pendingGraphics = { ...saved.graphics };
-      world?.applyGraphicsSettings(saved.graphics);
-      setStep(78, 'Menyiapkan Dunia 3D…', 'Merender ulang salju, rumput 3D & culling belakang layar…');
+      setStep(78, 'Menyiapkan Dunia 3D...', 'Merender ulang rumput 3D, bayangan & culling layar...');
       await wait(220);
       if (!active) return;
 
@@ -908,7 +1138,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         await new Promise(resolve => requestAnimationFrame(resolve));
         world.renderer.render(world.scene, world.camera);
       }
-      setStep(100, 'Grafis Siap!', 'Membuka kembali Pulau Festival 3D…');
+      setStep(100, 'Grafis Siap!', 'Membuka kembali Pulau Festival 3D...');
       renderModalLayer();
       await wait(240);
       if (!active) return;
@@ -919,18 +1149,27 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       }
       sfx.playChime();
       await wait(480);
-      if (curtain) {
-        curtain.classList.remove('is-opening');
-        curtain.hidden = true;
-      }
       const presetLabel = GRAPHICS_PRESETS[saved.graphics.preset]?.label || 'Kustom';
       showToast(`Pengaturan grafis diterapkan (${presetLabel})`, 3000);
+    } catch (error) {
+      console.warn('[minigame] Gagal menerapkan pengaturan grafis', error);
+      if (applied) {
+        try {
+          world?.applyGraphicsSettings(previousGfx);
+          persistStore({ ...getStore(), graphics: previousGfx });
+          pendingGraphics = { ...previousGfx };
+        } catch (rollbackError) {
+          console.warn('[minigame] Gagal mengembalikan grafis lama', rollbackError);
+        }
+      }
+      showToast('Pengaturan grafis gagal diterapkan. Pengaturan lama dipertahankan.', 3600);
     } finally {
       applyingGraphics = false;
-      if (curtain && !active) {
+      if (curtain) {
         curtain.classList.remove('is-closed', 'is-loading', 'is-opening');
         curtain.hidden = true;
       }
+      renderModalLayer();
     }
   }
 
@@ -1152,10 +1391,12 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
             <div><kbd>Shift</kbd><span>Lari cepat / Renang cepat</span></div>
             <div><kbd>Spasi</kbd><span>Lompat / Tahan di udara untuk Terbang Katapel</span></div>
             <div><kbd>E</kbd><span>Interaksi NPC, Katapel, Lentera, Kedai &amp; Duduk di Kursi</span></div>
-            <div><kbd>Klik Kanan</kbd><span>Tahan &amp; geser untuk memutar kamera 360°</span></div>
+            <div><kbd>Mouse</kbd><span>Gerakkan mouse untuk memutar kamera; kursor terkunci saat bermain</span></div>
+            <div><kbd>Klik</kbd><span>Kunci kursor setelah menutup menu</span></div>
+            <div><kbd>Tab</kbd><span>Buka / tutup panel objektif</span></div>
             <div><kbd>T</kbd><span>Buka Menu Tugas &amp; Prestasi</span></div>
-            <div><kbd>M</kbd><span>Buka Peta 2D Fullscreen &amp; Lompat Cepat</span></div>
-            <div><kbd>Esc</kbd><span>Buka / Tutup Pengaturan (game tetap lanjut)</span></div>
+            <div><kbd>M</kbd><span>Peta 2D lengkap dan pasang tujuan</span></div>
+            <div><kbd>Esc</kbd><span>Buka / tutup Pengaturan; kursor muncul</span></div>
           </div>
           <button type="button" class="mg-pause-pill mg-pause-pill--primary" data-mg-close>Tutup</button>
         </div>
@@ -1306,12 +1547,12 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       }
       const pt = map2DApi.toWorld(px, py);
       const cur = minimap?.getPin?.();
-      if (cur && Math.hypot(cur.x - pt.x, cur.z - pt.z) < 26) {
+      if (isPinRemoval(cur, pt)) {
         minimap?.setPin?.(null);
-        showToast('Pin peta dihapus.', 2000);
+        showToast('Tujuan dihapus.', 2000);
       } else {
-        minimap?.setPin?.({ x: pt.x, z: pt.z, label: 'Pin Peta' });
-        showToast(`Pin dipasang di (${Math.round(pt.x)}, ${Math.round(pt.z)})`, 2200);
+        minimap?.setPin?.({ x: pt.x, z: pt.z, label: 'Tujuan' });
+        showToast(`Tujuan dipasang di (${Math.round(pt.x)}, ${Math.round(pt.z)})`, 2200);
       }
       sfx.playClick();
       paintFullMap2D();
@@ -1339,13 +1580,14 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     if (!layer) return;
     if (!activeModal && !menuOpen && !pauseOpen) {
       layer.hidden = true;
-      layer.classList.remove('is-drawer', 'is-char-select', 'is-full-map');
+      layer.classList.remove('is-drawer', 'is-char-select', 'is-full-map', 'is-center');
       layer.innerHTML = '';
       if (mapBox && !photoMode && !webglFailed) mapBox.hidden = false;
       return;
     }
     const isCharSelect = pauseOpen && pauseView === 'character';
     layer.hidden = false;
+    layer.classList.remove('is-center');
     layer.classList.toggle('is-drawer', pauseOpen && !isCharSelect);
     layer.classList.toggle('is-char-select', isCharSelect);
     layer.classList.toggle('is-full-map', menuOpen);
@@ -1443,8 +1685,28 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       return;
     }
 
+    if (activeModal.type === 'confirm-exit') {
+      layer.classList.add('is-center');
+      layer.innerHTML = `
+        <div class="mg-sheet mg-sheet--center mg-confirm-exit" role="dialog" aria-modal="true" aria-labelledby="mg-confirm-title">
+          <div class="mg-sheet-head">
+            <div>
+              <span class="mg-kicker">Pulau Festival 3D</span>
+              <h2 id="mg-confirm-title">Yakin kembali?</h2>
+            </div>
+          </div>
+          <p class="mg-copy">Progres tersimpan otomatis di perangkat ini. Kamu akan keluar dari Pulau Festival 3D.</p>
+          <div class="mg-sheet-foot">
+            <button type="button" class="mg-btn mg-btn--ghost" data-mg-confirm-leave>Kembali ke Dashboard</button>
+            <button type="button" class="mg-btn mg-btn--primary" data-mg-confirm-stay>Tetap di Pulau</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
     if (activeModal.type === 'tasks') {
-      layer.innerHTML = renderTasksAchievementsModal(getStore(), activeModal.tab || 'quests', activeModal.selectedQuestId || null);
+      layer.innerHTML = renderTasksAchievementsModal(getStore(), activeModal.tab || 'quests', activeModal.selectedQuestId || null, buildLiveBadgesHtml());
       return;
     }
 
@@ -1812,6 +2074,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       if (controller?.isSeated?.()) {
         controller.standUp();
       } else {
+        clearMovementInputs();
         controller?.sitOn?.(item);
         const st = getStore();
         if (!st.satOnChair) {
@@ -1932,6 +2195,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
 
   function handleRootClick(event) {
     music.unlockAndPlay();
+    if (activeModal?.type === 'confirm-exit' && event.target?.matches?.('[data-mg-modal]')) {
+      cancelExitConfirm();
+      return;
+    }
     if (ambienceOpen && !event.target.closest('.mg-ambience-wrap')) {
       ambienceOpen = false;
       renderHudOverlay();
@@ -1945,11 +2212,34 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       renderHudOverlay();
       return;
     }
-    if (btn.matches('[data-mg-exit]')) {
-      onExit?.();
+    if (btn.matches('[data-mg-toggle-objective]')) {
+      toggleObjectivePanel();
+      sfx.playClick();
       return;
     }
-    if (btn.matches('[data-mg-close]')) { closeModal(); return; }
+    if (btn.matches('[data-mg-minimap-open]')) {
+      sfx.playClick();
+      toggleFullMap(true);
+      return;
+    }
+    if (btn.matches('[data-mg-exit]')) {
+      openExitConfirm(btn);
+      return;
+    }
+    if (btn.matches('[data-mg-confirm-stay]')) {
+      cancelExitConfirm({ relock: true });
+      return;
+    }
+    if (btn.matches('[data-mg-confirm-leave]')) {
+      sfx.playClick();
+      confirmExitToDashboard();
+      return;
+    }
+    if (btn.matches('[data-mg-close]')) {
+      closeModal();
+      requestPointerLock();
+      return;
+    }
     if (btn.matches('[data-mg-stand-up]')) {
       controller?.standUp?.();
       sfx.playClick();
@@ -1966,14 +2256,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           force: true,
         });
       }
-      return;
-    }
-    if (btn.matches('[data-mg-toggle-music]')) {
-      const st = getStore();
-      st.musicEnabled = !st.musicEnabled;
-      persistStore(st);
-      music.setEnabled(st.musicEnabled);
-      renderHudOverlay();
       return;
     }
     if (btn.matches('[data-mg-open-tasks]')) {
@@ -2147,13 +2429,17 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       return;
     }
     if (btn.matches('[data-mg-open-chars]')) {
-      if (activeModal) closeModal();
+      if (activeModal) activeModal = null;
       ambienceOpen = false;
       menuOpen = false;
       const nextOpen = !(pauseOpen && pauseView === 'character');
       pauseOpen = nextOpen;
       pauseView = 'character';
-      if (nextOpen) charLockerTab = 'character';
+      if (nextOpen) {
+        charLockerTab = 'character';
+        clearMovementInputs();
+        releasePointerLock();
+      }
       setCharacterShowcase(nextOpen);
       if (!nextOpen) {
         controller?.setLocked(false);
@@ -2161,19 +2447,18 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       }
       sfx.playClick();
       renderModalLayer();
+      if (!nextOpen) requestPointerLock();
       return;
     }
     if (btn.matches('[data-mg-open-pause]')) {
-      if (activeModal) closeModal();
-      ambienceOpen = false;
-      setCharacterShowcase(false);
-      menuOpen = false;
-      pauseOpen = !(pauseOpen && pauseView === 'main');
-      pauseView = 'main';
-      controller?.setLocked(false);
+      const closingPause = pauseOpen && pauseView === 'main';
       sfx.playClick();
-      renderModalLayer();
-      renderHudOverlay();
+      if (closingPause) {
+        closeModal();
+        requestPointerLock();
+      } else {
+        openPause('main');
+      }
       return;
     }
     if (btn.matches('[data-mg-pause-view]')) {
@@ -2186,7 +2471,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       const enteringChar = pauseView === 'character';
       setCharacterShowcase(enteringChar);
       if (!enteringChar) {
-        controller?.setLocked(false);
+        controller?.setLocked(true);
         renderHudOverlay();
       }
       sfx.playClick();
@@ -2209,6 +2494,8 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       return;
     }
     if (btn.matches('[data-mg-enter-photo]')) {
+      clearMovementInputs();
+      releasePointerLock();
       setCharacterShowcase(false);
       pauseOpen = false;
       menuOpen = false;
@@ -2227,6 +2514,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       const touchBox = root.querySelector('[data-mg-touch]');
       if (touchBox) touchBox.hidden = false;
       renderHudOverlay();
+      requestPointerLock();
       return;
     }
     if (btn.matches('[data-mg-photo-pose]')) {
@@ -2331,47 +2619,56 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       return;
     }
     if (btn.matches('[data-mg-gfx-apply]')) {
-      if (pendingGraphics && hasPendingGraphicsChanges(getStore().graphics, pendingGraphics)) {
+      if (pendingGraphics && !applyingGraphics && hasPendingGraphicsChanges(getStore().graphics, pendingGraphics)) {
+        btn.disabled = true;
+        btn.setAttribute('aria-busy', 'true');
         sfx.playClick();
         void applyGraphicsWithCloudTransition(pendingGraphics);
       }
       return;
     }
     if (btn.matches('[data-mg-toggle-menu]')) {
-      setCharacterShowcase(false);
-      clearMovementInputs();
-      ambienceOpen = false;
-      mapSelectedPoi = null;
-      if (activeModal) closeModal();
-      pauseOpen = false;
-      menuOpen = !menuOpen;
-      controller?.setLocked(menuOpen);
       sfx.playClick();
-      renderModalLayer();
-      renderHudOverlay();
+      toggleFullMap();
       return;
     }
     if (btn.matches('[data-mg-interact]')) { triggerInteraction(nearestItem); return; }
     if (btn.matches('[data-mg-weather]')) {
-      const mode = btn.dataset.mgWeather || 'salju';
+      const mode = btn.dataset.mgWeather === 'cerah' ? 'cerah' : 'berawan';
       const st = getStore();
       st.weatherMode = mode;
       persistStore(st);
-      world?.setWeatherMode?.(mode);
-      music.setNightMode(mode === 'lampion' || st.skyMood === 'malam');
+      world?.applyAtmosphere?.({ weatherMode: st.weatherMode, skyMood: st.skyMood, snowEnabled: st.snowEnabled });
       sfx.playClick();
       renderHudOverlay();
-      showToast(`Tema atmosfer diubah: ${WEATHER_THEMES[mode]?.label || mode}`, 2600);
+      showToast(`Awan diubah: ${WEATHER_THEMES[mode]?.label || mode}`, 2400);
       return;
     }
     if (btn.matches('[data-mg-sky]')) {
-      const mood = btn.dataset.mgSky;
+      const rawMood = btn.dataset.mgSky;
+      const mood = ['pagi', 'senja', 'malam'].includes(rawMood) ? rawMood : 'pagi';
       const st = getStore();
       st.skyMood = mood;
       persistStore(st);
-      world?.setSkyMood(mood);
-      music.setNightMode(mood === 'malam' || st.weatherMode === 'lampion');
+      world?.applyAtmosphere?.({ weatherMode: st.weatherMode, skyMood: st.skyMood, snowEnabled: st.snowEnabled });
+      music.setNightMode(mood === 'malam');
+      sfx.playClick();
       renderHudOverlay();
+      if (!photoMode) showToast(`Waktu diubah: ${mood === 'senja' ? 'Senja' : (mood === 'malam' ? 'Malam' : 'Pagi')}`, 2200);
+      return;
+    }
+    if (btn.matches('[data-mg-snow-toggle]')) {
+      const st = getStore();
+      if (st.weatherMode === 'cerah') {
+        showToast('Salju tersedia saat cuaca Berawan.', 2400);
+        return;
+      }
+      st.snowEnabled = !st.snowEnabled;
+      persistStore(st);
+      world?.applyAtmosphere?.({ weatherMode: st.weatherMode, skyMood: st.skyMood, snowEnabled: st.snowEnabled });
+      sfx.playClick();
+      renderHudOverlay();
+      showToast(st.snowEnabled ? 'Salju diaktifkan.' : 'Salju dimatikan.', 2000);
       return;
     }
     if (btn.matches('[data-mg-character]')) {
@@ -2418,6 +2715,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       lanternTrialActive = !lanternTrialActive;
       lanternTrialSeconds = 0;
       closeModal();
+      requestPointerLock();
       sfx.playChime();
       showToast(lanternTrialActive ? 'Mode Festival Time Trial dimulai! Nyalakan seluruh 10 lentera secepat mungkin!' : 'Time Trial dihentikan.', 3800);
       syncHudDynamicParts();
@@ -2452,6 +2750,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       if (target) {
         controller?.teleport(target.x, target.z, target.yaw);
         closeModal();
+        requestPointerLock();
         showToast(`Meluncur ke ${target.label}`);
       }
       return;
@@ -2472,7 +2771,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       const ctxOverlay = root.querySelector('[data-mg-ctx-lost]');
       if (ctxOverlay) ctxOverlay.hidden = true;
       destroy3D();
-      mount3D();
+      render();
       return;
     }
     if (btn.matches('[data-mg-open-fallback]')) {
@@ -2852,6 +3151,13 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
 
   function syncKeyboardInput() {
     if (!controller) return;
+    if (!isPlayState()) {
+      controller.moveInput.x = 0;
+      controller.moveInput.z = 0;
+      controller.moveInput.sprint = false;
+      controller.moveInput.jumpHeld = false;
+      return;
+    }
     let mx = joyState.dx;
     let mz = joyState.dy;
     if (keysDown.has('KeyW') || keysDown.has('ArrowUp')) mz -= 1;
@@ -2867,12 +3173,21 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   function onKeyDown(event) {
     if (!active) return;
     music.unlockAndPlay();
-    const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const activeEl = document.activeElement;
+    const tag = activeEl?.tagName;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(activeEl?.isContentEditable);
 
     if (event.code === 'Escape') {
+      if (performance.now() - lockLostAt < 250) return;
+      if (document.pointerLockElement) return;
+      if (typing) {
+        activeEl.blur?.();
+        return;
+      }
       event.preventDefault();
-      if (ambienceOpen) {
+      if (activeModal?.type === 'confirm-exit') {
+        cancelExitConfirm();
+      } else if (ambienceOpen) {
         ambienceOpen = false;
         renderHudOverlay();
       } else if (photoMode) {
@@ -2884,30 +3199,39 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       } else if (activeModal || menuOpen || pauseOpen) {
         closeModal();
       } else {
-        pauseOpen = true;
-        pauseView = 'main';
-        controller?.setLocked(false);
-        renderModalLayer();
+        openPause('main');
       }
       return;
     }
-    if (event.code === 'KeyM' && !activeModal && !photoMode) {
+    if (typing) return;
+
+    if (activeModal?.type === 'confirm-exit' && event.code === 'Tab') {
+      const focusables = [...root.querySelectorAll('[data-mg-confirm-leave], [data-mg-confirm-stay]')];
+      if (focusables.length) {
+        event.preventDefault();
+        const idx = focusables.indexOf(document.activeElement);
+        const next = event.shiftKey
+          ? (idx <= 0 ? focusables.length - 1 : idx - 1)
+          : (idx === -1 || idx === focusables.length - 1 ? 0 : idx + 1);
+        focusables[next].focus();
+      }
+      return;
+    }
+    if (event.code === 'Tab' && isPlayState()) {
       event.preventDefault();
-      setCharacterShowcase(false);
-      clearMovementInputs();
-      ambienceOpen = false;
-      mapSelectedPoi = null;
-      pauseOpen = false;
-      menuOpen = !menuOpen;
-      controller?.setLocked(menuOpen);
-      renderModalLayer();
-      renderHudOverlay();
+      toggleObjectivePanel();
+      return;
+    }
+    if (event.code === 'KeyM' && !photoMode && (isPlayState() || menuOpen)) {
+      event.preventDefault();
+      toggleFullMap();
       return;
     }
     if (event.code === 'KeyT' && !photoMode) {
       event.preventDefault();
       if (activeModal?.type === 'tasks') {
         closeModal();
+        requestPointerLock();
       } else {
         openModal({ type: 'tasks', tab: 'quests' });
       }
@@ -2927,15 +3251,15 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         return;
       }
     }
-    if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight'].includes(event.code)) {
-      if (!activeModal && !menuOpen && event.code !== 'ShiftLeft' && event.code !== 'ShiftRight') event.preventDefault();
-      if (!activeModal && !menuOpen) keysDown.add(event.code);
-      if (event.code === 'Space' && !event.repeat && !activeModal && !menuOpen) {
-        controller?.triggerJump();
-      }
+    if (shouldAcceptMovementKey(event.code, { playState: isPlayState(), repeat: event.repeat })) {
+      if (event.code !== 'ShiftLeft' && event.code !== 'ShiftRight') event.preventDefault();
+      keysDown.add(event.code);
+      if (event.code === 'Space') controller?.triggerJump();
+      return;
     }
-    if (event.code === 'KeyQ') keysDown.add('KeyQ');
-    if (event.code === 'KeyZ') keysDown.add('KeyZ');
+    if (isPlayState() && !event.repeat && (event.code === 'KeyQ' || event.code === 'KeyZ')) {
+      keysDown.add(event.code);
+    }
   }
 
   function onKeyUp(event) {
@@ -2944,11 +3268,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
 
   function bindCanvasDrag(canvas) {
     canvas?.addEventListener('contextmenu', e => {
-      e.preventDefault();
-      keysDown.delete('KeyW');
-      keysDown.delete('KeyA');
-      keysDown.delete('KeyS');
-      keysDown.delete('KeyD');
+      if (isPlayState() || photoMode) e.preventDefault();
     });
     canvas?.addEventListener('pointerdown', e => {
       // 3D Souvenir Kiosk shelf raycasting when Shop modal is open
@@ -2971,8 +3291,15 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         }
       }
       if (activeModal || menuOpen) return;
-      if (e.pointerType === 'mouse' && !photoMode && !pauseOpen && e.button !== 2) return;
-      if (e.pointerType === 'mouse' && pauseOpen && e.button !== 0 && e.button !== 2) return;
+      if (e.pointerType === 'mouse' && !photoMode && !pauseOpen) {
+        if (pointerLockAvailable && !isTouchDevice()) {
+          if (e.button === 0) requestPointerLock();
+          return;
+        }
+        if (e.button !== 2) return;
+      } else if (e.pointerType === 'mouse' && pauseOpen && e.button !== 0 && e.button !== 2) {
+        return;
+      }
       e.preventDefault();
       dragCam.pointerId = e.pointerId;
       dragCam.lastX = e.clientX;
@@ -3067,8 +3394,8 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     if (boundaryToastCooldown > 0) boundaryToastCooldown = Math.max(0, boundaryToastCooldown - dt);
     if (lanternTrialActive) lanternTrialSeconds += dt;
 
-    if (keysDown.has('KeyQ')) controller.orbitBy(dt * 1.9);
-    if (keysDown.has('KeyZ')) controller.orbitBy(-dt * 1.9);
+    if (isPlayState() && keysDown.has('KeyQ')) controller.orbitBy(dt * 1.9);
+    if (isPlayState() && keysDown.has('KeyZ')) controller.orbitBy(-dt * 1.9);
 
     syncKeyboardInput();
     controller.step(dt, elapsed);
@@ -3151,6 +3478,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const epoch = ++mountEpoch;
     loading3D = true;
     contextLost = false;
+    preloadFailures = 0;
     if (fb) fb.hidden = true;
     if (hud) hud.hidden = true;
     if (loading) loading.hidden = false;
@@ -3161,6 +3489,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         isCancelled: () => epoch !== mountEpoch || !active,
         onProgress: info => {
           if (epoch !== mountEpoch || !active) return;
+          preloadFailures = Number(info.failed) || 0;
           updateLoadingUi({
             percent: Math.min(92, Math.round(info.percent * 0.92)),
             loaded: info.loaded,
@@ -3183,6 +3512,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         foundArtifactIds: store.foundArtifacts,
         skyMood: store.skyMood,
         weatherMode: store.weatherMode,
+        snowEnabled: store.snowEnabled,
         graphics: store.graphics,
         onContextLost: () => {
           contextLost = true;
@@ -3296,9 +3626,14 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           canvas: mapCanvas,
           onSetPin: pin => {
             sfx.playClick();
-            showToast(pin ? 'Pin tujuan dipasang di minimap!' : 'Pin minimap dihapus.', 2200);
+            if (pin) showToast(`Tujuan dipasang di (${Math.round(pin.x)}, ${Math.round(pin.z)})`, 2200);
+            else showToast('Tujuan dihapus.', 2000);
             syncHudDynamicParts();
           },
+          onOpenMap: () => {
+            if (!menuOpen && isPlayState()) toggleFullMap(true);
+          },
+          isLocked: () => Boolean(document.pointerLockElement),
         });
       }
       controller.step(0.016, 0);
@@ -3335,8 +3670,12 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         return;
       }
       loading3D = false;
-      if (loading) loading.hidden = true;
+      await finishLoadingOverlay(loading);
+      if (epoch !== mountEpoch || !active) return;
       renderHudOverlay();
+      if (preloadFailures > 0) {
+        showToast(`${preloadFailures} aset 3D gagal dimuat; dunia tetap berjalan dengan tampilan dasar.`, 4200);
+      }
       const stInit = getStore();
       const activeQInit = getActiveQuest(stInit);
       minimap?.draw({
@@ -3350,18 +3689,24 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       });
       lastTs = 0;
       rafId = requestAnimationFrame(tick);
-    } catch {
+    } catch (error) {
+      console.warn('[minigame] Gagal memuat dunia 3D, beralih ke mode 2D', error);
       loading3D = false;
       clearMinigameAssetCache();
       if (epoch !== mountEpoch || !active) return;
       webglFailed = true;
-      if (loading) loading.hidden = true;
+      if (loading) {
+        loading.classList.remove('is-done');
+        loading.hidden = true;
+      }
       renderFallback2D();
     }
   }
 
   function stop3D() {
     active = false;
+    releasePointerLock();
+    pointerLocked = false;
     voice.stop();
     music.setActive(false);
     clearMovementInputs();
@@ -3386,8 +3731,14 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     mountEpoch += 1;
     loading3D = false;
     stop3D();
+    releasePointerLock();
     activeModal = null;
+    exitTriggerEl = null;
     menuOpen = false;
+    pauseOpen = false;
+    pauseView = 'main';
+    photoMode = false;
+    pointerLocked = false;
     nearestItem = null;
     dragCam.pointerId = null;
     voice.dispose();
@@ -3406,8 +3757,11 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const hud = root.querySelector('[data-mg-hud]');
     if (hud) { hud.hidden = true; hud.innerHTML = ''; }
     const loading = root.querySelector('[data-mg-loading]');
-    if (loading) loading.hidden = false;
-    updateLoadingUi({ percent: 0, loaded: 0, total: MINIGAME_PRELOAD_LIST.length, stage: 'Menyiapkan aset desa, jembatan, dan karakter 3D...' });
+    if (loading) {
+      loading.classList.remove('is-done');
+      loading.hidden = false;
+    }
+    updateLoadingUi({ percent: 0, loaded: 0, total: MINIGAME_PRELOAD_LIST.length, stage: 'Menyiapkan pulau dan karakter 3D...' });
   }
 
   function render() {
@@ -3425,6 +3779,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         if (document.hidden) clearMovementInputs();
         else music.unlockAndPlay();
       });
+      document.addEventListener('pointerlockchange', onPointerLockChange);
+      document.addEventListener('pointerlockerror', onPointerLockError);
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('beforeunload', releasePointerLock);
       wireCanvasAndTouch();
     }
     active = true;
@@ -3466,6 +3824,9 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       pos: controller ? { x: Number(controller.pos.x.toFixed(2)), y: Number(controller.pos.y.toFixed(2)), z: Number(controller.pos.z.toFixed(2)) } : null,
       nearest: nearestItem?.id || null,
       modal: activeModal?.type || null,
+      night: world ? Number(world.getNightFactor().toFixed(3)) : 0,
+      yaw: controller ? Number(controller.camState.yaw.toFixed(3)) : null,
+      seated: Boolean(controller?.isSeated?.()),
     }),
   };
 }

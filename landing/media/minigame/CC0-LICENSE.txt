@@ -38,6 +38,22 @@
 
 			------------------------------
 
+	Music for music/market-day.mp3:
+	"Medieval: Market Day" by RandomMind
+	Source: https://opengameart.org/content/medieval-market-day
+	License: Creative Commons Zero (CC0 1.0 Universal, Public Domain)
+	Trimmed/transcoded to 160k mp3 from Loop_Market_Day_0.mp3 for Sapa Asia Pulau Festival 3D.
+
+			------------------------------
+
+	Music for music/rising-moon.mp3:
+	"Fantasy: Rising Moon" by RandomMind
+	Source: https://opengameart.org/content/fantasy-rising-moon
+	License: Creative Commons Zero (CC0 1.0 Universal, Public Domain)
+	Transcoded to 96k mp3 from Rising_Moon_0.mp3 for Sapa Asia Pulau Festival 3D.
+
+			------------------------------
+
 	3D World Architecture, Village, Nature & Interior Assets in world/festival-island.glb:
 	KayKit Official Packs by Kay Lousberg (https://github.com/KayKit-Game-Assets)
 	- KayKit Medieval Hexagon Pack 1.0

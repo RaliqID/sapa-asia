@@ -178,16 +178,29 @@ function groundAndScale(root, { targetHeight = null, scale = null, centerXZ = tr
   return root;
 }
 
+async function fetchGlbBuffer(name) {
+  const session = assetSessionId;
+  const url = glbUrl(name);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const buffer = await res.arrayBuffer();
+  if (session !== assetSessionId) throw new Error('Asset session disposed');
+  return { buffer, url };
+}
+
 export function preloadStaticTemplate(name) {
   const session = assetSessionId;
   if (!templateCache.has(name)) {
-    const promise = getLoader().loadAsync(glbUrl(name)).then(gltf => {
-      if (session !== assetSessionId) {
-        disposeObject3D(gltf.scene);
-        throw new Error('Asset session disposed');
-      }
-      return gltf.scene;
-    });
+    // Fetch the buffer ourselves: three's FileLoader streaming fetch gets aborted intermittently in Chromium.
+    const promise = fetchGlbBuffer(name)
+      .then(({ buffer, url }) => getLoader().parseAsync(buffer.slice(0), url.slice(0, url.lastIndexOf('/') + 1)))
+      .then(gltf => {
+        if (session !== assetSessionId) {
+          disposeObject3D(gltf.scene);
+          throw new Error('Asset session disposed');
+        }
+        return gltf.scene;
+      });
     templateCache.set(name, promise);
   }
   return templateCache.get(name);
@@ -213,6 +226,7 @@ async function preloadCharBuffer(name) {
 export async function preloadMinigameAssets({ onProgress, isCancelled } = {}) {
   const total = MINIGAME_PRELOAD_LIST.length;
   let loaded = 0;
+  let failed = 0;
   let cursor = 0;
   const session = assetSessionId;
   onProgress?.({ loaded: 0, total, percent: 0, stage: MINIGAME_PRELOAD_LIST[0]?.stage || 'Memuat aset 3D...' });
@@ -226,12 +240,14 @@ export async function preloadMinigameAssets({ onProgress, isCancelled } = {}) {
         else await preloadStaticTemplate(item.name);
       } catch {
         // Individual asset fallback handled gracefully when spawning.
+        failed += 1;
       }
       if (session !== assetSessionId || isCancelled?.()) return;
       loaded += 1;
       onProgress?.({
         loaded,
         total,
+        failed,
         percent: Math.round((loaded / total) * 100),
         stage: item.stage,
       });

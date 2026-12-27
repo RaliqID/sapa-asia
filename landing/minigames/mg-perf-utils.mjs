@@ -109,14 +109,18 @@ export function createGpuSnowPoints(scene, snowTex, snowCount = 1050) {
   };
 }
 
-export function createInstancedClouds(scene, preset, cloudSeeds) {
+export function createInstancedClouds(scene, preset, cloudSeeds, options = {}) {
   const cloudMat = new THREE.MeshStandardMaterial({
-    color: preset.cloud,
-    emissive: preset.cloudEmissive,
-    emissiveIntensity: 0.38,
+    color: options.color ?? preset.cloud,
+    emissive: options.emissive ?? preset.cloudEmissive,
+    emissiveIntensity: options.emissiveIntensity ?? 0.38,
     roughness: 0.98,
     metalness: 0,
+    transparent: Boolean(options.transparent),
+    opacity: options.opacity ?? 1,
+    depthWrite: options.depthWrite ?? true,
   });
+  const speedScale = options.speedScale ?? 1;
   const puffGeo = new THREE.IcosahedronGeometry(1, 1);
   const lobes = [
     [0, 0.12, 0, 1.55, 0.72, 1.25],
@@ -129,6 +133,7 @@ export function createInstancedClouds(scene, preset, cloudSeeds) {
   const totalInstances = cloudSeeds.length * lobes.length;
   const inst = new THREE.InstancedMesh(puffGeo, cloudMat, totalInstances);
   inst.frustumCulled = false;
+  inst.renderOrder = options.renderOrder ?? 0;
   inst.castShadow = false;
   inst.receiveShadow = false;
   scene.add(inst);
@@ -180,7 +185,7 @@ export function createInstancedClouds(scene, preset, cloudSeeds) {
     update(dt, elapsed) {
       for (const cl of cloudEntries) {
         const r = Math.hypot(cl.x, cl.z) || 1;
-        const a = Math.atan2(cl.z, cl.x) + (cl.speed / r) * dt;
+        const a = Math.atan2(cl.z, cl.x) + (cl.speed * speedScale / r) * dt;
         cl.x = Math.cos(a) * r;
         cl.z = Math.sin(a) * r;
       }
@@ -189,6 +194,11 @@ export function createInstancedClouds(scene, preset, cloudSeeds) {
         accum = 0;
         writeMatrices(elapsed);
       }
+    },
+    dispose() {
+      scene.remove(inst);
+      puffGeo.dispose();
+      cloudMat.dispose();
     },
   };
 }
@@ -398,12 +408,15 @@ export function mergeStaticWorldByIslandAndMaterial(worldRoot, { islands = [], k
   };
 }
 
-export function snapShadowCameraToTexels(sunLight, focusPos, shadowMapDim, bound) {
+export function snapShadowCameraToTexels(sunLight, focusPos, shadowMapDim, bound, sunDir = null) {
   if (!focusPos) return;
   const texelSize = (bound * 2) / Math.max(256, shadowMapDim || 1024);
   const snapX = Math.round(focusPos.x / texelSize) * texelSize;
   const snapZ = Math.round(focusPos.z / texelSize) * texelSize;
-  sunLight.position.set(snapX + 36, 62, snapZ + 34);
+  const dx = sunDir ? sunDir.x * 90 : 36;
+  const dy = sunDir ? sunDir.y * 90 : 62;
+  const dz = sunDir ? sunDir.z * 90 : 34;
+  sunLight.position.set(snapX + dx, dy, snapZ + dz);
   sunLight.target.position.set(snapX, 0, snapZ);
   sunLight.target.updateMatrixWorld();
 }

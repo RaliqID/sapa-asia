@@ -84,3 +84,14 @@ Status: `OPEN` · `in-progress` (sudah ada kode, belum terverifikasi) · `CLOSED
 - `verify.ps1` SUDAH dijalankan ulang 2026-12-26 pasca P12 → exit 0 (`77` modul valid, `10` suite / `43` tes lulus, `48` negara lengkap di `dist/`, `0` kebocoran rahasia); `audit-profile-parity.mjs` exit 0 (`48/48`, `1.0000`); MCP `aislop_scan` repo **`79/100`** (`landing/` **`77/100`**, `passed: true`, `errorCount: 0`, `confirmed-defect: 0`, `conservative-security: 0`, sisa peringatan struktural `file-too-large`/fungsi panjang di modul besar baru teman seperti `dashboard-quest.mjs` & `holiday-santa-3d.mjs`); `uislop_scan` strict `0` (`dashboard.css` & `dashboard.html`), `19` (`landing/`, 1 URL resmi NASA `blue-marble-next-generation`); Playwright **32/32 PASS** lintas 1440 Light/Dark, 768 Dark, & 375 Mobile 2D (16 screenshot diverifikasi visual).
 - Perangkat fisik (Safari iOS, TTS aktual, audio, FPS GPU nyata) tetap `UNVERIFIED` (lihat `TODO.md:104`, `:70`).
 - **Sinkronisasi Git (`origin/main@771c44f` vs lokal `HEAD@e4c7c28`)**: perubahan P1–P12 berada di working tree lokal dan **belum di-commit/push** menunggu persetujuan eksplisit STOP-GATE dari user (rekomendasi saat push: commit bersih di atas `origin/main@771c44f` tanpa force-push).
+
+## 7. Isu terbuka Overhaul Pulau Festival 3D (2026-12-28)
+
+| ID | Isu | Lokasi | Status | Catatan |
+|---|---|---|---|---|
+| MG-01 | Review dengar 3 trek musik oleh manusia | `landing/media/minigame/music/*.mp3` | OPEN (UNVERIFIED) | Otomatis: label/rotasi/HTTP 200/hash/ukuran lolos; kualitas dengar belum dicek manusia |
+| MG-02 | Pointer lock & Esc native di Chromium headed / browser nyata | `landing/dashboard-minigame.mjs` | OPEN (UNVERIFIED) | Headless lock berhasil; Esc native disimulasikan lewat `exitPointerLock()` |
+| MG-03 | Jalan nyata ke stool (`stall-stool.glb`) & aksesori state jalan/terbang | `landing/minigames/mg-world-extras.mjs` | OPEN (UNVERIFIED) | Real-seat baru diuji di bangku alun-alun; stool lewat unit test + pose modal; state terbang aksesori tidak difoto |
+| MG-04 | Focus ring keyboard menyeluruh, zoom 200%, audit kontras terukur | `landing/dashboard-minigame.css` | OPEN (UNVERIFIED) | QA overhaul mengecek struktur HUD, panel objektif, touch target; audit a11y menyeluruh belum otomatis |
+| MG-05 | Bentuk `curator-cape` hanya tampak cincin/kerah emas | `landing/minigames/mg-character-3d.mjs` | OPEN (review visual) | Perlu keputusan apakah bentuk ini sesuai |
+| MG-06 | Label mode musik `In order/Shuffle/Repeat one` berbahasa Inggris | `landing/dashboard-minigame.mjs` | OPEN (pre-existing) | Tidak diubah di overhaul |

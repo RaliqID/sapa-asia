@@ -5,6 +5,7 @@ import {
   AVATAR_ACCESSORIES,
   AVATAR_CHARACTERS,
   PHOTO_FILTERS,
+  SKY_MOODS,
   TOTAL_ARTIFACTS,
   TOTAL_LANTERNS,
   WEATHER_THEMES,
@@ -42,8 +43,24 @@ import {
   disposeObject3D,
   getCachedMinigameAssetCount,
 } from '../minigames/mg-assets.mjs';
-import { ARTIFACT_COORDS, GRAND_HALLS, ISLANDS, sampleIslandGround } from '../minigames/mg-world-3d.mjs';
-import { EXTRA_ARTIFACT_COORDS, OUTER_NPC_SPECS, SEAT_SPOTS, createSittableSeats } from '../minigames/mg-world-extras.mjs';
+import {
+  ARTIFACT_COORDS,
+  BERAWAN_SKY_PRESETS,
+  CERAH_SKY_PRESETS,
+  GRAND_HALLS,
+  ISLANDS,
+  resolveSkyTarget,
+  sampleIslandGround,
+  shouldSpawnAmbientLantern,
+} from '../minigames/mg-world-3d.mjs';
+import {
+  EXTRA_ARTIFACT_COORDS,
+  OUTER_NPC_SPECS,
+  SEAT_SPOTS,
+  computeSeatStandPoint,
+  createSittableSeats,
+  resolveSeatSurface,
+} from '../minigames/mg-world-extras.mjs';
 import { mergeStaticWorldByIslandAndMaterial, warmUpSceneGpu } from '../minigames/mg-perf-utils.mjs';
 import * as THREE from '../vendor/three.module.js';
 import { startPreviewServer } from '../preview.mjs';
@@ -160,7 +177,7 @@ test('U5 storage unlocks accessories, daily missions, weather themes, and photo 
   const prev = globalThis.localStorage;
   globalThis.localStorage = makeMemoryStorage();
   try {
-    assert.deepEqual(Object.keys(WEATHER_THEMES), ['salju', 'cerah', 'lampion']);
+    assert.deepEqual(Object.keys(WEATHER_THEMES), ['berawan', 'cerah']);
     assert.deepEqual(Object.keys(PHOTO_FILTERS), ['normal', 'ghibli', 'lantern', 'vintage']);
     assert.equal(AVATAR_ACCESSORIES.length, 6);
 
@@ -170,7 +187,9 @@ test('U5 storage unlocks accessories, daily missions, weather themes, and photo 
     assert.equal(daily.length, 3);
 
     const initial = loadMinigameState('user-u5');
-    assert.equal(initial.weatherMode, 'salju');
+    assert.equal(initial.weatherMode, 'berawan');
+    assert.equal(initial.snowEnabled, true);
+    assert.equal(initial.skyMood, 'pagi');
     assert.equal(initial.equippedAccessory, 'none');
     assert.equal(getUnlockedAccessories(initial).includes('none'), true);
     assert.equal(getUnlockedAccessories(initial).includes('caping'), false);
@@ -435,6 +454,16 @@ test('Round 5: 3-tab RPG quest/trophy UI and topographic 2D map POI hit-testing'
   assert.match(questsHtml, /data-mg-select-quest="quest-2"/);
   assert.match(questsHtml, /mg-quest-board/);
 
+  // M4: lantern/artifact/XP stats and live badges moved into the Tugas modal header
+  const statsHtml = renderTasksAchievementsModal(st, 'quests', null, '<span class="mg-chip">Live</span>');
+  assert.match(statsHtml, /mg-task-stats/);
+  assert.match(statsHtml, /Lentera/);
+  assert.match(statsHtml, /mg-live-badges/);
+
+  const { getActiveQuest } = await import('../minigames/mg-quests.mjs');
+  const activeQuest = getActiveQuest(st);
+  assert.ok(activeQuest && typeof activeQuest.chapter === 'string' && typeof activeQuest.objective === 'string');
+
   const achHtml = renderTasksAchievementsModal(st, 'achievements');
   assert.match(achHtml, /mg-trophy-grid/);
   assert.match(achHtml, /mg-trophy-card/);
@@ -480,4 +509,146 @@ test('Round 5: 3-tab RPG quest/trophy UI and topographic 2D map POI hit-testing'
   const hallPxY = 350 + (-18) * api.pxPerMeter;
   const hit = api.hitTest(hallPxX, hallPxY);
   assert.equal(hit?.id, 'grand-hall');
+});
+
+test('M1: accessory anchors, glider transform, sitting surface and seat stand point are calibrated', async () => {
+  const {
+    SIT_BACK_OFFSET,
+    SIT_HIP_LOCAL_Y,
+    computeAccessoryAnchors,
+    computeGliderTransform,
+  } = await import('../minigames/mg-character-3d.mjs');
+
+  const anchors = computeAccessoryAnchors({ minY: 0, maxY: 2, minZ: -0.4, maxZ: 0.4 });
+  assert.ok(Math.abs(anchors.head.y - 1.92) < 1e-6);
+  assert.ok(Math.abs(anchors.upperBack.y - 1.44) < 1e-6);
+  assert.ok(Math.abs(anchors.hip.y - 0.92) < 1e-6);
+  assert.equal(anchors.head.z, 0);
+  assert.ok(Math.abs(anchors.hip.z - (-0.28)) < 1e-6);
+  const fallback = computeAccessoryAnchors({});
+  assert.ok(fallback.head.y > fallback.upperBack.y && fallback.upperBack.y > fallback.hip.y);
+
+  assert.ok(SIT_HIP_LOCAL_Y > 0.3 && SIT_HIP_LOCAL_Y < 0.6);
+  assert.ok(SIT_BACK_OFFSET > 0 && SIT_BACK_OFFSET < 0.3);
+  const idle = computeGliderTransform({ gliding: false });
+  const glide = computeGliderTransform({ gliding: true });
+  assert.ok(glide.scaleX > idle.scaleX && glide.scaleY > idle.scaleY);
+  assert.equal(idle.offsetY, 0);
+
+  assert.equal(resolveSeatSurface({ y: 1, seatOffset: 0.48 }), 1.565);
+  assert.equal(resolveSeatSurface(null), 0);
+  const stand = computeSeatStandPoint({ x: 10, z: 20, ry: 0 });
+  assert.ok(Math.abs(stand.x - 10) < 1e-6 && Math.abs(stand.z - 21.45) < 1e-6);
+});
+
+test('M2: music playlist ships 3 distinct audio files and engine keeps its public API', async () => {
+  const { VILLAGE_MUSIC_TRACKS, createVillageMusicEngine } = await import('../minigames/mg-music.mjs');
+  assert.equal(VILLAGE_MUSIC_TRACKS.length, 3);
+  const sizes = new Set();
+  for (const tr of VILLAGE_MUSIC_TRACKS) {
+    assert.ok(tr.id && tr.title && tr.src.includes('/media/minigame/music/'));
+    assert.ok(tr.gain > 0 && tr.gain <= 1);
+    const s = await stat(new URL(`../media/minigame/music/${tr.id}.mp3`, import.meta.url));
+    assert.ok(s.size > 100_000, `${tr.id}.mp3 missing`);
+    sizes.add(s.size);
+  }
+  assert.equal(sizes.size, 3, 'Each music track must be a distinct audio file');
+
+  const engine = createVillageMusicEngine();
+  for (const fn of ['unlockAndPlay', 'setActive', 'setEnabled', 'setNightMode', 'setVolume', 'setTrack', 'nextTrack', 'prevTrack', 'setOrderMode', 'getState']) {
+    assert.equal(typeof engine[fn], 'function', `music engine missing ${fn}`);
+  }
+  const state = engine.getState();
+  assert.equal(state.trackIndex, 0);
+  assert.equal(state.trackCount, 3);
+  assert.equal(state.track.id, VILLAGE_MUSIC_TRACKS[0].id);
+});
+
+test('M3: weather/sky split migrates legacy modes, resolves presets, and gates ambient lanterns', () => {
+  assert.deepEqual(Object.keys(WEATHER_THEMES), ['berawan', 'cerah']);
+  assert.deepEqual(SKY_MOODS, ['pagi', 'senja', 'malam']);
+
+  const lampion = normalizeMinigameState({ weatherMode: 'lampion', snowEnabled: true });
+  assert.equal(lampion.weatherMode, 'cerah');
+  assert.equal(lampion.skyMood, 'malam');
+  assert.equal(lampion.snowEnabled, false);
+  const saljuOff = normalizeMinigameState({ weatherMode: 'salju', snowEnabled: false });
+  assert.equal(saljuOff.weatherMode, 'berawan');
+  assert.equal(saljuOff.snowEnabled, false);
+  const saljuOn = normalizeMinigameState({ weatherMode: 'salju' });
+  assert.equal(saljuOn.weatherMode, 'berawan');
+  assert.equal(saljuOn.snowEnabled, true);
+  const cerahOn = normalizeMinigameState({ weatherMode: 'cerah', snowEnabled: true });
+  assert.equal(cerahOn.weatherMode, 'cerah');
+  assert.equal(cerahOn.snowEnabled, true);
+  assert.equal(normalizeMinigameState({ weatherMode: 'badai' }).weatherMode, 'berawan');
+
+  for (const mood of SKY_MOODS) {
+    assert.deepEqual(resolveSkyTarget('berawan', mood), BERAWAN_SKY_PRESETS[mood]);
+    assert.deepEqual(resolveSkyTarget('cerah', mood), CERAH_SKY_PRESETS[mood]);
+  }
+  assert.notDeepEqual(BERAWAN_SKY_PRESETS.pagi, CERAH_SKY_PRESETS.pagi);
+  assert.deepEqual(resolveSkyTarget('unknown', 'unknown'), BERAWAN_SKY_PRESETS.pagi);
+  assert.equal(shouldSpawnAmbientLantern('malam', 0, 5), true);
+  assert.equal(shouldSpawnAmbientLantern('malam', 18, 5), false);
+  assert.equal(shouldSpawnAmbientLantern('malam', 0, 1), false);
+  assert.equal(shouldSpawnAmbientLantern('pagi', 0, 5), false);
+  assert.equal(shouldSpawnAmbientLantern('senja', 0, 5), false);
+});
+
+test('M4: minimap helpers distinguish player vs destination markers and toggle pin removal', async () => {
+  const mm = await import('../minigames/mg-minimap.mjs');
+  assert.equal(mm.MINIMAP_PLAYER_MARKER, 'chevron');
+  assert.equal(mm.MINIMAP_PIN_MARKER, 'pin');
+  assert.notEqual(mm.MINIMAP_PLAYER_MARKER, mm.MINIMAP_PIN_MARKER);
+  assert.equal(mm.MINIMAP_PIN_REMOVE_RADIUS, 28);
+
+  const clamped = mm.clampMapPoint(-99999, 99999, 168);
+  assert.ok(clamped.x >= -364 && clamped.x <= 364);
+  assert.ok(clamped.z >= -364 && clamped.z <= 364);
+  assert.equal(mm.isPinRemoval({ x: 0, z: 0 }, { x: 10, z: 10 }), true);
+  assert.equal(mm.isPinRemoval({ x: 0, z: 0 }, { x: 100, z: 100 }), false);
+  assert.equal(mm.isPinRemoval(null, { x: 0, z: 0 }), false);
+
+  const courierPin = mm.resolveMinimapPin({
+    activeCourier: { targetX: 1, targetZ: 2, item: 'Teh' },
+    customPin: { x: 9, z: 9 },
+  });
+  assert.equal(courierPin.kind, 'courier');
+  const customPin = mm.resolveMinimapPin({ customPin: { x: 9, z: 9, label: 'Tujuan' } });
+  assert.equal(customPin.kind, 'custom');
+  const questPin = mm.resolveMinimapPin({ activeQuest: { targetX: 3, targetZ: 4, title: 'Bab 1' } });
+  assert.equal(questPin.kind, 'quest');
+  assert.equal(mm.resolveMinimapPin({}), null);
+
+  const base = { litCount: 1, pin: customPin, playerPos: { x: 0, z: 0 }, facingYaw: 0, cssSize: 168, dpr: 2 };
+  const h1 = mm.computeMinimapHash(base);
+  const hNoPin = mm.computeMinimapHash({ ...base, pin: null });
+  const hSmall = mm.computeMinimapHash({ ...base, cssSize: 132 });
+  const hMoved = mm.computeMinimapHash({ ...base, playerPos: { x: 40, z: 0 } });
+  assert.notEqual(h1, hNoPin);
+  assert.notEqual(h1, hSmall);
+  assert.notEqual(h1, hMoved);
+});
+
+test('M1: movement input helpers only accept fresh keys in play state and clear all state', async () => {
+  const { shouldAcceptMovementKey, resetMovementState } = await import('../dashboard-minigame.mjs');
+  assert.equal(shouldAcceptMovementKey('KeyW', { playState: true }), true);
+  assert.equal(shouldAcceptMovementKey('ArrowUp', { playState: true }), true);
+  assert.equal(shouldAcceptMovementKey('KeyW', { playState: false }), false);
+  assert.equal(shouldAcceptMovementKey('KeyW', { playState: true, repeat: true }), false);
+  assert.equal(shouldAcceptMovementKey('KeyE', { playState: true }), false);
+
+  const keysDown = new Set(['KeyW', 'KeyA']);
+  const joy = { pointerId: 7, dx: 3, dy: 4 };
+  const drag = { pointerId: 9 };
+  const moveInput = { x: 1, z: -1, sprint: true, jumpHeld: true };
+  resetMovementState({ keysDown, joy, drag, moveInput });
+  assert.equal(keysDown.size, 0);
+  assert.equal(joy.pointerId, null);
+  assert.equal(joy.dx, 0);
+  assert.equal(joy.dy, 0);
+  assert.equal(drag.pointerId, null);
+  assert.deepEqual(moveInput, { x: 0, z: 0, sprint: false, jumpHeld: false });
+  resetMovementState();
 });

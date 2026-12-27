@@ -179,137 +179,105 @@ export const PATH_SEGMENTS = [
   [122, 146, 166, 180, 3.2],
 ];
 
-const SKY_PRESETS = {
+const SUN_DIR = {
+  pagi: { x: 0.40, y: 0.42, z: 0.81 },
+  senja: { x: -0.55, y: 0.20, z: 0.81 },
+  malam: { x: 0.30, y: 0.55, z: 0.78 },
+};
+
+export const BERAWAN_SKY_PRESETS = {
   pagi: {
-    zenith: 0x26354a,
-    mid: 0x43566e,
-    horizon: 0x7b8ea3,
-    cloudDark: 0x283649,
-    cloudLight: 0x8ea3b8,
-    fog: 0x7b8da0,
-    sun: 0xe6f0fa,
-    sunInt: 2.15,
-    hemiSky: 0xaec2d6,
-    hemiGnd: 0x5c6f6a,
-    hemiInt: 1.25,
-    fillInt: 0.62,
-    water: 0x1e5c82,
-    waterShallow: 0x4caab8,
-    waterMid: 0x1a5f85,
-    waterDeep: 0x0b2d4d,
-    cloud: 0x627488,
-    cloudEmissive: 0x3b4d61,
-    night: 0,
+    zenith: 0x8fb4cf, mid: 0xc3d9e4, horizon: 0xeef3ef,
+    cloudDark: 0xc9d7dd, cloudLight: 0xffffff,
+    fog: 0xe6efec, sun: 0xfff4de, sunInt: 2.0,
+    hemiSky: 0xf2f7f4, hemiGnd: 0x9bb3a6, hemiInt: 1.5, fillInt: 0.75,
+    water: 0x2a6f8f, waterShallow: 0x63b6bd, waterMid: 0x2a6f8f, waterDeep: 0x123a55,
+    cloud: 0xeef4f4, cloudEmissive: 0xc5d6da, night: 0,
+    cloudForeground: 0xffffff, cloudForegroundEmissive: 0xdbe7ea,
+    cloudBackground: 0xcfe2e8, cloudBackgroundEmissive: 0xa9c9d6,
+    cloudFgOpacity: 1.0, cloudBgOpacity: 0.9, skyCloudOpacity: 0.62,
+    sunDiscColor: 0xfff6e2, sunDiscStrength: 0.35, sunGlow: 0.35,
+    sunDir: SUN_DIR.pagi, starOpacity: 0,
   },
   senja: {
-    zenith: 0x1b2338,
-    mid: 0x4e4257,
-    horizon: 0xb8765c,
-    cloudDark: 0x22263b,
-    cloudLight: 0xd48e6a,
-    fog: 0x785f66,
-    sun: 0xffb87a,
-    sunInt: 2.1,
-    hemiSky: 0xd2a898,
-    hemiGnd: 0x4c4448,
-    hemiInt: 1.0,
-    fillInt: 0.52,
-    water: 0x1d4768,
-    waterShallow: 0x4d8694,
-    waterMid: 0x1d4e6e,
-    waterDeep: 0x102642,
-    cloud: 0x5b4d5f,
-    cloudEmissive: 0x7a4f4a,
-    night: 0.48,
+    zenith: 0x6f6f92, mid: 0xb08a9c, horizon: 0xf0b489,
+    cloudDark: 0xb894a4, cloudLight: 0xffe0c4,
+    fog: 0xe3b9a4, sun: 0xffd2a1, sunInt: 2.0,
+    hemiSky: 0xf5d5c4, hemiGnd: 0x7a6a6a, hemiInt: 1.25, fillInt: 0.65,
+    water: 0x2a5878, waterShallow: 0x6f9aa4, waterMid: 0x2a5878, waterDeep: 0x162c46,
+    cloud: 0xf0c9b8, cloudEmissive: 0xb98e8a, night: 0.25,
+    cloudForeground: 0xffe4d2, cloudForegroundEmissive: 0xd6a89a,
+    cloudBackground: 0xe6b9b0, cloudBackgroundEmissive: 0xb78690,
+    cloudFgOpacity: 1.0, cloudBgOpacity: 0.9, skyCloudOpacity: 0.64,
+    sunDiscColor: 0xffe0b8, sunDiscStrength: 0.7, sunGlow: 0.8,
+    sunDir: SUN_DIR.senja, starOpacity: 0,
   },
   malam: {
-    zenith: 0x070e1c,
-    mid: 0x121f33,
-    horizon: 0x1e3247,
-    cloudDark: 0x08101f,
-    cloudLight: 0x29415c,
-    fog: 0x152536,
-    sun: 0xa8c6eb,
-    sunInt: 1.28,
-    hemiSky: 0x456685,
-    hemiGnd: 0x19282c,
-    hemiInt: 0.92,
-    fillInt: 0.44,
-    water: 0x0e2842,
-    waterShallow: 0x1c4b61,
-    waterMid: 0x0f2f4d,
-    waterDeep: 0x061529,
-    cloud: 0x223347,
-    cloudEmissive: 0x111f2e,
-    night: 1,
+    zenith: 0x0e1b30, mid: 0x172b44, horizon: 0x243a52,
+    cloudDark: 0x1a2a3e, cloudLight: 0x4f6784,
+    fog: 0x1c2d42, sun: 0xbfd6f5, sunInt: 1.35,
+    hemiSky: 0x5c7ea3, hemiGnd: 0x22343c, hemiInt: 1.1, fillInt: 0.55,
+    water: 0x0f2c48, waterShallow: 0x1f5169, waterMid: 0x0f3252, waterDeep: 0x07182c,
+    cloud: 0x35506e, cloudEmissive: 0x223a54, night: 1,
+    cloudForeground: 0x35506e, cloudForegroundEmissive: 0x223a54,
+    cloudBackground: 0x22384f, cloudBackgroundEmissive: 0x16283c,
+    cloudFgOpacity: 0.92, cloudBgOpacity: 0.85, skyCloudOpacity: 0.6,
+    sunDiscColor: 0xe6efff, sunDiscStrength: 0.9, sunGlow: 0.35,
+    sunDir: SUN_DIR.malam, starOpacity: 1,
   },
 };
 
-const SUNNY_SKY_PRESETS = {
+export const CERAH_SKY_PRESETS = {
   pagi: {
-    zenith: 0x2a6fb3,
-    mid: 0x62a8db,
-    horizon: 0xd9ecfa,
-    cloudDark: 0x9dbad6,
-    cloudLight: 0xffffff,
-    fog: 0xcfe4f2,
-    sun: 0xfff3d4,
-    sunInt: 2.55,
-    hemiSky: 0xd8ecff,
-    hemiGnd: 0x6b8464,
-    hemiInt: 1.38,
-    fillInt: 0.7,
-    water: 0x1b8bb8,
-    waterShallow: 0x52d6cd,
-    waterMid: 0x1b88b5,
-    waterDeep: 0x0b4b7a,
-    cloud: 0xf7fbff,
-    cloudEmissive: 0xd9e8f5,
-    night: 0,
+    zenith: 0x3f8fd0, mid: 0x8cc4e8, horizon: 0xe6f4f7,
+    cloudDark: 0xcfe5f2, cloudLight: 0xffffff,
+    fog: 0xdceff5, sun: 0xfff4d6, sunInt: 2.2,
+    hemiSky: 0xe0f2ff, hemiGnd: 0x7d9a78, hemiInt: 1.45, fillInt: 0.72,
+    water: 0x1e8fbd, waterShallow: 0x58d4d0, waterMid: 0x1e8fbd, waterDeep: 0x0c4f7d,
+    cloud: 0xffffff, cloudEmissive: 0xd9eaf2, night: 0,
+    cloudForeground: 0xffffff, cloudForegroundEmissive: 0xeaf3f8,
+    cloudBackground: 0xd9eaf2, cloudBackgroundEmissive: 0xa9c9d6,
+    cloudFgOpacity: 0.08, cloudBgOpacity: 0.42, skyCloudOpacity: 0.42,
+    sunDiscColor: 0xfff8e6, sunDiscStrength: 1.0, sunGlow: 0.9,
+    sunDir: SUN_DIR.pagi, starOpacity: 0,
   },
   senja: {
-    zenith: 0x26345e,
-    mid: 0x995d62,
-    horizon: 0xf4a86e,
-    cloudDark: 0x734a59,
-    cloudLight: 0xffc796,
-    fog: 0xd49a7c,
-    sun: 0xffb366,
-    sunInt: 2.35,
-    hemiSky: 0xffcca3,
-    hemiGnd: 0x5b4a42,
-    hemiInt: 1.05,
-    fillInt: 0.56,
-    water: 0x24567a,
-    waterShallow: 0x64a3ad,
-    waterMid: 0x235a7d,
-    waterDeep: 0x102c4d,
-    cloud: 0xf2b591,
-    cloudEmissive: 0xc2775b,
-    night: 0.42,
+    zenith: 0x35406e, mid: 0xb06a78, horizon: 0xf7b277,
+    cloudDark: 0xd99c8c, cloudLight: 0xffe1bd,
+    fog: 0xe6a98c, sun: 0xffb56b, sunInt: 2.35,
+    hemiSky: 0xffd2ad, hemiGnd: 0x6a564c, hemiInt: 1.15, fillInt: 0.6,
+    water: 0x285a7f, waterShallow: 0x6aa9b0, waterMid: 0x285a7f, waterDeep: 0x132f50,
+    cloud: 0xffe0c2, cloudEmissive: 0xd19a84, night: 0.3,
+    cloudForeground: 0xfff0dc, cloudForegroundEmissive: 0xe6bfa4,
+    cloudBackground: 0xecc0a8, cloudBackgroundEmissive: 0xbd8f83,
+    cloudFgOpacity: 0.1, cloudBgOpacity: 0.45, skyCloudOpacity: 0.38,
+    sunDiscColor: 0xffd28f, sunDiscStrength: 1.0, sunGlow: 1.0,
+    sunDir: SUN_DIR.senja, starOpacity: 0.15,
   },
   malam: {
-    zenith: 0x060c1a,
-    mid: 0x10203a,
-    horizon: 0x1e3857,
-    cloudDark: 0x0b1526,
-    cloudLight: 0x2c4a6b,
-    fog: 0x13263d,
-    sun: 0xb2d2ff,
-    sunInt: 1.32,
-    hemiSky: 0x4c7199,
-    hemiGnd: 0x17292e,
-    hemiInt: 0.94,
-    fillInt: 0.48,
-    water: 0x0d2b4a,
-    waterShallow: 0x1e5570,
-    waterMid: 0x0f3254,
-    waterDeep: 0x051529,
-    cloud: 0x243b54,
-    cloudEmissive: 0x122236,
-    night: 1,
+    zenith: 0x060c1a, mid: 0x10203a, horizon: 0x1e3857,
+    cloudDark: 0x0b1526, cloudLight: 0x2c4a6b,
+    fog: 0x13263d, sun: 0xb2d2ff, sunInt: 1.4,
+    hemiSky: 0x4c7199, hemiGnd: 0x17292e, hemiInt: 1.0, fillInt: 0.5,
+    water: 0x0d2b4a, waterShallow: 0x1e5570, waterMid: 0x0f3254, waterDeep: 0x051529,
+    cloud: 0x243b54, cloudEmissive: 0x122236, night: 1,
+    cloudForeground: 0x2c4460, cloudForegroundEmissive: 0x1b3048,
+    cloudBackground: 0x223a52, cloudBackgroundEmissive: 0x14263a,
+    cloudFgOpacity: 0.08, cloudBgOpacity: 0.4, skyCloudOpacity: 0.35,
+    sunDiscColor: 0xe8f1ff, sunDiscStrength: 0.95, sunGlow: 0.45,
+    sunDir: SUN_DIR.malam, starOpacity: 1,
   },
 };
+
+export function resolveSkyTarget(weatherMode = 'berawan', skyMood = 'pagi') {
+  const bank = weatherMode === 'cerah' ? CERAH_SKY_PRESETS : BERAWAN_SKY_PRESETS;
+  const mood = Object.hasOwn(bank, skyMood) ? skyMood : 'pagi';
+  return { ...bank[mood], night: bank[mood].night };
+}
+
+export function shouldSpawnAmbientLantern(skyMood, lanternCount, timerSeconds) {
+  return skyMood === 'malam' && lanternCount < 18 && timerSeconds > 2.8;
+}
 
 function smoothstep(edge0, edge1, x) {
   const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
@@ -499,6 +467,11 @@ const OVERCAST_SKY_FRAG = /* glsl */`
   uniform vec3 uCloudDark;
   uniform vec3 uCloudLight;
   uniform float uCloudOpacity;
+  uniform vec3 uSunDir;
+  uniform vec3 uSunColor;
+  uniform float uSunDisc;
+  uniform float uSunStrength;
+  uniform float uSunGlow;
   varying vec3 vDir;
 
   float sHash(vec2 p) {
@@ -536,6 +509,12 @@ const OVERCAST_SKY_FRAG = /* glsl */`
       ? mix(uHorizon, uMid, ny / 0.34)
       : mix(uMid, uZenith, (ny - 0.34) / 0.66);
 
+    vec3 sunDir = normalize(uSunDir);
+    float sd = max(dot(d, sunDir), 0.0);
+    float halo = pow(sd, 8.0) * uSunGlow;
+    float disc = smoothstep(cos(uSunDisc), cos(uSunDisc * 0.72), sd);
+    baseSky += uSunColor * halo * 0.45;
+
     if (d.y > -0.04) {
       vec2 proj = d.xz / (max(d.y, 0.06) + 0.15);
       vec2 drift = vec2(uTime * 0.016, uTime * 0.009);
@@ -549,6 +528,7 @@ const OVERCAST_SKY_FRAG = /* glsl */`
       baseSky = mix(baseSky, cloudCol, clamp(cloudCover * uCloudOpacity * horizonFade, 0.0, 0.97));
     }
 
+    baseSky += uSunColor * disc * uSunStrength;
     gl_FragColor = vec4(baseSky, 1.0);
   }
 `;
@@ -556,14 +536,20 @@ const OVERCAST_SKY_FRAG = /* glsl */`
 function createSkyDomeAndStars(scene, preset) {
   const radius = 920;
   const skyGeo = new THREE.SphereGeometry(radius, 36, 22);
+  const startDir = preset.sunDir || { x: 0.4, y: 0.42, z: 0.81 };
   const uniforms = {
     uTime: { value: 0 },
     uZenith: { value: new THREE.Color(preset.zenith) },
     uMid: { value: new THREE.Color(preset.mid) },
     uHorizon: { value: new THREE.Color(preset.horizon) },
-    uCloudDark: { value: new THREE.Color(preset.cloudDark || 0x283649) },
-    uCloudLight: { value: new THREE.Color(preset.cloudLight || 0x8ea3b8) },
-    uCloudOpacity: { value: 0.92 },
+    uCloudDark: { value: new THREE.Color(preset.cloudDark || 0xc9d7dd) },
+    uCloudLight: { value: new THREE.Color(preset.cloudLight || 0xffffff) },
+    uCloudOpacity: { value: preset.skyCloudOpacity ?? 0.6 },
+    uSunDir: { value: new THREE.Vector3(startDir.x, startDir.y, startDir.z).normalize() },
+    uSunColor: { value: new THREE.Color(preset.sunDiscColor ?? 0xfff6e2) },
+    uSunDisc: { value: 0.048 },
+    uSunStrength: { value: preset.sunDiscStrength ?? 0.5 },
+    uSunGlow: { value: preset.sunGlow ?? 0.5 },
   };
   const skyMat = new THREE.ShaderMaterial({
     uniforms,
@@ -593,16 +579,24 @@ function createSkyDomeAndStars(scene, preset) {
   scene.add(stars);
 
   const tmp = new THREE.Color();
+  const tmpDir = new THREE.Vector3();
   return {
-    update(target, blend, nightFactor, elapsed, targetCloudOpacity = 0.92) {
+    update(target, blend, nightFactor, elapsed, targetCloudOpacity = target.skyCloudOpacity ?? 0.6) {
       uniforms.uTime.value = elapsed;
       uniforms.uCloudOpacity.value += (targetCloudOpacity - uniforms.uCloudOpacity.value) * blend;
       tmp.setHex(target.zenith); uniforms.uZenith.value.lerp(tmp, blend);
       tmp.setHex(target.mid); uniforms.uMid.value.lerp(tmp, blend);
       tmp.setHex(target.horizon); uniforms.uHorizon.value.lerp(tmp, blend);
-      tmp.setHex(target.cloudDark || 0x283649); uniforms.uCloudDark.value.lerp(tmp, blend);
-      tmp.setHex(target.cloudLight || 0x8ea3b8); uniforms.uCloudLight.value.lerp(tmp, blend);
-      starMat.opacity = Math.max(0, (nightFactor - 0.35) / 0.65) * (0.62 + Math.sin(elapsed * 2.2) * 0.18);
+      tmp.setHex(target.cloudDark || 0xc9d7dd); uniforms.uCloudDark.value.lerp(tmp, blend);
+      tmp.setHex(target.cloudLight || 0xffffff); uniforms.uCloudLight.value.lerp(tmp, blend);
+      tmp.setHex(target.sunDiscColor ?? 0xfff6e2); uniforms.uSunColor.value.lerp(tmp, blend);
+      const sDir = target.sunDir || { x: 0.4, y: 0.42, z: 0.81 };
+      tmpDir.set(sDir.x, sDir.y, sDir.z).normalize();
+      uniforms.uSunDir.value.lerp(tmpDir, blend).normalize();
+      uniforms.uSunStrength.value += ((target.sunDiscStrength ?? 0.5) - uniforms.uSunStrength.value) * blend;
+      uniforms.uSunGlow.value += ((target.sunGlow ?? 0.5) - uniforms.uSunGlow.value) * blend;
+      const starGoal = target.starOpacity ?? Math.max(0, (nightFactor - 0.35) / 0.65);
+      starMat.opacity = starGoal * (0.62 + Math.sin(elapsed * 2.2) * 0.18);
       stars.rotation.y = elapsed * 0.005;
     },
   };
@@ -2118,7 +2112,7 @@ function createSnowflakeTexture() {
 }
 
 function createCloudsAndSnow(scene, preset) {
-  const cloudSeeds = [
+  const fgSeeds = [
     [-175, 29, -135, 14.5, 1.15],
     [-85, 32, -165, 15.5, 0.95],
     [15, 30, -155, 16.0, 1.05],
@@ -2144,23 +2138,50 @@ function createCloudsAndSnow(scene, preset) {
     [0, 37, -118, 15.0, 0.9],
     [0, 37, 165, 15.5, 0.94],
   ];
+  const bgSeeds = [];
   for (let i = 0; i < 22; i++) {
     const a = (i / 22) * Math.PI * 2;
     const r = 235 + (i % 3) * 16;
-    cloudSeeds.push([Math.cos(a) * r, 46 + (i % 4) * 5, Math.sin(a) * r, 18 + (i % 3) * 2.5, 0.85 + (i % 5) * 0.06]);
+    bgSeeds.push([Math.cos(a) * r, 46 + (i % 4) * 5, Math.sin(a) * r, 18 + (i % 3) * 2.5, 0.85 + (i % 5) * 0.06]);
   }
 
-  const instClouds = createInstancedClouds(scene, preset, cloudSeeds);
+  const fgClouds = createInstancedClouds(scene, preset, fgSeeds, {
+    color: preset.cloudForeground ?? preset.cloud,
+    emissive: preset.cloudForegroundEmissive ?? preset.cloudEmissive,
+    emissiveIntensity: 0.32,
+    opacity: preset.cloudFgOpacity ?? 1,
+    transparent: true,
+    depthWrite: false,
+    speedScale: 1.15,
+    renderOrder: 2,
+  });
+  const bgClouds = createInstancedClouds(scene, preset, bgSeeds, {
+    color: preset.cloudBackground ?? 0xcfe2e8,
+    emissive: preset.cloudBackgroundEmissive ?? 0xa9c9d6,
+    emissiveIntensity: 0.3,
+    opacity: preset.cloudBgOpacity ?? 0.9,
+    transparent: true,
+    depthWrite: false,
+    speedScale: 0.5,
+    renderOrder: 1,
+  });
   const snowTex = createSnowflakeTexture();
   const gpuSnow = createGpuSnowPoints(scene, snowTex, 1050);
 
   return {
-    cloudMat: instClouds.cloudMat,
+    cloudMat: fgClouds.cloudMat,
+    cloudFgMat: fgClouds.cloudMat,
+    cloudBgMat: bgClouds.cloudMat,
     snowTex,
     setSnowAmount: gpuSnow.setSnowAmount,
     update(dt, elapsed, focusPos, pixelRatio = 1) {
-      instClouds.update(dt, elapsed);
+      fgClouds.update(dt, elapsed);
+      bgClouds.update(dt, elapsed);
       gpuSnow.update(elapsed, focusPos, pixelRatio);
+    },
+    dispose() {
+      fgClouds.dispose();
+      bgClouds.dispose();
     },
   };
 }
@@ -2699,7 +2720,8 @@ export function createFestivalWorld3D({
   litLanternIds = [],
   foundArtifactIds = [],
   skyMood = 'pagi',
-  weatherMode = 'salju',
+  weatherMode = 'berawan',
+  snowEnabled = true,
   graphics = null,
   onContextLost = null,
   onContextRestored = null,
@@ -2735,13 +2757,10 @@ export function createFestivalWorld3D({
   canvas?.addEventListener?.('webglcontextrestored', handleCtxRestored, false);
 
   let currentSkyMood = ['pagi', 'senja', 'malam'].includes(skyMood) ? skyMood : 'pagi';
-  let currentWeather = ['salju', 'cerah', 'lampion'].includes(weatherMode) ? weatherMode : 'salju';
+  let currentWeather = ['berawan', 'cerah'].includes(weatherMode) ? weatherMode : 'berawan';
+  let currentSnowEnabled = Boolean(snowEnabled);
 
-  const resolveSkyPreset = () => {
-    if (currentWeather === 'lampion') return SUNNY_SKY_PRESETS.malam;
-    const bank = currentWeather === 'cerah' ? SUNNY_SKY_PRESETS : SKY_PRESETS;
-    return bank[currentSkyMood] || bank.pagi;
-  };
+  const resolveSkyPreset = () => resolveSkyTarget(currentWeather, currentSkyMood);
 
   const scene = new THREE.Scene();
   const preset = resolveSkyPreset();
@@ -2752,7 +2771,7 @@ export function createFestivalWorld3D({
 
   const hemiLight = new THREE.HemisphereLight(preset.hemiSky, preset.hemiGnd, preset.hemiInt);
   const sunLight = new THREE.DirectionalLight(preset.sun, preset.sunInt);
-  sunLight.position.set(36, 62, 34);
+  sunLight.position.set(preset.sunDir.x * 90, preset.sunDir.y * 90, preset.sunDir.z * 90);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(1024, 1024);
   sunLight.shadow.camera.near = 6;
@@ -2772,7 +2791,7 @@ export function createFestivalWorld3D({
   const nearestHearthLight = new THREE.PointLight(0xff9b42, 0, 28, 1.45);
   scene.add(hemiLight, sunLight, sunLight.target, fillLight, nearestLanternLight, nearestHearthLight);
 
-  const snowUniform = { value: currentWeather === 'salju' ? (graphics?.snowAmount ?? 0.85) : 0 };
+  const snowUniform = { value: (currentWeather === 'berawan' && currentSnowEnabled) ? (graphics?.snowAmount ?? 0.85) : 0 };
   const skyDome = createSkyDomeAndStars(scene, preset);
   const atmosphere = createCloudsAndSnow(scene, preset);
   const ocean = createAnimatedOcean(scene, preset);
@@ -2915,7 +2934,7 @@ export function createFestivalWorld3D({
   let lastSizeH = 720;
 
   function syncWeatherSnow() {
-    const isSnowWeather = currentWeather === 'salju';
+    const isSnowWeather = currentWeather === 'berawan' && currentSnowEnabled;
     const snowRatio = isSnowWeather ? Math.max(0, Math.min(1, Number(gfxState.snowAmount ?? 0.85))) : 0;
     snowUniform.value = snowRatio;
     atmosphere.setSnowAmount(snowRatio * (0.4 + 0.6 * (gfxState.detailDensity || 1)));
@@ -2982,6 +3001,8 @@ export function createFestivalWorld3D({
   let targetSky = resolveSkyPreset();
   let nightFactor = targetSky.night;
   const tmpColor = new THREE.Color();
+  const sunDirCur = new THREE.Vector3(preset.sunDir.x, preset.sunDir.y, preset.sunDir.z).normalize();
+  const sunDirGoal = new THREE.Vector3();
 
   const cullFrustum = new THREE.Frustum();
   const cullProjMatrix = new THREE.Matrix4();
@@ -3064,7 +3085,20 @@ export function createFestivalWorld3D({
   }
 
   function setWeatherMode(mode) {
-    currentWeather = ['salju', 'cerah', 'lampion'].includes(mode) ? mode : 'salju';
+    currentWeather = ['berawan', 'cerah'].includes(mode) ? mode : 'berawan';
+    targetSky = resolveSkyPreset();
+    syncWeatherSnow();
+  }
+
+  function setSnowEnabled(flag) {
+    currentSnowEnabled = Boolean(flag);
+    syncWeatherSnow();
+  }
+
+  function applyAtmosphere({ weatherMode: nextWeather, skyMood: nextMood, snowEnabled: nextSnow } = {}) {
+    if (nextWeather !== undefined) currentWeather = ['berawan', 'cerah'].includes(nextWeather) ? nextWeather : 'berawan';
+    if (nextMood !== undefined) currentSkyMood = ['pagi', 'senja', 'malam'].includes(nextMood) ? nextMood : 'pagi';
+    if (nextSnow !== undefined) currentSnowEnabled = Boolean(nextSnow);
     targetSky = resolveSkyPreset();
     syncWeatherSnow();
   }
@@ -3096,10 +3130,12 @@ export function createFestivalWorld3D({
       fpsFrames = 0;
     }
 
-    if (focusPos && sunLight.castShadow) {
-      snapShadowCameraToTexels(sunLight, focusPos, shadowMapDim, shadowBound);
-    }
     const blend = Math.min(1, dt * 2.4);
+    sunDirGoal.set(targetSky.sunDir.x, targetSky.sunDir.y, targetSky.sunDir.z).normalize();
+    sunDirCur.lerp(sunDirGoal, blend).normalize();
+    if (focusPos && sunLight.castShadow) {
+      snapShadowCameraToTexels(sunLight, focusPos, shadowMapDim, shadowBound, sunDirCur);
+    }
     tmpColor.setHex(targetSky.fog);
     scene.background.lerp(tmpColor, blend);
     scene.fog.color.lerp(tmpColor, blend);
@@ -3112,14 +3148,21 @@ export function createFestivalWorld3D({
     hemiLight.groundColor.lerp(tmpColor, blend);
     hemiLight.intensity += (targetSky.hemiInt - hemiLight.intensity) * blend;
     fillLight.intensity += (targetSky.fillInt - fillLight.intensity) * blend;
-    tmpColor.setHex(targetSky.cloud);
-    atmosphere.cloudMat.color.lerp(tmpColor, blend);
-    tmpColor.setHex(targetSky.cloudEmissive);
-    atmosphere.cloudMat.emissive.lerp(tmpColor, blend);
+    const fgMat = atmosphere.cloudFgMat;
+    const bgMat = atmosphere.cloudBgMat;
+    tmpColor.setHex(targetSky.cloudForeground);
+    fgMat.color.lerp(tmpColor, blend);
+    tmpColor.setHex(targetSky.cloudForegroundEmissive);
+    fgMat.emissive.lerp(tmpColor, blend);
+    fgMat.opacity += ((targetSky.cloudFgOpacity ?? 1) - fgMat.opacity) * blend;
+    tmpColor.setHex(targetSky.cloudBackground);
+    bgMat.color.lerp(tmpColor, blend);
+    tmpColor.setHex(targetSky.cloudBackgroundEmissive);
+    bgMat.emissive.lerp(tmpColor, blend);
+    bgMat.opacity += ((targetSky.cloudBgOpacity ?? 0.9) - bgMat.opacity) * blend;
 
     nightFactor += (targetSky.night - nightFactor) * blend;
-    const cloudOpacityGoal = currentWeather === 'lampion' ? 0.82 : 0.96;
-    skyDome.update(targetSky, blend, nightFactor, elapsed, cloudOpacityGoal);
+    skyDome.update(targetSky, blend, nightFactor, elapsed, targetSky.skyCloudOpacity ?? 0.6);
     atmosphere.update(dt, elapsed, focusPos, currentDpr);
     ocean.update(dt, elapsed, targetSky, blend, nightFactor);
     livingMeadow.update(elapsed);
@@ -3132,12 +3175,14 @@ export function createFestivalWorld3D({
     updateViewCulling(focusPos);
     updateRoofCutouts(focusPos, dt);
 
-    if (currentWeather === 'lampion' && focusPos) {
+    if (focusPos && currentSkyMood === 'malam') {
       ambientLanternTimer += dt;
-      if (ambientLanternTimer > 2.8 && skyLanterns.length < 18) {
+      if (shouldSpawnAmbientLantern(currentSkyMood, skyLanterns.length, ambientLanternTimer)) {
         ambientLanternTimer = 0;
         launchSkyLanterns(focusPos.x + (Math.random() - 0.5) * 40, 2.5, focusPos.z + (Math.random() - 0.5) * 40, 1);
       }
+    } else {
+      ambientLanternTimer = 0;
     }
 
     const winGlow = 0.25 + nightFactor * 2.1;
@@ -3310,6 +3355,7 @@ export function createFestivalWorld3D({
     canvas?.removeEventListener?.('webglcontextlost', handleCtxLost, false);
     canvas?.removeEventListener?.('webglcontextrestored', handleCtxRestored, false);
     disposeObject3D(scene);
+    atmosphere.dispose();
     scene.clear();
     skyLanternGeo.dispose();
     skyLanternMat.dispose();
@@ -3351,6 +3397,7 @@ export function createFestivalWorld3D({
     toyboxes,
     getNightFactor: () => nightFactor,
     getWeatherMode: () => currentWeather,
+    getSnowEnabled: () => currentSnowEnabled,
     getPerfStats: () => ({ ...perfStats }),
     getGraphicsSettings: () => ({ ...gfxState }),
     applyGraphicsSettings,
@@ -3358,6 +3405,8 @@ export function createFestivalWorld3D({
     resolveObstacles: colliders.resolve,
     setSkyMood,
     setWeatherMode,
+    setSnowEnabled,
+    applyAtmosphere,
     launchSkyLanterns,
     launchFireworks: (x = 0, z = 32) => fireworks.launch(x, z),
     syncMuseumArtifacts: ids => museumExhibits.syncFound(ids),

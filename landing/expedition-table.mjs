@@ -89,10 +89,15 @@ async function loadDeskModel(renderer) {
     .setWorkerLimit(1)
     .detectSupport(renderer);
   try {
+    // Fetch the buffer ourselves: three's FileLoader streaming fetch gets aborted intermittently in Chromium.
+    const url = new URL('./media/expedition-desk.glb', import.meta.url).href;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const buffer = await res.arrayBuffer();
     const { scene } = await new GLTFLoader()
       .setKTX2Loader(decoder)
       .setMeshoptDecoder(MeshoptDecoder)
-      .loadAsync(new URL('./media/expedition-desk.glb', import.meta.url).href);
+      .parseAsync(buffer, url.slice(0, url.lastIndexOf('/') + 1));
     return scene;
   } finally {
     decoder.dispose();

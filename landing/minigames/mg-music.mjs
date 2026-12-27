@@ -1,16 +1,20 @@
-// Firelit Tavern & Winter Village Soundtrack Engine (volume slider, playlist & order modes)
+// Pulau Festival 3D soundtrack engine: 3 separate audio files, playlist & order modes.
+// Track 1: "Medieval: The Old Tower Inn" by RandomMind (CC0) via firelit-tavern.mp3.
+// Track 2: "Medieval: Market Day" by RandomMind (CC0), https://opengameart.org/content/medieval-market-day
+// Track 3: "Fantasy: Rising Moon" by RandomMind (CC0), https://opengameart.org/content/fantasy-rising-moon
 
-const FIRELIT_TAVERN_URL = new URL('../media/minigame/music/firelit-tavern.mp3', import.meta.url).href;
 const MASTER_GAIN = 1.8;
 
 export const VILLAGE_MUSIC_TRACKS = [
-  { id: 'firelit-tavern', title: 'Firelit Tavern', rate: 1.0, gain: 0.72 },
-  { id: 'winter-hearth', title: 'Perapian Salju', rate: 0.92, gain: 0.66 },
-  { id: 'lantern-breeze', title: 'Angin Lentera', rate: 1.06, gain: 0.68 },
+  { id: 'firelit-tavern', title: 'Firelit Tavern', src: new URL('../media/minigame/music/firelit-tavern.mp3', import.meta.url).href, gain: 0.72 },
+  { id: 'market-day', title: 'Market Day', src: new URL('../media/minigame/music/market-day.mp3', import.meta.url).href, gain: 0.66 },
+  { id: 'rising-moon', title: 'Rising Moon', src: new URL('../media/minigame/music/rising-moon.mp3', import.meta.url).href, gain: 0.68 },
 ];
 
 export function createVillageMusicEngine() {
   let audio = null;
+  let loadedTrackIndex = -1;
+  let errorStreak = 0;
   let fadeRaf = 0;
   let enabled = true;
   let active = false;
@@ -30,11 +34,23 @@ export function createVillageMusicEngine() {
     return Math.min(1, ducked ? base * 0.24 : base);
   }
 
-  function applyTrackProps() {
-    if (!audio) return;
-    const t = currentTrack();
-    audio.playbackRate = t.rate;
-    audio.loop = orderMode === 'repeat';
+  function startPlayback() {
+    if (!audio || !active || !enabled || volume <= 0.005) return;
+    void audio.play().then(() => animateVolume()).catch(error => {
+      if (error?.name !== 'AbortError') console.warn('[minigame music] play ditolak', error?.name || error);
+    });
+  }
+
+  function loadTrackSource() {
+    const el = ensureAudio();
+    const track = currentTrack();
+    el.loop = orderMode === 'repeat';
+    if (loadedTrackIndex !== trackIndex) {
+      loadedTrackIndex = trackIndex;
+      el.src = track.src;
+      el.load();
+    }
+    return el;
   }
 
   function advanceTrack(dir = 1) {
@@ -46,26 +62,44 @@ export function createVillageMusicEngine() {
     } else {
       trackIndex = (trackIndex + dir + len) % len;
     }
-    applyTrackProps();
-    if (audio) {
-      audio.currentTime = 0;
-      if (active && enabled && volume > 0.005) {
-        void audio.play().then(() => animateVolume()).catch(() => undefined);
-      }
+    if (!audio) {
+      applyLoopFlag();
+      return trackIndex;
     }
+    loadTrackSource();
+    audio.currentTime = 0;
+    startPlayback();
     return trackIndex;
+  }
+
+  function applyLoopFlag() {
+    if (audio) audio.loop = orderMode === 'repeat';
   }
 
   function ensureAudio() {
     if (audio) return audio;
-    const el = new Audio(FIRELIT_TAVERN_URL);
+    const el = new Audio();
     el.preload = 'none';
     el.volume = 0;
     el.addEventListener('ended', () => {
       if (orderMode !== 'repeat') advanceTrack(1);
     });
+    el.addEventListener('playing', () => { errorStreak = 0; });
+    el.addEventListener('error', () => {
+      errorStreak += 1;
+      console.warn('[minigame music] gagal memuat trek', currentTrack().id);
+      if (errorStreak >= VILLAGE_MUSIC_TRACKS.length) {
+        audio = null;
+        loadedTrackIndex = -1;
+        return;
+      }
+      if (orderMode === 'repeat') {
+        applyLoopFlag();
+        return;
+      }
+      advanceTrack(1);
+    });
     audio = el;
-    applyTrackProps();
     return el;
   }
 
@@ -89,13 +123,9 @@ export function createVillageMusicEngine() {
 
   function unlockAndPlay() {
     if (!active || !enabled || volume <= 0.005 || document.hidden) return;
-    const el = ensureAudio();
-    applyTrackProps();
-    if (el.paused) {
-      void el.play().then(() => animateVolume()).catch(() => undefined);
-    } else {
-      animateVolume();
-    }
+    const el = loadTrackSource();
+    if (el.paused) startPlayback();
+    else animateVolume();
   }
 
   function setActive(flag) {
@@ -120,18 +150,20 @@ export function createVillageMusicEngine() {
   function setTrack(idx) {
     const len = VILLAGE_MUSIC_TRACKS.length;
     trackIndex = ((Number(idx) || 0) % len + len) % len;
-    applyTrackProps();
-    if (audio && active && enabled && volume > 0.005) {
-      audio.currentTime = 0;
-      void audio.play().then(() => animateVolume()).catch(() => undefined);
+    if (!audio) {
+      applyLoopFlag();
+      return trackIndex;
     }
+    loadTrackSource();
+    audio.currentTime = 0;
+    if (active && enabled && volume > 0.005) startPlayback();
     return trackIndex;
   }
 
   function setOrderMode(mode) {
     if (['order', 'shuffle', 'repeat'].includes(mode)) {
       orderMode = mode;
-      applyTrackProps();
+      applyLoopFlag();
     }
   }
 
@@ -157,6 +189,7 @@ export function createVillageMusicEngine() {
       audio.removeAttribute('src');
       audio.load();
       audio = null;
+      loadedTrackIndex = -1;
     }
   }
 

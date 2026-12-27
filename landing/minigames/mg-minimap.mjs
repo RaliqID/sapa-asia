@@ -10,12 +10,55 @@ import { CATAPULT_SPOTS } from './mg-world-extras.mjs';
 const MAP_SPAN = WORLD_SPAN * 0.94;
 const HALF_SPAN = MAP_SPAN * 0.5;
 
-export function createIslandMinimap({ canvas, onSetPin }) {
+export const MINIMAP_PLAYER_MARKER = 'chevron';
+export const MINIMAP_PIN_MARKER = 'pin';
+export const MINIMAP_PIN_REMOVE_RADIUS = 28;
+
+export function clampMapPoint(px, py, size) {
+  const safeSize = Math.max(1, Number(size) || 1);
+  const limit = OCEAN_BOUNDARY_RADIUS - 8;
+  return {
+    x: Math.max(-limit, Math.min(limit, (px / safeSize) * MAP_SPAN - HALF_SPAN)),
+    z: Math.max(-limit, Math.min(limit, (py / safeSize) * MAP_SPAN - HALF_SPAN)),
+  };
+}
+
+export function isPinRemoval(pin, worldPt, radius = MINIMAP_PIN_REMOVE_RADIUS) {
+  if (!pin || !worldPt) return false;
+  return Math.hypot(pin.x - worldPt.x, pin.z - worldPt.z) < radius;
+}
+
+export function resolveMinimapPin({ activeCourier = null, customPin = null, activeQuest = null } = {}) {
+  if (activeCourier) {
+    return {
+      x: activeCourier.targetX,
+      z: activeCourier.targetZ,
+      label: activeCourier.targetLabel || activeCourier.item || 'Kurir',
+      kind: 'courier',
+      isCourier: true,
+    };
+  }
+  if (customPin) {
+    return { ...customPin, kind: 'custom' };
+  }
+  if (activeQuest) {
+    return { x: activeQuest.targetX, z: activeQuest.targetZ, label: activeQuest.title, kind: 'quest', isQuest: true };
+  }
+  return null;
+}
+
+export function computeMinimapHash({ litCount = 0, pin = null, playerPos = null, facingYaw = 0, cssSize = 0, dpr = 1 } = {}) {
+  const pinKey = pin ? `${pin.kind || 'custom'}:${Math.round(pin.x)},${Math.round(pin.z)}` : '';
+  const py = playerPos ? `${Math.round(playerPos.x)},${Math.round(playerPos.z)},${Math.round((facingYaw || 0) * 10)}` : '';
+  return `${litCount}|${pinKey}|${py}|${cssSize}x${dpr}`;
+}
+
+export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
   const ctx = canvas?.getContext?.('2d');
+  let lastHash = '';
   let lastX = Infinity;
   let lastZ = Infinity;
   let lastYaw = Infinity;
-  let lastHash = '';
   let customPin = null;
 
   function toPx(wx, wz, size) {
@@ -26,24 +69,30 @@ export function createIslandMinimap({ canvas, onSetPin }) {
   }
 
   function toWorld(px, py, size) {
-    const limit = OCEAN_BOUNDARY_RADIUS - 8;
-    return {
-      x: Math.max(-limit, Math.min(limit, (px / size) * MAP_SPAN - HALF_SPAN)),
-      z: Math.max(-limit, Math.min(limit, (py / size) * MAP_SPAN - HALF_SPAN)),
-    };
+    return clampMapPoint(px, py, size);
   }
 
   if (canvas) {
+    let lastPointerType = 'mouse';
+    canvas.addEventListener('pointerdown', ev => {
+      lastPointerType = ev.pointerType || 'mouse';
+    });
     canvas.addEventListener('click', ev => {
+      if (lastPointerType === 'touch' || lastPointerType === 'pen') {
+        lastPointerType = 'mouse';
+        onOpenMap?.();
+        return;
+      }
+      if (isLocked?.()) return;
       const rect = canvas.getBoundingClientRect();
       if (!rect.width) return;
       const mx = ev.clientX - rect.left;
       const my = ev.clientY - rect.top;
       const worldPt = toWorld(mx, my, rect.width);
-      if (customPin && Math.hypot(customPin.x - worldPt.x, customPin.z - worldPt.z) < 28) {
+      if (isPinRemoval(customPin, worldPt)) {
         customPin = null;
       } else {
-        customPin = { x: worldPt.x, z: worldPt.z, label: 'Pin Peta' };
+        customPin = { x: worldPt.x, z: worldPt.z, label: 'Tujuan' };
       }
       lastHash = '';
       onSetPin?.(customPin);
@@ -52,10 +101,25 @@ export function createIslandMinimap({ canvas, onSetPin }) {
 
   function draw({ playerPos, facingYaw = 0, lanterns = [], litIds = [], activeCourier = null, activeQuest = null, force = false }) {
     if (!ctx || !canvas || !playerPos) return;
-    const pin = activeCourier
-      ? { x: activeCourier.targetX, z: activeCourier.targetZ, label: activeCourier.targetLabel, isCourier: true }
-      : customPin || (activeQuest ? { x: activeQuest.targetX, z: activeQuest.targetZ, label: activeQuest.title, isQuest: true } : null);
-    const hash = `${litIds.length}|${pin ? `${Math.round(pin.x)},${Math.round(pin.z)},${pin.isQuest ? 1 : 0}` : ''}`;
+    const rect = canvas.getBoundingClientRect();
+    const size = Math.max(96, Math.round(rect.width || 168));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const backing = Math.round(size * dpr);
+    if (canvas.width !== backing || canvas.height !== backing) {
+      canvas.width = backing;
+      canvas.height = backing;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const pin = resolveMinimapPin({ activeCourier, customPin, activeQuest });
+    const hash = computeMinimapHash({
+      litCount: litIds.length,
+      pin,
+      playerPos,
+      facingYaw,
+      cssSize: size,
+      dpr,
+    });
     if (
       !force
       && hash === lastHash
@@ -69,7 +133,6 @@ export function createIslandMinimap({ canvas, onSetPin }) {
     lastYaw = facingYaw;
     lastHash = hash;
 
-    const size = canvas.width;
     ctx.clearRect(0, 0, size, size);
 
     // Ocean backdrop
@@ -144,33 +207,52 @@ export function createIslandMinimap({ canvas, onSetPin }) {
       ctx.fill();
     }
 
-    // Active Pin / Quest / Courier marker
+    // Destination pin (diamond + center dot + short stem) - distinct from player chevron
     if (pin) {
       const [px, py] = toPx(pin.x, pin.z, size);
-      ctx.strokeStyle = pin.isCourier ? '#6be8b8' : (pin.isQuest ? '#ffb84d' : '#fff08c');
-      ctx.lineWidth = 1.8;
+      const pinColor = pin.kind === 'quest' ? '#6be8b8' : '#ffb84d';
+      ctx.save();
+      ctx.strokeStyle = 'rgba(16, 36, 29, 0.85)';
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+      ctx.moveTo(px, py + 1.5);
+      ctx.lineTo(px, py + 8.5);
       ctx.stroke();
-      ctx.fillStyle = ctx.strokeStyle;
+      ctx.strokeStyle = pinColor;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+      ctx.moveTo(px, py - 7.5);
+      ctx.lineTo(px + 5.2, py - 1.5);
+      ctx.lineTo(px, py + 4.5);
+      ctx.lineTo(px - 5.2, py - 1.5);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(16, 36, 29, 0.78)';
       ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = pinColor;
+      ctx.beginPath();
+      ctx.arc(px, py - 1.5, 1.9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
-    // Player chevron
+    // Player chevron: always drawn on top, soft halo + dark outline
     const [ux, uy] = toPx(playerPos.x, playerPos.z, size);
     ctx.save();
     ctx.translate(ux, uy);
     ctx.rotate(-facingYaw + Math.PI);
+    ctx.fillStyle = 'rgba(255, 249, 230, 0.22)';
+    ctx.beginPath();
+    ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = '#fff9e6';
     ctx.strokeStyle = '#10241d';
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(0, -6.2);
-    ctx.lineTo(4.2, 4.2);
-    ctx.lineTo(0, 1.8);
-    ctx.lineTo(-4.2, 4.2);
+    ctx.moveTo(0, -6.6);
+    ctx.lineTo(4.5, 4.6);
+    ctx.lineTo(0, 2.0);
+    ctx.lineTo(-4.5, 4.6);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
@@ -180,7 +262,7 @@ export function createIslandMinimap({ canvas, onSetPin }) {
     ctx.fillStyle = 'rgba(246, 238, 218, 0.85)';
     ctx.font = 'bold 9px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('U', size * 0.5, 10);
+    ctx.fillText('U', size * 0.5, 11);
   }
 
   return {

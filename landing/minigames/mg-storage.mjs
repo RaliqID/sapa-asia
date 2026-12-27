@@ -27,10 +27,11 @@ const LEGACY_TONE_TO_CHAR = {
 };
 
 export const WEATHER_THEMES = {
-  salju: { id: 'salju', label: 'Salju Mendung', desc: 'Langit mendung berawan dengan salju 3D lembut' },
-  cerah: { id: 'cerah', label: 'Cerah Botani', desc: 'Langit biru cerah hangat tanpa salju' },
-  lampion: { id: 'lampion', label: 'Malam Lampion', desc: 'Langit malam berbintang dengan lampion mengapung' },
+  berawan: { id: 'berawan', label: 'Berawan', desc: 'Langit lembut dengan awan putih berlapis' },
+  cerah: { id: 'cerah', label: 'Cerah', desc: 'Langit biru terbuka dengan matahari terlihat' },
 };
+
+export const SKY_MOODS = ['pagi', 'senja', 'malam'];
 
 export const PHOTO_FILTERS = {
   normal: { id: 'normal', label: 'Normal', css: 'none' },
@@ -136,7 +137,8 @@ export function createEmptyMinigameState() {
     bestScores: { lantern: 0, kitchen: 0, detective: 0, shop: 0, artifacts: 0, tea: 0 },
     medals: { lantern: 'none', kitchen: 'none', detective: 'none', shop: 'none', artifacts: 'none', tea: 'none' },
     skyMood: 'pagi',
-    weatherMode: 'salju',
+    weatherMode: 'berawan',
+    snowEnabled: true,
     avatarTone: 'forest',
     avatarCharacter: 'explorer',
     equippedAccessory: 'none',
@@ -209,8 +211,24 @@ export function normalizeMinigameState(raw) {
       if (Object.hasOwn(MEDAL_RANK, m)) base.medals[k] = m;
     }
   }
-  if (['pagi', 'senja', 'malam'].includes(raw.skyMood)) base.skyMood = raw.skyMood;
-  if (Object.hasOwn(WEATHER_THEMES, raw.weatherMode)) base.weatherMode = raw.weatherMode;
+  if (SKY_MOODS.includes(raw.skyMood)) base.skyMood = raw.skyMood;
+  // Weather vs time split: legacy weather modes migrate instead of being dropped.
+  if (raw.weatherMode === 'lampion') {
+    base.weatherMode = 'cerah';
+    base.skyMood = 'malam';
+    base.snowEnabled = false;
+  } else if (raw.weatherMode === 'salju') {
+    base.weatherMode = 'berawan';
+    base.snowEnabled = typeof raw.snowEnabled === 'boolean' ? raw.snowEnabled : true;
+  } else if (raw.weatherMode === 'cerah') {
+    base.weatherMode = 'cerah';
+    base.snowEnabled = typeof raw.snowEnabled === 'boolean' ? raw.snowEnabled : false;
+  } else if (Object.hasOwn(WEATHER_THEMES, raw.weatherMode)) {
+    base.weatherMode = raw.weatherMode;
+    if (typeof raw.snowEnabled === 'boolean') base.snowEnabled = raw.snowEnabled;
+  } else if (typeof raw.snowEnabled === 'boolean') {
+    base.snowEnabled = raw.snowEnabled;
+  }
   if (Object.hasOwn(AVATAR_CLOAKS, raw.avatarTone)) base.avatarTone = raw.avatarTone;
   if (AVATAR_CHARACTERS.some(c => c.id === raw.avatarCharacter)) {
     base.avatarCharacter = raw.avatarCharacter;

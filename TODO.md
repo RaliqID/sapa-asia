@@ -1,5 +1,23 @@
 # TODO — Sapa Asia · Landing interaktif
 
+## Misi · Overhaul Pulau Festival 3D (M0–M6) · update: 2026-12-28
+
+**Goal**: Menjalankan `docs/MINIGAME-OVERHAUL-PLAN.md` — 3 trek musik CC0 terpisah, duduk terkoreksi, langit/cuaca/awan cerah-berawan, perbaikan WASD/pointer lock, aksesori proporsional, HUD bersih (3 tombol bulat + dock Suasana/Tugas), minimap + peta lengkap, transisi Grafis tirai awan, loading 4 state, panel objektif kolaps.
+
+| ID | Task | Owner Agent | Status | Bukti / Verifikasi |
+|----|------|------------|--------|--------------------|
+| M0–M5 | Implementasi keputusan D1–D4 (musik, cuaca tanpa Lampion, HUD/D3, dock/D4) + duduk, aksesori, sky/awan, minimap, pointer lock, loading, transisi Grafis, panel objektif | orchestrator + @fixer | ✅ Done | `landing/dashboard-minigame.{mjs,css}`, `landing/minigames/*.mjs`, `landing/media/minigame/music/{market-day,rising-moon}.mp3`; `DECISION_LOG.md` D-27 |
+| M6.2 | Test unit baru/ubah kontrak (storage, sky, musik, kursi, aksesori, minimap) | @fixer | ✅ Done | `landing/test/minigame.test.mjs`; `node --test $files` → 63/63 pass |
+| M6.3 | QA Playwright 4 viewport (`landing/qa/minigame-overhaul.mjs`) | @qa-verifier | ✅ Done | `landing/evidence/minigame-overhaul-2026-12-27/verify-report.json`: 375 PASS (7 skenario), 768 PASS (5), 1024 PASS (11), 1440 PASS (15); 0 console error, 0 failed request, overflow 0; 51 screenshot |
+| M6.4 | Evidence: `screens/`, `verify-report.json`, `commands.md`, `manual-review.md`, `delivery-gate.md` | @doc-writer + orchestrator | ✅ Done | `landing/evidence/minigame-overhaul-2026-12-27/` |
+| M6.5 | Gerbang rilis + delivery gate anti-slop | orchestrator | ✅ Done | `node scripts\build-static.mjs` BUILD OK; `scripts\verify.ps1` exit 0 (106 modul valid, 12 suite, 48 negara, 0 rahasia); `node --check` bersih; `delivery-gate.md` PASS dengan catatan parsial/manusia |
+| Bug QA | Fix preload GLB `net::ERR_ABORTED` (three.js `FileLoader` abort di Chromium) + tombol Pulihkan 3D setelah `webglcontextlost` tidak remount | @fixer | ✅ Done | `landing/minigames/mg-assets.mjs` (`fetchGlbBuffer` + `parseAsync`), `landing/expedition-table.mjs` (fetch buffer + `parseAsync`), `landing/dashboard-minigame.mjs` retry handler panggil `render()`; QA `ctx-lost-recovery` PASS |
+
+### Catatan terbuka
+- `PERLU REVIEW MANUSIA`: dengar 3 trek musik, pointer lock/ Esc native di Chromium headed, focus ring keyboard menyeluruh + zoom 200%, kontras terukur.
+- `TIDAK DIUJI`: jalan nyata ke stool (`stall-stool.glb`) di dunia 3D (pose modal + unit test saja); aksesori state jalan/terbang katapel tidak difoto terpisah; duduk nyata karakter Nara di bangku (hanya pose modal).
+- Bug ditemukan saat QA (sudah ditutup): preload GLB abort → fetch buffer + `parseAsync`; ctx-lost retry → `render()` pengganti `mount3D()`.
+
 ## Misi · Profil Dashboard — panel padat interaktif, 48 negara setara, 48 landmark 3D · update: 2026-12-25
 
 **Goal**: Panel profil negara di Dashboard (Atlas 3D) tidak lagi berongga/polos, interaktif & profesional, konten lengkap setara untuk 48 negara, dan setiap negara punya landmark 3D khas di peta.

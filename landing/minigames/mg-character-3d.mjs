@@ -32,6 +32,32 @@ function resolveCharacterFile(key) {
   return CHARACTER_MODELS[key] || CHARACTER_MODELS.explorer;
 }
 
+export function computeAccessoryAnchors(bounds = {}) {
+  const minY = Number.isFinite(bounds.minY) ? bounds.minY : 0;
+  const height = Math.max(0.5, (Number.isFinite(bounds.maxY) ? bounds.maxY : minY + (Number.isFinite(bounds.height) ? bounds.height : 2.1)) - minY);
+  const minZ = Number.isFinite(bounds.minZ) ? bounds.minZ : -0.35;
+  const maxZ = Number.isFinite(bounds.maxZ) ? bounds.maxZ : 0.35;
+  const centerZ = (minZ + maxZ) * 0.5;
+  return {
+    head: { x: 0, y: minY + height * 0.96, z: centerZ },
+    upperBack: { x: 0, y: minY + height * 0.72, z: minZ + 0.12 },
+    hip: { x: 0, y: minY + height * 0.46, z: minZ + 0.12 },
+  };
+}
+
+export function computeGliderTransform({ gliding = false } = {}) {
+  return {
+    scaleX: gliding ? 1.45 : 0.72,
+    scaleY: gliding ? 1.25 : 0.72,
+    offsetY: 0,
+  };
+}
+
+// Calibrated from the seated pose: root position surfaceY - hip height matches old
+// calibrated seat look (surface - 0.085 cushion offset - 0.34 model drop).
+export const SIT_HIP_LOCAL_Y = 0.425;
+export const SIT_BACK_OFFSET = 0.1;
+
 function buildAvatarAccessories() {
   const slot = new THREE.Group();
   slot.name = 'AvatarAccessories';
@@ -43,13 +69,13 @@ function buildAvatarAccessories() {
     new THREE.ConeGeometry(0.68, 0.36, 16),
     new THREE.MeshStandardMaterial({ color: 0xd9b36c, roughness: 0.85 }),
   );
-  capCone.position.y = 2.18;
+  capCone.position.y = 0.164;
   const capTrim = new THREE.Mesh(
     new THREE.TorusGeometry(0.66, 0.035, 8, 20),
     new THREE.MeshStandardMaterial({ color: 0x1b4336, roughness: 0.6 }),
   );
   capTrim.rotation.x = Math.PI / 2;
-  capTrim.position.y = 2.02;
+  capTrim.position.y = 0.004;
   caping.add(capCone, capTrim);
   caping.visible = false;
   slot.add(caping);
@@ -61,12 +87,12 @@ function buildAvatarAccessories() {
     new THREE.ConeGeometry(0.76, 0.26, 18),
     new THREE.MeshStandardMaterial({ color: 0x4b2f23, roughness: 0.75 }),
   );
-  kasaCone.position.y = 2.16;
+  kasaCone.position.y = 0.144;
   const blossom = new THREE.Mesh(
     new THREE.DodecahedronGeometry(0.11, 0),
     new THREE.MeshStandardMaterial({ color: 0xffa8c8, emissive: 0xd65a8a, emissiveIntensity: 0.35 }),
   );
-  blossom.position.set(0.36, 2.16, 0.28);
+  blossom.position.set(0.36, 0.144, 0.28);
   sakuraHat.add(kasaCone, blossom);
   sakuraHat.visible = false;
   slot.add(sakuraHat);
@@ -78,7 +104,7 @@ function buildAvatarAccessories() {
     new THREE.TorusGeometry(0.24, 0.035, 8, 16),
     new THREE.MeshStandardMaterial({ color: 0xffd566, emissive: 0xffae2b, emissiveIntensity: 1.2, metalness: 0.65, roughness: 0.2 }),
   );
-  halo.position.set(0.46, 0.96, -0.18);
+  halo.position.set(0.46, -0.006, 0.05);
   goldLantern.add(halo);
   goldLantern.visible = false;
   slot.add(goldLantern);
@@ -89,13 +115,13 @@ function buildAvatarAccessories() {
   const wingGeo = new THREE.BoxGeometry(1.55, 0.62, 0.05);
   const wingMat = new THREE.MeshStandardMaterial({ color: 0xebad57, roughness: 0.55 });
   const wing = new THREE.Mesh(wingGeo, wingMat);
-  wing.position.set(0, 1.48, -0.44);
+  wing.position.set(0, -0.032, -0.21);
   wing.rotation.x = 0.22;
   const spar = new THREE.Mesh(
     new THREE.BoxGeometry(1.65, 0.06, 0.08),
     new THREE.MeshStandardMaterial({ color: 0x5c361e, roughness: 0.8 }),
   );
-  spar.position.set(0, 1.52, -0.45);
+  spar.position.set(0, 0.008, -0.22);
   kiteGlider.add(wing, spar);
   kiteGlider.visible = false;
   slot.add(kiteGlider);
@@ -107,13 +133,13 @@ function buildAvatarAccessories() {
     new THREE.CylinderGeometry(0.32, 0.64, 1.08, 10, 1, true, Math.PI * 0.65, Math.PI * 0.7),
     new THREE.MeshStandardMaterial({ color: 0x163d31, side: THREE.DoubleSide, roughness: 0.72 }),
   );
-  capeBody.position.set(0, 1.12, -0.1);
+  capeBody.position.set(0, -0.392, 0.13);
   const clasp = new THREE.Mesh(
     new THREE.TorusGeometry(0.34, 0.045, 8, 16),
     new THREE.MeshStandardMaterial({ color: 0xeab654, metalness: 0.55, roughness: 0.35 }),
   );
   clasp.rotation.x = Math.PI / 2;
-  clasp.position.set(0, 1.64, 0);
+  clasp.position.set(0, 0.128, 0.23);
   curatorCape.add(capeBody, clasp);
   curatorCape.visible = false;
   slot.add(curatorCape);
@@ -153,7 +179,23 @@ export function buildStylizedExplorer(characterOrTone = 'explorer', accessoryKey
   root.add(modelSlot);
 
   const accessories = buildAvatarAccessories();
-  root.add(accessories.slot);
+  modelSlot.add(accessories.slot);
+  const anchorGroups = {
+    head: [accessories.map.get('caping'), accessories.map.get('sakura-hat')],
+    upperBack: [accessories.map.get('kite-glider'), accessories.map.get('curator-cape')],
+    hip: [accessories.map.get('gold-lantern')],
+  };
+  let anchors = computeAccessoryAnchors({});
+  function applyAnchors(nextAnchors) {
+    anchors = nextAnchors;
+    for (const [key, groups] of Object.entries(anchorGroups)) {
+      for (const g of groups) {
+        if (!g) continue;
+        g.position.set(anchors[key].x, anchors[key].y, anchors[key].z);
+      }
+    }
+  }
+  applyAnchors(anchors);
 
   const lanternMat = new THREE.MeshStandardMaterial({
     color: 0xffd278,
@@ -162,8 +204,8 @@ export function buildStylizedExplorer(characterOrTone = 'explorer', accessoryKey
     roughness: 0.25,
   });
   const hipLantern = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), lanternMat);
-  hipLantern.position.set(0.46, 0.95, -0.18);
-  root.add(hipLantern);
+  hipLantern.position.set(0.46, anchors.hip.y, -0.18);
+  modelSlot.add(hipLantern);
 
   const lanternLight = new THREE.PointLight(0xffb84d, 0.9, 10, 1.8);
   lanternLight.position.set(0.46, 1.05, -0.2);
@@ -207,7 +249,16 @@ export function buildStylizedExplorer(characterOrTone = 'explorer', accessoryKey
       const loaded = await loadAnimatedGlbCharacter(file, { targetHeight: 2.1 });
       if (seq !== loadSeq) return;
       while (modelSlot.children.length) modelSlot.remove(modelSlot.children[0]);
+      loaded.holder.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(loaded.holder);
+      if (Number.isFinite(box.min.y) && Number.isFinite(box.max.y)) {
+        applyAnchors(computeAccessoryAnchors({
+          minY: box.min.y, maxY: box.max.y, minZ: box.min.z, maxZ: box.max.z,
+        }));
+      }
       modelSlot.add(loaded.holder);
+      modelSlot.add(accessories.slot);
+      modelSlot.add(hipLantern);
       currentChar = loaded;
       if (seated) currentChar.play('sit', 0.08);
       else if (photoPose === 'wave') currentChar.play('emote-yes', 0.08);
@@ -221,7 +272,10 @@ export function buildStylizedExplorer(characterOrTone = 'explorer', accessoryKey
       );
       fallback.position.y = 0.95;
       fallback.castShadow = true;
+      applyAnchors(computeAccessoryAnchors({ minY: 0, maxY: 2.0, minZ: -0.38, maxZ: 0.38 }));
       modelSlot.add(fallback);
+      modelSlot.add(accessories.slot);
+      modelSlot.add(hipLantern);
     }
   }
 
@@ -252,14 +306,13 @@ export function buildStylizedExplorer(characterOrTone = 'explorer', accessoryKey
     },
     updateAnim(dt, elapsed, { horizSpeed, grounded, gliding, swimming, vy, reduced }) {
       const raiseLantern = photoPose === 'lantern';
-      const sitDrop = seated || (photoPose === 'sit' && horizSpeed < 0.4 && grounded) ? -0.32 : (swimming ? -0.25 : 0);
       hipLantern.rotation.y = elapsed * 1.6;
       hipLantern.position.set(
         raiseLantern ? 0.56 : 0.46,
-        (raiseLantern ? 1.72 : 0.95) + sitDrop + Math.sin(elapsed * 3.2) * 0.05,
+        anchors.hip.y + (raiseLantern ? 0.72 : 0) + Math.sin(elapsed * 3.2) * 0.05,
         raiseLantern ? 0.34 : -0.18,
       );
-      accessories.slot.position.y = sitDrop;
+      lanternLight.position.set(hipLantern.position.x, hipLantern.position.y + 0.1, hipLantern.position.z);
       swimRing.visible = Boolean(swimming);
       shadowDisc.visible = !swimming;
       if (swimming) {
@@ -269,13 +322,14 @@ export function buildStylizedExplorer(characterOrTone = 'explorer', accessoryKey
       }
       const gliderGrp = accessories.map.get('kite-glider');
       if (gliderGrp && gliderGrp.visible) {
-        gliderGrp.scale.set(gliding ? 1.45 : 0.72, gliding ? 1.25 : 0.72, 1);
-        gliderGrp.position.y = gliding ? 0.45 : 0;
+        const glider = computeGliderTransform({ gliding });
+        gliderGrp.scale.set(glider.scaleX, glider.scaleY, 1);
+        gliderGrp.position.set(anchors.upperBack.x, anchors.upperBack.y + glider.offsetY, anchors.upperBack.z);
       }
       if (!currentChar) return;
       if (!reduced) currentChar.mixer.update(dt);
       if (seated) {
-        modelSlot.position.y = -0.34;
+        modelSlot.position.y = 0;
         modelSlot.rotation.x = 0;
         currentChar.play('sit', 0.14);
         return;
@@ -371,6 +425,10 @@ export function createThirdPersonController({
     const sz = seat.standZ ?? (seat.z + Math.cos(seat.ry || 0) * 1.45);
     const g = sampleGround(sx, sz);
     pos.set(sx, Math.max(WATER_SURFACE_Y, g.height), sz);
+    moveInput.x = 0;
+    moveInput.z = 0;
+    moveInput.sprint = false;
+    moveInput.jumpHeld = false;
     vel.set(0, 0, 0);
     grounded = g.walkable;
     swimming = !g.walkable;
@@ -391,8 +449,19 @@ export function createThirdPersonController({
     catapultFlight = false;
     jumpsLeft = 2;
     facingYaw = seat.ry ?? facingYaw;
-    const seatBaseY = seat.seatY != null ? seat.seatY : (sampleGround(seat.x, seat.z).height + 0.46);
-    pos.set(seat.x, seatBaseY, seat.z);
+    moveInput.x = 0;
+    moveInput.z = 0;
+    moveInput.sprint = false;
+    moveInput.jumpPressed = false;
+    moveInput.jumpHeld = false;
+    const surfaceY = seat.seatSurfaceY != null
+      ? seat.seatSurfaceY
+      : (seat.seatY != null ? seat.seatY + 0.085 : (sampleGround(seat.x, seat.z).height + 0.565));
+    pos.set(
+      seat.x - Math.sin(facingYaw) * SIT_BACK_OFFSET,
+      surfaceY - SIT_HIP_LOCAL_Y,
+      seat.z - Math.cos(facingYaw) * SIT_BACK_OFFSET,
+    );
     avatar.setSeated?.(true);
     avatar.root.position.copy(pos);
     avatar.root.rotation.y = facingYaw;

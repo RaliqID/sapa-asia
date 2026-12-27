@@ -1,5 +1,5 @@
 import { escapeHtml } from '../dashboard-prefs.mjs';
-import { PHOTO_FILTERS, TOTAL_ARTIFACTS, getTodayDateKey } from './mg-storage.mjs';
+import { PHOTO_FILTERS, TOTAL_ARTIFACTS, TOTAL_LANTERNS, getTodayDateKey } from './mg-storage.mjs';
 import {
   ARTIFACT_DETAILS,
   COURIER_MISSIONS,
@@ -229,7 +229,7 @@ const SVG_PIN = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" str
 const SVG_CHECK_SM = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.6 3.6L15.5 6.5"/></svg>`;
 const SVG_LOCK_SM = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 1 1 6 0V9"/></svg>`;
 
-export function renderTasksAchievementsModal(store, tab = 'quests', selectedQuestId = null) {
+export function renderTasksAchievementsModal(store, tab = 'quests', selectedQuestId = null, liveHtml = '') {
   const quests = computeQuestStates(store);
   const activeQ = getActiveQuest(store);
   const achievements = computeAchievementStates(store);
@@ -252,6 +252,13 @@ export function renderTasksAchievementsModal(store, tab = 'quests', selectedQues
           <h2>Tugas &amp; Prestasi</h2>
         </div>
         <button type="button" class="mg-close-btn" data-mg-close aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="mg-task-stats">
+        <span class="mg-chip">Lentera <strong>${store.litLanterns.length}/${TOTAL_LANTERNS}</strong></span>
+        <span class="mg-chip">Artefak <strong>${store.foundArtifacts.length}/${TOTAL_ARTIFACTS}</strong></span>
+        <span class="mg-chip mg-chip--xp">+${store.totalXp} XP</span>
+        ${liveHtml ? `<span class="mg-live-badges">${liveHtml}</span>` : ''}
       </div>
 
       <div class="mg-mode-bar" role="tablist" aria-label="Pilih tab jurnal">

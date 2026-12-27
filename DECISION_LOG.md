@@ -201,8 +201,27 @@ Keputusan arsitektur/produk/desain yang sudah diambil, dengan tanggal, alasan, d
 - **Alasan**: Menjaga integrasi kolaboratif yang harmonis di atas `04d5a84`, menutup seluruh cacat gameplay/mobile/HUD yang terbukti secara empiris di browser nyata, dan memastikan standar mutu kode & verifikasi tetap lulus total sebelum rilis fast-forward.
 - **Bukti**: Fresh pasca-edit akhir: `scripts/verify.ps1` exit 0 (`103` `.mjs` valid, `52/52` tes Node PASS, `dist/` 48 negara lengkap, `0` rahasia); `scripts/audit-profile-parity.mjs` exit 0 (`48/48 LENGKAP`, `1.0000`); MCP `aislop_scan` **`79/100`** (`passed: true`, `errorCount: 0`, `fixable: 0`); MCP `uislop_scan` strict **`0/100`** (`dashboard-quest.css`, `dashboard-minigame.css`, `dashboard.css`, `dashboard.html`, `dashboard-language.css`, `dashboard-expedition.css`, `world.css`) & `19/100` (`landing/`, hanya URL NASA); Playwright **79/79 PASS** (`ALL_EXITS=0,0,0,0` — 5-Stage Navbar + Pulau Festival 3D `12/12`, Full 10-Stop Quest + Daily + Ruang Bahasa + Mobile 375px Dark `27/27`, Dark Gameplay `11/11`, Regresi Penuh `29/29`, `0` console/page/HTTP error, `0` overflow) + verifikasi visual screenshot (`m04` `ctaBottom=729 < dockTop=753`, `m05` `backTop=74`, `09-ruang-bahasa`, `nav-1024/375`, `mg-01/02/03`).
 
+### D-27 ? 2026-12-27 ? Pulau Festival 3D ? Overhaul keputusan D1-D4 & trek musik CC0
+- **Keputusan**:
+  1. **D1 Musik (3 file audio terpisah, pola Lantern Valley)**: `VILLAGE_MUSIC_TRACKS` memakai 3 sumber mp3 berbeda: `firelit-tavern.mp3` (RandomMind, "Medieval: The Old Tower Inn", CC0, 1.48 MB), `market-day.mp3` (RandomMind, "Medieval: Market Day", CC0, https://opengameart.org/content/medieval-market-day, 1.30 MB, 65 dtk, 160k), `rising-moon.mp3` (RandomMind, "Fantasy: Rising Moon", CC0, https://opengameart.org/content/fantasy-rising-moon, 1.91 MB, 159 dtk, 96k). Total 4.68 MB (<= 6 MB), tiap file <= 2.5 MB, SHA-256 ketiganya beda; lisensi dicatat di `landing/media/minigame/CC0-LICENSE.txt`.
+  2. **D2 Lampion dihapus dari cuaca**: `WEATHER_THEMES` hanya `berawan` dan `cerah`; lentera langit muncul saat `skyMood === 'malam'`; state lama `lampion` dimigrasi ke `cerah` + `malam`; night mode musik mengikuti `skyMood === 'malam'`.
+  3. **D3 Image 7/8**: Image 7 = `.mg-radar-pill` (kiri bawah) dihapus, jarak/arah pindah ke panel objektif; Image 8 = `.mg-zone-card` + `.mg-quest-tracker` (objective kiri atas) dihapus, diganti panel objektif kolaps (Tab); statistik lentera/artefak/XP pindah ke header modal Tugas.
+  4. **D4 Dock kanan atas**: sisa `Suasana` + `Tugas`; Karakter dan Pengaturan pindah ke 3 tombol bulat kiri atas (bersama Kembali); tombol Peta dihapus dari dock (M buka peta, tap minimap di touch).
+- **Alasan**: Jawaban eksplisit user 2026-12-27 (D1-D4) setelah review rencana `docs/MINIGAME-OVERHAUL-PLAN.md` revisi 2; trek CC0 RandomMind dipilih karena jelas boleh didistribusikan di repo dan gaya medieval/fantasy cocok dengan Pulau Festival.
+- **Bukti**: `landing/minigames/mg-music.mjs` (manifest 3 src), `landing/media/minigame/music/{firelit-tavern,market-day,rising-moon}.mp3`, `landing/media/minigame/CC0-LICENSE.txt`; rencana `docs/MINIGAME-OVERHAUL-PLAN.md`.
+
 ---
 
 ## Cara menambah entri
 
 Format: `### D-NN · YYYY-MM-DD · <area> · <keputusan singkat>` berisi **Keputusan**, **Alasan**, **Bukti** (`path:baris` / commit / evidence). Jangan menulis keputusan tanpa bukti; kalau keputusan berubah, tambah entri baru yang merujuk entri lama, jangan hapus.
+
+### D-28 - 2026-12-28 - Pulau Festival 3D - Penyelesaian Overhaul M1-M6, Perubahan Kontrak Cuaca, & Dua Fix QA
+
+- **Keputusan**:
+  1. **Implementasi penuh D-27 (D1-D4)**: musik 3 trek CC0 (Opsi A), `WEATHER_THEMES` hanya `berawan`/`cerah` (Lampion dihapus, migrasi state lama `salju`/`cerah`/`lampion`, `snowEnabled` terpisah), HUD 3 tombol bulat kiri atas + dock `Suasana`/`Tugas` (tanpa `.mg-radar-pill`, `.mg-zone-card`, `.mg-quest-tracker`, `.mg-controls-hint`), panel objektif kolaps Tab, minimap legenda Kamu/Tujuan + badge M, peta lengkap pin tujuan, loading 4 state, transisi Grafis tirai awan, pointer lock + WASD fix, kalibrasi duduk/aksesori.
+  2. **Perubahan kontrak test disengaja (AGENTS.md aturan 3)**: `landing/test/minigame.test.mjs` memperbarui key `WEATHER_THEMES` menjadi `['berawan','cerah']` dan default cuaca; kontrak baru diuji ulang untuk semua nilai state lama (`salju`, `cerah`, `lampion`) lewat migrasi `normalizeMinigameState`.
+  3. **Fix bug preload GLB**: `landing/minigames/mg-assets.mjs` (`fetchGlbBuffer` + `parseAsync`) dan `landing/expedition-table.mjs` (fetch buffer + `parseAsync`) menggantikan `GLTFLoader.loadAsync` yang streaming fetch-nya bisa di-abort Chromium (`net::ERR_ABORTED` intermiten).
+  4. **Fix tombol Pulihkan Pulau 3D**: handler `[data-mg-retry-3d]` memanggil `destroy3D(); render();` (sebelumnya `destroy3D(); mount3D();` sehingga `active=false` membuat mount batal).
+- **Alasan**: Menyelesaikan misi overhaul yang disetujui user (2026-12-27) dengan bukti QA 4 viewport; menjaga kontrak test tercatat; menutup dua bug nyata yang muncul saat QA.
+- **Bukti**: `landing/evidence/minigame-overhaul-2026-12-27/verify-report.json` (375: 7 PASS, 768: 5 PASS, 1024: 11 PASS, 1440: 15 PASS; 0 error/0 failed request/0 overflow), `commands.md`, `manual-review.md`, `delivery-gate.md`; `node --test` 63/63 pass; `node scripts\build-static.mjs` BUILD OK; `scripts\verify.ps1` exit 0 (106 modul valid, 12 suite, 0 rahasia).

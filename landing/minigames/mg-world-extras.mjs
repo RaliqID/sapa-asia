@@ -682,6 +682,20 @@ export const SEAT_SPOTS = [
   { id: 'seat-south-1', label: 'Kursi Rumah Nakhoda Senja', x: 160.5, z: 180.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.92, seatOffset: 0.48 },
 ];
 
+export function resolveSeatSurface(seat) {
+  if (!seat) return 0;
+  return (seat.y ?? 0) + (seat.seatOffset ?? 0.48) + 0.085;
+}
+
+export function computeSeatStandPoint(seat) {
+  if (!seat) return { x: 0, z: 0 };
+  const ry = seat.ry || 0;
+  return {
+    x: seat.x + Math.sin(ry) * 1.45,
+    z: seat.z + Math.cos(ry) * 1.45,
+  };
+}
+
 export function createSittableSeats(scene, colliders, sampleGroundFn, spawnGlbProp) {
   const ringGeo = new THREE.RingGeometry(0.68, 0.8, 18);
   const ringMat = new THREE.MeshBasicMaterial({
@@ -730,8 +744,7 @@ export function createSittableSeats(scene, colliders, sampleGroundFn, spawnGlbPr
     scene.add(grp);
     colliders?.addCircle?.(sp.x, sp.z, 0.58, y + 1.0);
 
-    const standX = sp.x + Math.sin(sp.ry) * 1.45;
-    const standZ = sp.z + Math.cos(sp.ry) * 1.45;
+    const { x: standX, z: standZ } = computeSeatStandPoint(sp);
     seats.push({
       id: sp.id,
       kind: 'seat',
@@ -740,7 +753,10 @@ export function createSittableSeats(scene, colliders, sampleGroundFn, spawnGlbPr
       z: sp.z,
       y,
       ry: sp.ry,
-      seatY: y + sp.seatOffset,
+      seatY: y + sp.seatOffset + 0.085,
+      seatSurfaceY: y + sp.seatOffset + 0.085,
+      seatOffset: sp.seatOffset,
+      model: sp.model,
       standX,
       standZ,
       radius: 2.9,
