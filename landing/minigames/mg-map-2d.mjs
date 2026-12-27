@@ -104,7 +104,7 @@ function getBakedTerrainCanvas() {
   const data = img.data;
   const heights = new Float32Array(BAKED_SIZE * BAKED_SIZE);
   const walkables = new Uint8Array(BAKED_SIZE * BAKED_SIZE);
-  const islandIds = new Array(BAKED_SIZE * BAKED_SIZE);
+  const islandIds = Array.from({ length: BAKED_SIZE * BAKED_SIZE });
   const oceanProx = new Float32Array(BAKED_SIZE * BAKED_SIZE);
 
   // Pass 1: sample exact 3D archipelago heightfield

@@ -6912,6 +6912,16 @@ html[data-theme="dark"] .workspace-icon--step {
   display: none;
 }
 
+@media (max-width: 1520px) {
+  .dash-topbar { padding: 0 16px; gap: 12px; }
+  .dash-topbar .brand-name { font-size: 21px; }
+  .stage-step { padding: 0 8px 0 5px; gap: 5px; font-size: 12px; height: 34px; }
+  .stage-num { width: 22px; height: 22px; font-size: 10px; }
+  .stage-badge { padding: 2px 6px; font-size: 10px; }
+  .stage-connector { width: 8px; }
+  .dash-topbar .global-search { width: 158px; }
+}
+
 @media (max-width: 1260px) {
   .stage-badge { display: none; }
   .dash-topbar .global-search { width: 150px; }

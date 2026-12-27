@@ -3717,8 +3717,22 @@ html[data-theme="dark"] .mg-trophy-xp {
     width: 100%;
     justify-content: space-between;
     flex-wrap: nowrap;
+    gap: 2px;
+    padding: 3px;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+
+  .mg-dock-btn {
+    min-height: 32px;
+    padding: 4px 7px;
+    gap: 4px;
+    font-size: 0.71rem;
+    white-space: nowrap;
+  }
+
+  .mg-dock-btn--icon {
+    padding: 4px 7px;
   }
 
   .mg-hud-dock::-webkit-scrollbar {
@@ -3736,5 +3750,20 @@ html[data-theme="dark"] .mg-trophy-xp {
     padding: 8px 10px;
     border-radius: 18px;
     justify-content: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .mg-dock-btn {
+    padding: 4px 5.5px;
+    gap: 3px;
+    font-size: 0.68rem;
+  }
+  .mg-dock-btn--icon {
+    padding: 4px 6px;
+  }
+  .mg-dock-btn svg {
+    width: 13px;
+    height: 13px;
   }
 }

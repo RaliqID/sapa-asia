@@ -2,7 +2,6 @@ import { escapeHtml } from './dashboard-prefs.mjs';
 import {
   AVATAR_ACCESSORIES,
   AVATAR_CHARACTERS,
-  AVATAR_CLOAKS,
   GRAPHICS_PRESETS,
   PHOTO_FILTERS,
   TOTAL_ARTIFACTS,
@@ -25,7 +24,6 @@ import {
   isInsideGrandHall,
   sampleIslandGround,
 } from './minigames/mg-world-3d.mjs';
-import { CATAPULT_SPOTS } from './minigames/mg-world-extras.mjs';
 import {
   MINIGAME_PRELOAD_LIST,
   clearMinigameAssetCache,
@@ -40,7 +38,6 @@ import {
   COURIER_MISSIONS,
   KITCHEN_RECIPES,
   SHOP_SCENARIOS,
-  TEA_CEREMONIES,
   TELESCOPE_TARGETS,
   TOYBOX_MESSAGES,
   buildChangeMakerTask,
@@ -93,8 +90,6 @@ const ACCESSORY_ICONS = {
   'kite-glider': `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 11l-9 4-9-4 9-7Z"/><path d="M12 4v11m0 0-3 5m3-5 3 5"/></svg>`,
   'curator-cape': `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h8l3 14-7-2.5L5 19 8 5Z"/><path d="M9 5c1 2 5 2 6 0"/></svg>`,
 };
-
-const NARA_WELCOME_SPEECH = 'Halo penjelajah! Selamat datang di Kepulauan Festival Asia 2x lipat. Masuk ke seluruh 6 rumah terbuka, coba 3 katapel pelontar, dan ikuti daftar tugas di menu Tugas & Prestasi.';
 
 const WITNESS_INTRO_SPEECH = {
   'npc-witness-0': 'Halo! Aku pedagang rempah di bazar ini. Kamu mencari pemilik kompas itu? Sapa aku dengan ramah dulu ya.',

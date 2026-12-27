@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three.module.js';
-import { disposeObject3D, loadAnimatedGlbCharacter, spawnGlbProp, spawnWorldGlbScene } from './mg-assets.mjs';
+import { disposeObject3D, loadAnimatedGlbCharacter, spawnGlbProp } from './mg-assets.mjs';
 import {
   createGpuSnowPoints,
   createInstancedClouds,
