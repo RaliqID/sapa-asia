@@ -882,9 +882,7 @@ function placeProp(parent, name, { x, z, y = null, yOffset = -0.05, ry = 0, scal
     .catch(() => null);
 }
 
-// =========================================================================
-// GRAND ENTERABLE HALLS (Walk straight inside through wide open doorways!)
-// =========================================================================
+/* Enterable grand halls with roof cutouts. */
 function buildEnterableGrandHall(parent, colliders, hall, { windowGlowMats, roofGroups, hearthFlames }) {
   const { x, z, width: W, depth: D, doorWidth, floorH } = hall;
   const isMain = hall.id === 'grand-hall';

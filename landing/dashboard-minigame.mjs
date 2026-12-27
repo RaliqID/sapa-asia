@@ -423,7 +423,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       <div class="mg-hud-bottom">
         <div class="mg-radar-pill">
           <span class="mg-radar-dot" aria-hidden="true"></span>
-          <span>${escapeHtml(radarLabel)}</span>
+          <span data-mg-radar-text>${escapeHtml(radarLabel)}</span>
         </div>
         ${promptHtml}
         <div class="mg-controls-hint" aria-hidden="true">
@@ -1737,12 +1737,29 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const ground = sampleIslandGround(controller.pos.x, controller.pos.z);
     const nextZone = ground.zone?.name || currentZone;
     const nextNear = world.findNearestInteractable(controller.pos.x, controller.pos.z);
+    const zoneChanged = nextZone !== currentZone;
+    const nearChanged = nextNear?.id !== nearestItem?.id;
     hudRefreshAccum += dt;
-    if (nextZone !== currentZone || nextNear?.id !== nearestItem?.id || hudRefreshAccum > 0.35) {
+    if (zoneChanged || nearChanged || hudRefreshAccum > 0.35) {
       currentZone = nextZone;
       nearestItem = nextNear;
       hudRefreshAccum = 0;
-      renderHudOverlay();
+      if (nearChanged) {
+        renderHudOverlay();
+      } else {
+        if (zoneChanged) {
+          const zoneEl = root.querySelector('[data-mg-zone-name]');
+          if (zoneEl) zoneEl.textContent = currentZone;
+        }
+        const radarEl = root.querySelector('[data-mg-radar-text]');
+        if (radarEl) {
+          const radar = world.findNearestArtifact(controller.pos.x, controller.pos.z);
+          const nextRadarLabel = radar
+            ? `Artefak terdekat: ${Math.max(1, Math.round(radar.dist))}m · ${directionFromAngle(radar.angle)}`
+            : `Semua ${TOTAL_ARTIFACTS} artefak terkumpul`;
+          if (radarEl.textContent !== nextRadarLabel) radarEl.textContent = nextRadarLabel;
+        }
+      }
       if (pauseOpen && pauseView === 'graphics') {
         const perfEl = root.querySelector('[data-mg-perf-strip]');
         if (perfEl && world?.getPerfStats) {

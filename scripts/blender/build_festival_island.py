@@ -3,7 +3,7 @@ import bmesh
 import math
 import os
 import random
-from mathutils import Vector, Euler, Matrix
+from mathutils import Vector, Euler
 
 ROOT = r"C:\projects\sapa-asia"
 KAYKIT = os.path.join(ROOT, "assets", "blender", "kaykit")
