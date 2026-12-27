@@ -5,563 +5,665 @@
   "sources": [
     {
       "id": "d1",
-      "name": "UNESCO 43rd General Conference — Samarkand 2025 Guidebook",
-      "url": "https://43session.unesco.uz/samarkand2025/files/guidebook_compressed.pdf#page=71",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "Folkways — The Talking Uzbek Phrasebook",
+      "url": "https://folkways.today/the-talking-uzbek-phrasebook/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d2",
-      "name": "UNESCO WHC — Samarkand Crossroad of Cultures",
-      "url": "https://whc.unesco.org/en/list/603/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "Advantour — Uzbekistan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/uzbekistan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d3",
-      "name": "UNESCO ICH — Palov Culture and Tradition",
-      "url": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166",
+      "name": "Konstitusi Republik Uzbekistan — constitution.uz",
+      "url": "https://constitution.uz/en/clause",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d4",
-      "name": "Wikivoyage — Uzbek Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Uzbek_phrasebook",
-      "kind": "reference",
-      "accessedAt": "2026-12-25"
+      "name": "UNESCO World Heritage Centre — Samarkand – Crossroad of Cultures",
+      "url": "https://whc.unesco.org/en/list/603/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d5",
-      "name": "Constitution of the Republic of Uzbekistan",
-      "url": "https://constitution.uz/en/clause",
+      "name": "UNESCO Intangible Cultural Heritage — Palov culture and tradition",
+      "url": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d6",
-      "name": "World Bank Open Data — Uzbekistan",
-      "url": "https://data.worldbank.org/country/uz",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "UNdata — Country Profile: Uzbekistan",
+      "url": "https://data.un.org/legacy/en/iso/uz.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
     }
   ],
   "phrases": [
     {
       "id": "UZB-uz-01",
-      "script": "Assalomu alaykum",
-      "reading": "As-sa-lo-mu a-lay-kum",
+      "script": "Assalomu aleykum!",
+      "reading": "Assalomu aleykum!",
       "meaning": "Salam sejahtera untuk Anda",
-      "useWhen": "Menyapa pedagang roti Bazar Siyob atau tuan rumah dengan hormat.",
+      "useWhen": "Menyapa penjual atau warga di bazar sebelum bertanya.",
       "lang": "uz-Latn",
       "readingLang": "uz-Latn",
       "register": "sopan",
       "category": "sapaan",
       "sourceId": "d1",
-      "sourceQuote": "Assalomu alaykum = Traditional Uzbek greeting."
+      "sourceQuote": "assalomu aleykum!"
     },
     {
       "id": "UZB-uz-02",
-      "script": "Xayrli tong!",
-      "reading": "Khayr-li tong!",
-      "meaning": "Selamat pagi!",
-      "useWhen": "Menyapa pemandu wisata atau staf penginapan pada pagi hari.",
+      "script": "Salom!",
+      "reading": "Salom!",
+      "meaning": "Halo!",
+      "useWhen": "Menyapa teman atau orang sebaya secara santai.",
       "lang": "uz-Latn",
       "readingLang": "uz-Latn",
-      "register": "sopan",
+      "register": "akrab",
       "category": "sapaan",
-      "sourceId": "d4",
-      "sourceQuote": "Xayrli tong! = Good morning!"
+      "sourceId": "d1",
+      "sourceQuote": "salom!"
     },
     {
       "id": "UZB-uz-03",
-      "script": "Katta rahmat",
-      "reading": "Kat-ta rah-mat",
-      "meaning": "Terima kasih banyak",
-      "useWhen": "Berterima kasih setelah dibantu atau menikmati jamuan palov.",
+      "script": "Yaxshimisiz?",
+      "reading": "Yaxshimisiz?",
+      "meaning": "Apa kabar",
+      "useWhen": "Menanyakan kabar setelah bertukar sapaan.",
       "lang": "uz-Latn",
       "readingLang": "uz-Latn",
-      "register": "sopan",
-      "category": "terima-kasih",
+      "register": "netral",
+      "category": "sapaan",
       "sourceId": "d1",
-      "sourceQuote": "Rahmat / Katta rahmat = Thank you (very much)."
+      "sourceQuote": "yaxshimisiz?"
     },
     {
       "id": "UZB-uz-04",
-      "script": "Kechirasiz",
-      "reading": "Ke-chi-ra-siz",
-      "meaning": "Permisi atau maaf",
-      "useWhen": "Meminta perhatian sebelum bertanya arah atau meminta maaf.",
+      "script": "Rahmat!",
+      "reading": "Rahmat!",
+      "meaning": "Terima kasih",
+      "useWhen": "Setelah dibantu atau menerima sesuatu.",
+      "lang": "uz-Latn",
+      "readingLang": "uz-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "rahmat!"
+    },
+    {
+      "id": "UZB-uz-05",
+      "script": "Kechirasiz!",
+      "reading": "Kechirasiz!",
+      "meaning": "Maaf atau permisi",
+      "useWhen": "Menarik perhatian penjual atau menyela dengan sopan.",
       "lang": "uz-Latn",
       "readingLang": "uz-Latn",
       "register": "sopan",
       "category": "maaf",
-      "sourceId": "d4",
-      "sourceQuote": "Kechirasiz = Excuse me / Sorry."
-    },
-    {
-      "id": "UZB-uz-05",
-      "script": "Registon qayerda?",
-      "reading": "Re-gis-ton qa-yer-da?",
-      "meaning": "Di mana Lapangan Registan?",
-      "useWhen": "Menanyakan arah menuju situs utama di Samarkand.",
-      "lang": "uz-Latn",
-      "readingLang": "uz-Latn",
-      "register": "netral",
-      "category": "arah",
-      "sourceId": "d4",
-      "sourceQuote": "Qayerda? = Where is it?"
+      "sourceId": "d1",
+      "sourceQuote": "kechirasiz!"
     },
     {
       "id": "UZB-uz-06",
-      "script": "Bu qancha turadi?",
-      "reading": "Bu qan-cha tu-ra-di?",
-      "meaning": "Berapa harga ini?",
-      "useWhen": "Menanyakan harga roti non atau buah di Bazar Siyob.",
+      "script": "Iltimos",
+      "reading": "Iltimos",
+      "meaning": "Tolong atau silakan",
+      "useWhen": "Meminta barang atau bantuan dengan sopan.",
+      "lang": "uz-Latn",
+      "readingLang": "uz-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "iltimos"
+    },
+    {
+      "id": "UZB-uz-07",
+      "script": "Necha pul turadi?",
+      "reading": "Necha pul turadi?",
+      "meaning": "Berapa harganya",
+      "useWhen": "Menanyakan harga roti atau barang di Bazar Siyob.",
       "lang": "uz-Latn",
       "readingLang": "uz-Latn",
       "register": "netral",
       "category": "harga",
-      "sourceId": "d4",
-      "sourceQuote": "Bu qancha turadi? = How much does this cost?"
-    },
-    {
-      "id": "UZB-uz-07",
-      "script": "Yordam bering!",
-      "reading": "Yor-dam be-ring!",
-      "meaning": "Tolong bantu saya!",
-      "useWhen": "Meminta pertolongan segera dalam kondisi darurat.",
-      "lang": "uz-Latn",
-      "readingLang": "uz-Latn",
-      "register": "sopan",
-      "category": "darurat",
-      "sourceId": "d4",
-      "sourceQuote": "Yordam bering! = Please help!"
+      "sourceId": "d1",
+      "sourceQuote": "necha pul turadi?"
     },
     {
       "id": "UZB-uz-08",
-      "script": "Xayr",
-      "reading": "Khayr",
-      "meaning": "Sampai jumpa",
-      "useWhen": "Berpamitan hangat sesudah berkunjung atau berbelanja.",
+      "script": "Hojatxona qayerda?",
+      "reading": "Hojatxona qayerda?",
+      "meaning": "Di mana toilet",
+      "useWhen": "Mencari toilet di bazar atau kompleks Registan.",
       "lang": "uz-Latn",
       "readingLang": "uz-Latn",
       "register": "netral",
-      "category": "kecil",
+      "category": "arah",
       "sourceId": "d1",
-      "sourceQuote": "Xayr = Goodbye."
+      "sourceQuote": "hojatxona qayerda?"
+    },
+    {
+      "id": "UZB-uz-09",
+      "script": "Ismingiz nima?",
+      "reading": "Ismingiz nima?",
+      "meaning": "Siapa nama Anda",
+      "useWhen": "Menanyakan nama lawan bicara dengan sopan.",
+      "lang": "uz-Latn",
+      "readingLang": "uz-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "ismingiz nima?"
+    },
+    {
+      "id": "UZB-uz-10",
+      "script": "Menga shifokor kerak!",
+      "reading": "Menga shifokor kerak!",
+      "meaning": "Saya perlu dokter",
+      "useWhen": "Saat membutuhkan bantuan medis di tempat umum.",
+      "lang": "uz-Latn",
+      "readingLang": "uz-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "menga shifokor kerak!"
     }
   ],
   "etiquette": [
     {
-      "id": "UZB-etq-01",
-      "situation": "Menyapa tuan rumah atau warga Samarkand",
-      "do": "Ucapkan “Assalomu alaykum” sambil menaruh tangan kanan di dada dan sedikit membungkuk.",
-      "dont": "Langsung menawar harga tanpa memberi salam pembuka.",
-      "category": "sapaan",
-      "sourceId": "d1",
-      "sourceQuote": "Placing the right hand on the chest while greeting Assalomu alaykum expresses warmth and respect."
-    },
-    {
-      "id": "UZB-etq-02",
-      "situation": "Menyantap roti Samarkand (non) di meja dasturxon",
-      "do": "Sobek roti non dengan tangan dan selalu letakkan bagian permukaannya menghadap ke atas.",
-      "dont": "Memotong roti non dengan pisau secara kasar atau meletakkannya terbalik.",
-      "category": "meja-makan",
-      "sourceId": "d3",
-      "sourceQuote": "Uzbek non bread is broken by hand and always placed right-side up on the table."
-    },
-    {
-      "id": "UZB-etq-03",
-      "situation": "Menerima teh hijau (ko'k choy) dari tuan rumah",
-      "do": "Terima cangkir piala dengan tangan kanan sambil sedikit menopang siku dan nikmati selagi hangat.",
-      "dont": "Merasa aneh bila teh dituang sedikit karena porsi kecil menandakan tuan rumah siap melayanimu berulang kali.",
-      "category": "tamu",
-      "sourceId": "d4",
-      "sourceQuote": "Serving a modest amount of tea in a piyola honours the guest by enabling frequent warm refills."
-    },
-    {
-      "id": "UZB-etq-04",
-      "situation": "Mengunjungi Masjid Bibi-Khanym dan madrasah Registan",
-      "do": "Kenakan pakaian sopan menutup bahu dan lutut serta jaga suara tenang di ruang doa.",
-      "dont": "Menyentuh ubin mosaik kuno yang rapuh atau memotret jamaah tanpa izin.",
+      "id": "UZB.etq.01",
+      "situation": "Masuk ke masjid atau tempat ibadah.",
+      "do": "Lepas alas kaki sebelum melangkah masuk.",
+      "dont": "Masuk ke masjid dengan sepatu masih terpasang.",
       "category": "ibadah",
       "sourceId": "d2",
-      "sourceQuote": "Respect historic tilework and dress modestly at Samarkand mosques and madrasahs."
+      "sourceQuote": "Remove your shoes before entering a mosque."
     },
     {
-      "id": "UZB-etq-05",
-      "situation": "Berbelanja di Bazar Siyob",
-      "do": "Sapa pedagang ramah, tanyakan harga dengan “Bu qancha turadi?”, dan tawar secara sopan dengan senyum.",
-      "dont": "Mencicipi dagangan tanpa izin atau menawar dengan nada merendahkan.",
+      "id": "UZB.etq.02",
+      "situation": "Berada di dekat orang yang lebih tua di ruang publik.",
+      "do": "Beri hormat dan tawarkan tempat duduk bila perlu.",
+      "dont": "Bicara dengan nada tinggi atau mendahului orang yang lebih tua.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Show respect to older people, particularly in family and social settings."
+    },
+    {
+      "id": "UZB.etq.03",
+      "situation": "Naik taksi tanpa argo.",
+      "do": "Sepakati tarif sebelum berangkat.",
+      "dont": "Naik taksi tanpa menyepakati harga lebih dulu.",
       "category": "uang-tawar",
-      "sourceId": "d1",
-      "sourceQuote": "Friendly bargaining after a polite greeting is part of daily life at Siyob Bazaar."
+      "sourceId": "d2",
+      "sourceQuote": "Agree on the fare before setting off if you are using an unmetered taxi."
+    },
+    {
+      "id": "UZB.etq.04",
+      "situation": "Menyajikan roti traditional di meja makan.",
+      "do": "Letakkan roti di posisinya dengan benar dan hormati sebagai makanan.",
+      "dont": "Membalikkan roti atau meletakkannya di tanah.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Place Uzbekistan’s traditional bread upside down or leave it on the ground."
+    },
+    {
+      "id": "UZB.etq.05",
+      "situation": "Berkunjung ke masjid atau situs religius.",
+      "do": "Jaga suara tetap pelan dan tenang.",
+      "dont": "Angkat suara di masjid atau situs religius.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Raise your voice at mosques and other religious sites, where a quieter manner is welcomed."
+    },
+    {
+      "id": "UZB.etq.06",
+      "situation": "Memotret orang di tempat umum atau situs religius.",
+      "do": "Minta izin lebih dulu sebelum mengarahkan kamera ke orang.",
+      "dont": "Memotret orang tanpa bertanya dulu.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Photograph people without asking first, particularly at religious sites or in more traditional communities."
+    },
+    {
+      "id": "UZB.etq.07",
+      "situation": "Berkujung ke rumah warga atau komunitas tradisional.",
+      "do": "Sapa lebih dulu dan jaga sopan santun saat berbicara.",
+      "dont": "Bicara terlalu santai atau berteriak di lingkungan tradisional.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "Feel free to ask for help or start a respectful conversation."
     }
   ],
   "glossary": [
     {
       "term": "Registan",
-      "script": "Registon",
-      "reading": "Re-gis-ton",
-      "meaning": "Alun-alun bersejarah Samarkand berbingkai tiga madrasah megah",
-      "note": "Terdiri atas Madrasah Ulugh Beg, Sher-Dor, dan Tilya-Kori.",
+      "script": "Registan",
+      "reading": "Registan",
+      "meaning": "Lapangan publik utama di Samarkand",
+      "note": "Dibingkai fasad madrasah dan masjid pada masa Timurid.",
       "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Masjid Bibi-Khanym",
-      "script": "Bibi-Xonim masjidi",
-      "reading": "Bi-bi Kha-nym",
-      "meaning": "Masjid berkubah biru raksasa era Timur di Samarkand",
-      "note": "Berdiri tepat di sebelah keramaian Bazar Siyob.",
-      "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Bazar Siyob",
-      "script": "Siyob bozori",
-      "reading": "Si-yob bo-zo-ri",
-      "meaning": "Pasar tradisional terbesar Samarkand terkenal akan roti non",
-      "note": "Menjual roti bundar, buah kering, rempah, dan manisan.",
-      "chapter": "tempat",
-      "sourceId": "d1"
-    },
-    {
-      "term": "Pishtaq",
-      "script": "Peshtoq",
-      "reading": "Pish-taq",
-      "meaning": "Gerbang lengkung tinggi berhias mosaik keramik khas arsitektur Timurid",
-      "note": "Menjadi ciri paling ikonik pada fasad madrasah Registan.",
-      "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Palov",
-      "script": "Palov / Osh",
-      "reading": "Pa-lov",
-      "meaning": "Hidangan nasional Uzbekistan dari nasi, wortel, daging, dan rempah",
-      "note": "Diakui UNESCO sebagai Warisan Budaya Takbenda 2016.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Qozon",
-      "script": "Qozon",
-      "reading": "Qo-zon",
-      "meaning": "Kuali besi tebal besar tempat memasak palov secara merata",
-      "note": "Dipakai di dapur rumah tangga maupun kenduri warga.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Lagan",
-      "script": "Lagan",
-      "reading": "La-gan",
-      "meaning": "Piring keramik lebar bermotif untuk menyajikan palov bersama",
-      "note": "Kerap dihias motif biru-hijau khas perajin keramik Uzbekistan.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Piyola",
-      "script": "Piyola",
-      "reading": "Pi-yo-la",
-      "meaning": "Cangkir teh tanpa gagang khas meja jamuan Asia Tengah",
-      "note": "Diisi teh hijau hangat dalam porsi kecil sebagai tanda hormat.",
-      "chapter": "budaya",
       "sourceId": "d4"
     },
     {
-      "term": "Samarkand non",
-      "script": "Samarqand noni",
-      "reading": "Sa-mar-qand no-ni",
-      "meaning": "Roti bundar bercap tengah khas Samarkand yang renyah dan tahan lama",
-      "note": "Dijual hangat di gerobak dorong sepanjang Bazar Siyob.",
-      "chapter": "budaya",
-      "sourceId": "d1"
+      "term": "Samarkand",
+      "script": "Samarkand",
+      "reading": "Samarkand",
+      "meaning": "Kota bersejarah di Uzbekistan",
+      "note": "Didirikan abad ke-7 SM sebagai Afrasiab.",
+      "chapter": "tempat",
+      "sourceId": "d4"
     },
     {
-      "term": "Soum",
-      "script": "So'm",
-      "reading": "Soum",
-      "meaning": "Mata uang resmi Republik Uzbekistan berkode UZS",
-      "note": "Tercantum dalam Konstitusi Republik Uzbekistan.",
+      "term": "Afrasiab",
+      "script": "Afrasiab",
+      "reading": "Afrasiab",
+      "meaning": "Nama kuno Samarkand",
+      "note": "Menurut UNESCO, kota berasal dari situs ini.",
       "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Bibi-Khanym",
+      "script": "Bibi-Khanym",
+      "reading": "Bibi-Khanym",
+      "meaning": "Masjid besar dengan kubah biru di Samarkand",
+      "note": "Menjadi salah satu monumen utama Samarkand.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "palov",
+      "script": "palov",
+      "reading": "palov",
+      "meaning": "Hidangan nasi dengan daging, bumbu, dan sayuran",
+      "note": "Terdaftar UNESCO sebagai warisan budaya takbenda pada 2016.",
+      "chapter": "budaya",
       "sourceId": "d5"
     },
     {
-      "term": "Assalomu alaykum",
-      "script": "Assalomu alaykum",
-      "reading": "As-sa-lo-mu a-lay-kum",
-      "meaning": "Sapaan tradisional sopan bahasa Uzbek",
-      "note": "Dibalas dengan Vaalaykum assalom.",
+      "term": "plov",
+      "script": "plov",
+      "reading": "plov",
+      "meaning": "Sebutan lain untuk palov",
+      "note": "Sering muncul dalam percakapan sehari-hari di Uzbekistan.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "hospitality",
+      "script": "hospitality",
+      "reading": "hospitality",
+      "meaning": "Tradisi menyambut tamu",
+      "note": "Palov disajikan sebagai tanda keramahan.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Assalomu aleykum!",
+      "script": "Assalomu aleykum!",
+      "reading": "Assalomu aleykum!",
+      "meaning": "Sapaan salam sejahtera",
+      "note": "Dipakai untuk membuka percakapan di bazar.",
       "chapter": "frasa",
       "sourceId": "d1"
     },
     {
-      "term": "Katta rahmat",
-      "script": "Katta rahmat",
-      "reading": "Kat-ta rah-mat",
-      "meaning": "Ucapan terima kasih banyak dalam bahasa Uzbek",
-      "note": "Diucapkan kepada tuan rumah, pemandu, atau pedagang.",
+      "term": "Rahmat!",
+      "script": "Rahmat!",
+      "reading": "Rahmat!",
+      "meaning": "Ucapan terima kasih",
+      "note": "Bentuk sopan dipakai setelah dibantu.",
       "chapter": "frasa",
       "sourceId": "d1"
+    },
+    {
+      "term": "Kechirasiz!",
+      "script": "Kechirasiz!",
+      "reading": "Kechirasiz!",
+      "meaning": "Maaf atau permisi",
+      "note": "Dipasangkan dengan Excuse me pada panduan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "sum",
+      "script": "sum",
+      "reading": "sum",
+      "meaning": "Mata uang Uzbekistan dengan kode UZS",
+      "note": "UNdata mencatat Uzbekistan Sum (UZS) sebagai mata uang nasional.",
+      "chapter": "frasa",
+      "sourceId": "d6"
     }
   ],
   "exercises": {
     "listen": [
       {
         "id": "UZB.listen.01",
-        "script": "Assalomu alaykum",
-        "reading": "As-sa-lo-mu a-lay-kum",
+        "script": "Assalomu aleykum!",
+        "reading": "Assalomu aleykum!",
         "meaning": "Salam sejahtera untuk Anda",
-        "lang": "uz-Latn",
-        "prompt": "Manakah ungkapan untuk “Salam sejahtera untuk Anda” (Menyapa pedagang roti Bazar Siyob atau tuan rumah dengan hormat)?",
+        "lang": "uz-UZ",
+        "prompt": "Ungkapan mana yang berarti sapaan sopan dalam bahasa Uzbek?",
         "options": [
           {
             "id": "a",
-            "text": "Assalomu alaykum",
-            "reading": "As-sa-lo-mu a-lay-kum"
+            "text": "Assalomu aleykum!",
+            "reading": "Assalomu aleykum!"
           },
           {
             "id": "b",
-            "text": "Xayrli tong!",
-            "reading": "Khayr-li tong!"
-          },
-          {
-            "id": "c",
-            "text": "Katta rahmat",
-            "reading": "Kat-ta rah-mat"
+            "text": "Rahmat!",
+            "reading": "Rahmat!"
           }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “As-sa-lo-mu a-lay-kum” berarti “Salam sejahtera untuk Anda” dan dipakai saat menyapa pedagang roti Bazar Siyob atau tuan rumah dengan hormat.",
+        "feedback": "Panduan memasangkan Hello! dengan Assalomu aleykum!.",
         "sourceId": "d1"
       },
       {
         "id": "UZB.listen.02",
-        "script": "Xayrli tong!",
-        "reading": "Khayr-li tong!",
-        "meaning": "Selamat pagi!",
-        "lang": "uz-Latn",
-        "prompt": "Manakah ungkapan untuk “Selamat pagi!” (Menyapa pemandu wisata atau staf penginapan pada pagi hari)?",
+        "script": "Yaxshimisiz?",
+        "reading": "Yaxshimisiz?",
+        "meaning": "Apa kabar",
+        "lang": "uz-UZ",
+        "prompt": "Ungkapan mana untuk menanyakan kabar?",
         "options": [
           {
-            "id": "b",
-            "text": "Katta rahmat",
-            "reading": "Kat-ta rah-mat"
-          },
-          {
-            "id": "c",
-            "text": "Kechirasiz",
-            "reading": "Ke-chi-ra-siz"
-          },
-          {
             "id": "a",
-            "text": "Xayrli tong!",
-            "reading": "Khayr-li tong!"
+            "text": "Salom!",
+            "reading": "Salom!"
+          },
+          {
+            "id": "b",
+            "text": "Yaxshimisiz?",
+            "reading": "Yaxshimisiz?"
           }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Khayr-li tong!” berarti “Selamat pagi!” dan dipakai saat menyapa pemandu wisata atau staf penginapan pada pagi hari.",
-        "sourceId": "d4"
+        "correctId": "b",
+        "feedback": "Panduan memasangkan How are you? dengan Yaxshimisiz?.",
+        "sourceId": "d1"
       },
       {
         "id": "UZB.listen.03",
-        "script": "Katta rahmat",
-        "reading": "Kat-ta rah-mat",
-        "meaning": "Terima kasih banyak",
-        "lang": "uz-Latn",
-        "prompt": "Manakah ungkapan untuk “Terima kasih banyak” (Berterima kasih setelah dibantu atau menikmati jamuan palov)?",
+        "script": "Rahmat!",
+        "reading": "Rahmat!",
+        "meaning": "Terima kasih",
+        "lang": "uz-UZ",
+        "prompt": "Ungkapan mana untuk berterima kasih?",
         "options": [
           {
-            "id": "c",
-            "text": "Registon qayerda?",
-            "reading": "Re-gis-ton qa-yer-da?"
-          },
-          {
             "id": "a",
-            "text": "Katta rahmat",
-            "reading": "Kat-ta rah-mat"
+            "text": "Rahmat!",
+            "reading": "Rahmat!"
           },
           {
             "id": "b",
-            "text": "Kechirasiz",
-            "reading": "Ke-chi-ra-siz"
+            "text": "Kechirasiz!",
+            "reading": "Kechirasiz!"
           }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Kat-ta rah-mat” berarti “Terima kasih banyak” dan dipakai saat berterima kasih setelah dibantu atau menikmati jamuan palov.",
+        "feedback": "Panduan memasangkan Thank you! dengan Rahmat!.",
         "sourceId": "d1"
       },
       {
         "id": "UZB.listen.04",
-        "script": "Kechirasiz",
-        "reading": "Ke-chi-ra-siz",
-        "meaning": "Permisi atau maaf",
-        "lang": "uz-Latn",
-        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya arah atau meminta maaf)?",
+        "script": "Kechirasiz!",
+        "reading": "Kechirasiz!",
+        "meaning": "Maaf atau permisi",
+        "lang": "uz-UZ",
+        "prompt": "Ungkapan mana untuk meminta maaf atau menarik perhatian?",
         "options": [
           {
             "id": "a",
-            "text": "Kechirasiz",
-            "reading": "Ke-chi-ra-siz"
+            "text": "Necha pul turadi?",
+            "reading": "Necha pul turadi?"
           },
           {
             "id": "b",
-            "text": "Registon qayerda?",
-            "reading": "Re-gis-ton qa-yer-da?"
-          },
-          {
-            "id": "c",
-            "text": "Bu qancha turadi?",
-            "reading": "Bu qan-cha tu-ra-di?"
+            "text": "Kechirasiz!",
+            "reading": "Kechirasiz!"
           }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Ke-chi-ra-siz” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya arah atau meminta maaf.",
-        "sourceId": "d4"
+        "correctId": "b",
+        "feedback": "Panduan memasangkan Excuse me! dengan Kechirasiz!.",
+        "sourceId": "d1"
       },
       {
         "id": "UZB.listen.05",
-        "script": "Registon qayerda?",
-        "reading": "Re-gis-ton qa-yer-da?",
-        "meaning": "Di mana Lapangan Registan?",
-        "lang": "uz-Latn",
-        "prompt": "Manakah ungkapan untuk “Di mana Lapangan Registan?” (Menanyakan arah menuju situs utama di Samarkand)?",
+        "script": "Necha pul turadi?",
+        "reading": "Necha pul turadi?",
+        "meaning": "Berapa harganya",
+        "lang": "uz-UZ",
+        "prompt": "Ungkapan mana untuk menanyakan harga?",
         "options": [
           {
-            "id": "b",
-            "text": "Bu qancha turadi?",
-            "reading": "Bu qan-cha tu-ra-di?"
-          },
-          {
-            "id": "c",
-            "text": "Yordam bering!",
-            "reading": "Yor-dam be-ring!"
-          },
-          {
             "id": "a",
-            "text": "Registon qayerda?",
-            "reading": "Re-gis-ton qa-yer-da?"
+            "text": "Necha pul turadi?",
+            "reading": "Necha pul turadi?"
+          },
+          {
+            "id": "b",
+            "text": "Hojatxona qayerda?",
+            "reading": "Hojatxona qayerda?"
           }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Re-gis-ton qa-yer-da?” berarti “Di mana Lapangan Registan?” dan dipakai saat menanyakan arah menuju situs utama di Samarkand.",
-        "sourceId": "d4"
+        "feedback": "Panduan memasangkan How much does that cost? dengan Necha pul turadi?.",
+        "sourceId": "d1"
       },
       {
         "id": "UZB.listen.06",
-        "script": "Bu qancha turadi?",
-        "reading": "Bu qan-cha tu-ra-di?",
-        "meaning": "Berapa harga ini?",
-        "lang": "uz-Latn",
-        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga roti non atau buah di Bazar Siyob)?",
+        "script": "Hojatxona qayerda?",
+        "reading": "Hojatxona qayerda?",
+        "meaning": "Di mana toilet",
+        "lang": "uz-UZ",
+        "prompt": "Ungkapan mana untuk menanyakan letak toilet?",
         "options": [
           {
-            "id": "c",
-            "text": "Xayr",
-            "reading": "Khayr"
-          },
-          {
             "id": "a",
-            "text": "Bu qancha turadi?",
-            "reading": "Bu qan-cha tu-ra-di?"
+            "text": "Ismingiz nima?",
+            "reading": "Ismingiz nima?"
           },
           {
             "id": "b",
-            "text": "Yordam bering!",
-            "reading": "Yor-dam be-ring!"
+            "text": "Hojatxona qayerda?",
+            "reading": "Hojatxona qayerda?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Panduan memasangkan Where are the toilets? dengan Hojatxona qayerda?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "UZB.listen.07",
+        "script": "Ismingiz nima?",
+        "reading": "Ismingiz nima?",
+        "meaning": "Siapa nama Anda",
+        "lang": "uz-UZ",
+        "prompt": "Ungkapan mana untuk menanyakan nama?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ismingiz nima?",
+            "reading": "Ismingiz nima?"
+          },
+          {
+            "id": "b",
+            "text": "Rahmat!",
+            "reading": "Rahmat!"
           }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Bu qan-cha tu-ra-di?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga roti non atau buah di Bazar Siyob.",
-        "sourceId": "d4"
+        "feedback": "Panduan memasangkan What is your name? dengan Ismingiz nima?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "UZB.listen.08",
+        "script": "Iltimos",
+        "reading": "Iltimos",
+        "meaning": "Tolong atau silakan",
+        "lang": "uz-UZ",
+        "prompt": "Ungkapan mana yang berarti tolong atau silakan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Salom!",
+            "reading": "Salom!"
+          },
+          {
+            "id": "b",
+            "text": "Iltimos",
+            "reading": "Iltimos"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Panduan memasangkan Please dengan Iltimos.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "UZB.listen.09",
+        "script": "Menga shifokor kerak!",
+        "reading": "Menga shifokor kerak!",
+        "meaning": "Saya perlu dokter",
+        "lang": "uz-UZ",
+        "prompt": "Ungkapan mana untuk meminta bantuan dokter?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Menga shifokor kerak!",
+            "reading": "Menga shifokor kerak!"
+          },
+          {
+            "id": "b",
+            "text": "Salom!",
+            "reading": "Salom!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Panduan memasangkan I need a doctor! dengan Menga shifokor kerak!.",
+        "sourceId": "d1"
       }
     ],
     "build": [
       {
         "id": "UZB.build.01",
-        "meaning": "Permisi, di mana Registan?",
-        "speakText": "Kechirasiz, Registon qayerda?",
+        "meaning": "Halo, siapa nama Anda?",
+        "speakText": "Assalomu aleykum! Ismingiz nima?",
         "speakLang": "uz-UZ",
         "answerOrder": [
-          "Kechirasiz,",
-          "Registon",
-          "qayerda?"
+          "Assalomu aleykum!",
+          "Ismingiz",
+          "nima?"
         ],
         "tiles": [
           {
-            "id": "t1",
-            "text": "qayerda?",
-            "gloss": "di mana?"
+            "id": "UZB.build.01.t1",
+            "text": "Ismingiz",
+            "gloss": "nama Anda"
           },
           {
-            "id": "t2",
-            "text": "Kechirasiz,",
-            "gloss": "Permisi,"
+            "id": "UZB.build.01.t2",
+            "text": "nima?",
+            "gloss": "apa?"
           },
           {
-            "id": "t3",
-            "text": "Registon",
-            "gloss": "Registan"
+            "id": "UZB.build.01.t3",
+            "text": "Assalomu aleykum!",
+            "gloss": "salam sejahtera"
           }
         ]
       },
       {
         "id": "UZB.build.02",
-        "meaning": "Berapa harga ini?",
-        "speakText": "Bu qancha turadi?",
+        "meaning": "Maaf, berapa harganya?",
+        "speakText": "Kechirasiz, necha pul turadi?",
         "speakLang": "uz-UZ",
         "answerOrder": [
-          "Bu",
-          "qancha",
+          "Kechirasiz,",
+          "necha pul",
           "turadi?"
         ],
         "tiles": [
           {
-            "id": "t1",
+            "id": "UZB.build.02.t1",
+            "text": "necha pul",
+            "gloss": "berapa uang"
+          },
+          {
+            "id": "UZB.build.02.t2",
             "text": "turadi?",
-            "gloss": "harganya?"
+            "gloss": "berharga"
           },
           {
-            "id": "t2",
-            "text": "Bu",
-            "gloss": "ini"
-          },
-          {
-            "id": "t3",
-            "text": "qancha",
-            "gloss": "berapa"
+            "id": "UZB.build.02.t3",
+            "text": "Kechirasiz,",
+            "gloss": "maaf"
           }
         ]
       },
       {
         "id": "UZB.build.03",
-        "meaning": "Terima kasih banyak, sampai jumpa",
-        "speakText": "Katta rahmat, xayr!",
+        "meaning": "Maaf, di mana toilet?",
+        "speakText": "Kechirasiz, hojatxona qayerda?",
         "speakLang": "uz-UZ",
         "answerOrder": [
-          "Katta",
-          "rahmat,",
-          "xayr!"
+          "Kechirasiz,",
+          "hojatxona",
+          "qayerda?"
         ],
         "tiles": [
           {
-            "id": "t1",
-            "text": "xayr!",
-            "gloss": "sampai jumpa!"
+            "id": "UZB.build.03.t1",
+            "text": "hojatxona",
+            "gloss": "toilet"
           },
           {
-            "id": "t2",
-            "text": "Katta",
-            "gloss": "banyak"
+            "id": "UZB.build.03.t2",
+            "text": "qayerda?",
+            "gloss": "di mana?"
           },
           {
-            "id": "t3",
-            "text": "rahmat,",
-            "gloss": "terima kasih,"
+            "id": "UZB.build.03.t3",
+            "text": "Kechirasiz,",
+            "gloss": "maaf"
+          }
+        ]
+      },
+      {
+        "id": "UZB.build.04",
+        "meaning": "Saya perlu dokter!",
+        "speakText": "Menga shifokor kerak!",
+        "speakLang": "uz-UZ",
+        "answerOrder": [
+          "Menga",
+          "shifokor",
+          "kerak!"
+        ],
+        "tiles": [
+          {
+            "id": "UZB.build.04.t1",
+            "text": "shifokor",
+            "gloss": "dokter"
+          },
+          {
+            "id": "UZB.build.04.t2",
+            "text": "kerak!",
+            "gloss": "perlu"
+          },
+          {
+            "id": "UZB.build.04.t3",
+            "text": "Menga",
+            "gloss": "kepada saya"
           }
         ]
       }
@@ -569,55 +671,55 @@
     "dialogue": [
       {
         "id": "UZB.dlg.01",
-        "setting": "Stan roti Samarkand di Bazar Siyob",
-        "npcName": "Penjual Roti Bazar Siyob",
-        "lead": "Sapa penjual roti di Bazar Siyob dan beli roti Samarkand non dengan sopan.",
+        "setting": "Stan roti, Bazar Siyob, Samarkand",
+        "npcName": "Penjual roti di Bazar Siyob",
+        "lead": "Sapa penjual dengan Assalomu aleykum!, tanyakan harga roti, lalu berterima kasih.",
         "turns": [
           {
-            "npcLine": "Assalomu alaykum! Roti Samarkand non masih hangat dari tandoor!",
-            "hint": "Balas salam dengan gestur hormat.",
+            "npcLine": "Assalomu aleykum! Xush kelibsiz!",
+            "hint": "Balas sapaan dan tanya harga roti.",
             "choices": [
               {
-                "label": "Letakkan tangan kanan di dada dan ucapkan “Vaalaykum assalom! Xayrli tong!”",
+                "label": "«Assalomu aleykum! Non necha pul turadi?»",
                 "correct": true,
-                "npcReply": "Xayrli tong! Silakan pilih roti bundar berwijen yang baru matang."
+                "npcReply": "Non bir dona ikki ming so‘m."
               },
               {
-                "label": "Ambil roti dan letakkan terbalik di atas tas tanpa menyapa.",
+                "label": "«Hojatxona qayerda?»",
                 "correct": false,
-                "npcReply": "Beri salam terlebih dulu dan jaga roti non selalu menghadap ke atas."
+                "npcReply": "Penjual roti tidak menangani toilet; tanyakan harga roti."
               }
             ]
           },
           {
-            "npcLine": "Roti ini renyah di luar dan empuk di dalam, cocok disantap bersama palov.",
-            "hint": "Tanyakan harganya memakai bahasa Uzbek.",
+            "npcLine": "Non issiq, hozir tandirdan chiqdi.",
+            "hint": "Ucapkan terima kasih atas informasinya.",
             "choices": [
               {
-                "label": "“Kechirasiz, bu qancha turadi?”",
+                "label": "«Rahmat! Ikkita olaman.»",
                 "correct": true,
-                "npcReply": "Sepuluh ribu soum saja untuk satu roti besar."
+                "npcReply": "Marhamat, mana nonlaringiz."
               },
               {
-                "label": "“Registon qayerda?”",
+                "label": "«Menga hech narsa kerak emas.» lalu pergi.",
                 "correct": false,
-                "npcReply": "Gunakan “Bu qancha turadi?” untuk bertanya harga."
+                "npcReply": "Ucapkan «Rahmat!» dan selesaikan pembelian."
               }
             ]
           },
           {
-            "npcLine": "Ini rotinya, selamat menikmati Samarkand!",
-            "hint": "Ucapkan terima kasih banyak dan pamit.",
+            "npcLine": "Yana biror narsa kerakmi?",
+            "hint": "Tutup percakapan dengan terima kasih dan berpamitan.",
             "choices": [
               {
-                "label": "“Katta rahmat! Xayr!”",
+                "label": "«Yo‘q, rahmat! Ko‘rishguncha!»",
                 "correct": true,
-                "npcReply": "Arzimaydi! Xayr!"
+                "npcReply": "Xayr, ko‘rishguncha!"
               },
               {
-                "label": "“Yordam bering!”",
+                "label": "Pergi tanpa menjawab.",
                 "correct": false,
-                "npcReply": "Ucapkan “Katta rahmat” untuk berterima kasih."
+                "npcReply": "Ucapkan «Rahmat!» sebelum pergi."
               }
             ]
           }
@@ -625,55 +727,55 @@
       },
       {
         "id": "UZB.dlg.02",
-        "setting": "Kedai palov dekat Lapangan Registan, Samarkand",
-        "npcName": "Tuan Rumah Kedai Osh",
-        "lead": "Nikmati palov Samarkand berlapis dan teh hijau dalam cangkir piyola.",
+        "setting": "Halaman Masjid Bibi-Khanym, Samarkand",
+        "npcName": "Petugas Masjid Bibi-Khanym",
+        "lead": "Sapa petugas, tanyakan kabar, lalu tanyakan arah ke halaman masjid.",
         "turns": [
           {
-            "npcLine": "Assalomu alaykum! Silakan duduk, ini teh hijau dalam piyola untuk Anda.",
-            "hint": "Terima piyola dengan sopan.",
+            "npcLine": "Assalomu aleykum! Masjidga xush kelibsiz.",
+            "hint": "Balas sapaan dengan bentuk yang sama.",
             "choices": [
               {
-                "label": "Terima piyola dengan tangan kanan sambil berkata “Katta rahmat!”.",
+                "label": "«Assalomu aleykum! Yaxshimisiz?»",
                 "correct": true,
-                "npcReply": "Silakan dinikmati, teh dituang sedikit agar selalu bisa kami isi ulang dalam keadaan hangat."
+                "npcReply": "Yaxshi, rahmat. Sizga qanday yordam kerak?"
               },
               {
-                "label": "Protes karena cangkir teh hanya terisi setengah.",
+                "label": "«Hojatxona qayerda?» tanpa balas sapaan.",
                 "correct": false,
-                "npcReply": "Porsi teh kecil di piyola justru adalah tanda penghormatan tuan rumah di Uzbekistan."
+                "npcReply": "Balas sapaan «Assalomu aleykum!» dulu."
               }
             ]
           },
           {
-            "npcLine": "Palov gaya Samarkand baru saja dituang ke piring keramik lagan.",
-            "hint": "Tanyakan arah ke Lapangan Registan sesudah makan.",
+            "npcLine": "Kubba yonida ikki tomonga yo‘l bor.",
+            "hint": "Tanyakan arah toilet dengan sopan.",
             "choices": [
               {
-                "label": "“Kechirasiz, Registon qayerda dari kedai ini?”",
+                "label": "«Kechirasiz, hojatxona qayerda?»",
                 "correct": true,
-                "npcReply": "Lurus ke barat daya melewati jalur pejalan kaki sekitar sepuluh menit."
+                "npcReply": "Hojatxona sharqiy tomonda, devor ortida."
               },
               {
-                "label": "“Bu qancha turadi?” saat bertanya arah.",
+                "label": "«Hojatxona qayerda?» dengan nada tinggi.",
                 "correct": false,
-                "npcReply": "Gunakan “Registon qayerda?” untuk menanyakan lokasi Lapangan Registan."
+                "npcReply": "Buka dengan «Kechirasiz,» agar terdengar sopan."
               }
             ]
           },
           {
-            "npcLine": "Selamat menikmati gemerlap ubin biru Registan sore ini!",
-            "hint": "Tutup jamuan dengan terima kasih dan pamit.",
+            "npcLine": "Boshqa savollaringiz bormi?",
+            "hint": "Ucapkan terima kasih sebelum masuk.",
             "choices": [
               {
-                "label": "“Katta rahmat! Xayr!”",
+                "label": "«Yo‘q, rahmat!»",
                 "correct": true,
-                "npcReply": "Xayr! Sampai jumpa lagi di Samarkand."
+                "npcReply": "Marhamat, ichkariga kiring."
               },
               {
-                "label": "“Kechirasiz.”",
+                "label": "Masuk tanpa menjawab.",
                 "correct": false,
-                "npcReply": "Ucapkan “Katta rahmat” dan “Xayr” untuk berterima kasih dan pamit."
+                "npcReply": "Ucapkan «Rahmat!» sebelum masuk."
               }
             ]
           }
@@ -682,82 +784,82 @@
     ],
     "route": {
       "checkpoints": [
+        "Pintu Masuk Registan",
         "Lapangan Registan",
-        "Jalur Pejalan Kaki Tashkent Street",
-        "Masjid Bibi-Khanym",
-        "Bazar Siyob"
+        "Madrasah Sher-Dor",
+        "Masjid Bibi-Khanym"
       ],
       "steps": [
         {
           "id": "UZB.route.01",
-          "prompt": "Pos 1 · Kamu berdiri di tengah Lapangan Registan, Samarkand. Tiga bangunan megah apa yang membingkai halaman ini?",
+          "prompt": "Pos 1 · Nara tiba di pintu masuk Registan. Apa langkah pertama yang tepat?",
           "choices": [
             {
-              "label": "Madrasah Ulugh Beg, Sher-Dor, dan Tilya-Kori berlapis ubin keramik biru.",
+              "label": "Cari pos tiket dan ikuti jalur pengunjung.",
               "correct": true,
-              "reply": "Tepat! Ketiganya membentuk poros arsitektur ikonik Samarkand."
+              "reply": "Nara menemukan papan informasi menuju lapangan Registan."
             },
             {
-              "label": "Tiga mercusuar pelabuhan modern.",
+              "label": "Masuk lewat pagar samping agar tak beli tiket.",
               "correct": false,
-              "reply": "Lapangan Registan dibingkai tiga madrasah bersejarah abad ke-15 hingga ke-17."
+              "reply": "Gunakan jalur resmi pengunjung dan beli tiket."
             }
           ]
         },
         {
           "id": "UZB.route.02",
-          "prompt": "Pos 2 · Berjalan ke timur laut dari Registan, masjid berkubah biru raksasa mana yang tampak menjulang di sisi pasar?",
+          "prompt": "Pos 2 · Di lapangan Registan, Nara bertemu penjaga. Bagaimana menyapa?",
           "choices": [
             {
-              "label": "Masjid Bibi-Khanym dari masa Timur.",
+              "label": "«Assalomu aleykum! Yaxshimisiz?»",
               "correct": true,
-              "reply": "Benar! Halaman masjid ini terhubung langsung ke Bazar Siyob."
+              "reply": "Penjaga membalas sapaan dan menunjukkan jalur ke madrasah."
             },
             {
-              "label": "Stasiun kereta bawah tanah.",
+              "label": "Langsung bertanya «Ismingiz nima?»",
               "correct": false,
-              "reply": "Masjid berkubah biru raksasa di sisi Bazar Siyob adalah Bibi-Khanym."
+              "reply": "Sapa dan tanyakan kabar dulu sebelum bertanya lebih lanjut."
             }
           ]
         },
         {
           "id": "UZB.route.03",
-          "prompt": "Pos 3 · Di Bazar Siyob, kamu mencicipi palov Samarkand dan diberi cangkir teh piyola yang terisi sedikit. Apa maknanya?",
+          "prompt": "Pos 3 · Nara melihat ubin keramik di fasad madrasah. Apa sikap yang tepat?",
           "choices": [
             {
-              "label": "Tanda penghormatan agar tuan rumah dapat terus menuangkan teh hangat untuk tamu.",
+              "label": "Mengamati dari jalur dan meminta izin sebelum memotret orang.",
               "correct": true,
-              "reply": "Benar! Itu tradisi keramahan khas meja jamuan Uzbekistan."
+              "reply": "Nara mendokumentasikan ubin dari jarak aman."
             },
             {
-              "label": "Tanda bahwa tuan rumah ingin tamu segera pulang.",
+              "label": "Menyentuh dan menggosok ubin untuk melihat kilaunya.",
               "correct": false,
-              "reply": "Sebaliknya, menuang teh sedikit demi sedikit adalah tanda keramahan hangat."
+              "reply": "Ubin adalah bagian cagar budaya; amati tanpa menyentuh."
             }
           ]
         },
         {
           "id": "UZB.route.04",
-          "prompt": "Pos 4 · Menutup sore di Bazar Siyob, sapaan dan terima kasih bahasa Uzbek mana yang tepat?",
+          "prompt": "Pos 4 · Nara akan masuk Masjid Bibi-Khanym. Apa yang harus dilakukan?",
           "choices": [
             {
-              "label": "“Assalomu alaykum” saat menyapa dan “Katta rahmat!” saat berterima kasih.",
+              "label": "Lepas alas kaki dan jaga suara tetap pelan di dalam masjid.",
               "correct": true,
-              "reply": "Sempurna! Ekspedisi Samarkand selesai untuk paspor Uzbekistan."
+              "reply": "Nara masuk dengan sopan dan mendapat cap."
             },
             {
-              "label": "“Yordam bering!” untuk berterima kasih.",
+              "label": "Masuk dengan sepatu sambil memanggil teman dengan suara keras.",
               "correct": false,
-              "reply": "Ucapkan “Assalomu alaykum” dan “Katta rahmat”."
+              "reply": "Lepas alas kaki dan jaga ketenangan di masjid."
             }
           ]
         }
       ]
     },
     "stamp": {
-      "script": "O'ZBEK",
+      "script": "UZ",
       "title": "Uzbekistan",
-      "city": "Samarkand & Registan",
+      "city": "Samarkand",
       "badge": "Uzbekistan · Samarkand"
     }
   },
@@ -767,155 +869,155 @@
         "itemId": "UZB.rev.01",
         "skill": "recall",
         "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "UZB-uz-01"
+        "chapter": "tempat",
+        "refId": "Registan"
       },
       {
         "itemId": "UZB.rev.02",
         "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Samarkand"
+      },
+      {
+        "itemId": "UZB.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Afrasiab"
+      },
+      {
+        "itemId": "UZB.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Bibi-Khanym"
+      },
+      {
+        "itemId": "UZB.rev.05",
+        "skill": "recognition",
         "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "tempat"
+      },
+      {
+        "itemId": "UZB.rev.06",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "palov"
+      },
+      {
+        "itemId": "UZB.rev.07",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "plov"
+      },
+      {
+        "itemId": "UZB.rev.08",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "hospitality"
+      },
+      {
+        "itemId": "UZB.rev.09",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "budaya"
+      },
+      {
+        "itemId": "UZB.rev.10",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "UZB-uz-01"
+      },
+      {
+        "itemId": "UZB.rev.11",
+        "skill": "production",
+        "difficulty": 2,
         "chapter": "frasa",
         "refId": "UZB-uz-02"
       },
       {
-        "itemId": "UZB.rev.03",
-        "skill": "recognition",
+        "itemId": "UZB.rev.12",
+        "skill": "recall",
         "difficulty": 1,
         "chapter": "frasa",
         "refId": "UZB-uz-03"
       },
       {
-        "itemId": "UZB.rev.04",
-        "skill": "recall",
+        "itemId": "UZB.rev.13",
+        "skill": "production",
         "difficulty": 2,
         "chapter": "frasa",
         "refId": "UZB-uz-04"
       },
       {
-        "itemId": "UZB.rev.05",
-        "skill": "production",
+        "itemId": "UZB.rev.14",
+        "skill": "recall",
         "difficulty": 2,
         "chapter": "frasa",
         "refId": "UZB-uz-05"
       },
       {
-        "itemId": "UZB.rev.06",
-        "skill": "recognition",
+        "itemId": "UZB.rev.15",
+        "skill": "production",
         "difficulty": 2,
         "chapter": "frasa",
         "refId": "UZB-uz-06"
       },
       {
-        "itemId": "UZB.rev.07",
-        "skill": "recall",
-        "difficulty": 3,
+        "itemId": "UZB.rev.16",
+        "skill": "recognition",
+        "difficulty": 1,
         "chapter": "frasa",
         "refId": "UZB-uz-07"
       },
       {
-        "itemId": "UZB.rev.08",
+        "itemId": "UZB.rev.17",
         "skill": "production",
         "difficulty": 3,
         "chapter": "frasa",
         "refId": "UZB-uz-08"
       },
       {
-        "itemId": "UZB.rev.09",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "UZB-uz-01"
-      },
-      {
-        "itemId": "UZB.rev.10",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "UZB-uz-02"
-      },
-      {
-        "itemId": "UZB.rev.11",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Registan"
-      },
-      {
-        "itemId": "UZB.rev.12",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Masjid Bibi-Khanym"
-      },
-      {
-        "itemId": "UZB.rev.13",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Bazar Siyob"
-      },
-      {
-        "itemId": "UZB.rev.14",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Pishtaq"
-      },
-      {
-        "itemId": "UZB.rev.15",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Palov"
-      },
-      {
-        "itemId": "UZB.rev.16",
-        "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Qozon"
-      },
-      {
-        "itemId": "UZB.rev.17",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Lagan"
-      },
-      {
         "itemId": "UZB.rev.18",
-        "skill": "production",
+        "skill": "recall",
         "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Piyola"
+        "chapter": "frasa",
+        "refId": "UZB-uz-09"
       },
       {
         "itemId": "UZB.rev.19",
-        "skill": "recognition",
+        "skill": "production",
         "difficulty": 3,
-        "chapter": "budaya",
-        "refId": "Samarkand non"
+        "chapter": "frasa",
+        "refId": "UZB-uz-10"
       },
       {
         "itemId": "UZB.rev.20",
         "skill": "recall",
-        "difficulty": 3,
-        "chapter": "tempat",
-        "refId": "Soum"
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "Assalomu aleykum!"
       },
       {
         "itemId": "UZB.rev.21",
-        "skill": "production",
-        "difficulty": 3,
+        "skill": "recognition",
+        "difficulty": 1,
         "chapter": "frasa",
-        "refId": "Assalomu alaykum"
+        "refId": "Rahmat!"
       },
       {
         "itemId": "UZB.rev.22",
-        "skill": "recognition",
-        "difficulty": 3,
+        "skill": "recall",
+        "difficulty": 2,
         "chapter": "frasa",
-        "refId": "Katta rahmat"
+        "refId": "sum"
       }
     ]
   }

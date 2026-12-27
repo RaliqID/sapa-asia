@@ -7,43 +7,43 @@
       "id": "d1",
       "name": "Folkways — The Talking Tajik Phrasebook",
       "url": "https://folkways.today/tajik-talking-phrasebook/",
-      "kind": "reference",
-      "accessedAt": "2026-12-25"
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d2",
-      "name": "UNESCO WHC — Proto-urban Site of Sarazm",
-      "url": "https://whc.unesco.org/en/decisions/2635/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "Advantour — Tajikistan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/tajikistan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d3",
-      "name": "UNESCO ICH — Oshi Palav",
-      "url": "https://ich.unesco.org/en/Decisions/11.COM/10.b.33",
+      "name": "Konstitusi Republik Tajikistan — Kementerian Luar Negeri Tajikistan",
+      "url": "https://www.mfa.tj/en/main/view/70/constitution-of-the-republic-of-tajikistan",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d4",
-      "name": "Wikivoyage — Tajik Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Tajik_phrasebook",
-      "kind": "reference",
-      "accessedAt": "2026-12-25"
+      "name": "UNESCO World Heritage Centre — Proto-urban Site of Sarazm",
+      "url": "https://whc.unesco.org/en/list/1141/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d5",
-      "name": "MFA Tajikistan — Constitution",
-      "url": "https://www.mfa.tj/en/main/view/70/constitution-of-the-republic-of-tajikistan",
+      "name": "UNESCO Intangible Cultural Heritage — Oshi Palav",
+      "url": "https://ich.unesco.org/en/RL/oshi-palav-a-traditional-meal-and-its-social-and-cultural-contexts-in-tajikistan-01191",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d6",
-      "name": "UNdata Country Profile — Tajikistan",
+      "name": "UNdata — Country Profile: Tajikistan",
       "url": "https://data.un.org/legacy/en/iso/tj.html",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
     }
   ],
   "phrases": [
@@ -52,261 +52,274 @@
       "script": "Салом!",
       "reading": "Salom!",
       "meaning": "Halo!",
-      "useWhen": "Menyapa teman atau pedagang pasar Panjakent dengan hangat.",
+      "useWhen": "Menyapa teman di pasar atau acara santai.",
       "lang": "tg-Cyrl",
       "readingLang": "tg-Latn",
       "register": "akrab",
       "category": "sapaan",
       "sourceId": "d1",
-      "sourceQuote": "Салом! (Salom!) = Hello!"
+      "sourceQuote": "Salom! (Салом!)"
     },
     {
       "id": "TJK-tg-02",
-      "script": "Ассалому алайкум",
-      "reading": "Assalomu alaykum",
-      "meaning": "Salam sejahtera untuk Anda",
-      "useWhen": "Menyapa orang yang lebih tua atau tuan rumah secara hormat.",
+      "script": "Ассалому алайкум!",
+      "reading": "Assalomu allaikum!",
+      "meaning": "Halo, bentuk yang lebih formal",
+      "useWhen": "Menyapa guru, pejabat, atau orang yang lebih tua.",
       "lang": "tg-Cyrl",
       "readingLang": "tg-Latn",
       "register": "sopan",
       "category": "sapaan",
-      "sourceId": "d4",
-      "sourceQuote": "Ассалому алайкум = Peace be upon you (polite hello)."
+      "sourceId": "d1",
+      "sourceQuote": "Assalomu allaikum! (Ассалому алайкум!)"
     },
     {
       "id": "TJK-tg-03",
-      "script": "Раҳмат",
-      "reading": "Rahmat",
-      "meaning": "Terima kasih",
-      "useWhen": "Mengucapkan terima kasih setelah dibantu atau disuguhi makanan.",
+      "script": "Саломатиатон чӣ тавр?",
+      "reading": "Salomatiaton chy tavr? (pl./formal)",
+      "meaning": "Apa kabar, bentuk formal",
+      "useWhen": "Menanyakan kabar orang yang lebih tua atau baru dikenal.",
       "lang": "tg-Cyrl",
       "readingLang": "tg-Latn",
       "register": "sopan",
-      "category": "terima-kasih",
+      "category": "sapaan",
       "sourceId": "d1",
-      "sourceQuote": "Раҳмат (Rahmat) = Thank you."
+      "sourceQuote": "Salomatiaton chy tavr? (pl./formal)"
     },
     {
       "id": "TJK-tg-04",
-      "script": "Бубахшед",
-      "reading": "Bubakhshed",
-      "meaning": "Permisi atau maaf",
-      "useWhen": "Meminta perhatian sebelum bertanya atau meminta maaf dengan sopan.",
+      "script": "Ташаккур!",
+      "reading": "Tashakkur!",
+      "meaning": "Terima kasih",
+      "useWhen": "Setelah dibantu atau menerima sesuatu.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "tashakkur!tashakkury ziyod! (ташаккур!ташаккури зиёд!)"
+    },
+    {
+      "id": "TJK-tg-05",
+      "script": "Бубахшед.",
+      "reading": "Bubakhshed.",
+      "meaning": "Maaf atau permisi",
+      "useWhen": "Menarik perhatian penjual atau menyela dengan sopan.",
       "lang": "tg-Cyrl",
       "readingLang": "tg-Latn",
       "register": "sopan",
       "category": "maaf",
-      "sourceId": "d4",
-      "sourceQuote": "Бубахшед (Bubakhshed) = Excuse me / Sorry."
-    },
-    {
-      "id": "TJK-tg-05",
-      "script": "Бозор дар куҷост?",
-      "reading": "Bozor dar kujost?",
-      "meaning": "Di mana pasar berada?",
-      "useWhen": "Menanyakan arah menuju pasar tradisional Panjakent.",
-      "lang": "tg-Cyrl",
-      "readingLang": "tg-Latn",
-      "register": "netral",
-      "category": "arah",
-      "sourceId": "d4",
-      "sourceQuote": "Дар куҷост? (Dar kujost?) = Where is it?"
+      "sourceId": "d1",
+      "sourceQuote": "Bubakhshed. (Бубахшед)"
     },
     {
       "id": "TJK-tg-06",
-      "script": "Ин чанд пул?",
-      "reading": "In chand pul?",
-      "meaning": "Berapa harga ini?",
-      "useWhen": "Menanyakan harga buah kering atau roti di bazar.",
+      "script": "Илтимос, такрор кунед?",
+      "reading": "Iltimos, takror kuned?",
+      "meaning": "Tolong ulangi",
+      "useWhen": "Meminta lawan bicara mengulang ucapan yang kurang jelas.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "Iltimos, takror kuned? (Илтимос, такрор кунед?)"
+    },
+    {
+      "id": "TJK-tg-07",
+      "script": "Ин чанд пул аст?",
+      "reading": "In chand pul ast?",
+      "meaning": "Berapa harganya",
+      "useWhen": "Menanyakan harga barang di pasar Panjakent.",
       "lang": "tg-Cyrl",
       "readingLang": "tg-Latn",
       "register": "netral",
       "category": "harga",
-      "sourceId": "d4",
-      "sourceQuote": "Ин чанд пул? = How much is this?"
-    },
-    {
-      "id": "TJK-tg-07",
-      "script": "Кӯмак кунед!",
-      "reading": "Kumak kuned!",
-      "meaning": "Tolong bantu saya!",
-      "useWhen": "Meminta pertolongan segera saat darurat.",
-      "lang": "tg-Cyrl",
-      "readingLang": "tg-Latn",
-      "register": "sopan",
-      "category": "darurat",
-      "sourceId": "d4",
-      "sourceQuote": "Кӯмак кунед! = Please help!"
+      "sourceId": "d1",
+      "sourceQuote": "In chand pul ast? (Ин чанд пул аст?)"
     },
     {
       "id": "TJK-tg-08",
-      "script": "Хайр",
-      "reading": "Khayr",
-      "meaning": "Sampai jumpa",
-      "useWhen": "Berpamitan setelah selesai berbelanja atau berkunjung.",
+      "script": "Ҳоҷатхона дар куҷо?",
+      "reading": "Hojatkhona dar kujo?",
+      "meaning": "Di mana toilet",
+      "useWhen": "Mencari toilet di pasar atau dekat situs Sarazm.",
       "lang": "tg-Cyrl",
       "readingLang": "tg-Latn",
       "register": "netral",
-      "category": "kecil",
+      "category": "arah",
       "sourceId": "d1",
-      "sourceQuote": "Хайр (Khayr) = Goodbye."
+      "sourceQuote": "Hojatkhona dar kujo? (Ҳоҷатхона дар куҷо?)"
+    },
+    {
+      "id": "TJK-tg-09",
+      "script": "Ба ман духтур лозим аст!",
+      "reading": "Ba man dukhtur lozim ast!",
+      "meaning": "Saya perlu dokter",
+      "useWhen": "Saat membutuhkan bantuan medis.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "ba man dukhtur lozim ast! (ба ман духтур лозим аст)"
     }
   ],
   "etiquette": [
     {
-      "id": "TJK-etq-01",
-      "situation": "Menyapa orang yang lebih tua atau tuan rumah",
-      "do": "Ucapkan “Assalomu alaykum” sambil meletakkan tangan kanan di dada dan sedikit menunduk.",
-      "dont": "Memaksa berjabat tangan bila lawan jenis menyapa dengan tangan di dada tanpa mengulurkan tangan.",
-      "category": "sapaan",
-      "sourceId": "d4",
-      "sourceQuote": "Placing the right hand over the heart while saying Assalomu alaykum shows deep respect."
-    },
-    {
-      "id": "TJK-etq-02",
-      "situation": "Menyantap oshi palav dan roti non bersama",
-      "do": "Makan dari tepi piring besar (tabaq) yang paling dekat denganmu menggunakan tangan kanan atau sendok.",
-      "dont": "Menaruh roti non terbalik atau menjatuhkannya ke lantai.",
+      "id": "TJK.etq.01",
+      "situation": "Makan di rumah warga Tajik untuk pertama kali.",
+      "do": "Hindari menginjak atau melangkahi taplak meja yang digelar di lantai.",
+      "dont": "Melangkah di atas taplak meja karena dianggap tidak sopan.",
       "category": "meja-makan",
-      "sourceId": "d3",
-      "sourceQuote": "Oshi Palav is traditionally shared from a communal platter with respect for bread."
+      "sourceId": "d2",
+      "sourceQuote": "Step on or over the tablecloth, traditionally spread across the floor, as this is considered rude"
     },
     {
-      "id": "TJK-etq-03",
-      "situation": "Bertamu ke rumah keluarga Tajik",
-      "do": "Lepaskan alas kaki di pintu masuk dan cicipi teh hijau hangat serta buah kering di atas dastarkhon.",
-      "dont": "Langsung melangkah ke karpet ruang tamu mengenakan sepatu jalanan.",
+      "id": "TJK.etq.02",
+      "situation": "Di jamu makan malam tuan rumah.",
+      "do": "Makan sampai habis jika ingin dianggap menyukai hidangan; minta tambah bila masih ada.",
+      "dont": "Menghabiskan semua yang disajikan bila masih ingin disuguhi lagi.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Eat or drink all the food and tea served to you in someone’s home unless you wish for seconds"
+    },
+    {
+      "id": "TJK.etq.03",
+      "situation": "Berkunjung ke rumah orang Tajik sebagai tamu.",
+      "do": "Bawa hadiah kecil dan lepas alas kaki sebelum masuk rumah.",
+      "dont": "Masuk rumah dengan alas kaki masih terpasang.",
       "category": "tamu",
-      "sourceId": "d4",
-      "sourceQuote": "Remove shoes before stepping onto household carpets and accept tea warmly."
+      "sourceId": "d2",
+      "sourceQuote": "If going as a guest to someone’s home, bring a gift and remove your shoes before entering the house"
     },
     {
-      "id": "TJK-etq-04",
-      "situation": "Mengunjungi pasar tradisional Panjakent",
-      "do": "Sapa pedagang dengan “Salom!” dan minta izin sebelum memotret lapak maupun juru masak.",
-      "dont": "Memotret warga lokal secara diam-diam dari jarak dekat.",
-      "category": "foto",
-      "sourceId": "d1",
-      "sourceQuote": "Greet market vendors warmly and ask permission before taking portraits."
-    },
-    {
-      "id": "TJK-etq-05",
-      "situation": "Berbusana di luar kota besar dan situs bersejarah",
-      "do": "Kenakan pakaian sopan menutup bahu dan lutut saat berkunjung ke desa lembah atau situs Sarazm.",
-      "dont": "Memakai pakaian terlalu terbuka saat memasuki lingkungan keluarga desa atau masjid.",
+      "id": "TJK.etq.04",
+      "situation": "Berbicara dengan penghuni desa atau lembah.",
+      "do": "Berpakaian sopan dan tertutup di luar kota besar.",
+      "dont": "Memakai pakaian terlalu terbuka di pedesaan.",
       "category": "pakaian",
-      "sourceId": "d4",
-      "sourceQuote": "Modest attire is appreciated across Tajik towns, villages, and heritage sites."
+      "sourceId": "d2",
+      "sourceQuote": "Dress conservatively in rural areas out of respect for local customs"
+    },
+    {
+      "id": "TJK.etq.05",
+      "situation": "Ditanya soal gaji atau status pernikahan oleh warga setempat.",
+      "do": "Jawab dengan santai; pertanyaan personal seperti itu dianggap wajar.",
+      "dont": "Merasa tersinggung atau menganggapnya tidak sopan.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Be offended by personal questions regarding your salary, marital status, etc., as such questions are normal"
+    },
+    {
+      "id": "TJK.etq.06",
+      "situation": "Memesan minuman atau makanan di rumah teh Dushanbe.",
+      "do": "Minum hanya air kemasan atau yang sudah disaring untuk menghindari sakit perut.",
+      "dont": "Minum air keran tanpa disaring atau direbus.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Drink only bottled or filtered water to avoid unpleasantries during your travels"
+    },
+    {
+      "id": "TJK.etq.07",
+      "situation": "Berbicara dengan pejabat pemerintah Tajikistan.",
+      "do": "Sapa dengan Ассалому алайкум! sebagai sapaan resmi.",
+      "dont": "Menggunakan sapaan akrab Салом! untuk orang yang lebih tua atau berwenang.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Assalomu allaikum! (Ассалому алайкум!)"
     }
   ],
   "glossary": [
     {
       "term": "Sarazm",
-      "script": "Саразм",
-      "reading": "Sa-razm",
-      "meaning": "Situs permukiman proto-urban berusia 5.500 tahun warisan UNESCO",
-      "note": "Terletak di Lembah Zarafshan dekat Panjakent.",
+      "script": "Sarazm",
+      "reading": "Sarazm",
+      "meaning": "Situs proto-urban kuno di Lembah Zarafshan",
+      "note": "UNESCO mendaftarkannya sebagai Warisan Dunia pada 2010.",
       "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Lembah Zarafshan",
-      "script": "Водии Зарафшон",
-      "reading": "Za-raf-shon",
-      "meaning": "Lembah sungai subur di barat laut Tajikistan tempat Panjakent",
-      "note": "Namanya bermakna penabur emas dalam bahasa Persia-Tajik.",
-      "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Panjakent",
-      "script": "Панҷакент",
-      "reading": "Pan-ja-kent",
-      "meaning": "Kota bersejarah di dekat situs Sarazm dan jalur pegunungan Fann",
-      "note": "Memiliki pasar tradisional ramai dan museum arkeologi.",
-      "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Oshi palav",
-      "script": "Оши палав",
-      "reading": "O-shi pa-lav",
-      "meaning": "Hidangan nasi, wortel, daging, dan bumbu khas Tajikistan",
-      "note": "Diakui UNESCO sebagai Warisan Budaya Takbenda pada 2016.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Oshpaz",
-      "script": "Ошпаз",
-      "reading": "Osh-paz",
-      "meaning": "Juru masak ahli peracik oshi palav dalam kuali besar",
-      "note": "Mewariskan teknik memasak kepada para muridnya.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Deg",
-      "script": "Дег",
-      "reading": "Deg",
-      "meaning": "Kuali besi tebal besar tempat memasak oshi palav bersama",
-      "note": "Menjaga panas merata untuk puluhan hingga ratusan porsi.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Tabaq",
-      "script": "Табақ",
-      "reading": "Ta-baq",
-      "meaning": "Piring bundar lebar tempat menyantap oshi palav bersama",
-      "note": "Setiap tamu mengambil bagian yang paling dekat dengannya.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Non",
-      "script": "Нон",
-      "reading": "Non",
-      "meaning": "Roti pipih bundar berpinggiran tebal pendamping setiap jamuan",
-      "note": "Disobek dengan tangan dan sangat dihormati.",
-      "chapter": "budaya",
       "sourceId": "d4"
     },
     {
-      "term": "Somoni",
-      "script": "Сомонӣ",
-      "reading": "So-mo-ni",
-      "meaning": "Satuan mata uang resmi Tajikistan berkode TJS",
-      "note": "Diambil dari nama tokoh sejarah Ismail Samani.",
+      "term": "Iranian plateau",
+      "script": "Iranian plateau",
+      "reading": "Iranian plateau",
+      "meaning": "Dataran tinggi Iran, ujung barat jaringan dagang Sarazm",
+      "note": "UNESCO menyebut pertukaran Sarazm menjangkau dataran tinggi Iran.",
       "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "proto-urbanization",
+      "script": "proto-urbanization",
+      "reading": "proto-urbanization",
+      "meaning": "Pertumbuhan tata kota awal",
+      "note": "Menjadi bukti perkembangan awal kota di Asia Tengah.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Indus valley",
+      "script": "Indus valley",
+      "reading": "Indus valley",
+      "meaning": "Lembah Sungai Indus, ujung timur jaringan dagang Sarazm",
+      "note": "Termasuk wilayah yang dijangkau pertukaran Sarazm menurut UNESCO.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "oshi palav",
+      "script": "oshi palav",
+      "reading": "oshi palav",
+      "meaning": "Hidangan nasi tradisional Tajikistan",
+      "note": "Dikenal sebagai King of meals dan terdaftar UNESCO 2016.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "pilaf",
+      "script": "pilaf",
+      "reading": "pilaf",
+      "meaning": "Nama lain untuk oshi palav",
+      "note": "Hingga 200 variasi hidangan ini ada di Tajikistan.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "teahouse",
+      "script": "teahouse",
+      "reading": "teahouse",
+      "meaning": "Tempat minum teh untuk memasak oshi",
+      "note": "Menurut UNESCO, oshi juga dimasak di teahouses.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Салом!",
+      "script": "Салом!",
+      "reading": "Salom!",
+      "meaning": "Sapaan akrab untuk teman",
+      "note": "Panduan menyebutnya informal, conversational.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Ташаккур!",
+      "script": "Ташаккур!",
+      "reading": "Tashakkur!",
+      "meaning": "Ucapan terima kasih",
+      "note": "Dipasangkan dengan Thank you! pada panduan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "сомонӣ",
+      "script": "сомонӣ",
+      "reading": "somoni",
+      "meaning": "Mata uang Tajikistan dengan kode TJS",
+      "note": "UNdata mencatat Somoni (TJS) sebagai mata uang nasional.",
+      "chapter": "frasa",
       "sourceId": "d6"
-    },
-    {
-      "term": "Salom",
-      "script": "Салом",
-      "reading": "Sa-lom",
-      "meaning": "Sapaan hangat sehari-hari dalam bahasa Tajik",
-      "note": "Bentuk lebih hormat adalah Assalomu alaykum.",
-      "chapter": "frasa",
-      "sourceId": "d1"
-    },
-    {
-      "term": "Rahmat",
-      "script": "Раҳмат",
-      "reading": "Rah-mat",
-      "meaning": "Ucapan terima kasih yang umum dipakai di Tajikistan",
-      "note": "Sinonim formalnya adalah Tashakkur.",
-      "chapter": "frasa",
-      "sourceId": "d1"
-    },
-    {
-      "term": "Segel silinder",
-      "script": "Мӯҳри силиндрӣ",
-      "reading": "Se-gel si-lin-der",
-      "meaning": "Artefak cap kuno bermotif hewan yang ditemukan di Sarazm",
-      "note": "Membuktikan perdagangan jarak jauh pada zaman kuno.",
-      "chapter": "tempat",
-      "sourceId": "d2"
     }
   ],
   "exercises": {
@@ -316,8 +329,8 @@
         "script": "Салом!",
         "reading": "Salom!",
         "meaning": "Halo!",
-        "lang": "tg-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Halo!” (Menyapa teman atau pedagang pasar Panjakent dengan hangat)?",
+        "lang": "tg-TJ",
+        "prompt": "Ungkapan mana yang berarti sapaan akrab dalam bahasa Tajik?",
         "options": [
           {
             "id": "a",
@@ -326,242 +339,309 @@
           },
           {
             "id": "b",
-            "text": "Ассалому алайкум",
-            "reading": "Assalomu alaykum"
-          },
-          {
-            "id": "c",
-            "text": "Раҳмат",
-            "reading": "Rahmat"
+            "text": "Ташаккур!",
+            "reading": "Tashakkur!"
           }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Salom!” berarti “Halo!” dan dipakai saat menyapa teman atau pedagang pasar Panjakent dengan hangat.",
+        "feedback": "Panduan memasangkan Hello! dengan Салом! sebagai sapaan akrab.",
         "sourceId": "d1"
       },
       {
         "id": "TJK.listen.02",
-        "script": "Ассалому алайкум",
-        "reading": "Assalomu alaykum",
-        "meaning": "Salam sejahtera untuk Anda",
-        "lang": "tg-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Salam sejahtera untuk Anda” (Menyapa orang yang lebih tua atau tuan rumah secara hormat)?",
+        "script": "Ассалому алайкум!",
+        "reading": "Assalomu allaikum!",
+        "meaning": "Halo, bentuk yang lebih formal",
+        "lang": "tg-TJ",
+        "prompt": "Ungkapan mana sapaan formal untuk orang yang lebih tua?",
         "options": [
           {
-            "id": "b",
-            "text": "Раҳмат",
-            "reading": "Rahmat"
-          },
-          {
-            "id": "c",
-            "text": "Бубахшед",
-            "reading": "Bubakhshed"
-          },
-          {
             "id": "a",
-            "text": "Ассалому алайкум",
-            "reading": "Assalomu alaykum"
+            "text": "Салом!",
+            "reading": "Salom!"
+          },
+          {
+            "id": "b",
+            "text": "Ассалому алайкум!",
+            "reading": "Assalomu allaikum!"
           }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Assalomu alaykum” berarti “Salam sejahtera untuk Anda” dan dipakai saat menyapa orang yang lebih tua atau tuan rumah secara hormat.",
-        "sourceId": "d4"
+        "correctId": "b",
+        "feedback": "Panduan menyebut Ассалому алайкум! sebagai lebih formal.",
+        "sourceId": "d1"
       },
       {
         "id": "TJK.listen.03",
-        "script": "Раҳмат",
-        "reading": "Rahmat",
+        "script": "Ташаккур!",
+        "reading": "Tashakkur!",
         "meaning": "Terima kasih",
-        "lang": "tg-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih setelah dibantu atau disuguhi makanan)?",
+        "lang": "tg-TJ",
+        "prompt": "Ungkapan mana untuk berterima kasih?",
         "options": [
           {
-            "id": "c",
-            "text": "Бозор дар куҷост?",
-            "reading": "Bozor dar kujost?"
-          },
-          {
             "id": "a",
-            "text": "Раҳмат",
-            "reading": "Rahmat"
+            "text": "Ташаккур!",
+            "reading": "Tashakkur!"
           },
           {
             "id": "b",
-            "text": "Бубахшед",
-            "reading": "Bubakhshed"
+            "text": "Бубахшед.",
+            "reading": "Bubakhshed."
           }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Rahmat” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih setelah dibantu atau disuguhi makanan.",
+        "feedback": "Panduan memasangkan Thank you! dengan Ташаккур!.",
         "sourceId": "d1"
       },
       {
         "id": "TJK.listen.04",
-        "script": "Бубахшед",
-        "reading": "Bubakhshed",
-        "meaning": "Permisi atau maaf",
-        "lang": "tg-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya atau meminta maaf dengan sopan)?",
+        "script": "Бубахшед.",
+        "reading": "Bubakhshed.",
+        "meaning": "Maaf atau permisi",
+        "lang": "tg-TJ",
+        "prompt": "Ungkapan mana untuk meminta maaf?",
         "options": [
           {
             "id": "a",
-            "text": "Бубахшед",
-            "reading": "Bubakhshed"
+            "text": "Ин чанд пул аст?",
+            "reading": "In chand pul ast?"
           },
           {
             "id": "b",
-            "text": "Бозор дар куҷост?",
-            "reading": "Bozor dar kujost?"
-          },
-          {
-            "id": "c",
-            "text": "Ин чанд пул?",
-            "reading": "In chand pul?"
+            "text": "Бубахшед.",
+            "reading": "Bubakhshed."
           }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Bubakhshed” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya atau meminta maaf dengan sopan.",
-        "sourceId": "d4"
+        "correctId": "b",
+        "feedback": "Panduan memasangkan Excuse me! dengan Бубахшед.",
+        "sourceId": "d1"
       },
       {
         "id": "TJK.listen.05",
-        "script": "Бозор дар куҷост?",
-        "reading": "Bozor dar kujost?",
-        "meaning": "Di mana pasar berada?",
-        "lang": "tg-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Di mana pasar berada?” (Menanyakan arah menuju pasar tradisional Panjakent)?",
+        "script": "Ин чанд пул аст?",
+        "reading": "In chand pul ast?",
+        "meaning": "Berapa harganya",
+        "lang": "tg-TJ",
+        "prompt": "Ungkapan mana untuk menanyakan harga?",
         "options": [
           {
-            "id": "b",
-            "text": "Ин чанд пул?",
-            "reading": "In chand pul?"
-          },
-          {
-            "id": "c",
-            "text": "Кӯмак кунед!",
-            "reading": "Kumak kuned!"
-          },
-          {
             "id": "a",
-            "text": "Бозор дар куҷост?",
-            "reading": "Bozor dar kujost?"
+            "text": "Ин чанд пул аст?",
+            "reading": "In chand pul ast?"
+          },
+          {
+            "id": "b",
+            "text": "Ташаккур!",
+            "reading": "Tashakkur!"
           }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Bozor dar kujost?” berarti “Di mana pasar berada?” dan dipakai saat menanyakan arah menuju pasar tradisional Panjakent.",
-        "sourceId": "d4"
+        "feedback": "Panduan memasangkan How much does that cost? dengan Ин чанд пул аст?.",
+        "sourceId": "d1"
       },
       {
         "id": "TJK.listen.06",
-        "script": "Ин чанд пул?",
-        "reading": "In chand pul?",
-        "meaning": "Berapa harga ini?",
-        "lang": "tg-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga buah kering atau roti di bazar)?",
+        "script": "Ҳоҷатхона дар куҷо?",
+        "reading": "Hojatkhona dar kujo?",
+        "meaning": "Di mana toilet",
+        "lang": "tg-TJ",
+        "prompt": "Ungkapan mana untuk menanyakan letak toilet?",
         "options": [
           {
-            "id": "c",
-            "text": "Хайр",
-            "reading": "Khayr"
-          },
-          {
             "id": "a",
-            "text": "Ин чанд пул?",
-            "reading": "In chand pul?"
+            "text": "Ҳоҷатхона дар куҷо?",
+            "reading": "Hojatkhona dar kujo?"
           },
           {
             "id": "b",
-            "text": "Кӯмак кунед!",
-            "reading": "Kumak kuned!"
+            "text": "Ба ман духтур лозим аст!",
+            "reading": "Ba man dukhtur lozim ast!"
           }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “In chand pul?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga buah kering atau roti di bazar.",
-        "sourceId": "d4"
+        "feedback": "Panduan memasangkan Where are the toilets? dengan Ҳоҷатхона дар куҷо?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TJK.listen.07",
+        "script": "Ба ман духтур лозим аст!",
+        "reading": "Ba man dukhtur lozim ast!",
+        "meaning": "Saya perlu dokter",
+        "lang": "tg-TJ",
+        "prompt": "Ungkapan mana untuk meminta bantuan dokter?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ташаккур!",
+            "reading": "Tashakkur!"
+          },
+          {
+            "id": "b",
+            "text": "Ба ман духтур лозим аст!",
+            "reading": "Ba man dukhtur lozim ast!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Panduan memasangkan I need a doctor! dengan Ба ман духтур лозим аст!.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TJK.listen.08",
+        "script": "Илтимос, такрор кунед?",
+        "reading": "Iltimos, takror kuned?",
+        "meaning": "Tolong ulangi",
+        "lang": "tg-TJ",
+        "prompt": "Ungkapan mana untuk meminta lawan bicara mengulang ucapan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Илтимос, такрор кунед?",
+            "reading": "Iltimos, takror kuned?"
+          },
+          {
+            "id": "b",
+            "text": "Салом!",
+            "reading": "Salom!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Panduan memasangkan Could you repeat, please? dengan Илтимос, такрор кунед?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TJK.listen.09",
+        "script": "Саломатиатон чӣ тавр?",
+        "reading": "Salomatiaton chy tavr? (pl./formal)",
+        "meaning": "Apa kabar, bentuk formal",
+        "lang": "tg-TJ",
+        "prompt": "Ungkapan mana untuk menanyakan kabar secara formal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Бубахшед.",
+            "reading": "Bubakhshed."
+          },
+          {
+            "id": "b",
+            "text": "Саломатиатон чӣ тавр?",
+            "reading": "Salomatiaton chy tavr?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Panduan memasangkan How are you? dengan bentuk formal Саломатиатон чӣ тавр?.",
+        "sourceId": "d1"
       }
     ],
     "build": [
       {
         "id": "TJK.build.01",
-        "meaning": "Permisi, di mana pasar?",
-        "speakText": "Бубахшед, бозор дар куҷост?",
+        "meaning": "Halo, apa kabar, semua baik?",
+        "speakText": "Салом! Саломатиатон чӣ тавр?",
         "speakLang": "tg-TJ",
         "answerOrder": [
-          "Бубахшед,",
-          "бозор",
-          "дар куҷост?"
+          "Салом!",
+          "Саломатиатон",
+          "чӣ тавр?"
         ],
         "tiles": [
           {
-            "id": "t1",
-            "text": "дар куҷост?",
-            "gloss": "berada di mana?"
+            "id": "TJK.build.01.t1",
+            "text": "Саломатиатон",
+            "gloss": "kesehatan Anda"
           },
           {
-            "id": "t2",
-            "text": "Бубахшед,",
-            "gloss": "Permisi,"
+            "id": "TJK.build.01.t2",
+            "text": "чӣ тавр?",
+            "gloss": "bagaimana?"
           },
           {
-            "id": "t3",
-            "text": "бозор",
-            "gloss": "pasar"
+            "id": "TJK.build.01.t3",
+            "text": "Салом!",
+            "gloss": "halo"
           }
         ]
       },
       {
         "id": "TJK.build.02",
-        "meaning": "Halo, berapa harga ini?",
-        "speakText": "Салом, ин чанд пул?",
+        "meaning": "Maaf, berapa harganya?",
+        "speakText": "Бубахшед, ин чанд пул аст?",
         "speakLang": "tg-TJ",
         "answerOrder": [
-          "Салом,",
+          "Бубахшед,",
           "ин",
-          "чанд пул?"
+          "чанд пул аст?"
         ],
         "tiles": [
           {
-            "id": "t1",
-            "text": "чанд пул?",
-            "gloss": "berapa uang?"
-          },
-          {
-            "id": "t2",
-            "text": "Салом,",
-            "gloss": "Halo,"
-          },
-          {
-            "id": "t3",
+            "id": "TJK.build.02.t1",
             "text": "ин",
             "gloss": "ini"
+          },
+          {
+            "id": "TJK.build.02.t2",
+            "text": "чанд пул аст?",
+            "gloss": "berapa uangnya?"
+          },
+          {
+            "id": "TJK.build.02.t3",
+            "text": "Бубахшед,",
+            "gloss": "maaf"
           }
         ]
       },
       {
         "id": "TJK.build.03",
-        "meaning": "Terima kasih, sampai jumpa",
-        "speakText": "Раҳмат, хайр",
+        "meaning": "Di mana toilet?",
+        "speakText": "Ҳоҷатхона дар куҷо?",
         "speakLang": "tg-TJ",
         "answerOrder": [
-          "Бисёр",
-          "раҳмат,",
-          "хайр"
+          "Ҳоҷатхона",
+          "дар",
+          "куҷо?"
         ],
         "tiles": [
           {
-            "id": "t1",
-            "text": "хайр",
-            "gloss": "sampai jumpa"
+            "id": "TJK.build.03.t1",
+            "text": "дар",
+            "gloss": "di"
           },
           {
-            "id": "t2",
-            "text": "Бисёр",
-            "gloss": "banyak"
+            "id": "TJK.build.03.t2",
+            "text": "куҷо?",
+            "gloss": "di mana?"
           },
           {
-            "id": "t3",
-            "text": "раҳмат,",
-            "gloss": "terima kasih,"
+            "id": "TJK.build.03.t3",
+            "text": "Ҳоҷатхона",
+            "gloss": "toilet"
+          }
+        ]
+      },
+      {
+        "id": "TJK.build.04",
+        "meaning": "Saya perlu dokter!",
+        "speakText": "Ба ман духтур лозим аст!",
+        "speakLang": "tg-TJ",
+        "answerOrder": [
+          "Ба ман",
+          "духтур",
+          "лозим аст!"
+        ],
+        "tiles": [
+          {
+            "id": "TJK.build.04.t1",
+            "text": "духтур",
+            "gloss": "dokter"
+          },
+          {
+            "id": "TJK.build.04.t2",
+            "text": "лозим аст!",
+            "gloss": "diperlukan"
+          },
+          {
+            "id": "TJK.build.04.t3",
+            "text": "Ба ман",
+            "gloss": "kepada saya"
           }
         ]
       }
@@ -569,55 +649,55 @@
     "dialogue": [
       {
         "id": "TJK.dlg.01",
-        "setting": "Pasar tradisional Panjakent, Lembah Zarafshan",
-        "npcName": "Penjual Roti & Aprikot Panjakent",
-        "lead": "Sapa pedagang pasar Panjakent dan beli roti non hangat dengan bahasa Tajik.",
+        "setting": "Pasar Panjakent, Lembah Zarafshan",
+        "npcName": "Penjual buah di pasar",
+        "lead": "Sapa penjual dengan sapaan santai, tanyakan harga apel, lalu berterima kasih.",
         "turns": [
           {
-            "npcLine": "Salom! Mari cicipi aprikot kering dan roti non hangat dari Lembah Zarafshan.",
-            "hint": "Balas salam dengan hangat dan sopan.",
+            "npcLine": "Салом! Чӣ кор доред?",
+            "hint": "Balas sapaan dan sebutkan keperluan.",
             "choices": [
               {
-                "label": "Letakkan tangan kanan di dada dan ucapkan “Assalomu alaykum! Salom!”",
+                "label": "«Салом! Ин чанд пул аст?»",
                 "correct": true,
-                "npcReply": "Waalaykum assalom! Selamat datang di Panjakent."
+                "npcReply": "Алмаҳо нав ҳастанд, як қуттӣ бисту панҷ сомонӣ."
               },
               {
-                "label": "Langsung mengambil roti tanpa menyapa.",
+                "label": "«Ҳоҷатхона дар куҷо?»",
                 "correct": false,
-                "npcReply": "Sapa dulu dengan “Salom” atau “Assalomu alaykum” sebelum mengambil barang."
+                "npcReply": "Penjual buah tidak menangani toilet; tanyakan harga buah."
               }
             ]
           },
           {
-            "npcLine": "Roti non bundar ini baru keluar dari tungku tanah liat.",
-            "hint": "Tanyakan harganya memakai bahasa Tajik.",
+            "npcLine": "Алмаҳо ширин ҳастанд, аз Бохтар овардаам.",
+            "hint": "Ucapkan terima kasih atas informasinya.",
             "choices": [
               {
-                "label": "“Bubakhshed, in chand pul?”",
+                "label": "«Ташаккур! Як қуттӣ лозим аст.»",
                 "correct": true,
-                "npcReply": "Lima somoni saja untuk satu roti non hangat."
+                "npcReply": "Бо камол, ҳозир боғ мекунам."
               },
               {
-                "label": "“Bozor dar kujost?”",
+                "label": "«Не, ташаккур.» lalu pergi.",
                 "correct": false,
-                "npcReply": "Kamu sudah berada di pasar; gunakan “In chand pul?” untuk bertanya harga."
+                "npcReply": "Belum perlu pergi; tanyakan dulu harga dan jumlahnya."
               }
             ]
           },
           {
-            "npcLine": "Ini rotinya, hati-hati masih hangat!",
-            "hint": "Terima dengan sopan dan pamit.",
+            "npcLine": "Чизи дигар лозим аст?",
+            "hint": "Tutup percakapan dengan berpamitan sopan.",
             "choices": [
               {
-                "label": "“Rahmat! Khayr!”",
+                "label": "«Не, ташаккур! То дидор!»",
                 "correct": true,
-                "npcReply": "Khayr! Jangan lupa kunjungi situs Sarazm di dekat sini."
+                "npcReply": "То дидор, сафари хуш!"
               },
               {
-                "label": "“Kumak kuned!”",
+                "label": "Pergi tanpa menjawab.",
                 "correct": false,
-                "npcReply": "“Kumak kuned” untuk meminta tolong; ucapkan “Rahmat” dan “Khayr”."
+                "npcReply": "Ucapkan «Ташаккур!» dan «То дидор!»."
               }
             ]
           }
@@ -625,55 +705,55 @@
       },
       {
         "id": "TJK.dlg.02",
-        "setting": "Kedai oshi palav bersama oshpaz di Panjakent",
-        "npcName": "Oshpaz Panjakent",
-        "lead": "Nikmati jamuan oshi palav di kuali deg dengan tata krama meja Tajik.",
+        "setting": "Pintu masuk situs Sarazm, Panjakent",
+        "npcName": "Petugas Situs Sarazm",
+        "lead": "Sapa petugas dengan sapaan formal, tanyakan arah toilet, lalu minta bantuan jika perlu.",
         "turns": [
           {
-            "npcLine": "Assalomu alaykum! Oshi palav baru matang di kuali deg.",
-            "hint": "Balas salam dengan hormat.",
+            "npcLine": "Ассалому алайкум! Хуш омадед ба Сараҷм.",
+            "hint": "Balas dengan sapaan formal yang sama.",
             "choices": [
               {
-                "label": "“Assalomu alaykum! Aromanya sedap sekali.”",
+                "label": "«Ассалому алайкум! Саломатиатон чӣ тавр?»",
                 "correct": true,
-                "npcReply": "Silakan duduk, kami sajikan di piring besar tabaq bersama roti non."
+                "npcReply": "Хуб, ташаккур. Ҳама чиз омода аст."
               },
               {
-                "label": "“Khayr!”",
+                "label": "«Ҳоҷатхона дар куҷо?» tanpa membalas sapaan.",
                 "correct": false,
-                "npcReply": "“Khayr” untuk berpamitan; balas dengan “Assalomu alaykum”."
+                "npcReply": "Balas sapaan formal dulu dengan «Ассалому алайкум!»."
               }
             ]
           },
           {
-            "npcLine": "Silakan santap oshi palav dan sobek roti nonnya.",
-            "hint": "Ingat etika makan dari piring bersama tabaq.",
+            "npcLine": "Хонаҳои асосиро дар тарафи чап мебинед.",
+            "hint": "Tanyakan letak toilet dengan sopan.",
             "choices": [
               {
-                "label": "Ambil dari sisi tabaq terdekat denganmu dan jaga roti non menghadap ke atas.",
+                "label": "«Бубахшед, ҳоҷатхона дар куҷо?»",
                 "correct": true,
-                "npcReply": "Tepat sekali! Itu cara makan yang sopan di meja bersama Tajik."
+                "npcReply": "Ҳоҷатхона дар паси бинои маъмурист."
               },
               {
-                "label": "Menaruh roti non terbalik di lantai dekat kaki.",
+                "label": "«Ҳоҷатхона дар куҷо?» dengan nada tinggi.",
                 "correct": false,
-                "npcReply": "Roti non sangat dihormati dan tidak boleh diletakkan terbalik atau di lantai."
+                "npcReply": "Buka dengan «Бубахшед,» agar terdengar sopan."
               }
             ]
           },
           {
-            "npcLine": "Semoga perjalananmu melihat peninggalan Sarazm menyenangkan.",
-            "hint": "Ucapkan terima kasih dan pamit.",
+            "npcLine": "Оё шумо ба маълумоти иловагӣ ниёз доред?",
+            "hint": "Ucapkan terima kasih sebelum meninggalkan pos.",
             "choices": [
               {
-                "label": "“Rahmat! Khayr!”",
+                "label": "«Не, ташаккур!»",
                 "correct": true,
-                "npcReply": "Khayr! Datang lagi ke Lembah Zarafshan."
+                "npcReply": "Хуш омадед, сафари хуш!"
               },
               {
-                "label": "“In chand pul?”",
+                "label": "Meninggalkan pos tanpa berkata apa-apa.",
                 "correct": false,
-                "npcReply": "Ucapkan “Rahmat” dan “Khayr” saat berpamitan."
+                "npcReply": "Ucapkan «Ташаккур!» sebelum pergi."
               }
             ]
           }
@@ -682,83 +762,83 @@
     ],
     "route": {
       "checkpoints": [
-        "Atap Penggalian Sarazm",
-        "Museum Artefak Sarazm",
-        "Kedai Oshi Palav",
-        "Pasar Kota Panjakent"
+        "Gerbang Situs Sarazm",
+        "Pos Tiket",
+        "Reruntuhan Dinding Tanah",
+        "Museum Lapangan"
       ],
       "steps": [
         {
           "id": "TJK.route.01",
-          "prompt": "Pos 1 · Kamu berdiri di situs Sarazm di Lembah Zarafshan. Periode sejarah mana yang terekam pada sisa dinding tanahnya?",
+          "prompt": "Pos 1 · Nara tiba di gerbang situs Sarazm. Apa langkah pertama yang tepat?",
           "choices": [
             {
-              "label": "Permukiman proto-urban dari milenium keempat hingga ketiga SM.",
+              "label": "Cari pos tiket dan papan informasi pengunjung.",
               "correct": true,
-              "reply": "Tepat! Sarazm adalah salah satu pusat permukiman paling awal di Asia Tengah."
+              "reply": "Nara menemukan papan informasi menuju pos tiket."
             },
             {
-              "label": "Benteng laut abad ke-19.",
+              "label": "Melompati pagar untuk masuk tanpa tiket.",
               "correct": false,
-              "reply": "Sarazm berasal dari milenium keempat hingga ketiga SM."
+              "reply": "Ikuti jalur resmi pengunjung dan beli tiket di pos."
             }
           ]
         },
         {
           "id": "TJK.route.02",
-          "prompt": "Pos 2 · Di museum situs, artefak apa yang membuktikan jaringan pertukaran barang Sarazm dengan wilayah jauh?",
+          "prompt": "Pos 2 · Di pos tiket, Nara ingin tanya harga tiket. Apa yang dikatakan?",
           "choices": [
             {
-              "label": "Segel silinder bermotif hewan, perkakas logam, dan tembikar bercorak.",
+              "label": "«Бубахшед, ин чанд пул аст?»",
               "correct": true,
-              "reply": "Benar! Temuan ini menunjukkan perdagangan lintas lembah dan dataran tinggi."
+              "reply": "Petugas menyebut harga tiket masuk situs."
             },
             {
-              "label": "Mesin cetak kertas modern.",
+              "label": "«Ин чанд пул аст?» tanpa menyapa.",
               "correct": false,
-              "reply": "Temuan khas Sarazm meliputi segel silinder, logam, dan keramik kuno."
+              "reply": "Buka dengan «Бубахшед,» lalu tanyakan harga."
             }
           ]
         },
         {
           "id": "TJK.route.03",
-          "prompt": "Pos 3 · Siang hari kamu singgah di kedai oshpaz untuk menyantap hidangan warisan UNESCO Tajikistan. Hidangan apakah itu?",
+          "prompt": "Pos 3 · Nara melihat sisa dinding tanah di bawah atap pelindung. Apa yang sebaiknya dilakukan?",
           "choices": [
             {
-              "label": "Oshi palav yang dimasak di kuali deg dan disantap bersama di piring tabaq.",
+              "label": "Mengamati dari jalur pengunjung dan membaca papan penjelasan.",
               "correct": true,
-              "reply": "Tepat! Oshi palav menyatukan keluarga dan tamu di seluruh Tajikistan."
+              "reply": "Nara memahami bahwa dinding menyimpan jejak permukiman kuno."
             },
             {
-              "label": "Sup ikan mentah dingin.",
+              "label": "Menyentuh dinding untuk mengecek bahannya.",
               "correct": false,
-              "reply": "Hidangan warisan UNESCO Tajikistan adalah oshi palav."
+              "reply": "Dinding adalah bagian cagar budaya; amati saja."
             }
           ]
         },
         {
           "id": "TJK.route.04",
-          "prompt": "Pos 4 · Menutup sore di Pasar Panjakent, sapaan dan ucapan terima kasih apa yang kamu gunakan?",
+          "prompt": "Pos 4 · Nara ingin melihat segel silinder di museum lapangan. Bagaimana menanyakan arah?",
           "choices": [
             {
-              "label": "“Salom!” atau “Assalomu alaykum” lalu “Rahmat!”",
+              "label": "Sapa petugas dengan «Ассалому алайкум!» lalu tanyakan arah.",
               "correct": true,
-              "reply": "Sempurna! Ekspedisi Lembah Zarafshan selesai untuk paspor Tajikistan."
+              "reply": "Petugas mengarahkan Nara ke ruang pameran."
             },
             {
-              "label": "“Kumak kuned!” untuk berterima kasih.",
+              "label": "Masuk ruang pameran tanpa bertanya.",
               "correct": false,
-              "reply": "Gunakan “Salom” untuk menyapa dan “Rahmat” untuk berterima kasih."
+              "reply": "Tanyakan arah lebih dulu agar tidak salah masuk."
             }
           ]
         }
       ]
     },
     "stamp": {
-      "script": "ТОҶИК",
+      "script": "TJ",
       "title": "Tajikistan",
-      "city": "Panjakent & Sarazm",
-      "badge": "Tajikistan · Sarazm"
+      "city": "Panjakent",
+      "badge": "Tajikistan · Panjakent"
     }
   },
   "review": {
@@ -767,155 +847,148 @@
         "itemId": "TJK.rev.01",
         "skill": "recall",
         "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "TJK-tg-01"
+        "chapter": "tempat",
+        "refId": "Sarazm"
       },
       {
         "itemId": "TJK.rev.02",
         "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Iranian plateau"
+      },
+      {
+        "itemId": "TJK.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "proto-urbanization"
+      },
+      {
+        "itemId": "TJK.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Indus valley"
+      },
+      {
+        "itemId": "TJK.rev.05",
+        "skill": "recognition",
         "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "tempat"
+      },
+      {
+        "itemId": "TJK.rev.06",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "oshi palav"
+      },
+      {
+        "itemId": "TJK.rev.07",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "pilaf"
+      },
+      {
+        "itemId": "TJK.rev.08",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "teahouse"
+      },
+      {
+        "itemId": "TJK.rev.09",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "budaya"
+      },
+      {
+        "itemId": "TJK.rev.10",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TJK-tg-01"
+      },
+      {
+        "itemId": "TJK.rev.11",
+        "skill": "production",
+        "difficulty": 2,
         "chapter": "frasa",
         "refId": "TJK-tg-02"
       },
       {
-        "itemId": "TJK.rev.03",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "TJK-tg-03"
-      },
-      {
-        "itemId": "TJK.rev.04",
+        "itemId": "TJK.rev.12",
         "skill": "recall",
-        "difficulty": 2,
+        "difficulty": 1,
         "chapter": "frasa",
         "refId": "TJK-tg-04"
       },
       {
-        "itemId": "TJK.rev.05",
+        "itemId": "TJK.rev.13",
         "skill": "production",
         "difficulty": 2,
         "chapter": "frasa",
         "refId": "TJK-tg-05"
       },
       {
-        "itemId": "TJK.rev.06",
-        "skill": "recognition",
+        "itemId": "TJK.rev.14",
+        "skill": "recall",
         "difficulty": 2,
         "chapter": "frasa",
-        "refId": "TJK-tg-06"
+        "refId": "TJK-tg-03"
       },
       {
-        "itemId": "TJK.rev.07",
-        "skill": "recall",
+        "itemId": "TJK.rev.15",
+        "skill": "production",
         "difficulty": 3,
         "chapter": "frasa",
         "refId": "TJK-tg-07"
       },
       {
-        "itemId": "TJK.rev.08",
-        "skill": "production",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "TJK-tg-08"
-      },
-      {
-        "itemId": "TJK.rev.09",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "TJK-tg-01"
-      },
-      {
-        "itemId": "TJK.rev.10",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "TJK-tg-02"
-      },
-      {
-        "itemId": "TJK.rev.11",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Sarazm"
-      },
-      {
-        "itemId": "TJK.rev.12",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Lembah Zarafshan"
-      },
-      {
-        "itemId": "TJK.rev.13",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Panjakent"
-      },
-      {
-        "itemId": "TJK.rev.14",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "budaya",
-        "refId": "Oshi palav"
-      },
-      {
-        "itemId": "TJK.rev.15",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Oshpaz"
-      },
-      {
         "itemId": "TJK.rev.16",
         "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Deg"
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TJK-tg-06"
       },
       {
         "itemId": "TJK.rev.17",
         "skill": "recall",
         "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Tabaq"
+        "chapter": "frasa",
+        "refId": "TJK-tg-08"
       },
       {
         "itemId": "TJK.rev.18",
         "skill": "production",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Non"
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "TJK-tg-09"
       },
       {
         "itemId": "TJK.rev.19",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "tempat",
-        "refId": "Somoni"
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "Салом!"
       },
       {
         "itemId": "TJK.rev.20",
-        "skill": "recall",
-        "difficulty": 3,
+        "skill": "recognition",
+        "difficulty": 1,
         "chapter": "frasa",
-        "refId": "Salom"
+        "refId": "Ташаккур!"
       },
       {
         "itemId": "TJK.rev.21",
-        "skill": "production",
-        "difficulty": 3,
+        "skill": "recall",
+        "difficulty": 2,
         "chapter": "frasa",
-        "refId": "Rahmat"
-      },
-      {
-        "itemId": "TJK.rev.22",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "tempat",
-        "refId": "Segel silinder"
+        "refId": "сомонӣ"
       }
     ]
   }

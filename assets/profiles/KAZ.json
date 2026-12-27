@@ -1,28 +1,33 @@
 {
-  "schemaVersion": 2,
   "id": "KAZ",
-  "summary": "Di Turkistan, kubah biru dan susunan bata berwarna menandai Mausoleum Khoja Ahmed Yasawi. Dari arsitektur zaman Timur, beralihlah ke petikan dombra dan sapaan sopan Kazakh.",
+  "name": "Kazakhstan",
+  "summary": "Mausoleum Khoja Ahmed Yasawi di Turkistan menyimpan pola bata berlapis glasir, terasnya dibangun sejak 1389. Dombra membawa kuy dan cerita rakyat lewat dua senar. Di bazar, sapaan sopan Сәлеметсіз бе? membuka percakapan.",
   "identity": {
     "capital": {
       "value": "Astana",
-      "sourceId": "s1"
+      "sourceId": "s3"
     },
     "currency": {
-      "name": "Tenge Kazakhstan",
+      "name": "Tenge",
       "code": "KZT",
-      "sourceId": "s1"
+      "sourceId": "s3"
     },
     "languages": [
       {
-        "name": "Bahasa Kazakh",
-        "code": "kk-Cyrl",
-        "sourceId": "s2"
+        "name": "Kazakh",
+        "code": "kk",
+        "sourceId": "s4"
+      },
+      {
+        "name": "Rusia",
+        "code": "ru",
+        "sourceId": "s4"
       }
     ],
     "coordinates": {
       "lon": 68.685548,
       "lat": 49.054149,
-      "sourceId": "sun"
+      "sourceId": "s6"
     }
   },
   "location": {
@@ -39,94 +44,103 @@
       "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Astana",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html",
-      "sourceQuote": "Capital city: Astana."
-    },
-    {
-      "key": "bahasa",
-      "label": "Bahasa resmi",
-      "value": "Kazakh",
-      "sourceId": "s2",
-      "sourceName": "Pemerintah Republik Kazakhstan",
-      "sourceUrl": "https://www.gov.kz/article/232335?lang=en",
-      "sourceQuote": "The state language of the Republic of Kazakhstan is Kazakh."
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kazakhstan",
+      "sourceQuote": "Capital city Astana",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
     },
     {
       "key": "mata-uang",
       "label": "Mata uang",
-      "value": "Tenge Kazakhstan (KZT)",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html",
-      "sourceQuote": "Currency: Tenge (KZT)."
-    },
-    {
-      "key": "warisan-dunia",
-      "label": "Warisan dunia",
-      "value": "Mausoleum Khoja Ahmed Yasawi di Turkistan, UNESCO 2003",
+      "value": "Tenge (KZT)",
       "sourceId": "s3",
-      "sourceName": "UNESCO World Heritage Centre",
-      "sourceUrl": "https://whc.unesco.org/en/list/1103/",
-      "sourceQuote": "The Mausoleum of Khoja Ahmed Yasawi was inscribed on the World Heritage List in 2003."
+      "sourceName": "UNdata — Country Profile: Kazakhstan",
+      "sourceQuote": "National currency Tenge (KZT)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
     },
     {
-      "key": "populasi",
-      "label": "Populasi",
-      "value": "20,84 juta jiwa (2025)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/kz",
-      "sourceQuote": "World Bank SP.POP.TOTL (2025): 20,843,754 total population for Kazakhstan."
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Kazakh (negara); Rusia resmi di lembaga negara",
+      "sourceId": "s4",
+      "sourceName": "Konstitusi Republik Kazakhstan — Gov.kz",
+      "sourceQuote": "The state language of the Republic of Kazakhstan shall be the Kazakh language.",
+      "sourceUrl": "https://www.gov.kz/article/232335?lang=en"
     },
     {
       "key": "luas",
       "label": "Luas",
-      "value": "2.699.700 km2 (2024)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/kz",
-      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 2,699,700 sq. km land area for Kazakhstan."
+      "value": "2.724.902 km2 (UNdata)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kazakhstan",
+      "sourceQuote": "Surface area (km2) 2 724 902",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "20,84 juta (2025)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kazakhstan",
+      "sourceQuote": "Population (000, 2025) 20 844",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Mausoleum Khoja Ahmed Yasawi, ditetapkan 2003",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Date of Inscription: 2003",
+      "sourceUrl": "https://whc.unesco.org/en/list/1103/"
+    },
+    {
+      "key": "kuliner",
+      "label": "Kuliner",
+      "value": "Kumys, susu kuda betina fermentasi yang disajikan dingin",
+      "sourceId": "s10",
+      "sourceName": "Advantour — Kazakhstan Travel Guide",
+      "sourceQuote": "a cold bowl of fermented mare’s milk in summer is just the way to cool off kazakh-style",
+      "sourceUrl": "https://www.advantour.com/kazakhstan/customs.htm"
     }
   ],
   "sections": [
     {
       "id": "tempat",
-      "title": "Membaca pola bata di Turkistan",
-      "body": "Di kota kuno Turkistan di selatan Kazakhstan, Mausoleum Khoja Ahmed Yasawi berdiri sebagai salah satu mahakarya awal arsitektur zaman Timur. Pembangunannya dimulai pada 1389 atas perintah Timur untuk menghormati penyair dan guru sufi abad ke-12, Khoja Ahmed Yasawi. Ketika Timur wafat pada 1405, bagian gerbang depan setinggi hampir 38 meter dibiarkan belum selesai sehingga jejak perancah batu batanya masih tampak hingga sekarang.\n\nJika mendekati dinding luar, pengunjung bisa membaca teknik dekorasi bannai yang menyusun bata pucat polos berselang-seling dengan bata berlapis glasir biru pirus dan putih untuk membentuk kaligrafi geometris berukuran besar. Kubah utamanya yang berlapis keramik biru menjadi salah satu kubah bata terbesar di Asia Tengah.\n\nPada 2003, UNESCO menetapkan kompleks ini sebagai Situs Warisan Dunia. Di dekatnya terdapat pula ruang bawah tanah Masjid Hilvet berkolom kayu yang menjadi tempat berkumpul dan beribadah para peziarah.",
-      "sourceId": "s3",
+      "title": "Pola bata di Turkistan",
+      "body": "Mausoleum Khoja Ahmed Yasawi berdiri di Turkistan, kota yang dulu bernama Yasi. UNESCO mencatat pembangunannya pada masa Timur, dari 1389 sampai 1405, dan menyebut bangunan ini sebagian belum selesai ketika pekerjaan berhenti. Maestro Persia menguji solusi arsitektur dan struktur di sini sebelum dipakai lebih luas, termasuk untuk pembangunan Samarkand.\n\nDekati fasadnya dan bandingkan permukaan bata pucat dengan bata berlapis glasir yang membentuk pola geometris. UNESCO mencatat bangunan ini dibangun dari bata bakar dan memuat tiga puluh lima ruang dengan berbagai fungsi, termasuk makam dan masjid. Di dinding luar dan dalam, ubin berlapis glasir membentuk pola geometris dengan ornamen tulisan, disertai prasasti Kufi dan Suls yang halus.\n\nBagian yang belum tuntas menjadikan bangunan ini sumber bacaan bagi peneliti. Hari ini UNESCO menilainya sebagai salah satu konstruksi terbesar dan paling terawat dari masa Timur. Kompleks di sekitarnya juga mencakup sisa kota abad pertengahan Yasi, sehingga satu kunjungan bisa menghubungkan pola bata, denah kota lama, dan jejak arsitektur Timurid yang dirawat sebagai warisan dunia sejak 2003.",
+      "sourceId": "s1",
       "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/1103/",
-      "sourceQuote": "Built between 1389 and 1405 under Timur, the mausoleum pioneered Timurid vaulted and glazed-brick design."
+      "sourceQuote": "built at the time of Timur (Tamerlane), from 1389 to 1405"
     },
     {
       "id": "budaya",
-      "title": "Menyimak cerita dari dua senar",
-      "body": "Dombra adalah alat musik petik berleher panjang berbentuk buah pir dengan dua senar yang sangat lekat dengan identitas masyarakat stepa Kazakhstan. Tradisi musik instrumental tunggal yang dimainkan di atasnya disebut dombra kuy. Dalam satu komposisi berdurasi beberapa menit, pemainnya dapat menggambarkan derap kuda liar, hembusan angin stepa, hingga kisah kepahlawanan dan suka duka keluarga.\n\nPada pertemuan warga, jamuan keluarga, maupun perayaan Nauryz, permainan dombra kuy kerap dibuka dengan pengantar cerita lisan singkat yang menjelaskan latar legenda di balik melodi tersebut. Keterampilan memetik dombra diwariskan melalui pendengaran langsung dari guru ke murid dan lintas generasi dalam keluarga.\n\nUNESCO memasukkan seni tradisional Kazakh Dombra Kuy ke dalam daftar Warisan Budaya Takbenda Kemanusiaan pada 2014. Di kota-kota seperti Astana, Almaty, hingga Pavlodar, ansambel musik rakyat tetap menampilkan dombra bersama alat musik tradisional lain.",
-      "sourceId": "s4",
-      "sourceName": "UNESCO Intangible Cultural Heritage",
-      "sourceUrl": "https://ich.unesco.org/en/d%C3%A9cisions/9.COM/10.23",
-      "sourceQuote": "Kazakh Dombra Kuy refers to short solo compositions played on a two-stringed pear-shaped lute."
+      "title": "Cerita dari dua senar dombra",
+      "body": "Dombra adalah alat musik petik berleher panjang dan berbentuk pir dengan dua senar. UNESCO menjelaskan seni Dombra Kuy sebagai komposisi solo singkat yang dimainkan pada alat ini, hasil perpaduan permainan klasik dan improvisasi. Pada 2014 praktik ini masuk Representative List of the Intangible Cultural Heritage of Humanity.\n\nSaat pertemuan keluarga, hari raya, dan perayaan, kuy sering mengiringi cerita serta legenda yang dibacakan. Dalam catatan UNESCO, musisi belajar sebagai murid dari seorang guru, lalu mengasah repertoar dengan pemain senior di daerahnya. Hubungan guru-murid semacam ini menopang pewarisan keterampilan sekaligus memperkuat rasa kebersamaan.\n\nDi luar panggung, dombra tetap mudah dikenali dari bentuk tubuhnya yang membulat dan leher panjangnya. Penonton yang mendengarkan kuy diminta mengalami musik secara emosional, bukan sekadar menikmati bunyinya. Di kalangan perajin, permukaan kayu, jumlah senar, dan cara memetik menentukan warna suara yang khas. Karena itu mendengarkan dombra di ruang privat atau acara komunitas terasa berbeda dari pertunjukan besar.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Kazakh traditional art of Dombra Kuy",
+      "sourceUrl": "https://ich.unesco.org/en/RL/kazakh-traditional-art-of-dombra-kuy-00996",
+      "sourceQuote": "short solo composition performed on a traditional pear-shaped, long-necked, two-stringed, plucked musical instrument known as a dombra"
     },
     {
       "id": "frasa",
-      "title": "Menyapa sebelum bertanya",
-      "body": "Bahasa Kazakh termasuk rumpun bahasa Turkik dan banyak menggunakan bentuk sapaan yang membedakan tingkat penghormatan. Panduan mahasiswa internasional Universitas Medis Nasional Sharmanov di Kazakhstan mencatat “Sälemetsiz be?” (Сәлеметсіз бе?) sebagai sapaan formal sopan yang aman diucapkan kepada petugas, orang yang lebih tua, atau orang yang baru ditemui.\n\nDalam suasana lebih santai bersama teman sebaya, penutur Kazakh biasa menyapa singkat dengan “Sälem!” (Сәлем!). Sesudah dibantu mencari gerbang situs di Turkistan atau disajikan teh hangat di kedai, ucapkan “Raqmet” (Рақмет, terima kasih) atau “Köp raqmet” (terima kasih banyak).\n\nApabila hendak menyela untuk menanyakan letak stasiun atau harga barang di pasar, awali dengan “Keşiriñiz” (Кешіріңіз, permisi/maaf) lalu lanjutkan “Qanşa turadı?” (Қанша тұрады?, berapa harganya?). Menyapa lebih dulu dalam bahasa Kazakh sangat dihargai oleh masyarakat setempat.",
-      "sourceId": "s5",
-      "sourceName": "Panduan Mahasiswa Internasional, Universitas Medis Nasional Sharmanov",
-      "sourceUrl": "https://amu.edu.kz/upload/files/mezhdunarodnyy/Brand%20Book.pdf#page=16",
-      "sourceQuote": "Сәлеметсіз бе? (Sälemetsiz be?) — formal polite greeting in Kazakh.",
+      "title": "Sapa sopan di bazar",
+      "body": "Bahasa Kazakh ditulis dengan aksara Kiril, dan sapaan paling sopan yang umum dipakai adalah Сәлеметсіз бе!. Bentuk ini lebih formal daripada Сәлем!, cocok ketika bertemu orang yang lebih tua atau orang baru. Dokumen resmi mengutip ucapan ini sebagai pasangan dari bentuk sapaan Inggris \"more formal\" dalam panduan bahasa Kazakh.\n\nSetelah bertukar sapaan, rangkaian lain bisa menyusul, misalnya Қалайсыз? untuk menanyakan kabar, lalu Рахмет! untuk berterima kasih. Kalimat Қайырлы күн! berarti selamat siang atau selamat hari. Jika salah ucap atau ingin menarik perhatian, gunakan Кешіріңіз! sebagai pembuka yang halus.\n\nDi bazar, tanyakan harga dengan Бұл қанша болады? dan sebutkan Дәретхана қайда? bila mencari toilet. Untuk kebutuhan mendesak, hapalkan «маған дәрігерге қаралғым келеді» yang berarti \"Saya perlu ke dokter\". Tanyakan nama lawan bicara dengan Сіздің атыңыз кім? setelah menyapa; jangan langsung masuk ke permintaan. Pola ini membuat latihan ekspedisi alami: sapa, tanya kabar, ajukan keperluan, lalu ucapkan terima kasih sebelum berpisah.",
+      "sourceId": "s7",
+      "sourceName": "Folkways — The Talking Kazakh (Qazaq) Phrasebook",
+      "sourceUrl": "https://folkways.today/kazakh-talking-phrasebook/",
+      "sourceQuote": "Сәлеметсіз бе!",
       "phrase": {
-        "script": "Сәлеметсіз бе?",
-        "reading": "Sälemetsiz be?",
+        "script": "Сәлеметсіз бе!",
+        "reading": "Salemetsyz be!",
         "meaning": "Halo, dalam bentuk sopan",
-        "useWhen": "Menyapa petugas, tuan rumah, atau orang yang baru ditemui.",
+        "useWhen": "Menyapa orang yang lebih tua atau orang baru dengan sopan.",
         "lang": "kk-Cyrl",
         "readingLang": "kk-Latn",
         "register": "sopan",
         "category": "sapaan",
-        "sourceId": "s5"
+        "sourceId": "s7"
       }
     }
   ],
@@ -146,17 +160,17 @@
     },
     {
       "src": "/landing/profile/photos/KAZ/bannai.webp",
-      "alt": "Detail susunan bata krem dan bata berlapis glasir biru yang membentuk pola geometris",
-      "caption": "Detail teknik bannā’i pada Mausoleum Khoja Ahmed Yasawi",
+      "alt": "Dinding mausoleum berlapis ubin biru, kuning, dan putih dengan kaligrafi Kufi kotak",
+      "caption": "Ubin berlapis glasir pada Mausoleum Khoja Ahmed Yasawi, Turkistan",
       "author": "Yuriy75",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banna%27i_tiling_technique.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ханака_Ахмеда_Ясави_2010_017.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "width": 991,
-      "height": 1273,
-      "modification": "Versi 500 px dikonversi ke WebP",
-      "chapter": "tempat",
-      "role": "chapter"
+      "width": 960,
+      "height": 720,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "tempat"
     },
     {
       "src": "/landing/profile/photos/KAZ/ensemble.webp",
@@ -169,20 +183,20 @@
       "width": 960,
       "height": 540,
       "modification": "Versi 960 px dikonversi ke WebP",
-      "chapter": "budaya",
-      "role": "chapter"
+      "role": "chapter",
+      "chapter": "budaya"
     },
     {
-      "src": "/landing/profile/photos/KAZ/mosque.webp",
-      "alt": "Tiang kayu menopang atap ruang berdinding bata di Masjid Hilvet",
-      "caption": "Ruang berkolom kayu di Masjid Hilvet, Turkistan",
-      "author": "Davide Mauro",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hilvet_Mosque_01.jpg",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "src": "/landing/profile/photos/KAZ/bazaar.webp",
+      "alt": "Deretan kios dan lorong beratap menjorok di dalam bangunan Bazar Hijau Almaty",
+      "caption": "Bazar Hijau (Zelyony Bazar), Almaty",
+      "author": "Spacekid",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Зелёный_базар_в_Алматы_(Казахстан).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "width": 960,
-      "height": 720,
-      "modification": "Versi 960 px dikonversi ke WebP",
+      "height": 540,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
       "role": "chapter",
       "chapter": "frasa"
     }
@@ -190,77 +204,82 @@
   "neighbors": [
     {
       "id": "UZB",
-      "sourceId": "sun"
+      "sourceId": "s9"
     },
     {
       "id": "KGZ",
-      "sourceId": "sun"
+      "sourceId": "s9"
     },
     {
       "id": "CHN",
-      "sourceId": "sun"
+      "sourceId": "s9"
+    },
+    {
+      "id": "TKM",
+      "sourceId": "s9"
     }
   ],
   "neighborsSource": {
-    "sourceId": "sun",
-    "sourceName": "United Nations Statistics Division (M49)"
+    "sourceId": "s9",
+    "sourceName": "WorldAtlas — Kazakhstan Map",
+    "sourceQuote": "bordered by 5 nations; the Russian Federation in the north and west; China in the east; Kyrgyzstan, Uzbekistan and Turkmenistan in the south"
   },
   "sources": [
     {
       "id": "s1",
-      "name": "UNdata Country Profile — Kazakhstan",
-      "url": "https://data.un.org/legacy/en/iso/kz.html",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "s2",
-      "name": "Official Website of the Government of Kazakhstan",
-      "url": "https://www.gov.kz/article/232335?lang=en",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "s3",
       "name": "UNESCO World Heritage Centre — Mausoleum of Khoja Ahmed Yasawi",
       "url": "https://whc.unesco.org/en/list/1103/",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Intangible Cultural Heritage — Kazakh traditional art of Dombra Kuy",
+      "url": "https://ich.unesco.org/en/RL/kazakh-traditional-art-of-dombra-kuy-00996",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s3",
+      "name": "UNdata — Country Profile: Kazakhstan",
+      "url": "https://data.un.org/legacy/en/iso/kz.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s4",
-      "name": "UNESCO Intangible Cultural Heritage — Kazakh Traditional Art of Dombra Kuy",
-      "url": "https://ich.unesco.org/en/d%C3%A9cisions/9.COM/10.23",
+      "name": "Konstitusi Republik Kazakhstan — gov.kz",
+      "url": "https://www.gov.kz/article/232335?lang=en",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "s5",
-      "name": "Astana Medical University — International Student Guide",
-      "url": "https://amu.edu.kz/upload/files/mezhdunarodnyy/Brand%20Book.pdf#page=16",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s6",
-      "name": "Wikivoyage — Kazakh Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Kazakh_phrasebook",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
       "kind": "reference",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "swb",
-      "name": "World Bank Open Data",
-      "url": "https://data.worldbank.org/country/kz",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "id": "s7",
+      "name": "Folkways — The Talking Kazakh (Qazaq) Phrasebook",
+      "url": "https://folkways.today/kazakh-talking-phrasebook/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "sun",
-      "name": "United Nations Statistics Division (M49)",
-      "url": "https://unstats.un.org/unsd/methodology/m49/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "id": "s9",
+      "name": "WorldAtlas — Kazakhstan Map",
+      "url": "https://www.worldatlas.com/maps/kazakhstan",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s10",
+      "name": "Advantour — Kazakhstan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/kazakhstan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     }
   ]
 }

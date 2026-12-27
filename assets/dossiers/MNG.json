@@ -6,44 +6,30 @@
     {
       "id": "d1",
       "name": "Peace Corps Mongolia — Basic Mongolian Expressions",
-      "url": "https://files.peacecorps.gov/multimedia/audio/languagelessons/mongolia/MN_Mongolian_Language_Lessons.pdf#page=5",
+      "url": "https://files.peacecorps.gov/multimedia/audio/languagelessons/mongolia/MN_Mongolian_Language_Lessons.pdf",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d2",
-      "name": "UNESCO WHC — Orkhon Valley Cultural Landscape",
-      "url": "https://whc.unesco.org/en/list/1081/",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional music of the Morin Khuur",
+      "url": "https://ich.unesco.org/en/RL/traditional-music-of-the-morin-khuur-00068",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d3",
-      "name": "UNESCO ICH — Traditional Music of the Morin Khuur",
-      "url": "https://ich.unesco.org/en/RL/traditional-music-of-the-morin-khuur-00068?RL=00068&lang=en",
+      "name": "UNESCO World Heritage Centre — Orkhon Valley Cultural Landscape",
+      "url": "https://whc.unesco.org/en/list/1081/",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d4",
-      "name": "Wikivoyage — Mongolian Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Mongolian_phrasebook",
-      "kind": "reference",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "d5",
-      "name": "UNdata Country Profile — Mongolia",
-      "url": "https://data.un.org/legacy/en/iso/mn.html",
+      "name": "UNESCO Intangible Cultural Heritage — Naadam, Mongolian traditional festival",
+      "url": "https://ich.unesco.org/en/RL/naadam-traditional-festival-00395",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "d6",
-      "name": "Invest Mongolia — Country Overview",
-      "url": "https://investmongolia.gov.mn/regional-logistics-hub/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     }
   ],
   "phrases": [
@@ -58,255 +44,299 @@
       "register": "sopan",
       "category": "sapaan",
       "sourceId": "d1",
-      "sourceQuote": "Сайн байна уу? (Sain bainuu?) = Hello / How are you?"
+      "sourceQuote": "A: - Hello, How are you? - Sain bainuu? - Сайн байна уу?"
     },
     {
       "id": "MNG-mn-02",
-      "script": "Өглөөний мэнд",
-      "reading": "Oglonii mend",
-      "meaning": "Selamat pagi",
-      "useWhen": "Menyapa tuan rumah ger atau rekan perjalanan pada pagi hari.",
+      "script": "Сайн уу?",
+      "reading": "Sainuu?",
+      "meaning": "Halo, apa kabar?",
+      "useWhen": "Menyapa teman atau orang yang lebih muda.",
       "lang": "mn-Cyrl",
       "readingLang": "mn-Latn",
-      "register": "sopan",
+      "register": "akrab",
       "category": "sapaan",
-      "sourceId": "d4",
-      "sourceQuote": "Өглөөний мэнд = Good morning."
+      "sourceId": "d1",
+      "sourceQuote": "The following greetings are used frequently by young people and between friends."
     },
     {
       "id": "MNG-mn-03",
       "script": "Баярлалаа",
-      "reading": "Bayarlalaa",
+      "reading": "Bayarllaa",
       "meaning": "Terima kasih",
-      "useWhen": "Berterima kasih setelah disuguhi teh atau mendapat petunjuk arah.",
+      "useWhen": "Setelah dibantu atau menerima sesuatu.",
       "lang": "mn-Cyrl",
       "readingLang": "mn-Latn",
-      "register": "sopan",
+      "register": "netral",
       "category": "terima-kasih",
       "sourceId": "d1",
-      "sourceQuote": "Баярлалаа (Bayarlalaa) = Thank you."
+      "sourceQuote": "A: - Thank you. - Bayarllaa. - Баярлалаа."
     },
     {
       "id": "MNG-mn-04",
       "script": "Уучлаарай",
       "reading": "Uuchlaarai",
-      "meaning": "Permisi atau maaf",
-      "useWhen": "Meminta perhatian sebelum bertanya atau meminta maaf.",
+      "meaning": "Maaf, permisi",
+      "useWhen": "Meminta maaf atau menyela sambil minta izin.",
       "lang": "mn-Cyrl",
       "readingLang": "mn-Latn",
       "register": "sopan",
       "category": "maaf",
       "sourceId": "d1",
-      "sourceQuote": "Уучлаарай (Uuchlaarai) = Excuse me / Sorry."
+      "sourceQuote": "A: - I’m sorry. / Excuse me. - Uuchlaarai. - Уучлаарай."
     },
     {
       "id": "MNG-mn-05",
-      "script": "Энэ хаана байдаг вэ?",
-      "reading": "Ene khaana baidag ve?",
-      "meaning": "Di mana tempat ini?",
-      "useWhen": "Menanyakan letak biara, monumen, atau terminal bus.",
+      "script": "Надад туслана уу?",
+      "reading": "Nadad tuslana uu?",
+      "meaning": "Maukah Anda menolong saya?",
+      "useWhen": "Meminta bantuan orang lain.",
       "lang": "mn-Cyrl",
       "readingLang": "mn-Latn",
-      "register": "netral",
-      "category": "arah",
-      "sourceId": "d4",
-      "sourceQuote": "Хаана байдаг вэ? = Where is it?"
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "A: - Can you help me? Nadad tuslan u? Надад туслана уу?"
     },
     {
       "id": "MNG-mn-06",
-      "script": "Энэ ямар үнэтэй вэ?",
-      "reading": "Ene yamar unetei ve?",
-      "meaning": "Berapa harga ini?",
-      "useWhen": "Menanyakan harga barang di pasar Ulaanbaatar.",
-      "lang": "mn-Cyrl",
-      "readingLang": "mn-Latn",
-      "register": "netral",
-      "category": "harga",
-      "sourceId": "d4",
-      "sourceQuote": "Ямар үнэтэй вэ? = How much does it cost?"
-    },
-    {
-      "id": "MNG-mn-07",
       "script": "Туслаарай!",
-      "reading": "Tuslaarai!",
-      "meaning": "Tolong bantu saya!",
-      "useWhen": "Meminta pertolongan segera saat darurat.",
+      "reading": "Tuslaaray!",
+      "meaning": "Tolong!",
+      "useWhen": "Meminta pertolongan segera saat keadaan darurat.",
       "lang": "mn-Cyrl",
       "readingLang": "mn-Latn",
       "register": "netral",
       "category": "darurat",
-      "sourceId": "d4",
-      "sourceQuote": "Туслаарай! (Tuslaarai!) = Help!"
+      "sourceId": "d1",
+      "sourceQuote": "It’s an emergency! Ene bol yaraltai Энэ бол яаралтай Help! Tuslaaray!"
+    },
+    {
+      "id": "MNG-mn-07",
+      "script": "Энэ ямар үнэтэй вэ?",
+      "reading": "En yamar unetei wei?",
+      "meaning": "Berapa harganya?",
+      "useWhen": "Menanyakan harga barang di pasar atau toko.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "How much does it cost? En yamar unetei wei? Энэ ямар үнэтэй вэ?"
     },
     {
       "id": "MNG-mn-08",
       "script": "Баяртай",
       "reading": "Bayartai",
       "meaning": "Sampai jumpa",
-      "useWhen": "Berpamitan hangat setelah bertamu di ger atau biara.",
+      "useWhen": "Berpamitan saat akan berpisah.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "A: - Goodbye! - Bayartai. - Баяртай."
+    },
+    {
+      "id": "MNG-mn-09",
+      "script": "Шуудан хаана байдаг вэ?",
+      "reading": "Shohdan haan baidag wei?",
+      "meaning": "Di mana kantor pos?",
+      "useWhen": "Menanyakan arah ke kantor pos atau lokasi umum.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Where is the post office? Shohdan haan baidag wei? Шуудан хаана байдаг вэ?"
+    },
+    {
+      "id": "MNG-mn-10",
+      "script": "Зүгээр зүгээр",
+      "reading": "Zugair zugair",
+      "meaning": "Sama-sama, tidak apa-apa",
+      "useWhen": "Membalas ucapan terima kasih atau maaf.",
       "lang": "mn-Cyrl",
       "readingLang": "mn-Latn",
       "register": "netral",
       "category": "kecil",
       "sourceId": "d1",
-      "sourceQuote": "Баяртай (Bayartai) = Goodbye."
+      "sourceQuote": "B: - You are welcome. - Zugair zugair. - Зүгээр зүгээр."
     }
   ],
   "etiquette": [
     {
-      "id": "MNG-etq-01",
-      "situation": "Memasuki tenda bundar tradisional (ger)",
-      "do": "Melangkah masuk melewati ambang pintu tanpa menginjaknya, lalu bergerak searah jarum jam.",
-      "dont": "Menginjak ambang pintu kayu ger atau bersandar pada tiang penyangga utama di tengah.",
-      "category": "tamu",
-      "sourceId": "d4",
-      "sourceQuote": "Never step on the wooden threshold when entering a Mongolian ger."
-    },
-    {
-      "id": "MNG-etq-02",
-      "situation": "Menerima mangkuk teh susu asin (suutei tsai)",
-      "do": "Terima mangkuk dengan tangan kanan atau kedua tangan dan cicipi setidaknya sedikit sebagai tanda hormat.",
-      "dont": "Menolak suguhan tuan rumah mentah-mentah atau menerimanya dengan tangan kiri saja.",
-      "category": "meja-makan",
-      "sourceId": "d1",
-      "sourceQuote": "Accept offered tea or food with the right hand or both hands as a gesture of respect."
-    },
-    {
-      "id": "MNG-etq-03",
-      "situation": "Menyapa tuan rumah dan orang yang lebih tua",
-      "do": "Ucapkan “Sain bainuu?” dengan nada hangat dan hindari menunjuk langsung ke wajah.",
-      "dont": "Memotong pembicaraan sesepuh atau berteriak dari luar pintu tanpa memberi salam.",
+      "id": "MNG.etq.01",
+      "situation": "Bertemu orang yang baru dikenal.",
+      "do": "Sapa dengan “Sain bainuu?” lalu jawab “Sain” bila ditanya balik.",
+      "dont": "Mengucapkan “senang berkenalan” seperti kebiasaan Barat.",
       "category": "sapaan",
       "sourceId": "d1",
-      "sourceQuote": "Greet elders warmly with Sain bainuu before sitting."
+      "sourceQuote": "When Americans first meet each other, they say “Nice to meet you.” Mongolians don’t say anything like this at the beginning of a conversation."
     },
     {
-      "id": "MNG-etq-04",
-      "situation": "Berkunjung ke Biara Erdene Zuu",
-      "do": "Berjalan mengelilingi stupa searah jarum jam dan jaga ketenangan di dalam Kuil Lavrin.",
-      "dont": "Memotret di dalam ruang doa yang melarang kamera atau mengarahkan telapak kaki ke altar.",
+      "id": "MNG.etq.02",
+      "situation": "Menyapa seseorang yang lebih muda atau teman akrab.",
+      "do": "Pakai bentuk akrab “Sainuu?”.",
+      "dont": "Memakai “Sain bainuu?” yang lebih formal kepada teman dekat.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "The following greetings are used frequently by young people and between friends."
+    },
+    {
+      "id": "MNG.etq.03",
+      "situation": "Menerima bantuan atau pemberian.",
+      "do": "Ucapkan “Bayarllaa” sebagai tanda terima kasih.",
+      "dont": "Menerima tanpa mengucapkan terima kasih.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "A: - Thank you. - Bayarllaa. - Баярлалаа."
+    },
+    {
+      "id": "MNG.etq.04",
+      "situation": "Menyela pembicaraan atau meminta izin.",
+      "do": "Katakan “Uuchlaarai” dengan sopan.",
+      "dont": "Menyela agenda tanpa memohon maaf terlebih dulu.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "A: - I’m sorry. / Excuse me. - Uuchlaarai. - Уучлаарай."
+    },
+    {
+      "id": "MNG.etq.05",
+      "situation": "Menonton pertunjukan morin khuur.",
+      "do": "Dengarkan dengan tenang dan perhatikan cara penggesek melintasi dua dawai.",
+      "dont": "Memperlakukan alat musik suci ini sebagai cendera mata biasa.",
       "category": "ibadah",
       "sourceId": "d2",
-      "sourceQuote": "Walk clockwise around Buddhist stupas and observe quiet conduct inside temples."
+      "sourceQuote": "The fiddle’s significance extends beyond its function as a musical instrument, for it was traditionally an integral part of rituals and everyday activities of the Mongolian nomads."
     },
     {
-      "id": "MNG-etq-05",
-      "situation": "Berpapasan di jalan atau tidak sengaja menyenggol kaki seseorang",
-      "do": "Segera jabat tangan singkat sambil tersenyum sebagai tanda tidak ada maksud buruk.",
-      "dont": "Mengabaikan kontak kaki tanpa permintaan maaf karena tradisi Mongolia menganggap jabat tangan memulihkan kerukunan.",
+      "id": "MNG.etq.06",
+      "situation": "Berkunjung ke kawasan Lembah Orkhon.",
+      "do": "Hormati padang rumput adat dan warisan arkeologi di sekitarnya.",
+      "dont": "Meninggalkan sampah atau merusak situs.",
       "category": "tamu",
-      "sourceId": "d4",
-      "sourceQuote": "If you accidentally step on someone's foot in Mongolia, shake their hand right away."
+      "sourceId": "d3",
+      "sourceQuote": "The grassland is still grazed by Mongolian nomadic pastoralists."
     }
   ],
   "glossary": [
     {
       "term": "Lembah Orkhon",
       "script": "Орхоны хөндий",
-      "reading": "Or-kho-ny khon-dii",
-      "meaning": "Lanskap stepa bersejarah di Mongolia tengah warisan UNESCO",
-      "note": "Meliputi situs Karakorum dan jalur Sungai Orkhon.",
+      "reading": "Orkhony khöndii",
+      "meaning": "Lanskap budaya warisan dunia di Mongolia tengah",
+      "note": "Luasnya 121.967 hektare dengan zona penyangga 61.044 hektare.",
       "chapter": "tempat",
-      "sourceId": "d2"
+      "sourceId": "d3"
     },
     {
       "term": "Karakorum",
       "script": "Хархорин",
-      "reading": "Khar-kho-rin",
-      "meaning": "Ibu kota Kekaisaran Mongol pada abad ke-13 dan ke-14",
-      "note": "Reruntuhannya berada dekat Biara Erdene Zuu.",
+      "reading": "Kharkhorin",
+      "meaning": "Ibu kota Kekaisaran Mongol abad ke-13 dan 14",
+      "note": "Reruntuhannya berada di Lembah Orkhon.",
       "chapter": "tempat",
-      "sourceId": "d2"
+      "sourceId": "d3"
     },
     {
       "term": "Erdene Zuu",
       "script": "Эрдэнэ Зуу",
-      "reading": "Er-de-ne Zuu",
-      "meaning": "Biara Buddha tertua di Mongolia dengan 108 stupa",
-      "note": "Didirikan pada 1586 di tepi Lembah Orkhon.",
+      "reading": "Erdene Zuu",
+      "meaning": "Biara Buddha Mongolia tertua yang masih bertahan",
+      "note": "Terletak dekat bekas kota Karakorum.",
       "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Kuil Lavrin",
-      "script": "Лаврин сүм",
-      "reading": "Lav-rin sum",
-      "meaning": "Kuil utama bergaya Tibet di dalam kompleks Erdene Zuu",
-      "note": "Masih dipakai untuk upacara keagamaan para lama.",
-      "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Morin khuur",
-      "script": "Морин хуур",
-      "reading": "Mo-rin khuur",
-      "meaning": "Alat musik gesek berdawai dua berukir kepala kuda",
-      "note": "Warisan Budaya Takbenda UNESCO sejak 2008.",
-      "chapter": "budaya",
       "sourceId": "d3"
     },
     {
-      "term": "Ger",
-      "script": "Гэр",
-      "reading": "Ger",
-      "meaning": "Tenda bundar berkerangka kayu dan kain wol hunian nomaden",
-      "note": "Mudah dibongkar pasang saat penggembala berpindah padang.",
+      "term": "Khar Balgas",
+      "script": "Хар Балгас",
+      "reading": "Khar Balgas",
+      "meaning": "Ibu kota Uighur abad ke-8 dan 9",
+      "note": "Peninggalan arkeologi di kawasan Orkhon.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "morin khuur",
+      "script": "морин хуур",
+      "reading": "morin khuur",
+      "meaning": "Biola dua dawai berukir kepala kuda",
+      "note": "Diproklamasikan UNESCO pada 2003, masuk Representative List 2008.",
       "chapter": "budaya",
       "sourceId": "d2"
-    },
-    {
-      "term": "Suutei tsai",
-      "script": "Сүүтэй цай",
-      "reading": "Suu-tei tsai",
-      "meaning": "Teh susu hangat sedikit asin suguhan penyambutan tamu",
-      "note": "Diterima dengan tangan kanan atau kedua tangan.",
-      "chapter": "budaya",
-      "sourceId": "d1"
-    },
-    {
-      "term": "Urtiin duu",
-      "script": "Уртын дуу",
-      "reading": "Ur-tiin duu",
-      "meaning": "Tradisi nyanyian panjang Mongolia yang diiringi morin khuur",
-      "note": "Tiap suku kata dinyanyikan panjang mengikuti ruang luas stepa.",
-      "chapter": "budaya",
-      "sourceId": "d3"
     },
     {
       "term": "Naadam",
       "script": "Наадам",
-      "reading": "Naa-dam",
-      "meaning": "Festival tahunan gulat, pacuan kuda, dan panahan Mongolia",
-      "note": "Digelar setiap musim panas di seluruh penjuru negeri.",
+      "reading": "Naadam",
+      "meaning": "Festival nasional Mongolia setiap 11-13 Juli",
+      "note": "Mempertandingkan balap kuda, gulat, dan panahan.",
       "chapter": "budaya",
-      "sourceId": "d3"
+      "sourceId": "d4"
     },
     {
-      "term": "Sain bainuu",
+      "term": "Khöömei",
+      "script": "Хөөмий",
+      "reading": "Khöömei",
+      "meaning": "Seni nyanyi overtone dua suara serentak",
+      "note": "Masuk Representative List UNESCO pada 2010.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "sain bainuu",
       "script": "Сайн байна уу?",
-      "reading": "Sain bai-nuu",
-      "meaning": "Sapaan baku bahasa Mongolia bermakna halo apa kabar",
-      "note": "Dipakai saat pertemuan pertama maupun resmi.",
+      "reading": "Sain bainuu?",
+      "meaning": "Halo, apa kabar",
+      "note": "Sapaan untuk orang yang baru bertemu dan situasi resmi.",
       "chapter": "frasa",
       "sourceId": "d1"
     },
     {
-      "term": "Bayarlalaa",
+      "term": "sain uu",
+      "script": "Сайн уу?",
+      "reading": "Sainuu?",
+      "meaning": "Halo, bentuk akrab antar teman",
+      "note": "Sering dipakai orang muda dan teman dekat.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "bayarlalaa",
       "script": "Баярлалаа",
-      "reading": "Ba-yar-la-laa",
-      "meaning": "Ucapan terima kasih dalam bahasa Mongolia",
-      "note": "Diucapkan setelah disuguhi teh atau dibantu.",
+      "reading": "Bayarllaa",
+      "meaning": "Terima kasih",
+      "note": "Dibalas dengan “Zugair zugair”.",
       "chapter": "frasa",
       "sourceId": "d1"
     },
     {
-      "term": "Tugrik",
-      "script": "Төгрөг",
-      "reading": "Tog-rog",
-      "meaning": "Mata uang resmi Mongolia berkode MNT",
-      "note": "Tercatat dalam profil statistik UNdata.",
-      "chapter": "tempat",
-      "sourceId": "d5"
+      "term": "uuchlaarai",
+      "script": "Уучлаарай",
+      "reading": "Uuchlaarai",
+      "meaning": "Maaf atau permisi",
+      "note": "Dipakai saat meminta maaf dan menyela.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "bayartai",
+      "script": "Баяртай",
+      "reading": "Bayartai",
+      "meaning": "Sampai jumpa",
+      "note": "Dipakai saat berpamitan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "tuslaaray",
+      "script": "Туслаарай!",
+      "reading": "Tuslaaray!",
+      "meaning": "Tolong, minta pertolongan segera",
+      "note": "Dipakai pada situasi darurat.",
+      "chapter": "frasa",
+      "sourceId": "d1"
     }
   ],
   "exercises": {
@@ -316,607 +346,336 @@
         "script": "Сайн байна уу?",
         "reading": "Sain bainuu?",
         "meaning": "Halo, apa kabar?",
-        "lang": "mn-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Halo, apa kabar?” (Menyapa orang yang baru ditemui atau membuka pertemuan resmi)?",
+        "lang": "mn-MN",
+        "prompt": "Sapaan mana untuk orang yang baru ditemui?",
         "options": [
-          {
-            "id": "a",
-            "text": "Сайн байна уу?",
-            "reading": "Sain bainuu?"
-          },
-          {
-            "id": "b",
-            "text": "Өглөөний мэнд",
-            "reading": "Oglonii mend"
-          },
-          {
-            "id": "c",
-            "text": "Баярлалаа",
-            "reading": "Bayarlalaa"
-          }
+          { "id": "a", "text": "Сайн байна уу?", "reading": "Sain bainuu?" },
+          { "id": "b", "text": "Баяртай", "reading": "Bayartai" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Sain bainuu?” berarti “Halo, apa kabar?” dan dipakai saat menyapa orang yang baru ditemui atau membuka pertemuan resmi.",
+        "feedback": "Sapaan ini dipakai untuk orang yang baru bertemu dan situasi resmi.",
         "sourceId": "d1"
       },
       {
         "id": "MNG.listen.02",
-        "script": "Өглөөний мэнд",
-        "reading": "Oglonii mend",
-        "meaning": "Selamat pagi",
-        "lang": "mn-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa tuan rumah ger atau rekan perjalanan pada pagi hari)?",
+        "script": "Сайн уу?",
+        "reading": "Sainuu?",
+        "meaning": "Halo, apa kabar?",
+        "lang": "mn-MN",
+        "prompt": "Sapaan mana yang sering dipakai teman dekat?",
         "options": [
-          {
-            "id": "b",
-            "text": "Баярлалаа",
-            "reading": "Bayarlalaa"
-          },
-          {
-            "id": "c",
-            "text": "Уучлаарай",
-            "reading": "Uuchlaarai"
-          },
-          {
-            "id": "a",
-            "text": "Өглөөний мэнд",
-            "reading": "Oglonii mend"
-          }
+          { "id": "a", "text": "Баярлалаа", "reading": "Bayarllaa" },
+          { "id": "b", "text": "Сайн уу?", "reading": "Sainuu?" }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Oglonii mend” berarti “Selamat pagi” dan dipakai saat menyapa tuan rumah ger atau rekan perjalanan pada pagi hari.",
-        "sourceId": "d4"
+        "correctId": "b",
+        "feedback": "Bentuk akrab dipakai orang muda dan teman.",
+        "sourceId": "d1"
       },
       {
         "id": "MNG.listen.03",
         "script": "Баярлалаа",
-        "reading": "Bayarlalaa",
+        "reading": "Bayarllaa",
         "meaning": "Terima kasih",
-        "lang": "mn-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih setelah disuguhi teh atau mendapat petunjuk arah)?",
+        "lang": "mn-MN",
+        "prompt": "Ungkapan mana yang berarti terima kasih?",
         "options": [
-          {
-            "id": "c",
-            "text": "Энэ хаана байдаг вэ?",
-            "reading": "Ene khaana baidag ve?"
-          },
-          {
-            "id": "a",
-            "text": "Баярлалаа",
-            "reading": "Bayarlalaa"
-          },
-          {
-            "id": "b",
-            "text": "Уучлаарай",
-            "reading": "Uuchlaarai"
-          }
+          { "id": "a", "text": "Баярлалаа", "reading": "Bayarllaa" },
+          { "id": "b", "text": "Уучлаарай", "reading": "Uuchlaarai" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Bayarlalaa” berarti “Terima kasih” dan dipakai saat berterima kasih setelah disuguhi teh atau mendapat petunjuk arah.",
+        "feedback": "Bayarllaa berarti terima kasih.",
         "sourceId": "d1"
       },
       {
         "id": "MNG.listen.04",
         "script": "Уучлаарай",
         "reading": "Uuchlaarai",
-        "meaning": "Permisi atau maaf",
-        "lang": "mn-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya atau meminta maaf)?",
+        "meaning": "Maaf, permisi",
+        "lang": "mn-MN",
+        "prompt": "Ungkapan mana untuk meminta maaf?",
         "options": [
-          {
-            "id": "a",
-            "text": "Уучлаарай",
-            "reading": "Uuchlaarai"
-          },
-          {
-            "id": "b",
-            "text": "Энэ хаана байдаг вэ?",
-            "reading": "Ene khaana baidag ve?"
-          },
-          {
-            "id": "c",
-            "text": "Энэ ямар үнэтэй вэ?",
-            "reading": "Ene yamar unetei ve?"
-          }
+          { "id": "a", "text": "Туслаарай!", "reading": "Tuslaaray!" },
+          { "id": "b", "text": "Уучлаарай", "reading": "Uuchlaarai" }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Uuchlaarai” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya atau meminta maaf.",
+        "correctId": "b",
+        "feedback": "Uuchlaarai berarti maaf atau permisi.",
         "sourceId": "d1"
       },
       {
         "id": "MNG.listen.05",
-        "script": "Энэ хаана байдаг вэ?",
-        "reading": "Ene khaana baidag ve?",
-        "meaning": "Di mana tempat ini?",
-        "lang": "mn-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Di mana tempat ini?” (Menanyakan letak biara, monumen, atau terminal bus)?",
+        "script": "Надад туслана уу?",
+        "reading": "Nadad tuslana uu?",
+        "meaning": "Maukah Anda menolong saya?",
+        "lang": "mn-MN",
+        "prompt": "Kalimat mana untuk meminta bantuan?",
         "options": [
-          {
-            "id": "b",
-            "text": "Энэ ямар үнэтэй вэ?",
-            "reading": "Ene yamar unetei ve?"
-          },
-          {
-            "id": "c",
-            "text": "Туслаарай!",
-            "reading": "Tuslaarai!"
-          },
-          {
-            "id": "a",
-            "text": "Энэ хаана байдаг вэ?",
-            "reading": "Ene khaana baidag ve?"
-          }
+          { "id": "a", "text": "Надад туслана уу?", "reading": "Nadad tuslana uu?" },
+          { "id": "b", "text": "Баяртай", "reading": "Bayartai" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Ene khaana baidag ve?” berarti “Di mana tempat ini?” dan dipakai saat menanyakan letak biara, monumen, atau terminal bus.",
-        "sourceId": "d4"
+        "feedback": "Nadad tuslana uu? berarti maukah Anda menolong saya.",
+        "sourceId": "d1"
       },
       {
         "id": "MNG.listen.06",
-        "script": "Энэ ямар үнэтэй вэ?",
-        "reading": "Ene yamar unetei ve?",
-        "meaning": "Berapa harga ini?",
-        "lang": "mn-Cyrl",
-        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga barang di pasar Ulaanbaatar)?",
+        "script": "Туслаарай!",
+        "reading": "Tuslaaray!",
+        "meaning": "Tolong!",
+        "lang": "mn-MN",
+        "prompt": "Ungkapan mana untuk meminta pertolongan saat darurat?",
         "options": [
-          {
-            "id": "c",
-            "text": "Баяртай",
-            "reading": "Bayartai"
-          },
-          {
-            "id": "a",
-            "text": "Энэ ямар үнэтэй вэ?",
-            "reading": "Ene yamar unetei ve?"
-          },
-          {
-            "id": "b",
-            "text": "Туслаарай!",
-            "reading": "Tuslaarai!"
-          }
+          { "id": "a", "text": "Баярлалаа", "reading": "Bayarllaa" },
+          { "id": "b", "text": "Туслаарай!", "reading": "Tuslaaray!" }
+        ],
+        "correctId": "b",
+        "feedback": "Tuslaaray! dipakai saat keadaan darurat.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.07",
+        "script": "Энэ ямар үнэтэй вэ?",
+        "reading": "En yamar unetei wei?",
+        "meaning": "Berapa harganya?",
+        "lang": "mn-MN",
+        "prompt": "Kalimat mana untuk menanyakan harga?",
+        "options": [
+          { "id": "a", "text": "Энэ ямар үнэтэй вэ?", "reading": "En yamar unetei wei?" },
+          { "id": "b", "text": "Сайн уу?", "reading": "Sainuu?" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Ene yamar unetei ve?” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga barang di pasar Ulaanbaatar.",
-        "sourceId": "d4"
+        "feedback": "En yamar unetei wei? berarti berapa harganya.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.08",
+        "script": "Энэ хэд вэ?",
+        "reading": "En hed ve?",
+        "meaning": "Berapa harga ini?",
+        "lang": "mn-MN",
+        "prompt": "Kalimat mana yang berarti berapa harga ini?",
+        "options": [
+          { "id": "a", "text": "Баяртай", "reading": "Bayartai" },
+          { "id": "b", "text": "Энэ хэд вэ?", "reading": "En hed ve?" }
+        ],
+        "correctId": "b",
+        "feedback": "En hed ve? dipakai untuk menanyakan harga.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.09",
+        "script": "Шуудан хаана байдаг вэ?",
+        "reading": "Shohdan haan baidag wei?",
+        "meaning": "Di mana kantor pos?",
+        "lang": "mn-MN",
+        "prompt": "Kalimat mana untuk menanyakan kantor pos?",
+        "options": [
+          { "id": "a", "text": "Шуудан хаана байдаг вэ?", "reading": "Shohdan haan baidag wei?" },
+          { "id": "b", "text": "Уучлаарай", "reading": "Uuchlaarai" }
+        ],
+        "correctId": "a",
+        "feedback": "Shohdan haan baidag wei? berarti di mana kantor pos.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.10",
+        "script": "Баяртай",
+        "reading": "Bayartai",
+        "meaning": "Sampai jumpa",
+        "lang": "mn-MN",
+        "prompt": "Ungkapan mana yang dipakai saat berpamitan?",
+        "options": [
+          { "id": "a", "text": "Сайн байна уу?", "reading": "Sain bainuu?" },
+          { "id": "b", "text": "Баяртай", "reading": "Bayartai" }
+        ],
+        "correctId": "b",
+        "feedback": "Bayartai berarti sampai jumpa.",
+        "sourceId": "d1"
       }
     ],
     "build": [
       {
         "id": "MNG.build.01",
-        "meaning": "Halo, apa kabar?",
-        "speakText": "Сайн байна уу?",
+        "meaning": "Halo, saya baik.",
+        "speakText": "Сайн байна уу? Сайн.",
         "speakLang": "mn-MN",
-        "answerOrder": [
-          "Сайн",
-          "байна",
-          "уу?"
-        ],
+        "answerOrder": ["Сайн", "байна уу?", "Сайн."],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "уу?",
-            "gloss": "(tanya)"
-          },
-          {
-            "id": "t2",
-            "text": "Сайн",
-            "gloss": "baik"
-          },
-          {
-            "id": "t3",
-            "text": "байна",
-            "gloss": "ada"
-          }
+          { "id": "MNG.build.01.t1", "text": "байна уу?", "gloss": "kabar?" },
+          { "id": "MNG.build.01.t2", "text": "Сайн.", "gloss": "baik" },
+          { "id": "MNG.build.01.t3", "text": "Сайн", "gloss": "halo" }
         ]
       },
       {
         "id": "MNG.build.02",
-        "meaning": "Permisi, di mana tempat ini?",
-        "speakText": "Уучлаарай, энэ хаана байдаг вэ?",
+        "meaning": "Terima kasih, teman.",
+        "speakText": "Баярлалаа, найз.",
         "speakLang": "mn-MN",
-        "answerOrder": [
-          "Уучлаарай,",
-          "энэ хаана",
-          "байдаг вэ?"
-        ],
+        "answerOrder": ["Баярлалаа,", "найз", "."],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "байдаг вэ?",
-            "gloss": "berada?"
-          },
-          {
-            "id": "t2",
-            "text": "Уучлаарай,",
-            "gloss": "Permisi,"
-          },
-          {
-            "id": "t3",
-            "text": "энэ хаана",
-            "gloss": "ini di mana"
-          }
+          { "id": "MNG.build.02.t1", "text": ".", "gloss": "titik akhir" },
+          { "id": "MNG.build.02.t2", "text": "Баярлалаа,", "gloss": "terima kasih" },
+          { "id": "MNG.build.02.t3", "text": "найз", "gloss": "teman" }
         ]
       },
       {
         "id": "MNG.build.03",
-        "meaning": "Terima kasih, sampai jumpa",
-        "speakText": "Баярлалаа, баяртай",
+        "meaning": "Maaf, ini berapa harganya?",
+        "speakText": "Уучлаарай, энэ ямар үнэтэй вэ?",
         "speakLang": "mn-MN",
-        "answerOrder": [
-          "Их",
-          "баярлалаа,",
-          "баяртай"
-        ],
+        "answerOrder": ["Уучлаарай,", "энэ", "ямар үнэтэй вэ?"],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "баяртай",
-            "gloss": "sampai jumpa"
-          },
-          {
-            "id": "t2",
-            "text": "Их",
-            "gloss": "banyak"
-          },
-          {
-            "id": "t3",
-            "text": "баярлалаа,",
-            "gloss": "terima kasih,"
-          }
+          { "id": "MNG.build.03.t1", "text": "энэ", "gloss": "ini" },
+          { "id": "MNG.build.03.t2", "text": "ямар үнэтэй вэ?", "gloss": "berapa harganya?" },
+          { "id": "MNG.build.03.t3", "text": "Уучлаарай,", "gloss": "maaf" }
+        ]
+      },
+      {
+        "id": "MNG.build.04",
+        "meaning": "Tolong, bantu saya.",
+        "speakText": "Туслаарай! Надад туслана уу?",
+        "speakLang": "mn-MN",
+        "answerOrder": ["Туслаарай!", "Надад", "туслана уу?"],
+        "tiles": [
+          { "id": "MNG.build.04.t1", "text": "Надад", "gloss": "kepada saya" },
+          { "id": "MNG.build.04.t2", "text": "туслана уу?", "gloss": "mau menolong?" },
+          { "id": "MNG.build.04.t3", "text": "Туслаарай!", "gloss": "tolong!" }
         ]
       }
     ],
     "dialogue": [
       {
         "id": "MNG.dlg.01",
-        "setting": "Tenda ger keluarga penggembala di Lembah Orkhon",
-        "npcName": "Tuan Rumah Ger Orkhon",
-        "lead": "Masuki tenda ger dengan etika yang benar dan terima jamuan teh susu hangat.",
+        "setting": "Pasar suvenir dekat Biara Erdene Zuu",
+        "npcName": "Penjual Suvenir Erdene Zuu",
+        "lead": "Sapa penjual, tanyakan harga, lalu berterima kasih.",
         "turns": [
           {
-            "npcLine": "Sain bainuu! Silakan masuk ke ger kami.",
-            "hint": "Balas salam dan perhatikan langkah kaki di ambang pintu.",
+            "npcLine": "Сайн байна уу? Юу авах вэ?",
+            "hint": "Balas sapaan dengan sapaan yang sama.",
             "choices": [
-              {
-                "label": "“Sain bainuu!” lalu melangkah melewati ambang pintu kayu tanpa menginjaknya.",
-                "correct": true,
-                "npcReply": "Bagus sekali! Silakan duduk di sisi kiri pintu menghadap altar keluarga."
-              },
-              {
-                "label": "Menginjak ambang pintu kayu dan bersandar di tiang tengah ger.",
-                "correct": false,
-                "npcReply": "Dalam tradisi Mongolia, ambang pintu dan tiang tengah tidak boleh diinjak atau disandari."
-              }
+              { "label": "“Сайн байна уу?”", "correct": true, "npcReply": "Сайн байна уу? Энэ сувенир." },
+              { "label": "“Баяртай!”", "correct": false, "npcReply": "Kamu baru bertemu; sapa dulu dengan “Sain bainuu?”" }
             ]
           },
           {
-            "npcLine": "Ini semangkuk suutei tsai hangat untuk mengusir angin stepa.",
-            "hint": "Terima mangkuk dengan tangan yang sopan dan berterima kasih.",
+            "npcLine": "Энэ ямар үнэтэй вэ гэж асуугаарай.",
+            "hint": "Tanyakan harga barang.",
             "choices": [
-              {
-                "label": "Terima mangkuk dengan kedua tangan sambil berkata “Bayarlalaa!” lalu cicipi.",
-                "correct": true,
-                "npcReply": "Senang mendengarnya! Sebentar lagi anak kami akan memainkan morin khuur."
-              },
-              {
-                "label": "Menolak mentah-mentah tanpa menyentuh mangkuk.",
-                "correct": false,
-                "npcReply": "Cukup terima dengan tangan kanan dan cicipi sedikit sebagai tanda hormat."
-              }
+              { "label": "“Энэ ямар үнэтэй вэ?”", "correct": true, "npcReply": "Арван таван мянган төгрөг." },
+              { "label": "“Баярлалаа.”", "correct": false, "npcReply": "Gunakan “En yamar unetei wei?” untuk bertanya harga." }
             ]
           },
           {
-            "npcLine": "Semoga perjalananmu ke Biara Erdene Zuu lancar.",
-            "hint": "Berpamitan hangat dalam bahasa Mongolia.",
+            "npcLine": "Өөр юу хэрэгтэй вэ?",
+            "hint": "Tutup dengan terima kasih dan pamitan.",
             "choices": [
-              {
-                "label": "“Bayarlalaa, bayartai!”",
-                "correct": true,
-                "npcReply": "Bayartai! Hati-hati menyeberangi padang rumput."
-              },
-              {
-                "label": "“Tuslaarai!”",
-                "correct": false,
-                "npcReply": "“Tuslaarai” artinya minta tolong; ucapkan “Bayartai” saat pamit."
-              }
+              { "label": "“Баярлалаа. Баяртай.”", "correct": true, "npcReply": "Баяртай!" },
+              { "label": "Pergi tanpa berkata apa-apa.", "correct": false, "npcReply": "Ucapkan “Bayarllaa” lalu “Bayartai”." }
             ]
           }
         ]
       },
       {
         "id": "MNG.dlg.02",
-        "setting": "Pelataran Monumen Zaisan & pasar seni Ulaanbaatar",
-        "npcName": "Pemain Morin Khuur",
-        "lead": "Sapa musisi morin khuur dan tanyakan arah serta harga suvenir di Ulaanbaatar.",
+        "setting": "Jalan menuju Lembah Orkhon",
+        "npcName": "Penggembala Setempat",
+        "lead": "Sapa penggembala, minta bantuan, lalu berterima kasih.",
         "turns": [
           {
-            "npcLine": "Oglonii mend! Baru selesai menonton pertunjukan morin khuur?",
-            "hint": "Balas sapaan pagi dengan ramah.",
+            "npcLine": "Сайн байна уу? Хаанаас ирсэн бэ?",
+            "hint": "Balas sapaan dengan bentuk sopan.",
             "choices": [
-              {
-                "label": "“Oglonii mend! Sain bainuu? Suara dua dawainya indah sekali.”",
-                "correct": true,
-                "npcReply": "Bayarlalaa! Ukiran kepala kuda ini melambangkan sahabat orang Mongolia di stepa."
-              },
-              {
-                "label": "Langsung memetik dawai alat musik tanpa izin.",
-                "correct": false,
-                "npcReply": "Selalu minta izin sebelum menyentuh alat musik tradisional."
-              }
+              { "label": "“Сайн байна уу?”", "correct": true, "npcReply": "Сайн, таван уулна уу?" },
+              { "label": "“Уучлаарай.”", "correct": false, "npcReply": "Balas sapaan dulu dengan “Sain bainuu?”" }
             ]
           },
           {
-            "npcLine": "Di dekat sini ada kios kerajinan wol lokal.",
-            "hint": "Tanyakan harga sebuah syal wol dengan bahasa Mongolia.",
+            "npcLine": "Аялалд хүндрэл байна уу?",
+            "hint": "Minta bantuan dengan sopan.",
             "choices": [
-              {
-                "label": "“Uuchlaarai, ene yamar unetei ve?”",
-                "correct": true,
-                "npcReply": "Harganya empat puluh ribu tugrik."
-              },
-              {
-                "label": "“Ene khaana baidag ve?”",
-                "correct": false,
-                "npcReply": "Gunakan “yamar unetei ve?” untuk menanyakan harga."
-              }
+              { "label": "“Надад туслана уу?”", "correct": true, "npcReply": "Тийм ээ, туслая." },
+              { "label": "“Баяртай.”", "correct": false, "npcReply": "Gunakan “Nadad tuslana uu?” untuk meminta bantuan." }
             ]
           },
           {
-            "npcLine": "Terima kasih sudah mendukung perajin lokal kami!",
-            "hint": "Ucapkan terima kasih dan sampai jumpa.",
+            "npcLine": "За, чиглэл нь тэр хавьд.",
+            "hint": "Ucapkan terima kasih sebelum berpamitan.",
             "choices": [
-              {
-                "label": "“Bayarlalaa! Bayartai!”",
-                "correct": true,
-                "npcReply": "Bayartai! Sampai bertemu lagi di Mongolia."
-              },
-              {
-                "label": "“Uuchlaarai.”",
-                "correct": false,
-                "npcReply": "Ucapkan “Bayarlalaa” untuk berterima kasih."
-              }
+              { "label": "“Баярлалаа. Баяртай.”", "correct": true, "npcReply": "За, сайн байгаарай!" },
+              { "label": "“Уучлаарай.”", "correct": false, "npcReply": "Setelah dibantu, ucapkan “Bayarllaa”." }
             ]
           }
         ]
       }
     ],
     "route": {
-      "checkpoints": [
-        "Tepi Sungai Orkhon",
-        "Situs Karakorum",
-        "Biara Erdene Zuu",
-        "Tenda Ger & Morin Khuur"
-      ],
+      "checkpoints": ["Ulaanbaatar", "Sungai Orkhon", "Biara Erdene Zuu"],
       "steps": [
         {
           "id": "MNG.route.01",
-          "prompt": "Pos 1 · Kamu menelusuri Lembah Orkhon menuju reruntuhan ibu kota Kekaisaran Mongol abad ke-13. Apa nama kota lama itu?",
+          "prompt": "Pos 1 · Nara berangkat dari Ulaanbaatar menuju Lembah Orkhon. Apa sapaan yang tepat kepada penggembala?",
           "choices": [
-            {
-              "label": "Karakorum, yang kini berada dekat kompleks Biara Erdene Zuu.",
-              "correct": true,
-              "reply": "Tepat! Lembah Orkhon menyimpan jejak Karakorum dan 108 stupa Erdene Zuu."
-            },
-            {
-              "label": "Kota pelabuhan laut selatan.",
-              "correct": false,
-              "reply": "Mongolia adalah negara daratan stepa dengan Karakorum di Lembah Orkhon."
-            }
+            { "label": "“Сайн байна уу?”", "correct": true, "reply": "Penggembala membalas dengan ramah." },
+            { "label": "Langsung bertanya tanpa menyapa.", "correct": false, "reply": "Buka dengan “Sain bainuu?” lebih dulu." }
           ]
         },
         {
           "id": "MNG.route.02",
-          "prompt": "Pos 2 · Di kompleks Biara Erdene Zuu, ke arah mana peziarah berjalan mengelilingi deretan stupa putih?",
+          "prompt": "Pos 2 · Di tepi Sungai Orkhon, Nara melihat penggembala menggiring ternak. Apa yang benar?",
           "choices": [
-            {
-              "label": "Searah jarum jam sambil menjaga ketenangan di dekat Kuil Lavrin.",
-              "correct": true,
-              "reply": "Benar! Itu tata krama standar di biara Buddha Mongolia."
-            },
-            {
-              "label": "Berlawanan arah jarum jam sambil berteriak.",
-              "correct": false,
-              "reply": "Kelilingi stupa searah jarum jam dengan tenang."
-            }
+            { "label": "Menjaga jarak dan menghormati padang rumput adat.", "correct": true, "reply": "Nara melanjutkan perjalanan dengan aman." },
+            { "label": "Melintas di tengah ternak tanpa meminta izin.", "correct": false, "reply": "Hormati padang rumput dan minta izin lebih dulu." }
           ]
         },
         {
           "id": "MNG.route.03",
-          "prompt": "Pos 3 · Kamu diundang masuk ke tenda ger keluarga penggembala. Langkah apa yang harus diperhatikan di pintu?",
+          "prompt": "Pos 3 · Nara tiba di kompleks Erdene Zuu dan melihat pennagalaman buddha. Apa sikap yang tepat?",
           "choices": [
-            {
-              "label": "Ucapkan “Sain bainuu?” dan melangkah melewati ambang pintu tanpa menginjaknya.",
-              "correct": true,
-              "reply": "Tuan rumah menyambut hangat dengan semangkuk teh susu suutei tsai."
-            },
-            {
-              "label": "Menginjak ambang pintu kayu untuk membersihkan sepatu.",
-              "correct": false,
-              "reply": "Ambang pintu ger tidak boleh diinjak dalam tradisi Mongolia."
-            }
+            { "label": "Mengamati dengan tenang dan tidak menyentuh benda suci.", "correct": true, "reply": "Penjaga biara mengangguk menghormat." },
+            { "label": "Mengambil benda suci sebagai cendera mata.", "correct": false, "reply": "Hormati benda suci biara." }
           ]
         },
         {
           "id": "MNG.route.04",
-          "prompt": "Pos 4 · Tuan rumah memainkan alat musik gesek berdawai dua berukir kepala kuda. Apa namanya dan bagaimana ucapan terima kasihmu?",
+          "prompt": "Pos 4 · Nara mendengar morin khuur dari kejauhan. Tindakan yang tepat?",
           "choices": [
-            {
-              "label": "Morin khuur, lalu ucapkan “Bayarlalaa!”",
-              "correct": true,
-              "reply": "Luar biasa! Ekspedisi Lembah Orkhon tuntas untuk paspor Mongolia."
-            },
-            {
-              "label": "Gendang besar, lalu ucapkan “Tuslaarai!”",
-              "correct": false,
-              "reply": "Alat musik gesek berkepala kuda bernama morin khuur; ucapkan “Bayarlalaa”."
-            }
+            { "label": "Dengarkan dengan tenang lalu ucapkan terima kasih.", "correct": true, "reply": "Nara tiba di tujuan dan mendapat cap." },
+            { "label": "Mengambil gambar sedekat mungkin.", "correct": false, "reply": "Minta izin lalu dengarkan dengan tenang." }
           ]
         }
       ]
     },
     "stamp": {
-      "script": "МОНГОЛ",
+      "script": "Монгол",
       "title": "Mongolia",
-      "city": "Lembah Orkhon & Ulaanbaatar",
-      "badge": "Mongolia · Orkhon"
+      "city": "Lembah Orkhon",
+      "badge": "Mongolia · Lembah Orkhon"
     }
   },
   "review": {
     "items": [
-      {
-        "itemId": "MNG.rev.01",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "MNG-mn-01"
-      },
-      {
-        "itemId": "MNG.rev.02",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "MNG-mn-02"
-      },
-      {
-        "itemId": "MNG.rev.03",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "MNG-mn-03"
-      },
-      {
-        "itemId": "MNG.rev.04",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "MNG-mn-04"
-      },
-      {
-        "itemId": "MNG.rev.05",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "MNG-mn-05"
-      },
-      {
-        "itemId": "MNG.rev.06",
-        "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "MNG-mn-06"
-      },
-      {
-        "itemId": "MNG.rev.07",
-        "skill": "recall",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "MNG-mn-07"
-      },
-      {
-        "itemId": "MNG.rev.08",
-        "skill": "production",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "MNG-mn-08"
-      },
-      {
-        "itemId": "MNG.rev.09",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "MNG-mn-01"
-      },
-      {
-        "itemId": "MNG.rev.10",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "MNG-mn-02"
-      },
-      {
-        "itemId": "MNG.rev.11",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Lembah Orkhon"
-      },
-      {
-        "itemId": "MNG.rev.12",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Karakorum"
-      },
-      {
-        "itemId": "MNG.rev.13",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Erdene Zuu"
-      },
-      {
-        "itemId": "MNG.rev.14",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Kuil Lavrin"
-      },
-      {
-        "itemId": "MNG.rev.15",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Morin khuur"
-      },
-      {
-        "itemId": "MNG.rev.16",
-        "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Ger"
-      },
-      {
-        "itemId": "MNG.rev.17",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Suutei tsai"
-      },
-      {
-        "itemId": "MNG.rev.18",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Urtiin duu"
-      },
-      {
-        "itemId": "MNG.rev.19",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "budaya",
-        "refId": "Naadam"
-      },
-      {
-        "itemId": "MNG.rev.20",
-        "skill": "recall",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "Sain bainuu"
-      },
-      {
-        "itemId": "MNG.rev.21",
-        "skill": "production",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "Bayarlalaa"
-      },
-      {
-        "itemId": "MNG.rev.22",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "tempat",
-        "refId": "Tugrik"
-      }
+      { "itemId": "MNG.rev.01", "skill": "recall", "difficulty": 1, "chapter": "tempat", "refId": "Lembah Orkhon" },
+      { "itemId": "MNG.rev.02", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Karakorum" },
+      { "itemId": "MNG.rev.03", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "Erdene Zuu" },
+      { "itemId": "MNG.rev.04", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Khar Balgas" },
+      { "itemId": "MNG.rev.05", "skill": "recognition", "difficulty": 1, "chapter": "tempat", "refId": "tempat" },
+      { "itemId": "MNG.rev.06", "skill": "recall", "difficulty": 1, "chapter": "budaya", "refId": "morin khuur" },
+      { "itemId": "MNG.rev.07", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "Naadam" },
+      { "itemId": "MNG.rev.08", "skill": "recall", "difficulty": 2, "chapter": "budaya", "refId": "Khöömei" },
+      { "itemId": "MNG.rev.09", "skill": "production", "difficulty": 3, "chapter": "budaya", "refId": "budaya" },
+      { "itemId": "MNG.rev.10", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "morin khuur" },
+      { "itemId": "MNG.rev.11", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "MNG-mn-01" },
+      { "itemId": "MNG.rev.12", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "MNG-mn-03" },
+      { "itemId": "MNG.rev.13", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "MNG-mn-02" },
+      { "itemId": "MNG.rev.14", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "MNG-mn-07" },
+      { "itemId": "MNG.rev.15", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "MNG-mn-04" },
+      { "itemId": "MNG.rev.16", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "MNG-mn-05" },
+      { "itemId": "MNG.rev.17", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "MNG-mn-06" },
+      { "itemId": "MNG.rev.18", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "MNG-mn-08" },
+      { "itemId": "MNG.rev.19", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "MNG-mn-09" },
+      { "itemId": "MNG.rev.20", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "MNG-mn-10" },
+      { "itemId": "MNG.rev.21", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "sain bainuu" },
+      { "itemId": "MNG.rev.22", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "bayarlalaa" }
     ]
   }
 }

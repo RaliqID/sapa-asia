@@ -1,32 +1,32 @@
 {
-  "schemaVersion": 2,
   "id": "UZB",
-  "summary": "Di Samarkand, halaman Registan dibingkai tiga madrasah berlapis ubin biru dan Masjid Bibi-Khanym. Kenali tradisi berbagi palov serta sapaan hangat Uzbek di Bazar Siyob.",
+  "name": "Uzbekistan",
+  "summary": "Di Samarkand, halaman Registan dibingkai fasad madrasah berlapis ubin, lalu Masjid Bibi-Khanym menutup perjalanan dengan kubah birunya. Palov menyatukan warga di satu kendil besar, dan sapaan Assalomu aleykum! membuka percakapan di Bazar Siyob.",
   "identity": {
     "capital": {
       "value": "Tashkent",
-      "sourceId": "s1"
+      "sourceId": "s4"
     },
     "currency": {
-      "name": "Soum Uzbekistan",
+      "name": "Som",
       "code": "UZS",
-      "sourceId": "s1"
+      "sourceId": "s3"
     },
     "languages": [
       {
-        "name": "Bahasa Uzbek",
-        "code": "uz-Latn",
-        "sourceId": "s1"
+        "name": "Uzbek",
+        "code": "uz",
+        "sourceId": "s4"
       }
     ],
     "coordinates": {
       "lon": 64.005429,
       "lat": 41.693603,
-      "sourceId": "sun"
+      "sourceId": "s6"
     }
   },
   "location": {
-    "name": "Kawasan bersejarah Samarkand",
+    "name": "Registan, Samarkand",
     "coordinates": [
       66.9666667,
       39.65
@@ -39,94 +39,103 @@
       "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Tashkent",
-      "sourceId": "s1",
-      "sourceName": "Konstitusi Republik Uzbekistan",
-      "sourceUrl": "https://constitution.uz/en/clause",
-      "sourceQuote": "The capital of the Republic of Uzbekistan is the city of Tashkent."
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Uzbekistan",
+      "sourceQuote": "Capital city Tashkent",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/uz.html"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Mata uang",
+      "value": "Som Uzbekistan (UZS)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Uzbekistan",
+      "sourceQuote": "National currency Uzbekistan Sum (UZS)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/uz.html"
     },
     {
       "key": "bahasa",
       "label": "Bahasa resmi",
       "value": "Uzbek",
-      "sourceId": "s1",
-      "sourceName": "Konstitusi Republik Uzbekistan",
-      "sourceUrl": "https://constitution.uz/en/clause",
-      "sourceQuote": "The state language of the Republic of Uzbekistan is Uzbek."
-    },
-    {
-      "key": "mata-uang",
-      "label": "Mata uang",
-      "value": "Soum (UZS)",
-      "sourceId": "s1",
-      "sourceName": "Konstitusi Republik Uzbekistan",
-      "sourceUrl": "https://constitution.uz/en/clause",
-      "sourceQuote": "The Republic of Uzbekistan has its own national currency, the soum."
-    },
-    {
-      "key": "warisan-dunia",
-      "label": "Warisan dunia",
-      "value": "Samarkand — Persimpangan Budaya, ditetapkan UNESCO pada 2001",
-      "sourceId": "s2",
-      "sourceName": "UNESCO World Heritage Centre",
-      "sourceUrl": "https://whc.unesco.org/en/list/603/",
-      "sourceQuote": "Samarkand – Crossroad of Cultures was inscribed on the World Heritage List in 2001."
-    },
-    {
-      "key": "populasi",
-      "label": "Populasi",
-      "value": "37,05 juta jiwa (2025)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/uz",
-      "sourceQuote": "World Bank SP.POP.TOTL (2025): 37,053,428 total population for Uzbekistan."
+      "sourceId": "s4",
+      "sourceName": "Konstitusi Republik Uzbekistan — constitution.uz",
+      "sourceQuote": "The state language of the Republic of Uzbekistan shall be Uzbek.",
+      "sourceUrl": "https://constitution.uz/en/clause"
     },
     {
       "key": "luas",
       "label": "Luas",
-      "value": "438.510 km2 (2024)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/uz",
-      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 438,510 sq. km land area for Uzbekistan."
+      "value": "448.969 km2 (UNdata)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Uzbekistan",
+      "sourceQuote": "Surface area (km2) 448 969",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/uz.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "37,05 juta (2025)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Uzbekistan",
+      "sourceQuote": "Population (000, 2025) 37 053",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/uz.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Samarkand – Crossroad of Cultures, ditetapkan 2001",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Date of Inscription: 2001",
+      "sourceUrl": "https://whc.unesco.org/en/list/603/"
+    },
+    {
+      "key": "kuliner",
+      "label": "Kuliner",
+      "value": "Palov, nasi dengan daging, bumbu, dan sayuran, ditetapkan UNESCO 2016",
+      "sourceId": "s5",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Palov culture and tradition",
+      "sourceQuote": "It is prepared with ingredients such as rice, meat, spices and vegetables",
+      "sourceUrl": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166"
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Dari Registan ke Bibi-Khanym",
-      "body": "Lapangan Registan di jantung Samarkand merupakan ruang publik bersejarah yang dibingkai oleh tiga madrasah megah dari abad ke-15 hingga ke-17: Madrasah Ulugh Beg, Sher-Dor, dan Tilya-Kori. Fasad gerbang lengkung raksasa (pishtaq) dan menara sudutnya dilapisi mosaik keramik pirus, biru kobalt, serta kaligrafi Kufik yang berkilau di bawah cahaya matahari Asia Tengah.\n\nMelangkah menyusuri jalur pejalan kaki menuju timur laut dari Registan, kubah biru raksasa Masjid Bibi-Khanym mulai terlihat di atas dinding bata tinggi. Dibangun pada masa Timur pada pergantian abad ke-14 dan ke-15, halaman luas masjid ini terhubung langsung dengan keramaian Bazar Siyob di sisinya.\n\nPada 2001, UNESCO menetapkan Samarkand sebagai Situs Warisan Dunia dengan julukan Persimpangan Budaya. Hingga kini, perpaduan arsitektur Timurid, pasar roti non, dan kehidupan warga menjadikan kawasan ini terasa hidup sepanjang hari.",
-      "sourceId": "s2",
+      "body": "Kota bersejarah Samarkand disebut UNESCO sebagai persimpangan dan titik lebur budaya dunia. Didirikan pada abad ke-7 sebelum Masehi dengan nama Afrasiab, kota ini mengalami perkembangan paling penting pada masa Timurid, abad ke-14 sampai ke-15. Kawasannya masuk Daftar Warisan Dunia pada 2001.\n\nMulai di lapangan Registan, tempat fasad madrasah dan masjid menghadap ruang terbuka yang sama. Ubin keramik bermotif membungkus permukaan bangunan yang pada awalnya memakai bata tanah. Pengunjung bisa membandingkan pola ubin di tiap fasad sebelum beralih ke halaman Masjid Bibi-Khanym.\n\nDi halaman Bibi-Khanym, kubah biru terlihat di atas dinding tinggi. Kompleks ini termasuk monumen utama Samarkand bersama Registan Mosque and madrasas, Shah-i-Zinda compound, Gur-Emir ensemble, dan Observatorium Ulugh-Beg. Susunan itu menunjukkan bagaimana satu kota menjadi tempat berkumpulnya karya arsitektur dari masa yang berbeda.",
+      "sourceId": "s1",
       "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/603/",
-      "sourceQuote": "The historic town of Samarkand is a crossroad and melting pot of the world's cultures, anchored by Registan Square."
+      "sourceQuote": "The historic town of Samarkand is a crossroad and melting pot of the world's cultures."
     },
     {
       "id": "budaya",
       "title": "Palov sebagai suguhan bersama",
-      "body": "Palov (sering juga disebut osh) adalah hidangan kebanggaan Uzbekistan yang memadukan beras, daging, wortel kuning dan jingga, bawang, minyak, serta rempah jintan di dalam kuali besi besar (qozon). Di Samarkand, palov dimasak dan disajikan secara berlapis—nasi di dasar, wortel di tengah, dan irisan daging di atas—sebelum diaduk saat bersantap.\n\nUngkapan populer di Uzbekistan menyebut bahwa tamu tidak meninggalkan rumah tuan rumah sebelum mencicipi palov. Hidangan ini hadir pada jamuan sehari-hari, penyambutan tamu, pernikahan (nahorgi osh), hingga pertemuan warga lingkungan (mahalla), lalu disajikan di piring keramik lebar (lagan) bersama roti bundar Samarkand.\n\nPengetahuan meracik bumbu dan menjaga api kuali diteruskan dalam keluarga maupun melalui hubungan guru juru masak (oshpaz) dan muridnya. Pada 2016, UNESCO menetapkan Palov Culture and Tradition sebagai Warisan Budaya Takbenda Kemanusiaan.",
-      "sourceId": "s3",
-      "sourceName": "UNESCO Intangible Cultural Heritage",
+      "body": "Palov adalah hidangan tradisional yang dibuat dan dibagikan di komunitas desa maupun kota di Uzbekistan. UNESCO mencatat bahannya antara lain beras, daging, bumbu, dan sayuran. Selain dinikmati sebagai makanan biasa, palov disajikan sebagai tanda keramahan pada acara pernikahan, tahun baru, bantuan bagi yang membutuhkan, atau penghormatan kepada yang telah meninggal.\n\nAda pepatah di Uzbekistan bahwa tamu baru boleh pulang setelah tuan rumah menyuguhkan palov. Hidangan ini dimasak oleh laki-laki maupun perempuan, dan sering muncul bersama ritual lain seperti doa dan pertunjukan musik tradisional. Pada 2016 praktik ini masuk Representative List UNESCO.\n\nDi Samarkand, palov disajikan dalam piring besar berisi nasi, potongan daging, dan irisan wortel. Penyajiannya berkelompok mengikuti pola suguhan bersama: satu kendil besar untuk banyak piring. Karena itu palov juga menjadi alasan orang berkumpul, bukan sekadar menu.",
+      "sourceId": "s5",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Palov culture and tradition",
       "sourceUrl": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166",
-      "sourceQuote": "Palov combines rice, meat, spices, and vegetables and is central to hospitality, celebrations, and community ties."
+      "sourceQuote": "There is a saying in Uzbekistan that guests can only leave their host’s house after palov has been offered."
     },
     {
       "id": "frasa",
       "title": "Menyapa sebelum membeli roti",
-      "body": "Di lapak roti bundar Samarkand di Bazar Siyob maupun saat memasuki madrasah di Registan, awali setiap percakapan dengan “Assalomu alaykum”. Panduan resmi Samarkand untuk Konferensi Umum UNESCO ke-43 mencatatnya sebagai sapaan tradisional yang paling dihormati, yang dibalas warga setempat dengan “Vaalaykum assalom”.\n\nUntuk menyapa pada pagi hari, kamu bisa mengucapkan “Xayrli tong!” (Selamat pagi!), dan ucapkan “Rahmat” atau “Katta rahmat” (Terima kasih banyak) setelah dibantu atau selesai berbelanja. Bila ingin meminta perhatian sebelum bertanya arah atau meminta maaf, gunakan “Kechirasiz” (Permisi/maaf).\n\nKetika memilih roti non hangat, buah delima, atau keramik biru di Bazar Siyob, tanyakan harga dengan “Bu qancha turadi?” (Berapa harga ini?). Bahasa Uzbek modern ditulis dengan alfabet Latin resmi sehingga memudahkan pengunjung membaca papan nama jalan dan berlatih langsung dengan warga.",
-      "sourceId": "s4",
-      "sourceName": "Panduan Samarkand, Konferensi Umum UNESCO ke-43",
-      "sourceUrl": "https://43session.unesco.uz/samarkand2025/files/guidebook_compressed.pdf#page=71",
-      "sourceQuote": "Assalomu alaykum — traditional Uzbek greeting meaning Peace be upon you / Hello.",
+      "body": "Bahasa Uzbek memakai aksara Latin. Di Bazar Siyob, buka percakapan dengan Assalomu aleykum! sebelum bertanya harga. The Talking Uzbek Phrasebook memasangkan sapaan ini dengan Hello!, dan bentuk pendek yang lebih santai adalah Salom!.\n\nSetelah menyapa, tanyakan kabar dengan Yaxshimisiz? lalu ucapkan Rahmat! untuk berterima kasih. Bila perlu meminta maaf atau menarik perhatian penjual, katakan Kechirasiz!. Sapaan pagi Hayirli tong! juga bisa dipakai saat pasar baru buka.\n\nUntuk menanyakan harga, gunakan Necha pul turadi? dan tanyakan nama dengan Ismingiz nima?. Bila mencari toilet, tanyakan Hojatxona qayerda? kepada petugas atau penjaga toko terdekat. Untuk kebutuhan mendesak, hapalkan Menga shifokor kerak! yang berarti \"Saya perlu dokter\". Aturannya sama dengan latihan ekspedisi: sapa, tanya kabar, ajukan keperluan, minta diulang bila perlu, lalu ucapkan terima kasih sebelum berpamitan.",
+      "sourceId": "s7",
+      "sourceName": "Folkways — The Talking Uzbek Phrasebook",
+      "sourceUrl": "https://folkways.today/the-talking-uzbek-phrasebook/",
+      "sourceQuote": "Assalomu aleykum!",
       "phrase": {
-        "script": "Assalomu alaykum",
-        "reading": "As-sa-lo-mu a-lay-kum",
+        "script": "Assalomu aleykum!",
+        "reading": "Assalomu aleykum!",
         "meaning": "Salam sejahtera untuk Anda",
-        "useWhen": "Menyapa pedagang roti Bazar Siyob atau tuan rumah dengan hormat.",
+        "useWhen": "Menyapa penjual atau warga di bazar sebelum bertanya.",
         "lang": "uz-Latn",
         "readingLang": "uz-Latn",
         "register": "sopan",
         "category": "sapaan",
-        "sourceId": "s4"
+        "sourceId": "s7"
       }
     }
   ],
@@ -155,22 +164,22 @@
       "width": 960,
       "height": 526,
       "modification": "Versi 960 px, dikonversi ke WebP",
-      "chapter": "tempat",
-      "role": "chapter"
+      "role": "chapter",
+      "chapter": "tempat"
     },
     {
       "src": "/landing/profile/photos/UZB/palov-samarkand.webp",
-      "alt": "Hidangan plov khas Uzbekistan berisi nasi berbumbu, wortel, dan daging",
-      "caption": "Plov tradisional Uzbekistan",
-      "author": "Shuhrataxmedov",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:'Nonpalov'_or_'Nonsoldi'_-_uzbek_cuisine.jpg",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "width": 1200,
-      "height": 900,
-      "modification": "Ukuran disesuaikan ke 1200x900 px dan dikonversi ke WebP",
-      "chapter": "budaya",
-      "role": "chapter"
+      "alt": "Pramusaji membawa beberapa piring besar palov Uzbek berisi nasi, daging, dan wortel",
+      "caption": "Piring palov Uzbek siap disajikan",
+      "author": "AIDEPCUL",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palov_ko%E2%80%98tarayotgan_xizmatchi.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "budaya"
     },
     {
       "src": "/landing/profile/photos/UZB/bazar-siyob.webp",
@@ -180,87 +189,92 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samarkand_naan_at_Siyob_Bazaar.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "width": 1200,
-      "height": 944,
-      "modification": "Diperkecil ke lebar 800 px dan dikonversi ke WebP",
-      "chapter": "frasa",
-      "role": "chapter"
+      "width": 960,
+      "height": 755,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
     }
   ],
   "neighbors": [
     {
       "id": "KAZ",
-      "sourceId": "sun"
+      "sourceId": "s9"
     },
     {
       "id": "KGZ",
-      "sourceId": "sun"
+      "sourceId": "s9"
     },
     {
       "id": "TKM",
-      "sourceId": "sun"
+      "sourceId": "s9"
+    },
+    {
+      "id": "TJK",
+      "sourceId": "s9"
     }
   ],
   "neighborsSource": {
-    "sourceId": "sun",
-    "sourceName": "United Nations Statistics Division (M49)"
+    "sourceId": "s9",
+    "sourceName": "WorldAtlas — Uzbekistan Map",
+    "sourceQuote": "It is bordered by 5 Asian nations; Kazakhstan borders it to the north; Kyrgyzstan to the north-east and Tajikistan to the south-east."
   },
   "sources": [
     {
       "id": "s1",
-      "name": "Constitution of the Republic of Uzbekistan",
-      "url": "https://constitution.uz/en/clause",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "s2",
-      "name": "UNESCO World Heritage Centre — Samarkand Crossroad of Cultures",
+      "name": "UNESCO World Heritage Centre — Samarkand – Crossroad of Cultures",
       "url": "https://whc.unesco.org/en/list/603/",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s3",
-      "name": "UNESCO Intangible Cultural Heritage — Palov Culture and Tradition",
-      "url": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "UNdata — Country Profile: Uzbekistan",
+      "url": "https://data.un.org/legacy/en/iso/uz.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s4",
-      "name": "UNESCO 43rd General Conference — Samarkand 2025 Guidebook",
-      "url": "https://43session.unesco.uz/samarkand2025/files/guidebook_compressed.pdf#page=71",
+      "name": "Konstitusi Republik Uzbekistan — constitution.uz",
+      "url": "https://constitution.uz/en/clause",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s5",
-      "name": "UNESCO World Heritage Centre — Samarkand Maps",
-      "url": "https://whc.unesco.org/en/list/603/maps/",
+      "name": "UNESCO Intangible Cultural Heritage — Palov culture and tradition",
+      "url": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s6",
-      "name": "Wikivoyage — Uzbek Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Uzbek_phrasebook",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
       "kind": "reference",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "swb",
-      "name": "World Bank Open Data",
-      "url": "https://data.worldbank.org/country/uz",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "id": "s7",
+      "name": "Folkways — The Talking Uzbek Phrasebook",
+      "url": "https://folkways.today/the-talking-uzbek-phrasebook/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "sun",
-      "name": "United Nations Statistics Division (M49)",
-      "url": "https://unstats.un.org/unsd/methodology/m49/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "id": "s9",
+      "name": "WorldAtlas — Uzbekistan Map",
+      "url": "https://www.worldatlas.com/maps/uzbekistan",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s10",
+      "name": "Advantour — Uzbekistan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/uzbekistan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     }
   ]
 }

@@ -1,28 +1,28 @@
 {
-  "schemaVersion": 2,
   "id": "TJK",
-  "summary": "Di Lembah Zarafshan, atap pelindung menaungi sisa permukiman kuno Sarazm. Ikuti kisahnya hingga meja makan oshi palav dan pasar tradisional Panjakent.",
+  "name": "Tajikistan",
+  "summary": "Di Lembah Zarafshan, sisa dinding Sarazm membuka kisah permukiman awal Asia Tengah. Oshi palav menyatukan warga di satu kendil besar, sementara sapaan Салом! membuka percakapan di pasar Panjakent.",
   "identity": {
     "capital": {
       "value": "Dushanbe",
-      "sourceId": "s1"
+      "sourceId": "s3"
     },
     "currency": {
-      "name": "Somoni Tajikistan",
+      "name": "Somoni",
       "code": "TJS",
-      "sourceId": "s1"
+      "sourceId": "s3"
     },
     "languages": [
       {
-        "name": "Bahasa Tajik",
-        "code": "tg-Cyrl",
-        "sourceId": "s2"
+        "name": "Tajik",
+        "code": "tg",
+        "sourceId": "s4"
       }
     ],
     "coordinates": {
       "lon": 72.587276,
       "lat": 38.199835,
-      "sourceId": "sun"
+      "sourceId": "s6"
     }
   },
   "location": {
@@ -39,94 +39,103 @@
       "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Dushanbe",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/tj.html",
-      "sourceQuote": "Capital city: Dushanbe."
-    },
-    {
-      "key": "bahasa",
-      "label": "Bahasa resmi",
-      "value": "Tajik",
-      "sourceId": "s2",
-      "sourceName": "Kementerian Luar Negeri Tajikistan",
-      "sourceUrl": "https://www.mfa.tj/en/main/view/70/constitution-of-the-republic-of-tajikistan",
-      "sourceQuote": "The state language of Tajikistan is Tajik."
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Tajikistan",
+      "sourceQuote": "Capital city Dushanbe",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tj.html"
     },
     {
       "key": "mata-uang",
       "label": "Mata uang",
       "value": "Somoni (TJS)",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/tj.html",
-      "sourceQuote": "Currency: Somoni (TJS)."
-    },
-    {
-      "key": "warisan-dunia",
-      "label": "Warisan dunia",
-      "value": "Situs Proto-urban Sarazm, ditetapkan UNESCO pada 2010",
       "sourceId": "s3",
-      "sourceName": "UNESCO World Heritage Centre",
-      "sourceUrl": "https://whc.unesco.org/en/decisions/2635/",
-      "sourceQuote": "Proto-urban Site of Sarazm was inscribed on the World Heritage List in 2010."
+      "sourceName": "UNdata — Country Profile: Tajikistan",
+      "sourceQuote": "National currency Somoni (TJS)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tj.html"
     },
     {
-      "key": "populasi",
-      "label": "Populasi",
-      "value": "10,79 juta jiwa (2025)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/tj",
-      "sourceQuote": "World Bank SP.POP.TOTL (2025): 10,786,734 total population for Tajikistan."
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Tajik",
+      "sourceId": "s4",
+      "sourceName": "Konstitusi Republik Tajikistan — MFA Tajikistan",
+      "sourceQuote": "The State language of Tajikistan is the Tajik language.",
+      "sourceUrl": "https://www.mfa.tj/en/main/view/70/constitution-of-the-republic-of-tajikistan"
     },
     {
       "key": "luas",
       "label": "Luas",
-      "value": "138.790 km2 (2024)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/tj",
-      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 138,790 sq. km land area for Tajikistan."
+      "value": "141.400 km2 (UNdata)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Tajikistan",
+      "sourceQuote": "Surface area (km2) 141 400",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tj.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "10,79 juta (2025)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Tajikistan",
+      "sourceQuote": "Population (000, 2025) 10 787",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tj.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Situs Proto-Urban Sarazm, ditetapkan 2010",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Date of Inscription: 2010",
+      "sourceUrl": "https://whc.unesco.org/en/list/1141/"
+    },
+    {
+      "key": "kuliner",
+      "label": "Kuliner",
+      "value": "Oshi palav, nasi dengan sayur, daging, dan bumbu; hingga 200 variasi",
+      "sourceId": "s5",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Oshi Palav",
+      "sourceQuote": "up to 200 varieties of the dish exist",
+      "sourceUrl": "https://ich.unesco.org/en/RL/oshi-palav-a-traditional-meal-and-its-social-and-cultural-contexts-in-tajikistan-01191"
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Membaca jejak Sarazm",
-      "body": "Di barat laut Tajikistan, tidak jauh dari Kota Panjakent di Lembah Zarafshan, terletak situs arkeologi Sarazm yang berusia lebih dari lima ribu tahun. Di bawah atap pelindung penggalian, pengunjung dapat melihat denah dinding bata lumpur bekas rumah tinggal, lumbung penyimpanan gandum, bengkel peleburan logam, dan bangunan pertemuan warga dari milenium keempat hingga ketiga SM.\n\nTemuan arkeologi di Sarazm—termasuk tembikar bercorak geometris, perkakas perunggu, manik batu lapis lazuli, serta segel silinder bermotif hewan—membuktikan bahwa permukiman proto-urban ini terhubung dalam jaringan pertukaran barang jarak jauh yang luas, menjangkau dataran tinggi Iran, Lembah Indus, hingga padang stepa utara.\n\nPada 2010, UNESCO menetapkan Situs Proto-urban Sarazm sebagai Situs Warisan Dunia pertama di Tajikistan. Mengunjungi situs penggalian bersama koleksi museum lokalnya membuka jendela sejarah awal peradaban perkotaan di lembah pegunungan Asia Tengah.",
-      "sourceId": "s3",
+      "body": "Sarazm berarti \"tempat yang dimulai tanah\", dan UNESCO menyebutnya situs arkeologi yang menjadi bukti perkembangan permukiman manusia di Asia Tengah dari milenium keempat sampai akhir milenium ketiga sebelum Masehi. Reruntuhannya memperlihatkan perkembangan awal proto-urbanisasi di kawasan ini, dan situs ini tercatat sebagai warisan dunia pada 2010.\n\nPusat permukiman ini termasuk yang tertua di Asia Tengah. Letaknya di antara wilayah pegunungan yang cocok untuk penggembalaan ternak oleh pastoralis nomaden dan lembah luas yang mendukung pertanian serta irigasi oleh penduduk menetap pertama di kawasan. Posisi ini menjelaskan mengapa wilayahnya menjadi titik temu berbagai kelompok manusia sejak lama.\n\nUNESCO mencatat Sarazm juga menunjukkan adanya pertukaran komersial dan budaya serta hubungan dagang dengan masyarakat di wilayah yang luas, membentang dari stepa Asia Tengah dan Turkmenistan, dataran tinggi Iran, lembah Indus, hingga Samudra Hindia. Hari ini, sisa dinding tanah di bawah atap pelindung menjadi bagian utama yang dilihat pengunjung ketika menelusuri situs.",
+      "sourceId": "s1",
       "sourceName": "UNESCO World Heritage Centre",
-      "sourceUrl": "https://whc.unesco.org/en/decisions/2635/",
-      "sourceQuote": "Sarazm bears testimony to the development of human settlements in Central Asia from the 4th to 3rd millennia BCE."
+      "sourceUrl": "https://whc.unesco.org/en/list/1141/",
+      "sourceQuote": "from the 4th millennium BCE to the end of the 3rd millennium BCE"
     },
     {
       "id": "budaya",
       "title": "Oshi palav untuk makan bersama",
-      "body": "Oshi palav—sering disebut raja hidangan dalam kuliner Tajikistan—memadukan beras pulen, potongan wortel kuning dan jingga, daging, bawang bombai, jintan, serta minyak panas yang dimasak perlahan di dalam kuali besi besar (deg). Di berbagai daerah pegunungan dan lembah Tajikistan, terdapat ratusan variasi lokal yang menambahkan kacang buncis, kismis kering, atau siung bawang putih utuh.\n\nLebih dari sekadar makanan sehari-hari, oshi palav berperan menyatukan warga dari berbagai lapisan masyarakat dalam acara keluarga, penyambutan tamu kehormatan, pernikahan, hingga kenduri lingkungan. Biasanya hidangan dituang ke atas piring bundar besar bersama (tabaq) agar seluruh tamu menikmati kehangatan makanan dari satu wadah yang sama.\n\nPengetahuan memasak oshi palav diwariskan secara turun-temurun di dapur keluarga maupun melalui bimbingan juru masak berpengalaman (oshpaz) kepada muridnya. Pada 2016, UNESCO menetapkan Oshi Palav sebagai Warisan Budaya Takbenda Kemanusiaan.",
-      "sourceId": "s4",
-      "sourceName": "UNESCO Intangible Cultural Heritage",
-      "sourceUrl": "https://ich.unesco.org/en/Decisions/11.COM/10.b.33",
-      "sourceQuote": "Oshi Palav is a traditional dish of rice, vegetables, meat, and spices shared across social backgrounds in Tajikistan."
+      "body": "Oshi palav, atau pilaf, adalah hidangan tradisional masyarakat Tajikistan yang diakui sebagai bagian warisan budaya mereka. Resepnya memadukan sayuran, beras, daging, dan bumbu, tetapi tidak ada satu resep tunggal: UNESCO mencatat hingga 200 variasi hidangan ini di seluruh negeri. Pada 2016 UNESCO memasukkannya ke Representative List.\n\nHidangan ini disajikan di meja makan sehari-hari, acara sosial, perayaan, dan ritual. Biasanya dimasak dalam kelompok laki-laki atau perempuan di rumah atau rumah teh sambil mengobrol, bermain musik, dan bernyanyi. Karena itu oshi palav lebih dari sekadar makanan: ia menjadi praktik inklusif yang mempertemukan orang dari latar belakang berbeda.\n\nPengetahuan memasaknya diwariskan antargenerasi di keluarga dan melalui sekolah masak, dari guru ke murid. UNESCO mencatat sayings khas masyarakat setempat, antara lain \"No Osh, no acquaintance\" dan ungkapan bahwa siapa yang sudah makan oshi dari seseorang harus menghormatinya selama empat puluh tahun.",
+      "sourceId": "s5",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Oshi Palav",
+      "sourceUrl": "https://ich.unesco.org/en/RL/oshi-palav-a-traditional-meal-and-its-social-and-cultural-contexts-in-tajikistan-01191",
+      "sourceQuote": "up to 200 varieties of the dish exist"
     },
     {
       "id": "frasa",
       "title": "Menyapa teman di pasar",
-      "body": "Bahasa Tajik berkerabat dekat dengan bahasa Persia dan ditulis menggunakan aksara Kiril Tajik di seluruh wilayah Tajikistan. Saat menyapa pedagang buah, pembuat roti, atau teman di pasar Panjakent, ucapkan “Salom!” (Салом!) untuk suasana akrab, atau sapaan lebih formal “Assalomu alaykum” (Ассалому алайкум) kepada orang yang lebih tua maupun tuan rumah.\n\nSetelah menerima bantuan penunjuk jalan menuju situs penggalian Sarazm atau menikmati seporsi oshi palav hangat bersama tuan rumah, sampaikan terima kasih dengan “Rahmat” (Раҳмат) atau “Tashakkur” (Ташаккур). Untuk meminta perhatian sebelum bertanya atau meminta maaf dengan sopan, gunakan kata “Bubakhshed” (Бубахшед).\n\nKetika berbelanja rempah harum, kacang aprikot kering, atau roti bundar hangat di bazar Panjakent, hafalkan pertanyaan singkat “In chand pul?” (Ин чанд пул?, ini berapa harganya?). Sapaan ramah disertai meletakkan tangan kanan di dada langsung menunjukkan penghormatan tulus.",
-      "sourceId": "s5",
-      "sourceName": "The Talking Tajik Phrasebook, Folkways",
+      "body": "Bahasa Tajik ditulis dengan aksara Kiril. Di pasar Panjakent, sapaan santai yang umum dipakai adalah Салом!. The Talking Tajik Phrasebook memasangkan Салом! dengan Hello! untuk sapaan akrab kepada teman, sedangkan bentuk yang lebih formal adalah Ассалому алайкум!.\n\nSetelah menyapa, gunakan Саломатиатон чӣ тавр? untuk menanyakan kabar dengan sopan, lalu ucapkan Ташаккур! untuk berterima kasih. Bila perlu meminta bantuan atau mengulang ucapan, katakan Илтимос, такрор кунед?. Untuk meminta maaf atau menarik perhatian, gunakan Бубахшед.\n\nDi pasar, tanyakan harga dengan Ин чанд пул аст? lalu sebutkan Ҳоҷатхона дар куҷо? bila mencari toilet. Untuk kebutuhan mendesak, hapalkan Ба ман духтур лозим аст! yang berarti \"Saya perlu dokter\". Pola latihan ekspedisinya mirip: sapa, tanya kabar, tanyakan harga, lalu berterima kasih sebelum pergi dan berpamitan.",
+      "sourceId": "s7",
+      "sourceName": "Folkways — The Talking Tajik Phrasebook",
       "sourceUrl": "https://folkways.today/tajik-talking-phrasebook/",
-      "sourceQuote": "Салом! (Salom!) — friendly greeting meaning Hello in Tajik.",
+      "sourceQuote": "Салом!",
       "phrase": {
         "script": "Салом!",
         "reading": "Salom!",
         "meaning": "Halo!",
-        "useWhen": "Menyapa teman atau pedagang pasar Panjakent dengan hangat.",
+        "useWhen": "Menyapa teman di pasar atau acara santai.",
         "lang": "tg-Cyrl",
         "readingLang": "tg-Latn",
         "register": "akrab",
         "category": "sapaan",
-        "sourceId": "s5"
+        "sourceId": "s7"
       }
     }
   ],
@@ -155,8 +164,8 @@
       "width": 960,
       "height": 540,
       "modification": "Versi 960 px dikonversi ke WebP",
-      "chapter": "tempat",
-      "role": "chapter"
+      "role": "chapter",
+      "chapter": "tempat"
     },
     {
       "src": "/landing/profile/photos/TJK/tajik-osh.webp",
@@ -169,98 +178,103 @@
       "width": 960,
       "height": 1320,
       "modification": "Versi 960 px dikonversi ke WebP",
-      "chapter": "budaya",
-      "role": "chapter"
+      "role": "chapter",
+      "chapter": "budaya"
     },
     {
       "src": "/landing/profile/photos/TJK/panjakent-market.webp",
-      "alt": "Suasana lapak rempah dan hasil bumi di pasar tradisional Tajikistan",
-      "caption": "Pasar tradisional Tajikistan",
-      "author": "Nataev",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bazaar,_Navkat.jpg",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "width": 1200,
-      "height": 900,
-      "modification": "Ukuran disesuaikan ke 1200x900 px dan dikonversi ke WebP",
-      "chapter": "frasa",
-      "role": "chapter"
+      "alt": "Lorong pasar dengan kios beratap dan kereta handuk di kompleks pasar Panjakent",
+      "caption": "Pasar kota Panjakent, Lembah Zarafshan",
+      "author": "upyernoz",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pajakent_Bazaar1.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
     }
   ],
   "neighbors": [
     {
       "id": "UZB",
-      "sourceId": "sun"
+      "sourceId": "s9"
     },
     {
       "id": "KGZ",
-      "sourceId": "sun"
+      "sourceId": "s9"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "s9"
     },
     {
       "id": "AFG",
-      "sourceId": "sun"
+      "sourceId": "s9"
     }
   ],
   "neighborsSource": {
-    "sourceId": "sun",
-    "sourceName": "United Nations Statistics Division (M49)"
+    "sourceId": "s9",
+    "sourceName": "WorldAtlas — Tajikistan Map",
+    "sourceQuote": "Four countries border Tajikistan. These are Kyrgyzstan, Uzbekistan, China, and Afghanistan to the north, west, east, and south respectively."
   },
   "sources": [
     {
       "id": "s1",
-      "name": "UNdata Country Profile — Tajikistan",
-      "url": "https://data.un.org/legacy/en/iso/tj.html",
+      "name": "UNESCO World Heritage Centre — Proto-urban Site of Sarazm",
+      "url": "https://whc.unesco.org/en/list/1141/",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "s2",
-      "name": "Ministry of Foreign Affairs of Tajikistan — Constitution",
-      "url": "https://www.mfa.tj/en/main/view/70/constitution-of-the-republic-of-tajikistan",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s3",
-      "name": "UNESCO World Heritage Centre — Proto-urban Site of Sarazm",
-      "url": "https://whc.unesco.org/en/decisions/2635/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "UNdata — Country Profile: Tajikistan",
+      "url": "https://data.un.org/legacy/en/iso/tj.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s4",
-      "name": "UNESCO Intangible Cultural Heritage — Oshi Palav",
-      "url": "https://ich.unesco.org/en/Decisions/11.COM/10.b.33",
+      "name": "Konstitusi Republik Tajikistan — Kementerian Luar Negeri Tajikistan",
+      "url": "https://www.mfa.tj/en/main/view/70/constitution-of-the-republic-of-tajikistan",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s5",
-      "name": "Folkways — The Talking Tajik Phrasebook",
-      "url": "https://folkways.today/tajik-talking-phrasebook/",
-      "kind": "reference",
-      "accessedAt": "2026-12-25"
+      "name": "UNESCO Intangible Cultural Heritage — Oshi Palav, a traditional meal and its social and cultural contexts in Tajikistan",
+      "url": "https://ich.unesco.org/en/RL/oshi-palav-a-traditional-meal-and-its-social-and-cultural-contexts-in-tajikistan-01191",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s6",
-      "name": "UNEP — Tajikistan Zarafshan Valley Project Report",
-      "url": "https://open.unep.org/docs/gef/PIR/3211_PIR_UNEP_2024_Tajikistan_IMP_BS.pdf#page=38",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "swb",
-      "name": "World Bank Open Data",
-      "url": "https://data.worldbank.org/country/tj",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "id": "s7",
+      "name": "Folkways — The Talking Tajik Phrasebook",
+      "url": "https://folkways.today/tajik-talking-phrasebook/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "sun",
-      "name": "United Nations Statistics Division (M49)",
-      "url": "https://unstats.un.org/unsd/methodology/m49/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "id": "s9",
+      "name": "WorldAtlas — Tajikistan Map",
+      "url": "https://www.worldatlas.com/maps/tajikistan",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s10",
+      "name": "Advantour — Tajikistan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/tajikistan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     }
   ]
 }

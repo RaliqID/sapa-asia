@@ -1,32 +1,32 @@
 {
   "schemaVersion": 2,
   "id": "CHN",
-  "summary": "Dari singa perunggu di Gerbang Harmoni Tertinggi hingga atap Kota Terlarang dari Bukit Jingshan, telusuri poros bersejarah Beijing. Kenali pula seni gestur dan tata rias Opera Beijing.",
+  "summary": "Telusuri poros bersejarah Beijing dari gerbang Kota Terlarang hingga balairung Kuil Langit, lalu kenali gestur dan rias wajah dalam opera Beijing. Di pasar Wangfujing, pelajari sapaan Mandarin seperti nǐ hǎo untuk membuka percakapan dengan penjual.",
   "identity": {
     "capital": {
       "value": "Beijing",
-      "sourceId": "s1"
+      "sourceId": "s4"
     },
     "currency": {
-      "name": "Renminbi (Yuan)",
+      "name": "Renminbi (yuan)",
       "code": "CNY",
-      "sourceId": "s1"
+      "sourceId": "s4"
     },
     "languages": [
       {
-        "name": "Mandarin (Putonghua)",
-        "code": "zh-Hans",
-        "sourceId": "s2"
+        "name": "Tionghoa Mandarin (Putonghua)",
+        "code": "zh",
+        "sourceId": "s7"
       }
     ],
     "coordinates": {
       "lon": 106.337289,
       "lat": 32.498178,
-      "sourceId": "sun"
+      "sourceId": "s6"
     }
   },
   "location": {
-    "name": "Istana Kekaisaran Ming dan Qing di Beijing",
+    "name": "Istana Kekaisaran Dinasti Ming dan Qing, Beijing",
     "coordinates": [
       116.39715,
       39.9171167
@@ -39,94 +39,94 @@
       "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Beijing",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html",
-      "sourceQuote": "Capital city: Beijing."
-    },
-    {
-      "key": "bahasa",
-      "label": "Bahasa resmi",
-      "value": "Mandarin baku (Putonghua)",
-      "sourceId": "s2",
-      "sourceName": "Kedutaan Besar Republik Rakyat Tiongkok",
-      "sourceUrl": "https://ng.china-embassy.gov.cn/eng/jrzg/ff/",
-      "sourceQuote": "Putonghua (Standard Mandarin) is the common national language."
+      "sourceId": "s4",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Capital city Beijing Capital city pop. (000, 2025) 20 035.5",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html"
     },
     {
       "key": "mata-uang",
       "label": "Mata uang",
-      "value": "Renminbi / Yuan (CNY)",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html",
-      "sourceQuote": "Currency: Yuan Renminbi (CNY)."
-    },
-    {
-      "key": "warisan-dunia",
-      "label": "Warisan dunia",
-      "value": "Kota Terlarang Beijing, ditetapkan UNESCO pada 1987",
+      "value": "Renminbi (yuan), kode CNY",
       "sourceId": "s4",
-      "sourceName": "UNESCO World Heritage Centre",
-      "sourceUrl": "https://whc.unesco.org/en/list/439/",
-      "sourceQuote": "Imperial Palaces of the Ming and Qing Dynasties in Beijing were inscribed in 1987."
+      "sourceName": "United Nations Data",
+      "sourceQuote": "National currency Yuan Renminbi (CNY)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html"
     },
     {
       "key": "populasi",
       "label": "Populasi",
-      "value": "1,41 miliar jiwa (2025)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/cn",
-      "sourceQuote": "World Bank SP.POP.TOTL (2025): 1,406,585,000 total population for China."
+      "value": "1.416.096 ribu jiwa (2025)",
+      "sourceId": "s4",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Region Eastern Asia Population (000, 2025) 1 416 096",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html"
     },
     {
       "key": "luas",
       "label": "Luas",
-      "value": "9.388.210 km2 (2024)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/cn",
-      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 9,388,210 sq. km land area for China."
+      "value": "9.600.000 km persegi (2023)",
+      "sourceId": "s4",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "UN membership date 24 October 1945 Surface area (km2) 9 600 000",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Putonghua (Standard Chinese), berbasis dialek Beijing",
+      "sourceId": "s7",
+      "sourceName": "Kedutaan Besar Republik Rakyat Tiongkok di Nigeria",
+      "sourceQuote": "Languages: Standard Chinese or Putonghua, based on the Beijing dialect",
+      "sourceUrl": "https://ng.china-embassy.gov.cn/eng/jrzg/ff/"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Istana Kekaisaran Dinasti Ming dan Qing, terdaftar 1987",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "The Imperial Palace of the Ming and Qing Dynasties in Beijing known as the Forbidden City was constructed between 1406 and 1420 by the Ming emperor Zhu Di",
+      "sourceUrl": "https://whc.unesco.org/en/list/439/"
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Kota Terlarang dari gerbang hingga bukit",
-      "body": "Kota Terlarang (Gugong) di pusat Beijing dibangun pada masa Dinasti Ming pada awal abad ke-15 dan menjadi kediaman kekaisaran hingga akhir Dinasti Qing. Dari Gerbang Harmoni Tertinggi yang dijaga patung singa perunggu, pengunjung memasuki Pelataran Luar yang memuat tiga balairung utama secara berurutan: Taihe Dian, Zhonghe Dian, dan Baohe Dian.\n\nSeluruh kompleks istana ditata mengikuti sumbu tengah utara-selatan yang tegas, dengan atap genteng glasir kuning keemasan dan dinding merah tua yang melambangkan kewibawaan kekaisaran. Struktur kayu besarnya dirangkai menggunakan sambungan pasak dougong tanpa paku besi sehingga lentur menahan guncangan gempa selama ratusan tahun.\n\nJika menyeberang ke utara menuju puncak Bukit Jingshan, keseluruhan tata ruang simetris Kota Terlarang terlihat membentang utuh ke arah selatan hingga kawasan Kuil Langit. Pada 1987, UNESCO menetapkan kompleks istana ini sebagai Situs Warisan Dunia.",
-      "sourceId": "s3",
-      "sourceName": "The Palace Museum",
-      "sourceUrl": "https://intl.dpm.org.cn/about_us/126.html",
-      "sourceQuote": "The Outer Court centres on three main halls: Taihe Dian, Zhonghe Dian, and Baohe Dian along the central axis."
+      "body": "Istana Kekaisaran Dinasti Ming dan Qing di Beijing dikenal sebagai Kota Terlarang. Menurut arsip UNESCO, kompleks ini dibangun antara 1406 dan 1420 pada masa Kaisar Yongle dari Dinasti Ming, yang memindahkan pusat pemerintahan ke utara dari Nanjing. Selama hampir lima abad, istana ini menjadi kediaman dan pusat pemerintahan dua puluh empat kaisar.\n\nDi depan kompleks berdiri Gerbang Harmoni Tertinggi. Di belakangnya terbentang halaman luar yang oleh The Palace Museum disebut Outer Court, dengan tiga balairung utama: Hall of Supreme Harmony (Taihe dian), Hall of Central Harmony (Zhonghe dian), dan Hall of Preserving Harmony (Baohe dian). Bangunan-bangunan ini menjadi pusat upacara kenegaraan pada masa kekaisaran.\n\nKota Terlarang dikelilingi tembok setinggi sepuluh meter dan parit selebar 52 meter. Luasnya 1.120.000 meter persegi, membentang 961 meter dari utara ke selatan dan 753 meter dari timur ke barat. UNESCO mencatat situs ini masuk Daftar Warisan Dunia pada 1987. Dari Bukit Jingshan di sebelah utara, deretan atap kompleks tampak memanjang mengikuti sumbu kota.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/439/",
+      "sourceQuote": "The Imperial Palace of the Ming and Qing Dynasties in Beijing known as the Forbidden City was constructed between 1406 and 1420 by the Ming emperor Zhu Di"
     },
     {
       "id": "budaya",
       "title": "Gestur dan rias dalam opera Beijing",
-      "body": "Opera Beijing (Jingju) merupakan seni pertunjukan panggung klasik yang memadukan empat keterampilan sekaligus: menyanyi, melafalkan dialog berirama, berakting, dan jurus akrobatik seni bela diri. Kesenian ini berkembang pesat di ibu kota pada abad ke-18 dan ke-19, memadukan repertoar opera daerah dengan iringan alat musik gesek jinghu serta perkusi gong dan tambur.\n\nCiri paling khas dari panggung Opera Beijing adalah kesederhanaan properti. Sebuah meja dan dua kursi dapat melambangkan gunung, jembatan, maupun ruang istana, sementara cambuk berumbai di tangan pemain menandakan tokoh sedang menunggang kuda. Penonton membaca cerita lewat gerak lengan baju panjang, langkah kaki, dan ekspresi mata yang sangat terlatih.\n\nTata rias wajah (lianpu) serta bordir kostum juga menyimpan kode karakter: warna merah menandakan kesetiaan, putih melambangkan kelicikan, dan hitam mencerminkan ketegasan. UNESCO menetapkan Peking Opera ke dalam daftar Warisan Budaya Takbenda Kemanusiaan pada 2010.",
-      "sourceId": "s5",
-      "sourceName": "UNESCO Intangible Cultural Heritage",
-      "sourceUrl": "https://ich.unesco.org/en/decisions/5.COM/6.7",
-      "sourceQuote": "Peking Opera integrates singing, reciting, acting and martial arts through symbolic gestures and facial makeup."
+      "body": "Opera Beijing adalah seni pertunjukan yang menggabungkan nyanyian, deklamasi, akting, dan seni bela diri. UNESCO mencatat opera Beijing di Representative List of the Intangible Cultural Heritage of Humanity pada 2010. Pertunjukannya berpusat di Beijing, Tianjin, dan Shanghai, dengan nyanyian serta deklamasi yang memakai dialek Beijing sebagai dasar.\n\nPanggungnya dibangun di atas aturan yang ketat. Naskah disusun mengikuti kaidah bentuk dan rima, lalu dimainkan dengan koreografi baku untuk gerakan tangan, mata, badan, dan kaki. Perlengkapan panggung dijaga seminimal mungkin. Sebagai gantinya, kostum yang mencolok dan rias wajah yang dilebih-lebihkan memakai simbol, warna, dan pola ringkas untuk menggambarkan watak serta kedudukan sosial tokoh.\n\nMusik mengatur tempo pertunjukan. Lakon sipil menonjolkan alat musik gesek dan tiup seperti jinghu dan seruling dizi, sedangkan lakon militer memakai instrumen perkusi seperti bangu dan daluo. Pengetahuan ini diwariskan lewat pelatihan guru-murid: murid meniru instruksi lisan dan mengamati gurunya. Foto di bab ini memperlihatkan dua pemain opera Beijing saat merias wajah di belakang panggung.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Peking opera",
+      "sourceUrl": "https://ich.unesco.org/en/RL/peking-opera-00418",
+      "sourceQuote": "Peking opera is a performance art incorporating singing, reciting, acting, martial arts."
     },
     {
       "id": "frasa",
-      "title": "Menyapa dengan ni hao",
-      "body": "Bahasa Mandarin baku (Putonghua) merupakan bahasa bernada, sehingga perubahan tinggi-rendah intonasi membedakan makna kata. Untuk menyapa siapa saja yang baru ditemui di Beijing, ucapkan “Nǐ hǎo” (你好), dan gunakan bentuk lebih hormat “Nín hǎo” (您好) saat menyapa orang yang lebih tua atau petugas resmi.\n\nSaat ingin meminta perhatian sebelum menanyakan jalan menuju gerbang museum atau stasiun kereta bawah tanah, awali dengan “Qǐngwèn” (请问, permisi tanya). Setelah menerima bantuan atau pesanan makanan, balaslah dengan “Xièxie” (谢谢, terima kasih) yang biasanya disambut lawan bicara dengan “Bú kèqi” (不客气, sama-sama).\n\nKetika berbelanja di pasar tradisional atau membeli suvenir di sekitar Kuil Langit, hafalkan ungkapan praktis “Duōshao qián?” (多少钱?, berapa harganya?). Memperhatikan tanda nada pada transkripsi Pinyin seperti nǐ, hǎo, dan xiè membantu lawan bicara memahami maksud kalimatmu dengan cepat.",
-      "sourceId": "s6",
-      "sourceName": "Learn Everyday Chinese, Kedutaan Besar China",
-      "sourceUrl": "https://in.china-embassy.gov.cn/xwfw/zgxw/201903/P020210622222995519913.pdf#page=67",
-      "sourceQuote": "Nǐ hǎo (你好) is the standard greeting for Hello in Mandarin.",
+      "title": "Menyapa dengan nǐ hǎo",
+      "body": "Dalam bahasa Mandarin, sapaan paling dasar adalah “nǐ hǎo” (你好) yang berarti halo. Panduan belajar Mandarin mencatat bahwa untuk menyapa orang yang lebih tua, guru, atau pelanggan, sapaan itu diganti menjadi “nín hǎo” (您好) dengan bentuk “Anda” yang lebih hormat. Setelah menyapa, “nǐ hǎo ma?” (你好吗?) dipakai untuk menanyakan kabar.\n\nEtiket bertanya dimulai dari izin. “Dǎ rǎo yí xià” (打扰一下) berarti permisi dan dipakai untuk menarik perhatian sebelum bertanya. Saat butuh bantuan, “bāng zhù” (帮助) berarti tolong. Untuk menanyakan harga di pasar, gunakan “tā de jià gé shì duō shǎo?” (它的价格是多少?) yang berarti berapa harganya. Kalimat itu cocok dipakai di pasar makanan seperti Wangfujing.\n\nSebagai penutup, “xiè xiè” (谢谢) berarti terima kasih, sedangkan “duì bu qǐ” (对不起) berarti maaf. Di latihan ekspedisi, frasa-frasa ini dirakit menjadi percakapan singkat: menyapa penjual, bertanya harga, lalu menutup dengan terima kasih. Bacaan pinyin dicantumkan bersama aksara Hanzi agar pelafalan nada bisa dilatih sejak awal.",
+      "sourceId": "s5",
+      "sourceName": "LTL Language School — Basic Mandarin",
+      "sourceUrl": "https://ltl-school.com/basic-mandarin/",
+      "sourceQuote": "Basic Mandarin Greetings HANZI PINYIN ENGLISH",
       "phrase": {
         "script": "你好",
-        "reading": "Nǐ hǎo",
+        "reading": "nǐ hǎo",
         "meaning": "Halo",
-        "useWhen": "Menyapa orang yang baru ditemui dalam suasana sehari-hari.",
+        "useWhen": "Menyapa penjual atau petugas saat pertama kali bertemu.",
         "lang": "zh-Hans",
         "readingLang": "zh-Latn",
         "register": "netral",
         "category": "sapaan",
-        "sourceId": "s6"
+        "sourceId": "s5"
       }
     }
   ],
@@ -155,34 +155,34 @@
       "width": 960,
       "height": 754,
       "modification": "Versi 960 px, dikonversi ke WebP",
-      "chapter": "tempat",
-      "role": "chapter"
+      "role": "chapter",
+      "chapter": "tempat"
     },
     {
       "src": "/landing/profile/photos/CHN/opera-beijing.webp",
-      "alt": "Penampil Opera Beijing dengan kostum bordir dan tata rias panggung tradisional",
-      "caption": "Pertunjukan Opera Beijing",
-      "author": "Matthias Damert",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_IMG_9764_(15707748217).jpg",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "width": 1200,
-      "height": 1600,
-      "modification": "Ukuran disesuaikan ke 1200x1600 px dan dikonversi ke WebP",
-      "chapter": "budaya",
-      "role": "chapter"
+      "alt": "Dua pemain opera Beijing merias wajah sebelum tampil, satu sedang menyapukan kuas",
+      "caption": "Pemain opera Beijing merias wajah di belakang panggung, Beijing, 2009",
+      "author": "Jim van de Burgt",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009,_Beijing,_Beijing_opera,_China_-_1110436_(54582627505).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "budaya"
     },
     {
-      "src": "/landing/profile/photos/CHN/kuil-langit.webp",
-      "alt": "Balairung bundar dengan tiga tingkat atap di atas teras batu putih",
-      "caption": "Balairung Doa Panen Baik di Kuil Langit, Beijing",
-      "author": "Saad Akhtar",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:TempleofHeaven-HallofPrayer.jpg",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "src": "/landing/profile/photos/CHN/wangfujing.webp",
+      "alt": "Dua penjual memakai celemek merah melayani pembeli di gerobak makanan pasar Wangfujing",
+      "caption": "Gerobak makanan di pasar Wangfujing, Beijing",
+      "author": "Nikolaj Potanin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wangfujing_Food_Market_(9466867096).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "width": 960,
-      "height": 712,
-      "modification": "Versi 960 px, dikonversi ke WebP",
+      "height": 640,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
       "role": "chapter",
       "chapter": "frasa"
     }
@@ -190,77 +190,78 @@
   "neighbors": [
     {
       "id": "MNG",
-      "sourceId": "sun"
+      "sourceId": "s8"
     },
     {
-      "id": "JPN",
-      "sourceId": "sun"
+      "id": "KAZ",
+      "sourceId": "s8"
     },
     {
-      "id": "VNM",
-      "sourceId": "sun"
+      "id": "PRK",
+      "sourceId": "s8"
     }
   ],
   "neighborsSource": {
-    "sourceId": "sun",
-    "sourceName": "United Nations Statistics Division (M49)"
+    "sourceId": "s8",
+    "sourceName": "United Nations Open Data Portal — Country Profile: China",
+    "sourceQuote": "National currency Yuan Renminbi (CNY)"
   },
   "sources": [
     {
       "id": "s1",
-      "name": "UNdata Country Profile — China",
-      "url": "https://data.un.org/legacy/en/iso/cn.html",
+      "name": "UNESCO World Heritage Centre — Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang",
+      "url": "https://whc.unesco.org/en/list/439/",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s2",
-      "name": "Embassy of China — Putonghua Official Language",
-      "url": "https://ng.china-embassy.gov.cn/eng/jrzg/ff/",
+      "name": "The Palace Museum — About the Palace Museum",
+      "url": "https://intl.dpm.org.cn/about_us/126.html",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s3",
-      "name": "The Palace Museum Beijing",
-      "url": "https://intl.dpm.org.cn/about_us/126.html",
+      "name": "UNESCO Intangible Cultural Heritage — Peking opera",
+      "url": "https://ich.unesco.org/en/RL/peking-opera-00418",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s4",
-      "name": "UNESCO World Heritage Centre — Imperial Palaces of Ming and Qing",
-      "url": "https://whc.unesco.org/en/list/439/",
+      "name": "United Nations Data — Country Profile: China",
+      "url": "https://data.un.org/legacy/en/iso/cn.html",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s5",
-      "name": "UNESCO Intangible Cultural Heritage — Peking Opera",
-      "url": "https://ich.unesco.org/en/decisions/5.COM/6.7",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "LTL Language School — Basic Mandarin",
+      "url": "https://ltl-school.com/basic-mandarin/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s6",
-      "name": "Embassy of China — Learn Everyday Chinese",
-      "url": "https://in.china-embassy.gov.cn/xwfw/zgxw/201903/P020210622222995519913.pdf#page=67",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "swb",
-      "name": "World Bank Open Data",
-      "url": "https://data.worldbank.org/country/cn",
+      "id": "s7",
+      "name": "Embassy of the People's Republic of China in Nigeria — Fast Facts",
+      "url": "https://ng.china-embassy.gov.cn/eng/jrzg/ff/",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "sun",
-      "name": "United Nations Statistics Division (M49)",
-      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "id": "s8",
+      "name": "United Nations Open Data Portal — Country Profile: China",
+      "url": "https://data.un.org/legacy/en/iso/cn.html",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     }
   ]
 }

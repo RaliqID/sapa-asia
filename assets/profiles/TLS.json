@@ -1,36 +1,19 @@
 {
   "schemaVersion": 2,
   "id": "TLS",
-  "summary": "Dari patung Cristo Rei di Tanjung Fatucama dan pantai Areia Branca, jelajahi pesisir Dili. Singgahi pula kios Pasar Tais untuk mengenal tenun tradisional Timor-Leste.",
+  "summary": "Di ujung Tanjung Fatucama, patung Cristo Rei setinggi 27 meter menatap Teluk Dili, dicapai lewat lebih dari 500 tangga. Setelah turun ke kota, kenali tais yang ditenun secara turun-temurun dan sapaan pagi bondia dalam bahasa Tetun.",
   "identity": {
-    "capital": {
-      "value": "Dili",
-      "sourceId": "s1"
-    },
-    "currency": {
-      "name": "Dolar Amerika Serikat",
-      "code": "USD",
-      "sourceId": "s2"
-    },
+    "capital": { "value": "Dili", "sourceId": "s1" },
+    "currency": { "name": "Dolar Amerika Serikat", "code": "USD", "sourceId": "s1" },
     "languages": [
-      {
-        "name": "Tetun dan Portugis",
-        "code": "tet",
-        "sourceId": "s2"
-      }
+      { "name": "Tetun", "code": "tet", "sourceId": "s5" },
+      { "name": "Portugis", "code": "pt", "sourceId": "s5" }
     ],
-    "coordinates": {
-      "lon": 125.854679,
-      "lat": -8.803705,
-      "sourceId": "sun"
-    }
+    "coordinates": { "lon": 125.854679, "lat": -8.803705, "sourceId": "s8" }
   },
   "location": {
     "name": "Pasar Tais, Dili",
-    "coordinates": [
-      125.57003,
-      -8.55507
-    ],
+    "coordinates": [125.57003, -8.55507],
     "sourceUrl": "https://mapcarta.com/W169377633",
     "sourceName": "Mapcarta, data OpenStreetMap"
   },
@@ -40,88 +23,97 @@
       "label": "Ibu kota",
       "value": "Dili",
       "sourceId": "s1",
-      "sourceName": "ASEAN Secretariat",
-      "sourceUrl": "https://asean.org/timor-leste/",
-      "sourceQuote": "Capital: Dili."
-    },
-    {
-      "key": "bahasa",
-      "label": "Bahasa resmi",
-      "value": "Tetun dan Portugis",
-      "sourceId": "s2",
-      "sourceName": "Pemerintah Timor-Leste",
-      "sourceUrl": "https://timor-leste.gov.tl/?lang=en&p=547",
-      "sourceQuote": "The official languages of Timor-Leste are Tetum and Portuguese."
+      "sourceName": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "sourceQuote": "Capital city Dili",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tl.html"
     },
     {
       "key": "mata-uang",
       "label": "Mata uang",
       "value": "Dolar Amerika Serikat (USD)",
-      "sourceId": "s2",
-      "sourceName": "Pemerintah Timor-Leste",
-      "sourceUrl": "https://timor-leste.gov.tl/?lang=en&p=547",
-      "sourceQuote": "The official currency of Timor-Leste is the United States dollar (USD)."
+      "sourceId": "s1",
+      "sourceName": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "sourceQuote": "National currency US Dollar (USD)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tl.html"
     },
     {
-      "key": "warisan-dunia",
-      "label": "Warisan dunia",
-      "value": "Kain tenun Tais, Warisan Budaya Takbenda UNESCO 2021",
-      "sourceId": "s4",
-      "sourceName": "UNESCO ICH",
-      "sourceUrl": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688",
-      "sourceQuote": "Tais, traditional textile of Timor-Leste was inscribed on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding in 2021."
-    },
-    {
-      "key": "populasi",
-      "label": "Populasi",
-      "value": "1,42 juta jiwa (2025)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/tl",
-      "sourceQuote": "World Bank SP.POP.TOTL (2025): 1,418,517 total population for Timor-Leste."
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Tetun dan Portugis",
+      "sourceId": "s5",
+      "sourceName": "Peace Corps East Timor â€” Tetun Language Course (3rd ed.)",
+      "sourceQuote": "Of these, Tetun and Portuguese are designated in the constitution as official languages",
+      "sourceUrl": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Tetun/Peace%2520Corps%2520Tetun.pdf"
     },
     {
       "key": "luas",
       "label": "Luas",
-      "value": "14.870 km2 (2024)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/tl",
-      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 14,870 sq. km land area for Timor-Leste."
+      "value": "14.919 kmÂ²",
+      "sourceId": "s1",
+      "sourceName": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "sourceQuote": "Surface area (km2) 14 919 b",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tl.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "1.418.000 jiwa (2025)",
+      "sourceId": "s1",
+      "sourceName": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "sourceQuote": "Population (000, 2025) 1 418 a",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tl.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Tais, tenun tradisional, diakui UNESCO pada 2021",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage â€” Tais, traditional textile",
+      "sourceQuote": "Inscribed in 2021 ( 16.COM ) on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding",
+      "sourceUrl": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688"
+    },
+    {
+      "key": "mata-pencaharian",
+      "label": "Mata pencaharian",
+      "value": "Pertanian menyerap 36,8% pekerja (2025)",
+      "sourceId": "s1",
+      "sourceName": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "sourceQuote": "Employment in agriculture h (% of employed) 50.3 40.6 36.8",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tl.html"
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Cristo Rei di ujung Tanjung Fatucama",
-      "body": "Di ujung timur Teluk Dili, Tanjung Fatucama menjorok ke Laut Banda dengan perbukitan berbatu yang curam. Di puncaknya berdiri patung Cristo Rei di atas bola dunia, yang dapat dicapai melalui rangkaian anak tangga menyusuri perhentian Jalan Salib. Pendakian ini biasa dilakukan warga dan pengunjung pada pagi atau menjelang senja saat angin laut terasa sejuk.\n\nDari pelataran puncak, pandangan terbuka luas ke dua arah sekaligus: pesisir berpasir putih Areia Branca di sisi barat yang mengarah ke pusat Kota Dili, serta teluk yang lebih tenang di balik tanjung. Kontras antara air laut jernih, perbukitan kering tropis, dan perahu nelayan menjadi lanskap khas pesisir utara Timor-Leste.\n\nKembali ke pusat kota, Pasar Tais di Colmera memperlihatkan denyut kehidupan kota Dili dari dekat. Di deretan kios terbuka beratap, pengunjung dapat berinteraksi langsung dengan penenun dan pedagang kain tradisional dari berbagai distrik.",
-      "sourceId": "s3",
-      "sourceName": "Kementerian Pariwisata dan Lingkungan Timor-Leste",
+      "body": "Patung Cristo Rei berdiri di atas bola dunia di ujung Tanjung Fatucama, di ujung timur Kota Dili. Patung Kristus setinggi 27 meter itu membentangkan kedua tangan ke arah Teluk Dili dan diresmikan pada 1996. Situs pariwisata resmi Timor-Leste menyebutnya sebagai penanda paling dikenal ibu kota.\n\nUntuk mencapai puncak tanjung, pengunjung menaiki lebih dari 500 anak tangga. Jalur itu melewati 14 Perhentian Jalan Salib yang diapit pepohonan kamboja, dengan pandangan luas ke arah kota dan Pulau Atauro di kejauhan. Kebanyakan wisatawan datang saat fajar untuk menghindari panas dan menyaksikan matahari terbit di atas air, sekitar 7 kilometer atau 15 menit dengan taksi atau mikrolet dari pusat Dili.\n\nDi kaki tanjung terdapat dua pantai berpasir: Cristo Rei Beach di sisi timur dan Back Beach atau Dolok Oan yang lebih sepi di sisi barat. Keduanya populer bagi keluarga Dili pada akhir pekan dan cocok untuk mendinginkan badan setelah turun dari tangga. Kunjungan pagi hari juga memberi waktu cukup untuk melanjutkan perjalanan ke pasar di pusat kota.",
+      "sourceId": "s2",
+      "sourceName": "Timor-Leste Tourism â€” Cristo Rei",
       "sourceUrl": "https://timorleste.tl/destinations/cristo-rei",
-      "sourceQuote": "Standing atop a globe at Cape Fatucama east of Dili, Cristo Rei overlooks Areia Branca and Dili Bay."
+      "sourceQuote": "A 27-metre statue of Christ standing on a globe at the tip of Cape Fatucama"
     },
     {
       "id": "budaya",
       "title": "Membaca motif kain tais",
-      "body": "Tais merupakan kain tenun tangan tradisional Timor-Leste yang dikerjakan terutama oleh perempuan memakai alat tenun gendong (backstrap loom). Benang kapas dipintal dan diberi warna dari bahan alami maupun pewarna benang, lalu ditenun rapat hingga membentuk jalur warna dan motif geometris yang tegas. Ada dua jenis utama, yaitu tais mane untuk laki-laki dan tais feto untuk perempuan.\n\nSetiap munisipalitas dan kelompok etnolinguistik di Timor-Leste memiliki kombinasi warna serta ragam hias tersendiri, seperti motif buaya, burung, atau pola geometris leluhur. Karena itu, selembar tais tidak sekadar busana, melainkan juga penanda identitas asal keluarga serta lambang penghormatan dalam upacara kelahiran, perkawinan, penyambutan tamu, hingga pemakaman.\n\nPada 2021, UNESCO memasukkan Tais ke dalam daftar Warisan Budaya Takbenda yang Memerlukan Perlindungan Mendesak. Mengunjungi Pasar Tais di Dili memperlihatkan pentingnya mendukung langsung para penenun agar pengetahuan pewarnaan dan penenunan tradisional terus diwariskan.",
-      "sourceId": "s4",
-      "sourceName": "UNESCO Warisan Budaya Takbenda",
+      "body": "Tais adalah kain tenun tangan tradisional Timor-Leste yang memegang peran penting dalam kehidupan masyarakat. Kain ini dipakai untuk dekorasi dan pakaian tradisional dengan gaya khusus untuk laki-laki dan perempuan. Warga memakainya untuk menyambut bayi yang baru lahir serta dalam upacara dan festival tradisional.\n\nKain tais juga menjadi sarana menyatakan identitas budaya dan kelas sosial, karena warna dan motifnya berbeda dari satu kelompok ke kelompok lain. Selain itu, tais menjadi benda bernilai, misalnya untuk mahar atau mempererat hubungan antarkeluarga. Kain ini dibuat dari kapur yang diwarnai dengan tumbuhan alami dan ditenun tangan menggunakan peralatan sederhana; meski begitu, prosesnya kompleks dan memakan waktu.\n\nProduksi tais umumnya merupakan peran perempuan. Laki-laki bisa berperan mengumpulkan tanaman pewarna dan membuat alat tenun, tetapi kaum perempuan pula yang mewariskan keterampilan ini ke generasi berikutnya. UNESCO memasukkannya ke Daftar Warisan Budaya Takbenda yang Memerlukan Perlindungan Mendesak pada 2021 karena praktiknya terancam, antara lain oleh menurunnya minat generasi muda. Di Pasar Tais, Dili, kios-kios menjual kain ini langsung dari para penenun.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage â€” Tais, traditional textile",
       "sourceUrl": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688",
-      "sourceQuote": "Tais is a handwoven textile used for decoration, clothing, and ceremonial exchanges across Timor-Leste."
+      "sourceQuote": "Tais, the handwoven traditional textile in Timor-Leste, plays an important role in the life of Timorese people."
     },
     {
       "id": "frasa",
       "title": "Salam pagi dalam bahasa Tetun",
-      "body": "Bahasa Tetun merupakan bahasa pemersatu sehari-hari di Timor-Leste di samping bahasa Portugis. Untuk menyapa penjual kain di Pasar Tais atau warga yang berolahraga di Areia Branca pada pagi hari, ucapkan “Bondia” (selamat pagi). Buletin bahasa Kedutaan Filipina di Dili serta panduan bahasa Tetun mencantumkan “Bondia”, “Botarde” (selamat siang/sore), dan “Bonoite” (selamat malam) sebagai sapaan dasar.\n\nSesudah bertukar salam, kamu dapat menanyakan kabar dengan “Di'ak ka lae?” yang berarti “Apa kabar?” dan dijawab “Di'ak” (baik). Saat ingin mengucapkan terima kasih atas bantuan atau keramahan, gunakan “Obrigadu” bila penuturnya laki-laki dan “Obrigada” bila penuturnya perempuan—pengaruh kosakata Portugis yang telah menyatu dalam tutur Tetun.\n\nDi Pasar Tais, tanyakan harga kain dengan ungkapan singkat “Hira?” atau “Ida-ne'e hira?” (Ini berapa?). Menambahkan kata “Deskulpa” (permisi/maaf) sebelum bertanya arah di jalanan Dili langsung menunjukkan kesantunan yang dihargai masyarakat setempat.",
+      "body": "Di Timor-Leste, hampir setiap sapaan pagi dimulai dengan bondia. Kata ini berasal dari bahasa Portugis bom dia dan menurut buku Tetun Language Course terbitan Peace Corps, dipakai sejak matahari terbit sampai sekitar pukul 11.30. Setelah itu warga beralih ke botardi untuk siang dan sore hari, dan bonoiti untuk malam hari.\n\nUntuk menyapa, sebutkan juga sapaan kehormatan. Buku yang sama menjelaskan bahwa orang Timor-Leste sering memakai maun untuk kakak laki-laki, mana untuk kakak perempuan, seraya menambahkan bondia. Di ingat, untuk terima kasih, laki-laki mengucapkan obrigadu dan perempuan mengucapkan obrigada. Kata tanya seperti diak ka lae untuk apa kabar dan ita naran saa untuk siapa namamu juga tercantum di buku itu.\n\nLatihan paling wajar dimulai di gerbang toko atau di pasar. Sapa penjual dengan bondia, lanjutkan dengan â€œDiak ka lae?â€ untuk menyapa kabar, lalu tanyakan harga barang. Saat menerima barang, ucapkan obrigadu atau obrigada sesuai lawan bicara, lalu tutup dengan atÃ© amanhÃ£ jika berpisah sampai besok.",
       "sourceId": "s5",
-      "sourceName": "Kedutaan Filipina di Dili, buletin Pithaya",
-      "sourceUrl": "https://dilipe.dfa.gov.ph/images/2017/EmbNews/Jan/30/NLJan-Jun2016.pdf#page=29",
-      "sourceQuote": "Bondia: Good morning in Tetun.",
+      "sourceName": "Peace Corps East Timor â€” Tetun Language Course (3rd ed.)",
+      "sourceUrl": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Tetun/Peace%2520Corps%2520Tetun.pdf",
+      "sourceQuote": "bondia good morning (until about 11.30am)",
       "phrase": {
         "script": "Bondia",
-        "reading": "bon-di-a",
+        "reading": "bondia",
         "meaning": "Selamat pagi",
-        "useWhen": "Menyapa warga atau penjual di Pasar Tais pada pagi hari.",
+        "useWhen": "Menyapa penjual atau warga pada pagi hari sebelum pukul 11.30.",
         "lang": "tet",
         "readingLang": "tet-Latn",
         "register": "netral",
@@ -154,23 +146,23 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "width": 960,
       "height": 638,
-      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
-      "chapter": "tempat",
-      "role": "chapter"
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "tempat"
     },
     {
       "src": "/landing/profile/photos/TLS/menenun-tais.webp",
       "alt": "Seorang penenun memegang kain bergaris merah di depan deretan kain bermotif",
-      "caption": "Penenun tais di Dili, 2011",
-      "author": "molly+",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tais_weaving.jpg",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "caption": "Penenun tais di Lospalos, Timor-Leste",
+      "author": "Department of Information, Republic of Indonesia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tais_weaving_in_Lospalos%2C_East_Timor.jpg",
+      "license": "Domain publik",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "width": 960,
       "height": 753,
-      "modification": "Versi sumber disesuaikan ukurannya dan dikonversi ke WebP",
-      "chapter": "budaya",
-      "role": "chapter"
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "budaya"
     },
     {
       "src": "/landing/profile/photos/TLS/pasar-tais.webp",
@@ -188,79 +180,86 @@
     }
   ],
   "neighbors": [
-    {
-      "id": "IDN",
-      "sourceId": "sun"
-    },
-    {
-      "id": "SGP",
-      "sourceId": "sun"
-    },
-    {
-      "id": "PHL",
-      "sourceId": "sun"
-    }
+    { "id": "IDN", "sourceId": "s9" },
+    { "id": "SGP", "sourceId": "s1" },
+    { "id": "PHL", "sourceId": "s1" }
   ],
   "neighborsSource": {
-    "sourceId": "sun",
-    "sourceName": "United Nations Statistics Division (M49)"
+    "sourceId": "s9",
+    "sourceName": "Gabinete das Fronteiras Terrestres e MarÃ­timas â€” Timor-Leste Land Boundaries with Indonesia",
+    "sourceQuote": "Timor-Leste and Indonesia share the island of Timor. The western boundary between the countries is 125 km in length"
   },
   "sources": [
     {
       "id": "s1",
-      "name": "ASEAN — Timor-Leste Profile",
-      "url": "https://asean.org/timor-leste/",
+      "name": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "url": "https://data.un.org/legacy/en/iso/tl.html",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
       "id": "s2",
-      "name": "Government of Timor-Leste — About Timor-Leste",
-      "url": "https://timor-leste.gov.tl/?lang=en&p=547",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "s3",
-      "name": "Ministry of Tourism and Environment Timor-Leste — Cristo Rei",
+      "name": "Timor-Leste Tourism â€” Cristo Rei",
       "url": "https://timorleste.tl/destinations/cristo-rei",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
-      "id": "s4",
-      "name": "UNESCO Intangible Cultural Heritage — Tais Traditional Textile",
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage â€” Tais, traditional textile",
       "url": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
+      "id": "s4",
+      "name": "Timor-Leste Tourism â€” Local Markets",
+      "url": "https://timorleste.tl/experiences/local-markets/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
       "id": "s5",
-      "name": "Embassy of the Philippines in Dili — Tetun Language Bulletin",
-      "url": "https://dilipe.dfa.gov.ph/images/2017/EmbNews/Jan/30/NLJan-Jun2016.pdf#page=29",
+      "name": "Peace Corps East Timor â€” Tetun Language Course (3rd ed.)",
+      "url": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Tetun/Peace%2520Corps%2520Tetun.pdf",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
       "id": "s6",
-      "name": "Wikivoyage — Tetum Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Tetum_phrasebook",
-      "kind": "reference",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "swb",
-      "name": "World Bank Open Data",
-      "url": "https://data.worldbank.org/country/tl",
+      "name": "UNTAET â€” Language (Tetun phrase list)",
+      "url": "https://www.unmissions.org/sites/default/files/past/etimor/untaetPU/LanguageE.pdf",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
-      "id": "sun",
-      "name": "United Nations Statistics Division (M49)",
-      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "id": "s7",
+      "name": "Cultural Atlas â€” East Timorese Culture: Etiquette",
+      "url": "https://theculturalatlas.org/east-timorese-culture/east-timorese-culture-etiquette",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth â€” Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Gabinete das Fronteiras Terrestres e MarÃ­timas â€” Timor-Leste Land Boundaries with Indonesia",
+      "url": "https://www.gftm.gov.tl/boundaries/indonesia/land",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s10",
+      "name": "Smartraveller (DFAT Australia) â€” Timor-Leste",
+      "url": "https://www.smartraveller.gov.au/destinations/asia/timor-leste",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     }
   ]
 }
+

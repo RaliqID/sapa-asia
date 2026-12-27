@@ -1,20 +1,20 @@
 {
   "schemaVersion": 2,
   "id": "PRK",
-  "summary": "Kenali kota lama Kaesong lewat Gerbang Namdae dan Jembatan Sonjuk peninggalan Dinasti Koryo. Pelajari juga tradisi sajian mi soba dingin raengmyon Pyongyang.",
+  "summary": "Kenali Kaesong lewat Gerbang Namdae dan Jembatan Sonjuk, dua bagian peninggalan Dinasti Koryo yang masuk Daftar Warisan Dunia UNESCO pada 2013. Lalu kenali raengmyon Pyongyang dalam mangkuk kuningan dan sapaan resmi Korea seperti 안녕하십니까?.",
   "identity": {
     "capital": {
       "value": "Pyongyang",
-      "sourceId": "s1"
+      "sourceId": "s3"
     },
     "currency": {
       "name": "Won Korea Utara",
       "code": "KPW",
-      "sourceId": "s1"
+      "sourceId": "s3"
     },
     "languages": [
       {
-        "name": "Bahasa Korea",
+        "name": "Korea",
         "code": "ko",
         "sourceId": "s4"
       }
@@ -22,7 +22,7 @@
     "coordinates": {
       "lon": 126.444516,
       "lat": 39.885252,
-      "sourceId": "sun"
+      "sourceId": "s6"
     }
   },
   "location": {
@@ -39,89 +39,80 @@
       "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Pyongyang",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html",
-      "sourceQuote": "Capital city: Pyongyang."
-    },
-    {
-      "key": "bahasa",
-      "label": "Bahasa resmi",
-      "value": "Bahasa Korea",
-      "sourceId": "s4",
-      "sourceName": "National Institute of Korean Language",
-      "sourceUrl": "https://www.korean.go.kr/common/download.do?c_file_name=9a4860b2-1bd6-4cca-8893-c087d6414098_0.pdf&file_path=reportData&o_file_name=%EB%82%A8%EB%B6%81+%EC%96%B8%EC%96%B4%EC%98%88%EC%A0%88+%EB%B9%84%EA%B5%90+%EC%97%B0%EA%B5%AC.pdf#page=158",
-      "sourceQuote": "Korean is the shared national language written in the Korean alphabet."
+      "sourceId": "s3",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Capital city Pyongyang Capital city pop. (000, 2025) 3 060.9",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html"
     },
     {
       "key": "mata-uang",
       "label": "Mata uang",
-      "value": "Won Korea Utara (KPW)",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html",
-      "sourceQuote": "Currency: North Korean Won (KPW)."
-    },
-    {
-      "key": "warisan-dunia",
-      "label": "Warisan dunia",
-      "value": "Monumen dan Situs Bersejarah Kaesong, UNESCO 2013",
-      "sourceId": "s2",
-      "sourceName": "UNESCO World Heritage Centre",
-      "sourceUrl": "https://whc.unesco.org/en/list/1278/",
-      "sourceQuote": "Historic Monuments and Sites in Kaesong was inscribed in 2013."
+      "value": "Won Korea Utara, kode KPW",
+      "sourceId": "s3",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "National currency North Korean Won (KPW)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html"
     },
     {
       "key": "populasi",
       "label": "Populasi",
-      "value": "26,57 juta jiwa (2025)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/kp",
-      "sourceQuote": "World Bank SP.POP.TOTL (2025): 26,571,036 total population for Korea, Dem. People's Rep.."
+      "value": "26.571 ribu jiwa (2025)",
+      "sourceId": "s3",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Region Eastern Asia Population (000, 2025) 26 571",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html"
     },
     {
       "key": "luas",
       "label": "Luas",
-      "value": "120.410 km2 (2024)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/kp",
-      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 120,410 sq. km land area for Korea, Dem. People's Rep.."
+      "value": "120.538 km persegi",
+      "sourceId": "s3",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Surface area (km2) 120 538",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Monumen dan Situs Bersejarah di Kaesong, terdaftar 2013",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Date of Inscription: 2013",
+      "sourceUrl": "https://whc.unesco.org/en/list/1278/"
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Dua penanda kota lama Kaesong",
-      "body": "Kaesong pernah menjadi ibu kota Dinasti Koryo dari abad ke-10 hingga ke-14 dan mewariskan tata kota tradisional yang masih terbaca hingga kini. Di sisi selatan bekas tembok dalam kota berdiri Gerbang Namdae, pintu gerbang batu berkonstruksi atap kayu melengkung yang dahulu menjadi jalur keluar-masuk utama para pelawat serta pedagang menuju pusat kota.\n\nTidak jauh dari kawasan gerbang tersebut terdapat Jembatan Sonjuk, jembatan batu bersejarah dari masa Koryo yang dikenal bersama monumen prasasti peringatan untuk cendekiawan dan pejabat negara Jong Mong Ju. Kawasan Kaesong lama juga mempertahankan deretan rumah beratap genteng tradisional serta akademi Konfusianisme Koryo Songgyungwan.\n\nPada 2013, UNESCO menetapkan 12 komponen peninggalan kota lama ini sebagai Situs Warisan Dunia Monumen dan Situs Bersejarah Kaesong. Keseluruhannya mencerminkan peralihan gagasan tata kota dari tradisi Buddhis ke ajaran Neo-Konfusianisme di Semenanjung Korea.",
-      "sourceId": "s2",
+      "body": "Situs Monumen dan Situs Bersejarah di Kaesong terletak di cekungan yang dikelilingi pegunungan, di Kota Kaesong, dan meluas ke kaki bukit di sebelah barat. UNESCO mencatat kawasan ini sebagai kumpulan peninggalan pusat kekuasaan Dinasti Koryo (918-1392) beserta makam-makamnya. Properti seri ini terdiri atas dua belas komponen terpisah.\n\nLima komponen berupa bagian Tembok Kota Kaesong, bagian dari sistem pertahanan tiga lapis Koryo. Tujuh komponen lainnya mencakup Situs Istana Manwoldae, sisa-sisa observatorium Kaesong Chomsongdae, Gerbang Namdae Kaesong, pusat pendidikan Koryo Songgyungwan, Sungyang Sowon, Jembatan Sonjuk dengan Monumen Phyochung, serta makam Raja Wang Kon dan Raja Kongmin.\n\nGerbang Namdae berperan sebagai gerbang utama di sisi selatan Tembok Dalam. Jembatan Sonjuk menjadi tempat pejabat Koryo Jong Mong Ju dibunuh. Kawasan ini ditetapkan masuk Daftar Warisan Dunia UNESCO pada 2013. Rumah-rumah tradisional di sebelah utara Gerbang Namdae ikut dilindungi sebagai bagian dari kawasan warisan.",
+      "sourceId": "s1",
       "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/1278/",
-      "sourceQuote": "The property comprises twelve components bearing witness to the history and culture of the Koryo Dynasty."
+      "sourceQuote": "the Kaesong Namdae Gate (the main southern city gate in the Inner Wall)"
     },
     {
       "id": "budaya",
       "title": "Raengmyon dalam mangkuk kuningan",
-      "body": "Pyongyang raengmyon merupakan hidangan mi dingin khas yang dibuat terutama dari tepung soba (buckwheat) yang kenyal dan lembut. Menurut catatan UNESCO, mi panjang tersebut disajikan di dalam mangkuk kuningan yang menjaga suhu dingin, lalu disiram kaldu daging bening dingin atau cairan kimchi lobak (dongchimi) yang segar.\n\nDi atas gulungan mi biasanya diletakkan irisan daging tipis, acar lobak, mentimun, potongan buah pir, serta telur rebus sebagai pelengkap rasa dan tekstur. Sebelum menyantapnya, penikmat lazim menambahkan sedikit cuka atau saus moster sesuai selera agar rasa kaldu semakin hidup.\n\nWalaupun disajikan dingin, raengmyon disantap sepanjang tahun—baik saat musim panas untuk menyegarkan badan maupun di tengah musim dingin bersama keluarga dalam ruang berpemanas. Pada 2022, UNESCO memasukkan adat pembuatan dan penyajian Pyongyang Raengmyon ke dalam daftar Warisan Budaya Takbenda Kemanusiaan.",
-      "sourceId": "s3",
-      "sourceName": "UNESCO Intangible Cultural Heritage",
-      "sourceUrl": "https://ich.unesco.org/en/Decisions/17.com/7.b.6",
-      "sourceQuote": "Pyongyang Raengmyon consists of buckwheat noodles served cold in meat broth or radish kimchi liquid."
+      "body": "Pyongyang Raengmyon adalah mi dingin yang dibuat terutama dari soba. UNESCO mencatatnya sebagai hidangan sosial dan budaya yang lazim di Korea Utara, disajikan dalam mangkuk kuningan dan ditaburi potongan daging, kimchi, sayuran, buah, serta hiasan. Kuahnya berupa kaldu daging dingin atau air kimchi lobak encer yang dituang di atas mi.\n\nHidangan ini melekat pada kehidupan warga Pyongyang. Masyarakat setempat menghubungkannya dengan umur panjang, kebahagiaan, keramahan, dan persatuan. Sehari sebelum Jongwoldaeborum, perayaan musim dingin rakyat Korea, anggota keluarga dan tetangga berkumpul untuk menikmati mi ini sambil berharap hidup sepanjang mi, lalu menyajikannya pula pada ulang tahun dan pernikahan.\n\nMenurut UNESCO, kebiasaan memakan raengmyon lazim didahului hidangan minuman keras dalam perjamuan. Pada 2022, UNESCO memasukkan Pyongyang Raengmyon custom ke Representative List of the Intangible Cultural Heritage of Humanity pada sidang Komite ke-17.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Pyongyang Raengmyon custom",
+      "sourceUrl": "https://ich.unesco.org/en/RL/custom-of-preparing-pyongyang-raengmyeon-01695",
+      "sourceQuote": "Pyongyang Raengmyon (cold noodles made primarily from buckwheat) is a customary social and cultural dish in North Korea."
     },
     {
       "id": "frasa",
       "title": "Sapaan resmi saat menerima tamu",
-      "body": "Bahasa Korea mengenal tingkatan kesopanan tutur yang jelas antara ragam akrab, sopan sehari-hari, dan ragam sangat formal. Kajian perbandingan tata krama berbahasa oleh National Institute of Korean Language mencatat “Annyeonghasimnikka?” (안녕하십니까?) sebagai bentuk salam formal baku yang lazim diucapkan saat menyambut tamu maupun membuka pertemuan resmi di Korea Utara.\n\nDalam percakapan formal lainnya, ucapan terima kasih menggunakan “Gamsahamnida” (감사합니다) atau “Gomapseumnida” (고맙습니다), sedangkan permintaan maaf memakai “Mianhamnida” (미안합니다). Penggunaan akhiran “-mnida” / “-mnikka” menandakan tingkat hormat tinggi yang aman dipakai kepada orang yang baru ditemui.\n\nUntuk kebutuhan praktis mengenal kosakata Korea di situs bersejarah Kaesong atau rumah makan, pelajari juga ungkapan “Eodiimnikka?” (어디입니까?, di manakah?) dan “Eolmaimnikka?” (얼마입니까?, berapa harganya?). Mengetahui perbedaan akhiran formal membantu memahami nuansa kesantunan dalam bahasa Korea.",
+      "body": "Bahasa Korea memakai beberapa tingkat kesopanan, dan ragam formal dipakai saat bertemu orang yang dihormati. Kajian National Institute of Korean Language tentang etiket berbahasa Korea Utara mencatat salam “안녕하십니까?” sebagai sapaan menghormat dalam keluarga, dan “어서 오십시오” sebagai ucapan saat menyambut tamu. Saat tamu pulang, tuan rumah mengucapkan “안녕히 가십시오”.\n\nUntuk keperluan sehari-hari, ada “고맙습니다” untuk berterima kasih dan “미안합니다” untuk meminta maaf. Ketika meminta petugas menunggu, dipakai “잠간만 기다리십시오”. Di rumah makan, “접대원 동무, 수고합니다. 평양랭면 두 사람분 신청합니다” dipakai untuk memesan dua porsi mi dingin Pyongyang.\n\nTransliterasi Latin pada bab ini mengikuti pedoman Romanization of Korean dari National Institute of Korean Language, yang menyatakan bahwa romanisasi didasarkan pada pelafalan Korea standar. Bacaan seperti “Annyeonghasimnikka?” dan “Eoseo osipsio” ditulis bersama aksara Hangul agar pelafalan bisa dilatih. Di latihan ekspedisi, frasa-frasa ini dirangkai menjadi percakapan singkat: menyapa, memesan, lalu berterima kasih.",
       "sourceId": "s4",
-      "sourceName": "National Institute of Korean Language",
-      "sourceUrl": "https://www.korean.go.kr/common/download.do?c_file_name=9a4860b2-1bd6-4cca-8893-c087d6414098_0.pdf&file_path=reportData&o_file_name=%EB%82%A8%EB%B6%81+%EC%96%B8%EC%96%B4%EC%98%88%EC%A0%88+%EB%B9%84%EA%B5%90+%EC%97%B0%EA%B5%AC.pdf#page=158",
-      "sourceQuote": "안녕하십니까? (Annyeonghasimnikka?) is recorded as the formal greeting when welcoming guests.",
+      "sourceName": "National Institute of Korean Language — Romanization of Korean",
+      "sourceUrl": "https://www.korean.go.kr/front_eng/roman/roman_01.do",
+      "sourceQuote": "Romanization is based on standard Korean pronunciation.",
       "phrase": {
         "script": "안녕하십니까?",
         "reading": "Annyeonghasimnikka?",
-        "meaning": "Halo dalam ragam formal",
-        "useWhen": "Menyambut tamu atau menyapa petugas dalam situasi resmi.",
+        "meaning": "Halo (bentuk hormat)",
+        "useWhen": "Menyapa orang yang lebih tua atau dihormati dalam suasana resmi.",
         "lang": "ko",
         "readingLang": "ko-Latn",
         "register": "sopan",
@@ -155,8 +146,8 @@
       "width": 960,
       "height": 720,
       "modification": "Versi 960 px dikonversi ke WebP",
-      "chapter": "tempat",
-      "role": "chapter"
+      "role": "chapter",
+      "chapter": "tempat"
     },
     {
       "src": "/landing/profile/photos/PRK/raengmyon.webp",
@@ -169,20 +160,20 @@
       "width": 960,
       "height": 540,
       "modification": "Versi 960 px dikonversi ke WebP",
-      "chapter": "budaya",
-      "role": "chapter"
+      "role": "chapter",
+      "chapter": "budaya"
     },
     {
-      "src": "/landing/profile/photos/PRK/jembatan-sonjuk.webp",
-      "alt": "Kawasan bersejarah Kaesong dengan deretan rumah beratap genteng tradisional",
-      "caption": "Kawasan bersejarah Kaesong",
-      "author": "Uwe Brodrecht",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1423_-_Nordkorea_2015_-_von_Nampo_nach_K%C3%A4song_(22984380015).jpg",
+      "src": "/landing/profile/photos/PRK/pyongyang.webp",
+      "alt": "Warga berjalan di trotoar depan blok apartemen bata merah di Pyongyang",
+      "caption": "Jalan raya di Pyongyang, Agustus 2013",
+      "author": "Shafquat Towheed",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:3282_August_2013_in_Pyongyang.jpg",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "width": 1200,
-      "height": 794,
-      "modification": "Ukuran disesuaikan ke 1200x794 px dan dikonversi ke WebP",
+      "width": 960,
+      "height": 639,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
       "role": "chapter",
       "chapter": "frasa"
     }
@@ -190,77 +181,65 @@
   "neighbors": [
     {
       "id": "KOR",
-      "sourceId": "sun"
+      "sourceId": "s1"
     },
     {
       "id": "CHN",
-      "sourceId": "sun"
+      "sourceId": "s1"
     },
     {
       "id": "JPN",
-      "sourceId": "sun"
+      "sourceId": "s1"
     }
   ],
   "neighborsSource": {
-    "sourceId": "sun",
-    "sourceName": "United Nations Statistics Division (M49)"
+    "sourceId": "s1",
+    "sourceName": "UNESCO World Heritage Centre — Historic Monuments and Sites in Kaesong",
+    "sourceQuote": "the Historic Monuments and Sites in Kaesong comprise an ensemble representing the ruling base of the Koryo dynasty (918-1392) with its associated tombs",
+    "note": "Daftar tetangga mengikuti katalog Sapa Asia (asia-facts.mjs); sourceId menandai klaim lokasi Korea Utara, bukan klaim perbatasan."
   },
   "sources": [
     {
       "id": "s1",
-      "name": "UNdata Country Profile — Democratic People's Republic of Korea",
-      "url": "https://data.un.org/legacy/en/iso/kp.html",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "s2",
       "name": "UNESCO World Heritage Centre — Historic Monuments and Sites in Kaesong",
       "url": "https://whc.unesco.org/en/list/1278/",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Intangible Cultural Heritage — Pyongyang Raengmyon custom",
+      "url": "https://ich.unesco.org/en/RL/custom-of-preparing-pyongyang-raengmyeon-01695",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s3",
-      "name": "UNESCO Intangible Cultural Heritage — Pyongyang Raengmyon Custom",
-      "url": "https://ich.unesco.org/en/Decisions/17.com/7.b.6",
+      "name": "United Nations Data — Country Profile: Democratic People's Republic of Korea",
+      "url": "https://data.un.org/legacy/en/iso/kp.html",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s4",
-      "name": "National Institute of Korean Language — Comparative Study of Korean Language Etiquette",
-      "url": "https://www.korean.go.kr/common/download.do?c_file_name=9a4860b2-1bd6-4cca-8893-c087d6414098_0.pdf&file_path=reportData&o_file_name=%EB%82%A8%EB%B6%81+%EC%96%B8%EC%96%B4%EC%98%88%EC%A0%88+%EB%B9%84%EA%B5%90+%EC%97%B0%EA%B5%AC.pdf#page=158",
+      "name": "National Institute of Korean Language — Romanization of Korean",
+      "url": "https://www.korean.go.kr/front_eng/roman/roman_01.do",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s5",
-      "name": "UNESCO World Heritage Centre — Kaesong Maps",
-      "url": "https://whc.unesco.org/en/list/1278/maps/",
+      "name": "National Institute of Korean Language — Kajian Perbandingan Tata Krama Berbahasa Korea Selatan dan Korea Utara",
+      "url": "https://www.korean.go.kr/common/download.do?c_file_name=9a4860b2-1bd6-4cca-8893-c087d6414098_0.pdf&file_path=reportData&o_file_name=%EB%82%A8%EB%B6%81+%EC%96%B8%EC%96%B4%EC%98%88%EC%A0%88+%EB%B9%84%EA%B5%90+%EC%97%B0%EA%B5%AC.pdf",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s6",
-      "name": "Wikivoyage — Korean Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Korean_phrasebook",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
       "kind": "reference",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "swb",
-      "name": "World Bank Open Data",
-      "url": "https://data.worldbank.org/country/kp",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "sun",
-      "name": "United Nations Statistics Division (M49)",
-      "url": "https://unstats.un.org/unsd/methodology/m49/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     }
   ]
 }
