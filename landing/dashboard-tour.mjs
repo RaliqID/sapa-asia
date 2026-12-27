@@ -98,9 +98,9 @@ function buildExpeditionTourSteps(mobile) {
 
 function buildQuestTourSteps() {
   return buildVisibleSteps([
-    makeTourStep({ avatar: 'nara-wave.webp', kicker: 'Panduan Nara · Quest Ekspedisi', title: 'Selamat datang di Balai Ekspedisi!', description: 'Setiap negara punya pohon rute 7 pos bercabang dengan materi lengkap (Geografi, Bahasa, Etika, Destinasi, Budaya, Wilayah) hingga Ujian & Stempel Paspor.', side: 'over', align: 'center' }),
+    makeTourStep({ avatar: 'nara-wave.webp', kicker: 'Panduan Nara · Quest Ekspedisi', title: 'Selamat datang di Balai Ekspedisi!', description: 'Setiap negara punya peta seni 2D khas negaranya dengan 10 pos bertahap tertutup awan (Peta, Sapaan, Etika, Destinasi, Galeri, Budaya, Percakapan, Ekonomi, Wilayah) hingga Ujian & Stempel Paspor.', side: 'over', align: 'center' }),
     makeTourStep({ element: '#qt-daily-card', avatar: 'nara-peak.webp', kicker: 'Tantangan Harian · 3 Ronde', title: 'Mainkan Tantangan Harian 3 Ronde', description: 'Tiap hari ada rute acak baru lintas 3 negara (Peta Kompas → Dengar Sapaan → Refleks Etika) dengan bonus +45 XP dan runtutan harian.', side: 'bottom', align: 'start' }),
-    makeTourStep({ element: '#qt-atlas-grid', avatar: 'nara-map.webp', kicker: 'Arsip 48 Negara · 7 Mini-Game', title: 'Pilih Kartu Perangko Negara', description: 'Ketuk negara mana saja untuk masuk ke lembar peta jalur posnya. Negara berlabel "Mini-game" punya simulasi etika fisik khas (seperti sumpit Jepang & Qahwa Arab).', side: 'top', align: 'center' }),
+    makeTourStep({ element: '#qt-atlas-grid', avatar: 'nara-map.webp', kicker: 'Arsip 48 Negara · 7 Mini-Game', title: 'Pilih Kartu Perangko Negara', description: 'Ketuk negara mana saja untuk masuk ke peta jalur 10 posnya. Negara berlabel "Mini-game" punya simulasi etika fisik khas (seperti sumpit Jepang & Qahwa Arab).', side: 'top', align: 'center' }),
     makeTourStep({ element: '.qt-index-bar', avatar: 'nara-stamp.webp', kicker: 'Filter Kawasan & Cap Paspor', title: 'Saring Kawasan & Koleksi Stempel', description: 'Saring negara berdasarkan 5 kawasan Asia atau cari kode ISO dan ibu kota di sini. Setiap paspor negara yang tercap otomatis tersimpan ke Meja Ekspedisi.', side: 'bottom', align: 'start' }),
   ]);
 }

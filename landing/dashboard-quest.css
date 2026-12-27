@@ -6666,14 +6666,28 @@ html[data-theme="dark"] .qt-panorama-stage .qt-tree-node--pano.is-selected .qt-t
    UNIFIED TOPOGRAPHIC COUNTRY EXPEDITION MAP (GeoJSON + Elevation + Real Photos)
    ========================================================================= */
 /* =========================================================================
-   ZOOMED-IN HORIZONTAL PHOTO-PANORAMA WORLD + PROGRESSIVE CLOUD FOG-OF-WAR
+   ZOOMED-IN CRISP VECTOR CARTOGRAPHY WORLD + PROGRESSIVE CLOUD FOG-OF-WAR
    ========================================================================= */
 .qt-pan-viewport {
   position: relative;
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  background: #172a22;
+  background: #d7e5e3;
+}
+
+html[data-theme="dark"] .qt-pan-viewport {
+  background: #0c1d1a;
+}
+
+.qt-pan-map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
 }
 
 .qt-pan-scroll {
@@ -6706,57 +6720,128 @@ html[data-theme="dark"] .qt-panorama-stage .qt-tree-node--pano.is-selected .qt-t
   animation: none;
 }
 
-/* Seamless 1080p Real Country Photo Panorama Strip */
-.qt-pan-photo-strip {
+/* Crisp Vector Cartographic Medallions on the Map (no photo collage clutter inside pins) */
+.qt-pan-world .qt-tree-node--pan .qt-node-medal--vector {
+  background: radial-gradient(circle at 35% 28%, #fcf7e8 0%, #efe5cb 100%);
+  border: 2.5px solid #215946;
+  color: #164838;
+  box-shadow: 0 8px 18px rgb(16 42 33 / .24);
+}
+
+.qt-pan-world .qt-tree-node--pan .qt-node-medal--vector .qt-node-icon {
+  position: static;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+
+.qt-pan-world .qt-tree-node--pan .qt-node-medal--vector .qt-node-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.qt-pan-world .qt-tree-node--pan.is-selected .qt-node-medal--vector {
+  background: radial-gradient(circle at 35% 28%, #fff6dd 0%, #f5da98 100%);
+  border-color: #c96b28;
+  color: #6b340a;
+}
+
+.qt-pan-world .qt-tree-node--pan.is-done .qt-node-medal--vector {
+  background: radial-gradient(circle at 35% 28%, #24785b 0%, #154d3a 100%);
+  border-color: #faf4e4;
+  color: #faf4e4;
+}
+
+.qt-pan-world .qt-tree-node--pan.is-locked .qt-node-medal--vector {
+  background: radial-gradient(circle at 35% 28%, #e4dfd2 0%, #d4cec0 100%);
+  border-color: #9ba59f;
+  color: #5f6c66;
+}
+
+html[data-theme="dark"] .qt-pan-world .qt-tree-node--pan .qt-node-medal--vector {
+  background: radial-gradient(circle at 35% 28%, #214538 0%, #142d24 100%);
+  border-color: #65c29a;
+  color: #e6f4ec;
+}
+
+html[data-theme="dark"] .qt-pan-world .qt-tree-node--pan.is-selected .qt-node-medal--vector {
+  background: radial-gradient(circle at 35% 28%, #523b18 0%, #33240d 100%);
+  border-color: #f0b55a;
+  color: #fde8be;
+}
+
+html[data-theme="dark"] .qt-pan-world .qt-tree-node--pan.is-done .qt-node-medal--vector {
+  background: radial-gradient(circle at 35% 28%, #298666 0%, #16553f 100%);
+  border-color: #dff5e8;
+  color: #f4fbf7;
+}
+
+html[data-theme="dark"] .qt-pan-world .qt-tree-node--pan.is-locked .qt-node-medal--vector {
+  background: radial-gradient(circle at 35% 28%, #1d322c 0%, #13221d 100%);
+  border-color: #46665b;
+  color: #82a397;
+}
+
+/* Cartographic Scale Bar + True-North Compass Rose */
+.qt-pan-scale {
   position: absolute;
-  inset: 0;
-  z-index: 1;
+  left: 16px;
+  bottom: 12px;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 11px 5px 8px;
+  border-radius: 999px;
+  background: rgb(250 246 234 / .88);
+  border: 1px solid rgb(156 146 122 / .55);
+  color: #1f3c31;
+  backdrop-filter: blur(8px);
   pointer-events: none;
-  overflow: hidden;
+  opacity: 0;
+  transition: opacity .22s ease;
 }
 
-.qt-pan-photo-panel {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+.qt-pan-scale.is-ready {
+  opacity: 1;
 }
 
-.qt-pan-photo-panel.is-first {
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(90deg, #000 0%, #000 82%, transparent 100%);
+html[data-theme="dark"] .qt-pan-scale {
+  background: rgb(14 33 27 / .86);
+  border-color: rgb(88 138 118 / .45);
+  color: #d6ebe0;
 }
 
-.qt-pan-photo-panel.is-last {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+.qt-pan-north {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .04em;
 }
 
-.qt-pan-photo-panel img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.qt-pan-scale-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.qt-pan-scale-rule i {
   display: block;
-  filter: saturate(1.06) contrast(1.03);
+  height: 5px;
+  width: 72px;
+  border-bottom: 2px solid currentColor;
+  border-left: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
 }
 
-html[data-theme="dark"] .qt-pan-photo-panel img {
-  filter: brightness(.62) contrast(1.12) saturate(.92);
-}
-
-.qt-pan-photo-grade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgb(18 36 28 / .24) 0%, transparent 24%, transparent 72%, rgb(14 30 24 / .42) 100%),
-    linear-gradient(90deg, rgb(16 34 26 / .18) 0%, transparent 6%, transparent 94%, rgb(16 34 26 / .18) 100%);
-}
-
-html[data-theme="dark"] .qt-pan-photo-grade {
-  background:
-    linear-gradient(180deg, rgb(8 20 16 / .46) 0%, rgb(12 28 22 / .12) 30%, rgb(12 28 22 / .18) 70%, rgb(8 18 14 / .62) 100%);
+.qt-pan-scale-rule small {
+  font-size: .7rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* Sweeping Zoomed-In Charcoal Asphalt Highway across 2760px World */
@@ -6880,8 +6965,6 @@ html[data-theme="dark"] .qt-pan-world .qt-tree-node--pan::before {
 .qt-pan-world .qt-tree-node--pan .qt-node-medal {
   width: 60px;
   height: 60px;
-  border: 2.5px solid #faf4e4;
-  box-shadow: 0 10px 22px rgb(8 20 16 / .45);
 }
 
 .qt-pan-world .qt-tree-node--pan.is-root .qt-node-medal {

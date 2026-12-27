@@ -38,6 +38,8 @@ const landingFiles = [
   'quest-daily.mjs',
   'quest-tactile.mjs',
   'quest-scenery.mjs',
+  'quest-art-landmarks.mjs',
+  'quest-country-worlds.mjs',
   'dashboard-language.mjs',
   'dashboard-expedition.mjs',
   'dashboard-tour.mjs',
