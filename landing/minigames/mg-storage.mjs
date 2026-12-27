@@ -1,7 +1,7 @@
 const STORAGE_PREFIX = 'sapa-asia.minigame.v1.';
 
 export const TOTAL_LANTERNS = 10;
-export const TOTAL_ARTIFACTS = 10;
+export const TOTAL_ARTIFACTS = 15;
 
 export const AVATAR_CLOAKS = {
   forest: { label: 'Hijau Hutan', body: 0x1b4336, trim: 0xebad57, scarf: 0xe89d3e },
@@ -9,6 +9,56 @@ export const AVATAR_CLOAKS = {
   crimson: { label: 'Merah Torii', body: 0x8e2a23, trim: 0xf0c97a, scarf: 0xf6eedb },
   indigo: { label: 'Biru Samarkand', body: 0x1c4566, trim: 0xebb558, scarf: 0xd98a3b },
 };
+
+export const AVATAR_CHARACTERS = [
+  { id: 'explorer', label: 'Penjelajah Nusantara', role: 'Pengembara Utama', origin: 'Kota Festival', bio: 'Pengelana tangkas yang lihai melompat, meluncur katapel, dan berenang antar pulau.', file: 'char-player.glb', accent: '#2c6e58' },
+  { id: 'nara', label: 'Nara Pemandu', role: 'Pemandu Pulau Festival', origin: 'Balai Agung', bio: 'Pemandu ramah yang mengenal setiap kisah budaya, sapaan, dan rahasia 48 negara Asia.', file: 'char-nara.glb', accent: '#b8762c' },
+  { id: 'merchant', label: 'Pedagang Rempah', role: 'Penjaga Bazar Asia', origin: 'Bazar Rempah', bio: 'Ahli perdagangan rempah dan mata uang lintas kawasan dari Nusantara hingga Jalur Sutra.', file: 'char-witness-0.glb', accent: '#285a7d' },
+  { id: 'captain', label: 'Nakhoda Pelabuhan', role: 'Pelaut Jalur Sutra', origin: 'Dermaga Tenggara', bio: 'Navigator kapal Phinisi yang hafal arus laut, arah angin monsun, dan rute pelayaran.', file: 'char-witness-1.glb', accent: '#5a4a78' },
+  { id: 'guardian', label: 'Penjaga Gerbang', role: 'Kesatria Gerbang Timur', origin: 'Tanjung Sakura', bio: 'Penjaga kehormatan gerbang Torii yang sigap menjaga ketertiban dan tradisi festival.', file: 'char-witness-2.glb', accent: '#99332b' },
+  { id: 'curator', label: 'Kurator Observasi', role: 'Ahli Peta & Bintang', origin: 'Pulau Observatorium', bio: 'Pengamat langit dan arsiparis peta kuno yang gemar berburu artefak bersejarah.', file: 'char-witness-3.glb', accent: '#3d6b47' },
+];
+
+const LEGACY_TONE_TO_CHAR = {
+  forest: 'explorer',
+  amber: 'nara',
+  crimson: 'guardian',
+  indigo: 'merchant',
+};
+
+export const WEATHER_THEMES = {
+  salju: { id: 'salju', label: 'Salju Mendung', desc: 'Langit mendung berawan dengan salju 3D lembut' },
+  cerah: { id: 'cerah', label: 'Cerah Botani', desc: 'Langit biru cerah hangat tanpa salju' },
+  lampion: { id: 'lampion', label: 'Malam Lampion', desc: 'Langit malam berbintang dengan lampion mengapung' },
+};
+
+export const PHOTO_FILTERS = {
+  normal: { id: 'normal', label: 'Normal', css: 'none' },
+  ghibli: { id: 'ghibli', label: 'Hangat Ghibli', css: 'saturate(1.18) contrast(1.04) sepia(0.14)' },
+  lantern: { id: 'lantern', label: 'Malam Lentera', css: 'contrast(1.12) saturate(1.22) brightness(0.96)' },
+  vintage: { id: 'vintage', label: 'Kartu Pos Arsip', css: 'sepia(0.32) contrast(1.06) brightness(0.98)' },
+};
+
+export const AVATAR_ACCESSORIES = [
+  { id: 'none', label: 'Tanpa Aksesori', hint: 'Penampilan standar penjelajah', unlockCheck: () => true },
+  { id: 'caping', label: 'Caping Nusantara', hint: 'Temukan minimal 5 artefak budaya', unlockCheck: st => (st.foundArtifacts?.length || 0) >= 5 },
+  { id: 'sakura-hat', label: 'Topi Kasa Sakura', hint: 'Selesaikan 1 Upacara Teh di Rumah Teh Sakura', unlockCheck: st => (st.teaCeremonies?.length || 0) >= 1 },
+  { id: 'gold-lantern', label: 'Lentera Pinggang Emas', hint: 'Nyalakan seluruh 10/10 lentera festival', unlockCheck: st => (st.litLanterns?.length || 0) >= TOTAL_LANTERNS },
+  { id: 'kite-glider', label: 'Sayap Glider Layang-Layang', hint: 'Raih kombo minimal 5 Spark di Jalur Utara', unlockCheck: st => (st.sparkBestCombo || 0) >= 5 },
+  { id: 'curator-cape', label: 'Mantel Kurator Sapa Asia', hint: 'Pecahkan minimal 3 kasus detektif', unlockCheck: st => (st.solvedCases?.length || 0) >= 3 },
+];
+
+export function getUnlockedAccessories(state) {
+  const safe = state || createEmptyMinigameState();
+  return AVATAR_ACCESSORIES.filter(item => item.unlockCheck(safe)).map(item => item.id);
+}
+
+export function getTodayDateKey(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
 
 const MEDAL_RANK = { none: 0, bronze: 1, silver: 2, gold: 3 };
 
@@ -69,10 +119,28 @@ export function createEmptyMinigameState() {
     solvedCases: [],
     servedStalls: [],
     shopCurrencies: [],
-    bestScores: { lantern: 0, kitchen: 0, detective: 0, shop: 0, artifacts: 0 },
-    medals: { lantern: 'none', kitchen: 'none', detective: 'none', shop: 'none', artifacts: 'none' },
+    teaCeremonies: [],
+    telescopeSpots: [],
+    courierDeliveries: [],
+    visitedHouses: [],
+    claimedAchievements: [],
+    claimedQuests: [],
+    catapultLaunches: 0,
+    hasSwum: false,
+    satOnChair: false,
+    switchedCharacter: false,
+    trackedQuestId: 'quest-1',
+    sparkBestCombo: 0,
+    lanternBestTime: null,
+    dailyCompleted: {},
+    bestScores: { lantern: 0, kitchen: 0, detective: 0, shop: 0, artifacts: 0, tea: 0 },
+    medals: { lantern: 'none', kitchen: 'none', detective: 'none', shop: 'none', artifacts: 'none', tea: 'none' },
     skyMood: 'pagi',
+    weatherMode: 'salju',
     avatarTone: 'forest',
+    avatarCharacter: 'explorer',
+    equippedAccessory: 'none',
+    photoFilter: 'normal',
     musicEnabled: true,
     musicVolume: 0.5,
     musicTrack: 0,
@@ -100,10 +168,35 @@ export function normalizeMinigameState(raw) {
   if (!raw || typeof raw !== 'object') return base;
   base.litLanterns = uniqueStringList(raw.litLanterns, TOTAL_LANTERNS);
   base.foundArtifacts = uniqueStringList(raw.foundArtifacts, TOTAL_ARTIFACTS);
-  base.toyboxTouched = uniqueStringList(raw.toyboxTouched, 16);
+  base.toyboxTouched = uniqueStringList(raw.toyboxTouched, 24);
   base.solvedCases = uniqueStringList(raw.solvedCases, 48);
-  base.servedStalls = uniqueStringList(raw.servedStalls, 16);
+  base.servedStalls = uniqueStringList(raw.servedStalls, 24);
   base.shopCurrencies = uniqueStringList(raw.shopCurrencies, 48);
+  base.teaCeremonies = uniqueStringList(raw.teaCeremonies, 16);
+  base.telescopeSpots = uniqueStringList(raw.telescopeSpots, 16);
+  base.courierDeliveries = uniqueStringList(raw.courierDeliveries, 16);
+  base.visitedHouses = uniqueStringList(raw.visitedHouses, 16);
+  base.claimedAchievements = uniqueStringList(raw.claimedAchievements, 32);
+  base.claimedQuests = uniqueStringList(raw.claimedQuests, 24);
+  const cat = Number(raw.catapultLaunches);
+  if (Number.isFinite(cat) && cat > 0) base.catapultLaunches = Math.round(cat);
+  if (typeof raw.hasSwum === 'boolean') base.hasSwum = raw.hasSwum;
+  if (typeof raw.satOnChair === 'boolean') base.satOnChair = raw.satOnChair;
+  if (typeof raw.switchedCharacter === 'boolean') base.switchedCharacter = raw.switchedCharacter;
+  if (typeof raw.trackedQuestId === 'string' && raw.trackedQuestId.trim()) {
+    base.trackedQuestId = raw.trackedQuestId.trim().slice(0, 32);
+  }
+  const sbc = Number(raw.sparkBestCombo);
+  if (Number.isFinite(sbc) && sbc > 0) base.sparkBestCombo = Math.round(sbc);
+  const lbt = Number(raw.lanternBestTime);
+  if (Number.isFinite(lbt) && lbt > 1 && lbt < 36000) base.lanternBestTime = Math.round(lbt * 10) / 10;
+  if (raw.dailyCompleted && typeof raw.dailyCompleted === 'object') {
+    const cleanDaily = {};
+    for (const [k, v] of Object.entries(raw.dailyCompleted).slice(-10)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(k)) cleanDaily[k] = uniqueStringList(v, 8);
+    }
+    base.dailyCompleted = cleanDaily;
+  }
   if (raw.bestScores && typeof raw.bestScores === 'object') {
     for (const k of Object.keys(base.bestScores)) {
       const n = Number(raw.bestScores[k]);
@@ -117,7 +210,17 @@ export function normalizeMinigameState(raw) {
     }
   }
   if (['pagi', 'senja', 'malam'].includes(raw.skyMood)) base.skyMood = raw.skyMood;
+  if (Object.hasOwn(WEATHER_THEMES, raw.weatherMode)) base.weatherMode = raw.weatherMode;
   if (Object.hasOwn(AVATAR_CLOAKS, raw.avatarTone)) base.avatarTone = raw.avatarTone;
+  if (AVATAR_CHARACTERS.some(c => c.id === raw.avatarCharacter)) {
+    base.avatarCharacter = raw.avatarCharacter;
+  } else if (raw.avatarTone && LEGACY_TONE_TO_CHAR[raw.avatarTone]) {
+    base.avatarCharacter = LEGACY_TONE_TO_CHAR[raw.avatarTone];
+  }
+  if (AVATAR_ACCESSORIES.some(a => a.id === raw.equippedAccessory)) {
+    base.equippedAccessory = raw.equippedAccessory;
+  }
+  if (Object.hasOwn(PHOTO_FILTERS, raw.photoFilter)) base.photoFilter = raw.photoFilter;
   if (typeof raw.musicEnabled === 'boolean') base.musicEnabled = raw.musicEnabled;
   if (typeof raw.voiceEnabled === 'boolean') base.voiceEnabled = raw.voiceEnabled;
   const mv = Number(raw.musicVolume);
@@ -222,6 +325,16 @@ export function recordMinigameResult(userId, { gameKey, score = 0, ratio = 0, xp
   state.totalXp += Math.max(0, Math.round(Number(xpGain) || 0));
   state.sessionsPlayed += 1;
   return saveMinigameState(userId, state);
+}
+
+export function claimDailyMissionReward(userId, missionId, xpGain = 25, dateKey = getTodayDateKey()) {
+  const state = loadMinigameState(userId);
+  const doneList = Array.isArray(state.dailyCompleted[dateKey]) ? [...state.dailyCompleted[dateKey]] : [];
+  if (doneList.includes(missionId)) return { claimed: false, state };
+  doneList.push(missionId);
+  state.dailyCompleted[dateKey] = doneList;
+  state.totalXp += Math.max(0, Math.round(Number(xpGain) || 0));
+  return { claimed: true, state: saveMinigameState(userId, state) };
 }
 
 export function getMinigameBonusXp(userId) {
