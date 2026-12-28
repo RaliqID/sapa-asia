@@ -68,6 +68,7 @@ const routes = new Map([
   ['/landing/minigames/mg-map-2d.mjs', ['minigames/mg-map-2d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-quests.mjs', ['minigames/mg-quests.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-modals-ext.mjs', ['minigames/mg-modals-ext.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-modals-play.mjs', ['minigames/mg-modals-play.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-character-3d.mjs', ['minigames/mg-character-3d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-world-3d.mjs', ['minigames/mg-world-3d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-music.mjs', ['minigames/mg-music.mjs', 'text/javascript; charset=utf-8']],
@@ -75,6 +76,9 @@ const routes = new Map([
   ['/landing/minigames/mg-voice.mjs', ['minigames/mg-voice.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-games-data.mjs', ['minigames/mg-games-data.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-language.mjs', ['dashboard-language.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/language-courses.mjs', ['language-courses.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/srs-deck.mjs', ['srs-deck.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/passport-card.mjs', ['passport-card.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-expedition.mjs', ['dashboard-expedition.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-tour.mjs', ['dashboard-tour.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/showcase-desk.mjs', ['showcase-desk.mjs', 'text/javascript; charset=utf-8']],
@@ -344,6 +348,22 @@ export async function startPreviewServer({
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
     const pathname = request.url?.split('?', 1)[0];
+    if (pathname === '/api/capabilities') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        response.writeHead(405, { Allow: 'GET, HEAD' }).end();
+        return;
+      }
+      const payload = JSON.stringify({
+        naraStudyAi: Boolean(tokenRouterKey?.trim()),
+        geminiVoice: Boolean(geminiApiKey?.trim()),
+      });
+      response.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Length': Buffer.byteLength(payload),
+      });
+      response.end(request.method === 'HEAD' ? undefined : payload);
+      return;
+    }
     if (pathname === '/api/nara-study') { await naraStudy(request, response); return; }
     if (pathname === '/api/gemini-voice') { await geminiVoice(request, response); return; }
     if (request.method !== 'GET' && request.method !== 'HEAD') { response.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }

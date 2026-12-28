@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three.module.js';
-import { disposeObject3D, loadAnimatedGlbCharacter, spawnGlbProp, spawnWorldGlbScene } from './mg-assets.mjs';
+import { disposeObject3D, loadAnimatedGlbCharacter, spawnGlbProp } from './mg-assets.mjs';
 import {
   createGpuSnowPoints,
   createInstancedClouds,
@@ -849,82 +849,48 @@ function createAnimatedOcean(scene, preset) {
   return { waterMat, waterTex: heightMapTex, update };
 }
 
+function computeTerrainColorAt(vx, vy, vz, ny, pal, out) {
+  const mottling = Math.sin(vx * 0.09) * Math.cos(vz * 0.10) * 0.5 + 0.5;
+  const fine = Math.sin(vx * 0.28 + vz * 0.26) * 0.5 + 0.5;
+  if (vy < -0.45) return out.copy(pal.seabed);
+  if (vy < 0.22) return out.copy(pal.seabed).lerp(pal.wetSand, smoothstep(-0.45, 0.22, vy));
+  if (vy < 0.72) return out.copy(pal.wetSand).lerp(pal.beach, smoothstep(0.22, 0.72, vy));
+  out.copy(pal.meadow).lerp(pal.sunlitGrass, mottling * 0.55);
+  out.lerp(pal.moss, fine * 0.22);
+  if (vy > 2.8) out.lerp(pal.hilltop, smoothstep(2.8, 5.2, vy) * 0.48);
+  const beachMix = 1 - smoothstep(0.72, 1.32, vy);
+  if (beachMix > 0) out.lerp(pal.beach, beachMix);
+  if (ny < 0.92) out.lerp(pal.cliff, smoothstep(0.92, 0.74, ny) * 0.55);
+  const pf = samplePathFactor(vx, vz);
+  if (pf > 0.02) out.lerp(pal.path.clone().lerp(pal.pathDark, fine * 0.35), pf * 0.88);
+  return out;
+}
+
 function createSculptedTerrainGroup(snowUniform = null) {
   const group = new THREE.Group();
   const geo = new THREE.PlaneGeometry(WORLD_SPAN, WORLD_SPAN, 196, 196);
   geo.rotateX(-Math.PI / 2);
   const pos = geo.getAttribute('position');
-
-  for (let i = 0; i < pos.count; i++) {
-    const vx = pos.getX(i);
-    const vz = pos.getZ(i);
-    pos.setY(i, sampleTerrainHeight(vx, vz));
-  }
+  for (let i = 0; i < pos.count; i++) pos.setY(i, sampleTerrainHeight(pos.getX(i), pos.getZ(i)));
   pos.needsUpdate = true;
   geo.computeVertexNormals();
-
   const norm = geo.getAttribute('normal');
   const colors = new Float32Array(pos.count * 3);
-
-  const cSeabed = new THREE.Color(0x4b7f8c);
-  const cWetSand = new THREE.Color(0xcab68b);
-  const cBeach = new THREE.Color(0xe8d7af);
-  const cMeadow = new THREE.Color(0x74ae64);
-  const cSunlitGrass = new THREE.Color(0x8bc26f);
-  const cMoss = new THREE.Color(0x5c9658);
-  const cHilltop = new THREE.Color(0x82b969);
-  const cCliff = new THREE.Color(0x8d8779);
-  const cPath = new THREE.Color(0xdccdb0);
-  const cPathDark = new THREE.Color(0xcab999);
+  const pal = {
+    seabed: new THREE.Color(0x4b7f8c), wetSand: new THREE.Color(0xcab68b), beach: new THREE.Color(0xe8d7af),
+    meadow: new THREE.Color(0x74ae64), sunlitGrass: new THREE.Color(0x8bc26f), moss: new THREE.Color(0x5c9658),
+    hilltop: new THREE.Color(0x82b969), cliff: new THREE.Color(0x8d8779), path: new THREE.Color(0xdccdb0), pathDark: new THREE.Color(0xcab999),
+  };
   const out = new THREE.Color();
-
   for (let i = 0; i < pos.count; i++) {
-    const vx = pos.getX(i);
-    const vy = pos.getY(i);
-    const vz = pos.getZ(i);
-    const ny = norm.getY(i);
-
-    const mottling = Math.sin(vx * 0.09) * Math.cos(vz * 0.10) * 0.5 + 0.5;
-    const fine = Math.sin(vx * 0.28 + vz * 0.26) * 0.5 + 0.5;
-
-    if (vy < -0.45) {
-      out.copy(cSeabed);
-    } else if (vy < 0.22) {
-      out.copy(cSeabed).lerp(cWetSand, smoothstep(-0.45, 0.22, vy));
-    } else if (vy < 0.72) {
-      out.copy(cWetSand).lerp(cBeach, smoothstep(0.22, 0.72, vy));
-    } else {
-      out.copy(cMeadow).lerp(cSunlitGrass, mottling * 0.55);
-      out.lerp(cMoss, fine * 0.22);
-      if (vy > 2.8) out.lerp(cHilltop, smoothstep(2.8, 5.2, vy) * 0.48);
-      const beachMix = 1 - smoothstep(0.72, 1.32, vy);
-      if (beachMix > 0) out.lerp(cBeach, beachMix);
-      if (ny < 0.92) {
-        out.lerp(cCliff, smoothstep(0.92, 0.74, ny) * 0.55);
-      }
-      const pf = samplePathFactor(vx, vz);
-      if (pf > 0.02) {
-        const pathShade = cPath.clone().lerp(cPathDark, fine * 0.35);
-        out.lerp(pathShade, pf * 0.88);
-      }
-    }
-
-    colors[i * 3] = out.r;
-    colors[i * 3 + 1] = out.g;
-    colors[i * 3 + 2] = out.b;
+    computeTerrainColorAt(pos.getX(i), pos.getY(i), pos.getZ(i), norm.getY(i), pal, out);
+    colors[i * 3] = out.r; colors[i * 3 + 1] = out.g; colors[i * 3 + 2] = out.b;
   }
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-  const terrainMat = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    roughness: 0.92,
-    metalness: 0,
-  });
+  const terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
   if (snowUniform) enhanceTerrainMaterial(terrainMat, snowUniform);
   const terrainMesh = new THREE.Mesh(geo, terrainMat);
-  terrainMesh.name = 'Terrain_Archipelago';
-  terrainMesh.receiveShadow = true;
-  terrainMesh.castShadow = false;
+  terrainMesh.name = 'Terrain_Archipelago'; terrainMesh.receiveShadow = true; terrainMesh.castShadow = false;
   group.add(terrainMesh);
 
   const foamRings = [];
@@ -932,9 +898,7 @@ function createSculptedTerrainGroup(snowUniform = null) {
     for (let ringIdx = 0; ringIdx < 2; ringIdx++) {
       const ringMat = new THREE.MeshBasicMaterial({ color: 0xf4fcff, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
       const foam = new THREE.Mesh(new THREE.RingGeometry(0.98, 1.025, 64), ringMat);
-      foam.rotation.x = -Math.PI / 2;
-      foam.scale.set(isl.rx, isl.rz, 1);
-      foam.position.set(isl.x, -0.01 + ringIdx * 0.01, isl.z);
+      foam.rotation.x = -Math.PI / 2; foam.scale.set(isl.rx, isl.rz, 1); foam.position.set(isl.x, -0.01 + ringIdx * 0.01, isl.z);
       group.add(foam);
       foamRings.push({ mesh: foam, mat: ringMat, rx: isl.rx, rz: isl.rz, phase: ringIdx * 0.5 });
     }
@@ -942,85 +906,59 @@ function createSculptedTerrainGroup(snowUniform = null) {
   return { group, foamRings };
 }
 
+function resolveCircleCollider(c, pos, vel) {
+  let dx = pos.x - c.x; let dz = pos.z - c.z;
+  let dist = Math.hypot(dx, dz);
+  if (dist >= c.r) return;
+  if (dist < 0.001) { dx = 0; dz = 1; dist = 1; }
+  const nx = dx / dist; const nz = dz / dist;
+  pos.x = c.x + nx * c.r; pos.z = c.z + nz * c.r;
+  const vn = vel.x * nx + vel.z * nz;
+  if (vn < 0) { vel.x -= vn * nx; vel.z -= vn * nz; }
+}
+
+function resolveBoxCollider(c, pos, vel) {
+  const relX = pos.x - c.x; const relZ = pos.z - c.z;
+  const lx = relX * c.cos - relZ * c.sin;
+  const lz = relX * c.sin + relZ * c.cos;
+  const dx = lx - Math.max(-c.hx, Math.min(c.hx, lx));
+  const dz = lz - Math.max(-c.hz, Math.min(c.hz, lz));
+  const dist = Math.hypot(dx, dz);
+  if (dist >= PLAYER_RADIUS) return;
+  let pushLx = 0; let pushLz = 0;
+  if (dist > 0.0001) {
+    const overlap = PLAYER_RADIUS - dist;
+    pushLx = (dx / dist) * overlap; pushLz = (dz / dist) * overlap;
+  } else {
+    const penX = c.hx - Math.abs(lx); const penZ = c.hz - Math.abs(lz);
+    if (penX < penZ) pushLx = (lx >= 0 ? 1 : -1) * (penX + PLAYER_RADIUS);
+    else pushLz = (lz >= 0 ? 1 : -1) * (penZ + PLAYER_RADIUS);
+  }
+  const wx = pushLx * c.cosInv - pushLz * c.sinInv;
+  const wz = pushLx * c.sinInv + pushLz * c.cosInv;
+  pos.x += wx; pos.z += wz;
+  const plen = Math.hypot(wx, wz) || 1;
+  const nx = wx / plen; const nz = wz / plen;
+  const vn = vel.x * nx + vel.z * nz;
+  if (vn < 0) { vel.x -= vn * nx; vel.z -= vn * nz; }
+}
+
 function createColliderWorld() {
   const colliders = [];
-
-  function addCircle(x, z, r, h) {
-    const topH = h ?? sampleTerrainHeight(x, z) + 4.5;
-    colliders.push({ kind: 'circle', x, z, r: r + PLAYER_RADIUS, h: topH });
-  }
-
-  function addBox(x, z, halfW, halfD, ry = 0, h) {
-    const topH = h ?? sampleTerrainHeight(x, z) + 4.5;
-    colliders.push({
-      kind: 'box',
-      x,
-      z,
-      hx: halfW,
-      hz: halfD,
-      cos: Math.cos(-ry),
-      sin: Math.sin(-ry),
-      cosInv: Math.cos(ry),
-      sinInv: Math.sin(ry),
-      h: topH,
-    });
-  }
-
+  const addCircle = (x, z, r, h) => colliders.push({ kind: 'circle', x, z, r: r + PLAYER_RADIUS, h: h ?? sampleTerrainHeight(x, z) + 4.5 });
+  const addBox = (x, z, halfW, halfD, ry = 0, h) => colliders.push({
+    kind: 'box', x, z, hx: halfW, hz: halfD, cos: Math.cos(-ry), sin: Math.sin(-ry),
+    cosInv: Math.cos(ry), sinInv: Math.sin(ry), h: h ?? sampleTerrainHeight(x, z) + 4.5,
+  });
   function resolve(pos, vel) {
     for (let pass = 0; pass < 2; pass++) {
       for (const c of colliders) {
         if (pos.y >= c.h) continue;
-        if (c.kind === 'circle') {
-          let dx = pos.x - c.x;
-          let dz = pos.z - c.z;
-          let dist = Math.hypot(dx, dz);
-          if (dist < c.r) {
-            if (dist < 0.001) { dx = 0; dz = 1; dist = 1; }
-            const nx = dx / dist;
-            const nz = dz / dist;
-            pos.x = c.x + nx * c.r;
-            pos.z = c.z + nz * c.r;
-            const vn = vel.x * nx + vel.z * nz;
-            if (vn < 0) { vel.x -= vn * nx; vel.z -= vn * nz; }
-          }
-        } else {
-          const relX = pos.x - c.x;
-          const relZ = pos.z - c.z;
-          const lx = relX * c.cos - relZ * c.sin;
-          const lz = relX * c.sin + relZ * c.cos;
-          const clampedX = Math.max(-c.hx, Math.min(c.hx, lx));
-          const clampedZ = Math.max(-c.hz, Math.min(c.hz, lz));
-          const dx = lx - clampedX;
-          const dz = lz - clampedZ;
-          const dist = Math.hypot(dx, dz);
-          if (dist < PLAYER_RADIUS) {
-            let pushLx = 0;
-            let pushLz = 0;
-            if (dist > 0.0001) {
-              const overlap = PLAYER_RADIUS - dist;
-              pushLx = (dx / dist) * overlap;
-              pushLz = (dz / dist) * overlap;
-            } else {
-              const penX = c.hx - Math.abs(lx);
-              const penZ = c.hz - Math.abs(lz);
-              if (penX < penZ) pushLx = (lx >= 0 ? 1 : -1) * (penX + PLAYER_RADIUS);
-              else pushLz = (lz >= 0 ? 1 : -1) * (penZ + PLAYER_RADIUS);
-            }
-            const wx = pushLx * c.cosInv - pushLz * c.sinInv;
-            const wz = pushLx * c.sinInv + pushLz * c.cosInv;
-            pos.x += wx;
-            pos.z += wz;
-            const plen = Math.hypot(wx, wz) || 1;
-            const nx = wx / plen;
-            const nz = wz / plen;
-            const vn = vel.x * nx + vel.z * nz;
-            if (vn < 0) { vel.x -= vn * nx; vel.z -= vn * nz; }
-          }
-        }
+        if (c.kind === 'circle') resolveCircleCollider(c, pos, vel);
+        else resolveBoxCollider(c, pos, vel);
       }
     }
   }
-
   return { addCircle, addBox, resolve };
 }
 
@@ -1062,137 +1000,94 @@ function placeProp(parent, name, { x, z, y = null, yOffset = -0.05, ry = 0, scal
     .catch(() => null);
 }
 
-/* Enterable grand halls with roof cutouts (6 enlarged walk-in houses across 5 islands). */
-function buildEnterableGrandHall(parent, colliders, hall, { windowGlowMats, roofGroups, hearthFlames, spinningWheels }) {
-  const { x, z, width: W, depth: D, doorWidth, floorH } = hall;
-  const isMain = hall.id === 'grand-hall';
-  const wallH = isMain ? 5.6 : 4.8;
-  const wallT = 0.6;
-  const hw = W * 0.5;
-  const hd = D * 0.5;
-  const propPromises = [];
-
-  const grp = new THREE.Group();
-  grp.name = `Hall_${hall.id}`;
-  grp.position.set(x, floorH, z);
-  parent.add(grp);
-
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x9b9282, roughness: 0.9 });
-  const floorMat = new THREE.MeshStandardMaterial({ color: isMain ? 0xb47c48 : 0xc69e63, roughness: 0.72 });
-  const carpetMat = new THREE.MeshStandardMaterial({ color: hall.carpetColor ?? (isMain ? 0x9d2b24 : 0x2b6e56), roughness: 0.85 });
-  const trimGoldMat = new THREE.MeshStandardMaterial({ color: 0xe6b655, roughness: 0.38, metalness: 0.45 });
-  const plasterMat = new THREE.MeshStandardMaterial({ color: 0xf4ead4, roughness: 0.86 });
-  const timberMat = new THREE.MeshStandardMaterial({ color: 0x5c3720, roughness: 0.82 });
-  const pillarRedMat = new THREE.MeshStandardMaterial({ color: 0xa63125, roughness: 0.55 });
-  const roofMat = new THREE.MeshStandardMaterial({ color: hall.roofColor ?? (isMain ? 0x214a3e : 0x8d2d26), roughness: 0.65 });
+function createHallMaterials(hall, isMain, windowGlowMats) {
   const windowMat = new THREE.MeshStandardMaterial({ color: 0xffe49e, emissive: 0xffb347, emissiveIntensity: 0.75, roughness: 0.3 });
   windowGlowMats.push(windowMat);
-
-  // 1. Stone foundation + polished timber interior floor + front porch ramp
-  const foundation = new THREE.Mesh(new THREE.BoxGeometry(W + 1.6, 1.8, D + 1.6), stoneMat);
-  foundation.position.y = -0.82;
-  foundation.receiveShadow = true;
-  grp.add(foundation);
-
-  const floor = new THREE.Mesh(new THREE.BoxGeometry(W - 0.1, 0.2, D - 0.1), floorMat);
-  floor.position.y = 0.05;
-  floor.receiveShadow = true;
-  grp.add(floor);
-
-  const porch = new THREE.Mesh(new THREE.BoxGeometry(doorWidth + 3.0, 0.26, 3.0), stoneMat);
-  porch.position.set(0, -0.02, hd + 1.4);
-  porch.receiveShadow = true;
-  grp.add(porch);
-
-  const carpet = new THREE.Mesh(new THREE.BoxGeometry(doorWidth - 1.0, 0.04, D - 2.6), carpetMat);
-  carpet.position.set(0, 0.16, 0.4);
-  carpet.receiveShadow = true;
-  grp.add(carpet);
-
-  // 2. Solid Perimeter Walls WITH WIDE OPEN FRONT DOORWAY (+Z)
-  const cutoutGrp = new THREE.Group();
-  cutoutGrp.name = `Cutout_${hall.id}`;
-  grp.add(cutoutGrp);
-
-  const addWall = (lx, lz, w, d, h = wallH, mat = plasterMat, targetGrp = grp) => {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-    mesh.position.set(lx, h * 0.5 + 0.12, lz);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    targetGrp.add(mesh);
-    colliders.addBox(x + lx, z + lz, w * 0.5, d * 0.5, 0, floorH + h + 0.5);
+  return {
+    stoneMat: new THREE.MeshStandardMaterial({ color: 0x9b9282, roughness: 0.9 }),
+    floorMat: new THREE.MeshStandardMaterial({ color: isMain ? 0xb47c48 : 0xc69e63, roughness: 0.72 }),
+    carpetMat: new THREE.MeshStandardMaterial({ color: hall.carpetColor ?? (isMain ? 0x9d2b24 : 0x2b6e56), roughness: 0.85 }),
+    trimGoldMat: new THREE.MeshStandardMaterial({ color: 0xe6b655, roughness: 0.38, metalness: 0.45 }),
+    plasterMat: new THREE.MeshStandardMaterial({ color: 0xf4ead4, roughness: 0.86 }),
+    timberMat: new THREE.MeshStandardMaterial({ color: 0x5c3720, roughness: 0.82 }),
+    pillarRedMat: new THREE.MeshStandardMaterial({ color: 0xa63125, roughness: 0.55 }),
+    roofMat: new THREE.MeshStandardMaterial({ color: hall.roofColor ?? (isMain ? 0x214a3e : 0x8d2d26), roughness: 0.65 }),
+    windowMat,
   };
+}
 
-  // Back (-Z), Left (-X), Right (+X)
-  addWall(0, -hd + wallT * 0.5, W, wallT);
-  addWall(-hw + wallT * 0.5, 0, wallT, D);
-  addWall(hw - wallT * 0.5, 0, wallT, D);
+function addHallWallBox(ctx, box) {
+  const { grp, colliders, x, z, floorH, wallH, mats } = ctx;
+  const h = box.h ?? wallH;
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(box.w, h, box.d), box.mat || mats.plasterMat);
+  mesh.position.set(box.lx, h * 0.5 + 0.12, box.lz);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  (box.target || grp).add(mesh);
+  colliders.addBox(x + box.lx, z + box.lz, box.w * 0.5, box.d * 0.5, 0, floorH + h + 0.5);
+}
 
-  // Front wall (+Z) split cleanly around wide open doorway (fades when walking inside!)
-  const sideWallW = (W - doorWidth) * 0.5;
-  addWall(-hw + sideWallW * 0.5, hd - wallT * 0.5, sideWallW, wallT, wallH, plasterMat, cutoutGrp);
-  addWall(hw - sideWallW * 0.5, hd - wallT * 0.5, sideWallW, wallT, wallH, plasterMat, cutoutGrp);
+function buildHallWallsAndPorch(ctx, cutoutGrp) {
+  const { grp, hall, wallH, hw, hd, mats } = ctx;
+  const { width: W, depth: D, doorWidth } = hall;
+  const wallT = 0.6;
+  const base = new THREE.Mesh(new THREE.BoxGeometry(W + 1.6, 1.8, D + 1.6), mats.stoneMat);
+  base.position.y = -0.82; base.receiveShadow = true;
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(W - 0.1, 0.2, D - 0.1), mats.floorMat);
+  floor.position.y = 0.05; floor.receiveShadow = true;
+  const porch = new THREE.Mesh(new THREE.BoxGeometry(doorWidth + 3.0, 0.26, 3.0), mats.stoneMat);
+  porch.position.set(0, -0.02, hd + 1.4); porch.receiveShadow = true;
+  const carpet = new THREE.Mesh(new THREE.BoxGeometry(doorWidth - 1.0, 0.04, D - 2.6), mats.carpetMat);
+  carpet.position.set(0, 0.16, 0.4); carpet.receiveShadow = true;
+  grp.add(base, floor, porch, carpet);
 
-  const lintel = new THREE.Mesh(new THREE.BoxGeometry(doorWidth + 0.9, 0.92, wallT + 0.28), timberMat);
-  lintel.position.set(0, wallH - 0.36, hd - wallT * 0.5);
-  lintel.castShadow = true;
+  addHallWallBox(ctx, { lx: 0, lz: -hd + wallT * 0.5, w: W, d: wallT });
+  addHallWallBox(ctx, { lx: -hw + wallT * 0.5, lz: 0, w: wallT, d: D });
+  addHallWallBox(ctx, { lx: hw - wallT * 0.5, lz: 0, w: wallT, d: D });
+  const sideW = (W - doorWidth) * 0.5;
+  addHallWallBox(ctx, { lx: -hw + sideW * 0.5, lz: hd - wallT * 0.5, w: sideW, d: wallT, target: cutoutGrp });
+  addHallWallBox(ctx, { lx: hw - sideW * 0.5, lz: hd - wallT * 0.5, w: sideW, d: wallT, target: cutoutGrp });
+  const lintel = new THREE.Mesh(new THREE.BoxGeometry(doorWidth + 0.9, 0.92, wallT + 0.28), mats.timberMat);
+  lintel.position.set(0, wallH - 0.36, hd - wallT * 0.5); lintel.castShadow = true;
   cutoutGrp.add(lintel);
 
   for (const s of [-1, 1]) {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, wallH + 0.2, 12), pillarRedMat);
-    col.position.set(s * (doorWidth * 0.5 + 0.14), wallH * 0.5 + 0.1, hd + 0.2);
-    col.castShadow = true;
-    cutoutGrp.add(col);
-
-    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.58, 0.46), windowMat);
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, wallH + 0.2, 12), mats.pillarRedMat);
+    col.position.set(s * (doorWidth * 0.5 + 0.14), wallH * 0.5 + 0.1, hd + 0.2); col.castShadow = true;
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.58, 0.46), mats.windowMat);
     lamp.position.set(s * (doorWidth * 0.5 + 0.14), 3.45, hd + 0.95);
-    cutoutGrp.add(lamp);
-  }
-
-  for (const sx of [-1, 1]) {
+    cutoutGrp.add(col, lamp);
     for (const sz of [-1, 1]) {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.74, wallH + 0.24, 0.74), timberMat);
-      post.position.set(sx * (hw - 0.16), wallH * 0.5 + 0.1, sz * (hd - 0.16));
-      post.castShadow = true;
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.74, wallH + 0.24, 0.74), mats.timberMat);
+      post.position.set(s * (hw - 0.16), wallH * 0.5 + 0.1, sz * (hd - 0.16)); post.castShadow = true;
       grp.add(post);
     }
     for (const wz of [-D * 0.24, D * 0.24]) {
-      const pane = new THREE.Mesh(new THREE.BoxGeometry(wallT + 0.16, 2.0, 2.5), windowMat);
-      pane.position.set(sx * (hw - wallT * 0.5), 2.6, wz);
-      grp.add(pane);
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(wallT + 0.16, 2.0, 2.5), mats.windowMat);
+      pane.position.set(s * (hw - wallT * 0.5), 2.6, wz); grp.add(pane);
     }
   }
+}
 
-  // 3. GRAND INTERIOR FURNISHINGS (Stone Hearth + Table + Themed Interior Props)
+function buildHallInteriorProps(ctx, isMain, hearthFlames) {
+  const { grp, colliders, x, z, floorH, wallH, hw, hd, mats, propPromises } = ctx;
   const hearth = new THREE.Group();
   hearth.position.set(0, 0.14, -hd + 1.55);
-  const chimney = new THREE.Mesh(new THREE.BoxGeometry(4.0, wallH + 2.8, 1.7), stoneMat);
-  chimney.position.y = (wallH + 2.8) * 0.5;
-  const mantel = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.36, 2.0), timberMat);
-  mantel.position.y = 2.6;
-  const firebox = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.85, 0.85), new THREE.MeshStandardMaterial({ color: 0x261a14, roughness: 0.95 }));
-  firebox.position.set(0, 0.98, 0.58);
-  const flameMat = new THREE.MeshStandardMaterial({ color: 0xffd26a, emissive: 0xff6e1a, emissiveIntensity: 2.3, roughness: 0.2 });
-  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.32, 7), flameMat);
+  const chimney = new THREE.Mesh(new THREE.BoxGeometry(4.0, wallH + 2.8, 1.7), mats.stoneMat); chimney.position.y = (wallH + 2.8) * 0.5;
+  const mantel = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.36, 2.0), mats.timberMat); mantel.position.y = 2.6;
+  const firebox = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.85, 0.85), new THREE.MeshStandardMaterial({ color: 0x261a14, roughness: 0.95 })); firebox.position.set(0, 0.98, 0.58);
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.32, 7), new THREE.MeshStandardMaterial({ color: 0xffd26a, emissive: 0xff6e1a, emissiveIntensity: 2.3, roughness: 0.2 }));
   flame.position.set(0, 0.82, 0.68);
-  hearth.add(chimney, mantel, firebox, flame);
-  grp.add(hearth);
+  hearth.add(chimney, mantel, firebox, flame); grp.add(hearth);
   hearthFlames.push({ flame, light: null, x, y: floorH + 1.5, z: z - hd + 3.0, phase: x * 0.1 });
   colliders.addBox(x, z - hd + 1.55, 2.05, 1.0, 0, floorH + 3.2);
 
-  // Central Interior Table
-  const tableW = isMain ? 4.8 : 3.8;
-  const tableD = isMain ? 2.8 : 2.4;
-  const tableTop = new THREE.Mesh(new THREE.BoxGeometry(tableW, 0.24, tableD), timberMat);
-  tableTop.position.set(0, 1.06, 0.2);
-  tableTop.castShadow = true;
-  tableTop.receiveShadow = true;
-  grp.add(tableTop);
+  const tableW = isMain ? 4.8 : 3.8; const tableD = isMain ? 2.8 : 2.4;
+  const tableTop = new THREE.Mesh(new THREE.BoxGeometry(tableW, 0.24, tableD), mats.timberMat);
+  tableTop.position.set(0, 1.06, 0.2); tableTop.castShadow = true; tableTop.receiveShadow = true; grp.add(tableTop);
   for (const lx of [-tableW * 0.42, tableW * 0.42]) {
     for (const lz of [-tableD * 0.38, tableD * 0.38]) {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.0, 0.26), timberMat);
-      leg.position.set(lx, 0.54, 0.2 + lz);
-      grp.add(leg);
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.0, 0.26), mats.timberMat);
+      leg.position.set(lx, 0.54, 0.2 + lz); grp.add(leg);
     }
   }
   colliders.addBox(x, z + 0.2, tableW * 0.5, tableD * 0.5, 0, floorH + 1.5);
@@ -1200,422 +1095,235 @@ function buildEnterableGrandHall(parent, colliders, hall, { windowGlowMats, roof
   if (isMain) {
     const mapPlate = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.08, 2.0), new THREE.MeshStandardMaterial({ color: 0x1c4a3b, roughness: 0.5 }));
     mapPlate.position.set(0, 1.22, 0.2);
-    const compassOrb = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), trimGoldMat);
-    compassOrb.position.set(0, 1.72, 0.2);
-    grp.add(mapPlate, compassOrb);
+    const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), mats.trimGoldMat); orb.position.set(0, 1.72, 0.2);
+    grp.add(mapPlate, orb);
     for (const sx of [-1, 1]) {
-      propPromises.push(spawnGlbProp('crate.glb', { targetHeight: 1.1 }).then(c => {
-        c.position.set(sx * (hw - 2.4), 0.14, -hd + 2.6);
-        grp.add(c);
-      }));
-      propPromises.push(spawnGlbProp('barrel.glb', { targetHeight: 1.05 }).then(b => {
-        b.position.set(sx * (hw - 4.0), 0.14, -hd + 2.4);
-        grp.add(b);
-      }));
+      propPromises.push(spawnGlbProp('crate.glb', { targetHeight: 1.1 }).then(c => { c.position.set(sx * (hw - 2.4), 0.14, -hd + 2.6); grp.add(c); }));
+      propPromises.push(spawnGlbProp('barrel.glb', { targetHeight: 1.05 }).then(b => { b.position.set(sx * (hw - 4.0), 0.14, -hd + 2.4); grp.add(b); }));
     }
   } else {
     propPromises.push(spawnGlbProp('cup-tea.glb', { targetHeight: 0.36 }).then(m => { m.position.set(-0.9, 1.18, 0.2); grp.add(m); }));
     propPromises.push(spawnGlbProp('cup-tea.glb', { targetHeight: 0.36 }).then(m => { m.position.set(0.9, 1.18, 0.2); grp.add(m); }));
     propPromises.push(spawnGlbProp('bowl-soup.glb', { targetHeight: 0.46 }).then(m => { m.position.set(0, 1.18, 0.2); grp.add(m); }));
-    for (const sx of [-1, 1]) {
-      propPromises.push(spawnGlbProp('crate.glb', { targetHeight: 1.0 }).then(c => {
-        c.position.set(sx * (hw - 2.4), 0.14, -hd + 2.4);
-        grp.add(c);
-      }));
-    }
+    for (const sx of [-1, 1]) propPromises.push(spawnGlbProp('crate.glb', { targetHeight: 1.0 }).then(c => { c.position.set(sx * (hw - 2.4), 0.14, -hd + 2.4); grp.add(c); }));
   }
+  return flame;
+}
 
-  // 4. GRAND DOUBLE-TIER ROOF GROUP (Fades cleanly together with front wall when inside!)
-  const roofLower = new THREE.Mesh(new THREE.ConeGeometry(Math.max(W, D) * 0.78, 3.0, 4), roofMat);
-  roofLower.rotation.y = Math.PI / 4;
-  roofLower.scale.set(W / Math.max(W, D) * 1.12, 1, D / Math.max(W, D) * 1.12);
-  roofLower.position.y = wallH + 1.55;
-  roofLower.castShadow = true;
-
-  const roofUpper = new THREE.Mesh(new THREE.ConeGeometry(Math.max(W, D) * 0.45, 2.1, 4), roofMat);
-  roofUpper.rotation.y = Math.PI / 4;
-  roofUpper.scale.set(W / Math.max(W, D) * 1.12, 1, D / Math.max(W, D) * 1.12);
-  roofUpper.position.y = wallH + 3.45;
-  roofUpper.castShadow = true;
-
-  const ridgeBeam = new THREE.Mesh(new THREE.BoxGeometry(W * 0.44, 0.28, 0.38), trimGoldMat);
-  ridgeBeam.position.y = wallH + 4.48;
-
-  const signBoard = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.92, 0.24), trimGoldMat);
-  signBoard.position.set(0, wallH + 0.28, hd + 0.36);
-
+function buildHallRoofGroup(ctx, cutoutGrp, spinningWheels) {
+  const { grp, hall, wallH, hd, mats } = ctx;
+  const { width: W, depth: D } = hall;
+  const roofLower = new THREE.Mesh(new THREE.ConeGeometry(Math.max(W, D) * 0.78, 3.0, 4), mats.roofMat);
+  roofLower.rotation.y = Math.PI / 4; roofLower.scale.set(W / Math.max(W, D) * 1.12, 1, D / Math.max(W, D) * 1.12);
+  roofLower.position.y = wallH + 1.55; roofLower.castShadow = true;
+  const roofUpper = new THREE.Mesh(new THREE.ConeGeometry(Math.max(W, D) * 0.45, 2.1, 4), mats.roofMat);
+  roofUpper.rotation.y = Math.PI / 4; roofUpper.scale.set(W / Math.max(W, D) * 1.12, 1, D / Math.max(W, D) * 1.12);
+  roofUpper.position.y = wallH + 3.45; roofUpper.castShadow = true;
+  const ridgeBeam = new THREE.Mesh(new THREE.BoxGeometry(W * 0.44, 0.28, 0.38), mats.trimGoldMat); ridgeBeam.position.y = wallH + 4.48;
+  const signBoard = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.92, 0.24), mats.trimGoldMat); signBoard.position.set(0, wallH + 0.28, hd + 0.36);
   cutoutGrp.add(roofLower, roofUpper, ridgeBeam, signBoard);
-
   if (hall.withDome) {
-    const dome = new THREE.Mesh(
-      new THREE.SphereGeometry(3.4, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55),
-      trimGoldMat,
-    );
-    dome.position.set(0, wallH + 4.3, 0);
-    cutoutGrp.add(dome);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(3.4, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), mats.trimGoldMat);
+    dome.position.set(0, wallH + 4.3, 0); cutoutGrp.add(dome);
   }
-
   if (hall.withWindmill && spinningWheels) {
-    const millPivot = new THREE.Group();
-    millPivot.name = `building_windmill_top_fan_${hall.id}`;
-    millPivot.position.set(0, wallH + 3.2, hd + 0.9);
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.6, 10), timberMat);
-    hub.rotation.x = Math.PI / 2;
-    millPivot.add(hub);
+    const millPivot = new THREE.Group(); millPivot.name = `building_windmill_top_fan_${hall.id}`; millPivot.position.set(0, wallH + 3.2, hd + 0.9);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.6, 10), mats.timberMat); hub.rotation.x = Math.PI / 2; millPivot.add(hub);
     const sailMat = new THREE.MeshStandardMaterial({ color: 0xf4e8ce, roughness: 0.78 });
     for (let i = 0; i < 4; i++) {
-      const arm = new THREE.Group();
-      arm.rotation.z = (i * Math.PI) / 2;
-      const spar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 4.6, 0.14), timberMat);
-      spar.position.y = 2.3;
-      const cloth = new THREE.Mesh(new THREE.BoxGeometry(1.15, 3.6, 0.06), sailMat);
-      cloth.position.set(0.55, 2.5, 0.04);
-      arm.add(spar, cloth);
-      millPivot.add(arm);
+      const arm = new THREE.Group(); arm.rotation.z = (i * Math.PI) / 2;
+      const spar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 4.6, 0.14), mats.timberMat); spar.position.y = 2.3;
+      const cloth = new THREE.Mesh(new THREE.BoxGeometry(1.15, 3.6, 0.06), sailMat); cloth.position.set(0.55, 2.5, 0.04);
+      arm.add(spar, cloth); millPivot.add(arm);
     }
-    grp.add(millPivot);
-    spinningWheels.push({ pivot: millPivot, axis: 'z', speed: 0.85 });
+    grp.add(millPivot); spinningWheels.push({ pivot: millPivot, axis: 'z', speed: 0.85 });
   }
+}
 
+/* Enterable grand halls with roof cutouts (6 enlarged walk-in houses across 5 islands). */
+function buildEnterableGrandHall(parent, colliders, hall, { windowGlowMats, roofGroups, hearthFlames, spinningWheels }) {
+  const { x, z, width: W, depth: D, floorH } = hall;
+  const isMain = hall.id === 'grand-hall';
+  const grp = new THREE.Group(); grp.name = `Hall_${hall.id}`; grp.position.set(x, floorH, z); parent.add(grp);
+  const cutoutGrp = new THREE.Group(); cutoutGrp.name = `Cutout_${hall.id}`; grp.add(cutoutGrp);
+  const ctx = {
+    grp, colliders, hall, x, z, floorH, wallH: isMain ? 5.6 : 4.8, hw: W * 0.5, hd: D * 0.5,
+    mats: createHallMaterials(hall, isMain, windowGlowMats), propPromises: [],
+  };
+  buildHallWallsAndPorch(ctx, cutoutGrp);
+  const flame = buildHallInteriorProps(ctx, isMain, hearthFlames);
+  buildHallRoofGroup(ctx, cutoutGrp, spinningWheels);
   prepareCutoutGroup(cutoutGrp);
   roofGroups.push({ hall, roofGrp: cutoutGrp, opacity: 1 });
-
   return {
-    id: `interior-${hall.id}`,
-    kind: hall.interactKind || 'toybox',
-    hallId: hall.id,
-    label: hall.interactLabel || `Meja ${hall.name}`,
-    x,
-    z: z + 0.2,
-    y: floorH + 0.16,
-    radius: 4.4,
-    group: grp,
-    animMesh: flame,
-    pulse: 0,
-    ready: Promise.allSettled(propPromises),
+    id: `interior-${hall.id}`, kind: hall.interactKind || 'toybox', hallId: hall.id,
+    label: hall.interactLabel || `Meja ${hall.name}`, x, z: z + 0.2, y: floorH + 0.16, radius: 4.4,
+    group: grp, animMesh: flame, pulse: 0, ready: Promise.allSettled(ctx.propPromises),
   };
 }
 
-function buildFestivalBridge(parent, colliders, br, windowGlowMats) {
-  const dx = br.x2 - br.x1;
-  const dz = br.z2 - br.z1;
-  const len = Math.hypot(dx, dz) || 1;
-  const ux = dx / len;
-  const uz = dz / len;
-  const midX = (br.x1 + br.x2) * 0.5;
-  const midZ = (br.z1 + br.z2) * 0.5;
-  const ry = -Math.atan2(dz, dx);
-  const width = br.halfW * 2;
-  const { yA, yB } = getBridgeEndpoints(br);
-
-  const bridgeGrp = new THREE.Group();
-  bridgeGrp.position.set(midX, 0, midZ);
-  bridgeGrp.rotation.y = ry;
-
-  const deckLight = new THREE.MeshStandardMaterial({ color: 0xbd8552, roughness: 0.8 });
-  const deckDark = new THREE.MeshStandardMaterial({ color: 0xa97241, roughness: 0.84 });
-  const beamMat = new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.85 });
-  const railMat = new THREE.MeshStandardMaterial({ color: 0xb63928, roughness: 0.58 });
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0xb3ac9c, roughness: 0.9 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xe8b75a, roughness: 0.32, metalness: 0.65 });
-  const lampMat = new THREE.MeshStandardMaterial({ color: 0xfff0be, emissive: 0xffb84d, emissiveIntensity: 1.3, roughness: 0.3 });
-  windowGlowMats.push(lampMat);
-
-  const archY = t => yA + (yB - yA) * t + Math.sin(t * Math.PI) * br.arch;
-  const archSlope = t => Math.atan2(((yB - yA) + Math.cos(t * Math.PI) * Math.PI * br.arch) / len, 1);
-
+function buildBridgeDeckAndAbutments(bridgeGrp, spec, mats) {
+  const { len, width, yA, yB, archY, archSlope } = spec;
   const plankCount = Math.max(30, Math.round(len / 1.8));
-  const plankStep = len / plankCount;
-  const plankGeo = new THREE.BoxGeometry(plankStep * 1.08, 0.2, width - 0.16);
+  const plankGeo = new THREE.BoxGeometry((len / plankCount) * 1.08, 0.2, width - 0.16);
   for (let i = 0; i < plankCount; i++) {
     const t = (i + 0.5) / plankCount;
-    const lx = (t - 0.5) * len;
-    const plank = new THREE.Mesh(plankGeo, i % 2 === 0 ? deckLight : deckDark);
-    plank.position.set(lx, archY(t), 0);
-    plank.rotation.z = archSlope(t);
-    plank.castShadow = true;
-    plank.receiveShadow = true;
-    bridgeGrp.add(plank);
+    const plank = new THREE.Mesh(plankGeo, i % 2 === 0 ? mats.deckLight : mats.deckDark);
+    plank.position.set((t - 0.5) * len, archY(t), 0); plank.rotation.z = archSlope(t);
+    plank.castShadow = true; plank.receiveShadow = true; bridgeGrp.add(plank);
   }
-
   const abutGeo = new THREE.BoxGeometry(1.8, 2.4, width + 0.6);
   for (const [dir, endY] of [[-1, yA], [1, yB]]) {
-    const abut = new THREE.Mesh(abutGeo, stoneMat);
+    const abut = new THREE.Mesh(abutGeo, mats.stoneMat);
     abut.position.set(dir * (len * 0.5 + 0.3), endY - 1.1, 0);
-    abut.receiveShadow = true;
-    abut.castShadow = true;
-    bridgeGrp.add(abut);
-  }
-
-  const segCount = 14;
-  const pilingGeo = new THREE.CylinderGeometry(0.22, 0.28, 4.8, 8);
-  for (const side of [-1, 1]) {
-    const sz = side * (br.halfW - 0.12);
-    for (let i = 0; i < segCount; i++) {
-      const t0 = i / segCount;
-      const t1 = (i + 1) / segCount;
-      const x0 = (t0 - 0.5) * len;
-      const y0 = archY(t0);
-      const x1 = (t1 - 0.5) * len;
-      const y1 = archY(t1);
-      const segLen = Math.hypot(x1 - x0, y1 - y0) + 0.05;
-      const angle = Math.atan2(y1 - y0, x1 - x0);
-
-      const stringer = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.34, 0.24), beamMat);
-      stringer.position.set((x0 + x1) * 0.5, (y0 + y1) * 0.5 - 0.1, sz);
-      stringer.rotation.z = angle;
-      stringer.castShadow = true;
-      bridgeGrp.add(stringer);
-
-      const topRail = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.16, 0.16), railMat);
-      topRail.position.set((x0 + x1) * 0.5, (y0 + y1) * 0.5 + 1.02, sz);
-      topRail.rotation.z = angle;
-      topRail.castShadow = true;
-      bridgeGrp.add(topRail);
-
-      const midRail = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.09, 0.11), beamMat);
-      midRail.position.set((x0 + x1) * 0.5, (y0 + y1) * 0.5 + 0.55, sz);
-      midRail.rotation.z = angle;
-      bridgeGrp.add(midRail);
-    }
-
-    const postCount = 10;
-    for (let i = 0; i <= postCount; i++) {
-      const t = i / postCount;
-      const lx = (t - 0.5) * len;
-      const ly = archY(t);
-      const isEnd = i === 0 || i === postCount || i === postCount / 2;
-      const postH = isEnd ? 1.52 : 1.12;
-      const post = new THREE.Mesh(
-        new THREE.BoxGeometry(isEnd ? 0.24 : 0.15, postH, isEnd ? 0.24 : 0.15),
-        isEnd ? railMat : beamMat,
-      );
-      post.position.set(lx, ly + postH * 0.5 - 0.04, sz);
-      post.castShadow = true;
-      bridgeGrp.add(post);
-
-      const cap = new THREE.Mesh(new THREE.BoxGeometry(isEnd ? 0.3 : 0.2, 0.08, isEnd ? 0.3 : 0.2), brassMat);
-      cap.position.set(lx, ly + postH - 0.02, sz);
-      bridgeGrp.add(cap);
-
-      if (isEnd) {
-        const orb = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.3, 0.24), lampMat);
-        orb.position.set(lx, ly + postH + 0.18, sz);
-        const roof = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.18, 4), beamMat);
-        roof.rotation.y = Math.PI / 4;
-        roof.position.set(lx, ly + postH + 0.4, sz);
-        bridgeGrp.add(orb, roof);
-      }
-    }
-
-    for (const pt of [0.2, 0.42, 0.58, 0.8]) {
-      const lx = (pt - 0.5) * len;
-      const piling = new THREE.Mesh(pilingGeo, beamMat);
-      piling.position.set(lx, archY(pt) - 2.3, sz * 0.92);
-      bridgeGrp.add(piling);
-    }
-  }
-
-  parent.add(bridgeGrp);
-
-  const railOffset = br.halfW + 0.16;
-  const maxBridgeH = Math.max(yA, yB) + br.arch + 1.6;
-  const px = -uz;
-  const pz = ux;
-  const boxRy = -ry;
-  for (const side of [-1, 1]) {
-    colliders.addBox(
-      midX + px * side * railOffset,
-      midZ + pz * side * railOffset,
-      len * 0.48,
-      0.18,
-      boxRy,
-      maxBridgeH,
-    );
+    abut.receiveShadow = true; abut.castShadow = true; bridgeGrp.add(abut);
   }
 }
 
-function populateBigVillage(parent, colliders, spinningWheels, windowGlowMats, roofGroups, hearthFlames) {
-  const g = new THREE.Group();
-  g.name = 'Archipelago_Structures';
-  parent.add(g);
-  const propPromises = [];
-
-  // 1. 4 DIAGONAL ARCHED BRIDGES CONNECTING THE 5 CRESCENT ISLANDS
-  for (const br of BRIDGES) {
-    buildFestivalBridge(g, colliders, br, windowGlowMats);
+function buildBridgeSideRails(bridgeGrp, spec, mats) {
+  const { len, halfW, archY } = spec;
+  const pilingGeo = new THREE.CylinderGeometry(0.22, 0.28, 4.8, 8);
+  for (const side of [-1, 1]) {
+    const sz = side * (halfW - 0.12);
+    for (let i = 0; i < 14; i++) {
+      const x0 = (i / 14 - 0.5) * len; const y0 = archY(i / 14);
+      const x1 = ((i + 1) / 14 - 0.5) * len; const y1 = archY((i + 1) / 14);
+      const segLen = Math.hypot(x1 - x0, y1 - y0) + 0.05; const ang = Math.atan2(y1 - y0, x1 - x0);
+      const str = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.34, 0.24), mats.beamMat);
+      str.position.set((x0 + x1) * 0.5, (y0 + y1) * 0.5 - 0.1, sz); str.rotation.z = ang; str.castShadow = true;
+      const top = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.16, 0.16), mats.railMat);
+      top.position.set((x0 + x1) * 0.5, (y0 + y1) * 0.5 + 1.02, sz); top.rotation.z = ang; top.castShadow = true;
+      const mid = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.09, 0.11), mats.beamMat);
+      mid.position.set((x0 + x1) * 0.5, (y0 + y1) * 0.5 + 0.55, sz); mid.rotation.z = ang;
+      bridgeGrp.add(str, top, mid);
+    }
+    for (let i = 0; i <= 10; i++) {
+      const t = i / 10; const lx = (t - 0.5) * len; const ly = archY(t);
+      const isEnd = i === 0 || i === 10 || i === 5; const postH = isEnd ? 1.52 : 1.12;
+      const post = new THREE.Mesh(new THREE.BoxGeometry(isEnd ? 0.24 : 0.15, postH, isEnd ? 0.24 : 0.15), isEnd ? mats.railMat : mats.beamMat);
+      post.position.set(lx, ly + postH * 0.5 - 0.04, sz); post.castShadow = true;
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(isEnd ? 0.3 : 0.2, 0.08, isEnd ? 0.3 : 0.2), mats.brassMat);
+      cap.position.set(lx, ly + postH - 0.02, sz); bridgeGrp.add(post, cap);
+      if (isEnd) {
+        const orb = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.3, 0.24), mats.lampMat); orb.position.set(lx, ly + postH + 0.18, sz);
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.18, 4), mats.beamMat); roof.rotation.y = Math.PI / 4; roof.position.set(lx, ly + postH + 0.4, sz);
+        bridgeGrp.add(orb, roof);
+      }
+    }
+    for (const pt of [0.2, 0.42, 0.58, 0.8]) {
+      const p = new THREE.Mesh(pilingGeo, mats.beamMat); p.position.set((pt - 0.5) * len, archY(pt) - 2.3, sz * 0.92); bridgeGrp.add(p);
+    }
   }
+}
 
-  // 2. ALL 6 ENLARGED WALK-IN HOUSES (ZERO CLOSED COTTAGES!)
-  const hallInteractables = GRAND_HALLS.map(h =>
-    buildEnterableGrandHall(g, colliders, h, { windowGlowMats, roofGroups, hearthFlames, spinningWheels }),
-  );
-  hallInteractables.forEach(h => { if (h.ready) propPromises.push(h.ready); });
-
-  // 3. SOUTHEAST PIER LEADING TO MOORED PHINISI SAILING SHIP (116, 200)
-  for (let i = 0; i < 6; i++) {
-    propPromises.push(placeProp(g, 'planks.glb', {
-      x: 132 - i * 3.0,
-      z: 196 + i * 0.6,
-      y: 1.48,
-      ry: -0.2,
-      scale: 3.1,
-      cast: false,
-      receive: true,
-    }));
+function buildFestivalBridge(parent, colliders, br, windowGlowMats) {
+  const dx = br.x2 - br.x1; const dz = br.z2 - br.z1; const len = Math.hypot(dx, dz) || 1;
+  const ry = -Math.atan2(dz, dx); const { yA, yB } = getBridgeEndpoints(br);
+  const bridgeGrp = new THREE.Group(); bridgeGrp.position.set((br.x1 + br.x2) * 0.5, 0, (br.z1 + br.z2) * 0.5); bridgeGrp.rotation.y = ry;
+  const lampMat = new THREE.MeshStandardMaterial({ color: 0xfff0be, emissive: 0xffb84d, emissiveIntensity: 1.3, roughness: 0.3 });
+  windowGlowMats.push(lampMat);
+  const mats = {
+    deckLight: new THREE.MeshStandardMaterial({ color: 0xbd8552, roughness: 0.8 }),
+    deckDark: new THREE.MeshStandardMaterial({ color: 0xa97241, roughness: 0.84 }),
+    beamMat: new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.85 }),
+    railMat: new THREE.MeshStandardMaterial({ color: 0xb63928, roughness: 0.58 }),
+    stoneMat: new THREE.MeshStandardMaterial({ color: 0xb3ac9c, roughness: 0.9 }),
+    brassMat: new THREE.MeshStandardMaterial({ color: 0xe8b75a, roughness: 0.32, metalness: 0.65 }),
+    lampMat,
+  };
+  const archY = t => yA + (yB - yA) * t + Math.sin(t * Math.PI) * br.arch;
+  const archSlope = t => Math.atan2(((yB - yA) + Math.cos(t * Math.PI) * Math.PI * br.arch) / len, 1);
+  const spec = { len, width: br.halfW * 2, halfW: br.halfW, yA, yB, archY, archSlope };
+  buildBridgeDeckAndAbutments(bridgeGrp, spec, mats);
+  buildBridgeSideRails(bridgeGrp, spec, mats);
+  parent.add(bridgeGrp);
+  const railOffset = br.halfW + 0.16; const maxH = Math.max(yA, yB) + br.arch + 1.6;
+  const px = -dz / len; const pz = dx / len;
+  for (const side of [-1, 1]) {
+    colliders.addBox((br.x1 + br.x2) * 0.5 + px * side * railOffset, (br.z1 + br.z2) * 0.5 + pz * side * railOffset, len * 0.48, 0.18, -ry, maxH);
   }
+}
 
-  // 4. CENTRAL PLAZA FOUNTAIN AT (0, 32) + FESTIVAL BANNERS
-  const plazaX = 0;
-  const plazaZ = 32;
-  const centerY = sampleTerrainHeight(plazaX, plazaZ);
-  const plazaRing = new THREE.Mesh(
-    new THREE.RingGeometry(3.2, 11.5, 44),
-    new THREE.MeshStandardMaterial({ color: 0xd9cbb0, roughness: 0.9 }),
-  );
-  plazaRing.rotation.x = -Math.PI / 2;
-  plazaRing.position.set(plazaX, centerY + 0.03, plazaZ);
-  plazaRing.receiveShadow = true;
-  g.add(plazaRing);
+const VILLAGE_BANNER_SPOTS = [
+  ['banner-red.glb', 11, 21, Math.PI / 4], ['banner-green.glb', -11, 21, -Math.PI / 4],
+  ['banner-red.glb', 11, 43, -Math.PI / 4], ['banner-green.glb', -11, 43, Math.PI / 4],
+  ['banner-red.glb', 9, -4, 0], ['banner-green.glb', -9, -4, 0],
+  ['banner-red.glb', 158, -58, -0.5], ['banner-green.glb', -84, -142, 0.4],
+  ['banner-red.glb', -172, 30, 0.5], ['banner-green.glb', 132, 154, -0.4],
+];
+const VILLAGE_MARKET_PROPS = [
+  ['cart-high.glb', 42, 30, -0.5, 1.9, 1.1, 0.8], ['cart.glb', -54, 34, 0.4, 1.65, 1.0, 0.75],
+  ['cart-high.glb', 148, 174, -0.3, 1.9, 1.1, 0.8], ['crate.glb', -48, 18, 0.3, 1.1, 0.6, 0.6],
+  ['barrel.glb', -50, 19.5, 0, 1.05, 0.5, 0.5], ['crate.glb', 150, 188, -0.3, 1.1, 0.6, 0.6],
+  ['barrel.glb', 152, 186, 0, 1.05, 0.5, 0.5],
+];
+const VILLAGE_TREES = [
+  ['tree-high-round.glb', 36, -34, 7.0, 0xf2a5b6, 0.5], ['tree-high-round.glb', 68, -28, 6.8, 0xf2a5b6, 0.5],
+  ['tree-high.glb', 88, 16, 7.2], ['tree.glb', 82, 54, 6.2], ['tree-high.glb', 52, 86, 6.8],
+  ['tree-high.glb', -36, -36, 7.2], ['tree-high.glb', -76, -12, 7.0], ['tree.glb', -88, 16, 6.4],
+  ['tree-crooked.glb', -72, 68, 6.0], ['tree-high.glb', -34, 86, 6.8], ['tree-high-round.glb', 18, 92, 6.4],
+  ['tree-high-round.glb', -18, 92, 6.4], ['tree-high.glb', 42, -52, 6.8], ['tree-high.glb', -18, -56, 6.8],
+  ['tree-crooked.glb', 98, 42, 6.0], ['tree-crooked.glb', -94, 58, 6.0],
+  ['tree-high-round.glb', 176, -54, 7.2, 0xf2a5b6, 0.58], ['tree-high-round.glb', 238, -76, 7.4, 0xf2a5b6, 0.58],
+  ['tree-high-round.glb', 234, -122, 7.0, 0xf2a5b6, 0.56], ['tree.glb', 182, -132, 6.4, 0xf2a5b6, 0.52],
+  ['tree-high-round.glb', 248, -100, 7.2, 0xf2a5b6, 0.56], ['tree-high-round.glb', 194, -44, 6.6, 0xf2a5b6, 0.54],
+  ['tree-high.glb', -144, -168, 7.2], ['tree-high.glb', -148, -214, 7.4], ['tree.glb', -62, -214, 6.4],
+  ['tree-high.glb', -54, -172, 6.8], ['tree-crooked.glb', -118, -146, 6.0], ['tree-high.glb', -188, -6, 7.0],
+  ['tree.glb', -254, 54, 6.4], ['tree-crooked.glb', -222, 82, 6.2], ['tree-high.glb', -258, -14, 7.2],
+  ['tree-high.glb', -190, 82, 6.6], ['tree-high-round.glb', 196, 152, 6.8], ['tree-high-round.glb', 206, 206, 6.6],
+  ['tree.glb', 142, 224, 6.2], ['tree-high.glb', 184, 224, 6.8],
+];
+const VILLAGE_ROCKS = [
+  ['rock-small.glb', 26, 8, 1.1, 0.8], ['rock-wide.glb', -26, 8, 1.3, 1.0],
+  ['rock-small.glb', 94, 28, 1.3, 0.9], ['rock-wide.glb', -96, 12, 1.35, 1.05],
+  ['rock-small.glb', 246, -64, 1.3, 0.9], ['rock-wide.glb', -260, 42, 1.4, 1.1],
+  ['rock-small.glb', -60, -222, 1.25, 0.85], ['rock-wide.glb', 202, 174, 1.35, 1.05],
+];
+const VILLAGE_FLORA = [
+  ['flowers.glb', 14, 22, 0.65], ['flowers.glb', -14, 22, 0.65], ['flowers.glb', 14, 42, 0.65],
+  ['flowers.glb', -14, 42, 0.65], ['flowers.glb', 194, -80, 0.7], ['flowers.glb', -208, 28, 0.7],
+  ['flowers.glb', -92, -172, 0.7], ['flowers.glb', 152, 166, 0.7], ['grass.glb', 34, 48, 0.65],
+  ['grass.glb', -34, 48, 0.65], ['grass.glb', 186, -104, 0.65], ['grass.glb', -210, 56, 0.65],
+];
 
-  propPromises.push(placeProp(g, 'fountain.glb', { x: plazaX, z: plazaZ, y: centerY, scale: 3.0 }));
-  colliders.addCircle(plazaX, plazaZ, 2.9, centerY + 1.8);
-
-  const banners = [
-    ['banner-red.glb', 11, 21, Math.PI / 4],
-    ['banner-green.glb', -11, 21, -Math.PI / 4],
-    ['banner-red.glb', 11, 43, -Math.PI / 4],
-    ['banner-green.glb', -11, 43, Math.PI / 4],
-    ['banner-red.glb', 9, -4, 0],
-    ['banner-green.glb', -9, -4, 0],
-    ['banner-red.glb', 158, -58, -0.5],
-    ['banner-green.glb', -84, -142, 0.4],
-    ['banner-red.glb', -172, 30, 0.5],
-    ['banner-green.glb', 132, 154, -0.4],
-  ];
-  banners.forEach(([file, x, z, ry]) => {
-    propPromises.push(placeProp(g, file, { x, z, ry, targetHeight: 3.6 }));
-    colliders.addCircle(x, z, 0.48, sampleTerrainHeight(x, z) + 3.6);
-  });
-
-  // 5. MARKET CARTS, CRATES & BARRELS
-  const props = [
-    ['cart-high.glb', 42, 30, -0.5, 1.9, 1.1, 0.8],
-    ['cart.glb', -54, 34, 0.4, 1.65, 1.0, 0.75],
-    ['cart-high.glb', 148, 174, -0.3, 1.9, 1.1, 0.8],
-    ['crate.glb', -48, 18, 0.3, 1.1, 0.6, 0.6],
-    ['barrel.glb', -50, 19.5, 0, 1.05, 0.5, 0.5],
-    ['crate.glb', 150, 188, -0.3, 1.1, 0.6, 0.6],
-    ['barrel.glb', 152, 186, 0, 1.05, 0.5, 0.5],
-  ];
-  props.forEach(([file, x, z, ry, h, hx, hz]) => {
-    propPromises.push(placeProp(g, file, { x, z, ry, targetHeight: h }));
-    colliders.addBox(x, z, hx, hz, ry, sampleTerrainHeight(x, z) + h);
-  });
-
-  // 6. GRAND TORII GATE ON TANJUNG SAKURA (166, -66) & OBSERVATORY SPIRE (-246, 6)
+function placeArchipelagoToriiAndProps(g, colliders, propPromises) {
+  for (let i = 0; i < 6; i++) propPromises.push(placeProp(g, 'planks.glb', { x: 132 - i * 3.0, z: 196 + i * 0.6, y: 1.48, ry: -0.2, scale: 3.1, cast: false, receive: true }));
+  const centerY = sampleTerrainHeight(0, 32);
+  const plazaRing = new THREE.Mesh(new THREE.RingGeometry(3.2, 11.5, 44), new THREE.MeshStandardMaterial({ color: 0xd9cbb0, roughness: 0.9 }));
+  plazaRing.rotation.x = -Math.PI / 2; plazaRing.position.set(0, centerY + 0.03, 32); plazaRing.receiveShadow = true; g.add(plazaRing);
+  propPromises.push(placeProp(g, 'fountain.glb', { x: 0, z: 32, y: centerY, scale: 3.0 }));
+  colliders.addCircle(0, 32, 2.9, centerY + 1.8);
+  VILLAGE_BANNER_SPOTS.forEach(([f, x, z, ry]) => { propPromises.push(placeProp(g, f, { x, z, ry, targetHeight: 3.6 })); colliders.addCircle(x, z, 0.48, sampleTerrainHeight(x, z) + 3.6); });
+  VILLAGE_MARKET_PROPS.forEach(([f, x, z, ry, h, hx, hz]) => { propPromises.push(placeProp(g, f, { x, z, ry, targetHeight: h })); colliders.addBox(x, z, hx, hz, ry, sampleTerrainHeight(x, z) + h); });
   const vermilion = new THREE.MeshStandardMaterial({ color: 0xb93829, roughness: 0.56 });
-  const toriiX = 166;
-  const toriiZ = -66;
-  const toriiY = sampleTerrainHeight(toriiX, toriiZ);
-  const torii = new THREE.Group();
-  torii.position.set(toriiX, toriiY, toriiZ);
-  torii.rotation.y = 0.65;
+  const toriiY = sampleTerrainHeight(166, -66); const torii = new THREE.Group(); torii.position.set(166, toriiY, -66); torii.rotation.y = 0.65;
   for (const s of [-2.8, 2.8]) {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 5.8, 12), vermilion);
-    col.position.set(s, 2.9, 0);
-    col.castShadow = true;
-    torii.add(col);
-    const wx = toriiX + s * Math.cos(0.65);
-    const wz = toriiZ - s * Math.sin(0.65);
-    colliders.addCircle(wx, wz, 0.42, toriiY + 5.8);
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 5.8, 12), vermilion); col.position.set(s, 2.9, 0); col.castShadow = true; torii.add(col);
+    colliders.addCircle(166 + s * Math.cos(0.65), -66 - s * Math.sin(0.65), 0.42, toriiY + 5.8);
   }
-  const beamTop = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.42, 0.58), vermilion);
-  beamTop.position.y = 5.75;
-  const beamSub = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.28, 0.38), vermilion);
-  beamSub.position.y = 4.7;
-  torii.add(beamTop, beamSub);
-  g.add(torii);
-
+  const beamTop = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.42, 0.58), vermilion); beamTop.position.y = 5.75;
+  const beamSub = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.28, 0.38), vermilion); beamSub.position.y = 4.7;
+  torii.add(beamTop, beamSub); g.add(torii);
   propPromises.push(placeProp(g, 'tower-small.glb', { x: -246, z: 6, yOffset: -0.25, ry: 0.6, targetHeight: 10.5 }));
   colliders.addCircle(-246, 6, 3.0, sampleTerrainHeight(-246, 6) + 10.5);
+}
 
-  // 7. LUSH FORESTS & SAKURA GROVES ACROSS THE 2x CRESCENT ARCHIPELAGO
-  const trees = [
-    // Main Island (Kota Festival)
-    ['tree-high-round.glb', 36, -34, 7.0, 0xf2a5b6, 0.5],
-    ['tree-high-round.glb', 68, -28, 6.8, 0xf2a5b6, 0.5],
-    ['tree-high.glb', 88, 16, 7.2],
-    ['tree.glb', 82, 54, 6.2],
-    ['tree-high.glb', 52, 86, 6.8],
-    ['tree-high.glb', -36, -36, 7.2],
-    ['tree-high.glb', -76, -12, 7.0],
-    ['tree.glb', -88, 16, 6.4],
-    ['tree-crooked.glb', -72, 68, 6.0],
-    ['tree-high.glb', -34, 86, 6.8],
-    ['tree-high-round.glb', 18, 92, 6.4],
-    ['tree-high-round.glb', -18, 92, 6.4],
-    ['tree-high.glb', 42, -52, 6.8],
-    ['tree-high.glb', -18, -56, 6.8],
-    ['tree-crooked.glb', 98, 42, 6.0],
-    ['tree-crooked.glb', -94, 58, 6.0],
-    // Tanjung Sakura & Teh (NE)
-    ['tree-high-round.glb', 176, -54, 7.2, 0xf2a5b6, 0.58],
-    ['tree-high-round.glb', 238, -76, 7.4, 0xf2a5b6, 0.58],
-    ['tree-high-round.glb', 234, -122, 7.0, 0xf2a5b6, 0.56],
-    ['tree.glb', 182, -132, 6.4, 0xf2a5b6, 0.52],
-    ['tree-high-round.glb', 248, -100, 7.2, 0xf2a5b6, 0.56],
-    ['tree-high-round.glb', 194, -44, 6.6, 0xf2a5b6, 0.54],
-    // Dataran Tinggi Kincir & Langit (NW)
-    ['tree-high.glb', -144, -168, 7.2],
-    ['tree-high.glb', -148, -214, 7.4],
-    ['tree.glb', -62, -214, 6.4],
-    ['tree-high.glb', -54, -172, 6.8],
-    ['tree-crooked.glb', -118, -146, 6.0],
-    // Pulau Observatorium & Rempah (W)
-    ['tree-high.glb', -188, -6, 7.0],
-    ['tree.glb', -254, 54, 6.4],
-    ['tree-crooked.glb', -222, 82, 6.2],
-    ['tree-high.glb', -258, -14, 7.2],
-    ['tree-high.glb', -190, 82, 6.6],
-    // Pulau Dermaga Jalur Sutra (SE)
-    ['tree-high-round.glb', 196, 152, 6.8],
-    ['tree-high-round.glb', 206, 206, 6.6],
-    ['tree.glb', 142, 224, 6.2],
-    ['tree-high.glb', 184, 224, 6.8],
-  ];
-  trees.forEach(([file, x, z, h, tint, ts], idx) => {
+function populateBigVillage(parent, colliders, spinningWheels, windowGlowMats, roofGroups, hearthFlames) {
+  const g = new THREE.Group(); g.name = 'Archipelago_Structures'; parent.add(g);
+  const propPromises = [];
+  for (const br of BRIDGES) buildFestivalBridge(g, colliders, br, windowGlowMats);
+  const hallInteractables = GRAND_HALLS.map(h => buildEnterableGrandHall(g, colliders, h, { windowGlowMats, roofGroups, hearthFlames, spinningWheels }));
+  hallInteractables.forEach(h => { if (h.ready) propPromises.push(h.ready); });
+  placeArchipelagoToriiAndProps(g, colliders, propPromises);
+  VILLAGE_TREES.forEach(([file, x, z, h, tint, ts], idx) => {
     propPromises.push(placeProp(g, file, { x, z, yOffset: -0.18, ry: idx * 1.1, targetHeight: h, tint: tint || null, tintStrength: ts || 0.35 }));
     colliders.addCircle(x, z, 0.85, sampleTerrainHeight(x, z) + h);
   });
-
-  const rocks = [
-    ['rock-small.glb', 26, 8, 1.1, 0.8],
-    ['rock-wide.glb', -26, 8, 1.3, 1.0],
-    ['rock-small.glb', 94, 28, 1.3, 0.9],
-    ['rock-wide.glb', -96, 12, 1.35, 1.05],
-    ['rock-small.glb', 246, -64, 1.3, 0.9],
-    ['rock-wide.glb', -260, 42, 1.4, 1.1],
-    ['rock-small.glb', -60, -222, 1.25, 0.85],
-    ['rock-wide.glb', 202, 174, 1.35, 1.05],
-  ];
-  rocks.forEach(([file, x, z, h, r], i) => {
+  VILLAGE_ROCKS.forEach(([file, x, z, h, r], i) => {
     propPromises.push(placeProp(g, file, { x, z, yOffset: -0.14, ry: i * 0.9, targetHeight: h }));
     colliders.addCircle(x, z, r, sampleTerrainHeight(x, z) + h);
   });
-
-  const flora = [
-    ['flowers.glb', 14, 22, 0.65], ['flowers.glb', -14, 22, 0.65],
-    ['flowers.glb', 14, 42, 0.65], ['flowers.glb', -14, 42, 0.65],
-    ['flowers.glb', 194, -80, 0.7], ['flowers.glb', -208, 28, 0.7],
-    ['flowers.glb', -92, -172, 0.7], ['flowers.glb', 152, 166, 0.7],
-    ['grass.glb', 34, 48, 0.65], ['grass.glb', -34, 48, 0.65],
-    ['grass.glb', 186, -104, 0.65], ['grass.glb', -210, 56, 0.65],
-  ];
-  flora.forEach(([file, x, z, h], i) => {
-    propPromises.push(placeProp(g, file, { x, z, yOffset: -0.06, ry: i * 0.85, targetHeight: h, cast: false }));
-  });
-
+  VILLAGE_FLORA.forEach(([file, x, z, h], i) => propPromises.push(placeProp(g, file, { x, z, yOffset: -0.06, ry: i * 0.85, targetHeight: h, cast: false })));
   return { group: g, hallInteractables, ready: Promise.allSettled(propPromises) };
 }
 
@@ -1782,108 +1490,64 @@ function buildSouvenirKiosk3D(colliders) {
   };
 }
 
-function buildGlbNpc(colliders, x, z, glbFile, label, id, role, ry = 0, customKind = 'npc', patrol = null) {
+function turnGroupYawToward(group, targetYaw, speed) {
+  let diff = targetYaw - group.rotation.y;
+  while (diff > Math.PI) diff -= Math.PI * 2;
+  while (diff < -Math.PI) diff += Math.PI * 2;
+  group.rotation.y += diff * Math.min(1, speed);
+}
+
+function stepGlbNpcMotion(npc, state, dt, focusPos) {
+  state.mixer?.update(dt);
+  const distPlayer = focusPos ? Math.hypot(focusPos.x - npc.x, focusPos.z - npc.z) : 99;
+  if (distPlayer < 6.4 && focusPos) {
+    turnGroupYawToward(npc.group, Math.atan2(focusPos.x - npc.x, focusPos.z - npc.z), dt * 6);
+    state.setAnim('emote-yes');
+    return;
+  }
+  if (!state.patrol) { state.setAnim('idle'); return; }
+  if (state.pauseTimer > 0) { state.pauseTimer -= dt; state.setAnim('idle'); return; }
+  const wp = state.patrol[state.patrolIdx];
+  const dx = wp[0] - npc.x; const dz = wp[1] - npc.z; const dist = Math.hypot(dx, dz);
+  if (dist < 0.75) {
+    state.patrolIdx = (state.patrolIdx + 1) % state.patrol.length;
+    state.pauseTimer = 1.9 + ((state.patrolIdx * 0.7) % 1.6);
+    state.setAnim('idle');
+    return;
+  }
+  const step = Math.min(dist, 2.15 * dt);
+  npc.x += (dx / dist) * step; npc.z += (dz / dist) * step;
+  npc.y = sampleIslandGround(npc.x, npc.z).height;
+  npc.group.position.set(npc.x, npc.y, npc.z);
+  turnGroupYawToward(npc.group, Math.atan2(dx, dz), dt * 7);
+  state.setAnim('walk');
+}
+
+function buildGlbNpc(colliders, spec) {
+  const { x, z, glbFile, label, id, role, ry = 0, customKind = 'npc', patrol = null } = spec;
   const y = sampleIslandGround(x, z).height;
   const group = new THREE.Group();
-  group.position.set(x, y, z);
-  group.rotation.y = ry;
+  group.position.set(x, y, z); group.rotation.y = ry;
   const hasPatrol = Array.isArray(patrol) && patrol.length >= 2;
-  if (!hasPatrol) {
-    colliders.addCircle(x, z, 0.42, y + 2.1);
-  }
-
+  if (!hasPatrol) colliders.addCircle(x, z, 0.42, y + 2.1);
   const marker = new THREE.Mesh(
     new THREE.OctahedronGeometry(0.18, 0),
     new THREE.MeshStandardMaterial({ color: 0xffcf6e, emissive: 0xebad57, emissiveIntensity: 0.75, roughness: 0.25 }),
   );
-  marker.position.y = 2.6;
-  group.add(marker);
-
-  let mixer = null;
-  let loadedRef = null;
-  let activeAnim = 'idle';
-  let patrolIdx = 0;
-  let pauseTimer = 0.8 + (Math.abs(x) % 2.4);
-  const npcSpeed = 2.15;
-
-  const setAnim = name => {
-    if (!loadedRef || activeAnim === name) return;
-    activeAnim = name;
-    loadedRef.play(name, 0.2);
+  marker.position.y = 2.6; group.add(marker);
+  const state = {
+    mixer: null, loadedRef: null, activeAnim: 'idle', patrolIdx: 0,
+    pauseTimer: 0.8 + (Math.abs(x) % 2.4), patrol: hasPatrol ? patrol : null,
+    setAnim(name) { if (state.loadedRef && state.activeAnim !== name) { state.activeAnim = name; state.loadedRef.play(name, 0.2); } },
   };
-
-  const ready = loadAnimatedGlbCharacter(glbFile, { targetHeight: 2.05 })
-    .then(loaded => {
-      group.add(loaded.holder);
-      mixer = loaded.mixer;
-      loadedRef = loaded;
-      loaded.play('idle', 0);
-    })
-    .catch(() => undefined);
-
+  const ready = loadAnimatedGlbCharacter(glbFile, { targetHeight: 2.05 }).then(loaded => {
+    group.add(loaded.holder); state.mixer = loaded.mixer; state.loadedRef = loaded; loaded.play('idle', 0);
+  }).catch(() => undefined);
   const npc = {
-    id,
-    kind: customKind,
-    role,
-    label,
-    x,
-    z,
-    y,
-    radius: 3.8,
-    group,
-    marker,
-    ready,
-    patrolling: hasPatrol,
-    update: (dt, focusPos) => {
-      mixer?.update(dt);
-      const distPlayer = focusPos ? Math.hypot(focusPos.x - npc.x, focusPos.z - npc.z) : 99;
-      if (distPlayer < 6.4 && focusPos) {
-        const targetYaw = Math.atan2(focusPos.x - npc.x, focusPos.z - npc.z);
-        let diff = targetYaw - group.rotation.y;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        group.rotation.y += diff * Math.min(1, dt * 6);
-        setAnim('emote-yes');
-        return;
-      }
-
-      if (hasPatrol) {
-        if (pauseTimer > 0) {
-          pauseTimer -= dt;
-          setAnim('idle');
-          return;
-        }
-        const wp = patrol[patrolIdx];
-        const dx = wp[0] - npc.x;
-        const dz = wp[1] - npc.z;
-        const dist = Math.hypot(dx, dz);
-        if (dist < 0.75) {
-          patrolIdx = (patrolIdx + 1) % patrol.length;
-          pauseTimer = 1.9 + ((patrolIdx * 0.7) % 1.6);
-          setAnim('idle');
-          return;
-        }
-        const step = Math.min(dist, npcSpeed * dt);
-        npc.x += (dx / dist) * step;
-        npc.z += (dz / dist) * step;
-        npc.y = sampleIslandGround(npc.x, npc.z).height;
-        group.position.set(npc.x, npc.y, npc.z);
-        const moveYaw = Math.atan2(dx, dz);
-        let diff = moveYaw - group.rotation.y;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        group.rotation.y += diff * Math.min(1, dt * 7);
-        setAnim('walk');
-      } else {
-        setAnim('idle');
-      }
-    },
-    cameraPose: () => ({
-      position: new THREE.Vector3(npc.x + 2.0, npc.y + 2.05, npc.z + 3.0),
-      lookAt: new THREE.Vector3(npc.x, npc.y + 1.35, npc.z),
-    }),
+    id, kind: customKind, role, label, x, z, y, radius: 3.8, group, marker, ready, patrolling: hasPatrol,
+    update: (dt, focusPos) => stepGlbNpcMotion(npc, state, dt, focusPos),
+    cameraPose: () => ({ position: new THREE.Vector3(npc.x + 2.0, npc.y + 2.05, npc.z + 3.0), lookAt: new THREE.Vector3(npc.x, npc.y + 1.35, npc.z) }),
   };
-
   return npc;
 }
 
@@ -2186,121 +1850,6 @@ function createCloudsAndSnow(scene, preset) {
   };
 }
 
-function registerBlenderHallDynamics(scene, colliders, hall, hearthFlames) {
-  const { x, z, width: W, depth: D, doorWidth, floorH } = hall;
-  const isMain = hall.id === 'grand-hall';
-  const hw = W * 0.5;
-  const hd = D * 0.5;
-  const wallT = 0.72;
-  const wallTop = floorH + 5.6;
-
-  // Perimeter wall colliders leaving wide front doorway (+Z) completely open
-  colliders.addBox(x, z - hd + wallT * 0.5, hw, wallT * 0.5, 0, wallTop);
-  colliders.addBox(x - hw + wallT * 0.5, z, wallT * 0.5, hd, 0, wallTop);
-  colliders.addBox(x + hw - wallT * 0.5, z, wallT * 0.5, hd, 0, wallTop);
-  const sideW = Math.max(1.2, (W - doorWidth) * 0.5);
-  colliders.addBox(x - hw + sideW * 0.5, z + hd - wallT * 0.5, sideW * 0.5, wallT * 0.5, 0, wallTop);
-  colliders.addBox(x + hw - sideW * 0.5, z + hd - wallT * 0.5, sideW * 0.5, wallT * 0.5, 0, wallTop);
-  // Hearth & central table colliders
-  colliders.addBox(x, z - hd + 1.4, 2.0, 0.95, 0, floorH + 3.2);
-  colliders.addBox(x, z + 0.2, isMain ? 2.1 : 1.5, isMain ? 1.15 : 1.0, 0, floorH + 1.6);
-
-  // Crackling animated hearth flame matching Blender stone fireplace (lit by shared dynamic interior light)
-  const fxGrp = new THREE.Group();
-  fxGrp.position.set(x, floorH, z);
-  const flameMat = new THREE.MeshStandardMaterial({
-    color: 0xffd56e,
-    emissive: 0xff6e1a,
-    emissiveIntensity: 2.3,
-    roughness: 0.2,
-  });
-  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.56, 1.15, 7), flameMat);
-  flame.position.set(0, 0.92, -hd + 1.85);
-  fxGrp.add(flame);
-  scene.add(fxGrp);
-  hearthFlames.push({ flame, light: null, x, y: floorH + 2.2, z: z - hd + 2.55, phase: x * 0.1 });
-
-  return {
-    id: `interior-${hall.id}`,
-    kind: isMain ? 'daily-board' : 'tea',
-    label: isMain ? 'Museum Artefak & Papan Misi Balai Agung' : 'Upacara Teh & Aksara Rumah Sakura',
-    x,
-    z: z + 0.2,
-    y: floorH + 0.14,
-    radius: 3.8,
-    group: fxGrp,
-    animMesh: flame,
-    pulse: 0,
-  };
-}
-
-function registerBlenderWorldCollidersAndExtras(scene, colliders, hearthFlames) {
-  const g = new THREE.Group();
-  scene.add(g);
-
-  // 1. Bridge guardrails
-  for (const br of BRIDGES) {
-    const len = br.b - br.a;
-    const mid = (br.a + br.b) * 0.5;
-    const { yA, yB } = getBridgeEndpoints(br);
-    const railOffset = br.halfW + 0.14;
-    const maxBridgeH = Math.max(yA, yB) + br.arch + 1.5;
-    for (const side of [-1, 1]) {
-      if (br.axis === 'x') colliders.addBox(mid, br.fixed + side * railOffset, len * 0.48, 0.18, 0, maxBridgeH);
-      else colliders.addBox(br.fixed + side * railOffset, mid, 0.18, len * 0.48, 0, maxBridgeH);
-    }
-  }
-
-  // 2. Torii pillars at East Sakura Island entrance
-  const toriiY = sampleTerrainHeight(124, 0);
-  colliders.addCircle(124, -2.4, 0.42, toriiY + 5.2);
-  colliders.addCircle(124, 2.4, 0.42, toriiY + 5.2);
-
-  // 3. Central Plaza Fountain + Festival Banners
-  const centerY = sampleTerrainHeight(0, 0);
-  void placeProp(g, 'fountain.glb', { x: 0, z: 0, y: centerY, scale: 2.8 });
-  colliders.addCircle(0, 0, 2.8, centerY + 1.6);
-
-  const plazaBanners = [
-    ['banner-red.glb', 8.8, -8.8, Math.PI / 4],
-    ['banner-green.glb', -8.8, -8.8, -Math.PI / 4],
-    ['banner-red.glb', 8.8, 8.8, -Math.PI / 4],
-    ['banner-green.glb', -8.8, 8.8, Math.PI / 4],
-  ];
-  plazaBanners.forEach(([file, bx, bz, bry]) => {
-    void placeProp(g, file, { x: bx, z: bz, ry: bry, targetHeight: 3.4 });
-    colliders.addCircle(bx, bz, 0.45, sampleTerrainHeight(bx, bz) + 3.4);
-  });
-
-  // 4. Village Building Colliders (matching build_festival_island.py footprints)
-  const buildingFootprints = [
-    [-24, -48, 2.8], [24, -48, 3.1], [-46, -54, 2.5], [46, -54, 2.8],
-    [-24, 46, 2.5], [24, 46, 3.2], [48, -20, 3.1], [64, -32, 2.5],
-    [52, 26, 2.5], [60, 48, 2.5], [-50, 28, 3.0], [-52, -22, 2.5],
-    [-68, -34, 2.9], [-56, 50, 2.5], [0, -162, 3.0], [-16, -148, 2.5],
-    [16, -148, 2.5], [-16, 156, 3.1], [16, 156, 3.1], [164, 16, 2.5],
-    [-144, 18, 2.5], [-164, -12, 3.9], [-156, -22, 2.4], [14, 24, 1.5], [-16, -54, 1.5],
-  ];
-  for (const [bx, bz, br] of buildingFootprints) {
-    colliders.addBox(bx, bz, br, br, 0, sampleTerrainHeight(bx, bz) + 9.0);
-  }
-
-  // 5. Key Rock & Tree Trunk Colliders
-  const natureCircles = [
-    [16, -14, 1.0], [-16, -14, 1.1], [72, 38, 1.2], [-76, 14, 1.2],
-    [176, -6, 1.2], [-176, 6, 1.3], [22, -162, 1.1], [-22, 162, 1.2],
-    [48, -62, 1.3], [-48, -62, 1.3],
-    [28, -36, 1.4], [-32, -36, 1.4], [18, -14, 0.9], [-18, -14, 0.9],
-    [20, 18, 0.9], [-20, 18, 0.9], [136, -18, 1.4], [168, -14, 1.4],
-  ];
-  for (const [nx, nz, nr] of natureCircles) {
-    colliders.addCircle(nx, nz, nr, sampleTerrainHeight(nx, nz) + 6.0);
-  }
-
-  // 6. Grand Enterable Hall interior dynamics, colliders & interactables
-  return GRAND_HALLS.map(h => registerBlenderHallDynamics(scene, colliders, h, hearthFlames));
-}
-
 function enhanceTerrainMaterial(mat, snowUniform) {
   if (!mat || mat.userData._mgTerrainEnhanced) return;
   mat.userData._mgTerrainEnhanced = true;
@@ -2410,309 +1959,134 @@ float mgNoise(vec2 p) {
   mat.needsUpdate = true;
 }
 
-function createSnowdrifts(scene) {
-  // Sculpted pillowy 3D snowdrift mound geometry (shaded snow-white top -> cool ice-blue base)
+function buildSnowdriftGeoAndMat() {
   const geo = new THREE.SphereGeometry(1.0, 14, 9, 0, Math.PI * 2, 0, Math.PI * 0.56);
   const pos = geo.getAttribute('position');
   const colors = new Float32Array(pos.count * 3);
-  const cTop = new THREE.Color(0xf4f9ff);
-  const cBase = new THREE.Color(0xbad0e6);
-  const tmp = new THREE.Color();
+  const cTop = new THREE.Color(0xf4f9ff); const cBase = new THREE.Color(0xbad0e6); const tmp = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
-    let x = pos.getX(i);
-    let y = pos.getY(i);
-    let z = pos.getZ(i);
+    let x = pos.getX(i); let y = pos.getY(i); let z = pos.getZ(i);
     const wave = 1 + Math.sin(x * 3.1 + z * 2.4) * 0.16;
-    x *= 1.55 * wave;
-    z *= 1.05 * wave;
-    y *= 0.48 * (1 + Math.cos(x * 1.8) * 0.12);
+    x *= 1.55 * wave; z *= 1.05 * wave; y *= 0.48 * (1 + Math.cos(x * 1.8) * 0.12);
     pos.setXYZ(i, x, y, z);
     tmp.copy(cBase).lerp(cTop, Math.min(1, y / 0.44));
-    colors[i * 3] = tmp.r;
-    colors[i * 3 + 1] = tmp.g;
-    colors[i * 3 + 2] = tmp.b;
+    colors[i * 3] = tmp.r; colors[i * 3 + 1] = tmp.g; colors[i * 3 + 2] = tmp.b;
   }
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   geo.computeVertexNormals();
+  return { geo, mat: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.78, metalness: 0.02 }) };
+}
 
-  const mat = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    roughness: 0.78,
-    metalness: 0.02,
-  });
-
-  // Curated hero snowdrifts around Balai Agung (0, -18), Plaza (0, 32) & outer islands
+function createSnowdrifts(scene) {
+  const { geo, mat } = buildSnowdriftGeoAndMat();
   const slots = [
-    [-16, -24, 1.45, 0.2], [16, -24, 1.45, -0.25],
-    [-16, -12, 1.5, 1.4], [16, -12, 1.5, -1.3],
-    [-14, 20, 1.3, 0.6], [14, 20, 1.35, -0.6],
-    [-14, 44, 1.25, -0.5], [14, 44, 1.25, 0.5],
-    [40, 26, 1.2, 0.4], [-48, 28, 1.2, -0.4],
-    [172, -62, 1.35, 0.2], [192, -88, 1.4, -0.2],
-    [-92, -164, 1.35, 0.4], [-116, -188, 1.4, -0.4],
-    [-202, 34, 1.35, 0.1], [-238, 38, 1.35, -0.1],
+    [-16, -24, 1.45, 0.2], [16, -24, 1.45, -0.25], [-16, -12, 1.5, 1.4], [16, -12, 1.5, -1.3],
+    [-14, 20, 1.3, 0.6], [14, 20, 1.35, -0.6], [-14, 44, 1.25, -0.5], [14, 44, 1.25, 0.5],
+    [40, 26, 1.2, 0.4], [-48, 28, 1.2, -0.4], [172, -62, 1.35, 0.2], [192, -88, 1.4, -0.2],
+    [-92, -164, 1.35, 0.4], [-116, -188, 1.4, -0.4], [-202, 34, 1.35, 0.1], [-238, 38, 1.35, -0.1],
     [152, 168, 1.3, 0.3], [178, 192, 1.3, -0.3],
   ];
-
   let seed = 8831;
   const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-  const zones = ISLANDS.map((isl, idx) => ({
-    cx: isl.x,
-    cz: isl.z,
-    rx: isl.rx * 0.9,
-    rz: isl.rz * 0.9,
-    count: idx === 0 ? 150 : 42,
-  }));
-  for (const z of zones) {
-    let added = 0;
-    for (let i = 0; i < z.count * 5 && added < z.count; i++) {
-      const a = rand() * Math.PI * 2;
-      const r = Math.sqrt(rand());
-      const x = z.cx + Math.cos(a) * z.rx * r;
-      const zc = z.cz + Math.sin(a) * z.rz * r;
-      if (Math.hypot(x, zc - 32) < 14.0 || isInsideGrandHall(x, zc)) continue;
-      if (samplePathFactor(x, zc) > 0.32) continue;
-      const h = sampleTerrainHeight(x, zc);
-      if (h < 1.35) continue;
-      slots.push([x, zc, 1.05 + rand() * 1.55, rand() * Math.PI * 2]);
-      added++;
+  for (const [idx, isl] of ISLANDS.entries()) {
+    let added = 0; const target = idx === 0 ? 150 : 42;
+    for (let i = 0; i < target * 5 && added < target; i++) {
+      const a = rand() * Math.PI * 2; const r = Math.sqrt(rand());
+      const x = isl.x + Math.cos(a) * isl.rx * 0.9 * r; const zc = isl.z + Math.sin(a) * isl.rz * 0.9 * r;
+      if (Math.hypot(x, zc - 32) < 14.0 || isInsideGrandHall(x, zc) || samplePathFactor(x, zc) > 0.32 || sampleTerrainHeight(x, zc) < 1.35) continue;
+      slots.push([x, zc, 1.05 + rand() * 1.55, rand() * Math.PI * 2]); added++;
     }
   }
-
-  const inst = new THREE.InstancedMesh(geo, mat, slots.length);
-  const dummy = new THREE.Object3D();
+  const inst = new THREE.InstancedMesh(geo, mat, slots.length); const dummy = new THREE.Object3D();
   slots.forEach(([x, z, s, ry], idx) => {
-    const h = sampleTerrainHeight(x, z);
-    dummy.position.set(x, h - 0.1, z);
-    dummy.rotation.set(0, ry, 0);
+    dummy.position.set(x, sampleTerrainHeight(x, z) - 0.1, z); dummy.rotation.set(0, ry, 0);
     dummy.scale.set(s, s * (0.72 + (idx % 4) * 0.14), s * (0.85 + (idx % 3) * 0.12));
-    dummy.updateMatrix();
-    inst.setMatrixAt(idx, dummy.matrix);
+    dummy.updateMatrix(); inst.setMatrixAt(idx, dummy.matrix);
   });
-  inst.instanceMatrix.needsUpdate = true;
-  inst.receiveShadow = true;
-  scene.add(inst);
-
+  inst.instanceMatrix.needsUpdate = true; inst.receiveShadow = true; scene.add(inst);
   return {
-    mesh: inst,
-    maxCount: slots.length,
-    setCoverage(ratio = 1.0) {
-      const r = Math.max(0, Math.min(1, Number(ratio) || 0));
-      inst.count = Math.round(slots.length * r);
-      inst.visible = inst.count > 0;
-    },
+    mesh: inst, maxCount: slots.length,
+    setCoverage(ratio = 1.0) { inst.count = Math.round(slots.length * Math.max(0, Math.min(1, Number(ratio) || 0))); inst.visible = inst.count > 0; },
   };
 }
 
-function createLivingMeadow(scene) {
-  const positions = [];
-  const normals = [];
-  const colors = [];
-  const cRoot = new THREE.Color(0x529446);
-  const cTip = new THREE.Color(0xb6e86b);
-  const blades = [
-    [0, 0, 0.16, 0.56, 0.11],
-    [2.09, 0.04, 0.15, 0.48, -0.09],
-    [4.18, -0.04, 0.15, 0.52, 0.08],
-  ];
-  for (const [ang, ox, w, h, lean] of blades) {
-    const ca = Math.cos(ang);
-    const sa = Math.sin(ang);
-    const x0 = ox - ca * w;
-    const z0 = -sa * w;
-    const x1 = ox + ca * w;
-    const z1 = sa * w;
-    const xm = ox + lean * ca;
-    const zm = lean * sa;
-    const xm2 = ox + lean * 2.1 * ca;
-    const zm2 = lean * 2.1 * sa;
-    const addTri = (a, b, c, caCol, cbCol, ccCol) => {
-      positions.push(...a, ...b, ...c);
-      normals.push(0, 1, 0, 0, 1, 0, 0, 1, 0);
-      colors.push(caCol.r, caCol.g, caCol.b, cbCol.r, cbCol.g, cbCol.b, ccCol.r, ccCol.g, ccCol.b);
-    };
-    const cMid = cRoot.clone().lerp(cTip, 0.52);
-    const bL = [x0, 0, z0];
-    const bR = [x1, 0, z1];
-    const mL = [xm - ca * w * 0.55, h * 0.52, zm - sa * w * 0.55];
-    const mR = [xm + ca * w * 0.55, h * 0.52, zm + sa * w * 0.55];
-    const tip = [xm2, h, zm2];
-    addTri(bL, bR, mR, cRoot, cRoot, cMid);
-    addTri(bL, mR, mL, cRoot, cMid, cMid);
-    addTri(mL, mR, tip, cMid, cMid, cTip);
+function buildMeadowGrassAssets() {
+  const positions = []; const normals = []; const colors = [];
+  const cRoot = new THREE.Color(0x529446); const cTip = new THREE.Color(0xb6e86b); const cMid = cRoot.clone().lerp(cTip, 0.52);
+  const addTri = (a, b, c, caCol, cbCol, ccCol) => {
+    positions.push(...a, ...b, ...c); normals.push(0, 1, 0, 0, 1, 0, 0, 1, 0);
+    colors.push(caCol.r, caCol.g, caCol.b, cbCol.r, cbCol.g, cbCol.b, ccCol.r, ccCol.g, ccCol.b);
+  };
+  for (const [ang, ox, w, h, lean] of [[0, 0, 0.16, 0.56, 0.11], [2.09, 0.04, 0.15, 0.48, -0.09], [4.18, -0.04, 0.15, 0.52, 0.08]]) {
+    const ca = Math.cos(ang); const sa = Math.sin(ang);
+    const xm = ox + lean * ca; const zm = lean * sa;
+    const bL = [ox - ca * w, 0, -sa * w]; const bR = [ox + ca * w, 0, sa * w];
+    const mL = [xm - ca * w * 0.55, h * 0.52, zm - sa * w * 0.55]; const mR = [xm + ca * w * 0.55, h * 0.52, zm + sa * w * 0.55];
+    const tip = [ox + lean * 2.1 * ca, h, lean * 2.1 * sa];
+    addTri(bL, bR, mR, cRoot, cRoot, cMid); addTri(bL, mR, mL, cRoot, cMid, cMid); addTri(mL, mR, tip, cMid, cMid, cTip);
   }
   const grassGeo = new THREE.BufferGeometry();
   grassGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   grassGeo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
   grassGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-
   const windUniform = { value: 0 };
-  const grassMat = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    roughness: 0.84,
-    metalness: 0,
-    side: THREE.DoubleSide,
-  });
+  const grassMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.84, metalness: 0, side: THREE.DoubleSide });
   grassMat.onBeforeCompile = shader => {
     shader.uniforms.uWindTime = windUniform;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nuniform float uWindTime;')
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-float tipW = clamp(position.y / 0.65, 0.0, 1.0);
-vec4 instOrigin = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-float gust = sin(uWindTime * 2.1 + instOrigin.x * 0.24 + instOrigin.z * 0.18) * 0.14
-           + cos(uWindTime * 3.4 - instOrigin.x * 0.45) * 0.05;
-transformed.x += gust * tipW * tipW;
-transformed.z += gust * 0.55 * tipW * tipW;`);
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat tipW = clamp(position.y / 0.65, 0.0, 1.0);\nvec4 instOrigin = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);\nfloat gust = sin(uWindTime * 2.1 + instOrigin.x * 0.24 + instOrigin.z * 0.18) * 0.14 + cos(uWindTime * 3.4 - instOrigin.x * 0.45) * 0.05;\ntransformed.x += gust * tipW * tipW;\ntransformed.z += gust * 0.55 * tipW * tipW;');
   };
+  return { grassGeo, grassMat, windUniform };
+}
 
-  const flowerGeo = new THREE.ConeGeometry(0.16, 0.12, 5);
-  flowerGeo.rotateX(Math.PI);
-  flowerGeo.translate(0, 0.46, 0);
-  const flowerMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.65,
-    metalness: 0,
-    side: THREE.DoubleSide,
-  });
-
+function scatterMeadowSlots(paletteCount) {
   let seed = 4219;
-  const rand = () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-
-  const grassSlots = [];
-  const flowerSlots = [];
-  const flowerPalette = [
-    new THREE.Color(0xffc947),
-    new THREE.Color(0xfff4c4),
-    new THREE.Color(0xffa6c4),
-    new THREE.Color(0xc5abff),
-    new THREE.Color(0xff8c66),
-  ];
-
-  const zones = ISLANDS.map((isl, idx) => ({
-    cx: isl.x,
-    cz: isl.z,
-    rx: isl.rx * 0.92,
-    rz: isl.rz * 0.92,
-    attempts: idx === 0 ? 3200 : 820,
-  }));
-
-  for (const z of zones) {
-    for (let i = 0; i < z.attempts; i++) {
-      const ang = rand() * Math.PI * 2;
-      const rad = Math.sqrt(rand());
-      const x = z.cx + Math.cos(ang) * z.rx * rad;
-      const zc = z.cz + Math.sin(ang) * z.rz * rad;
-      if (Math.hypot(x, zc - 32) < 13.5) continue;
-      if (isInsideGrandHall(x, zc)) continue;
-      if (samplePathFactor(x, zc) > 0.24) continue;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const grassSlots = []; const flowerSlots = [];
+  for (const [idx, isl] of ISLANDS.entries()) {
+    const attempts = idx === 0 ? 3200 : 820;
+    for (let i = 0; i < attempts; i++) {
+      const ang = rand() * Math.PI * 2; const rad = Math.sqrt(rand());
+      const x = isl.x + Math.cos(ang) * isl.rx * 0.92 * rad; const zc = isl.z + Math.sin(ang) * isl.rz * 0.92 * rad;
+      if (Math.hypot(x, zc - 32) < 13.5 || isInsideGrandHall(x, zc) || samplePathFactor(x, zc) > 0.24) continue;
       const h = sampleTerrainHeight(x, zc);
       if (h < 1.32 || h > 9.5) continue;
-      const slope = Math.hypot(sampleTerrainHeight(x + 1.0, zc) - h, sampleTerrainHeight(x, zc + 1.0) - h);
-      if (slope > 0.58) continue;
-
-      const s = 0.78 + rand() * 0.82;
-      const ry = rand() * Math.PI * 2;
+      if (Math.hypot(sampleTerrainHeight(x + 1.0, zc) - h, sampleTerrainHeight(x, zc + 1.0) - h) > 0.58) continue;
+      const s = 0.78 + rand() * 0.82; const ry = rand() * Math.PI * 2;
       grassSlots.push([x, h - 0.04, zc, s, ry]);
-      if (rand() < 0.24 && flowerSlots.length < 850) {
-        flowerSlots.push([x + (rand() - 0.5) * 0.4, h - 0.02, zc + (rand() - 0.5) * 0.4, 0.8 + rand() * 0.65, ry, Math.floor(rand() * flowerPalette.length)]);
-      }
+      if (rand() < 0.24 && flowerSlots.length < 850) flowerSlots.push([x + (rand() - 0.5) * 0.4, h - 0.02, zc + (rand() - 0.5) * 0.4, 0.8 + rand() * 0.65, ry, Math.floor(rand() * paletteCount)]);
       if (grassSlots.length >= 2900) break;
     }
   }
-
-  const grassInst = new THREE.InstancedMesh(grassGeo, grassMat, grassSlots.length);
-  const flowerInst = new THREE.InstancedMesh(flowerGeo, flowerMat, flowerSlots.length);
-  const dummy = new THREE.Object3D();
-  const tintTmp = new THREE.Color();
-
-  grassSlots.forEach(([x, y, z, s, ry], idx) => {
-    dummy.position.set(x, y, z);
-    dummy.rotation.set(0, ry, 0);
-    dummy.scale.set(s, s * (0.85 + (idx % 5) * 0.09), s);
-    dummy.updateMatrix();
-    grassInst.setMatrixAt(idx, dummy.matrix);
-    tintTmp.setHex(idx % 4 === 0 ? 0xd9f2a8 : (idx % 3 === 0 ? 0xbce692 : 0xffffff));
-    grassInst.setColorAt(idx, tintTmp);
-  });
-  grassInst.instanceMatrix.needsUpdate = true;
-  if (grassInst.instanceColor) grassInst.instanceColor.needsUpdate = true;
-  grassInst.receiveShadow = true;
-
-  flowerSlots.forEach(([x, y, z, s, ry, cIdx], idx) => {
-    dummy.position.set(x, y, z);
-    dummy.rotation.set(0, ry, 0);
-    dummy.scale.setScalar(s);
-    dummy.updateMatrix();
-    flowerInst.setMatrixAt(idx, dummy.matrix);
-    flowerInst.setColorAt(idx, flowerPalette[cIdx]);
-  });
-  flowerInst.instanceMatrix.needsUpdate = true;
-  if (flowerInst.instanceColor) flowerInst.instanceColor.needsUpdate = true;
-
-  scene.add(grassInst, flowerInst);
-
-  return {
-    update(elapsed) {
-      windUniform.value = elapsed;
-    },
-    setDensity(ratio = 1.0) {
-      const r = Math.max(0.15, Math.min(1, Number(ratio) || 1));
-      grassInst.count = Math.round(grassSlots.length * r);
-      flowerInst.count = Math.round(flowerSlots.length * r);
-    },
-  };
+  return { grassSlots, flowerSlots };
 }
 
-function attachBlenderWorldHooks(worldRoot, roofGroups, spinningWheels, cullables, snowUniform) {
-  const cutoutMap = new Map([
-    ['Cutout_grand_hall', GRAND_HALLS[0]],
-    ['Cutout_sakura_house', GRAND_HALLS[1]],
-  ]);
-  worldRoot.updateMatrixWorld(true);
-
-  worldRoot.traverse(obj => {
-    if (obj.isMesh && obj.name.includes('Terrain_Archipelago')) {
-      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-      mats.forEach(m => enhanceTerrainMaterial(m, snowUniform));
-    }
-    if (cutoutMap.has(obj.name)) {
-      prepareCutoutGroup(obj);
-      roofGroups.push({ hall: cutoutMap.get(obj.name), roofGrp: obj, opacity: 1 });
-    }
-    if (obj.isMesh && obj.name.includes('building_windmill_top_fan')) {
-      spinningWheels.push({ pivot: obj, axis: 'z', speed: 0.78 });
-    } else if (obj.isMesh && obj.name.includes('building_watermill_wheel')) {
-      spinningWheels.push({ pivot: obj, axis: 'x', speed: 0.95 });
-    }
+function createLivingMeadow(scene) {
+  const { grassGeo, grassMat, windUniform } = buildMeadowGrassAssets();
+  const flowerGeo = new THREE.ConeGeometry(0.16, 0.12, 5); flowerGeo.rotateX(Math.PI); flowerGeo.translate(0, 0.46, 0);
+  const flowerMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65, metalness: 0, side: THREE.DoubleSide });
+  const flowerPalette = [0xffc947, 0xfff4c4, 0xffa6c4, 0xc5abff, 0xff8c66].map(hex => new THREE.Color(hex));
+  const { grassSlots, flowerSlots } = scatterMeadowSlots(flowerPalette.length);
+  const grassInst = new THREE.InstancedMesh(grassGeo, grassMat, grassSlots.length);
+  const flowerInst = new THREE.InstancedMesh(flowerGeo, flowerMat, flowerSlots.length);
+  const dummy = new THREE.Object3D(); const tintTmp = new THREE.Color();
+  grassSlots.forEach(([x, y, z, s, ry], idx) => {
+    dummy.position.set(x, y, z); dummy.rotation.set(0, ry, 0); dummy.scale.set(s, s * (0.85 + (idx % 5) * 0.09), s); dummy.updateMatrix();
+    grassInst.setMatrixAt(idx, dummy.matrix);
+    tintTmp.setHex(idx % 4 === 0 ? 0xd9f2a8 : (idx % 3 === 0 ? 0xbce692 : 0xffffff)); grassInst.setColorAt(idx, tintTmp);
   });
-
-  const keepPredicate = obj => (
-    cutoutMap.has(obj.name)
-    || obj.name.includes('Terrain_Archipelago')
-    || obj.name.includes('building_windmill_top_fan')
-    || obj.name.includes('building_watermill_wheel')
-  );
-  const mergeResult = mergeStaticWorldByIslandAndMaterial(worldRoot, {
-    islands: ISLANDS,
-    keepPredicate,
+  grassInst.instanceMatrix.needsUpdate = true; if (grassInst.instanceColor) grassInst.instanceColor.needsUpdate = true; grassInst.receiveShadow = true;
+  flowerSlots.forEach(([x, y, z, s, ry, cIdx], idx) => {
+    dummy.position.set(x, y, z); dummy.rotation.set(0, ry, 0); dummy.scale.setScalar(s); dummy.updateMatrix();
+    flowerInst.setMatrixAt(idx, dummy.matrix); flowerInst.setColorAt(idx, flowerPalette[cIdx]);
   });
-
-  for (const [islandId, grp] of mergeResult.islandGroups.entries()) {
-    const isl = ISLANDS.find(item => item.id === islandId) || ISLANDS[0];
-    cullables.push({
-      obj: grp,
-      x: isl.x,
-      y: isl.baseH + 6,
-      z: isl.z,
-      radius: Math.max(isl.rx, isl.rz) + 28,
-      isIslandChunk: true,
-    });
-  }
-  return mergeResult.stats;
+  flowerInst.instanceMatrix.needsUpdate = true; if (flowerInst.instanceColor) flowerInst.instanceColor.needsUpdate = true;
+  scene.add(grassInst, flowerInst);
+  return {
+    update(elapsed) { windUniform.value = elapsed; },
+    setDensity(ratio = 1.0) { const r = Math.max(0.15, Math.min(1, Number(ratio) || 1)); grassInst.count = Math.round(grassSlots.length * r); flowerInst.count = Math.round(flowerSlots.length * r); },
+  };
 }
 
 export function createFestivalWorld3D({
@@ -2874,12 +2248,14 @@ export function createFestivalWorld3D({
   cullables.push({ obj: souvenirKiosk.group, x: souvenirKiosk.x, y: souvenirKiosk.y + 2, z: souvenirKiosk.z, radius: 6.5 });
 
   const npcs = [
-    buildGlbNpc(colliders, 0, 12.0, 'char-nara.glb', 'Nara · Pemandu Desa Festival', 'npc-nara', 'guide', 0),
-    buildGlbNpc(colliders, -18.0, 46.0, 'char-witness-0.glb', 'Saksi 1 · Pedagang Rempah Bazar', 'npc-witness-0', 'witness', 0.4, 'npc', [[-18, 46], [-34, 34], [-22, 18], [-8, 36]]),
-    buildGlbNpc(colliders, 136.0, 178.0, 'char-witness-1.glb', 'Saksi 2 · Nakhoda Dermaga', 'npc-witness-1', 'witness', 0.8, 'npc', [[136, 178], [154, 166], [146, 192], [128, 194]]),
-    buildGlbNpc(colliders, 66.0, -4.0, 'char-witness-2.glb', 'Saksi 3 · Penjaga Gerbang Timur', 'npc-witness-2', 'witness', -0.9, 'npc', [[66, -4], [84, -14], [74, 12], [54, 8]]),
-    buildGlbNpc(colliders, -192.0, 34.0, 'char-witness-3.glb', 'Saksi 4 · Kurator Observatorium', 'npc-witness-3', 'witness', 1.1, 'npc', [[-192, 34], [-208, 44], [-202, 20], [-182, 24]]),
-    ...OUTER_NPC_SPECS.map(s => buildGlbNpc(colliders, s.x, s.z, s.file, s.label, s.id, s.kind, s.ry, s.kind, s.patrol || null)),
+    buildGlbNpc(colliders, { x: 0, z: 12.0, glbFile: 'char-nara.glb', label: 'Nara · Pemandu Desa Festival', id: 'npc-nara', role: 'guide', ry: 0 }),
+    buildGlbNpc(colliders, { x: -18.0, z: 46.0, glbFile: 'char-witness-0.glb', label: 'Saksi 1 · Pedagang Rempah Bazar', id: 'npc-witness-0', role: 'witness', ry: 0.4, patrol: [[-18, 46], [-34, 34], [-22, 18], [-8, 36]] }),
+    buildGlbNpc(colliders, { x: 136.0, z: 178.0, glbFile: 'char-witness-1.glb', label: 'Saksi 2 · Nakhoda Dermaga', id: 'npc-witness-1', role: 'witness', ry: 0.8, patrol: [[136, 178], [154, 166], [146, 192], [128, 194]] }),
+    buildGlbNpc(colliders, { x: 66.0, z: -4.0, glbFile: 'char-witness-2.glb', label: 'Saksi 3 · Penjaga Gerbang Timur', id: 'npc-witness-2', role: 'witness', ry: -0.9, patrol: [[66, -4], [84, -14], [74, 12], [54, 8]] }),
+    buildGlbNpc(colliders, { x: -192.0, z: 34.0, glbFile: 'char-witness-3.glb', label: 'Saksi 4 · Kurator Observatorium', id: 'npc-witness-3', role: 'witness', ry: 1.1, patrol: [[-192, 34], [-208, 44], [-202, 20], [-182, 24]] }),
+    ...OUTER_NPC_SPECS.map(s => buildGlbNpc(colliders, {
+      x: s.x, z: s.z, glbFile: s.file, label: s.label, id: s.id, role: s.kind, ry: s.ry, customKind: s.kind, patrol: s.patrol || null,
+    })),
   ];
   npcs.forEach(n => {
     scene.add(n.group);
@@ -3119,9 +2495,57 @@ export function createFestivalWorld3D({
     }
   }
 
+  function stepHearthAndLanternLights(focusPos, elapsed) {
+    let bestHearth = null; let bestHearthDist = 36; let bestFlicker = 1;
+    for (const hf of hearthFlames) {
+      const flicker = 0.88 + Math.sin(elapsed * 9.5 + hf.phase) * 0.14 + Math.cos(elapsed * 15.2 + hf.phase) * 0.08;
+      hf.flame.scale.set(0.95 + (flicker - 0.9) * 0.6, flicker, 0.95 + (flicker - 0.9) * 0.6);
+      if (hf.light) { hf.light.intensity = 2.8 * flicker; continue; }
+      const dh = focusPos ? Math.hypot(focusPos.x - hf.x, focusPos.z - hf.z) : 999;
+      if (dh < bestHearthDist) { bestHearthDist = dh; bestHearth = hf; bestFlicker = flicker; }
+    }
+    nearestHearthLight.intensity = bestHearth ? 3.2 * bestFlicker : 0;
+    if (bestHearth) nearestHearthLight.position.set(bestHearth.x, bestHearth.y, bestHearth.z);
+    if (!focusPos) return;
+    let bestL = null; let bestLDist = 36;
+    for (const l of lanterns) {
+      if (!l.isLit()) continue;
+      const dl = Math.hypot(focusPos.x - l.x, focusPos.z - l.z);
+      if (dl < bestLDist) { bestLDist = dl; bestL = l; }
+    }
+    nearestLanternLight.intensity = bestL ? 2.8 + nightFactor * 1.1 : 0;
+    if (bestL) nearestLanternLight.position.set(bestL.x, bestL.y + 2.2, bestL.z);
+  }
+
+  function stepActorsAndToyboxes(dt, elapsed, focusPos) {
+    spinningWheels.forEach(w => { w.pivot.rotation[w.axis] += dt * w.speed; });
+    npcs.forEach((n, idx) => {
+      if (n.patrolling) {
+        n.update(dt, focusPos);
+        if (n._cullEntry) { n._cullEntry.x = n.x; n._cullEntry.y = n.y + 1.5; n._cullEntry.z = n.z; }
+      } else if (n.group.visible) n.update(dt, focusPos);
+      if (n.group.visible) { n.marker.position.y = 2.6 + Math.sin(elapsed * 2.8 + idx) * 0.14; n.marker.rotation.y = elapsed * 1.5; }
+    });
+    artifacts.forEach((a, idx) => { if (a.group.visible) { a.bobGroup.rotation.y = elapsed * 1.2 + idx; a.bobGroup.position.y = 0.14 + Math.sin(elapsed * 2.8 + idx) * 0.08; } });
+    souvenirKiosk.shelfItems?.forEach((item, idx) => { item.rotation.y = elapsed * 0.9 + idx * 1.2; });
+    toyboxes.forEach(t => {
+      if (t.id === 'toy-boat') t.group.rotation.z = Math.sin(elapsed * 1.5) * 0.05 + t.pulse * 0.14;
+      if (t.pulse <= 0) return;
+      t.pulse = Math.max(0, t.pulse - dt * 1.8);
+      if (t.id === 'toy-gong' && t.wave) { t.wave.scale.setScalar(1 + (1 - t.pulse) * 3.6); t.wave.material.opacity = t.pulse * 0.85; t.animMesh.rotation.z = Math.sin(elapsed * 26) * t.pulse * 0.12; }
+      else if (t.id === 'toy-cat') t.animMesh.position.y = t.y + Math.sin(t.pulse * Math.PI) * 0.85;
+      else if (t.id === 'toy-chime' || t.id === 'toy-bell') t.animMesh.rotation.z = Math.sin(elapsed * 14) * t.pulse * 0.55;
+      else if (t.id === 'toy-bedug') t.animMesh.scale.setScalar(1 + Math.sin(t.pulse * Math.PI * 3) * 0.08 * t.pulse);
+      else if (t.id === 'toy-prayer-wheel') t.animMesh.rotation.y += dt * 12 * t.pulse;
+    });
+    for (let i = skyLanterns.length - 1; i >= 0; i--) {
+      const sl = skyLanterns[i]; sl.life -= dt; sl.mesh.position.y += sl.speed * dt; sl.mesh.position.x += Math.sin(elapsed + sl.drift) * 0.45 * dt;
+      if (sl.life <= 0) { scene.remove(sl.mesh); skyLanterns.splice(i, 1); }
+    }
+  }
+
   function update(dt, elapsed, focusPos = null) {
-    fpsAccum += dt;
-    fpsFrames += 1;
+    fpsAccum += dt; fpsFrames += 1;
     if (fpsAccum >= 0.45) {
       perfStats.fps = Math.round(fpsFrames / fpsAccum);
       perfStats.drawCalls = renderer.info?.render?.calls || 0;
@@ -3184,110 +2608,10 @@ export function createFestivalWorld3D({
     } else {
       ambientLanternTimer = 0;
     }
-
     const winGlow = 0.25 + nightFactor * 2.1;
     for (const mat of windowGlowMats) mat.emissiveIntensity = winGlow;
-
-    let bestHearth = null;
-    let bestHearthDist = 36;
-    let bestHearthFlicker = 1;
-    for (const hf of hearthFlames) {
-      const flicker = 0.88 + Math.sin(elapsed * 9.5 + hf.phase) * 0.14 + Math.cos(elapsed * 15.2 + hf.phase) * 0.08;
-      hf.flame.scale.set(0.95 + (flicker - 0.9) * 0.6, flicker, 0.95 + (flicker - 0.9) * 0.6);
-      if (hf.light) {
-        hf.light.intensity = 2.8 * flicker;
-      } else if (focusPos) {
-        const dh = Math.hypot(focusPos.x - hf.x, focusPos.z - hf.z);
-        if (dh < bestHearthDist) {
-          bestHearthDist = dh;
-          bestHearth = hf;
-          bestHearthFlicker = flicker;
-        }
-      }
-    }
-    if (bestHearth) {
-      nearestHearthLight.position.set(bestHearth.x, bestHearth.y, bestHearth.z);
-      nearestHearthLight.intensity = 3.2 * bestHearthFlicker;
-    } else {
-      nearestHearthLight.intensity = 0;
-    }
-
-    if (focusPos) {
-      let bestL = null;
-      let bestLDist = 36;
-      for (const l of lanterns) {
-        if (!l.isLit()) continue;
-        const dl = Math.hypot(focusPos.x - l.x, focusPos.z - l.z);
-        if (dl < bestLDist) {
-          bestLDist = dl;
-          bestL = l;
-        }
-      }
-      if (bestL) {
-        nearestLanternLight.position.set(bestL.x, bestL.y + 2.2, bestL.z);
-        nearestLanternLight.intensity = 2.8 + nightFactor * 1.1;
-      } else {
-        nearestLanternLight.intensity = 0;
-      }
-    }
-
-    spinningWheels.forEach(w => { w.pivot.rotation[w.axis] += dt * w.speed; });
-
-    npcs.forEach((n, idx) => {
-      if (n.patrolling) {
-        n.update(dt, focusPos);
-        if (n._cullEntry) {
-          n._cullEntry.x = n.x;
-          n._cullEntry.y = n.y + 1.5;
-          n._cullEntry.z = n.z;
-        }
-      } else if (n.group.visible) {
-        n.update(dt, focusPos);
-      }
-      if (n.group.visible) {
-        n.marker.position.y = 2.6 + Math.sin(elapsed * 2.8 + idx) * 0.14;
-        n.marker.rotation.y = elapsed * 1.5;
-      }
-    });
-    artifacts.forEach((a, idx) => {
-      if (!a.group.visible) return;
-      a.bobGroup.rotation.y = elapsed * 1.2 + idx;
-      a.bobGroup.position.y = 0.14 + Math.sin(elapsed * 2.8 + idx) * 0.08;
-    });
-    souvenirKiosk.shelfItems?.forEach((item, idx) => {
-      item.rotation.y = elapsed * 0.9 + idx * 1.2;
-    });
-    toyboxes.forEach(t => {
-      if (t.id === 'toy-boat') t.group.rotation.z = Math.sin(elapsed * 1.5) * 0.05 + t.pulse * 0.14;
-      if (t.pulse > 0) {
-        t.pulse = Math.max(0, t.pulse - dt * 1.8);
-        if (t.id === 'toy-gong' && t.wave) {
-          const prog = 1 - t.pulse;
-          t.wave.scale.setScalar(1 + prog * 3.6);
-          t.wave.material.opacity = t.pulse * 0.85;
-          t.animMesh.rotation.z = Math.sin(elapsed * 26) * t.pulse * 0.12;
-        } else if (t.id === 'toy-cat') {
-          t.animMesh.position.y = t.y + Math.sin(t.pulse * Math.PI) * 0.85;
-        } else if (t.id === 'toy-chime' || t.id === 'toy-bell') {
-          t.animMesh.rotation.z = Math.sin(elapsed * 14) * t.pulse * 0.55;
-        } else if (t.id === 'toy-bedug') {
-          t.animMesh.scale.setScalar(1 + Math.sin(t.pulse * Math.PI * 3) * 0.08 * t.pulse);
-        } else if (t.id === 'toy-prayer-wheel') {
-          t.animMesh.rotation.y += dt * 12 * t.pulse;
-        }
-      }
-    });
-
-    for (let i = skyLanterns.length - 1; i >= 0; i--) {
-      const sl = skyLanterns[i];
-      sl.life -= dt;
-      sl.mesh.position.y += sl.speed * dt;
-      sl.mesh.position.x += Math.sin(elapsed + sl.drift) * 0.45 * dt;
-      if (sl.life <= 0) {
-        scene.remove(sl.mesh);
-        skyLanterns.splice(i, 1);
-      }
-    }
+    stepHearthAndLanternLights(focusPos, elapsed);
+    stepActorsAndToyboxes(dt, elapsed, focusPos);
   }
 
   function findNearestInteractable(px, pz) {

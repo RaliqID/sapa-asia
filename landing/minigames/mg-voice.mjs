@@ -1,65 +1,110 @@
+const spec = (label, voice, style, pitch, rate) => ({ label, voice, style, pitch, rate });
+
 export const CHARACTER_VOICES = {
-  'npc-nara': {
-    label: 'Nara · Pemandu',
-    voice: 'Aoede',
-    style: 'Ucapkan dengan nada hangat, ceria, dan bersahabat dalam bahasa Indonesia',
-    pitch: 1.08,
-    rate: 1.0,
-  },
-  'npc-witness-0': {
-    label: 'Pedagang Rempah',
-    voice: 'Puck',
-    style: 'Ucapkan dengan nada ramah dan bersemangat seperti pedagang bazar dalam bahasa Indonesia',
-    pitch: 1.0,
-    rate: 1.04,
-  },
-  'npc-witness-1': {
-    label: 'Nakhoda Dermaga',
-    voice: 'Charon',
-    style: 'Ucapkan dengan suara berat, tenang, dan berwibawa seperti nakhoda kapal dalam bahasa Indonesia',
-    pitch: 0.84,
-    rate: 0.94,
-  },
-  'npc-witness-2': {
-    label: 'Penjaga Gerbang Timur',
-    voice: 'Kore',
-    style: 'Ucapkan dengan nada jernih, sopan, dan ramah dalam bahasa Indonesia',
-    pitch: 1.04,
-    rate: 0.98,
-  },
-  'npc-witness-3': {
-    label: 'Kurator Observatorium',
-    voice: 'Orus',
-    style: 'Ucapkan dengan nada tenang, bijak, dan jelas dalam bahasa Indonesia',
-    pitch: 0.9,
-    rate: 0.96,
-  },
-  'guest-male': {
-    label: 'Tamu Kedai',
-    voice: 'Fenrir',
-    style: 'Ucapkan dengan ramah dan santai saat memesan makanan dalam bahasa Indonesia',
-    pitch: 0.9,
-    rate: 1.0,
-  },
-  'guest-female': {
-    label: 'Tamu Kedai',
-    voice: 'Leda',
-    style: 'Ucapkan dengan lembut dan ramah saat memesan makanan dalam bahasa Indonesia',
-    pitch: 1.08,
-    rate: 0.98,
-  },
-  shopkeeper: {
-    label: 'Penjaga Kios',
-    voice: 'Zephyr',
-    style: 'Ucapkan dengan ramah dan antusias seperti penjaga kios suvenir dalam bahasa Indonesia',
-    pitch: 1.04,
-    rate: 1.02,
-  },
+  'npc-nara': spec('Nara · Pemandu', 'Aoede', 'Ucapkan dengan nada hangat, ceria, dan bersahabat dalam bahasa Indonesia', 1.08, 1.0),
+  'npc-witness-0': spec('Pedagang Rempah', 'Puck', 'Ucapkan dengan nada ramah dan bersemangat seperti pedagang bazar dalam bahasa Indonesia', 1.0, 1.04),
+  'npc-witness-1': spec('Nakhoda Dermaga', 'Charon', 'Ucapkan dengan suara berat, tenang, dan berwibawa seperti nakhoda kapal dalam bahasa Indonesia', 0.84, 0.94),
+  'npc-witness-2': spec('Penjaga Gerbang Timur', 'Kore', 'Ucapkan dengan nada jernih, sopan, dan ramah dalam bahasa Indonesia', 1.04, 0.98),
+  'npc-witness-3': spec('Kurator Observatorium', 'Orus', 'Ucapkan dengan nada tenang, bijak, dan jelas dalam bahasa Indonesia', 0.9, 0.96),
+  'guest-male': spec('Tamu Kedai', 'Fenrir', 'Ucapkan dengan ramah dan santai saat memesan makanan dalam bahasa Indonesia', 0.9, 1.0),
+  'guest-female': spec('Tamu Kedai', 'Leda', 'Ucapkan dengan lembut dan ramah saat memesan makanan dalam bahasa Indonesia', 1.08, 0.98),
+  shopkeeper: spec('Penjaga Kios', 'Zephyr', 'Ucapkan dengan ramah dan antusias seperti penjaga kios suvenir dalam bahasa Indonesia', 1.04, 1.02),
 };
+
+let capsVoicePromise = null;
+
+function checkGeminiVoiceCap() {
+  if (!capsVoicePromise) {
+    capsVoicePromise = fetch('/api/capabilities')
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => Boolean(d?.geminiVoice))
+      .catch(() => false);
+  }
+  return capsVoicePromise;
+}
 
 function bakedClipUrl(clipId) {
   if (!clipId || !/^[a-zA-Z0-9_-]+$/.test(clipId)) return '';
   return new URL(`../media/minigame/voices/${clipId}.mp3`, import.meta.url).href;
+}
+
+function runBrowserSpeech({ text, profile, note, emit, isStale }) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    emit({ status: 'idle', engine: 'browser', note: note || 'Browser tidak mendukung suara.' });
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'id-ID';
+    utt.rate = profile.rate || 1.0;
+    utt.pitch = profile.pitch || 1.0;
+    const voices = window.speechSynthesis.getVoices?.() || [];
+    const idVoice = voices.find(v => /^id/i.test(v.lang)) || voices.find(v => /^ms/i.test(v.lang));
+    if (idVoice) utt.voice = idVoice;
+    utt.onstart = () => { if (!isStale()) emit({ status: 'speaking', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note }); };
+    utt.onend = () => { if (!isStale()) emit({ status: 'idle', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note }); };
+    utt.onerror = () => { if (!isStale()) emit({ status: 'idle', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note }); };
+    emit({ status: 'speaking', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note });
+    window.speechSynthesis.speak(utt);
+  } catch {
+    emit({ status: 'idle', engine: 'browser', note: note || 'Gagal memutar suara.' });
+  }
+}
+
+function bindEngineAudioElement(src, profile, engine, seq, ctx, onFailure = null) {
+  if (seq !== ctx.getSeq()) return;
+  const el = new Audio(src);
+  el.volume = 0.96;
+  ctx.setAudioEl(el);
+  el.onended = () => {
+    if (seq !== ctx.getSeq()) return;
+    ctx.setAudioEl(null);
+    ctx.emit({ status: 'idle', engine, speaker: profile.label, voiceName: profile.voice, note: '' });
+  };
+  el.onerror = () => {
+    if (seq !== ctx.getSeq()) return;
+    ctx.setAudioEl(null);
+    if (onFailure) onFailure();
+    else ctx.emit({ status: 'idle', engine, speaker: profile.label, voiceName: profile.voice, note: 'Audio belum bisa diputar.' });
+  };
+  ctx.emit({ status: 'speaking', engine, speaker: profile.label, voiceName: profile.voice, note: '' });
+  void el.play().catch(() => {
+    if (seq !== ctx.getSeq()) return;
+    ctx.setAudioEl(null);
+    ctx.emit({ status: 'idle', engine, speaker: profile.label, voiceName: profile.voice, note: 'Klik tombol Dengar untuk memutar suara.' });
+  });
+}
+
+async function fetchOrFallbackGeminiClip({ text, profile, seq, cacheKey, ctx }) {
+  const canGemini = await checkGeminiVoiceCap();
+  if (seq !== ctx.getSeq()) return;
+  if (!canGemini) {
+    runBrowserSpeech({ text, profile, note: '', emit: ctx.emit, isStale: () => seq !== ctx.getSeq() });
+    return;
+  }
+  const abort = new AbortController();
+  ctx.setAbort(abort);
+  try {
+    const res = await fetch('/api/gemini-voice', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, voice: profile.voice, style: profile.style }), signal: abort.signal,
+    });
+    if (seq !== ctx.getSeq()) return;
+    if (res.ok && /^audio\//i.test(res.headers.get('content-type') || '')) {
+      const url = URL.createObjectURL(await res.blob());
+      if (seq !== ctx.getSeq()) return;
+      ctx.urlCache.set(cacheKey, url);
+      bindEngineAudioElement(url, profile, 'gemini', seq, ctx);
+      return;
+    }
+    runBrowserSpeech({ text, profile, note: '', emit: ctx.emit, isStale: () => seq !== ctx.getSeq() });
+  } catch (error) {
+    if (seq !== ctx.getSeq() || error?.name === 'AbortError') return;
+    runBrowserSpeech({ text, profile, note: '', emit: ctx.emit, isStale: () => seq !== ctx.getSeq() });
+  } finally {
+    ctx.clearAbort(abort);
+  }
 }
 
 export function createNpcVoiceEngine({ onStateChange, onSpeakingChange } = {}) {
@@ -68,179 +113,54 @@ export function createNpcVoiceEngine({ onStateChange, onSpeakingChange } = {}) {
   let audioEl = null;
   let activeAbort = null;
   let reqSeq = 0;
-  let state = {
-    status: 'idle',
-    engine: 'ai-baked',
-    speaker: '',
-    voiceName: 'Suara AI',
-    note: '',
-  };
+  let state = { status: 'idle', engine: 'ai-baked', speaker: '', voiceName: 'Suara AI', note: '' };
 
-  function emit(patch) {
-    state = { ...state, ...patch };
-    onStateChange?.(state);
-    onSpeakingChange?.(state.status === 'speaking');
-  }
+  const emit = patch => { state = { ...state, ...patch }; onStateChange?.(state); onSpeakingChange?.(state.status === 'speaking'); };
+  const ctx = {
+    urlCache,
+    emit,
+    getSeq: () => reqSeq,
+    setAudioEl: el => { audioEl = el; },
+    setAbort: ab => { activeAbort = ab; },
+    clearAbort: ab => { if (activeAbort === ab) activeAbort = null; },
+  };
 
   function stop() {
     reqSeq += 1;
-    if (activeAbort) {
-      activeAbort.abort();
-      activeAbort = null;
-    }
-    if (audioEl) {
-      audioEl.pause();
-      audioEl.onended = null;
-      audioEl.onerror = null;
-      audioEl.removeAttribute('src');
-      audioEl.load();
-      audioEl = null;
-    }
+    if (activeAbort) { activeAbort.abort(); activeAbort = null; }
+    if (audioEl) { audioEl.pause(); audioEl.onended = null; audioEl.onerror = null; audioEl.removeAttribute('src'); audioEl.load(); audioEl = null; }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // Ignore speechSynthesis cancellation failure in restricted environments.
-      }
+      try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
     }
-    if (state.status !== 'idle') {
-      emit({ status: 'idle' });
-    }
-  }
-
-  function speakBrowserFallback(text, profile, seq, note) {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      emit({ status: 'idle', engine: 'browser', note: note || 'Browser tidak mendukung suara.' });
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      const utt = new SpeechSynthesisUtterance(text);
-      utt.lang = 'id-ID';
-      utt.rate = profile.rate || 1.0;
-      utt.pitch = profile.pitch || 1.0;
-      const voices = window.speechSynthesis.getVoices?.() || [];
-      const idVoice = voices.find(v => /^id/i.test(v.lang)) || voices.find(v => /^ms/i.test(v.lang));
-      if (idVoice) utt.voice = idVoice;
-      utt.onstart = () => {
-        if (seq !== reqSeq) return;
-        emit({ status: 'speaking', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note });
-      };
-      utt.onend = () => {
-        if (seq !== reqSeq) return;
-        emit({ status: 'idle', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note });
-      };
-      utt.onerror = () => {
-        if (seq !== reqSeq) return;
-        emit({ status: 'idle', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note });
-      };
-      emit({ status: 'speaking', engine: 'browser', speaker: profile.label, voiceName: profile.voice, note });
-      window.speechSynthesis.speak(utt);
-    } catch {
-      emit({ status: 'idle', engine: 'browser', note: note || 'Gagal memutar suara.' });
-    }
-  }
-
-  function playAudioSource(src, profile, engine, seq, onFailure = null) {
-    if (seq !== reqSeq) return;
-    const el = new Audio(src);
-    el.volume = 0.96;
-    audioEl = el;
-    el.onended = () => {
-      if (seq !== reqSeq) return;
-      audioEl = null;
-      emit({ status: 'idle', engine, speaker: profile.label, voiceName: profile.voice, note: '' });
-    };
-    el.onerror = () => {
-      if (seq !== reqSeq) return;
-      audioEl = null;
-      if (onFailure) onFailure();
-      else emit({ status: 'idle', engine, speaker: profile.label, voiceName: profile.voice, note: 'Audio belum bisa diputar.' });
-    };
-    emit({ status: 'speaking', engine, speaker: profile.label, voiceName: profile.voice, note: '' });
-    void el.play().catch(() => {
-      if (seq !== reqSeq) return;
-      audioEl = null;
-      emit({ status: 'idle', engine, speaker: profile.label, voiceName: profile.voice, note: 'Klik tombol Dengar untuk memutar suara.' });
-    });
+    if (state.status !== 'idle') emit({ status: 'idle' });
   }
 
   async function speakCharacter(roleKey, rawText, { clipId = '', force = false } = {}) {
     const text = String(rawText || '').replace(/\s+/g, ' ').trim().slice(0, 320);
-    if (!text && !clipId) return;
-    if (!enabled && !force) return;
-
+    if ((!text && !clipId) || (!enabled && !force)) return;
     const profile = CHARACTER_VOICES[roleKey] || CHARACTER_VOICES['npc-nara'];
     stop();
     const seq = reqSeq;
-
-    // 1. Instant baked-in Neural Indonesian AI voice clip (offline & zero API key)
     const clipSrc = bakedClipUrl(clipId);
     if (clipSrc) {
-      playAudioSource(clipSrc, profile, 'ai-baked', seq, () => {
-        if (seq === reqSeq && text) speakBrowserFallback(text, profile, seq, '');
+      bindEngineAudioElement(clipSrc, profile, 'ai-baked', seq, ctx, () => {
+        if (seq === reqSeq && text) runBrowserSpeech({ text, profile, note: '', emit, isStale: () => seq !== ctx.getSeq() });
       });
       return;
     }
-
-    // 2. Cached Gemini AI voice clip (for dynamic text)
     const cacheKey = `${profile.voice}|${text}`;
     const cachedUrl = urlCache.get(cacheKey);
-    if (cachedUrl) {
-      playAudioSource(cachedUrl, profile, 'gemini', seq);
-      return;
-    }
-
+    if (cachedUrl) { bindEngineAudioElement(cachedUrl, profile, 'gemini', seq, ctx); return; }
     emit({ status: 'loading', engine: 'gemini', speaker: profile.label, voiceName: profile.voice, note: '' });
-    const abort = new AbortController();
-    activeAbort = abort;
-
-    try {
-      const response = await fetch('/api/gemini-voice', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, voice: profile.voice, style: profile.style }),
-        signal: abort.signal,
-      });
-      if (seq !== reqSeq) return;
-
-      const contentType = response.headers.get('content-type') || '';
-      if (response.ok && /^audio\//i.test(contentType)) {
-        const blob = await response.blob();
-        if (seq !== reqSeq) return;
-        const url = URL.createObjectURL(blob);
-        urlCache.set(cacheKey, url);
-        playAudioSource(url, profile, 'gemini', seq);
-        return;
-      }
-      speakBrowserFallback(text, profile, seq, '');
-    } catch (error) {
-      if (seq !== reqSeq || error?.name === 'AbortError') return;
-      speakBrowserFallback(text, profile, seq, '');
-    } finally {
-      if (activeAbort === abort) activeAbort = null;
-    }
-  }
-
-  function setEnabled(flag) {
-    enabled = Boolean(flag);
-    if (!enabled) stop();
-  }
-
-  function dispose() {
-    stop();
-    for (const url of urlCache.values()) {
-      URL.revokeObjectURL(url);
-    }
-    urlCache.clear();
+    await fetchOrFallbackGeminiClip({ text, profile, seq, cacheKey, ctx });
   }
 
   return {
     speakCharacter,
     stop,
-    setEnabled,
+    setEnabled(flag) { enabled = Boolean(flag); if (!enabled) stop(); },
     isEnabled: () => enabled,
     getState: () => state,
-    dispose,
+    dispose() { stop(); for (const url of urlCache.values()) URL.revokeObjectURL(url); urlCache.clear(); },
   };
 }

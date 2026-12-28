@@ -165,9 +165,7 @@ function uniqueStringList(value, limit = 64) {
   return out;
 }
 
-export function normalizeMinigameState(raw) {
-  const base = createEmptyMinigameState();
-  if (!raw || typeof raw !== 'object') return base;
+function normalizeListsAndCounters(raw, base) {
   base.litLanterns = uniqueStringList(raw.litLanterns, TOTAL_LANTERNS);
   base.foundArtifacts = uniqueStringList(raw.foundArtifacts, TOTAL_ARTIFACTS);
   base.toyboxTouched = uniqueStringList(raw.toyboxTouched, 24);
@@ -185,31 +183,24 @@ export function normalizeMinigameState(raw) {
   if (typeof raw.hasSwum === 'boolean') base.hasSwum = raw.hasSwum;
   if (typeof raw.satOnChair === 'boolean') base.satOnChair = raw.satOnChair;
   if (typeof raw.switchedCharacter === 'boolean') base.switchedCharacter = raw.switchedCharacter;
-  if (typeof raw.trackedQuestId === 'string' && raw.trackedQuestId.trim()) {
-    base.trackedQuestId = raw.trackedQuestId.trim().slice(0, 32);
-  }
+  if (typeof raw.trackedQuestId === 'string' && raw.trackedQuestId.trim()) base.trackedQuestId = raw.trackedQuestId.trim().slice(0, 32);
   const sbc = Number(raw.sparkBestCombo);
   if (Number.isFinite(sbc) && sbc > 0) base.sparkBestCombo = Math.round(sbc);
   const lbt = Number(raw.lanternBestTime);
   if (Number.isFinite(lbt) && lbt > 1 && lbt < 36000) base.lanternBestTime = Math.round(lbt * 10) / 10;
+}
+
+function normalizeScoresAndMedia(raw, base) {
   if (raw.dailyCompleted && typeof raw.dailyCompleted === 'object') {
     const cleanDaily = {};
-    for (const [k, v] of Object.entries(raw.dailyCompleted).slice(-10)) {
-      if (/^\d{4}-\d{2}-\d{2}$/.test(k)) cleanDaily[k] = uniqueStringList(v, 8);
-    }
+    for (const [k, v] of Object.entries(raw.dailyCompleted).slice(-10)) if (/^\d{4}-\d{2}-\d{2}$/.test(k)) cleanDaily[k] = uniqueStringList(v, 8);
     base.dailyCompleted = cleanDaily;
   }
   if (raw.bestScores && typeof raw.bestScores === 'object') {
-    for (const k of Object.keys(base.bestScores)) {
-      const n = Number(raw.bestScores[k]);
-      if (Number.isFinite(n) && n > 0) base.bestScores[k] = Math.round(n);
-    }
+    for (const k of Object.keys(base.bestScores)) { const n = Number(raw.bestScores[k]); if (Number.isFinite(n) && n > 0) base.bestScores[k] = Math.round(n); }
   }
   if (raw.medals && typeof raw.medals === 'object') {
-    for (const k of Object.keys(base.medals)) {
-      const m = String(raw.medals[k] || 'none');
-      if (Object.hasOwn(MEDAL_RANK, m)) base.medals[k] = m;
-    }
+    for (const k of Object.keys(base.medals)) { const m = String(raw.medals[k] || 'none'); if (Object.hasOwn(MEDAL_RANK, m)) base.medals[k] = m; }
   }
   if (SKY_MOODS.includes(raw.skyMood)) base.skyMood = raw.skyMood;
   // Weather vs time split: legacy weather modes migrate instead of being dropped.
@@ -230,14 +221,9 @@ export function normalizeMinigameState(raw) {
     base.snowEnabled = raw.snowEnabled;
   }
   if (Object.hasOwn(AVATAR_CLOAKS, raw.avatarTone)) base.avatarTone = raw.avatarTone;
-  if (AVATAR_CHARACTERS.some(c => c.id === raw.avatarCharacter)) {
-    base.avatarCharacter = raw.avatarCharacter;
-  } else if (raw.avatarTone && LEGACY_TONE_TO_CHAR[raw.avatarTone]) {
-    base.avatarCharacter = LEGACY_TONE_TO_CHAR[raw.avatarTone];
-  }
-  if (AVATAR_ACCESSORIES.some(a => a.id === raw.equippedAccessory)) {
-    base.equippedAccessory = raw.equippedAccessory;
-  }
+  if (AVATAR_CHARACTERS.some(c => c.id === raw.avatarCharacter)) base.avatarCharacter = raw.avatarCharacter;
+  else if (raw.avatarTone && LEGACY_TONE_TO_CHAR[raw.avatarTone]) base.avatarCharacter = LEGACY_TONE_TO_CHAR[raw.avatarTone];
+  if (AVATAR_ACCESSORIES.some(a => a.id === raw.equippedAccessory)) base.equippedAccessory = raw.equippedAccessory;
   if (Object.hasOwn(PHOTO_FILTERS, raw.photoFilter)) base.photoFilter = raw.photoFilter;
   if (typeof raw.musicEnabled === 'boolean') base.musicEnabled = raw.musicEnabled;
   if (typeof raw.voiceEnabled === 'boolean') base.voiceEnabled = raw.voiceEnabled;
@@ -248,24 +234,30 @@ export function normalizeMinigameState(raw) {
   if (['order', 'shuffle', 'repeat'].includes(raw.musicOrder)) base.musicOrder = raw.musicOrder;
   const sv = Number(raw.sfxVolume);
   if (Number.isFinite(sv)) base.sfxVolume = Math.max(0, Math.min(1, sv));
-  if (raw.graphics && typeof raw.graphics === 'object' && raw.graphics.version === GRAPHICS_SCHEMA_VERSION) {
-    const g = raw.graphics;
-    if (Object.hasOwn(GRAPHICS_PRESETS, g.preset)) base.graphics.preset = g.preset;
-    if (g.renderScale === 'auto') {
-      base.graphics.renderScale = 'auto';
-    } else {
-      const rs = Number(g.renderScale);
-      if (Number.isFinite(rs)) base.graphics.renderScale = Math.max(0.6, Math.min(2.0, rs));
-    }
-    if (['off', 'medium', 'high', 'ultra'].includes(g.shadowQuality)) base.graphics.shadowQuality = g.shadowQuality;
-    const dd = Number(g.detailDensity);
-    if (Number.isFinite(dd)) base.graphics.detailDensity = Math.max(0.25, Math.min(1.0, dd));
-    const vd = Number(g.viewDistance);
-    if (Number.isFinite(vd)) base.graphics.viewDistance = Math.max(100, Math.min(560, vd));
-    if (typeof g.backCull === 'boolean') base.graphics.backCull = g.backCull;
-    const sa = Number(g.snowAmount);
-    if (Number.isFinite(sa)) base.graphics.snowAmount = Math.max(0, Math.min(1.0, sa));
-  }
+}
+
+function normalizeGraphicsPrefs(raw, base) {
+  const g = raw.graphics;
+  if (!g || typeof g !== 'object' || g.version !== GRAPHICS_SCHEMA_VERSION) return;
+  if (Object.hasOwn(GRAPHICS_PRESETS, g.preset)) base.graphics.preset = g.preset;
+  if (g.renderScale === 'auto') base.graphics.renderScale = 'auto';
+  else { const rs = Number(g.renderScale); if (Number.isFinite(rs)) base.graphics.renderScale = Math.max(0.6, Math.min(2.0, rs)); }
+  if (['off', 'medium', 'high', 'ultra'].includes(g.shadowQuality)) base.graphics.shadowQuality = g.shadowQuality;
+  const dd = Number(g.detailDensity);
+  if (Number.isFinite(dd)) base.graphics.detailDensity = Math.max(0.25, Math.min(1.0, dd));
+  const vd = Number(g.viewDistance);
+  if (Number.isFinite(vd)) base.graphics.viewDistance = Math.max(100, Math.min(560, vd));
+  if (typeof g.backCull === 'boolean') base.graphics.backCull = g.backCull;
+  const sa = Number(g.snowAmount);
+  if (Number.isFinite(sa)) base.graphics.snowAmount = Math.max(0, Math.min(1.0, sa));
+}
+
+export function normalizeMinigameState(raw) {
+  const base = createEmptyMinigameState();
+  if (!raw || typeof raw !== 'object') return base;
+  normalizeListsAndCounters(raw, base);
+  normalizeScoresAndMedia(raw, base);
+  normalizeGraphicsPrefs(raw, base);
   const xp = Number(raw.totalXp);
   base.totalXp = Number.isFinite(xp) && xp > 0 ? Math.round(xp) : 0;
   const sessions = Number(raw.sessionsPlayed);

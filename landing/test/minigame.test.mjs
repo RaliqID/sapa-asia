@@ -328,6 +328,7 @@ test('preview server registers and serves all minigame module routes including 2
       '/landing/minigames/mg-map-2d.mjs',
       '/landing/minigames/mg-quests.mjs',
       '/landing/minigames/mg-modals-ext.mjs',
+      '/landing/minigames/mg-modals-play.mjs',
     ];
     for (const r of routes) {
       const res = await fetch(new URL(r, srv.url));
@@ -651,4 +652,28 @@ test('M1: movement input helpers only accept fresh keys in play state and clear 
   assert.equal(drag.pointerId, null);
   assert.deepEqual(moveInput, { x: 0, z: 0, sprint: false, jumpHeld: false });
   resetMovementState();
+});
+
+test('mg-voice checks /api/capabilities and skips /api/gemini-voice POST when geminiVoice is false', async () => {
+  const { createNpcVoiceEngine } = await import('../minigames/mg-voice.mjs');
+  const origFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async url => {
+    calls.push(String(url));
+    return {
+      ok: true,
+      async json() {
+        return { naraStudyAi: false, geminiVoice: false };
+      },
+    };
+  };
+  try {
+    const voice = createNpcVoiceEngine();
+    await voice.speakCharacter('npc-nara', 'Selamat datang di Pulau Festival!', { force: true });
+    await voice.speakCharacter('npc-tea-master', 'Mari seduh teh bersama!', { force: true });
+    assert.deepEqual(calls, ['/api/capabilities'], 'Should check /api/capabilities once and never POST /api/gemini-voice offline');
+    assert.equal(voice.getState().engine, 'browser');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

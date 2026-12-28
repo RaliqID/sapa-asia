@@ -2,7 +2,6 @@ import { escapeHtml } from './dashboard-prefs.mjs';
 import {
   AVATAR_ACCESSORIES,
   AVATAR_CHARACTERS,
-  AVATAR_CLOAKS,
   GRAPHICS_PRESETS,
   PHOTO_FILTERS,
   TOTAL_ARTIFACTS,
@@ -25,7 +24,6 @@ import {
   isInsideGrandHall,
   sampleIslandGround,
 } from './minigames/mg-world-3d.mjs';
-import { CATAPULT_SPOTS } from './minigames/mg-world-extras.mjs';
 import {
   MINIGAME_PRELOAD_LIST,
   clearMinigameAssetCache,
@@ -40,7 +38,6 @@ import {
   COURIER_MISSIONS,
   KITCHEN_RECIPES,
   SHOP_SCENARIOS,
-  TEA_CEREMONIES,
   TELESCOPE_TARGETS,
   TOYBOX_MESSAGES,
   buildChangeMakerTask,
@@ -52,21 +49,32 @@ import {
 import { createIslandMinimap, isPinRemoval } from './minigames/mg-minimap.mjs';
 import { drawFullMap2D } from './minigames/mg-map-2d.mjs';
 import {
-  buildStructuredNpcDialog,
   computeAchievementStates,
   computeQuestStates,
   getActiveQuest,
 } from './minigames/mg-quests.mjs';
+import { renderPostcardPng } from './minigames/mg-modals-ext.mjs';
 import {
-  renderArtifactGalleryGrid,
-  renderCourierModal,
-  renderDailyMuseumModal,
-  renderPostcardPng,
-  renderStructuredNpcModal,
-  renderTasksAchievementsModal,
-  renderTeaCeremonyModal,
-  renderTelescopeModal,
-} from './minigames/mg-modals-ext.mjs';
+  FAST_TRAVEL_STATIONS,
+  WITNESS_INTRO_SPEECH,
+  kitchenVoiceRole,
+  renderActiveGameplayModalHtml,
+  renderFullscreenMapModal,
+} from './minigames/mg-modals-play.mjs';
+
+let cachedNaraStudyCap = null;
+async function checkNaraStudyCap() {
+  if (typeof cachedNaraStudyCap === 'boolean') return cachedNaraStudyCap;
+  try {
+    const res = await fetch('/api/capabilities', { method: 'GET', cache: 'no-store' });
+    if (!res.ok) return false;
+    const data = await res.json();
+    cachedNaraStudyCap = Boolean(data?.naraStudyAi);
+    return cachedNaraStudyCap;
+  } catch {
+    return false;
+  }
+}
 
 const SVG_COMPASS = `<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m13.2 6.8-2 4.4-4.4 2 2-4.4 4.4-2Z"/></svg>`;
 const SVG_LANTERN = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h6M6 6h8l1 6H5l1-6Zm2 6v4m4-4v4m-5 0h6"/></svg>`;
@@ -93,33 +101,6 @@ const ACCESSORY_ICONS = {
   'kite-glider': `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 11l-9 4-9-4 9-7Z"/><path d="M12 4v11m0 0-3 5m3-5 3 5"/></svg>`,
   'curator-cape': `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h8l3 14-7-2.5L5 19 8 5Z"/><path d="M9 5c1 2 5 2 6 0"/></svg>`,
 };
-
-const NARA_WELCOME_SPEECH = 'Halo penjelajah! Selamat datang di Kepulauan Festival Asia 2x lipat. Masuk ke seluruh 6 rumah terbuka, coba 3 katapel pelontar, dan ikuti daftar tugas di menu Tugas & Prestasi.';
-
-const WITNESS_INTRO_SPEECH = {
-  'npc-witness-0': 'Halo! Aku pedagang rempah di bazar ini. Kamu mencari pemilik kompas itu? Sapa aku dengan ramah dulu ya.',
-  'npc-witness-1': 'Salam pelaut! Aku nakhoda dermaga. Kalau kamu sopan, kubantu cek catatan kapal pemilik kompas tadi.',
-  'npc-witness-2': 'Selamat datang di gerbang timur. Aku melihat pemilik kompas itu melintas. Bagaimana caramu menyapaku?',
-  'npc-witness-3': 'Selamat datang di observatorium. Aku kurator peta Asia. Minta izin dulu dengan baik sebelum melihat catatan petunjukku.',
-};
-
-function kitchenVoiceRole(recipe) {
-  return /^(Ibu|Nenek|Mbak|Kak)/i.test(recipe?.guest || '') ? 'guest-female' : 'guest-male';
-}
-
-const FAST_TRAVEL_STATIONS = [
-  { id: 'plaza', label: 'Alun-Alun Nusantara & Nara', game: 'Pusat · Air Mancur & Panduan Tugas', x: 0, z: 20.0, yaw: Math.PI },
-  { id: 'grand-hall', label: 'Balai Agung Sapa Asia (Walk-In)', game: 'Rumah 1 · Museum 15 Artefak & Misi', x: 0, z: -2.0, yaw: Math.PI },
-  { id: 'culinary-house', label: 'Rumah Jamuan & Kedai Ramen (Walk-In)', game: 'Rumah 2 · Mini-Game 12 Sajian Asia', x: 56.0, z: 57.0, yaw: Math.PI },
-  { id: 'shop', label: 'Kios Suvenir & Mata Uang 3D', game: 'Bazar Barat · 24 Mata Uang Asia', x: -44.0, z: 32.0, yaw: Math.PI },
-  { id: 'sakura-house', label: 'Tanjung Sakura & Rumah Teh (Walk-In)', game: 'Rumah 3 · Upacara Teh & Katapel Timur', x: 208.0, z: -80.0, yaw: Math.PI },
-  { id: 'windmill-house', label: 'Balai Kincir & Langit Utara (Walk-In)', game: 'Rumah 4 · Spark Run & Katapel Utara', x: -104.0, z: -178.0, yaw: Math.PI },
-  { id: 'observatory-house', label: 'Rumah Astronom & Teleskop (Walk-In)', game: 'Rumah 5 · Teleskop & Katapel Barat', x: -226.0, z: 38.0, yaw: Math.PI },
-  { id: 'harbor-house', label: 'Rumah Nakhoda Jalur Sutra (Walk-In)', game: 'Rumah 6 · Misi Kurir & Kapal Phinisi', x: 166.0, z: 196.0, yaw: Math.PI },
-  { id: 'catapult-sakura', label: 'Katapel Tanjung Sakura', game: 'Lontar terbang ke Bukit Kincir Utara', x: 170.0, z: -108.0, yaw: Math.PI },
-  { id: 'catapult-north', label: 'Katapel Bukit Kincir', game: 'Lontar terbang ke Kota Festival', x: -68.0, z: -138.0, yaw: 0 },
-  { id: 'catapult-west', label: 'Katapel Tebing Barat', game: 'Lontar terbang ke Dermaga Tenggara', x: -182.0, z: 74.0, yaw: Math.PI / 2 },
-];
 
 const MOVEMENT_CODES = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight'];
 const DIRECTIONS_ID = ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'];
@@ -1599,87 +1580,8 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     }
 
     if (menuOpen) {
-      const store = getStore();
-      const visitedCount = store.visitedHouses?.length || 0;
-      layer.innerHTML = `
-        <div class="mg-map-full" role="dialog" aria-label="Peta Kepulauan Festival Fullscreen">
-          <canvas class="mg-map-full-canvas" data-mg-map2d aria-label="Peta topografi interaktif 5 pulau, 6 rumah terbuka, dan 3 katapel"></canvas>
-
-          <div class="mg-map-top-left">
-            <button type="button" class="mg-back-btn" data-mg-close>${SVG_BACK}<span>Tutup Peta</span></button>
-            <div class="mg-map-title-pill">
-              <strong>Peta Kepulauan Festival</strong>
-              <span>5 Pulau · ${visitedCount}/6 Rumah</span>
-            </div>
-            <div class="mg-map-filters" role="group" aria-label="Filter penanda peta">
-              ${[
-                ['houses', 'Rumah'],
-                ['catapults', 'Katapel'],
-                ['lanterns', 'Lentera'],
-                ['npcs', 'NPC'],
-              ].map(([key, lbl]) => `
-                <button type="button" class="mg-map-flt ${mapFilters[key] ? 'is-active' : ''}" data-mg-map-filter="${key}">${lbl}</button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="mg-map-top-right">
-            <div class="mg-map-zoom-box" role="group" aria-label="Zoom peta">
-              <button type="button" class="mg-map-ctrl" data-mg-map-step-zoom="-0.35" aria-label="Perkecil">&minus;</button>
-              <span class="mg-map-zoom-val" data-mg-map-zoom-val>${mapZoom.toFixed(1)}x</span>
-              <button type="button" class="mg-map-ctrl" data-mg-map-step-zoom="0.35" aria-label="Perbesar">+</button>
-            </div>
-            <button type="button" class="mg-map-ctrl" data-mg-map-center="player">Posisi Saya</button>
-            <button type="button" class="mg-map-ctrl" data-mg-map-center="world">Reset</button>
-            <button type="button" class="mg-map-ctrl ${mapFastTravelOpen ? 'is-active' : ''}" data-mg-map-toggle-ft>Lompat Cepat</button>
-          </div>
-
-          ${mapFastTravelOpen ? `
-            <aside class="mg-map-ft-drawer" aria-label="Daftar Lompat Cepat">
-              <div class="mg-map-ft-head">
-                <strong>Lompat Cepat</strong>
-                <button type="button" class="mg-close-btn" data-mg-map-toggle-ft aria-label="Tutup">&times;</button>
-              </div>
-              <div class="mg-map-ft-list">
-                ${FAST_TRAVEL_STATIONS.map(st => `
-                  <button type="button" class="mg-map-ft-item" data-mg-teleport="${st.id}">
-                    <strong>${escapeHtml(st.label)}</strong>
-                    <span>${escapeHtml(st.game)}</span>
-                  </button>
-                `).join('')}
-              </div>
-            </aside>
-          ` : ''}
-
-          ${mapSelectedPoi ? `
-            <div class="mg-map-poi-card" role="status">
-              <div>
-                <strong>${escapeHtml(mapSelectedPoi.label)}</strong>
-                <span>${escapeHtml(mapSelectedPoi.sub)}</span>
-              </div>
-              <div class="mg-map-poi-acts">
-                <button type="button" class="mg-btn mg-btn--primary" data-mg-map-tp-poi>Lompat ke Sini</button>
-                <button type="button" class="mg-btn mg-btn--ghost" data-mg-map-close-poi>Batal</button>
-              </div>
-            </div>
-          ` : ''}
-
-          <div class="mg-map-bottom-bar">
-            <div class="mg-map2d-legend">
-              <span><i class="mg-leg-dot mg-leg-dot--house"></i>Rumah</span>
-              <span><i class="mg-leg-dot mg-leg-dot--catapult"></i>Katapel</span>
-              <span><i class="mg-leg-dot mg-leg-dot--lantern"></i>Lentera</span>
-              <span><i class="mg-leg-dot mg-leg-dot--npc"></i>NPC</span>
-              <span><i class="mg-leg-dot mg-leg-dot--bound"></i>Batas Renang</span>
-            </div>
-            <span class="mg-map-hint-pill">Geser untuk pan · Scroll zoom · Klik bangunan untuk Lompat Cepat</span>
-          </div>
-        </div>
-      `;
-      requestAnimationFrame(() => {
-        if (!menuOpen) return;
-        paintFullMap2D();
-      });
+      layer.innerHTML = renderFullscreenMapModal({ store: getStore(), mapFilters, mapZoom, mapFastTravelOpen, mapSelectedPoi });
+      requestAnimationFrame(() => { if (menuOpen) paintFullMap2D(); });
       paintFullMap2D();
       bindFullscreenMapInteractions(layer.querySelector('[data-mg-map2d]'));
       return;
@@ -1705,296 +1607,20 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       return;
     }
 
-    if (activeModal.type === 'tasks') {
-      layer.innerHTML = renderTasksAchievementsModal(getStore(), activeModal.tab || 'quests', activeModal.selectedQuestId || null, buildLiveBadgesHtml());
-      return;
-    }
-
-    if (activeModal.type === 'daily-board') {
-      layer.innerHTML = renderDailyMuseumModal(getStore());
-      return;
-    }
-
-    if (activeModal.type === 'tea') {
-      layer.innerHTML = renderTeaCeremonyModal(activeModal, getStore());
-      return;
-    }
-
-    if (activeModal.type === 'telescope') {
-      layer.innerHTML = renderTelescopeModal(activeModal, getStore());
-      return;
-    }
-
-    if (activeModal.type === 'courier') {
-      layer.innerHTML = renderCourierModal(getStore(), activeCourier);
-      return;
-    }
-
-    if (activeModal.type === 'guide' || activeModal.type === 'npc-structured') {
-      const store = getStore();
-      const dialog = buildStructuredNpcDialog(activeModal.npcId || 'npc-nara', store, getActiveQuest(store));
-      layer.innerHTML = renderStructuredNpcModal(dialog, activeModal.tab || 'tugas');
-      return;
-    }
-
-    if (activeModal.type === 'lantern') {
-      const ch = activeModal.challenge;
-      const done = Boolean(activeModal.answered);
-      layer.innerHTML = `
-        <div class="mg-sheet mg-sheet--side" role="dialog" aria-label="Tantangan Lentera Festival">
-          <div class="mg-sheet-head">
-            <div>
-              <span class="mg-kicker">Lembah Lentera · ${escapeHtml(ch.badge)}${lanternTrialActive ? ` · ${lanternTrialSeconds.toFixed(1)}d` : ''}</span>
-              <h2>Lentera ${String(ch.lanternIdx + 1).padStart(2, '0')}</h2>
-            </div>
-            <button type="button" class="mg-close-btn" data-mg-close aria-label="Tutup">&times;</button>
-          </div>
-          <p class="mg-copy">${escapeHtml(ch.prompt)}</p>
-          ${ch.reading ? `<button type="button" class="mg-audio-btn" data-mg-speak="${escapeHtml(ch.reading)}" data-mg-lang="${escapeHtml(ch.lang || 'id-ID')}">${SVG_SPEAK} Dengar "${escapeHtml(ch.reading)}"</button>` : ''}
-          <div class="mg-choice-list">
-            ${ch.options.map(opt => {
-              const cls = done ? (opt.correct ? 'is-correct' : (activeModal.pickedId === opt.id ? 'is-wrong' : '')) : '';
-              return `<button type="button" class="mg-choice-btn ${cls}" data-mg-lantern-pick="${opt.id}" ${done ? 'disabled' : ''}>${escapeHtml(opt.label)}</button>`;
-            }).join('')}
-          </div>
-          ${done ? `
-            <div class="mg-feedback ${activeModal.isCorrect ? 'is-ok' : 'is-warn'}">
-              <strong>${activeModal.isCorrect ? 'Lentera menyala! Lampion terbang ke langit (+25 XP)' : 'Belum tepat, coba pahami faktanya lalu ulangi!'}</strong>
-              <p>${escapeHtml(ch.factNote)}</p>
-            </div>
-            <div class="mg-sheet-foot">
-              ${!activeModal.isCorrect ? `<button type="button" class="mg-btn mg-btn--ghost" data-mg-lantern-retry>Coba Lagi</button>` : ''}
-              <button type="button" class="mg-btn mg-btn--primary" data-mg-close>Lanjut Jelajah 3D</button>
-            </div>
-          ` : ''}
-        </div>
-      `;
-      return;
-    }
-
-    if (activeModal.type === 'kitchen') {
-      const recipe = KITCHEN_RECIPES[activeModal.recipeIdx];
-      const stepIdx = activeModal.stepIdx;
-      const finished = stepIdx >= recipe.steps.length;
-      const stepObj = !finished ? recipe.steps[stepIdx] : null;
-      const isRush = Boolean(activeModal.rushMode);
-      const rushPos = (activeModal.rushStep || 0) + 1;
-      const rushTotal = activeModal.rushQueue?.length || 3;
-      layer.innerHTML = `
-        <div class="mg-sheet mg-sheet--side" role="dialog" aria-label="Kedai Ramen dan Jamuan 3D">
-          <div class="mg-sheet-head">
-            <div>
-              <span class="mg-kicker">${escapeHtml(recipe.stallName)} · ${escapeHtml(recipe.country)}${isRush ? ` · Jam Sibuk ${rushPos}/${rushTotal}` : ''}</span>
-              <h2>${escapeHtml(recipe.dish)}</h2>
-            </div>
-            <button type="button" class="mg-close-btn" data-mg-close aria-label="Tutup">&times;</button>
-          </div>
-          <div class="mg-mode-bar">
-            <button type="button" class="mg-mini-tab ${!isRush ? 'is-active' : ''}" data-mg-kitchen-mode="normal">Mode Santai (12 Sajian)</button>
-            <button type="button" class="mg-mini-tab ${isRush ? 'is-active' : ''}" data-mg-kitchen-mode="rush">Mode Jam Sibuk (3 Tamu Kombo)</button>
-          </div>
-          ${!isRush ? `
-            <div class="mg-recipe-tabs">
-              ${KITCHEN_RECIPES.map((r, i) => `
-                <button type="button" class="mg-mini-tab ${i === activeModal.recipeIdx ? 'is-active' : ''}" data-mg-kitchen-tab="${i}">${escapeHtml(r.id)}</button>
-              `).join('')}
-            </div>
-          ` : `<p class="mg-muted">Kombo Sempurna Beruntun: <strong>${activeModal.rushCombo || 0}</strong> tamu</p>`}
-          <div class="mg-guest-box">
-            <strong>${escapeHtml(recipe.guest)}</strong>
-            <p>"${escapeHtml(recipe.request)}"</p>
-          </div>
-          ${renderVoiceBar(kitchenVoiceRole(recipe), finished ? recipe.etiquetteNote : `${recipe.guest.split('·')[0].trim()} memesan: ${recipe.request}`, finished ? `kitchen-${recipe.id}-done` : `kitchen-${recipe.id}-req`)}
-          ${!finished ? `
-            <p class="mg-step-label">${escapeHtml(stepObj.label)} (${stepIdx + 1}/${recipe.steps.length})</p>
-            <div class="mg-choice-list">
-              ${stepObj.options.map(opt => `
-                <button type="button" class="mg-choice-btn" data-mg-kitchen-pick="${opt.id}">${escapeHtml(opt.label)}</button>
-              `).join('')}
-            </div>
-          ` : `
-            <div class="mg-feedback ${activeModal.mistakes === 0 ? 'is-ok' : 'is-warn'}">
-              <strong>${activeModal.mistakes === 0 ? 'Sempurna! Tamu sangat puas (+35 XP · Emas)' : `Hidangan tersaji (${3 - activeModal.mistakes}/3 tepat · +20 XP)`}</strong>
-              <p>${escapeHtml(recipe.etiquetteNote)}</p>
-            </div>
-            <div class="mg-sheet-foot">
-              ${isRush && rushPos < rushTotal
-                ? `<button type="button" class="mg-btn mg-btn--primary" data-mg-kitchen-rush-next>Layani Tamu ${rushPos + 1}/${rushTotal}</button>`
-                : `<button type="button" class="mg-btn mg-btn--ghost" data-mg-kitchen-tab="${(activeModal.recipeIdx + 1) % KITCHEN_RECIPES.length}">Kedai Berikutnya</button>`}
-              <button type="button" class="mg-btn mg-btn--primary" data-mg-close>Kembali ke Pulau 3D</button>
-            </div>
-          `}
-        </div>
-      `;
-      return;
-    }
-
-    if (activeModal.type === 'shop') {
-      const sc = SHOP_SCENARIOS[activeModal.shopIdx];
-      const isChangeMode = activeModal.mode === 'change';
-      const changeTask = isChangeMode ? buildChangeMakerTask(sc) : null;
-      const targetAmount = isChangeMode ? changeTask.changeDue : sc.price;
-      const delta = computeCashDelta(targetAmount, activeModal.traySum);
-      layer.innerHTML = `
-        <div class="mg-sheet mg-sheet--side" role="dialog" aria-label="Kios Suvenir dan Mata Uang 3D">
-          <div class="mg-sheet-head">
-            <div>
-              <span class="mg-kicker">Kios Suvenir 3D · ${escapeHtml(sc.country)} (${escapeHtml(sc.currency)}) · ${activeModal.shopIdx + 1}/${SHOP_SCENARIOS.length}</span>
-              <h2>${escapeHtml(sc.item)}</h2>
-            </div>
-            <button type="button" class="mg-close-btn" data-mg-close aria-label="Tutup">&times;</button>
-          </div>
-          <div class="mg-mode-bar">
-            <button type="button" class="mg-mini-tab ${!isChangeMode ? 'is-active' : ''}" data-mg-shop-mode="exact">Bayar Pas</button>
-            <button type="button" class="mg-mini-tab ${isChangeMode ? 'is-active' : ''}" data-mg-shop-mode="change">Hitung Kembalian</button>
-          </div>
-          <div class="mg-cash-board">
-            ${isChangeMode
-              ? `<div><span>Tamu Bayar</span><strong>${escapeHtml(sc.symbol)} ${changeTask.paidAmount.toLocaleString('id-ID')}</strong></div>
-                 <div><span>Harga Barang</span><strong>${escapeHtml(sc.symbol)} ${sc.price.toLocaleString('id-ID')}</strong></div>
-                 <div><span>Kembalian di Nampan</span><strong class="${delta.exact ? 'is-exact' : delta.overpaid ? 'is-over' : ''}">${escapeHtml(sc.symbol)} ${delta.current.toLocaleString('id-ID')}</strong></div>`
-              : `<div><span>Harga Suvenir</span><strong>${escapeHtml(sc.symbol)} ${sc.price.toLocaleString('id-ID')}</strong></div>
-                 <div><span>Di Nampan 3D</span><strong class="${delta.exact ? 'is-exact' : delta.overpaid ? 'is-over' : ''}">${escapeHtml(sc.symbol)} ${delta.current.toLocaleString('id-ID')}</strong></div>`}
-          </div>
-          <p class="mg-copy">${escapeHtml(sc.tip)} <span class="mg-muted">(Kamu juga bisa klik langsung pajangan 3D di rak kios untuk ganti barang.)</span></p>
-          ${renderVoiceBar('shopkeeper', activeModal.paid ? `Transaksi pas! Terima kasih telah membeli ${sc.item}. ${sc.tip}` : `Selamat datang di Kios Suvenir ${sc.country}! ${sc.tip}`, activeModal.paid ? 'shop-paid' : `shop-${sc.id}`)}
-          ${!activeModal.paid ? `
-            <div class="mg-denom-row">
-              ${sc.denoms.map(val => `
-                <button type="button" class="mg-coin-btn" data-mg-add-coin="${val}">+${escapeHtml(sc.symbol)} ${val.toLocaleString('id-ID')}</button>
-              `).join('')}
-            </div>
-            <div class="mg-sheet-foot">
-              <button type="button" class="mg-btn mg-btn--ghost" data-mg-clear-tray>Kosongkan Nampan</button>
-              <button type="button" class="mg-btn mg-btn--primary" data-mg-pay-now ${delta.exact ? '' : 'disabled'}>
-                ${delta.exact ? (isChangeMode ? 'Kembalian Pas!' : 'Bayar Pas!') : (delta.overpaid ? 'Kelebihan' : `Kurang ${delta.remaining.toLocaleString('id-ID')}`)}
-              </button>
-            </div>
-          ` : `
-            <div class="mg-feedback is-ok">
-              <strong>${isChangeMode ? 'Kembalian tepat! (+35 XP)' : 'Transaksi pas! (+30 XP)'}</strong>
-              <p>Ucapkan terima kasih lokal: <strong>"${escapeHtml(sc.thankYou)}"</strong></p>
-            </div>
-            <button type="button" class="mg-audio-btn" data-mg-speak="${escapeHtml(sc.thankYou)}" data-mg-lang="${escapeHtml(sc.lang)}">${SVG_SPEAK} Dengar "${escapeHtml(sc.thankYou)}"</button>
-            <div class="mg-sheet-foot">
-              <button type="button" class="mg-btn mg-btn--ghost" data-mg-next-shop>Suvenir Negara Lain</button>
-              <button type="button" class="mg-btn mg-btn--primary" data-mg-close>Kembali ke Pulau 3D</button>
-            </div>
-          `}
-        </div>
-      `;
-      return;
-    }
-
-    if (activeModal.type === 'witness') {
-      const kase = ensureDetectiveCase();
-      const info = kase.cluesByWitness[activeModal.npcId];
-      const existing = gatheredClues.get(activeModal.npcId);
-      layer.innerHTML = `
-        <div class="mg-sheet mg-sheet--side" role="dialog" aria-label="Interogasi Saksi Detektif">
-          <div class="mg-sheet-head">
-            <div>
-              <span class="mg-kicker">Misteri Alun-Alun Asia · Saksi 3D</span>
-              <h2>${escapeHtml(info.witnessName)}</h2>
-            </div>
-            <button type="button" class="mg-close-btn" data-mg-close aria-label="Tutup">&times;</button>
-          </div>
-          ${!existing ? `
-            ${renderVoiceBar(activeModal.npcId, WITNESS_INTRO_SPEECH[activeModal.npcId] || `Halo, aku ${info.witnessName}. Sapa aku terlebih dahulu ya.`, `${activeModal.npcId.replace('npc-', '')}-intro`)}
-            <p class="mg-copy">Pilih cara menyapa saksi ini terlebih dahulu agar ia mau berbagi petunjuk paling akurat:</p>
-            <div class="mg-choice-list">
-              <button type="button" class="mg-choice-btn" data-mg-greet="polite">${escapeHtml(info.politeGreeting)}</button>
-              <button type="button" class="mg-choice-btn" data-mg-greet="rude">${escapeHtml(info.rudeGreeting)}</button>
-            </div>
-          ` : `
-            ${renderVoiceBar(activeModal.npcId, existing.clue, `${activeModal.npcId.replace('npc-', '')}-${existing.polite ? 'polite' : 'rude'}`)}
-            <div class="mg-feedback ${existing.polite ? 'is-ok' : 'is-warn'}">
-              <strong>${existing.polite ? 'Saksi terkesan dengan sopan santunmu!' : 'Saksi memberi petunjuk singkat:'}</strong>
-              <p>"${escapeHtml(existing.clue)}"</p>
-            </div>
-            <div class="mg-ai-ask-box">
-              <label for="mg-witness-q">Tanya 1 pertanyaan tambahan ke saksi (AI / Offline):</label>
-              <div class="mg-ai-ask-row">
-                <input id="mg-witness-q" type="text" class="mg-text-input" placeholder="Misal: apa ciri khas negaranya?" value="${escapeHtml(activeModal.askInput || '')}" data-mg-witness-input>
-                <button type="button" class="mg-btn mg-btn--ghost" data-mg-witness-ask ${activeModal.askLoading ? 'disabled' : ''}>${activeModal.askLoading ? 'Menanya…' : 'Tanya'}</button>
-              </div>
-              ${activeModal.askReply ? `<p class="mg-ai-reply">${escapeHtml(activeModal.askReply)}</p>` : ''}
-            </div>
-            <div class="mg-sheet-foot">
-              <button type="button" class="mg-btn mg-btn--ghost" data-mg-open-deduction>Papan Deduksi (${gatheredClues.size}/4)</button>
-              <button type="button" class="mg-btn mg-btn--primary" data-mg-close>Cari Saksi Lain</button>
-            </div>
-          `}
-        </div>
-      `;
-      return;
-    }
-
-    if (activeModal.type === 'deduction') {
-      const kase = ensureDetectiveCase();
-      const cluesList = [...gatheredClues.values()];
-      layer.innerHTML = `
-        <div class="mg-sheet mg-sheet--center" role="dialog" aria-label="Papan Deduksi Detektif Asia">
-          <div class="mg-sheet-head">
-            <div>
-              <span class="mg-kicker">Misteri Alun-Alun · Case Board Visual</span>
-              <h2>${escapeHtml(kase.title)}</h2>
-            </div>
-            <button type="button" class="mg-close-btn" data-mg-close aria-label="Tutup">&times;</button>
-          </div>
-          <div class="mg-mode-bar">
-            <button type="button" class="mg-mini-tab ${detectiveDifficulty === 'standard' ? 'is-active' : ''}" data-mg-detective-diff="standard">Standar (4 Negara)</button>
-            <button type="button" class="mg-mini-tab ${detectiveDifficulty === 'expert' ? 'is-active' : ''}" data-mg-detective-diff="expert">Detektif Ahli (6 Negara)</button>
-          </div>
-          <p class="mg-copy">${escapeHtml(kase.brief)}</p>
-          ${renderVoiceBar('npc-nara', activeModal.solved ? kase.solutionNote : kase.brief, activeModal.solved ? (activeModal.isCorrect ? 'nara-win' : 'nara-retry') : 'nara-deduction')}
-          <div class="mg-clue-box">
-            <strong>Petunjuk Terkumpul (${cluesList.length}/4 Saksi 3D):</strong>
-            ${cluesList.length
-              ? `<ul>${cluesList.map(c => `<li><strong>${escapeHtml(c.witnessName)}:</strong> ${escapeHtml(c.clue)}</li>`).join('')}</ul>`
-              : `<p class="mg-muted">Belum ada petunjuk. Jalan temui 4 Saksi bertanda berlian emas di sekitar pulau 3D, atau langsung menebak bila sudah yakin!</p>`}
-          </div>
-          <div class="mg-choice-grid">
-            ${kase.candidates.map(c => {
-              const elim = !activeModal.solved && isCandidateEliminated(c, kase);
-              const cls = activeModal.solved
-                ? (c.id === kase.targetId ? 'is-correct' : (activeModal.pickedId === c.id ? 'is-wrong' : ''))
-                : (elim ? 'is-eliminated' : '');
-              return `<button type="button" class="mg-choice-btn ${cls}" data-mg-deduce-pick="${c.id}" ${activeModal.solved ? 'disabled' : ''}><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(c.region)}${elim ? ' · Tersaring' : ''}</span></button>`;
-            }).join('')}
-          </div>
-          ${activeModal.solved ? `
-            <div class="mg-feedback ${activeModal.isCorrect ? 'is-ok' : 'is-warn'}">
-              <strong>${activeModal.isCorrect ? `Kasus Terpecahkan! (+${detectiveDifficulty === 'expert' ? 60 : 40} XP)` : 'Tebakan meleset — ini fakta sebenarnya:'}</strong>
-              <p>${escapeHtml(kase.solutionNote)}</p>
-            </div>
-            <div class="mg-sheet-foot">
-              <button type="button" class="mg-btn mg-btn--ghost" data-mg-new-case>Kasus Negara Baru</button>
-              <button type="button" class="mg-btn mg-btn--primary" data-mg-close>Kembali ke Pulau 3D</button>
-            </div>
-          ` : ''}
-        </div>
-      `;
-      return;
-    }
-
-    if (activeModal.type === 'artifact-book') {
-      const store = getStore();
-      layer.innerHTML = `
-        <div class="mg-sheet mg-sheet--center" role="dialog" aria-label="Buku Koleksi Artefak Pulau">
-          <div class="mg-sheet-head">
-            <div>
-              <span class="mg-kicker">Berburu Artefak · ${store.foundArtifacts.length}/${TOTAL_ARTIFACTS}</span>
-              <h2>Koleksi 15 Artefak Budaya Asia</h2>
-            </div>
-            <button type="button" class="mg-close-btn" data-mg-close aria-label="Tutup">&times;</button>
-          </div>
-          <div class="mg-artifact-grid">
-            ${renderArtifactGalleryGrid(store, webglFailed)}
-          </div>
-        </div>
-      `;
-    }
+    layer.innerHTML = renderActiveGameplayModalHtml({
+      activeModal,
+      store: getStore(),
+      activeCourier,
+      lanternTrialActive,
+      lanternTrialSeconds,
+      webglFailed,
+      kase: activeModal.type === 'witness' || activeModal.type === 'deduction' ? ensureDetectiveCase() : null,
+      gatheredClues,
+      detectiveDifficulty,
+      isCandidateEliminated,
+      renderVoiceBar,
+      liveHtml: buildLiveBadgesHtml(),
+    });
   }
 
   function openTelescopeTarget(targetIdx) {
@@ -2023,24 +1649,27 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     activeModal.askLoading = true;
     renderModalLayer();
     try {
-      const resp = await fetch('/api/nara-study', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          countryId: kase.targetId,
-          countryName: kase.targetName,
-          topic: 'budaya',
-          goal: `Jawab singkat 1-2 kalimat dalam bahasa Indonesia sebagai NPC "${info.witnessName}" tanpa membocorkan nama negara "${kase.targetName}" langsung. Pertanyaan pemain: ${trimmed}`,
-        }),
-      });
-      if (resp.ok) {
-        const data = await resp.json();
-        const text = data?.advice || data?.reply || data?.plan?.summary || '';
-        if (text) {
-          activeModal.askReply = String(text).slice(0, 260);
-          activeModal.askLoading = false;
-          renderModalLayer();
-          return;
+      const canAi = await checkNaraStudyCap();
+      if (canAi) {
+        const resp = await fetch('/api/nara-study', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            countryId: kase.targetId,
+            countryName: kase.targetName,
+            topic: 'budaya',
+            goal: `Jawab singkat 1-2 kalimat dalam bahasa Indonesia sebagai NPC "${info.witnessName}" tanpa membocorkan nama negara "${kase.targetName}" langsung. Pertanyaan pemain: ${trimmed}`,
+          }),
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          const text = data?.advice || data?.reply || data?.plan?.summary || '';
+          if (text) {
+            activeModal.askReply = String(text).slice(0, 260);
+            activeModal.askLoading = false;
+            renderModalLayer();
+            return;
+          }
         }
       }
     } catch {

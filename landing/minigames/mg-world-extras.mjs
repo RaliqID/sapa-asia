@@ -60,107 +60,83 @@ export const CATAPULT_SPOTS = [
   },
 ];
 
-export function createCatapults(scene, colliders, sampleGroundFn) {
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0x6b3e22, roughness: 0.8 });
-  const timberDarkMat = new THREE.MeshStandardMaterial({ color: 0x452614, roughness: 0.85 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xe8b24d, roughness: 0.35, metalness: 0.6 });
-  const padMat = new THREE.MeshStandardMaterial({
-    color: 0xffd566,
-    emissive: 0xff9d2e,
-    emissiveIntensity: 0.7,
-    roughness: 0.35,
-  });
-  const ringMat = new THREE.MeshBasicMaterial({
-    color: 0xffcf5c,
-    side: THREE.DoubleSide,
-    transparent: true,
-    opacity: 0.72,
-  });
+function createCatapultMaterials() {
+  return {
+    woodMat: new THREE.MeshStandardMaterial({ color: 0x6b3e22, roughness: 0.8 }),
+    timberDarkMat: new THREE.MeshStandardMaterial({ color: 0x452614, roughness: 0.85 }),
+    brassMat: new THREE.MeshStandardMaterial({ color: 0xe8b24d, roughness: 0.35, metalness: 0.6 }),
+    padMat: new THREE.MeshStandardMaterial({ color: 0xffd566, emissive: 0xff9d2e, emissiveIntensity: 0.7, roughness: 0.35 }),
+    ringMat: new THREE.MeshBasicMaterial({ color: 0xffcf5c, side: THREE.DoubleSide, transparent: true, opacity: 0.72 }),
+  };
+}
 
+function buildSingleCatapult(sp, y, mats) {
+  const { woodMat, timberDarkMat, brassMat, padMat, ringMat } = mats;
+  const grp = new THREE.Group();
+  grp.name = `Catapult_${sp.id}`;
+  grp.position.set(sp.x, y, sp.z);
+  grp.rotation.y = sp.ry;
+
+  const baseL = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.38, 4.4), woodMat);
+  baseL.position.set(-1.35, 0.36, 0);
+  const baseR = baseL.clone(); baseR.position.x = 1.35;
+  const crossF = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.36, 0.45), timberDarkMat);
+  crossF.position.set(0, 0.36, 1.75);
+  const crossB = crossF.clone(); crossB.position.z = -1.75;
+  grp.add(baseL, baseR, crossF, crossB);
+
+  const wheelGeo = new THREE.CylinderGeometry(0.46, 0.46, 0.24, 12);
+  wheelGeo.rotateZ(Math.PI / 2);
+  for (const wx of [-1.62, 1.62]) {
+    for (const wz of [-1.45, 1.45]) {
+      const wheel = new THREE.Mesh(wheelGeo, timberDarkMat);
+      wheel.position.set(wx, 0.46, wz);
+      grp.add(wheel);
+    }
+  }
+  for (const px of [-1.25, 1.25]) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.32, 2.35, 0.36), woodMat);
+    post.position.set(px, 1.55, 0.4);
+    post.castShadow = true;
+    grp.add(post);
+  }
+  const topBar = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.32, 0.38), brassMat);
+  topBar.position.set(0, 2.65, 0.4);
+  grp.add(topBar);
+
+  const armPivot = new THREE.Group();
+  armPivot.position.set(0, 1.15, 0.4);
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.28, 3.8), woodMat);
+  beam.position.set(0, 0, -1.35); beam.castShadow = true;
+  const bucket = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 0.85, 0.38, 12), padMat);
+  bucket.position.set(0, 0.22, -2.9);
+  armPivot.add(beam, bucket);
+  armPivot.rotation.x = 0.24;
+  grp.add(armPivot);
+
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1.35, 1.65, 24), ringMat);
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(0, 0.08, -2.5);
+  grp.add(ring);
+
+  return {
+    id: sp.id, kind: 'catapult', label: `${sp.label} (→ ${sp.targetName})`, targetName: sp.targetName,
+    x: sp.x - Math.sin(sp.ry) * 2.5, z: sp.z - Math.cos(sp.ry) * 2.5,
+    baseX: sp.x, baseZ: sp.z, y, ry: sp.ry, radius: 3.4,
+    launchVel: sp.launchVel, aimTarget: sp.aimTarget, group: grp, armPivot, ring, swingTimer: 0, cooldown: 0,
+  };
+}
+
+export function createCatapults(scene, colliders, sampleGroundFn) {
+  const mats = createCatapultMaterials();
   const catapults = [];
   for (const sp of CATAPULT_SPOTS) {
     const gInfo = sampleGroundFn(sp.x, sp.z);
     const y = typeof gInfo === 'number' ? gInfo : (gInfo?.height ?? 1.8);
-    const grp = new THREE.Group();
-    grp.name = `Catapult_${sp.id}`;
-    grp.position.set(sp.x, y, sp.z);
-    grp.rotation.y = sp.ry;
-
-    // Heavy wooden base sled + 4 wheels
-    const baseL = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.38, 4.4), woodMat);
-    baseL.position.set(-1.35, 0.36, 0);
-    const baseR = baseL.clone();
-    baseR.position.x = 1.35;
-    const crossF = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.36, 0.45), timberDarkMat);
-    crossF.position.set(0, 0.36, 1.75);
-    const crossB = crossF.clone();
-    crossB.position.z = -1.75;
-    grp.add(baseL, baseR, crossF, crossB);
-
-    const wheelGeo = new THREE.CylinderGeometry(0.46, 0.46, 0.24, 12);
-    wheelGeo.rotateZ(Math.PI / 2);
-    for (const wx of [-1.62, 1.62]) {
-      for (const wz of [-1.45, 1.45]) {
-        const wheel = new THREE.Mesh(wheelGeo, timberDarkMat);
-        wheel.position.set(wx, 0.46, wz);
-        grp.add(wheel);
-      }
-    }
-
-    // Upright A-frame posts + crossbar
-    for (const px of [-1.25, 1.25]) {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.32, 2.35, 0.36), woodMat);
-      post.position.set(px, 1.55, 0.4);
-      post.castShadow = true;
-      grp.add(post);
-    }
-    const topBar = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.32, 0.38), brassMat);
-    topBar.position.set(0, 2.65, 0.4);
-    grp.add(topBar);
-
-    // Animated throwing arm + glowing bucket pad
-    const armPivot = new THREE.Group();
-    armPivot.position.set(0, 1.15, 0.4);
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.28, 3.8), woodMat);
-    beam.position.set(0, 0, -1.35);
-    beam.castShadow = true;
-    const bucket = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 0.85, 0.38, 12), padMat);
-    bucket.position.set(0, 0.22, -2.9);
-    armPivot.add(beam, bucket);
-    armPivot.rotation.x = 0.24;
-    grp.add(armPivot);
-
-    // Ground glow pad where player steps to launch
-    const padX = sp.x - Math.sin(sp.ry) * 2.5;
-    const padZ = sp.z - Math.cos(sp.ry) * 2.5;
-    const ring = new THREE.Mesh(new THREE.RingGeometry(1.35, 1.65, 24), ringMat);
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.set(0, 0.08, -2.5);
-    grp.add(ring);
-
-    scene.add(grp);
+    const cat = buildSingleCatapult(sp, y, mats);
+    scene.add(cat.group);
     colliders?.addCircle?.(sp.x + Math.sin(sp.ry) * 0.9, sp.z + Math.cos(sp.ry) * 0.9, 1.15, y + 2.8);
-
-    catapults.push({
-      id: sp.id,
-      kind: 'catapult',
-      label: `${sp.label} (→ ${sp.targetName})`,
-      targetName: sp.targetName,
-      x: padX,
-      z: padZ,
-      baseX: sp.x,
-      baseZ: sp.z,
-      y,
-      ry: sp.ry,
-      radius: 3.4,
-      launchVel: sp.launchVel,
-      aimTarget: sp.aimTarget,
-      group: grp,
-      armPivot,
-      ring,
-      swingTimer: 0,
-      cooldown: 0,
-    });
+    catapults.push(cat);
   }
 
   return {
@@ -502,95 +478,73 @@ export function createFestivalFireworks(scene) {
   };
 }
 
-export function createLivingFauna(scene) {
-  const dummy = new THREE.Object3D();
-
-  // 1. 14 circling white seagulls above Southeast Harbor & Central Bay
+function createFaunaSeeds(scene) {
   const gullGeo = new THREE.ConeGeometry(0.28, 1.05, 4);
   gullGeo.rotateZ(Math.PI / 2);
-  const gullMat = new THREE.MeshStandardMaterial({ color: 0xf6f8fa, roughness: 0.7 });
-  const gulls = new THREE.InstancedMesh(gullGeo, gullMat, 14);
+  const gulls = new THREE.InstancedMesh(gullGeo, new THREE.MeshStandardMaterial({ color: 0xf6f8fa, roughness: 0.7 }), 14);
   gulls.frustumCulled = false;
   scene.add(gulls);
   const gullSeeds = Array.from({ length: 14 }, (_, i) => ({
-    cx: i < 7 ? 164 : 18,
-    cz: i < 7 ? 186 : -28,
-    r: 22 + (i % 5) * 9,
-    h: 17 + (i % 4) * 3.5,
-    spd: 0.24 + (i % 4) * 0.07,
-    phase: i * 1.1,
+    cx: i < 7 ? 164 : 18, cz: i < 7 ? 186 : -28, r: 22 + (i % 5) * 9, h: 17 + (i % 4) * 3.5, spd: 0.24 + (i % 4) * 0.07, phase: i * 1.1,
   }));
 
-  // 2. 44 drifting pink sakura petals around NE Tanjung Sakura
-  const petalGeo = new THREE.PlaneGeometry(0.24, 0.16);
-  const petalMat = new THREE.MeshBasicMaterial({ color: 0xffb7d1, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
-  const petals = new THREE.InstancedMesh(petalGeo, petalMat, 44);
+  const petals = new THREE.InstancedMesh(
+    new THREE.PlaneGeometry(0.24, 0.16),
+    new THREE.MeshBasicMaterial({ color: 0xffb7d1, side: THREE.DoubleSide, transparent: true, opacity: 0.85 }),
+    44,
+  );
   petals.frustumCulled = false;
   scene.add(petals);
   const petalSeeds = Array.from({ length: 44 }, (_, i) => ({
-    x: 204 + Math.cos(i * 1.7) * (10 + (i % 9) * 5.2),
-    z: -86 + Math.sin(i * 2.1) * (10 + (i % 8) * 5.0),
-    y0: 3.0 + (i % 9) * 1.2,
-    spd: 0.45 + (i % 5) * 0.12,
-    phase: i * 0.8,
+    x: 204 + Math.cos(i * 1.7) * (10 + (i % 9) * 5.2), z: -86 + Math.sin(i * 2.1) * (10 + (i % 8) * 5.0),
+    y0: 3.0 + (i % 9) * 1.2, spd: 0.45 + (i % 5) * 0.12, phase: i * 0.8,
   }));
 
-  // 3. 18 meadow butterflies fluttering near Tanjung Sakura & Alun-Alun
-  const bflyGeo = new THREE.PlaneGeometry(0.26, 0.2);
-  const bflyMat = new THREE.MeshBasicMaterial({ color: 0xffe074, side: THREE.DoubleSide });
-  const butterflies = new THREE.InstancedMesh(bflyGeo, bflyMat, 18);
+  const butterflies = new THREE.InstancedMesh(
+    new THREE.PlaneGeometry(0.26, 0.2),
+    new THREE.MeshBasicMaterial({ color: 0xffe074, side: THREE.DoubleSide }),
+    18,
+  );
   butterflies.frustumCulled = false;
   scene.add(butterflies);
   const bflySeeds = Array.from({ length: 18 }, (_, i) => ({
-    cx: i < 9 ? 194 : 26,
-    cz: i < 9 ? -72 : 34,
-    r: 5 + (i % 6) * 2.6,
-    phase: i * 1.3,
+    cx: i < 9 ? 194 : 26, cz: i < 9 ? -72 : 34, r: 5 + (i % 6) * 2.6, phase: i * 1.3,
   }));
+  return { gulls, gullSeeds, petals, petalSeeds, butterflies, bflySeeds };
+}
 
+function updateFaunaGroup(mesh, seeds, dummy, placeFn) {
+  for (let i = 0; i < seeds.length; i++) {
+    placeFn(seeds[i], dummy);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(i, dummy.matrix);
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+}
+
+export function createLivingFauna(scene) {
+  const dummy = new THREE.Object3D();
+  const { gulls, gullSeeds, petals, petalSeeds, butterflies, bflySeeds } = createFaunaSeeds(scene);
   return {
-    update(dt, elapsed) {
-      for (let i = 0; i < gullSeeds.length; i++) {
-        const g = gullSeeds[i];
+    update(_dt, elapsed) {
+      updateFaunaGroup(gulls, gullSeeds, dummy, (g, d) => {
         const ang = elapsed * g.spd + g.phase;
-        const x = g.cx + Math.cos(ang) * g.r;
-        const z = g.cz + Math.sin(ang) * g.r;
-        const y = g.h + Math.sin(elapsed * 2.0 + g.phase) * 1.1;
-        dummy.position.set(x, y, z);
-        dummy.rotation.set(0, -ang, Math.sin(elapsed * 5.2 + g.phase) * 0.2);
-        dummy.scale.set(1, 0.35, 1.3);
-        dummy.updateMatrix();
-        gulls.setMatrixAt(i, dummy.matrix);
-      }
-      gulls.instanceMatrix.needsUpdate = true;
-
-      for (let i = 0; i < petalSeeds.length; i++) {
-        const p = petalSeeds[i];
-        const fall = ((elapsed * p.spd + p.phase) % 10.5);
-        const y = Math.max(1.7, p.y0 + 10.5 - fall);
-        const x = p.x + Math.sin(elapsed * 1.3 + p.phase) * 2.2;
-        const z = p.z + Math.cos(elapsed * 1.1 + p.phase) * 1.9;
-        dummy.position.set(x, y, z);
-        dummy.rotation.set(elapsed * 1.8 + p.phase, elapsed * 1.2, elapsed * 0.9);
-        dummy.scale.setScalar(1);
-        dummy.updateMatrix();
-        petals.setMatrixAt(i, dummy.matrix);
-      }
-      petals.instanceMatrix.needsUpdate = true;
-
-      for (let i = 0; i < bflySeeds.length; i++) {
-        const b = bflySeeds[i];
+        d.position.set(g.cx + Math.cos(ang) * g.r, g.h + Math.sin(elapsed * 2.0 + g.phase) * 1.1, g.cz + Math.sin(ang) * g.r);
+        d.rotation.set(0, -ang, Math.sin(elapsed * 5.2 + g.phase) * 0.2);
+        d.scale.set(1, 0.35, 1.3);
+      });
+      updateFaunaGroup(petals, petalSeeds, dummy, (p, d) => {
+        const fall = (elapsed * p.spd + p.phase) % 10.5;
+        d.position.set(p.x + Math.sin(elapsed * 1.3 + p.phase) * 2.2, Math.max(1.7, p.y0 + 10.5 - fall), p.z + Math.cos(elapsed * 1.1 + p.phase) * 1.9);
+        d.rotation.set(elapsed * 1.8 + p.phase, elapsed * 1.2, elapsed * 0.9);
+        d.scale.setScalar(1);
+      });
+      updateFaunaGroup(butterflies, bflySeeds, dummy, (b, d) => {
         const ang = elapsed * 0.75 + b.phase;
-        const x = b.cx + Math.cos(ang) * b.r;
-        const z = b.cz + Math.sin(ang * 1.4) * b.r;
-        const y = 2.6 + Math.sin(elapsed * 4.5 + b.phase) * 0.45;
-        dummy.position.set(x, y, z);
-        dummy.rotation.set(Math.sin(elapsed * 14 + b.phase) * 0.6, -ang, 0);
-        dummy.scale.setScalar(1);
-        dummy.updateMatrix();
-        butterflies.setMatrixAt(i, dummy.matrix);
-      }
-      butterflies.instanceMatrix.needsUpdate = true;
+        d.position.set(b.cx + Math.cos(ang) * b.r, 2.6 + Math.sin(elapsed * 4.5 + b.phase) * 0.45, b.cz + Math.sin(ang * 1.4) * b.r);
+        d.rotation.set(Math.sin(elapsed * 14 + b.phase) * 0.6, -ang, 0);
+        d.scale.setScalar(1);
+      });
     },
   };
 }

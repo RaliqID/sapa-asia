@@ -279,19 +279,41 @@ input:disabled,
   gap: 3px;
 }
 .search-result-item {
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 9px 11px;
+  gap: 8px;
+  padding: 7px 9px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 8px;
   background: transparent;
   text-align: left;
   cursor: pointer;
 }
-.search-result-item:hover { background: var(--surface-raised); }
+.search-result-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px;
+  border-radius: 9px;
+}
+.search-result-row:hover,
+.search-result-row.is-active { background: var(--surface-raised); }
+.search-quick-acts { display: inline-flex; gap: 4px; flex-shrink: 0; padding-right: 4px; }
+.search-quick-btn {
+  border: 1px solid var(--line-strong);
+  background: #faf4e4;
+  color: #172e27;
+  border-radius: 7px;
+  padding: 4px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.search-quick-btn:hover { background: #172e27; border-color: #172e27; color: #faf4e4; }
+.search-quick-btn.is-accent { background: #ebad57; border-color: #ebad57; color: #122720; }
 .search-result-main { display: flex; flex-direction: column; min-width: 0; }
 .search-result-main strong { font-size: 13.5px; color: var(--ink); }
 .search-result-main small { font-size: 11.5px; color: var(--ink-muted); }
@@ -2102,6 +2124,107 @@ html[data-theme="dark"] .dispatch-kicker{ color: #ffd17b; }
   display: block;
   font-size: 11.5px;
   color: #4f645b;
+}
+
+.passport-badges {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #d8c9a7;
+  background: #fffdf8;
+}
+.passport-badges-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.passport-badges-head h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #12261f;
+}
+.passport-badges-head span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #7d561b;
+}
+.passport-badge-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.passport-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px dashed #cdbd99;
+  background: #f6f0e1;
+  color: #5f6f66;
+  opacity: 0.82;
+}
+.passport-badge strong {
+  font-size: 12.5px;
+  color: inherit;
+}
+.passport-badge small {
+  font-size: 11px;
+  line-height: 1.35;
+}
+.passport-badge-stage {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a6420;
+}
+.passport-badge.is-unlocked {
+  border-style: solid;
+  border-color: #1b6347;
+  background: #e7f4ee;
+  color: #12261f;
+  opacity: 1;
+}
+.passport-badge.is-unlocked small {
+  color: #1b6347;
+  font-weight: 700;
+}
+html[data-theme="dark"] .passport-badges {
+  background: #14291f;
+  border-color: #2f5144;
+}
+html[data-theme="dark"] .passport-badges-head h3 {
+  color: #f1ede0;
+}
+html[data-theme="dark"] .passport-badges-head span,
+html[data-theme="dark"] .passport-badge-stage {
+  color: #ebad57;
+}
+html[data-theme="dark"] .passport-badge {
+  background: #1a3328;
+  border-color: #38594b;
+  color: #a6beb3;
+}
+html[data-theme="dark"] .passport-badge.is-unlocked {
+  background: #1f4a39;
+  border-color: #3f9a76;
+  color: #f4f0e3;
+}
+html[data-theme="dark"] .passport-badge.is-unlocked small {
+  color: #8ee4bf;
+}
+@media (max-width: 420px) {
+  .passport-badge-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .profile-drawer-body {
@@ -6811,6 +6934,16 @@ html[data-theme="dark"] .workspace-icon--step {
   display: none;
 }
 
+@media (max-width: 1520px) {
+  .dash-topbar { padding: 0 16px; gap: 12px; }
+  .dash-topbar .brand-name { font-size: 21px; }
+  .stage-step { padding: 0 8px 0 5px; gap: 5px; font-size: 12px; height: 34px; }
+  .stage-num { width: 22px; height: 22px; font-size: 10px; }
+  .stage-badge { padding: 2px 6px; font-size: 10px; }
+  .stage-connector { width: 8px; }
+  .dash-topbar .global-search { width: 158px; }
+}
+
 @media (max-width: 1260px) {
   .stage-badge { display: none; }
   .dash-topbar .global-search { width: 150px; }
@@ -6933,3 +7066,116 @@ html[data-theme="dark"] .workspace-icon--step {
     transition: none;
   }
 }
+
+.passport-srs-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f3ebda;
+  border: 1px solid #dfd0ae;
+}
+.passport-srs-strip strong { display: block; font-size: 12.5px; color: #142a22; }
+.passport-srs-strip small { display: block; font-size: 11.5px; color: #476056; }
+.passport-srs-btn {
+  border: 0;
+  border-radius: 8px;
+  background: #172e27;
+  color: #faf4e4;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.passport-srs-btn:hover { background: #1f3d34; }
+.coach-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.coach-metric {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #c7d2c3;
+  background: #faf4e4;
+}
+.coach-metric span { display: block; font-size: 11.5px; font-weight: 700; color: #466055; }
+.coach-metric strong { display: block; margin-top: 3px; font-size: 1.08rem; color: #142a22; font-variant-numeric: tabular-nums; }
+.coach-step-stage { display: block; font-size: 11px; font-weight: 700; color: #824b0e; margin-bottom: 2px; }
+@media (max-width: 720px) {
+  .coach-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-quick-acts { display: none; }
+}
+html[data-theme="dark"] .passport-srs-strip,
+html[data-theme="dark"] .coach-metric,
+html[data-theme="dark"] .learning-card {
+  background: #142821;
+  border-color: #2c493d;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .passport-srs-strip strong,
+html[data-theme="dark"] .coach-metric strong { color: #f4eee1; }
+html[data-theme="dark"] .passport-srs-strip small,
+html[data-theme="dark"] .coach-metric span,
+html[data-theme="dark"] .learning-heading p { color: #b2cbc0; }
+html[data-theme="dark"] .passport-srs-btn { background: #ebad57; color: #122720; }
+html[data-theme="dark"] .coach-step-stage { color: #ebad57; }
+html[data-theme="dark"] .learning-step[data-state="current"] { background: #1c382e; border-color: #ebad57; }
+html[data-theme="dark"] .learning-step[data-state="upcoming"] { border-color: #2c493d; }
+html[data-theme="dark"] .learning-step-copy h3 { color: #f4eee1; }
+html[data-theme="dark"] .learning-step-copy p { color: #bfd3ca; }
+html[data-theme="dark"] .dash-view--learning { background: #0d1d17; color: #eef4f0; }
+html[data-theme="dark"] .learning-card :is(input, select, textarea) {
+  background: #1b362c;
+  border-color: #35574a;
+  color: #f4eee1;
+}
+html[data-theme="dark"] .learning-card :is(input, textarea)::placeholder {
+  color: #9cb8ac;
+}
+html[data-theme="dark"] .learning-room--coach .learning-step-mark {
+  background: #224437;
+  border-color: #3b6353;
+  color: #ebad57;
+}
+html[data-theme="dark"] .learning-room--coach .learning-action--secondary {
+  color: #eef4f0;
+  border-color: #3b6353;
+}
+html[data-theme="dark"] .learning-room--coach .learning-action--secondary:hover {
+  background: #1e3d31;
+}
+.learning-room--coach #study-minutes {
+  min-height: 42px;
+  padding: 6px 10px;
+  border: 1px solid #8fa492;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #122922;
+  font: inherit;
+  font-weight: 600;
+  margin-block: 4px 12px;
+}
+.learning-room--coach #study-advice:not([hidden]) {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border-inline-start: 3px solid #2e7d5b;
+  background: #e8f3ee;
+  color: #142a22;
+  font-weight: 500;
+}
+html[data-theme="dark"] .learning-room--coach #study-advice:not([hidden]) {
+  background: #18352a;
+  border-inline-start-color: #ebad57;
+  color: #f4eee1;
+}
+html[data-theme="dark"] .learning-room--coach #study-connect-status {
+  color: #9ec0b3;
+}
+html[data-theme="dark"] .search-quick-btn { background: #1b362c; border-color: #315346; color: #eef4f0; }
+html[data-theme="dark"] .search-quick-btn.is-accent { background: #ebad57; border-color: #ebad57; color: #122720; }

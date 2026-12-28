@@ -1,28 +1,33 @@
 {
-  "schemaVersion": 2,
   "id": "KGZ",
-  "summary": "Di Osh, gunung suci Sulaiman-Too menjulang di atas kota jalur kafilah Lembah Fergana. Kenali pula pola warna karpet wol shyrdak dan sapaan sopan Kirgiz.",
+  "name": "Kirgizstan",
+  "summary": "Gunung Sulaiman-Too di Osh menyimpan jalur pemujaan, gua berpahat batu, dan masjid abad ke-16 di atas kota. Di lerengnya, motif shyrdak dari wol dipadatkan diteruskan secara turun-temurun. Sapa dengan Саламатсызбы? sebelum bertanya.",
   "identity": {
     "capital": {
       "value": "Bishkek",
-      "sourceId": "s1"
+      "sourceId": "s3"
     },
     "currency": {
-      "name": "Som Kirgizstan",
+      "name": "Som",
       "code": "KGS",
-      "sourceId": "s1"
+      "sourceId": "s3"
     },
     "languages": [
       {
-        "name": "Bahasa Kirgiz",
-        "code": "ky-Cyrl",
-        "sourceId": "s2"
+        "name": "Kirgiz",
+        "code": "ky",
+        "sourceId": "s4"
+      },
+      {
+        "name": "Rusia",
+        "code": "ru",
+        "sourceId": "s4"
       }
     ],
     "coordinates": {
       "lon": 74.532637,
       "lat": 41.66854,
-      "sourceId": "sun"
+      "sourceId": "s6"
     }
   },
   "location": {
@@ -39,94 +44,94 @@
       "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Bishkek",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html",
-      "sourceQuote": "Capital city: Bishkek."
-    },
-    {
-      "key": "bahasa",
-      "label": "Bahasa resmi",
-      "value": "Kirgiz",
-      "sourceId": "s2",
-      "sourceName": "Portal Pemerintah Republik Kirgiz",
-      "sourceUrl": "https://egov.kg/en/about-country",
-      "sourceQuote": "The state language of the Kyrgyz Republic is Kyrgyz."
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kyrgyzstan",
+      "sourceQuote": "Capital city Bishkek",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
     },
     {
       "key": "mata-uang",
       "label": "Mata uang",
-      "value": "Som Kirgizstan (KGS)",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html",
-      "sourceQuote": "Currency: Som (KGS)."
-    },
-    {
-      "key": "warisan-dunia",
-      "label": "Warisan dunia",
-      "value": "Gunung Suci Sulaiman-Too di Osh, UNESCO 2009",
+      "value": "Som (KGS)",
       "sourceId": "s3",
-      "sourceName": "UNESCO World Heritage Centre",
-      "sourceUrl": "https://whc.unesco.org/en/list/1230/",
-      "sourceQuote": "Sulaiman-Too Sacred Mountain was inscribed on the UNESCO World Heritage List in 2009."
+      "sourceName": "UNdata — Country Profile: Kyrgyzstan",
+      "sourceQuote": "National currency Som (KGS)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
     },
     {
-      "key": "populasi",
-      "label": "Populasi",
-      "value": "7,34 juta jiwa (2025)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/kg",
-      "sourceQuote": "World Bank SP.POP.TOTL (2025): 7,343,064 total population for Kyrgyz Republic."
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Kirgiz (bahasa negara); Rusia (bahasa resmi)",
+      "sourceId": "s4",
+      "sourceName": "Konstitusi Republik Kirgizstan — UNESCO EDUrеights",
+      "sourceQuote": "The state language of the Kyrgyz Republic shall be the Kyrgyz language.",
+      "sourceUrl": "https://www.unesco.org/education/edurights/media/docs/8d14aa24616b3a0f9c34872f8eba0c9bff940b90.pdf"
     },
     {
       "key": "luas",
       "label": "Luas",
-      "value": "191.800 km2 (2024)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/kg",
-      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 191,800 sq. km land area for Kyrgyz Republic."
+      "value": "199.949 km2 (UNdata)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kyrgyzstan",
+      "sourceQuote": "Surface area (km2) 199 949",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "7,30 juta (2025)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kyrgyzstan",
+      "sourceQuote": "Population (000, 2025) 7 295",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Gunung Suci Sulaiman-Too, ditetapkan 2009",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Date of Inscription: 2009",
+      "sourceUrl": "https://whc.unesco.org/en/list/1230/"
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Gunung suci di tengah Osh",
-      "body": "Gunung batu kapur Sulaiman-Too menjulang tepat di tengah Kota Osh di tepi Lembah Fergana, Kirgizstan selatan. Selama ribuan tahun, lima puncaknya menjadi penanda penting bagi para musafir yang melintasi persimpangan Jalur Sutra. Jalur setapak batu di lerengnya menghubungkan bekas tempat pemujaan kuno, gua, serta lebih dari seratus panel ukiran batu (petroglif).\n\nUNESCO mencatat bahwa praktik penghormatan di Sulaiman-Too berkembang berabad-abad dari kepercayaan pra-Islam lalu berbaur dengan tradisi Islam, termasuk pembangunan masjid kecil di puncak dan kompleks museum arkeologi yang dibangun di dalam rongga bukit. Dari lereng atas, hamparan permukiman Osh dan saluran air lembah tampak membentang hingga kaki pegunungan.\n\nPada 2009, Sulaiman-Too ditetapkan sebagai Situs Warisan Dunia pertama di Kirgizstan. Tidak jauh dari kaki bukitnya, Bazar Jayma yang berusia ribuan tahun tetap ramai sebagai pusat perdagangan warga lokal.",
-      "sourceId": "s3",
+      "body": "Sulaiman-Too mendominasi Lembah Fergana dan menjadi latar kota Osh. UNESCO mencatat gunung ini sebagai persimpangan rute penting Jalur Sutra di Asia Tengah, dan selama lebih dari satu setengah milenium gunung ini menjadi penanda bagi pelancong. Pada 2009 kawasan ini masuk Daftar Warisan Dunia UNESCO.\n\nLima puncaknya menyimpan banyak tempat pemujaan kuno, gua dengan gambar pahatan batu, dan dua masjid abad ke-16 yang sebagian besar dibangun ulang. Lokasi gambar cadas yang sudah terdaftar mencapai 101 titik, menggambarkan manusia, hewan, dan bentuk geometris. Tujuh belas tempat ibadah masih dipakai sampai sekarang, dan semuanya terhubung oleh jalur setapak di lereng.\n\nDari puncak, permukiman Osh terlihat membentang di antara gunung dan lembah. Jalur pendakian menghubungkan tempat pemujaan dengan gua dan titik pandang. UNESCO menyebut veneration atau penghormatan pada gunung ini memadukan kepercayaan pra-Islam dan Islam, dan menilainya sebagai contoh paling utuh dari gunung suci di Asia Tengah yang dipuja selama berabad-abad.",
+      "sourceId": "s1",
       "sourceName": "UNESCO World Heritage Centre",
       "sourceUrl": "https://whc.unesco.org/en/list/1230/",
-      "sourceQuote": "Sulaiman-Too dominates the Fergana Valley and formed the backdrop to the city of Osh at Silk Road crossroads."
+      "sourceQuote": "dominates the Fergana Valley and forms the backdrop to the city of Osh"
     },
     {
       "id": "budaya",
       "title": "Mengenali pola pada shyrdak",
-      "body": "Shyrdak merupakan karpet wol tradisional Kirgizstan yang dibuat dari bulu domba padat (felt) yang dicelup warna cerah seperti merah, jingga, biru kehijauan, cokelat, dan putih. Berbeda dengan karpet tenun, shyrdak dibuat dengan teknik mosaik: dua lembar kain felt berbeda warna ditumpuk lalu dipotong mengikuti pola cermin yang sama, kemudian disatukan rapat menggunakan jahitan tangan.\n\nMotif-motif pada shyrdak merekam lingkungan pegunungan Tian Shan dan kehidupan penggembala—mulai dari tanduk domba gunung, aliran sungai, hingga burung dan pegunungan. Selain mempercantik rumah maupun tenda boz uy (yurt), lapisan felt tebalnya berfungsi menahan dingin tanah pegunungan selama musim salju.\n\nPembuatan shyrdak merupakan kerja gotong royong kaum perempuan desa, tempat para perajin senior mewariskan pilihan warna dan jahitan tepi kepada generasi muda. Pada 2012, UNESCO mengakui seni karpet felt ala-kiyiz dan shyrdak sebagai Warisan Budaya Takbenda.",
-      "sourceId": "s4",
-      "sourceName": "UNESCO Intangible Cultural Heritage",
-      "sourceUrl": "https://ich.unesco.org/doc/src/2003_Convention-USL-2012%2B2013-EN.pdf#page=40",
-      "sourceQuote": "Shyrdak is a traditional Kyrgyz felt carpet stitched from contrasting dyed wool layers using mosaic patterns."
+      "body": "Karpet felt tradisional adalah salah satu seni terpenting orang Kirgiz. UNESCO mencatat dua jenis utama: ala-kiyiz dan shyrdak. Pembuatannya terkait erat dengan kehidupan para pengembara yang memakai karpet untuk menghangatkan sekaligus menghias rumah. Pada 2012 keduanya masuk Daftar Intangible Cultural Heritage yang Membutuhkan Perlindungan Mendesak.\n\nPembuatan karpet menuntut kerja bersama. Pengetahuan dan keterampilan biasanya diteruskan dari perempuan yang lebih tua ke perempuan yang lebih muda dalam keluarga, terutama di wilayah pedesaan dan pegunungan. Warna, bentuk, dan cara memotong kepingan felt diwariskan lewat praktik langsung, bukan buku panduan.\n\nMotif pada shyrdak umumnya berupa pola berulang yang disusun dari potongan felt berwarna kontras dan dijahit ke alas kain. UNESCO mencatat seni ini berisiko punah: jumlah perajin menurun, banyak yang berusia di atas empat puluh tahun, dan minat generasi muda berkurang. Karena itu dokumentasi teknik dan pelatihan perajin muda menjadi agenda perlindungan.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Ala-kiyiz and Shyrdak",
+      "sourceUrl": "https://ich.unesco.org/en/USL/ala-kiyiz-and-shyrdak-art-of-kyrgyz-traditional-felt-carpets-00693",
+      "sourceQuote": "Creation of felt carpets demands unity among the community and fosters the transmission of traditional knowledge"
     },
     {
       "id": "frasa",
       "title": "Satu sapaan sopan di Osh",
-      "body": "Ketika memasuki kios di Bazar Jayma di Osh atau menyapa orang yang lebih tua, ucapkan “Salamatsyzby?” (Саламатсызбы?). Materi pelajaran bahasa Kirgiz dari Peace Corps mencontohkan ungkapan ini sebagai sapaan sopan baku, yang lazim dibalas oleh tuan rumah dengan “Salamatchylyk” (Саламатчылык) bermakna kesejahteraan dan damai.\n\nUntuk menyapa pada pagi hari, kamu juga bisa mengucapkan “Kutmanduu tang!” (Кутмандуу таң!). Setelah menerima bantuan arah menuju lereng Sulaiman-Too atau membeli buah kering serta teh rempah di bazar, sampaikan terima kasih dengan “Rakhmat” (Рахмат) atau “Chong rakhmat” (terima kasih banyak).\n\nApabila perlu menanyakan harga karpet shyrdak atau tiket masuk museum gua, buka percakapan dengan “Kechiresiz” (Кечиресиз, permisi atau maaf) lalu lanjutkan “Bul kancha turat?” (Бул канча турат?, berapa harga ini?). Menggunakan sapaan Kirgiz dasar secara ramah langsung mencairkan suasana dengan warga setempat.",
-      "sourceId": "s5",
-      "sourceName": "Basic Language Lessons for Kyrgyz, Peace Corps",
-      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/kyrgyzrepublic/KY_Kyrgyz_Language_Lessons.pdf#page=4",
-      "sourceQuote": "Саламатсызбы? (Salamatsyzby?) — polite greeting for elders or formal situations; reply: Саламатчылык.",
+      "body": "Bahasa Kirgiz ditulis dengan aksara Kiril. Sapaan sopan yang umum dipakai adalah Саламатсызбы!, bentuknya memakai akhiran hormat -сызбы. Panduan bahasa Kirgiz memasangkan kata ini dengan Hello! untuk situasi formal, sedangkan bentuk santainya adalah Салам. Di desa, bahasa Kirgiz lebih sering dipakai, sementara bahasa Rusia lebih umum di kota besar seperti Bishkek.\n\nSetelah menyapa, kamu bisa menanyakan kabar dengan Кандайсыз? lalu berterima kasih dengan Рахмат!. Bila ingin menanyakan nama, katakan Атыңыз ким?. Kalimat Кош калың! dipakai untuk berpamitan setelah percakapan selesai.\n\nBila perlu meminta maaf atau menarik perhatian, gunakan Кечиресиз!. Di pasar Jayma, tanyakan harga dengan Тээтиги канча турат? lalu tutup dengan Чоң рахмат! jika puas. Untuk kebutuhan mendesak, frasa Мага доктурду чакыргыла! berarti minta dipanggilkan dokter. Susunan latihan ekspedisinya sejalan: sapa, tanya kabar, ajukan permintaan, lalu berterima kasih.",
+      "sourceId": "s7",
+      "sourceName": "Folkways — The Talking Kyrgyz Phrasebook",
+      "sourceUrl": "https://folkways.today/the-talking-kyrgyz-phrasebook/",
+      "sourceQuote": "Саламатсызбы!",
       "phrase": {
-        "script": "Саламатсызбы?",
-        "reading": "Salamatsyzby?",
+        "script": "Саламатсызбы!",
+        "reading": "Salamatsyzby!",
         "meaning": "Halo, dalam bentuk sopan",
-        "useWhen": "Menyapa orang yang lebih tua atau membuka percakapan di bazar.",
+        "useWhen": "Menyapa orang yang lebih tua atau orang baru di bazar.",
         "lang": "ky-Cyrl",
         "readingLang": "ky-Latn",
         "register": "sopan",
         "category": "sapaan",
-        "sourceId": "s5"
+        "sourceId": "s7"
       }
     }
   ],
@@ -146,17 +151,17 @@
     },
     {
       "src": "/landing/profile/photos/KGZ/osh-view.webp",
-      "alt": "Pemandangan Kota Osh dan Masjid Sulaiman-Too dari lereng gunung",
-      "caption": "Kota Osh dilihat dari Sulaiman-Too",
-      "author": "Radosław Botev / Fundacja Nomos",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osh_from_Sulaiman_Too_mountain_with_view_to_Sulaiman-Too_Mosque_Kyrgyzstan.jpg",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
+      "alt": "Tangga batu di lereng Sulaiman-Too dengan Kota Osh terlihat di kejauhan",
+      "caption": "Jalur tangga di Sulaiman-Too, Osh",
+      "author": "Hzewo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osh_sulaiman_Too.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "width": 960,
       "height": 720,
-      "modification": "Versi 960 px dikonversi ke WebP",
-      "chapter": "tempat",
-      "role": "chapter"
+      "modification": "Diunduh dari Wikimedia Commons, diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "tempat"
     },
     {
       "src": "/landing/profile/photos/KGZ/shyrdak.webp",
@@ -166,11 +171,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "width": 1200,
-      "height": 900,
-      "modification": "Diperkecil ke lebar 820 px dan dikonversi ke WebP",
-      "chapter": "budaya",
-      "role": "chapter"
+      "width": 960,
+      "height": 720,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "budaya"
     },
     {
       "src": "/landing/profile/photos/KGZ/jayma.webp",
@@ -180,87 +185,92 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jayma_Bazaar,_Osh.jpg",
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "width": 1200,
-      "height": 794,
-      "modification": "Diperkecil ke lebar 820 px dan dikonversi ke WebP",
-      "chapter": "frasa",
-      "role": "chapter"
+      "width": 960,
+      "height": 635,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "frasa"
     }
   ],
   "neighbors": [
     {
       "id": "KAZ",
-      "sourceId": "sun"
+      "sourceId": "s9"
     },
     {
       "id": "UZB",
-      "sourceId": "sun"
+      "sourceId": "s9"
     },
     {
       "id": "TJK",
-      "sourceId": "sun"
+      "sourceId": "s9"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "s9"
     }
   ],
   "neighborsSource": {
-    "sourceId": "sun",
-    "sourceName": "United Nations Statistics Division (M49)"
+    "sourceId": "s9",
+    "sourceName": "WorldAtlas — Kyrgyzstan Map",
+    "sourceQuote": "It is bordered by four nations; Kazakhstan in the north, Uzbekistan in the west and southwest, Tajikistan in the southwest and China in the east."
   },
   "sources": [
     {
       "id": "s1",
-      "name": "UNdata Country Profile — Kyrgyzstan",
-      "url": "https://data.un.org/legacy/en/iso/kg.html",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "s2",
-      "name": "Electronic Government Portal of the Kyrgyz Republic",
-      "url": "https://egov.kg/en/about-country",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "s3",
       "name": "UNESCO World Heritage Centre — Sulaiman-Too Sacred Mountain",
       "url": "https://whc.unesco.org/en/list/1230/",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Intangible Cultural Heritage — Ala-kiyiz and Shyrdak, art of Kyrgyz traditional felt carpets",
+      "url": "https://ich.unesco.org/en/USL/ala-kiyiz-and-shyrdak-art-of-kyrgyz-traditional-felt-carpets-00693",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s3",
+      "name": "UNdata — Country Profile: Kyrgyzstan",
+      "url": "https://data.un.org/legacy/en/iso/kg.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s4",
-      "name": "UNESCO Intangible Cultural Heritage — Ala-Kiyiz and Shyrdak",
-      "url": "https://ich.unesco.org/doc/src/2003_Convention-USL-2012%2B2013-EN.pdf#page=40",
+      "name": "Konstitusi Republik Kirgizstan — UNESCO EDUrеights (terjemahan tidak resmi)",
+      "url": "https://www.unesco.org/education/edurights/media/docs/8d14aa24616b3a0f9c34872f8eba0c9bff940b90.pdf",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "s5",
-      "name": "Peace Corps Kyrgyz Republic — Basic Language Lessons for Kyrgyz",
-      "url": "https://files.peacecorps.gov/multimedia/audio/languagelessons/kyrgyzrepublic/KY_Kyrgyz_Language_Lessons.pdf#page=4",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s6",
-      "name": "Wikivoyage — Kyrgyz Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Kyrgyz_phrasebook",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
       "kind": "reference",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "swb",
-      "name": "World Bank Open Data",
-      "url": "https://data.worldbank.org/country/kg",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "id": "s7",
+      "name": "Folkways — The Talking Kyrgyz Phrasebook",
+      "url": "https://folkways.today/the-talking-kyrgyz-phrasebook/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "sun",
-      "name": "United Nations Statistics Division (M49)",
-      "url": "https://unstats.un.org/unsd/methodology/m49/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "id": "s9",
+      "name": "WorldAtlas — Kyrgyzstan Map",
+      "url": "https://www.worldatlas.com/maps/kyrgyzstan",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s10",
+      "name": "Advantour — Kyrgyzstan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/kyrgyzstan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     }
   ]
 }

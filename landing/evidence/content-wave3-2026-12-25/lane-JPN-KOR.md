@@ -77,7 +77,7 @@ Catatan tipe kutipan: kutipan dari sel tabel (mis. `Capital Tokyo`, `Sumimasen P
 
 ## Tes
 
-`$files = (Get-ChildItem 'landing\test' -Filter '*.test.mjs').FullName; node --test $files` →
+`$files = (Get-ChildItem 'landing\test' -Filter '*.test.mjs').FullName; node --test $files` pada 2026-12-25 →
 
 ```
 ℹ tests 43
@@ -90,6 +90,8 @@ Catatan tipe kutipan: kutipan dari sel tabel (mis. `Capital Tokyo`, `Sumimasen P
 ```
 
 Termasuk `profile.test.mjs`: `PASS · 48 data pratinjau cocok dengan profil, 192 foto terverifikasi secara HTTP`, `CAKUPAN · 48 profil editorial lengkap, 0 parsial`, dan pemeriksaan khusus JPN (`sections == [tempat, budaya, frasa]`, `photos.length >= 1`).
+
+Catatan 2026-12-27 (setelah sesi restart): suite penuh kini gagal 1 di `landing\test\quest-and-srs.test.mjs:60` — file tes untracked milik lane lain (`quest-and-srs.test.mjs` + `language-courses.mjs`, `passport-card.mjs`, `srs-deck.mjs`), tidak terkait lane JPN/KOR; `computeNextDailyStreak(null, ...)` mengembalikan `1` tetapi tes mengharapkan objek `.streak`. Tes yang relevan lane ini lulus semua: `profile.test.mjs` + `profile-parity.test.mjs` + `country-basics.test.mjs` → 25 pass / 0 fail; `dashboard-basics.test.mjs` + `dashboard-country-starter.test.mjs` + `dashboard-activity.test.mjs` → 11 pass / 0 fail. Exit code audit tetap 1 karena 40 negara lain belum lengkap (di luar lane).
 
 ## Catatan / batasan
 

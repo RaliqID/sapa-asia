@@ -1498,3 +1498,399 @@ html[data-theme="dark"] .rb-guide-btn:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- SRS 48-COUNTRY FLASHCARD STUDIO & LIVE 9-LANGUAGE DOSSIER CARDS --- */
+.rb-srs-promo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid #c9b58e;
+  background: linear-gradient(135deg, #faf4e6 0%, #f1e6cc 100%);
+  color: #122922;
+}
+.rb-srs-promo-copy h2 {
+  margin: 4px 0 6px;
+  font: 400 1.45rem/1.15 var(--serif, Georgia, serif);
+  color: #122922;
+}
+.rb-srs-promo-copy p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #2f4b41;
+  max-width: 560px;
+}
+.rb-srs-promo-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.rb-srs-promo-meta {
+  display: flex;
+  gap: 14px;
+  font-size: 12.5px;
+  color: #3a564c;
+}
+.rb-srs-promo-meta strong {
+  color: #122922;
+}
+.rb-soon-card--live {
+  border-color: #c8b691;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.rb-soon-card--live:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #172e27;
+  box-shadow: 0 8px 20px rgb(18 41 34 / 0.08);
+}
+.rb-soon-tag.is-live {
+  background: #e7f4ee;
+  color: #14543d;
+}
+.rb-soon-cta {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #172e27;
+}
+.rb-srs-header {
+  margin: 14px 0 12px;
+}
+.rb-srs-header h1 {
+  margin: 4px 0 6px;
+  font: 400 clamp(1.5rem, 2.5vw, 2rem)/1.12 var(--serif, Georgia, serif);
+  color: #122922;
+}
+.rb-srs-header p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #365248;
+}
+.rb-srs-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 12.5px;
+  color: #2f4c42;
+}
+.rb-srs-stats-bar strong {
+  color: #122922;
+}
+.rb-srs-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.rb-srs-chip {
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #d1c19f;
+  background: #ffffff;
+  color: #1d3930;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rb-srs-chip.is-active {
+  background: #172e27;
+  border-color: #172e27;
+  color: #faf4e6;
+}
+.rb-srs-card,
+.rb-srs-empty {
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #d2c2a1;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgb(18 41 34 / 0.06);
+}
+.rb-srs-empty {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.rb-srs-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.rb-srs-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f3ead5;
+  color: #5b3b0c;
+  font-size: 12px;
+  font-weight: 700;
+}
+.rb-srs-counter {
+  font-size: 12px;
+  color: #4f6a60;
+}
+.rb-srs-front {
+  text-align: center;
+  padding: 22px 14px;
+  border-radius: 14px;
+  background: #faf5e9;
+  border: 1px solid #e5d8bc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.rb-srs-script {
+  font: 400 clamp(1.9rem, 4vw, 2.75rem)/1.2 var(--serif, Georgia, serif);
+  color: #122922;
+}
+.rb-srs-reveal-row {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+.rb-srs-back {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rb-srs-answer-box {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #edf6f1;
+  border: 1px solid #bdd9cb;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rb-srs-reading {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1c5f47;
+}
+.rb-srs-meaning {
+  font-size: 19px;
+  color: #122922;
+}
+.rb-srs-etiquette {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #29463c;
+}
+.rb-srs-rate-prompt {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b473d;
+  text-align: center;
+}
+.rb-srs-ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.rb-srs-rate-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 11px 8px;
+  border-radius: 11px;
+  border: 1px solid #cbb996;
+  background: #faf6eb;
+  color: #122922;
+  cursor: pointer;
+}
+.rb-srs-rate-btn strong {
+  font-size: 13px;
+}
+.rb-srs-rate-btn small {
+  font-size: 11px;
+  color: #4f695f;
+}
+.rb-srs-rate-btn.is-warn {
+  border-color: #d69d95;
+  background: #fdf1ef;
+}
+.rb-srs-rate-btn.is-good {
+  border-color: #7ebaa3;
+  background: #eaf7f1;
+}
+.rb-srs-rate-btn.is-great {
+  border-color: #172e27;
+  background: #172e27;
+  color: #faf4e6;
+}
+.rb-srs-rate-btn.is-great small {
+  color: #ebad57;
+}
+
+html[data-theme="dark"] .rb-srs-promo {
+  background: linear-gradient(135deg, #162e25 0%, #1d3b30 100%);
+  border-color: rgb(235 173 87 / 0.34);
+  color: #f3eee3;
+}
+html[data-theme="dark"] .rb-srs-promo-copy h2,
+html[data-theme="dark"] .rb-srs-promo-meta strong,
+html[data-theme="dark"] .rb-srs-header h1,
+html[data-theme="dark"] .rb-srs-stats-bar strong,
+html[data-theme="dark"] .rb-srs-script,
+html[data-theme="dark"] .rb-srs-meaning,
+html[data-theme="dark"] .rb-soon-cta {
+  color: #f4eee1;
+}
+html[data-theme="dark"] .rb-srs-promo-copy p,
+html[data-theme="dark"] .rb-srs-promo-meta,
+html[data-theme="dark"] .rb-srs-header p,
+html[data-theme="dark"] .rb-srs-stats-bar,
+html[data-theme="dark"] .rb-srs-counter,
+html[data-theme="dark"] .rb-srs-etiquette,
+html[data-theme="dark"] .rb-srs-rate-prompt {
+  color: #b7cfc4;
+}
+html[data-theme="dark"] .rb-soon-tag.is-live {
+  background: #183e30;
+  color: #8ce4be;
+}
+html[data-theme="dark"] .rb-srs-chip {
+  background: #152b23;
+  border-color: #2f5144;
+  color: #d7e7df;
+}
+html[data-theme="dark"] .rb-srs-chip.is-active {
+  background: #ebad57;
+  border-color: #ebad57;
+  color: #122720;
+}
+html[data-theme="dark"] .rb-srs-card,
+html[data-theme="dark"] .rb-srs-empty {
+  background: #142821;
+  border-color: #2d4c40;
+  color: #f3eee3;
+}
+html[data-theme="dark"] .rb-srs-front {
+  background: #1a332a;
+  border-color: #325447;
+}
+html[data-theme="dark"] .rb-srs-badge {
+  background: #233e34;
+  color: #ebad57;
+}
+html[data-theme="dark"] .rb-srs-answer-box {
+  background: #163328;
+  border-color: #2d624f;
+}
+html[data-theme="dark"] .rb-srs-reading {
+  color: #8ee4bf;
+}
+html[data-theme="dark"] .rb-srs-rate-btn {
+  background: #1a332a;
+  border-color: #315346;
+  color: #f3eee3;
+}
+html[data-theme="dark"] .rb-srs-rate-btn small {
+  color: #b2cbc0;
+}
+html[data-theme="dark"] .rb-srs-rate-btn.is-great {
+  background: #ebad57;
+  border-color: #ebad57;
+  color: #122720;
+}
+html[data-theme="dark"] .rb-srs-rate-btn.is-great small {
+  color: #122720;
+}
+
+@media (max-width: 720px) {
+  .rb-srs-promo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rb-srs-promo-right {
+    align-items: stretch;
+  }
+  .rb-srs-ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rb-lobby-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rb-filter-chip {
+  border: 1px solid var(--line-strong, #9ab0a5);
+  background: var(--surface, #ffffff);
+  color: var(--ink-2, #446257);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rb-filter-chip.is-active {
+  background: #172e27;
+  border-color: #172e27;
+  color: #faf4e4;
+}
+.rb-soon-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rb-soon-audio {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #c8b691;
+  background: #faf4e4;
+  color: #172e27;
+  cursor: pointer;
+}
+.rb-soon-audio:hover {
+  background: #ebad57;
+  border-color: #ebad57;
+}
+.rb-soon-open {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+html[data-theme="dark"] .rb-filter-chip {
+  background: #172e27;
+  border-color: #315346;
+  color: #bfd3ca;
+}
+html[data-theme="dark"] .rb-filter-chip.is-active {
+  background: #ebad57;
+  border-color: #ebad57;
+  color: #122720;
+}
+html[data-theme="dark"] .rb-soon-audio {
+  background: #213d32;
+  border-color: #385c4e;
+  color: #f3eee3;
+}

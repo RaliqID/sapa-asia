@@ -225,11 +225,8 @@ function isDescendantOfSkipped(obj, skipSet) {
   return false;
 }
 
-function mergeGeometryList(items) {
-  let totalVerts = 0;
-  let totalIndices = 0;
-  let hasUv = true;
-  let hasColor = true;
+function measureBatchAttributes(items) {
+  let totalVerts = 0, totalIndices = 0, hasUv = true, hasColor = true;
   for (const it of items) {
     const pos = it.geo.getAttribute('position');
     if (!pos) continue;
@@ -238,79 +235,56 @@ function mergeGeometryList(items) {
     if (!it.geo.getAttribute('uv')) hasUv = false;
     if (!it.geo.getAttribute('color')) hasColor = false;
   }
-  if (totalVerts === 0) return null;
+  return { totalVerts, totalIndices, hasUv, hasColor };
+}
 
+function appendGeometryIndices(indices, iOffset, g, posAttr, vOffset, flipWinding) {
+  let cursor = iOffset;
+  if (g.index) {
+    const idxAttr = g.index;
+    for (let i = 0; i < idxAttr.count; i += 3) {
+      indices[cursor++] = vOffset + idxAttr.getX(i);
+      indices[cursor++] = vOffset + idxAttr.getX(i + (flipWinding ? 2 : 1));
+      indices[cursor++] = vOffset + idxAttr.getX(i + (flipWinding ? 1 : 2));
+    }
+    return cursor;
+  }
+  for (let i = 0; i < posAttr.count; i += 3) {
+    indices[cursor++] = vOffset + i;
+    indices[cursor++] = vOffset + i + (flipWinding ? 2 : 1);
+    indices[cursor++] = vOffset + i + (flipWinding ? 1 : 2);
+  }
+  return cursor;
+}
+
+function mergeGeometryList(items) {
+  const { totalVerts, totalIndices, hasUv, hasColor } = measureBatchAttributes(items);
+  if (totalVerts === 0) return null;
   const positions = new Float32Array(totalVerts * 3);
   const normals = new Float32Array(totalVerts * 3);
   const uvs = hasUv ? new Float32Array(totalVerts * 2) : null;
   const colors = hasColor ? new Float32Array(totalVerts * 3) : null;
   const indices = totalVerts > 65535 ? new Uint32Array(totalIndices) : new Uint16Array(totalIndices);
-
-  const vTmp = new THREE.Vector3();
-  const nTmp = new THREE.Vector3();
-  const normMat = new THREE.Matrix3();
-  let vOffset = 0;
-  let iOffset = 0;
+  const vTmp = new THREE.Vector3(), nTmp = new THREE.Vector3(), normMat = new THREE.Matrix3();
+  let vOffset = 0, iOffset = 0;
 
   for (const it of items) {
     const g = it.geo;
     const posAttr = g.getAttribute('position');
     if (!posAttr) continue;
-    const normAttr = g.getAttribute('normal');
-    const uvAttr = hasUv ? g.getAttribute('uv') : null;
-    const colAttr = hasColor ? g.getAttribute('color') : null;
-    const m = it.matrixWorld;
-    normMat.getNormalMatrix(m);
-    const det = m.determinant();
-    const flipWinding = det < 0;
-
+    const normAttr = g.getAttribute('normal'), uvAttr = hasUv ? g.getAttribute('uv') : null, colAttr = hasColor ? g.getAttribute('color') : null;
+    normMat.getNormalMatrix(it.matrixWorld);
+    const flipWinding = it.matrixWorld.determinant() < 0;
     for (let i = 0; i < posAttr.count; i++) {
-      vTmp.fromBufferAttribute(posAttr, i).applyMatrix4(m);
+      vTmp.fromBufferAttribute(posAttr, i).applyMatrix4(it.matrixWorld);
       const p3 = (vOffset + i) * 3;
-      positions[p3] = vTmp.x;
-      positions[p3 + 1] = vTmp.y;
-      positions[p3 + 2] = vTmp.z;
-
-      if (normAttr) {
-        nTmp.fromBufferAttribute(normAttr, i).applyMatrix3(normMat).normalize();
-        normals[p3] = nTmp.x;
-        normals[p3 + 1] = nTmp.y;
-        normals[p3 + 2] = nTmp.z;
-      } else {
-        normals[p3 + 1] = 1;
-      }
-      if (uvs && uvAttr) {
-        const p2 = (vOffset + i) * 2;
-        uvs[p2] = uvAttr.getX(i);
-        uvs[p2 + 1] = uvAttr.getY(i);
-      }
-      if (colors && colAttr) {
-        colors[p3] = colAttr.getX(i);
-        colors[p3 + 1] = colAttr.getY(i);
-        colors[p3 + 2] = colAttr.getZ(i);
-      }
+      positions[p3] = vTmp.x; positions[p3 + 1] = vTmp.y; positions[p3 + 2] = vTmp.z;
+      if (normAttr) { nTmp.fromBufferAttribute(normAttr, i).applyMatrix3(normMat).normalize(); normals[p3] = nTmp.x; normals[p3 + 1] = nTmp.y; normals[p3 + 2] = nTmp.z; }
+      else normals[p3 + 1] = 1;
+      if (uvs && uvAttr) { const p2 = (vOffset + i) * 2; uvs[p2] = uvAttr.getX(i); uvs[p2 + 1] = uvAttr.getY(i); }
+      if (colors && colAttr) { colors[p3] = colAttr.getX(i); colors[p3 + 1] = colAttr.getY(i); colors[p3 + 2] = colAttr.getZ(i); }
     }
-
-    if (g.index) {
-      const idxAttr = g.index;
-      for (let i = 0; i < idxAttr.count; i += 3) {
-        const a = vOffset + idxAttr.getX(i);
-        const b = vOffset + idxAttr.getX(i + 1);
-        const c = vOffset + idxAttr.getX(i + 2);
-        indices[iOffset++] = a;
-        indices[iOffset++] = flipWinding ? c : b;
-        indices[iOffset++] = flipWinding ? b : c;
-      }
-    } else {
-      for (let i = 0; i < posAttr.count; i += 3) {
-        const a = vOffset + i;
-        const b = vOffset + i + 1;
-        const c = vOffset + i + 2;
-        indices[iOffset++] = a;
-        indices[iOffset++] = flipWinding ? c : b;
-        indices[iOffset++] = flipWinding ? b : c;
-      }
-    }
+    iOffset = appendGeometryIndices(indices, iOffset, g, posAttr, vOffset, flipWinding);
     vOffset += posAttr.count;
   }
 

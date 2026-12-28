@@ -5,43 +5,57 @@
   "sources": [
     {
       "id": "d1",
-      "name": "SEAsite Northern Illinois University — Burmese Greetings",
-      "url": "https://seasite.niu.edu/Burmese/Beginning/Blesson_1/glossary1/Gretting.htm",
-      "kind": "institutional",
+      "name": "Preply — Burmese words for real conversations",
+      "url": "https://preply.com/en/blog/burmese-words/",
+      "kind": "media",
       "accessedAt": "2026-12-25"
     },
     {
       "id": "d2",
-      "name": "UNESCO World Heritage Centre — Bagan",
-      "url": "https://whc.unesco.org/en/list/1588/",
+      "name": "NASA Earth Observatory — The Land of Ten Thousand Temples",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-land-of-ten-thousand-temples-146332/",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
       "id": "d3",
-      "name": "Myanmar Digital News — Bagan Lacquerware",
-      "url": "https://mdn.gov.mm/en/bagan-lacquerware-draws-strong-interest-travelers",
+      "name": "Travel Yangon — Traveler Tips for a Meaningful Journey in Yangon (Regional Tourism Executive Committee, Yangon Region)",
+      "url": "https://travelyangon.com/traveler-tips-for-a-meaningful-journey-in-yangon/",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
       "id": "d4",
-      "name": "Wikivoyage — Burmese Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Burmese_phrasebook",
-      "kind": "reference",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "d5",
-      "name": "UNdata Country Profile — Myanmar",
-      "url": "https://data.un.org/legacy/en/iso/mm.html",
+      "name": "UNIDO — Diagnostic Study on a Lacquerware Cluster in Bagan and Nyaung-U, Myanmar",
+      "url": "https://www.unido.org/sites/default/files/2015-05/Diagnostic_Study_on_a_Lacquerware_Cluster_in_Report_0.pdf",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
+      "id": "d5",
+      "name": "Cultural Atlas (SBS) — Myanmar (Burmese) Culture: Etiquette",
+      "url": "https://www.culturalatlas.sbs.com.au/myanmar-burmese-culture/burmese-myanmar-culture-etiquette",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
       "id": "d6",
-      "name": "World Bank Open Data — Myanmar",
-      "url": "https://data.worldbank.org/country/mm",
+      "name": "UNESCO Intangible Cultural Heritage — Myanmar traditional New Year Atā Thingyan festival",
+      "url": "https://ich.unesco.org/en/RL/myanmar-traditional-new-year-at-thingyan-festival-02085",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "UNESCO Intangible Cultural Heritage — Practice of Thanakha culture in Myanmar",
+      "url": "https://ich.unesco.org/en/RL/practice-of-thanakha-culture-in-myanmar-02377",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d8",
+      "name": "Myanmar Digital News — About Myanmar (tourism)",
+      "url": "https://tourism.gov.mm/en/about-myanmar",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     }
@@ -50,263 +64,352 @@
     {
       "id": "MMR-my-01",
       "script": "မင်္ဂလာပါ",
-      "reading": "Mingalaba",
-      "meaning": "Halo, dalam sapaan formal",
-      "useWhen": "Menyapa pemandu, perajin, atau warga pada waktu apa pun.",
+      "reading": "min-ga-la-ba",
+      "meaning": "Halo, sapaan formal",
+      "useWhen": "Menyapa petugas pagoda atau penjaga toko kapan saja.",
       "lang": "my",
       "readingLang": "my-Latn",
       "register": "sopan",
       "category": "sapaan",
       "sourceId": "d1",
-      "sourceQuote": "Mingalaba: formal greeting."
+      "sourceQuote": "မင်္ဂလာပါ ( min-ga-la-ba , hello): This is how to say hello in Myanmar and hello in Burmese language – it works any time of day"
     },
     {
       "id": "MMR-my-02",
+      "script": "မင်္ဂလာ မနက်ခင်းပါ",
+      "reading": "min-ga-la ma-net-khin-ba",
+      "meaning": "Selamat pagi",
+      "useWhen": "Menyapa warga atau pemandu sebelum tengah hari.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "မင်္ဂလာ မနက်ခင်းပါ ( min-ga-la ma-net-khin-ba , good morning)"
+    },
+    {
+      "id": "MMR-my-03",
       "script": "နေကောင်းလား",
-      "reading": "Nei kaung la?",
+      "reading": "nay-kaung-la",
       "meaning": "Apa kabar?",
-      "useWhen": "Menanyakan kabar setelah bertukar sapaan Mingalaba.",
+      "useWhen": "Menanyakan kabar setelah bertukar sapaan.",
       "lang": "my",
       "readingLang": "my-Latn",
       "register": "netral",
       "category": "sapaan",
-      "sourceId": "d4",
-      "sourceQuote": "How are you?: Nei kaung la?"
-    },
-    {
-      "id": "MMR-my-03",
-      "script": "ကျေးဇူးတင်ပါတယ်",
-      "reading": "Ceizu tinbade",
-      "meaning": "Terima kasih banyak",
-      "useWhen": "Mengucapkan terima kasih setelah menerima bantuan atau layanan.",
-      "lang": "my",
-      "readingLang": "my-Latn",
-      "register": "sopan",
-      "category": "terima-kasih",
-      "sourceId": "d4",
-      "sourceQuote": "Thank you: Ceizu tinbade."
+      "sourceId": "d1",
+      "sourceQuote": "နေကောင်းလား ( nay-kaung-la , how are you?): This is how you say how are you in Burmese"
     },
     {
       "id": "MMR-my-04",
+      "script": "ကျေးဇူးတင်ပါတယ်",
+      "reading": "kyay-zu tin-ba-deh",
+      "meaning": "Terima kasih",
+      "useWhen": "Setelah dibantu atau menerima sesuatu.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "ကျေးဇူးတင်ပါတယ် ( kyay-zu tin-ba-deh , thank you)"
+    },
+    {
+      "id": "MMR-my-05",
       "script": "တောင်းပန်ပါတယ်",
-      "reading": "Taungpan bade",
-      "meaning": "Maafkan saya",
-      "useWhen": "Meminta maaf ketika menyela atau tidak sengaja menyenggol.",
+      "reading": "taung-pan-ba-deh",
+      "meaning": "Maaf",
+      "useWhen": "Saat meminta maaf atau tidak sengaja menyenggol orang.",
       "lang": "my",
       "readingLang": "my-Latn",
       "register": "sopan",
       "category": "maaf",
-      "sourceId": "d4",
-      "sourceQuote": "Sorry / Excuse me: Taungpan bade."
-    },
-    {
-      "id": "MMR-my-05",
-      "script": "ဘယ်မှာလဲ",
-      "reading": "Be hma le?",
-      "meaning": "Di mana tempat itu?",
-      "useWhen": "Menanyakan lokasi candi, dermaga, atau terminal bus.",
-      "lang": "my",
-      "readingLang": "my-Latn",
-      "register": "netral",
-      "category": "arah",
-      "sourceId": "d4",
-      "sourceQuote": "Where is it?: Be hma le?"
+      "sourceId": "d1",
+      "sourceQuote": "တောင်းပန်ပါတယ် ( taung-pan-ba-deh , sorry)"
     },
     {
       "id": "MMR-my-06",
+      "script": "ခွင့်ပြုပါ",
+      "reading": "khwin-pyu-ba",
+      "meaning": "Permisi, minta izin",
+      "useWhen": "Menarik perhatian atau minta izin lewat keramaian.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "ခွင့်ပြုပါ ( khwin-pyu-ba , excuse me)"
+    },
+    {
+      "id": "MMR-my-07",
+      "script": "ကျေးဇူးပြု၍",
+      "reading": "kyay-zu pyu-yi",
+      "meaning": "Tolong, silakan",
+      "useWhen": "Menambahkan permintaan agar terdengar sopan.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "ကျေးဇူးပြု၍ ( kyay-zu pyu-yi , please)"
+    },
+    {
+      "id": "MMR-my-08",
       "script": "ဘယ်လောက်လဲ",
-      "reading": "Belau le?",
+      "reading": "beh-lout-leh",
       "meaning": "Berapa harganya?",
-      "useWhen": "Menanyakan harga kerajinan lak atau buah di pasar Nyaung-U.",
+      "useWhen": "Menanyakan harga di pasar atau kedai teh.",
       "lang": "my",
       "readingLang": "my-Latn",
       "register": "netral",
       "category": "harga",
-      "sourceId": "d4",
-      "sourceQuote": "How much?: Belau le?"
+      "sourceId": "d1",
+      "sourceQuote": "ဘယ်လောက်လဲ ( beh-lout-leh , how much): Your go-to phrase for shopping, dining, and transport"
     },
     {
-      "id": "MMR-my-07",
+      "id": "MMR-my-09",
       "script": "ကူညီပါ",
-      "reading": "Ku-nyi ba",
+      "reading": "ku-nyi-ba",
       "meaning": "Tolong bantu saya",
-      "useWhen": "Meminta bantuan darurat atau pertolongan di perjalanan.",
-      "lang": "my",
-      "readingLang": "my-Latn",
-      "register": "sopan",
-      "category": "darurat",
-      "sourceId": "d4",
-      "sourceQuote": "Please help: Ku-nyi ba."
-    },
-    {
-      "id": "MMR-my-08",
-      "script": "သွားတော့မယ်",
-      "reading": "Thwa daw me",
-      "meaning": "Saya permisi pamit dulu",
-      "useWhen": "Berpamitan sopan saat meninggalkan bengkel atau kedai teh.",
+      "useWhen": "Meminta pertolongan saat keadaan mendesak.",
       "lang": "my",
       "readingLang": "my-Latn",
       "register": "netral",
-      "category": "kecil",
-      "sourceId": "d4",
-      "sourceQuote": "Goodbye (I'm going): Thwa daw me."
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "ကူညီပါ ( ku-nyi-ba , help/please help): A direct request for assistance in any urgent situation"
+    },
+    {
+      "id": "MMR-my-10",
+      "script": "ဘယ်မှာ",
+      "reading": "beh-hma",
+      "meaning": "Di mana",
+      "useWhen": "Menanyakan letak suatu tempat atau gerbang.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "ဘယ်မှာ ( beh-hma , where): Pair with any place name to ask for locations"
     }
   ],
   "etiquette": [
     {
-      "id": "MMR-etq-01",
-      "situation": "Memasuki pelataran pagoda dan candi Bagan",
-      "do": "Lepas sepatu dan kaus kaki sepenuhnya sebelum melangkah ke area suci pagoda.",
-      "dont": "Memakai sandal atau kaus kaki di dalam kompleks candi dan stupa.",
-      "category": "ibadah",
-      "sourceId": "d2",
-      "sourceQuote": "Visitors must remove both shoes and socks when entering pagodas in Myanmar."
-    },
-    {
-      "id": "MMR-etq-02",
-      "situation": "Berbusana saat mengunjungi situs religius",
-      "do": "Kenakan pakaian yang menutup bahu dan lutut seperti longyi atau celana panjang.",
-      "dont": "Memakai celana pendek atau baju tanpa lengan di kompleks candi.",
-      "category": "pakaian",
-      "sourceId": "d2",
-      "sourceQuote": "Modest dress covering shoulders and knees is expected at Bagan temples."
-    },
-    {
-      "id": "MMR-etq-03",
-      "situation": "Menyerahkan uang atau barang kepada orang yang lebih tua",
-      "do": "Gunakan tangan kanan sambil menyangga siku kanan dengan tangan kiri sebagai tanda hormat.",
-      "dont": "Melempar atau menyerahkan uang dengan satu tangan kiri secara tergesa.",
-      "category": "uang-tawar",
-      "sourceId": "d4",
-      "sourceQuote": "Supporting the right forearm with the left hand shows respect when giving money or gifts."
-    },
-    {
-      "id": "MMR-etq-04",
-      "situation": "Memotret umat atau biksu di sekitar candi",
-      "do": "Minta izin terlebih dulu dan jaga jarak sopan saat upacara berlangsung.",
-      "dont": "Memanjat stupa kuno atau membelakangi arca Buddha demi swafoto.",
-      "category": "foto",
-      "sourceId": "d2",
-      "sourceQuote": "Climbing ancient stupas is prohibited to protect Bagan monuments and respect worship."
-    },
-    {
-      "id": "MMR-etq-05",
-      "situation": "Menyapa pemandu dan perajin lokal",
-      "do": "Buka percakapan dengan “Mingalaba” dan nada suara yang tenang.",
-      "dont": "Menyentuh kepala siapa pun, termasuk anak kecil, karena kepala dianggap bagian paling mulia.",
+      "id": "MMR.etq.01",
+      "situation": "Bertemu orang baru di kantor atau saat berkenalan.",
+      "do": "Berjabat tangan ringan dan sopan.",
+      "dont": "Memeluk atau menepuk punggung orang yang baru dikenal.",
       "category": "sapaan",
+      "sourceId": "d3",
+      "sourceQuote": "Gentle handshakes are common in business settings, but hugs or back pats are uncommon."
+    },
+    {
+      "id": "MMR.etq.02",
+      "situation": "Mengunjungi pagoda, biara, atau tempat ibadah.",
+      "do": "Kenakan pakaian yang menutup bahu dan lutut.",
+      "dont": "Datang dengan pakaian ketat atau terbuka.",
+      "category": "pakaian",
+      "sourceId": "d3",
+      "sourceQuote": "When visiting pagodas, monasteries, and religious sites, wear clothing that covers your shoulders and knees."
+    },
+    {
+      "id": "MMR.etq.03",
+      "situation": "Akan naik ke pelataran pagoda atau masuk biara.",
+      "do": "Lepas sepatu dan kaus kaki sebelum masuk area pelataran.",
+      "dont": "Masuk ke pelataran pagoda dengan sepatu atau kaus kaki terpasang.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Always take off your shoes and socks before entering pagoda platforms, monasteries, or private homes."
+    },
+    {
+      "id": "MMR.etq.04",
+      "situation": "Bertemu biksu atau biksuni di jalan atau di pagoda.",
+      "do": "Beri hormat dan jaga jarak yang sopan.",
+      "dont": "Menyentuh biksu atau biksuni.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Never touch monks or nuns."
+    },
+    {
+      "id": "MMR.etq.05",
+      "situation": "Seorang perempuan ingin memberi persembahan kepada biksu.",
+      "do": "Letakkan persembahan di meja atau kain agar diambil sendiri.",
+      "dont": "Menyerahkan barang langsung ke tangan biksu.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Women should avoid handing items directly to monks"
+    },
+    {
+      "id": "MMR.etq.06",
+      "situation": "Duduk di depan orang lain atau di dekat patung Buddha.",
+      "do": "Lipat kaki ke samping atau ke belakang menjauhi orang dan arca.",
+      "dont": "Mengarahkan telapak kaki ke orang, arca Buddha, atau benda suci.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Avoid pointing your feet toward people, Buddha images, or sacred objects."
+    },
+    {
+      "id": "MMR.etq.07",
+      "situation": "Ingin memotret orang di jalan atau di pagoda.",
+      "do": "Minta izin lebih dulu sebelum memotret, terutama biksu dan anak-anak.",
+      "dont": "Memotret biksu, orang tua, atau anak tanpa bertanya.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Always ask for permission before photographing individuals, particularly monks, elders, children, or ethnic minority communities."
+    },
+    {
+      "id": "MMR.etq.08",
+      "situation": "Mendapat tawaran makanan tambahan saat sudah kenyang.",
+      "do": "Tolak dengan sopan memakai ma-houk-bu sambil tersenyum.",
+      "dont": "Menerima paksa lalu menyisakan makanan di piring.",
+      "category": "meja-makan",
       "sourceId": "d1",
-      "sourceQuote": "Greet politely with Mingalaba and avoid touching anyone's head."
+      "sourceQuote": "မဟုတ်ဘူး ( ma-houk-bu , no): A clear, polite way to decline or disagree"
     }
   ],
   "glossary": [
     {
+      "term": "Bagan",
+      "script": "Bagan",
+      "reading": "Bagan",
+      "meaning": "Kota kuno pusat kerajaan Buddha",
+      "note": "Ditetapkan sebagai Situs Warisan Dunia UNESCO pada 2019.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Ananda Pagoda",
+      "script": "Ananda Pagoda",
+      "reading": "Ananda Pagoda",
+      "meaning": "Candi Buddha besar di Bagan",
+      "note": "Dibangun sekitar tahun 1105 dan terbaik pelestariannya.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Old Bagan",
+      "script": "Old Bagan",
+      "reading": "Old Bagan",
+      "meaning": "Permukiman inti di zona arkeologi Bagan",
+      "note": "Gugus candi terkonsentrasi di sekitar 26 kilometer persegi.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "New Bagan",
+      "script": "New Bagan",
+      "reading": "New Bagan",
+      "meaning": "Permukiman di kawasan arkeologi Bagan",
+      "note": "Salah satu dari empat permukiman utama zona arkeologi.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Nyaung U",
+      "script": "Nyaung U",
+      "reading": "Nyaung U",
+      "meaning": "Permukiman di kawasan arkeologi Bagan",
+      "note": "Disebut bersama Old Bagan, New Bagan, dan Myinkaba.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
       "term": "Ayeyarwady",
-      "script": "ဧရာဝတီ",
-      "reading": "A-ye-ya-wa-di",
-      "meaning": "Sungai terpanjang yang mengalir membelah dataran Bagan",
-      "note": "Menjadi jalur transportasi dan sumber kehidupan pertanian utama.",
+      "script": "Ayeyarwady",
+      "reading": "Ayeyarwady",
+      "meaning": "Sungai utama di Myanmar",
+      "note": "Membentang di tepi zona arkeologi Bagan.",
       "chapter": "tempat",
       "sourceId": "d2"
     },
     {
-      "term": "Candi Ananda",
-      "script": "အာနန္ဒာဘုရား",
-      "reading": "A-nan-da Pa-ya",
-      "meaning": "Candi utama Bagan dengan menara puncak berlapis emas",
-      "note": "Salah satu monumen paling terawat dari abad ke-12.",
-      "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Stupa",
-      "script": "စေတီ",
-      "reading": "Ze-di",
-      "meaning": "Bangunan suci berbentuk genta tempat menyimpan relik Buddhis",
-      "note": "Ribuan stupa tersebar di dataran Bagan.",
-      "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Yun-de",
-      "script": "ယွန်းထည်",
-      "reading": "Yun-de",
-      "meaning": "Kerajinan wadah bambu berlapis getah lak khas Bagan",
-      "note": "Dikenal karena ukiran halus dan daya tahan tinggi.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Thitsi",
-      "script": "သစ်စေး",
-      "reading": "Thit-si",
-      "meaning": "Getah pohon alami bahan pelapis utama kerajinan lak",
-      "note": "Dioleskan berlapis-lapis lalu dikeringkan di ruang lembap.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Longyi",
-      "script": "လုံချည်",
-      "reading": "Long-yi",
-      "meaning": "Kain sarung tenun tradisional yang dipakai sehari-hari di Myanmar",
-      "note": "Dikenakan oleh laki-laki maupun perempuan.",
+      "term": "lacquerware",
+      "script": "lacquerware",
+      "reading": "lacquerware",
+      "meaning": "Kerajinan wadah berlapis getah lak",
+      "note": "Bagan menjadi pusat produksi terbesar Myanmar.",
       "chapter": "budaya",
       "sourceId": "d4"
     },
     {
-      "term": "Thanaka",
-      "script": "သနပ်ခါး",
-      "reading": "Tha-na-ka",
-      "meaning": "Pasta kulit kayu aromatik pelindung wajah dari sinar matahari",
-      "note": "Sering dioleskan di pipi dengan pola daun atau lingkaran.",
+      "term": "thitsi",
+      "script": "thitsi",
+      "reading": "thitsi",
+      "meaning": "Nama Myanmar untuk getah lak",
+      "note": "Getah dipanen dari pohon di hutan Myanmar.",
       "chapter": "budaya",
       "sourceId": "d4"
     },
     {
-      "term": "Kyat",
-      "script": "ကျပ်",
-      "reading": "Cyat",
-      "meaning": "Mata uang resmi Myanmar berkode MMK",
-      "note": "Dipakai untuk transaksi harian di pasar dan kedai.",
-      "chapter": "tempat",
+      "term": "Thanakha",
+      "script": "Thanakha",
+      "reading": "Thanakha",
+      "meaning": "Pasta kayu aromatik untuk perawatan kulit",
+      "note": "Dioleskan di wajah dan tubuh sebagai kosmetik pelindung.",
+      "chapter": "budaya",
+      "sourceId": "d7"
+    },
+    {
+      "term": "longyi",
+      "script": "longyi",
+      "reading": "longyi",
+      "meaning": "Kain sarung tradisional Myanmar",
+      "note": "Dipakai sehari-hari oleh banyak orang Myanmar.",
+      "chapter": "budaya",
       "sourceId": "d5"
     },
     {
-      "term": "Mingalaba",
+      "term": "kadaw",
+      "script": "kadaw",
+      "reading": "kadaw",
+      "meaning": "Sikap hormat dengan dahi menyentuh lantai",
+      "note": "Dilakukan untuk menghormati biksu dan arca Buddha.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "mingalaba",
       "script": "မင်္ဂလာပါ",
-      "reading": "Min-ga-la-ba",
-      "meaning": "Salam formal bahasa Myanmar yang bermakna penuh berkah",
-      "note": "Dapat digunakan pada pagi, siang, maupun malam hari.",
+      "reading": "min-ga-la-ba",
+      "meaning": "Sapaan halo formal",
+      "note": "Bisa dipakai kapan saja sepanjang hari.",
       "chapter": "frasa",
       "sourceId": "d1"
     },
     {
-      "term": "Ceizu tinbade",
+      "term": "kyay-zu tin-ba-deh",
       "script": "ကျေးဇူးတင်ပါတယ်",
-      "reading": "Cei-zu tin-ba-de",
-      "meaning": "Ungkapan terima kasih sopan dalam bahasa Myanmar",
-      "note": "Diucapkan sesudah dibantu atau selesai bertransaksi.",
+      "reading": "kyay-zu tin-ba-deh",
+      "meaning": "Ucapan terima kasih",
+      "note": "Dipakai setelah dibantu atau menerima sesuatu.",
       "chapter": "frasa",
-      "sourceId": "d4"
+      "sourceId": "d1"
     },
     {
-      "term": "Minochantha",
-      "script": "မင်းအိုချမ်းသာ",
-      "reading": "Min-o-chan-tha",
-      "meaning": "Kelompok stupa bersejarah di sisi selatan kawasan Bagan",
-      "note": "Menawarkan sudut pandang luas ke arah Candi Ananda.",
-      "chapter": "tempat",
-      "sourceId": "d2"
+      "term": "beh-lout-leh",
+      "script": "ဘယ်လောက်လဲ",
+      "reading": "beh-lout-leh",
+      "meaning": "Pertanyaan berapa harganya",
+      "note": "Dipakai untuk belanja, makan, dan transportasi.",
+      "chapter": "frasa",
+      "sourceId": "d1"
     },
     {
-      "term": "Myinkaba",
-      "script": "မြင်းကပါ",
-      "reading": "Myin-ka-ba",
-      "meaning": "Desa perajin lak terkenal di selatan Old Bagan",
-      "note": "Banyak keluarga perajin membuka bengkel kunjungan di sini.",
-      "chapter": "budaya",
-      "sourceId": "d3"
+      "term": "beh-hma",
+      "script": "ဘယ်မှာ",
+      "reading": "beh-hma",
+      "meaning": "Kata tanya tempat",
+      "note": "Pasangkan dengan nama tempat untuk menanyakan lokasi.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "ku-nyi-ba",
+      "script": "ကူညီပါ",
+      "reading": "ku-nyi-ba",
+      "meaning": "Permintaan pertolongan",
+      "note": "Dipakai saat keadaan mendesak.",
+      "chapter": "frasa",
+      "sourceId": "d1"
     }
   ],
   "exercises": {
@@ -314,310 +417,256 @@
       {
         "id": "MMR.listen.01",
         "script": "မင်္ဂလာပါ",
-        "reading": "Mingalaba",
-        "meaning": "Halo, dalam sapaan formal",
-        "lang": "my",
-        "prompt": "Manakah ungkapan untuk “Halo, dalam sapaan formal” (Menyapa pemandu, perajin, atau warga pada waktu apa pun)?",
+        "reading": "min-ga-la-ba",
+        "meaning": "Halo, sapaan formal",
+        "lang": "my-MM",
+        "prompt": "Ungkapan mana yang berarti halo dan bisa dipakai kapan saja?",
         "options": [
-          {
-            "id": "a",
-            "text": "မင်္ဂလာပါ",
-            "reading": "Mingalaba"
-          },
-          {
-            "id": "b",
-            "text": "နေကောင်းလား",
-            "reading": "Nei kaung la?"
-          },
-          {
-            "id": "c",
-            "text": "ကျေးဇူးတင်ပါတယ်",
-            "reading": "Ceizu tinbade"
-          }
+          { "id": "a", "text": "မင်္ဂလာပါ", "reading": "min-ga-la-ba" },
+          { "id": "b", "text": "ကျေးဇူးတင်ပါတယ်", "reading": "kyay-zu tin-ba-deh" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Mingalaba” berarti “Halo, dalam sapaan formal” dan dipakai saat menyapa pemandu, perajin, atau warga pada waktu apa pun.",
+        "feedback": "Benar. Sumber memasangkan မင်္ဂလာပါ dengan hello.",
         "sourceId": "d1"
       },
       {
         "id": "MMR.listen.02",
-        "script": "နေကောင်းလား",
-        "reading": "Nei kaung la?",
-        "meaning": "Apa kabar?",
-        "lang": "my",
-        "prompt": "Manakah ungkapan untuk “Apa kabar?” (Menanyakan kabar setelah bertukar sapaan Mingalaba)?",
+        "script": "မင်္ဂလာ မနက်ခင်းပါ",
+        "reading": "min-ga-la ma-net-khin-ba",
+        "meaning": "Selamat pagi",
+        "lang": "my-MM",
+        "prompt": "Ungkapan mana yang dipakai untuk menyapa sebelum tengah hari?",
         "options": [
-          {
-            "id": "b",
-            "text": "ကျေးဇူးတင်ပါတယ်",
-            "reading": "Ceizu tinbade"
-          },
-          {
-            "id": "c",
-            "text": "တောင်းပန်ပါတယ်",
-            "reading": "Taungpan bade"
-          },
-          {
-            "id": "a",
-            "text": "နေကောင်းလား",
-            "reading": "Nei kaung la?"
-          }
+          { "id": "a", "text": "နေကောင်းလား", "reading": "nay-kaung-la" },
+          { "id": "b", "text": "မင်္ဂလာ မနက်ခင်းပါ", "reading": "min-ga-la ma-net-khin-ba" }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Nei kaung la?” berarti “Apa kabar?” dan dipakai saat menanyakan kabar setelah bertukar sapaan Mingalaba.",
-        "sourceId": "d4"
+        "correctId": "b",
+        "feedback": "Benar. Sumber memasangkannya dengan good morning.",
+        "sourceId": "d1"
       },
       {
         "id": "MMR.listen.03",
-        "script": "ကျေးဇူးတင်ပါတယ်",
-        "reading": "Ceizu tinbade",
-        "meaning": "Terima kasih banyak",
-        "lang": "my",
-        "prompt": "Manakah ungkapan untuk “Terima kasih banyak” (Mengucapkan terima kasih setelah menerima bantuan atau layanan)?",
+        "script": "နေကောင်းလား",
+        "reading": "nay-kaung-la",
+        "meaning": "Apa kabar?",
+        "lang": "my-MM",
+        "prompt": "Ungkapan mana untuk menanyakan kabar?",
         "options": [
-          {
-            "id": "c",
-            "text": "ဘယ်မှာလဲ",
-            "reading": "Be hma le?"
-          },
-          {
-            "id": "a",
-            "text": "ကျေးဇူးတင်ပါတယ်",
-            "reading": "Ceizu tinbade"
-          },
-          {
-            "id": "b",
-            "text": "တောင်းပန်ပါတယ်",
-            "reading": "Taungpan bade"
-          }
+          { "id": "a", "text": "နေကောင်းလား", "reading": "nay-kaung-la" },
+          { "id": "b", "text": "ဘယ်မှာ", "reading": "beh-hma" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Ceizu tinbade” berarti “Terima kasih banyak” dan dipakai saat mengucapkan terima kasih setelah menerima bantuan atau layanan.",
-        "sourceId": "d4"
+        "feedback": "Benar. Sumber memasangkannya dengan how are you?",
+        "sourceId": "d1"
       },
       {
         "id": "MMR.listen.04",
-        "script": "တောင်းပန်ပါတယ်",
-        "reading": "Taungpan bade",
-        "meaning": "Maafkan saya",
-        "lang": "my",
-        "prompt": "Manakah ungkapan untuk “Maafkan saya” (Meminta maaf ketika menyela atau tidak sengaja menyenggol)?",
+        "script": "ကျေးဇူးတင်ပါတယ်",
+        "reading": "kyay-zu tin-ba-deh",
+        "meaning": "Terima kasih",
+        "lang": "my-MM",
+        "prompt": "Ungkapan mana yang diucapkan setelah dibantu?",
         "options": [
-          {
-            "id": "a",
-            "text": "တောင်းပန်ပါတယ်",
-            "reading": "Taungpan bade"
-          },
-          {
-            "id": "b",
-            "text": "ဘယ်မှာလဲ",
-            "reading": "Be hma le?"
-          },
-          {
-            "id": "c",
-            "text": "ဘယ်လောက်လဲ",
-            "reading": "Belau le?"
-          }
+          { "id": "a", "text": "တောင်းပန်ပါတယ်", "reading": "taung-pan-ba-deh" },
+          { "id": "b", "text": "ကျေးဇူးတင်ပါတယ်", "reading": "kyay-zu tin-ba-deh" }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Taungpan bade” berarti “Maafkan saya” dan dipakai saat meminta maaf ketika menyela atau tidak sengaja menyenggol.",
-        "sourceId": "d4"
+        "correctId": "b",
+        "feedback": "Benar. Sumber memasangkannya dengan thank you.",
+        "sourceId": "d1"
       },
       {
         "id": "MMR.listen.05",
-        "script": "ဘယ်မှာလဲ",
-        "reading": "Be hma le?",
-        "meaning": "Di mana tempat itu?",
-        "lang": "my",
-        "prompt": "Manakah ungkapan untuk “Di mana tempat itu?” (Menanyakan lokasi candi, dermaga, atau terminal bus)?",
+        "script": "တောင်းပန်ပါတယ်",
+        "reading": "taung-pan-ba-deh",
+        "meaning": "Maaf",
+        "lang": "my-MM",
+        "prompt": "Ungkapan mana untuk meminta maaf?",
         "options": [
-          {
-            "id": "b",
-            "text": "ဘယ်လောက်လဲ",
-            "reading": "Belau le?"
-          },
-          {
-            "id": "c",
-            "text": "ကူညီပါ",
-            "reading": "Ku-nyi ba"
-          },
-          {
-            "id": "a",
-            "text": "ဘယ်မှာလဲ",
-            "reading": "Be hma le?"
-          }
+          { "id": "a", "text": "တောင်းပန်ပါတယ်", "reading": "taung-pan-ba-deh" },
+          { "id": "b", "text": "ကျေးဇူးပြု၍", "reading": "kyay-zu pyu-yi" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Be hma le?” berarti “Di mana tempat itu?” dan dipakai saat menanyakan lokasi candi, dermaga, atau terminal bus.",
-        "sourceId": "d4"
+        "feedback": "Benar. Sumber memasangkannya dengan sorry.",
+        "sourceId": "d1"
       },
       {
         "id": "MMR.listen.06",
-        "script": "ဘယ်လောက်လဲ",
-        "reading": "Belau le?",
-        "meaning": "Berapa harganya?",
-        "lang": "my",
-        "prompt": "Manakah ungkapan untuk “Berapa harganya?” (Menanyakan harga kerajinan lak atau buah di pasar Nyaung-U)?",
+        "script": "ခွင့်ပြုပါ",
+        "reading": "khwin-pyu-ba",
+        "meaning": "Permisi, minta izin",
+        "lang": "my-MM",
+        "prompt": "Ungkapan mana untuk menarik perhatian atau minta izin lewat?",
         "options": [
-          {
-            "id": "c",
-            "text": "သွားတော့မယ်",
-            "reading": "Thwa daw me"
-          },
-          {
-            "id": "a",
-            "text": "ဘယ်လောက်လဲ",
-            "reading": "Belau le?"
-          },
-          {
-            "id": "b",
-            "text": "ကူညီပါ",
-            "reading": "Ku-nyi ba"
-          }
+          { "id": "a", "text": "ဘယ်လောက်လဲ", "reading": "beh-lout-leh" },
+          { "id": "b", "text": "ခွင့်ပြုပါ", "reading": "khwin-pyu-ba" }
+        ],
+        "correctId": "b",
+        "feedback": "Benar. Sumber memasangkannya dengan excuse me.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.07",
+        "script": "ဘယ်လောက်လဲ",
+        "reading": "beh-lout-leh",
+        "meaning": "Berapa harganya?",
+        "lang": "my-MM",
+        "prompt": "Ungkapan mana untuk menanyakan harga barang?",
+        "options": [
+          { "id": "a", "text": "ဘယ်လောက်လဲ", "reading": "beh-lout-leh" },
+          { "id": "b", "text": "ဘယ်မှာ", "reading": "beh-hma" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Belau le?” berarti “Berapa harganya?” dan dipakai saat menanyakan harga kerajinan lak atau buah di pasar Nyaung-U.",
-        "sourceId": "d4"
+        "feedback": "Benar. Sumber memasangkannya dengan how much.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.08",
+        "script": "ကူညီပါ",
+        "reading": "ku-nyi-ba",
+        "meaning": "Tolong bantu saya",
+        "lang": "my-MM",
+        "prompt": "Ungkapan mana untuk meminta pertolongan mendesak?",
+        "options": [
+          { "id": "a", "text": "ကျေးဇူးတင်ပါတယ်", "reading": "kyay-zu tin-ba-deh" },
+          { "id": "b", "text": "ကူညီပါ", "reading": "ku-nyi-ba" }
+        ],
+        "correctId": "b",
+        "feedback": "Benar. Sumber memasangkannya dengan help/please help.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.09",
+        "script": "ဘယ်မှာ",
+        "reading": "beh-hma",
+        "meaning": "Di mana",
+        "lang": "my-MM",
+        "prompt": "Kata mana yang dipakai untuk menanyakan lokasi suatu tempat?",
+        "options": [
+          { "id": "a", "text": "ဘယ်မှာ", "reading": "beh-hma" },
+          { "id": "b", "text": "ခွင့်ပြုပါ", "reading": "khwin-pyu-ba" }
+        ],
+        "correctId": "a",
+        "feedback": "Benar. Sumber memasangkannya dengan where.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.10",
+        "script": "ကျေးဇူးပြု၍",
+        "reading": "kyay-zu pyu-yi",
+        "meaning": "Tolong, silakan",
+        "lang": "my-MM",
+        "prompt": "Kata mana yang ditambahkan agar permintaan terdengar sopan?",
+        "options": [
+          { "id": "a", "text": "နေကောင်းလား", "reading": "nay-kaung-la" },
+          { "id": "b", "text": "ကျေးဇူးပြု၍", "reading": "kyay-zu pyu-yi" }
+        ],
+        "correctId": "b",
+        "feedback": "Benar. Sumber memasangkannya dengan please.",
+        "sourceId": "d1"
       }
     ],
     "build": [
       {
         "id": "MMR.build.01",
-        "meaning": "Halo, apa kabar?",
-        "speakText": "မင်္ဂလာပါ နေကောင်းလား",
+        "meaning": "Terima kasih",
+        "speakText": "ကျေးဇူးတင်ပါတယ်",
         "speakLang": "my-MM",
-        "answerOrder": [
-          "Mingalaba,",
-          "nei",
-          "kaung la?"
-        ],
+        "answerOrder": ["ကျေးဇူး", "တင်", "ပါတယ်"],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "kaung la?",
-            "gloss": "baik-kah?"
-          },
-          {
-            "id": "t2",
-            "text": "Mingalaba,",
-            "gloss": "Halo,"
-          },
-          {
-            "id": "t3",
-            "text": "nei",
-            "gloss": "keadaan"
-          }
+          { "id": "MMR.build.01.t1", "text": "တင်", "gloss": "menyampaikan" },
+          { "id": "MMR.build.01.t2", "text": "ပါတယ်", "gloss": "penanda sopan" },
+          { "id": "MMR.build.01.t3", "text": "ကျေးဇူး", "gloss": "budi, jasa" }
         ]
       },
       {
         "id": "MMR.build.02",
-        "meaning": "Permisi, berapa harganya?",
-        "speakText": "တောင်းပန်ပါတယ် ဘယ်လောက်လဲ",
+        "meaning": "Apa kabar?",
+        "speakText": "နေကောင်းလား",
         "speakLang": "my-MM",
-        "answerOrder": [
-          "Taungpan bade,",
-          "belau",
-          "le?"
-        ],
+        "answerOrder": ["နေ", "ကောင်း", "လား"],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "belau",
-            "gloss": "berapa"
-          },
-          {
-            "id": "t2",
-            "text": "Taungpan bade,",
-            "gloss": "Permisi,"
-          },
-          {
-            "id": "t3",
-            "text": "le?",
-            "gloss": "(partikel tanya)"
-          }
+          { "id": "MMR.build.02.t1", "text": "လား", "gloss": "penanda tanya" },
+          { "id": "MMR.build.02.t2", "text": "နေ", "gloss": "tinggal, berada" },
+          { "id": "MMR.build.02.t3", "text": "ကောင်း", "gloss": "baik" }
         ]
       },
       {
         "id": "MMR.build.03",
-        "meaning": "Terima kasih, saya pamit dulu",
-        "speakText": "ကျေးဇူးတင်ပါတယ် သွားတော့မယ်",
+        "meaning": "Berapa harganya?",
+        "speakText": "ဘယ်လောက်လဲ",
         "speakLang": "my-MM",
-        "answerOrder": [
-          "Ceizu",
-          "tinbade,",
-          "thwa daw me"
-        ],
+        "answerOrder": ["ဘယ်", "လောက်", "လဲ"],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "thwa daw me",
-            "gloss": "saya pamit"
-          },
-          {
-            "id": "t2",
-            "text": "Ceizu",
-            "gloss": "terima kasih"
-          },
-          {
-            "id": "t3",
-            "text": "tinbade,",
-            "gloss": "(sopan),"
-          }
+          { "id": "MMR.build.03.t1", "text": "လောက်", "gloss": "banyak, kadar" },
+          { "id": "MMR.build.03.t2", "text": "ဘယ်", "gloss": "mana" },
+          { "id": "MMR.build.03.t3", "text": "လဲ", "gloss": "partikel tanya" }
+        ]
+      },
+      {
+        "id": "MMR.build.04",
+        "meaning": "Halo, apa kabar?",
+        "speakText": "မင်္ဂလာပါ။ နေကောင်းလား",
+        "speakLang": "my-MM",
+        "answerOrder": ["မင်္ဂလာပါ။", "နေကောင်း", "လား"],
+        "tiles": [
+          { "id": "MMR.build.04.t1", "text": "နေကောင်း", "gloss": "baik, sehat" },
+          { "id": "MMR.build.04.t2", "text": "မင်္ဂလာပါ။", "gloss": "halo." },
+          { "id": "MMR.build.04.t3", "text": "လား", "gloss": "partikel tanya" }
         ]
       }
     ],
     "dialogue": [
       {
         "id": "MMR.dlg.01",
-        "setting": "Gerbang masuk Candi Ananda, Bagan",
-        "npcName": "Penjaga Gerbang Candi",
-        "lead": "Sapa penjaga gerbang Candi Ananda dan patuhi tata krama tempat suci di Bagan.",
+        "setting": "Gerbang Pagoda Shwezigon, Bagan",
+        "npcName": "Petugas Pagoda",
+        "lead": "Sapa petugas dengan mingâlaba, tanyakan harga tiket, lalu berterima kasih.",
         "turns": [
           {
-            "npcLine": "Mingalaba! Selamat datang di Candi Ananda.",
-            "hint": "Balas salam formal Myanmar.",
+            "npcLine": "Mingalaba! Selamat datang di Bagan.",
+            "hint": "Balas sapaan formal sebelum bertanya.",
             "choices": [
               {
-                "label": "“Mingalaba!” lalu melepas sepatu dan kaus kaki di rak pintu masuk.",
+                "label": "“Mingalaba. Boleh saya tanya harga tiket masuk?”",
                 "correct": true,
-                "npcReply": "Terima kasih sudah menghormati aturan pagoda. Silakan masuk melalui koridor timur."
+                "npcReply": "Harga tiket tertera di papan dekat loket."
               },
               {
-                "label": "Masuk ke dalam pelataran candi tetap memakai kaus kaki.",
+                "label": "“Beh-lout-leh?” tanpa menyapa.",
                 "correct": false,
-                "npcReply": "Di pagoda Myanmar, sepatu dan kaus kaki sama-sama dilepas di gerbang."
+                "npcReply": "Balas dulu sapaan dengan mingalaba, baru tanyakan harga."
               }
             ]
           },
           {
-            "npcLine": "Di dalam koridor terdapat empat arca berdiri menghadap empat mata angin.",
-            "hint": "Tanyakan lokasi menara atau ruang pamer dengan sopan.",
+            "npcLine": "Sebelum naik ke pelataran, pengunjung wajib melepas sepatu dan kaus kaki.",
+            "hint": "Tunjukkan bahwa kamu memahami arahan petugas.",
             "choices": [
               {
-                "label": "“Taungpan bade, koridor utara be hma le?”",
+                "label": "“Baik, saya lepas di sini. Terima kasih informasinya.”",
                 "correct": true,
-                "npcReply": "Lurus ke kanan setelah lorong ini, lalu ikuti papan penunjuk."
+                "npcReply": "Silakan naik lewat tangga sisi timur."
               },
               {
-                "label": "Memanjat undakan luar candi untuk melihat pemandangan.",
+                "label": "Tetap memakai sepatu dan langsung naik.",
                 "correct": false,
-                "npcReply": "Mohon tidak memanjat bangunan candi demi menjaga situs warisan."
+                "npcReply": "Lepas sepatu dan kaus kaki dulu, lalu ikuti arahan petugas."
               }
             ]
           },
           {
-            "npcLine": "Semoga kunjunganmu di Bagan menyenangkan.",
-            "hint": "Ucapkan terima kasih dalam bahasa Myanmar.",
+            "npcLine": "Ada lagi yang ingin ditanyakan?",
+            "hint": "Tutup percakapan dengan ucapan terima kasih.",
             "choices": [
               {
-                "label": "“Ceizu tinbade!”",
+                "label": "“Kyay-zu tin-ba-deh. Saya akan melihat candi-candi lain.”",
                 "correct": true,
-                "npcReply": "Sama-sama! Hati-hati di perjalanan menuju Myinkaba."
+                "npcReply": "Kyay-zu tin-ba-deh, selamat menikmati Bagan."
               },
               {
-                "label": "“Belau le?”",
+                "label": "Pergi tanpa berkata apa-apa.",
                 "correct": false,
-                "npcReply": "“Belau le?” artinya menanyakan harga; ucapkan “Ceizu tinbade” untuk berterima kasih."
+                "npcReply": "Ucapkan kyay-zu tin-ba-deh sebelum berpamitan."
               }
             ]
           }
@@ -625,55 +674,55 @@
       },
       {
         "id": "MMR.dlg.02",
-        "setting": "Bengkel lak keluarga di Desa Myinkaba, Bagan",
-        "npcName": "Perajin Lak Myinkaba",
-        "lead": "Kunjungi bengkel kerajinan lak yun-de dan tanyakan harga sebuah mangkuk kecil.",
+        "setting": "Bengkel lak di New Bagan",
+        "npcName": "Perajin Lak",
+        "lead": "Sapa perajin dengan mingâlaba, tanyakan harga wadah lak, lalu berterima kasih.",
         "turns": [
           {
-            "npcLine": "Mingalaba! Silakan lihat proses anyaman bambu dan lapisan getah thitsi kami.",
-            "hint": "Sapa perajin dan tanyakan kabar.",
+            "npcLine": "Mingalaba! Silakan lihat wadah lak yang sedang kami kerjakan.",
+            "hint": "Mulai dengan sapaan formal dan permisi.",
             "choices": [
               {
-                "label": "“Mingalaba, nei kaung la? Bagus sekali ukirannya.”",
+                "label": "“Mingalaba. Khwin-pyu-ba, saya boleh melihat?”",
                 "correct": true,
-                "npcReply": "Baik, terima kasih! Mangkuk ini melalui lebih dari tujuh lapisan lak."
+                "npcReply": "Silakan, wadah ini dibuat dari bambu dan getah lak."
               },
               {
-                "label": "Menyentuh wadah lak yang masih basah tanpa izin.",
+                "label": "“Saya lihat saja tanpa bertanya.”",
                 "correct": false,
-                "npcReply": "Hati-hati, lapisan getah thitsi yang baru dioles masih basah."
+                "npcReply": "Awali dengan mingalaba dan permisi agar sopan."
               }
             ]
           },
           {
-            "npcLine": "Mangkuk kecil merah-hitam ini sudah kering sempurna dan bisa dibawa pulang.",
-            "hint": "Tanyakan harganya dalam bahasa Myanmar.",
+            "npcLine": "Proses pelapisan lak bisa memakan waktu berbulan-bulan.",
+            "hint": "Tanyakan harga dengan sopan.",
             "choices": [
               {
-                "label": "“Belau le?”",
+                "label": "“Kyay-zu tin-ba-deh penjelasannya. Beh-lout-leh wadah ini?”",
                 "correct": true,
-                "npcReply": "Dua puluh lima ribu kyat, lengkap dengan kotak pelindungnya."
+                "npcReply": "Harganya tertera di label wadah."
               },
               {
-                "label": "“Ku-nyi ba!”",
+                "label": "“Beh-lout-leh?” sambil menunjuk tanpa berterima kasih.",
                 "correct": false,
-                "npcReply": "“Ku-nyi ba” untuk meminta bantuan; gunakan “Belau le?” untuk bertanya harga."
+                "npcReply": "Hargai penjelasan perajin dengan kyay-zu tin-ba-deh."
               }
             ]
           },
           {
-            "npcLine": "Ini bungkusan mangkuk laknya, terima kasih.",
-            "hint": "Serahkan uang dengan gestur hormat dan berpamitan.",
+            "npcLine": "Anda ingin membeli satu untuk dibawa pulang?",
+            "hint": "Jawab dengan sopan sebelum berpamitan.",
             "choices": [
               {
-                "label": "Serahkan uang dengan tangan kanan ditopang tangan kiri, lalu ucapkan “Ceizu tinbade, thwa daw me.”",
+                "label": "“Terima kasih, saya lihat-lihat dulu. Kyay-zu tin-ba-deh.”",
                 "correct": true,
-                "npcReply": "Terima kasih banyak! Semoga selamat sampai tujuan."
+                "npcReply": "Silakan, datang lagi kapan saja."
               },
               {
-                "label": "Ambil bungkusan dengan tangan kiri lalu langsung berbalik pergi.",
+                "label": "“Ma-houk-bu!” lalu langsung keluar.",
                 "correct": false,
-                "npcReply": "Gunakan tangan kanan dan ucapkan “Ceizu tinbade” sebagai tanda hormat."
+                "npcReply": "Tolak dengan sopan dan ucapkan terima kasih sebelum pergi."
               }
             ]
           }
@@ -681,74 +730,69 @@
       }
     ],
     "route": {
-      "checkpoints": [
-        "Dataran Old Bagan",
-        "Candi Ananda",
-        "Bengkel Lak Myinkaba",
-        "Tepi Sungai Ayeyarwady"
-      ],
+      "checkpoints": ["Dataran Bagan", "Pagoda Shwezigon", "Bengkel Lak New Bagan"],
       "steps": [
         {
           "id": "MMR.route.01",
-          "prompt": "Pos 1 · Kamu tiba di gerbang Candi Ananda pada pagi hari. Persiapan apa yang wajib dilakukan sebelum masuk?",
+          "prompt": "Pos 1 · Nara tiba di tepi dataran Bagan. Apa langkah terbaik?",
           "choices": [
             {
-              "label": "Lepas sepatu beserta kaus kaki dan pastikan bahu serta lutut tertutup rapi.",
+              "label": "Memeriksa papan petunjuk dulu, lalu menyapa petugas dengan “Mingalaba”.",
               "correct": true,
-              "reply": "Tepat! Penjaga gerbang menyambut ramah dengan sapaan Mingalaba."
+              "reply": "Petugas menunjukkan arah ke pagoda berikutnya."
             },
             {
-              "label": "Masuk memakai sandal agar kaki tidak terkena debu.",
+              "label": "Naik ke pelataran pagoda tanpa melepas sepatu.",
               "correct": false,
-              "reply": "Seluruh area suci pagoda di Myanmar mewajibkan melepas alas kaki dan kaus kaki."
+              "reply": "Lepas sepatu dan kaus kaki sebelum masuk pelataran pagoda."
             }
           ]
         },
         {
           "id": "MMR.route.02",
-          "prompt": "Pos 2 · Setelah mengelilingi lorong Candi Ananda, kamu menuju selatan ke pusat perajin wadah bambu berlapis getah thitsi. Desa mana yang dituju?",
+          "prompt": "Pos 2 · Di depan gerbang pagoda, bagaimana Nara menanyakan harga tiket?",
           "choices": [
             {
-              "label": "Desa Myinkaba untuk melihat proses pengukiran kerajinan lak yun-de.",
+              "label": "“Mingalaba. Beh-lout-leh tiket masuknya?”",
               "correct": true,
-              "reply": "Benar! Myinkaba terkenal dengan bengkel lak keluarga lintas generasi."
+              "reply": "Petugas menyebut harga tiket masuk."
             },
             {
-              "label": "Kembali ke bandara sebelum melihat bengkel kerajinan.",
+              "label": "“Beh-hma?” sambil menunjuk ke papan.",
               "correct": false,
-              "reply": "Bengkel lak berada dekat sekali di selatan Old Bagan."
+              "reply": "Untuk menanyakan harga, pakai beh-lout-leh."
             }
           ]
         },
         {
           "id": "MMR.route.03",
-          "prompt": "Pos 3 · Di bengkel Myinkaba, kamu ingin bertanya harga kotak sirih berlapis lak. Frasa apa yang tepat?",
+          "prompt": "Pos 3 · Nara ingin bergerak dari pagoda ke bengkel lak. Apa ucapannya?",
           "choices": [
             {
-              "label": "Ucapkan “Belau le?” lalu serahkan pembayaran dengan tangan kanan.",
+              "label": "“Khwin-pyu-ba, beh-hma bengkel laknya?”",
               "correct": true,
-              "reply": "Perajin langsung menjelaskan harga dan membungkusnya dengan rapi."
+              "reply": "Warga setempat menunjuk jalan ke arah New Bagan."
             },
             {
-              "label": "Langsung pergi tanpa berbicara.",
+              "label": "“Kyay-zu tin-ba-deh” lalu diam.",
               "correct": false,
-              "reply": "Gunakan “Belau le?” untuk bertanya harga dengan sopan."
+              "reply": "Gunakan beh-hma untuk menanyakan letak bengkel."
             }
           ]
         },
         {
           "id": "MMR.route.04",
-          "prompt": "Pos 4 · Menjelang senja kamu berdiri di tepi Sungai Ayeyarwady memandang siluet candi. Bagaimana kamu berterima kasih kepada pemandu?",
+          "prompt": "Pos 4 · Nara penasaran dengan proses pembuatan wadah lak. Bagaimana sikap yang tepat?",
           "choices": [
             {
-              "label": "Ucapkan “Ceizu tinbade!” disertai senyum hangat.",
+              "label": "Melihat dari sisi meja dan meminta izin sebelum memotret perajin.",
               "correct": true,
-              "reply": "Luar biasa! Rute dataran Bagan tuntas dan cap paspor Myanmar terbuka."
+              "reply": "Perajin memperbolehkan Nara melihat dan menjelaskan prosesnya."
             },
             {
-              "label": "Ucapkan “Be hma le?”",
+              "label": "Mendekat lalu mengambil foto tanpa bertanya.",
               "correct": false,
-              "reply": "“Be hma le?” berarti menanyakan lokasi; ucapkan “Ceizu tinbade!”."
+              "reply": "Minta izin dulu sebelum memotret perajin."
             }
           ]
         }
@@ -757,166 +801,36 @@
     "stamp": {
       "script": "မြန်မာ",
       "title": "Myanmar",
-      "city": "Bagan & Ayeyarwady",
+      "city": "Bagan",
       "badge": "Myanmar · Bagan"
     }
   },
   "review": {
     "items": [
-      {
-        "itemId": "MMR.rev.01",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "MMR-my-01"
-      },
-      {
-        "itemId": "MMR.rev.02",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "MMR-my-02"
-      },
-      {
-        "itemId": "MMR.rev.03",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "MMR-my-03"
-      },
-      {
-        "itemId": "MMR.rev.04",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "MMR-my-04"
-      },
-      {
-        "itemId": "MMR.rev.05",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "MMR-my-05"
-      },
-      {
-        "itemId": "MMR.rev.06",
-        "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "MMR-my-06"
-      },
-      {
-        "itemId": "MMR.rev.07",
-        "skill": "recall",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "MMR-my-07"
-      },
-      {
-        "itemId": "MMR.rev.08",
-        "skill": "production",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "MMR-my-08"
-      },
-      {
-        "itemId": "MMR.rev.09",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "MMR-my-01"
-      },
-      {
-        "itemId": "MMR.rev.10",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "MMR-my-02"
-      },
-      {
-        "itemId": "MMR.rev.11",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Ayeyarwady"
-      },
-      {
-        "itemId": "MMR.rev.12",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Candi Ananda"
-      },
-      {
-        "itemId": "MMR.rev.13",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Stupa"
-      },
-      {
-        "itemId": "MMR.rev.14",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "budaya",
-        "refId": "Yun-de"
-      },
-      {
-        "itemId": "MMR.rev.15",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Thitsi"
-      },
-      {
-        "itemId": "MMR.rev.16",
-        "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Longyi"
-      },
-      {
-        "itemId": "MMR.rev.17",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Thanaka"
-      },
-      {
-        "itemId": "MMR.rev.18",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "tempat",
-        "refId": "Kyat"
-      },
-      {
-        "itemId": "MMR.rev.19",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "Mingalaba"
-      },
-      {
-        "itemId": "MMR.rev.20",
-        "skill": "recall",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "Ceizu tinbade"
-      },
-      {
-        "itemId": "MMR.rev.21",
-        "skill": "production",
-        "difficulty": 3,
-        "chapter": "tempat",
-        "refId": "Minochantha"
-      },
-      {
-        "itemId": "MMR.rev.22",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "budaya",
-        "refId": "Myinkaba"
-      }
+      { "itemId": "MMR.rev.01", "skill": "recall", "difficulty": 1, "chapter": "tempat", "refId": "Bagan" },
+      { "itemId": "MMR.rev.02", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Ananda Pagoda" },
+      { "itemId": "MMR.rev.03", "skill": "recognition", "difficulty": 1, "chapter": "tempat", "refId": "Old Bagan" },
+      { "itemId": "MMR.rev.04", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "New Bagan" },
+      { "itemId": "MMR.rev.05", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Nyaung U" },
+      { "itemId": "MMR.rev.06", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "Ayeyarwady" },
+      { "itemId": "MMR.rev.07", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "lacquerware" },
+      { "itemId": "MMR.rev.08", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "thitsi" },
+      { "itemId": "MMR.rev.09", "skill": "recall", "difficulty": 2, "chapter": "budaya", "refId": "Thanakha" },
+      { "itemId": "MMR.rev.10", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "longyi" },
+      { "itemId": "MMR.rev.11", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "kadaw" },
+      { "itemId": "MMR.rev.12", "skill": "recall", "difficulty": 1, "chapter": "budaya", "refId": "lacquerware" },
+      { "itemId": "MMR.rev.13", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "MMR-my-01" },
+      { "itemId": "MMR.rev.14", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "MMR-my-02" },
+      { "itemId": "MMR.rev.15", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "MMR-my-03" },
+      { "itemId": "MMR.rev.16", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "MMR-my-04" },
+      { "itemId": "MMR.rev.17", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "MMR-my-05" },
+      { "itemId": "MMR.rev.18", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "MMR-my-06" },
+      { "itemId": "MMR.rev.19", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "MMR-my-07" },
+      { "itemId": "MMR.rev.20", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "MMR-my-08" },
+      { "itemId": "MMR.rev.21", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "MMR-my-09" },
+      { "itemId": "MMR.rev.22", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "MMR-my-10" },
+      { "itemId": "MMR.rev.23", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "mingalaba" },
+      { "itemId": "MMR.rev.24", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "beh-lout-leh" }
     ]
   }
 }

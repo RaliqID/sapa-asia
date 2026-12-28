@@ -1,32 +1,32 @@
 {
-  "schemaVersion": 2,
   "id": "TKM",
-  "summary": "Ikuti jejak kota-kota oasis di Merv lewat dinding tanah Great Kyz Kala dan kubah makam Sultan Sanjar. Bandingkan geometrinya dengan tenun karpet Turkmen di Ashgabat.",
+  "name": "Turkmenistan",
+  "summary": "Oasis Merv menyimpan bekas kota-kota berusia empat ribu tahun, dari dinding tanah Great Kyz Kala sampai kubah makam Sultan Sanjar. Dari sana, kenali pola karpet Turkmen dan sapaan Salam! di lapak karpet. Turkistan jadi titik awal penelusuran jejak Jalur Sutra.",
   "identity": {
     "capital": {
       "value": "Ashgabat",
-      "sourceId": "s1"
+      "sourceId": "s3"
     },
     "currency": {
-      "name": "Manat Turkmenistan",
+      "name": "Manat",
       "code": "TMT",
-      "sourceId": "s1"
+      "sourceId": "s3"
     },
     "languages": [
       {
-        "name": "Bahasa Turkmen",
-        "code": "tk-Latn",
-        "sourceId": "s2"
+        "name": "Turkmen",
+        "code": "tk",
+        "sourceId": "s4"
       }
     ],
     "coordinates": {
       "lon": 58.676647,
       "lat": 39.855246,
-      "sourceId": "sun"
+      "sourceId": "s6"
     }
   },
   "location": {
-    "name": "Pusat bersejarah Oasis Merv",
+    "name": "Oasis Merv, Mary",
     "coordinates": [
       62.17489167,
       37.66483056
@@ -39,94 +39,103 @@
       "key": "ibu-kota",
       "label": "Ibu kota",
       "value": "Ashgabat",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html",
-      "sourceQuote": "Capital city: Ashgabat."
-    },
-    {
-      "key": "bahasa",
-      "label": "Bahasa resmi",
-      "value": "Turkmen",
-      "sourceId": "s2",
-      "sourceName": "Kementerian Luar Negeri Turkmenistan",
-      "sourceUrl": "https://www.mfa.gov.tm/en/articles/2",
-      "sourceQuote": "The state language of Turkmenistan is Turkmen."
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Turkmenistan",
+      "sourceQuote": "Capital city Ashgabat",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
     },
     {
       "key": "mata-uang",
       "label": "Mata uang",
       "value": "Manat Turkmenistan (TMT)",
-      "sourceId": "s1",
-      "sourceName": "UNdata Country Profile",
-      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html",
-      "sourceQuote": "Currency: Turkmenistan New Manat (TMT)."
-    },
-    {
-      "key": "warisan-dunia",
-      "label": "Warisan dunia",
-      "value": "Taman Sejarah dan Budaya Merv Kuno, UNESCO 1999",
       "sourceId": "s3",
-      "sourceName": "UNESCO World Heritage Centre",
-      "sourceUrl": "https://whc.unesco.org/document/154517",
-      "sourceQuote": "State Historical and Cultural Park Ancient Merv was inscribed in 1999."
+      "sourceName": "UNdata — Country Profile: Turkmenistan",
+      "sourceQuote": "National currency Turkmen. Manat (TMT)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
     },
     {
-      "key": "populasi",
-      "label": "Populasi",
-      "value": "7,62 juta jiwa (2025)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/tm",
-      "sourceQuote": "World Bank SP.POP.TOTL (2025): 7,618,847 total population for Turkmenistan."
+      "key": "bahasa",
+      "label": "Bahasa resmi",
+      "value": "Turkmen",
+      "sourceId": "s4",
+      "sourceName": "Konstitusi Turkmenistan 2008 (amandemen 2016) — ECOI.net",
+      "sourceQuote": "Turkmen language shall be the state language of Turkmenistan.",
+      "sourceUrl": "https://www.ecoi.net/en/file/local/1086053/1226_1484303330_turkmenistan-constitution-am2016-eng.pdf"
     },
     {
       "key": "luas",
       "label": "Luas",
-      "value": "469.930 km2 (2024)",
-      "sourceId": "swb",
-      "sourceName": "World Bank Open Data",
-      "sourceUrl": "https://data.worldbank.org/country/tm",
-      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 469,930 sq. km land area for Turkmenistan."
+      "value": "488.100 km2 (UNdata)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Turkmenistan",
+      "sourceQuote": "Surface area (km2) 488 100",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Populasi",
+      "value": "7,62 juta (2025)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Turkmenistan",
+      "sourceQuote": "Population (000, 2025) 7 619",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "Warisan dunia",
+      "value": "Taman Sejarah dan Budaya Negara Purba Merv, ditetapkan 1999",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Date of Inscription: 1999",
+      "sourceUrl": "https://whc.unesco.org/en/list/886/"
+    },
+    {
+      "key": "mata-pencaharian",
+      "label": "Mata pencaharian",
+      "value": "Tenaga kerja sektor jasa 44,1% (2025)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Turkmenistan",
+      "sourceQuote": "Employment in services g (% employed) 42.4 43.4 44.1",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
     }
   ],
   "sections": [
     {
       "id": "tempat",
       "title": "Merv, kota demi kota",
-      "body": "Di tepi Gurun Karakum, oasis Merv Kuno menyimpan rangkaian kota berdinding yang dibangun berdampingan dari zaman ke zaman selama lebih dari dua milenium—tidak saling menindih, melainkan bergeser mengikuti aliran kanal irigasi. Evaluasi ICOMOS untuk UNESCO mencatat Merv sebagai kota oasis paling terawat sepanjang Jalur Sutra di Asia Tengah.\n\nDi kawasan Sultan Kala, Makam Sultan Sanjar dari abad ke-12 menjulang dengan kubah bata ganda yang menjadi puncak pencapaian arsitektur Dinasti Seljuk. Tidak jauh dari sana berdiri Great Kyz Kala, benteng hunian abad ke-6 hingga ke-7 dengan deretan lekukan dinding tanah vertikal berirama seperti tirai lipat raksasa yang dirancang untuk memberi bayangan dan kekuatan struktur.\n\nPada 1999, UNESCO menetapkan Taman Sejarah dan Budaya Merv Kuno sebagai Situs Warisan Dunia. Berdiri di antara reruntuhan bata tanahnya membantu pengunjung membayangkan kemegahan pusat ilmu dan perdagangan abad pertengahan.",
-      "sourceId": "s3",
-      "sourceName": "Evaluasi ICOMOS, UNESCO World Heritage Centre",
-      "sourceUrl": "https://whc.unesco.org/document/154517",
-      "sourceQuote": "Ancient Merv is the oldest and best-preserved of the oasis-cities along the Silk Route in Central Asia."
+      "body": "Merv adalah kota oasis tertua dan paling terawat di sepanjang Jalur Sutra Asia Tengah. UNESCO mencatat reruntuhannya membentang selama empat ribu tahun sejarah manusia, dengan sejumlah monumen dari dua milenium terakhir yang masih terlihat. Kawasan ini terdaftar sebagai Warisan Dunia pada 1999.\n\nPusat kota bersejarahnya terdiri atas kota-kota berdinding yang berdampingan: Erk Kala, Gyaur Kala, dan Sultan Kala abad pertengahan. Erk Kala berupa benteng poligon berparit dengan sitadel di dalamnya, sedangkan Gyaur Kala berbentuk hampir persegi dengan dinding sepanjang sekitar dua kilometer. Di dalam dinding Sultan Kala berdiri makam Sultan Sanjar yang berasal dari 1118-1157.\n\nOasis Merv menyimpan beberapa kota dari masa berbeda, dan setiap lapisan meninggalkan jejak arsitekturnya sendiri. Pengunjung bisa membaca perbedaan teknik dinding, denah, dan bahan bangunan di antara situs-situs tersebut. Keberadaan air dan jalur dagang menjadi kunci mengapa kota ini bisa tumbuh selama berabad-abad.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/886/",
+      "sourceQuote": "Merv is the oldest and best-preserved of the oasis-cities along the Silk Route in Central Asia."
     },
     {
       "id": "budaya",
       "title": "Pola berulang pada karpet Turkmen",
-      "body": "Karpet tenun tangan Turkmen dikenal luas berkat simpul wol domba yang amat rapat, warna merah tua yang hangat, dan susunan motif medali geometris berulang bernama göl. Setiap suku besar Turkmen memiliki ragam göl tersendiri yang terbingkai rapi di dalam garis tepi berirama—simbol identitas yang bahkan turut ditampilkan pada bendera nasional Turkmenistan.\n\nProses pembuatannya memadukan alat tenun horizontal maupun vertikal menggunakan benang wol yang dipintal serta diwarnai secara teliti. Di Museum Karpet Ashgabat hingga lapak Bazar Tolkuchka, pengunjung dapat melihat karpet berfungsi bukan sekadar alas lantai, melainkan juga penghangat dinding tenda, hiasan pelana kuda Akhal-Teke, hingga bagian penting upacara keluarga.\n\nKeterampilan merangkai simpul karpet diwariskan secara turun-temurun dari ibu kepada anak perempuan di dalam keluarga. Pada 2019, UNESCO menetapkan seni pembuatan karpet tradisional Turkmen sebagai Warisan Budaya Takbenda Kemanusiaan.",
-      "sourceId": "s4",
-      "sourceName": "UNESCO Intangible Cultural Heritage",
-      "sourceUrl": "https://ich.unesco.org/en/Decisions/14.COM/10.b.39",
-      "sourceQuote": "Traditional Turkmen carpet making uses dense hand-knotted wool in geometric göl medallions passed down in families."
+      "body": "Seni membuat karpet tradisional Turkmenistan menghasilkan tekstil wol tenun tangan dengan ornamen khas. UNESCO mencatat karpet Turkmen punya tekstur rapat dengan pola berwarna yang terkait dengan lima suku utama Turkmen. Pada 2019 praktik ini masuk Representative List of the Intangible Cultural Heritage of Humanity.\n\nMotifnya tersusun dalam susunan geometris linear yang jelas. Perajin bekerja di alat tenun horizontal atau vertikal, terutama memakai benang wol berwarna. Karpet dipakai sebagai alas lantai dan hiasan dinding, dan karpet khusus ditenun untuk kelahiran anak, pernikahan, doa, serta ritual berkabung.\n\nKeterampilan menenun diteruskan di dalam keluarga dan dijaga komunitas. Perayaan Carpet Day setiap tahun menjadi simpul yang mempertemukan berbagai komunitas dan memperkuat ikatan sosial. Di Museum Karpet Ashgabat dan lapak Bazar Tolkuchka, pengunjung bisa melihat variasi pola dan warna dari wilayah yang berbeda.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Traditional Turkmen carpet making art",
+      "sourceUrl": "https://ich.unesco.org/en/RL/traditional-turkmen-carpet-making-art-in-turkmenistan-01486",
+      "sourceQuote": "hand-woven woolen textile products decorated with ornamental art"
     },
     {
       "id": "frasa",
       "title": "Menyapa di sela deretan karpet",
-      "body": "Bahasa Turkmen merupakan bahasa Turkik yang kini ditulis memakai alfabet Latin khusus Turkmen sehingga relatif mudah dibaca oleh pengunjung Indonesia. Buku pelajaran Peace Corps Turkmenistan membuka percakapan sehari-hari dengan “Salam!” (Halo!), lalu dilanjutkan menanyakan kabar memakai “Gowumy?” atau bentuk lebih sopan “Gowumysyňyz?” (Apa kabar Anda?).\n\nKetika berterima kasih kepada penjaga museum di Ashgabat atau pedagang karpet di Bazar Tolkuchka, ucapkan “Sag boluň” (terima kasih, sopan) yang secara harfiah berarti “semoga sehat”. Untuk meminta perhatian sebelum bertanya arah atau meminta maaf, gunakan “Bagyşlaň” (permisi/maaf).\n\nSaat ingin menanyakan harga sebuah tenunan kecil atau suvenir di pasar terbuka, ucapkan “Bu näçe manat?” (Ini berapa manat?). Menyapa dengan “Salam!” dan menutup obrolan dengan “Hoş gal!” atau “Sag boluň” segera mencerminkan keramahan khas Asia Tengah.",
-      "sourceId": "s5",
-      "sourceName": "Introduction to the Turkmen Language, Peace Corps",
-      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/turkmenistan/TK_Turkmen_Language_Lessons.pdf#page=4",
-      "sourceQuote": "Salam! — standard Turkmen greeting used to open everyday conversation.",
+      "body": "Bahasa Turkmen memakai aksara Latin sejak 1993. Di lapak karpet, sapaan paling umum adalah Salam!, bentuk netral yang dipakai untuk membuka percakapan. Bentuk yang lebih formal menurut buku Colloquial Turkmen adalah Essalawmaleýkim, dengan balasan Waleýkimessalam.\n\nSetelah menyapa, tanyakan kabar dengan Nähili? lalu jawab Gowy jika merasa baik. Untuk berterima kasih atau berpamitan, pakai Sag boluň; ungkapan ini berarti terima kasih sekaligus sampai jumpa. Bila ingin meminta maaf, katakan Bagyşlaň.\n\nDi pasar, tanyakan harga dengan Näçeden? dan sebut Tualet nirede? bila mencari toilet. Untuk berkenalan, tanyakan Seň adyň näme? lalu jawab dengan Meň adym diikuti namamu. Frasa Gaýtalaň dipakai untuk meminta lawan bicara mengulang ucapan. Susunannya cocok dengan latihan ekspedisi: sapa, tanya kabar, tanyakan harga, minta diulang bila perlu, lalu berterima kasih sebelum berpisah.",
+      "sourceId": "s7",
+      "sourceName": "Peace Corps Turkmenistan — Colloquial Turkmen (Second Edition, 2011)",
+      "sourceUrl": "https://tm.usembassy.gov/wp-content/uploads/sites/186/2022/09/ColloquialTurkmen2011.pdf",
+      "sourceQuote": "salamlaşyk, tanyşlyk salam!",
       "phrase": {
         "script": "Salam!",
-        "reading": "Sa-lam!",
+        "reading": "Salam!",
         "meaning": "Halo!",
-        "useWhen": "Membuka percakapan sehari-hari di bazar atau pertemuan ramah.",
+        "useWhen": "Menyapa penjual karpet atau warga di pasar dengan santai.",
         "lang": "tk-Latn",
         "readingLang": "tk-Latn",
         "register": "netral",
         "category": "sapaan",
-        "sourceId": "s5"
+        "sourceId": "s7"
       }
     }
   ],
@@ -155,8 +164,8 @@
       "width": 960,
       "height": 720,
       "modification": "Versi 960 px dikonversi ke WebP",
-      "chapter": "tempat",
-      "role": "chapter"
+      "role": "chapter",
+      "chapter": "tempat"
     },
     {
       "src": "/landing/profile/photos/TKM/turkmen-carpet.webp",
@@ -166,11 +175,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_(42327961882).jpg",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "width": 1200,
-      "height": 800,
-      "modification": "Diperkecil ke lebar 750 px dan dikonversi ke WebP",
-      "chapter": "budaya",
-      "role": "chapter"
+      "width": 960,
+      "height": 640,
+      "modification": "Diunduh dari Wikimedia Commons (1280 px), diperkecil ke lebar 960 px, dikonversi ke WebP",
+      "role": "chapter",
+      "chapter": "budaya"
     },
     {
       "src": "/landing/profile/photos/TKM/turkmen-bazaar.webp",
@@ -183,84 +192,89 @@
       "width": 960,
       "height": 720,
       "modification": "Diperkecil ke lebar 960 px dan dikonversi ke WebP",
-      "chapter": "frasa",
-      "role": "chapter"
+      "role": "chapter",
+      "chapter": "frasa"
     }
   ],
   "neighbors": [
     {
       "id": "UZB",
-      "sourceId": "sun"
-    },
-    {
-      "id": "IRN",
-      "sourceId": "sun"
+      "sourceId": "s9"
     },
     {
       "id": "KAZ",
-      "sourceId": "sun"
+      "sourceId": "s9"
+    },
+    {
+      "id": "IRN",
+      "sourceId": "s9"
+    },
+    {
+      "id": "AFG",
+      "sourceId": "s9"
     }
   ],
   "neighborsSource": {
-    "sourceId": "sun",
-    "sourceName": "United Nations Statistics Division (M49)"
+    "sourceId": "s9",
+    "sourceName": "WorldAtlas — Turkmenistan Map",
+    "sourceQuote": "It is bordered by four Asian countries: Kazakhstan bounds it to the northwest; Uzbekistan to the north and east; Afghanistan is located to the southeast; and Iran to the south and southwest."
   },
   "sources": [
     {
       "id": "s1",
-      "name": "UNdata Country Profile — Turkmenistan",
-      "url": "https://data.un.org/legacy/en/iso/tm.html",
+      "name": "UNESCO World Heritage Centre — State Historical and Cultural Park 'Ancient Merv'",
+      "url": "https://whc.unesco.org/en/list/886/",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s2",
-      "name": "Ministry of Foreign Affairs of Turkmenistan",
-      "url": "https://www.mfa.gov.tm/en/articles/2",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional Turkmen carpet making art in Turkmenistan",
+      "url": "https://ich.unesco.org/en/RL/traditional-turkmen-carpet-making-art-in-turkmenistan-01486",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s3",
-      "name": "UNESCO World Heritage Centre — Ancient Merv (ICOMOS Evaluation)",
-      "url": "https://whc.unesco.org/document/154517",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "UNdata — Country Profile: Turkmenistan",
+      "url": "https://data.un.org/legacy/en/iso/tm.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s4",
-      "name": "UNESCO Intangible Cultural Heritage — Traditional Turkmen Carpet Making",
-      "url": "https://ich.unesco.org/en/Decisions/14.COM/10.b.39",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "s5",
-      "name": "Peace Corps Turkmenistan — Introduction to the Turkmen Language",
-      "url": "https://files.peacecorps.gov/multimedia/audio/languagelessons/turkmenistan/TK_Turkmen_Language_Lessons.pdf#page=4",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "Konstitusi Turkmenistan 2008 (amandemen 2016) — ECOI.net",
+      "url": "https://www.ecoi.net/en/file/local/1086053/1226_1484303330_turkmenistan-constitution-am2016-eng.pdf",
+      "kind": "primary",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "s6",
-      "name": "UNESCO World Heritage Centre — Ancient Merv Map",
-      "url": "https://whc.unesco.org/en/list/886/maps/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "swb",
-      "name": "World Bank Open Data",
-      "url": "https://data.worldbank.org/country/tm",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "id": "s7",
+      "name": "Peace Corps Turkmenistan — Colloquial Turkmen (Second Edition, 2011)",
+      "url": "https://tm.usembassy.gov/wp-content/uploads/sites/186/2022/09/ColloquialTurkmen2011.pdf",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     },
     {
-      "id": "sun",
-      "name": "United Nations Statistics Division (M49)",
-      "url": "https://unstats.un.org/unsd/methodology/m49/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "id": "s9",
+      "name": "WorldAtlas — Turkmenistan Map",
+      "url": "https://www.worldatlas.com/maps/turkmenistan",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s10",
+      "name": "Advantour — Turkmenistan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/turkmenistan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     }
   ]
 }

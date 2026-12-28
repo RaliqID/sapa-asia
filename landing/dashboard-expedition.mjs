@@ -124,7 +124,7 @@ function buildCountryStageStatus({ cid, visitedSet, savedSet, conqueredSet, desk
   return [
     { id: 'atlas', num: '01', label: 'Jelajah Atlas', done: hasVisit },
     { id: 'phrase', num: '02', label: 'Sapaan Lokal', done: hasLang },
-    { id: 'quest', num: '03', label: 'Quest 5 Pos', done: hasQuest },
+    { id: 'quest', num: '03', label: 'Quest 10 Pos', done: hasQuest },
     { id: 'stamp', num: '04', label: 'Cap Paspor 3D', done: hasStamp },
   ];
 }
@@ -556,7 +556,7 @@ export function createExpeditionArchive({
         <div class="me-subhead"><h3>Stempel Negara Asia</h3><span>${counts.deskStampIds.length} / 48</span></div>
         ${counts.deskStampIds.length
           ? `<div class="me-country-chips">${counts.deskStampIds.map(id => { const c = catalogById.get(id); const name = c?.name || id; return `<a class="me-country-chip is-conquered" href="/profil/${escapeHtml(c?.slug || countrySlug(name))}">✓ ${escapeHtml(name)}</a>`; }).join('')}</div>`
-          : `<div class="me-empty-box"><strong>Belum ada stempel negara</strong><p>Pilih negara mana saja di atas lalu tekan Stempel Kayu 3D, atau taklukkan Quest 5 posnya.</p><div class="me-empty-actions"><button type="button" class="me-btn-primary" id="me-stamp-open-quest">Mulai Quest</button></div></div>`}
+          : `<div class="me-empty-box"><strong>Belum ada stempel negara</strong><p>Pilih negara mana saja di atas lalu tekan Stempel Kayu 3D, atau taklukkan Quest 10 posnya.</p><div class="me-empty-actions"><button type="button" class="me-btn-primary" id="me-stamp-open-quest">Mulai Quest</button></div></div>`}
       </div>`;
   }
 

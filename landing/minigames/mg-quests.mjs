@@ -1,110 +1,128 @@
 import { TOTAL_ARTIFACTS, TOTAL_LANTERNS } from './mg-storage.mjs';
 
+const questRow = (id, chapter, title, npcId, npcName, island, objective, where, coords, xp, checkProgress) => ({
+  id,
+  chapter,
+  title,
+  npcId,
+  npcName,
+  island,
+  objective,
+  where,
+  targetX: coords[0],
+  targetZ: coords[1],
+  xp,
+  checkProgress,
+});
+
+const npcProfile = (name, role, greeting, lore, actionLabel, actionKey) => ({
+  name,
+  role,
+  greeting,
+  lore,
+  actionLabel,
+  actionKey,
+});
+
 export const MAIN_QUESTS = [
-  {
-    id: 'quest-1',
-    chapter: 'Bab 1',
-    title: 'Gerbang Balai Agung Nusantara',
-    npcId: 'npc-nara',
-    npcName: 'Nara · Pemandu Festival',
-    island: 'Kota Festival Nusantara',
-    objective: 'Masuk ke Balai Agung Sapa Asia (utara Alun-Alun) lalu buka Papan Misi & Museum atau duduk sejenak di bangku.',
-    where: 'Berjalan lurus ke utara dari Alun-Alun (x: 0, z: -18) melewati pintu gerbang merah Balai Agung.',
-    targetX: 0,
-    targetZ: -18,
-    xp: 40,
-    checkProgress: st => {
+  questRow(
+    'quest-1',
+    'Bab 1',
+    'Gerbang Balai Agung Nusantara',
+    'npc-nara',
+    'Nara · Pemandu Festival',
+    'Kota Festival Nusantara',
+    'Masuk ke Balai Agung Sapa Asia (utara Alun-Alun) lalu buka Papan Misi & Museum atau duduk sejenak di bangku.',
+    'Berjalan lurus ke utara dari Alun-Alun (x: 0, z: -18) melewati pintu gerbang merah Balai Agung.',
+    [0, -18],
+    40,
+    st => {
       const done = (st.visitedHouses?.includes('grand-hall') ? 1 : 0) + (st.satOnChair || st.litLanterns.length > 0 ? 1 : 0);
       return { current: Math.min(2, done), target: 2, complete: done >= 2 };
     },
-  },
-  {
-    id: 'quest-2',
-    chapter: 'Bab 2',
-    title: 'Menyalakan Cahaya Lembah Lentera',
-    npcId: 'npc-nara',
-    npcName: 'Nara · Pemandu Festival',
-    island: 'Kota Festival & 5 Pulau',
-    objective: 'Nyalakan minimal 3 dari 10 Lentera Festival yang tersebar di seluruh pulau untuk memeriahkan malam festival.',
-    where: 'Ikuti cahaya lentera emas di Alun-Alun, dekat Kedai Ramen, Kios Suvenir, atau pulau luar.',
-    targetX: 46,
-    targetZ: -18,
-    xp: 55,
-    checkProgress: st => {
+  ),
+  questRow(
+    'quest-2',
+    'Bab 2',
+    'Menyalakan Cahaya Lembah Lentera',
+    'npc-nara',
+    'Nara · Pemandu Festival',
+    'Kota Festival & 5 Pulau',
+    'Nyalakan minimal 3 dari 10 Lentera Festival yang tersebar di seluruh pulau untuk memeriahkan malam festival.',
+    'Ikuti cahaya lentera emas di Alun-Alun, dekat Kedai Ramen, Kios Suvenir, atau pulau luar.',
+    [46, -18],
+    55,
+    st => {
       const n = st.litLanterns?.length || 0;
       return { current: Math.min(3, n), target: 3, complete: n >= 3 };
     },
-  },
-  {
-    id: 'quest-3',
-    chapter: 'Bab 3',
-    title: 'Jamuan Dapur & Kios Jalur Sutra',
-    npcId: 'npc-witness-0',
-    npcName: 'Pedagang Rempah Bazar',
-    island: 'Kota Festival Nusantara',
-    objective: 'Sajikan minimal 1 hidangan di Kedai Ramen / Rumah Jamuan (timur plaza) dan selesaikan 1 transaksi di Kios Suvenir (barat plaza).',
-    where: 'Rumah Jamuan & Kedai Ramen di sisi timur (x: 56, z: 42), Kios Suvenir di sisi barat (x: -54, z: 40).',
-    targetX: 56,
-    targetZ: 42,
-    xp: 60,
-    checkProgress: st => {
+  ),
+  questRow(
+    'quest-3',
+    'Bab 3',
+    'Jamuan Dapur & Kios Jalur Sutra',
+    'npc-witness-0',
+    'Pedagang Rempah Bazar',
+    'Kota Festival Nusantara',
+    'Sajikan minimal 1 hidangan di Kedai Ramen / Rumah Jamuan (timur plaza) dan selesaikan 1 transaksi di Kios Suvenir (barat plaza).',
+    'Rumah Jamuan & Kedai Ramen di sisi timur (x: 56, z: 42), Kios Suvenir di sisi barat (x: -54, z: 40).',
+    [56, 42],
+    60,
+    st => {
       const n = (st.servedStalls?.length >= 1 ? 1 : 0) + (st.shopCurrencies?.length >= 1 ? 1 : 0);
       return { current: n, target: 2, complete: n >= 2 };
     },
-  },
-  {
-    id: 'quest-4',
-    chapter: 'Bab 4',
-    title: 'Ekspedisi Tanjung Sakura & Katapel',
-    npcId: 'npc-tea-master',
-    npcName: 'Sensei Hana · Rumah Teh Sakura',
-    island: 'Tanjung Sakura & Teh (Timur Laut)',
-    objective: 'Seberangi Jembatan Timur Laut ke Rumah Teh Sakura Agung (x: 208, z: -96), selesaikan 1 Upacara Teh, lalu coba luncurkan Katapel!',
-    where: 'Dari Kota Festival jalan ke timur laut lewat Jembatan Timur Laut atau berenang melintasi teluk.',
-    targetX: 208,
-    targetZ: -96,
-    xp: 75,
-    checkProgress: st => {
+  ),
+  questRow(
+    'quest-4',
+    'Bab 4',
+    'Ekspedisi Tanjung Sakura & Katapel',
+    'npc-tea-master',
+    'Sensei Hana · Rumah Teh Sakura',
+    'Tanjung Sakura & Teh (Timur Laut)',
+    'Seberangi Jembatan Timur Laut ke Rumah Teh Sakura Agung (x: 208, z: -96), selesaikan 1 Upacara Teh, lalu coba luncurkan Katapel!',
+    'Dari Kota Festival jalan ke timur laut lewat Jembatan Timur Laut atau berenang melintasi teluk.',
+    [208, -96],
+    75,
+    st => {
       const n = (st.teaCeremonies?.length >= 1 ? 1 : 0) + ((st.catapultLaunches || 0) >= 1 ? 1 : 0);
       return { current: n, target: 2, complete: n >= 2 };
     },
-  },
-  {
-    id: 'quest-5',
-    chapter: 'Bab 5',
-    title: 'Observatorium Barat & Bukit Kincir',
-    npcId: 'npc-astro-guide',
-    npcName: 'Astronom Farid · Observatorium',
-    island: 'Pulau Observatorium & Kincir Utara',
-    objective: 'Amati 1 kawasan Asia lewat Teleskop Barat (-212, 48), pecahkan 1 Kasus Detektif, dan kunjungi Balai Kincir Utara (-104, -194).',
-    where: 'Lewati Jembatan Barat ke Pulau Observatorium atau meluncur memakai Katapel dari Tanjung Sakura!',
-    targetX: -212,
-    targetZ: 48,
-    xp: 85,
-    checkProgress: st => {
+  ),
+  questRow(
+    'quest-5',
+    'Bab 5',
+    'Observatorium Barat & Bukit Kincir',
+    'npc-astro-guide',
+    'Astronom Farid · Observatorium',
+    'Pulau Observatorium & Kincir Utara',
+    'Amati 1 kawasan Asia lewat Teleskop Barat (-212, 48), pecahkan 1 Kasus Detektif, dan kunjungi Balai Kincir Utara (-104, -194).',
+    'Lewati Jembatan Barat ke Pulau Observatorium atau meluncur memakai Katapel dari Tanjung Sakura!',
+    [-212, 48],
+    85,
+    st => {
       const n = (st.telescopeSpots?.length >= 1 ? 1 : 0)
         + (st.solvedCases?.length >= 1 ? 1 : 0)
         + (st.visitedHouses?.includes('windmill-house') ? 1 : 0);
       return { current: n, target: 3, complete: n >= 3 };
     },
-  },
-  {
-    id: 'quest-6',
-    chapter: 'Bab 6',
-    title: 'Pelayaran Nakhoda & Kolektor Museum',
-    npcId: 'npc-harbor-captain',
-    npcName: 'Nakhoda Bima · Dermaga Jalur Sutra',
-    island: 'Pulau Dermaga Jalur Sutra (Tenggara)',
-    objective: 'Temui Nakhoda Bima di Rumah Nakhoda (x: 166, z: 180), antarkan 1 paket Kurir Antar-Pulau, dan kumpulkan minimal 5 Artefak Museum.',
-    where: 'Ikuti Jembatan Tenggara menuju Pulau Dermaga Jalur Sutra atau berenang melewati teluk selatan.',
-    targetX: 166,
-    targetZ: 180,
-    xp: 100,
-    checkProgress: st => {
+  ),
+  questRow(
+    'quest-6',
+    'Bab 6',
+    'Pelayaran Nakhoda & Kolektor Museum',
+    'npc-harbor-captain',
+    'Nakhoda Bima · Dermaga Jalur Sutra',
+    'Pulau Dermaga Jalur Sutra (Tenggara)',
+    'Temui Nakhoda Bima di Rumah Nakhoda (x: 166, z: 180), antarkan 1 paket Kurir Antar-Pulau, dan kumpulkan minimal 5 Artefak Museum.',
+    'Ikuti Jembatan Tenggara menuju Pulau Dermaga Jalur Sutra atau berenang melewati teluk selatan.',
+    [166, 180],
+    100,
+    st => {
       const n = (st.courierDeliveries?.length >= 1 ? 1 : 0) + ((st.foundArtifacts?.length || 0) >= 5 ? 1 : 0);
       return { current: n, target: 2, complete: n >= 2 };
     },
-  },
+  ),
 ];
 
 export const ACHIEVEMENTS = [
@@ -219,46 +237,46 @@ export function computeAchievementStates(store) {
 }
 
 const NPC_STRUCTURED_PROFILES = {
-  'npc-nara': {
-    name: 'Nara',
-    role: 'Pemandu Utama Pulau Festival',
-    greeting: 'Selamat datang di Kepulauan Festival Sapa Asia! Semua 6 rumah besar kini terbuka untuk dimasuki, dan 3 katapel siap melontarkanmu terbang antar-pulau.',
-    lore: 'Pulau ini memadukan 5 kawasan budaya Asia: dari Balai Agung Nusantara di pusat, Tanjung Sakura di timur laut, Bukit Kincir di utara, Observatorium di barat, hingga Pelabuhan Phinisi di tenggara.',
-    actionLabel: 'Buka Daftar Tugas & Pencapaian',
-    actionKey: 'open-tasks',
-  },
-  'npc-tea-master': {
-    name: 'Sensei Hana',
-    role: 'Penjaga Rumah Teh Sakura Agung',
-    greeting: 'Selamat datang di Tanjung Sakura! Rumah Teh Sakura Agung sekarang jauh lebih luas dan terbuka. Ayo duduk atau seduh 5 tradisi teh Asia bersamaku.',
-    lore: 'Upacara teh di Asia mengajarkan ketenangan: Matcha di Kyoto, Oolong Gongfu di Taiwan, Teh Melati Nusantara, Masala Chai India, hingga Çay Turki.',
-    actionLabel: 'Mulai Upacara Seduh Teh',
-    actionKey: 'open-tea',
-  },
-  'npc-harbor-captain': {
-    name: 'Nakhoda Bima',
-    role: 'Kepala Pelabuhan Jalur Sutra',
-    greeting: 'Salam pelaut! Dari Rumah Nakhoda ini aku mengatur kiriman budaya lintas pulau. Kamu bisa menyeberangi jembatan, berenang di teluk, atau terbang memakai katapel!',
-    lore: 'Perahu Phinisi dan jalur rempah menghubungkan pelabuhan Asia Tenggara, Asia Selatan, hingga Timur Tengah selama berabad-abad.',
-    actionLabel: 'Ambil Misi Kurir Antar-Pulau',
-    actionKey: 'open-courier',
-  },
-  'npc-astro-guide': {
-    name: 'Astronom Farid',
-    role: 'Kurator Rumah Astronom & Observatorium',
-    greeting: 'Langit di Pulau Barat sedang jernih! Masuklah ke Rumah Astronom atau intip Teleskop Observasi di sebelahku untuk memindai 5 penjuru kawasan Asia.',
-    lore: 'Para astronom Jalur Sutra memetakan bintang untuk membantu kafilah darat dan kapal dagang menentukan arah melintasi benua Asia.',
-    actionLabel: 'Intip Teleskop 5 Kawasan',
-    actionKey: 'open-telescope',
-  },
-  'npc-north-keeper': {
-    name: 'Penjaga Angin Tenzin',
-    role: 'Pengawas Balai Kincir & Katapel Utara',
-    greeting: 'Angin pegunungan di Dataran Tinggi Kincir sangat cocok untuk terbang! Coba Katapel Bukit Kincir di sebelah selatan balai ini lalu tahan SPASI untuk meluncur melintasi teluk.',
-    lore: 'Kincir angin kuno di Persia dan Asia Tengah memanfaatkan hembusan angin lembah yang konsisten untuk menggerakkan roda batu dan irigasi.',
-    actionLabel: 'Reset & Mulai Spark Glide Run',
-    actionKey: 'start-spark',
-  },
+  'npc-nara': npcProfile(
+    'Nara',
+    'Pemandu Utama Pulau Festival',
+    'Selamat datang di Kepulauan Festival Sapa Asia! Semua 6 rumah besar kini terbuka untuk dimasuki, dan 3 katapel siap melontarkanmu terbang antar-pulau.',
+    'Pulau ini memadukan 5 kawasan budaya Asia: dari Balai Agung Nusantara di pusat, Tanjung Sakura di timur laut, Bukit Kincir di utara, Observatorium di barat, hingga Pelabuhan Phinisi di tenggara.',
+    'Buka Daftar Tugas & Pencapaian',
+    'open-tasks',
+  ),
+  'npc-tea-master': npcProfile(
+    'Sensei Hana',
+    'Penjaga Rumah Teh Sakura Agung',
+    'Selamat datang di Tanjung Sakura! Rumah Teh Sakura Agung sekarang jauh lebih luas dan terbuka. Ayo duduk atau seduh 5 tradisi teh Asia bersamaku.',
+    'Upacara teh di Asia mengajarkan ketenangan: Matcha di Kyoto, Oolong Gongfu di Taiwan, Teh Melati Nusantara, Masala Chai India, hingga Çay Turki.',
+    'Mulai Upacara Seduh Teh',
+    'open-tea',
+  ),
+  'npc-harbor-captain': npcProfile(
+    'Nakhoda Bima',
+    'Kepala Pelabuhan Jalur Sutra',
+    'Salam pelaut! Dari Rumah Nakhoda ini aku mengatur kiriman budaya lintas pulau. Kamu bisa menyeberangi jembatan, berenang di teluk, atau terbang memakai katapel!',
+    'Perahu Phinisi dan jalur rempah menghubungkan pelabuhan Asia Tenggara, Asia Selatan, hingga Timur Tengah selama berabad-abad.',
+    'Ambil Misi Kurir Antar-Pulau',
+    'open-courier',
+  ),
+  'npc-astro-guide': npcProfile(
+    'Astronom Farid',
+    'Kurator Rumah Astronom & Observatorium',
+    'Langit di Pulau Barat sedang jernih! Masuklah ke Rumah Astronom atau intip Teleskop Observasi di sebelahku untuk memindai 5 penjuru kawasan Asia.',
+    'Para astronom Jalur Sutra memetakan bintang untuk membantu kafilah darat dan kapal dagang menentukan arah melintasi benua Asia.',
+    'Intip Teleskop 5 Kawasan',
+    'open-telescope',
+  ),
+  'npc-north-keeper': npcProfile(
+    'Penjaga Angin Tenzin',
+    'Pengawas Balai Kincir & Katapel Utara',
+    'Angin pegunungan di Dataran Tinggi Kincir sangat cocok untuk terbang! Coba Katapel Bukit Kincir di sebelah selatan balai ini lalu tahan SPASI untuk meluncur melintasi teluk.',
+    'Kincir angin kuno di Persia dan Asia Tengah memanfaatkan hembusan angin lembah yang konsisten untuk menggerakkan roda batu dan irigasi.',
+    'Reset & Mulai Spark Glide Run',
+    'start-spark',
+  ),
 };
 
 export function buildStructuredNpcDialog(npcId, store, activeQuest) {

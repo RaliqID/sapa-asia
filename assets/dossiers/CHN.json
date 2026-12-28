@@ -5,308 +5,340 @@
   "sources": [
     {
       "id": "d1",
-      "name": "Embassy of China — Learn Everyday Chinese",
-      "url": "https://in.china-embassy.gov.cn/xwfw/zgxw/201903/P020210622222995519913.pdf#page=67",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "name": "LTL Language School — Basic Mandarin",
+      "url": "https://ltl-school.com/basic-mandarin/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d2",
-      "name": "The Palace Museum Beijing",
-      "url": "https://intl.dpm.org.cn/about_us/126.html",
+      "name": "UNESCO Intangible Cultural Heritage — Peking opera",
+      "url": "https://ich.unesco.org/en/RL/peking-opera-00418",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d3",
-      "name": "UNESCO ICH — Peking Opera",
-      "url": "https://ich.unesco.org/en/decisions/5.COM/6.7",
+      "name": "The Palace Museum — About the Palace Museum",
+      "url": "https://intl.dpm.org.cn/about_us/126.html",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "d4",
-      "name": "UNESCO WHC — Imperial Palaces of Ming and Qing",
-      "url": "https://whc.unesco.org/en/list/439/",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "d5",
-      "name": "Wikivoyage — Chinese Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Chinese_phrasebook",
-      "kind": "reference",
-      "accessedAt": "2026-12-25"
-    },
-    {
-      "id": "d6",
-      "name": "UNdata Country Profile — China",
-      "url": "https://data.un.org/legacy/en/iso/cn.html",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     }
   ],
   "phrases": [
     {
       "id": "CHN-zh-01",
       "script": "你好",
-      "reading": "Nǐ hǎo",
+      "reading": "nǐ hǎo",
       "meaning": "Halo",
-      "useWhen": "Menyapa orang yang baru ditemui dalam suasana sehari-hari.",
+      "useWhen": "Menyapa penjual atau petugas saat pertama kali bertemu.",
       "lang": "zh-Hans",
       "readingLang": "zh-Latn",
       "register": "netral",
       "category": "sapaan",
       "sourceId": "d1",
-      "sourceQuote": "你好 (Nǐ hǎo) = Hello."
+      "sourceQuote": "你好 nǐ hǎo Hello"
     },
     {
       "id": "CHN-zh-02",
       "script": "您好",
-      "reading": "Nín hǎo",
-      "meaning": "Halo (bentuk hormat)",
-      "useWhen": "Menyapa orang yang lebih tua, guru, atau petugas museum.",
+      "reading": "nín hǎo",
+      "meaning": "Halo, bentuk hormat",
+      "useWhen": "Menyapa guru, orang yang lebih tua, atau pelanggan.",
       "lang": "zh-Hans",
       "readingLang": "zh-Latn",
       "register": "sopan",
       "category": "sapaan",
-      "sourceId": "d5",
-      "sourceQuote": "您好 (Nín hǎo) = Polite hello."
+      "sourceId": "d1",
+      "sourceQuote": "Use 您好 (nín hǎo) with teachers, older people and clients"
     },
     {
       "id": "CHN-zh-03",
+      "script": "你好吗？",
+      "reading": "nǐ hǎo ma?",
+      "meaning": "Apa kabar?",
+      "useWhen": "Menanyakan kabar setelah bertukar sapaan.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "你好吗? nǐ hǎo ma How are you?"
+    },
+    {
+      "id": "CHN-zh-04",
       "script": "谢谢",
-      "reading": "Xièxie",
+      "reading": "xiè xiè",
       "meaning": "Terima kasih",
-      "useWhen": "Mengucapkan terima kasih setelah dibantu atau menerima pesanan.",
+      "useWhen": "Setelah dibantu atau menerima sesuatu.",
       "lang": "zh-Hans",
       "readingLang": "zh-Latn",
       "register": "netral",
       "category": "terima-kasih",
       "sourceId": "d1",
-      "sourceQuote": "谢谢 (Xièxie) = Thank you."
+      "sourceQuote": "谢谢 xiè xiè Thank you"
     },
     {
-      "id": "CHN-zh-04",
+      "id": "CHN-zh-05",
       "script": "对不起",
-      "reading": "Duìbuqǐ",
+      "reading": "duì bu qǐ",
       "meaning": "Maaf",
-      "useWhen": "Meminta maaf ketika melakukan kesalahan atau menyela.",
+      "useWhen": "Saat menyela pembicaraan atau mengakui kesalahan kecil.",
       "lang": "zh-Hans",
       "readingLang": "zh-Latn",
       "register": "sopan",
       "category": "maaf",
-      "sourceId": "d5",
-      "sourceQuote": "对不起 (Duìbuqǐ) = Sorry."
-    },
-    {
-      "id": "CHN-zh-05",
-      "script": "请问，地铁站在哪儿？",
-      "reading": "Qǐngwèn, dìtiězhàn zài nǎr?",
-      "meaning": "Permisi tanya, di mana stasiun metro?",
-      "useWhen": "Menanyakan arah stasiun kereta bawah tanah dengan sopan.",
-      "lang": "zh-Hans",
-      "readingLang": "zh-Latn",
-      "register": "sopan",
-      "category": "arah",
-      "sourceId": "d5",
-      "sourceQuote": "请问 (Qǐngwèn) = May I ask / Excuse me."
+      "sourceId": "d1",
+      "sourceQuote": "对不起 duì bu qǐ I’m sorry"
     },
     {
       "id": "CHN-zh-06",
-      "script": "多少钱？",
-      "reading": "Duōshao qián?",
+      "script": "打扰一下",
+      "reading": "dǎ rǎo yí xià",
+      "meaning": "Permisi sebentar",
+      "useWhen": "Menarik perhatian sebelum bertanya di tempat umum.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "打扰一下 dǎ rǎo yí xià Excuse me"
+    },
+    {
+      "id": "CHN-zh-07",
+      "script": "帮助",
+      "reading": "bāng zhù",
+      "meaning": "Tolong, bantuan",
+      "useWhen": "Saat meminta pertolongan orang lain.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "帮助 bāng zhù Help"
+    },
+    {
+      "id": "CHN-zh-08",
+      "script": "它的价格是多少？",
+      "reading": "tā de jià gé shì duō shǎo?",
       "meaning": "Berapa harganya?",
-      "useWhen": "Menanyakan harga barang di kios pasar atau kedai teh.",
+      "useWhen": "Menanyakan harga barang di pasar atau toko.",
       "lang": "zh-Hans",
       "readingLang": "zh-Latn",
       "register": "netral",
       "category": "harga",
-      "sourceId": "d5",
-      "sourceQuote": "多少钱？(Duōshao qián?) = How much is it?"
+      "sourceId": "d1",
+      "sourceQuote": "它的价格是多少 ? tā de jià gé shì duō shǎo？ How much does it cost?"
     },
     {
-      "id": "CHN-zh-07",
-      "script": "请帮帮我！",
-      "reading": "Qǐng bāngbang wǒ!",
-      "meaning": "Tolong bantu saya!",
-      "useWhen": "Meminta pertolongan segera saat darurat atau tersesat.",
-      "lang": "zh-Hans",
-      "readingLang": "zh-Latn",
-      "register": "sopan",
-      "category": "darurat",
-      "sourceId": "d5",
-      "sourceQuote": "请帮帮我 (Qǐng bāngbang wǒ) = Please help me."
-    },
-    {
-      "id": "CHN-zh-08",
-      "script": "再见",
-      "reading": "Zàijiàn",
-      "meaning": "Sampai jumpa",
-      "useWhen": "Berpamitan setelah selesai berkunjung atau berbincang.",
+      "id": "CHN-zh-09",
+      "script": "你们有便宜一点的吗？",
+      "reading": "nǐ men yǒu pián yi yì diǎn de ma?",
+      "meaning": "Ada yang lebih murah?",
+      "useWhen": "Menawar harga barang seperti suvenir atau kain.",
       "lang": "zh-Hans",
       "readingLang": "zh-Latn",
       "register": "netral",
-      "category": "kecil",
+      "category": "harga",
       "sourceId": "d1",
-      "sourceQuote": "再见 (Zàijiàn) = Goodbye."
+      "sourceQuote": "你们有便宜一点的吗? nǐ men yǒu pián yi yì diǎn de ma? Do you have anything cheaper?"
+    },
+    {
+      "id": "CHN-zh-10",
+      "script": "再见",
+      "reading": "zài jiàn",
+      "meaning": "Sampai jumpa",
+      "useWhen": "Berpamitan setelah percakapan selesai.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "再见 zài jiàn Goodbye"
     }
   ],
   "etiquette": [
     {
-      "id": "CHN-etq-01",
-      "situation": "Menyerahkan kartu nama, hadiah, atau cangkir teh",
-      "do": "Gunakan kedua tangan saat menyerahkan maupun menerima benda dari orang lain.",
-      "dont": "Menyerahkan kartu atau hadiah dengan satu tangan secara acuh.",
-      "category": "tamu",
-      "sourceId": "d5",
-      "sourceQuote": "Offering and receiving cards or gifts with both hands expresses respect."
-    },
-    {
-      "id": "CHN-etq-02",
-      "situation": "Meletakkan sumpit di meja makan bersama",
-      "do": "Letakkan sumpit sejajar di atas tatakan sumpit atau tepi mangkuk saat jeda makan.",
-      "dont": "Menancapkan sumpit tegak lurus ke dalam semangkuk nasi karena menyerupai dupa upacara duka.",
-      "category": "meja-makan",
-      "sourceId": "d5",
-      "sourceQuote": "Never stick chopsticks upright in a bowl of rice, as it resembles funeral incense."
-    },
-    {
-      "id": "CHN-etq-03",
-      "situation": "Menyapa orang yang lebih tua atau petugas resmi",
-      "do": "Gunakan sapaan hormat “Nín hǎo” dan beri anggukan ringan.",
-      "dont": "Memanggil orang yang jauh lebih tua hanya dengan nama kecilnya pada pertemuan pertama.",
+      "id": "CHN.etq.01",
+      "situation": "Menyapa guru, orang yang lebih tua, atau pelanggan.",
+      "do": "Katakan “nín hǎo” untuk sapaan yang lebih hormat.",
+      "dont": "Memakai sapaan akrab “nǐ hǎo” kepada orang yang lebih dihormati.",
       "category": "sapaan",
       "sourceId": "d1",
-      "sourceQuote": "Use Nín hǎo when greeting elders or officials respectfully."
+      "sourceQuote": "Use 您好 (nín hǎo) with teachers, older people and clients"
     },
     {
-      "id": "CHN-etq-04",
-      "situation": "Mengunjungi balairung Kota Terlarang dan Kuil Langit",
-      "do": "Ikuti jalur satu arah dari selatan ke utara dan jaga jarak dari benda pamer bersejarah.",
-      "dont": "Menyentuh ukiran batu marmer kuno atau melompati pembatas balairung.",
+      "id": "CHN.etq.02",
+      "situation": "Saat bertanya kepada orang asing di tengah keramaian.",
+      "do": "Buka dengan “dǎ rǎo yí xià” sebelum menyampaikan pertanyaan.",
+      "dont": "Langsung menanyakan sesuatu tanpa meminta izin lebih dulu.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "打扰一下 dǎ rǎo yí xià Excuse me"
+    },
+    {
+      "id": "CHN.etq.03",
+      "situation": "Menonton pertunjukan opera Beijing.",
+      "do": "Amati gestur, rias wajah, dan kostum untuk mengenali karakter.",
+      "dont": "Menganggap perlengkapan panggung yang minim berarti pertunjukan kurang lengkap.",
       "category": "foto",
       "sourceId": "d2",
-      "sourceQuote": "Follow visitor routes and avoid touching historic carvings inside the Palace Museum."
+      "sourceQuote": "Traditionally, stage settings and props are kept to a minimum."
     },
     {
-      "id": "CHN-etq-05",
-      "situation": "Menonton pertunjukan Opera Beijing",
-      "do": "Matikan dering ponsel dan berikan tepuk tangan setelah aria atau adegan akrobatik utama.",
-      "dont": "Berbicara keras atau merekam dengan lampu kilat ke arah panggung.",
+      "id": "CHN.etq.04",
+      "situation": "Bertamu ke kawasan Kota Terlarang.",
+      "do": "Ikuti jalur pengunjung dari gerbang selatan dan jaga ketertiban di area balairung.",
+      "dont": "Membuat gaduh atau menyentuh benda pameran.",
       "category": "tamu",
       "sourceId": "d3",
-      "sourceQuote": "Maintain quiet attentiveness and avoid flash photography during Peking Opera performances."
+      "sourceQuote": "In 1961, the State Council designated the former imperial residence as one of China's foremost-protected cultural heritage sites"
+    },
+    {
+      "id": "CHN.etq.05",
+      "situation": "Berbelanja di pasar makanan Wangfujing.",
+      "do": "Tanyakan harga dengan “tā de jià gé shì duō shǎo?” lalu tutup dengan terima kasih.",
+      "dont": "Membayar tanpa menanyakan harga lebih dulu.",
+      "category": "uang-tawar",
+      "sourceId": "d1",
+      "sourceQuote": "它的价格是多少 ? tā de jià gé shì duō shǎo？ How much does it cost?"
+    },
+    {
+      "id": "CHN.etq.06",
+      "situation": "Bertukar kabar dengan kenalan baru.",
+      "do": "Tanyakan kabar dengan “nǐ hǎo ma?” setelah menyapa.",
+      "dont": "Lewat dari sapaan dan langsung menanyakan urusan pribadi.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "你好吗? nǐ hǎo ma How are you?"
     }
   ],
   "glossary": [
     {
-      "term": "Gugong",
-      "script": "故宫",
-      "reading": "Gùgōng",
-      "meaning": "Sebutan resmi Kota Terlarang atau Museum Istana Beijing",
-      "note": "Istana kekaisaran Dinasti Ming dan Qing.",
+      "term": "Kota Terlarang",
+      "script": "紫禁城",
+      "reading": "Zǐjìnchéng",
+      "meaning": "Istana kekaisaran Ming dan Qing di Beijing",
+      "note": "Dibangun 1406-1420 pada masa Kaisar Yongle.",
       "chapter": "tempat",
-      "sourceId": "d2"
+      "sourceId": "d3"
     },
     {
-      "term": "Taihe Dian",
+      "term": "Taihe dian",
       "script": "太和殿",
-      "reading": "Tàihé Diàn",
-      "meaning": "Balairung Harmoni Tertinggi terbesar di Kota Terlarang",
-      "note": "Dipakai untuk upacara kenegaraan kekaisaran.",
+      "reading": "Taihe dian",
+      "meaning": "Balairung Harmoni Tertinggi di Kota Terlarang",
+      "note": "Salah satu dari tiga balairung utama di Outer Court.",
       "chapter": "tempat",
-      "sourceId": "d2"
+      "sourceId": "d3"
     },
     {
       "term": "Bukit Jingshan",
       "script": "景山",
       "reading": "Jǐngshān",
-      "meaning": "Taman bukit buatan tepat di utara gerbang Kota Terlarang",
-      "note": "Titik pandang terbaik melihat deretan atap kuning istana.",
+      "meaning": "Bukit di utara Kota Terlarang",
+      "note": "Dikenal juga sebagai Coal Hill.",
       "chapter": "tempat",
-      "sourceId": "d4"
+      "sourceId": "d3"
     },
     {
-      "term": "Kuil Langit",
-      "script": "天坛",
-      "reading": "Tiāntán",
-      "meaning": "Kompleks altar doa panen raya kekaisaran di selatan Beijing",
-      "note": "Terkenal dengan balairung bundar beratap biru.",
+      "term": "Gerbang Harmoni Tertinggi",
+      "script": "太和门",
+      "reading": "Taihe men",
+      "meaning": "Gerbang utama menuju balairung Kota Terlarang",
+      "note": "Diapit patung singa perunggu di depan pelataran.",
       "chapter": "tempat",
-      "sourceId": "d4"
+      "sourceId": "d3"
     },
     {
-      "term": "Jingju",
+      "term": "opera Beijing",
       "script": "京剧",
       "reading": "Jīngjù",
-      "meaning": "Seni panggung Opera Beijing yang memadukan musik dan akrobat",
-      "note": "Masuk daftar Warisan Budaya Takbenda UNESCO 2010.",
+      "meaning": "Seni pertunjukan opera asal Beijing",
+      "note": "Masuk Representative List UNESCO pada 2010.",
       "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Lianpu",
-      "script": "脸谱",
-      "reading": "Liǎnpǔ",
-      "meaning": "Pola tata rias wajah penuh simbol warna dalam Opera Beijing",
-      "note": "Warna merah, putih, dan hitam menandakan watak tokoh.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Dougong",
-      "script": "斗拱",
-      "reading": "Dǒugǒng",
-      "meaning": "Susunan kayu pasak penyangga atap arsitektur tradisional tanpa paku",
-      "note": "Menyerap guncangan dan menopang atap lebar balairung.",
-      "chapter": "tempat",
       "sourceId": "d2"
     },
     {
-      "term": "Putonghua",
-      "script": "普通话",
-      "reading": "Pǔtōnghuà",
-      "meaning": "Bahasa Mandarin baku yang digunakan secara nasional di China",
-      "note": "Ditulis dengan aksara Han dan transkripsi Pinyin.",
-      "chapter": "frasa",
-      "sourceId": "d1"
+      "term": "rias wajah opera",
+      "script": "脸谱",
+      "reading": "Liǎnpǔ",
+      "meaning": "Pola rias wajah penanda watak tokoh",
+      "note": "Memakai simbol, warna, dan pola untuk menggambarkan karakter.",
+      "chapter": "budaya",
+      "sourceId": "d2"
     },
     {
-      "term": "Pinyin",
-      "script": "拼音",
-      "reading": "Pīnyīn",
-      "meaning": "Sistem ejaan huruf Latin resmi beserta tanda nada Mandarin",
-      "note": "Membantu pemula melafalkan karakter Han dengan tepat.",
-      "chapter": "frasa",
-      "sourceId": "d1"
-    },
-    {
-      "term": "Renminbi",
-      "script": "人民币",
-      "reading": "Rénmínbì",
-      "meaning": "Mata uang resmi Republik Rakyat Tiongkok bersatuan yuan",
-      "note": "Berkode internasional CNY.",
-      "chapter": "tempat",
-      "sourceId": "d6"
-    },
-    {
-      "term": "Qǐngwèn",
-      "script": "请问",
-      "reading": "Qǐngwèn",
-      "meaning": "Ungkapan sopan pembuka pertanyaan bermakna permisi tanya",
-      "note": "Lazim dipakai sebelum bertanya arah kepada petugas.",
-      "chapter": "frasa",
-      "sourceId": "d5"
-    },
-    {
-      "term": "Jinghu",
+      "term": "jinghu",
       "script": "京胡",
       "reading": "Jīnghú",
-      "meaning": "Alat musik gesek berdawai dua pengiring utama Opera Beijing",
-      "note": "Menghasilkan nada tinggi yang mengawal vokal pemain.",
+      "meaning": "Alat musik gesek bernada tinggi dalam opera Beijing",
+      "note": "Menonjol pada lakon sipil bersama seruling dizi.",
       "chapter": "budaya",
-      "sourceId": "d3"
+      "sourceId": "d2"
+    },
+    {
+      "term": "dizi",
+      "script": "笛子",
+      "reading": "Dízi",
+      "meaning": "Seruling bambu dalam opera Beijing",
+      "note": "Dimainkan pada lakon sipil bersama jinghu.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "bangu",
+      "script": "板鼓",
+      "reading": "Bǎngǔ",
+      "meaning": "Gendang pengatur tempo pertunjukan",
+      "note": "Menjadi salah satu instrumen perkusi lakon militer.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "daluo",
+      "script": "大锣",
+      "reading": "Dàluó",
+      "meaning": "Gong besar dalam instrumen perkusi opera Beijing",
+      "note": "Mengiringi lakon militer bersama bangu.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "nǐ hǎo",
+      "script": "你好",
+      "reading": "nǐ hǎo",
+      "meaning": "Halo, sapaan netral sehari-hari",
+      "note": "Pasangan sumber: 你好 nǐ hǎo Hello.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "nín hǎo",
+      "script": "您好",
+      "reading": "nín hǎo",
+      "meaning": "Halo, sapaan hormat",
+      "note": "Dipakai kepada guru, orang lebih tua, dan pelanggan.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "pinyin",
+      "script": "拼音",
+      "reading": "pīnyīn",
+      "meaning": "Sistem ejaan Latin untuk bunyi bahasa Mandarin",
+      "note": "Pinyin (romanisasi bunyi Mandarin) dicantumkan bersama Hanzi di tiap frasa bab ini.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "xiè xiè",
+      "script": "谢谢",
+      "reading": "xiè xiè",
+      "meaning": "Ungkapan terima kasih",
+      "note": "Pasangan sumber: 谢谢 xiè xiè Thank you.",
+      "chapter": "frasa",
+      "sourceId": "d1"
     }
   ],
   "exercises": {
@@ -314,616 +346,340 @@
       {
         "id": "CHN.listen.01",
         "script": "你好",
-        "reading": "Nǐ hǎo",
+        "reading": "nǐ hǎo",
         "meaning": "Halo",
-        "lang": "zh-Hans",
-        "prompt": "Manakah ungkapan untuk “Halo” (Menyapa orang yang baru ditemui dalam suasana sehari-hari)?",
+        "lang": "zh-CN",
+        "prompt": "Ungkapan mana yang berarti halo?",
         "options": [
-          {
-            "id": "a",
-            "text": "你好",
-            "reading": "Nǐ hǎo"
-          },
-          {
-            "id": "b",
-            "text": "您好",
-            "reading": "Nín hǎo"
-          },
-          {
-            "id": "c",
-            "text": "谢谢",
-            "reading": "Xièxie"
-          }
+          { "id": "a", "text": "谢谢", "reading": "xiè xiè" },
+          { "id": "b", "text": "你好", "reading": "nǐ hǎo" }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Nǐ hǎo” berarti “Halo” dan dipakai saat menyapa orang yang baru ditemui dalam suasana sehari-hari.",
+        "correctId": "b",
+        "feedback": "Pasangan sumber: 你好 nǐ hǎo Hello.",
         "sourceId": "d1"
       },
       {
         "id": "CHN.listen.02",
         "script": "您好",
-        "reading": "Nín hǎo",
-        "meaning": "Halo (bentuk hormat)",
-        "lang": "zh-Hans",
-        "prompt": "Manakah ungkapan untuk “Halo (bentuk hormat)” (Menyapa orang yang lebih tua, guru, atau petugas museum)?",
+        "reading": "nín hǎo",
+        "meaning": "Halo, bentuk hormat",
+        "lang": "zh-CN",
+        "prompt": "Sapaan hormat mana untuk orang yang lebih tua?",
         "options": [
-          {
-            "id": "b",
-            "text": "谢谢",
-            "reading": "Xièxie"
-          },
-          {
-            "id": "c",
-            "text": "对不起",
-            "reading": "Duìbuqǐ"
-          },
-          {
-            "id": "a",
-            "text": "您好",
-            "reading": "Nín hǎo"
-          }
+          { "id": "a", "text": "您好", "reading": "nín hǎo" },
+          { "id": "b", "text": "再见", "reading": "zài jiàn" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Nín hǎo” berarti “Halo (bentuk hormat)” dan dipakai saat menyapa orang yang lebih tua, guru, atau petugas museum.",
-        "sourceId": "d5"
+        "feedback": "Gunakan 您好 kepada guru, orang tua, dan pelanggan.",
+        "sourceId": "d1"
       },
       {
         "id": "CHN.listen.03",
-        "script": "谢谢",
-        "reading": "Xièxie",
-        "meaning": "Terima kasih",
-        "lang": "zh-Hans",
-        "prompt": "Manakah ungkapan untuk “Terima kasih” (Mengucapkan terima kasih setelah dibantu atau menerima pesanan)?",
+        "script": "你好吗？",
+        "reading": "nǐ hǎo ma?",
+        "meaning": "Apa kabar?",
+        "lang": "zh-CN",
+        "prompt": "Ungkapan mana untuk menanyakan kabar?",
         "options": [
-          {
-            "id": "c",
-            "text": "请问，地铁站在哪儿？",
-            "reading": "Qǐngwèn, dìtiězhàn zài nǎr?"
-          },
-          {
-            "id": "a",
-            "text": "谢谢",
-            "reading": "Xièxie"
-          },
-          {
-            "id": "b",
-            "text": "对不起",
-            "reading": "Duìbuqǐ"
-          }
+          { "id": "a", "text": "对不起", "reading": "duì bu qǐ" },
+          { "id": "b", "text": "你好吗？", "reading": "nǐ hǎo ma?" }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Xièxie” berarti “Terima kasih” dan dipakai saat mengucapkan terima kasih setelah dibantu atau menerima pesanan.",
+        "correctId": "b",
+        "feedback": "Pasangan sumber: 你好吗? nǐ hǎo ma How are you?",
         "sourceId": "d1"
       },
       {
         "id": "CHN.listen.04",
-        "script": "对不起",
-        "reading": "Duìbuqǐ",
-        "meaning": "Maaf",
-        "lang": "zh-Hans",
-        "prompt": "Manakah ungkapan untuk “Maaf” (Meminta maaf ketika melakukan kesalahan atau menyela)?",
+        "script": "谢谢",
+        "reading": "xiè xiè",
+        "meaning": "Terima kasih",
+        "lang": "zh-CN",
+        "prompt": "Ungkapan mana yang dipakai setelah dibantu?",
         "options": [
-          {
-            "id": "a",
-            "text": "对不起",
-            "reading": "Duìbuqǐ"
-          },
-          {
-            "id": "b",
-            "text": "请问，地铁站在哪儿？",
-            "reading": "Qǐngwèn, dìtiězhàn zài nǎr?"
-          },
-          {
-            "id": "c",
-            "text": "多少钱？",
-            "reading": "Duōshao qián?"
-          }
+          { "id": "a", "text": "谢谢", "reading": "xiè xiè" },
+          { "id": "b", "text": "打扰一下", "reading": "dǎ rǎo yí xià" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Duìbuqǐ” berarti “Maaf” dan dipakai saat meminta maaf ketika melakukan kesalahan atau menyela.",
-        "sourceId": "d5"
+        "feedback": "Pasangan sumber: 谢谢 xiè xiè Thank you.",
+        "sourceId": "d1"
       },
       {
         "id": "CHN.listen.05",
-        "script": "请问，地铁站在哪儿？",
-        "reading": "Qǐngwèn, dìtiězhàn zài nǎr?",
-        "meaning": "Permisi tanya, di mana stasiun metro?",
-        "lang": "zh-Hans",
-        "prompt": "Manakah ungkapan untuk “Permisi tanya, di mana stasiun metro?” (Menanyakan arah stasiun kereta bawah tanah dengan sopan)?",
+        "script": "对不起",
+        "reading": "duì bu qǐ",
+        "meaning": "Maaf",
+        "lang": "zh-CN",
+        "prompt": "Ungkapan mana untuk meminta maaf?",
         "options": [
-          {
-            "id": "b",
-            "text": "多少钱？",
-            "reading": "Duōshao qián?"
-          },
-          {
-            "id": "c",
-            "text": "请帮帮我！",
-            "reading": "Qǐng bāngbang wǒ!"
-          },
-          {
-            "id": "a",
-            "text": "请问，地铁站在哪儿？",
-            "reading": "Qǐngwèn, dìtiězhàn zài nǎr?"
-          }
+          { "id": "a", "text": "帮助", "reading": "bāng zhù" },
+          { "id": "b", "text": "对不起", "reading": "duì bu qǐ" }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Qǐngwèn, dìtiězhàn zài nǎr?” berarti “Permisi tanya, di mana stasiun metro?” dan dipakai saat menanyakan arah stasiun kereta bawah tanah dengan sopan.",
-        "sourceId": "d5"
+        "correctId": "b",
+        "feedback": "Pasangan sumber: 对不起 duì bu qǐ I’m sorry.",
+        "sourceId": "d1"
       },
       {
         "id": "CHN.listen.06",
-        "script": "多少钱？",
-        "reading": "Duōshao qián?",
-        "meaning": "Berapa harganya?",
-        "lang": "zh-Hans",
-        "prompt": "Manakah ungkapan untuk “Berapa harganya?” (Menanyakan harga barang di kios pasar atau kedai teh)?",
+        "script": "打扰一下",
+        "reading": "dǎ rǎo yí xià",
+        "meaning": "Permisi sebentar",
+        "lang": "zh-CN",
+        "prompt": "Ungkapan mana untuk menarik perhatian sebelum bertanya?",
         "options": [
-          {
-            "id": "c",
-            "text": "再见",
-            "reading": "Zàijiàn"
-          },
-          {
-            "id": "a",
-            "text": "多少钱？",
-            "reading": "Duōshao qián?"
-          },
-          {
-            "id": "b",
-            "text": "请帮帮我！",
-            "reading": "Qǐng bāngbang wǒ!"
-          }
+          { "id": "a", "text": "打扰一下", "reading": "dǎ rǎo yí xià" },
+          { "id": "b", "text": "再见", "reading": "zài jiàn" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Duōshao qián?” berarti “Berapa harganya?” dan dipakai saat menanyakan harga barang di kios pasar atau kedai teh.",
-        "sourceId": "d5"
+        "feedback": "Pasangan sumber: 打扰一下 dǎ rǎo yí xià Excuse me.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.07",
+        "script": "帮助",
+        "reading": "bāng zhù",
+        "meaning": "Tolong, bantuan",
+        "lang": "zh-CN",
+        "prompt": "Ungkapan mana yang berarti tolong?",
+        "options": [
+          { "id": "a", "text": "谢谢", "reading": "xiè xiè" },
+          { "id": "b", "text": "帮助", "reading": "bāng zhù" }
+        ],
+        "correctId": "b",
+        "feedback": "Pasangan sumber: 帮助 bāng zhù Help.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.08",
+        "script": "它的价格是多少？",
+        "reading": "tā de jià gé shì duō shǎo?",
+        "meaning": "Berapa harganya?",
+        "lang": "zh-CN",
+        "prompt": "Kalimat mana untuk menanyakan harga barang?",
+        "options": [
+          { "id": "a", "text": "它的价格是多少？", "reading": "tā de jià gé shì duō shǎo?" },
+          { "id": "b", "text": "你好吗？", "reading": "nǐ hǎo ma?" }
+        ],
+        "correctId": "a",
+        "feedback": "Pasangan sumber: How much does it cost?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.09",
+        "script": "你们有便宜一点的吗？",
+        "reading": "nǐ men yǒu pián yi yì diǎn de ma?",
+        "meaning": "Ada yang lebih murah?",
+        "lang": "zh-CN",
+        "prompt": "Kalimat mana untuk menawar harga?",
+        "options": [
+          { "id": "a", "text": "对不起", "reading": "duì bu qǐ" },
+          { "id": "b", "text": "你们有便宜一点的吗？", "reading": "nǐ men yǒu pián yi yì diǎn de ma?" }
+        ],
+        "correctId": "b",
+        "feedback": "Pasangan sumber: Do you have anything cheaper?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.10",
+        "script": "再见",
+        "reading": "zài jiàn",
+        "meaning": "Sampai jumpa",
+        "lang": "zh-CN",
+        "prompt": "Ungkapan mana yang dipakai saat berpamitan?",
+        "options": [
+          { "id": "a", "text": "再见", "reading": "zài jiàn" },
+          { "id": "b", "text": "你好", "reading": "nǐ hǎo" }
+        ],
+        "correctId": "a",
+        "feedback": "Pasangan sumber: 再见 zài jiàn Goodbye.",
+        "sourceId": "d1"
       }
     ],
     "build": [
       {
         "id": "CHN.build.01",
-        "meaning": "Permisi tanya, di mana stasiun metro?",
-        "speakText": "请问，地铁站在哪儿？",
+        "meaning": "Halo, apa kabar?",
+        "speakText": "你好，你好吗？",
         "speakLang": "zh-CN",
-        "answerOrder": [
-          "请问，",
-          "地铁站",
-          "在哪儿？"
-        ],
+        "answerOrder": ["你好，", "你", "好吗？"],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "在哪儿？",
-            "gloss": "di mana?"
-          },
-          {
-            "id": "t2",
-            "text": "请问，",
-            "gloss": "Permisi tanya,"
-          },
-          {
-            "id": "t3",
-            "text": "地铁站",
-            "gloss": "stasiun metro"
-          }
+          { "id": "CHN.build.01.t1", "text": "好吗？", "gloss": "apa kabar?" },
+          { "id": "CHN.build.01.t2", "text": "你好，", "gloss": "halo" },
+          { "id": "CHN.build.01.t3", "text": "你", "gloss": "kamu" }
         ]
       },
       {
         "id": "CHN.build.02",
-        "meaning": "Halo, berapa harganya?",
-        "speakText": "你好，多少钱？",
+        "meaning": "Permisi, berapa harganya?",
+        "speakText": "打扰一下，它的价格是多少？",
         "speakLang": "zh-CN",
-        "answerOrder": [
-          "你好，",
-          "多少",
-          "钱？"
-        ],
+        "answerOrder": ["打扰一下，", "它的价格", "是多少？"],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "钱？",
-            "gloss": "uang/harga?"
-          },
-          {
-            "id": "t2",
-            "text": "你好，",
-            "gloss": "Halo,"
-          },
-          {
-            "id": "t3",
-            "text": "多少",
-            "gloss": "berapa"
-          }
+          { "id": "CHN.build.02.t1", "text": "它的价格", "gloss": "harganya" },
+          { "id": "CHN.build.02.t2", "text": "打扰一下，", "gloss": "permisi" },
+          { "id": "CHN.build.02.t3", "text": "是多少？", "gloss": "berapa" }
         ]
       },
       {
         "id": "CHN.build.03",
-        "meaning": "Terima kasih, sampai jumpa!",
-        "speakText": "谢谢，再见！",
+        "meaning": "Maaf, ada yang lebih murah?",
+        "speakText": "对不起，你们有便宜一点的吗？",
         "speakLang": "zh-CN",
-        "answerOrder": [
-          "谢谢，",
-          "再",
-          "见！"
-        ],
+        "answerOrder": ["对不起，", "你们有", "便宜一点的吗？"],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "见！",
-            "gloss": "jumpa!"
-          },
-          {
-            "id": "t2",
-            "text": "谢谢，",
-            "gloss": "Terima kasih,"
-          },
-          {
-            "id": "t3",
-            "text": "再",
-            "gloss": "lagi"
-          }
+          { "id": "CHN.build.03.t1", "text": "你们有", "gloss": "apakah kamu punya" },
+          { "id": "CHN.build.03.t2", "text": "便宜一点的吗？", "gloss": "yang lebih murah?" },
+          { "id": "CHN.build.03.t3", "text": "对不起，", "gloss": "maaf" }
+        ]
+      },
+      {
+        "id": "CHN.build.04",
+        "meaning": "Terima kasih, sampai jumpa.",
+        "speakText": "谢谢，再见。",
+        "speakLang": "zh-CN",
+        "answerOrder": ["谢谢，", "再", "见。"],
+        "tiles": [
+          { "id": "CHN.build.04.t1", "text": "见。", "gloss": "bertemu" },
+          { "id": "CHN.build.04.t2", "text": "再", "gloss": "lagi" },
+          { "id": "CHN.build.04.t3", "text": "谢谢，", "gloss": "terima kasih" }
         ]
       }
     ],
     "dialogue": [
       {
         "id": "CHN.dlg.01",
-        "setting": "Gerbang Utara Kota Terlarang menuju Bukit Jingshan",
-        "npcName": "Petugas The Palace Museum",
-        "lead": "Tanyakan jalan keluar menuju Bukit Jingshan dan stasiun metro memakai Mandarin sopan.",
+        "setting": "Gerobak makanan di pasar Wangfujing, Beijing",
+        "npcName": "Penjual Makanan Wangfujing",
+        "lead": "Sapa penjual, tanyakan harga, lalu akhiri dengan terima kasih.",
         "turns": [
           {
-            "npcLine": "Nín hǎo! Ada yang bisa saya bantu di dekat Gerbang Utara?",
-            "hint": "Balas dengan sapaan hormat kepada petugas.",
+            "npcLine": "欢迎！想吃点什么？",
+            "hint": "Buka percakapan dengan sapaan.",
             "choices": [
-              {
-                "label": "“Nín hǎo! Qǐngwèn, di mana pintu masuk menuju Bukit Jingshan?”",
-                "correct": true,
-                "npcReply": "Cukup menyeberangi jalan bawah tanah tepat di depan gerbang ini."
-              },
-              {
-                "label": "“Duōshao qián?” tanpa menyapa.",
-                "correct": false,
-                "npcReply": "Gunakan “Nín hǎo” dan “Qǐngwèn” saat bertanya arah."
-              }
+              { "label": "“你好！”", "correct": true, "npcReply": "你好！想吃点什么？" },
+              { "label": "“再见！”", "correct": false, "npcReply": "Kamu baru datang, sapa dulu dengan “nǐ hǎo”." }
             ]
           },
           {
-            "npcLine": "Dari puncak Bukit Jingshan kamu bisa melihat poros selatan Taihe Dian.",
-            "hint": "Tanyakan letak stasiun metro terdekat.",
+            "npcLine": "这串十元。",
+            "hint": "Tanyakan harga barang sebelum membeli.",
             "choices": [
-              {
-                "label": "“Qǐngwèn, dìtiězhàn zài nǎr?”",
-                "correct": true,
-                "npcReply": "Berjalan sepuluh menit ke barat menuju stasiun metro jalur 8."
-              },
-              {
-                "label": "“Duìbuqǐ.” lalu pergi.",
-                "correct": false,
-                "npcReply": "Gunakan “dìtiězhàn zài nǎr?” untuk menanyakan stasiun metro."
-              }
+              { "label": "“打扰一下，它的价格是多少？”", "correct": true, "npcReply": "一份十元。" },
+              { "label": "“谢谢。”", "correct": false, "npcReply": "Kamu perlu menanyakan harga dulu: “tā de jià gé shì duō shǎo?”" }
             ]
           },
           {
-            "npcLine": "Ini peta jalur keluar taman untukmu.",
-            "hint": "Terima peta dengan kedua tangan dan ucapkan terima kasih.",
+            "npcLine": "要买吗？",
+            "hint": "Tutup dengan terima kasih dan pamitan.",
             "choices": [
-              {
-                "label": "Terima peta dengan kedua tangan sambil berkata “Xièxie! Zàijiàn!”",
-                "correct": true,
-                "npcReply": "Bú kèqi! Zàijiàn!"
-              },
-              {
-                "label": "Ambil cepat dengan satu tangan tanpa berterima kasih.",
-                "correct": false,
-                "npcReply": "Menerima dengan kedua tangan dan mengucapkan “Xièxie” menunjukkan rasa hormat."
-              }
+              { "label": "“谢谢，再见。”", "correct": true, "npcReply": "再见！" },
+              { "label": "Pergi tanpa berkata apa-apa.", "correct": false, "npcReply": "Tutup dengan “xiè xiè” dan “zài jiàn”." }
             ]
           }
         ]
       },
       {
         "id": "CHN.dlg.02",
-        "setting": "Kedai teh tradisional dekat teater Opera Beijing",
-        "npcName": "Pelayan Kedai Teh",
-        "lead": "Pesan teh melati dan hormati etika makan di meja tradisional Beijing.",
+        "setting": "Halaman depan Kota Terlarang, Beijing",
+        "npcName": "Petugas Pengunjung",
+        "lead": "Minta izin bertanya, tanyakan kabar, lalu berterima kasih.",
         "turns": [
           {
-            "npcLine": "Huānyíng! Silakan duduk, mau pesan teh dan dimsum?",
-            "hint": "Sapa dan tanyakan harga seteko teh.",
+            "npcLine": "您好！欢迎来到故宫。",
+            "hint": "Balas sapaan dengan bentuk hormat.",
             "choices": [
-              {
-                "label": "“Nǐ hǎo! Qǐngwèn, seteko teh melati duōshao qián?”",
-                "correct": true,
-                "npcReply": "Tiga puluh yuan, bisa diseduh ulang dengan air panas."
-              },
-              {
-                "label": "“Qǐng bāngbang wǒ!”",
-                "correct": false,
-                "npcReply": "“Qǐng bāngbang wǒ” dipakai saat minta tolong; gunakan “Duōshao qián?” untuk bertanya harga."
-              }
+              { "label": "“您好！”", "correct": true, "npcReply": "有什么可以帮您？" },
+              { "label": "“你好！”", "correct": false, "npcReply": "Petugas menyapa dengan hormat; balas dengan “nín hǎo”." }
             ]
           },
           {
-            "npcLine": "Mangkuk nasi dan sumpitmu sudah siap. Selamat menikmati!",
-            "hint": "Ingat aturan meletakkan sumpit saat jeda makan.",
+            "npcLine": "您是第一次来吗？",
+            "hint": "Jawab dengan kata maaf bila tidak mengerti.",
             "choices": [
-              {
-                "label": "Letakkan sumpit sejajar di atas tatakan sumpit saat tidak digunakan.",
-                "correct": true,
-                "npcReply": "Pelayan tersenyum menghargai tata krama mejamu yang rapi."
-              },
-              {
-                "label": "Tancapkan sumpit tegak lurus ke tengah mangkuk nasi.",
-                "correct": false,
-                "npcReply": "Menancapkan sumpit tegak di nasi dianggap tabu karena menyerupai dupa duka."
-              }
+              { "label": "“对不起，打扰一下，帮助。”", "correct": true, "npcReply": "没问题，我帮您。" },
+              { "label": "“再见。”", "correct": false, "npcReply": "Jawab pertanyaan atau minta izin bertanya dengan “dǎ rǎo yí xià”." }
             ]
           },
           {
-            "npcLine": "Pertunjukan Opera Beijing dimulai pukul tujuh malam.",
-            "hint": "Ucapkan terima kasih dan pamit sopan.",
+            "npcLine": "请往这边走。",
+            "hint": "Ucapkan terima kasih sebelum berpamitan.",
             "choices": [
-              {
-                "label": "“Xièxie! Zàijiàn!”",
-                "correct": true,
-                "npcReply": "Bú kèqi! Selamat menikmati pertunjukan Jingju!"
-              },
-              {
-                "label": "“Nǐ hǎo!”",
-                "correct": false,
-                "npcReply": "Gunakan “Xièxie” dan “Zàijiàn” untuk berterima kasih dan berpamitan."
-              }
+              { "label": "“谢谢，再见。”", "correct": true, "npcReply": "祝您参观愉快！" },
+              { "label": "“对不起。”", "correct": false, "npcReply": "Setelah dibantu, ucapkan “xiè xiè”." }
             ]
           }
         ]
       }
     ],
     "route": {
-      "checkpoints": [
-        "Gerbang Harmoni Tertinggi",
-        "Balairung Taihe Dian",
-        "Puncak Bukit Jingshan",
-        "Teater Opera Beijing"
-      ],
+      "checkpoints": ["Gerbang Harmoni Tertinggi", "Halaman luar tiga balairung", "Bukit Jingshan"],
       "steps": [
         {
           "id": "CHN.route.01",
-          "prompt": "Pos 1 · Kamu melangkah masuk Kota Terlarang dari selatan ke utara. Tiga balairung utama apa yang berada di Pelataran Luar?",
+          "prompt": "Pos 1 · Nara tiba di depan Gerbang Harmoni Tertinggi. Apa langkah pertama yang sopan?",
           "choices": [
-            {
-              "label": "Taihe Dian, Zhonghe Dian, dan Baohe Dian pada poros tengah.",
-              "correct": true,
-              "reply": "Tepat! Ketiga balairung besar itu membentuk jantung upacara istana."
-            },
-            {
-              "label": "Bangunan bertingkat modern di pinggiran kota.",
-              "correct": false,
-              "reply": "Pelataran Luar memuat tiga balairung kekaisaran Ming dan Qing."
-            }
+            { "label": "Minta izin bertanya kepada petugas dengan “dǎ rǎo yí xià”.", "correct": true, "reply": "Petugas menunjuk jalur masuk menuju halaman luar." },
+            { "label": "Langsung masuk tanpa bertanya.", "correct": false, "reply": "Buka dengan “dǎ rǎo yí xià” sebelum bertanya." }
           ]
         },
         {
           "id": "CHN.route.02",
-          "prompt": "Pos 2 · Keluar dari Gerbang Utara istana, ke mana kamu melangkah agar bisa melihat seluruh atap kuning Kota Terlarang dari ketinggian?",
+          "prompt": "Pos 2 · Di halaman luar, Nara melihat tiga balairung utama. Apa yang benar?",
           "choices": [
-            {
-              "label": "Menyeberang ke puncak Bukit Jingshan tepat di sebelah utara istana.",
-              "correct": true,
-              "reply": "Benar! Dari Jingshan, sumbu simetris istana terlihat memanjang ke selatan."
-            },
-            {
-              "label": "Berjalan mundur kembali ke Gerbang Selatan.",
-              "correct": false,
-              "reply": "Bukit Jingshan berada persis di seberang Gerbang Utara."
-            }
+            { "label": "Mengamati Taihe dian, Zhonghe dian, dan Baohe dian dari jalur pengunjung.", "correct": true, "reply": "Deretan balairung tampak jelas dari jalur pengunjung." },
+            { "label": "Memasuki balairung utama tanpa izin.", "correct": false, "reply": "Ikuti jalur pengunjung dan jaga ketertiban." }
           ]
         },
         {
           "id": "CHN.route.03",
-          "prompt": "Pos 3 · Sore hari kamu menonton Opera Beijing (Jingju). Bagaimana penonton mengenali sifat karakter tokoh di panggung?",
+          "prompt": "Pos 3 · Nara ingin membeli suvenir di toko dekat gerbang. Apa yang dikatakan?",
           "choices": [
-            {
-              "label": "Dari pola rias wajah lianpu, bordir kostum, dan gestur simbolis tangan serta kaki.",
-              "correct": true,
-              "reply": "Tepat! Properti panggung minimal digantikan kode warna rias dan gerak tubuh."
-            },
-            {
-              "label": "Dari teks panjang yang ditempel di kursi penonton.",
-              "correct": false,
-              "reply": "Opera Beijing mengandalkan lianpu, kostum, vokal, dan gestur simbolis."
-            }
+            { "label": "“它的价格是多少？” untuk menanyakan harga.", "correct": true, "reply": "Penjaga toko menyebut harganya." },
+            { "label": "“你好吗？” untuk menanyakan harga.", "correct": false, "reply": "Gunakan “tā de jià gé shì duō shǎo?” untuk menanyakan harga." }
           ]
         },
         {
           "id": "CHN.route.04",
-          "prompt": "Pos 4 · Usai pertunjukan, kamu berpamitan kepada pemandu Beijing. Ungkapan apa yang tepat?",
+          "prompt": "Pos 4 · Nara menaiki Bukit Jingshan untuk melihat atap Kota Terlarang. Bagaimana sikap yang tepat?",
           "choices": [
-            {
-              "label": "Ucapkan “Xièxie! Zàijiàn!” dengan senyum.",
-              "correct": true,
-              "reply": "Sempurna! Ekspedisi poros bersejarah Beijing tuntas untuk paspor China."
-            },
-            {
-              "label": "Ucapkan “Duìbuqǐ” lalu menancapkan sumpit di meja.",
-              "correct": false,
-              "reply": "Gunakan “Xièxie” dan “Zàijiàn” saat berterima kasih dan berpamitan."
-            }
+            { "label": "Mengamati dari titik pandang resmi dan berterima kasih kepada petugas.", "correct": true, "reply": "Nara tiba di Bukit Jingshan dan mendapat cap." },
+            { "label": "Melompati pagar pembatas.", "correct": false, "reply": "Amati dari titik pandang resmi dan jaga ketertiban." }
           ]
         }
       ]
     },
     "stamp": {
       "script": "中国",
-      "title": "China",
-      "city": "Beijing & Kota Terlarang",
-      "badge": "China · Beijing"
+      "title": "Tiongkok",
+      "city": "Beijing",
+      "badge": "Tiongkok · Beijing"
     }
   },
   "review": {
     "items": [
-      {
-        "itemId": "CHN.rev.01",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "CHN-zh-01"
-      },
-      {
-        "itemId": "CHN.rev.02",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "CHN-zh-02"
-      },
-      {
-        "itemId": "CHN.rev.03",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "CHN-zh-03"
-      },
-      {
-        "itemId": "CHN.rev.04",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "CHN-zh-04"
-      },
-      {
-        "itemId": "CHN.rev.05",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "CHN-zh-05"
-      },
-      {
-        "itemId": "CHN.rev.06",
-        "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "CHN-zh-06"
-      },
-      {
-        "itemId": "CHN.rev.07",
-        "skill": "recall",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "CHN-zh-07"
-      },
-      {
-        "itemId": "CHN.rev.08",
-        "skill": "production",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "CHN-zh-08"
-      },
-      {
-        "itemId": "CHN.rev.09",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "CHN-zh-01"
-      },
-      {
-        "itemId": "CHN.rev.10",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "CHN-zh-02"
-      },
-      {
-        "itemId": "CHN.rev.11",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Gugong"
-      },
-      {
-        "itemId": "CHN.rev.12",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Taihe Dian"
-      },
-      {
-        "itemId": "CHN.rev.13",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Bukit Jingshan"
-      },
-      {
-        "itemId": "CHN.rev.14",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Kuil Langit"
-      },
-      {
-        "itemId": "CHN.rev.15",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Jingju"
-      },
-      {
-        "itemId": "CHN.rev.16",
-        "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Lianpu"
-      },
-      {
-        "itemId": "CHN.rev.17",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "tempat",
-        "refId": "Dougong"
-      },
-      {
-        "itemId": "CHN.rev.18",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "Putonghua"
-      },
-      {
-        "itemId": "CHN.rev.19",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "Pinyin"
-      },
-      {
-        "itemId": "CHN.rev.20",
-        "skill": "recall",
-        "difficulty": 3,
-        "chapter": "tempat",
-        "refId": "Renminbi"
-      },
-      {
-        "itemId": "CHN.rev.21",
-        "skill": "production",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "Qǐngwèn"
-      },
-      {
-        "itemId": "CHN.rev.22",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "budaya",
-        "refId": "Jinghu"
-      },
-      {
-        "itemId": "CHN.rev.23",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Jingju"
-      }
+      { "itemId": "CHN.rev.01", "skill": "recall", "difficulty": 1, "chapter": "tempat", "refId": "Kota Terlarang" },
+      { "itemId": "CHN.rev.02", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Taihe dian" },
+      { "itemId": "CHN.rev.03", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "Bukit Jingshan" },
+      { "itemId": "CHN.rev.04", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Gerbang Harmoni Tertinggi" },
+      { "itemId": "CHN.rev.05", "skill": "recognition", "difficulty": 1, "chapter": "tempat", "refId": "tempat" },
+      { "itemId": "CHN.rev.06", "skill": "recall", "difficulty": 1, "chapter": "budaya", "refId": "opera Beijing" },
+      { "itemId": "CHN.rev.07", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "rias wajah opera" },
+      { "itemId": "CHN.rev.08", "skill": "recall", "difficulty": 2, "chapter": "budaya", "refId": "jinghu" },
+      { "itemId": "CHN.rev.09", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "dizi" },
+      { "itemId": "CHN.rev.10", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "bangu" },
+      { "itemId": "CHN.rev.11", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "daluo" },
+      { "itemId": "CHN.rev.12", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "CHN-zh-01" },
+      { "itemId": "CHN.rev.13", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "CHN-zh-04" },
+      { "itemId": "CHN.rev.14", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "CHN-zh-02" },
+      { "itemId": "CHN.rev.15", "skill": "production", "difficulty": 3, "chapter": "frasa", "refId": "CHN-zh-08" },
+      { "itemId": "CHN.rev.16", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "CHN-zh-03" },
+      { "itemId": "CHN.rev.17", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "CHN-zh-06" },
+      { "itemId": "CHN.rev.18", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "CHN-zh-05" },
+      { "itemId": "CHN.rev.19", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "CHN-zh-07" },
+      { "itemId": "CHN.rev.20", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "CHN-zh-09" },
+      { "itemId": "CHN.rev.21", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "pinyin" },
+      { "itemId": "CHN.rev.22", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "CHN-zh-10" },
+      { "itemId": "CHN.rev.23", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "nín hǎo" },
+      { "itemId": "CHN.rev.24", "skill": "production", "difficulty": 3, "chapter": "frasa", "refId": "xiè xiè" }
     ]
   }
 }

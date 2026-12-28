@@ -5,45 +5,45 @@
   "sources": [
     {
       "id": "d1",
-      "name": "National Institute of Korean Language — Etiquette Study",
-      "url": "https://www.korean.go.kr/common/download.do?c_file_name=9a4860b2-1bd6-4cca-8893-c087d6414098_0.pdf&file_path=reportData&o_file_name=%EB%82%A8%EB%B6%81+%EC%96%B8%EC%96%B4%EC%98%88%EC%A0%88+%EB%B9%84%EA%B5%90+%EC%97%B0%EA%B5%AC.pdf#page=158",
+      "name": "National Institute of Korean Language — Romanization of Korean",
+      "url": "https://www.korean.go.kr/front_eng/roman/roman_01.do",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d2",
-      "name": "UNESCO WHC — Historic Monuments and Sites in Kaesong",
-      "url": "https://whc.unesco.org/en/list/1278/",
+      "name": "National Institute of Korean Language — Kajian Perbandingan Tata Krama Berbahasa Korea Selatan dan Korea Utara",
+      "url": "https://www.korean.go.kr/common/download.do?c_file_name=9a4860b2-1bd6-4cca-8893-c087d6414098_0.pdf&file_path=reportData&o_file_name=%EB%82%A8%EB%B6%81+%EC%96%B8%EC%96%B4%EC%98%88%EC%A0%88+%EB%B9%84%EA%B5%90+%EC%97%B0%EA%B5%AC.pdf",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d3",
-      "name": "UNESCO ICH — Pyongyang Raengmyon Custom",
-      "url": "https://ich.unesco.org/en/Decisions/17.com/7.b.6",
+      "name": "UNESCO World Heritage Centre — Historic Monuments and Sites in Kaesong",
+      "url": "https://whc.unesco.org/en/list/1278/",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d4",
-      "name": "Wikivoyage — Korean Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Korean_phrasebook",
-      "kind": "reference",
-      "accessedAt": "2026-12-25"
+      "name": "UNESCO Intangible Cultural Heritage — Pyongyang Raengmyon custom",
+      "url": "https://ich.unesco.org/en/RL/custom-of-preparing-pyongyang-raengmyeon-01695",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d5",
-      "name": "UNdata Country Profile — DPRK",
+      "name": "United Nations Data — Country Profile: Democratic People's Republic of Korea",
       "url": "https://data.un.org/legacy/en/iso/kp.html",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     },
     {
       "id": "d6",
-      "name": "World Bank Open Data — DPRK",
-      "url": "https://data.worldbank.org/country/kp",
+      "name": "UNESCO Intangible Cultural Heritage — Decision 17.COM 7.b.6",
+      "url": "https://ich.unesco.org/en/decisions/17.COM/7.b.6",
       "kind": "institutional",
-      "accessedAt": "2026-12-25"
+      "accessedAt": "2026-12-27"
     }
   ],
   "phrases": [
@@ -51,262 +51,346 @@
       "id": "PRK-ko-01",
       "script": "안녕하십니까?",
       "reading": "Annyeonghasimnikka?",
-      "meaning": "Halo dalam ragam formal",
-      "useWhen": "Menyambut tamu atau menyapa petugas dalam situasi resmi.",
+      "meaning": "Halo (bentuk hormat)",
+      "useWhen": "Menyapa orang yang lebih tua atau dihormati dalam suasana resmi.",
       "lang": "ko",
       "readingLang": "ko-Latn",
       "register": "sopan",
       "category": "sapaan",
-      "sourceId": "d1",
-      "sourceQuote": "안녕하십니까? formal guest greeting."
+      "sourceId": "d2",
+      "sourceQuote": "큰아버지, 안녕하십니까? 집안이 다 무고하십니까?"
     },
     {
       "id": "PRK-ko-02",
-      "script": "반갑습니다",
-      "reading": "Bangapseumnida",
-      "meaning": "Senang bertemu Anda",
-      "useWhen": "Diucapkan saat berkenalan pertama kali dalam pertemuan sopan.",
+      "script": "어서 오십시오",
+      "reading": "Eoseo osipsio",
+      "meaning": "Selamat datang, silakan masuk",
+      "useWhen": "Menyambut tamu yang datang ke rumah.",
       "lang": "ko",
       "readingLang": "ko-Latn",
       "register": "sopan",
       "category": "sapaan",
-      "sourceId": "d4",
-      "sourceQuote": "반갑습니다 (Bangapseumnida) = Pleased to meet you."
+      "sourceId": "d2",
+      "sourceQuote": "손님을 맞이할 때 어서 오십시오. 손님과 헤어질 때 안녕히 가십시오."
     },
     {
       "id": "PRK-ko-03",
-      "script": "감사합니다",
-      "reading": "Gamsahamnida",
-      "meaning": "Terima kasih (formal)",
-      "useWhen": "Mengucapkan terima kasih setelah dibantu atau disuguhi hidangan.",
+      "script": "안녕히 가십시오",
+      "reading": "Annyeonghi gasipsio",
+      "meaning": "Selamat jalan",
+      "useWhen": "Mengantar tamu yang pulang.",
       "lang": "ko",
       "readingLang": "ko-Latn",
       "register": "sopan",
-      "category": "terima-kasih",
-      "sourceId": "d4",
-      "sourceQuote": "감사합니다 (Gamsahamnida) = Thank you."
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "손님과 헤어질 때 안녕히 가십시오."
     },
     {
       "id": "PRK-ko-04",
-      "script": "미안합니다",
-      "reading": "Mianhamnida",
-      "meaning": "Maaf (formal)",
-      "useWhen": "Meminta maaf secara sopan saat melakukan kekeliruan.",
+      "script": "안녕히 계십시오",
+      "reading": "Annyeonghi gyesipsio",
+      "meaning": "Selamat tinggal (yang tetap di tempat)",
+      "useWhen": "Berpamitan saat kita yang pergi meninggalkan orang lain.",
       "lang": "ko",
       "readingLang": "ko-Latn",
       "register": "sopan",
-      "category": "maaf",
-      "sourceId": "d4",
-      "sourceQuote": "미안합니다 (Mianhamnida) = I am sorry."
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "저는 오늘 먼저 떠나가겠습니다. 안녕히 계십시오."
     },
     {
       "id": "PRK-ko-05",
-      "script": "어디입니까?",
-      "reading": "Eodiimnikka?",
-      "meaning": "Di manakah tempatnya?",
-      "useWhen": "Menanyakan letak gerbang bersejarah atau ruang pamer.",
+      "script": "반갑습니다",
+      "reading": "Bangapseumnida",
+      "meaning": "Senang berjumpa",
+      "useWhen": "Mengucapkan senang berkenalan saat pertama bertemu.",
       "lang": "ko",
       "readingLang": "ko-Latn",
-      "register": "sopan",
-      "category": "arah",
-      "sourceId": "d4",
-      "sourceQuote": "어디입니까? (Eodiimnikka?) = Where is it?"
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "초면입니다. 이렇게 만나서 반갑습니다."
     },
     {
       "id": "PRK-ko-06",
-      "script": "얼마입니까?",
-      "reading": "Eolmaimnikka?",
-      "meaning": "Berapa harganya?",
-      "useWhen": "Menanyakan harga hidangan atau buku panduan secara formal.",
+      "script": "고맙습니다",
+      "reading": "Gomapseumnida",
+      "meaning": "Terima kasih",
+      "useWhen": "Setelah dibantu atau menerima sesuatu.",
       "lang": "ko",
       "readingLang": "ko-Latn",
-      "register": "sopan",
-      "category": "harga",
-      "sourceId": "d4",
-      "sourceQuote": "얼마입니까? (Eolmaimnikka?) = How much is it?"
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d2",
+      "sourceQuote": "정말 고맙습니다."
     },
     {
       "id": "PRK-ko-07",
-      "script": "도와주십시오",
-      "reading": "Dowajusipsio",
-      "meaning": "Mohon bantu saya",
-      "useWhen": "Meminta bantuan resmi dalam keadaan mendesak.",
+      "script": "미안합니다",
+      "reading": "Mianhamnida",
+      "meaning": "Maaf",
+      "useWhen": "Meminta maaf karena pergi lebih dulu atau membuat kesalahan.",
       "lang": "ko",
       "readingLang": "ko-Latn",
-      "register": "sopan",
-      "category": "darurat",
-      "sourceId": "d4",
-      "sourceQuote": "도와주십시오 (Dowajusipsio) = Please help."
+      "register": "netral",
+      "category": "maaf",
+      "sourceId": "d2",
+      "sourceQuote": "먼저 떠나 미안합니다."
     },
     {
       "id": "PRK-ko-08",
-      "script": "안녕히 계십시오",
-      "reading": "Annyeonghi gyesipsio",
-      "meaning": "Selamat tinggal (untuk yang tinggal)",
-      "useWhen": "Berpamitan sopan kepada tuan rumah atau penjaga situs.",
+      "script": "여기요",
+      "reading": "Yeogiyo",
+      "meaning": "Permisi (memanggil petugas)",
+      "useWhen": "Memanggil pelayan di rumah makan atau petugas toko.",
+      "lang": "ko",
+      "readingLang": "ko-Latn",
+      "register": "netral",
+      "category": "bantuan",
+      "sourceId": "d2",
+      "sourceQuote": "여기요, 여보세요"
+    },
+    {
+      "id": "PRK-ko-09",
+      "script": "잠간만 기다리십시오",
+      "reading": "Jamganman gidarisipsio",
+      "meaning": "Tunggu sebentar",
+      "useWhen": "Meminta orang lain menunggu sebentar.",
       "lang": "ko",
       "readingLang": "ko-Latn",
       "register": "sopan",
       "category": "kecil",
-      "sourceId": "d4",
-      "sourceQuote": "안녕히 계십시오 = Goodbye (stay well)."
+      "sourceId": "d2",
+      "sourceQuote": "잠간만 기다리십시오."
+    },
+    {
+      "id": "PRK-ko-10",
+      "script": "평양랭면 두 사람분 신청합니다",
+      "reading": "Pyeongyang raengmyeon du saram-bun sincheonghamnida",
+      "meaning": "Saya pesan dua porsi naengmyeon Pyongyang",
+      "useWhen": "Memesan dua porsi mi dingin di rumah makan.",
+      "lang": "ko",
+      "readingLang": "ko-Latn",
+      "register": "netral",
+      "category": "angka",
+      "sourceId": "d2",
+      "sourceQuote": "접대원 동무, 수고합니다. 평양랭면 두 사람분 신청합니다."
+    },
+    {
+      "id": "PRK-ko-11",
+      "script": "판매원 동무, 저 넥타이를 좀 보여줄 수 없습니까?",
+      "reading": "Panmaewon dongmu, jeo nektai-reul jom boyeojul su eopsseumnikka?",
+      "meaning": "Penjaga, bolehkah saya lihat dasi itu?",
+      "useWhen": "Meminta penjaga toko menunjukkan barang dengan sopan.",
+      "lang": "ko",
+      "readingLang": "ko-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d2",
+      "sourceQuote": "판매원 동무, 저 넥타이를 좀 보여줄 수 없습니까?"
     }
   ],
   "etiquette": [
     {
-      "id": "PRK-etq-01",
-      "situation": "Menyapa tuan rumah atau orang yang lebih tua",
-      "do": "Membungkuk ringan sambil mengucapkan salam formal “Annyeonghasimnikka?”.",
-      "dont": "Memakai bahasa santai tanpa akhiran hormat kepada orang yang baru ditemui.",
+      "id": "PRK.etq.01",
+      "situation": "Memanggil pegawai perempuan di kantor atau tempat umum.",
+      "do": "Sebut tugas atau sebutan hormat seperti “선생님” atau sebutan jabatan.",
+      "dont": "Memanggil dengan sebutan “아주머니”.",
       "category": "sapaan",
-      "sourceId": "d1",
-      "sourceQuote": "Formal greetings with a polite bow show respect to hosts and elders."
+      "sourceId": "d2",
+      "sourceQuote": "기관이나 사무실 기타 공공장소의 여직원을 부를 때 ‘아주머니’로 불러서는 안 된다고 규정하고 있다."
     },
     {
-      "id": "PRK-etq-02",
-      "situation": "Menyerahkan atau menerima benda",
-      "do": "Gunakan kedua tangan saat memberi dan menerima cangkir, buku, atau tanda terima.",
-      "dont": "Menerima barang dari orang yang lebih tua hanya dengan satu tangan.",
+      "id": "PRK.etq.02",
+      "situation": "Menyambut tamu di rumah.",
+      "do": "Sambut dengan “어서 오십시오” dan antar pulang dengan “안녕히 가십시오”.",
+      "dont": "Menyambut tamu dengan sapaan akrab sehari-hari.",
       "category": "tamu",
-      "sourceId": "d4",
-      "sourceQuote": "Using both hands when giving or receiving items is standard Korean etiquette."
+      "sourceId": "d2",
+      "sourceQuote": "손님을 맞이할 때 어서 오십시오. 손님과 헤어질 때 안녕히 가십시오."
     },
     {
-      "id": "PRK-etq-03",
-      "situation": "Menyantap raengmyon dan hidangan berkuah",
-      "do": "Tunggu orang tertua di meja mulai makan, dan pakai sumpit untuk mi serta sendok untuk kuah.",
-      "dont": "Mengangkat mangkuk kuningan atau menancapkan sumpit tegak di mangkuk.",
+      "id": "PRK.etq.03",
+      "situation": "Memesan makanan di rumah makan.",
+      "do": "Sapa petugas dengan “동무” lalu sebut jumlah porsi, misalnya “두 사람분 신청합니다”.",
+      "dont": "Memesan tanpa menyapa petugas yang melayani.",
       "category": "meja-makan",
-      "sourceId": "d3",
-      "sourceQuote": "Raengmyon is eaten from brass bowls on the table using chopsticks and a spoon."
+      "sourceId": "d2",
+      "sourceQuote": "접대원 동무, 수고합니다. 평양랭면 두 사람분 신청합니다."
     },
     {
-      "id": "PRK-etq-04",
-      "situation": "Berkunjung ke situs warisan seperti Kaesong",
-      "do": "Kenakan pakaian rapi dan hormati area peringatan bersejarah.",
-      "dont": "Berpose santai tidak pantas di depan monumen peringatan atau prasasti kuno.",
+      "id": "PRK.etq.04",
+      "situation": "Bertemu pertama kali dengan orang baru.",
+      "do": "Ucapkan “초면입니다. 이렇게 만나서 반갑습니다.”",
+      "dont": "Langsung masuk tanpa memperkenalkan diri.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "초면입니다. 이렇게 만나서 반갑습니다."
+    },
+    {
+      "id": "PRK.etq.05",
+      "situation": "Ingin melihat barang di toko.",
+      "do": "Sebut petugas sebagai “판매원 동무” lalu minta dengan sopan.",
+      "dont": "Menarik barang dari rak tanpa meminta izin penjaga.",
+      "category": "uang-tawar",
+      "sourceId": "d2",
+      "sourceQuote": "판매원 동무, 저 넥타이를 좀 보여줄 수 없습니까?"
+    },
+    {
+      "id": "PRK.etq.06",
+      "situation": "Mengunjungi kawasan warisan Kaesong.",
+      "do": "Ikuti jalur kunjungan resmi dan minta izin sebelum memotret petugas atau warga.",
+      "dont": "Masuk ke komponen warisan tanpa izin pengelola.",
       "category": "foto",
-      "sourceId": "d2",
-      "sourceQuote": "Respectful posture and attire are expected at historic monuments in Kaesong."
+      "sourceId": "d3",
+      "sourceQuote": "The serial property consists of twelve separate property components"
     },
     {
-      "id": "PRK-etq-05",
-      "situation": "Memasuki rumah tradisional hanok",
-      "do": "Lepaskan alas kaki di beranda luar sebelum melangkah ke lantai kayu atau ondol.",
-      "dont": "Masuk ke ruang lantai pemanas tradisional masih mengenakan sepatu luar.",
-      "category": "pakaian",
-      "sourceId": "d2",
-      "sourceQuote": "Remove outdoor footwear before stepping onto traditional heated floors."
+      "id": "PRK.etq.07",
+      "situation": "Makan mi dingin Pyongyang pada hari raya.",
+      "do": "Nikmati hidangan bersama keluarga dan tetangga sebagai lambang umur panjang.",
+      "dont": "Menyajikan hidangan ini tanpa kuah kaldu daging atau air kimchi lobak.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "A day before Jongwoldaeborum (a Korean folk winter holiday), family members and neighbours gather to enjoy the noodles, hoping their life will be as long as the noodle strips."
     }
   ],
   "glossary": [
     {
       "term": "Kaesong",
       "script": "개성",
-      "reading": "Gae-seong",
-      "meaning": "Ibu kota bersejarah Dinasti Koryo dengan situs warisan UNESCO",
-      "note": "Memiliki 12 komponen monumen peninggalan abad ke-10 sampai ke-14.",
+      "reading": "Gaeseong",
+      "meaning": "Kota lama pusat kekuasaan Dinasti Koryo",
+      "note": "Menjadi lokasi dua belas komponen warisan dunia UNESCO.",
       "chapter": "tempat",
-      "sourceId": "d2"
+      "sourceId": "d3"
+    },
+    {
+      "term": "Koryo",
+      "script": "고려",
+      "reading": "Goryeo",
+      "meaning": "Dinasti yang berkuasa di Semenanjung Korea 918-1392",
+      "note": "Pusat kekuasaannya berada di Kaesong.",
+      "chapter": "tempat",
+      "sourceId": "d3"
     },
     {
       "term": "Gerbang Namdae",
       "script": "남대문",
-      "reading": "Nam-dae-mun",
-      "meaning": "Gerbang selatan utama tembok dalam kota lama Kaesong",
-      "note": "Memadukan fondasi batu besar dengan atap kayu tradisional.",
+      "reading": "Namdaemun",
+      "meaning": "Gerbang utama sisi selatan Tembok Dalam Kaesong",
+      "note": "Menjadi salah satu komponen warisan dunia Kaesong.",
       "chapter": "tempat",
-      "sourceId": "d2"
+      "sourceId": "d3"
     },
     {
       "term": "Jembatan Sonjuk",
       "script": "선죽교",
-      "reading": "Seon-juk-gyo",
-      "meaning": "Jembatan batu zaman Koryo bersejarah di kota Kaesong",
-      "note": "Berkaitan erat dengan kisah pejabat Koryo Jong Mong Ju.",
+      "reading": "Seonjukgyo",
+      "meaning": "Jembatan tempat Jong Mong Ju dibunuh",
+      "note": "Dekat Monumen Phyochung di Kaesong.",
       "chapter": "tempat",
-      "sourceId": "d2"
+      "sourceId": "d3"
     },
     {
-      "term": "Dinasti Koryo",
-      "script": "고려",
-      "reading": "Go-ryeo",
-      "meaning": "Kerajaan Korea abad ke-10 hingga ke-14 asal nama Korea",
-      "note": "Beribu kota di Kaesong selama hampir lima abad.",
+      "term": "Jong Mong Ju",
+      "script": "정몽주",
+      "reading": "Jeong Mong-ju",
+      "meaning": "Pejabat Koryo yang wafat 1337-1392",
+      "note": "Pembunuhannya menandai runtuhnya Koryo.",
       "chapter": "tempat",
-      "sourceId": "d2"
+      "sourceId": "d3"
     },
     {
-      "term": "Raengmyon",
+      "term": "Manwoldae",
+      "script": "만월대",
+      "reading": "Manwoldae",
+      "meaning": "Situs istana Koryo di Kaesong",
+      "note": "Menjadi salah satu komponen arkeologi warisan Kaesong.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Chomsongdae",
+      "script": "첨성대",
+      "reading": "Cheomseongdae",
+      "meaning": "Observatorium astronomi dan meteorologi Koryo",
+      "note": "Sisanya berada di kawasan warisan Kaesong.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "raengmyon",
       "script": "랭면",
-      "reading": "Raeng-myeon",
-      "meaning": "Hidangan mi soba dingin berkaldu khas Pyongyang",
-      "note": "Diakui UNESCO sebagai Warisan Budaya Takbenda pada 2022.",
+      "reading": "raengmyeon",
+      "meaning": "Mi dingin berbahan soba",
+      "note": "Nama hidangan resmi UNESCO: Pyongyang Raengmyon.",
       "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Dongchimi",
-      "script": "동치미",
-      "reading": "Dong-chi-mi",
-      "meaning": "Kimchi lobak berkuah bening segar pelengkap kaldu raengmyon",
-      "note": "Memberi rasa asam segar alami pada mi dingin.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Mangkuk kuningan",
-      "script": "놋그릇",
-      "reading": "Not-geu-reut",
-      "meaning": "Wadah logam tradisional penahan dingin sajian raengmyon",
-      "note": "Dipakai pula untuk jamuan resmi keluarga.",
-      "chapter": "budaya",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Songgyungwan",
-      "script": "성균관",
-      "reading": "Seong-gyun-gwan",
-      "meaning": "Kompleks akademi Konfusianisme bersejarah di Kaesong",
-      "note": "Kini juga menjadi Museum Koryo.",
-      "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Annyeonghasimnikka",
-      "script": "안녕하십니까",
-      "reading": "An-nyeong-ha-sim-nik-ka",
-      "meaning": "Salam sangat formal dalam bahasa Korea",
-      "note": "Dipakai saat menyambut tamu dan pertemuan resmi.",
-      "chapter": "frasa",
-      "sourceId": "d1"
-    },
-    {
-      "term": "Gamsahamnida",
-      "script": "감사합니다",
-      "reading": "Gam-sa-ham-ni-da",
-      "meaning": "Ucapan terima kasih ragam formal bahasa Korea",
-      "note": "Bentuk sopan yang aman untuk semua situasi resmi.",
-      "chapter": "frasa",
       "sourceId": "d4"
     },
     {
-      "term": "Ondol",
-      "script": "온돌",
-      "reading": "On-dol",
-      "meaning": "Sistem pemanas lantai tradisional pada rumah Korea",
-      "note": "Membuat ruangan hangat saat musim dingin.",
+      "term": "Pyongyang Raengmyon",
+      "script": "평양랭면",
+      "reading": "Pyeongyang raengmyeon",
+      "meaning": "Hidangan mi dingin khas Pyongyang",
+      "note": "Masuk Representative List UNESCO pada 2022.",
       "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Jongwoldaeborum",
+      "script": "정월대보름",
+      "reading": "Jeongwoldaeboreum",
+      "meaning": "Hari raya musim dingin rakyat Korea",
+      "note": "Sehari sebelumnya keluarga berkumpul menikmati raengmyon.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "dongmu",
+      "script": "동무",
+      "reading": "dongmu",
+      "meaning": "Sebutan kawan yang dijunjung di Korea Utara",
+      "note": "Dipakai bersama sebutan jabatan seperti “판매원 동무”.",
+      "chapter": "frasa",
       "sourceId": "d2"
     },
     {
-      "term": "Won",
-      "script": "원",
-      "reading": "Won",
-      "meaning": "Satuan mata uang resmi Korea Utara berkode KPW",
-      "note": "Tercatat pada profil statistik UNdata.",
-      "chapter": "tempat",
-      "sourceId": "d5"
+      "term": "annyonghasimnikka",
+      "script": "안녕하십니까?",
+      "reading": "Annyeonghasimnikka?",
+      "meaning": "Sapaan hormat, halo",
+      "note": "Dipakai dalam suasana resmi dan kepada orang yang dihormati.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    },
+    {
+      "term": "eoseo osipsio",
+      "script": "어서 오십시오",
+      "reading": "Eoseo osipsio",
+      "meaning": "Selamat datang, silakan masuk",
+      "note": "Ucapan saat menyambut tamu.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    },
+    {
+      "term": "gomapseumnida",
+      "script": "고맙습니다",
+      "reading": "Gomapseumnida",
+      "meaning": "Terima kasih",
+      "note": "Dipakai setelah menerima bantuan.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    },
+    {
+      "term": "yeogiyo",
+      "script": "여기요",
+      "reading": "Yeogiyo",
+      "meaning": "Permisi, memanggil petugas",
+      "note": "Dipakai di rumah makan dan toko.",
+      "chapter": "frasa",
+      "sourceId": "d2"
     }
   ],
   "exercises": {
@@ -315,441 +399,302 @@
         "id": "PRK.listen.01",
         "script": "안녕하십니까?",
         "reading": "Annyeonghasimnikka?",
-        "meaning": "Halo dalam ragam formal",
-        "lang": "ko",
-        "prompt": "Manakah ungkapan untuk “Halo dalam ragam formal” (Menyambut tamu atau menyapa petugas dalam situasi resmi)?",
+        "meaning": "Halo (bentuk hormat)",
+        "lang": "ko-KR",
+        "prompt": "Sapaan mana yang dipakai dalam suasana resmi?",
         "options": [
-          {
-            "id": "a",
-            "text": "안녕하십니까?",
-            "reading": "Annyeonghasimnikka?"
-          },
-          {
-            "id": "b",
-            "text": "반갑습니다",
-            "reading": "Bangapseumnida"
-          },
-          {
-            "id": "c",
-            "text": "감사합니다",
-            "reading": "Gamsahamnida"
-          }
+          { "id": "a", "text": "안녕하십니까?", "reading": "Annyeonghasimnikka?" },
+          { "id": "b", "text": "여기요", "reading": "Yeogiyo" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Annyeonghasimnikka?” berarti “Halo dalam ragam formal” dan dipakai saat menyambut tamu atau menyapa petugas dalam situasi resmi.",
-        "sourceId": "d1"
+        "feedback": "안녕하십니까? adalah sapaan hormat untuk suasana resmi.",
+        "sourceId": "d2"
       },
       {
         "id": "PRK.listen.02",
-        "script": "반갑습니다",
-        "reading": "Bangapseumnida",
-        "meaning": "Senang bertemu Anda",
-        "lang": "ko",
-        "prompt": "Manakah ungkapan untuk “Senang bertemu Anda” (Diucapkan saat berkenalan pertama kali dalam pertemuan sopan)?",
+        "script": "어서 오십시오",
+        "reading": "Eoseo osipsio",
+        "meaning": "Selamat datang, silakan masuk",
+        "lang": "ko-KR",
+        "prompt": "Ungkapan mana untuk menyambut tamu?",
         "options": [
-          {
-            "id": "b",
-            "text": "감사합니다",
-            "reading": "Gamsahamnida"
-          },
-          {
-            "id": "c",
-            "text": "미안합니다",
-            "reading": "Mianhamnida"
-          },
-          {
-            "id": "a",
-            "text": "반갑습니다",
-            "reading": "Bangapseumnida"
-          }
+          { "id": "a", "text": "안녕히 가십시오", "reading": "Annyeonghi gasipsio" },
+          { "id": "b", "text": "어서 오십시오", "reading": "Eoseo osipsio" }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Bangapseumnida” berarti “Senang bertemu Anda” dan dipakai saat diucapkan saat berkenalan pertama kali dalam pertemuan sopan.",
-        "sourceId": "d4"
+        "correctId": "b",
+        "feedback": "어서 오십시오 dipakai saat menyambut tamu yang datang.",
+        "sourceId": "d2"
       },
       {
         "id": "PRK.listen.03",
-        "script": "감사합니다",
-        "reading": "Gamsahamnida",
-        "meaning": "Terima kasih (formal)",
-        "lang": "ko",
-        "prompt": "Manakah ungkapan untuk “Terima kasih (formal)” (Mengucapkan terima kasih setelah dibantu atau disuguhi hidangan)?",
+        "script": "안녕히 가십시오",
+        "reading": "Annyeonghi gasipsio",
+        "meaning": "Selamat jalan",
+        "lang": "ko-KR",
+        "prompt": "Ungkapan mana yang diucapkan saat tamu pulang?",
         "options": [
-          {
-            "id": "c",
-            "text": "어디입니까?",
-            "reading": "Eodiimnikka?"
-          },
-          {
-            "id": "a",
-            "text": "감사합니다",
-            "reading": "Gamsahamnida"
-          },
-          {
-            "id": "b",
-            "text": "미안합니다",
-            "reading": "Mianhamnida"
-          }
+          { "id": "a", "text": "안녕히 가십시오", "reading": "Annyeonghi gasipsio" },
+          { "id": "b", "text": "고맙습니다", "reading": "Gomapseumnida" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Gamsahamnida” berarti “Terima kasih (formal)” dan dipakai saat mengucapkan terima kasih setelah dibantu atau disuguhi hidangan.",
-        "sourceId": "d4"
+        "feedback": "안녕히 가십시오 berarti selamat jalan.",
+        "sourceId": "d2"
       },
       {
         "id": "PRK.listen.04",
-        "script": "미안합니다",
-        "reading": "Mianhamnida",
-        "meaning": "Maaf (formal)",
-        "lang": "ko",
-        "prompt": "Manakah ungkapan untuk “Maaf (formal)” (Meminta maaf secara sopan saat melakukan kekeliruan)?",
+        "script": "고맙습니다",
+        "reading": "Gomapseumnida",
+        "meaning": "Terima kasih",
+        "lang": "ko-KR",
+        "prompt": "Ungkapan mana yang berarti terima kasih?",
         "options": [
-          {
-            "id": "a",
-            "text": "미안합니다",
-            "reading": "Mianhamnida"
-          },
-          {
-            "id": "b",
-            "text": "어디입니까?",
-            "reading": "Eodiimnikka?"
-          },
-          {
-            "id": "c",
-            "text": "얼마입니까?",
-            "reading": "Eolmaimnikka?"
-          }
+          { "id": "a", "text": "미안합니다", "reading": "Mianhamnida" },
+          { "id": "b", "text": "고맙습니다", "reading": "Gomapseumnida" }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “Mianhamnida” berarti “Maaf (formal)” dan dipakai saat meminta maaf secara sopan saat melakukan kekeliruan.",
-        "sourceId": "d4"
+        "correctId": "b",
+        "feedback": "고맙습니다 berarti terima kasih.",
+        "sourceId": "d2"
       },
       {
         "id": "PRK.listen.05",
-        "script": "어디입니까?",
-        "reading": "Eodiimnikka?",
-        "meaning": "Di manakah tempatnya?",
-        "lang": "ko",
-        "prompt": "Manakah ungkapan untuk “Di manakah tempatnya?” (Menanyakan letak gerbang bersejarah atau ruang pamer)?",
+        "script": "미안합니다",
+        "reading": "Mianhamnida",
+        "meaning": "Maaf",
+        "lang": "ko-KR",
+        "prompt": "Ungkapan mana untuk meminta maaf?",
         "options": [
-          {
-            "id": "b",
-            "text": "얼마입니까?",
-            "reading": "Eolmaimnikka?"
-          },
-          {
-            "id": "c",
-            "text": "도와주십시오",
-            "reading": "Dowajusipsio"
-          },
-          {
-            "id": "a",
-            "text": "어디입니까?",
-            "reading": "Eodiimnikka?"
-          }
+          { "id": "a", "text": "미안합니다", "reading": "Mianhamnida" },
+          { "id": "b", "text": "반갑습니다", "reading": "Bangapseumnida" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Eodiimnikka?” berarti “Di manakah tempatnya?” dan dipakai saat menanyakan letak gerbang bersejarah atau ruang pamer.",
-        "sourceId": "d4"
+        "feedback": "미안합니다 dipakai untuk meminta maaf.",
+        "sourceId": "d2"
       },
       {
         "id": "PRK.listen.06",
-        "script": "얼마입니까?",
-        "reading": "Eolmaimnikka?",
-        "meaning": "Berapa harganya?",
-        "lang": "ko",
-        "prompt": "Manakah ungkapan untuk “Berapa harganya?” (Menanyakan harga hidangan atau buku panduan secara formal)?",
+        "script": "반갑습니다",
+        "reading": "Bangapseumnida",
+        "meaning": "Senang berjumpa",
+        "lang": "ko-KR",
+        "prompt": "Ungkapan mana yang diucapkan saat pertama berkenalan?",
         "options": [
-          {
-            "id": "c",
-            "text": "안녕히 계십시오",
-            "reading": "Annyeonghi gyesipsio"
-          },
-          {
-            "id": "a",
-            "text": "얼마입니까?",
-            "reading": "Eolmaimnikka?"
-          },
-          {
-            "id": "b",
-            "text": "도와주십시오",
-            "reading": "Dowajusipsio"
-          }
+          { "id": "a", "text": "잠간만 기다리십시오", "reading": "Jamganman gidarisipsio" },
+          { "id": "b", "text": "반갑습니다", "reading": "Bangapseumnida" }
+        ],
+        "correctId": "b",
+        "feedback": "초면입니다. 이렇게 만나서 반갑습니다.",
+        "sourceId": "d2"
+      },
+      {
+        "id": "PRK.listen.07",
+        "script": "여기요",
+        "reading": "Yeogiyo",
+        "meaning": "Permisi (memanggil petugas)",
+        "lang": "ko-KR",
+        "prompt": "Ungkapan mana untuk memanggil pelayan di rumah makan?",
+        "options": [
+          { "id": "a", "text": "여기요", "reading": "Yeogiyo" },
+          { "id": "b", "text": "안녕히 계십시오", "reading": "Annyeonghi gyesipsio" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “Eolmaimnikka?” berarti “Berapa harganya?” dan dipakai saat menanyakan harga hidangan atau buku panduan secara formal.",
-        "sourceId": "d4"
+        "feedback": "여기요 dipakai memanggil petugas.",
+        "sourceId": "d2"
+      },
+      {
+        "id": "PRK.listen.08",
+        "script": "잠간만 기다리십시오",
+        "reading": "Jamganman gidarisipsio",
+        "meaning": "Tunggu sebentar",
+        "lang": "ko-KR",
+        "prompt": "Kalimat mana yang berarti tunggu sebentar?",
+        "options": [
+          { "id": "a", "text": "고맙습니다", "reading": "Gomapseumnida" },
+          { "id": "b", "text": "잠간만 기다리십시오", "reading": "Jamganman gidarisipsio" }
+        ],
+        "correctId": "b",
+        "feedback": "잠간만 기다리십시오 berarti tunggu sebentar.",
+        "sourceId": "d2"
+      },
+      {
+        "id": "PRK.listen.09",
+        "script": "평양랭면 두 사람분 신청합니다",
+        "reading": "Pyeongyang raengmyeon du saram-bun sincheonghamnida",
+        "meaning": "Saya pesan dua porsi naengmyeon Pyongyang",
+        "lang": "ko-KR",
+        "prompt": "Kalimat mana untuk memesan dua porsi mi dingin?",
+        "options": [
+          { "id": "a", "text": "평양랭면 두 사람분 신청합니다", "reading": "Pyeongyang raengmyeon du saram-bun sincheonghamnida" },
+          { "id": "b", "text": "미안합니다", "reading": "Mianhamnida" }
+        ],
+        "correctId": "a",
+        "feedback": "Kalimat itu memesan dua porsi naengmyeon Pyongyang.",
+        "sourceId": "d2"
+      },
+      {
+        "id": "PRK.listen.10",
+        "script": "안녕히 계십시오",
+        "reading": "Annyeonghi gyesipsio",
+        "meaning": "Selamat tinggal (yang tetap di tempat)",
+        "lang": "ko-KR",
+        "prompt": "Ungkapan mana yang diucapkan saat kita yang pergi?",
+        "options": [
+          { "id": "a", "text": "안녕히 가십시오", "reading": "Annyeonghi gasipsio" },
+          { "id": "b", "text": "안녕히 계십시오", "reading": "Annyeonghi gyesipsio" }
+        ],
+        "correctId": "b",
+        "feedback": "안녕히 계십시오 diucapkan saat kita meninggalkan orang lain.",
+        "sourceId": "d2"
       }
     ],
     "build": [
       {
         "id": "PRK.build.01",
-        "meaning": "Halo, senang bertemu Anda",
-        "speakText": "안녕하십니까? 반갑습니다",
+        "meaning": "Selamat datang, silakan masuk.",
+        "speakText": "어서 오십시오.",
         "speakLang": "ko-KR",
-        "answerOrder": [
-          "안녕하십니까?",
-          "만나서",
-          "반갑습니다"
-        ],
+        "answerOrder": ["어서", "오십시오", "."],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "반갑습니다",
-            "gloss": "senang bertemu"
-          },
-          {
-            "id": "t2",
-            "text": "안녕하십니까?",
-            "gloss": "Halo (formal)"
-          },
-          {
-            "id": "t3",
-            "text": "만나서",
-            "gloss": "bertemu"
-          }
+          { "id": "PRK.build.01.t1", "text": "오십시오", "gloss": "silakan datang" },
+          { "id": "PRK.build.01.t2", "text": ".", "gloss": "titik akhir" },
+          { "id": "PRK.build.01.t3", "text": "어서", "gloss": "silakan" }
         ]
       },
       {
         "id": "PRK.build.02",
-        "meaning": "Gerbang Namdae di manakah?",
-        "speakText": "남대문이 어디입니까?",
+        "meaning": "Terima kasih banyak.",
+        "speakText": "정말 고맙습니다.",
         "speakLang": "ko-KR",
-        "answerOrder": [
-          "남대문이",
-          "어디",
-          "입니까?"
-        ],
+        "answerOrder": ["정말", "고맙습니다", "."],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "어디",
-            "gloss": "di mana"
-          },
-          {
-            "id": "t2",
-            "text": "입니까?",
-            "gloss": "(formal tanya)"
-          },
-          {
-            "id": "t3",
-            "text": "남대문이",
-            "gloss": "Gerbang Namdae"
-          }
+          { "id": "PRK.build.02.t1", "text": "고맙습니다", "gloss": "terima kasih" },
+          { "id": "PRK.build.02.t2", "text": "정말", "gloss": "sungguh" },
+          { "id": "PRK.build.02.t3", "text": ".", "gloss": "titik akhir" }
         ]
       },
       {
         "id": "PRK.build.03",
-        "meaning": "Terima kasih, selamat tinggal",
-        "speakText": "감사합니다, 안녕히 계십시오",
+        "meaning": "Maaf, saya pergi lebih dulu.",
+        "speakText": "먼저 떠나 미안합니다.",
         "speakLang": "ko-KR",
-        "answerOrder": [
-          "감사합니다,",
-          "안녕히",
-          "계십시오"
-        ],
+        "answerOrder": ["먼저", "떠나", "미안합니다."],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "계십시오",
-            "gloss": "tinggallah dengan baik"
-          },
-          {
-            "id": "t2",
-            "text": "감사합니다,",
-            "gloss": "Terima kasih,"
-          },
-          {
-            "id": "t3",
-            "text": "안녕히",
-            "gloss": "dengan damai"
-          }
+          { "id": "PRK.build.03.t1", "text": "떠나", "gloss": "pergi" },
+          { "id": "PRK.build.03.t2", "text": "미안합니다.", "gloss": "maaf" },
+          { "id": "PRK.build.03.t3", "text": "먼저", "gloss": "lebih dulu" }
+        ]
+      },
+      {
+        "id": "PRK.build.04",
+        "meaning": "Saya pesan dua porsi naengmyeon Pyongyang.",
+        "speakText": "평양랭면 두 사람분 신청합니다.",
+        "speakLang": "ko-KR",
+        "answerOrder": ["평양랭면", "두 사람분", "신청합니다."],
+        "tiles": [
+          { "id": "PRK.build.04.t1", "text": "두 사람분", "gloss": "dua porsi" },
+          { "id": "PRK.build.04.t2", "text": "신청합니다.", "gloss": "saya pesan" },
+          { "id": "PRK.build.04.t3", "text": "평양랭면", "gloss": "naengmyeon Pyongyang" }
         ]
       }
     ],
     "dialogue": [
       {
         "id": "PRK.dlg.01",
-        "setting": "Pelataran Gerbang Namdae, Kaesong",
-        "npcName": "Pemandu Situs Kaesong",
-        "lead": "Sapa pemandu di situs warisan Kaesong dan tanyakan arah ke Jembatan Sonjuk.",
+        "setting": "Rumah makan mi dingin di Pyongyang",
+        "npcName": "Pelayan Rumah Makan",
+        "lead": "Sapa pelayan, pesan dua porsi naengmyeon, lalu berterima kasih.",
         "turns": [
           {
-            "npcLine": "Annyeonghasimnikka! Selamat datang di kota bersejarah Kaesong.",
-            "hint": "Balas salam dalam ragam formal Korea.",
+            "npcLine": "어서 오십시오. 몇 분이십니까?",
+            "hint": "Balas sapaan hormat.",
             "choices": [
-              {
-                "label": "Membungkuk ringan dan berkata “Annyeonghasimnikka! Bangapseumnida.”",
-                "correct": true,
-                "npcReply": "Bangapseumnida! Mari kita mulai dari Gerbang Namdae peninggalan Dinasti Koryo."
-              },
-              {
-                "label": "Berteriak santai tanpa salam formal.",
-                "correct": false,
-                "npcReply": "Dalam pertemuan resmi, gunakan salam formal “Annyeonghasimnikka?”."
-              }
+              { "label": "“안녕하십니까?”", "correct": true, "npcReply": "안녕하십니까? 두 분이시군요." },
+              { "label": "“고맙습니다.”", "correct": false, "npcReply": "Balas sapaan dengan “Annyeonghasimnikka?”" }
             ]
           },
           {
-            "npcLine": "Setelah Gerbang Namdae, kita bisa melihat situs batu Jembatan Sonjuk.",
-            "hint": "Tanyakan lokasi situs dengan frasa formal.",
+            "npcLine": "무엇을 드시겠습니까?",
+            "hint": "Pesan dua porsi naengmyeon.",
             "choices": [
-              {
-                "label": "“Jembatan Sonjuk eodiimnikka?”",
-                "correct": true,
-                "npcReply": "Berada tidak jauh di sisi timur pusat kota lama, dekat monumen prasasti."
-              },
-              {
-                "label": "“Eolmaimnikka?”",
-                "correct": false,
-                "npcReply": "“Eolmaimnikka?” menanyakan harga; gunakan “Eodiimnikka?” untuk lokasi."
-              }
+              { "label": "“평양랭면 두 사람분 신청합니다.”", "correct": true, "npcReply": "네, 평양랭면 두 사람분 준비하겠습니다." },
+              { "label": "“여기요.”", "correct": false, "npcReply": "Sebut pesananmu: “Pyeongyang raengmyeon du saram-bun sincheonghamnida.”" }
             ]
           },
           {
-            "npcLine": "Ini brosur penjelasan dua belas situs warisan Kaesong.",
-            "hint": "Terima dengan kedua tangan dan ucapkan terima kasih.",
+            "npcLine": "잠시만 기다려 주십시오.",
+            "hint": "Jawab persetujuan atau terima kasih dengan sopan.",
             "choices": [
-              {
-                "label": "Terima brosur dengan kedua tangan dan ucapkan “Gamsahamnida!”",
-                "correct": true,
-                "npcReply": "Semoga catatan sejarah Koryo ini bermanfaat."
-              },
-              {
-                "label": "Ambil cepat dengan satu tangan tanpa ucapan.",
-                "correct": false,
-                "npcReply": "Menerima dengan kedua tangan dan berkata “Gamsahamnida” menunjukkan hormat."
-              }
+              { "label": "“고맙습니다. 잠간만 기다리십시오.”", "correct": true, "npcReply": "네, 곧 가져다 드리겠습니다." },
+              { "label": "“미안합니다.”", "correct": false, "npcReply": "Ucapkan “Gomapseumnida” setelah memesan." }
             ]
           }
         ]
       },
       {
         "id": "PRK.dlg.02",
-        "setting": "Rumah makan tradisional penyaji raengmyon",
-        "npcName": "Juru Saji Raengmyon",
-        "lead": "Kenali cara sopan menikmati semangkuk raengmyon dingin khas Pyongyang.",
+        "setting": "Kawasan Monumen Bersejarah Kaesong",
+        "npcName": "Pemandu Situs Kaesong",
+        "lead": "Sapa pemandu, tanyakan Gerbang Namdae, lalu berterima kasih.",
         "turns": [
           {
-            "npcLine": "Annyeonghasimnikka! Semangkuk Pyongyang raengmyon dalam mangkuk kuningan siap disajikan.",
-            "hint": "Ucapkan terima kasih dengan formal.",
+            "npcLine": "어서 오십시오. 반갑습니다.",
+            "hint": "Balas sapaan dan ungkapkan senang berjumpa.",
             "choices": [
-              {
-                "label": "“Gamsahamnida! Aromanya segar sekali.”",
-                "correct": true,
-                "npcReply": "Kaldunya memadukan kaldu daging dingin dan dongchimi lobak."
-              },
-              {
-                "label": "“Mianhamnida.”",
-                "correct": false,
-                "npcReply": "“Mianhamnida” berarti maaf; ucapkan “Gamsahamnida” saat disuguhi."
-              }
+              { "label": "“초면입니다. 반갑습니다.”", "correct": true, "npcReply": "어서 오십시오. 같이 둘러보시지요." },
+              { "label": "“안녕히 가십시오.”", "correct": false, "npcReply": "Balas dengan “Bangapseumnida.”" }
             ]
           },
           {
-            "npcLine": "Silakan cicipi mi sobanya bersama potongan pir dan cuka secukupnya.",
-            "hint": "Perhatikan etika makan mangkuk dan sumpit.",
+            "npcLine": "무엇을 먼저 보시겠습니까?",
+            "hint": "Minta petugas menunjukkan Gerbang Namdae dengan sopan.",
             "choices": [
-              {
-                "label": "Biarkan mangkuk kuningan di atas meja, gunakan sumpit untuk mi dan sendok untuk kuah.",
-                "correct": true,
-                "npcReply": "Tepat sekali! Itu cara tradisional menikmati raengmyon."
-              },
-              {
-                "label": "Angkat mangkuk tinggi-tinggi lalu tancapkan sumpit di tengah mi.",
-                "correct": false,
-                "npcReply": "Jangan menancapkan sumpit tegak lurus di mangkuk dan biarkan mangkuk tetap di meja."
-              }
+              { "label": "“남대문을 보여줄 수 없습니까?”", "correct": true, "npcReply": "네, 이쪽으로 오십시오." },
+              { "label": "“미안합니다.”", "correct": false, "npcReply": "Ajukan permintaan dengan sopan, misalnya “보여줄 수 없습니까?”" }
             ]
           },
           {
-            "npcLine": "Terima kasih sudah berkunjung hari ini.",
-            "hint": "Ucapkan salam perpisahan kepada tuan rumah yang tinggal.",
+            "npcLine": "사진을 찍으시겠습니까?",
+            "hint": "Minta izin sebelum memotret, lalu ucapkan terima kasih.",
             "choices": [
-              {
-                "label": "“Gamsahamnida! Annyeonghi gyesipsio!”",
-                "correct": true,
-                "npcReply": "Selamat jalan, semoga perjalananmu lancar!"
-              },
-              {
-                "label": "“Dowajusipsio!”",
-                "correct": false,
-                "npcReply": "Gunakan “Annyeonghi gyesipsio” saat berpamitan kepada tuan rumah."
-              }
+              { "label": "“네, 고맙습니다. 먼저 여쭈어 봅니다.”", "correct": true, "npcReply": "천천히 찍으십시오." },
+              { "label": "“안녕히 계십시오.”", "correct": false, "npcReply": "Minta izin dulu, lalu ucapkan “Gomapseumnida”." }
             ]
           }
         ]
       }
     ],
     "route": {
-      "checkpoints": [
-        "Gerbang Namdae",
-        "Jembatan Sonjuk",
-        "Museum Koryo (Songgyungwan)",
-        "Rumah Makan Raengmyon"
-      ],
+      "checkpoints": ["Kota Kaesong", "Gerbang Namdae", "Jembatan Sonjuk"],
       "steps": [
         {
           "id": "PRK.route.01",
-          "prompt": "Pos 1 · Kamu berdiri di depan Gerbang Namdae di Kaesong. Dinasti mana yang membangun kota lama ini sebagai ibu kotanya?",
+          "prompt": "Pos 1 · Nara tiba di Kota Kaesong. Apa langkah pertama yang sopan kepada pemandu?",
           "choices": [
-            {
-              "label": "Dinasti Koryo dari abad ke-10 hingga ke-14.",
-              "correct": true,
-              "reply": "Tepat! Dua belas situs warisan Kaesong merekam era Dinasti Koryo."
-            },
-            {
-              "label": "Kerajaan modern abad ke-20.",
-              "correct": false,
-              "reply": "Kaesong merupakan ibu kota bersejarah Dinasti Koryo."
-            }
+            { "label": "Menyapa dengan “안녕하십니까?”", "correct": true, "reply": "Pemandu membalas sapaan dan mengajak masuk." },
+            { "label": "Langsung berjalan tanpa menyapa.", "correct": false, "reply": "Sapa pemandu dulu dengan “Annyeonghasimnikka?”" }
           ]
         },
         {
           "id": "PRK.route.02",
-          "prompt": "Pos 2 · Kamu melanjutkan langkah ke Jembatan Sonjuk dan akademi Songgyungwan. Bagaimana sikap sopan saat menyapa pemandu situs?",
+          "prompt": "Pos 2 · Di depan Gerbang Namdae, Nara ingin bertanya. Apa yang benar?",
           "choices": [
-            {
-              "label": "Membungkuk ringan dan mengucapkan “Annyeonghasimnikka?”.",
-              "correct": true,
-              "reply": "Benar! Ragam formal menunjukkan kesantunan yang dihargai."
-            },
-            {
-              "label": "Berpose sembarangan di atas prasasti kuno.",
-              "correct": false,
-              "reply": "Hormati situs warisan dan ikuti aturan konservasi setempat."
-            }
+            { "label": "Meminta pemandu menjelaskan dengan sopan.", "correct": true, "reply": "Pemandu menjelaskan Gerbang Namdae sebagai gerbang utama Tembok Dalam." },
+            { "label": "Masuk ke komponen warisan tanpa izin.", "correct": false, "reply": "Ikuti jalur kunjungan dan minta izin pengelola." }
           ]
         },
         {
           "id": "PRK.route.03",
-          "prompt": "Pos 3 · Usai tur, kamu mencicipi hidangan Pyongyang raengmyon. Bahan utama mi tradisional ini terbuat dari apa?",
+          "prompt": "Pos 3 · Nara tiba di Jembatan Sonjuk. Bagaimana sikap yang tepat?",
           "choices": [
-            {
-              "label": "Tepung soba (buckwheat) yang disajikan dingin dalam mangkuk kuningan.",
-              "correct": true,
-              "reply": "Benar! Tradisi ini diakui UNESCO sebagai Warisan Budaya Takbenda 2022."
-            },
-            {
-              "label": "Roti gandum panggang kering tanpa kuah.",
-              "correct": false,
-              "reply": "Raengmyon adalah mi soba dingin berkaldu daging atau dongchimi."
-            }
+            { "label": "Mengamati dengan tenang dan tidak menyentuh peninggalan.", "correct": true, "reply": "Nara mencatat kisah Jong Mong Ju dari papan informasi." },
+            { "label": "Mengukir nama di batu jembatan.", "correct": false, "reply": "Jaga peninggalan tetap utuh dan amati dari jalur." }
           ]
         },
         {
           "id": "PRK.route.04",
-          "prompt": "Pos 4 · Sebelum berpamitan dari tuan rumah, kalimat penutup apa yang tepat?",
+          "prompt": "Pos 4 · Nara ingin memotret pemandu dan gerbang. Apa yang harus dilakukan?",
           "choices": [
-            {
-              "label": "“Gamsahamnida, annyeonghi gyesipsio!”",
-              "correct": true,
-              "reply": "Sempurna! Ekspedisi Kaesong dan Pyongyang tuntas untuk paspor."
-            },
-            {
-              "label": "“Eolmaimnikka?”",
-              "correct": false,
-              "reply": "Ucapkan “Gamsahamnida” dan “Annyeonghi gyesipsio” saat berpamitan."
-            }
+            { "label": "Meminta izin lebih dulu, lalu berterima kasih.", "correct": true, "reply": "Nara mendapat cap paspor Kaesong." },
+            { "label": "Memotret dari dekat tanpa berkata apa-apa.", "correct": false, "reply": "Minta izin dulu dan ucapkan “Gomapseumnida”." }
           ]
         }
       ]
@@ -757,166 +702,36 @@
     "stamp": {
       "script": "조선",
       "title": "Korea Utara",
-      "city": "Kaesong & Pyongyang",
+      "city": "Kaesong",
       "badge": "Korea Utara · Kaesong"
     }
   },
   "review": {
     "items": [
-      {
-        "itemId": "PRK.rev.01",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "PRK-ko-01"
-      },
-      {
-        "itemId": "PRK.rev.02",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "PRK-ko-02"
-      },
-      {
-        "itemId": "PRK.rev.03",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "PRK-ko-03"
-      },
-      {
-        "itemId": "PRK.rev.04",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "PRK-ko-04"
-      },
-      {
-        "itemId": "PRK.rev.05",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "PRK-ko-05"
-      },
-      {
-        "itemId": "PRK.rev.06",
-        "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "PRK-ko-06"
-      },
-      {
-        "itemId": "PRK.rev.07",
-        "skill": "recall",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "PRK-ko-07"
-      },
-      {
-        "itemId": "PRK.rev.08",
-        "skill": "production",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "PRK-ko-08"
-      },
-      {
-        "itemId": "PRK.rev.09",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "PRK-ko-01"
-      },
-      {
-        "itemId": "PRK.rev.10",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "PRK-ko-02"
-      },
-      {
-        "itemId": "PRK.rev.11",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Kaesong"
-      },
-      {
-        "itemId": "PRK.rev.12",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Gerbang Namdae"
-      },
-      {
-        "itemId": "PRK.rev.13",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Jembatan Sonjuk"
-      },
-      {
-        "itemId": "PRK.rev.14",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Dinasti Koryo"
-      },
-      {
-        "itemId": "PRK.rev.15",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Raengmyon"
-      },
-      {
-        "itemId": "PRK.rev.16",
-        "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Dongchimi"
-      },
-      {
-        "itemId": "PRK.rev.17",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Mangkuk kuningan"
-      },
-      {
-        "itemId": "PRK.rev.18",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "tempat",
-        "refId": "Songgyungwan"
-      },
-      {
-        "itemId": "PRK.rev.19",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "Annyeonghasimnikka"
-      },
-      {
-        "itemId": "PRK.rev.20",
-        "skill": "recall",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "Gamsahamnida"
-      },
-      {
-        "itemId": "PRK.rev.21",
-        "skill": "production",
-        "difficulty": 3,
-        "chapter": "budaya",
-        "refId": "Ondol"
-      },
-      {
-        "itemId": "PRK.rev.22",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "tempat",
-        "refId": "Won"
-      }
+      { "itemId": "PRK.rev.01", "skill": "recall", "difficulty": 1, "chapter": "tempat", "refId": "Kaesong" },
+      { "itemId": "PRK.rev.02", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Koryo" },
+      { "itemId": "PRK.rev.03", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "Gerbang Namdae" },
+      { "itemId": "PRK.rev.04", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Jembatan Sonjuk" },
+      { "itemId": "PRK.rev.05", "skill": "recognition", "difficulty": 1, "chapter": "tempat", "refId": "Jong Mong Ju" },
+      { "itemId": "PRK.rev.06", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "Manwoldae" },
+      { "itemId": "PRK.rev.07", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Chomsongdae" },
+      { "itemId": "PRK.rev.08", "skill": "recall", "difficulty": 1, "chapter": "budaya", "refId": "raengmyon" },
+      { "itemId": "PRK.rev.09", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "Pyongyang Raengmyon" },
+      { "itemId": "PRK.rev.10", "skill": "recall", "difficulty": 2, "chapter": "budaya", "refId": "Jongwoldaeborum" },
+      { "itemId": "PRK.rev.11", "skill": "production", "difficulty": 3, "chapter": "budaya", "refId": "budaya" },
+      { "itemId": "PRK.rev.12", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "PRK-ko-01" },
+      { "itemId": "PRK.rev.13", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "PRK-ko-02" },
+      { "itemId": "PRK.rev.14", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "PRK-ko-03" },
+      { "itemId": "PRK.rev.15", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "PRK-ko-05" },
+      { "itemId": "PRK.rev.16", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "PRK-ko-06" },
+      { "itemId": "PRK.rev.17", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "PRK-ko-07" },
+      { "itemId": "PRK.rev.18", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "PRK-ko-08" },
+      { "itemId": "PRK.rev.19", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "PRK-ko-09" },
+      { "itemId": "PRK.rev.20", "skill": "production", "difficulty": 3, "chapter": "frasa", "refId": "PRK-ko-10" },
+      { "itemId": "PRK.rev.21", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "PRK-ko-11" },
+      { "itemId": "PRK.rev.22", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "PRK-ko-04" },
+      { "itemId": "PRK.rev.23", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "dongmu" },
+      { "itemId": "PRK.rev.24", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "yeogiyo" }
     ]
   }
 }

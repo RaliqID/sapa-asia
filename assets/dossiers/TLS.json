@@ -5,44 +5,65 @@
   "sources": [
     {
       "id": "d1",
-      "name": "Embassy of the Philippines in Dili — Tetun Bulletin",
-      "url": "https://dilipe.dfa.gov.ph/images/2017/EmbNews/Jan/30/NLJan-Jun2016.pdf#page=29",
+      "name": "UNTAET — Language (Tetun phrase list)",
+      "url": "https://www.unmissions.org/sites/default/files/past/etimor/untaetPU/LanguageE.pdf",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
       "id": "d2",
-      "name": "UNESCO ICH — Tais Traditional Textile",
-      "url": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688",
+      "name": "Peace Corps East Timor — Tetun Language Course (3rd ed., 2015)",
+      "url": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Tetun/Peace%2520Corps%2520Tetun.pdf",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
       "id": "d3",
-      "name": "Ministry of Tourism Timor-Leste — Cristo Rei",
+      "name": "Cultural Atlas — East Timorese Culture: Etiquette",
+      "url": "https://theculturalatlas.org/east-timorese-culture/east-timorese-culture-etiquette",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Timor-Leste Tourism — Cristo Rei",
       "url": "https://timorleste.tl/destinations/cristo-rei",
       "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
-      "id": "d4",
-      "name": "Government of Timor-Leste",
-      "url": "https://timor-leste.gov.tl/?lang=en&p=547",
-      "kind": "institutional",
-      "accessedAt": "2026-12-25"
-    },
-    {
       "id": "d5",
-      "name": "Wikivoyage — Tetum Phrasebook",
-      "url": "https://en.wikivoyage.org/wiki/Tetum_phrasebook",
-      "kind": "reference",
+      "name": "Timor-Leste Tourism — Local Markets",
+      "url": "https://timorleste.tl/experiences/local-markets/",
+      "kind": "institutional",
       "accessedAt": "2026-12-25"
     },
     {
       "id": "d6",
-      "name": "ASEAN — Timor-Leste Profile",
-      "url": "https://asean.org/timor-leste/",
+      "name": "UNESCO Intangible Cultural Heritage — Tais, traditional textile",
+      "url": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688",
       "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "Smartraveller (DFAT Australia) — Timor-Leste",
+      "url": "https://www.smartraveller.gov.au/destinations/asia/timor-leste",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d8",
+      "name": "Cultural Atlas — East Timorese Culture: Do's and Don'ts",
+      "url": "https://theculturalatlas.org/east-timorese-culture/east-timorese-culture-do-s-and-dont-s",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d9",
+      "name": "Cultural Atlas — East Timorese Culture: Religion",
+      "url": "https://theculturalatlas.org/east-timorese-culture/east-timorese-culture-religion",
+      "kind": "reference",
       "accessedAt": "2026-12-25"
     }
   ],
@@ -50,263 +71,360 @@
     {
       "id": "TLS-tet-01",
       "script": "Bondia",
-      "reading": "bon-di-a",
+      "reading": "bondia",
       "meaning": "Selamat pagi",
-      "useWhen": "Menyapa warga atau penjual di Pasar Tais pada pagi hari.",
+      "useWhen": "Menyapa penjual atau warga pada pagi hari sebelum pukul 11.30.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "bondia good morning (until about 11.30am)"
+    },
+    {
+      "id": "TLS-tet-02",
+      "script": "Botardi",
+      "reading": "botardi",
+      "meaning": "Selamat siang, selamat sore",
+      "useWhen": "Menyapa warga setelah tengah hari sampai matahari terbenam.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "botardi good afternoon (until sunset)"
+    },
+    {
+      "id": "TLS-tet-03",
+      "script": "Bonoiti",
+      "reading": "bonoiti",
+      "meaning": "Selamat malam",
+      "useWhen": "Menyapa warga atau petugas pada malam hari.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "bonoiti good evening, good night"
+    },
+    {
+      "id": "TLS-tet-04",
+      "script": "Di'ak ka lae?",
+      "reading": "Di'ak ka lae?",
+      "meaning": "Apa kabar?",
+      "useWhen": "Menanyakan kabar setelah bertukar salam.",
       "lang": "tet",
       "readingLang": "tet-Latn",
       "register": "netral",
       "category": "sapaan",
       "sourceId": "d1",
-      "sourceQuote": "Bondia = Good morning."
+      "sourceQuote": "Di'ak ka lae? Di'ak, obrigadu(a)"
     },
     {
-      "id": "TLS-tet-02",
-      "script": "Di'ak ka lae?",
-      "reading": "di-ak ka la-e",
-      "meaning": "Apa kabar?",
-      "useWhen": "Menanyakan kabar setelah menyapa dengan Bondia.",
-      "lang": "tet",
-      "readingLang": "tet-Latn",
-      "register": "netral",
-      "category": "sapaan",
-      "sourceId": "d5",
-      "sourceQuote": "How are you?: Di'ak ka lae?"
-    },
-    {
-      "id": "TLS-tet-03",
-      "script": "Obrigadu / Obrigada",
-      "reading": "o-bri-ga-du / o-bri-ga-da",
-      "meaning": "Terima kasih",
-      "useWhen": "Berterima kasih (Obrigadu untuk pria, Obrigada untuk wanita).",
+      "id": "TLS-tet-05",
+      "script": "Obrigadu(a) barak",
+      "reading": "Obrigadu barak",
+      "meaning": "Terima kasih banyak",
+      "useWhen": "Setelah dibantu atau menerima pemberian.",
       "lang": "tet",
       "readingLang": "tet-Latn",
       "register": "sopan",
       "category": "terima-kasih",
-      "sourceId": "d5",
-      "sourceQuote": "Thank you: Obrigadu (male) / Obrigada (female)."
+      "sourceId": "d1",
+      "sourceQuote": "Obrigadu(a) barak"
     },
     {
-      "id": "TLS-tet-04",
+      "id": "TLS-tet-06",
       "script": "Deskulpa",
-      "reading": "des-kul-pa",
-      "meaning": "Permisi atau maaf",
-      "useWhen": "Meminta perhatian sebelum bertanya atau meminta maaf.",
+      "reading": "Deskulpa",
+      "meaning": "Maaf",
+      "useWhen": "Saat meminta maaf atau mengakui kesalahan kecil.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Deskulpa"
+    },
+    {
+      "id": "TLS-tet-07",
+      "script": "Ho lisensa",
+      "reading": "Ho lisensa",
+      "meaning": "Permisi, minta izin",
+      "useWhen": "Saat minta izin lewat atau menyela pembicaraan.",
       "lang": "tet",
       "readingLang": "tet-Latn",
       "register": "sopan",
       "category": "maaf",
-      "sourceId": "d5",
-      "sourceQuote": "Excuse me / Sorry: Deskulpa."
+      "sourceId": "d1",
+      "sourceQuote": "Ho lisensa or Konlisensa"
     },
     {
-      "id": "TLS-tet-05",
-      "script": "Merkadu iha ne'ebé?",
-      "reading": "mer-ka-du i-ha ne-e-be",
-      "meaning": "Di mana pasar?",
-      "useWhen": "Menanyakan arah menuju Pasar Tais atau pasar tradisional.",
+      "id": "TLS-tet-08",
+      "script": "Favór ida",
+      "reading": "Favór ida",
+      "meaning": "Tolong, silakan",
+      "useWhen": "Menambahkan permintaan agar terdengar sopan.",
       "lang": "tet",
       "readingLang": "tet-Latn",
-      "register": "netral",
-      "category": "arah",
-      "sourceId": "d5",
-      "sourceQuote": "Where is the market?: Merkadu iha ne'ebé?"
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "Favór ida"
     },
     {
-      "id": "TLS-tet-06",
-      "script": "Ida-ne'e hira?",
-      "reading": "i-da ne-e hi-ra",
-      "meaning": "Berapa harga ini?",
-      "useWhen": "Menanyakan harga kain tais di kios Pasar Tais, Dili.",
+      "id": "TLS-tet-09",
+      "script": "Ne'e folin hira?",
+      "reading": "Ne'e folin hira?",
+      "meaning": "Berapa harganya?",
+      "useWhen": "Menanyakan harga kain atau barang di pasar.",
       "lang": "tet",
       "readingLang": "tet-Latn",
       "register": "netral",
       "category": "harga",
-      "sourceId": "d5",
-      "sourceQuote": "How much is this?: Ida-ne'e hira?"
+      "sourceId": "d1",
+      "sourceQuote": "Ne'e folin hira?"
     },
     {
-      "id": "TLS-tet-07",
-      "script": "Ajuda ha'u!",
-      "reading": "a-ju-da ha-u",
-      "meaning": "Tolong bantu saya!",
-      "useWhen": "Meminta pertolongan segera dalam keadaan darurat.",
+      "id": "TLS-tet-10",
+      "script": "Ita hela iha ne'ebé?",
+      "reading": "Ita hela iha ne'ebé?",
+      "meaning": "Anda tinggal di mana?",
+      "useWhen": "Menanyakan alamat atau asal seseorang.",
       "lang": "tet",
       "readingLang": "tet-Latn",
-      "register": "netral",
-      "category": "darurat",
-      "sourceId": "d5",
-      "sourceQuote": "Help me!: Ajuda ha'u!"
+      "register": "sopan",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Ita hela iha ne'ebé?"
     },
     {
-      "id": "TLS-tet-08",
-      "script": "Adeus",
-      "reading": "a-de-us",
-      "meaning": "Sampai jumpa",
-      "useWhen": "Berpamitan hangat setelah selesai berbelanja atau berkunjung.",
+      "id": "TLS-tet-11",
+      "script": "Kiik",
+      "reading": "kiik",
+      "meaning": "Kecil",
+      "useWhen": "Menyebut ukuran kecil atau porsi sedikit.",
       "lang": "tet",
       "readingLang": "tet-Latn",
       "register": "netral",
       "category": "kecil",
-      "sourceId": "d5",
-      "sourceQuote": "Goodbye: Adeus."
+      "sourceId": "d2",
+      "sourceQuote": "kiik small"
+    },
+    {
+      "id": "TLS-tet-12",
+      "script": "Adeus",
+      "reading": "adeus",
+      "meaning": "Selamat tinggal",
+      "useWhen": "Berpamitan saat hendak pulang.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "adeus goodbye"
     }
   ],
   "etiquette": [
     {
-      "id": "TLS-etq-01",
-      "situation": "Menyapa tetua atau warga yang baru dikenal",
-      "do": "Buka dengan “Bondia” atau “Botarde” dan jabat tangan ringan sambil tersenyum.",
-      "dont": "Langsung melontarkan pertanyaan atau menawar harga tanpa memberi salam.",
-      "category": "sapaan",
-      "sourceId": "d1",
-      "sourceQuote": "Warm greetings such as Bondia are customary before starting any conversation."
-    },
-    {
-      "id": "TLS-etq-02",
-      "situation": "Berbelanja kain tenun di Pasar Tais",
-      "do": "Hargai waktu pengerjaan penenun dan tawar secara wajar dengan senyum.",
-      "dont": "Menekan harga kain tenun tangan secara kasar seolah barang pabrik.",
-      "category": "uang-tawar",
-      "sourceId": "d2",
-      "sourceQuote": "Handwoven tais represents skilled heritage work by Timorese women weavers."
-    },
-    {
-      "id": "TLS-etq-03",
-      "situation": "Memotret penenun atau kegiatan warga di Dili",
-      "do": "Minta izin secara lisan sebelum mengarahkan kamera ke wajah warga atau anak-anak.",
-      "dont": "Memotret dari jarak dekat tanpa persetujuan pemilik kios.",
-      "category": "foto",
+      "id": "TLS.etq.01",
+      "situation": "Memasuki gereja di Timor-Leste.",
+      "do": "Lepas topi atau penutup kepala sebelum masuk.",
+      "dont": "Masuk ke gereja dengan topi masih terpasang.",
+      "category": "ibadah",
       "sourceId": "d3",
-      "sourceQuote": "Ask permission politely before photographing local artisans and residents."
+      "sourceQuote": "People are expected to remove their hats or caps when entering a church."
     },
     {
-      "id": "TLS-etq-04",
-      "situation": "Berpakaian di luar pantai dan di tempat ibadah",
-      "do": "Kenakan pakaian sopan di area kota, gereja, dan sepanjang jalur Jalan Salib Cristo Rei.",
-      "dont": "Berjalan masuk ke kota atau toko hanya dengan pakaian renang.",
-      "category": "pakaian",
-      "sourceId": "d3",
-      "sourceQuote": "Swimwear is reserved for beaches; modest attire is expected in town and religious sites."
-    },
-    {
-      "id": "TLS-etq-05",
-      "situation": "Menghadiri jamuan rumah atau penyambutan adat",
-      "do": "Terima pengalungan selendang tais dan suguhan tuan rumah dengan kedua tangan sebagai hormat.",
-      "dont": "Menolak penghormatan adat secara ketus di depan tamu lain.",
+      "id": "TLS.etq.02",
+      "situation": "Bertamu ke rumah warga Timor-Leste.",
+      "do": "Lepas alas kaki sebelum melangkah masuk ruangan.",
+      "dont": "Masuk ke rumah orang dengan sandal atau sepatu masih terpasang.",
       "category": "tamu",
-      "sourceId": "d2",
-      "sourceQuote": "Presenting a tais cloth is a traditional gesture of welcome and honour in Timor-Leste."
+      "sourceId": "d3",
+      "sourceQuote": "It is polite to remove your shoes before entering a room."
+    },
+    {
+      "id": "TLS.etq.03",
+      "situation": "Tuan rumah menawarkan teh, kopi, atau camilan.",
+      "do": "Terima tawaran itu walau hanya mencicipi sedikit.",
+      "dont": "Menolak tawaran tuan rumah.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "Refusing this offer is seen as impolite and a rejection of the host’s hospitality."
+    },
+    {
+      "id": "TLS.etq.04",
+      "situation": "Berpakaian saat bepergian di Timor-Leste.",
+      "do": "Berpakaian sopan dan tertutup, terutama di gereja dan desa.",
+      "dont": "Memakai pakaian terbuka di tempat umum, gereja, atau pasar.",
+      "category": "pakaian",
+      "sourceId": "d7",
+      "sourceQuote": "Don't wear revealing clothing in public places, churches or markets."
+    },
+    {
+      "id": "TLS.etq.05",
+      "situation": "Menghadiri hari besar keagamaan atau perayaan gereja.",
+      "do": "Jaga suasana tenang dan hormat selama peribadatan.",
+      "dont": "Membuat kebisingan atau tingkah ribut pada hari keagamaan.",
+      "category": "ibadah",
+      "sourceId": "d7",
+      "sourceQuote": "Loud noise and rowdy behaviour on religious days are offensive."
+    },
+    {
+      "id": "TLS.etq.06",
+      "situation": "Memberi atau menerima hadiah dan uang.",
+      "do": "Gunakan tangan kanan atau kedua tangan.",
+      "dont": "Memberi dengan tangan kiri saja.",
+      "category": "sapaan",
+      "sourceId": "d3",
+      "sourceQuote": "Gifts are typically given with the right hand or with both hands."
+    },
+    {
+      "id": "TLS.etq.07",
+      "situation": "Menjadi tamu di acara keluarga atau upacara adat.",
+      "do": "Berpakaian rapi dan sopan mengikuti kebiasaan warga sekitar.",
+      "dont": "Berdandan berlebihan atau memakai pakaian seksi di acara adat.",
+      "category": "pakaian",
+      "sourceId": "d8",
+      "sourceQuote": "East Timorese tend to dress modestly and conservatively."
     }
   ],
   "glossary": [
     {
-      "term": "Tanjung Fatucama",
-      "script": "Tanjung Fatucama",
-      "reading": "Fa-tu-ka-ma",
-      "meaning": "Tanjung berbatu di timur Teluk Dili lokasi Cristo Rei",
-      "note": "Menawarkan panorama teluk dan pantai Areia Branca.",
+      "term": "Cristo Rei",
+      "script": "Cristo Rei",
+      "reading": "Cristo Rei",
+      "meaning": "Patung Kristus setinggi 27 meter di Dili",
+      "note": "Berdiri di ujung Tanjung Fatucama, diresmikan 1996.",
       "chapter": "tempat",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Areia Branca",
-      "script": "Areia Branca",
-      "reading": "A-rei-a Bran-ka",
-      "meaning": "Pantai berpasir putih sepanjang sisi barat Tanjung Fatucama",
-      "note": "Namanya berasal dari bahasa Portugis yang berarti pasir putih.",
-      "chapter": "tempat",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Pasar Tais",
-      "script": "Merkadu Tais",
-      "reading": "Pa-sar Ta-is",
-      "meaning": "Pasar khusus kain tenun tradisional di pusat Kota Dili",
-      "note": "Tempat utama melihat beragam motif tais dari berbagai daerah.",
-      "chapter": "tempat",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Tais",
-      "script": "Tais",
-      "reading": "Ta-is",
-      "meaning": "Kain tenun tangan tradisional identitas budaya Timor-Leste",
-      "note": "Diakui UNESCO sebagai Warisan Budaya Takbenda pada 2021.",
-      "chapter": "budaya",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Tais mane",
-      "script": "Tais mane",
-      "reading": "Ta-is ma-ne",
-      "meaning": "Kain tenun tais yang dirancang khusus untuk laki-laki",
-      "note": "Dipakai melilit pinggang dalam upacara adat.",
-      "chapter": "budaya",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Tais feto",
-      "script": "Tais feto",
-      "reading": "Ta-is fe-to",
-      "meaning": "Kain tenun tais berbentuk sarung untuk perempuan",
-      "note": "Sering dikenakan pada perayaan keluarga dan upacara adat.",
-      "chapter": "budaya",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Tetun",
-      "script": "Lia-Tetun",
-      "reading": "Te-tun",
-      "meaning": "Bahasa resmi sekaligus bahasa pergaulan utama Timor-Leste",
-      "note": "Dipakai bersama bahasa Portugis di lembaga resmi.",
-      "chapter": "frasa",
       "sourceId": "d4"
     },
     {
-      "term": "Bondia",
+      "term": "Tanjung Fatucama",
+      "script": "Tanjung Fatucama",
+      "reading": "Tanjung Fatucama",
+      "meaning": "Tanjung tempat patung Cristo Rei berdiri",
+      "note": "Terletak 7 kilometer di timur pusat Kota Dili.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Teluk Dili",
+      "script": "Teluk Dili",
+      "reading": "Teluk Dili",
+      "meaning": "Teluk di depan Kota Dili",
+      "note": "Menjadi latar patung Cristo Rei yang membentangkan tangan.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "mikrolet",
+      "script": "mikrolet",
+      "reading": "mikrolet",
+      "meaning": "Angkutan umum kecil di Kota Dili",
+      "note": "Disebut sebagai cara menuju Tanjung Fatucama.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Pasar Tais",
+      "script": "Pasar Tais",
+      "reading": "Pasar Tais",
+      "meaning": "Pasar kain tenun di Dili",
+      "note": "Tempat membeli kain tenun langsung dari penenun.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "tais",
+      "script": "tais",
+      "reading": "tais",
+      "meaning": "Kain tenun tangan tradisional Timor-Leste",
+      "note": "Dipakai untuk dekorasi, pakaian adat, dan upacara.",
+      "chapter": "budaya",
+      "sourceId": "d6"
+    },
+    {
+      "term": "salendang",
+      "script": "salendang",
+      "reading": "salendang",
+      "meaning": "Nama lain kain tais",
+      "note": "Sering dililitkan ke leher saat diberikan sebagai hadiah.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "uma lulik",
+      "script": "uma lulik",
+      "reading": "uma lulik",
+      "meaning": "Rumah suci adat masyarakat Timor-Leste",
+      "note": "Dibangun bersama oleh warga desa di daerah pedesaan.",
+      "chapter": "budaya",
+      "sourceId": "d9"
+    },
+    {
+      "term": "lulik",
+      "script": "lulik",
+      "reading": "lulik",
+      "meaning": "Kata untuk yang sakral atau terlarang",
+      "note": "Menjadi dasar adat dan kepercayaan lokal.",
+      "chapter": "budaya",
+      "sourceId": "d9"
+    },
+    {
+      "term": "bondia",
       "script": "Bondia",
-      "reading": "Bon-di-a",
-      "meaning": "Sapaan selamat pagi dalam bahasa Tetun",
-      "note": "Lazim digunakan untuk memulai percakapan di Dili.",
+      "reading": "bondia",
+      "meaning": "Sapaan selamat pagi",
+      "note": "Dipakai sampai sekitar pukul 11.30.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    },
+    {
+      "term": "botardi",
+      "script": "Botardi",
+      "reading": "botardi",
+      "meaning": "Sapaan selamat siang atau sore",
+      "note": "Dipakai hingga matahari terbenam.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    },
+    {
+      "term": "bonoiti",
+      "script": "Bonoiti",
+      "reading": "bonoiti",
+      "meaning": "Sapaan selamat malam",
+      "note": "Dipakai setelah matahari terbenam.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    },
+    {
+      "term": "obrigadu",
+      "script": "Obrigadu",
+      "reading": "obrigadu",
+      "meaning": "Ucapan terima kasih",
+      "note": "Laki-laki mengucapkan obrigadu, perempuan obrigada.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    },
+    {
+      "term": "deskulpa",
+      "script": "Deskulpa",
+      "reading": "deskulpa",
+      "meaning": "Kata untuk meminta maaf",
+      "note": "Tercantum dalam daftar frasa UNTAET untuk Tetun.",
       "chapter": "frasa",
       "sourceId": "d1"
     },
     {
-      "term": "Obrigadu",
-      "script": "Obrigadu",
-      "reading": "O-bri-ga-du",
-      "meaning": "Ucapan terima kasih yang dipakai penutur laki-laki",
-      "note": "Penutur perempuan mengucapkan Obrigada.",
+      "term": "diak ka lae",
+      "script": "Di'ak ka lae?",
+      "reading": "diak ka lae",
+      "meaning": "Pertanyaan apa kabar",
+      "note": "Dijawab dengan diak atau obrigadu.",
       "chapter": "frasa",
-      "sourceId": "d5"
-    },
-    {
-      "term": "Colmera",
-      "script": "Colmera",
-      "reading": "Kol-me-ra",
-      "meaning": "Kawasan pusat kota Dili tempat Pasar Tais berada",
-      "note": "Dekat dengan area pelabuhan dan jalur utama pesisir.",
-      "chapter": "tempat",
-      "sourceId": "d3"
-    },
-    {
-      "term": "Alat tenun gendong",
-      "script": "Backstrap loom",
-      "reading": "Te-nun gen-dong",
-      "meaning": "Perangkat tenun tradisional yang diikatkan di pinggang penenun",
-      "note": "Menentukan lebar dan kerapatan benang kain tais.",
-      "chapter": "budaya",
-      "sourceId": "d2"
-    },
-    {
-      "term": "Deskulpa",
-      "script": "Deskulpa",
-      "reading": "Des-kul-pa",
-      "meaning": "Kata sopan untuk permisi atau meminta maaf",
-      "note": "Dipakai sebelum menanyakan arah atau menyela pembicaraan.",
-      "chapter": "frasa",
-      "sourceId": "d5"
+      "sourceId": "d1"
     }
   ],
   "exercises": {
@@ -314,310 +432,274 @@
       {
         "id": "TLS.listen.01",
         "script": "Bondia",
-        "reading": "bon-di-a",
+        "reading": "bondia",
         "meaning": "Selamat pagi",
-        "lang": "tet",
-        "prompt": "Manakah ungkapan untuk “Selamat pagi” (Menyapa warga atau penjual di Pasar Tais pada pagi hari)?",
+        "lang": "tet-TL",
+        "prompt": "Ungkapan mana untuk menyapa pada pagi hari?",
         "options": [
-          {
-            "id": "a",
-            "text": "Bondia",
-            "reading": "bon-di-a"
-          },
-          {
-            "id": "b",
-            "text": "Di'ak ka lae?",
-            "reading": "di-ak ka la-e"
-          },
-          {
-            "id": "c",
-            "text": "Obrigadu / Obrigada",
-            "reading": "o-bri-ga-du / o-bri-ga-da"
-          }
+          { "id": "a", "text": "Bondia", "reading": "bondia" },
+          { "id": "b", "text": "Bonoiti", "reading": "bonoiti" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “bon-di-a” berarti “Selamat pagi” dan dipakai saat menyapa warga atau penjual di Pasar Tais pada pagi hari.",
-        "sourceId": "d1"
+        "feedback": "Benar. Buku Tetun memasangkan bondia dengan good morning.",
+        "sourceId": "d2"
       },
       {
         "id": "TLS.listen.02",
-        "script": "Di'ak ka lae?",
-        "reading": "di-ak ka la-e",
-        "meaning": "Apa kabar?",
-        "lang": "tet",
-        "prompt": "Manakah ungkapan untuk “Apa kabar?” (Menanyakan kabar setelah menyapa dengan Bondia)?",
+        "script": "Botardi",
+        "reading": "botardi",
+        "meaning": "Selamat siang, selamat sore",
+        "lang": "tet-TL",
+        "prompt": "Ungkapan mana yang dipakai pada siang atau sore hari?",
         "options": [
-          {
-            "id": "b",
-            "text": "Obrigadu / Obrigada",
-            "reading": "o-bri-ga-du / o-bri-ga-da"
-          },
-          {
-            "id": "c",
-            "text": "Deskulpa",
-            "reading": "des-kul-pa"
-          },
-          {
-            "id": "a",
-            "text": "Di'ak ka lae?",
-            "reading": "di-ak ka la-e"
-          }
+          { "id": "a", "text": "Bonoiti", "reading": "bonoiti" },
+          { "id": "b", "text": "Botardi", "reading": "botardi" }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “di-ak ka la-e” berarti “Apa kabar?” dan dipakai saat menanyakan kabar setelah menyapa dengan Bondia.",
-        "sourceId": "d5"
+        "correctId": "b",
+        "feedback": "Benar. Buku Tetun memasangkan botardi dengan good afternoon.",
+        "sourceId": "d2"
       },
       {
         "id": "TLS.listen.03",
-        "script": "Obrigadu / Obrigada",
-        "reading": "o-bri-ga-du / o-bri-ga-da",
-        "meaning": "Terima kasih",
-        "lang": "tet",
-        "prompt": "Manakah ungkapan untuk “Terima kasih” (Berterima kasih (Obrigadu untuk pria, Obrigada untuk wanita))?",
+        "script": "Bonoiti",
+        "reading": "bonoiti",
+        "meaning": "Selamat malam",
+        "lang": "tet-TL",
+        "prompt": "Ungkapan mana untuk menyapa pada malam hari?",
         "options": [
-          {
-            "id": "c",
-            "text": "Merkadu iha ne'ebé?",
-            "reading": "mer-ka-du i-ha ne-e-be"
-          },
-          {
-            "id": "a",
-            "text": "Obrigadu / Obrigada",
-            "reading": "o-bri-ga-du / o-bri-ga-da"
-          },
-          {
-            "id": "b",
-            "text": "Deskulpa",
-            "reading": "des-kul-pa"
-          }
+          { "id": "a", "text": "Bonoiti", "reading": "bonoiti" },
+          { "id": "b", "text": "Bondia", "reading": "bondia" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “o-bri-ga-du / o-bri-ga-da” berarti “Terima kasih” dan dipakai saat berterima kasih (Obrigadu untuk pria, Obrigada untuk wanita).",
-        "sourceId": "d5"
+        "feedback": "Benar. Buku Tetun memasangkan bonoiti dengan good evening, good night.",
+        "sourceId": "d2"
       },
       {
         "id": "TLS.listen.04",
-        "script": "Deskulpa",
-        "reading": "des-kul-pa",
-        "meaning": "Permisi atau maaf",
-        "lang": "tet",
-        "prompt": "Manakah ungkapan untuk “Permisi atau maaf” (Meminta perhatian sebelum bertanya atau meminta maaf)?",
+        "script": "Di'ak ka lae?",
+        "reading": "Di'ak ka lae?",
+        "meaning": "Apa kabar?",
+        "lang": "tet-TL",
+        "prompt": "Ungkapan mana untuk menanyakan kabar?",
         "options": [
-          {
-            "id": "a",
-            "text": "Deskulpa",
-            "reading": "des-kul-pa"
-          },
-          {
-            "id": "b",
-            "text": "Merkadu iha ne'ebé?",
-            "reading": "mer-ka-du i-ha ne-e-be"
-          },
-          {
-            "id": "c",
-            "text": "Ida-ne'e hira?",
-            "reading": "i-da ne-e hi-ra"
-          }
+          { "id": "a", "text": "Di'ak ka lae?", "reading": "Di'ak ka lae?" },
+          { "id": "b", "text": "Ne'e folin hira?", "reading": "Ne'e folin hira?" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “des-kul-pa” berarti “Permisi atau maaf” dan dipakai saat meminta perhatian sebelum bertanya atau meminta maaf.",
-        "sourceId": "d5"
+        "feedback": "Benar. Daftar frasa UNTAET memasangkan Di'ak ka lae? dengan how are you.",
+        "sourceId": "d1"
       },
       {
         "id": "TLS.listen.05",
-        "script": "Merkadu iha ne'ebé?",
-        "reading": "mer-ka-du i-ha ne-e-be",
-        "meaning": "Di mana pasar?",
-        "lang": "tet",
-        "prompt": "Manakah ungkapan untuk “Di mana pasar?” (Menanyakan arah menuju Pasar Tais atau pasar tradisional)?",
+        "script": "Obrigadu(a) barak",
+        "reading": "Obrigadu barak",
+        "meaning": "Terima kasih banyak",
+        "lang": "tet-TL",
+        "prompt": "Ungkapan mana untuk berterima kasih banyak?",
         "options": [
-          {
-            "id": "b",
-            "text": "Ida-ne'e hira?",
-            "reading": "i-da ne-e hi-ra"
-          },
-          {
-            "id": "c",
-            "text": "Ajuda ha'u!",
-            "reading": "a-ju-da ha-u"
-          },
-          {
-            "id": "a",
-            "text": "Merkadu iha ne'ebé?",
-            "reading": "mer-ka-du i-ha ne-e-be"
-          }
+          { "id": "a", "text": "Deskulpa", "reading": "Deskulpa" },
+          { "id": "b", "text": "Obrigadu(a) barak", "reading": "Obrigadu barak" }
         ],
-        "correctId": "a",
-        "feedback": "Tepat. “mer-ka-du i-ha ne-e-be” berarti “Di mana pasar?” dan dipakai saat menanyakan arah menuju Pasar Tais atau pasar tradisional.",
-        "sourceId": "d5"
+        "correctId": "b",
+        "feedback": "Benar. Daftar frasa UNTAET mencantumkan Obrigadu(a) barak untuk thank you very much.",
+        "sourceId": "d1"
       },
       {
         "id": "TLS.listen.06",
-        "script": "Ida-ne'e hira?",
-        "reading": "i-da ne-e hi-ra",
-        "meaning": "Berapa harga ini?",
-        "lang": "tet",
-        "prompt": "Manakah ungkapan untuk “Berapa harga ini?” (Menanyakan harga kain tais di kios Pasar Tais, Dili)?",
+        "script": "Deskulpa",
+        "reading": "Deskulpa",
+        "meaning": "Maaf",
+        "lang": "tet-TL",
+        "prompt": "Ungkapan mana untuk meminta maaf?",
         "options": [
-          {
-            "id": "c",
-            "text": "Adeus",
-            "reading": "a-de-us"
-          },
-          {
-            "id": "a",
-            "text": "Ida-ne'e hira?",
-            "reading": "i-da ne-e hi-ra"
-          },
-          {
-            "id": "b",
-            "text": "Ajuda ha'u!",
-            "reading": "a-ju-da ha-u"
-          }
+          { "id": "a", "text": "Deskulpa", "reading": "Deskulpa" },
+          { "id": "b", "text": "Favór ida", "reading": "Favór ida" }
         ],
         "correctId": "a",
-        "feedback": "Tepat. “i-da ne-e hi-ra” berarti “Berapa harga ini?” dan dipakai saat menanyakan harga kain tais di kios Pasar Tais, Dili.",
-        "sourceId": "d5"
+        "feedback": "Benar. Daftar frasa UNTAET memasangkan Deskulpa dengan I'm sorry.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TLS.listen.07",
+        "script": "Favór ida",
+        "reading": "Favór ida",
+        "meaning": "Tolong, silakan",
+        "lang": "tet-TL",
+        "prompt": "Ungkapan mana untuk mengatakan tolong?",
+        "options": [
+          { "id": "a", "text": "Adeus", "reading": "adeus" },
+          { "id": "b", "text": "Favór ida", "reading": "Favór ida" }
+        ],
+        "correctId": "b",
+        "feedback": "Benar. Daftar frasa UNTAET memasangkan Favór ida dengan Please.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TLS.listen.08",
+        "script": "Ne'e folin hira?",
+        "reading": "Ne'e folin hira?",
+        "meaning": "Berapa harganya?",
+        "lang": "tet-TL",
+        "prompt": "Ungkapan mana untuk menanyakan harga?",
+        "options": [
+          { "id": "a", "text": "Ne'e folin hira?", "reading": "Ne'e folin hira?" },
+          { "id": "b", "text": "Ita hela iha ne'ebé?", "reading": "Ita hela iha ne'ebé?" }
+        ],
+        "correctId": "a",
+        "feedback": "Benar. Daftar frasa UNTAET memasangkan Ne'e folin hira? dengan How much does this cost?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TLS.listen.09",
+        "script": "Ita hela iha ne'ebé?",
+        "reading": "Ita hela iha ne'ebé?",
+        "meaning": "Anda tinggal di mana?",
+        "lang": "tet-TL",
+        "prompt": "Ungkapan mana untuk menanyakan tempat tinggal seseorang?",
+        "options": [
+          { "id": "a", "text": "Ne'e folin hira?", "reading": "Ne'e folin hira?" },
+          { "id": "b", "text": "Ita hela iha ne'ebé?", "reading": "Ita hela iha ne'ebé?" }
+        ],
+        "correctId": "b",
+        "feedback": "Benar. Daftar frasa UNTAET memasangkannya dengan Where do you live?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TLS.listen.10",
+        "script": "Kiik",
+        "reading": "kiik",
+        "meaning": "Kecil",
+        "lang": "tet-TL",
+        "prompt": "Kata mana yang berarti kecil?",
+        "options": [
+          { "id": "a", "text": "Kiik", "reading": "kiik" },
+          { "id": "b", "text": "Bondia", "reading": "bondia" }
+        ],
+        "correctId": "a",
+        "feedback": "Benar. Buku Tetun mencantumkan kiik untuk small.",
+        "sourceId": "d2"
+      },
+      {
+        "id": "TLS.listen.11",
+        "script": "Adeus",
+        "reading": "adeus",
+        "meaning": "Selamat tinggal",
+        "lang": "tet-TL",
+        "prompt": "Kata mana untuk berpamitan?",
+        "options": [
+          { "id": "a", "text": "Deskulpa", "reading": "Deskulpa" },
+          { "id": "b", "text": "Adeus", "reading": "adeus" }
+        ],
+        "correctId": "b",
+        "feedback": "Benar. Buku Tetun memasangkan adeus dengan goodbye.",
+        "sourceId": "d2"
       }
     ],
     "build": [
       {
         "id": "TLS.build.01",
         "meaning": "Selamat pagi, apa kabar?",
-        "speakText": "Bondia, di'ak ka lae?",
-        "speakLang": "pt-PT",
-        "answerOrder": [
-          "Bondia,",
-          "di'ak",
-          "ka lae?"
-        ],
+        "speakText": "Bondia, diak ka lae?",
+        "speakLang": "tet-TL",
+        "answerOrder": ["Bondia,", "diak", "ka", "lae?"],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "ka lae?",
-            "gloss": "atau tidak?"
-          },
-          {
-            "id": "t2",
-            "text": "Bondia,",
-            "gloss": "Selamat pagi,"
-          },
-          {
-            "id": "t3",
-            "text": "di'ak",
-            "gloss": "baik"
-          }
+          { "id": "TLS.build.01.t1", "text": "ka", "gloss": "atau" },
+          { "id": "TLS.build.01.t2", "text": "Bondia,", "gloss": "selamat pagi," },
+          { "id": "TLS.build.01.t3", "text": "lae?", "gloss": "tidak?" },
+          { "id": "TLS.build.01.t4", "text": "diak", "gloss": "baik" }
         ]
       },
       {
         "id": "TLS.build.02",
-        "meaning": "Permisi, berapa harga ini?",
-        "speakText": "Deskulpa, ida-ne'e hira?",
-        "speakLang": "pt-PT",
-        "answerOrder": [
-          "Deskulpa,",
-          "ida-ne'e",
-          "hira?"
-        ],
+        "meaning": "Berapa harganya?",
+        "speakText": "Ne'e folin hira?",
+        "speakLang": "tet-TL",
+        "answerOrder": ["Ne'e", "folin", "hira?"],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "hira?",
-            "gloss": "berapa?"
-          },
-          {
-            "id": "t2",
-            "text": "Deskulpa,",
-            "gloss": "Permisi,"
-          },
-          {
-            "id": "t3",
-            "text": "ida-ne'e",
-            "gloss": "ini"
-          }
+          { "id": "TLS.build.02.t1", "text": "hira?", "gloss": "berapa?" },
+          { "id": "TLS.build.02.t2", "text": "Ne'e", "gloss": "ini" },
+          { "id": "TLS.build.02.t3", "text": "folin", "gloss": "harga" }
         ]
       },
       {
         "id": "TLS.build.03",
-        "meaning": "Di mana pasar?",
-        "speakText": "Merkadu iha ne'ebé?",
-        "speakLang": "pt-PT",
-        "answerOrder": [
-          "Merkadu",
-          "iha",
-          "ne'ebé?"
-        ],
+        "meaning": "Maaf, berapa harganya?",
+        "speakText": "Deskulpa, ne'e folin hira?",
+        "speakLang": "tet-TL",
+        "answerOrder": ["Deskulpa,", "Ne'e", "folin", "hira?"],
         "tiles": [
-          {
-            "id": "t1",
-            "text": "iha",
-            "gloss": "berada"
-          },
-          {
-            "id": "t2",
-            "text": "ne'ebé?",
-            "gloss": "di mana?"
-          },
-          {
-            "id": "t3",
-            "text": "Merkadu",
-            "gloss": "Pasar"
-          }
+          { "id": "TLS.build.03.t1", "text": "folin", "gloss": "harga" },
+          { "id": "TLS.build.03.t2", "text": "Deskulpa,", "gloss": "maaf," },
+          { "id": "TLS.build.03.t3", "text": "hira?", "gloss": "berapa?" },
+          { "id": "TLS.build.03.t4", "text": "Ne'e", "gloss": "ini" }
+        ]
+      },
+      {
+        "id": "TLS.build.04",
+        "meaning": "Anda tinggal di mana?",
+        "speakText": "Ita hela iha ne'ebé?",
+        "speakLang": "tet-TL",
+        "answerOrder": ["Ita", "hela", "iha", "ne'ebé?"],
+        "tiles": [
+          { "id": "TLS.build.04.t1", "text": "iha", "gloss": "di" },
+          { "id": "TLS.build.04.t2", "text": "ne'ebé?", "gloss": "mana?" },
+          { "id": "TLS.build.04.t3", "text": "Ita", "gloss": "anda" },
+          { "id": "TLS.build.04.t4", "text": "hela", "gloss": "tinggal" }
         ]
       }
     ],
     "dialogue": [
       {
         "id": "TLS.dlg.01",
-        "setting": "Kios kain di Pasar Tais, Colmera, Dili",
-        "npcName": "Ibu Penenun Pasar Tais",
-        "lead": "Sapa penenun di Pasar Tais pada pagi hari dan tanyakan harga selendang tenun.",
+        "setting": "Kios kain di Pasar Tais, Dili",
+        "npcName": "Penjual Kain Tais",
+        "lead": "Sapa penjual dengan bondia, tanyakan harga kain tais, lalu berterima kasih.",
         "turns": [
           {
-            "npcLine": "Bondia! Mai haree tais husi Baucau no Liquiçá.",
-            "hint": "Balas sapaan pagi dalam bahasa Tetun.",
+            "npcLine": "Bondia! Silakan lihat kain tais yang baru selesai ditenun.",
+            "hint": "Balas sapaan pagi sebelum bertanya.",
             "choices": [
               {
-                "label": "“Bondia! Di'ak ka lae? Motif tais ini indah sekali.”",
+                "label": "“Bondia. Saya boleh lihat kain yang ini?”",
                 "correct": true,
-                "npcReply": "Di'ak, obrigada! Semua ditenun tangan memakai alat tenun gendong."
+                "npcReply": "Silakan. Kain ini ditenun tangan di Lospalos."
               },
               {
-                "label": "Langsung memotret wajah penenun tanpa menyapa.",
+                "label": "“Ne'e folin hira?” tanpa menyapa.",
                 "correct": false,
-                "npcReply": "Sapa dulu dengan “Bondia” dan minta izin sebelum memotret ya."
+                "npcReply": "Balas dulu dengan bondia, baru tanyakan harga."
               }
             ]
           },
           {
-            "npcLine": "Selendang merah hitam ini cocok dipakai sebagai suvenir.",
-            "hint": "Tanyakan harganya dengan sopan.",
+            "npcLine": "Kain tais ini dipakai untuk upacara dan hadiah pernikahan.",
+            "hint": "Tanyakan harga dengan sopan.",
             "choices": [
               {
-                "label": "“Deskulpa, ida-ne'e hira?”",
+                "label": "“Obrigadu. Ne'e folin hira?”",
                 "correct": true,
-                "npcReply": "Lima belas dolar Amerika untuk ukuran ini."
+                "npcReply": "Harganya tertera di label kain."
               },
               {
-                "label": "“Ajuda ha'u!”",
+                "label": "“Deskulpa.” lalu diam saja.",
                 "correct": false,
-                "npcReply": "“Ajuda ha'u” untuk meminta tolong; gunakan “Ida-ne'e hira?” untuk bertanya harga."
+                "npcReply": "Jika ingin tahu harga, tanyakan dengan ne'e folin hira?"
               }
             ]
           },
           {
-            "npcLine": "Ini kain taisnya, semoga suka.",
-            "hint": "Ucapkan terima kasih dan pamit dengan hangat.",
+            "npcLine": "Ada lagi yang ingin ditanyakan?",
+            "hint": "Tutup percakapan dengan ucapan terima kasih.",
             "choices": [
               {
-                "label": "“Obrigadu/Obrigada barak! Adeus!”",
+                "label": "“Obrigadu(a) barak. Saya akan mempertimbangkannya.”",
                 "correct": true,
-                "npcReply": "Adeus! Selamat menikmati pantai Areia Branca."
+                "npcReply": "Obrigadu! Silakan kembali lagi."
               },
               {
-                "label": "“Merkadu iha ne'ebé?”",
+                "label": "Pergi tanpa berkata apa-apa.",
                 "correct": false,
-                "npcReply": "Kamu sudah berada di pasar; ucapkan “Obrigadu/Obrigada” untuk berterima kasih."
+                "npcReply": "Ucapkan obrigadu sebelum berpamitan."
               }
             ]
           }
@@ -625,55 +707,55 @@
       },
       {
         "id": "TLS.dlg.02",
-        "setting": "Jalur pantai Areia Branca menuju Cristo Rei, Dili",
-        "npcName": "Pemandu Lokal Dili",
-        "lead": "Tanyakan jalan menuju Pasar Tais setelah turun dari Tanjung Fatucama.",
+        "setting": "Kaki Tanjung Fatucama, dekat Cristo Rei",
+        "npcName": "Petugas Loket",
+        "lead": "Sapa petugas, tanyakan harga tiket, lalu berterima kasih.",
         "turns": [
           {
-            "npcLine": "Bondia! Baru turun dari puncak Cristo Rei?",
-            "hint": "Sapa dan jawab bahwa kabarmu baik.",
+            "npcLine": "Bondia! Selamat datang di Cristo Rei.",
+            "hint": "Mulai dengan sapaan bondia dan permisi.",
             "choices": [
               {
-                "label": "“Bondia! Di'ak. Pemandangan Teluk Dili dari atas sangat jelas.”",
+                "label": "“Bondia, ho lisensa. Ne'e folin hira tiket masuknya?”",
                 "correct": true,
-                "npcReply": "Betul, pagi hari adalah waktu terbaik mendaki Tanjung Fatucama."
+                "npcReply": "Harga tiket tertera di papan dekat loket."
               },
               {
-                "label": "Berjalan lewat tanpa membalas sapaan.",
+                "label": "“Saya mau naik saja.”",
                 "correct": false,
-                "npcReply": "Balas salam “Bondia” untuk membuka percakapan yang ramah."
+                "npcReply": "Awali dengan bondia dan ho lisensa, lalu tanyakan harga."
               }
             ]
           },
           {
-            "npcLine": "Setelah ini kamu mau ke mana di pusat kota?",
-            "hint": "Tanyakan arah ke Pasar Tais memakai bahasa Tetun.",
+            "npcLine": "Tangganya lebih dari 500 anak tangga. Bawa air minum.",
+            "hint": "Tunjukkan bahwa kamu memahami saran petugas.",
             "choices": [
               {
-                "label": "“Deskulpa, Merkadu Tais iha ne'ebé?”",
+                "label": "“Diak. Obrigadu atas informasinya.”",
                 "correct": true,
-                "npcReply": "Ikuti jalan pesisir ke arah barat sekitar lima belas menit menuju Colmera."
+                "npcReply": "Sama-sama, selamat menikmati pemandangan."
               },
               {
-                "label": "“Ida-ne'e hira?”",
+                "label": "“Kiik!” sambil menunjuk tangga.",
                 "correct": false,
-                "npcReply": "Gunakan “iha ne'ebé?” untuk menanyakan letak suatu tempat."
+                "npcReply": "Tangga itu panjang; ucapkan terima kasih atas sarannya."
               }
             ]
           },
           {
-            "npcLine": "Hati-hati di jalan dan jangan lupa pakai pakaian sopan di kota.",
-            "hint": "Ucapkan terima kasih.",
+            "npcLine": "Selamat mendaki. Ada lagi yang bisa saya bantu?",
+            "hint": "Tutup percakapan dengan sopan.",
             "choices": [
               {
-                "label": "“Obrigadu/Obrigada! Adeus!”",
+                "label": "“Tidak, obrigadu. Adeus.”",
                 "correct": true,
-                "npcReply": "Adeus! Selamat menjelajahi Dili."
+                "npcReply": "Adeus, selamat jalan."
               },
               {
-                "label": "“Deskulpa.”",
+                "label": "Langsung berbalik tanpa berkata apa-apa.",
                 "correct": false,
-                "npcReply": "Ucapkan “Obrigadu” atau “Obrigada” untuk berterima kasih."
+                "npcReply": "Ucapkan obrigadu atau adeus sebelum pergi."
               }
             ]
           }
@@ -681,74 +763,69 @@
       }
     ],
     "route": {
-      "checkpoints": [
-        "Pantai Areia Branca",
-        "Tanjung Fatucama (Cristo Rei)",
-        "Jalan Pesisir Dili",
-        "Pasar Tais Colmera"
-      ],
+      "checkpoints": ["Pelabuhan Dili", "Kaki Tanjung Fatucama", "Puncak Cristo Rei"],
       "steps": [
         {
           "id": "TLS.route.01",
-          "prompt": "Pos 1 · Kamu memulai pagi di tepi pantai Areia Branca. Ke mana jalur pendakian menuju patung Cristo Rei?",
+          "prompt": "Pos 1 · Nara tiba di pinggir Kota Dili. Apa langkah terbaik menuju Tanjung Fatucama?",
           "choices": [
             {
-              "label": "Ikuti rangkaian tangga Jalan Salib naik ke puncak Tanjung Fatucama.",
+              "label": "Bertanya arah kepada warga dengan “Ho lisensa, Tanjung Fatucama iha ne'ebé?”",
               "correct": true,
-              "reply": "Tepat! Dari atas bola dunia Cristo Rei terlihat jelas Teluk Dili."
+              "reply": "Warga menunjukkan arah 7 kilometer ke timur pusat kota."
             },
             {
-              "label": "Berjalan menjauh dari pantai ke arah perbukitan tanpa jalur.",
+              "label": "Berjalan tanpa bertanya ke sembarang arah.",
               "correct": false,
-              "reply": "Ikuti jalur tangga resmi menuju ujung Tanjung Fatucama."
+              "reply": "Tanyakan arah dulu agar tidak salah jalan."
             }
           ]
         },
         {
           "id": "TLS.route.02",
-          "prompt": "Pos 2 · Setelah turun dari pantai menuju pusat kota Dili, pakaian seperti apa yang sesuai?",
+          "prompt": "Pos 2 · Di loket tiket kaki tanjung, bagaimana Nara menanyakan harga tiket?",
           "choices": [
             {
-              "label": "Kenakan pakaian sopan di area kota sebelum berkunjung ke Pasar Tais.",
+              "label": "“Bondia, ne'e folin hira tiket masuknya?”",
               "correct": true,
-              "reply": "Benar! Pakaian renang hanya dipakai di kawasan pantai."
+              "reply": "Petugas menyebut harga tiket masuk."
             },
             {
-              "label": "Masuk ke pasar kota hanya dengan pakaian renang.",
+              "label": "“Adeus” sambil menunjuk loket.",
               "correct": false,
-              "reply": "Berpakaian rapi di luar pantai adalah bagian dari etika setempat."
+              "reply": "Gunakan ne'e folin hira? untuk menanyakan harga."
             }
           ]
         },
         {
           "id": "TLS.route.03",
-          "prompt": "Pos 3 · Kamu tiba di Pasar Tais Colmera pada pagi hari. Bagaimana cara sopan membuka percakapan dengan penenun?",
+          "prompt": "Pos 3 · Nara mulai menaiki tangga. Apa yang perlu diperhatikan?",
           "choices": [
             {
-              "label": "Sapa dengan “Bondia” lalu tanyakan harga menggunakan “Ida-ne'e hira?”.",
+              "label": "Mengikuti jalur tangga dan berhenti di perhentian Jalan Salib dengan tenang.",
               "correct": true,
-              "reply": "Penenun menyambut hangat dan menjelaskan asal motif kain tais."
+              "reply": "Nara melewati 14 Perhentian Jalan Salib menuju puncak."
             },
             {
-              "label": "Ambil foto jarak dekat tanpa menyapa dan tanpa izin.",
+              "label": "Memanjat pagar dan memotong jalur tangga.",
               "correct": false,
-              "reply": "Selalu sapa dan minta izin sebelum memotret penenun."
+              "reply": "Ikuti jalur tangga resmi yang disediakan."
             }
           ]
         },
         {
           "id": "TLS.route.04",
-          "prompt": "Pos 4 · Usai berbelanja, mata uang apa yang dipakai di kasir dan ucapan apa yang kamu sampaikan?",
+          "prompt": "Pos 4 · Nara hendak memotret warga di sekitar patung. Apa sikap yang tepat?",
           "choices": [
             {
-              "label": "Bayar dengan Dolar AS (USD) dan ucapkan “Obrigadu/Obrigada!”.",
+              "label": "Meminta izin lebih dulu sebelum memotret.",
               "correct": true,
-              "reply": "Tuntas! Ekspedisi Dili dan Pasar Tais selesai untuk paspor Timor-Leste."
+              "reply": "Nara mendapat izin dan menyelesaikan perjalanan ke Cristo Rei."
             },
             {
-              "label": "Bayar dengan mata uang lain yang tidak berlaku lalu pergi diam-diam.",
+              "label": "Memotret dari dekat tanpa bertanya.",
               "correct": false,
-              "reply": "Timor-Leste memakai Dolar AS (USD) sebagai mata uang resmi."
+              "reply": "Minta izin lebih dulu sebelum memotret orang lain."
             }
           ]
         }
@@ -757,166 +834,38 @@
     "stamp": {
       "script": "TL",
       "title": "Timor-Leste",
-      "city": "Dili & Tanjung Fatucama",
+      "city": "Dili",
       "badge": "Timor-Leste · Dili"
     }
   },
   "review": {
     "items": [
-      {
-        "itemId": "TLS.rev.01",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "TLS-tet-01"
-      },
-      {
-        "itemId": "TLS.rev.02",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "TLS-tet-02"
-      },
-      {
-        "itemId": "TLS.rev.03",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "TLS-tet-03"
-      },
-      {
-        "itemId": "TLS.rev.04",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "TLS-tet-04"
-      },
-      {
-        "itemId": "TLS.rev.05",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "TLS-tet-05"
-      },
-      {
-        "itemId": "TLS.rev.06",
-        "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "TLS-tet-06"
-      },
-      {
-        "itemId": "TLS.rev.07",
-        "skill": "recall",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "TLS-tet-07"
-      },
-      {
-        "itemId": "TLS.rev.08",
-        "skill": "production",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "TLS-tet-08"
-      },
-      {
-        "itemId": "TLS.rev.09",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "frasa",
-        "refId": "TLS-tet-01"
-      },
-      {
-        "itemId": "TLS.rev.10",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "TLS-tet-02"
-      },
-      {
-        "itemId": "TLS.rev.11",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Tanjung Fatucama"
-      },
-      {
-        "itemId": "TLS.rev.12",
-        "skill": "production",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Areia Branca"
-      },
-      {
-        "itemId": "TLS.rev.13",
-        "skill": "recognition",
-        "difficulty": 1,
-        "chapter": "tempat",
-        "refId": "Pasar Tais"
-      },
-      {
-        "itemId": "TLS.rev.14",
-        "skill": "recall",
-        "difficulty": 1,
-        "chapter": "budaya",
-        "refId": "Tais"
-      },
-      {
-        "itemId": "TLS.rev.15",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Tais mane"
-      },
-      {
-        "itemId": "TLS.rev.16",
-        "skill": "recognition",
-        "difficulty": 2,
-        "chapter": "budaya",
-        "refId": "Tais feto"
-      },
-      {
-        "itemId": "TLS.rev.17",
-        "skill": "recall",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "Tetun"
-      },
-      {
-        "itemId": "TLS.rev.18",
-        "skill": "production",
-        "difficulty": 2,
-        "chapter": "frasa",
-        "refId": "Bondia"
-      },
-      {
-        "itemId": "TLS.rev.19",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "Obrigadu"
-      },
-      {
-        "itemId": "TLS.rev.20",
-        "skill": "recall",
-        "difficulty": 3,
-        "chapter": "tempat",
-        "refId": "Colmera"
-      },
-      {
-        "itemId": "TLS.rev.21",
-        "skill": "production",
-        "difficulty": 3,
-        "chapter": "budaya",
-        "refId": "Alat tenun gendong"
-      },
-      {
-        "itemId": "TLS.rev.22",
-        "skill": "recognition",
-        "difficulty": 3,
-        "chapter": "frasa",
-        "refId": "Deskulpa"
-      }
+      { "itemId": "TLS.rev.01", "skill": "recall", "difficulty": 1, "chapter": "tempat", "refId": "Cristo Rei" },
+      { "itemId": "TLS.rev.02", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Tanjung Fatucama" },
+      { "itemId": "TLS.rev.03", "skill": "recognition", "difficulty": 1, "chapter": "tempat", "refId": "Teluk Dili" },
+      { "itemId": "TLS.rev.04", "skill": "recall", "difficulty": 1, "chapter": "tempat", "refId": "mikrolet" },
+      { "itemId": "TLS.rev.05", "skill": "production", "difficulty": 2, "chapter": "tempat", "refId": "Pasar Tais" },
+      { "itemId": "TLS.rev.06", "skill": "recall", "difficulty": 2, "chapter": "tempat", "refId": "Cristo Rei" },
+      { "itemId": "TLS.rev.07", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "tais" },
+      { "itemId": "TLS.rev.08", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "salendang" },
+      { "itemId": "TLS.rev.09", "skill": "recall", "difficulty": 2, "chapter": "budaya", "refId": "uma lulik" },
+      { "itemId": "TLS.rev.10", "skill": "production", "difficulty": 2, "chapter": "budaya", "refId": "lulik" },
+      { "itemId": "TLS.rev.11", "skill": "recognition", "difficulty": 1, "chapter": "budaya", "refId": "tais" },
+      { "itemId": "TLS.rev.12", "skill": "recall", "difficulty": 1, "chapter": "budaya", "refId": "salendang" },
+      { "itemId": "TLS.rev.13", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "TLS-tet-01" },
+      { "itemId": "TLS.rev.14", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "TLS-tet-02" },
+      { "itemId": "TLS.rev.15", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "TLS-tet-03" },
+      { "itemId": "TLS.rev.16", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "TLS-tet-04" },
+      { "itemId": "TLS.rev.17", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "TLS-tet-05" },
+      { "itemId": "TLS.rev.18", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "TLS-tet-06" },
+      { "itemId": "TLS.rev.19", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "TLS-tet-07" },
+      { "itemId": "TLS.rev.20", "skill": "recall", "difficulty": 2, "chapter": "frasa", "refId": "TLS-tet-08" },
+      { "itemId": "TLS.rev.21", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "TLS-tet-09" },
+      { "itemId": "TLS.rev.22", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "TLS-tet-10" },
+      { "itemId": "TLS.rev.23", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "TLS-tet-11" },
+      { "itemId": "TLS.rev.24", "skill": "production", "difficulty": 2, "chapter": "frasa", "refId": "TLS-tet-12" },
+      { "itemId": "TLS.rev.25", "skill": "recognition", "difficulty": 1, "chapter": "frasa", "refId": "obrigadu" },
+      { "itemId": "TLS.rev.26", "skill": "recall", "difficulty": 1, "chapter": "frasa", "refId": "diak ka lae" }
     ]
   }
 }
