@@ -56,6 +56,7 @@ const landingFiles = [
   'passport-card.mjs',
   'dashboard-expedition.mjs',
   'dashboard-tour.mjs',
+  'explorer-onboarding.mjs',
   'showcase-desk.mjs',
   'landing-interactive.mjs',
   'anatomy-flythrough.mjs',

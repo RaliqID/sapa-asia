@@ -339,3 +339,53 @@ test('buildAdaptiveCoachPlan respects focus modes and exact minute sums for 5/10
     }
   }
 });
+
+test('explorer onboarding derives archetypes, isolates accounts, and maps to coach prefs', async () => {
+  const prevStorage = globalThis.localStorage;
+  const mem = new Map();
+  globalThis.localStorage = {
+    getItem: key => (mem.has(key) ? mem.get(key) : null),
+    setItem: (key, val) => { mem.set(key, String(val)); },
+    removeItem: key => { mem.delete(key); },
+  };
+  try {
+    const {
+      deriveExplorerIdentity,
+      formatExplorerCoachHint,
+      hasCompletedExplorerOnboarding,
+      loadExplorerProfile,
+      saveExplorerProfile,
+    } = await import('../explorer-onboarding.mjs');
+    const derived = deriveExplorerIdentity({
+      ageGroup: 'teen',
+      goal: 'contest',
+      level: 'experienced',
+      dailyMinutes: 15,
+      startingRegion: 'Asia Timur',
+    });
+    assert.equal(derived.archetype, 'Kandidat Duta Asia');
+    assert.equal(derived.focus, 'contest');
+    assert.equal(derived.dailyMinutes, 15);
+    assert.equal(derived.startingCountryId, 'JPN');
+    assert.equal(derived.recommendedView, 'quest');
+
+    assert.equal(hasCompletedExplorerOnboarding('user-a'), false);
+    const saved = saveExplorerProfile('user-a', {
+      ageGroup: 'young-adult',
+      goal: 'language',
+      level: 'beginner',
+      dailyMinutes: 5,
+      startingRegion: 'Asia Barat',
+    });
+    assert.equal(hasCompletedExplorerOnboarding('user-a'), true);
+    assert.equal(hasCompletedExplorerOnboarding('user-b'), false);
+    assert.equal(loadExplorerProfile('user-a')?.startingCountryId, 'SAU');
+    assert.equal(loadExplorerProfile('user-b'), null);
+    assert.match(formatExplorerCoachHint(saved), /Penutur Lintas Aksara/);
+
+    mem.set('sapa-asia.explorer-profile.v1.broken', '{not-json');
+    assert.equal(loadExplorerProfile('broken'), null);
+  } finally {
+    globalThis.localStorage = prevStorage;
+  }
+});

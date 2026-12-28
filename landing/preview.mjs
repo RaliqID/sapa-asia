@@ -118,6 +118,7 @@ const routes = new Map([
   ['/landing/passport-card.mjs', ['passport-card.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-expedition.mjs', ['dashboard-expedition.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-tour.mjs', ['dashboard-tour.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/explorer-onboarding.mjs', ['explorer-onboarding.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/showcase-desk.mjs', ['showcase-desk.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/landing-interactive.mjs', ['landing-interactive.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/anatomy-flythrough.mjs', ['anatomy-flythrough.mjs', 'text/javascript; charset=utf-8']],
@@ -457,6 +458,7 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
   let resendApiKey = (cli.env.RESEND_API_KEY || '').trim();
   let authSessionSecret = (cli.env.AUTH_SESSION_SECRET || '').trim();
   let authGmailOnly = cli.env.AUTH_GMAIL_ONLY !== '0';
+  let envPort = '';
   try {
     const dotEnv = await readFile(new URL('../.env', import.meta.url), 'utf8');
     if (!tokenHarborKey) tokenHarborKey = parseEnvValue(dotEnv, 'TOKENHARBOR_API_KEY') || parseEnvValue(dotEnv, 'TOKENROUTER_API_KEY');
@@ -472,6 +474,7 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
     if (!smtpFrom) smtpFrom = parseEnvValue(dotEnv, 'SMTP_FROM');
     if (!resendApiKey) resendApiKey = parseEnvValue(dotEnv, 'RESEND_API_KEY');
     if (!authSessionSecret) authSessionSecret = parseEnvValue(dotEnv, 'AUTH_SESSION_SECRET');
+    envPort = parseEnvValue(dotEnv, 'PORT');
     if (cli.env.AUTH_GMAIL_ONLY === undefined) {
       const envGmail = parseEnvValue(dotEnv, 'AUTH_GMAIL_ONLY');
       if (envGmail === '0') authGmailOnly = false;
@@ -482,7 +485,7 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
   const repoRoot = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]+$/, '');
   const bindHost = cli.env.HOST?.trim() || (cli.env.K_SERVICE ? '0.0.0.0' : host);
   const { url, close } = await startPreviewServer({
-    port: cli.env.PORT ?? 0,
+    port: cli.env.PORT ?? (envPort || 0),
     host: bindHost,
     tokenHarborKey,
     naraProviderUrl,
