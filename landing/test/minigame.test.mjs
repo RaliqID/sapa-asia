@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   AVATAR_ACCESSORIES,
   AVATAR_CHARACTERS,
@@ -675,5 +680,57 @@ test('mg-voice checks /api/capabilities and skips /api/gemini-voice POST when ge
     assert.equal(voice.getState().engine, 'browser');
   } finally {
     globalThis.fetch = origFetch;
+  }
+});
+
+test('jalankan.bat and stop.bat keep CRLF format and preview CLI creates sapa-asia-server.json', async () => {
+  const rootDir = fileURLToPath(new URL('../..', import.meta.url)).replace(/[\\/]+$/, '');
+  for (const name of ['jalankan.bat', 'stop.bat']) {
+    const raw = await readFile(join(rootDir, name), 'utf8');
+    assert.ok(raw.includes('\r\n'), `${name} must use CRLF line endings`);
+    assert.ok(!/(?<!\r)\n/.test(raw), `${name} must not contain bare LF line endings`);
+    assert.match(raw, /sapa-asia-server\.json/);
+  }
+
+  const isoTmp = await mkdtemp(join(tmpdir(), 'sapa-cli-test-'));
+  const statePath = join(isoTmp, 'sapa-asia-server.json');
+  const child = spawn(process.execPath, [join(rootDir, 'landing/preview.mjs')], {
+    cwd: rootDir,
+    env: { ...process.env, PORT: '0', TEMP: isoTmp, TMP: isoTmp },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  try {
+    const urlLine = await new Promise((resolve, reject) => {
+      let buf = '';
+      const timer = setTimeout(() => reject(new Error('Preview CLI timed out')), 8000);
+      child.stdout.on('data', chunk => {
+        buf += chunk.toString('utf8');
+        const m = buf.match(/http:\/\/127\.0\.0\.1:\d+\S*/);
+        if (m) {
+          clearTimeout(timer);
+          resolve(m[0]);
+        }
+      });
+      child.once('error', err => {
+        clearTimeout(timer);
+        reject(err);
+      });
+    });
+    assert.equal(existsSync(statePath), true, 'CLI preview must create sapa-asia-server.json');
+    const rec = JSON.parse(await readFile(statePath, 'utf8'));
+    assert.equal(rec.pid, child.pid);
+    assert.equal(rec.url, urlLine);
+
+    const capRes = await fetch(new URL('/api/capabilities', urlLine));
+    assert.equal(capRes.status, 200);
+
+    child.kill('SIGTERM');
+    await new Promise(resolve => child.once('close', resolve));
+    if (process.platform !== 'win32') {
+      assert.equal(existsSync(statePath), false, 'SIGTERM must clean up sapa-asia-server.json on POSIX');
+    }
+  } finally {
+    if (child.exitCode === null) child.kill('SIGKILL');
+    await rm(isoTmp, { recursive: true, force: true });
   }
 });

@@ -38,7 +38,7 @@ cd sapa-asia
 
 ### Menjalankan Server Lokal
 
-- **Windows (paling cepat)**: klik ganda [`jalankan.bat`](jalankan.bat). Skrip ini menyalakan server lokal pada port bebas secara otomatis lalu membuka browser.
+- **Windows (paling cepat)**: klik ganda [`jalankan.bat`](jalankan.bat). Skrip ini menyalakan server lokal pada port bebas secara otomatis lalu membuka browser. Klik ganda [`stop.bat`](stop.bat) untuk menghentikan server beserta proses Node-nya dengan bersih.
 - **Windows / macOS / Linux (terminal)**:
 
 ```bash

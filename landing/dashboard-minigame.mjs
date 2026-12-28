@@ -77,9 +77,6 @@ async function checkNaraStudyCap() {
 }
 
 const SVG_COMPASS = `<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m13.2 6.8-2 4.4-4.4 2 2-4.4 4.4-2Z"/></svg>`;
-const SVG_LANTERN = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h6M6 6h8l1 6H5l1-6Zm2 6v4m4-4v4m-5 0h6"/></svg>`;
-const SVG_ARTIFACT = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 16 10 10 18 4 10 10 2Z"/></svg>`;
-const SVG_MAP = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5 7 3l6 2 4.5-2v12L13 17l-6-2-4.5 2V5Z"/><path d="M7 3v12m6-10v12"/></svg>`;
 const SVG_TASKS = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3" width="13" height="14" rx="2"/><path d="M7 7.5h6M7 11h6M7 14.5h4"/></svg>`;
 const SVG_SPEAK = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8v4h3l4 3V5L7 8H4Zm10.5-1.5a5 5 0 0 1 0 7"/></svg>`;
 const SVG_STOP = `<svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/></svg>`;
@@ -191,7 +188,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   let exitTriggerEl = null;
   let charLockerTab = 'character';
   let objectiveOpen = true;
-  let pointerLocked = false;
   let pointerLockManualRelease = false;
   let lockLostAt = 0;
   let lockAcquiredAt = 0;
@@ -277,7 +273,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   function onPointerLockChange() {
     const canvas = root.querySelector('[data-mg-canvas]');
     const locked = Boolean(canvas && document.pointerLockElement === canvas);
-    pointerLocked = locked;
     if (locked) {
       pointerLockManualRelease = false;
       lockAcquiredAt = performance.now();
@@ -300,7 +295,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   }
 
   function onPointerLockError() {
-    pointerLocked = false;
     syncHudDynamicParts();
   }
 
@@ -2903,8 +2897,13 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       }
     }
     if (shouldAcceptMovementKey(event.code, { playState: isPlayState(), repeat: event.repeat })) {
-      if (event.code !== 'ShiftLeft' && event.code !== 'ShiftRight') event.preventDefault();
+      const isShift = event.code === 'ShiftLeft' || event.code === 'ShiftRight';
+      if (!isShift) event.preventDefault();
       keysDown.add(event.code);
+      if (!isShift && event.code !== 'Space' && controller?.isSeated?.()) {
+        controller.standUp();
+        syncHudDynamicParts();
+      }
       if (event.code === 'Space') controller?.triggerJump();
       return;
     }
@@ -3052,7 +3051,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     controller.step(dt, elapsed);
     world.update(dt, elapsed, controller.pos);
     avatar.setLanternIntensity(world.getNightFactor());
-    world.renderer.render(world.scene, world.camera);
+    if (!menuOpen) world.renderer.render(world.scene, world.camera);
 
     // Track walk-in house discovery across all 6 enlarged houses
     const enteredHall = isInsideGrandHall(controller.pos.x, controller.pos.z);
@@ -3357,7 +3356,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   function stop3D() {
     active = false;
     releasePointerLock();
-    pointerLocked = false;
     voice.stop();
     music.setActive(false);
     clearMovementInputs();
@@ -3389,7 +3387,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     pauseOpen = false;
     pauseView = 'main';
     photoMode = false;
-    pointerLocked = false;
     nearestItem = null;
     dragCam.pointerId = null;
     voice.dispose();

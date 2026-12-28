@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -209,7 +209,8 @@ async function runViewport(width) {
       assert.ok(!hud.dockLabels.some(label => /Peta|Karakter|Pengaturan|Grafis/.test(label)), 'Dock tanpa Peta/Karakter/Pengaturan');
       assert.ok(hud.dockLabels.some(label => /Suasana/.test(label)) && hud.dockLabels.some(label => /Tugas/.test(label)));
       assert.deepEqual(hud.forbidden, { zoneCard: 0, questTracker: 0, radarPill: 0, controlsHint: 0, minimapCap: 0 });
-      assert.match(hud.legend, /Kamu/) && assert.match(hud.legend, /Tujuan/);
+      assert.match(hud.legend, /Kamu/);
+      assert.match(hud.legend, /Tujuan/);
       assert.ok(hud.mapBadge, 'Badge M di minimap');
       assert.ok(hud.objectiveOpen, 'Panel objektif terbuka default');
       assert.ok(hud.overflow <= 1, `Overflow ${hud.overflow}px`);
@@ -375,7 +376,7 @@ async function runViewport(width) {
       await page.waitForFunction(() => /Tujuan dipasang/.test(document.querySelector('[data-mg-toast-slot]')?.textContent || ''), null, { timeout: 6000 });
       await page.keyboard.press('Escape');
       await page.locator('[data-mg-map2d]').waitFor({ state: 'hidden' });
-      await page.waitForFunction(() => /^Tujuan:/.test(document.querySelector('[data-mg-radar-text]')?.textContent || ''));
+      await page.waitForFunction(() => (document.querySelector('[data-mg-radar-text]')?.textContent || '').startsWith('Tujuan:'));
       assert.match(await page.locator('[data-mg-radar-text]').innerText(), /^Tujuan:/);
       await page.locator('[data-mg-minimap-open]').click();
       await page.locator('[data-mg-map2d]').waitFor();
@@ -383,7 +384,7 @@ async function runViewport(width) {
       await page.waitForFunction(() => /Tujuan dihapus/.test(document.querySelector('[data-mg-toast-slot]')?.textContent || ''), null, { timeout: 6000 });
       await page.keyboard.press('Escape');
       await page.locator('[data-mg-map2d]').waitFor({ state: 'hidden' });
-      await page.waitForFunction(() => !/^Tujuan:/.test(document.querySelector('[data-mg-radar-text]')?.textContent || ''));
+      await page.waitForFunction(() => !(document.querySelector('[data-mg-radar-text]')?.textContent || '').startsWith('Tujuan:'));
       return { placed: true, radarText: 'Tujuan: ...', removed: true };
     });
 

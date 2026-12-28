@@ -1,6 +1,9 @@
+import { rmSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { pathToFileURL } from 'node:url';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
 import { createNaraStudyHandler } from './nara-study-api.mjs';
@@ -399,12 +402,29 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
     }
   }
   const bindHost = cli.env.HOST?.trim() || (cli.env.K_SERVICE ? '0.0.0.0' : host);
-  const { url } = await startPreviewServer({
+  const { url, close } = await startPreviewServer({
     port: cli.env.PORT ?? 0,
     host: bindHost,
     tokenRouterKey,
     geminiApiKey,
     geminiTtsModel,
   });
+  const statePath = join(tmpdir(), 'sapa-asia-server.json');
+  const repoRoot = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]+$/, '');
+  try {
+    writeFileSync(statePath, JSON.stringify({ pid: cli.pid, url, root: repoRoot }), 'utf8');
+  } catch { /* Non-fatal if temp state cannot be written */ }
+  const cleanupState = () => {
+    try {
+      rmSync(statePath, { force: true });
+    } catch { /* Ignore */ }
+  };
+  cli.once('exit', cleanupState);
+  for (const sig of ['SIGINT', 'SIGTERM']) {
+    cli.once(sig, () => {
+      cleanupState();
+      void close().finally(() => cli.exit(0));
+    });
+  }
   cli.stdout.write(url + '\n');
 }
