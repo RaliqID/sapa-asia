@@ -71,6 +71,10 @@ export async function sendViaSmtp({ host, port = 465, user, pass, from, to, subj
     rejectUnauthorized: true,
   });
 
+  const cleanPass = /gmail\.com$/i.test(String(host || 'smtp.gmail.com'))
+    ? String(pass ?? '').replace(/\s+/g, '')
+    : String(pass ?? '');
+
   try {
     await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error('SMTP connect timeout')), 10_000);
@@ -82,7 +86,7 @@ export async function sendViaSmtp({ host, port = 465, user, pass, from, to, subj
     await sendSmtpCommand(socket, 'EHLO sapa-asia.local', [250]);
     await sendSmtpCommand(socket, 'AUTH LOGIN', [334]);
     await sendSmtpCommand(socket, encodeBase64(user), [334]);
-    await sendSmtpCommand(socket, encodeBase64(pass), [235]);
+    await sendSmtpCommand(socket, encodeBase64(cleanPass), [235]);
     await sendSmtpCommand(socket, `MAIL FROM:<${safeFrom}>`, [250]);
     await sendSmtpCommand(socket, `RCPT TO:<${safeTo}>`, [250, 251]);
     await sendSmtpCommand(socket, 'DATA', [354]);
