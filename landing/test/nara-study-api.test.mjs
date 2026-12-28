@@ -180,3 +180,39 @@ test('Nara study API accepts non-expedition Asia countries from 48-country catal
     await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
   }
 });
+
+test('Nara study API validates image data URLs by magic bytes and forwards vision payload', async () => {
+  const validPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGP4z8AARwzEcAAMfwH/5R0P4gAAAABJRU5ErkJggg==';
+  const spoofedPng = 'data:image/png;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>').toString('base64');
+  const svgMime = 'data:image/svg+xml;base64,' + Buffer.from('<svg></svg>').toString('base64');
+  const captured = [];
+  const server = createServer(createNaraStudyHandler({
+    apiKey: randomUUID(),
+    async fetchCompletion(_url, options) {
+      captured.push(JSON.parse(options.body));
+      return Response.json({ choices: [{ message: { content: 'Gambar menampilkan aksara sapaan.' } }] });
+    },
+  }));
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  try {
+    const ok = await post(origin, { countryId: 'JPN', stepsDone: 0, minutes: 5, goal: 'Baca gambar ini', image: validPng });
+    assert.equal(ok.status, 200);
+    assert.deepEqual(await ok.json(), { advice: 'Gambar menampilkan aksara sapaan.' });
+    assert.equal(captured.length, 1);
+    assert.ok(Array.isArray(captured[0].messages[1].content));
+    assert.equal(captured[0].messages[1].content[1].type, 'image_url');
+    assert.equal(captured[0].messages[1].content[1].image_url.url, validPng);
+    assert.equal(captured[0].max_tokens, 1200);
+
+    assert.equal((await post(origin, { ...session, image: spoofedPng })).status, 400);
+    assert.equal((await post(origin, { ...session, image: svgMime })).status, 400);
+    assert.equal((await post(origin, { ...session, image: 'https://127.0.0.1/secret.png' })).status, 400);
+    assert.equal((await post(origin, { ...session, image: validPng, extra: 1 })).status, 400);
+    assert.equal((await post(origin, { ...session, image: 'data:image/png;base64,' + 'A'.repeat(1_500_004) })).status, 413);
+    assert.equal(captured.length, 1);
+  } finally {
+    await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+  }
+});

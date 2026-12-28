@@ -31,6 +31,83 @@ const PROMPT_CHIPS = [
 const SVG_CHECK = '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.6 3.6L15.5 6.5"/></svg>';
 const SVG_SEND = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>';
 const SVG_CHEVRON = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>';
+const SVG_IMAGE = '<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><circle cx="7" cy="8" r="1.4"/><path d="m17.5 13.5-4.2-4.2-6.8 7.2"/></svg>';
+const SVG_CLOSE = '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9"/></svg>';
+const SAFE_DATA_IMAGE_RE = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const MAX_SOURCE_IMAGE_BYTES = 12 * 1024 * 1024;
+const MAX_ENCODED_DATA_URL_LEN = 1_200_000;
+
+function formatBytesKb(bytes) {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '';
+  if (bytes < 1024) return `${bytes} B`;
+  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+function estimateDataUrlBytes(dataUrl) {
+  const comma = dataUrl.indexOf(',');
+  if (comma < 0) return 0;
+  return Math.floor((dataUrl.length - comma - 1) * 0.75);
+}
+
+async function loadImageElement(file) {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.decoding = 'async';
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = () => reject(new Error('Gambar gagal dibaca'));
+      img.src = objectUrl;
+    });
+    return img;
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
+async function compressImageFile(file) {
+  if (!file || !ALLOWED_IMAGE_TYPES.has(file.type)) {
+    throw new Error('Pilih gambar berformat JPG, PNG, atau WebP.');
+  }
+  if (file.size > MAX_SOURCE_IMAGE_BYTES) {
+    throw new Error('Ukuran gambar maksimal 12 MB.');
+  }
+  const img = await loadImageElement(file);
+  const srcW = img.naturalWidth || img.width;
+  const srcH = img.naturalHeight || img.height;
+  if (!srcW || !srcH) throw new Error('Dimensi gambar tidak valid.');
+
+  const attempts = [
+    { maxEdge: 1024, mime: 'image/webp', quality: 0.82 },
+    { maxEdge: 840, mime: 'image/jpeg', quality: 0.80 },
+    { maxEdge: 640, mime: 'image/jpeg', quality: 0.72 },
+  ];
+  for (const cfg of attempts) {
+    const scale = Math.min(1, cfg.maxEdge / Math.max(srcW, srcH));
+    const w = Math.max(1, Math.round(srcW * scale));
+    const h = Math.max(1, Math.round(srcH * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas tidak tersedia di peramban ini.');
+    if (cfg.mime === 'image/jpeg') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.drawImage(img, 0, 0, w, h);
+    const dataUrl = canvas.toDataURL(cfg.mime, cfg.quality);
+    if (SAFE_DATA_IMAGE_RE.test(dataUrl) && dataUrl.length <= MAX_ENCODED_DATA_URL_LEN) {
+      return {
+        dataUrl,
+        name: String(file.name || 'gambar-tempel.webp').slice(0, 64),
+        bytes: estimateDataUrlBytes(dataUrl),
+      };
+    }
+  }
+  throw new Error('Gambar terlalu besar setelah dikompresi. Coba potong bagian yang penting.');
+}
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -182,11 +259,18 @@ export function createLearningRooms({
   let timerRemaining = 0;
   let timerRunning = false;
   let outsidePickerHandler = null;
+  let pickerEscHandler = null;
+  let pendingImage = null;
+  let lastSentImage = null;
 
   function clearPickerListener() {
     if (outsidePickerHandler) {
       document.removeEventListener('click', outsidePickerHandler);
       outsidePickerHandler = null;
+    }
+    if (pickerEscHandler) {
+      document.removeEventListener('keydown', pickerEscHandler);
+      pickerEscHandler = null;
     }
   }
 
@@ -264,17 +348,34 @@ export function createLearningRooms({
     });
   }
 
-  function paintAdviceBubble(adviceEl, entry) {
+  function formatAdviceLabel(label) {
+    if (/Saran AI Nara/i.test(label || '')) return 'Catatan Nara';
+    if (/Rencana Adaptif Lokal/i.test(label || '')) return 'Panduan ringkas';
+    return label || 'Catatan Nara';
+  }
+
+  function paintAdviceBubble(adviceEl, entry, { scroll = false } = {}) {
     if (!adviceEl || !entry) return;
-    const isAi = /AI Nara/i.test(entry.label);
+    const isAi = /AI Nara|Catatan Nara/i.test(entry.label);
     adviceEl.innerHTML = `
-      <span class="na-reply-src${isAi ? ' is-live' : ''} nc-advice-src${isAi ? ' nc-advice-src--live' : ''}">${escapeHtml(entry.label)}</span>
+      <span class="na-reply-src${isAi ? ' is-live' : ''} nc-advice-src${isAi ? ' nc-advice-src--live' : ''}">${escapeHtml(formatAdviceLabel(entry.label))}</span>
       <div class="na-reply-text nc-advice-body">${escapeHtml(entry.text)}</div>
       <div class="na-reply-foot">
-        <button type="button" class="ed-text-cta" data-save-advice-note>Simpan ke catatan hari ini</button>
+        <div class="na-reply-actions">
+          <button type="button" class="ed-text-cta" data-save-advice-note>Simpan ke catatan hari ini</button>
+          <button type="button" class="ed-text-cta" data-copy-advice>Salin</button>
+        </div>
         <span class="ed-status" id="nc-advice-save-status" role="status"></span>
       </div>`;
     adviceEl.hidden = false;
+    if (scroll) {
+      const stream = coach.querySelector('.na-chat-stream');
+      if (stream) {
+        requestAnimationFrame(() => {
+          stream.scrollTo({ top: Math.max(0, adviceEl.offsetTop - stream.offsetTop - 6), behavior: 'smooth' });
+        });
+      }
+    }
   }
 
   function bindAiChat({ uid, today, telemetry, targetCountry, prefs, weakestRegion }) {
@@ -284,23 +385,154 @@ export function createLearningRooms({
     const advice = coach.querySelector('#study-advice');
     const ask = coach.querySelector('#study-ask');
     const badgeEl = coach.querySelector('#nc-ai-badge');
+    const chatCard = coach.querySelector('.na-chat');
+    const attachBtn = coach.querySelector('#nc-attach-btn');
+    const fileInput = coach.querySelector('#nc-image-input');
+    const previewBar = coach.querySelector('#nc-attach-preview');
+    const previewImg = coach.querySelector('#nc-attach-thumb');
+    const previewName = coach.querySelector('#nc-attach-name');
+    const previewMeta = coach.querySelector('#nc-attach-meta');
+    const clearBtn = coach.querySelector('#nc-image-clear');
+    const sentBox = coach.querySelector('#nc-sent-image');
+    const sentImg = coach.querySelector('#nc-sent-thumb');
+    const sentZoomBtn = coach.querySelector('#nc-sent-zoom');
+    const sentCaption = coach.querySelector('#nc-sent-caption');
+    const lightbox = coach.querySelector('#nc-lightbox');
+    const lightboxImg = coach.querySelector('#nc-lightbox-img');
+    const lightboxClose = coach.querySelector('#nc-lightbox-close');
+    const closeLightbox = () => {
+      if (!lightbox) return;
+      lightbox.hidden = true;
+      lightboxImg?.removeAttribute('src');
+    };
+    sentZoomBtn?.addEventListener('click', () => {
+      if (!lightbox || !lightboxImg || !lastSentImage || !SAFE_DATA_IMAGE_RE.test(lastSentImage.dataUrl)) return;
+      lightboxImg.src = lastSentImage.dataUrl;
+      lightbox.hidden = false;
+      lightboxClose?.focus();
+    });
+    lightboxClose?.addEventListener('click', closeLightbox);
+    lightbox?.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
     let latestAdvice = loadSavedAdvice(uid, today);
     if (latestAdvice) paintAdviceBubble(advice, latestAdvice);
 
+    const paintPendingImage = () => {
+      if (!previewBar || !goalInput) return;
+      if (!pendingImage || !SAFE_DATA_IMAGE_RE.test(pendingImage.dataUrl)) {
+        previewBar.hidden = true;
+        if (previewImg) previewImg.removeAttribute('src');
+        goalInput.placeholder = `Tulis targetmu untuk ${targetCountry.name}...`;
+        return;
+      }
+      if (previewImg) previewImg.src = pendingImage.dataUrl;
+      if (previewName) previewName.textContent = pendingImage.name;
+      if (previewMeta) previewMeta.textContent = formatBytesKb(pendingImage.bytes);
+      previewBar.hidden = false;
+      goalInput.placeholder = 'Tanyakan isi gambar ini...';
+    };
+
+    const paintSentImage = entry => {
+      if (!sentBox || !sentImg || !sentCaption) return;
+      if (!entry || !SAFE_DATA_IMAGE_RE.test(entry.dataUrl)) {
+        sentBox.hidden = true;
+        sentImg.removeAttribute('src');
+        return;
+      }
+      sentImg.src = entry.dataUrl;
+      sentCaption.textContent = entry.caption;
+      sentBox.hidden = false;
+    };
+
+    const attachFile = async file => {
+      if (!file) return;
+      try {
+        pendingImage = await compressImageFile(file);
+        paintPendingImage();
+        if (status) status.textContent = '';
+        goalInput?.focus({ preventScroll: true });
+      } catch (err) {
+        if (status) status.textContent = err?.message || 'Gambar gagal dimuat.';
+      }
+    };
+
+    paintPendingImage();
+    paintSentImage(lastSentImage);
+
+    attachBtn?.addEventListener('click', () => fileInput?.click());
+    fileInput?.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      fileInput.value = '';
+      if (file) void attachFile(file);
+    });
+    clearBtn?.addEventListener('click', () => {
+      pendingImage = null;
+      paintPendingImage();
+      goalInput?.focus({ preventScroll: true });
+    });
+    goalInput?.addEventListener('paste', event => {
+      const items = [...(event.clipboardData?.items || [])];
+      const imgItem = items.find(item => item.kind === 'file' && ALLOWED_IMAGE_TYPES.has(item.type));
+      if (!imgItem) return;
+      const file = imgItem.getAsFile();
+      if (!file) return;
+      event.preventDefault();
+      void attachFile(file);
+    });
+    if (chatCard) {
+      let dragDepth = 0;
+      const hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
+      chatCard.addEventListener('dragenter', e => {
+        if (!hasFiles(e)) return;
+        e.preventDefault();
+        dragDepth += 1;
+        chatCard.classList.add('is-drop-target');
+      });
+      chatCard.addEventListener('dragover', e => {
+        if (!hasFiles(e)) return;
+        e.preventDefault();
+      });
+      chatCard.addEventListener('dragleave', () => {
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (!dragDepth) chatCard.classList.remove('is-drop-target');
+      });
+      chatCard.addEventListener('drop', e => {
+        if (!hasFiles(e)) return;
+        e.preventDefault();
+        dragDepth = 0;
+        chatCard.classList.remove('is-drop-target');
+        const file = [...(e.dataTransfer?.files || [])].find(f => ALLOWED_IMAGE_TYPES.has(f.type));
+        if (file) void attachFile(file);
+        else if (status) status.textContent = 'Gunakan gambar JPG, PNG, atau WebP.';
+      });
+    }
+
     hasStudyAi().then(ready => {
       if (!badgeEl || !badgeEl.isConnected) return;
-      badgeEl.textContent = ready ? 'AI aktif · TokenHarbor' : 'Mode lokal';
+      badgeEl.textContent = ready
+        ? `Siap memandu sesi ${targetCountry.name}`
+        : 'Panduan ringkas tersimpan di perangkat';
       badgeEl.dataset.aiReady = ready ? 'true' : 'false';
     });
 
-    advice?.addEventListener('click', event => {
-      const btn = event.target instanceof Element ? event.target.closest('[data-save-advice-note]') : null;
-      if (!btn || !latestAdvice) return;
-      const existing = loadDailyNote(uid, today);
-      const compact = `[${latestAdvice.countryName || targetCountry.name} · ${latestAdvice.minutes} mnt] ${latestAdvice.text.replace(/\s+/g, ' ')}`;
-      const ok = saveDailyNote(uid, today, (existing ? `${existing}\n${compact}` : compact).slice(0, 800));
+    advice?.addEventListener('click', async event => {
+      const saveBtn = event.target instanceof Element ? event.target.closest('[data-save-advice-note]') : null;
+      const copyBtn = event.target instanceof Element ? event.target.closest('[data-copy-advice]') : null;
       const saveStatus = coach.querySelector('#nc-advice-save-status');
-      if (saveStatus) saveStatus.textContent = ok ? 'Tersimpan di Kalender!' : 'Gagal menyimpan';
+      if (saveBtn && latestAdvice) {
+        const existing = loadDailyNote(uid, today);
+        const compact = `[${latestAdvice.countryName || targetCountry.name} · ${latestAdvice.minutes} mnt] ${latestAdvice.text.replace(/\s+/g, ' ')}`;
+        const ok = saveDailyNote(uid, today, (existing ? `${existing}\n${compact}` : compact).slice(0, 800));
+        if (saveStatus) saveStatus.textContent = ok ? 'Tersimpan di Kalender!' : 'Gagal menyimpan';
+        return;
+      }
+      if (copyBtn && latestAdvice) {
+        try {
+          await navigator.clipboard.writeText(latestAdvice.text);
+          if (saveStatus) saveStatus.textContent = 'Tersalin!';
+        } catch {
+          if (saveStatus) saveStatus.textContent = 'Gagal menyalin';
+        }
+      }
     });
 
     coach.querySelectorAll('[data-prompt-chip]').forEach(btn => {
@@ -314,56 +546,85 @@ export function createLearningRooms({
     form?.addEventListener('submit', async event => {
       event.preventDefault();
       if (studyRequest) return;
+      const attached = pendingImage;
       const req = new AbortController();
       studyRequest = req;
-      const deadline = setTimeout(() => req.abort(), 26000);
-      const goal = goalInput.value.trim() || 'Lanjutkan ekspedisi';
+      const deadline = setTimeout(() => req.abort(), attached ? 34000 : 26000);
+      const goal = goalInput.value.trim() || (attached ? 'Baca dan jelaskan gambar ini untuk belajar' : 'Lanjutkan ekspedisi');
       advice.hidden = true;
       ask.disabled = true;
-      status.textContent = 'Nara sedang menyusun rencana...';
+      if (attachBtn) attachBtn.disabled = true;
+      if (attached) {
+        lastSentImage = { dataUrl: attached.dataUrl, caption: goal };
+        paintSentImage(lastSentImage);
+        pendingImage = null;
+        paintPendingImage();
+        goalInput.value = '';
+      } else {
+        lastSentImage = null;
+        paintSentImage(null);
+      }
+      status.textContent = attached ? 'Nara sedang membaca gambar...' : 'Nara sedang menyusun rencana...';
       try {
         const aiReady = await hasStudyAi();
         if (studyRequest !== req) return;
         const commit = (text, label, note) => {
           latestAdvice = { text, label, countryId: targetCountry.id, countryName: targetCountry.name, minutes: prefs.minutes };
           saveSavedAdvice(uid, today, latestAdvice);
-          paintAdviceBubble(advice, latestAdvice);
+          paintAdviceBubble(advice, latestAdvice, { scroll: true });
           status.textContent = note;
         };
         if (!aiReady) {
-          commit(buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }), 'Rencana Adaptif Lokal', 'Mode lokal aktif.');
+          if (attached) {
+            status.textContent = 'Pembacaan gambar butuh koneksi ke layanan belajar Nara. Ketik teks dari gambar bila sedang offline.';
+            return;
+          }
+          commit(buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }), 'Panduan ringkas', 'Disusun dari panduan bawaan.');
           return;
         }
         const cid = /^[A-Z]{3}$/.test(targetCountry.id || '') ? targetCountry.id : 'IDN';
         const stepsDone = Math.min(4, Math.max(0, Math.trunc(Number(telemetry.completedTopics || 0))));
+        const body = attached
+          ? { countryId: cid, stepsDone, minutes: prefs.minutes, goal, image: attached.dataUrl }
+          : { countryId: cid, stepsDone, minutes: prefs.minutes, goal };
         const res = await fetch('/api/nara-study', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ countryId: cid, stepsDone, minutes: prefs.minutes, goal }),
+          body: JSON.stringify(body),
           signal: req.signal,
         });
         const payload = await res.json().catch(() => null);
         if (studyRequest !== req) return;
         if (res.ok && typeof payload?.advice === 'string' && payload.advice.trim()) {
-          commit(payload.advice.trim(), 'Saran AI Nara', 'Rencana siap dipakai dan tersimpan hari ini.');
+          commit(payload.advice.trim(), 'Catatan Nara', 'Tersimpan untuk sesi hari ini.');
+        } else if (attached) {
+          status.textContent = payload?.error || 'Gambar belum bisa dibaca saat ini. Coba gambar lebih kecil atau kirim teks.';
         } else {
-          commit(buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }), 'Rencana Adaptif Lokal', 'Menggunakan saran lokal.');
+          commit(buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }), 'Panduan ringkas', 'Disusun dari panduan bawaan.');
         }
       } catch {
         if (studyRequest !== req) return;
+        if (attached) {
+          status.textContent = 'Koneksi sedang lambat. Coba kirim ulang gambar tersebut.';
+          return;
+        }
         latestAdvice = {
           text: buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }),
-          label: 'Rencana Adaptif Lokal',
+          label: 'Panduan ringkas',
           countryId: targetCountry.id,
           countryName: targetCountry.name,
           minutes: prefs.minutes,
         };
         saveSavedAdvice(uid, today, latestAdvice);
         paintAdviceBubble(advice, latestAdvice);
-        status.textContent = 'Koneksi AI terputus, memakai mode lokal.';
+        status.textContent = 'Koneksi sedang lambat; memakai panduan ringkas.';
       } finally {
         clearTimeout(deadline);
-        if (studyRequest === req) { studyRequest = undefined; ask.disabled = false; }
+        if (studyRequest === req) {
+          studyRequest = undefined;
+          ask.disabled = false;
+          if (attachBtn) attachBtn.disabled = false;
+        }
       }
     });
   }
@@ -443,7 +704,7 @@ export function createLearningRooms({
             <img src="/landing/media/nara-map.webp" width="44" height="44" alt="Nara" decoding="async">
             <div>
               <h2>Tanya Nara</h2>
-              <span class="na-ai-pill" id="nc-ai-badge" data-ai-ready="loading">Menghubungkan...</span>
+              <p class="na-chat-sub" id="nc-ai-badge" data-ai-ready="loading">Pendamping belajar 48 negara Asia</p>
             </div>
           </div>
           <div class="na-country">
@@ -470,15 +731,37 @@ export function createLearningRooms({
             <div class="na-chips" role="group" aria-label="Contoh pertanyaan">
               ${PROMPT_CHIPS.map(text => `<button type="button" class="na-chip" data-prompt-chip="${escapeHtml(text)}">${escapeHtml(text)}</button>`).join('')}
             </div>
+            <div class="na-sent-image" id="nc-sent-image" hidden>
+              <button type="button" class="na-sent-thumb-btn" id="nc-sent-zoom" aria-label="Perbesar gambar lampiran">
+                <img id="nc-sent-thumb" alt="Gambar yang dikirim ke Nara">
+              </button>
+              <span id="nc-sent-caption"></span>
+            </div>
             <p class="ed-status" id="study-connect-status" role="status"></p>
             <div class="na-reply" id="study-advice" hidden></div>
           </div>
+          <div class="na-attach-preview" id="nc-attach-preview" hidden>
+            <img id="nc-attach-thumb" alt="Pratinjau gambar lampiran">
+            <div class="na-attach-meta">
+              <span class="na-attach-name" id="nc-attach-name"></span>
+              <span class="na-attach-size" id="nc-attach-meta"></span>
+            </div>
+            <button type="button" class="na-attach-clear" id="nc-image-clear" aria-label="Hapus gambar lampiran">${SVG_CLOSE}</button>
+          </div>
           <form class="na-composer" id="study-request">
+            <input type="file" id="nc-image-input" accept="image/png,image/jpeg,image/webp" hidden>
+            <button type="button" class="na-attach" id="nc-attach-btn" aria-label="Lampirkan gambar (JPG, PNG, WebP)" title="Lampirkan gambar (atau tempel Ctrl+V)">${SVG_IMAGE}</button>
             <label for="study-goal" class="sr-only">Tulis tujuan belajarmu</label>
             <input id="study-goal" name="goal" maxlength="160" placeholder="Tulis targetmu untuk ${escapeHtml(targetCountry.name)}...">
             <button type="submit" class="na-send" id="study-ask" aria-label="Kirim ke Nara">${SVG_SEND}</button>
           </form>
         </aside>
+      </div>
+      <div class="na-lightbox" id="nc-lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar penuh" hidden>
+        <div class="na-lightbox-inner">
+          <button type="button" class="na-lightbox-close" id="nc-lightbox-close">Tutup</button>
+          <img id="nc-lightbox-img" alt="Pratinjau penuh gambar lampiran">
+        </div>
       </div>
     </div>`;
 
@@ -551,7 +834,24 @@ export function createLearningRooms({
     outsidePickerHandler = event => {
       if (!pickerWrap?.contains(event.target)) setPickerOpen(false);
     };
+    pickerEscHandler = event => {
+      if (event.key !== 'Escape') return;
+      const lb = coach.querySelector('#nc-lightbox');
+      if (lb && !lb.hidden) {
+        event.stopPropagation();
+        lb.hidden = true;
+        coach.querySelector('#nc-lightbox-img')?.removeAttribute('src');
+        coach.querySelector('#nc-sent-zoom')?.focus();
+        return;
+      }
+      if (pickerPopover && !pickerPopover.hidden) {
+        event.stopPropagation();
+        setPickerOpen(false);
+        pickerBtn?.focus();
+      }
+    };
     document.addEventListener('click', outsidePickerHandler);
+    document.addEventListener('keydown', pickerEscHandler);
 
     coach.querySelector('[data-open-target-atlas]')?.addEventListener('click', () => openCountry?.(targetCountry.id));
     coach.querySelector('[data-open-target-basics]')?.addEventListener('click', () => openBasics?.(targetCountry.id));
