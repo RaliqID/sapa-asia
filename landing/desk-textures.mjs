@@ -629,9 +629,44 @@ function paintPassportCover(ctx, w, h, theme) {
   ctx.textAlign = 'left';
 }
 
+function computeIdsKey(list) {
+  if (!Array.isArray(list) || !list.length) return '';
+  return [...new Set(list)].sort().join(',');
+}
+
+function computeThemeKey(theme, geoLoaded) {
+  const phrase = theme.phrase || {};
+  const stages = Array.isArray(theme.countryStages) ? theme.countryStages.map(s => (s?.done ? '1' : '0')).join('') : '';
+  const rows = Array.isArray(theme.regionRows) ? theme.regionRows.map(r => `${r.done}/${r.total}`).join(',') : '';
+  const phrases = Array.isArray(theme.phrases) ? theme.phrases.map(p => `${p.countryName}|${p.script}|${p.reading}`).join(';') : '';
+  return [
+    geoLoaded ? 'g1' : 'g0',
+    theme.mode || '',
+    theme.countryId || '',
+    theme.countryName || '',
+    theme.region || '',
+    theme.explorerName || '',
+    theme.visitedCount || 0,
+    theme.conqueredCount || 0,
+    theme.totalStamps || 0,
+    theme.isStamped ? '1' : '0',
+    theme.isConquered ? '1' : '0',
+    theme.latestNote || '',
+    phrase.language || '',
+    phrase.script || '',
+    phrase.reading || '',
+    phrase.meaning || '',
+    stages,
+    rows,
+    phrases,
+    computeIdsKey(theme.visitedIds),
+    computeIdsKey(theme.conqueredIds),
+  ].join('\u001f');
+}
+
 export function createDynamicDeskTextures(three, renderer, model, onRepaint = null) {
   const { CanvasTexture, SRGBColorSpace } = three;
-  const maxAniso = Math.min(8, renderer.capabilities?.getMaxAnisotropy?.() || 4);
+  const maxAniso = Math.min(4, renderer.capabilities?.getMaxAnisotropy?.() || 4);
 
   const slots = [
     { name: 'left-page', w: 512, h: 960, paint: paintLeftPage },
@@ -642,7 +677,12 @@ export function createDynamicDeskTextures(three, renderer, model, onRepaint = nu
 
   const targets = new Map();
   let lastTheme = null;
+  let lastThemeKey = '';
   let geoData = { features: [], byId: new Map() };
+  let geoLoaded = false;
+  let asiaMapCacheKey = '';
+  let asiaMapCacheCanvas = null;
+  const countryMapCache = new Map();
   let disposed = false;
 
   for (const slot of slots) {
@@ -659,12 +699,66 @@ export function createDynamicDeskTextures(three, renderer, model, onRepaint = nu
     targets.set(slot.name, { mesh, canvas, ctx, texture, slot, bound: false });
   }
 
-  function applyTheme(theme) {
-    if (disposed || !theme) return;
+  function paintCachedMapSheet(ctx, w, h, theme) {
+    if (theme.mode === 'country' && theme.countryId) {
+      const cKey = [
+        geoLoaded ? 'g1' : 'g0',
+        theme.countryId,
+        theme.countryName || '',
+        theme.region || '',
+        theme.isConquered ? '1' : '0',
+      ].join('|');
+      let cached = countryMapCache.get(cKey);
+      if (cached) {
+        countryMapCache.delete(cKey);
+        countryMapCache.set(cKey, cached);
+        ctx.drawImage(cached, 0, 0);
+        return;
+      }
+      cached = document.createElement('canvas');
+      cached.width = w;
+      cached.height = h;
+      const cctx = cached.getContext('2d');
+      paintMapSheet(cctx, w, h, theme, geoData);
+      countryMapCache.set(cKey, cached);
+      if (countryMapCache.size > 8) {
+        const oldestKey = countryMapCache.keys().next().value;
+        countryMapCache.delete(oldestKey);
+      }
+      ctx.drawImage(cached, 0, 0);
+      return;
+    }
+    const key = [
+      geoLoaded ? 'g1' : 'g0',
+      theme.visitedCount || 0,
+      theme.conqueredCount || 0,
+      computeIdsKey(theme.visitedIds),
+      computeIdsKey(theme.conqueredIds),
+    ].join('|');
+    if (!asiaMapCacheCanvas || asiaMapCacheKey !== key) {
+      if (!asiaMapCacheCanvas) {
+        asiaMapCacheCanvas = document.createElement('canvas');
+        asiaMapCacheCanvas.width = w;
+        asiaMapCacheCanvas.height = h;
+      }
+      const cctx = asiaMapCacheCanvas.getContext('2d');
+      cctx.clearRect(0, 0, w, h);
+      paintMapSheet(cctx, w, h, theme, geoData);
+      asiaMapCacheKey = key;
+    }
+    ctx.drawImage(asiaMapCacheCanvas, 0, 0);
+  }
+
+  function applyTheme(theme, { force = false } = {}) {
+    if (disposed || !theme) return false;
+    const key = computeThemeKey(theme, geoLoaded);
+    if (!force && key === lastThemeKey) return false;
     lastTheme = theme;
+    lastThemeKey = key;
     for (const entry of targets.values()) {
       entry.ctx.clearRect(0, 0, entry.slot.w, entry.slot.h);
-      entry.slot.paint(entry.ctx, entry.slot.w, entry.slot.h, theme, geoData);
+      if (entry.slot.name === 'map-sheet') paintCachedMapSheet(entry.ctx, entry.slot.w, entry.slot.h, theme);
+      else entry.slot.paint(entry.ctx, entry.slot.w, entry.slot.h, theme, geoData);
       entry.texture.needsUpdate = true;
       if (!entry.bound) {
         if (entry.mesh.material.map && entry.mesh.material.map !== entry.texture) {
@@ -675,13 +769,17 @@ export function createDynamicDeskTextures(three, renderer, model, onRepaint = nu
         entry.bound = true;
       }
     }
+    return true;
   }
 
   void loadAsiaGeoFeatures().then(loaded => {
     if (disposed) return;
     geoData = loaded;
+    geoLoaded = Boolean(loaded?.features?.length);
+    asiaMapCacheKey = '';
+    countryMapCache.clear();
     if (lastTheme) {
-      applyTheme(lastTheme);
+      applyTheme(lastTheme, { force: true });
       onRepaint?.();
     }
   });
@@ -690,6 +788,9 @@ export function createDynamicDeskTextures(three, renderer, model, onRepaint = nu
     applyTheme,
     dispose() {
       disposed = true;
+      asiaMapCacheCanvas = null;
+      asiaMapCacheKey = '';
+      countryMapCache.clear();
       for (const entry of targets.values()) entry.texture.dispose();
       targets.clear();
     },

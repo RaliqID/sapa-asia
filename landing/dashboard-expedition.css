@@ -62,10 +62,20 @@
 }
 
 /* --- LIVE HOTSPOTS ON 3D DESK --- */
-.me-hotspot {
+.me-hotspot,
+.me-hotspot[data-hotspot="mission"],
+.me-hotspot[data-hotspot="passport"] {
+  left: 0;
+  top: 0;
   padding: 7px 11px 7px 13px;
   gap: 8px;
   white-space: nowrap;
+  transform: translate3d(var(--me-hx, 0px), var(--me-hy, 0px), 0) translate(-50%, -50%);
+  transition: background .18s ease, border-color .18s ease, opacity .24s ease;
+  will-change: transform;
+}
+.me-hotspot:hover {
+  transform: translate3d(var(--me-hx, 0px), var(--me-hy, 0px), 0) translate(-50%, calc(-50% - 2px));
 }
 .me-hotspot-badge {
   padding: 2px 8px;
