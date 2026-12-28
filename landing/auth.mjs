@@ -97,8 +97,118 @@ async function hashSecret(secret) {
 export function safeNextUrl(raw, fallback = '/dashboard') {
   if (typeof raw !== 'string') return fallback;
   const trimmed = raw.trim();
-  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('\\')) return fallback;
-  return trimmed;
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('\\') || /[\u0000-\u001f\u007f]/.test(trimmed)) {
+    return fallback;
+  }
+  try {
+    const parsed = new URL(trimmed, 'http://localhost');
+    if (parsed.origin !== 'http://localhost') return fallback;
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return fallback;
+  }
+}
+
+export function evaluatePasswordStrength(password) {
+  const pass = String(password ?? '');
+  let score = 0;
+  if (pass.length >= 8) score += 1;
+  if (/[a-zA-Z]/.test(pass) && /\d/.test(pass)) score += 1;
+  if (pass.length >= 12 || /[^a-zA-Z0-9]/.test(pass)) score += 1;
+  const common = new Set(['12345678', '123456789', 'password', 'password123', 'qwerty123', 'admin123', 'sapaasia123']);
+  if (common.has(pass.toLowerCase())) return { score: 0, label: 'Terlalu umum', ok: false };
+  const ok = pass.length >= 8 && /[a-zA-Z]/.test(pass) && /\d/.test(pass);
+  return { score, label: !ok ? 'Lemah' : (score >= 3 ? 'Kuat' : 'Cukup'), ok };
+}
+
+export function syncLocalSessionFromServer(user) {
+  if (!user || typeof user.id !== 'string' || typeof user.email !== 'string') return null;
+  const session = {
+    id: user.id,
+    name: String(user.name || user.email.split('@')[0]),
+    email: user.email,
+    avatar: String(user.avatar || ''),
+    provider: user.provider || 'local',
+    emailVerified: Boolean(user.emailVerified),
+  };
+  writeStorage(SESSION_KEY, session);
+  return session;
+}
+
+async function postAuthJson(path, payload) {
+  try {
+    const res = await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    return { status: res.status, ok: res.ok, data };
+  } catch {
+    return { status: 0, ok: false, networkError: true, data: { error: 'Tidak dapat menghubungi server autentikasi.' } };
+  }
+}
+
+export async function fetchAuthChallenge() {
+  try {
+    const res = await fetch('/api/auth/challenge', { credentials: 'same-origin', cache: 'no-store' });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function serverRegister(payload) {
+  return postAuthJson('/api/auth/register', payload);
+}
+
+export async function serverVerifyEmail(payload) {
+  const res = await postAuthJson('/api/auth/verify-email', payload);
+  if (res.ok && res.data?.user) syncLocalSessionFromServer(res.data.user);
+  return res;
+}
+
+export async function serverResendOtp(payload) {
+  return postAuthJson('/api/auth/resend-otp', payload);
+}
+
+export async function serverLogin(payload) {
+  const res = await postAuthJson('/api/auth/login', payload);
+  if (res.ok && res.data?.user) syncLocalSessionFromServer(res.data.user);
+  return res;
+}
+
+export async function serverGoogleLogin(credential) {
+  const res = await postAuthJson('/api/auth/google', { credential });
+  if (res.ok && res.data?.user) syncLocalSessionFromServer(res.data.user);
+  return res;
+}
+
+export async function serverVerifySession() {
+  try {
+    const res = await fetch('/api/auth/me', { credentials: 'same-origin', cache: 'no-store' });
+    if (res.status === 404) return { supported: false, authenticated: Boolean(getCurrentUser()), user: getCurrentUser() };
+    if (!res.ok) {
+      removeStorage(SESSION_KEY);
+      return { supported: true, authenticated: false, user: null };
+    }
+    const data = await res.json();
+    if (data?.authenticated && data?.user) {
+      const user = syncLocalSessionFromServer(data.user);
+      return { supported: true, authenticated: true, user };
+    }
+    removeStorage(SESSION_KEY);
+    return { supported: true, authenticated: false, user: null };
+  } catch {
+    return { supported: false, authenticated: Boolean(getCurrentUser()), user: getCurrentUser() };
+  }
+}
+
+export async function serverLogout() {
+  await postAuthJson('/api/auth/logout', {});
+  logout();
 }
 
 export function isValidGoogleClientId(value) {
@@ -129,6 +239,8 @@ export function decodeGoogleJwt(credential) {
     const payload = JSON.parse(json);
     if (!payload || typeof payload !== 'object') return null;
     if (typeof payload.sub !== 'string' || typeof payload.email !== 'string') return null;
+    if (payload.exp && Number(payload.exp) <= Math.floor(Date.now() / 1000)) return null;
+    if (payload.email_verified === false) return null;
     return {
       sub: payload.sub.trim(),
       email: payload.email.trim().toLowerCase(),

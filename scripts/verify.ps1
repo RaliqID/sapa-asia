@@ -106,12 +106,17 @@ try {
   if (Test-Path (Join-Path $distRoot 'landing\nara-study-api.mjs')) {
     throw 'Pelanggaran keamanan: modul server nara-study-api.mjs tersalin ke dist/.'
   }
+  foreach ($serverMod in @('auth-api.mjs', 'smtp-client.mjs')) {
+    if (Test-Path (Join-Path $distRoot "landing\$serverMod")) {
+      throw "Pelanggaran keamanan: modul server $serverMod tersalin ke dist/."
+    }
+  }
 
   $envFile = Join-Path $repoRoot '.env'
   if (Test-Path $envFile) {
     $envLines = Get-Content $envFile -Encoding UTF8
     foreach ($line in $envLines) {
-      if ($line -match '^\s*(TOKENHARBOR_API_KEY|TOKENROUTER_API_KEY|GEMINI_API_KEY)\s*=\s*(.+?)\s*$') {
+      if ($line -match '^\s*(TOKENHARBOR_API_KEY|TOKENROUTER_API_KEY|GEMINI_API_KEY|SMTP_PASS|RESEND_API_KEY|AUTH_SESSION_SECRET)\s*=\s*(.+?)\s*$') {
         $secretName = $Matches[1]
         $secretVal = $Matches[2].Trim().Trim('"', "'")
         if ($secretVal.Length -ge 8) {

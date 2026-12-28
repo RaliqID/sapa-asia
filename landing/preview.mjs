@@ -8,6 +8,38 @@ import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
 import { createNaraStudyHandler } from './nara-study-api.mjs';
 import { createGeminiVoiceHandler } from './gemini-voice-api.mjs';
+import { createAuthHandler } from './auth-api.mjs';
+
+const AUTH_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://accounts.google.com",
+  "style-src 'self' 'unsafe-inline' https://accounts.google.com",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "media-src 'self' data: blob:",
+  "connect-src 'self' blob: https://accounts.google.com https://oauth2.googleapis.com",
+  "frame-src https://accounts.google.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
+// Bundled vendor/three.module.js (line 6) requires 'unsafe-eval' for shader/DRACO glue on 3D pages.
+const APP_3D_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://accounts.google.com https://cdn.jsdelivr.net https://unpkg.com",
+  "style-src 'self' 'unsafe-inline' https://accounts.google.com",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "media-src 'self' data: blob:",
+  "connect-src 'self' blob: https://accounts.google.com https://oauth2.googleapis.com",
+  "frame-src https://accounts.google.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
 
 const host = '127.0.0.1';
 const compress = promisify(gzip);
@@ -341,6 +373,7 @@ export async function startPreviewServer({
   naraAiModel = process.env.NARA_AI_MODEL,
   geminiApiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY,
   geminiTtsModel = process.env.GEMINI_TTS_MODEL,
+  authOptions = {},
 } = {}) {
   const preferred = Number(port);
   if (!Number.isInteger(preferred) || preferred < 0 || preferred > 65535) {
@@ -361,10 +394,18 @@ export async function startPreviewServer({
     apiKey: geminiApiKey?.trim(),
     model: geminiTtsModel?.trim(),
   });
+  const authHandler = createAuthHandler(authOptions);
   const server = createServer(async (request, response) => {
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
+    response.setHeader('X-Frame-Options', 'DENY');
+    response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+    response.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
     const pathname = request.url?.split('?', 1)[0];
+    const isAuthRoute = pathname?.startsWith('/api/auth/');
+    response.setHeader('Content-Security-Policy', isAuthRoute ? AUTH_CSP : APP_3D_CSP);
+    if (pathname?.startsWith('/api/auth/')) { await authHandler(pathname, request, response); return; }
     if (pathname === '/api/capabilities') {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         response.writeHead(405, { Allow: 'GET, HEAD' }).end();
@@ -407,18 +448,38 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
   let naraAiModel = (cli.env.NARA_AI_MODEL || '').trim();
   let geminiApiKey = (cli.env.GEMINI_API_KEY || cli.env.GOOGLE_API_KEY || '').trim();
   let geminiTtsModel = (cli.env.GEMINI_TTS_MODEL || '').trim();
-  if (!tokenHarborKey || !naraProviderUrl || !naraAiModel || !geminiApiKey || !geminiTtsModel) {
-    try {
-      const dotEnv = await readFile(new URL('../.env', import.meta.url), 'utf8');
-      if (!tokenHarborKey) tokenHarborKey = parseEnvValue(dotEnv, 'TOKENHARBOR_API_KEY') || parseEnvValue(dotEnv, 'TOKENROUTER_API_KEY');
-      if (!naraProviderUrl) naraProviderUrl = parseEnvValue(dotEnv, 'NARA_PROVIDER_URL');
-      if (!naraAiModel) naraAiModel = parseEnvValue(dotEnv, 'NARA_AI_MODEL');
-      if (!geminiApiKey) geminiApiKey = parseEnvValue(dotEnv, 'GEMINI_API_KEY') || parseEnvValue(dotEnv, 'GOOGLE_API_KEY');
-      if (!geminiTtsModel) geminiTtsModel = parseEnvValue(dotEnv, 'GEMINI_TTS_MODEL');
-    } catch (error) {
-      if (error.code !== 'ENOENT') cli.stderr.write('Konfigurasi .env tidak dapat dibaca.\n');
+  let googleClientId = (cli.env.GOOGLE_CLIENT_ID || '').trim();
+  let smtpHost = (cli.env.SMTP_HOST || 'smtp.gmail.com').trim();
+  let smtpPort = Number(cli.env.SMTP_PORT || 465);
+  let smtpUser = (cli.env.SMTP_USER || '').trim();
+  let smtpPass = (cli.env.SMTP_PASS || '').trim();
+  let smtpFrom = (cli.env.SMTP_FROM || '').trim();
+  let resendApiKey = (cli.env.RESEND_API_KEY || '').trim();
+  let authSessionSecret = (cli.env.AUTH_SESSION_SECRET || '').trim();
+  let authGmailOnly = cli.env.AUTH_GMAIL_ONLY !== '0';
+  try {
+    const dotEnv = await readFile(new URL('../.env', import.meta.url), 'utf8');
+    if (!tokenHarborKey) tokenHarborKey = parseEnvValue(dotEnv, 'TOKENHARBOR_API_KEY') || parseEnvValue(dotEnv, 'TOKENROUTER_API_KEY');
+    if (!naraProviderUrl) naraProviderUrl = parseEnvValue(dotEnv, 'NARA_PROVIDER_URL');
+    if (!naraAiModel) naraAiModel = parseEnvValue(dotEnv, 'NARA_AI_MODEL');
+    if (!geminiApiKey) geminiApiKey = parseEnvValue(dotEnv, 'GEMINI_API_KEY') || parseEnvValue(dotEnv, 'GOOGLE_API_KEY');
+    if (!geminiTtsModel) geminiTtsModel = parseEnvValue(dotEnv, 'GEMINI_TTS_MODEL');
+    if (!googleClientId) googleClientId = parseEnvValue(dotEnv, 'GOOGLE_CLIENT_ID');
+    if (!cli.env.SMTP_HOST) smtpHost = parseEnvValue(dotEnv, 'SMTP_HOST') || smtpHost;
+    if (!cli.env.SMTP_PORT) smtpPort = Number(parseEnvValue(dotEnv, 'SMTP_PORT') || smtpPort);
+    if (!smtpUser) smtpUser = parseEnvValue(dotEnv, 'SMTP_USER');
+    if (!smtpPass) smtpPass = parseEnvValue(dotEnv, 'SMTP_PASS');
+    if (!smtpFrom) smtpFrom = parseEnvValue(dotEnv, 'SMTP_FROM');
+    if (!resendApiKey) resendApiKey = parseEnvValue(dotEnv, 'RESEND_API_KEY');
+    if (!authSessionSecret) authSessionSecret = parseEnvValue(dotEnv, 'AUTH_SESSION_SECRET');
+    if (cli.env.AUTH_GMAIL_ONLY === undefined) {
+      const envGmail = parseEnvValue(dotEnv, 'AUTH_GMAIL_ONLY');
+      if (envGmail === '0') authGmailOnly = false;
     }
+  } catch (error) {
+    if (error.code !== 'ENOENT') cli.stderr.write('Konfigurasi .env tidak dapat dibaca.\n');
   }
+  const repoRoot = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]+$/, '');
   const bindHost = cli.env.HOST?.trim() || (cli.env.K_SERVICE ? '0.0.0.0' : host);
   const { url, close } = await startPreviewServer({
     port: cli.env.PORT ?? 0,
@@ -428,9 +489,21 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
     naraAiModel,
     geminiApiKey,
     geminiTtsModel,
+    authOptions: {
+      storePath: join(repoRoot, '.local', 'auth-store.json'),
+      auditLogPath: join(repoRoot, '.local', 'security-audit.log'),
+      ...(authSessionSecret ? { sessionSecret: authSessionSecret } : {}),
+      gmailOnly: authGmailOnly,
+      googleClientId,
+      smtpHost,
+      smtpPort,
+      smtpUser,
+      smtpPass,
+      smtpFrom,
+      resendApiKey,
+    },
   });
   const statePath = join(tmpdir(), 'sapa-asia-server.json');
-  const repoRoot = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]+$/, '');
   try {
     writeFileSync(statePath, JSON.stringify({ pid: cli.pid, url, root: repoRoot }), 'utf8');
   } catch { /* Non-fatal if temp state cannot be written */ }

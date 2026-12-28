@@ -1,6 +1,6 @@
 import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
 import { ASIA_FACTS } from './asia-facts.mjs';
-import { getCurrentUser, loadUserExpedition, saveUserExpedition } from './auth.mjs';
+import { getCurrentUser, loadUserExpedition, saveUserExpedition, serverVerifySession } from './auth.mjs';
 import { watchMobileDevice } from './mobile-guard.mjs';
 import { createLearningRooms } from './dashboard-learning.mjs';
 import { createDashboardActivity } from './dashboard-activity.mjs';
@@ -413,6 +413,11 @@ function renderTopStatsAfterMount({ dom, state, prefs, atlas, sub, renderGlobalS
 function bootDashboard() {
   const user = getCurrentUser();
   if (!user) { window.location.replace(`/masuk?reason=auth&next=${encodeURIComponent(window.location.pathname + window.location.search)}`); return; }
+  void serverVerifySession().then(check => {
+    if (check.supported && !check.authenticated) {
+      window.location.replace(`/masuk?reason=auth&next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+    }
+  });
   const dom = collectDomRefs();
   if (!dom.appShell || !dom.atlasStage || !dom.atlasCanvas) return;
 

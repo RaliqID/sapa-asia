@@ -1,12 +1,18 @@
 import {
+  evaluatePasswordStrength,
+  fetchAuthChallenge,
   getCurrentUser,
   getGoogleClientId,
   loadGoogleIdentityScript,
-  login,
   loginWithGoogleCredential,
-  logout,
-  register,
   safeNextUrl,
+  serverGoogleLogin,
+  serverLogin,
+  serverLogout,
+  serverRegister,
+  serverResendOtp,
+  serverVerifyEmail,
+  serverVerifySession,
 } from './auth.mjs';
 import { isMobileDevice } from './mobile-guard.mjs';
 
@@ -41,12 +47,21 @@ const registerStepCopy = [
   },
   {
     eyebrow: 'Langkah 03 · Kunci Paspor',
-    heading: 'Siap mengecap Paspormu',
-    copy: 'Tambahkan kata sandi untuk melindungi akun, lalu stempel kayu 3D akan membuka Meja Ekspedisi.',
+    heading: 'Kunci akun dengan kuat',
+    copy: 'Gunakan minimal 8 karakter kombinasi huruf & angka agar akunmu kebal dari tebakan bot.',
     cueTitle: 'Paspor & stempel kayu 3D siap',
-    cueHint: 'Tekan tombol di samping untuk mengecap Paspormu.',
+    cueHint: 'Setelah ini, masukkan kode verifikasi Gmail 6 digit.',
     cardTitle: 'Daftar akun',
-    cardSub: 'Langkah terakhir sebelum masuk ke Dashboard 3D.',
+    cardSub: 'Satu langkah terakhir: verifikasi alamat Gmail.',
+  },
+  {
+    eyebrow: 'Langkah 04 · Verifikasi Gmail',
+    heading: 'Konfirmasi emailmu',
+    copy: 'Masukkan kode verifikasi 6 digit untuk mengaktifkan akun dan mencetak stempel Paspor Asia.',
+    cueTitle: 'Stempel menunggu konfirmasi email',
+    cueHint: 'Kode hanya berlaku 10 menit dan sekali pakai.',
+    cardTitle: 'Verifikasi OTP',
+    cardSub: 'Lindungi akun dari spam & pendaftaran bot.',
   },
 ];
 
@@ -213,7 +228,16 @@ function collectAuthPageDom() {
     regStepLabel: byId('reg-step-label'),
     regNameInput: byId('reg-name'),
     regEmailInput: byId('reg-email'),
+    regEmailHint: byId('reg-email-hint'),
     regPassInput: byId('reg-password'),
+    pwStrength: byId('pw-strength'),
+    pwStrengthLabel: byId('pw-strength-label'),
+    regOtpInput: byId('reg-otp'),
+    regOtpHint: byId('reg-otp-hint'),
+    regOtpResend: byId('reg-otp-resend'),
+    regBack4: byId('reg-back-4'),
+    loginWebsite: byId('login-website'),
+    regWebsite: byId('reg-website'),
     regEmailQuestion: byId('reg-email-question'),
     regSummaryPill: byId('reg-summary-pill'),
     regNext1: byId('reg-next-1'),
@@ -261,7 +285,7 @@ function applyRegisterStepDom(dom, state) {
     el.inert = !isCurrent;
   }
   for (const bar of dom.regBars) bar.dataset.filled = String(Number(bar.dataset.stepBar) <= state.regStep);
-  if (dom.regStepLabel) dom.regStepLabel.textContent = `Langkah ${state.regStep + 1} dari 3`;
+  if (dom.regStepLabel) dom.regStepLabel.textContent = `Langkah ${state.regStep + 1} dari 4`;
   const cleanName = (dom.regNameInput?.value || '').trim();
   const cleanEmail = (dom.regEmailInput?.value || '').trim();
   if (dom.regEmailQuestion) {
@@ -297,7 +321,7 @@ function createAuthStepController({ dom, state, motion, desk, showNotice }) {
   };
 
   function setRegisterStep(nextStep, { focusInput = true, animate = true } = {}) {
-    const clamped = Math.max(0, Math.min(2, nextStep));
+    const clamped = Math.max(0, Math.min(3, nextStep));
     const changed = clamped !== state.regStep;
     state.regStep = clamped;
     applyRegisterStepDom(dom, state);
@@ -307,7 +331,10 @@ function createAuthStepController({ dom, state, motion, desk, showNotice }) {
     if (changed) swapCopySmooth(animate);
     desk?.sync();
     if (focusInput && state.currentMode === 'register') {
-      const target = state.regStep === 0 ? dom.regNameInput : (state.regStep === 1 ? dom.regEmailInput : dom.regPassInput);
+      const target = state.regStep === 0 ? dom.regNameInput
+        : state.regStep === 1 ? dom.regEmailInput
+          : state.regStep === 2 ? dom.regPassInput
+            : dom.regOtpInput;
       window.setTimeout(() => target?.focus({ preventScroll: true }), animate && !motion.matches ? 200 : 0);
     }
   }
@@ -362,9 +389,13 @@ async function initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal })
     const google = await loadGoogleIdentityScript();
     google.accounts.id.initialize({
       client_id: clientId, ux_mode: 'popup', auto_select: false,
-      callback: response => {
-        const result = loginWithGoogleCredential(response?.credential);
-        if (!result.ok) { showNotice(result.error, 'error'); return; }
+      callback: async response => {
+        const credential = response?.credential;
+        const srv = await serverGoogleLogin(credential);
+        if (srv.ok) { enterDashboard(); return; }
+        if (!srv.networkError && srv.status !== 404) { showNotice(srv.data?.error || 'Login Google gagal.', 'error'); return; }
+        const fallback = loginWithGoogleCredential(credential);
+        if (!fallback.ok) { showNotice(fallback.error, 'error'); return; }
         enterDashboard();
       },
     });
@@ -387,7 +418,7 @@ async function initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal })
   }
 }
 
-function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, signal }) {
+function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, refreshChallenge, startResendCooldown, signal }) {
   const validateStep1 = () => {
     if ((dom.regNameInput?.value || '').trim().length >= 2) return true;
     showNotice('Masukkan nama panggilan minimal 2 karakter.', 'error');
@@ -395,36 +426,113 @@ function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice
     return false;
   };
   const validateStep2 = () => {
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((dom.regEmailInput?.value || '').trim().toLowerCase())) return true;
-    showNotice('Masukkan alamat email yang valid.', 'error');
-    dom.regEmailInput?.focus();
-    return false;
+    const email = (dom.regEmailInput?.value || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showNotice('Masukkan alamat email yang valid.', 'error');
+      dom.regEmailInput?.focus();
+      return false;
+    }
+    if (state.gmailOnly && !/@(gmail\.com|googlemail\.com)$/i.test(email)) {
+      showNotice('Pendaftaran wajib memakai alamat Gmail aktif (@gmail.com) untuk verifikasi OTP.', 'error');
+      dom.regEmailInput?.focus();
+      return false;
+    }
+    return true;
   };
+
+  dom.regPassInput?.addEventListener('input', () => {
+    const res = evaluatePasswordStrength(dom.regPassInput.value);
+    if (dom.pwStrength) dom.pwStrength.dataset.score = String(res.score);
+    if (dom.pwStrengthLabel) dom.pwStrengthLabel.textContent = dom.regPassInput.value ? `Kekuatan: ${res.label}` : 'Minimal 8 karakter, kombinasi huruf & angka.';
+  }, { signal });
 
   dom.regNext1?.addEventListener('click', () => { if (validateStep1()) setRegisterStep(1); }, { signal });
   dom.regBack2?.addEventListener('click', () => setRegisterStep(0), { signal });
   dom.regNext2?.addEventListener('click', () => { if (validateStep2()) setRegisterStep(2); }, { signal });
   dom.regBack3?.addEventListener('click', () => setRegisterStep(1), { signal });
+  dom.regBack4?.addEventListener('click', () => setRegisterStep(1), { signal });
   dom.regNameInput?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (validateStep1()) setRegisterStep(1); } }, { signal });
   dom.regEmailInput?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (validateStep2()) setRegisterStep(2); } }, { signal });
   dom.switchBtn?.addEventListener('click', () => switchTab(state.currentMode === 'login' ? 'register' : 'login'), { signal });
 
+  dom.regOtpResend?.addEventListener('click', async () => {
+    const email = (state.pendingEmail || dom.regEmailInput?.value || '').trim().toLowerCase();
+    if (!email) return;
+    dom.regOtpResend.disabled = true;
+    const res = await serverResendOtp({ email, website: dom.regWebsite?.value || '' });
+    if (!res.ok) {
+      dom.regOtpResend.disabled = false;
+      showNotice(res.data?.error || 'Gagal mengirim ulang kode.', 'error');
+      return;
+    }
+    showNotice(res.data?.message || 'Kode baru dikirim.', 'info');
+    startResendCooldown(res.data?.resendAfterSec || 60);
+  }, { signal });
+
   dom.panelLogin?.addEventListener('submit', async event => {
     event.preventDefault();
     const formData = new FormData(dom.panelLogin);
-    const result = await login({ email: formData.get('email'), password: formData.get('password') });
-    if (!result.ok) { showNotice(result.error, 'error'); return; }
-    enterDashboard();
+    const email = String(formData.get('email') || '').trim().toLowerCase();
+    const password = String(formData.get('password') || '');
+    const res = await serverLogin({ email, password, website: dom.loginWebsite?.value || '' });
+    if (res.ok) { enterDashboard(); return; }
+    if (res.data?.requiresVerification) {
+      state.pendingEmail = res.data.email || email;
+      if (dom.regEmailInput) dom.regEmailInput.value = state.pendingEmail;
+      switchTab('register', { focusInput: false, animate: false });
+      setRegisterStep(3, { focusInput: true, animate: true });
+      if (dom.regOtpHint) dom.regOtpHint.textContent = `Verifikasi Gmail: ${state.pendingEmail}`;
+      showNotice(res.data.error, 'info');
+      return;
+    }
+    showNotice(res.data?.error || 'Email atau kata sandi belum cocok.', 'error');
   }, { signal });
 
   dom.panelRegister?.addEventListener('submit', async event => {
     event.preventDefault();
     if (state.regStep === 0) { if (validateStep1()) setRegisterStep(1); return; }
     if (state.regStep === 1) { if (validateStep2()) setRegisterStep(2); return; }
-    const result = await register({ name: dom.regNameInput?.value, email: dom.regEmailInput?.value, password: dom.regPassInput?.value });
-    if (!result.ok) {
-      if (/email/i.test(result.error)) setRegisterStep(1, { focusInput: true });
-      showNotice(result.error, 'error');
+    if (state.regStep === 2) {
+      const email = (dom.regEmailInput?.value || '').trim().toLowerCase();
+      const pw = evaluatePasswordStrength(dom.regPassInput?.value || '');
+      if (!pw.ok) {
+        showNotice('Kata sandi minimal 8 karakter, mengandung huruf & angka, dan bukan kata sandi umum.', 'error');
+        dom.regPassInput?.focus();
+        return;
+      }
+      const res = await serverRegister({
+        name: dom.regNameInput?.value || '',
+        email,
+        password: dom.regPassInput?.value || '',
+        challenge: state.challenge || '',
+        website: dom.regWebsite?.value || '',
+      });
+      if (!res.ok) {
+        if (res.status === 403) void refreshChallenge();
+        showNotice(res.data?.error || 'Pendaftaran gagal.', 'error');
+        return;
+      }
+      state.pendingEmail = res.data?.email || email;
+      setRegisterStep(3, { focusInput: true, animate: true });
+      if (dom.regOtpHint) dom.regOtpHint.textContent = res.data?.delivery === 'local-terminal'
+        ? `Mode lokal: cek kode 6 digit di terminal server untuk ${state.pendingEmail}.`
+        : `Kode 6 digit dikirim ke ${state.pendingEmail}.`;
+      showNotice(res.data?.message || 'Masukkan kode OTP 6 digit untuk menyelesaikan pendaftaran.', 'info');
+      startResendCooldown(res.data?.resendAfterSec || 60);
+      return;
+    }
+    // Step 4: Verify OTP
+    const email = (state.pendingEmail || dom.regEmailInput?.value || '').trim().toLowerCase();
+    const otp = (dom.regOtpInput?.value || '').replace(/\D+/g, '').slice(0, 6);
+    if (otp.length !== 6) {
+      showNotice('Masukkan kode verifikasi 6 digit angka.', 'error');
+      dom.regOtpInput?.focus();
+      return;
+    }
+    const res = await serverVerifyEmail({ email, otp, website: dom.regWebsite?.value || '' });
+    if (!res.ok) {
+      showNotice(res.data?.error || 'Kode verifikasi salah.', 'error');
+      dom.regOtpInput?.focus();
       return;
     }
     enterDashboard();
@@ -458,22 +566,61 @@ function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice
   }
 }
 
-function mountAuthPage() {
+async function mountAuthPage() {
   const params = new URLSearchParams(location.search);
   const nextUrl = safeNextUrl(params.get('next'), '/dashboard');
   if (params.get('logout') === '1') {
-    logout();
+    await serverLogout();
     const cleaned = new URL(location.href);
     cleaned.searchParams.delete('logout');
     history.replaceState(history.state, '', cleaned);
   }
-  if (getCurrentUser()) { location.replace(nextUrl); return; }
+  if (getCurrentUser()) {
+    const check = await serverVerifySession();
+    if (check.authenticated) { location.replace(nextUrl); return; }
+  }
 
   const { signal } = new AbortController();
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dom = collectAuthPageDom();
-  const state = { currentMode: params.get('mode') === 'daftar' ? 'register' : 'login', regStep: 0, navigating: false, swapTimer: 0 };
+  const state = {
+    currentMode: params.get('mode') === 'daftar' ? 'register' : 'login',
+    regStep: 0,
+    navigating: false,
+    swapTimer: 0,
+    challenge: '',
+    gmailOnly: true,
+    pendingEmail: '',
+    resendTimer: 0,
+  };
   if (dom.googleOriginCode && location.origin && location.origin !== 'null') dom.googleOriginCode.textContent = location.origin;
+
+  const refreshChallenge = async () => {
+    const info = await fetchAuthChallenge();
+    if (!info) return;
+    state.challenge = info.challenge || '';
+    state.gmailOnly = info.gmailOnly !== false;
+    if (dom.regEmailHint) {
+      dom.regEmailHint.textContent = state.gmailOnly
+        ? 'Wajib Gmail aktif (@gmail.com) untuk menerima kode verifikasi 6 digit.'
+        : 'Gunakan email aktif untuk menerima kode verifikasi 6 digit.';
+    }
+  };
+  const startResendCooldown = sec => {
+    window.clearInterval(state.resendTimer);
+    let left = Math.max(0, Number(sec) || 60);
+    const paint = () => {
+      if (!dom.regOtpResend) return;
+      dom.regOtpResend.disabled = left > 0;
+      dom.regOtpResend.textContent = left > 0 ? `Kirim ulang (${left} dtk)` : 'Kirim ulang kode';
+    };
+    paint();
+    state.resendTimer = window.setInterval(() => {
+      left -= 1;
+      paint();
+      if (left <= 0) window.clearInterval(state.resendTimer);
+    }, 1000);
+  };
 
   const showNotice = (message, tone = 'error') => {
     if (!dom.notice) return;
@@ -490,16 +637,17 @@ function mountAuthPage() {
     if (state.navigating) return;
     state.navigating = true;
     showNotice('Paspor tercap · Membuka Meja Ekspedisi…', 'success');
-    if (state.currentMode !== 'login' || state.regStep !== 2) { state.regStep = 2; desk?.sync(); }
+    if (state.currentMode !== 'login' || state.regStep !== 3) { state.regStep = 3; desk?.sync(); }
     desk?.stamp();
     window.setTimeout(() => { location.href = nextUrl; }, motion.matches ? 40 : 560);
   };
 
-  bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, signal });
+  bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, refreshChallenge, startResendCooldown, signal });
   switchTab(state.currentMode, { focusInput: false, animate: false });
   window.addEventListener('resize', syncHeights, { passive: true, signal });
   if (document.fonts?.ready) document.fonts.ready.then(syncHeights);
   if (params.get('reason') === 'auth') showNotice('Masuk terlebih dulu untuk membuka Ruang Ekspedisi dan menyimpan stempel Paspor.', 'info');
+  void refreshChallenge();
   void initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal });
 }
 

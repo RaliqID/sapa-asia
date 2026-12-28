@@ -468,7 +468,7 @@ button:focus-visible {
 .reg-progress-bars {
   flex: 1 1 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 6px;
 }
 
@@ -705,4 +705,92 @@ button:focus-visible {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Security hardening: off-screen bot honeypot, password strength & Gmail OTP UI */
+.auth-hp {
+  position: absolute;
+  left: -9999px;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.field-hint {
+  color: #a9c4b7;
+  font-size: .75rem;
+  line-height: 1.35;
+}
+
+.pw-strength {
+  display: grid;
+  gap: 4px;
+  margin-block-start: 2px;
+}
+
+.pw-strength-track {
+  display: block;
+  inline-size: 100%;
+  block-size: 4px;
+  border-radius: 999px;
+  background: rgb(250 244 228 / .14);
+  overflow: hidden;
+}
+
+.pw-strength-track i {
+  display: block;
+  block-size: 100%;
+  inline-size: 0%;
+  background: #d96b62;
+  transition: inline-size 180ms ease-out, background-color 180ms ease-out;
+}
+
+.pw-strength[data-score="1"] i { inline-size: 33%; background: #d96b62; }
+.pw-strength[data-score="2"] i { inline-size: 66%; background: #f2bd6b; }
+.pw-strength[data-score="3"] i { inline-size: 100%; background: #59b396; }
+
+.pw-strength small {
+  color: #a9c4b7;
+  font-size: .74rem;
+}
+
+.pw-strength[data-score="3"] small { color: #8de0bd; }
+.pw-strength[data-score="2"] small { color: #f6d18a; }
+
+.otp-input {
+  text-align: center;
+  font-size: 1.45rem !important;
+  font-weight: 800;
+  letter-spacing: 0.42em;
+  font-variant-numeric: tabular-nums;
+}
+
+.otp-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.otp-back-btn {
+  min-block-size: 38px;
+  padding: 4px 10px;
+  font-size: .78rem;
+}
+
+.otp-resend-btn {
+  border: 0;
+  background: transparent;
+  color: var(--amber);
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.otp-resend-btn:disabled {
+  color: #8ba599;
+  text-decoration: none;
 }

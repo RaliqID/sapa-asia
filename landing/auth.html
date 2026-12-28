@@ -81,25 +81,34 @@
 
         <div id="auth-panels" class="auth-panels">
           <form id="panel-login" class="auth-form" data-state="active" novalidate>
+            <div class="auth-hp" aria-hidden="true">
+              <label for="login-website">Website</label>
+              <input id="login-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
             <div class="field">
               <label for="login-email">Email</label>
-              <input id="login-email" name="email" type="email" autocomplete="email" placeholder="nama@contoh.id" required>
+              <input id="login-email" name="email" type="email" autocomplete="email" placeholder="nama@gmail.com" required>
             </div>
             <div class="field">
               <label for="login-password">Kata sandi</label>
-              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" required>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Minimal 8 karakter" required>
             </div>
             <button class="auth-submit" type="submit">Masuk ke Dashboard →</button>
           </form>
 
           <form id="panel-register" class="auth-form auth-form--stepper" data-state="inactive-right" aria-hidden="true" inert novalidate>
+            <div class="auth-hp" aria-hidden="true">
+              <label for="reg-website">Website</label>
+              <input id="reg-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
             <div class="reg-progress" aria-label="Progres pendaftaran">
               <div class="reg-progress-bars" aria-hidden="true">
                 <span class="reg-bar" data-step-bar="0" data-filled="true"></span>
                 <span class="reg-bar" data-step-bar="1"></span>
                 <span class="reg-bar" data-step-bar="2"></span>
+                <span class="reg-bar" data-step-bar="3"></span>
               </div>
-              <span id="reg-step-label" class="reg-step-label">Langkah 1 dari 3</span>
+              <span id="reg-step-label" class="reg-step-label">Langkah 1 dari 4</span>
             </div>
 
             <div id="reg-steps-wrap" class="reg-steps-wrap">
@@ -117,8 +126,9 @@
               <div class="reg-step" data-reg-step="1" data-state="inactive-right" aria-hidden="true" inert>
                 <p id="reg-email-question" class="reg-step-question">Ke mana catatan ekspedisimu disimpan?</p>
                 <div class="field">
-                  <label for="reg-email">Alamat email</label>
-                  <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="raka@contoh.id" required>
+                  <label for="reg-email">Alamat Gmail</label>
+                  <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="nama@gmail.com" required>
+                  <small id="reg-email-hint" class="field-hint">Wajib Gmail aktif (@gmail.com) untuk menerima kode verifikasi 6 digit.</small>
                 </div>
                 <div class="reg-step-actions reg-step-actions--split">
                   <button id="reg-back-2" class="auth-step-back" type="button">← Kembali</button>
@@ -127,15 +137,35 @@
               </div>
 
               <div class="reg-step" data-reg-step="2" data-state="inactive-right" aria-hidden="true" inert>
-                <p class="reg-step-question">Buat kata sandi untuk mengunci Paspormu</p>
+                <p class="reg-step-question">Buat kata sandi kuat untuk mengunci Paspormu</p>
                 <p id="reg-summary-pill" class="reg-summary-pill"></p>
                 <div class="field">
                   <label for="reg-password">Kata sandi</label>
-                  <input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required>
+                  <input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder="Min. 8 karakter (huruf + angka)" required>
+                  <div class="pw-strength" id="pw-strength" data-score="0" aria-live="polite">
+                    <span class="pw-strength-track"><i id="pw-strength-fill"></i></span>
+                    <small id="pw-strength-label">Minimal 8 karakter, kombinasi huruf &amp; angka.</small>
+                  </div>
                 </div>
                 <div class="reg-step-actions reg-step-actions--split">
                   <button id="reg-back-3" class="auth-step-back" type="button">← Kembali</button>
-                  <button class="auth-submit" type="submit">Buat Akun &amp; Cap Paspor →</button>
+                  <button id="reg-submit-btn" class="auth-submit" type="submit">Kirim Kode Verifikasi →</button>
+                </div>
+              </div>
+
+              <div class="reg-step" data-reg-step="3" data-state="inactive-right" aria-hidden="true" inert>
+                <p class="reg-step-question">Konfirmasi kode OTP 6 digit</p>
+                <p id="reg-otp-hint" class="reg-summary-pill">Periksa kotak masuk Gmail kamu.</p>
+                <div class="field">
+                  <label for="reg-otp">Kode verifikasi</label>
+                  <input id="reg-otp" name="otp" class="otp-input" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+                </div>
+                <div class="reg-step-actions">
+                  <button id="reg-otp-verify" class="auth-submit" type="submit">Verifikasi &amp; Cap Paspor →</button>
+                  <div class="otp-meta-row">
+                    <button id="reg-back-4" class="auth-step-back otp-back-btn" type="button">← Ubah email</button>
+                    <button id="reg-otp-resend" class="otp-resend-btn" type="button">Kirim ulang kode</button>
+                  </div>
                 </div>
               </div>
             </div>

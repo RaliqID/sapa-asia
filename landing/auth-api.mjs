@@ -1,0 +1,632 @@
+import crypto from 'node:crypto';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { detectEmailDelivery, sendVerificationEmail } from './smtp-client.mjs';
+
+const COOKIE_NAME = 'sapa_sid';
+const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const OTP_TTL_MS = 10 * 60 * 1000;
+const OTP_RESEND_COOLDOWN_MS = 60 * 1000;
+const OTP_MAX_ATTEMPTS = 5;
+const OTP_MAX_SENDS_PER_HOUR = 5;
+const CHALLENGE_TTL_MS = 15 * 60 * 1000;
+const BODY_LIMIT = 2048;
+const TOO_LARGE = Symbol('body-too-large');
+const COMMON_PASSWORDS = new Set([
+  '12345678', '123456789', '1234567890', 'password', 'password1', 'password123',
+  'qwerty123', 'admin123', 'welcome1', 'iloveyou', 'sapaasia123', 'abc12345',
+]);
+
+function respond(response, status, body, headers = {}) {
+  if (response.destroyed || response.writableEnded) return;
+  const text = JSON.stringify(body);
+  response.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(text),
+    'Cache-Control': 'no-store',
+    ...headers,
+  });
+  response.end(text);
+}
+
+function maskEmail(email) {
+  const clean = String(email || '').trim().toLowerCase();
+  const [local, domain] = clean.split('@');
+  if (!local || !domain) return '***';
+  const lead = local.slice(0, 1);
+  return `${lead}***@${domain}`;
+}
+
+function isGmailAddress(email) {
+  return /^[^\s@]+@(gmail\.com|googlemail\.com)$/i.test(String(email || '').trim());
+}
+
+export function validatePasswordStrength(password) {
+  const pass = String(password ?? '');
+  if (pass.length < 8) return { ok: false, error: 'Kata sandi minimal 8 karakter.' };
+  if (pass.length > 128) return { ok: false, error: 'Kata sandi maksimal 128 karakter.' };
+  if (!/[a-zA-Z]/.test(pass) || !/\d/.test(pass)) {
+    return { ok: false, error: 'Kata sandi harus mengandung minimal 1 huruf dan 1 angka.' };
+  }
+  if (COMMON_PASSWORDS.has(pass.toLowerCase())) {
+    return { ok: false, error: 'Kata sandi terlalu umum. Gunakan kombinasi yang lebih unik.' };
+  }
+  return { ok: true };
+}
+
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(String(password), salt, 64).toString('hex');
+  return `${salt}:${derived}`;
+}
+
+function verifyPassword(password, storedHash) {
+  if (typeof storedHash !== 'string' || !storedHash.includes(':')) return false;
+  const [salt, keyHex] = storedHash.split(':');
+  if (!salt || !keyHex) return false;
+  const derived = crypto.scryptSync(String(password), salt, 64);
+  const stored = Buffer.from(keyHex, 'hex');
+  return derived.length === stored.length && crypto.timingSafeEqual(derived, stored);
+}
+
+function sha256Hex(value) {
+  return crypto.createHash('sha256').update(String(value)).digest('hex');
+}
+
+function hmacHex(secret, value) {
+  return crypto.createHmac('sha256', secret).update(String(value)).digest('hex');
+}
+
+function safeEqualHex(a, b) {
+  const ba = Buffer.from(String(a || ''), 'hex');
+  const bb = Buffer.from(String(b || ''), 'hex');
+  return ba.length > 0 && ba.length === bb.length && crypto.timingSafeEqual(ba, bb);
+}
+
+function hasLocalOrigin(request) {
+  const port = request.socket.localPort;
+  const authority = request.headers.host;
+  if (authority !== `127.0.0.1:${port}` && authority !== `localhost:${port}`) return false;
+  const origin = request.headers.origin;
+  if (!origin) return false;
+  try {
+    const parsed = new URL(origin);
+    return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.host === authority;
+  } catch {
+    return false;
+  }
+}
+
+function parseCookies(header) {
+  const out = {};
+  for (const part of String(header || '').split(';')) {
+    const idx = part.indexOf('=');
+    if (idx <= 0) continue;
+    out[part.slice(0, idx).trim()] = decodeURIComponent(part.slice(idx + 1).trim());
+  }
+  return out;
+}
+
+function makeSessionCookie(token, request, maxAgeSec = Math.floor(SESSION_TTL_MS / 1000)) {
+  const isHttps = request.headers['x-forwarded-proto'] === 'https' || Boolean(request.socket?.encrypted);
+  const parts = [
+    `${COOKIE_NAME}=${encodeURIComponent(token)}`,
+    'Path=/',
+    'HttpOnly',
+    'SameSite=Lax',
+    `Max-Age=${Math.max(0, maxAgeSec)}`,
+  ];
+  if (isHttps) parts.push('Secure');
+  return parts.join('; ');
+}
+
+function getClientIp(request) {
+  return String(request.socket?.remoteAddress || 'unknown').slice(0, 64);
+}
+
+async function readJsonBody(request) {
+  if (Number(request.headers['content-length'] ?? 0) > BODY_LIMIT) return TOO_LARGE;
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request.iterator({ destroyOnReturn: false })) {
+    size += chunk.length;
+    if (size > BODY_LIMIT) return TOO_LARGE;
+    chunks.push(chunk);
+  }
+  return JSON.parse(Buffer.concat(chunks, size).toString('utf8'));
+}
+
+function createAuthStore(storePath) {
+  const load = () => {
+    if (!storePath) return { users: {}, sessions: {}, otps: {}, lockouts: {}, auditReady: false };
+    try {
+      if (!existsSync(storePath)) return { users: {}, sessions: {}, otps: {} };
+      const parsed = JSON.parse(readFileSync(storePath, 'utf8'));
+      return {
+        users: parsed?.users && typeof parsed.users === 'object' ? parsed.users : {},
+        sessions: parsed?.sessions && typeof parsed.sessions === 'object' ? parsed.sessions : {},
+        otps: parsed?.otps && typeof parsed.otps === 'object' ? parsed.otps : {},
+      };
+    } catch {
+      return { users: {}, sessions: {}, otps: {} };
+    }
+  };
+  let data = load();
+  const persist = () => {
+    if (!storePath) return;
+    try {
+      mkdirSync(dirname(storePath), { recursive: true });
+      writeFileSync(storePath, JSON.stringify(data, null, 2), { encoding: 'utf8', mode: 0o600 });
+    } catch {
+      // Non-fatal in read-only environments.
+    }
+  };
+  return { data, persist };
+}
+
+function createRateLimiter() {
+  const hits = new Map();
+  return function check(key, limit, windowMs, now = Date.now()) {
+    const arr = (hits.get(key) || []).filter(t => now - t < windowMs);
+    if (arr.length >= limit) {
+      hits.set(key, arr);
+      const retrySec = Math.max(1, Math.ceil((windowMs - (now - arr[0])) / 1000));
+      return { allowed: false, retrySec };
+    }
+    arr.push(now);
+    hits.set(key, arr);
+    return { allowed: true, retrySec: 0 };
+  };
+}
+
+function publicUser(user) {
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    avatar: user.avatar || '',
+    provider: user.provider || 'local',
+    emailVerified: Boolean(user.verified),
+  };
+}
+
+export function createAuthHandler({
+  storePath = null,
+  auditLogPath = null,
+  sessionSecret = crypto.randomBytes(32).toString('hex'),
+  gmailOnly = true,
+  minFillMs = 1200,
+  googleClientId = '',
+  smtpHost = 'smtp.gmail.com',
+  smtpPort = 465,
+  smtpUser = '',
+  smtpPass = '',
+  smtpFrom = '',
+  resendApiKey = '',
+  sendEmailImpl = sendVerificationEmail,
+  logLocal = msg => console.info(msg),
+  fetchImpl = fetch,
+  nowFn = () => Date.now(),
+} = {}) {
+  const store = createAuthStore(storePath);
+  const checkRate = createRateLimiter();
+  const loginFailures = new Map();
+  const deliveryMode = detectEmailDelivery({ smtpUser, smtpPass, resendApiKey });
+
+  function audit(event, { ip = '', email = '', detail = '' } = {}) {
+    if (!auditLogPath) return;
+    const entry = JSON.stringify({
+      ts: new Date(nowFn()).toISOString(),
+      event,
+      ip,
+      email: email ? maskEmail(email) : '',
+      detail: String(detail).slice(0, 120),
+    });
+    try {
+      mkdirSync(dirname(auditLogPath), { recursive: true });
+      appendFileSync(auditLogPath, `${entry}\n`, { encoding: 'utf8', mode: 0o600 });
+    } catch {
+      // Best-effort append-only audit log.
+    }
+  }
+
+  function issueChallenge(now = nowFn()) {
+    const nonce = crypto.randomBytes(12).toString('base64url');
+    const payload = `${now}.${nonce}`;
+    const sig = hmacHex(sessionSecret, `challenge:${payload}`);
+    return `${payload}.${sig}`;
+  }
+
+  function verifyChallenge(token, now = nowFn()) {
+    if (typeof token !== 'string') return { ok: false, reason: 'missing' };
+    const parts = token.split('.');
+    if (parts.length !== 3) return { ok: false, reason: 'malformed' };
+    const [tsStr, nonce, sig] = parts;
+    const ts = Number(tsStr);
+    if (!Number.isFinite(ts) || !nonce || !sig) return { ok: false, reason: 'malformed' };
+    const expected = hmacHex(sessionSecret, `challenge:${tsStr}.${nonce}`);
+    if (!safeEqualHex(sig, expected)) return { ok: false, reason: 'forged' };
+    const age = now - ts;
+    if (age < 0 || age > CHALLENGE_TTL_MS) return { ok: false, reason: 'expired' };
+    if (age < minFillMs) return { ok: false, reason: 'too-fast' };
+    return { ok: true };
+  }
+
+  function createSession(userId, request) {
+    const now = nowFn();
+    // Prune expired sessions lazily.
+    for (const [hash, rec] of Object.entries(store.data.sessions)) {
+      if (!rec || rec.expiresAt <= now) delete store.data.sessions[hash];
+    }
+    const rawToken = crypto.randomBytes(32).toString('base64url');
+    const tokenHash = sha256Hex(rawToken);
+    store.data.sessions[tokenHash] = { userId, expiresAt: now + SESSION_TTL_MS, createdAt: now };
+    store.persist();
+    return makeSessionCookie(rawToken, request);
+  }
+
+  function readSessionUser(request) {
+    const cookies = parseCookies(request.headers.cookie);
+    const rawToken = cookies[COOKIE_NAME];
+    if (!rawToken) return null;
+    const tokenHash = sha256Hex(rawToken);
+    const rec = store.data.sessions[tokenHash];
+    if (!rec || rec.expiresAt <= nowFn()) {
+      if (rec) { delete store.data.sessions[tokenHash]; store.persist(); }
+      return null;
+    }
+    const user = Object.values(store.data.users).find(u => u.id === rec.userId);
+    if (!user || !user.verified) return null;
+    return { user, tokenHash };
+  }
+
+  function lockoutStatus(key, now = nowFn()) {
+    const rec = loginFailures.get(key);
+    if (!rec || !rec.lockedUntil || rec.lockedUntil <= now) return 0;
+    return Math.ceil((rec.lockedUntil - now) / 1000);
+  }
+
+  function recordLoginFailure(key, now = nowFn()) {
+    const rec = loginFailures.get(key) || { count: 0, lockedUntil: 0 };
+    rec.count += 1;
+    if (rec.count >= 10) rec.lockedUntil = now + 15 * 60 * 1000;
+    else if (rec.count >= 8) rec.lockedUntil = now + 5 * 60 * 1000;
+    else if (rec.count >= 5) rec.lockedUntil = now + 60 * 1000;
+    loginFailures.set(key, rec);
+    return rec;
+  }
+
+  async function issueAndSendOtp(user, ip) {
+    const now = nowFn();
+    const prev = store.data.otps[user.email];
+    if (prev && now - (prev.lastSentAt || 0) < OTP_RESEND_COOLDOWN_MS) {
+      const waitSec = Math.ceil((OTP_RESEND_COOLDOWN_MS - (now - prev.lastSentAt)) / 1000);
+      return { ok: false, status: 429, error: `Tunggu ${waitSec} detik sebelum mengirim ulang kode.` };
+    }
+    const sends = (prev?.sends || []).filter(t => now - t < 60 * 60 * 1000);
+    if (sends.length >= OTP_MAX_SENDS_PER_HOUR) {
+      audit('otp_rate_limited', { ip, email: user.email });
+      return { ok: false, status: 429, error: 'Batas pengiriman kode tercapai. Coba lagi 1 jam kemudian.' };
+    }
+    const otp = String(crypto.randomInt(100_000, 1_000_000));
+    sends.push(now);
+    store.data.otps[user.email] = {
+      hash: hmacHex(sessionSecret, `otp:${user.email}:${otp}`),
+      expiresAt: now + OTP_TTL_MS,
+      attempts: 0,
+      lastSentAt: now,
+      sends,
+    };
+    store.persist();
+
+    const delivery = await sendEmailImpl({
+      to: user.email,
+      otp,
+      name: user.name,
+      smtpHost,
+      smtpPort,
+      smtpUser,
+      smtpPass,
+      smtpFrom,
+      resendApiKey,
+      logLocal,
+      fetchImpl,
+    });
+    audit('otp_sent', { ip, email: user.email, detail: delivery.transport });
+    return {
+      ok: true,
+      transport: delivery.transport,
+      delivered: delivery.delivered,
+      resendAfterSec: Math.ceil(OTP_RESEND_COOLDOWN_MS / 1000),
+    };
+  }
+
+  async function handlePostJson(request, response) {
+    if (!hasLocalOrigin(request)) {
+      audit('csrf_origin_blocked', { ip: getClientIp(request) });
+      respond(response, 403, { error: 'Permintaan autentikasi ditolak karena asal tidak valid.' });
+      return null;
+    }
+    if (!/^application\/json(?:\s*;|$)/i.test(request.headers['content-type'] ?? '')) {
+      respond(response, 415, { error: 'Permintaan harus berformat JSON.' });
+      return null;
+    }
+    try {
+      const body = await readJsonBody(request);
+      if (body === TOO_LARGE) {
+        respond(response, 413, { error: 'Ukuran data terlalu besar.' }, { Connection: 'close' });
+        return null;
+      }
+      if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        respond(response, 400, { error: 'Format permintaan tidak valid.' });
+        return null;
+      }
+      return body;
+    } catch {
+      respond(response, 400, { error: 'Format JSON tidak valid.' });
+      return null;
+    }
+  }
+
+  return async function handleAuth(pathname, request, response) {
+    const ip = getClientIp(request);
+
+    if (pathname === '/api/auth/challenge') {
+      if (request.method !== 'GET') return respond(response, 405, { error: 'Gunakan GET.' }, { Allow: 'GET' });
+      return respond(response, 200, {
+        challenge: issueChallenge(),
+        gmailOnly,
+        emailDelivery: deliveryMode,
+        minPasswordLength: 8,
+      });
+    }
+
+    if (pathname === '/api/auth/me') {
+      if (request.method !== 'GET') return respond(response, 405, { error: 'Gunakan GET.' }, { Allow: 'GET' });
+      const active = readSessionUser(request);
+      if (!active) return respond(response, 401, { authenticated: false });
+      return respond(response, 200, { authenticated: true, user: publicUser(active.user) });
+    }
+
+    if (request.method !== 'POST') {
+      return respond(response, 405, { error: 'Gunakan POST.' }, { Allow: 'POST' });
+    }
+
+    const body = await handlePostJson(request, response);
+    if (!body) return;
+
+    if (pathname === '/api/auth/logout') {
+      const cookies = parseCookies(request.headers.cookie);
+      if (cookies[COOKIE_NAME]) {
+        delete store.data.sessions[sha256Hex(cookies[COOKIE_NAME])];
+        store.persist();
+      }
+      audit('logout', { ip });
+      return respond(response, 200, { ok: true }, { 'Set-Cookie': makeSessionCookie('', request, 0) });
+    }
+
+    // Bot honeypot trap on public auth forms
+    if (typeof body.website === 'string' && body.website.trim() !== '') {
+      audit('bot_honeypot_triggered', { ip, email: String(body.email || '') });
+      return respond(response, 400, { error: 'Permintaan tidak dapat diproses. Silakan coba lagi.' });
+    }
+
+    if (pathname === '/api/auth/register') {
+      const ipLimit = checkRate(`reg-ip:${ip}`, 15, 15 * 60 * 1000, nowFn());
+      if (!ipLimit.allowed) {
+        audit('register_rate_limited', { ip });
+        return respond(response, 429, { error: `Terlalu banyak percobaan. Coba lagi dalam ${ipLimit.retrySec} detik.` }, { 'Retry-After': String(ipLimit.retrySec) });
+      }
+      const ch = verifyChallenge(body.challenge);
+      if (!ch.ok) {
+        audit('bot_challenge_failed', { ip, email: String(body.email || ''), detail: ch.reason });
+        const msg = ch.reason === 'too-fast'
+          ? 'Pendaftaran terlalu cepat terdeteksi. Tunggu sebentar lalu coba lagi.'
+          : 'Sesi verifikasi formulir kedaluwarsa. Muat ulang halaman lalu coba lagi.';
+        return respond(response, ch.reason === 'too-fast' ? 429 : 403, { error: msg });
+      }
+      const name = String(body.name ?? '').trim();
+      const email = String(body.email ?? '').trim().toLowerCase();
+      const password = String(body.password ?? '');
+      if (name.length < 2 || name.length > 60) {
+        return respond(response, 400, { error: 'Nama panggilan harus 2 sampai 60 karakter.' });
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return respond(response, 400, { error: 'Format alamat email belum valid.' });
+      }
+      if (gmailOnly && !isGmailAddress(email)) {
+        return respond(response, 400, { error: 'Pendaftaran wajib menggunakan alamat Gmail aktif (@gmail.com) untuk verifikasi.' });
+      }
+      const pw = validatePasswordStrength(password);
+      if (!pw.ok) return respond(response, 400, { error: pw.error });
+
+      const existing = store.data.users[email];
+      if (existing && existing.verified) {
+        audit('register_duplicate', { ip, email });
+        return respond(response, 409, { error: 'Alamat email ini sudah terdaftar dan terverifikasi. Silakan masuk.' });
+      }
+      const user = {
+        id: existing?.id || `usr-${crypto.randomUUID().slice(0, 12)}`,
+        name,
+        email,
+        avatar: '',
+        provider: 'local',
+        passHash: hashPassword(password),
+        verified: false,
+        createdAt: existing?.createdAt || new Date(nowFn()).toISOString(),
+      };
+      store.data.users[email] = user;
+      store.persist();
+
+      let sent;
+      try {
+        sent = await issueAndSendOtp(user, ip);
+      } catch (err) {
+        audit('otp_delivery_failed', { ip, email, detail: err?.message || 'smtp-error' });
+        return respond(response, 502, { error: 'Gagal mengirim kode verifikasi email. Periksa konfigurasi SMTP.' });
+      }
+      if (!sent.ok) return respond(response, sent.status, { error: sent.error });
+      audit('register_pending_otp', { ip, email });
+      return respond(response, 202, {
+        ok: true,
+        requiresVerification: true,
+        email,
+        delivery: sent.transport,
+        resendAfterSec: sent.resendAfterSec,
+        message: sent.delivered
+          ? `Kode verifikasi 6 digit telah dikirim ke ${email}.`
+          : `Mode lokal aktif: SMTP Gmail belum diisi di .env. Baca kode verifikasi 6 digit di terminal server lokal.`,
+      });
+    }
+
+    if (pathname === '/api/auth/verify-email') {
+      const email = String(body.email ?? '').trim().toLowerCase();
+      const otp = String(body.otp ?? '').trim();
+      const rate = checkRate(`otp-v:${ip}:${email}`, 12, 15 * 60 * 1000, nowFn());
+      if (!rate.allowed) {
+        return respond(response, 429, { error: `Terlalu banyak percobaan. Tunggu ${rate.retrySec} detik.` }, { 'Retry-After': String(rate.retrySec) });
+      }
+      if (!/^\d{6}$/.test(otp)) {
+        return respond(response, 400, { error: 'Masukkan kode verifikasi 6 digit angka.' });
+      }
+      const user = store.data.users[email];
+      const rec = store.data.otps[email];
+      if (!user || !rec || rec.expiresAt <= nowFn()) {
+        audit('otp_expired_or_missing', { ip, email });
+        return respond(response, 400, { error: 'Kode verifikasi tidak ditemukan atau sudah kedaluwarsa. Minta kode baru.' });
+      }
+      if (rec.attempts >= OTP_MAX_ATTEMPTS) {
+        delete store.data.otps[email];
+        store.persist();
+        audit('otp_max_attempts', { ip, email });
+        return respond(response, 429, { error: 'Batas percobaan kode terlampaui. Silakan kirim ulang kode baru.' });
+      }
+      const expected = hmacHex(sessionSecret, `otp:${email}:${otp}`);
+      if (!safeEqualHex(expected, rec.hash)) {
+        rec.attempts += 1;
+        const left = Math.max(0, OTP_MAX_ATTEMPTS - rec.attempts);
+        if (left === 0) delete store.data.otps[email];
+        store.persist();
+        audit('otp_invalid', { ip, email, detail: `left=${left}` });
+        return respond(response, 400, { error: left ? `Kode verifikasi salah. Sisa percobaan: ${left}.` : 'Kode dibatalkan setelah 5 kali salah. Minta kode baru.' });
+      }
+      user.verified = true;
+      user.verifiedAt = new Date(nowFn()).toISOString();
+      delete store.data.otps[email];
+      store.persist();
+      const cookie = createSession(user.id, request);
+      audit('email_verified_login', { ip, email });
+      return respond(response, 200, { ok: true, user: publicUser(user) }, { 'Set-Cookie': cookie });
+    }
+
+    if (pathname === '/api/auth/resend-otp') {
+      const email = String(body.email ?? '').trim().toLowerCase();
+      const user = store.data.users[email];
+      if (!user || user.verified) {
+        // Uniform message avoids revealing account state.
+        return respond(response, 200, { ok: true, message: 'Jika email menunggu verifikasi, kode baru akan dikirim.' });
+      }
+      try {
+        const sent = await issueAndSendOtp(user, ip);
+        if (!sent.ok) return respond(response, sent.status, { error: sent.error });
+        return respond(response, 200, {
+          ok: true,
+          delivery: sent.transport,
+          resendAfterSec: sent.resendAfterSec,
+          message: sent.delivered
+            ? `Kode verifikasi baru telah dikirim ke ${email}.`
+            : 'Mode lokal aktif: kode baru dicetak di terminal server lokal.',
+        });
+      } catch {
+        return respond(response, 502, { error: 'Gagal mengirim ulang kode verifikasi.' });
+      }
+    }
+
+    if (pathname === '/api/auth/login') {
+      const email = String(body.email ?? '').trim().toLowerCase();
+      const password = String(body.password ?? '');
+      const ipLimit = checkRate(`login-ip:${ip}`, 20, 15 * 60 * 1000, nowFn());
+      if (!ipLimit.allowed) {
+        audit('login_rate_limited', { ip, email });
+        return respond(response, 429, { error: `Terlalu banyak percobaan masuk. Tunggu ${ipLimit.retrySec} detik.` }, { 'Retry-After': String(ipLimit.retrySec) });
+      }
+      const lockKey = `${ip}|${email}`;
+      const waitLock = lockoutStatus(lockKey);
+      if (waitLock > 0) {
+        audit('login_locked', { ip, email, detail: `wait=${waitLock}s` });
+        return respond(response, 429, { error: `Akun dikunci sementara demi keamanan. Coba lagi dalam ${waitLock} detik.` }, { 'Retry-After': String(waitLock) });
+      }
+      if (!email || !password) {
+        return respond(response, 400, { error: 'Isi email dan kata sandi terlebih dulu.' });
+      }
+      const user = store.data.users[email];
+      if (!user || !user.passHash || !verifyPassword(password, user.passHash)) {
+        const fail = recordLoginFailure(lockKey);
+        audit('login_failed', { ip, email, detail: `count=${fail.count}` });
+        return respond(response, 401, { error: 'Email atau kata sandi belum cocok.' });
+      }
+      if (!user.verified) {
+        audit('login_unverified', { ip, email });
+        return respond(response, 403, {
+          error: 'Email ini belum diverifikasi. Masukkan kode OTP 6 digit untuk mengaktifkan akun.',
+          requiresVerification: true,
+          email,
+        });
+      }
+      loginFailures.delete(lockKey);
+      const cookie = createSession(user.id, request);
+      audit('login_success', { ip, email });
+      return respond(response, 200, { ok: true, user: publicUser(user) }, { 'Set-Cookie': cookie });
+    }
+
+    if (pathname === '/api/auth/google') {
+      const credential = String(body.credential ?? '').trim();
+      if (!credential || !googleClientId) {
+        return respond(response, 400, { error: 'Google Sign-In belum dikonfigurasi di server.' });
+      }
+      try {
+        const verifyRes = await fetchImpl(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`, {
+          redirect: 'error',
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!verifyRes.ok) {
+          audit('google_token_rejected', { ip });
+          return respond(response, 401, { error: 'Token Google tidak valid atau kedaluwarsa.' });
+        }
+        const info = await verifyRes.json();
+        const email = String(info.email || '').trim().toLowerCase();
+        const nowSec = Math.floor(nowFn() / 1000);
+        if (info.aud !== googleClientId || info.email_verified !== 'true' || Number(info.exp) <= nowSec || !email) {
+          audit('google_claims_rejected', { ip, email });
+          return respond(response, 401, { error: 'Klaim keamanan akun Google tidak valid.' });
+        }
+        let user = store.data.users[email];
+        if (!user) {
+          user = {
+            id: `google-${String(info.sub || crypto.randomUUID().slice(0, 12))}`,
+            name: String(info.name || email.split('@')[0]).slice(0, 60),
+            email,
+            avatar: typeof info.picture === 'string' ? info.picture : '',
+            provider: 'google',
+            googleSub: String(info.sub || ''),
+            verified: true,
+            createdAt: new Date(nowFn()).toISOString(),
+          };
+          store.data.users[email] = user;
+        } else {
+          user.verified = true;
+          user.avatar = typeof info.picture === 'string' ? info.picture : (user.avatar || '');
+          user.googleSub = String(info.sub || user.googleSub || '');
+        }
+        store.persist();
+        const cookie = createSession(user.id, request);
+        audit('google_login_success', { ip, email });
+        return respond(response, 200, { ok: true, user: publicUser(user) }, { 'Set-Cookie': cookie });
+      } catch {
+        return respond(response, 502, { error: 'Tidak dapat memverifikasi token Google saat ini.' });
+      }
+    }
+
+    return respond(response, 404, { error: 'Endpoint autentikasi tidak ditemukan.' });
+  };
+}
