@@ -309,6 +309,7 @@ export function pfBuildInspectorCardHtml({
       <button type="button" class="cta-primary pf-primary" id="insp-read-basics">Baca Dasar</button>
       <button type="button" class="pf-icon-btn pf-foot-btn" id="insp-play-country" aria-label="${conquered ? `Ulangi Quest ${escapeHtml(name)}` : `Mulai Quest ${escapeHtml(name)}`}" title="${conquered ? `Ulangi Quest ${escapeHtml(name)}` : `Mulai Quest ${escapeHtml(name)}`}">${PF_ICON.quiz}</button>
       ${exp ? `<button type="button" class="pf-icon-btn pf-foot-btn" id="insp-open-desk" aria-label="Belajar di Ruang Bahasa ${escapeHtml(name)}" title="Ruang Bahasa">${PF_ICON.desk}</button>` : ''}
+      <button type="button" class="pf-icon-btn pf-foot-btn" id="insp-ask-nara" aria-label="Tanya Nara tentang ${escapeHtml(name)}" title="Tanya Nara"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4V5Z"/></svg></button>
       <a class="pf-icon-btn pf-foot-link" href="${escapeHtml(slugHref)}" aria-label="Buka profil lengkap ${escapeHtml(name)}" title="Profil lengkap">${PF_ICON.external}</a>
     </footer>
   </div>`;

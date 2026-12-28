@@ -178,6 +178,77 @@ test('server auth enforces bot shield, Gmail OTP, lockout, HttpOnly sessions & a
     assert.equal(auditText.includes(otp), false);
     assert.equal(auditText.includes('raka@gmail.com'), false, 'audit email must be masked');
     assert.match(auditText, /r\*\*\*@gmail\.com/);
+
+    // 17. Advance past lockout, log in from two devices, verify sessions listing & IDOR revoke guard
+    clock += 16 * 60 * 1000;
+    const devA = await postJson(origin, '/api/auth/login', { email: 'raka@gmail.com', password: 'RakaPass2026' }, { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0) Chrome/130.0' });
+    assert.equal(devA.status, 200);
+    const sidA = (devA.headers.get('set-cookie') || '').split(';', 1)[0];
+
+    const devB = await postJson(origin, '/api/auth/login', { email: 'raka@gmail.com', password: 'RakaPass2026' }, { 'User-Agent': 'Mozilla/5.0 (iPhone) Safari/605.1' });
+    assert.equal(devB.status, 200);
+    const sidB = (devB.headers.get('set-cookie') || '').split(';', 1)[0];
+
+    assert.equal((await fetch(`${origin}/api/auth/sessions`)).status, 401);
+    const sessListRes = await fetch(`${origin}/api/auth/sessions`, { headers: { Cookie: sidA } });
+    assert.equal(sessListRes.status, 200);
+    const sessList = await sessListRes.json();
+    assert.equal(sessList.sessions.length, 2);
+    assert.equal(sessList.sessions[0].isCurrent, true);
+    assert.equal(sessList.sessions[0].device, 'Chrome · Windows');
+    assert.equal(sessList.sessions[1].device, 'Safari · iOS');
+    assert.equal(JSON.stringify(sessList).includes(sidA.split('=')[1]), false, 'raw cookie token must never leak');
+    const otherSessionId = sessList.sessions[1].sessionId;
+
+    // Second verified user cannot revoke Raka's session (IDOR guard)
+    const ch2 = await (await fetch(`${origin}/api/auth/challenge`)).json();
+    clock += 2000;
+    await postJson(origin, '/api/auth/register', { name: 'Sinta', email: 'sinta@gmail.com', password: 'SintaPass2026', challenge: ch2.challenge, website: '' });
+    const sintaOtp = capturedOtps[capturedOtps.length - 1].otp;
+    const sintaVer = await postJson(origin, '/api/auth/verify-email', { email: 'sinta@gmail.com', otp: sintaOtp });
+    const sidSinta = (sintaVer.headers.get('set-cookie') || '').split(';', 1)[0];
+    const idorAttempt = await postJson(origin, '/api/auth/sessions/revoke', { sessionId: otherSessionId }, { Cookie: sidSinta });
+    assert.equal(idorAttempt.status, 404);
+
+    // 18. change-password keeps caller session active and revokes other devices
+    assert.equal((await postJson(origin, '/api/auth/change-password', { currentPassword: 'Wrong', newPassword: 'RakaNew2027' }, { Cookie: sidA })).status, 401);
+    const chPw = await postJson(origin, '/api/auth/change-password', { currentPassword: 'RakaPass2026', newPassword: 'RakaNew2027' }, { Cookie: sidA });
+    assert.equal(chPw.status, 200);
+    assert.equal((await chPw.json()).revokedOthers, 1);
+    assert.equal((await fetch(`${origin}/api/auth/me`, { headers: { Cookie: sidA } })).status, 200);
+    assert.equal((await fetch(`${origin}/api/auth/me`, { headers: { Cookie: sidB } })).status, 401);
+
+    // 19. forgot-password enforces uniform response (zero enumeration) & reset-password revokes ALL sessions
+    const forgotMissing = await postJson(origin, '/api/auth/forgot-password', { email: 'ghost@gmail.com', website: '' });
+    const forgotReal = await postJson(origin, '/api/auth/forgot-password', { email: 'raka@gmail.com', website: '' });
+    assert.equal(forgotMissing.status, 200);
+    assert.equal(forgotReal.status, 200);
+    assert.equal((await forgotMissing.json()).message, (await forgotReal.json()).message);
+    const resetOtp = capturedOtps[capturedOtps.length - 1].otp;
+    assert.match(resetOtp, /^\d{6}$/);
+
+    // Wrong OTP fails; valid OTP succeeds, revokes sidA, rejects replay
+    assert.equal((await postJson(origin, '/api/auth/reset-password', { email: 'raka@gmail.com', otp: resetOtp === '000000' ? '111111' : '000000', newPassword: 'RakaReset2028' })).status, 400);
+    const resetOk = await postJson(origin, '/api/auth/reset-password', { email: 'raka@gmail.com', otp: resetOtp, newPassword: 'RakaReset2028' });
+    assert.equal(resetOk.status, 200);
+    assert.equal((await fetch(`${origin}/api/auth/me`, { headers: { Cookie: sidA } })).status, 401);
+    assert.equal((await postJson(origin, '/api/auth/reset-password', { email: 'raka@gmail.com', otp: resetOtp, newPassword: 'RakaAgain2029' })).status, 400);
+    assert.equal((await postJson(origin, '/api/auth/login', { email: 'raka@gmail.com', password: 'RakaNew2027' })).status, 401);
+    const postResetLogin = await postJson(origin, '/api/auth/login', { email: 'raka@gmail.com', password: 'RakaReset2028' });
+    assert.equal(postResetLogin.status, 200);
+
+    // 20. logout-all clears remaining sessions
+    const sidFinal = (postResetLogin.headers.get('set-cookie') || '').split(';', 1)[0];
+    const loAll = await postJson(origin, '/api/auth/logout-all', {}, { Cookie: sidFinal });
+    assert.equal(loAll.status, 200);
+    assert.equal((await fetch(`${origin}/api/auth/me`, { headers: { Cookie: sidFinal } })).status, 401);
+
+    const storeAfter = readFileSync(storePath, 'utf8');
+    const auditAfter = readFileSync(auditLogPath, 'utf8');
+    assert.equal(storeAfter.includes('RakaReset2028'), false);
+    assert.equal(storeAfter.includes(resetOtp), false);
+    assert.equal(auditAfter.includes('RakaReset2028'), false);
+    assert.equal(auditAfter.includes(resetOtp), false);
   } finally {
     await new Promise((resolve, reject) => server.close(err => (err ? reject(err) : resolve())));
     rmSync(dir, { recursive: true, force: true });

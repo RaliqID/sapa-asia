@@ -794,3 +794,36 @@ button:focus-visible {
   color: #8ba599;
   text-decoration: none;
 }
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field-link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--amber);
+  font-size: .78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(242 189 107 / .45);
+  text-underline-offset: 3px;
+}
+
+.field-link-btn:hover {
+  color: var(--amber-bright);
+  text-decoration-color: var(--amber-bright);
+}
+
+.reg-progress-bars--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.reset-step {
+  display: grid;
+  gap: 11px;
+}

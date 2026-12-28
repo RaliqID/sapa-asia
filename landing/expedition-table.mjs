@@ -185,9 +185,15 @@ function setupDeskModelAndProps(three, scene, model, cinema) {
 
   model.traverse(object => {
     if (!object.isMesh) return;
-    object.castShadow = object.userData.castShadow !== false;
+    object.castShadow = object !== woodMesh && object.userData.castShadow !== false;
     object.receiveShadow = true;
   });
+
+  const interactiveMeshes = [];
+  for (const item of activities) {
+    item.group.traverse(child => { if (child.isMesh) interactiveMeshes.push(child); });
+  }
+  stampGroup?.traverse(child => { if (child.isMesh) interactiveMeshes.push(child); });
 
   const lampLight = lightStage(three, scene, cinema);
   const { mesh: marker, halo, anchors } = createMissionMarker(three, model, model.getObjectByName('mission'));
@@ -205,32 +211,38 @@ function setupDeskModelAndProps(three, scene, model, cinema) {
       passportGroup.add(stampRipple);
     }
   }
-  return { activities, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, marker, halo, anchors, stampRipple };
+  return { activities, interactiveMeshes, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, marker, halo, anchors, stampRipple };
 }
 
 function stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec) {
   const { activities, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, stampRipple } = props;
   let needsMore = false;
+  let shadowDirty = false;
   for (const item of activities) {
     const isHovered = anim.hoveredTarget === item.name || (anim.hoveredTarget === 'stamp' && item.name === 'passport');
     const targetLift = isHovered ? 0.16 : (!anim.overviewMode && anim.activeModel === item.name ? 0.07 : 0);
+    const prevLift = item.currentLift;
     item.currentLift += (targetLift - item.currentLift) * smooth;
     if (Math.abs(targetLift - item.currentLift) < 0.001) item.currentLift = targetLift;
     else needsMore = true;
+    if (Math.abs(item.currentLift - prevLift) > 0.0001) shadowDirty = true;
     item.group.position.y = item.restY + item.currentLift;
   }
   if (pencilGroup && pencilRest) {
     const writePose = !anim.overviewMode && anim.activeModel === 'journal';
     const targetX = pencilRest.x + (writePose ? 0.28 : 0);
+    const prevX = pencilGroup.position.x;
     pencilGroup.position.x += (targetX - pencilGroup.position.x) * smooth;
     pencilGroup.position.z += (pencilRest.z + (writePose ? -0.35 : 0) - pencilGroup.position.z) * smooth;
     pencilGroup.rotation.z += (pencilRestRotZ + (writePose ? 0.18 : 0) - pencilGroup.rotation.z) * smooth;
     if (Math.abs(targetX - pencilGroup.position.x) > 0.002) needsMore = true;
+    if (Math.abs(pencilGroup.position.x - prevX) > 0.0005) shadowDirty = true;
   }
   if (anim.stampAnim >= 0) {
     const prev = anim.stampAnim;
     anim.stampAnim = reducedMotion ? 1 : Math.min(1, anim.stampAnim + dt / 1.05);
     applyDeskStampAnimation(stampGroup, stampRest, stampRestRot, anim.stampAnim);
+    shadowDirty = true;
     if (prev < 0.47 && anim.stampAnim >= 0.47 && stampRipple) anim.rippleTime = 0;
     if (anim.stampAnim >= 1) anim.stampAnim = -1;
     else needsMore = true;
@@ -249,28 +261,56 @@ function stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec) {
     lampLight.position.z += ((anim.currentLook.z + 1.2) - lampLight.position.z) * smooth;
     if (!reducedMotion) lampLight.intensity = 21 + Math.sin(nowSec * 1.4) * 1.2;
   }
-  return needsMore;
+  return { needsMore, shadowDirty };
 }
 
-function projectDeskHotspots(host, cinema, camera, activities, anim, projected) {
+function projectDeskHotspots(host, cinema, camera, activities, anim, projected, hotspotCache, viewSize) {
   camera.updateMatrixWorld();
+  const vw = viewSize.w || host.clientWidth || 1;
+  const vh = viewSize.h || host.clientHeight || 1;
   for (const { name, group } of activities) {
     group.getWorldPosition(projected);
     projected.y = 0.35;
     projected.z -= 1.85;
     projected.project(camera);
     const rawX = 50 + projected.x * 50, rawY = 50 - projected.y * 50;
-    const pill = host.querySelector(`[data-hotspot="${name}"]`);
+    const entry = hotspotCache.get(name);
+    const pill = entry?.el ?? null;
     const inFrame = rawX >= 4 && rawX <= 96 && rawY >= 14 && rawY <= 88;
-    if (pill) pill.hidden = !(inFrame && (cinema ? anim.overviewMode : (anim.overviewMode || name === anim.activeModel)));
-    host.style.setProperty('--desk-' + name + '-x', Math.max(12, Math.min(88, rawX)).toFixed(2) + '%');
-    host.style.setProperty('--desk-' + name + '-y', Math.max(18, Math.min(86, rawY)).toFixed(2) + '%');
+    const visible = inFrame && (cinema ? anim.overviewMode : (anim.overviewMode || name === anim.activeModel));
+    if (pill && entry.visible !== visible) {
+      pill.hidden = !visible;
+      entry.visible = visible;
+    }
+    const clampedX = Math.max(12, Math.min(88, rawX));
+    const clampedY = Math.max(18, Math.min(86, rawY));
+    if (pill && entry.useTransform) {
+      const pxX = Math.round((clampedX / 100) * vw * 2) / 2;
+      const pxY = Math.round((clampedY / 100) * vh * 2) / 2;
+      if (Math.abs(pxX - entry.lastX) >= 0.5 || Math.abs(pxY - entry.lastY) >= 0.5) {
+        pill.style.setProperty('--me-hx', pxX + 'px');
+        pill.style.setProperty('--me-hy', pxY + 'px');
+        entry.lastX = pxX;
+        entry.lastY = pxY;
+      }
+    } else if (entry) {
+      const pctX = Math.round(clampedX * 20) / 20;
+      const pctY = Math.round(clampedY * 20) / 20;
+      if (Math.abs(pctX - entry.lastX) >= 0.05 || Math.abs(pctY - entry.lastY) >= 0.05) {
+        host.style.setProperty('--desk-' + name + '-x', pctX.toFixed(2) + '%');
+        host.style.setProperty('--desk-' + name + '-y', pctY.toFixed(2) + '%');
+        entry.lastX = pctX;
+        entry.lastY = pctY;
+      }
+    }
   }
 }
 
-function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, projected }, dt, reducedMotion, nowSec) {
+function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, projected, hotspotCache, viewSize, perf }, dt, reducedMotion, nowSec) {
   const { marker, halo, anchors, activities } = props;
   const smooth = reducedMotion ? 1 : Math.min(1, 1 - Math.exp(-dt * 8.5));
+  const prevCamMoved = anim.currentPos.distanceToSquared(anim.targetPos) > 0.0002
+    || anim.currentLook.distanceToSquared(anim.targetLook) > 0.0002;
   anim.currentPos.lerp(anim.targetPos, smooth);
   anim.currentLook.lerp(anim.targetLook, smooth);
   camera.position.copy(anim.currentPos);
@@ -281,6 +321,7 @@ function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, pro
     camera.updateProjectionMatrix();
   }
   const pinSmooth = reducedMotion ? 1 : Math.min(1, 1 - Math.exp(-dt * 7));
+  const prevMission = anim.missionProgress;
   anim.missionProgress += (anim.targetMission - anim.missionProgress) * pinSmooth;
   if (Math.abs(anim.targetMission - anim.missionProgress) < 0.002) anim.missionProgress = anim.targetMission;
   const clamped = Math.max(0, Math.min(2, anim.missionProgress));
@@ -298,15 +339,22 @@ function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, pro
   const cameraActive = anim.currentPos.distanceToSquared(anim.targetPos) > 0.0002
     || anim.currentLook.distanceToSquared(anim.targetLook) > 0.0002
     || !zoomSettled || Math.abs(anim.targetMission - anim.missionProgress) > 0.002;
-  const propsActive = stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec);
-  projectDeskHotspots(host, cinema, camera, activities, anim, projected);
+  const { needsMore: propsActive, shadowDirty } = stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec);
+  if (shadowDirty || Math.abs(anim.missionProgress - prevMission) > 0.001) {
+    renderer.shadowMap.needsUpdate = true;
+    perf.shadowUpdates++;
+  }
+  if (prevCamMoved || cameraActive || propsActive || anim.hotspotsDirty) {
+    projectDeskHotspots(host, cinema, camera, activities, anim, projected, hotspotCache, viewSize);
+    anim.hotspotsDirty = false;
+  }
   renderer.render(scene, camera);
   return cameraActive || propsActive || !reducedMotion;
 }
 
 export async function createExpeditionView(host, canvas, options = {}) {
   const cinema = Boolean(options?.cinema);
-  const context = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' });
+  const context = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'default' });
   if (!context) throw new Error('WebGL 2 unavailable');
   const three = await import('./vendor/three.module.js');
   const { ACESFilmicToneMapping, PerspectiveCamera, PCFShadowMap, Raycaster, Scene, Vector2, Vector3, WebGLRenderer } = three;
@@ -316,11 +364,26 @@ export async function createExpeditionView(host, canvas, options = {}) {
   renderer.toneMappingExposure = cinema ? 1.06 : 1.02;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   const scene = new Scene();
   try {
     const model = await loadDeskModel(renderer);
     const props = setupDeskModelAndProps(three, scene, model, cinema);
     const camera = new PerspectiveCamera(cinema ? 32 : 34, 16 / 9, 0.1, 75);
+    const viewSize = { w: 0, h: 0, dpr: 0 };
+    const perf = { shadowUpdates: 1 };
+    const hotspotCache = new Map();
+    for (const name of activityNames) {
+      const el = host.querySelector(`[data-hotspot="${name}"]`);
+      hotspotCache.set(name, {
+        el,
+        useTransform: Boolean(el?.classList.contains('me-hotspot')),
+        visible: el ? !el.hidden : null,
+        lastX: -9999,
+        lastY: -9999,
+      });
+    }
     const dynamicTextures = createDynamicDeskTextures(three, renderer, model, () => {
       if (canvas.clientWidth > 0 && canvas.clientHeight > 0) renderer.render(scene, camera);
     });
@@ -331,6 +394,7 @@ export async function createExpeditionView(host, canvas, options = {}) {
       currentPos, currentLook, targetPos: currentPos.clone(), targetLook: currentLook.clone(),
       missionProgress: 0, targetMission: 0, activeModel: 'journal', overviewMode: false,
       hoveredTarget: null, aimX: 0, aimY: 0, targetZoom: 1, stampAnim: -1, rippleTime: -1,
+      hotspotsDirty: true,
     };
     const projected = new Vector3(), raycaster = new Raycaster(), pointer = new Vector2();
 
@@ -338,15 +402,24 @@ export async function createExpeditionView(host, canvas, options = {}) {
       resize() {
         const w = canvas.clientWidth, h = canvas.clientHeight;
         if (w < 1 || h < 1) return;
+        const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        if (w === viewSize.w && h === viewSize.h && dpr === viewSize.dpr) return;
+        viewSize.w = w;
+        viewSize.h = h;
+        viewSize.dpr = dpr;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
+        renderer.setPixelRatio(dpr);
         renderer.setSize(w, h, false);
+        anim.hotspotsDirty = true;
       },
       setTargets({ activity, missionStep, overview, hover, pointerAim, customCamera }) {
+        const prevOverview = anim.overviewMode;
+        const prevActive = anim.activeModel;
         anim.activeModel = activityModels.get(activity) ?? activity ?? 'journal';
         anim.targetMission = Math.max(0, Math.min(2, Number(missionStep) || 0));
         anim.overviewMode = Boolean(overview);
+        if (prevOverview !== anim.overviewMode || prevActive !== anim.activeModel) anim.hotspotsDirty = true;
         if (hover !== undefined) anim.hoveredTarget = hover;
         if (pointerAim) { anim.aimX = pointerAim.x; anim.aimY = pointerAim.y; }
         const preset = customCamera ?? cameraPresets[anim.overviewMode ? 'overview' : (anim.activeModel in cameraPresets ? anim.activeModel : 'overview')];
@@ -354,23 +427,24 @@ export async function createExpeditionView(host, canvas, options = {}) {
         anim.targetPos.set(preset.pos[0] + anim.aimX * (cinema ? 0.56 : 0.42), preset.pos[1] - anim.aimY * (cinema ? 0.28 : 0.22), preset.pos[2] + anim.aimY * 0.3);
         anim.targetLook.set(preset.look[0] + anim.aimX * 0.14, preset.look[1], preset.look[2] + anim.aimY * 0.08);
       },
-      triggerStamp() { anim.stampAnim = 0; },
-      setCountryTheme(theme) {
-        dynamicTextures.applyTheme(theme);
-        if (canvas.clientWidth > 0 && canvas.clientHeight > 0) renderer.render(scene, camera);
+      triggerStamp() { anim.stampAnim = 0; renderer.shadowMap.needsUpdate = true; perf.shadowUpdates++; },
+      setCountryTheme(theme, { render = false } = {}) {
+        const changed = dynamicTextures.applyTheme(theme);
+        if (changed && render && canvas.clientWidth > 0 && canvas.clientHeight > 0) renderer.render(scene, camera);
+        return changed;
       },
       pickObject(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
         if (rect.width < 1 || rect.height < 1) return null;
         pointer.set(((clientX - rect.left) / rect.width) * 2 - 1, 1 - ((clientY - rect.top) / rect.height) * 2);
         raycaster.setFromCamera(pointer, camera);
-        for (const hit of raycaster.intersectObjects(model.children, true)) {
+        for (const hit of raycaster.intersectObjects(props.interactiveMeshes, false)) {
           if (hit.object?.userData?.deskTarget) return hit.object.userData.deskTarget;
         }
         return null;
       },
-      step: (dt, reducedMotion, nowSec) => stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, projected }, dt, reducedMotion, nowSec),
-      get stats() { return renderer.info.render; },
+      step: (dt, reducedMotion, nowSec) => stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, projected, hotspotCache, viewSize, perf }, dt, reducedMotion, nowSec),
+      get stats() { return { ...renderer.info.render, shadowUpdates: perf.shadowUpdates }; },
       dispose() { dynamicTextures.dispose(); disposeScene(scene); renderer.dispose(); },
     };
   } catch (error) {

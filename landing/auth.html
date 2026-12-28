@@ -90,10 +90,62 @@
               <input id="login-email" name="email" type="email" autocomplete="email" placeholder="nama@gmail.com" required>
             </div>
             <div class="field">
-              <label for="login-password">Kata sandi</label>
+              <div class="field-label-row">
+                <label for="login-password">Kata sandi</label>
+                <button id="login-forgot-btn" class="field-link-btn" type="button">Lupa kata sandi?</button>
+              </div>
               <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Minimal 8 karakter" required>
             </div>
             <button class="auth-submit" type="submit">Masuk ke Dashboard →</button>
+          </form>
+
+          <form id="panel-reset" class="auth-form auth-form--stepper" data-state="inactive-right" aria-hidden="true" inert novalidate>
+            <div class="auth-hp" aria-hidden="true">
+              <label for="reset-website">Website</label>
+              <input id="reset-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="reg-progress" aria-label="Progres reset kata sandi">
+              <div class="reg-progress-bars reg-progress-bars--2" aria-hidden="true">
+                <span class="reg-bar" data-reset-bar="0" data-filled="true"></span>
+                <span class="reg-bar" data-reset-bar="1"></span>
+              </div>
+              <span id="reset-step-label" class="reg-step-label">Langkah 1 dari 2</span>
+            </div>
+            <div class="reset-step" data-reset-step="0">
+              <p class="reg-step-question">Masukkan email akun lokalmu</p>
+              <div class="field">
+                <label for="reset-email">Alamat Gmail</label>
+                <input id="reset-email" name="email" type="email" autocomplete="email" placeholder="nama@gmail.com" required>
+                <small class="field-hint">Kami akan mengirim kode reset 6 digit ke kotak masuk jika akun lokal terdaftar.</small>
+              </div>
+              <div class="reg-step-actions reg-step-actions--split">
+                <button id="reset-cancel-btn" class="auth-step-back" type="button">← Masuk</button>
+                <button id="reset-send-btn" class="auth-submit" type="submit">Kirim Kode →</button>
+              </div>
+            </div>
+            <div class="reset-step" data-reset-step="1" hidden>
+              <p class="reg-step-question">Masukkan kode 6 digit &amp; kata sandi baru</p>
+              <p id="reset-email-hint" class="reg-summary-pill">Periksa kotak masuk Gmail kamu.</p>
+              <div class="field">
+                <label for="reset-otp">Kode reset</label>
+                <input id="reset-otp" name="otp" class="otp-input" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+              </div>
+              <div class="field">
+                <label for="reset-password">Kata sandi baru</label>
+                <input id="reset-password" name="newPassword" type="password" autocomplete="new-password" placeholder="Min. 8 karakter (huruf + angka)">
+                <div class="pw-strength" id="reset-pw-strength" data-score="0" aria-live="polite">
+                  <span class="pw-strength-track"><i></i></span>
+                  <small id="reset-pw-strength-label">Minimal 8 karakter, kombinasi huruf &amp; angka.</small>
+                </div>
+              </div>
+              <div class="reg-step-actions">
+                <button id="reset-confirm-btn" class="auth-submit" type="submit">Simpan Kata Sandi Baru</button>
+                <div class="otp-meta-row">
+                  <button id="reset-back-1" class="auth-step-back otp-back-btn" type="button">← Ganti email</button>
+                  <button id="reset-resend-btn" class="otp-resend-btn" type="button">Kirim ulang kode</button>
+                </div>
+              </div>
+            </div>
           </form>
 
           <form id="panel-register" class="auth-form auth-form--stepper" data-state="inactive-right" aria-hidden="true" inert novalidate>

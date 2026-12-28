@@ -12,6 +12,9 @@ import {
 } from './dashboard-journal-store.mjs';
 
 const dayFormat = new Intl.DateTimeFormat('id-ID', {
+  weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC',
+});
+const fullDayFormat = new Intl.DateTimeFormat('id-ID', {
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 });
 const monthFormat = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -19,10 +22,10 @@ const weekdayShort = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
 const dateFromKey = key => new Date(`${key}T12:00:00Z`);
 const keyFromDate = date => date.toISOString().slice(0, 10);
 
-const SVG_ARROW = '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5"/></svg>';
-const SVG_PREV = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>';
-const SVG_NEXT = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>';
-const SVG_COPY = '<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>';
+const SVG_ARROW = '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10m-4-4 4 4-4 4"/></svg>';
+const SVG_PREV = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>';
+const SVG_NEXT = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>';
+const SVG_COPY = '<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>';
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -40,28 +43,20 @@ function buildFilteredDays(days, filterCat) {
   return out;
 }
 
-function renderStatsHtml({ streak, longestStreak, monthStats, dueNow }) {
+function renderSummaryStripHtml({ streak, longestStreak, monthStats, dueNow }) {
   return `
-    <div class="jc-stats" aria-label="Ringkasan progres jurnal">
-      <div class="jc-stat" data-tone="terracotta">
-        <span>Streak Aktif</span>
-        <strong>${streak} hari</strong>
-        <small>${monthStats.todayCount ? `${monthStats.todayCount} aktivitas hari ini` : 'Mulai 1 sesi hari ini'}</small>
+    <div class="ed-metrics jc-stats" aria-label="Ringkasan belajar">
+      <div class="ed-metric jc-stat">
+        <strong>${streak} <small>hari</small></strong>
+        <span>Beruntun · rekor ${longestStreak} hari</span>
       </div>
-      <div class="jc-stat" data-tone="teal">
-        <span>Rekor Terbaik</span>
-        <strong>${longestStreak} hari</strong>
-        <small>Konsistensi terpanjang</small>
+      <div class="ed-metric jc-stat">
+        <strong>${monthStats.totalActivities} <small>aktivitas</small></strong>
+        <span>${monthStats.activeDays} hari aktif bulan ini</span>
       </div>
-      <div class="jc-stat" data-tone="sage">
-        <span>Aktif Bulan Ini</span>
-        <strong>${monthStats.activeDays} hari</strong>
-        <small>${monthStats.totalActivities} total aktivitas</small>
-      </div>
-      <button type="button" class="jc-stat${dueNow ? ' jc-stat--amber' : ''}" data-tone="amber" data-journal-open-srs>
-        <span>Ulasan SRS Jatuh Tempo</span>
-        <strong>${dueNow} kartu</strong>
-        <small>${dueNow ? 'Klik untuk ulas sekarang' : 'Semua ulasan aman'}</small>
+      <button type="button" class="ed-metric ed-metric--btn jc-stat${dueNow ? ' is-due' : ''}" data-journal-open-srs>
+        <strong>${dueNow} <small>kartu</small></strong>
+        <span>${dueNow ? 'Siap diulas sekarang' : 'Jadwal ulas aman'}</span>
       </button>
     </div>`;
 }
@@ -71,7 +66,7 @@ function renderCalendarGridHtml({ selectedDay, today, filteredDays, dueByDate })
   const first = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1, 12));
   const leading = (first.getUTCDay() + 6) % 7;
   const count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
-  const blanks = '<span aria-hidden="true"></span>'.repeat(leading);
+  const blanks = '<span class="ed-day-blank" aria-hidden="true"></span>'.repeat(leading);
   const cells = Array.from({ length: count }, (_, idx) => {
     const d = new Date(first);
     d.setUTCDate(idx + 1);
@@ -81,91 +76,90 @@ function renderCalendarGridHtml({ selectedDay, today, filteredDays, dueByDate })
     const isFuture = key > today;
     const disabled = isFuture && dueCount === 0;
     const heat = isFuture ? 0 : computeHeatLevel(entries);
-    const labelParts = [dayFormat.format(d)];
-    if (entries) labelParts.push(`${entries} catatan belajar`);
+    const labelParts = [fullDayFormat.format(d)];
+    if (entries) labelParts.push(`${entries} aktivitas`);
     if (dueCount) labelParts.push(`${dueCount} kartu SRS terjadwal`);
-    return `<button type="button" class="jc-day" data-journal-date="${key}" data-heat="${heat}"
+    return `<button type="button" class="ed-day jc-day" data-journal-date="${key}" data-heat="${heat}"
       aria-label="${escapeHtml(labelParts.join(', '))}" aria-pressed="${key === selectedDay}"
       ${key === today ? 'aria-current="date"' : ''} ${disabled ? 'disabled' : ''}>
-      <span>${idx + 1}</span>
-      ${dueCount ? `<span class="jc-day-srs" aria-hidden="true">${dueCount}</span>` : ''}
+      <span class="ed-day-num">${idx + 1}</span>
+      ${dueCount ? `<span class="ed-day-due jc-day-srs" aria-hidden="true">${dueCount}</span>` : `<span class="ed-day-dot" aria-hidden="true"></span>`}
     </button>`;
   }).join('');
   return { monthLabel: monthFormat.format(first), blanks, cells };
 }
 
-function renderEntriesListHtml({ entries, rawCount, filterCat, isFuture, hasDue, getCountryById }) {
+function renderEntriesHtml({ entries, rawCount, filterCat, isFuture, hasDue, getCountryById }) {
   if (isFuture && hasDue && !entries.length) {
-    return '<p class="jc-future-hint">Tanggal mendatang. Kartu di bawah dijadwalkan ulang otomatis oleh algoritma SM-2.</p>';
+    return '<p class="ed-future-note jc-future-hint">Tanggal mendatang. Kartu frasa di bawah akan muncul otomatis untuk diulas.</p>';
   }
   if (!entries.length) {
     if (filterCat !== 'all' && rawCount > 0) {
       const catLabel = STAGE_CATEGORIES.find(c => c.id === filterCat)?.label || filterCat;
-      return `<div class="jc-empty">
-        <p>Ada ${rawCount} aktivitas lain pada tanggal ini, namun tidak ada untuk filter <strong>${escapeHtml(catLabel)}</strong>.</p>
-        <button type="button" class="jc-head-cta jc-head-cta--ghost" data-journal-filter="all">Tampilkan semua tahap</button>
+      return `<div class="ed-empty jc-empty">
+        <p>Ada ${rawCount} aktivitas lain hari ini, tapi belum ada untuk filter <strong>${escapeHtml(catLabel)}</strong>.</p>
+        <button type="button" class="ed-link-btn" data-journal-filter="all">Tampilkan semua</button>
       </div>`;
     }
-    return `<div class="jc-empty">
-      <p>Belum ada catatan belajar pada tanggal dan filter ini.</p>
-      <button type="button" class="jc-head-cta" data-journal-action="coach">Mulai sesi 5 mnt bersama Nara ${SVG_ARROW}</button>
+    return `<div class="ed-empty jc-empty">
+      <p>Belum ada catatan belajar pada tanggal ini.</p>
+      <button type="button" class="ed-primary-btn" data-journal-action="coach">Mulai belajar 5 menit ${SVG_ARROW}</button>
     </div>`;
   }
-  return `<ul class="jc-entry-list">${entries.map(entry => {
+  return `<ul class="ed-timeline">${entries.map(entry => {
     const cat = classifyActivityEntry(entry);
     const meta = getCategoryMeta(cat);
     const countryName = getCountryById(entry.countryId)?.name || entry.countryId;
     return `<li>
-      <button type="button" class="jc-entry-btn" data-stage-cat="${escapeHtml(cat)}" data-journal-entry-view="${escapeHtml(meta.view)}" data-journal-entry-country="${escapeHtml(entry.countryId)}">
-        <span>
-          <span class="jc-entry-tag">${escapeHtml(meta.stage)} · ${escapeHtml(meta.label)}</span>
+      <button type="button" class="ed-entry jc-entry-btn" data-stage-cat="${escapeHtml(cat)}" data-journal-entry-view="${escapeHtml(meta.view)}" data-journal-entry-country="${escapeHtml(entry.countryId)}">
+        <span class="ed-entry-dot" aria-hidden="true"></span>
+        <span class="ed-entry-copy">
           <strong>${escapeHtml(countryName)}</strong>
-          <small>${escapeHtml(entry.title)}</small>
+          <small>${escapeHtml(meta.label)} · ${escapeHtml(entry.title)}</small>
         </span>
-        ${SVG_ARROW}
+        <span class="ed-entry-go" aria-hidden="true">${SVG_ARROW}</span>
       </button>
     </li>`;
   }).join('')}</ul>`;
 }
 
-function renderSrsForecastBoxHtml(dueCards, isSelectedToday) {
+function renderSrsStripHtml(dueCards, isSelectedToday) {
   if (!dueCards.length) return '';
-  const shown = dueCards.slice(0, 6);
+  const shown = dueCards.slice(0, 5);
   const extra = dueCards.length - shown.length;
-  return `<div class="jc-srs-box">
-    <div class="jc-srs-box-head">
-      <h3>${isSelectedToday ? `Jadwal ulas hari ini (${dueCards.length} kartu)` : `Prakiraan ulas SRS (${dueCards.length} kartu)`}</h3>
-      ${isSelectedToday ? '<button type="button" class="jc-chip is-active" data-journal-open-srs>Ulas sekarang</button>' : ''}
+  return `<div class="ed-bookmark">
+    <div class="ed-bookmark-head">
+      <span>${isSelectedToday ? `${dueCards.length} frasa siap diulas hari ini` : `${dueCards.length} frasa terjadwal di tanggal ini`}</span>
+      ${isSelectedToday ? '<button type="button" class="ed-text-cta" data-journal-open-srs>Ulas sekarang</button>' : ''}
     </div>
-    <div class="jc-srs-pills">
-      ${shown.map(c => `<span class="jc-srs-pill"><strong dir="auto">${escapeHtml(c.script)}</strong> · ${escapeHtml(c.countryName)}</span>`).join('')}
-      ${extra > 0 ? `<span class="jc-srs-pill">+${extra} lainnya</span>` : ''}
+    <div class="ed-bookmark-list">
+      ${shown.map(c => `<span class="ed-phrase-tag"><strong dir="auto">${escapeHtml(c.script)}</strong> ${escapeHtml(c.countryName)}</span>`).join('')}
+      ${extra > 0 ? `<span class="ed-phrase-tag">+${extra}</span>` : ''}
     </div>
   </div>`;
 }
 
-function renderDigestHtml(weekly, coverage) {
+function renderCoverageStripHtml(weekly, coverage) {
   if (!coverage.rows.length) return '';
-  const topText = weekly.topRegion
-    ? `Kawasan teraktif: ${weekly.topRegion.replace('Asia ', '')} (${weekly.topCount})`
-    : 'Belum ada aktivitas 7 hari terakhir';
-  const weakText = coverage.weakest ? ` · Paling jarang: ${coverage.weakest.shortLabel} (${coverage.weakest.pct}%)` : '';
-  return `<section class="jc-card jc-digest" aria-label="Rekap mingguan dan cakupan 5 kawasan Asia">
-    <div class="jc-digest-head">
+  const summary = weekly.totalActions
+    ? `${weekly.activeDays} hari aktif · ${weekly.totalActions} aktivitas minggu ini`
+    : 'Belum ada aktivitas minggu ini';
+  return `<section class="ed-coverage" aria-label="Cakupan 5 kawasan Asia">
+    <div class="ed-coverage-head">
       <div>
-        <h2>Rekap 7 Hari &amp; Cakupan Kawasan</h2>
-        <p>${weekly.activeDays} hari aktif · ${weekly.totalActions} aktivitas · ${escapeHtml(topText + weakText)}</p>
+        <h2>Peta Kawasan Asia</h2>
+        <p>${escapeHtml(summary)}</p>
       </div>
-      <div class="jc-digest-actions">
-        <button type="button" class="jc-copy-btn" data-journal-copy-digest>${SVG_COPY} <span>Salin rekap</span></button>
-        <span class="jc-note-status" id="jc-copy-status" role="status"></span>
+      <div class="ed-coverage-actions">
+        <span class="ed-status" id="jc-copy-status" role="status"></span>
+        <button type="button" class="ed-quiet-btn" data-journal-copy-digest>${SVG_COPY} <span>Salin rekap</span></button>
       </div>
     </div>
-    <div class="jc-regions">
+    <div class="ed-region-row">
       ${coverage.rows.map(row => `
-        <button type="button" class="jc-region-btn" data-journal-region="${escapeHtml(row.region)}">
-          <span class="jc-region-top"><strong>${escapeHtml(row.shortLabel)}</strong><small>${row.done}/${row.total}</small></span>
-          <span class="jc-bar-track"><span class="jc-bar-fill" style="width:${row.pct}%"></span></span>
+        <button type="button" class="ed-region jc-region-btn" data-journal-region="${escapeHtml(row.region)}">
+          <span class="ed-region-label"><strong>${escapeHtml(row.shortLabel)}</strong><small>${row.done}/${row.total}</small></span>
+          <span class="ed-track"><span class="ed-fill" style="width:${row.pct}%"></span></span>
         </button>`).join('')}
     </div>
   </section>`;
@@ -209,57 +203,59 @@ export function createDashboardJournal({
     const coverage = computeRegionCoverage(catalog, getVisitedIds(), journey?.stamps || []);
     lastDigestText = formatWeeklyDigestText({ today, streak, longestStreak, dueNow: forecast.dueNow || 0, weekly, coverage });
     const isFuture = selectedDay > today;
-    const dayBadge = selectedDay === today ? 'Hari ini' : (isFuture ? 'Jadwal ulas' : 'Riwayat');
+    const dayTag = selectedDay === today ? 'Hari ini' : (isFuture ? 'Jadwal ulas' : 'Riwayat');
     const weekdays = weekdayShort.map(lbl => `<span>${lbl}</span>`).join('');
-    const chips = STAGE_CATEGORIES.map(c => `
-      <button type="button" class="jc-chip" data-stage-cat="${c.id}" data-journal-filter="${c.id}" aria-pressed="${filterCat === c.id}">${escapeHtml(c.label)}</button>`).join('');
+    const tabs = STAGE_CATEGORIES.map(c => `
+      <button type="button" class="ed-filter-tab" data-journal-filter="${c.id}" aria-pressed="${filterCat === c.id}">${escapeHtml(c.label)}</button>`).join('');
 
-    calendar.innerHTML = `<div class="journal-calendar">
-      <header class="jc-heading jc-hero-band">
-        <div>
-          <p class="jc-kicker">Buku Jurnal Ekspedisi</p>
-          <h1>Jurnal &amp; Kalender</h1>
-          <p>Pantau intensitas belajar harian, jadwal ulas kartu SRS, dan lanjutkan negara dari catatanmu.</p>
+    calendar.innerHTML = `<div class="journal-calendar ed-page">
+      <header class="ed-head">
+        <div class="ed-head-copy">
+          <h1>Kalender Belajar</h1>
+          <p>Lihat hari kamu belajar, cek jadwal ulas frasa, dan tulis catatan singkat.</p>
         </div>
-        <button type="button" class="jc-head-cta jc-hero-cta" data-journal-action="coach">Buka Rencana Nara ${SVG_ARROW}</button>
+        <nav class="ed-switch" aria-label="Pindah antara Kalender dan Asisten Nara">
+          <button type="button" class="ed-switch-btn is-active" aria-current="page">Kalender</button>
+          <button type="button" class="ed-switch-btn" data-journal-action="coach">Asisten Nara</button>
+        </nav>
       </header>
-      ${persisted ? '' : '<p class="jc-warn" role="status">Penyimpanan browser tidak tersedia. Catatan sesi ini dapat hilang saat halaman ditutup.</p>'}
-      ${renderStatsHtml({ streak, longestStreak, monthStats, dueNow: forecast.dueNow || 0 })}
-      <div class="jc-filters" role="group" aria-label="Saring aktivitas berdasarkan tahap">${chips}</div>
-      <div class="jc-cal-layout">
-        <section class="jc-card" aria-label="Peta intensitas dan jadwal belajar">
-          <div class="jc-board-head">
+      ${persisted ? '' : '<p class="ed-warn" role="status">Penyimpanan browser tidak tersedia. Catatan sesi ini dapat hilang saat halaman ditutup.</p>'}
+      ${renderSummaryStripHtml({ streak, longestStreak, monthStats, dueNow: forecast.dueNow || 0 })}
+      <div class="ed-spread">
+        <section class="ed-sheet ed-sheet--cal" aria-label="Kalender bulanan">
+          <div class="ed-cal-head">
             <h2 aria-live="polite">${escapeHtml(monthLabel)}</h2>
-            <div class="jc-month-nav">
-              <button type="button" class="jc-today-btn" data-journal-today ${selectedDay === today ? 'disabled' : ''}>Hari ini</button>
-              <button type="button" class="jc-nav-btn" data-journal-month="-1" aria-label="Bulan sebelumnya">${SVG_PREV}</button>
-              <button type="button" class="jc-nav-btn" data-journal-month="1" aria-label="Bulan berikutnya">${SVG_NEXT}</button>
+            <div class="ed-cal-nav">
+              <button type="button" class="ed-quiet-btn" data-journal-today ${selectedDay === today ? 'disabled' : ''}>Hari ini</button>
+              <button type="button" class="ed-icon-btn" data-journal-month="-1" aria-label="Bulan sebelumnya">${SVG_PREV}</button>
+              <button type="button" class="ed-icon-btn" data-journal-month="1" aria-label="Bulan berikutnya">${SVG_NEXT}</button>
             </div>
           </div>
-          <div class="jc-weekdays">${weekdays}</div>
-          <div class="jc-grid">${blanks}${cells}</div>
-          <div class="jc-legend">
-            <span class="jc-legend-scale">Sepi <i class="jc-swatch" data-heat="0"></i><i class="jc-swatch" data-heat="1"></i><i class="jc-swatch" data-heat="2"></i><i class="jc-swatch" data-heat="3"></i> Padat</span>
-            <span>Lencana angka amber = kartu SRS terjadwal</span>
+          <div class="ed-filter-row" role="group" aria-label="Saring aktivitas">${tabs}</div>
+          <div class="ed-weekdays">${weekdays}</div>
+          <div class="ed-days">${blanks}${cells}</div>
+          <div class="ed-legend">
+            <span><i class="ed-legend-dot" data-heat="1"></i><i class="ed-legend-dot" data-heat="2"></i><i class="ed-legend-dot" data-heat="3"></i> Intensitas belajar</span>
+            <span><i class="ed-legend-stamp"></i> Jadwal ulas SRS</span>
           </div>
         </section>
-        <section class="jc-card" aria-label="Lembar catatan harian" aria-live="polite">
-          <div class="jc-detail-head">
+        <section class="ed-sheet ed-sheet--log" aria-label="Catatan tanggal terpilih" aria-live="polite">
+          <div class="ed-log-head jc-detail-head">
             <h2>${escapeHtml(dayFormat.format(dateFromKey(selectedDay)))}</h2>
-            <span class="jc-badge${selectedDay === today ? ' jc-badge--today' : ''}">${dayBadge}</span>
+            <span class="ed-tag${selectedDay === today ? ' is-today' : ''}">${dayTag}</span>
           </div>
-          ${renderEntriesListHtml({ entries, rawCount, filterCat, isFuture, hasDue: dueTodayOrFuture.length > 0, getCountryById })}
-          ${renderSrsForecastBoxHtml(dueTodayOrFuture, selectedDay === today)}
-          <div class="jc-note-box">
-            <div class="jc-note-head">
-              <label for="jc-daily-note">Catatan lapangan</label>
-              <span class="jc-note-status" id="jc-note-status">${note ? `Tersimpan (${note.length}/800)` : 'Opsional (0/800)'}</span>
+          ${renderEntriesHtml({ entries, rawCount, filterCat, isFuture, hasDue: dueTodayOrFuture.length > 0, getCountryById })}
+          ${renderSrsStripHtml(dueTodayOrFuture, selectedDay === today)}
+          <div class="ed-note">
+            <div class="ed-note-head">
+              <label for="jc-daily-note">Catatan hari ini</label>
+              <span class="ed-status" id="jc-note-status">${note ? `Tersimpan (${note.length}/800)` : '0/800'}</span>
             </div>
-            <textarea class="jc-note-input" id="jc-daily-note" maxlength="800" placeholder="Catat frasa baru, etika unik, atau target belajarmu hari ini...">${escapeHtml(note)}</textarea>
+            <textarea class="ed-ruled-input" id="jc-daily-note" maxlength="800" placeholder="Tulis frasa baru, hal menarik, atau target kecilmu...">${escapeHtml(note)}</textarea>
           </div>
         </section>
       </div>
-      ${renderDigestHtml(weekly, coverage)}
+      ${renderCoverageStripHtml(weekly, coverage)}
     </div>`;
 
     if (focusSelector) {
@@ -336,7 +332,7 @@ export function createDashboardJournal({
     const ok = saveDailyNote(getUserId(), selectedDay, el.value);
     const status = calendar.querySelector('#jc-note-status');
     const len = el.value.trim().length;
-    if (status) status.textContent = ok ? (len ? `Tersimpan otomatis (${len}/800)` : 'Kosong (0/800)') : 'Gagal simpan';
+    if (status) status.textContent = ok ? (len ? `Tersimpan (${len}/800)` : '0/800') : 'Gagal simpan';
   });
 
   return { renderHome: () => {}, renderCalendar, growth: () => '' };

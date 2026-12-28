@@ -239,7 +239,12 @@ export function createExpeditionArchive({
   let deskActiveLighting = null;
   let deskRafId = 0;
   let lastDeskTime = 0;
+  let lastStageDone = 0;
   let hoveredTarget = null;
+  let pendingPick = null;
+  let pickRafId = 0;
+  let resizeObserver = null;
+  let visibilityBound = false;
   const pointerAim = { x: 0, y: 0 };
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let shellMounted = false;
@@ -360,11 +365,23 @@ export function createExpeditionArchive({
 
   function stop3D() {
     if (deskRafId) { cancelAnimationFrame(deskRafId); deskRafId = 0; }
+    if (pickRafId) { cancelAnimationFrame(pickRafId); pickRafId = 0; }
+    pendingPick = null;
     lastDeskTime = 0;
+  }
+
+  function handleVisibilityChange() {
+    if (document.hidden) stop3D();
+    else start3DLoop();
   }
 
   function destroy3D() {
     stop3D();
+    if (resizeObserver) { resizeObserver.disconnect(); resizeObserver = null; }
+    if (visibilityBound) {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      visibilityBound = false;
+    }
     deskInitPromise = null;
     if (deskView3D) {
       try { deskView3D.dispose(); } catch { /* ignore dispose */ }
@@ -375,7 +392,7 @@ export function createExpeditionArchive({
 
   function tick3D(now) {
     deskRafId = 0;
-    if (!deskView3D || container.closest('[hidden]')) return;
+    if (!deskView3D || document.hidden || container.closest('[hidden]')) return;
     const dt = lastDeskTime ? Math.min(0.05, Math.max(0.004, (now - lastDeskTime) / 1000)) : 0.016;
     lastDeskTime = now;
     const keepGoing = deskView3D.step(dt, motion.matches, now / 1000);
@@ -383,28 +400,33 @@ export function createExpeditionArchive({
   }
 
   function start3DLoop() {
-    if (!deskView3D || container.closest('[hidden]') || deskRafId) return;
+    if (!deskView3D || document.hidden || container.closest('[hidden]') || deskRafId) return;
     lastDeskTime = 0;
     deskRafId = requestAnimationFrame(tick3D);
   }
 
-  function sync3DTargets() {
+  function sync3DCameraOnly() {
     if (!deskView3D || isMobile?.()) return;
-    const theme = build3DThemePayload();
-    deskView3D.setCountryTheme?.(theme);
     const activity = state.activeTab === 'map' ? 'mission' : (state.activeTab === 'passport' ? 'passport' : 'journal');
-    const stageDone = theme.mode === 'country'
-      ? Math.min(2, Math.max(0, (theme.countryStages?.filter(s => s.done).length || 1) - 1))
-      : (theme.visitedCount >= 10 ? 2 : (theme.visitedCount >= 1 ? 1 : 0));
     deskView3D.setTargets({
       activity,
-      missionStep: stageDone,
+      missionStep: lastStageDone,
       overview: !state.activeTab,
       hover: hoveredTarget,
       pointerAim,
       customCamera: cameraForArchive(state.activeTab),
     });
     start3DLoop();
+  }
+
+  function sync3DTargets() {
+    if (!deskView3D || isMobile?.()) return;
+    const theme = build3DThemePayload();
+    deskView3D.setCountryTheme?.(theme, { render: false });
+    lastStageDone = theme.mode === 'country'
+      ? Math.min(2, Math.max(0, (theme.countryStages?.filter(s => s.done).length || 1) - 1))
+      : (theme.visitedCount >= 10 ? 2 : (theme.visitedCount >= 1 ? 1 : 0));
+    sync3DCameraOnly();
   }
 
   async function ensure3D() {
@@ -430,6 +452,10 @@ export function createExpeditionArchive({
         if (isMobile?.() || !container.contains(canvas)) { view.dispose(); return; }
         deskView3D = view;
         deskActiveLighting = lighting;
+        if (!visibilityBound) {
+          document.addEventListener('visibilitychange', handleVisibilityChange);
+          visibilityBound = true;
+        }
         deskView3D.resize();
         stageHost.dataset.deskState = 'ready';
         sync3DTargets();
@@ -643,7 +669,7 @@ export function createExpeditionArchive({
         ? (state.naraMood === 'stamp' || focusCtx.isStamped
             ? { poseKey: 'stamp', title: `Nara · ${focusCtx.focusCountry.name} Tercap!`, copy: state.stampNotice || `Paspor ${focusCtx.focusCountry.name} sudah tercap! Coba pilih negara lain di atas untuk melanjutkan koleksi.`, actionLabel: 'Ganti negara acak', actionAttr: 'id="me-nara-random-country"' }
             : { poseKey: 'wave', title: `Nara · ${focusCtx.focusCountry.name}`, copy: mobile ? `Sapaan ${focusCtx.focusCountry.name}: "${focusCtx.phrase.reading || focusCtx.phrase.script}" (${focusCtx.phrase.meaning || 'sapaan lokal'}). Ketuk tombol untuk mengecap paspor!` : `Sapaan di buku 3D berubah ke "${focusCtx.phrase.reading || focusCtx.phrase.script}" (${focusCtx.phrase.meaning || 'sapaan lokal'}). Klik stempel kayu untuk mengecap!`, actionLabel: mobile ? 'Cap Paspor' : 'Cap Paspor 3D', actionAttr: 'id="me-nara-stamp-now"' })
-        : { poseKey: 'map', title: 'Nara · Meja 48 Negara Asia', copy: mobile ? 'Pilih 1 dari 48 negara di atas untuk melihat sapaan, tahapan misi, dan mengecap paspormu!' : 'Pilih salah satu dari 48 negara di atas — buku catatan, aksara, peta, dan paspor 3D ini ikut berubah seketika!', actionLabel: 'Acak 1 Negara', actionAttr: 'id="me-nara-random-country"' };
+        : { poseKey: 'map', title: 'Nara · Meja 48 Negara Asia', copy: mobile ? 'Pilih 1 dari 48 negara di atas untuk melihat sapaan, tahapan misi, dan mengecap paspormu!' : 'Pilih salah satu dari 48 negara di atas: buku catatan, aksara, peta, dan paspor 3D ini ikut berubah seketika!', actionLabel: 'Acak 1 Negara', actionAttr: 'id="me-nara-random-country"' };
       naraHost.innerHTML = renderNaraCompanionHtml(naraCfg);
       naraHost.querySelector('#me-nara-stamp-now')?.addEventListener('click', () => stampCurrentCountry());
       naraHost.querySelector('#me-nara-random-country')?.addEventListener('click', () => {
@@ -726,6 +752,18 @@ export function createExpeditionArchive({
 
   function bindDeskCanvasEvents(canvas) {
     if (!canvas) return;
+    const flushPick = () => {
+      pickRafId = 0;
+      if (!deskView3D || !pendingPick) return;
+      const { clientX, clientY } = pendingPick;
+      pendingPick = null;
+      const hit = deskView3D.pickObject(clientX, clientY);
+      if (hit !== hoveredTarget) {
+        hoveredTarget = hit;
+        canvas.classList.toggle('is-hovering', Boolean(hoveredTarget));
+      }
+      sync3DCameraOnly();
+    };
     canvas.addEventListener('pointermove', event => {
       if (!deskView3D) return;
       const rect = canvas.getBoundingClientRect();
@@ -733,14 +771,15 @@ export function createExpeditionArchive({
         pointerAim.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
         pointerAim.y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
       }
-      hoveredTarget = deskView3D.pickObject(event.clientX, event.clientY);
-      canvas.classList.toggle('is-hovering', Boolean(hoveredTarget));
-      sync3DTargets();
-    });
+      pendingPick = { clientX: event.clientX, clientY: event.clientY };
+      if (!pickRafId) pickRafId = requestAnimationFrame(flushPick);
+    }, { passive: true });
     canvas.addEventListener('pointerleave', () => {
+      if (pickRafId) { cancelAnimationFrame(pickRafId); pickRafId = 0; }
+      pendingPick = null;
       pointerAim.x = 0; pointerAim.y = 0; hoveredTarget = null;
       canvas.classList.remove('is-hovering');
-      sync3DTargets();
+      sync3DCameraOnly();
     });
     canvas.addEventListener('click', event => {
       if (!deskView3D) return;
@@ -816,12 +855,14 @@ export function createExpeditionArchive({
 
     const stageHost = container.querySelector('#me-desk-stage');
     if (stageHost) {
-      new ResizeObserver(() => {
+      if (resizeObserver) resizeObserver.disconnect();
+      resizeObserver = new ResizeObserver(() => {
         if (deskView3D && !container.closest('[hidden]')) {
           deskView3D.resize();
-          sync3DTargets();
+          sync3DCameraOnly();
         }
-      }).observe(stageHost);
+      });
+      resizeObserver.observe(stageHost);
     }
   }
 

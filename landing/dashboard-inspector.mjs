@@ -134,7 +134,7 @@ function dispatchInspectorClick(event, ctx) {
   const {
     atlasInspector, globalSearchInput, motion, state, extras, pfUi, caches,
     selectMapCountry, setInspectorSheet, activateTab, applyQuizState, openDiscover, openQuestCountry,
-    renderAtlasInspector, stepPhrase, setView, openCountryDesk, speak, persistExtras, renderTopStats,
+    renderAtlasInspector, stepPhrase, setView, openCountryDesk, onAskNara, speak, persistExtras, renderTopStats,
   } = ctx;
   const target = event.target instanceof Element ? event.target : null;
   const countryId = state.selectedMapId;
@@ -161,6 +161,7 @@ function dispatchInspectorClick(event, ctx) {
   if (target.closest('[data-pf-phrase-next]')) { stepPhrase(countryId, 1); return; }
   if (target.closest('#insp-read-basics')) { setView('basics', { mapId: countryId, focus: true }); return; }
   if (target.closest('#insp-open-desk')) { void openCountryDesk(countryId); return; }
+  if (target.closest('#insp-ask-nara')) { onAskNara?.(countryId); return; }
   const speakBtn = target.closest('#insp-speak-btn');
   if (speakBtn) { runInspectorSpeak({ atlasInspector, state, pfUi, speak, btn: speakBtn }); return; }
   const copyBtn = target.closest('#insp-copy-phrase');
@@ -286,7 +287,7 @@ export function createInspectorController(deps) {
     atlasInspector, globalSearchInput, inlineAtlas, motion,
     state, prefs, progress, extras,
     getWorld3D, isConquered, persistExtras, renderTopStats,
-    selectMapCountry, setView, openDiscover, openQuestCountry, speak,
+    selectMapCountry, setView, openDiscover, openQuestCountry, onAskNara, speak,
   } = deps;
 
   const pendingCards = new Map();
@@ -361,7 +362,7 @@ export function createInspectorController(deps) {
     caches: [state.cardCache, basicsCache, dossierCache, pendingCards, pendingBasics, pendingDossiers],
     selectMapCountry, setInspectorSheet, activateTab,
     applyQuizState: id => applyQuizStateDom({ atlasInspector, state, pfUi, countryId: id }),
-    openDiscover, openQuestCountry, renderAtlasInspector, stepPhrase, setView, openCountryDesk, speak, persistExtras, renderTopStats,
+    openDiscover, openQuestCountry, renderAtlasInspector, stepPhrase, setView, openCountryDesk, onAskNara, speak, persistExtras, renderTopStats,
   }));
 
   return { pfUi, dossierCache, getCountryCard, getCountryBasics, getCountryDossier, ensureExpeditionForCountry, openCountryDesk, renderAtlasInspector };

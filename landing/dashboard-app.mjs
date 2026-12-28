@@ -6,6 +6,7 @@ import { createLearningRooms } from './dashboard-learning.mjs';
 import { createDashboardActivity } from './dashboard-activity.mjs';
 import { createCountryStarter } from './dashboard-country-starter.mjs';
 import { createDashboardJournal } from './dashboard-journal-view.mjs';
+import { loadCoachPrefs, saveCoachPrefs } from './dashboard-journal-store.mjs';
 import { createDashboardBasics } from './dashboard-basics.mjs';
 import { createDashboardQuest, getQuestBonusXp, getQuestConqueredIds, resetQuestState } from './dashboard-quest.mjs';
 import { createDashboardMinigame } from './dashboard-minigame.mjs';
@@ -14,6 +15,11 @@ import { getSrsBonusXp, getSrsForecast, getSrsStats } from './srs-deck.mjs';
 import { createLanguageRoom, getLanguageTopicXp } from './dashboard-language.mjs';
 import { clearExpeditionNotes, createExpeditionArchive } from './dashboard-expedition.mjs';
 import { createNaraDashboardTour } from './dashboard-tour.mjs';
+import {
+  hasCompletedExplorerOnboarding,
+  loadExplorerProfile,
+  openExplorerOnboarding,
+} from './explorer-onboarding.mjs';
 import {
   AVATAR_TONES, ensureProgressEntry, firstUnfinishedStage,
   loadExtras, loadUserPrefs, normalizeProgress, saveExtras, saveUserPrefs, speakPhrase,
@@ -108,8 +114,8 @@ function createSecondaryLearningRooms({ dom, state, prefs, extras, activity, atl
     state.activeRegion = reg;
     state.regionListOpen = true;
     setView('atlas', { focus: false });
-    atlas.getWorld3D()?.setRegion(reg);
-    atlas.getAtlas2D()?.setRegion(reg);
+    atlas.getWorld3D()?.setRegion?.(reg);
+    atlas.getAtlas2D()?.setRegion?.(reg);
     atlas.renderAtlasHud();
   };
   const openSrsDeck = () => {
@@ -168,6 +174,13 @@ function createSecondaryLearningRooms({ dom, state, prefs, extras, activity, atl
     openBasics: id => setView('basics', { mapId: id, focus: true }),
     openSrs: openSrsDeck,
     openCalendar: () => setView('calendar', { focus: true }),
+    onCountryChange: cid => {
+      state.selectedMapId = cid;
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', 'coach');
+      url.searchParams.set('negara', cid);
+      if (url.href !== window.location.href) history.replaceState(history.state, '', url);
+    },
     getCoachTelemetry: () => {
       const uid = getUser().id;
       const snap = activity.snapshot();
@@ -236,17 +249,25 @@ function createDashboardSubsystems(ctx) {
     for (const c of expeditionCountries) if (progress[c.id]?.journal) set.add(c.id);
     return [...set].filter(id => id in ASIA_FACTS || expeditionCountriesById.has(id));
   };
+  const onAskNara = countryId => {
+    const uid = getUser().id;
+    const current = loadCoachPrefs(uid);
+    saveCoachPrefs(uid, { ...current, countryId });
+    state.selectedMapId = countryId;
+    setView('coach', { focus: true });
+  };
   const inspector = createInspectorController({
     atlasInspector: dom.atlasInspector, globalSearchInput: dom.globalSearchInput, inlineAtlas, motion,
     state, prefs, progress, extras, getWorld3D: atlas.getWorld3D,
     isConquered: id => getQuestConqueredIds(getUser().id).includes(id),
-    persistExtras: ctx.persistExtras, renderTopStats, selectMapCountry, setView, openDiscover, openQuestCountry, speak,
+    persistExtras: ctx.persistExtras, renderTopStats, selectMapCountry, setView, openDiscover, openQuestCountry, onAskNara, speak,
   });
   const languageRoom = createLanguageRoom({
     container: dom.ruangBahasaRoot, getUser, getPrefs: () => prefs, isMobile: atlas.isMobile, speak, recordLesson,
     getCatalog: () => state.catalog, getSavedPhraseIds,
     syncLegacyProgress(legacyMap) { for (const [cid, val] of Object.entries(legacyMap)) if (progress[cid]) Object.assign(progress[cid], val); persistProgress(); },
     onNavigateAtlas: () => setView('atlas', { focus: true }),
+    onAskNara,
     onStartTour: () => naraTour?.startDeskTour({ force: true }),
     onStatsChange: renderTopStats,
   });
@@ -267,7 +288,8 @@ function createDashboardSubsystems(ctx) {
   qm = createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, renderTopStats, getProfileDrawer, setView, selectMapCountry, openQuestCountry });
   const secondary = createSecondaryLearningRooms({ ...ctx, inspector, openQuestCountry, getSub: () => ({ languageRoom, expeditionArchive }) });
   naraTour = createNaraDashboardTour({
-    getUserId: () => getUser().id, isMobile: atlas.isMobile,
+    getUserId: () => getUser().id,
+    isMobile: atlas.isMobile,
     ensureAtlasView: () => { if (state.view !== 'atlas') setView('atlas', { fromHistory: true }); },
     ensureDeskOverview: () => { if (state.view !== 'desk') setView('desk', { fromHistory: true }); if (languageRoom.getPhase() !== 'lobby') languageRoom.openLobby(); },
     ensureExpeditionOverview: () => { if (state.view !== 'expedition') setView('expedition', { fromHistory: true }); expeditionArchive.openOverview(); },
@@ -360,9 +382,48 @@ function collectPassportMetrics({ getUser, state, extras, activity, sub }) {
   };
 }
 
-function createDashboardProfileWiring({ dom, state, prefs, progress, extras, activity, atlas, sub, getUser, setUser, getDisplayName, setDisplayName, persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats }) {
+function createExplorerIdentityLauncher({ state, atlas, sub, getUser, getDisplayName, getProfileDrawer, setView }) {
+  return ({ offerTourAfter = true } = {}) => {
+    const uid = getUser().id;
+    openExplorerOnboarding({
+      userId: uid,
+      userName: getDisplayName(),
+      initialProfile: loadExplorerProfile(uid),
+      onComplete({ profile, startGuide }) {
+        saveCoachPrefs(uid, {
+          focus: profile.focus,
+          minutes: profile.dailyMinutes,
+          countryId: profile.startingCountryId,
+        });
+        state.activeRegion = profile.startingRegion;
+        atlas.getWorld3D()?.setRegion?.(profile.startingRegion);
+        atlas.getAtlas2D()?.setRegion?.(profile.startingRegion);
+        if (state.profileOpen) getProfileDrawer()?.render();
+        if (startGuide) {
+          setView('atlas', { focus: false });
+          atlas.renderAtlasHud();
+          window.setTimeout(() => sub.naraTour.start({ force: true }), 180);
+          return;
+        }
+        if (profile.recommendedView === 'atlas') {
+          setView('atlas', { focus: false });
+          atlas.renderAtlasHud();
+        } else {
+          setView(profile.recommendedView, { focus: true });
+        }
+      },
+      onSkip() {
+        if (offerTourAfter && state.view === 'atlas') sub.naraTour.scheduleAutoStart(450);
+      },
+    });
+  };
+}
+
+function createDashboardProfileWiring({ dom, state, prefs, progress, extras, activity, atlas, sub, getUser, setUser, getDisplayName, setDisplayName, persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats, launchIdentityWizard }) {
   return createProfileDrawer({
     getPassportMetrics: () => collectPassportMetrics({ getUser, state, extras, activity, sub }),
+    getExplorerProfile: () => loadExplorerProfile(getUser().id),
+    editExplorerProfile: () => launchIdentityWizard({ offerTourAfter: false }),
     triggerBtn: dom.profileTriggerBtn, backdrop: dom.profileBackdrop, drawer: dom.profileDrawer,
     drawerHead: dom.profileDrawerHead, drawerBody: dom.profileDrawerBody,
     state, prefs, progress, extras, getUser, setUser, getDisplayName,
@@ -473,16 +534,29 @@ function bootDashboard() {
     persistProgress, persistExtras, renderTopStats, getProfileDrawer: () => profileDrawer, getMenuCtrl: () => menuCtrl,
     setView, selectMapCountry, openDiscover: id => setView('discover', { mapId: id, focus: true }),
   });
+  const launchIdentityWizard = createExplorerIdentityLauncher({
+    state, atlas, sub, getUser: () => currentUser, getDisplayName: () => displayName,
+    getProfileDrawer: () => profileDrawer, setView,
+  });
   profileDrawer = createDashboardProfileWiring({
     dom, state, prefs, progress, extras, activity, atlas, sub,
     getUser: () => currentUser, setUser: u => { currentUser = u; },
     getDisplayName: () => displayName, setDisplayName: n => { displayName = n; },
     persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats,
+    launchIdentityWizard,
   });
   menuCtrl = createWorkspaceMenuController({ dom, state, motion, profileDrawer, setView, currentCountry, progress });
   renderTopStats();
   setView(state.view, { fromHistory: true });
-  if (state.view === 'atlas') sub.naraTour.scheduleAutoStart(700);
+  const params = new URLSearchParams(window.location.search);
+  const isDeepLink = Boolean(params.get('negara') || params.get('tahap') || (params.get('tab') && params.get('tab') !== 'atlas'));
+  if (!isDeepLink && state.view === 'atlas') {
+    if (!hasCompletedExplorerOnboarding(currentUser.id)) {
+      window.setTimeout(() => { if (!dom.appShell.hidden) launchIdentityWizard({ offerTourAfter: true }); }, 380);
+    } else {
+      sub.naraTour.scheduleAutoStart(700);
+    }
+  }
   wireDashboardInteractions({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView, writeWorkspaceRoute });
 }
 

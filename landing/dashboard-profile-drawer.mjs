@@ -1,4 +1,12 @@
-import { changeLocalPassword, logout, updateCurrentUserProfile } from './auth.mjs';
+import {
+  logout,
+  serverChangePassword,
+  serverListSessions,
+  serverLogout,
+  serverLogoutAll,
+  serverRevokeSession,
+  updateCurrentUserProfile,
+} from './auth.mjs';
 import { deskLanguageCatalog, expeditionCountries } from './expedition-data.mjs';
 import {
   AVATAR_TONES,
@@ -82,7 +90,29 @@ function buildAchievementsHtml(achievements) {
     </section>`;
 }
 
-function buildPassportTabHtml({ displayName, prefs, state, stats }) {
+function buildExplorerIdentityStripHtml(profile) {
+  if (!profile) {
+    return `
+      <section class="passport-identity-strip" aria-label="Identitas penjelajah">
+        <div>
+          <strong>Identitas Penjelajah belum diatur</strong>
+          <small>Isi 5 pertanyaan singkat agar Asisten Nara &amp; Atlas menyesuaikan tujuan belajarmu.</small>
+        </div>
+        <button type="button" class="passport-srs-btn" id="passport-edit-identity">Atur Profil</button>
+      </section>`;
+  }
+  return `
+    <section class="passport-identity-strip" aria-label="Identitas penjelajah">
+      <div>
+        <span class="passport-id-kicker">Gelar Ekspedisi</span>
+        <strong>${escapeHtml(profile.archetype)}</strong>
+        <small>${escapeHtml(profile.ageLabel)} · ${escapeHtml(profile.paceLabel)} · ${escapeHtml(profile.startingRegion)}</small>
+      </div>
+      <button type="button" class="passport-srs-btn" id="passport-edit-identity">Ubah</button>
+    </section>`;
+}
+
+function buildPassportTabHtml({ displayName, prefs, state, stats, explorerProfile }) {
   const { journey, totalXp, xpPct, exploredCount, metrics, streak, achievements } = stats;
   const stampsHtml = deskLanguageCatalog.map(item => {
     const done = (metrics.languageTopicCounts?.[item.id] || 0) >= 3;
@@ -90,6 +120,7 @@ function buildPassportTabHtml({ displayName, prefs, state, stats }) {
   }).join('');
   return `
     ${buildIdentityEditHtml({ displayName, prefs, editingIdentity: state.editingIdentity, feedback: state.profileFeedback })}
+    ${buildExplorerIdentityStripHtml(explorerProfile)}
     <section class="passport-book-card" aria-label="Ringkasan Paspor Ekspedisi">
       <div class="passport-book-top">
         <div>
@@ -114,7 +145,7 @@ function buildPassportTabHtml({ displayName, prefs, state, stats }) {
     ${buildAchievementsHtml(achievements)}
     <div class="passport-quick-actions">
       <button type="button" class="passport-action-btn" id="passport-goto-calendar"><span><strong>Kalender &amp; Jejak Belajar</strong><small>Lihat riwayat belajar harianmu</small></span><span aria-hidden="true">&#8594;</span></button>
-      <button type="button" class="passport-action-btn" id="passport-start-tour"><span><strong>Ulangi Tur Nara</strong><small>Kenalan ulang dengan ruang Dashboard</small></span><span aria-hidden="true">&#8594;</span></button>
+      <button type="button" class="passport-action-btn" id="passport-start-tour"><span><strong>Ulangi Panduan Nara</strong><small>Tur sorotan fitur di Dashboard</small></span><span aria-hidden="true">&#8594;</span></button>
     </div>
     <div class="profile-footer-stack">
       <div class="profile-sub-actions">
@@ -126,7 +157,57 @@ function buildPassportTabHtml({ displayName, prefs, state, stats }) {
   `;
 }
 
-function buildSettingsTabHtml({ prefs, isMobile, isLocalEmail, state }) {
+function formatSessionTime(ts) {
+  const num = Number(ts);
+  if (!Number.isFinite(num) || num <= 0) return 'baru saja';
+  const diffMin = Math.max(0, Math.round((Date.now() - num) / 60_000));
+  if (diffMin < 1) return 'baru saja';
+  if (diffMin < 60) return `${diffMin} mnt lalu`;
+  const diffHr = Math.round(diffMin / 60);
+  if (diffHr < 24) return `${diffHr} jam lalu`;
+  return new Date(num).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+}
+
+function buildSecuritySessionsHtml({ user, state }) {
+  const verifiedLabel = user.provider === 'google' ? 'Akun Google terverifikasi' : 'Email terverifikasi OTP';
+  const body = state.sessionsLoading
+    ? `<p class="sec-note">Memuat daftar perangkat aktif…</p>`
+    : state.sessionsError
+      ? `<p class="sec-note is-warn">${escapeHtml(state.sessionsError)}</p>`
+      : !state.sessions?.length
+        ? `<p class="sec-note">Tidak ada sesi server aktif terdeteksi.</p>`
+        : `<ul class="sec-session-list">${state.sessions.map(s => `
+            <li class="sec-session-item${s.isCurrent ? ' is-current' : ''}">
+              <div class="sec-session-meta">
+                <strong>${escapeHtml(s.device || 'Perangkat lokal')}</strong>
+                <small>${s.isCurrent ? 'Sesi ini · ' : ''}${escapeHtml(formatSessionTime(s.lastSeenAt))}</small>
+              </div>
+              ${s.isCurrent
+                ? `<span class="sec-session-badge">Aktif</span>`
+                : `<button type="button" class="sec-revoke-btn" data-revoke-session="${escapeHtml(s.sessionId)}">Cabut</button>`}
+            </li>`).join('')}</ul>`;
+  const logoutAllUi = state.confirmLogoutAll
+    ? `<div class="sec-confirm-row">
+         <span>Keluar dari semua perangkat?</span>
+         <div>
+           <button type="button" class="cta-danger" id="sec-logout-all-confirm" style="min-height:34px;padding:4px 10px;font-size:12px;">Ya, Keluar</button>
+           <button type="button" class="cta-secondary" id="sec-logout-all-cancel" style="min-height:34px;padding:4px 10px;font-size:12px;">Batal</button>
+         </div>
+       </div>`
+    : `<button type="button" class="cta-secondary sec-logout-all-btn" id="sec-logout-all-ask">Keluar dari semua perangkat</button>`;
+  return `
+    <div class="pref-group sec-panel">
+      <div class="sec-head-row">
+        <h3 class="pref-group-title">Keamanan &amp; Sesi Aktif</h3>
+        <span class="sec-verified-chip">${escapeHtml(verifiedLabel)}</span>
+      </div>
+      ${state.sessionFeedback ? `<div class="feedback-banner ${state.sessionFeedback.ok ? 'is-success' : 'is-wrong'}">${escapeHtml(state.sessionFeedback.text)}</div>` : ''}
+      ${body}
+      ${state.sessions?.length ? logoutAllUi : ''}
+    </div>`;
+}
+
+function buildSettingsTabHtml({ user, prefs, isMobile, isLocalEmail, state }) {
   const lightingBlock = isMobile ? '' : `
     <div class="pref-field">
       <label>Suasana Meja Misi 3D</label>
@@ -141,7 +222,7 @@ function buildSettingsTabHtml({ prefs, isMobile, isLocalEmail, state }) {
       <summary>Ubah Kata Sandi</summary>
       <form id="account-password-form" class="profile-details-form">
         <input id="pass-current" class="pref-input" type="password" autocomplete="current-password" placeholder="Kata sandi saat ini" required>
-        <input id="pass-new" class="pref-input" type="password" autocomplete="new-password" placeholder="Kata sandi baru (min. 6 karakter)" required>
+        <input id="pass-new" class="pref-input" type="password" autocomplete="new-password" placeholder="Kata sandi baru (min. 8 karakter, huruf + angka)" required>
         ${state.passwordFeedback ? `<div class="feedback-banner ${state.passwordFeedback.ok ? 'is-success' : 'is-wrong'}">${escapeHtml(state.passwordFeedback.text)}</div>` : ''}
         <button type="submit" class="cta-secondary">Perbarui Kata Sandi</button>
       </form>
@@ -187,17 +268,19 @@ function buildSettingsTabHtml({ prefs, isMobile, isLocalEmail, state }) {
     <div class="pref-group">
       <h3 class="pref-group-title">Bantuan &amp; Panduan</h3>
       <div class="toggle-row">
-        <div class="toggle-copy"><strong>Tur Produk Nara</strong><p>Kenalan ulang langkah demi langkah dengan semua ruang di Dashboard.</p></div>
-        <button type="button" class="cta-secondary" id="dashboard-tour-replay-btn">Mulai Tur</button>
+        <div class="toggle-copy"><strong>Panduan Sorotan Nara</strong><p>Ulangi penjelasan tiap fitur 5 tahap dengan sorotan langsung di layar.</p></div>
+        <button type="button" class="cta-secondary" id="dashboard-tour-replay-btn">Mulai Panduan</button>
       </div>
     </div>
+    ${buildSecuritySessionsHtml({ user, state })}
     ${passwordBlock}
     <div class="profile-footer-stack">${resetBlock}<button type="button" class="cta-danger" id="account-logout-btn">Keluar dari Akun</button></div>
   `;
 }
 
 function bindPassportTabEvents(ctx) {
-  const { drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, openSrsDeck, startTour, render, passportCardData } = ctx;
+  const { drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, openSrsDeck, startTour, editExplorerProfile, render, passportCardData } = ctx;
+  document.getElementById('passport-edit-identity')?.addEventListener('click', () => { close(); editExplorerProfile?.(); });
   drawerBody.querySelectorAll('[data-avatar-tone]').forEach(btn => {
     btn.addEventListener('click', () => { prefs.avatarTone = btn.dataset.avatarTone; persistPrefs(); syncUserIdentityChrome(); render(); });
   });
@@ -219,11 +302,14 @@ function bindPassportTabEvents(ctx) {
   document.getElementById('passport-download-card')?.addEventListener('click', () => downloadPassportCardPng(passportCardData()));
   document.getElementById('passport-start-tour')?.addEventListener('click', () => { close(); startTour(); });
   document.getElementById('passport-open-settings')?.addEventListener('click', () => { state.profileTab = 'prefs'; render(); });
-  document.getElementById('account-logout-btn')?.addEventListener('click', () => { logout(); window.location.assign('/masuk'); });
+  document.getElementById('account-logout-btn')?.addEventListener('click', async () => {
+    try { await serverLogout(); } catch { logout(); }
+    window.location.assign('/masuk');
+  });
 }
 
 function bindSettingsTabEvents(ctx) {
-  const { drawerBody, state, prefs, persistPrefs, applyTheme, onLightingChange, speak, close, startTour, onConfirmReset, render } = ctx;
+  const { drawerBody, state, prefs, persistPrefs, applyTheme, onLightingChange, speak, close, startTour, onConfirmReset, loadSessions, render } = ctx;
   drawerBody.querySelectorAll('[data-pref-theme]').forEach(btn => {
     btn.addEventListener('click', () => { applyTheme(btn.dataset.prefTheme, { persist: true }); render(); });
   });
@@ -235,23 +321,56 @@ function bindSettingsTabEvents(ctx) {
   });
   document.getElementById('pref-test-audio')?.addEventListener('click', event => speak('すみません', 'ja-JP', event.currentTarget));
   document.getElementById('dashboard-tour-replay-btn')?.addEventListener('click', () => { close(); startTour(); });
+  drawerBody.querySelectorAll('[data-revoke-session]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const sid = btn.dataset.revokeSession;
+      if (!sid) return;
+      btn.disabled = true;
+      const res = await serverRevokeSession(sid);
+      if (!res.ok) {
+        state.sessionFeedback = { ok: false, text: res.data?.error || 'Gagal mencabut sesi.' };
+        render();
+        return;
+      }
+      state.sessionFeedback = { ok: true, text: 'Sesi perangkat tersebut dicabut.' };
+      await loadSessions();
+    });
+  });
+  document.getElementById('sec-logout-all-ask')?.addEventListener('click', () => { state.confirmLogoutAll = true; render(); });
+  document.getElementById('sec-logout-all-cancel')?.addEventListener('click', () => { state.confirmLogoutAll = false; render(); });
+  document.getElementById('sec-logout-all-confirm')?.addEventListener('click', async () => {
+    const res = await serverLogoutAll();
+    if (!res.ok) {
+      state.confirmLogoutAll = false;
+      state.sessionFeedback = { ok: false, text: res.data?.error || 'Gagal keluar dari semua perangkat.' };
+      render();
+      return;
+    }
+    window.location.assign('/masuk');
+  });
   document.getElementById('account-password-form')?.addEventListener('submit', async event => {
     event.preventDefault();
-    const res = await changeLocalPassword({
+    const res = await serverChangePassword({
       currentPassword: document.getElementById('pass-current')?.value || '',
       newPassword: document.getElementById('pass-new')?.value || '',
     });
-    state.passwordFeedback = res.ok ? { ok: true, text: 'Kata sandi diperbarui.' } : { ok: false, text: res.error };
-    render();
+    state.passwordFeedback = res.ok
+      ? { ok: true, text: res.data?.revokedOthers ? `Kata sandi diperbarui & ${res.data.revokedOthers} sesi lain dicabut.` : 'Kata sandi diperbarui.' }
+      : { ok: false, text: res.data?.error || 'Gagal memperbarui kata sandi.' };
+    if (res.ok) await loadSessions();
+    else render();
   });
   document.getElementById('account-reset-ask')?.addEventListener('click', () => { state.confirmReset = true; render(); });
   document.getElementById('account-reset-cancel')?.addEventListener('click', () => { state.confirmReset = false; render(); });
   document.getElementById('account-reset-confirm')?.addEventListener('click', onConfirmReset);
-  document.getElementById('account-logout-btn')?.addEventListener('click', () => { logout(); window.location.assign('/masuk'); });
+  document.getElementById('account-logout-btn')?.addEventListener('click', async () => {
+    try { await serverLogout(); } catch { logout(); }
+    window.location.assign('/masuk');
+  });
 }
 
 function renderPassportDrawerTab(deps, render, close) {
-  const { drawerBody, state, prefs, progress, extras, getDisplayName, getActivitySnapshot, getQuestSummary, getLanguageXp, getPassportMetrics, setUser, syncUserIdentityChrome, persistPrefs, setView, openSrsDeck, startTour } = deps;
+  const { drawerBody, state, prefs, progress, extras, getDisplayName, getActivitySnapshot, getQuestSummary, getLanguageXp, getPassportMetrics, getExplorerProfile, editExplorerProfile, setUser, syncUserIdentityChrome, persistPrefs, setView, openSrsDeck, startTour } = deps;
   const questSnap = getQuestSummary?.() ?? { completedToday: 0, totalMissions: 3, totalXp: 0 };
   const snap = getActivitySnapshot();
   const journey = snap.journey;
@@ -282,9 +401,10 @@ function renderPassportDrawerTab(deps, render, close) {
   });
   drawerBody.innerHTML = buildPassportTabHtml({
     displayName: getDisplayName(), prefs, state,
+    explorerProfile: getExplorerProfile?.() || null,
     stats: { journey, totalXp, xpPct, exploredCount, metrics, streak: snap.streak, achievements },
   });
-  bindPassportTabEvents({ drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, openSrsDeck, startTour, render, passportCardData });
+  bindPassportTabEvents({ drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, close, setView, openSrsDeck, startTour, editExplorerProfile, render, passportCardData });
 }
 
 export function createProfileDrawer(deps) {
@@ -294,10 +414,30 @@ export function createProfileDrawer(deps) {
     persistPrefs, persistProgress, persistExtras, applyTheme, speak, startTour, onLightingChange, onResetDone,
   } = deps;
 
+  async function loadSessions() {
+    state.sessionsLoading = true;
+    state.sessionsError = '';
+    render();
+    const res = await serverListSessions();
+    if (!state.profileOpen || state.profileTab !== 'prefs') return;
+    state.sessionsLoading = false;
+    if (!res.ok) {
+      state.sessions = [];
+      state.sessionsError = res.data?.error || 'Tidak dapat memuat daftar sesi aktif.';
+    } else {
+      state.sessions = Array.isArray(res.data?.sessions) ? res.data.sessions : [];
+    }
+    render();
+  }
+
   function open() {
     if (!drawer || !backdrop) return;
     window.__sapaCloseHolidayCard?.();
-    Object.assign(state, { profileOpen: true, profileTab: 'passport', editingIdentity: false, profileFeedback: null, passwordFeedback: null, confirmReset: false });
+    Object.assign(state, {
+      profileOpen: true, profileTab: 'passport', editingIdentity: false,
+      profileFeedback: null, passwordFeedback: null, sessionFeedback: null,
+      confirmReset: false, confirmLogoutAll: false,
+    });
     backdrop.hidden = false;
     drawer.hidden = false;
     triggerBtn?.setAttribute('aria-expanded', 'true');
@@ -305,7 +445,7 @@ export function createProfileDrawer(deps) {
   }
 
   function close() {
-    Object.assign(state, { profileOpen: false, editingIdentity: false, confirmReset: false });
+    Object.assign(state, { profileOpen: false, editingIdentity: false, confirmReset: false, confirmLogoutAll: false });
     if (backdrop) backdrop.hidden = true;
     if (drawer) drawer.hidden = true;
     triggerBtn?.setAttribute('aria-expanded', 'false');
@@ -335,13 +475,18 @@ export function createProfileDrawer(deps) {
     drawerHead.querySelectorAll('[data-profile-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.profileTab = btn.dataset.profileTab;
-        if (state.profileTab === 'prefs') state.editingIdentity = false;
+        if (state.profileTab === 'prefs') {
+          state.editingIdentity = false;
+          state.confirmLogoutAll = false;
+          void loadSessions();
+          return;
+        }
         render();
       });
     });
     if (isPassportTab) { renderPassportDrawerTab(deps, render, close); return; }
-    drawerBody.innerHTML = buildSettingsTabHtml({ prefs, isMobile: Boolean(isMobile?.()), isLocalEmail: user.provider !== 'google', state });
-    bindSettingsTabEvents({ drawerBody, state, prefs, persistPrefs, applyTheme, onLightingChange, speak, close, startTour, onConfirmReset: performReset, render });
+    drawerBody.innerHTML = buildSettingsTabHtml({ user, prefs, isMobile: Boolean(isMobile?.()), isLocalEmail: user.provider !== 'google', state });
+    bindSettingsTabEvents({ drawerBody, state, prefs, persistPrefs, applyTheme, onLightingChange, speak, close, startTour, onConfirmReset: performReset, loadSessions, render });
   }
 
   triggerBtn?.addEventListener('click', () => (state.profileOpen ? close() : open()));

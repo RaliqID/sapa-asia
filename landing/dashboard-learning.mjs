@@ -1,3 +1,4 @@
+import { formatExplorerCoachHint, loadExplorerProfile } from './explorer-onboarding.mjs';
 import {
   classifyActivityEntry,
   computeRegionCoverage,
@@ -10,126 +11,130 @@ import {
   saveSavedAdvice,
   toggleSessionCheck,
 } from './dashboard-journal-store.mjs';
+import {
+  SVG_IMAGE,
+  bindCoachMediaControls,
+  closeCoachLightbox,
+  renderAttachmentPreviewHtml,
+  renderLightboxHtml,
+  renderSentImageHtml,
+} from './dashboard-coach-media.mjs';
+import {
+  FOCUS_MODES,
+  MINUTES_OPTIONS,
+  PROMPT_CHIPS,
+  bindCountryPicker,
+  buildAdaptiveCoachPlan,
+  buildGreetingText,
+  buildOfflineAiAdvice,
+  escapeHtml,
+  formatAdviceLabel,
+  formatTimer,
+  renderChecklistHtml,
+  renderPickerOptionsHtml,
+  resolveSelectedCountry,
+  sortedCountryCatalog,
+} from './dashboard-coach-plan.mjs';
 
-const MINUTES_OPTIONS = [5, 10, 15];
-const FOCUS_MODES = [
-  { id: 'balanced', label: 'Seimbang' },
-  { id: 'language', label: 'Kejar Bahasa' },
-  { id: 'contest', label: 'Persiapan Lomba' },
-  { id: 'explore', label: 'Jelajah Santai' },
-];
+export { buildAdaptiveCoachPlan, buildOfflineAiAdvice };
 
-const SVG_CHECK = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.6 3.6L15.5 6.5"/></svg>';
-const SVG_ARROW = '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5"/></svg>';
+const SVG_SEND = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>';
+const SVG_CHEVRON = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>';
 
-function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, ch => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  })[ch]);
-}
-
-function splitMinutes(totalMinutes, count) {
-  const safeCount = Math.max(1, count);
-  const base = Math.floor(totalMinutes / safeCount);
-  let rem = totalMinutes - base * safeCount;
-  return Array.from({ length: safeCount }, () => {
-    const val = base + (rem > 0 ? 1 : 0);
-    if (rem > 0) rem -= 1;
-    return val;
+function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps, pct, prefs, manualChecks, autoCats, defaultTimerSec, targetCountry, catalog }) {
+  const hint = formatExplorerCoachHint(explorerProfile) || buildGreetingText({
+    streak: snap.streak || 0, srsDue: telemetry.srsDue || 0, completedSteps: doneSteps, totalSteps: steps.length,
   });
-}
-
-function buildCandidates(t, countryName, weakestRegion) {
-  return {
-    srs: (t.srsDue || 0) > 0 ? {
-      id: 'step-srs', category: 'review', stage: '02 Bahasa · Dek SRS',
-      title: `Ulas ${t.srsDue} kartu sapaan yang jatuh tempo`,
-      detail: 'Jaga retensi jangka panjang dan kumpulkan +5 XP tiap kartu yang diingat.',
-      reason: `${t.srsDue} kartu sudah lewat jadwal ulang SM-2 hari ini.`,
-      actionLabel: 'Buka Dek SRS', target: 'srs',
-    } : null,
-    desk: (t.completedTopics || 0) < (t.totalTopics || 36) ? {
-      id: 'step-desk', category: 'language', stage: '02 Bahasa · 12 Kursus',
-      title: `Lanjut topik bahasa (${t.completedTopics || 0}/${t.totalTopics || 36})`,
-      detail: 'Dengar audio asli, susun kalimat, dan selesaikan dialog lokal.',
-      reason: `Masih tersisa ${(t.totalTopics || 36) - (t.completedTopics || 0)} topik dari 12 kursus.`,
-      actionLabel: 'Ruang Bahasa', target: 'desk',
-    } : null,
-    quest: (t.questConqueredCount || 0) < 48 ? {
-      id: 'step-quest', category: 'quest', stage: '03 Quest 10-Pos',
-      title: `Taklukkan misi budaya ${countryName} (${t.questConqueredCount || 0}/48)`,
-      detail: 'Selesaikan 10 pos peta budaya untuk mencetak cap paspor ber-XP.',
-      reason: `Baru ${t.questConqueredCount || 0}/48 negara selesai di mode Quest.`,
-      actionLabel: 'Mulai Quest', target: 'quest',
-    } : null,
-    minigame: ((t.litLanterns || 0) < 10 || (t.foundArtifacts || 0) < 15) ? {
-      id: 'step-game', category: 'game', stage: '04 Pulau Festival 3D',
-      title: `Jelajah pulau (${t.litLanterns || 0}/10 lentera · ${t.foundArtifacts || 0}/15 artefak)`,
-      detail: 'Coba Rumah Jamuan, Upacara Teh Sakura, atau misi kurir di Pulau 3D.',
-      reason: 'Latihan budaya interaktif membantu mengunci hafalan dengan bermain.',
-      actionLabel: 'Pulau 3D', target: 'minigame',
-    } : null,
-    atlas: (t.exploredCount || 0) < 48 ? {
-      id: 'step-atlas', category: 'atlas', stage: '01 Atlas 3D',
-      title: weakestRegion ? `Jelajahi ${weakestRegion.region} (${weakestRegion.done}/${weakestRegion.total})` : `Kenali negara di Atlas (${t.exploredCount || 0}/48)`,
-      detail: 'Bandingkan fakta geografi, etika lokal, dan galeri foto berujukan.',
-      reason: weakestRegion ? `Asia ${weakestRegion.shortLabel} masih paling sedikit dibuka.` : 'Lengkapi cakupan 48 negara Asia.',
-      actionLabel: weakestRegion ? `Buka ${weakestRegion.shortLabel}` : 'Atlas 3D',
-      target: 'atlas',
-      region: weakestRegion?.region || '',
-    } : null,
-    expedition: (t.deskStamps || 0) < 48 ? {
-      id: 'step-desk3d', category: 'expedition', stage: '05 Meja Ekspedisi 3D',
-      title: `Tulis catatan & cap kayu 3D (${t.deskStamps || 0}/48)`,
-      detail: 'Cetak cap negara aktif langsung di jurnal ekspedisi 3D.',
-      reason: 'Menguatkan ingatan lewat rangkuman jurnal pribadi.',
-      actionLabel: 'Meja 3D', target: 'expedition',
-    } : null,
-  };
-}
-
-const FOCUS_ORDER = {
-  balanced: ['srs', 'desk', 'quest', 'minigame', 'atlas', 'expedition'],
-  language: ['srs', 'desk', 'expedition', 'quest', 'atlas', 'minigame'],
-  contest: ['srs', 'quest', 'atlas', 'desk', 'expedition', 'minigame'],
-  explore: ['atlas', 'minigame', 'quest', 'desk', 'srs', 'expedition'],
-};
-
-export function buildAdaptiveCoachPlan({ telemetry = {}, minutes = 10, countryName = 'Indonesia', focusMode = 'balanced', weakestRegion = null } = {}) {
-  const numMin = Number(minutes || 10);
-  const maxSteps = numMin <= 5 ? 2 : 3;
-  const pool = buildCandidates(telemetry, countryName, weakestRegion);
-  const order = FOCUS_ORDER[focusMode] || FOCUS_ORDER.balanced;
-  const picked = order.map(k => pool[k]).filter(Boolean).slice(0, maxSteps);
-  const alloc = splitMinutes(numMin || 10, picked.length);
-  return picked.map((step, i) => ({ ...step, minutes: alloc[i] }));
-}
-
-export function buildOfflineAiAdvice({ telemetry = {}, minutes = 10, goal = '', countryName = 'Indonesia', focusMode = 'balanced', weakestRegion = null } = {}) {
-  const plan = buildAdaptiveCoachPlan({ telemetry, minutes, countryName, focusMode, weakestRegion });
-  const focus = plan[0];
-  const cleanGoal = String(goal || '').trim();
-  const prefix = cleanGoal
-    ? `Targetmu (“${cleanGoal}”) untuk sesi ${minutes} menit cocok dipadukan dengan progresmu saat ini`
-    : `Rekomendasi adaptif lokal Nara untuk sesi ${minutes} menit (${telemetry.exploredCount || 0}/48 negara, ${telemetry.completedTopics || 0}/36 topik)`;
-  const nextLine = focus
-    ? `Prioritas utama: ${focus.title}. ${focus.detail}`
-    : 'Seluruh target utama ekspedisimu sudah tuntas! Coba ulangi Dek Hafalan SRS untuk menjaga ingatan.';
-  return `${prefix}: ${nextLine}`;
-}
-
-function formatTimer(sec) {
-  const safe = Math.max(0, Math.floor(sec));
-  return `${String(Math.floor(safe / 60)).padStart(2, '0')}:${String(safe % 60).padStart(2, '0')}`;
-}
-
-function renderCoachHeroText({ streak, srsDue, completedSteps, totalSteps }) {
-  if (totalSteps > 0 && completedSteps >= totalSteps) {
-    return 'Sesi hari ini sudah tuntas. Cek jejakmu di Jurnal & Kalender!';
-  }
-  if (srsDue > 0) return `Ada ${srsDue} kartu SRS siap diulas agar hafalanmu tidak menguap.`;
-  if (streak > 0) return `Streak ${streak} hari sedang hidup. Jaga ritme dengan 1 sesi singkat.`;
-  return 'Mulai dari satu langkah kecil hari ini untuk menyalakan streak pertamamu.';
+  return `<div class="learning-room learning-room--coach ed-page">
+    <header class="ed-head">
+      <div class="ed-head-copy">
+        <h1 tabindex="-1">Asisten Nara</h1>
+        <p>Pilih lama belajar, ikuti daftar langkahnya, atau tanya Nara langsung.</p>
+      </div>
+      <nav class="ed-switch" aria-label="Pindah antara Kalender dan Asisten Nara">
+        <button type="button" class="ed-switch-btn" id="nc-open-calendar">Kalender</button>
+        <button type="button" class="ed-switch-btn is-active" aria-current="page">Asisten Nara</button>
+      </nav>
+    </header>
+    <div class="ed-metrics jc-stats" aria-label="Progres singkat">
+      <div class="ed-metric jc-stat"><strong>${telemetry.exploredCount || 0}<small>/48</small></strong><span>Negara dibuka</span></div>
+      <div class="ed-metric jc-stat"><strong>${telemetry.completedTopics || 0}<small>/${telemetry.totalTopics || 36}</small></strong><span>Topik bahasa</span></div>
+      <button type="button" class="ed-metric ed-metric--btn jc-stat${telemetry.srsDue ? ' is-due' : ''}" id="nc-open-srs"><strong>${telemetry.srsDue || 0} <small>kartu</small></strong><span>${telemetry.srsDue ? 'Siap diulas' : 'Ulasan aman'}</span></button>
+      <div class="ed-metric jc-stat"><strong>${snap.streak || 0} <small>hari</small></strong><span>Streak · ${telemetry.litLanterns || 0}/10 lentera</span></div>
+    </div>
+    <div class="na-grid">
+      <section class="ed-sheet na-session" aria-label="Sesi belajar hari ini">
+        <div class="na-session-head">
+          <div><h2>Sesi hari ini</h2><p>${escapeHtml(hint)}</p></div>
+          <span class="na-progress-pill">${doneSteps}/${steps.length} selesai</span>
+        </div>
+        <div class="na-controls">
+          <div class="na-min-seg" role="group" aria-label="Durasi sesi">
+            ${MINUTES_OPTIONS.map(m => `<button type="button" class="na-min-btn" data-coach-min="${m}" aria-pressed="${prefs.minutes === m}">${m} mnt</button>`).join('')}
+          </div>
+          <label class="na-focus-wrap"><span class="sr-only">Fokus belajar</span>
+            <select id="nc-focus-select" class="na-focus-select" aria-label="Fokus belajar">
+              ${FOCUS_MODES.map(f => `<option value="${f.id}"${prefs.focus === f.id ? ' selected' : ''}>Fokus: ${escapeHtml(f.label)}</option>`).join('')}
+            </select>
+          </label>
+        </div>
+        <span class="ed-track"><span class="ed-fill" style="width:${pct}%"></span></span>
+        <ol class="na-list">${renderChecklistHtml(steps, manualChecks, autoCats)}</ol>
+        <div class="na-timer">
+          <div class="na-timer-left">
+            <span class="na-timer-clock" id="nc-timer-clock">${formatTimer(defaultTimerSec)}</span>
+            <span class="ed-status" id="nc-timer-status" role="status" aria-live="polite"></span>
+          </div>
+          <div class="na-timer-actions">
+            <button type="button" class="ed-primary-btn na-timer-go" id="nc-timer-toggle">Mulai</button>
+            <button type="button" class="ed-quiet-btn" id="nc-timer-reset">Reset</button>
+          </div>
+        </div>
+      </section>
+      <aside class="ed-sheet na-chat" aria-label="Tanya Nara">
+        <div class="na-chat-head">
+          <img src="/landing/media/nara-map.webp" width="44" height="44" alt="Nara" decoding="async">
+          <div><h2>Tanya Nara</h2><p class="na-chat-sub" id="nc-ai-badge" data-ai-ready="loading">Pendamping belajar 48 negara Asia</p></div>
+        </div>
+        <div class="na-country">
+          <div class="na-picker" id="nc-country-picker">
+            <button type="button" class="na-picker-btn" id="nc-country-btn" data-selected-country="${escapeHtml(targetCountry.id)}" aria-haspopup="listbox" aria-expanded="false" aria-controls="nc-country-popover">
+              <span>${escapeHtml(targetCountry.name)}</span>${SVG_CHEVRON}
+            </button>
+            <div class="na-picker-popover" id="nc-country-popover" hidden>
+              <input type="search" class="na-picker-search" id="nc-country-search" placeholder="Cari negara atau kawasan..." aria-label="Cari negara target belajar" autocomplete="off">
+              <ul class="na-picker-list" id="nc-country-list" role="listbox" aria-label="Pilih negara target belajar">
+                ${renderPickerOptionsHtml(sortedCountryCatalog(catalog), targetCountry.id)}
+              </ul>
+            </div>
+          </div>
+          <div class="na-country-links">
+            <button type="button" class="ed-text-cta" data-open-target-atlas="${escapeHtml(targetCountry.id)}">Atlas</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="ed-text-cta" data-open-target-basics="${escapeHtml(targetCountry.id)}">Bacaan</button>
+          </div>
+        </div>
+        <div class="na-chat-stream">
+          <p class="na-greeting">Mau belajar apa tentang <strong>${escapeHtml(targetCountry.name)}</strong> dalam ${prefs.minutes} menit?</p>
+          <div class="na-chips" role="group" aria-label="Contoh pertanyaan">
+            ${PROMPT_CHIPS.map(text => `<button type="button" class="na-chip" data-prompt-chip="${escapeHtml(text)}">${escapeHtml(text)}</button>`).join('')}
+          </div>
+          ${renderSentImageHtml()}
+          <p class="ed-status" id="study-connect-status" role="status"></p>
+          <div class="na-reply" id="study-advice" hidden></div>
+        </div>
+        ${renderAttachmentPreviewHtml()}
+        <form class="na-composer" id="study-request">
+          <input type="file" id="nc-image-input" accept="image/png,image/jpeg,image/webp" hidden>
+          <button type="button" class="na-attach" id="nc-attach-btn" aria-label="Lampirkan gambar (JPG, PNG, WebP)" title="Lampirkan gambar (atau tempel Ctrl+V)">${SVG_IMAGE}</button>
+          <label for="study-goal" class="sr-only">Tulis tujuan belajarmu</label>
+          <input id="study-goal" name="goal" maxlength="160" placeholder="Tulis targetmu untuk ${escapeHtml(targetCountry.name)}...">
+          <button type="submit" class="na-send" id="study-ask" aria-label="Kirim ke Nara">${SVG_SEND}</button>
+        </form>
+      </aside>
+    </div>
+    ${renderLightboxHtml()}
+  </div>`;
 }
 
 export function createLearningRooms({
@@ -144,6 +149,7 @@ export function createLearningRooms({
   openBasics,
   openSrs,
   openCalendar,
+  onCountryChange,
   getCoachTelemetry,
   getCountryName,
 }) {
@@ -153,70 +159,14 @@ export function createLearningRooms({
   let timerId = 0;
   let timerRemaining = 0;
   let timerRunning = false;
+  let disposePicker = null;
+  let pendingImage = null;
+  let lastSentImage = null;
 
-  function stopTimer() {
-    if (timerId) { clearInterval(timerId); timerId = 0; }
-    timerRunning = false;
-  }
-
-  function hasStudyAi() {
-    if (!capsPromise) {
-      capsPromise = fetch('/api/capabilities')
-        .then(r => (r.ok ? r.json() : null))
-        .then(d => Boolean(d?.naraStudyAi))
-        .catch(() => false);
-    }
-    return capsPromise;
-  }
-
-  function getTodayDoneCats() {
-    const snap = getActivity();
-    const list = snap?.days?.[snap.today] || [];
-    return new Set(list.map(classifyActivityEntry));
-  }
-
-  function renderStepCards(steps, manualChecks, autoCats) {
-    let foundCurrent = false;
-    return steps.map(step => {
-      const done = manualChecks.has(step.id) || autoCats.has(step.category);
-      const isCurrent = !done && !foundCurrent;
-      if (isCurrent) foundCurrent = true;
-      return `<li class="nc-step${done ? ' is-done' : ''}${isCurrent ? ' is-current' : ''}" data-stage-cat="${escapeHtml(step.category)}">
-        <button type="button" class="nc-check" data-coach-toggle="${escapeHtml(step.id)}" aria-pressed="${done}" aria-label="Tandai selesai: ${escapeHtml(step.title)}">${SVG_CHECK}</button>
-        <div>
-          <div class="nc-step-meta">
-            <span class="nc-step-stage">${escapeHtml(step.stage)}</span>
-            <span class="nc-step-min">${step.minutes} mnt</span>
-          </div>
-          <h3>${escapeHtml(step.title)}</h3>
-          <p>${escapeHtml(step.detail)}</p>
-          <p class="nc-step-why">Kenapa: ${escapeHtml(step.reason)}</p>
-        </div>
-        <button type="button" class="nc-step-go" data-coach-target="${escapeHtml(step.target)}" data-coach-region="${escapeHtml(step.region || '')}">${escapeHtml(step.actionLabel)}</button>
-      </li>`;
-    }).join('');
-  }
-
-const PROMPT_CHIPS = [
-  'Sapaan & etika',
-  'Persiapan lomba geografi',
-  'Rangkum budaya lokal',
-];
-
-function resolveSelectedCountry(catalog, preferredId, fallbackId, fallbackName) {
-  const list = Array.isArray(catalog) ? catalog : [];
-  const match = list.find(c => c.id === preferredId) || list.find(c => c.id === fallbackId);
-  if (match) return { id: match.id, name: match.name || match.id };
-  const cid = /^[A-Z]{3}$/.test(preferredId || '') ? preferredId : (/^[A-Z]{3}$/.test(fallbackId || '') ? fallbackId : 'IDN');
-  return { id: cid, name: fallbackName || cid };
-}
-
-function renderCountryOptions(catalog, selectedId) {
-  const list = Array.isArray(catalog) && catalog.length
-    ? [...catalog].sort((a, b) => String(a.name || a.id).localeCompare(String(b.name || b.id), 'id'))
-    : [{ id: 'IDN', name: 'Indonesia' }, { id: 'JPN', name: 'Jepang' }, { id: 'SGP', name: 'Singapura' }];
-  return list.map(c => `<option value="${escapeHtml(c.id)}"${c.id === selectedId ? ' selected' : ''}>${escapeHtml(c.name || c.id)}</option>`).join('');
-}
+  const stopTimer = () => { if (timerId) { clearInterval(timerId); timerId = 0; } timerRunning = false; };
+  const clearPicker = () => { disposePicker?.(); disposePicker = null; };
+  const hasStudyAi = () => (capsPromise ||= fetch('/api/capabilities').then(r => (r.ok ? r.json() : null)).then(d => Boolean(d?.naraStudyAi)).catch(() => false));
+  const getTodayDoneCats = () => { const snap = getActivity(); return new Set((snap?.days?.[snap.today] || []).map(classifyActivityEntry)); };
 
   function bindTimerUi(defaultSeconds) {
     if (!timerRunning && timerRemaining <= 0) timerRemaining = defaultSeconds;
@@ -225,48 +175,68 @@ function renderCountryOptions(catalog, selectedId) {
       const toggleBtn = coach.querySelector('#nc-timer-toggle');
       const stateEl = coach.querySelector('#nc-timer-status');
       if (clock) clock.textContent = formatTimer(timerRemaining);
-      if (toggleBtn) toggleBtn.textContent = timerRunning ? 'Jeda' : (finished ? 'Mulai Lagi' : 'Mulai Fokus');
-      if (stateEl) {
-        if (finished) stateEl.textContent = 'Sesi fokus selesai. Centang langkahmu di bawah!';
-        else if (timerRunning) stateEl.textContent = 'Fokus berjalan…';
-        else stateEl.textContent = '';
-      }
+      if (toggleBtn) toggleBtn.textContent = timerRunning ? 'Jeda' : (finished ? 'Ulang' : 'Mulai');
+      if (stateEl) stateEl.textContent = finished ? 'Sesi selesai. Tandai langkahmu!' : (timerRunning ? 'Berjalan...' : '');
     };
     paint(false);
     coach.querySelector('#nc-timer-toggle')?.addEventListener('click', () => {
-      if (timerRunning) {
-        stopTimer();
+      if (timerRunning) { stopTimer(); paint(false); return; }
+      if (timerRemaining <= 0) timerRemaining = defaultSeconds;
+      timerRunning = true;
+      timerId = window.setInterval(() => {
+        timerRemaining = Math.max(0, timerRemaining - 1);
+        if (timerRemaining <= 0) { stopTimer(); paint(true); return; }
         paint(false);
-      } else {
-        if (timerRemaining <= 0) timerRemaining = defaultSeconds;
-        timerRunning = true;
-        timerId = window.setInterval(() => {
-          timerRemaining = Math.max(0, timerRemaining - 1);
-          if (timerRemaining <= 0) {
-            stopTimer();
-            paint(true);
-            return;
-          }
-          paint(false);
-        }, 1000);
-        paint(false);
-      }
-    });
-    coach.querySelector('#nc-timer-reset')?.addEventListener('click', () => {
-      stopTimer();
-      timerRemaining = defaultSeconds;
+      }, 1000);
       paint(false);
     });
+    coach.querySelector('#nc-timer-reset')?.addEventListener('click', () => { stopTimer(); timerRemaining = defaultSeconds; paint(false); });
   }
 
-  function paintAdviceCard(adviceEl, saveEntry) {
-    if (!adviceEl || !saveEntry) return;
-    const isAi = /AI Nara/i.test(saveEntry.label);
-    adviceEl.innerHTML = `<span class="nc-advice-src${isAi ? ' nc-advice-src--live' : ''}">${escapeHtml(saveEntry.label)}</span><div class="nc-advice-body">${escapeHtml(saveEntry.text)}</div><div class="nc-advice-actions"><button type="button" class="jc-copy-btn" data-save-advice-note>Simpan ke Catatan Hari Ini</button><span class="jc-note-status" id="nc-advice-save-status" role="status"></span></div>`;
+  function paintAdviceBubble(adviceEl, entry, { scroll = false } = {}) {
+    if (!adviceEl || !entry) return;
+    const isAi = /AI Nara|Catatan Nara/i.test(entry.label);
+    adviceEl.innerHTML = `<span class="na-reply-src${isAi ? ' is-live' : ''} nc-advice-src${isAi ? ' nc-advice-src--live' : ''}">${escapeHtml(formatAdviceLabel(entry.label))}</span>
+      <div class="na-reply-text nc-advice-body">${escapeHtml(entry.text)}</div>
+      <div class="na-reply-foot">
+        <div class="na-reply-actions">
+          <button type="button" class="ed-text-cta" data-save-advice-note>Simpan ke catatan hari ini</button>
+          <button type="button" class="ed-text-cta" data-copy-advice>Salin</button>
+        </div>
+        <span class="ed-status" id="nc-advice-save-status" role="status"></span>
+      </div>`;
     adviceEl.hidden = false;
+    const stream = scroll ? coach.querySelector('.na-chat-stream') : null;
+    if (stream) requestAnimationFrame(() => stream.scrollTo({ top: Math.max(0, adviceEl.offsetTop - stream.offsetTop - 6), behavior: 'smooth' }));
   }
 
-  function bindAiForm({ uid, today, telemetry, targetCountry, prefs, weakestRegion }) {
+  async function requestAdvice({ req, attached, goal, telemetry, targetCountry, prefs, weakestRegion, uid, today, advice, status }) {
+    const aiReady = await hasStudyAi();
+    if (studyRequest !== req) return;
+    const commit = (text, label, note) => {
+      const entry = { text, label, countryId: targetCountry.id, countryName: targetCountry.name, minutes: prefs.minutes };
+      saveSavedAdvice(uid, today, entry);
+      paintAdviceBubble(advice, entry, { scroll: true });
+      status.textContent = note;
+      return entry;
+    };
+    const fallback = () => commit(buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }), 'Panduan ringkas', 'Disusun dari panduan bawaan.');
+    if (!aiReady) {
+      if (attached) { status.textContent = 'Pembacaan gambar butuh koneksi ke layanan belajar Nara. Ketik teks dari gambar bila sedang offline.'; return null; }
+      return fallback();
+    }
+    const cid = /^[A-Z]{3}$/.test(targetCountry.id || '') ? targetCountry.id : 'IDN';
+    const stepsDone = Math.min(4, Math.max(0, Math.trunc(Number(telemetry.completedTopics || 0))));
+    const payloadBody = attached ? { countryId: cid, stepsDone, minutes: prefs.minutes, goal, image: attached.dataUrl } : { countryId: cid, stepsDone, minutes: prefs.minutes, goal };
+    const res = await fetch('/api/nara-study', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadBody), signal: req.signal });
+    const payload = await res.json().catch(() => null);
+    if (studyRequest !== req) return null;
+    if (res.ok && typeof payload?.advice === 'string' && payload.advice.trim()) return commit(payload.advice.trim(), 'Catatan Nara', 'Tersimpan untuk sesi hari ini.');
+    if (attached) { status.textContent = payload?.error || 'Gambar belum bisa dibaca saat ini. Coba gambar lebih kecil atau kirim teks.'; return null; }
+    return fallback();
+  }
+
+  function bindAiChat({ uid, today, telemetry, targetCountry, prefs, weakestRegion }) {
     const form = coach.querySelector('#study-request');
     const goalInput = coach.querySelector('#study-goal');
     const status = coach.querySelector('#study-connect-status');
@@ -274,82 +244,67 @@ function renderCountryOptions(catalog, selectedId) {
     const ask = coach.querySelector('#study-ask');
     const badgeEl = coach.querySelector('#nc-ai-badge');
     let latestAdvice = loadSavedAdvice(uid, today);
-    if (latestAdvice) paintAdviceCard(advice, latestAdvice);
+    if (latestAdvice) paintAdviceBubble(advice, latestAdvice);
+
+    const media = bindCoachMediaControls({
+      coach, goalInput, status, countryName: targetCountry.name,
+      getPending: () => pendingImage, setPending: v => { pendingImage = v; }, getLastSent: () => lastSentImage,
+    });
+
     hasStudyAi().then(ready => {
-      if (!badgeEl || !badgeEl.isConnected) return;
-      badgeEl.textContent = ready ? 'AI Nara Aktif · TokenHarbor' : 'Mode Lokal Adaptif';
+      if (!badgeEl?.isConnected) return;
+      badgeEl.textContent = ready ? `Siap memandu sesi ${targetCountry.name}` : 'Panduan ringkas tersimpan di perangkat';
       badgeEl.dataset.aiReady = ready ? 'true' : 'false';
     });
-    advice?.addEventListener('click', event => {
-      const btn = event.target instanceof Element ? event.target.closest('[data-save-advice-note]') : null;
-      if (!btn || !latestAdvice) return;
-      const existing = loadDailyNote(uid, today);
-      const compact = `[${latestAdvice.countryName || targetCountry.name} · ${latestAdvice.minutes} mnt] ${latestAdvice.text.replace(/\s+/g, ' ')}`;
-      const merged = (existing ? `${existing}\n${compact}` : compact).slice(0, 800);
-      const ok = saveDailyNote(uid, today, merged);
+
+    advice?.addEventListener('click', async event => {
+      const saveBtn = event.target instanceof Element ? event.target.closest('[data-save-advice-note]') : null;
+      const copyBtn = event.target instanceof Element ? event.target.closest('[data-copy-advice]') : null;
       const saveStatus = coach.querySelector('#nc-advice-save-status');
-      if (saveStatus) saveStatus.textContent = ok ? 'Tersimpan di Jurnal!' : 'Gagal menyimpan';
+      if (saveBtn && latestAdvice) {
+        const existing = loadDailyNote(uid, today);
+        const compact = `[${latestAdvice.countryName || targetCountry.name} · ${latestAdvice.minutes} mnt] ${latestAdvice.text.replace(/\s+/g, ' ')}`;
+        if (saveStatus) saveStatus.textContent = saveDailyNote(uid, today, (existing ? `${existing}\n${compact}` : compact).slice(0, 800)) ? 'Tersimpan di Kalender!' : 'Gagal menyimpan';
+      } else if (copyBtn && latestAdvice) {
+        try { await navigator.clipboard.writeText(latestAdvice.text); if (saveStatus) saveStatus.textContent = 'Tersalin!'; }
+        catch { if (saveStatus) saveStatus.textContent = 'Gagal menyalin'; }
+      }
     });
-    coach.querySelectorAll('[data-prompt-chip]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (!goalInput) return;
-        goalInput.value = btn.dataset.promptChip || '';
-        goalInput.focus({ preventScroll: true });
-      });
-    });
+
+    coach.querySelectorAll('[data-prompt-chip]').forEach(btn => btn.addEventListener('click', () => {
+      if (!goalInput) return;
+      goalInput.value = btn.dataset.promptChip || '';
+      goalInput.focus({ preventScroll: true });
+    }));
+
     form?.addEventListener('submit', async event => {
       event.preventDefault();
       if (studyRequest) return;
+      const attached = pendingImage;
       const req = new AbortController();
       studyRequest = req;
-      const deadline = setTimeout(() => req.abort(), 26000);
-      const goal = goalInput.value.trim() || 'Lanjutkan ekspedisi 5 tahap';
-      advice.hidden = true;
-      ask.disabled = true;
-      status.textContent = 'Menyusun catatan strategi Nara…';
+      const deadline = setTimeout(() => req.abort(), attached ? 34000 : 26000);
+      const goal = goalInput.value.trim() || (attached ? 'Baca dan jelaskan gambar ini untuk belajar' : 'Lanjutkan ekspedisi');
+      advice.hidden = true; ask.disabled = true;
+      if (media.attachBtn) media.attachBtn.disabled = true;
+      lastSentImage = attached ? { dataUrl: attached.dataUrl, caption: goal } : null;
+      media.paintSent(lastSentImage);
+      if (attached) { pendingImage = null; media.paintPending(); goalInput.value = ''; }
+      status.textContent = attached ? 'Nara sedang membaca gambar...' : 'Nara sedang menyusun rencana...';
       try {
-        const aiReady = await hasStudyAi();
-        if (studyRequest !== req) return;
-        const showAdvice = (text, label, note) => {
-          latestAdvice = { text, label, countryId: targetCountry.id, countryName: targetCountry.name, minutes: prefs.minutes };
-          saveSavedAdvice(uid, today, latestAdvice);
-          paintAdviceCard(advice, latestAdvice);
-          status.textContent = note;
-        };
-        if (!aiReady) {
-          showAdvice(buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }), 'Rencana Adaptif Lokal', 'Mode lokal aktif (tanpa penyedia AI eksternal).');
-          return;
-        }
-        const cid = /^[A-Z]{3}$/.test(targetCountry.id || '') ? targetCountry.id : 'IDN';
-        const stepsDone = Math.min(4, Math.max(0, Math.trunc(Number(telemetry.completedTopics || 0))));
-        const res = await fetch('/api/nara-study', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ countryId: cid, stepsDone, minutes: prefs.minutes, goal }),
-          signal: req.signal,
-        });
-        const payload = await res.json().catch(() => null);
-        if (studyRequest !== req) return;
-        if (res.ok && typeof payload?.advice === 'string' && payload.advice.trim()) {
-          showAdvice(payload.advice.trim(), 'Saran AI Nara', 'Strategi AI siap dipakai dan tersimpan untuk hari ini.');
-        } else {
-          showAdvice(buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }), 'Rencana Adaptif Lokal', 'Menggunakan strategi lokal dari progresmu saat ini.');
-        }
+        const saved = await requestAdvice({ req, attached, goal, telemetry, targetCountry, prefs, weakestRegion, uid, today, advice, status });
+        if (saved) latestAdvice = saved;
       } catch {
         if (studyRequest !== req) return;
-        latestAdvice = {
-          text: buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }),
-          label: 'Rencana Adaptif Lokal',
-          countryId: targetCountry.id,
-          countryName: targetCountry.name,
-          minutes: prefs.minutes,
-        };
-        saveSavedAdvice(uid, today, latestAdvice);
-        paintAdviceCard(advice, latestAdvice);
-        status.textContent = 'Mode lokal aktif (koneksi AI tidak tersedia).';
+        if (attached) status.textContent = 'Koneksi sedang lambat. Coba kirim ulang gambar tersebut.';
+        else {
+          latestAdvice = { text: buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }), label: 'Panduan ringkas', countryId: targetCountry.id, countryName: targetCountry.name, minutes: prefs.minutes };
+          saveSavedAdvice(uid, today, latestAdvice); paintAdviceBubble(advice, latestAdvice);
+          status.textContent = 'Koneksi sedang lambat; memakai panduan ringkas.';
+        }
       } finally {
         clearTimeout(deadline);
-        if (studyRequest === req) { studyRequest = undefined; ask.disabled = false; }
+        if (studyRequest === req) { studyRequest = undefined; ask.disabled = false; if (media.attachBtn) media.attachBtn.disabled = false; }
       }
     });
   }
@@ -363,130 +318,43 @@ function renderCountryOptions(catalog, selectedId) {
     const catalog = getCatalog();
     const telemetry = getCoachTelemetry?.() || {};
     const targetCountry = resolveSelectedCountry(catalog, prefs.countryId, telemetry.countryId, getCountryName?.() || 'Asia');
-    const coverage = computeRegionCoverage(catalog, getVisitedIds(), snap?.journey?.stamps || []);
-    const weakestRegion = coverage.weakest;
+    const weakestRegion = computeRegionCoverage(catalog, getVisitedIds(), snap?.journey?.stamps || []).weakest;
     const steps = buildAdaptiveCoachPlan({ telemetry, minutes: prefs.minutes, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion });
     const manualChecks = loadSessionChecks(uid, today);
     const autoCats = getTodayDoneCats();
     const doneSteps = steps.filter(s => manualChecks.has(s.id) || autoCats.has(s.category)).length;
-    const doneMinutes = steps.filter(s => manualChecks.has(s.id) || autoCats.has(s.category)).reduce((sum, s) => sum + s.minutes, 0);
     const pct = steps.length ? Math.round((doneSteps / steps.length) * 100) : 0;
-    const firstOpen = steps.find(s => !manualChecks.has(s.id) && !autoCats.has(s.category)) || steps[0];
-    const defaultTimerSec = (firstOpen?.minutes || 5) * 60;
+    const defaultTimerSec = ((steps.find(s => !manualChecks.has(s.id) && !autoCats.has(s.category)) || steps[0])?.minutes || 5) * 60;
 
-    coach.innerHTML = `<div class="learning-room learning-room--coach">
-      <header class="jc-heading jc-hero-band">
-        <div>
-          <p class="jc-kicker">Sesi Terfokus &amp; Asisten Ekspedisi</p>
-          <h1 tabindex="-1">Rencana Nara</h1>
-          <p>Pilih durasi &amp; fokus hari ini. Setiap langkah yang tuntas otomatis tercatat di Jurnal &amp; Kalender.</p>
-        </div>
-        <button type="button" class="jc-head-cta jc-hero-cta jc-hero-cta--outline" id="nc-open-calendar">Lihat Jurnal &amp; Kalender ${SVG_ARROW}</button>
-      </header>
-      <div class="jc-stats" aria-label="Ringkasan progres 5 tahap">
-        <div class="jc-stat" data-tone="teal"><span>Atlas 48</span><strong>${telemetry.exploredCount || 0}/48</strong><small>Negara dibuka</small></div>
-        <div class="jc-stat" data-tone="sage"><span>Ruang Bahasa</span><strong>${telemetry.completedTopics || 0}/${telemetry.totalTopics || 36}</strong><small>Topik tuntas</small></div>
-        <button type="button" class="jc-stat${telemetry.srsDue ? ' jc-stat--amber' : ''}" data-tone="amber" id="nc-open-srs"><span>Ulasan SRS</span><strong>${telemetry.srsDue || 0} jatuh tempo</strong><small>${telemetry.srsMastered || 0} dikuasai</small></button>
-        <div class="jc-stat" data-tone="terracotta"><span>Streak &amp; Pulau 3D</span><strong>${snap.streak || 0} hari</strong><small>${telemetry.litLanterns || 0}/10 lentera · ${telemetry.foundArtifacts || 0}/15 artefak</small></div>
-      </div>
-      <div class="nc-layout">
-        <section class="jc-card" aria-label="Papan sesi belajar terstruktur">
-          <div class="nc-controls">
-            <div class="nc-control-row">
-              <span class="nc-control-label">Durasi Sesi</span>
-              <div class="nc-pills" role="group" aria-label="Pilih durasi sesi">
-                ${MINUTES_OPTIONS.map(m => `<button type="button" class="jc-chip" data-coach-min="${m}" aria-pressed="${prefs.minutes === m}">${m} mnt</button>`).join('')}
-              </div>
-            </div>
-            <div class="nc-control-row">
-              <span class="nc-control-label">Mode Fokus</span>
-              <div class="nc-pills" role="group" aria-label="Pilih mode fokus">
-                ${FOCUS_MODES.map(f => `<button type="button" class="jc-chip" data-coach-focus="${f.id}" aria-pressed="${prefs.focus === f.id}">${escapeHtml(f.label)}</button>`).join('')}
-              </div>
-            </div>
-          </div>
-          <div class="nc-progress-bar">
-            <div class="nc-progress-meta"><span>Progres sesi hari ini</span><span>${doneSteps}/${steps.length} langkah · ${doneMinutes}/${prefs.minutes} mnt</span></div>
-            <span class="jc-bar-track"><span class="jc-bar-fill" style="width:${pct}%"></span></span>
-          </div>
-          <div class="nc-timer">
-            <div><span class="nc-control-label">Timer Langkah Aktif</span><div class="nc-timer-clock" id="nc-timer-clock">${formatTimer(defaultTimerSec)}</div><span class="nc-timer-status" id="nc-timer-status" role="status" aria-live="polite"></span></div>
-            <div class="nc-timer-actions">
-              <button type="button" class="jc-chip is-active" id="nc-timer-toggle">Mulai Fokus</button>
-              <button type="button" class="jc-chip" id="nc-timer-reset">Reset</button>
-            </div>
-          </div>
-          <ol class="nc-steps">${renderStepCards(steps, manualChecks, autoCats)}</ol>
-        </section>
-        <aside class="jc-card nc-nara-card" aria-label="Asisten Nara">
-          <div class="nc-nara-hero">
-            <img src="/landing/media/nara-map.webp" width="68" height="68" alt="Nara pemandu ekspedisi" decoding="async">
-            <div class="nc-nara-hero-copy">
-              <span class="nc-ai-badge" id="nc-ai-badge" data-ai-ready="loading">Memeriksa koneksi AI…</span>
-              <p>${escapeHtml(renderCoachHeroText({ streak: snap.streak || 0, srsDue: telemetry.srsDue || 0, completedSteps: doneSteps, totalSteps: steps.length }))}</p>
-            </div>
-          </div>
-          <form class="nc-ai-form" id="study-request">
-            <div class="nc-country-row">
-              <label for="nc-country-select">Negara target <small>(48 negara)</small></label>
-              <select id="nc-country-select" class="nc-country-select" aria-label="Pilih negara target belajar">${renderCountryOptions(catalog, targetCountry.id)}</select>
-              <div class="nc-country-links">
-                <button type="button" class="jc-copy-btn" data-open-target-atlas="${escapeHtml(targetCountry.id)}">Buka di Atlas</button>
-                <button type="button" class="jc-copy-btn" data-open-target-basics="${escapeHtml(targetCountry.id)}">Bacaan Dasar</button>
-              </div>
-            </div>
-            <label for="study-goal">Catatan target sesi <small>(opsional)</small></label>
-            <input id="study-goal" name="goal" maxlength="160" placeholder="Mis. lancarkan sapaan ${escapeHtml(targetCountry.name)} atau kejar Quest">
-            <div class="nc-prompt-chips" role="group" aria-label="Contoh target sesi">
-              ${PROMPT_CHIPS.map(text => `<button type="button" class="jc-chip nc-prompt-chip" data-prompt-chip="${escapeHtml(text)}">${escapeHtml(text)}</button>`).join('')}
-            </div>
-            <p class="nc-ai-privacy">Saat AI aktif, konteks negara terpilih (${escapeHtml(targetCountry.name)}), durasi &amp; target dikirim untuk saran singkat; jika offline, Nara otomatis memakai mode lokal.</p>
-            <button type="submit" class="jc-head-cta" id="study-ask">Buat Catatan Strategi</button>
-          </form>
-          <p class="jc-note-status" id="study-connect-status" role="status"></p>
-          <div class="nc-advice" id="study-advice" hidden></div>
-        </aside>
-      </div>
-    </div>`;
-
+    coach.innerHTML = renderCoachMarkup({
+      telemetry, explorerProfile: loadExplorerProfile(uid), snap, steps, doneSteps, pct, prefs, manualChecks, autoCats, defaultTimerSec, targetCountry, catalog,
+    });
     coach.querySelector('#nc-open-calendar')?.addEventListener('click', () => openCalendar?.());
     coach.querySelector('#nc-open-srs')?.addEventListener('click', () => openSrs?.());
-    coach.querySelectorAll('[data-coach-min]').forEach(btn => btn.addEventListener('click', () => {
-      stopTimer(); timerRemaining = 0;
-      saveCoachPrefs(uid, { ...prefs, minutes: Number(btn.dataset.coachMin) });
-      renderCoach();
-    }));
-    coach.querySelectorAll('[data-coach-focus]').forEach(btn => btn.addEventListener('click', () => {
-      stopTimer(); timerRemaining = 0;
-      saveCoachPrefs(uid, { ...prefs, focus: btn.dataset.coachFocus });
-      renderCoach();
-    }));
-    coach.querySelectorAll('[data-coach-toggle]').forEach(btn => btn.addEventListener('click', () => {
-      toggleSessionCheck(uid, today, btn.dataset.coachToggle);
-      renderCoach();
-    }));
+    coach.querySelectorAll('[data-coach-min]').forEach(btn => btn.addEventListener('click', () => { stopTimer(); timerRemaining = 0; saveCoachPrefs(uid, { ...prefs, minutes: Number(btn.dataset.coachMin) }); renderCoach(); }));
+    coach.querySelector('#nc-focus-select')?.addEventListener('change', event => { stopTimer(); timerRemaining = 0; saveCoachPrefs(uid, { ...prefs, focus: event.target.value }); renderCoach(); });
+    coach.querySelectorAll('[data-coach-toggle]').forEach(btn => btn.addEventListener('click', () => { toggleSessionCheck(uid, today, btn.dataset.coachToggle); renderCoach(); }));
     coach.querySelectorAll('[data-coach-target]').forEach(btn => btn.addEventListener('click', () => {
-      const target = btn.dataset.coachTarget;
-      const reg = btn.dataset.coachRegion;
-      if (target === 'srs') openSrs?.();
-      else if (target === 'atlas' && reg && openRegion) openRegion(reg);
-      else openView?.(target);
+      if (btn.dataset.coachTarget === 'srs') openSrs?.();
+      else if (btn.dataset.coachTarget === 'atlas' && btn.dataset.coachRegion && openRegion) openRegion(btn.dataset.coachRegion);
+      else openView?.(btn.dataset.coachTarget);
     }));
-    coach.querySelector('#nc-country-select')?.addEventListener('change', event => {
-      const nextCid = event.target.value;
-      saveCoachPrefs(uid, { ...prefs, countryId: nextCid });
-      renderCoach();
+    clearPicker();
+    disposePicker = bindCountryPicker({
+      coach, catalog, selectedId: targetCountry.id,
+      onEscapeLightbox: () => closeCoachLightbox(coach),
+      onSelect: cid => { saveCoachPrefs(uid, { ...prefs, countryId: cid }); onCountryChange?.(cid); renderCoach(); },
     });
     coach.querySelector('[data-open-target-atlas]')?.addEventListener('click', () => openCountry?.(targetCountry.id));
     coach.querySelector('[data-open-target-basics]')?.addEventListener('click', () => openBasics?.(targetCountry.id));
     bindTimerUi(defaultTimerSec);
-    bindAiForm({ uid, today, telemetry, targetCountry, prefs, weakestRegion });
+    bindAiChat({ uid, today, telemetry, targetCountry, prefs, weakestRegion });
   }
 
   return {
-    reset() { stopTimer(); studyRequest?.abort(); studyRequest = undefined; activeView = undefined; },
+    reset() { clearPicker(); stopTimer(); studyRequest?.abort(); studyRequest = undefined; activeView = undefined; },
     render(viewName) {
-      if (activeView === 'coach' && viewName !== activeView) { stopTimer(); studyRequest?.abort(); studyRequest = undefined; }
+      if (activeView === 'coach' && viewName !== activeView) { clearPicker(); stopTimer(); studyRequest?.abort(); studyRequest = undefined; }
       activeView = viewName;
       if (viewName === 'coach') renderCoach();
     },

@@ -202,3 +202,307 @@
     font-size: 20px;
   }
 }
+
+/* Onboarding Identitas Penjelajah — 5-Step Questionnaire & Identity Card */
+.ob-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 125;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(11 24 19 / .6);
+  overflow-y: auto;
+}
+
+.ob-card {
+  width: min(560px, 100%);
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 18px;
+  border: 1px solid #c9b58e;
+  border-top: 3px solid #143027;
+  background: #faf6eb;
+  color: #132821;
+  font-family: "DM Sans", system-ui, sans-serif;
+  box-shadow: 0 24px 60px rgb(8 20 15 / .34);
+  display: grid;
+  gap: 16px;
+}
+.ob-card:focus { outline: none; }
+
+.ob-progress {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.ob-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: #dfd5be;
+  transition: background-color .18s ease;
+}
+.ob-bar.is-filled { background: #143027; }
+
+.ob-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+.ob-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #f2e7cc;
+  border: 1px solid #cbb17d;
+}
+.ob-head-copy { display: grid; gap: 3px; min-width: 0; }
+.ob-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #7c4b08;
+}
+.ob-head h2 {
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(25px, 3.8vw, 31px);
+  font-weight: 400;
+  line-height: 1.09;
+  color: #12261f;
+}
+.ob-hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #3f584e;
+}
+.ob-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #d7cbb2;
+  background: #fffdf7;
+  color: #143027;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ob-close:hover { background: #efe4cc; }
+
+.ob-options {
+  display: grid;
+  gap: 8px;
+}
+.ob-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #d5cab2;
+  background: #fffdf8;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .14s ease, background-color .14s ease;
+}
+.ob-option:hover {
+  border-color: #824b0e;
+  background: #f5efe0;
+}
+.ob-option.is-selected {
+  border-color: #143027;
+  background: #ebf3ee;
+}
+.ob-option-radio {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #b5a788;
+  position: relative;
+}
+.ob-option.is-selected .ob-option-radio {
+  border-color: #143027;
+  background: #143027;
+}
+.ob-option.is-selected .ob-option-radio::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #faf4e4;
+}
+.ob-option-copy { display: grid; gap: 1px; min-width: 0; }
+.ob-option-copy strong { font-size: 14px; color: #12261f; }
+.ob-option-copy small { font-size: 12.5px; color: #4f665d; }
+
+.ob-identity-card {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #c9b58e;
+  background: #fffdf8;
+  display: grid;
+  gap: 14px;
+}
+.ob-identity-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #e5dcc7;
+}
+.ob-identity-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #7c4b08;
+}
+.ob-identity-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.08;
+  color: #12261f;
+}
+.ob-identity-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #8eb8a3;
+  background: #ebf4ee;
+  color: #154534;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.ob-identity-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+.ob-identity-grid dt { font-size: 11.5px; color: #546a61; }
+.ob-identity-grid dd { margin: 1px 0 0; font-size: 13.5px; font-weight: 700; color: #12261f; }
+.ob-identity-next {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid #e5dcc7;
+  font-size: 13px;
+  color: #3a5249;
+}
+.ob-identity-next strong { color: #12261f; }
+
+.ob-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #e2d8c3;
+}
+.ob-summary-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.ob-btn {
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.ob-btn.is-primary {
+  border: 1px solid #143027;
+  background: #143027;
+  color: #faf4e4;
+}
+.ob-btn.is-primary:hover:not(:disabled) { background: #1e4639; }
+.ob-btn.is-primary:disabled {
+  background: #9fb0a8;
+  border-color: #9fb0a8;
+  color: #f4f7f5;
+  cursor: not-allowed;
+}
+.ob-btn.is-secondary {
+  border: 1px solid #c9ba9a;
+  background: #fffdf8;
+  color: #143027;
+}
+.ob-btn.is-secondary:hover { background: #f2ead8; }
+.ob-btn.is-quiet {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #3d564c;
+  padding-inline: 8px;
+}
+.ob-btn.is-quiet:hover { color: #12261f; background: #f0e8d6; }
+.ob-link {
+  border: 0;
+  background: transparent;
+  padding: 4px 2px;
+  color: #50665d;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ob-link:hover { color: #12261f; }
+.ob-card button:focus-visible { outline: 2px solid #824b0e; outline-offset: 2px; }
+
+html[data-theme="dark"] .ob-card {
+  background: #12261f;
+  border-color: #355849;
+  border-top-color: #ebad57;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .ob-bar { background: #264237; }
+html[data-theme="dark"] .ob-bar.is-filled { background: #ebad57; }
+html[data-theme="dark"] .ob-kicker,
+html[data-theme="dark"] .ob-identity-label { color: #ebad57; }
+html[data-theme="dark"] .ob-head h2,
+html[data-theme="dark"] .ob-option-copy strong,
+html[data-theme="dark"] .ob-identity-title,
+html[data-theme="dark"] .ob-identity-grid dd,
+html[data-theme="dark"] .ob-identity-next strong { color: #faf4e4; }
+html[data-theme="dark"] .ob-hint,
+html[data-theme="dark"] .ob-option-copy small,
+html[data-theme="dark"] .ob-identity-grid dt,
+html[data-theme="dark"] .ob-identity-next { color: #bdd2c8; }
+html[data-theme="dark"] .ob-close,
+html[data-theme="dark"] .ob-option,
+html[data-theme="dark"] .ob-btn.is-secondary {
+  background: #19322a;
+  border-color: #355849;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .ob-option:hover { background: #204035; border-color: #ebad57; }
+html[data-theme="dark"] .ob-option.is-selected { background: #1d3c31; border-color: #ebad57; }
+html[data-theme="dark"] .ob-option.is-selected .ob-option-radio { border-color: #ebad57; background: #ebad57; }
+html[data-theme="dark"] .ob-option.is-selected .ob-option-radio::after { background: #12261f; }
+html[data-theme="dark"] .ob-identity-card { background: #162e25; border-color: #315446; }
+html[data-theme="dark"] .ob-identity-top,
+html[data-theme="dark"] .ob-identity-next,
+html[data-theme="dark"] .ob-foot { border-color: #294a3d; }
+html[data-theme="dark"] .ob-identity-chip { background: #1b3d30; border-color: #3f735d; color: #9de2c4; }
+html[data-theme="dark"] .ob-btn.is-primary { background: #ebad57; border-color: #ebad57; color: #12261f; }
+html[data-theme="dark"] .ob-btn.is-primary:disabled { background: #365045; border-color: #365045; color: #91a89d; }
+html[data-theme="dark"] .ob-btn.is-quiet,
+html[data-theme="dark"] .ob-link { color: #b5cbbd; }
+html[data-theme="dark"] .ob-btn.is-quiet:hover { background: #1e3b30; color: #faf4e4; }
+
+@media (max-width: 600px) {
+  .ob-backdrop { padding: 10px; align-items: start; }
+  .ob-card { padding: 16px; gap: 13px; border-radius: 14px; }
+  .ob-head h2 { font-size: 24px; }
+  .ob-option { padding: 10px 12px; }
+  .ob-identity-grid { grid-template-columns: 1fr; }
+  .ob-foot--summary { flex-direction: column; align-items: stretch; }
+  .ob-summary-actions { display: grid; grid-template-columns: 1fr; }
+}
