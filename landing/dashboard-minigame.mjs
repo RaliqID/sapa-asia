@@ -85,7 +85,7 @@ const SVG_SPEAK = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" s
 const SVG_STOP = `<svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="2"/></svg>`;
 const SVG_MUSIC = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.5V5l8-1.5V13"/><circle cx="6" cy="14.5" r="2"/><circle cx="14" cy="13" r="2"/></svg>`;
 const SVG_BACK = `<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>`;
-const SVG_GEAR = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 2.5v2m0 11v2m7.5-7.5h-2m-11 0h-2m12.8-5.3-1.4 1.4m-7.8 7.8-1.4 1.4m10.6 0-1.4-1.4M6.1 6.1 4.7 4.7"/></svg>`;
+const SVG_GEAR = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h4.1M10.9 5H17M3 10h7.1M13.9 10H17M3 15h5.1M11.9 15H17"/><circle cx="9" cy="5" r="1.9"/><circle cx="12" cy="10" r="1.9"/><circle cx="10" cy="15" r="1.9"/></svg>`;
 const SVG_PREV = `<svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="4" y="4.5" width="2.2" height="11" rx="1"/><path d="M15.5 5.2 7.5 10l8 4.8V5.2Z"/></svg>`;
 const SVG_NEXT = `<svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="13.8" y="4.5" width="2.2" height="11" rx="1"/><path d="M4.5 5.2 12.5 10l-8 4.8V5.2Z"/></svg>`;
 const SVG_CAMERA = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h2.5L7 4.5h6l1.5 2H17a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 17 16.5H3A1.5 1.5 0 0 1 1.5 15V8A1.5 1.5 0 0 1 3 6.5Z"/><circle cx="10" cy="11.2" r="2.8"/></svg>`;
@@ -192,6 +192,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   let charLockerTab = 'character';
   let objectiveOpen = true;
   let pointerLocked = false;
+  let pointerLockManualRelease = false;
   let lockLostAt = 0;
   let lockAcquiredAt = 0;
   let preloadFailures = 0;
@@ -278,9 +279,15 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const locked = Boolean(canvas && document.pointerLockElement === canvas);
     pointerLocked = locked;
     if (locked) {
+      pointerLockManualRelease = false;
       lockAcquiredAt = performance.now();
       clearMovementInputs();
       blurHudFocus();
+      syncHudDynamicParts();
+      return;
+    }
+    if (pointerLockManualRelease) {
+      pointerLockManualRelease = false;
       syncHudDynamicParts();
       return;
     }
@@ -943,7 +950,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         <div class="mg-prompt-slot" data-mg-prompt-slot data-item-key="${nearestItem && !activeModal && !menuOpen && !pauseOpen ? escapeHtml(nearestItem.id) : ''}">
           ${buildPromptHtml()}
         </div>
-        <div class="mg-lock-hint" data-mg-lock-hint hidden>Klik dunia untuk lanjut</div>
+        <div class="mg-lock-hint" data-mg-lock-hint hidden>Klik dunia atau tekan Alt untuk kunci kursor</div>
       </div>
     `;
     syncHudDynamicParts();
@@ -1373,6 +1380,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
             <div><kbd>Spasi</kbd><span>Lompat / Tahan di udara untuk Terbang Katapel</span></div>
             <div><kbd>E</kbd><span>Interaksi NPC, Katapel, Lentera, Kedai &amp; Duduk di Kursi</span></div>
             <div><kbd>Mouse</kbd><span>Gerakkan mouse untuk memutar kamera; kursor terkunci saat bermain</span></div>
+            <div><kbd>Alt</kbd><span>Kunci / lepas kunci kursor mouse saat bermain</span></div>
             <div><kbd>Klik</kbd><span>Kunci kursor setelah menutup menu</span></div>
             <div><kbd>Tab</kbd><span>Buka / tutup panel objektif</span></div>
             <div><kbd>T</kbd><span>Buka Menu Tugas &amp; Prestasi</span></div>
@@ -2833,6 +2841,20 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       return;
     }
     if (typing) return;
+
+    if (event.code === 'AltLeft' || event.code === 'AltRight') {
+      event.preventDefault();
+      if (event.repeat) return;
+      if (document.pointerLockElement) {
+        pointerLockManualRelease = true;
+        releasePointerLock();
+        showToast('Kursor mouse dilepas. Tekan Alt lagi untuk mengunci.', 2000);
+      } else if (isPlayState()) {
+        requestPointerLock();
+        showToast('Kursor mouse dikunci. Tekan Alt untuk melepas.', 2000);
+      }
+      return;
+    }
 
     if (activeModal?.type === 'confirm-exit' && event.code === 'Tab') {
       const focusables = [...root.querySelectorAll('[data-mg-confirm-leave], [data-mg-confirm-stay]')];
