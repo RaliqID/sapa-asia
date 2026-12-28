@@ -54,19 +54,11 @@ function buildSubTabsHtml(subTab) {
   </div>`;
 }
 
-function buildGeneralSectionHtml({ user, displayName, tone, prefs, isMobile, state }) {
+function buildGeneralSectionHtml({ user, displayName, tone, prefs, state }) {
   const hasPhoto = Boolean(isSafeAvatarUrl(user?.avatar));
   const dots = Object.entries(AVATAR_TONES).map(([key, t]) =>
     `<button type="button" class="avatar-dot-btn${prefs.avatarTone === key ? ' is-active' : ''}" data-avatar-tone="${key}" style="background:${t.bg};" title="${escapeHtml(t.label)}" aria-label="Warna avatar ${escapeHtml(t.label)}"></button>`,
   ).join('');
-  const lightingBlock = isMobile ? '' : `
-    <div class="pref-field">
-      <label>Suasana Meja Ekspedisi 3D</label>
-      <div class="seg-row seg-row--2">
-        <button type="button" class="seg-btn${prefs.deskLighting === 'day' ? ' is-active' : ''}" data-pref-lighting="day">Siang Hangat</button>
-        <button type="button" class="seg-btn${prefs.deskLighting === 'studio' ? ' is-active' : ''}" data-pref-lighting="studio">Studio Malam</button>
-      </div>
-    </div>`;
   return `
     <section class="pd-section" aria-label="Foto dan profil">
       <div class="pd-section-head"><h3 class="pd-section-title">Foto &amp; Profil</h3></div>
@@ -103,7 +95,6 @@ function buildGeneralSectionHtml({ user, displayName, tone, prefs, isMobile, sta
           <button type="button" class="seg-btn${prefs.theme === 'dark' ? ' is-active' : ''}" data-pref-theme="dark">Studio Malam</button>
         </div>
       </div>
-      ${lightingBlock}
       <div class="pref-field">
         <div class="pd-audio-head">
           <label>Kecepatan Suara Sapaan</label>
@@ -226,13 +217,13 @@ function buildSecuritySectionHtml({ user, state }) {
     ${pwBlock}`;
 }
 
-export function buildSettingsTabHtml({ user, displayName, tone, prefs, isMobile, state }) {
+export function buildSettingsTabHtml({ user, displayName, tone, prefs, state }) {
   const subTab = state.settingsSubTab || 'general';
   const content = subTab === 'data'
     ? buildDataSectionHtml({ state })
     : subTab === 'security'
       ? buildSecuritySectionHtml({ user, state })
-      : buildGeneralSectionHtml({ user, displayName, tone, prefs, isMobile, state });
+      : buildGeneralSectionHtml({ user, displayName, tone, prefs, state });
   return `
     <input type="file" id="pd-backup-file-input" accept="application/json,.json" hidden>
     ${buildSubTabsHtml(subTab)}

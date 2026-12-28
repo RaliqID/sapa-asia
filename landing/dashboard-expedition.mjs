@@ -257,7 +257,7 @@ export function createExpeditionArchive({
     const stageHost = container.querySelector('#me-desk-stage');
     const canvas = container.querySelector('#me-desk-canvas');
     if (isMobile?.() || !stageHost || !canvas) { destroy3D(); return; }
-    const lighting = getPrefs?.()?.deskLighting || 'day';
+    const lighting = 'day';
     if (deskView3D && deskActiveLighting === lighting) {
       deskView3D.resize();
       sync3DTargets();
@@ -270,7 +270,7 @@ export function createExpeditionArchive({
         const { createExpeditionView } = await import('./expedition-table.mjs');
         if (isMobile?.() || !container.contains(canvas)) return;
         const view = await createExpeditionView(stageHost, canvas, {
-          cinema: lighting === 'studio',
+          cinema: false,
           initialTheme: build3DThemePayload(),
         });
         if (isMobile?.() || !container.contains(canvas)) { view.dispose(); return; }

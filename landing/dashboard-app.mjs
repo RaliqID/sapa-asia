@@ -440,13 +440,9 @@ function createDashboardProfileWiring({ dom, state, prefs, progress, extras, act
     state, prefs, progress, extras, getUser, setUser, getDisplayName,
     syncUserIdentityChrome: () => setDisplayName(syncIdentityChrome(dom, getUser(), prefs)),
     getActivitySnapshot: () => activity.snapshot(), getQuestSummary: () => sub.questController.getSummary(),
-    getLanguageXp: () => getLanguageTopicXp(getUser().id), isMobile: atlas.isMobile,
+    getLanguageXp: () => getLanguageTopicXp(getUser().id),
     persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView,
     startTour: () => sub.naraTour.start({ force: true }),
-    onLightingChange: () => {
-      if (state.view === 'desk') { sub.languageRoom.destroyAmbient3D(); sub.languageRoom.render(); }
-      else if (state.view === 'expedition') { sub.expeditionArchive.destroy3D(); sub.expeditionArchive.render(); }
-    },
     onResetDone: () => handleDashboardReset({ userId: getUser().id, state, atlas, sub, renderTopStats }),
     openSrsDeck: () => { setView('desk', { focus: true }); sub.languageRoom.openSrsDeck?.(); },
   });

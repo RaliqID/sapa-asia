@@ -1,0 +1,41 @@
+Polyfork.dev 3D Assets Attribution (CC BY 4.0)
+================================================
+
+Source : Polyfork (https://polyfork.dev/)
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+         https://creativecommons.org/licenses/by/4.0/
+Note   : Only free low-poly .glb mesh files are included locally under CC BY 4.0.
+         No .mjs generator sources are redistributed in this repository.
+
+Included assets (landing/media/minigame/props/):
+
+- pf-five-storey-pagoda.glb  <- Five-Storey Pagoda by Polyfork (https://polyfork.dev/asset/five-storey-pagoda-18ae30), CC BY 4.0
+- pf-octagonal-pagoda.glb    <- Chinese Octagonal Pagoda by Polyfork (https://polyfork.dev/asset/chinese-octagonal-pagoda-e8d7aa), CC BY 4.0
+- pf-jing-an-temple.glb      <- Jing'an Temple, Shanghai by Polyfork (https://polyfork.dev/asset/jing-an-temple-shanghai-359b57), CC BY 4.0
+- pf-mumbai-chai-kiosk.glb   <- Mumbai Paan and Tea Kiosk by Polyfork (https://polyfork.dev/asset/mumbai-paan-and-tea-e5da20), CC BY 4.0
+- pf-flower-planter.glb      <- Flower Planter by Polyfork (https://polyfork.dev/asset/flower-planter-550bfb), CC BY 4.0
+- pf-azalea-hedge.glb        <- Azalea Hedge Planter Run by Polyfork (https://polyfork.dev/asset/azalea-hedge-planter-run-cb5c3c), CC BY 4.0
+- pf-stone-lantern.glb       <- Stone Lantern by Polyfork (https://polyfork.dev/asset/stone-lantern-d56d0a), CC BY 4.0
+- pf-torii-gate.glb          <- Torii Gate by Polyfork (https://polyfork.dev/asset/torii-gate-402f30), CC BY 4.0
+- pf-pier-railing.glb        <- Pier Rope Railing by Polyfork (https://polyfork.dev/asset/pier-rope-railing-616f5d), CC BY 4.0
+- pf-yakatabune-boat.glb     <- Yakatabune Pleasure Boat by Polyfork (https://polyfork.dev/asset/yakatabune-pleasure-boat-b8e207), CC BY 4.0
+- pf-river-boat.glb          <- Covered River Boat by Polyfork (https://polyfork.dev/asset/covered-river-boat-70ec08), CC BY 4.0
+- pf-rowboat.glb             <- Painted Rowing Boat by Polyfork (https://polyfork.dev/asset/painted-rowing-boat-ca5c1a), CC BY 4.0
+- pf-tiered-fountain.glb     <- Tiered Circular Civic Plaza Fountain by Polyfork (https://polyfork.dev/asset/tiered-circular-civic-plaza-9ffdbe), CC BY 4.0
+- pf-nobori-banner.glb       <- Nobori Banner by Polyfork (https://polyfork.dev/asset/nobori-banner-ae4d88), CC BY 4.0
+- pf-faction-banner.glb      <- Faction Banner Pole by Polyfork (https://polyfork.dev/asset/faction-banner-pole-39835b), CC BY 4.0
+- pf-stone-ring-campfire.glb <- Stone-Ring Campfire by Polyfork (https://polyfork.dev/asset/stone-ring-campfire-8a0c6f), CC BY 4.0
+- pf-hearth-log-bench.glb    <- Hearth Log Bench by Polyfork (https://polyfork.dev/asset/hearth-log-bench-c3c5ec), CC BY 4.0
+- pf-canvas-tent.glb         <- Canvas Wall Tent by Polyfork (https://polyfork.dev/asset/canvas-wall-tent-de8a04), CC BY 4.0
+- pf-khan-bazaar.glb         <- Khan el-Khalili Brass Lantern Bazaar Stall by Polyfork (https://polyfork.dev/asset/khan-el-khalili-brass-a0cd5d), CC BY 4.0
+- pf-gateway-india.glb       <- Gateway of India, Mumbai by Polyfork (https://polyfork.dev/asset/yellow-basalt-indo-saracenic-b282d3), CC BY 4.0
+- pf-cairo-cafe.glb          <- Cairo Ahwa Street Cafe Table Set by Polyfork (https://polyfork.dev/asset/cairo-ahwa-street-cafe-897cf0), CC BY 4.0
+- pf-harbour-lighthouse.glb  <- Harbour Lighthouse by Polyfork (https://polyfork.dev/asset/harbour-lighthouse-b80263), CC BY 4.0
+- pf-round-bush.glb          <- Round Bush by Polyfork (https://polyfork.dev/asset/round-bush-cd2ac0), CC BY 4.0
+- pf-white-clover.glb        <- White Clover Plant by Polyfork (https://polyfork.dev/asset/white-clover-plant-6ed185), CC BY 4.0
+- pf-common-daisy.glb        <- Common Daisy by Polyfork (https://polyfork.dev/asset/common-daisy-6b2004), CC BY 4.0
+- pf-stepping-stone.glb      <- Sandstone Stepping Stone by Polyfork (https://polyfork.dev/asset/sandstone-stepping-stone-efcba6), CC BY 4.0
+- pf-snowman.glb             <- Snowman by Polyfork (https://polyfork.dev/asset/snowman-18c02d), CC BY 4.0
+- pf-snow-spruce.glb         <- Snow-Laden Spruce by Polyfork (https://polyfork.dev/asset/snow-laden-spruce-36716e), CC BY 4.0
+- pf-snow-logs.glb           <- Snow-Capped Log Pile by Polyfork (https://polyfork.dev/asset/snow-capped-log-pile-8719e7), CC BY 4.0
+- pf-snow-fort.glb           <- Kids' Snow Fort by Polyfork (https://polyfork.dev/asset/kids-snow-fort-c31153), CC BY 4.0

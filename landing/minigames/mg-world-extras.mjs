@@ -1,29 +1,29 @@
 import * as THREE from '../vendor/three.module.js';
 
 export const EXTRA_ARTIFACT_COORDS = [
-  { x: 228, z: -74, title: 'Stempel Giok Dinasti' },
-  { x: 148, z: 204, title: 'Kain Tenun Pashmina Himalaya' },
-  { x: 192, z: 170, title: 'Cangkir Perak Teh Ceylon' },
-  { x: -124, z: -206, title: 'Kecapi Dombyra Miniatur' },
-  { x: -242, z: 54, title: 'Tembikar Pirus Anatolia' },
+  { x: 112, z: -20, title: 'Stempel Giok Dinasti' },
+  { x: -24, z: 108, title: 'Kain Tenun Pashmina Himalaya' },
+  { x: 24, z: 108, title: 'Cangkir Perak Teh Ceylon' },
+  { x: -58, z: -120, title: 'Kecapi Dombyra Miniatur' },
+  { x: -138, z: 22, title: 'Tembikar Pirus Anatolia' },
 ];
 
 export const OUTER_NPC_SPECS = [
   {
-    x: 196, z: -80, file: 'char-witness-2.glb', label: 'Sensei Hana · Rumah Teh Sakura', id: 'npc-tea-master', kind: 'npc', role: 'tea', ry: 0.45,
-    patrol: [[196, -80], [208, -76], [218, -84], [206, -86]],
+    x: 68, z: 12, file: 'char-witness-2.glb', label: 'Sensei Hana · Rumah Teh Sakura', id: 'npc-tea-master', kind: 'npc', role: 'tea', ry: -Math.PI / 2,
+    patrol: [[68, 12], [68, -12], [78, -18], [78, 18]],
   },
   {
-    x: 152, z: 168, file: 'char-witness-1.glb', label: 'Nakhoda Bima · Pelabuhan Jalur Sutra', id: 'npc-harbor-captain', kind: 'npc', role: 'courier', ry: -0.5,
-    patrol: [[152, 168], [166, 162], [178, 168], [164, 174]],
+    x: 14, z: 74, file: 'char-witness-1.glb', label: 'Nakhoda Bima · Pelabuhan Jalur Sutra', id: 'npc-harbor-captain', kind: 'npc', role: 'courier', ry: Math.PI,
+    patrol: [[14, 74], [14, 108], [-14, 108], [-14, 74]],
   },
   {
-    x: -94, z: -176, file: 'char-nara.glb', label: 'Penjaga Angin Tenzin · Balai Kincir Utara', id: 'npc-north-keeper', kind: 'npc', role: 'spark-guide', ry: 2.5,
-    patrol: [[-94, -176], [-108, -172], [-114, -182], [-96, -184]],
+    x: -36, z: -88, file: 'char-nara.glb', label: 'Penjaga Angin Tenzin · Balai Kincir Utara', id: 'npc-north-keeper', kind: 'npc', role: 'spark-guide', ry: 0.6,
+    patrol: [[-36, -88], [-28, -96], [-46, -92]],
   },
   {
-    x: -208, z: 42, file: 'char-witness-3.glb', label: 'Astronom Farid · Observatorium Barat', id: 'npc-astro-guide', kind: 'npc', role: 'telescope', ry: 1.15,
-    patrol: [[-208, 42], [-218, 46], [-212, 54], [-202, 46]],
+    x: -110, z: 14, file: 'char-witness-3.glb', label: 'Astronom Farid · Observatorium Barat', id: 'npc-astro-guide', kind: 'npc', role: 'telescope', ry: 1.4,
+    patrol: [[-110, 14], [-116, 6], [-114, -10], [-102, 12]],
   },
 ];
 
@@ -31,32 +31,32 @@ export const CATAPULT_SPOTS = [
   {
     id: 'catapult-sakura',
     label: 'Katapel Tanjung Sakura',
-    targetName: 'Dataran Tinggi Kincir & Teluk Utara',
-    x: 170,
-    z: -116,
-    ry: -1.92,
-    launchVel: { vx: -29, vy: 27, vz: -10 },
-    aimTarget: [-95, -170],
+    targetName: 'Bukit Balai & Kincir Utara',
+    x: 112,
+    z: -32,
+    ry: -2.25,
+    launchVel: { vx: -25, vy: 26, vz: -19 },
+    aimTarget: [-34, -96],
   },
   {
     id: 'catapult-north',
     label: 'Katapel Bukit Kincir Utara',
-    targetName: 'Kota Festival Nusantara (Pusat)',
-    x: -68,
-    z: -146,
-    ry: 0.44,
-    launchVel: { vx: 13, vy: 27, vz: 27 },
-    aimTarget: [14, 18],
+    targetName: 'Alun-Alun Pulau Tengah',
+    x: 38,
+    z: -110,
+    ry: 0.34,
+    launchVel: { vx: -10, vy: 25, vz: 28 },
+    aimTarget: [0, 0],
   },
   {
     id: 'catapult-west',
-    label: 'Katapel Menara Observasi Barat',
-    targetName: 'Alun-Alun & Dermaga Tenggara',
-    x: -182,
-    z: 66,
-    ry: 1.72,
-    launchVel: { vx: 31, vy: 27, vz: -5 },
-    aimTarget: [20, 34],
+    label: 'Katapel Distrik Barat',
+    targetName: 'Alun-Alun & Dermaga Selatan',
+    x: -126,
+    z: 36,
+    ry: 1.85,
+    launchVel: { vx: 31, vy: 26, vz: -8 },
+    aimTarget: [0, 0],
   },
 ];
 
@@ -176,7 +176,7 @@ export function createCatapults(scene, colliders, sampleGroundFn) {
   };
 }
 
-export function createOceanBoundaryRing(scene, radius = 372) {
+export function createOceanBoundaryRing(scene, radius = 192) {
   const count = 48;
   const buoyGeo = new THREE.CylinderGeometry(0.45, 0.72, 1.9, 8);
   const buoyMat = new THREE.MeshStandardMaterial({
@@ -317,18 +317,10 @@ export function createMuseumExhibits(scene, grandHall, initialFoundIds = []) {
 }
 
 export function createSparkGlideRun(scene, sampleTerrainHeight) {
-  // 10 glowing sparks along the NW Windmill Bridge from North Highlands to Kota Festival
+  // 10 glowing sparks along the North bridge & path toward Balai Kincir
   const waypoints = [
-    [-86, -152, 2.4],
-    [-82, -142, 2.8],
-    [-77, -132, 3.2],
-    [-71, -120, 3.8],
-    [-66, -108, 4.4],
-    [-60, -96, 4.4],
-    [-54, -84, 3.8],
-    [-48, -72, 3.2],
-    [-42, -60, 2.8],
-    [-34, -48, 2.4],
+    [0, -24, 2.2], [0, -32, 2.6], [0, -40, 2.8], [0, -48, 2.4], [-8, -60, 2.4],
+    [-16, -70, 2.4], [-24, -78, 2.5], [-32, -88, 2.5], [-39, -96, 2.6], [-45, -100, 2.6],
   ];
 
   const geo = new THREE.OctahedronGeometry(0.46, 0);
@@ -485,7 +477,7 @@ function createFaunaSeeds(scene) {
   gulls.frustumCulled = false;
   scene.add(gulls);
   const gullSeeds = Array.from({ length: 14 }, (_, i) => ({
-    cx: i < 7 ? 164 : 18, cz: i < 7 ? 186 : -28, r: 22 + (i % 5) * 9, h: 17 + (i % 4) * 3.5, spd: 0.24 + (i % 4) * 0.07, phase: i * 1.1,
+    cx: i < 7 ? 0 : 28, cz: i < 7 ? 124 : -48, r: 22 + (i % 5) * 8, h: 17 + (i % 4) * 3.5, spd: 0.24 + (i % 4) * 0.07, phase: i * 1.1,
   }));
 
   const petals = new THREE.InstancedMesh(
@@ -496,7 +488,7 @@ function createFaunaSeeds(scene) {
   petals.frustumCulled = false;
   scene.add(petals);
   const petalSeeds = Array.from({ length: 44 }, (_, i) => ({
-    x: 204 + Math.cos(i * 1.7) * (10 + (i % 9) * 5.2), z: -86 + Math.sin(i * 2.1) * (10 + (i % 8) * 5.0),
+    x: 84 + Math.cos(i * 1.7) * (10 + (i % 9) * 4.4), z: Math.sin(i * 2.1) * (10 + (i % 8) * 4.6),
     y0: 3.0 + (i % 9) * 1.2, spd: 0.45 + (i % 5) * 0.12, phase: i * 0.8,
   }));
 
@@ -508,7 +500,7 @@ function createFaunaSeeds(scene) {
   butterflies.frustumCulled = false;
   scene.add(butterflies);
   const bflySeeds = Array.from({ length: 18 }, (_, i) => ({
-    cx: i < 9 ? 194 : 26, cz: i < 9 ? -72 : 34, r: 5 + (i % 6) * 2.6, phase: i * 1.3,
+    cx: i < 9 ? 66 : -68, cz: i < 9 ? 0 : 8, r: 5 + (i % 6) * 2.4, phase: i * 1.3,
   }));
   return { gulls, gullSeeds, petals, petalSeeds, butterflies, bflySeeds };
 }
@@ -555,10 +547,10 @@ export function createExtraToyboxes(scene, colliders, sampleTerrainHeight) {
   const brassMat = new THREE.MeshStandardMaterial({ color: 0xdba548, roughness: 0.35, metalness: 0.55 });
   const drumMat = new THREE.MeshStandardMaterial({ color: 0xe6d4b2, roughness: 0.72 });
 
-  // 1. Lonceng Kuil Sakura (NE Sakura Island)
+  // 1. Lonceng Kuil Sakura (East Sakura District)
   {
-    const x = 186;
-    const z = -66;
+    const x = 66;
+    const z = -18;
     const y = sampleTerrainHeight(x, z);
     const grp = new THREE.Group();
     grp.position.set(x, y, z);
@@ -576,10 +568,10 @@ export function createExtraToyboxes(scene, colliders, sampleTerrainHeight) {
     items.push({ id: 'toy-bell', kind: 'toybox', label: 'Lonceng Kuil Sakura', x, z, y, radius: 3.1, group: grp, animMesh: bell, pulse: 0 });
   }
 
-  // 2. Bedug Nusantara (Central Alun-Alun SW)
+  // 2. Bedug Nusantara (Central Spawn Island SW)
   {
-    const x = -22;
-    const z = 44;
+    const x = -11;
+    const z = 11;
     const y = sampleTerrainHeight(x, z);
     const grp = new THREE.Group();
     grp.position.set(x, y, z);
@@ -599,10 +591,10 @@ export function createExtraToyboxes(scene, colliders, sampleTerrainHeight) {
     items.push({ id: 'toy-bedug', kind: 'toybox', label: 'Bedug Nusantara', x, z, y, radius: 3.1, group: grp, animMesh: body, pulse: 0 });
   }
 
-  // 3. Kincir Doa Himalaya (North Windmill Highlands)
+  // 3. Kincir Doa Himalaya (North Windmill District)
   {
-    const x = -126;
-    const z = -172;
+    const x = -56;
+    const z = -88;
     const y = sampleTerrainHeight(x, z);
     const grp = new THREE.Group();
     grp.position.set(x, y, z);
@@ -622,18 +614,18 @@ export function createExtraToyboxes(scene, colliders, sampleTerrainHeight) {
 }
 
 export const SEAT_SPOTS = [
-  { id: 'seat-alun-1', label: 'Bangku Alun-Alun Barat', x: -13.5, z: 25.5, ry: 0.48, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-alun-2', label: 'Bangku Alun-Alun Timur', x: 13.5, z: 25.5, ry: -0.48, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-hall-1', label: 'Kursi Balai Agung Barat', x: -6.8, z: -14.2, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-hall-2', label: 'Kursi Balai Agung Timur', x: 6.8, z: -14.2, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-culinary-1', label: 'Kursi Rumah Jamuan Asia', x: 50.0, z: 42.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-ramen-2', label: 'Kursi Stool Kedai Ramen', x: 39.5, z: 24.5, ry: -0.45, model: 'stall-stool.glb', height: 0.44, seatOffset: 0.44 },
-  { id: 'seat-shop-1', label: 'Bangku Kios Suvenir', x: -46.5, z: 36.5, ry: 0.45, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-sakura-1', label: 'Kursi Rumah Teh Sakura', x: 201.5, z: -95.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.46, seatOffset: 0.46 },
-  { id: 'seat-sakura-2', label: 'Bangku Taman Sakura', x: 192.0, z: -72.0, ry: 2.3, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-west-1', label: 'Kursi Rumah Astronom Barat', x: -220.8, z: 26.4, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-north-1', label: 'Kursi Balai Kincir Utara', x: -98.5, z: -194.0, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-south-1', label: 'Kursi Rumah Nakhoda Senja', x: 160.5, z: 180.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-alun-1', label: 'Bangku Alun-Alun Barat', x: -10.5, z: -7.5, ry: 0.72, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-alun-2', label: 'Bangku Alun-Alun Timur', x: 10.5, z: -7.5, ry: -0.72, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-hall-1', label: 'Kursi Balai Agung Barat', x: -6.8, z: -72.2, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-hall-2', label: 'Kursi Balai Agung Timur', x: 6.8, z: -72.2, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-culinary-1', label: 'Kursi Rumah Jamuan Asia', x: -84.0, z: -28.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-ramen-2', label: 'Kursi Stool Kedai Ramen', x: -53.5, z: -13.5, ry: -0.45, model: 'stall-stool.glb', height: 0.44, seatOffset: 0.44 },
+  { id: 'seat-shop-1', label: 'Bangku Kios Suvenir', x: -75.5, z: 27.5, ry: 0.45, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-sakura-1', label: 'Kursi Rumah Teh Sakura', x: 82.0, z: 0.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.46, seatOffset: 0.46 },
+  { id: 'seat-sakura-2', label: 'Bangku Taman Sakura', x: 64.0, z: 14.0, ry: 2.3, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-west-1', label: 'Kursi Rumah Astronom Barat', x: -120.5, z: 4.0, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-north-1', label: 'Kursi Balai Kincir Utara', x: -41.0, z: -104.0, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-south-1', label: 'Kursi Rumah Nakhoda Senja', x: -5.5, z: 88.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
 ];
 
 export function resolveSeatSurface(seat) {

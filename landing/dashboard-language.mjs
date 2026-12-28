@@ -292,13 +292,12 @@ export function createLanguageRoom({
     }
     destroyAmbient3D();
     mountedBannerHost = host;
-    const prefs = getPrefs?.() || {};
     deskInitPromise = (async () => {
       try {
         const { createExpeditionView } = await import('./expedition-table.mjs');
         if (mountedBannerHost !== host || state.phase !== 'lobby' || isMobile?.()) return;
         const view = await createExpeditionView(host, canvas, {
-          cinema: prefs.deskLighting === 'studio',
+          cinema: false,
           initialTheme: {
             mode: 'language-lobby',
             explorerName: getUser()?.name || 'Penjelajah',

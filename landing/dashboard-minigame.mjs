@@ -3296,11 +3296,11 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         onBoundaryHit: () => {
           if (boundaryToastCooldown <= 0) {
             boundaryToastCooldown = 3.2;
-            showToast('Batas pelampung laut Kepulauan Festival (372m) tercapai. Kembali ke arah pulau!', 2800);
+            showToast(`Batas pelampung laut Kepulauan Festival (${OCEAN_BOUNDARY_RADIUS}m) tercapai. Kembali ke arah pulau!`, 2800);
           }
         },
       });
-      nextController.teleport(0, 20.0, Math.PI);
+      nextController.teleport(0, 12.0, Math.PI);
       const stage = root.querySelector('[data-mg-stage]');
       const rect = stage.getBoundingClientRect();
       nextWorld.resize(rect.width || 1280, rect.height || 720);

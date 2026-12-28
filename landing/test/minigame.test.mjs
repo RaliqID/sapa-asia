@@ -359,7 +359,7 @@ test('Round 3: 2x world, 3 walkable catapults, 12 seats, 6 quests, 12 achievemen
   const { ACHIEVEMENTS, MAIN_QUESTS, buildStructuredNpcDialog, computeAchievementStates, computeQuestStates } = await import('../minigames/mg-quests.mjs');
 
   assert.equal(WORLD_SPAN, 840);
-  assert.equal(OCEAN_BOUNDARY_RADIUS, 372);
+  assert.equal(OCEAN_BOUNDARY_RADIUS, 192);
   assert.equal(CATAPULT_SPOTS.length, 3);
   for (const cat of CATAPULT_SPOTS) {
     const g = sampleIslandGround(cat.x, cat.z);
@@ -510,9 +510,9 @@ test('Round 5: 3-tab RPG quest/trophy UI and topographic 2D map POI hit-testing'
   const mockCanvas = { width: 1000, height: 700, getContext: () => mockCtx };
   const api = drawFullMap2D(mockCanvas, { zoom: 1, centerX: 0, centerZ: 0 });
   assert.ok(api && typeof api.hitTest === 'function' && api.pxPerMeter > 0);
-  // Balai Agung sits at (0, -18), which maps near center horizontally and slightly above center vertically
+  // Balai Agung sits at (0, -76) on north-isle in Konsep 2 canal layout
   const hallPxX = 500;
-  const hallPxY = 350 + (-18) * api.pxPerMeter;
+  const hallPxY = 350 + (-76) * api.pxPerMeter;
   const hit = api.hitTest(hallPxX, hallPxY);
   assert.equal(hit?.id, 'grand-hall');
 });

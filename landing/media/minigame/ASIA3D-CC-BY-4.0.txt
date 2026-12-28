@@ -6,14 +6,19 @@ Repository     : https://github.com/PandhuWibowo/asia-3d-assets
 License        : Creative Commons Attribution 4.0 International (CC BY 4.0)
                  https://creativecommons.org/licenses/by/4.0/
 
-Included assets (6.34 MB total):
+Included assets (8.91 MB total):
 
-- world/asia-split-gate.glb   <- buildings/split_gate/split_gate.glb (original)
-- world/asia-joglo.glb        <- buildings/joglo/joglo.glb (original)
-- world/asia-monas.glb        <- landmarks/monas/monas.glb (Blender decimate 0.55, tex <= 512px)
-- world/asia-volcano.glb      <- nature/volcano/volcano.glb (Blender decimate 0.16, tex <= 512px)
-- props/asia-gong.glb         <- instruments/gong/gong.glb (Blender decimate 0.22, tex <= 512px)
-- props/asia-gambang.glb      <- instruments/gambang/gambang.glb (Blender roughness + tex <= 512px)
-- props/asia-saron.glb        <- instruments/saron/saron.glb (Blender roughness + tex <= 512px)
-- props/asia-bubble-tea.glb   <- buildings/bubble_tea_stand/bubble_tea_stand.glb (Blender roughness + tex <= 512px)
-- props/asia-becak.glb        <- vehicles/becak/becak.glb (Blender decimate 0.45, tex <= 512px)
+- world/asia-split-gate.glb     <- buildings/split_gate/split_gate.glb (original)
+- world/asia-joglo.glb          <- buildings/joglo/joglo.glb (original)
+- world/asia-monas.glb          <- landmarks/monas/monas.glb (Blender decimate 0.55, tex <= 512px)
+- world/asia-volcano.glb        <- nature/volcano/volcano.glb (Blender decimate 0.16, tex <= 512px)
+- props/asia-gong.glb           <- instruments/gong/gong.glb (Blender decimate 0.22, tex <= 512px)
+- props/asia-gambang.glb        <- instruments/gambang/gambang.glb (Blender roughness + tex <= 512px)
+- props/asia-saron.glb          <- instruments/saron/saron.glb (Blender roughness + tex <= 512px)
+- props/asia-bubble-tea.glb     <- buildings/bubble_tea_stand/bubble_tea_stand.glb (Blender roughness + tex <= 512px)
+- props/asia-becak.glb          <- vehicles/becak/becak.glb (Blender decimate 0.45, tex <= 512px)
+- props/asia-mango-tree.glb     <- nature/mango_tree/mango_tree.glb (Blender stem decimate 0.35, WebP <= 512px)
+- props/asia-rain-tree.glb      <- nature/rain_tree/rain_tree.glb (Blender stem decimate 0.35, WebP <= 512px)
+- props/asia-sakura-tree.glb    <- derived from nature/rain_tree/rain_tree.glb (foliage tinted pink, WebP <= 512px)
+- props/asia-coconut-palm.glb   <- nature/coconut_palm/coconut_palm.glb (Blender stem decimate 0.38, WebP <= 512px)
+- props/asia-bamboo-clump.glb   <- nature/bamboo_clump/bamboo_clump.glb (Blender stem decimate 0.22, WebP <= 512px)

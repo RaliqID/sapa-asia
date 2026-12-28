@@ -23,17 +23,17 @@ export const WITNESS_INTRO_SPEECH = {
 };
 
 export const FAST_TRAVEL_STATIONS = [
-  { id: 'plaza', label: 'Alun-Alun Nusantara & Nara', game: 'Pusat · Air Mancur & Panduan Tugas', x: 0, z: 20.0, yaw: Math.PI },
-  { id: 'grand-hall', label: 'Balai Agung Sapa Asia (Walk-In)', game: 'Rumah 1 · Museum 15 Artefak & Misi', x: 0, z: -2.0, yaw: Math.PI },
-  { id: 'culinary-house', label: 'Rumah Jamuan & Kedai Ramen (Walk-In)', game: 'Rumah 2 · Mini-Game 12 Sajian Asia', x: 56.0, z: 60.0, yaw: Math.PI },
-  { id: 'shop', label: 'Kios Suvenir & Mata Uang 3D', game: 'Bazar Barat · 24 Mata Uang Asia', x: -44.0, z: 34.0, yaw: Math.PI },
-  { id: 'sakura-house', label: 'Tanjung Sakura & Rumah Teh (Walk-In)', game: 'Rumah 3 · Upacara Teh & Katapel Timur', x: 208.0, z: -78.0, yaw: Math.PI },
-  { id: 'windmill-house', label: 'Balai Kincir & Langit Utara (Walk-In)', game: 'Rumah 4 · Spark Run & Katapel Utara', x: -104.0, z: -175.0, yaw: Math.PI },
-  { id: 'observatory-house', label: 'Rumah Astronom & Teleskop (Walk-In)', game: 'Rumah 5 · Teleskop & Katapel Barat', x: -226.0, z: 41.0, yaw: Math.PI },
-  { id: 'harbor-house', label: 'Rumah Nakhoda Jalur Sutra (Walk-In)', game: 'Rumah 6 · Misi Kurir & Kapal Phinisi', x: 166.0, z: 199.0, yaw: Math.PI },
-  { id: 'catapult-sakura', label: 'Katapel Tanjung Sakura', game: 'Lontar terbang ke Bukit Kincir Utara', x: 170.0, z: -108.0, yaw: Math.PI },
-  { id: 'catapult-north', label: 'Katapel Bukit Kincir', game: 'Lontar terbang ke Kota Festival', x: -68.0, z: -138.0, yaw: 0 },
-  { id: 'catapult-west', label: 'Katapel Tebing Barat', game: 'Lontar terbang ke Dermaga Tenggara', x: -182.0, z: 74.0, yaw: Math.PI / 2 },
+  { id: 'plaza', label: 'Alun-Alun Pulau Tengah & Nara', game: 'Pusat · Air Mancur & 4 Jembatan Kanal', x: 0, z: 12.0, yaw: Math.PI },
+  { id: 'grand-hall', label: 'Balai Agung Sapa Asia (Walk-In)', game: 'Utara · Museum 15 Artefak & Misi', x: 0, z: -58.0, yaw: Math.PI },
+  { id: 'culinary-house', label: 'Rumah Jamuan & Kedai Ramen (Walk-In)', game: 'Barat · Mini-Game 12 Sajian Asia', x: -78.0, z: -12.0, yaw: Math.PI },
+  { id: 'shop', label: 'Kios Suvenir & Mata Uang 3D', game: 'Barat · 24 Mata Uang Asia', x: -72.0, z: 12.0, yaw: 0 },
+  { id: 'sakura-house', label: 'Tanjung Sakura & Rumah Teh (Walk-In)', game: 'Timur · Upacara Teh & Katapel Timur', x: 70.0, z: 0.0, yaw: -Math.PI / 2 },
+  { id: 'windmill-house', label: 'Balai Kincir & Langit Utara (Walk-In)', game: 'Utara · Spark Run & Katapel Utara', x: -46.0, z: -86.0, yaw: Math.PI },
+  { id: 'observatory-house', label: 'Rumah Astronom & Teleskop (Walk-In)', game: 'Barat · Teleskop & Katapel Barat', x: -108.0, z: 0.0, yaw: Math.PI / 2 },
+  { id: 'harbor-house', label: 'Rumah Nakhoda Jalur Sutra (Walk-In)', game: 'Selatan · Misi Kurir & Kapal Phinisi', x: 0.0, z: 106.0, yaw: Math.PI },
+  { id: 'catapult-sakura', label: 'Katapel Tanjung Sakura', game: 'Lontar terbang ke Bukit Kincir Utara', x: 112.0, z: -24.0, yaw: Math.PI },
+  { id: 'catapult-north', label: 'Katapel Bukit Kincir', game: 'Lontar terbang ke Pulau Tengah', x: 38.0, z: -102.0, yaw: 0 },
+  { id: 'catapult-west', label: 'Katapel Distrik Barat', game: 'Lontar terbang ke Pulau Tengah', x: -120.0, z: 36.0, yaw: Math.PI / 2 },
 ];
 
 export function kitchenVoiceRole(recipe) {

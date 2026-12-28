@@ -224,7 +224,7 @@ function bindDataEvents(ctx) {
 }
 
 function bindSettingsTabEvents(ctx) {
-  const { drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, applyTheme, onLightingChange, speak, close, startTour, editExplorerProfile, loadSessions, render, triggerAvatarPick, removeAvatar } = ctx;
+  const { drawerBody, state, prefs, setUser, syncUserIdentityChrome, persistPrefs, applyTheme, speak, close, startTour, editExplorerProfile, loadSessions, render, triggerAvatarPick, removeAvatar } = ctx;
   drawerBody.querySelectorAll('[data-settings-subtab]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.settingsSubTab = btn.dataset.settingsSubtab;
@@ -247,7 +247,6 @@ function bindSettingsTabEvents(ctx) {
     render();
   });
   drawerBody.querySelectorAll('[data-pref-theme]').forEach(btn => btn.addEventListener('click', () => { applyTheme(btn.dataset.prefTheme, { persist: true }); render(); }));
-  drawerBody.querySelectorAll('[data-pref-lighting]').forEach(btn => btn.addEventListener('click', () => { prefs.deskLighting = btn.dataset.prefLighting; persistPrefs(); onLightingChange(); render(); }));
   drawerBody.querySelectorAll('[data-pref-rate]').forEach(btn => btn.addEventListener('click', () => { prefs.audioRate = Number(btn.dataset.prefRate); persistPrefs(); render(); }));
   document.getElementById('pref-test-audio')?.addEventListener('click', event => speak('すみません', 'ja-JP', event.currentTarget));
   document.getElementById('dashboard-tour-replay-btn')?.addEventListener('click', () => { close(); startTour(); });
@@ -287,8 +286,8 @@ function renderPassportDrawerTab(deps, render, close) {
 export function createProfileDrawer(deps) {
   const {
     triggerBtn, backdrop, drawer, drawerHead, drawerBody, state, prefs, progress, extras,
-    getUser, getDisplayName, setUser, syncUserIdentityChrome, isMobile,
-    persistPrefs, persistProgress, persistExtras, applyTheme, speak, startTour, editExplorerProfile, onLightingChange, onResetDone,
+    getUser, getDisplayName, setUser, syncUserIdentityChrome,
+    persistPrefs, persistProgress, persistExtras, applyTheme, speak, startTour, editExplorerProfile, onResetDone,
   } = deps;
 
   const headFileInput = document.createElement('input');
@@ -384,10 +383,10 @@ export function createProfileDrawer(deps) {
       });
     });
     if (isPassportTab) { renderPassportDrawerTab(deps, render, close); return; }
-    drawerBody.innerHTML = buildSettingsTabHtml({ user, displayName: getDisplayName(), tone, prefs, isMobile: Boolean(isMobile?.()), state });
+    drawerBody.innerHTML = buildSettingsTabHtml({ user, displayName: getDisplayName(), tone, prefs, state });
     bindSettingsTabEvents({
       drawerBody, state, prefs, getUser, getDisplayName, setUser, syncUserIdentityChrome, persistPrefs, applyTheme,
-      onLightingChange, speak, close, startTour, editExplorerProfile, onConfirmReset: performReset, loadSessions, render,
+      speak, close, startTour, editExplorerProfile, onConfirmReset: performReset, loadSessions, render,
       triggerAvatarPick: () => headFileInput.click(), removeAvatar,
     });
   }

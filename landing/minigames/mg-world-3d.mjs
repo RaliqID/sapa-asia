@@ -30,29 +30,29 @@ import {
 const PLAYER_RADIUS = 0.52;
 export const WORLD_SPAN = 840;
 export const WORLD_HALF = 420;
-export const OCEAN_BOUNDARY_RADIUS = 372;
+export const OCEAN_BOUNDARY_RADIUS = 192;
 
-// 100% redesigned 2x-scale (840x840) asymmetric crescent archipelago
+// Konsep 2: Kota Kanal Nusantara — central circular plaza island + 4 compass quarters across short arched bridges
 export const ISLANDS = [
-  { id: 'main', name: 'Kota Festival Nusantara', region: 'Pusat Festival', x: 0, z: 32, rx: 132, rz: 108, baseH: 1.75 },
-  { id: 'east-isle', name: 'Tanjung Sakura & Teh', region: 'Asia Timur', x: 204, z: -86, rx: 78, rz: 70, baseH: 1.85 },
-  { id: 'north-isle', name: 'Dataran Tinggi Kincir & Langit', region: 'Asia Tengah', x: -102, z: -186, rx: 80, rz: 66, baseH: 2.0 },
-  { id: 'west-isle', name: 'Pulau Observatorium & Rempah', region: 'Asia Barat', x: -224, z: 36, rx: 74, rz: 74, baseH: 1.85 },
-  { id: 'south-isle', name: 'Pulau Dermaga Jalur Sutra', region: 'Asia Selatan', x: 164, z: 186, rx: 74, rz: 66, baseH: 1.65 },
+  { id: 'main', name: 'Kota Kanal Nusantara', region: 'Pusat Festival', x: 0, z: 0, rx: 148, rz: 148, baseH: 1.85 },
+  { id: 'east-isle', name: 'Tanjung Sakura & Teh', region: 'Asia Timur', x: 96, z: 0, rx: 56, rz: 66, baseH: 1.88 },
+  { id: 'north-isle', name: 'Bukit Balai & Kincir', region: 'Asia Tengah', x: 0, z: -96, rx: 66, rz: 56, baseH: 2.0 },
+  { id: 'west-isle', name: 'Distrik Bazar & Observatorium', region: 'Asia Barat', x: -102, z: 0, rx: 58, rz: 68, baseH: 1.88 },
+  { id: 'south-isle', name: 'Dermaga Jalur Sutra', region: 'Asia Selatan', x: 0, z: 96, rx: 66, rz: 56, baseH: 1.72 },
 ];
 
-// ALL 6 enlarged houses across the archipelago are 100% walk-in accessible!
+// ALL 6 enlarged walk-in halls across the 4 canal districts
 export const GRAND_HALLS = [
   {
     id: 'grand-hall',
     name: 'Balai Agung Sapa Asia',
-    islandId: 'main',
+    islandId: 'north-isle',
     x: 0,
-    z: -18,
+    z: -76,
     width: 28,
     depth: 22,
     doorWidth: 5.4,
-    floorH: 2.45,
+    floorH: 2.42,
     roofColor: 0x214a3e,
     carpetColor: 0x9d2b24,
     interactKind: 'daily-board',
@@ -61,9 +61,9 @@ export const GRAND_HALLS = [
   {
     id: 'culinary-house',
     name: 'Rumah Jamuan & Dapur Asia',
-    islandId: 'main',
-    x: 56,
-    z: 42,
+    islandId: 'west-isle',
+    x: -78,
+    z: -28,
     width: 22,
     depth: 18,
     doorWidth: 4.8,
@@ -77,8 +77,8 @@ export const GRAND_HALLS = [
     id: 'sakura-house',
     name: 'Rumah Teh Sakura Agung',
     islandId: 'east-isle',
-    x: 208,
-    z: -96,
+    x: 88,
+    z: 0,
     width: 24,
     depth: 18,
     doorWidth: 4.8,
@@ -92,8 +92,8 @@ export const GRAND_HALLS = [
     id: 'windmill-house',
     name: 'Balai Kincir & Langit Utara',
     islandId: 'north-isle',
-    x: -104,
-    z: -194,
+    x: -46,
+    z: -104,
     width: 22,
     depth: 18,
     doorWidth: 4.8,
@@ -108,8 +108,8 @@ export const GRAND_HALLS = [
     id: 'observatory-house',
     name: 'Rumah Astronom & Arsip Peta',
     islandId: 'west-isle',
-    x: -226,
-    z: 22,
+    x: -126,
+    z: 0,
     width: 22,
     depth: 18,
     doorWidth: 4.8,
@@ -124,8 +124,8 @@ export const GRAND_HALLS = [
     id: 'harbor-house',
     name: 'Rumah Nakhoda Jalur Sutra',
     islandId: 'south-isle',
-    x: 166,
-    z: 180,
+    x: 0,
+    z: 88,
     width: 22,
     depth: 18,
     doorWidth: 4.8,
@@ -138,59 +138,45 @@ export const GRAND_HALLS = [
 ];
 
 const TERRAIN_HILLS = [
-  // Kota Festival scenic perimeter ridges (central plaza & house plateaus stay level)
-  { x: -74, z: -26, h: 9.2, r: 36 },
-  { x: 76, z: -40, h: 7.4, r: 26 },
-  { x: -86, z: 74, h: 6.4, r: 32 },
-  { x: 0, z: 102, h: 4.6, r: 30 },
-  // Tanjung Sakura Northeast peaks
-  { x: 244, z: -118, h: 9.8, r: 30 },
-  { x: 248, z: -56, h: 6.6, r: 28 },
-  // North Windmill dramatic highlands
-  { x: -146, z: -214, h: 11.4, r: 32 },
-  { x: -58, z: -216, h: 8.8, r: 30 },
-  // West Observatory cliffs
-  { x: -262, z: 10, h: 10.6, r: 30 },
-  { x: -252, z: 78, h: 7.2, r: 28 },
-  // Southeast Harbor headlands
-  { x: 204, z: 212, h: 7.4, r: 28 },
-  { x: 132, z: 220, h: 5.2, r: 26 },
+  // Gentle scenic corner ridges behind outer district halls (canal banks stay level & walkable)
+  { x: -34, z: -130, h: 7.4, r: 28 },
+  { x: 42, z: -126, h: 5.8, r: 24 },
+  { x: 126, z: -38, h: 6.2, r: 24 },
+  { x: 124, z: 42, h: 5.6, r: 24 },
+  { x: -132, z: -38, h: 6.8, r: 24 },
+  { x: -128, z: 48, h: 5.4, r: 22 },
+  { x: 44, z: 122, h: 4.8, r: 22 },
+  { x: -44, z: 122, h: 4.6, r: 22 },
 ];
 
 export const BRIDGES = [
-  { id: 'bridge-ne', name: 'Jembatan Tanjung Sakura', x1: 73.5, z1: -5.2, x2: 153.9, z2: -55.8, halfW: 3.1, arch: 2.1 },
-  { id: 'bridge-nw', name: 'Jembatan Bukit Kincir', x1: -38.8, z1: -46.1, x2: -79.6, z2: -139.7, halfW: 3.1, arch: 2.4 },
-  { id: 'bridge-w', name: 'Jembatan Observatorium Barat', x1: -103.0, z1: 33.6, x2: -170.0, z2: 36.2, halfW: 3.1, arch: 1.9 },
-  { id: 'bridge-se', name: 'Jembatan Jalur Sutra', x1: 57.7, z1: 84.7, x2: 128.5, z2: 152.2, halfW: 3.1, arch: 2.0 },
+  { id: 'bridge-nw', name: 'Jembatan Utara · Balai & Kincir', x1: 0, z1: -21, x2: 0, z2: -46, halfW: 3.3, arch: 1.8 },
+  { id: 'bridge-ne', name: 'Jembatan Timur · Tanjung Sakura', x1: 21, z1: 0, x2: 46, z2: 0, halfW: 3.3, arch: 1.8 },
+  { id: 'bridge-se', name: 'Jembatan Selatan · Dermaga', x1: 0, z1: 21, x2: 0, z2: 47, halfW: 3.3, arch: 1.8 },
+  { id: 'bridge-w', name: 'Jembatan Barat · Bazar & Rempah', x1: -21, z1: 0, x2: -47, z2: 0, halfW: 3.3, arch: 1.8 },
 ];
 
-export const PATH_SEGMENTS = [
-  // Main plaza avenues connecting all 4 bridges and 2 central houses
-  [0, 32, 0, -18, 4.0],
-  [0, 32, 73.5, -5.2, 3.4],
-  [0, 32, -38.8, -46.1, 3.4],
-  [0, 32, -103.0, 33.6, 3.4],
-  [0, 32, 57.7, 84.7, 3.4],
-  [0, 32, 56, 42, 3.2],
-  [0, 32, -44, 24, 3.0],
-  [0, 32, 34, 22, 3.0],
-  // Outer island internal roads to houses, catapults & landmarks
-  [153.9, -55.8, 208, -96, 3.2],
-  [184, -76, 170, -116, 2.8],
-  [-79.6, -139.7, -104, -194, 3.2],
-  [-79.6, -139.7, -68, -146, 2.8],
-  [-170.0, 36.2, -226, 22, 3.2],
-  [-194, 32, -182, 66, 2.8],
-  [128.5, 152.2, 166, 180, 3.2],
+export const AVENUE_SPECS = [
+  // Pure compass avenues radiating across 4 short arched canal bridges
+  { id: 'north', label: 'Balai & Kincir', x1: 0, z1: -45, x2: 0, z2: -76, halfW: 3.8, tree: 'asia-rain-tree.glb', height: 8.6, step: 11.5, offset: 8.0, skipA: 6.0, skipB: 15.0 },
+  { id: 'north-wind', label: null, x1: 0, z1: -56, x2: -46, z2: -104, halfW: 3.0, tree: 'asia-bamboo-clump.glb', height: 8.8, step: 10.5, offset: 6.2, skipA: 12.0, skipB: 14.5 },
+  { id: 'east', label: 'Tanjung Sakura', x1: 45, z1: 0, x2: 88, z2: 0, halfW: 3.6, tree: 'asia-sakura-tree.glb', height: 8.6, step: 12.5, offset: 7.6, skipA: 6.0, skipB: 14.5 },
+  { id: 'south', label: 'Candi & Dermaga', x1: 0, z1: 45, x2: 0, z2: 88, halfW: 3.6, tree: 'asia-coconut-palm.glb', height: 11.0, step: 11.5, offset: 7.2, skipA: 9.5, skipB: 14.0 },
+  { id: 'south-pier', label: null, x1: 0, z1: 99, x2: 0, z2: 142, halfW: 3.2, tree: 'asia-coconut-palm.glb', height: 10.8, step: 11.5, offset: 6.8, skipA: 6.0, skipB: 5.0 },
+  { id: 'west', label: 'Bazar & Rempah', x1: -45, z1: 0, x2: -126, z2: 0, halfW: 3.4, tree: 'asia-mango-tree.glb', height: 7.8, step: 13.5, offset: 7.8, skipA: 12.0, skipB: 14.5 },
+  { id: 'west-bazaar', label: null, x1: -94, z1: 0, x2: -94, z2: 34, halfW: 2.8, tree: 'asia-rain-tree.glb', height: 8.4, step: 12.0, offset: 7.2, skipA: 10.0, skipB: 12.5 },
+  { id: 'west-joglo', label: null, x1: -108, z1: 0, x2: -108, z2: -40, halfW: 2.8, tree: 'asia-rain-tree.glb', height: 8.4, step: 12.0, offset: 7.4, skipA: 10.0, skipB: 12.5 },
 ];
+
+export const PATH_SEGMENTS = AVENUE_SPECS.map(a => [a.x1, a.z1, a.x2, a.z2, a.halfW]);
 
 const FLAT_PLATEAUS = [
-  // Monas plaza terrace (15.17 x 15.17 m) on flat eastern parkland
-  { x: 62, z: 14, hx: 9.2, hz: 9.2, blend: 10.0, h: 1.92 },
-  // Pendopo Joglo + Gamelan courtyard on western terrace
-  { x: -48, z: -13, hx: 9.0, hz: 10.5, blend: 9.5, h: 2.08 },
-  // Candi Bentar gateway apron south of Alun-Alun
-  { x: 0, z: 56, hx: 9.0, hz: 3.8, blend: 7.0, h: 1.72 },
+  // West Bazaar arch monument terrace
+  { x: -94, z: 34, hx: 9.2, hz: 9.2, blend: 8.5, h: 1.95 },
+  // Pendopo Joglo + Gamelan courtyard in NW West quarter
+  { x: -108, z: -40, hx: 9.0, hz: 10.0, blend: 8.5, h: 2.08 },
+  // Candi Bentar gateway apron at South bridge landing
+  { x: 0, z: 52, hx: 8.8, hz: 3.8, blend: 6.5, h: 1.85 },
 ];
 
 const SUN_DIR = {
@@ -208,84 +194,84 @@ const SKY_DISC_DIRS = {
 
 export const BERAWAN_SKY_PRESETS = {
   pagi: {
-    zenith: 0x6ba2cc, mid: 0xb4d6e8, horizon: 0xeef5f4,
-    cloudDark: 0xb9ccd6, cloudLight: 0xffffff,
-    fog: 0xe6efec, sun: 0xfff1d4, sunInt: 2.25,
-    hemiSky: 0xeef5f4, hemiGnd: 0x79908a, hemiInt: 1.02, fillInt: 0.44,
-    water: 0x2a6f8f, waterShallow: 0x63b6bd, waterMid: 0x2a6f8f, waterDeep: 0x123a55,
-    cloud: 0xeef4f4, cloudEmissive: 0xc5d6da, night: 0,
-    cloudForeground: 0xffffff, cloudForegroundEmissive: 0xdbe7ea,
-    cloudBackground: 0xcfe2e8, cloudBackgroundEmissive: 0xa9c9d6,
-    cloudFgOpacity: 1.0, cloudBgOpacity: 0.9, skyCloudOpacity: 0.62,
-    sunDiscColor: 0xfff6e2, sunDiscStrength: 0.65, sunGlow: 0.55,
+    zenith: 0x2e78c8, mid: 0x7ec4ee, horizon: 0xfff0dc,
+    cloudDark: 0x9fb8dc, cloudLight: 0xfffcf2,
+    fog: 0xf0eee8, sun: 0xffeec2, sunInt: 2.35,
+    hemiSky: 0xdff2ff, hemiGnd: 0x6f87a0, hemiInt: 1.02, fillInt: 0.46,
+    water: 0x2382ad, waterShallow: 0x62d6d4, waterMid: 0x2382ad, waterDeep: 0x0e4770,
+    cloud: 0xfffaf0, cloudEmissive: 0xc8daf0, night: 0,
+    cloudForeground: 0xfffdf7, cloudForegroundEmissive: 0xd4e4f4,
+    cloudBackground: 0xe6eff8, cloudBackgroundEmissive: 0xb2cae6,
+    cloudFgOpacity: 0.0, cloudBgOpacity: 0.0, skyCloudOpacity: 0.92,
+    sunDiscColor: 0xfff6dc, sunDiscStrength: 0.95, sunGlow: 0.92,
     sunDir: SUN_DIR.pagi, starOpacity: 0,
   },
   senja: {
-    zenith: 0x3b4875, mid: 0x9f6b84, horizon: 0xf4aa74,
-    cloudDark: 0x7c637d, cloudLight: 0xffd5a8,
-    fog: 0xd9a892, sun: 0xffc082, sunInt: 2.45,
-    hemiSky: 0xebc4b5, hemiGnd: 0x4f566b, hemiInt: 0.76, fillInt: 0.34,
-    water: 0x254f70, waterShallow: 0x648d9a, waterMid: 0x254f70, waterDeep: 0x12263f,
-    cloud: 0xe8bba9, cloudEmissive: 0xa87c7c, night: 0.44,
-    cloudForeground: 0xffddc7, cloudForegroundEmissive: 0xc8968b,
-    cloudBackground: 0xdcab9f, cloudBackgroundEmissive: 0xa37380,
-    cloudFgOpacity: 1.0, cloudBgOpacity: 0.9, skyCloudOpacity: 0.64,
-    sunDiscColor: 0xffd292, sunDiscStrength: 0.92, sunGlow: 0.95,
-    sunDir: SUN_DIR.senja, starOpacity: 0.14,
+    zenith: 0x2f336b, mid: 0xd16c7e, horizon: 0xffc07a,
+    cloudDark: 0x6e5484, cloudLight: 0xffe0b0,
+    fog: 0xe8a88d, sun: 0xffba6b, sunInt: 2.55,
+    hemiSky: 0xf4c4a8, hemiGnd: 0x454470, hemiInt: 0.80, fillInt: 0.36,
+    water: 0x264e78, waterShallow: 0x7a9aa8, waterMid: 0x264e78, waterDeep: 0x102242,
+    cloud: 0xffd5b5, cloudEmissive: 0xa46c86, night: 0.44,
+    cloudForeground: 0xffe2c6, cloudForegroundEmissive: 0xc68894,
+    cloudBackground: 0xdf9ea0, cloudBackgroundEmissive: 0x946288,
+    cloudFgOpacity: 0.0, cloudBgOpacity: 0.0, skyCloudOpacity: 0.92,
+    sunDiscColor: 0xffd896, sunDiscStrength: 1.0, sunGlow: 1.15,
+    sunDir: SUN_DIR.senja, starOpacity: 0.25,
   },
   malam: {
-    zenith: 0x071224, mid: 0x102542, horizon: 0x223d5c,
-    cloudDark: 0x142235, cloudLight: 0x425a78,
-    fog: 0x16263a, sun: 0xb7d0f2, sunInt: 1.55,
-    hemiSky: 0x6286b2, hemiGnd: 0x1f2f3d, hemiInt: 0.84, fillInt: 0.34,
-    water: 0x0d2642, waterShallow: 0x194761, waterMid: 0x0d2b48, waterDeep: 0x061326,
-    cloud: 0x2d4663, cloudEmissive: 0x1a2f47, night: 1,
-    cloudForeground: 0x2d4663, cloudForegroundEmissive: 0x1a2f47,
-    cloudBackground: 0x1c3147, cloudBackgroundEmissive: 0x122234,
-    cloudFgOpacity: 0.92, cloudBgOpacity: 0.85, skyCloudOpacity: 0.56,
-    sunDiscColor: 0xe8f2ff, sunDiscStrength: 0.95, sunGlow: 0.48,
+    zenith: 0x091638, mid: 0x17315f, horizon: 0x2f567e,
+    cloudDark: 0x132448, cloudLight: 0x5c80b2,
+    fog: 0x1b3050, sun: 0xd0e4ff, sunInt: 1.65,
+    hemiSky: 0x6a92c8, hemiGnd: 0x202b4d, hemiInt: 0.90, fillInt: 0.38,
+    water: 0x0e2a4c, waterShallow: 0x1e5678, waterMid: 0x0e2e52, waterDeep: 0x07152c,
+    cloud: 0x31507c, cloudEmissive: 0x1e3860, night: 1,
+    cloudForeground: 0x385884, cloudForegroundEmissive: 0x203c62,
+    cloudBackground: 0x223b62, cloudBackgroundEmissive: 0x142646,
+    cloudFgOpacity: 0.0, cloudBgOpacity: 0.0, skyCloudOpacity: 0.78,
+    sunDiscColor: 0xf2f7ff, sunDiscStrength: 1.0, sunGlow: 0.72,
     sunDir: SUN_DIR.malam, starOpacity: 1,
   },
 };
 
 export const CERAH_SKY_PRESETS = {
   pagi: {
-    zenith: 0x3f8fd0, mid: 0x8cc4e8, horizon: 0xe6f4f7,
-    cloudDark: 0xcfe5f2, cloudLight: 0xffffff,
-    fog: 0xdceff5, sun: 0xfff2d2, sunInt: 2.45,
-    hemiSky: 0xdcf0ff, hemiGnd: 0x6b856b, hemiInt: 0.96, fillInt: 0.42,
-    water: 0x1e8fbd, waterShallow: 0x58d4d0, waterMid: 0x1e8fbd, waterDeep: 0x0c4f7d,
-    cloud: 0xffffff, cloudEmissive: 0xd9eaf2, night: 0,
-    cloudForeground: 0xffffff, cloudForegroundEmissive: 0xeaf3f8,
-    cloudBackground: 0xd9eaf2, cloudBackgroundEmissive: 0xa9c9d6,
-    cloudFgOpacity: 0.0, cloudBgOpacity: 0.0, skyCloudOpacity: 0.34,
-    sunDiscColor: 0xfff8e6, sunDiscStrength: 1.0, sunGlow: 0.9,
+    zenith: 0x2a76ca, mid: 0x7ac3ef, horizon: 0xffefe0,
+    cloudDark: 0xa4bce0, cloudLight: 0xfffdf6,
+    fog: 0xeef3f4, sun: 0xfff0c8, sunInt: 2.5,
+    hemiSky: 0xdff2ff, hemiGnd: 0x6c8870, hemiInt: 1.0, fillInt: 0.44,
+    water: 0x1e8fbd, waterShallow: 0x5ee0dc, waterMid: 0x1e8fbd, waterDeep: 0x0c4b7a,
+    cloud: 0xfffef8, cloudEmissive: 0xd6e6f6, night: 0,
+    cloudForeground: 0xfffdf8, cloudForegroundEmissive: 0xe2eef8,
+    cloudBackground: 0xe8f2fa, cloudBackgroundEmissive: 0xb6cee6,
+    cloudFgOpacity: 0.0, cloudBgOpacity: 0.0, skyCloudOpacity: 0.56,
+    sunDiscColor: 0xfff8e2, sunDiscStrength: 1.05, sunGlow: 1.12,
     sunDir: SUN_DIR.pagi, starOpacity: 0,
   },
   senja: {
-    zenith: 0x2c3663, mid: 0xa65e70, horizon: 0xf5ab6e,
-    cloudDark: 0xc98d82, cloudLight: 0xffd9b0,
-    fog: 0xdc9c7e, sun: 0xffae5e, sunInt: 2.6,
-    hemiSky: 0xf0c29e, hemiGnd: 0x484b63, hemiInt: 0.7, fillInt: 0.3,
-    water: 0x235275, waterShallow: 0x5e9ca6, waterMid: 0x235275, waterDeep: 0x102847,
-    cloud: 0xffd8b5, cloudEmissive: 0xc48a78, night: 0.46,
-    cloudForeground: 0xffe8d0, cloudForegroundEmissive: 0xd9b095,
-    cloudBackground: 0xe3b49c, cloudBackgroundEmissive: 0xb08078,
-    cloudFgOpacity: 0.0, cloudBgOpacity: 0.0, skyCloudOpacity: 0.30,
-    sunDiscColor: 0xffd28f, sunDiscStrength: 1.0, sunGlow: 1.0,
-    sunDir: SUN_DIR.senja, starOpacity: 0.22,
+    zenith: 0x2a3168, mid: 0xd46a7d, horizon: 0xffbe74,
+    cloudDark: 0x78568a, cloudLight: 0xffe4b6,
+    fog: 0xe8a488, sun: 0xffb45c, sunInt: 2.65,
+    hemiSky: 0xf6c6a2, hemiGnd: 0x484a68, hemiInt: 0.74, fillInt: 0.32,
+    water: 0x24527a, waterShallow: 0x6ca4ae, waterMid: 0x24527a, waterDeep: 0x102448,
+    cloud: 0xffd9b5, cloudEmissive: 0xb27086, night: 0.46,
+    cloudForeground: 0xffe8cf, cloudForegroundEmissive: 0xd29496,
+    cloudBackground: 0xe6a8a2, cloudBackgroundEmissive: 0x9c688a,
+    cloudFgOpacity: 0.0, cloudBgOpacity: 0.0, skyCloudOpacity: 0.54,
+    sunDiscColor: 0xffd892, sunDiscStrength: 1.05, sunGlow: 1.25,
+    sunDir: SUN_DIR.senja, starOpacity: 0.30,
   },
   malam: {
-    zenith: 0x050a17, mid: 0x0d1c34, horizon: 0x1a3350,
-    cloudDark: 0x091221, cloudLight: 0x243f5f,
-    fog: 0x0f2036, sun: 0xadcdf9, sunInt: 1.5,
-    hemiSky: 0x446890, hemiGnd: 0x122026, hemiInt: 0.56, fillInt: 0.24,
-    water: 0x0a2542, waterShallow: 0x184b66, waterMid: 0x0c2b4a, waterDeep: 0x041124,
-    cloud: 0x20354d, cloudEmissive: 0x0f1e30, night: 1,
-    cloudForeground: 0x263d57, cloudForegroundEmissive: 0x16283e,
-    cloudBackground: 0x1c324a, cloudBackgroundEmissive: 0x102033,
-    cloudFgOpacity: 0.0, cloudBgOpacity: 0.0, skyCloudOpacity: 0.24,
-    sunDiscColor: 0xe8f1ff, sunDiscStrength: 0.95, sunGlow: 0.45,
+    zenith: 0x081332, mid: 0x142c58, horizon: 0x2a4e76,
+    cloudDark: 0x102042, cloudLight: 0x5276a8,
+    fog: 0x162a48, sun: 0xcce0ff, sunInt: 1.6,
+    hemiSky: 0x5882bc, hemiGnd: 0x16283c, hemiInt: 0.74, fillInt: 0.30,
+    water: 0x0b2848, waterShallow: 0x1c5474, waterMid: 0x0d2d50, waterDeep: 0x051228,
+    cloud: 0x28456f, cloudEmissive: 0x162c50, night: 1,
+    cloudForeground: 0x304e78, cloudForegroundEmissive: 0x1a3458,
+    cloudBackground: 0x1f375b, cloudBackgroundEmissive: 0x11223d,
+    cloudFgOpacity: 0.0, cloudBgOpacity: 0.0, skyCloudOpacity: 0.44,
+    sunDiscColor: 0xf2f7ff, sunDiscStrength: 1.0, sunGlow: 0.68,
     sunDir: SUN_DIR.malam, starOpacity: 1,
   },
 };
@@ -315,11 +301,11 @@ function distToSegment(px, pz, ax, az, bx, bz) {
 }
 
 function samplePathFactor(x, z) {
-  const plazaDist = Math.hypot(x, z - 32);
-  let f = 1 - smoothstep(13.0, 17.5, plazaDist);
+  const plazaDist = Math.hypot(x, z);
+  let f = 1 - smoothstep(13.0, 20.5, plazaDist);
   for (const [ax, az, bx, bz, halfW] of PATH_SEGMENTS) {
     const d = distToSegment(x, z, ax, az, bx, bz);
-    const w = 1 - smoothstep(halfW - 0.8, halfW + 1.4, d);
+    const w = 1 - smoothstep(halfW - 0.8, halfW + 1.2, d);
     if (w > f) f = w;
   }
   return f;
@@ -337,24 +323,61 @@ export function isInsideGrandHall(x, z) {
   return null;
 }
 
-export function sampleTerrainHeight(x, z) {
-  let maxMask = 0;
-  let baseLand = 1.75;
-  for (const isl of ISLANDS) {
-    const warp = Math.sin(x * 0.028 + isl.z * 0.015) * 0.05 + Math.cos(z * 0.028 - isl.x * 0.015) * 0.05;
-    const r = Math.hypot((x - isl.x) / isl.rx, (z - isl.z) / isl.rz) + warp;
-    const mask = 1 - smoothstep(0.68, 1.08, r);
-    if (mask > maxMask) {
-      maxMask = mask;
-      baseLand = isl.baseH;
-    }
+function sampleIslandLobe(x, z, cx, cz, rx, rz, wSeed, amp = 0.08) {
+  const ang = Math.atan2(z - cz, x - cx);
+  const wobble = Math.sin(ang * 3 + wSeed) * amp + Math.cos(ang * 2 - wSeed * 1.3) * (amp * 0.72);
+  const d = Math.hypot((x - cx) / rx, (z - cz) / rz) + wobble;
+  return 1 - smoothstep(0.80, 1.08, d);
+}
+
+function classifyOrganicIsland(x, z) {
+  const hub = sampleIslandLobe(x, z, 0, 0, 26.5, 26.5, 0.4, 0.045);
+  const north = Math.max(
+    sampleIslandLobe(x, z, -8, -90, 76, 51, 1.2),
+    sampleIslandLobe(x, z, -52, -108, 42, 34, 2.5),
+    sampleIslandLobe(x, z, 36, -98, 36, 30, 0.6),
+  );
+  const east = Math.max(
+    sampleIslandLobe(x, z, 94, 0, 56, 62, 0.9),
+    sampleIslandLobe(x, z, 118, -42, 34, 30, 3.1),
+    sampleIslandLobe(x, z, 112, 36, 30, 28, 1.9),
+  );
+  const south = Math.max(
+    sampleIslandLobe(x, z, 0, 94, 72, 54, 2.1),
+    sampleIslandLobe(x, z, 32, 116, 36, 28, 0.7),
+    sampleIslandLobe(x, z, -36, 108, 30, 26, 3.8),
+  );
+  const west = Math.max(
+    sampleIslandLobe(x, z, -96, 0, 58, 70, 1.7),
+    sampleIslandLobe(x, z, -134, 6, 36, 42, 4.0),
+    sampleIslandLobe(x, z, -104, -50, 36, 26, 2.9),
+  );
+  const candidates = [
+    ['main', hub, 1.90],
+    ['north-isle', north, 1.98],
+    ['east-isle', east, 1.88],
+    ['south-isle', south, 1.74],
+    ['west-isle', west, 1.88],
+  ];
+  let best = candidates[0];
+  for (let i = 1; i < candidates.length; i++) {
+    if (candidates[i][1] > best[1]) best = candidates[i];
   }
+  return { id: best[0], mask: best[1], baseLand: best[2] };
+}
+
+export function sampleTerrainHeight(x, z) {
+  const r = Math.hypot(x, z);
+  if (r > 192) return -2.6;
+
+  // 5 distinct organic multi-lobe islands separated by winding turquoise channels
+  const { mask: maxMask, baseLand } = classifyOrganicIsland(x, z);
   if (maxMask <= 0.001) return -2.6;
 
   let h = -2.6 + (baseLand + 2.6) * maxMask;
 
-  const interior = smoothstep(0.32, 0.84, maxMask);
-  if (interior > 0.001) {
+  const interior = smoothstep(0.45, 0.90, maxMask);
+  if (interior > 0.001 && r > 44) {
     let hillBoost = 0;
     for (const hill of TERRAIN_HILLS) {
       const d = Math.hypot(x - hill.x, z - hill.z);
@@ -363,12 +386,11 @@ export function sampleTerrainHeight(x, z) {
         hillBoost += hill.h * (w * w * 0.55 + w * 0.45);
       }
     }
-    const plazaFlat = smoothstep(16.0, 28.0, Math.hypot(x, z - 32));
-    const roadTame = 1 - samplePathFactor(x, z) * 0.48;
+    const roadTame = 1 - samplePathFactor(x, z) * 0.65;
     const micro = (
-      Math.sin(x * 0.04) * Math.cos(z * 0.04) * 0.42
-      + Math.sin((x + z) * 0.07) * 0.20
-    ) * plazaFlat;
+      Math.sin(x * 0.045) * Math.cos(z * 0.045) * 0.24
+      + Math.sin((x + z) * 0.07) * 0.12
+    );
     h += (hillBoost * roadTame + micro) * interior;
   }
 
@@ -377,7 +399,7 @@ export function sampleTerrainHeight(x, z) {
     const padX = Math.max(0, Math.abs(x - hall.x) - hall.width * 0.58);
     const padZ = Math.max(0, Math.abs(z - hall.z) - hall.depth * 0.58);
     const distOutside = Math.hypot(padX, padZ);
-    const flatBlend = 1 - smoothstep(0, 11.5, distOutside);
+    const flatBlend = 1 - smoothstep(0, 10.5, distOutside);
     if (flatBlend > 0.001) {
       h = h + (hall.floorH - h) * flatBlend;
     }
@@ -397,7 +419,7 @@ export function sampleTerrainHeight(x, z) {
     const d = Math.hypot(x - cat.x, z - cat.z);
     if (d < 12) {
       const b = 1 - smoothstep(4, 12, d);
-      h = h + (2.4 - h) * b;
+      h = h + (2.35 - h) * b;
     }
   }
   return h;
@@ -431,17 +453,10 @@ function sampleBridgeSurface(br, x, z) {
 function resolveZoneName(x, z) {
   const inside = isInsideGrandHall(x, z);
   if (inside) return `Di Dalam ${inside.name}`;
-  let best = null;
-  let bestR = Infinity;
-  for (const isl of ISLANDS) {
-    const r = Math.hypot((x - isl.x) / isl.rx, (z - isl.z) / isl.rz);
-    if (r < bestR) {
-      bestR = r;
-      best = isl;
-    }
-  }
-  if (best && bestR <= 1.12) return best.name;
-  return 'Perairan Teluk Festival';
+  const { id, mask } = classifyOrganicIsland(x, z);
+  if (mask <= 0.42) return Math.hypot(x, z) < 168 ? 'Kanal Kota Festival' : 'Perairan Teluk Festival';
+  const match = ISLANDS.find(i => i.id === id);
+  return match ? match.name : 'Kota Kanal Nusantara';
 }
 
 export function sampleIslandGround(x, z) {
@@ -470,16 +485,16 @@ export function sampleIslandGround(x, z) {
     }
   }
 
-  // Southeast Harbor Wooden Pier extending toward Phinisi Ship
-  if (x >= 122.0 && x <= 146.0 && z >= 196.0 && z <= 204.0) {
-    return { walkable: true, height: 1.68, zone: { id: 'pier', name: 'Dermaga Kapal Phinisi' } };
+  // Southern Harbor Wooden Pier extending cleanly toward Phinisi Ship
+  if (Math.abs(x) <= 4.2 && z >= 136.0 && z <= 162.0) {
+    return { walkable: true, height: 1.66, zone: { id: 'pier', name: 'Dermaga Kapal Phinisi' } };
   }
 
   const h = sampleTerrainHeight(x, z);
   if (h >= 0.12) {
     return { walkable: true, height: h, zone: { id: 'terrain', name: resolveZoneName(x, z) } };
   }
-  return { walkable: false, height: h, zone: { id: 'ocean', name: 'Perairan Teluk Festival' } };
+  return { walkable: false, height: h, zone: { id: 'ocean', name: 'Kanal Kota Festival' } };
 }
 
 const OVERCAST_SKY_VERT = /* glsl */`
@@ -527,86 +542,108 @@ const OVERCAST_SKY_FRAG = /* glsl */`
   float sFbm(vec2 p) {
     float v = 0.0;
     float a = 0.52;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 5; i++) {
       v += a * sNoise(p);
-      p = p * 2.05 + vec2(13.7, 29.3);
+      p = p * 2.08 + vec2(13.7, 29.3);
       a *= 0.48;
     }
     return v;
   }
 
+  float sBillow(vec2 p) {
+    float n = sFbm(p);
+    return smoothstep(0.28, 0.86, n * 0.82 + (1.0 - abs(sNoise(p * 2.4) * 2.0 - 1.0)) * 0.24);
+  }
+
   void main() {
     vec3 d = normalize(vDir);
-    float ny = clamp((d.y + 0.08) / 1.08, 0.0, 1.0);
-    vec3 baseSky = ny < 0.36
-      ? mix(uHorizon, uMid, smoothstep(0.0, 0.36, ny))
-      : mix(uMid, uZenith, smoothstep(0.36, 1.0, ny));
+    float ny = clamp((d.y + 0.06) / 1.06, 0.0, 1.0);
+    // Luminous painterly vertical gradient (Sky: Children of the Light feel)
+    vec3 baseSky = ny < 0.34
+      ? mix(uHorizon, uMid, pow(smoothstep(0.0, 0.34, ny), 0.82))
+      : mix(uMid, uZenith, pow(smoothstep(0.34, 1.0, ny), 0.92));
 
     vec3 sunDir = normalize(uSunDir);
     float sd = max(dot(d, sunDir), 0.0);
     float isMoon = smoothstep(0.68, 0.88, uNight);
 
-    // Horizon atmospheric haze and solar/lunar forward scatter
-    float haloWide = pow(sd, 5.0) * uSunGlow;
-    float haloTight = pow(sd, 34.0) * uSunGlow;
-    baseSky += uSunColor * (haloWide * (0.34 - 0.16 * isMoon) + haloTight * (0.55 - 0.25 * isMoon));
+    // Wide atmospheric Mie scattering bloom + delicate diagonal god-ray fan
+    float haloWide = pow(sd, 3.2) * uSunGlow;
+    float haloMid = pow(sd, 12.0) * uSunGlow;
+    float haloTight = pow(sd, 64.0) * uSunGlow;
+    float rayAng = atan(d.y - sunDir.y, dot(d - sunDir, normalize(cross(vec3(0.0, 1.0, 0.0), sunDir))));
+    float rays = pow(max(0.0, sin(rayAng * 6.0 + uTime * 0.06) * 0.5 + 0.5), 4.0) * pow(sd, 4.5) * (1.0 - isMoon);
+    baseSky += uSunColor * (haloWide * (0.28 - 0.14 * isMoon) + haloMid * (0.34 - 0.16 * isMoon) + haloTight * (0.62 - 0.28 * isMoon) + rays * 0.18);
 
-    // Subtle Milky Way dust band across night sky (drawn behind clouds)
+    // Luminous Milky Way dust band + flowing teal-violet aurora ribbon at night
     if (uStarOpacity > 0.05 && d.y > -0.02) {
       float mwCoord = dot(d, normalize(vec3(0.45, 0.65, 0.61)));
-      float mwBand = exp(-mwCoord * mwCoord * 11.0);
-      float mwTex = sFbm(vec2(atan(d.z, d.x) * 2.6, d.y * 4.4 + 1.7));
-      float mwMask = mwBand * smoothstep(0.30, 0.78, mwTex) * smoothstep(0.0, 0.28, d.y) * uStarOpacity;
-      baseSky += vec3(0.11, 0.20, 0.30) * mwMask * 0.9;
+      float mwBand = exp(-mwCoord * mwCoord * 10.0);
+      float mwTex = sFbm(vec2(d.x * 2.2 + d.z * 1.4, d.y * 4.2 + d.z * 0.8 + 1.7));
+      float mwMask = mwBand * smoothstep(0.32, 0.78, mwTex) * smoothstep(0.0, 0.26, d.y) * uStarOpacity;
+      baseSky += vec3(0.18, 0.30, 0.52) * mwMask * 0.95;
+
+      float auWave = sin(d.x * 3.1 + d.z * 2.3 + uTime * 0.18) * 0.075 + cos(d.x * 2.4 - d.z * 4.2 - uTime * 0.11) * 0.04;
+      float auBand = exp(-pow((d.y - 0.34 - auWave) * 7.2, 2.0));
+      float auCurtain = smoothstep(0.32, 0.85, sFbm(vec2(d.x * 2.8 - d.z * 2.2 + uTime * 0.05, d.y * 3.5 + d.z * 1.1)));
+      vec3 auCol = mix(vec3(0.24, 0.82, 0.74), vec3(0.56, 0.44, 0.92), smoothstep(0.24, 0.50, d.y));
+      baseSky += auCol * auBand * auCurtain * uStarOpacity * 0.42;
     }
 
-    // Crisp sun disc or sculpted crescent moon with lunar surface shading
-    float discSun = smoothstep(cos(uSunDisc), cos(uSunDisc * 0.68), sd);
+    // Radiant pearl sun disc OR clean carved silver crescent moon (no muddy grey spot)
+    float discSun = smoothstep(cos(uSunDisc * 1.15), cos(uSunDisc * 0.52), sd);
     vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), sunDir));
     vec3 upV = normalize(cross(sunDir, right));
-    vec2 mUv = vec2(dot(d - sunDir, right), dot(d - sunDir, upV)) / max(0.001, uSunDisc);
-    float mR = length(mUv);
-    float moonMask = smoothstep(1.04, 0.88, mR) * step(0.0, dot(d, sunDir));
-    float crater = sFbm(mUv * 2.6 + vec2(1.4, -0.8));
-    float crescent = smoothstep(-0.30, 0.42, length(mUv - vec2(0.44, 0.20)) - 0.62);
-    vec3 moonCol = mix(vec3(0.62, 0.74, 0.89), vec3(0.96, 0.98, 1.0), crater * 0.48 + 0.52);
-    moonCol *= mix(0.28, 1.18, crescent);
+    vec2 mUv = vec2(dot(d - sunDir, right), dot(d - sunDir, upV)) / max(0.001, uSunDisc * 1.12);
+    float outerMoon = smoothstep(1.02, 0.90, length(mUv)) * step(0.0, dot(d, sunDir));
+    float innerCut = smoothstep(0.76, 0.88, length(mUv - vec2(0.46, 0.24)));
+    float crescentMask = outerMoon * innerCut;
+    float moonHalo = pow(sd, 18.0) * 0.52 + pow(sd, 5.0) * 0.16;
+    baseSky += vec3(0.68, 0.84, 1.0) * moonHalo * isMoon;
     baseSky += uSunColor * discSun * uSunStrength * (1.0 - isMoon);
-    baseSky = mix(baseSky, moonCol, moonMask * isMoon * uSunStrength);
+    vec3 moonLit = mix(vec3(0.84, 0.92, 1.0), vec3(1.0, 0.99, 0.95), smoothstep(0.0, 0.8, 1.0 - length(mUv - vec2(-0.35, -0.2))));
+    baseSky = mix(baseSky, moonLit, crescentMask * isMoon * uSunStrength);
 
-    // High wispy cirrus streaks + domain-warped billowing cumulus with silver lining
-    if (d.y > -0.04) {
-      float horizonFade = smoothstep(-0.02, 0.11, d.y);
-      vec2 ciProj = d.xz / (max(d.y, 0.08) + 0.28);
-      float cirrus = sFbm(vec2(ciProj.x * 0.72 + uTime * 0.009, ciProj.y * 2.45 - uTime * 0.004));
-      float cirrusMask = smoothstep(0.50, 0.84, cirrus) * (1.0 - smoothstep(0.65, 1.0, ny)) * horizonFade;
-      vec3 cirrusCol = mix(uMid, uCloudLight, 0.76) + uSunColor * pow(sd, 3.5) * 0.30;
-      baseSky = mix(baseSky, cirrusCol, cirrusMask * (0.28 + 0.18 * (1.0 - isMoon)));
+    // Sculpted sunlit cumulus banks + high wispy cirrus + luminous cloud sea horizon
+    if (d.y > -0.05) {
+      float horizonFade = smoothstep(-0.02, 0.09, d.y);
+      vec2 ciProj = d.xz / (max(d.y, 0.10) + 0.30);
+      float cirrus = sFbm(vec2(ciProj.x * 0.65 + uTime * 0.008, ciProj.y * 2.2 - uTime * 0.004));
+      float cirrusMask = smoothstep(0.54, 0.88, cirrus) * (1.0 - smoothstep(0.58, 1.0, ny)) * horizonFade;
+      vec3 cirrusCol = mix(uMid, uCloudLight, 0.86) + uSunColor * pow(sd, 3.0) * 0.35;
+      baseSky = mix(baseSky, cirrusCol, cirrusMask * (0.28 + 0.16 * (1.0 - isMoon)));
 
-      vec2 proj = d.xz / (max(d.y, 0.05) + 0.16);
-      vec2 drift = vec2(uTime * 0.015, uTime * 0.008);
+      // Crisp billowy cumulus clouds with clear blue sky openings
+      vec2 proj = d.xz / (max(d.y, 0.08) + 0.22);
+      vec2 drift = vec2(uTime * 0.012, uTime * 0.006);
       vec2 warp = vec2(
-        sFbm(proj * 0.9 + drift * 0.6),
-        sFbm(proj * 0.9 + vec2(5.2, 1.3) - drift * 0.5)
-      ) * 0.22;
-      float c1 = sFbm(proj * 1.15 + warp + drift);
-      float c2 = sFbm(proj * 2.35 - drift * 1.2 + vec2(4.2, 7.1));
-      float density = c1 * 0.64 + c2 * 0.44;
-      vec2 sunStep = normalize(sunDir.xz + vec2(0.0001)) * 0.15;
-      float dTowardSun = sFbm((proj + sunStep) * 1.15 + warp + drift) * 0.64 + c2 * 0.44;
-      float edgeLight = clamp((density - dTowardSun) * 2.9 + 0.52, 0.0, 1.0);
-      float cloudCover = smoothstep(0.20, 0.64, density);
-      vec3 cloudCol = mix(uCloudDark, uCloudLight, smoothstep(0.16, 0.86, edgeLight * 0.66 + (1.0 - ny) * 0.34));
-      float silverRim = pow(sd, 4.0) * (1.0 - smoothstep(0.54, 0.92, density)) * 0.78;
-      cloudCol += uSunColor * silverRim * (0.55 + 0.45 * uSunGlow);
-      float cloudAlpha = clamp(cloudCover * uCloudOpacity * horizonFade, 0.0, 0.92);
+        sFbm(proj * 0.65 + drift * 0.5),
+        sFbm(proj * 0.65 + vec2(5.2, 1.3) - drift * 0.4)
+      ) * 0.26;
+      float density = sBillow(proj * 0.92 + warp + drift);
+      vec2 sunStep = normalize(sunDir.xz + vec2(0.0001)) * 0.18;
+      float dTowardSun = sBillow((proj + sunStep) * 0.92 + warp + drift);
+      float litTop = clamp((density - dTowardSun) * 3.4 + 0.58, 0.0, 1.0);
+      float puffMask = smoothstep(0.42, 0.72, density);
+      vec3 shadeCol = mix(uCloudDark, uMid, 0.22);
+      vec3 cloudCol = mix(shadeCol, uCloudLight, smoothstep(0.18, 0.88, litTop * 0.78 + (1.0 - ny) * 0.22));
+      float silverRim = pow(sd, 3.2) * (1.0 - smoothstep(0.55, 0.95, density)) * 0.95;
+      cloudCol += uSunColor * silverRim * (0.48 + 0.42 * uSunGlow);
+      float cloudAlpha = clamp(puffMask * uCloudOpacity * horizonFade, 0.0, 0.94);
       baseSky = mix(baseSky, cloudCol, cloudAlpha);
+
+      // Dreamy glowing horizon cloud sea wrapping behind the volcano silhouette
+      float seaBand = smoothstep(0.28, 0.03, d.y) * smoothstep(-0.04, 0.04, d.y);
+      float seaTex = sFbm(vec2(d.x * 2.6 + d.z * 1.7 + uTime * 0.008, d.y * 8.0 + d.z * 0.9 + 1.1));
+      float seaMask = seaBand * smoothstep(0.32, 0.78, seaTex + 0.18) * (0.62 - 0.22 * isMoon);
+      vec3 seaCol = mix(uHorizon, uCloudLight, 0.65) + uSunColor * pow(sd, 2.5) * 0.35 * (1.0 - isMoon);
+      baseSky = mix(baseSky, seaCol, seaMask);
     }
 
-    // Soft glowing horizon mist band tying ocean seamlessly to sky
-    float hGlow = pow(1.0 - clamp(abs(d.y), 0.0, 1.0), 5.2);
-    vec3 mistCol = mix(uHorizon, uSunColor, pow(sd, 2.2) * (0.42 * (1.0 - isMoon) + 0.10 * isMoon));
-    baseSky = mix(baseSky, mistCol, hGlow * 0.54);
+    // Soft glowing horizon mist blending ocean seamlessly into sky
+    float hGlow = pow(1.0 - clamp(abs(d.y), 0.0, 1.0), 4.6);
+    vec3 mistCol = mix(uHorizon, uSunColor, pow(sd, 2.0) * (0.46 * (1.0 - isMoon) + 0.14 * isMoon));
+    baseSky = mix(baseSky, mistCol, hGlow * 0.48);
 
     gl_FragColor = vec4(baseSky, 1.0);
   }
@@ -817,8 +854,12 @@ function buildTerrainHeightMapTexture() {
 
 const OCEAN_VERTEX_SHADER = /* glsl */`
   uniform float uTime;
+  uniform float uWaterY;
+  uniform mat4 uTextureMatrix;
   uniform sampler2D uHeightMap;
   varying vec3 vWorldPos;
+  varying vec3 vGerstnerNormal;
+  varying vec4 vReflCoord;
   varying float vWaveHeight;
   varying float vFogDepth;
 
@@ -828,21 +869,40 @@ const OCEAN_VERTEX_SHADER = /* glsl */`
     return texture2D(uHeightMap, uv).r * 10.0 - 3.0;
   }
 
+  vec3 gerstnerWave(vec2 xz, vec2 dir, float wavelength, float steepness, float speed, float t, inout vec3 tangent, inout vec3 binormal) {
+    float k = 6.2831853 / wavelength;
+    vec2 d = normalize(dir);
+    float f = k * (dot(d, xz) - speed * t);
+    float a = steepness / k;
+    float sf = sin(f);
+    float cf = cos(f);
+    tangent += vec3(-d.x * d.x * steepness * sf, d.x * steepness * cf, -d.x * d.y * steepness * sf);
+    binormal += vec3(-d.x * d.y * steepness * sf, d.y * steepness * cf, -d.y * d.y * steepness * sf);
+    return vec3(d.x * a * cf, a * sf, d.y * a * cf);
+  }
+
   void main() {
     vec4 wp = modelMatrix * vec4(position, 1.0);
     float terrainH = sampleTerrainH(wp.xz);
     float depth = max(0.0, wp.y - terrainH);
-    float calm = smoothstep(0.0, 1.4, depth);
+    float outerCalm = 1.0 - smoothstep(176.0, 193.0, length(wp.xz));
+    float calm = mix(0.08, 1.0, smoothstep(0.0, 2.6, depth)) * outerCalm;
 
-    float w1 = sin(wp.x * 0.085 + wp.z * 0.042 + uTime * 1.35) * 0.14;
-    float w2 = cos(wp.z * 0.078 - wp.x * 0.055 + uTime * 1.05) * 0.11;
-    float w3 = sin((wp.x + wp.z) * 0.16 - uTime * 2.15) * 0.05;
-    float w4 = cos((wp.x - wp.z) * 0.24 + uTime * 2.6) * 0.025;
-    float wave = (w1 + w2 + w3 + w4) * mix(0.22, 1.0, calm);
+    vec3 tangent = vec3(1.0, 0.0, 0.0);
+    vec3 binormal = vec3(0.0, 0.0, 1.0);
+    vec3 disp = vec3(0.0);
+    disp += gerstnerWave(wp.xz, vec2(0.86, 0.50), 54.0, 0.016, 4.1, uTime, tangent, binormal);
+    disp += gerstnerWave(wp.xz, vec2(-0.48, 0.88), 38.0, 0.014, 3.2, uTime, tangent, binormal);
+    disp += gerstnerWave(wp.xz, vec2(0.24, -0.97), 26.0, 0.010, 2.5, uTime, tangent, binormal);
+    disp *= calm;
 
-    wp.y += wave;
+    vec3 geoN = normalize(cross(binormal, tangent));
+    vGerstnerNormal = normalize(mix(vec3(0.0, 1.0, 0.0), geoN, calm));
+
+    vReflCoord = uTextureMatrix * vec4(wp.x, uWaterY, wp.z, 1.0);
+    wp.xyz += disp;
     vWorldPos = wp.xyz;
-    vWaveHeight = wave;
+    vWaveHeight = disp.y;
     vec4 mvPos = viewMatrix * wp;
     vFogDepth = -mvPos.z;
     gl_Position = projectionMatrix * mvPos;
@@ -852,6 +912,9 @@ const OCEAN_VERTEX_SHADER = /* glsl */`
 const OCEAN_FRAGMENT_SHADER = /* glsl */`
   uniform float uTime;
   uniform sampler2D uHeightMap;
+  uniform sampler2D uNormalMap;
+  uniform sampler2D uReflectionTex;
+  uniform float uHasRefl;
   uniform vec3 uShallowColor;
   uniform vec3 uMidColor;
   uniform vec3 uDeepColor;
@@ -864,6 +927,8 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */`
   uniform float uNight;
 
   varying vec3 vWorldPos;
+  varying vec3 vGerstnerNormal;
+  varying vec4 vReflCoord;
   varying float vWaveHeight;
   varying float vFogDepth;
 
@@ -871,6 +936,11 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */`
     p = fract(p * vec2(123.34, 456.21));
     p += dot(p, p + 45.32);
     return fract(p.x * p.y);
+  }
+
+  vec2 hash22(vec2 p) {
+    p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+    return fract(sin(p) * 43758.5453);
   }
 
   float vnoise(vec2 p) {
@@ -884,119 +954,254 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */`
     );
   }
 
+  float fbm2(vec2 p) {
+    return vnoise(p) * 0.62 + vnoise(p * 2.13 + vec2(3.7, -1.9)) * 0.38;
+  }
+
+  float voronoiCaustic(vec2 p, float t) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    float d1 = 8.0;
+    float d2 = 8.0;
+    for (int y = -1; y <= 1; y++) {
+      for (int x = -1; x <= 1; x++) {
+        vec2 g = vec2(float(x), float(y));
+        vec2 o = hash22(i + g);
+        o = 0.5 + 0.44 * sin(t * 1.15 + 6.28318 * o);
+        vec2 r = g + o - f;
+        float d = dot(r, r);
+        if (d < d1) { d2 = d1; d1 = d; }
+        else if (d < d2) { d2 = d; }
+      }
+    }
+    float edge = clamp(sqrt(d2) - sqrt(d1), 0.0, 1.0);
+    return pow(1.0 - smoothstep(0.0, 0.32, edge), 2.1);
+  }
+
   float sampleTerrainH(vec2 xz) {
     vec2 uv = (xz + 420.0) / 840.0;
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return -2.6;
     return texture2D(uHeightMap, uv).r * 10.0 - 3.0;
   }
 
-  // Fast analytical 5-wave normal derivatives (crisp liquid ripples at 60 FPS everywhere)
-  vec3 computeWaveNormal(vec2 p, float t, float strength) {
-    vec2 d = vec2(0.0);
-    float a1 = p.x * 0.42 + p.y * 0.28 + t * 1.9;
-    d += vec2(0.42, 0.28) * cos(a1) * 0.22;
-    float a2 = p.x * 0.31 - p.y * 0.48 - t * 1.55;
-    d += vec2(0.31, -0.48) * cos(a2) * 0.20;
-    float a3 = p.x * 0.78 + p.y * 0.62 - t * 2.4;
-    d += vec2(0.78, 0.62) * cos(a3) * 0.11;
-    float a4 = -p.x * 1.15 + p.y * 0.92 + t * 2.9;
-    d += vec2(-1.15, 0.92) * cos(a4) * 0.065;
-    float a5 = p.x * 1.85 - p.y * 1.55 - t * 3.4;
-    d += vec2(1.85, -1.55) * cos(a5) * 0.035;
-    return normalize(vec3(-d.x * strength, 1.0, -d.y * strength));
+  // Tri-layer rotated tiling normal map (Three.js MIT waternormals.png) — zero striping or grid repetition
+  vec3 sampleWaterNormal(vec2 p, float t) {
+    vec2 n1 = texture2D(uNormalMap, p * 0.026 + vec2(t * 0.018, t * 0.012)).rg * 2.0 - 1.0;
+    mat2 rot1 = mat2(0.7986, -0.6018, 0.6018, 0.7986);
+    vec2 n2 = texture2D(uNormalMap, (rot1 * p) * 0.049 + vec2(-t * 0.014, t * 0.022)).rg * 2.0 - 1.0;
+    mat2 rot2 = mat2(0.9205, 0.3907, -0.3907, 0.9205);
+    vec2 n3 = texture2D(uNormalMap, (rot2 * p) * 0.112 + vec2(t * 0.028, -t * 0.019)).rg * 2.0 - 1.0;
+    return vec3(
+      n1.x * 0.50 + n2.x * 0.34 + n3.x * 0.22,
+      n1.y * 0.50 + n2.y * 0.34 + n3.y * 0.22,
+      1.0
+    );
   }
 
   void main() {
     vec2 xz = vWorldPos.xz;
+    float worldR = length(xz);
+    if (worldR > 218.0) discard;
     float terrainH = sampleTerrainH(xz);
     float depth = max(0.0, vWorldPos.y - terrainH);
 
-    float distFade = 1.0 - smoothstep(45.0, 320.0, vFogDepth);
-    vec3 N = computeWaveNormal(xz, uTime, mix(0.14, 0.48, distFade));
+    float distFade = 1.0 - smoothstep(42.0, 310.0, vFogDepth);
+    float normStrength = mix(0.18, 0.58, distFade);
+    vec3 tn = sampleWaterNormal(xz, uTime);
+    vec3 N = normalize(vec3(
+      vGerstnerNormal.x * 0.65 + tn.x * normStrength,
+      max(0.28, vGerstnerNormal.y),
+      vGerstnerNormal.z * 0.65 + tn.y * normStrength
+    ));
 
     vec3 V = normalize(cameraPosition - vWorldPos);
     vec3 L = normalize(uSunDir);
     vec3 H = normalize(L + V);
 
-    // Realistic depth absorption (crystal turquoise shallows -> azure mid -> deep sapphire ocean)
-    float tMid = smoothstep(0.06, 1.75, depth);
-    float tDeep = smoothstep(1.35, 3.3, depth);
-    vec3 waterCol = mix(uShallowColor, uMidColor, tMid);
-    waterCol = mix(waterCol, uDeepColor, tDeep);
+    // Beer-Lambert optical absorption (bright crystal turquoise shallows -> rich teal -> deep marine blue)
+    vec3 absorb = exp(-depth * vec3(0.72, 0.28, 0.15));
+    vec3 waterCol = mix(uDeepColor, uMidColor, clamp(absorb.g, 0.0, 1.0));
+    waterCol = mix(waterCol, uShallowColor, clamp(absorb.r * 0.95, 0.0, 1.0));
 
-    // Sunlit underwater caustics only in shallow sandy coves
-    if (depth < 2.3) {
-      float cA = sin(xz.x * 1.5 + uTime * 1.6 + cos(xz.y * 1.3 - uTime * 1.2));
-      float cB = cos(xz.y * 1.7 - uTime * 1.4 + sin(xz.x * 1.4 + uTime * 1.1));
-      float caustic = pow(clamp(0.5 + 0.5 * cA * cB, 0.0, 1.0), 4.0);
-      float shallowMask = (1.0 - smoothstep(0.15, 2.2, depth)) * (1.0 - uNight * 0.65);
-      waterCol += uSunColor * caustic * shallowMask * 0.30;
+    // Domain-warped fine chromatic Voronoi caustics across shallow sandy island coves
+    if (depth < 3.1) {
+      vec2 baseUv = xz * 0.82 + N.xz * 0.18;
+      vec2 warp = vec2(
+        vnoise(baseUv * 1.1 + vec2(uTime * 0.22, -uTime * 0.18)),
+        vnoise(baseUv * 1.1 + vec2(4.3 - uTime * 0.16, 1.7 + uTime * 0.21))
+      ) - 0.5;
+      vec2 cUv = baseUv + warp * 0.62;
+      float cR = voronoiCaustic(cUv + vec2(0.028, 0.0), uTime);
+      float cG = voronoiCaustic(cUv, uTime + 0.09);
+      float cB = voronoiCaustic(cUv - vec2(0.028, 0.018), uTime + 0.18);
+      float cFine = voronoiCaustic(cUv * 1.7 + vec2(2.1, -1.4), uTime * 1.15);
+      vec3 caustic = mix(vec3(cR, cG, cB), vec3(cFine), 0.35);
+      float shallowMask = (1.0 - smoothstep(0.10, 2.95, depth)) * (1.0 - uNight * 0.64);
+      waterCol += caustic * uSunColor * shallowMask * 0.24;
     }
 
-    // Diffuse lighting & warm subsurface turquoise glow on wave crests
+    // Subsurface turquoise glow through sunlit wave peaks + directional diffuse
     float NdotL = max(dot(N, L), 0.0);
-    float sss = pow(clamp(dot(V, -L + N * 0.45), 0.0, 1.0), 3.0) * smoothstep(-0.08, 0.2, vWaveHeight);
-    waterCol *= (0.70 + 0.40 * NdotL);
-    waterCol += uShallowColor * sss * (0.28 * (1.0 - uNight * 0.6));
+    float sss = pow(clamp(dot(V, -L + N * 0.42), 0.0, 1.0), 3.0) * smoothstep(-0.04, 0.18, vWaveHeight + length(tn.xy) * 0.12);
+    waterCol *= (0.76 + 0.36 * NdotL);
+    waterCol += uShallowColor * sss * (0.34 * (1.0 - uNight * 0.62));
 
-    // Physical Schlick Fresnel sky reflection
+    // Physical Schlick Fresnel reflection combining real-time planar mirror + sky gradient fallback
     float NdotV = max(dot(N, V), 0.0);
-    float fresnel = 0.04 + 0.96 * pow(1.0 - NdotV, 4.2);
+    float fresnel = 0.035 + 0.965 * pow(1.0 - NdotV, 4.2);
     vec3 R = reflect(-V, N);
-    vec3 skyRefl = mix(uSkyHorizon, uSkyZenith, smoothstep(0.0, 0.55, max(R.y, 0.0)));
-    vec3 col = mix(waterCol, skyRefl, clamp(fresnel * 0.78, 0.0, 0.84));
+    vec3 skyRefl = mix(uSkyHorizon, uSkyZenith, smoothstep(0.0, 0.50, max(R.y, 0.0)));
+    vec3 reflCol = skyRefl;
+    if (uHasRefl > 0.5 && vReflCoord.w > 0.001) {
+      vec2 projUV = vReflCoord.xy / vReflCoord.w;
+      float distort = mix(0.032, 0.010, clamp(vFogDepth / 240.0, 0.0, 1.0));
+      vec2 reflUV = projUV + N.xz * distort;
+      vec2 edge = smoothstep(0.0, 0.06, reflUV) * (1.0 - smoothstep(0.94, 1.0, reflUV));
+      float reflMask = clamp(edge.x * edge.y, 0.0, 1.0);
+      vec3 planar = texture2D(uReflectionTex, clamp(reflUV, vec2(0.003), vec2(0.997))).rgb;
+      reflCol = mix(skyRefl, planar * 1.02, reflMask * 0.88);
+    }
+    vec3 col = mix(waterCol, reflCol, clamp(fresnel * 0.84 + 0.06, 0.0, 0.88));
 
-    // Dual-lobe sun / moon specular glitter sparkle path
+    // Dual-lobe sun / moon specular glitter path aligned with live sky direction
     float NdotH = max(dot(N, H), 0.0);
-    float specBroad = pow(NdotH, 32.0) * 0.24;
-    float specSparkle = pow(NdotH, 220.0) * (1.35 - uNight * 0.45);
+    float specBroad = pow(NdotH, 42.0) * 0.24;
+    float specSparkle = pow(NdotH, 290.0) * (1.65 - uNight * 0.50);
     col += uSunColor * (specBroad + specSparkle);
 
-    // Organic animated shoreline surf foam + delicate open-wave whitecaps
+    // Organic domain-warped shoreline surf foam + crisp contact lapping ring + crest whitecaps
     float foamAmt = 0.0;
-    if (depth < 1.55) {
-      float foamNoise = vnoise(xz * 0.52 + vec2(uTime * 0.24, -uTime * 0.20));
-      float edgeMask = 1.0 - smoothstep(0.02, 1.45, depth);
-      float waveBand = sin(depth * 12.0 - uTime * 2.5 + foamNoise * 4.2);
-      float shoreFoam = smoothstep(0.30, 0.85, waveBand) * edgeMask * smoothstep(0.22, 0.72, foamNoise + 0.24);
-      float waterLineFoam = (1.0 - smoothstep(0.0, 0.36, depth)) * smoothstep(0.25, 0.62, foamNoise + 0.18);
-      foamAmt = max(shoreFoam * 0.90, waterLineFoam * 0.94);
+    if (depth < 1.65) {
+      float fBase = fbm2(xz * 0.48 + vec2(uTime * 0.16, -uTime * 0.14));
+      float fFine = vnoise(xz * 1.65 - vec2(uTime * 0.22, uTime * 0.18));
+      float edgeMask = 1.0 - smoothstep(0.02, 1.55, depth);
+      float lap = sin(depth * 10.5 - uTime * 1.9 + fBase * 5.6);
+      float shoreFoam = smoothstep(0.32, 0.84, lap) * edgeMask * smoothstep(0.20, 0.72, fBase * 0.7 + fFine * 0.38);
+      float contactFoam = (1.0 - smoothstep(0.0, 0.38, depth)) * smoothstep(0.14, 0.58, fBase * 0.55 + fFine * 0.55);
+      foamAmt = max(shoreFoam * 0.86, contactFoam * 0.94);
     }
-    float whitecap = smoothstep(0.20, 0.31, vWaveHeight) * 0.24 * distFade;
-    foamAmt = clamp(foamAmt + whitecap, 0.0, 0.94);
-    vec3 foamColor = mix(vec3(0.95, 0.99, 1.0), uSkyHorizon, 0.18 + uNight * 0.42);
+    float whitecap = smoothstep(0.14, 0.26, vWaveHeight + length(tn.xy) * 0.06) * 0.20 * distFade;
+    foamAmt = clamp(foamAmt + whitecap, 0.0, 0.92);
+    vec3 foamColor = mix(vec3(0.96, 0.99, 1.0), uSkyHorizon, 0.16 + uNight * 0.42);
     col = mix(col, foamColor, foamAmt);
 
     // Exponential distance fog matching scene.fog
     float fogFactor = 1.0 - exp(-pow(vFogDepth * uFogDensity, 2.0));
     col = mix(col, uFogColor, clamp(fogFactor, 0.0, 1.0));
 
-    // Crystal-clear shallow transparency revealing sandy seabed beneath
-    float alpha = mix(0.22, 0.95, smoothstep(0.0, 1.65, depth));
-    alpha = max(alpha, foamAmt * 0.92);
+    // Crystal-clear shallow transparency revealing sandy seabed beneath + tight circular blend into 2D outer horizon ring
+    float alpha = mix(0.28, 0.96, smoothstep(0.0, 1.55, depth));
+    alpha = max(alpha, foamAmt * 0.90);
+    alpha *= (1.0 - smoothstep(195.0, 215.0, worldR));
     gl_FragColor = vec4(col, alpha);
   }
 `;
 
-function createAnimatedOcean(scene, preset) {
+function createFlatNormalFallback() {
+  const data = new Uint8Array([128, 128, 255, 255]);
+  const tex = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function createAnimatedOcean(scene, preset, enableReflection = true, reflectionSkip = [], reflSize = 320) {
+  const waterY = -0.05;
   const heightMapTex = buildTerrainHeightMapTexture();
-  const waterGeo = new THREE.PlaneGeometry(1900, 1900, 96, 96);
+  const fallbackNormalTex = createFlatNormalFallback();
+  let loadedNormalTex = null;
+
+  const reflectionRT = enableReflection
+    ? new THREE.WebGLRenderTarget(reflSize, reflSize, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat,
+      type: THREE.UnsignedByteType,
+      depthBuffer: true,
+    })
+    : null;
+
+  const textureMatrix = new THREE.Matrix4();
+  const reflCamera = new THREE.PerspectiveCamera();
+  const clipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -waterY + 0.06);
+  const _camPos = new THREE.Vector3();
+  const _fwd = new THREE.Vector3();
+  const _up = new THREE.Vector3();
+  const _tgt = new THREE.Vector3();
+  const initSunDir = preset.sunDir
+    ? new THREE.Vector3(preset.sunDir.x, preset.sunDir.y, preset.sunDir.z).normalize()
+    : new THREE.Vector3(36, 62, 34).normalize();
+
+  // Active Gerstner/Voronoi/reflection ocean covers only the playable lagoon + 15-step buffer (75% fewer verts)
+  const waterGeo = new THREE.PlaneGeometry(436, 436, 72, 72);
   waterGeo.rotateX(-Math.PI / 2);
 
   const uniforms = {
     uTime: { value: 0 },
+    uWaterY: { value: waterY },
+    uTextureMatrix: { value: textureMatrix },
     uHeightMap: { value: heightMapTex },
+    uNormalMap: { value: fallbackNormalTex },
+    uReflectionTex: { value: reflectionRT ? reflectionRT.texture : fallbackNormalTex },
+    uHasRefl: { value: 0.0 },
     uShallowColor: { value: new THREE.Color(preset.waterShallow || 0x53d6cf) },
     uMidColor: { value: new THREE.Color(preset.waterMid || 0x1b8bb8) },
     uDeepColor: { value: new THREE.Color(preset.waterDeep || 0x0b4b7a) },
     uSkyHorizon: { value: new THREE.Color(preset.horizon) },
     uSkyZenith: { value: new THREE.Color(preset.zenith) },
     uSunColor: { value: new THREE.Color(preset.sun) },
-    uSunDir: { value: new THREE.Vector3(36, 62, 34).normalize() },
+    uSunDir: { value: initSunDir },
     uFogColor: { value: new THREE.Color(preset.fog) },
     uFogDensity: { value: 0.00145 },
     uNight: { value: preset.night || 0 },
   };
+
+  let loadedOuterOceanTex = null;
+  const outerOceanUniform = { value: fallbackNormalTex };
+  const hasOuterOceanTex = { value: 0.0 };
+
+  const ready = Promise.all([
+    new Promise(resolve => {
+      const loader = new THREE.TextureLoader();
+      loader.load(
+        '/landing/media/minigame/world/waternormals.png',
+        tex => {
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.minFilter = THREE.LinearMipmapLinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          if ('NoColorSpace' in THREE) tex.colorSpace = THREE.NoColorSpace;
+          tex.needsUpdate = true;
+          loadedNormalTex = tex;
+          uniforms.uNormalMap.value = tex;
+          resolve(true);
+        },
+        undefined,
+        () => resolve(false)
+      );
+    }),
+    new Promise(resolve => {
+      const loader = new THREE.TextureLoader();
+      loader.load(
+        '/landing/media/minigame/world/ocean-outer-2d.png',
+        tex => {
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.minFilter = THREE.LinearMipmapLinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.needsUpdate = true;
+          loadedOuterOceanTex = tex;
+          outerOceanUniform.value = tex;
+          hasOuterOceanTex.value = 1.0;
+          resolve(true);
+        },
+        undefined,
+        () => resolve(false)
+      );
+    }),
+  ]).then(res => res.every(Boolean));
 
   const waterMat = new THREE.ShaderMaterial({
     uniforms,
@@ -1007,11 +1212,163 @@ function createAnimatedOcean(scene, preset) {
   });
 
   const waterMesh = new THREE.Mesh(waterGeo, waterMat);
-  waterMesh.position.y = -0.05;
+  waterMesh.name = 'Archipelago_Ocean';
+  waterMesh.position.y = waterY;
   waterMesh.renderOrder = 2;
   scene.add(waterMesh);
 
+  // Ultra-cheap 128-tri 2D painted gouache outer ocean ring beyond 192m buoy boundary (0 waves, 0 normals, 0 reflection)
+  const horizonRingGeo = new THREE.RingGeometry(194, 1180, 64, 1);
+  horizonRingGeo.rotateX(-Math.PI / 2);
+  const horizonRingMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: uniforms.uTime,
+      uOuterMap: outerOceanUniform,
+      uHasOuterMap: hasOuterOceanTex,
+      uDeepColor: uniforms.uDeepColor,
+      uMidColor: uniforms.uMidColor,
+      uSkyHorizon: uniforms.uSkyHorizon,
+      uSunColor: uniforms.uSunColor,
+      uSunDir: uniforms.uSunDir,
+      uFogColor: uniforms.uFogColor,
+      uFogDensity: uniforms.uFogDensity,
+      uNight: uniforms.uNight,
+    },
+    vertexShader: /* glsl */`
+      varying vec3 vWorldPos;
+      varying float vFogDepth;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldPos = wp.xyz;
+        vec4 mv = viewMatrix * wp;
+        vFogDepth = -mv.z;
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: /* glsl */`
+      uniform float uTime;
+      uniform sampler2D uOuterMap;
+      uniform float uHasOuterMap;
+      uniform vec3 uDeepColor;
+      uniform vec3 uMidColor;
+      uniform vec3 uSkyHorizon;
+      uniform vec3 uSunColor;
+      uniform vec3 uSunDir;
+      uniform vec3 uFogColor;
+      uniform float uFogDensity;
+      uniform float uNight;
+      varying vec3 vWorldPos;
+      varying float vFogDepth;
+      void main() {
+        vec2 xz = vWorldPos.xz;
+        float r = length(xz);
+        // Dual rotated slow-drifting 2D painted ocean illusion (seamless across horizon)
+        mat2 rot = mat2(0.82, -0.57, 0.57, 0.82);
+        vec3 baseCol = mix(uDeepColor, uMidColor, 0.35);
+        if (uHasOuterMap > 0.5) {
+          vec3 texA = texture2D(uOuterMap, xz * 0.017 + vec2(uTime * 0.008, uTime * 0.004)).rgb;
+          vec3 texB = texture2D(uOuterMap, (rot * xz) * 0.009 + vec2(-uTime * 0.004, uTime * 0.006)).rgb;
+          vec3 painted = mix(texA, texB, 0.42);
+          // Harmonize painted ocean palette across Pagi, Senja & Malam without washing out wave lines
+          vec3 dayTint = mix(vec3(0.92, 0.98, 1.02), uMidColor * 2.2, 0.25);
+          vec3 moodTint = mix(dayTint, uDeepColor * 1.45 + vec3(0.03, 0.06, 0.14), uNight * 0.82);
+          vec3 warmWash = mix(vec3(1.0), uSunColor * 1.15, clamp((1.0 - uNight) * 0.22, 0.0, 0.28));
+          baseCol = painted * moodTint * warmWash;
+        }
+        // Subtle horizon perspective sheen + sun glint path across distant 2D sea
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        vec3 L = normalize(uSunDir);
+        float glint = pow(max(dot(vec3(0.0, 1.0, 0.0), normalize(L + V)), 0.0), 36.0);
+        baseCol += uSunColor * glint * (0.28 - 0.08 * uNight);
+        float distTone = smoothstep(220.0, 760.0, r);
+        baseCol = mix(baseCol, mix(baseCol, uSkyHorizon, 0.34), distTone * 0.58);
+        // Gentle capped fog so painted 2D waves stay visibly rich right up to the mountain base
+        float fogFactor = 1.0 - exp(-pow(vFogDepth * uFogDensity, 2.0));
+        vec3 col = mix(baseCol, uFogColor, clamp(fogFactor * 0.52, 0.0, 0.56));
+        float alpha = 1.0 - smoothstep(920.0, 1170.0, r);
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+    transparent: true,
+    depthWrite: true,
+  });
+  const horizonOcean = new THREE.Mesh(horizonRingGeo, horizonRingMat);
+  horizonOcean.name = 'Archipelago_OceanHorizon';
+  horizonOcean.position.y = waterY - 0.06;
+  horizonOcean.renderOrder = 1;
+  scene.add(horizonOcean);
+
+  let isRenderingReflection = false;
+  let reflFrame = 0;
+  waterMesh.onBeforeRender = (ren, scn, cam) => {
+    if (!reflectionRT || isRenderingReflection || !cam?.isPerspectiveCamera) return;
+    // Update reflection every other frame after initial frame to halve planar GPU cost
+    if (reflFrame > 0 && (reflFrame++ & 1) === 1) return;
+    if (reflFrame === 0) reflFrame = 1;
+    cam.getWorldPosition(_camPos);
+    if (_camPos.y <= waterY + 0.08) {
+      uniforms.uHasRefl.value = 0.0;
+      return;
+    }
+
+    isRenderingReflection = true;
+    const prevRT = ren.getRenderTarget();
+    const prevShadowAuto = ren.shadowMap.autoUpdate;
+    const prevClips = ren.clippingPlanes;
+    const prevXr = ren.xr?.enabled;
+    const skippedPrev = reflectionSkip.map(obj => obj?.visible);
+
+    try {
+      reflCamera.position.set(_camPos.x, 2 * waterY - _camPos.y, _camPos.z);
+      _fwd.set(0, 0, -1).applyQuaternion(cam.quaternion);
+      _tgt.copy(_camPos).add(_fwd);
+      _tgt.y = 2 * waterY - _tgt.y;
+      _up.set(0, 1, 0).applyQuaternion(cam.quaternion);
+      _up.y = -_up.y;
+      reflCamera.up.copy(_up);
+      reflCamera.lookAt(_tgt);
+      reflCamera.fov = cam.fov;
+      reflCamera.aspect = cam.aspect;
+      reflCamera.near = cam.near;
+      reflCamera.far = cam.far;
+      reflCamera.updateMatrixWorld(true);
+      reflCamera.updateProjectionMatrix();
+
+      textureMatrix.set(
+        0.5, 0.0, 0.0, 0.5,
+        0.0, 0.5, 0.0, 0.5,
+        0.0, 0.0, 0.5, 0.5,
+        0.0, 0.0, 0.0, 1.0
+      );
+      textureMatrix.multiply(reflCamera.projectionMatrix);
+      textureMatrix.multiply(reflCamera.matrixWorldInverse);
+
+      waterMesh.visible = false;
+      horizonOcean.visible = false;
+      reflectionSkip.forEach(obj => { if (obj) obj.visible = false; });
+      ren.shadowMap.autoUpdate = false;
+      ren.clippingPlanes = [clipPlane];
+      if (ren.xr) ren.xr.enabled = false;
+
+      ren.setRenderTarget(reflectionRT);
+      ren.state.buffers.depth.setMask(true);
+      ren.clear();
+      ren.render(scn, reflCamera);
+      uniforms.uHasRefl.value = 1.0;
+    } finally {
+      waterMesh.visible = true;
+      horizonOcean.visible = true;
+      reflectionSkip.forEach((obj, i) => { if (obj) obj.visible = skippedPrev[i]; });
+      ren.shadowMap.autoUpdate = prevShadowAuto;
+      ren.clippingPlanes = prevClips;
+      if (ren.xr && prevXr !== undefined) ren.xr.enabled = prevXr;
+      ren.setRenderTarget(prevRT);
+      isRenderingReflection = false;
+    }
+  };
+
   const tmpC = new THREE.Color();
+  const tmpSun = new THREE.Vector3();
   function update(dt, elapsed, targetSky = preset, blend = 0.1, nightVal = 0) {
     uniforms.uTime.value = elapsed;
     uniforms.uNight.value = nightVal;
@@ -1027,11 +1384,27 @@ function createAnimatedOcean(scene, preset) {
     uniforms.uSkyZenith.value.lerp(tmpC, blend);
     tmpC.setHex(targetSky.sun);
     uniforms.uSunColor.value.lerp(tmpC, blend);
+    if (targetSky.sunDir) {
+      tmpSun.set(targetSky.sunDir.x, targetSky.sunDir.y, targetSky.sunDir.z).normalize();
+      uniforms.uSunDir.value.lerp(tmpSun, blend).normalize();
+    }
     tmpC.setHex(targetSky.fog);
     uniforms.uFogColor.value.lerp(tmpC, blend);
   }
 
-  return { waterMat, waterTex: heightMapTex, update };
+  function dispose() {
+    heightMapTex.dispose();
+    fallbackNormalTex.dispose();
+    loadedNormalTex?.dispose();
+    loadedOuterOceanTex?.dispose();
+    reflectionRT?.dispose();
+    waterGeo.dispose();
+    waterMat.dispose();
+    horizonRingGeo.dispose();
+    horizonRingMat.dispose();
+  }
+
+  return { waterMat, waterTex: heightMapTex, ready, update, dispose };
 }
 
 function computeTerrainColorAt(vx, vy, vz, ny, pal, out) {
@@ -1051,9 +1424,10 @@ function computeTerrainColorAt(vx, vy, vz, ny, pal, out) {
   return out;
 }
 
-function createSculptedTerrainGroup(snowUniform = null) {
+function createSculptedTerrainGroup(snowUniform = null, groundTex = null) {
   const group = new THREE.Group();
-  const geo = new THREE.PlaneGeometry(WORLD_SPAN, WORLD_SPAN, 196, 196);
+  // Higher density (1.9 m/vertex) across the compact canal town keeps shorelines razor-crisp
+  const geo = new THREE.PlaneGeometry(420, 420, 220, 220);
   geo.rotateX(-Math.PI / 2);
   const pos = geo.getAttribute('position');
   for (let i = 0; i < pos.count; i++) pos.setY(i, sampleTerrainHeight(pos.getX(i), pos.getZ(i)));
@@ -1073,21 +1447,26 @@ function createSculptedTerrainGroup(snowUniform = null) {
   }
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   const terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
-  if (snowUniform) enhanceTerrainMaterial(terrainMat, snowUniform);
+  if (snowUniform) enhanceTerrainMaterial(terrainMat, snowUniform, groundTex);
   const terrainMesh = new THREE.Mesh(geo, terrainMat);
   terrainMesh.name = 'Terrain_Archipelago'; terrainMesh.receiveShadow = true; terrainMesh.castShadow = false;
   group.add(terrainMesh);
+  // Compact seafloor apron beneath the active lagoon (2D horizon ring covers beyond 192m)
+  const seabedMat = new THREE.MeshStandardMaterial({ color: 0x205266, roughness: 1.0, metalness: 0.0 });
+  const seabedApron = new THREE.Mesh(new THREE.CircleGeometry(224, 56), seabedMat);
+  seabedApron.rotation.x = -Math.PI / 2;
+  seabedApron.position.y = -2.68;
+  seabedApron.receiveShadow = false;
+  seabedApron.name = 'Terrain_SeabedApron';
+  group.add(seabedApron);
 
+  // Subtle single shoreline foam ring hugging only the central plaza island (no oversized ocean ovals)
   const foamRings = [];
-  for (const isl of ISLANDS) {
-    for (let ringIdx = 0; ringIdx < 2; ringIdx++) {
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0xf4fcff, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
-      const foam = new THREE.Mesh(new THREE.RingGeometry(0.98, 1.025, 64), ringMat);
-      foam.rotation.x = -Math.PI / 2; foam.scale.set(isl.rx, isl.rz, 1); foam.position.set(isl.x, -0.01 + ringIdx * 0.01, isl.z);
-      group.add(foam);
-      foamRings.push({ mesh: foam, mat: ringMat, rx: isl.rx, rz: isl.rz, phase: ringIdx * 0.5 });
-    }
-  }
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xf4fcff, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false });
+  const foam = new THREE.Mesh(new THREE.RingGeometry(0.985, 1.02, 64), ringMat);
+  foam.rotation.x = -Math.PI / 2; foam.scale.set(23.8, 23.8, 1); foam.position.set(0, -0.01, 0);
+  group.add(foam);
+  foamRings.push({ mesh: foam, mat: ringMat, rx: 23.8, rz: 23.8, phase: 0 });
   return { group, foamRings };
 }
 
@@ -1216,6 +1595,28 @@ function createLightPoolDisc(glowTex, radius = 3.8, color = 0xffb357, opacity = 
   disc.rotation.x = -Math.PI / 2;
   disc.renderOrder = 3;
   return disc;
+}
+
+function addWarmHalo(parent, glowEffects, glowTex, x, y, z, {
+  scale = 3.0,
+  color = 0xffbc63,
+  baseSprite = 0.65,
+  poolRadius = 0,
+  poolY = 0.06,
+  basePool = 0.34,
+  phase = 0,
+} = {}) {
+  const sprite = createGlowSprite(glowTex, scale, color, baseSprite * 0.5);
+  sprite.position.set(x, y, z);
+  parent.add(sprite);
+  let pool = null;
+  if (poolRadius > 0) {
+    pool = createLightPoolDisc(glowTex, poolRadius, color, basePool * 0.5);
+    pool.position.set(x, poolY, z);
+    parent.add(pool);
+  }
+  glowEffects?.push({ sprite, pool, baseSprite, basePool, baseScale: scale, phase });
+  return { sprite, pool };
 }
 
 function createHallMaterials(hall, isMain, windowGlowMats, pbr) {
@@ -1752,112 +2153,922 @@ function buildFestivalBridge(parent, colliders, br, windowGlowMats, pbr, glowEff
 }
 
 const VILLAGE_BANNER_SPOTS = [
-  ['banner-red.glb', 18.5, 19.5, Math.PI / 4], ['banner-green.glb', -18.5, 19.5, -Math.PI / 4],
-  ['banner-red.glb', 18.5, 44.5, -Math.PI / 4], ['banner-green.glb', -18.5, 44.5, Math.PI / 4],
-  ['banner-red.glb', 16.5, -2, 0], ['banner-green.glb', -16.5, -2, 0],
-  ['banner-red.glb', 158, -58, -0.5], ['banner-green.glb', -84, -142, 0.4],
-  ['banner-red.glb', -172, 30, 0.5], ['banner-green.glb', 132, 154, -0.4],
+  ['banner-red.glb', 12.5, -12.5, Math.PI / 4], ['banner-green.glb', -12.5, -12.5, -Math.PI / 4],
+  ['banner-red.glb', 12.5, 12.5, -Math.PI / 4], ['banner-green.glb', -12.5, 12.5, Math.PI / 4],
+  ['banner-red.glb', 9.0, -48.0, 0], ['banner-green.glb', -9.0, -48.0, 0],
+  ['banner-red.glb', 48.0, -8.5, Math.PI / 2], ['banner-green.glb', 48.0, 8.5, Math.PI / 2],
+  ['banner-red.glb', -48.0, -8.5, Math.PI / 2], ['banner-green.glb', -48.0, 8.5, Math.PI / 2],
 ];
 const VILLAGE_MARKET_PROPS = [
-  ['cart-high.glb', 42, 30, -0.5, 1.9, 1.1, 0.8], ['cart.glb', -54, 34, 0.4, 1.65, 1.0, 0.75],
-  ['cart-high.glb', 148, 174, -0.3, 1.9, 1.1, 0.8], ['crate.glb', -48, 18, 0.3, 1.1, 0.6, 0.6],
-  ['barrel.glb', -51, 21, 0, 1.05, 0.5, 0.5], ['crate.glb', 150, 188, -0.3, 1.1, 0.6, 0.6],
-  ['barrel.glb', 153, 185, 0, 1.05, 0.5, 0.5],
+  ['cart-high.glb', -74, -13, -0.25, 1.9, 1.1, 0.8], ['cart.glb', -82, 24, 0.35, 1.65, 1.0, 0.75],
+  ['cart-high.glb', -14, 118, -0.3, 1.9, 1.1, 0.8], ['crate.glb', -78, 25, 0.3, 1.1, 0.6, 0.6],
+  ['barrel.glb', -81, 21, 0, 1.05, 0.5, 0.5], ['crate.glb', 14, 118, -0.3, 1.1, 0.6, 0.6],
+  ['barrel.glb', 17, 121, 0, 1.05, 0.5, 0.5],
 ];
-const VILLAGE_TREES = [
-  ['tree-high-round.glb', 36, -34, 7.0, 0xf2a5b6, 0.5], ['tree-high-round.glb', 68, -28, 6.8, 0xf2a5b6, 0.5],
-  ['tree-high.glb', 88, 16, 7.2], ['tree.glb', 82, 54, 6.2], ['tree-high.glb', 52, 86, 6.8],
-  ['tree-high.glb', -36, -36, 7.2], ['tree-high.glb', -76, -12, 7.0], ['tree.glb', -88, 16, 6.4],
-  ['tree-crooked.glb', -72, 68, 6.0], ['tree-high.glb', -34, 86, 6.8], ['tree-high-round.glb', 18, 92, 6.4],
-  ['tree-high-round.glb', -18, 92, 6.4], ['tree-high.glb', 42, -52, 6.8], ['tree-high.glb', -18, -56, 6.8],
-  ['tree-crooked.glb', 98, 42, 6.0], ['tree-crooked.glb', -94, 58, 6.0],
-  ['tree-high-round.glb', 176, -54, 7.2, 0xf2a5b6, 0.58], ['tree-high-round.glb', 238, -76, 7.4, 0xf2a5b6, 0.58],
-  ['tree-high-round.glb', 234, -122, 7.0, 0xf2a5b6, 0.56], ['tree.glb', 182, -132, 6.4, 0xf2a5b6, 0.52],
-  ['tree-high-round.glb', 248, -100, 7.2, 0xf2a5b6, 0.56], ['tree-high-round.glb', 194, -44, 6.6, 0xf2a5b6, 0.54],
-  ['tree-high.glb', -144, -168, 7.2], ['tree-high.glb', -148, -214, 7.4], ['tree.glb', -62, -214, 6.4],
-  ['tree-high.glb', -54, -172, 6.8], ['tree-crooked.glb', -118, -146, 6.0], ['tree-high.glb', -188, -6, 7.0],
-  ['tree.glb', -254, 54, 6.4], ['tree-crooked.glb', -222, 82, 6.2], ['tree-high.glb', -258, -14, 7.2],
-  ['tree-high.glb', -190, 82, 6.6], ['tree-high-round.glb', 196, 152, 6.8], ['tree-high-round.glb', 206, 206, 6.6],
-  ['tree.glb', 142, 224, 6.2], ['tree-high.glb', 184, 224, 6.8],
-];
+let cachedAvenueTreeSlots = null;
+function generateAvenueTreeSlots() {
+  if (cachedAvenueTreeSlots) return cachedAvenueTreeSlots;
+  const slots = [];
+  const fixedClear = [
+    [0, 0, 21.0], [-56, -10, 4.8], [-56, 10, 4.6], [-72, 22, 4.8], [-62, 21, 3.8],
+    [-94, 34, 11.4], [-108, -40, 10.6], [-103.5, -29.5, 3.0], [-112.5, -29.5, 3.0],
+    [0, 52, 5.2], [52, 0, 5.2], [-146, -24, 4.8],
+    [112, -32, 5.2], [38, -110, 5.2], [-126, 36, 5.2],
+    // District secondary buildings (Pagoda, Lighthouse, Pavilions, Cottages, Warehouse)
+    [102, 30, 8.2], [76, 30, 6.8], [82, -34, 7.6],
+    [38, 110, 6.8], [-34, 100, 9.2], [30, 72, 7.4],
+    [36, -86, 7.2], [22, -120, 7.2], [-74, 52, 7.0],
+  ];
+  const tryPush = (file, x, z, h, idx) => {
+    const y = sampleTerrainHeight(x, z);
+    if (y < 1.32) return;
+    if (AVENUE_SPECS.some(o => distToSegment(x, z, o.x1, o.z1, o.x2, o.z2) < o.halfW + 1.8)) return;
+    if (GRAND_HALLS.some(hl => Math.abs(x - hl.x) <= hl.width * 0.5 + 3.2 && Math.abs(z - hl.z) <= hl.depth * 0.5 + 3.6)) return;
+    if (fixedClear.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr)) return;
+    if (LANTERN_COORDS.some(l => Math.hypot(x - l.x, z - l.z) < 3.4)) return;
+    if (slots.some(s => Math.hypot(x - s.x, z - s.z) < 5.0)) return;
+    const scaleVar = 0.90 + ((idx * 37) % 100) / 420;
+    slots.push({ file, x, z, y: y - 0.16, h: h * scaleVar, ry: (idx * 2.39996) % (Math.PI * 2) });
+  };
+  let seedIdx = 0;
+  for (const av of AVENUE_SPECS) {
+    const dx = av.x2 - av.x1;
+    const dz = av.z2 - av.z1;
+    const len = Math.hypot(dx, dz);
+    if (len < 12) continue;
+    const ux = dx / len;
+    const uz = dz / len;
+    const nx = -uz;
+    const nz = ux;
+    for (let d = av.skipA; d <= len - av.skipB; d += av.step) {
+      for (const side of [-1, 1]) {
+        seedIdx += 1;
+        tryPush(av.tree, av.x1 + ux * d + nx * av.offset * side, av.z1 + uz * d + nz * av.offset * side, av.height, seedIdx);
+      }
+    }
+  }
+  // Scenic waterfront canal-bank trees framing the outer moat rim from the central Spawn Island
+  const bankAccents = [
+    ['asia-rain-tree.glb', -18, -48, 8.8], ['asia-rain-tree.glb', 18, -48, 8.8],
+    ['asia-sakura-tree.glb', 48, -16, 8.8], ['asia-sakura-tree.glb', 48, 16, 8.8],
+    ['asia-sakura-tree.glb', 68, -28, 9.0], ['asia-sakura-tree.glb', 68, 28, 9.0],
+    ['asia-coconut-palm.glb', -17, 48, 11.2], ['asia-coconut-palm.glb', 17, 48, 11.2],
+    ['asia-coconut-palm.glb', -32, 92, 11.2], ['asia-coconut-palm.glb', 32, 92, 11.2],
+    ['asia-mango-tree.glb', -48, -20, 8.2], ['asia-mango-tree.glb', -48, 20, 8.2],
+    ['asia-bamboo-clump.glb', -24, -68, 9.0], ['asia-bamboo-clump.glb', -36, -82, 9.2],
+    ['asia-bamboo-clump.glb', 28, -78, 8.8], ['asia-bamboo-clump.glb', 44, -92, 9.0],
+    ['asia-rain-tree.glb', -76, -62, 8.6], ['asia-rain-tree.glb', -126, 20, 8.6],
+    ['asia-sakura-tree.glb', 98, -32, 9.2], ['asia-sakura-tree.glb', 98, 32, 9.2],
+    ['asia-coconut-palm.glb', -22, 128, 11.0], ['asia-coconut-palm.glb', 22, 128, 11.0],
+  ];
+  for (const [f, bx, bz, bh] of bankAccents) {
+    seedIdx += 1;
+    tryPush(f, bx, bz, bh, seedIdx);
+  }
+  // Lush deterministic forest groves populating outer meadows of all 4 organic islands
+  const tryForest = (file, x, z, h, idx) => {
+    const y = sampleTerrainHeight(x, z);
+    if (y < 1.48) return false;
+    if (AVENUE_SPECS.some(o => distToSegment(x, z, o.x1, o.z1, o.x2, o.z2) < o.halfW + 3.4)) return false;
+    if (GRAND_HALLS.some(hl => Math.abs(x - hl.x) <= hl.width * 0.5 + 4.4 && Math.abs(z - hl.z) <= hl.depth * 0.5 + 4.8)) return false;
+    if (fixedClear.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr + 1.2)) return false;
+    if (LANTERN_COORDS.some(l => Math.hypot(x - l.x, z - l.z) < 4.2)) return false;
+    if (SEAT_SPOTS.some(s => Math.hypot(x - s.x, z - s.z) < 3.6)) return false;
+    if (slots.some(s => Math.hypot(x - s.x, z - s.z) < 8.4)) return false;
+    const scaleVar = 0.84 + ((idx * 53) % 100) / 310;
+    slots.push({ file, x, z, y: y - 0.16, h: h * scaleVar, ry: (idx * 2.39996) % (Math.PI * 2) });
+    return true;
+  };
+  let fSeed = 202612;
+  const frand = () => { fSeed = (fSeed * 1664525 + 1013904223) >>> 0; return fSeed / 4294967296; };
+  const groves = [
+    { id: 'north-isle', x0: -94, x1: 72, z0: -146, z1: -50, target: 32, pick: r => (r < 0.56 ? ['asia-bamboo-clump.glb', 9.0] : ['asia-rain-tree.glb', 8.8]) },
+    { id: 'east-isle', x0: 48, x1: 158, z0: -78, z1: 72, target: 34, pick: r => (r < 0.82 ? ['asia-sakura-tree.glb', 8.8] : ['asia-bamboo-clump.glb', 8.2]) },
+    { id: 'south-isle', x0: -74, x1: 74, z0: 48, z1: 148, target: 30, pick: r => (r < 0.78 ? ['asia-coconut-palm.glb', 11.2] : ['asia-mango-tree.glb', 8.0]) },
+    { id: 'west-isle', x0: -176, x1: -48, z0: -80, z1: 76, target: 34, pick: r => (r < 0.52 ? ['asia-mango-tree.glb', 8.2] : ['asia-rain-tree.glb', 8.8]) },
+  ];
+  for (const gr of groves) {
+    let added = 0;
+    for (let i = 0; i < 650 && added < gr.target; i++) {
+      const gx = gr.x0 + frand() * (gr.x1 - gr.x0);
+      const gz = gr.z0 + frand() * (gr.z1 - gr.z0);
+      if (classifyOrganicIsland(gx, gz).id !== gr.id) continue;
+      const [file, baseH] = gr.pick(frand());
+      seedIdx += 1;
+      if (tryForest(file, gx, gz, baseH, seedIdx)) added += 1;
+    }
+  }
+  cachedAvenueTreeSlots = slots;
+  return slots;
+}
+
+function buildSignpostTexture(label) {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 64;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#244137';
+  ctx.fillRect(0, 0, 256, 64);
+  ctx.strokeStyle = '#e5be6b';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(4, 4, 248, 56);
+  ctx.fillStyle = '#f8f0dc';
+  ctx.font = 'bold 23px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, 128, 33);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function buildHubSignposts(g, colliders, pbr) {
+  const postMat = new THREE.MeshStandardMaterial({ color: 0x5c3821, map: pbr.timber.map, bumpMap: pbr.timber.bumpMap, bumpScale: 0.04, roughness: 0.88 });
+  const capMat = new THREE.MeshStandardMaterial({ color: 0xe6b655, roughness: 0.32, metalness: 0.72 });
+  // Place 4 crisp signposts flanking the 4 bridge heads around the central Spawn Island
+  const entries = [
+    { id: 'north', label: 'Balai & Kincir', x: 6.4, z: -16.8 },
+    { id: 'east', label: 'Tanjung Sakura', x: 16.8, z: 6.4 },
+    { id: 'south', label: 'Candi & Dermaga', x: -6.4, z: 16.8 },
+    { id: 'west', label: 'Bazar & Rempah', x: -16.8, z: -6.4 },
+  ];
+  for (const s of entries) {
+    const sy = sampleTerrainHeight(s.x, s.z);
+    const post = new THREE.Group();
+    post.name = `Signpost_${s.id}`;
+    post.position.set(s.x, sy, s.z);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 2.22, 8), postMat);
+    pole.position.y = 1.11;
+    pole.castShadow = true;
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), capMat);
+    cap.position.y = 2.86;
+    const tex = buildSignpostTexture(s.label);
+    const boardMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.65, metalness: 0.05 });
+    const board = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.58, 0.14), [postMat, postMat, postMat, postMat, boardMat, boardMat]);
+    board.position.y = 2.50;
+    board.rotation.y = Math.atan2(-s.x, -s.z);
+    board.castShadow = true;
+    post.add(pole, cap, board);
+    g.add(post);
+    colliders.addCircle(s.x, s.z, 0.34, sy + 2.9);
+  }
+}
+
+function buildAvenueCurbs(g, pbr) {
+  const curbMat = new THREE.MeshStandardMaterial({
+    color: 0xb9af9a,
+    map: pbr.stone.map,
+    bumpMap: pbr.stone.bumpMap,
+    bumpScale: 0.04,
+    roughnessMap: pbr.stone.roughnessMap,
+    roughness: 1.0,
+  });
+  const blockLen = 3.6;
+  const curbW = 0.42;
+  const curbH = 0.38;
+  const blockGeo = applyWorldBoxUvs(new THREE.BoxGeometry(curbW, curbH, blockLen + 0.14), curbW, curbH, blockLen, 1.8);
+  const matrices = [];
+  const dummy = new THREE.Object3D();
+
+  for (const av of AVENUE_SPECS) {
+    const dx = av.x2 - av.x1;
+    const dz = av.z2 - av.z1;
+    const len = Math.hypot(dx, dz);
+    if (len < 10) continue;
+    const ux = dx / len;
+    const uz = dz / len;
+    const nx = -uz;
+    const nz = ux;
+    const ry = Math.atan2(ux, uz);
+    const steps = Math.max(1, Math.floor(len / blockLen));
+    for (let i = 0; i < steps; i++) {
+      const dist = (i + 0.5) * (len / steps);
+      const cx = av.x1 + ux * dist;
+      const cz = av.z1 + uz * dist;
+      if (Math.hypot(cx, cz) < 43.0) continue;
+      for (const side of [-1, 1]) {
+        const px = cx + nx * (av.halfW + 0.18) * side;
+        const pz = cz + nz * (av.halfW + 0.18) * side;
+        const hitsOther = AVENUE_SPECS.some(other => other !== av && distToSegment(px, pz, other.x1, other.z1, other.x2, other.z2) < other.halfW + 0.72);
+        if (hitsOther) continue;
+        const py = sampleTerrainHeight(px, pz);
+        if (py < 1.35) continue;
+        const yNext = sampleTerrainHeight(px + ux * 1.4, pz + uz * 1.4);
+        const yPrev = sampleTerrainHeight(px - ux * 1.4, pz - uz * 1.4);
+        dummy.position.set(px, py - 0.06, pz);
+        dummy.rotation.set(0, ry, 0);
+        dummy.rotateX(-Math.atan2(yNext - yPrev, 2.8));
+        dummy.updateMatrix();
+        matrices.push(dummy.matrix.clone());
+      }
+    }
+  }
+  if (!matrices.length) return;
+  const inst = new THREE.InstancedMesh(blockGeo, curbMat, matrices.length);
+  inst.name = 'Asia3D_AvenueCurbs';
+  matrices.forEach((m, idx) => inst.setMatrixAt(idx, m));
+  inst.instanceMatrix.needsUpdate = true;
+  inst.receiveShadow = true;
+  inst.castShadow = false;
+  g.add(inst);
+}
+
+function buildInstancedAvenueTrees(g, colliders, propPromises) {
+  const slots = generateAvenueTreeSlots();
+  const byFile = new Map();
+  for (const s of slots) {
+    if (!byFile.has(s.file)) byFile.set(s.file, []);
+    byFile.get(s.file).push(s);
+    colliders.addCircle(s.x, s.z, s.file.includes('bamboo') ? 1.1 : 0.62, s.y + s.h);
+  }
+  const treesRoot = new THREE.Group();
+  treesRoot.name = 'Asia3D_AvenueTrees';
+  g.add(treesRoot);
+  const dummy = new THREE.Object3D();
+  const partMat = new THREE.Matrix4();
+  const worldMat = new THREE.Matrix4();
+
+  for (const [file, list] of byFile.entries()) {
+    const p = spawnGlbProp(file, { targetHeight: 1.0, cast: true, receive: true })
+      .then(template => {
+        template.updateMatrixWorld(true);
+        const inv = template.matrixWorld.clone().invert();
+        const parts = [];
+        template.traverse(obj => {
+          if (!obj.isMesh || !obj.geometry || !obj.material) return;
+          const geo = obj.geometry.clone();
+          partMat.multiplyMatrices(inv, obj.matrixWorld);
+          geo.applyMatrix4(partMat);
+          const mat = obj.material.clone();
+          const mName = (mat.name || '').toLowerCase();
+          if (mName.includes('leaf') || mName.includes('sakura')) {
+            mat.alphaTest = 0.42;
+            mat.transparent = false;
+            mat.depthWrite = true;
+            mat.side = THREE.DoubleSide;
+          }
+          parts.push({ geo, mat });
+        });
+        for (const { geo, mat } of parts) {
+          const mName = (mat.name || '').toLowerCase();
+          const isTrunk = mName.includes('bark') || mName.includes('trunk') || mName.includes('wood') || mName.includes('stem');
+          const inst = new THREE.InstancedMesh(geo, mat, list.length);
+          inst.castShadow = !isTrunk;
+          inst.receiveShadow = true;
+          list.forEach((slot, idx) => {
+            dummy.position.set(slot.x, slot.y, slot.z);
+            dummy.rotation.set(0, slot.ry, 0);
+            dummy.scale.setScalar(slot.h);
+            dummy.updateMatrix();
+            worldMat.copy(dummy.matrix);
+            inst.setMatrixAt(idx, worldMat);
+          });
+          inst.instanceMatrix.needsUpdate = true;
+          treesRoot.add(inst);
+        }
+      })
+      .catch(() => undefined);
+    propPromises.push(p);
+  }
+}
 const VILLAGE_ROCKS = [
-  ['rock-small.glb', 26, 8, 1.1, 0.8], ['rock-wide.glb', -26, 8, 1.3, 1.0],
-  ['rock-small.glb', 94, 28, 1.3, 0.9], ['rock-wide.glb', -96, 12, 1.35, 1.05],
-  ['rock-small.glb', 246, -64, 1.3, 0.9], ['rock-wide.glb', -260, 42, 1.4, 1.1],
-  ['rock-small.glb', -60, -222, 1.25, 0.85], ['rock-wide.glb', 202, 174, 1.35, 1.05],
+  ['rock-small.glb', 22, -62, 1.1, 0.8], ['rock-wide.glb', -22, -62, 1.3, 1.0],
+  ['rock-small.glb', 66, 22, 1.3, 0.9], ['rock-wide.glb', -68, -42, 1.35, 1.05],
+  ['rock-small.glb', 112, 18, 1.3, 0.9], ['rock-wide.glb', -142, 22, 1.4, 1.1],
+  ['rock-small.glb', -24, 118, 1.25, 0.85], ['rock-wide.glb', 26, 118, 1.35, 1.05],
 ];
 const VILLAGE_FLORA = [
-  ['flowers.glb', 18.0, 29.0, 0.24], ['flowers.glb', -18.0, 29.0, 0.24], ['flowers.glb', 18.0, 39.5, 0.24],
-  ['flowers.glb', -18.0, 39.5, 0.24], ['flowers.glb', 188, -74, 0.26], ['flowers.glb', -208, 24, 0.26],
-  ['flowers.glb', -86, -168, 0.26], ['flowers.glb', 144, 162, 0.26], ['grass.glb', 34, 48, 0.55],
-  ['grass.glb', -34, 48, 0.55], ['grass.glb', 186, -104, 0.55], ['grass.glb', -210, 56, 0.55],
+  ['flowers.glb', 11.5, -6.0, 0.24], ['flowers.glb', -11.5, -6.0, 0.24], ['flowers.glb', 11.5, 6.0, 0.24],
+  ['flowers.glb', -11.5, 6.0, 0.24], ['flowers.glb', 62, -14, 0.26], ['flowers.glb', -66, -18, 0.26],
+  ['flowers.glb', -22, -84, 0.26], ['flowers.glb', 18, 74, 0.26],
+  ['pf-white-clover.glb', 58, 18, 0.48], ['pf-common-daisy.glb', -58, 28, 0.56],
+  ['pf-white-clover.glb', 82, -24, 0.48], ['pf-common-daisy.glb', -118, 16, 0.56],
+  ['pf-common-daisy.glb', -26, 70, 0.55], ['pf-white-clover.glb', -41, 78, 0.50],
+  ['pf-common-daisy.glb', 88, 12, 0.54], ['pf-white-clover.glb', -84, 24, 0.48],
+  ['pf-round-bush.glb', 56, -18, 1.05], ['pf-round-bush.glb', 60, 20, 0.92],
+  ['pf-round-bush.glb', -58, -14, 1.02], ['pf-round-bush.glb', -60, 20, 0.96],
+  ['pf-round-bush.glb', -26, 65, 0.95], ['pf-round-bush.glb', -44, 68, 1.12],
+  ['pf-round-bush.glb', -16, -66, 1.04], ['pf-round-bush.glb', 16, -66, 1.00],
+  ['pf-round-bush.glb', 22, 66, 0.96], ['pf-round-bush.glb', 94, -18, 1.02],
+  // Stepping stone garden path leading from South avenue to Campfire clearing (-34, 74)
+  ['pf-stepping-stone.glb', -8, 70, 0.14], ['pf-stepping-stone.glb', -12.5, 70.8, 0.14],
+  ['pf-stepping-stone.glb', -17, 71.8, 0.14], ['pf-stepping-stone.glb', -21.5, 72.7, 0.14],
+  ['pf-stepping-stone.glb', -26, 73.5, 0.14], ['pf-stepping-stone.glb', -29.8, 74.0, 0.14],
+  // Stepping stones guiding West bazaar corner, East tea garden, Jing'an Temple, Octagonal Pagoda & Lighthouse
+  ['pf-stepping-stone.glb', -64, 26, 0.14], ['pf-stepping-stone.glb', -68, 22, 0.14],
+  ['pf-stepping-stone.glb', -72, 18.5, 0.14], ['pf-stepping-stone.glb', -75.5, 16, 0.14],
+  ['pf-stepping-stone.glb', 86, 12, 0.14], ['pf-stepping-stone.glb', 90, 17, 0.14],
+  ['pf-stepping-stone.glb', 93.5, 21.5, 0.14],
+  ['pf-stepping-stone.glb', 97, -14, 0.14], ['pf-stepping-stone.glb', 100.5, -20, 0.14],
+  ['pf-stepping-stone.glb', 104, -26, 0.14], ['pf-stepping-stone.glb', 107.5, -31, 0.14],
+  ['pf-stepping-stone.glb', 12, -94, 0.14], ['pf-stepping-stone.glb', 16, -101, 0.14],
+  ['pf-stepping-stone.glb', 20, -108, 0.14],
+  ['pf-stepping-stone.glb', 16, 98, 0.14], ['pf-stepping-stone.glb', 22.5, 102, 0.14],
+  ['pf-stepping-stone.glb', 29, 106, 0.14],
 ];
 
 function buildFountainWaterEffect(g, centerY, pbr) {
-  const waterMat = new THREE.MeshStandardMaterial({
-    color: 0x3bb6c9,
-    emissive: 0x154f63,
-    emissiveIntensity: 0.45,
-    roughness: 0.14,
-    metalness: 0.18,
-    transparent: true,
-    opacity: 0.88,
-  });
-  const waterDisc = new THREE.Mesh(new THREE.CircleGeometry(2.18, 32), waterMat);
-  waterDisc.name = 'GlowPool_FountainWater';
-  waterDisc.rotation.x = -Math.PI / 2;
-  waterDisc.position.set(0, centerY + 0.56, 32);
-  waterDisc.receiveShadow = true;
-  g.add(waterDisc);
+  const fGroup = new THREE.Group();
+  fGroup.name = 'GlowPool_FountainShowcase';
+  g.add(fGroup);
 
-  const dropCount = 36;
+  const rippleMat = new THREE.MeshBasicMaterial({
+    color: 0xc2f6ff,
+    transparent: true,
+    opacity: 0.45,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+
+  // Soft mist glow hovering at the apex of Polyfork's Tiered Circular Civic Plaza Fountain
+  const plumeHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: pbr?.lanternGlow || null,
+    color: 0xe6fcff,
+    transparent: true,
+    opacity: 0.62,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  }));
+  plumeHalo.position.set(0, centerY + 3.65, 0);
+  plumeHalo.scale.set(1.85, 1.85, 1);
+  fGroup.add(plumeHalo);
+
+  // Subtle concentric ripple rings skimming inside the wide stone fountain basin
+  const ripples = [];
+  for (let i = 0; i < 3; i++) {
+    const rm = rippleMat.clone();
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.65, 0.76, 28), rm);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(0, centerY + 0.78, 0);
+    fGroup.add(ring);
+    ripples.push({ mesh: ring, mat: rm, phase: i / 3 });
+  }
+
+  // Sparkling high-arc droplet spray dancing over the tiered water jets
+  const dropCount = 96;
   const posArr = new Float32Array(dropCount * 3);
   const seeds = [];
   for (let i = 0; i < dropCount; i++) {
     const ang = (i / dropCount) * Math.PI * 2;
-    seeds.push({ ang, phase: (i / dropCount) * 1.4, rad: 0.35 + (i % 4) * 0.28, spd: 0.9 + (i % 3) * 0.18 });
+    seeds.push({ ang, phase: (i / dropCount) * 1.2, rad: 0.85 + (i % 6) * 0.34, spd: 0.78 + (i % 4) * 0.16 });
   }
   const dropGeo = new THREE.BufferGeometry();
   dropGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
   const dropMat = new THREE.PointsMaterial({
-    color: 0xeafaff,
+    color: 0xf4feff,
     map: pbr?.lanternGlow || null,
-    size: 0.26,
+    size: 0.34,
     transparent: true,
-    opacity: 0.84,
+    opacity: 0.88,
     depthWrite: false,
-    alphaTest: 0.04,
+    alphaTest: 0.03,
   });
   const drops = new THREE.Points(dropGeo, dropMat);
   drops.name = 'FountainSpray';
-  g.add(drops);
+  fGroup.add(drops);
+
+  // Dynamic lights illuminating the fountain, planters, compass rose & Spawn Plaza
+  const fountainLight = new THREE.PointLight(0x9cf2ff, 4.2, 24, 1.15);
+  fountainLight.position.set(0, centerY + 2.8, 0);
+  const plazaWarmLight = new THREE.PointLight(0xffd284, 2.2, 44, 1.05);
+  plazaWarmLight.position.set(0, centerY + 6.8, 0);
+  fGroup.add(fountainLight, plazaWarmLight);
 
   return {
-    update(elapsed, camPos = null) {
-      waterMat.emissiveIntensity = 0.38 + Math.sin(elapsed * 2.2) * 0.1;
-      const camDist = camPos ? Math.hypot(camPos.x, camPos.z - 32) : 20;
-      const fade = Math.max(0, Math.min(1, (camDist - 4.0) / 3.5));
-      dropMat.opacity = 0.84 * fade;
-      drops.visible = fade > 0.02;
-      if (!drops.visible) return;
+    update(elapsed, camPos = null, nightVal = 0) {
+      const n = Math.max(0, Math.min(1, Number(nightVal) || 0));
+      const pulse = Math.sin(elapsed * 2.8);
+      fountainLight.intensity = 3.0 + n * 5.8 + pulse * 0.4;
+      plazaWarmLight.intensity = 1.6 + n * 6.8;
+      plumeHalo.position.y = centerY + 3.65 + Math.sin(elapsed * 4.2) * 0.12;
+      plumeHalo.material.opacity = 0.46 + n * 0.28 + pulse * 0.08;
+      for (const rp of ripples) {
+        const t = (elapsed * 0.40 + rp.phase) % 1;
+        rp.mesh.scale.setScalar(0.9 + t * 2.8);
+        rp.mat.opacity = (1 - t) * (0.40 + n * 0.22);
+      }
+      const camDist = camPos ? Math.hypot(camPos.x, camPos.z) : 20;
+      const fade = Math.max(0.25, Math.min(1, (camDist - 2.0) / 3.0));
+      dropMat.opacity = 0.88 * fade;
       for (let i = 0; i < dropCount; i++) {
         const s = seeds[i];
         const t = ((elapsed * s.spd) + s.phase) % 1;
-        const r = s.rad * t;
-        const y = centerY + 1.38 + Math.sin(t * Math.PI) * 0.65 - t * 0.78;
-        posArr[i * 3] = Math.cos(s.ang + elapsed * 0.25) * r;
+        const r = s.rad * (0.25 + t * 1.02);
+        const y = centerY + 2.95 + Math.sin(t * Math.PI) * 1.45 - t * 2.15;
+        posArr[i * 3] = Math.cos(s.ang + elapsed * 0.35) * r;
         posArr[i * 3 + 1] = y;
-        posArr[i * 3 + 2] = 32 + Math.sin(s.ang + elapsed * 0.25) * r;
+        posArr[i * 3 + 2] = Math.sin(s.ang + elapsed * 0.35) * r;
       }
       dropGeo.attributes.position.needsUpdate = true;
     },
   };
 }
 
-function placeArchipelagoToriiAndProps(g, colliders, propPromises, pbr) {
-  for (let i = 0; i < 6; i++) propPromises.push(placeProp(g, 'planks.glb', { x: 132 - i * 3.0, z: 196 + i * 0.6, y: 1.48, ry: -0.2, scale: 3.1, cast: false, receive: true }));
-  const centerY = sampleTerrainHeight(0, 32);
-  const ringGeo = new THREE.RingGeometry(2.75, 11.5, 48);
+function buildCampfireClearing(g, colliders, pbr, propPromises, glowEffects) {
+  const cx = -34;
+  const cz = 74;
+  const cy = sampleTerrainHeight(cx, cz);
+  const campGrp = new THREE.Group();
+  campGrp.name = 'GlowPool_CampfireZone';
+  campGrp.position.set(cx, cy, cz);
+  g.add(campGrp);
+
+  // Slightly raised compacted earth terrace so sloping meadow grass never pokes through
+  const earthMat = new THREE.MeshStandardMaterial({
+    color: 0x6f5a44,
+    map: pbr.stone.map,
+    roughness: 0.96,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 6.2, 0.36, 28), earthMat);
+  pad.position.y = -0.06;
+  pad.receiveShadow = true;
+  pad.castShadow = false;
+  campGrp.add(pad);
+
+  // Center Stone-Ring Campfire (Polyfork CC BY 4.0)
+  propPromises.push(
+    spawnGlbProp('pf-stone-ring-campfire.glb', { targetHeight: 1.55, cast: true, receive: true })
+      .then(m => {
+        m.name = 'Asia3D_PF_Campfire';
+        m.position.set(0, 0.11, 0);
+        campGrp.add(m);
+      })
+      .catch(() => {})
+  );
+  colliders.addCircle(cx, cz, 1.35, cy + 1.6);
+
+  // 3 Cozy Hearth Log Benches arranged cleanly around the fire facing inward
+  const benchAngles = [0.35, 2.38, -1.65];
+  benchAngles.forEach((ang, idx) => {
+    const bx = Math.cos(ang) * 3.35;
+    const bz = Math.sin(ang) * 3.35;
+    const rotY = Math.atan2(-bx, -bz);
+    propPromises.push(
+      spawnGlbProp('pf-hearth-log-bench.glb', { targetHeight: 0.72, cast: true, receive: true })
+        .then(m => {
+          m.name = `Asia3D_PF_LogBench_${idx}`;
+          m.position.set(bx, 0.11, bz);
+          m.rotation.y = rotY;
+          campGrp.add(m);
+        })
+        .catch(() => {})
+    );
+    colliders.addCircle(cx + bx, cz + bz, 0.9, cy + 0.9);
+  });
+
+  // Explorer Canvas Wall Tent pitched behind the campfire facing the warm hearth
+  const tx = -7.2;
+  const tz = -3.8;
+  const tRot = Math.atan2(-tx, -tz);
+  propPromises.push(
+    spawnGlbProp('pf-canvas-tent.glb', { targetHeight: 3.15, cast: true, receive: false })
+      .then(m => {
+        m.name = 'Asia3D_PF_CampTent';
+        m.position.set(tx, -0.04, tz);
+        m.rotation.y = tRot;
+        campGrp.add(m);
+      })
+      .catch(() => {})
+  );
+  colliders.addBox(cx + tx, cz + tz, 2.3, 1.9, tRot, cy + 3.2);
+
+  // Warm stone lantern + firewood crate flanking the camp entrance & tent
+  propPromises.push(
+    spawnGlbProp('pf-stone-lantern.glb', { targetHeight: 2.0, cast: true, receive: true })
+      .then(m => {
+        m.name = 'Asia3D_PF_CampLantern';
+        m.position.set(4.9, 0.08, -3.2);
+        const core = new THREE.Mesh(
+          new THREE.BoxGeometry(0.24, 0.28, 0.24),
+          new THREE.MeshBasicMaterial({ color: 0xffd07a })
+        );
+        core.position.set(0, 1.32, 0);
+        m.add(core);
+        campGrp.add(m);
+        addWarmHalo(campGrp, glowEffects, pbr.lanternGlow, 4.9, 1.4, -3.2, {
+          scale: 3.1, color: 0xffb357, baseSprite: 0.72, poolRadius: 2.8, poolY: 0.14, basePool: 0.36, phase: 0.7,
+        });
+      })
+      .catch(() => {})
+  );
+  propPromises.push(placeProp(g, 'crate.glb', { x: cx - 5.2, z: cz - 1.2, yOffset: 0.06, ry: 0.4, targetHeight: 0.9 }));
+
+  // Live flickering campfire PointLight + rising golden ember sparks + soft glow halo
+  const fireLight = new THREE.PointLight(0xff8e36, 4.8, 24, 1.25);
+  fireLight.position.set(0, 1.55, 0);
+  const fireGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: pbr?.lanternGlow || null,
+    color: 0xffb357,
+    transparent: true,
+    opacity: 0.65,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  }));
+  fireGlow.position.set(0, 1.15, 0);
+  fireGlow.scale.set(2.8, 2.8, 1);
+  campGrp.add(fireLight, fireGlow);
+
+  const sparkCount = 42;
+  const sparkPos = new Float32Array(sparkCount * 3);
+  const sparkSeeds = Array.from({ length: sparkCount }, (_, i) => ({
+    ang: i * 2.3999,
+    phase: i / sparkCount,
+    spd: 0.28 + (i % 5) * 0.08,
+    rad: 0.16 + (i % 4) * 0.16,
+  }));
+  const sparkGeo = new THREE.BufferGeometry();
+  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+  const sparkMat = new THREE.PointsMaterial({
+    color: 0xffc668,
+    map: pbr?.lanternGlow || null,
+    size: 0.24,
+    transparent: true,
+    opacity: 0.92,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const sparks = new THREE.Points(sparkGeo, sparkMat);
+  campGrp.add(sparks);
+
+  return {
+    update(elapsed, nightVal = 0) {
+      const n = Math.max(0, Math.min(1, Number(nightVal) || 0));
+      const flick = Math.sin(elapsed * 9.5) * 0.45 + Math.sin(elapsed * 15.2) * 0.25;
+      fireLight.intensity = 3.2 + n * 6.8 + flick;
+      fireGlow.scale.set(2.5 + flick * 0.22, 2.5 + flick * 0.28, 1);
+      fireGlow.material.opacity = 0.42 + n * 0.36;
+      for (let i = 0; i < sparkCount; i++) {
+        const s = sparkSeeds[i];
+        const t = (elapsed * s.spd + s.phase) % 1;
+        const r = s.rad + Math.sin(elapsed * 2.4 + s.ang) * 0.28 * t;
+        sparkPos[i * 3] = Math.cos(s.ang + elapsed * 0.45) * r;
+        sparkPos[i * 3 + 1] = 0.72 + t * 3.8;
+        sparkPos[i * 3 + 2] = Math.sin(s.ang + elapsed * 0.45) * r;
+      }
+      sparkGeo.attributes.position.needsUpdate = true;
+    },
+  };
+}
+
+function buildNoticeBoardTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 160;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#1f3e34';
+  ctx.fillRect(0, 0, 256, 160);
+  ctx.strokeStyle = '#e5be6b';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(6, 6, 244, 148);
+  ctx.fillStyle = '#e5be6b';
+  ctx.font = 'bold 16px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('KOTA KANAL NUSANTARA', 128, 38, 224);
+  ctx.fillStyle = '#f8f0dc';
+  ctx.font = '15px system-ui, sans-serif';
+  ctx.fillText('Utara · Balai & Kincir', 128, 72);
+  ctx.fillText('Timur · Sakura & Pagoda', 128, 94);
+  ctx.fillText('Selatan · Candi & Dermaga', 128, 116);
+  ctx.fillText('Barat · Bazar & Rempah', 128, 138);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function buildCentralPlazaShowcase(g, colliders, pbr, windowGlowMats, propPromises, glowEffects) {
+  const cy = sampleTerrainHeight(0, 0);
+  const stoneDark = new THREE.MeshStandardMaterial({ color: 0x264c40, map: pbr.stone.map, bumpMap: pbr.stone.bumpMap, bumpScale: 0.02, roughness: 0.85 });
+  const stoneTrim = new THREE.MeshStandardMaterial({ color: 0xa69b86, map: pbr.stone.map, bumpMap: pbr.stone.bumpMap, bumpScale: 0.04, roughness: 0.94 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xe6b858, roughness: 0.30, metalness: 0.72 });
+  const timberMat = new THREE.MeshStandardMaterial({ color: 0x5c3620, map: pbr.timber.map, bumpMap: pbr.timber.bumpMap, bumpScale: 0.04, roughness: 0.86 });
+  const vermMat = new THREE.MeshStandardMaterial({ color: 0xb63729, map: pbr.timber.map, bumpMap: pbr.timber.bumpMap, bumpScale: 0.03, roughness: 0.58 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x3b7a4f, roughness: 0.86 });
+  const glowMat = new THREE.MeshStandardMaterial({ color: 0xfff0c4, emissive: 0xffb347, emissiveIntensity: 1.35, roughness: 0.3 });
+  const lanternRedMat = new THREE.MeshStandardMaterial({ color: 0xe25b41, emissive: 0xff6e3b, emissiveIntensity: 0.95, roughness: 0.42 });
+  const petalCols = [0xffb7c9, 0xffe066, 0xff8c66, 0xd4b6ff];
+  windowGlowMats.push(glowMat, lanternRedMat);
+
+  const hubGrp = new THREE.Group();
+  hubGrp.name = 'Plaza_Showcase';
+  g.add(hubGrp);
+
+  // 1. Compass Rose inlaid floor medallion encircling the central fountain
+  const compassRing = new THREE.Mesh(new THREE.RingGeometry(2.85, 8.2, 48), stoneDark);
+  compassRing.rotation.x = -Math.PI / 2;
+  compassRing.position.set(0, cy + 0.042, 0);
+  compassRing.receiveShadow = true;
+  hubGrp.add(compassRing);
+  const innerRim = new THREE.Mesh(new THREE.RingGeometry(7.9, 8.45, 48), goldMat);
+  innerRim.rotation.x = -Math.PI / 2;
+  innerRim.position.set(0, cy + 0.048, 0);
+  hubGrp.add(innerRim);
+  for (let i = 0; i < 4; i++) {
+    const a = (i * Math.PI) / 2;
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.04, 8.8), i === 0 ? goldMat : stoneTrim);
+    arm.position.set(Math.sin(a) * 12.6, cy + 0.044, -Math.cos(a) * 12.6);
+    arm.rotation.y = -a;
+    arm.receiveShadow = true;
+    hubGrp.add(arm);
+    // Compass arrow point pointing straight toward each bridge
+    const tipGeo = new THREE.ConeGeometry(0.95, 2.2, 3);
+    tipGeo.rotateX(-Math.PI / 2);
+    const tip = new THREE.Mesh(tipGeo, i === 0 ? goldMat : vermMat);
+    tip.scale.set(1, 0.06, 1);
+    tip.position.set(Math.sin(a) * 9.0, cy + 0.056, -Math.cos(a) * 9.0);
+    tip.rotation.y = -a;
+    hubGrp.add(tip);
+  }
+
+  // 2. Clean open compass ring: 4 Tōrō stone lanterns just outside the gold ring, compact planters & azalea hedges on the outer brick plaza
+  for (const [idx, [sx, sz]] of [[-1, -1], [1, -1], [-1, 1], [1, 1]].entries()) {
+    const faceAng = Math.atan2(-sx, -sz);
+    const lx = sx * 6.95;
+    const lz = sz * 6.95;
+    propPromises.push(
+      spawnGlbProp('pf-stone-lantern.glb', { targetHeight: 2.35, cast: true, receive: true })
+        .then(m => {
+          m.name = `Asia3D_PF_StoneLantern_${idx}`;
+          m.position.set(lx, cy - 0.01, lz);
+          m.rotation.y = faceAng;
+          const flame = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.28), glowMat);
+          flame.position.set(0, 1.56, 0);
+          m.add(flame);
+          hubGrp.add(m);
+          addWarmHalo(hubGrp, glowEffects, pbr.lanternGlow, lx, cy + 1.56, lz, {
+            scale: 3.4, color: 0xffbc63, baseSprite: 0.78, poolRadius: 3.0, poolY: cy + 0.08, basePool: 0.42, phase: idx * 1.4,
+          });
+        })
+        .catch(() => {})
+    );
+    // Compact flower planter tucked tangentially outside the stone lanterns on brick paving (leaves jade ring 100% open)
+    const px = sx * 8.95;
+    const pz = sz * 8.95;
+    propPromises.push(
+      spawnGlbProp('pf-flower-planter.glb', { targetHeight: 0.85, cast: true, receive: true })
+        .then(m => {
+          m.name = `Asia3D_PF_FlowerPlanter_${idx}`;
+          m.position.set(px, cy - 0.01, pz);
+          m.rotation.y = faceAng;
+          hubGrp.add(m);
+        })
+        .catch(() => {})
+    );
+    // Low flowering azalea hedge framing the outer quadrant rim
+    const hx = sx * 11.4;
+    const hz = sz * 11.4;
+    propPromises.push(
+      spawnGlbProp('pf-azalea-hedge.glb', { targetHeight: 1.05, cast: true, receive: true })
+        .then(m => {
+          m.name = `Asia3D_PF_AzaleaHedge_${idx}`;
+          m.position.set(hx, cy - 0.01, hz);
+          m.rotation.y = faceAng + Math.PI * 0.5;
+          hubGrp.add(m);
+        })
+        .catch(() => {})
+    );
+    colliders.addCircle(lx, lz, 0.52, cy + 2.4);
+    colliders.addCircle(px, pz, 0.95, cy + 1.0);
+  }
+
+  // 3. 4 Bridgehead Overhead Festival Lantern Arches (wide, airy, zero sightline blocking)
+  for (const [ang, dist] of [[0, 19.6], [Math.PI / 2, 19.6], [Math.PI, 19.6], [-Math.PI / 2, 19.6]]) {
+    const ag = new THREE.Group();
+    ag.position.set(Math.sin(ang) * dist, cy, -Math.cos(ang) * dist);
+    ag.rotation.y = -ang;
+    for (const px of [-3.9, 3.9]) {
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 4.7, 8), vermMat);
+      col.position.set(px, 2.35, 0); col.castShadow = true;
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.36, 0.62), stoneTrim);
+      base.position.set(px, 0.18, 0);
+      ag.add(col, base);
+    }
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.34, 0.42), timberMat);
+    beam.position.y = 4.68; beam.castShadow = true;
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.18, 0.52), vermMat);
+    trim.position.y = 4.92; trim.castShadow = true;
+    ag.add(beam, trim);
+    for (let li = -2; li <= 2; li++) {
+      const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.48, 4), timberMat);
+      cord.position.set(li * 1.45, 4.35, 0);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), li % 2 === 0 ? lanternRedMat : glowMat);
+      bulb.scale.set(0.95, 1.18, 0.95);
+      bulb.position.set(li * 1.45, 3.95, 0);
+      ag.add(cord, bulb);
+    }
+    hubGrp.add(ag);
+    const gx = Math.sin(ang) * dist;
+    const gz = -Math.cos(ang) * dist;
+    const nx = Math.cos(ang);
+    const nz = Math.sin(ang);
+    colliders.addCircle(gx + nx * 3.9, gz + nz * 3.9, 0.35, cy + 4.8);
+    colliders.addCircle(gx - nx * 3.9, gz - nz * 3.9, 0.35, cy + 4.8);
+  }
+
+  // 4. 4 Lively Diagonal Plaza Corners (clear of benches, spawn, banners & signposts)
+  // SW: ceremonial timber mat beneath Bedug Nusantara (-11, 11)
+  const bedugMat = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.16, 2.8), timberMat);
+  bedugMat.position.set(-11, cy + 0.08, 11); bedugMat.receiveShadow = true; hubGrp.add(bedugMat);
+  // NE: Festival Notice Board facing plaza center
+  const boardGrp = new THREE.Group();
+  boardGrp.position.set(14.2, cy, -10.8);
+  boardGrp.rotation.y = Math.atan2(-14.2, 10.8);
+  for (const bx of [-1.2, 1.2]) {
+    const bp = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 2.5, 6), timberMat);
+    bp.position.set(bx, 1.25, 0); bp.castShadow = true; boardGrp.add(bp);
+  }
+  const boardTex = buildNoticeBoardTexture();
+  const bFace = new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.6 });
+  const board = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.55, 0.14), [timberMat, timberMat, timberMat, timberMat, bFace, bFace]);
+  board.position.y = 1.95; board.castShadow = true; boardGrp.add(board);
+  const bRoof = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.22, 0.85), vermMat);
+  bRoof.position.y = 2.88; bRoof.castShadow = true; boardGrp.add(bRoof);
+  hubGrp.add(boardGrp);
+  colliders.addBox(14.2, -10.8, 1.35, 0.45, boardGrp.rotation.y, cy + 2.9);
+
+  // NW: Cozy tea table corner beside the west plaza bench
+  const teaTbl = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.68, 0.9), timberMat);
+  teaTbl.position.set(-14.0, cy + 0.34, -10.2); teaTbl.castShadow = true; teaTbl.receiveShadow = true;
+  hubGrp.add(teaTbl);
+  propPromises.push(placeProp(g, 'cup-tea.glb', { x: -14.35, z: -10.2, y: cy + 0.68, targetHeight: 0.32 }));
+  propPromises.push(placeProp(g, 'bowl-soup.glb', { x: -13.65, z: -10.2, y: cy + 0.68, targetHeight: 0.36 }));
+  colliders.addBox(-14.0, -10.2, 0.8, 0.55, 0, cy + 1.0);
+
+  // SE: Festival flower cart corner
+  propPromises.push(placeProp(g, 'cart.glb', { x: 14.0, z: 9.8, y: cy, ry: -0.75, targetHeight: 1.55 }));
+  propPromises.push(placeProp(g, 'flowers.glb', { x: 14.0, z: 9.8, y: cy + 0.82, targetHeight: 0.32, cast: false }));
+  colliders.addBox(14.0, 9.8, 0.9, 0.75, -0.75, cy + 1.6);
+
+  // 5. Floating lotus pads & glowing water lanterns drifting in the central canal moat
+  const padMat = new THREE.MeshStandardMaterial({ color: 0x3b7c4a, roughness: 0.72, side: THREE.DoubleSide });
+  const padGeo = new THREE.CircleGeometry(0.95, 10, 0.15, Math.PI * 1.88);
+  for (let i = 0; i < 4; i++) {
+    const baseAng = i * (Math.PI / 2) + Math.PI / 4;
+    for (let k = -1; k <= 1; k++) {
+      const ang = baseAng + k * 0.24;
+      const rad = 28.5 + (k === 0 ? 4.2 : 1.5);
+      const wx = Math.cos(ang) * rad;
+      const wz = Math.sin(ang) * rad;
+      const lan = new THREE.Group();
+      lan.position.set(wx, -0.02, wz);
+      const pad = new THREE.Mesh(padGeo, padMat);
+      pad.rotation.x = -Math.PI / 2;
+      pad.rotation.z = ang;
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.44, 0.14, 6), timberMat);
+      base.position.y = 0.08;
+      const shade = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.52, 0.46), k === 0 ? glowMat : lanternRedMat);
+      shade.position.y = 0.38;
+      lan.add(pad, base, shade);
+      hubGrp.add(lan);
+    }
+  }
+}
+
+function buildSouthernHarborPier(g, colliders, pbr, windowGlowMats, propPromises) {
+  const pierGrp = new THREE.Group();
+  pierGrp.name = 'Asia3D_HarborPier';
+  const deckMat = new THREE.MeshStandardMaterial({
+    color: 0xa47449,
+    map: pbr.timber.map,
+    bumpMap: pbr.timber.bumpMap,
+    bumpScale: 0.05,
+    roughnessMap: pbr.timber.roughnessMap,
+    roughness: 0.88,
+  });
+  const darkWoodMat = new THREE.MeshStandardMaterial({
+    color: 0x563520,
+    map: pbr.timber.map,
+    bumpMap: pbr.timber.bumpMap,
+    bumpScale: 0.06,
+    roughness: 0.92,
+  });
+  const ropeMat = new THREE.MeshStandardMaterial({ color: 0xc8ab78, roughness: 0.94 });
+  const ironMat = new THREE.MeshStandardMaterial({ color: 0x2c3036, metalness: 0.65, roughness: 0.45 });
+  const lanternGlow = new THREE.MeshStandardMaterial({
+    color: 0xffe4a8,
+    emissive: 0xffa63a,
+    emissiveIntensity: 1.4,
+    roughness: 0.3,
+  });
+  windowGlowMats.push(lanternGlow);
+
+  const zStart = 131.5;
+  const zEnd = 162.5;
+  const pierLen = zEnd - zStart;
+  const pierMidZ = (zStart + zEnd) * 0.5;
+  const halfW = 3.4;
+  const deckTopY = 1.66;
+
+  // Textured individual timber deck planks running lengthwise
+  const deckSlab = new THREE.Mesh(new THREE.BoxGeometry(halfW * 2, 0.22, pierLen), deckMat);
+  deckSlab.position.set(0, deckTopY - 0.11, pierMidZ);
+  deckSlab.castShadow = true;
+  deckSlab.receiveShadow = true;
+  pierGrp.add(deckSlab);
+
+  for (let z = zStart + 0.4; z <= zEnd - 0.2; z += 0.92) {
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(halfW * 2 + 0.18, 0.05, 0.72), deckMat);
+    slat.position.set(0, deckTopY - 0.02, z);
+    slat.receiveShadow = true;
+    pierGrp.add(slat);
+  }
+
+  // Heavy longitudinal curb stringers
+  for (const sx of [-halfW + 0.12, halfW - 0.12]) {
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.32, pierLen), darkWoodMat);
+    beam.position.set(sx, deckTopY - 0.30, pierMidZ);
+    beam.castShadow = true;
+    pierGrp.add(beam);
+  }
+
+  // Vertical timber pilings descending firmly into the seabed (-3.2m) + rope wraps + cross-bracing
+  const pilingZ = [133.5, 139.0, 144.5, 150.0, 155.5, 161.2];
+  const pilingGeo = new THREE.CylinderGeometry(0.24, 0.29, 5.4, 10);
+  const bollardCapGeo = new THREE.CylinderGeometry(0.29, 0.26, 0.14, 10);
+  const ropeRingGeo = new THREE.TorusGeometry(0.265, 0.048, 6, 12);
+  pilingZ.forEach((pz, idx) => {
+    for (const sx of [-halfW + 0.15, halfW - 0.15]) {
+      const postH = idx === 0 || idx === 5 ? 0.55 : 0.35;
+      const post = new THREE.Mesh(pilingGeo, darkWoodMat);
+      post.position.set(sx, deckTopY + postH - 2.7, pz);
+      post.castShadow = true;
+      pierGrp.add(post);
+      const cap = new THREE.Mesh(bollardCapGeo, darkWoodMat);
+      cap.position.set(sx, deckTopY + postH, pz);
+      pierGrp.add(cap);
+      const collar = new THREE.Mesh(ropeRingGeo, ropeMat);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.set(sx, deckTopY + postH - 0.22, pz);
+      pierGrp.add(collar);
+    }
+    // Underwater cross-beam bracing
+    const brace = new THREE.Mesh(new THREE.BoxGeometry(halfW * 2, 0.24, 0.24), darkWoodMat);
+    brace.position.set(0, 0.65, pz);
+    pierGrp.add(brace);
+  });
+
+  // 4 warm harbor lantern posts lining the pier
+  for (const lz of [139.0, 150.0, 161.2]) {
+    for (const sx of [-halfW + 0.15, halfW - 0.15]) {
+      if (lz === 150.0 && sx > 0) continue;
+      if (lz === 139.0 && sx < 0) continue;
+      const lp = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 2.35, 8), darkWoodMat);
+      lp.position.set(sx, deckTopY + 1.15, lz);
+      lp.castShadow = true;
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.08, 0.08), darkWoodMat);
+      arm.position.set(sx + (sx > 0 ? -0.26 : 0.26), deckTopY + 2.25, lz);
+      const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.26), lanternGlow);
+      bulb.position.set(sx + (sx > 0 ? -0.44 : 0.44), deckTopY + 1.98, lz);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.18, 4), ironMat);
+      cap.position.set(bulb.position.x, deckTopY + 2.22, lz);
+      cap.rotation.y = Math.PI / 4;
+      pierGrp.add(lp, arm, bulb, cap);
+    }
+  }
+
+  // Harbor wooden cargo davit crane + hanging lantern on East pier head
+  const cranePost = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 4.1, 8), darkWoodMat);
+  cranePost.position.set(2.35, deckTopY + 2.05, 158.6);
+  cranePost.castShadow = true;
+  const craneArm = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.18, 3.2), darkWoodMat);
+  craneArm.position.set(2.35, deckTopY + 3.65, 160.1);
+  craneArm.rotation.x = -0.24;
+  const craneLine = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.1, 6), ropeMat);
+  craneLine.position.set(2.35, deckTopY + 2.85, 161.45);
+  pierGrp.add(cranePost, craneArm, craneLine);
+
+  // Stacked cargo crates & barrels cleanly along pier edges (center lane stays open!)
+  propPromises.push(placeProp(g, 'crate.glb', { x: -1.95, z: 156.2, y: deckTopY - 0.01, ry: 0.25, targetHeight: 1.05 }));
+  propPromises.push(placeProp(g, 'crate.glb', { x: -1.9, z: 154.9, y: deckTopY - 0.01, ry: -0.15, targetHeight: 0.85 }));
+  propPromises.push(placeProp(g, 'barrel.glb', { x: 2.05, z: 155.2, y: deckTopY - 0.01, ry: 0.4, targetHeight: 1.0 }));
+  propPromises.push(placeProp(g, 'barrel.glb', { x: 1.95, z: 146.5, y: deckTopY - 0.01, ry: 1.2, targetHeight: 0.95 }));
+  propPromises.push(placeProp(g, 'crate.glb', { x: -1.95, z: 143.0, y: deckTopY - 0.01, ry: 0.1, targetHeight: 0.9 }));
+
+  // Polyfork wooden rope railings lining both pier sides
+  for (const sx of [-3.12, 3.12]) {
+    for (const rz of [141.5, 152.2]) {
+      propPromises.push(
+        spawnGlbProp('pf-pier-railing.glb', { targetHeight: 1.25, cast: true, receive: true })
+          .then(m => {
+            m.name = 'Asia3D_PF_PierRailing';
+            m.position.set(sx, deckTopY - 0.01, rz);
+            m.rotation.y = Math.PI / 2;
+            pierGrp.add(m);
+          })
+          .catch(() => {})
+      );
+    }
+  }
+
+  g.add(pierGrp);
+}
+
+function placeArchipelagoToriiAndProps(g, colliders, propPromises, pbr, windowGlowMats, glowEffects) {
+  buildSouthernHarborPier(g, colliders, pbr, windowGlowMats, propPromises);
+  const centerY = sampleTerrainHeight(0, 0);
+  const ringGeo = new THREE.RingGeometry(2.75, 19.8, 56);
   const ringUv = ringGeo.getAttribute('uv');
   const ringPos = ringGeo.getAttribute('position');
   for (let i = 0; i < ringUv.count; i++) ringUv.setXY(i, ringPos.getX(i) / 1.35, ringPos.getY(i) / 1.35);
@@ -1871,8 +3082,8 @@ function placeArchipelagoToriiAndProps(g, colliders, propPromises, pbr) {
     roughness: 1.0,
   });
   const plazaRing = new THREE.Mesh(ringGeo, stonePlazaMat);
-  plazaRing.rotation.x = -Math.PI / 2; plazaRing.position.set(0, centerY + 0.03, 32); plazaRing.receiveShadow = true; g.add(plazaRing);
-  const curbGeo = new THREE.TorusGeometry(11.56, 0.28, 8, 56);
+  plazaRing.rotation.x = -Math.PI / 2; plazaRing.position.set(0, centerY + 0.03, 0); plazaRing.receiveShadow = true; g.add(plazaRing);
+  const curbGeo = new THREE.TorusGeometry(19.95, 0.34, 8, 64);
   const curbMat = new THREE.MeshStandardMaterial({
     color: 0xbfb5a1,
     map: pbr.stone.map,
@@ -1883,49 +3094,65 @@ function placeArchipelagoToriiAndProps(g, colliders, propPromises, pbr) {
   });
   const plazaCurb = new THREE.Mesh(curbGeo, curbMat);
   plazaCurb.rotation.x = -Math.PI / 2;
-  plazaCurb.scale.set(1, 1, 0.42);
-  plazaCurb.position.set(0, centerY + 0.03, 32);
+  plazaCurb.scale.set(1, 1, 0.45);
+  plazaCurb.position.set(0, centerY + 0.03, 0);
   plazaCurb.receiveShadow = true;
   plazaCurb.castShadow = true;
   g.add(plazaCurb);
-  const fountainFx = buildFountainWaterEffect(g, centerY, pbr);
-  propPromises.push(placeProp(g, 'fountain.glb', { x: 0, z: 32, y: centerY, scale: 3.0 }));
-  colliders.addCircle(0, 32, 2.9, centerY + 1.8);
-  const poleMat = new THREE.MeshStandardMaterial({ color: 0x5c3720, map: pbr.timber.map, bumpMap: pbr.timber.bumpMap, bumpScale: 0.04, roughness: 0.88 });
-  const poleBaseMat = new THREE.MeshStandardMaterial({ color: 0x9b9282, map: pbr.stone.map, bumpMap: pbr.stone.bumpMap, bumpScale: 0.05, roughness: 0.96 });
-  const poleCapMat = new THREE.MeshStandardMaterial({ color: 0xe6b655, roughness: 0.3, metalness: 0.72 });
-  VILLAGE_BANNER_SPOTS.forEach(([f, x, z, ry]) => {
+  const baseFountainFx = buildFountainWaterEffect(g, centerY, pbr);
+  const campfireFx = buildCampfireClearing(g, colliders, pbr, propPromises, glowEffects);
+  const fountainFx = {
+    update(elapsed, camPos = null, nightVal = 0) {
+      baseFountainFx.update(elapsed, camPos, nightVal);
+      campfireFx.update(elapsed, nightVal);
+    },
+  };
+  propPromises.push(
+    spawnGlbProp('pf-tiered-fountain.glb', { targetHeight: 3.9, cast: true, receive: true })
+      .then(m => {
+        m.name = 'Asia3D_PF_TieredFountain';
+        m.position.set(0, centerY - 0.04, 0);
+        g.add(m);
+      })
+      .catch(() => {})
+  );
+  colliders.addCircle(0, 0, 3.6, centerY + 3.9);
+  buildCentralPlazaShowcase(g, colliders, pbr, windowGlowMats, propPromises, glowEffects);
+  VILLAGE_BANNER_SPOTS.forEach(([f, x, z, ry], idx) => {
     const by = sampleTerrainHeight(x, z);
-    const mast = new THREE.Group();
-    mast.position.set(x, by, z);
-    mast.rotation.y = ry;
-    const base = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.26, 0.46), poleBaseMat);
-    base.position.y = 0.08; base.receiveShadow = true; base.castShadow = true;
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 4.15, 8), poleMat);
-    pole.position.set(-0.14, 2.08, 0); pole.castShadow = true;
-    const finial = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), poleCapMat);
-    finial.position.set(-0.14, 4.2, 0);
-    mast.add(base, pole, finial);
-    g.add(mast);
-    propPromises.push(placeProp(g, f, { x, z, yOffset: 1.15, ry, targetHeight: 2.75 }));
-    colliders.addCircle(x, z, 0.48, by + 4.2);
+    const glb = f === 'banner-red.glb' ? 'pf-nobori-banner.glb' : 'pf-faction-banner.glb';
+    const th = f === 'banner-red.glb' ? 4.35 : 4.45;
+    propPromises.push(
+      spawnGlbProp(glb, { targetHeight: th, cast: true, receive: true })
+        .then(m => {
+          m.name = `Asia3D_PF_Banner_${idx}`;
+          m.position.set(x, by - 0.02, z);
+          m.rotation.y = ry;
+          g.add(m);
+        })
+        .catch(() => {})
+    );
+    colliders.addCircle(x, z, 0.55, by + th);
   });
   VILLAGE_MARKET_PROPS.forEach(([f, x, z, ry, h, hx, hz]) => { propPromises.push(placeProp(g, f, { x, z, ry, targetHeight: h })); colliders.addBox(x, z, hx, hz, ry, sampleTerrainHeight(x, z) + h); });
-  const vermilion = new THREE.MeshStandardMaterial({ color: 0xb93829, map: pbr.timber.map, bumpMap: pbr.timber.bumpMap, bumpScale: 0.035, roughness: 0.56 });
-  const toriiY = sampleTerrainHeight(166, -66); const torii = new THREE.Group(); torii.position.set(166, toriiY, -66); torii.rotation.y = 0.65;
-  for (const s of [-2.8, 2.8]) {
-    const col = new THREE.Mesh(applyCylinderUvs(new THREE.CylinderGeometry(0.24, 0.28, 5.8, 12), 0.26, 5.8, 2.0), vermilion); col.position.set(s, 2.9, 0); col.castShadow = true; torii.add(col);
-    colliders.addCircle(166 + s * Math.cos(0.65), -66 - s * Math.sin(0.65), 0.42, toriiY + 5.8);
-  }
-  const beamTop = new THREE.Mesh(applyWorldBoxUvs(new THREE.BoxGeometry(7.2, 0.42, 0.58), 7.2, 0.42, 0.58, 2.2), vermilion); beamTop.position.y = 5.75; beamTop.castShadow = true;
-  const beamSub = new THREE.Mesh(applyWorldBoxUvs(new THREE.BoxGeometry(5.8, 0.28, 0.38), 5.8, 0.28, 0.38, 2.2), vermilion); beamSub.position.y = 4.7; beamSub.castShadow = true;
-  torii.add(beamTop, beamSub); g.add(torii);
-  propPromises.push(placeProp(g, 'tower-small.glb', { x: -246, z: 6, yOffset: -0.25, ry: 0.6, targetHeight: 10.5 }));
-  colliders.addCircle(-246, 6, 3.0, sampleTerrainHeight(-246, 6) + 10.5);
+  // Polyfork curved vermilion Torii framing the East Sakura Bridge landing
+  const toriiY = sampleTerrainHeight(52, 0);
+  propPromises.push(
+    spawnGlbProp('pf-torii-gate.glb', { targetHeight: 6.4, cast: true, receive: true })
+      .then(m => {
+        m.name = 'Asia3D_PF_ToriiGate';
+        m.position.set(52, toriiY - 0.06, 0);
+        m.rotation.y = Math.PI / 2;
+        g.add(m);
+      })
+      .catch(() => {})
+  );
+  colliders.addCircle(52, -2.6, 0.48, toriiY + 6.4);
+  colliders.addCircle(52, 2.6, 0.48, toriiY + 6.4);
   return fountainFx;
 }
 
-function placeAsia3dLandmarks(g, colliders, propPromises) {
+function placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, glowEffects) {
   const addAsiaProp = async (file, opts, colFn = null) => {
     try {
       const m = await spawnGlbProp(file, {
@@ -1944,69 +3171,636 @@ function placeAsia3dLandmarks(g, colliders, propPromises) {
     }
   };
 
-  // Candi Bentar gateway framing the southern entrance of Alun-Alun Nusantara
-  propPromises.push(addAsiaProp('asia-split-gate.glb', { x: 0, z: 56, yOffset: -0.08, ry: 0, targetHeight: 8.6 }, by => {
-    colliders.addBox(-3.6, 56, 1.3, 1.4, 0, by + 8.6);
-    colliders.addBox(3.6, 56, 1.3, 1.4, 0, by + 8.6);
+  // Candi Bentar gateway framing the southern bridge landing
+  propPromises.push(addAsiaProp('asia-split-gate.glb', { x: 0, z: 52, yOffset: -0.08, ry: 0, targetHeight: 8.6 }, by => {
+    colliders.addBox(-3.6, 52, 1.3, 1.4, 0, by + 8.6);
+    colliders.addBox(3.6, 52, 1.3, 1.4, 0, by + 8.6);
   }));
 
-  // Pendopo Joglo pavilion on the open western terrace of Main Island
-  propPromises.push(addAsiaProp('asia-joglo.glb', { x: -48, z: -16, yOffset: -0.1, ry: 0.12, targetHeight: 7.4 }, by => {
+  // Pendopo Joglo pavilion in the West cultural district
+  propPromises.push(addAsiaProp('asia-joglo.glb', { x: -108, z: -40, yOffset: -0.1, ry: 0, targetHeight: 7.4 }, by => {
     for (const sx of [-4.2, 4.2]) {
       for (const sz of [-3.6, 3.6]) {
-        colliders.addCircle(-48 + sx, -16 + sz, 0.45, by + 4.0);
+        colliders.addCircle(-108 + sx, -40 + sz, 0.45, by + 4.0);
       }
     }
   }));
 
   // Sudut Gamelan Jawa flanking the front apron of Pendopo Joglo
-  propPromises.push(addAsiaProp('asia-gambang.glb', { x: -43.5, z: -5.5, yOffset: -0.02, ry: 0.18, targetHeight: 1.05 }, by => {
-    colliders.addBox(-43.5, -5.5, 1.15, 0.55, 0.18, by + 1.2);
+  propPromises.push(addAsiaProp('asia-gambang.glb', { x: -103.5, z: -29.5, yOffset: -0.02, ry: 0.18, targetHeight: 1.05 }, by => {
+    colliders.addBox(-103.5, -29.5, 1.15, 0.55, 0.18, by + 1.2);
   }));
-  propPromises.push(addAsiaProp('asia-saron.glb', { x: -52.5, z: -5.5, yOffset: -0.02, ry: -0.18, targetHeight: 0.88 }, by => {
-    colliders.addBox(-52.5, -5.5, 0.95, 0.45, -0.18, by + 1.1);
-  }));
-
-  // Bubble tea stand rounding out the Culinary Bazaar beside Kedai Ramen
-  propPromises.push(addAsiaProp('asia-bubble-tea.glb', { x: 29, z: 40, yOffset: -0.04, ry: -0.62, targetHeight: 3.4 }, by => {
-    colliders.addBox(29, 40, 1.5, 1.2, -0.62, by + 3.4);
+  propPromises.push(addAsiaProp('asia-saron.glb', { x: -112.5, z: -29.5, yOffset: -0.02, ry: -0.18, targetHeight: 0.88 }, by => {
+    colliders.addBox(-112.5, -29.5, 0.95, 0.45, -0.18, by + 1.1);
   }));
 
-  // Parked Nusantara becak between Alun-Alun and Kios Suvenir
-  propPromises.push(addAsiaProp('asia-becak.glb', { x: -28, z: 30, yOffset: -0.03, ry: 0.65, targetHeight: 1.95 }, by => {
-    colliders.addBox(-28, 30, 1.0, 1.3, 0.65, by + 1.95);
+  // Bubble tea stand facing Kedai Ramen across the West culinary entrance
+  propPromises.push(addAsiaProp('asia-bubble-tea.glb', { x: -56, z: 10, yOffset: -0.04, ry: -Math.PI * 0.5, targetHeight: 3.4 }, by => {
+    colliders.addBox(-56, 10, 1.5, 1.2, -Math.PI * 0.5, by + 3.4);
   }));
 
-  // Monas on a dedicated flat eastern terrace with solid stone foundation skirt
-  propPromises.push(addAsiaProp('asia-monas.glb', { x: 62, z: 14, yOffset: -0.14, ry: 0.25, targetHeight: 22.0 }, by => {
+  // Parked Nusantara becak beside Kios Suvenir on the West boulevard
+  propPromises.push(addAsiaProp('asia-becak.glb', { x: -62, z: 21, yOffset: -0.03, ry: 0.5, targetHeight: 1.95 }, by => {
+    colliders.addBox(-62, 21, 1.0, 1.3, 0.5, by + 1.95);
+  }));
+
+  // Gateway of India Monumental Arch (replaces concrete Monas spire on West Bazaar terrace)
+  propPromises.push(addAsiaProp('pf-gateway-india.glb', { x: -94, z: 34, yOffset: -0.14, ry: Math.PI, targetHeight: 13.5 }, by => {
     const skirtMat = new THREE.MeshStandardMaterial({ color: 0xb7ab98, roughness: 0.92 });
     const skirt = new THREE.Mesh(new THREE.BoxGeometry(15.2, 2.6, 15.2), skirtMat);
-    skirt.name = 'Asia3D_MonasSkirt';
-    skirt.position.set(62, by - 1.32, 14);
-    skirt.rotation.y = 0.25;
+    skirt.name = 'Asia3D_PF_GatewaySkirt';
+    skirt.position.set(-94, by - 1.32, 34);
     skirt.receiveShadow = true;
     g.add(skirt);
-    colliders.addBox(62, 14, 7.6, 7.6, 0.25, by + 22.0);
+    colliders.addBox(-94, 34, 6.2, 3.6, 0, by + 13.5);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, -94, by + 4.8, 34, {
+      scale: 7.4, color: 0xffc26b, baseSprite: 0.56, poolRadius: 11.0, poolY: by + 0.14, basePool: 0.36, phase: 0.6,
+    });
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, -94, by + 9.2, 34, {
+      scale: 4.8, color: 0xffcf7e, baseSprite: 0.48, phase: 1.9,
+    });
   }));
+
+  // Khan el-Khalili Brass Lantern Bazaar Stall (West Spice & Lantern Quarter, open arch facing East/SE boulevard)
+  propPromises.push(addAsiaProp('pf-khan-bazaar.glb', { x: -80, z: 14, yOffset: -0.05, ry: Math.PI * 0.55, targetHeight: 5.2 }, by => {
+    colliders.addBox(-80, 14, 1.8, 2.8, Math.PI * 0.55, by + 5.2);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, -78.8, by + 2.5, 14.4, {
+      scale: 4.8, color: 0xffb852, baseSprite: 0.72, poolRadius: 6.2, poolY: by + 0.1, basePool: 0.46, phase: 0.5,
+    });
+  }));
+
+  // Cozy Cairo Ahwa Street Cafe table sets beside Chai Kiosk & Lantern Bazaar
+  propPromises.push(addAsiaProp('pf-cairo-cafe.glb', { x: -66.5, z: 37.5, yOffset: -0.02, ry: 0.45, targetHeight: 1.15 }, by => {
+    colliders.addCircle(-66.5, 37.5, 0.9, by + 1.2);
+  }));
+  propPromises.push(addAsiaProp('pf-cairo-cafe.glb', { x: -75.5, z: 18.5, yOffset: -0.02, ry: -0.35, targetHeight: 1.15 }, by => {
+    colliders.addCircle(-75.5, 18.5, 0.9, by + 1.2);
+  }));
+
+  // Harbour Lighthouse (South Harbor Island — replaces plain procedural cylinder lighthouse)
+  propPromises.push(addAsiaProp('pf-harbour-lighthouse.glb', { x: 38, z: 110, yOffset: -0.18, ry: -0.65, targetHeight: 16.0 }, by => {
+    colliders.addCircle(38, 110, 4.2, by + 16.0);
+    const beaconMat = new THREE.MeshStandardMaterial({ color: 0xfff5cf, emissive: 0xffc65c, emissiveIntensity: 1.8, roughness: 0.25 });
+    windowGlowMats.push(beaconMat);
+    const beaconCore = new THREE.Mesh(new THREE.SphereGeometry(0.65, 10, 8), beaconMat);
+    beaconCore.position.set(38, by + 12.15, 110);
+    g.add(beaconCore);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, 38, by + 12.15, 110, {
+      scale: 8.5, color: 0xffcf73, baseSprite: 0.85, poolRadius: 10.5, poolY: by + 0.16, basePool: 0.34, phase: 0.2,
+    });
+  }));
+
+  // Polyfork CC BY 4.0 landmarks replacing plain procedural placeholders
+  const addPlinth = (px, pz, w, d, by) => {
+    const pMat = new THREE.MeshStandardMaterial({ color: 0xb5aa96, roughness: 0.94 });
+    const pl = new THREE.Mesh(new THREE.BoxGeometry(w, 2.4, d), pMat);
+    pl.name = 'Asia3D_PF_Plinth';
+    pl.position.set(px, by - 1.18, pz);
+    pl.receiveShadow = true;
+    g.add(pl);
+  };
+
+  // Five-Storey Pagoda (East Sakura Island) + warm ascending tier lantern glow
+  propPromises.push(addAsiaProp('pf-five-storey-pagoda.glb', { x: 98, z: 26, yOffset: -0.08, ry: -0.35, targetHeight: 17.5 }, by => {
+    addPlinth(98, 26, 8.8, 8.8, by);
+    colliders.addBox(98, 26, 4.4, 4.4, -0.35, by + 17.5);
+    [2.6, 5.1, 7.6, 10.1, 12.6].forEach((hy, ti) => {
+      addWarmHalo(g, glowEffects, pbr.lanternGlow, 98, by + hy, 26, {
+        scale: 5.2 - ti * 0.45, color: 0xffb357, baseSprite: 0.56, poolRadius: ti === 0 ? 7.5 : 0, poolY: by + 0.14, basePool: 0.36, phase: ti * 0.8,
+      });
+    });
+  }));
+
+  // Chinese Octagonal Pagoda (North Highland ridge) + warm ascending amber glow
+  propPromises.push(addAsiaProp('pf-octagonal-pagoda.glb', { x: 24, z: -116, yOffset: -0.08, ry: 0.25, targetHeight: 16.0 }, by => {
+    addPlinth(24, -116, 7.2, 7.2, by);
+    colliders.addCircle(24, -116, 3.6, by + 16.0);
+    [2.6, 5.6, 8.6, 11.4].forEach((hy, ti) => {
+      addWarmHalo(g, glowEffects, pbr.lanternGlow, 24, by + hy, -116, {
+        scale: 4.8 - ti * 0.4, color: 0xffc470, baseSprite: 0.54, poolRadius: ti === 0 ? 6.8 : 0, poolY: by + 0.14, basePool: 0.34, phase: ti * 1.1,
+      });
+    });
+  }));
+
+  // Golden Jing'an Temple complex (East-North coastal garden) + warm courtyard & spire lights
+  propPromises.push(addAsiaProp('pf-jing-an-temple.glb', { x: 112, z: -38, yOffset: -0.10, ry: -Math.PI * 0.5, targetHeight: 13.5 }, by => {
+    addPlinth(112, -38, 17.5, 17.5, by);
+    colliders.addBox(112, -38, 8.6, 8.6, 0, by + 13.5);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, 108, by + 3.4, -38, {
+      scale: 6.8, color: 0xffbf5e, baseSprite: 0.58, poolRadius: 10.0, poolY: by + 0.16, basePool: 0.38, phase: 0.4,
+    });
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, 115, by + 8.6, -42, { scale: 5.0, color: 0xffd175, baseSprite: 0.56, phase: 1.8 });
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, 112, by + 12.2, -38, { scale: 4.2, color: 0xffe08a, baseSprite: 0.48, phase: 2.5 });
+  }));
+
+  // Mumbai Paan & Chai Kiosk (West culinary boulevard near Monas — warm pendant counter lamp)
+  propPromises.push(addAsiaProp('pf-mumbai-chai-kiosk.glb', { x: -64, z: 34, yOffset: -0.04, ry: Math.PI * 0.15, targetHeight: 3.4 }, by => {
+    colliders.addBox(-64, 34, 1.5, 1.2, Math.PI * 0.15, by + 3.4);
+    const bulbMat = new THREE.MeshStandardMaterial({ color: 0xfff0c4, emissive: 0xffb347, emissiveIntensity: 1.6, roughness: 0.3 });
+    windowGlowMats.push(bulbMat);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), bulbMat);
+    bulb.position.set(-63.5, by + 1.95, 34.8);
+    g.add(bulb);
+    addWarmHalo(g, glowEffects, pbr.lanternGlow, -63.5, by + 1.95, 34.8, {
+      scale: 3.2, color: 0xffbc63, baseSprite: 0.72, poolRadius: 3.8, poolY: by + 0.08, basePool: 0.44, phase: 0.9,
+    });
+  }));
+
+  // 6 Stone Tōrō Trail Lanterns softly guiding night walks to Campfire, Pagoda & Jing'an Temple
+  const trailGlowMat = new THREE.MeshStandardMaterial({ color: 0xfff0c4, emissive: 0xffb347, emissiveIntensity: 1.5, roughness: 0.3 });
+  windowGlowMats.push(trailGlowMat);
+  const trailSpots = [
+    [-14, 72], [-24, 74],   // To Wilayah Campfire
+    [88, 14], [94, 21],     // To Five-Storey Pagoda
+    [100, -18], [106, -28], // To Jing'an Temple
+  ];
+  trailSpots.forEach(([tx, tz], idx) => {
+    const ty = sampleTerrainHeight(tx, tz);
+    if (ty < 1.35) return;
+    propPromises.push(
+      spawnGlbProp('pf-stone-lantern.glb', { targetHeight: 2.15, cast: true, receive: true })
+        .then(m => {
+          m.name = `Asia3D_PF_TrailLantern_${idx}`;
+          m.position.set(tx, ty - 0.02, tz);
+          m.rotation.y = idx * 0.9;
+          const core = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.3, 0.24), trailGlowMat);
+          core.position.set(0, 1.42, 0);
+          m.add(core);
+          g.add(m);
+          addWarmHalo(g, glowEffects, pbr.lanternGlow, tx, ty + 1.42, tz, {
+            scale: 3.0, color: 0xffb357, baseSprite: 0.72, poolRadius: 2.8, poolY: ty + 0.08, basePool: 0.38, phase: idx * 0.95,
+          });
+        })
+        .catch(() => {})
+    );
+    colliders.addCircle(tx, tz, 0.48, ty + 2.2);
+  });
 }
 
-function buildHorizonVolcanoes(scene) {
-  const spots = [
-    { x: -32, z: -520, ry: 0.2, h: 175 },
-    { x: 455, z: -295, ry: 1.85, h: 122 },
-    { x: -465, z: -265, ry: 3.45, h: 112 },
-  ];
-  return Promise.allSettled(spots.map(async (s, i) => {
-    try {
-      const m = await spawnGlbProp('asia-volcano.glb', { targetHeight: s.h, cast: false, receive: false });
-      m.name = `Asia3D_HorizonVolcano_${i}`;
-      m.position.set(s.x, -4.0, s.z);
-      m.rotation.y = s.ry;
-      scene.add(m);
-    } catch {
-      // Distant skyline volcano skipped cleanly if missing
+function buildDistrictBuildings(g, colliders, pbr, windowGlowMats) {
+  const stoneMat = new THREE.MeshStandardMaterial({ color: 0xa69f90, map: pbr.stone.map, bumpMap: pbr.stone.bumpMap, bumpScale: 0.05, roughnessMap: pbr.stone.roughnessMap, roughness: 1.0 });
+  const timberMat = new THREE.MeshStandardMaterial({ color: 0x5c3720, map: pbr.timber.map, bumpMap: pbr.timber.bumpMap, bumpScale: 0.04, roughness: 0.86 });
+  const vermMat = new THREE.MeshStandardMaterial({ color: 0xa63126, map: pbr.timber.map, bumpMap: pbr.timber.bumpMap, bumpScale: 0.03, roughness: 0.62 });
+  const plasterMat = new THREE.MeshStandardMaterial({ color: 0xece3cf, map: pbr.plaster.map, bumpMap: pbr.plaster.bumpMap, bumpScale: 0.03, roughness: 0.90 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xe6b655, roughness: 0.28, metalness: 0.78 });
+  const makeRoofMat = hex => new THREE.MeshStandardMaterial({ color: hex, map: pbr.roofTile.map, bumpMap: pbr.roofTile.bumpMap, bumpScale: 0.05, roughness: 0.72 });
+  const makeWinMat = () => {
+    const m = new THREE.MeshStandardMaterial({
+      color: 0xfff0c8,
+      map: pbr.shojiWindow.map,
+      emissive: 0xffba5c,
+      emissiveMap: pbr.shojiWindow.emissiveMap,
+      emissiveIntensity: 0.55,
+      roughness: 0.45,
+    });
+    windowGlowMats.push(m);
+    return m;
+  };
+  const winMat = makeWinMat();
+
+  const addGroundedBox = (grp, w, h, d, y, mat) => {
+    const m = new THREE.Mesh(applyWorldBoxUvs(new THREE.BoxGeometry(w, h, d), w, h, d, 2.2), mat);
+    m.position.y = y; m.castShadow = true; m.receiveShadow = true;
+    grp.add(m);
+    return m;
+  };
+
+  // 1. 3-tier Pagoda Sakura (East Island)
+  const addPagoda = (x, z, roofHex) => {
+    const by = sampleTerrainHeight(x, z);
+    const grp = new THREE.Group(); grp.name = 'Landmark_PagodaSakura';
+    grp.position.set(x, by, z);
+    addGroundedBox(grp, 8.2, 2.8, 8.2, -0.9, stoneMat);
+    const rMat = makeRoofMat(roofHex);
+    let cy = 0.5;
+    for (let t = 0; t < 3; t++) {
+      const w = 6.2 - t * 1.45;
+      const h = 3.0 - t * 0.35;
+      addGroundedBox(grp, w, h, w, cy + h * 0.5, t % 2 === 0 ? vermMat : plasterMat);
+      const win = new THREE.Mesh(new THREE.BoxGeometry(w * 0.42, h * 0.54, w + 0.14), winMat);
+      win.position.y = cy + h * 0.52; grp.add(win);
+      const win2 = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h * 0.54, w * 0.42), winMat);
+      win2.position.y = cy + h * 0.52; grp.add(win2);
+      const roofGeo = applyPyramidRoofUvs(new THREE.ConeGeometry(w * 0.96, 1.85, 4), w * 0.96, 1.85, 1, 1, 1.5);
+      roofGeo.rotateY(Math.PI / 4);
+      const roof = new THREE.Mesh(roofGeo, rMat);
+      roof.position.y = cy + h + 0.65; roof.castShadow = true; roof.receiveShadow = true;
+      grp.add(roof);
+      cy += h + 1.05;
     }
-  }));
+    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.18, 2.8, 8), goldMat);
+    spire.position.y = cy + 1.65; spire.castShadow = true; grp.add(spire);
+    g.add(grp);
+    colliders.addBox(x, z, 4.1, 4.1, 0, by + 13.5);
+  };
+
+  // 2. Harbor Lighthouse (South Island)
+  const addLighthouse = (x, z) => {
+    const by = sampleTerrainHeight(x, z);
+    const grp = new THREE.Group(); grp.name = 'Landmark_Lighthouse';
+    grp.position.set(x, by, z);
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 4.6, 3.0, 12), stoneMat);
+    plinth.position.y = -0.7; plinth.receiveShadow = true; plinth.castShadow = true; grp.add(plinth);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 3.1, 9.6, 14), plasterMat);
+    body.position.y = 5.5; body.castShadow = true; body.receiveShadow = true; grp.add(body);
+    const stripe = new THREE.Mesh(new THREE.CylinderGeometry(2.38, 2.66, 2.2, 14), vermMat);
+    stripe.position.y = 6.2; grp.add(stripe);
+    const gallery = new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.35, 0.55, 14), timberMat);
+    gallery.position.y = 10.4; grp.add(gallery);
+    const lanternMat = new THREE.MeshStandardMaterial({ color: 0xfff4cc, emissive: 0xffc65c, emissiveIntensity: 1.4, roughness: 0.25 });
+    windowGlowMats.push(lanternMat);
+    const beacon = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 2.0, 12), lanternMat);
+    beacon.position.y = 11.6; grp.add(beacon);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(1.9, 1.8, 12), vermMat);
+    cap.position.y = 13.45; cap.castShadow = true; grp.add(cap);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.26, 8, 6), goldMat);
+    tip.position.y = 14.5; grp.add(tip);
+    g.add(grp);
+    colliders.addCircle(x, z, 3.8, by + 14.5);
+  };
+
+  // 3. Open-sided Tea / Meeting Pavilion
+  const addPavilion = (name, x, z, roofHex, ry = 0) => {
+    const by = sampleTerrainHeight(x, z);
+    const grp = new THREE.Group(); grp.name = name;
+    grp.position.set(x, by, z); grp.rotation.y = ry;
+    addGroundedBox(grp, 6.8, 2.4, 6.8, -0.8, stoneMat);
+    addGroundedBox(grp, 6.2, 0.22, 6.2, 0.45, timberMat);
+    for (const sx of [-2.4, 2.4]) {
+      for (const sz of [-2.4, 2.4]) {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 3.4, 8), vermMat);
+        col.position.set(sx, 2.2, sz); col.castShadow = true; grp.add(col);
+      }
+    }
+    const rGeo = applyPyramidRoofUvs(new THREE.ConeGeometry(5.6, 2.2, 4), 5.6, 2.2, 1, 1, 1.5);
+    rGeo.rotateY(Math.PI / 4);
+    const roof = new THREE.Mesh(rGeo, makeRoofMat(roofHex));
+    roof.position.y = 4.85; roof.castShadow = true; roof.receiveShadow = true; grp.add(roof);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), winMat);
+    lamp.position.y = 3.15; grp.add(lamp);
+    const fin = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), goldMat);
+    fin.position.y = 6.0; grp.add(fin);
+    g.add(grp);
+    colliders.addBox(x, z, 3.4, 3.4, ry, by + 6.0);
+  };
+
+  // 4. Cozy Timber-and-Plaster Cottage / Warehouse
+  const addCottage = (name, x, z, w, d, h, roofHex, ry = 0) => {
+    const by = sampleTerrainHeight(x, z);
+    const grp = new THREE.Group(); grp.name = name;
+    grp.position.set(x, by, z); grp.rotation.y = ry;
+    addGroundedBox(grp, w + 1.0, 2.6, d + 1.2, -0.9, stoneMat);
+    addGroundedBox(grp, w, h, d, 0.4 + h * 0.5, plasterMat);
+    // Exposed timber corner posts & mid band
+    for (const sx of [-w / 2, w / 2]) {
+      for (const sz of [-d / 2, d / 2]) {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.32, h + 0.1, 0.32), timberMat);
+        post.position.set(sx, 0.4 + h * 0.5, sz); post.castShadow = true; grp.add(post);
+      }
+    }
+    const door = new THREE.Mesh(new THREE.BoxGeometry(1.5, h * 0.62, 0.18), timberMat);
+    door.position.set(0, 0.4 + h * 0.31, d / 2 + 0.05); grp.add(door);
+    const awning = new THREE.Mesh(new THREE.BoxGeometry(w * 0.6, 0.18, 1.4), makeRoofMat(roofHex));
+    awning.position.set(0, 0.4 + h * 0.68, d / 2 + 0.68); awning.rotation.x = 0.25; awning.castShadow = true; grp.add(awning);
+    for (const sx of [-w * 0.3, w * 0.3]) {
+      const wf = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.2, 0.16), winMat);
+      wf.position.set(sx, 0.4 + h * 0.55, d / 2 + 0.04); grp.add(wf);
+      const wb = wf.clone(); wb.position.z = -d / 2 - 0.04; grp.add(wb);
+    }
+    const rScaleX = Math.max(w, d) * 0.88;
+    const rGeo = applyPyramidRoofUvs(new THREE.ConeGeometry(rScaleX, 2.8, 4), rScaleX, 2.8, 1, 1, 1.6);
+    rGeo.rotateY(Math.PI / 4);
+    const roof = new THREE.Mesh(rGeo, makeRoofMat(roofHex));
+    roof.scale.set(w / Math.max(w, d) * 1.12, 1, d / Math.max(w, d) * 1.12);
+    roof.position.y = 0.4 + h + 1.25; roof.castShadow = true; roof.receiveShadow = true; grp.add(roof);
+    g.add(grp);
+    colliders.addBox(x, z, w * 0.5 + 0.4, d * 0.5 + 0.5, ry, by + h + 3.2);
+  };
+
+  // East Island (Tanjung Sakura) — companions around Polyfork Five-Storey Pagoda & Jing'an Temple
+  addPavilion('Landmark_GazeboTehTimur', 76, 30, 0x265445, 0.25);
+  addCottage('Cottage_PondokTehUtara', 80, -36, 7.6, 5.8, 3.6, 0x7c2d37, -0.2);
+
+  // South Island (Dermaga Jalur Sutra) — Warehouse & Coastal Cottage (Polyfork Harbour Lighthouse sits at 38, 110)
+  addCottage('Cottage_GudangRempah', -34, 100, 10.6, 6.8, 4.0, 0x8c3f26, 0.22);
+  addCottage('Cottage_PondokPelaut', 30, 72, 7.2, 5.6, 3.4, 0x2d586e, -0.35);
+
+  // North Island (Bukit Balai & Kincir) — Eastern Pavilion (Polyfork Octagonal Pagoda sits at 24, -116)
+  addPavilion('Landmark_PendopoTimurUtara', 36, -86, 0x214a3e, -0.15);
+
+  // West Island (Bazar & Observatorium) — extra Bazaar Market Pavilion
+  addPavilion('Landmark_PaviliunPasarBarat', -74, 52, 0x9b3b24, 0.1);
+}
+
+function buildDistrictDecoProps(g, colliders, propPromises) {
+  const decoList = [
+    // East Sakura Tea Garden: matcha stall, hedges, tea crates & overlook fences
+    ['stall-red.glb', 76, -24, 0, 3.8, 1.7, 1.4],
+    ['hedge.glb', 72, -10, Math.PI / 2, 1.3, 0.7, 1.8], ['hedge.glb', 72, 10, Math.PI / 2, 1.3, 0.7, 1.8],
+    ['hedge.glb', 102, -14, 0, 1.3, 1.8, 0.7], ['hedge.glb', 102, 14, 0, 1.3, 1.8, 0.7],
+    ['cart-high.glb', 108, -16, -0.5, 1.85, 1.0, 0.8], ['crate.glb', 81, -24, 0.2, 1.0, 0.55, 0.55],
+    ['barrel.glb', 83, -22, 0, 1.0, 0.45, 0.45], ['fence.glb', 124, -10, Math.PI / 2, 1.25, 0.4, 1.7],
+    ['fence.glb', 124, 10, Math.PI / 2, 1.25, 0.4, 1.7], ['banner-red.glb', 76, -12, Math.PI / 2, 2.7, 0.4, 0.4],
+    ['banner-red.glb', 76, 12, Math.PI / 2, 2.7, 0.4, 0.4],
+    // North Balai & Kincir Highland: hedges, trail supply booth, fences & barrels
+    ['stall-green.glb', -24, -110, 0.35, 3.7, 1.7, 1.4],
+    ['hedge.glb', -14, -60, 0, 1.3, 1.8, 0.7], ['hedge.glb', 14, -60, 0, 1.3, 1.8, 0.7],
+    ['cart.glb', 26, -86, -0.4, 1.65, 1.0, 0.75], ['crate.glb', 22, -88, 0.2, 1.0, 0.55, 0.55],
+    ['barrel.glb', -20, -112, 0, 1.0, 0.45, 0.45], ['crate.glb', -54, -92, 0.4, 1.05, 0.55, 0.55],
+    ['fence.glb', -62, -116, 0.5, 1.25, 1.7, 0.4], ['fence.glb', 30, -114, -0.35, 1.25, 1.7, 0.4],
+    ['banner-green.glb', 22, -96, 0.2, 2.7, 0.4, 0.4], ['banner-red.glb', -32, -88, -0.3, 2.7, 0.4, 0.4],
+    // South Harbor Market: twin dockside stalls, cargo stacks, carts & railings
+    ['stall-green.glb', -22, 92, 0.3, 3.75, 1.7, 1.4], ['stall-red.glb', 22, 92, -0.3, 3.75, 1.7, 1.4],
+    ['crate.glb', -16, 98, 0.2, 1.1, 0.6, 0.6], ['crate.glb', -14, 96, 0.7, 0.9, 0.5, 0.5],
+    ['barrel.glb', 16, 98, 0, 1.05, 0.45, 0.45], ['barrel.glb', 18, 96, 0, 0.95, 0.45, 0.45],
+    ['cart.glb', -28, 78, 0.6, 1.65, 1.0, 0.75], ['cart-high.glb', 28, 78, -0.5, 1.85, 1.0, 0.8],
+    ['fence.glb', -22, 128, 0.2, 1.25, 1.7, 0.4], ['fence.glb', 22, 128, -0.2, 1.25, 1.7, 0.4],
+    ['hedge.glb', -14, 62, 0, 1.3, 1.8, 0.7], ['hedge.glb', 14, 62, 0, 1.3, 1.8, 0.7],
+    ['banner-red.glb', -18, 68, 0, 2.7, 0.4, 0.4], ['banner-green.glb', 18, 68, 0, 2.7, 0.4, 0.4],
+    // West Cultural, Bazaar & Observatory Quarter: formal courtyard hedges, spice booths & bluff fence
+    ['stall-red.glb', -64, -22, 0, 3.7, 1.7, 1.4], ['stall-green.glb', -74, 38, Math.PI, 3.7, 1.7, 1.4],
+    ['hedge.glb', -84, 18, 0, 1.3, 1.8, 0.7], ['hedge.glb', -106, 22, 0, 1.3, 1.8, 0.7],
+    ['hedge.glb', -84, 46, 0, 1.3, 1.8, 0.7], ['hedge.glb', -106, 46, 0, 1.3, 1.8, 0.7],
+    ['cart.glb', -68, -14, 0.2, 1.65, 1.0, 0.75], ['barrel.glb', -62, -16, 0, 1.0, 0.45, 0.45],
+    ['crate.glb', -78, 42, 0.4, 1.05, 0.55, 0.55], ['fence.glb', -142, 12, Math.PI / 2, 1.25, 0.4, 1.7],
+    ['fence.glb', -142, -12, Math.PI / 2, 1.25, 0.4, 1.7], ['banner-red.glb', -86, 20, 0, 2.7, 0.4, 0.4],
+    ['banner-green.glb', -102, 20, 0, 2.7, 0.4, 0.4],
+  ];
+  decoList.forEach(([file, x, z, ry, h, hx, hz], idx) => {
+    const y = sampleTerrainHeight(x, z);
+    if (y < 1.45) return;
+    if (file.startsWith('banner-')) {
+      const glb = file === 'banner-red.glb' ? 'pf-nobori-banner.glb' : 'pf-faction-banner.glb';
+      const th = file === 'banner-red.glb' ? 4.25 : 4.35;
+      propPromises.push(
+        spawnGlbProp(glb, { targetHeight: th, cast: true, receive: true })
+          .then(m => {
+            m.name = `Asia3D_PF_DistBanner_${idx}`;
+            m.position.set(x, y - 0.02, z);
+            m.rotation.y = ry;
+            g.add(m);
+          })
+          .catch(() => {})
+      );
+      colliders.addCircle(x, z, 0.55, y + th);
+      return;
+    }
+    propPromises.push(placeProp(g, file, { x, z, yOffset: -0.06, ry, targetHeight: h }));
+    colliders.addBox(x, z, hx, hz, ry, y + h);
+  });
+  const floraPairs = [
+    ['flowers.glb', 62, -26], ['flowers.glb', 88, -32], ['flowers.glb', 92, 28], ['flowers.glb', 114, -22],
+    ['flowers.glb', 24, -76], ['flowers.glb', -28, -74], ['flowers.glb', 36, -98], ['flowers.glb', -60, -108],
+    ['flowers.glb', -26, 106], ['flowers.glb', 26, 106], ['flowers.glb', -38, 96], ['flowers.glb', 38, 96],
+    ['flowers.glb', -82, 34], ['flowers.glb', -108, 34], ['flowers.glb', -92, -32], ['flowers.glb', -124, -18],
+    ['rock-wide.glb', 116, 28], ['rock-small.glb', 102, -48], ['rock-wide.glb', 42, -108], ['rock-small.glb', -68, -112],
+    ['rock-wide.glb', -42, 118], ['rock-small.glb', 44, 114], ['rock-wide.glb', -144, 28], ['rock-small.glb', -118, -56],
+  ];
+  floraPairs.forEach(([file, x, z], i) => {
+    if (sampleTerrainHeight(x, z) < 1.4) return;
+    const isRock = file.startsWith('rock');
+    propPromises.push(placeProp(g, file, { x, z, yOffset: isRock ? -0.14 : -0.06, ry: i * 1.15, targetHeight: isRock ? 1.25 : 0.28, cast: isRock }));
+  });
+}
+
+const MTN_RING_VERT = /* glsl */`
+  varying vec2 vUv;
+  varying vec3 vWorldPos;
+  varying float vFogDepth;
+  void main() {
+    vUv = uv;
+    vec4 wp = modelMatrix * vec4(position, 1.0);
+    vWorldPos = wp.xyz;
+    vec4 mvPos = viewMatrix * wp;
+    vFogDepth = -mvPos.z;
+    gl_Position = projectionMatrix * mvPos;
+  }
+`;
+
+const MTN_RING_FRAG = /* glsl */`
+  uniform sampler2D uMap;
+  uniform vec3 uSunDir;
+  uniform vec3 uSunColor;
+  uniform vec3 uSkyHorizon;
+  uniform vec3 uSkyZenith;
+  uniform vec3 uFogColor;
+  uniform float uNight;
+  uniform float uHazeStrength;
+  uniform float uEdgeFade;
+  uniform float uTintStrength;
+  uniform float uSnowGlow;
+  uniform float uMirrorU;
+
+  varying vec2 vUv;
+  varying vec3 vWorldPos;
+  varying float vFogDepth;
+
+  void main() {
+    vec2 uv = vec2(uMirrorU > 0.5 ? 1.0 - vUv.x : vUv.x, vUv.y);
+    vec4 tex = texture2D(uMap, uv);
+    float edgeMask = smoothstep(0.0, uEdgeFade, vUv.x) * smoothstep(1.0, 1.0 - uEdgeFade, vUv.x);
+    float alpha = tex.a * edgeMask;
+    if (alpha < 0.04) discard;
+
+    // Painted neutral-daylight matte texture -> live 3D sky/sun/moon grading
+    vec3 baseCol = tex.rgb;
+    float lum = dot(baseCol, vec3(0.299, 0.587, 0.114));
+    float snowMask = smoothstep(0.50, 0.80, lum);
+
+    // Cylindrical directional shading gives 2D artwork unmistakable 3D volume around camera
+    vec2 radDir = normalize(vWorldPos.xz + vec2(0.0001));
+    vec2 sunXZ = normalize(uSunDir.xz + vec2(0.0001));
+    float sideLit = dot(radDir, sunXZ) * 0.5 + 0.5;
+    float volShade = mix(0.76, 1.12, sideLit);
+
+    // Cool shadows in twilight/night vs warm sunlit sky illumination
+    vec3 shadowTint = mix(vec3(0.84, 0.91, 1.0), mix(uSkyZenith, vec3(0.36, 0.34, 0.54), 0.42), 0.42 + uNight * 0.35);
+    vec3 sunTint = mix(uSunColor, vec3(0.76, 0.88, 1.0), uNight * 0.72);
+    vec3 dayCol = baseCol * volShade * mix(1.12, 1.0, uNight);
+    vec3 graded = dayCol * mix(shadowTint, sunTint * 1.24, clamp(sideLit * 0.68 + snowMask * 0.38, 0.0, 1.0));
+    vec3 col = mix(dayCol, graded, uTintStrength);
+
+    // Brighten snowy peaks with warm sunset alpenglow & silver moonlight glow
+    col += uSunColor * snowMask * uSnowGlow * (0.36 * (1.0 - uNight * 0.72)) * (0.48 + 0.52 * sideLit);
+    col = mix(col, mix(vec3(0.08, 0.13, 0.24), vec3(0.46, 0.62, 0.86), snowMask * 0.72 + sideLit * 0.18), uNight * 0.58);
+
+    // Soft sea-mist wrapping lower foothills into water horizon seamlessly
+    float baseMist = (1.0 - smoothstep(0.0, 0.22, vUv.y)) * (0.56 + uHazeStrength * 0.24);
+    vec3 hazeCol = mix(uSkyHorizon, mix(uSkyZenith, uFogColor, 0.45), 0.22 + uNight * 0.34);
+    col = mix(col, hazeCol, clamp(baseMist, 0.0, 0.88));
+
+    // Layered aerial perspective haze pulling far parallax arcs smoothly into the sky
+    col = mix(col, hazeCol, clamp(uHazeStrength, 0.0, 0.82));
+
+    gl_FragColor = vec4(col, alpha);
+  }
+`;
+
+function createCurvedMountainArcMesh({ radius, centerDeg, spanDeg, height, yBase, segs = 40 }, mat) {
+  const geo = new THREE.PlaneGeometry(1, 1, segs, 4);
+  const pos = geo.getAttribute('position');
+  const startRad = ((centerDeg - spanDeg * 0.5) * Math.PI) / 180;
+  const spanRad = (spanDeg * Math.PI) / 180;
+  for (let i = 0; i < pos.count; i++) {
+    const u = pos.getX(i) + 0.5;
+    const v = pos.getY(i) + 0.5;
+    const ang = startRad + u * spanRad;
+    const x = Math.sin(ang) * radius;
+    const z = -Math.cos(ang) * radius;
+    const y = yBase + v * height;
+    pos.setXYZ(i, x, y, z);
+  }
+  geo.computeVertexNormals();
+  return new THREE.Mesh(geo, mat);
+}
+
+function buildHorizonMountainRange(scene, preset) {
+  const grp = new THREE.Group();
+  grp.name = 'Asia3D_HorizonMountainRange';
+
+  const initSunDir = preset.sunDir
+    ? new THREE.Vector3(preset.sunDir.x, preset.sunDir.y, preset.sunDir.z).normalize()
+    : new THREE.Vector3(36, 62, 34).normalize();
+
+  const blankTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1, THREE.RGBAFormat);
+  blankTex.needsUpdate = true;
+
+  const loader = new THREE.TextureLoader();
+  const loadLayerTex = url => new Promise(resolve => {
+    loader.load(
+      url,
+      tex => {
+        tex.wrapS = THREE.ClampToEdgeWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        if ('SRGBColorSpace' in THREE) tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
+        resolve(tex);
+      },
+      undefined,
+      () => resolve(blankTex),
+    );
+  });
+
+  const mats = [];
+  const makeMat = (hazeStrength, edgeFade, tintStrength, snowGlow, mirrorU = 0.0) => {
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uMap: { value: blankTex },
+        uSunDir: { value: initSunDir.clone() },
+        uSunColor: { value: new THREE.Color(preset.sun) },
+        uSkyHorizon: { value: new THREE.Color(preset.horizon) },
+        uSkyZenith: { value: new THREE.Color(preset.zenith) },
+        uFogColor: { value: new THREE.Color(preset.fog) },
+        uNight: { value: preset.night || 0 },
+        uHazeStrength: { value: hazeStrength },
+        uEdgeFade: { value: edgeFade },
+        uTintStrength: { value: tintStrength },
+        uSnowGlow: { value: snowGlow },
+        uMirrorU: { value: mirrorU },
+      },
+      vertexShader: MTN_RING_VERT,
+      fragmentShader: MTN_RING_FRAG,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    mats.push(mat);
+    return mat;
+  };
+
+  // Layer 3 (Far Distant Alpine 360° Misty Ring, leaving open South sea behind Phinisi)
+  const alpineMats = [
+    makeMat(0.46, 0.14, 0.80, 0.85, 0.0),
+    makeMat(0.50, 0.16, 0.84, 0.72, 1.0),
+    makeMat(0.50, 0.16, 0.84, 0.72, 0.0),
+    makeMat(0.58, 0.22, 0.88, 0.55, 1.0),
+    makeMat(0.58, 0.22, 0.88, 0.55, 0.0),
+  ];
+  const alpineSpecs = [
+    { radius: 810, centerDeg: 0, spanDeg: 112, height: 218, yBase: -16, mat: alpineMats[0] },
+    { radius: 815, centerDeg: 86, spanDeg: 102, height: 186, yBase: -14, mat: alpineMats[1] },
+    { radius: 815, centerDeg: -86, spanDeg: 102, height: 184, yBase: -14, mat: alpineMats[2] },
+    { radius: 825, centerDeg: 136, spanDeg: 64, height: 118, yBase: -12, mat: alpineMats[3] },
+    { radius: 825, centerDeg: -136, spanDeg: 64, height: 118, yBase: -12, mat: alpineMats[4] },
+  ];
+  alpineSpecs.forEach((s, i) => {
+    const m = createCurvedMountainArcMesh(s, s.mat);
+    m.name = `Asia3D_MtnFar_${i}`;
+    m.renderOrder = -3;
+    grp.add(m);
+  });
+
+  // Layer 2 (Mid Hero Snow-Capped Stratovolcano + East/West Flanking Peaks)
+  const heroMats = [
+    makeMat(0.14, 0.10, 0.62, 1.25, 0.0),
+    makeMat(0.24, 0.12, 0.70, 0.92, 1.0),
+    makeMat(0.24, 0.12, 0.70, 0.92, 0.0),
+  ];
+  const heroSpecs = [
+    { radius: 605, centerDeg: 4, spanDeg: 118, height: 248, yBase: -24, mat: heroMats[0] },
+    { radius: 625, centerDeg: 102, spanDeg: 88, height: 150, yBase: -18, mat: heroMats[1] },
+    { radius: 625, centerDeg: -100, spanDeg: 88, height: 146, yBase: -18, mat: heroMats[2] },
+  ];
+  heroSpecs.forEach((s, i) => {
+    const m = createCurvedMountainArcMesh(s, s.mat);
+    m.name = `Asia3D_MtnHero_${i}`;
+    m.renderOrder = -2;
+    grp.add(m);
+  });
+
+  // Layer 1 (Near Lush Tropical Coastal Hills framing East/West while leaving center North vista open)
+  const coastalMats = [
+    makeMat(0.10, 0.16, 0.62, 0.0, 0.0),
+    makeMat(0.10, 0.16, 0.62, 0.0, 1.0),
+    makeMat(0.14, 0.18, 0.66, 0.0, 1.0),
+    makeMat(0.14, 0.18, 0.66, 0.0, 0.0),
+  ];
+  const coastalSpecs = [
+    { radius: 448, centerDeg: 58, spanDeg: 68, height: 106, yBase: -14, mat: coastalMats[0] },
+    { radius: 448, centerDeg: -56, spanDeg: 68, height: 104, yBase: -14, mat: coastalMats[1] },
+    { radius: 465, centerDeg: 110, spanDeg: 68, height: 92, yBase: -14, mat: coastalMats[2] },
+    { radius: 465, centerDeg: -110, spanDeg: 68, height: 90, yBase: -14, mat: coastalMats[3] },
+  ];
+  coastalSpecs.forEach((s, i) => {
+    const m = createCurvedMountainArcMesh(s, s.mat);
+    m.name = `Asia3D_MtnCoastal_${i}`;
+    m.renderOrder = -1;
+    grp.add(m);
+  });
+
+  scene.add(grp);
+
+  const ready = Promise.all([
+    loadLayerTex('/landing/media/minigame/world/mtn-hero-volcano.png'),
+    loadLayerTex('/landing/media/minigame/world/mtn-coastal-hills.png'),
+    loadLayerTex('/landing/media/minigame/world/mtn-distant-alpine.png'),
+  ]).then(([heroTex, coastalTex, alpineTex]) => {
+    heroMats.forEach(m => { m.uniforms.uMap.value = heroTex; });
+    coastalMats.forEach(m => { m.uniforms.uMap.value = coastalTex; });
+    alpineMats.forEach(m => { m.uniforms.uMap.value = alpineTex; });
+    return true;
+  });
+
+  const tmpC = new THREE.Color();
+  const tmpSun = new THREE.Vector3();
+  function update(targetSky, blend, nightVal) {
+    for (const mat of mats) {
+      const u = mat.uniforms;
+      u.uNight.value = nightVal;
+      tmpC.setHex(targetSky.sun); u.uSunColor.value.lerp(tmpC, blend);
+      tmpC.setHex(targetSky.horizon); u.uSkyHorizon.value.lerp(tmpC, blend);
+      tmpC.setHex(targetSky.zenith); u.uSkyZenith.value.lerp(tmpC, blend);
+      tmpC.setHex(targetSky.fog); u.uFogColor.value.lerp(tmpC, blend);
+      if (targetSky.sunDir) {
+        tmpSun.set(targetSky.sunDir.x, targetSky.sunDir.y, targetSky.sunDir.z).normalize();
+        u.uSunDir.value.lerp(tmpSun, blend).normalize();
+      }
+    }
+  }
+
+  return { ready, update };
 }
 
 function populateBigVillage(parent, colliders, spinningWheels, windowGlowMats, roofGroups, hearthFlames, pbr, glowEffects) {
@@ -2015,12 +3809,13 @@ function populateBigVillage(parent, colliders, spinningWheels, windowGlowMats, r
   for (const br of BRIDGES) buildFestivalBridge(g, colliders, br, windowGlowMats, pbr, glowEffects);
   const hallInteractables = GRAND_HALLS.map(h => buildEnterableGrandHall(g, colliders, h, { windowGlowMats, roofGroups, hearthFlames, spinningWheels, pbr, glowEffects }));
   hallInteractables.forEach(h => { if (h.ready) propPromises.push(h.ready); });
-  const fountainFx = placeArchipelagoToriiAndProps(g, colliders, propPromises, pbr);
-  placeAsia3dLandmarks(g, colliders, propPromises);
-  VILLAGE_TREES.forEach(([file, x, z, h, tint, ts], idx) => {
-    propPromises.push(placeProp(g, file, { x, z, yOffset: -0.18, ry: idx * 1.1, targetHeight: h, tint: tint || null, tintStrength: ts || 0.35 }));
-    colliders.addCircle(x, z, 0.85, sampleTerrainHeight(x, z) + h);
-  });
+  const fountainFx = placeArchipelagoToriiAndProps(g, colliders, propPromises, pbr, windowGlowMats, glowEffects);
+  placeAsia3dLandmarks(g, colliders, propPromises, pbr, windowGlowMats, glowEffects);
+  buildDistrictBuildings(g, colliders, pbr, windowGlowMats);
+  buildDistrictDecoProps(g, colliders, propPromises, pbr);
+  buildAvenueCurbs(g, pbr);
+  buildHubSignposts(g, colliders, pbr);
+  buildInstancedAvenueTrees(g, colliders, propPromises);
   VILLAGE_ROCKS.forEach(([file, x, z, h, r], i) => {
     propPromises.push(placeProp(g, file, { x, z, yOffset: -0.14, ry: i * 0.9, targetHeight: h }));
     colliders.addCircle(x, z, r, sampleTerrainHeight(x, z) + h);
@@ -2030,8 +3825,8 @@ function populateBigVillage(parent, colliders, spinningWheels, windowGlowMats, r
 }
 
 function buildRamenStall3D(colliders, pbr, glowEffects) {
-  const x = 34;
-  const z = 22;
+  const x = -56;
+  const z = -10;
   const y = sampleTerrainHeight(x, z) - 0.04;
   const group = new THREE.Group();
   group.position.set(x, y, z);
@@ -2112,8 +3907,8 @@ function buildRamenStall3D(colliders, pbr, glowEffects) {
 }
 
 function buildSouvenirKiosk3D(colliders) {
-  const x = -44;
-  const z = 24;
+  const x = -72;
+  const z = 22;
   const y = sampleTerrainHeight(x, z) - 0.04;
   const group = new THREE.Group();
   group.position.set(x, y, z);
@@ -2356,20 +4151,530 @@ function buildArtifactNode(idx, x, z, title) {
   };
 }
 
-function buildToyboxProps(colliders) {
+function createSailclothTexture(variant = 'phinisi') {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  if (variant === 'junk') {
+    const g = ctx.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, '#b8422b');
+    g.addColorStop(0.55, '#9d3221');
+    g.addColorStop(1, '#7a2518');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    // Bamboo batten ribs across sail
+    ctx.fillStyle = 'rgba(42, 22, 12, 0.72)';
+    for (let y = 26; y < 256; y += 30) ctx.fillRect(0, y, 256, 5);
+    ctx.fillStyle = 'rgba(255, 210, 165, 0.14)';
+    for (let y = 24; y < 256; y += 30) ctx.fillRect(0, y, 256, 2);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, 256, 256);
+    g.addColorStop(0, '#f5ebd4');
+    g.addColorStop(0.55, '#ebe0c4');
+    g.addColorStop(1, '#dfd0ad');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.strokeStyle = 'rgba(130, 104, 72, 0.24)';
+    ctx.lineWidth = 2;
+    for (let y = 24; y < 256; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke();
+    }
+    for (let x = 32; x < 256; x += 64) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke();
+    }
+    // Subtle crimson-gold Nusantara emblem stripe near bottom
+    ctx.fillStyle = 'rgba(155, 42, 34, 0.72)';
+    ctx.fillRect(0, 220, 256, 12);
+    ctx.fillStyle = 'rgba(214, 164, 62, 0.72)';
+    ctx.fillRect(0, 232, 256, 5);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  if ('SRGBColorSpace' in THREE) tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createLoftedHullGeometry(length, halfBeam, draft, freeboard, { bowRise = 1.6, sternRise = 1.15, bowSharp = 1.8, sternPinch = 0.55 } = {}) {
+  const segL = 20;
+  const segV = 8;
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  for (let i = 0; i <= segL; i++) {
+    const u = i / segL; // 0 = stern (-Z), 1 = bow (+Z)
+    const z = (u - 0.5) * length;
+    const beamT = u < 0.5
+      ? Math.pow(Math.sin(u * Math.PI), 0.55) * (sternPinch + (1 - sternPinch) * Math.min(1, u * 3.0))
+      : Math.pow(Math.max(0, Math.cos((u - 0.5) * Math.PI)), 1 / bowSharp);
+    const w = halfBeam * Math.max(0.015, beamT);
+    const sheer = (u > 0.5 ? Math.pow((u - 0.5) * 2, 2.0) * bowRise : Math.pow((0.5 - u) * 2, 2.0) * sternRise);
+    const keelY = -draft * (0.65 + 0.35 * Math.sin(u * Math.PI)) + (u > 0.85 ? (u - 0.85) * 4.5 : 0);
+    const topY = freeboard + sheer;
+
+    for (let j = 0; j <= segV; j++) {
+      const s = (j / segV) * 2 - 1; // -1 port gunwale -> 0 keel -> +1 starboard gunwale
+      const absS = Math.abs(s);
+      const x = Math.sign(s) * w * Math.pow(absS, 0.72);
+      const y = keelY + (topY - keelY) * Math.pow(absS, 1.55);
+      positions.push(x, y, z);
+      uvs.push(u * 3.0, absS);
+    }
+  }
+  const stride = segV + 1;
+  for (let i = 0; i < segL; i++) {
+    for (let j = 0; j < segV; j++) {
+      const a = i * stride + j;
+      const b = a + stride;
+      const c = b + 1;
+      const d = a + 1;
+      indices.push(a, d, b, b, d, c);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createBillowingQuadSail(botLen, topLen, height, gaffRise, belly, mat) {
+  const geo = new THREE.PlaneGeometry(1, 1, 8, 8);
+  const pos = geo.getAttribute('position');
+  for (let i = 0; i < pos.count; i++) {
+    const u = pos.getX(i) + 0.5; // 0 = luff (mast), 1 = leech (trailing)
+    const v = pos.getY(i) + 0.5; // 0 = foot (bottom), 1 = head (top)
+    const span = botLen + (topLen - botLen) * v;
+    const z = -u * span;
+    const y = v * (height + gaffRise * u);
+    const bulge = Math.sin(u * Math.PI) * Math.sin(v * Math.PI) * belly;
+    pos.setXYZ(i, bulge, y, z);
+  }
+  geo.computeVertexNormals();
+  return new THREE.Mesh(geo, mat);
+}
+
+function createBillowingTriSail(p0, p1, p2, belly, mat) {
+  const seg = 6;
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+  const normal = new THREE.Vector3(1, 0, 0);
+  for (let i = 0; i <= seg; i++) {
+    const u = i / seg;
+    for (let j = 0; j <= seg - i; j++) {
+      const v = j / seg;
+      const w = 1 - u - v;
+      const x = p0.x * w + p1.x * u + p2.x * v + Math.sin(u * Math.PI) * Math.sin(v * Math.PI) * belly * 1.4 * normal.x;
+      const y = p0.y * w + p1.y * u + p2.y * v;
+      const z = p0.z * w + p1.z * u + p2.z * v;
+      positions.push(x, y, z);
+      uvs.push(u, v);
+    }
+  }
+  const rowStart = r => {
+    let idx = 0;
+    for (let k = 0; k < r; k++) idx += (seg - k + 1);
+    return idx;
+  };
+  for (let i = 0; i < seg; i++) {
+    const r0 = rowStart(i);
+    const r1 = rowStart(i + 1);
+    for (let j = 0; j < seg - i; j++) {
+      indices.push(r0 + j, r1 + j, r0 + j + 1);
+      if (j < seg - i - 1) indices.push(r0 + j + 1, r1 + j, r1 + j + 1);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return new THREE.Mesh(geo, mat);
+}
+
+function addRiggingLines(grp, pairs, color = 0x2c221b) {
+  const pts = [];
+  for (const [a, b] of pairs) pts.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.78 }));
+  grp.add(lines);
+}
+
+function buildHeroPhinisiShip(pbr, windowGlowMats) {
+  const ship = new THREE.Group();
+  ship.name = 'Asia3D_HeroPhinisi';
+
+  const teakDark = new THREE.MeshStandardMaterial({
+    color: 0x4b2a19, map: pbr.timber.map, bumpMap: pbr.timber.bumpMap, bumpScale: 0.05, roughness: 0.80, side: THREE.DoubleSide,
+  });
+  const teakDeck = new THREE.MeshStandardMaterial({
+    color: 0x9c6c41, map: pbr.timber.map, bumpMap: pbr.timber.bumpMap, bumpScale: 0.04, roughness: 0.88,
+  });
+  const trimGold = new THREE.MeshStandardMaterial({ color: 0xdca03f, roughness: 0.34, metalness: 0.62 });
+  const trimCrimson = new THREE.MeshStandardMaterial({ color: 0x8f241f, roughness: 0.68 });
+  const sailTex = createSailclothTexture('phinisi');
+  const sailMat = new THREE.MeshStandardMaterial({
+    map: sailTex, color: 0xfff8eb, roughness: 0.86, side: THREE.DoubleSide,
+  });
+  const lanternGlow = new THREE.MeshStandardMaterial({
+    color: 0xffebb8, emissive: 0xffaa38, emissiveIntensity: 1.5, roughness: 0.25,
+  });
+  windowGlowMats.push(lanternGlow);
+
+  // Sweeping Makassar curved hull (~24m long, 5.6m beam)
+  const hullGeo = createLoftedHullGeometry(24.0, 2.8, 1.35, 2.3, { bowRise: 2.15, sternRise: 1.65, bowSharp: 1.9, sternPinch: 0.56 });
+  const hull = new THREE.Mesh(hullGeo, teakDark);
+  hull.castShadow = true;
+  hull.receiveShadow = true;
+  ship.add(hull);
+
+  // Crimson waterline band + gold sheer trim strip along sides
+  for (const sx of [-1, 1]) {
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.28, 18.6), trimCrimson);
+    stripe.position.set(sx * 2.48, 0.72, -0.8);
+    ship.add(stripe);
+    const goldRail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 17.5), trimGold);
+    goldRail.position.set(sx * 2.66, 2.28, -0.6);
+    ship.add(goldRail);
+  }
+
+  // Main wooden deck + raised stern captain's quarterdeck
+  const deckGeo = new THREE.CylinderGeometry(2.35, 2.35, 0.18, 14);
+  deckGeo.scale(1.0, 1.0, 4.45);
+  const deck = new THREE.Mesh(deckGeo, teakDeck);
+  deck.position.set(0, 1.98, 0.1);
+  deck.receiveShadow = true;
+  ship.add(deck);
+
+  // Carved stern captain's cabin with glowing amber windows
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.05, 5.4), teakDark);
+  cabin.position.set(0, 3.05, -7.2);
+  cabin.castShadow = true;
+  const cabinRoof = new THREE.Mesh(new THREE.BoxGeometry(4.25, 0.22, 6.0), trimCrimson);
+  cabinRoof.position.set(0, 4.16, -7.2);
+  const sternRail = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.55, 0.14), trimGold);
+  sternRail.position.set(0, 4.5, -10.1);
+  ship.add(cabin, cabinRoof, sternRail);
+  for (const wx of [-1.25, 0, 1.25]) {
+    const win = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.62, 0.14), lanternGlow);
+    win.position.set(wx, 3.22, -9.93);
+    ship.add(win);
+  }
+  for (const wz of [-8.4, -6.2]) {
+    for (const sx of [-1.92, 1.92]) {
+      const sWin = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.56, 0.72), lanternGlow);
+      sWin.position.set(sx, 3.22, wz);
+      ship.add(sWin);
+    }
+  }
+
+  // Long sweeping Phinisi bowsprit extending forward + golden finial
+  const bowsprit = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.20, 7.6, 8), teakDark);
+  bowsprit.rotation.x = Math.PI * 0.42;
+  bowsprit.position.set(0, 4.45, 13.8);
+  bowsprit.castShadow = true;
+  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), trimGold);
+  finial.position.set(0, 5.4, 17.4);
+  ship.add(bowsprit, finial);
+
+  // Twin tall teak masts (Mainmast forward-center & Mizzen aft)
+  const makeMast = (zPos, height, rBot, rTop) => {
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, height, 10), teakDark);
+    mast.position.set(0, 2.0 + height * 0.5, zPos);
+    mast.castShadow = true;
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(rTop * 1.45, 8, 8), trimGold);
+    cap.position.set(0, 2.0 + height + 0.1, zPos);
+    const tree = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.18, 0.42), teakDark);
+    tree.position.set(0, 2.0 + height * 0.70, zPos);
+    ship.add(mast, cap, tree);
+  };
+  makeMast(3.2, 16.5, 0.26, 0.12);   // Mainmast (top y=18.5)
+  makeMast(-3.6, 13.2, 0.22, 0.10);  // Mizzenmast (top y=15.2)
+
+  // Booms & Gaff spars
+  const addSpar = (y, zStart, zEnd, r = 0.085) => {
+    const len = Math.abs(zEnd - zStart);
+    const spar = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.15, len, 8), teakDark);
+    spar.rotation.x = Math.PI / 2;
+    spar.position.set(0, y, (zStart + zEnd) * 0.5);
+    ship.add(spar);
+  };
+  const addAngledGaff = (y0, z0, y1, z1, r = 0.075) => {
+    const pA = new THREE.Vector3(0, y0, z0);
+    const pB = new THREE.Vector3(0, y1, z1);
+    const dir = new THREE.Vector3().subVectors(pB, pA);
+    const gaff = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.1, dir.length(), 8), teakDark);
+    gaff.position.copy(pA).addScaledVector(dir, 0.5);
+    gaff.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+    ship.add(gaff);
+  };
+
+  addSpar(5.0, 3.0, -3.2);
+  addAngledGaff(12.2, 3.0, 14.3, -2.6);
+  addSpar(5.2, -3.8, -9.8);
+  addAngledGaff(10.6, -3.8, 12.6, -8.8);
+
+  // Authentic 7-sail Phinisi rig (animated gently with breeze!)
+  const animatedSails = [];
+  const mainSail = createBillowingQuadSail(6.1, 5.5, 7.1, 2.0, 0.78, sailMat);
+  mainSail.position.set(0, 5.05, 3.0);
+  ship.add(mainSail); animatedSails.push(mainSail);
+
+  const mizzenSail = createBillowingQuadSail(5.9, 5.0, 5.4, 1.9, 0.65, sailMat);
+  mizzenSail.position.set(0, 5.25, -3.8);
+  ship.add(mizzenSail); animatedSails.push(mizzenSail);
+
+  // 2 upper triangular topsails
+  const mainTop = createBillowingTriSail(
+    new THREE.Vector3(0, 12.4, 3.0),
+    new THREE.Vector3(0, 17.6, 3.1),
+    new THREE.Vector3(0, 14.3, -2.6),
+    0.42, sailMat,
+  );
+  const mizTop = createBillowingTriSail(
+    new THREE.Vector3(0, 10.8, -3.8),
+    new THREE.Vector3(0, 14.8, -3.7),
+    new THREE.Vector3(0, 12.6, -8.8),
+    0.34, sailMat,
+  );
+  ship.add(mainTop, mizTop); animatedSails.push(mainTop, mizTop);
+
+  // 3 forward triangular jib sails connecting bowsprit to mainmast
+  const jib1 = createBillowingTriSail(new THREE.Vector3(0, 4.9, 12.0), new THREE.Vector3(0, 12.0, 3.3), new THREE.Vector3(0, 4.2, 8.2), 0.50, sailMat);
+  const jib2 = createBillowingTriSail(new THREE.Vector3(0, 5.1, 14.8), new THREE.Vector3(0, 14.8, 3.3), new THREE.Vector3(0, 5.2, 9.6), 0.55, sailMat);
+  const jib3 = createBillowingTriSail(new THREE.Vector3(0, 5.4, 17.3), new THREE.Vector3(0, 17.6, 3.3), new THREE.Vector3(0, 6.2, 11.2), 0.52, sailMat);
+  ship.add(jib1, jib2, jib3); animatedSails.push(jib1, jib2, jib3);
+
+  // Fluttering crimson-gold masthead pennants
+  const pennantGeo = new THREE.PlaneGeometry(2.6, 0.42, 4, 1);
+  pennantGeo.translate(-1.3, 0, 0);
+  const pMain = new THREE.Mesh(pennantGeo, trimCrimson);
+  pMain.position.set(0, 18.2, 3.15);
+  pMain.rotation.y = Math.PI / 2;
+  const pMiz = new THREE.Mesh(pennantGeo, trimGold);
+  pMiz.scale.setScalar(0.8);
+  pMiz.position.set(0, 14.9, -3.65);
+  pMiz.rotation.y = Math.PI / 2;
+  ship.add(pMain, pMiz);
+
+  // Taut standing rigging (forestays, masthead ties, shrouds)
+  addRiggingLines(ship, [
+    [[0, 5.4, 17.3], [0, 17.8, 3.2]],
+    [[0, 5.1, 14.8], [0, 14.9, 3.2]],
+    [[0, 4.9, 12.0], [0, 12.1, 3.2]],
+    [[0, 17.8, 3.2], [0, 14.6, -3.6]],
+    [[0, 14.6, -3.6], [0, 4.2, -10.1]],
+    [[-2.5, 2.2, 3.2], [0, 13.6, 3.2]],
+    [[2.5, 2.2, 3.2], [0, 13.6, 3.2]],
+    [[-2.5, 2.2, 1.4], [0, 13.6, 3.2]],
+    [[2.5, 2.2, 1.4], [0, 13.6, 3.2]],
+    [[-2.3, 2.2, -3.6], [0, 11.4, -3.6]],
+    [[2.3, 2.2, -3.6], [0, 11.4, -3.6]],
+    [[-2.1, 2.2, -5.6], [0, 11.4, -3.6]],
+    [[2.1, 2.2, -5.6], [0, 11.4, -3.6]],
+  ]);
+
+  // 3 warm hanging lanterns (bow, stern port, stern starboard) for gorgeous water reflection!
+  for (const [lx, ly, lz] of [[0, 4.85, 11.6], [-1.8, 4.65, -9.9], [1.8, 4.65, -9.9]]) {
+    const lBox = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.44, 0.32), lanternGlow);
+    lBox.position.set(lx, ly, lz);
+    ship.add(lBox);
+  }
+
+  // Subtle white waterline wake collar hugging the hull
+  const wakeGeo = new THREE.RingGeometry(3.2, 4.1, 28);
+  wakeGeo.scale(1.05, 3.35, 1.0);
+  const wakeMat = new THREE.MeshBasicMaterial({ color: 0xe8f7fb, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false });
+  const wake = new THREE.Mesh(wakeGeo, wakeMat);
+  wake.rotation.x = -Math.PI / 2;
+  wake.position.set(0, 0.14, 0.6);
+  ship.add(wake);
+
+  ship.userData.sails = animatedSails;
+  ship.userData.pennants = [pMain, pMiz];
+  return ship;
+}
+
+function buildPerahuJukung(hullColor, trimColor, pbr, windowGlowMats) {
+  const boat = new THREE.Group();
+  const hullMat = new THREE.MeshStandardMaterial({ color: hullColor, map: pbr.timber.map, roughness: 0.72, side: THREE.DoubleSide });
+  const trimMat = new THREE.MeshStandardMaterial({ color: trimColor, roughness: 0.58 });
+  const bambooMat = new THREE.MeshStandardMaterial({ color: 0xb99d62, roughness: 0.82 });
+  const canopyMat = new THREE.MeshStandardMaterial({ color: 0xd9bf8c, roughness: 0.92, side: THREE.DoubleSide });
+  const lanternGlow = new THREE.MeshStandardMaterial({ color: 0xffe4a8, emissive: 0xffaa38, emissiveIntensity: 1.4, roughness: 0.3 });
+  windowGlowMats.push(lanternGlow);
+
+  const hullGeo = createLoftedHullGeometry(7.2, 0.72, 0.38, 0.72, { bowRise: 0.88, sternRise: 0.72, bowSharp: 2.2, sternPinch: 0.25 });
+  const hull = new THREE.Mesh(hullGeo, hullMat);
+  hull.castShadow = true;
+  boat.add(hull);
+
+  // Twin curved bamboo outrigger arms (katir) + pontoons
+  for (const bz of [-1.2, 1.1]) {
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.8, 6), bambooMat);
+    beam.rotation.z = Math.PI / 2;
+    beam.position.set(0, 0.62, bz);
+    boat.add(beam);
+  }
+  for (const sx of [-1.85, 1.85]) {
+    const float = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 4.6, 8), bambooMat);
+    float.rotation.x = Math.PI / 2;
+    float.position.set(sx, 0.14, -0.05);
+    boat.add(float);
+  }
+
+  // Woven arched canopy midship (oriented strictly as an inverted-U roof arch over hull)
+  const canopyGeo = new THREE.CylinderGeometry(0.76, 0.76, 2.3, 12, 1, true, 0, Math.PI);
+  canopyGeo.rotateZ(Math.PI / 2);
+  canopyGeo.rotateY(Math.PI / 2);
+  const canopy = new THREE.Mesh(canopyGeo, canopyMat);
+  canopy.position.set(0, 0.62, -0.2);
+  const bowTip = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.75, 6), trimMat);
+  bowTip.rotation.x = Math.PI / 2;
+  bowTip.position.set(0, 1.48, 3.5);
+  const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.24, 0.18), lanternGlow);
+  lamp.position.set(0, 1.18, 2.9);
+  boat.add(canopy, bowTip, lamp);
+  return boat;
+}
+
+function buildAsianJunkShip(pbr, windowGlowMats) {
+  const junk = new THREE.Group();
+  junk.name = 'Asia3D_MerchantJunk';
+  const hullMat = new THREE.MeshStandardMaterial({ color: 0x3b2216, map: pbr.timber.map, roughness: 0.84, side: THREE.DoubleSide });
+  const redTrim = new THREE.MeshStandardMaterial({ color: 0x9b2d22, roughness: 0.65 });
+  const sailTex = createSailclothTexture('junk');
+  const sailMat = new THREE.MeshStandardMaterial({ map: sailTex, roughness: 0.84, side: THREE.DoubleSide });
+  const lanternGlow = new THREE.MeshStandardMaterial({ color: 0xffebb8, emissive: 0xffa63a, emissiveIntensity: 1.5, roughness: 0.25 });
+  windowGlowMats.push(lanternGlow);
+
+  const hullGeo = createLoftedHullGeometry(18.5, 2.65, 1.15, 2.15, { bowRise: 1.45, sternRise: 2.35, bowSharp: 1.5, sternPinch: 0.74 });
+  junk.add(new THREE.Mesh(hullGeo, hullMat));
+
+  const sternCabin = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.0, 4.4), hullMat);
+  sternCabin.position.set(0, 3.1, -5.8);
+  const cabinTrim = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.18, 4.6), redTrim);
+  cabinTrim.position.set(0, 2.2, -5.8);
+  // Overhanging curved pagoda-style cabin roof + warm glowing windows
+  const roofGeo = new THREE.ConeGeometry(3.4, 1.3, 4);
+  roofGeo.rotateY(Math.PI / 4);
+  roofGeo.scale(1.02, 0.65, 1.24);
+  const cabinRoof = new THREE.Mesh(roofGeo, redTrim);
+  cabinRoof.position.set(0, 4.55, -5.8);
+  const sternLamp = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.52, 0.42), lanternGlow);
+  sternLamp.position.set(0, 4.25, -8.35);
+  junk.add(sternCabin, cabinTrim, cabinRoof, sternLamp);
+  for (const wx of [-1.05, 0, 1.05]) {
+    const win = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.58, 0.14), lanternGlow);
+    win.position.set(wx, 3.25, -8.02);
+    junk.add(win);
+  }
+  for (const sx of [-1.92, 1.92]) {
+    const sWin = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.52, 0.72), lanternGlow);
+    sWin.position.set(sx, 3.25, -5.8);
+    junk.add(sWin);
+  }
+
+  // 3 classic bamboo-battened terracotta batwing sails
+  const rigs = [
+    { z: 4.8, h: 9.8, w: 4.8, sy: 3.1 },
+    { z: -0.2, h: 13.8, w: 6.4, sy: 3.3 },
+    { z: -5.4, h: 8.6, w: 4.0, sy: 4.6 },
+  ];
+  for (const r of rigs) {
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.20, r.h, 8), hullMat);
+    mast.position.set(0, 2.2 + r.h * 0.5, r.z);
+    const sail = createBillowingQuadSail(r.w, r.w * 0.86, r.h * 0.74, 0.45, 0.72, sailMat);
+    sail.position.set(0, r.sy, r.z + r.w * 0.42);
+    junk.add(mast, sail);
+  }
+  return junk;
+}
+
+function buildToyboxProps(colliders, pbr, windowGlowMats, glowEffects) {
   const items = [];
   const brass = new THREE.MeshStandardMaterial({ color: 0xe3a844, roughness: 0.28, metalness: 0.72 });
   const wood = new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.82 });
 
-  // 1. Sailing Ship moored cleanly in deep water off Southeast Harbor Pier
+  // 1. Hero Twin-Masted Indonesian Phinisi Schooner + Harbor Armada
   const boatGrp = new THREE.Group();
-  boatGrp.position.set(84, -0.18, 212);
-  boatGrp.rotation.y = 0.55;
-  const boatReady = spawnGlbProp('ship-medium.glb', { targetHeight: 7.8 }).then(ship => boatGrp.add(ship));
-  items.push({ id: 'toy-boat', kind: 'toybox', label: 'Perahu Layar Phinisi Nusantara', x: 94, z: 204, y: 1.5, radius: 6.5, group: boatGrp, animMesh: boatGrp, pulse: 0, ready: boatReady });
+  boatGrp.position.set(3.5, -0.06, 174.5);
+  boatGrp.rotation.y = Math.PI * 0.44;
+  const heroPhinisi = buildHeroPhinisiShip(pbr, windowGlowMats);
+  boatGrp.add(heroPhinisi);
 
-  // 2. Gong Nusantara (West Observatory Island — CC BY 4.0 Asia 3D Assets)
-  const gx = -202, gz = 54, gy = sampleTerrainHeight(gx, gz);
+  // Polyfork CC BY 4.0 River Boat flanking Southern Harbor Pier (West side)
+  const riverBoat = new THREE.Group();
+  riverBoat.name = 'Asia3D_PF_RiverBoat';
+  riverBoat.position.set(-14.5, -0.10, 148.5);
+  riverBoat.rotation.y = 0.42;
+
+  // Polyfork CC BY 4.0 Yakatabune lantern boat gliding in East Sakura canal
+  const yakatabune = new THREE.Group();
+  yakatabune.name = 'Asia3D_PF_Yakatabune';
+  yakatabune.position.set(34.5, -0.10, 22.5);
+  yakatabune.rotation.y = -0.78;
+
+  // Polyfork CC BY 4.0 Painted Rowing Boat moored in West canal
+  const rowboat = new THREE.Group();
+  rowboat.name = 'Asia3D_PF_Rowboat';
+  rowboat.position.set(-33.5, -0.10, 18.0);
+  rowboat.rotation.y = 0.65;
+
+  const jukungE = buildPerahuJukung(0x8e2c22, 0xf2d084, pbr, windowGlowMats);
+  jukungE.name = 'Asia3D_PerahuJukung_E';
+  jukungE.position.set(15.2, -0.08, 152.5);
+  jukungE.rotation.y = -0.52;
+
+  // Distant red-sailed Asian merchant junk anchored in East-South bay
+  const junkShip = buildAsianJunkShip(pbr, windowGlowMats);
+  junkShip.position.set(92.0, -0.08, 134.0);
+  junkShip.rotation.y = -Math.PI * 0.62;
+
+  const fleetGroup = new THREE.Group();
+  fleetGroup.name = 'Asia3D_HarborFleet';
+  fleetGroup.add(riverBoat, yakatabune, rowboat, jukungE, junkShip);
+
+  const fleetReady = Promise.allSettled([
+    spawnGlbProp('pf-river-boat.glb', { targetHeight: 4.8, cast: true, receive: true }).then(m => {
+      riverBoat.add(m);
+      const bowLampMat = new THREE.MeshStandardMaterial({ color: 0xffebb8, emissive: 0xffb347, emissiveIntensity: 1.6, roughness: 0.25 });
+      windowGlowMats.push(bowLampMat);
+      const bowBulb = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.30, 0.24), bowLampMat);
+      bowBulb.position.set(0, 2.25, 3.6);
+      riverBoat.add(bowBulb);
+      addWarmHalo(riverBoat, glowEffects, pbr.lanternGlow, 0, 2.25, 3.6, { scale: 2.8, color: 0xffb85c, baseSprite: 0.72, phase: 0.4 });
+      addWarmHalo(riverBoat, glowEffects, pbr.lanternGlow, 0, 3.15, -2.1, { scale: 3.4, color: 0xffc46b, baseSprite: 0.56, phase: 1.3 });
+    }),
+    spawnGlbProp('pf-yakatabune-boat.glb', { targetHeight: 4.4, cast: true, receive: true }).then(m => {
+      yakatabune.add(m);
+      // Warm crimson-amber eave lantern halos + 1 live PointLight reflecting onto East Sakura canal!
+      const eaveLight = new THREE.PointLight(0xff9b42, 5.2, 18, 1.3);
+      eaveLight.position.set(0, 2.8, 0);
+      yakatabune.add(eaveLight);
+      for (const [lx, lz, ph] of [[-1.65, -2.2, 0.2], [1.65, -2.2, 0.9], [-1.65, 2.0, 1.6], [1.65, 2.0, 2.3]]) {
+        addWarmHalo(yakatabune, glowEffects, pbr.lanternGlow, lx, 2.25, lz, {
+          scale: 2.7, color: 0xff8d4f, baseSprite: 0.76, phase: ph,
+        });
+      }
+      addWarmHalo(yakatabune, glowEffects, pbr.lanternGlow, 0, 1.9, 0.0, {
+        scale: 4.6, color: 0xffc268, baseSprite: 0.62, phase: 0.6,
+      });
+    }),
+    spawnGlbProp('pf-rowboat.glb', { targetHeight: 1.55, cast: true, receive: true }).then(m => rowboat.add(m)),
+  ]);
+
+  items.push({
+    id: 'toy-boat', kind: 'toybox', label: 'Perahu Layar Phinisi Nusantara',
+    x: 0, z: 162, y: 1.5, radius: 7.5,
+    group: boatGrp, animMesh: heroPhinisi, extraFleet: fleetGroup, fleetBoats: [riverBoat, yakatabune, rowboat, jukungE, junkShip],
+    pulse: 0, ready: fleetReady,
+  });
+
+  // 2. Gong Nusantara (West district — CC BY 4.0 Asia 3D Assets)
+  const gx = -114, gz = 18, gy = sampleTerrainHeight(gx, gz);
   const gongGrp = new THREE.Group();
   gongGrp.name = 'Asia3D_GongNusantara';
   gongGrp.position.set(gx, gy, gz);
@@ -2400,8 +4705,8 @@ function buildToyboxProps(colliders) {
   gongGrp.add(wave);
   items.push({ id: 'toy-gong', kind: 'toybox', label: 'Gong Nusantara', x: gx, z: gz, y: gy, radius: 3.8, group: gongGrp, animMesh: gongModel, wave, pulse: 0, ready: gongReady });
 
-  // 3. Teleskop Observasi (West Observatory Island)
-  const tx = -212, tz = 48, ty = sampleTerrainHeight(tx, tz);
+  // 3. Teleskop Observasi (West district near Observatory)
+  const tx = -128, tz = -22, ty = sampleTerrainHeight(tx, tz);
   const teleGrp = new THREE.Group();
   teleGrp.position.set(tx, ty, tz);
   colliders.addCircle(tx, tz, 0.45, ty + 1.8);
@@ -2413,8 +4718,8 @@ function buildToyboxProps(colliders) {
   teleGrp.add(tripod, tube);
   items.push({ id: 'toy-telescope', kind: 'telescope', label: 'Teleskop Observasi Asia', x: tx, z: tz, y: ty, radius: 3.6, group: teleGrp, animMesh: tube, pulse: 0 });
 
-  // 4. Kucing Kuil Maneki-neko (Northeast Tanjung Sakura)
-  const cx = 192, cz = -62, cy = sampleTerrainHeight(cx, cz);
+  // 4. Kucing Kuil Maneki-neko (East Sakura district)
+  const cx = 68, cz = -20, cy = sampleTerrainHeight(cx, cz);
   const catGrp = new THREE.Group();
   catGrp.position.set(cx, cy, cz);
   catGrp.rotation.y = -0.35;
@@ -2455,8 +4760,8 @@ function buildToyboxProps(colliders) {
   catGrp.add(catPlinth, catBody, catHead, collar, catBell, paw, nose);
   items.push({ id: 'toy-cat', kind: 'toybox', label: 'Kucing Kuil Maneki-neko', x: cx, z: cz, y: cy, radius: 3.6, group: catGrp, animMesh: catGrp, pulse: 0 });
 
-  // 5. Lonceng Angin (Northwest Windmill Highlands)
-  const wx = -88, wz = -168, wy = sampleTerrainHeight(wx, wz);
+  // 5. Lonceng Angin (North Windmill district)
+  const wx = -34, wz = -92, wy = sampleTerrainHeight(wx, wz);
   const windGrp = new THREE.Group();
   windGrp.position.set(wx, wy, wz);
   colliders.addCircle(wx, wz, 0.35, wy + 2.4);
@@ -2471,29 +4776,29 @@ function buildToyboxProps(colliders) {
 }
 
 export const LANTERN_COORDS = [
-  { x: 19.0, z: 44.0, region: 'Alun-Alun Tenggara' },
-  { x: -14.0, z: 44.0, region: 'Alun-Alun Barat Daya' },
-  { x: 44.0, z: 18.5, region: 'Pasar Kuliner' },
-  { x: 73.0, z: 1.5, region: 'Gerbang Jembatan Sakura' },
-  { x: -48.0, z: 28.0, region: 'Kios Suvenir' },
-  { x: -94.0, z: 40.0, region: 'Gerbang Jembatan Observatorium' },
-  { x: 196.0, z: -74.0, region: 'Tanjung Sakura & Teh' },
-  { x: -206.0, z: 36.0, region: 'Pulau Observatorium Barat' },
-  { x: -96.0, z: -156.0, region: 'Dataran Tinggi Kincir' },
-  { x: 154.0, z: 160.0, region: 'Pulau Dermaga Jalur Sutra' },
+  { x: 10.5, z: 10.5, region: 'Pulau Tengah Tenggara' },
+  { x: -10.5, z: 10.5, region: 'Pulau Tengah Barat Daya' },
+  { x: -50.0, z: -18.0, region: 'Pasar Kuliner' },
+  { x: 48.0, z: -12.0, region: 'Gerbang Jembatan Sakura' },
+  { x: -78.0, z: 22.0, region: 'Kios Suvenir' },
+  { x: -102.0, z: 10.0, region: 'Gerbang Bazar Barat' },
+  { x: 76.0, z: -18.0, region: 'Tanjung Sakura & Teh' },
+  { x: -116.0, z: -16.0, region: 'Observatorium Barat' },
+  { x: -24.0, z: -78.0, region: 'Bukit Balai & Kincir' },
+  { x: 16.0, z: 72.0, region: 'Dermaga Jalur Sutra' },
 ];
 
 export const ARTIFACT_COORDS = [
-  { x: 0, z: 4.0, title: 'Kompas Pelaut Nusantara' },
-  { x: 76, z: 22, title: 'Kipas Lipat Ukiyo-e' },
-  { x: 66, z: 74, title: 'Teko Teh Keramik Kyoto' },
-  { x: -86, z: 54, title: 'Kerang Mutiara Raja Ampat' },
-  { x: -64, z: -18, title: 'Canting Batik Emas' },
-  { x: 24, z: 96, title: 'Astrolab Jalur Sutra' },
-  { x: -24, z: 96, title: 'Sitar Miniatur Selatan' },
-  { x: 232, z: -88, title: 'Pelana Kuda Stepa' },
-  { x: -244, z: 52, title: 'Piring Keramik Samarkand' },
-  { x: -134, z: -196, title: 'Lentera Kuningan Levant' },
+  { x: 0, z: -13.0, title: 'Kompas Pelaut Nusantara' },
+  { x: 64, z: 26, title: 'Kipas Lipat Ukiyo-e' },
+  { x: 94, z: 32, title: 'Teko Teh Keramik Kyoto' },
+  { x: -64, z: 36, title: 'Kerang Mutiara Raja Ampat' },
+  { x: -94, z: -18, title: 'Canting Batik Emas' },
+  { x: 16, z: 112, title: 'Astrolab Jalur Sutra' },
+  { x: -16, z: 112, title: 'Sitar Miniatur Selatan' },
+  { x: 106, z: -20, title: 'Pelana Kuda Stepa' },
+  { x: -138, z: -22, title: 'Piring Keramik Samarkand' },
+  { x: -42, z: -84, title: 'Lentera Kuningan Levant' },
   ...EXTRA_ARTIFACT_COORDS,
 ];
 
@@ -2588,13 +4893,86 @@ function createCloudsAndSnow(scene, preset) {
   };
 }
 
-function enhanceTerrainMaterial(mat, snowUniform) {
+function createTerrainGouacheTextures(maxAniso = 4) {
+  const mkFallback = (r, g, b) => {
+    const tex = new THREE.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.needsUpdate = true;
+    return tex;
+  };
+  const grassMap = mkFallback(116, 174, 100);
+  const soilMap = mkFallback(182, 134, 96);
+  const sandMap = mkFallback(232, 215, 175);
+  const grassNrm = mkFallback(128, 128, 255);
+  const soilNrm = mkFallback(128, 128, 255);
+  const sandNrm = mkFallback(128, 128, 255);
+
+  const uniforms = {
+    uGrassMap: { value: grassMap },
+    uSoilMap: { value: soilMap },
+    uSandMap: { value: sandMap },
+    uGrassNrm: { value: grassNrm },
+    uSoilNrm: { value: soilNrm },
+    uSandNrm: { value: sandNrm },
+    uHasGroundTex: { value: 0.0 },
+  };
+  const loaded = [];
+  const loader = new THREE.TextureLoader();
+  const loadOne = (url, targetUniform, isColor) => new Promise(resolve => {
+    loader.load(url, tex => {
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.anisotropy = maxAniso;
+      if (isColor) tex.colorSpace = THREE.SRGBColorSpace;
+      else if ('NoColorSpace' in THREE) tex.colorSpace = THREE.NoColorSpace;
+      tex.needsUpdate = true;
+      loaded.push(tex);
+      targetUniform.value = tex;
+      resolve(true);
+    }, undefined, () => resolve(false));
+  });
+
+  const ready = Promise.all([
+    loadOne('/landing/media/minigame/world/ground-grass.png', uniforms.uGrassMap, true),
+    loadOne('/landing/media/minigame/world/ground-soil.png', uniforms.uSoilMap, true),
+    loadOne('/landing/media/minigame/world/ground-sand.png', uniforms.uSandMap, true),
+    loadOne('/landing/media/minigame/world/ground-grass-nrm.png', uniforms.uGrassNrm, false),
+    loadOne('/landing/media/minigame/world/ground-soil-nrm.png', uniforms.uSoilNrm, false),
+    loadOne('/landing/media/minigame/world/ground-sand-nrm.png', uniforms.uSandNrm, false),
+  ]).then(results => {
+    if (results.every(Boolean)) uniforms.uHasGroundTex.value = 1.0;
+    return results.every(Boolean);
+  });
+
+  return {
+    uniforms,
+    ready,
+    dispose() {
+      [grassMap, soilMap, sandMap, grassNrm, soilNrm, sandNrm, ...loaded].forEach(t => t?.dispose?.());
+    },
+  };
+}
+
+function enhanceTerrainMaterial(mat, snowUniform, groundTex = null) {
   if (!mat || mat.userData._mgTerrainEnhanced) return;
   mat.userData._mgTerrainEnhanced = true;
-  mat.roughness = 0.88;
+  mat.roughness = 0.90;
   mat.metalness = 0.0;
   mat.onBeforeCompile = shader => {
     shader.uniforms.uSnowCover = snowUniform;
+    if (groundTex) Object.assign(shader.uniforms, groundTex.uniforms);
+    else {
+      const f = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1, THREE.RGBAFormat);
+      shader.uniforms.uGrassMap = { value: f };
+      shader.uniforms.uSoilMap = { value: f };
+      shader.uniforms.uSandMap = { value: f };
+      shader.uniforms.uGrassNrm = { value: f };
+      shader.uniforms.uSoilNrm = { value: f };
+      shader.uniforms.uSandNrm = { value: f };
+      shader.uniforms.uHasGroundTex = { value: 0.0 };
+    }
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>
 varying vec3 vMgWPos;
@@ -2607,6 +4985,13 @@ vMgWNorm = normalize(mat3(modelMatrix) * objectNormal);`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
 uniform float uSnowCover;
+uniform sampler2D uGrassMap;
+uniform sampler2D uSoilMap;
+uniform sampler2D uSandMap;
+uniform sampler2D uGrassNrm;
+uniform sampler2D uSoilNrm;
+uniform sampler2D uSandNrm;
+uniform float uHasGroundTex;
 varying vec3 vMgWPos;
 varying vec3 vMgWNorm;
 float mgHash(vec2 p) {
@@ -2623,16 +5008,24 @@ float mgNoise(vec2 p) {
     mix(mgHash(i + vec2(0.0, 1.0)), mgHash(i + vec2(1.0, 1.0)), f.x),
     f.y
   );
+}
+vec3 mgSampleDual(sampler2D tex, vec2 xz, float scale, float blendNoise) {
+  mat2 r = mat2(0.80, -0.60, 0.60, 0.80);
+  vec3 a = texture2D(tex, xz * scale).rgb;
+  vec3 b = texture2D(tex, (r * xz) * (scale * 0.41) + vec2(3.7, 1.9)).rgb;
+  return mix(a, b, smoothstep(0.28, 0.72, blendNoise));
 }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 {
   vec2 xz = vMgWPos.xz;
-  float nMed = mgNoise(xz * 0.48);
-  float nFine = mgNoise(xz * 2.35);
-  float nMicro = mgNoise(xz * 6.8);
+  float nMacro = mgNoise(xz * 0.085);
+  float nMed = mgNoise(xz * 0.42);
+  float nFine = mgNoise(xz * 2.25);
+  float nMicro = mgNoise(xz * 6.5);
 
-  // 1. Crisp hand-laid cobblestone & sandstone pavers on roads & plazas
+  // 1. Crisp hand-laid cobblestone & sandstone pavers on roads & plazas + warm dirt shoulder feather
   float warmPath = smoothstep(0.025, 0.12, diffuseColor.r - diffuseColor.g) * smoothstep(1.15, 1.55, vMgWPos.y);
+  float dirtShoulder = smoothstep(0.008, 0.055, diffuseColor.r - diffuseColor.g * 0.92) * (1.0 - warmPath) * smoothstep(1.15, 1.55, vMgWPos.y);
   if (warmPath > 0.01) {
     vec2 cobUv = xz * 0.82;
     float row = floor(cobUv.y);
@@ -2642,56 +5035,86 @@ float mgNoise(vec2 p) {
     float edge = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
     float stoneMask = smoothstep(0.045, 0.13, edge + (nFine - 0.5) * 0.05);
     float stoneTint = 0.88 + 0.22 * mgHash(cell);
+    vec3 soilMortar = uHasGroundTex > 0.5 ? mgSampleDual(uSoilMap, xz, 0.16, nMacro) * 0.82 : diffuseColor.rgb * vec3(0.58, 0.56, 0.48);
     vec3 stoneCol = diffuseColor.rgb * stoneTint * (0.94 + 0.12 * nMicro);
-    vec3 mortarCol = mix(diffuseColor.rgb * vec3(0.58, 0.56, 0.48), vec3(0.76, 0.84, 0.92), uSnowCover * 0.58);
+    vec3 mortarCol = mix(soilMortar, vec3(0.76, 0.84, 0.92), uSnowCover * 0.58);
     vec3 paved = mix(mortarCol, stoneCol, stoneMask);
     diffuseColor.rgb = mix(diffuseColor.rgb, paved, warmPath * 0.88);
   }
 
-  // 2. Stylized painted grass brushstrokes & sunlit meadow patches
+  // 2. Seamless hand-painted gouache meadow grass + warm earth patches breaking flat expanses
   float lushGrass = smoothstep(0.015, 0.10, diffuseColor.g - diffuseColor.r) * smoothstep(0.82, 0.94, vMgWNorm.y);
   if (lushGrass > 0.01) {
-    float meadowPatch = smoothstep(0.28, 0.76, mgNoise(xz * 0.16));
-    float bladeGrain = (nMicro - 0.5) * 0.18 + (nFine - 0.5) * 0.14;
-    vec3 sunTip = diffuseColor.rgb * vec3(1.12, 1.10, 0.92);
-    vec3 coolShade = diffuseColor.rgb * vec3(0.72, 0.86, 0.80);
-    vec3 painted = mix(coolShade, sunTip, meadowPatch) * (1.0 + bladeGrain);
-    diffuseColor.rgb = mix(diffuseColor.rgb, painted, lushGrass * 0.92);
+    vec3 painted;
+    if (uHasGroundTex > 0.5) {
+      vec3 gTex = mgSampleDual(uGrassMap, xz, 0.135, nMacro);
+      vec3 sTex = mgSampleDual(uSoilMap, xz, 0.145, nMed);
+      float soilPatch = smoothstep(0.68, 0.88, mgNoise(xz * 0.13 + vec2(11.3, -4.7))) * 0.34;
+      float edgeDirt = clamp(dirtShoulder * 0.85, 0.0, 0.72);
+      float sunPatch = smoothstep(0.24, 0.78, nMacro);
+      vec3 tintedGrass = mix(gTex * vec3(0.82, 0.92, 0.90), gTex * vec3(1.10, 1.08, 0.88), sunPatch);
+      painted = mix(tintedGrass, sTex * vec3(1.02, 0.96, 0.88), max(soilPatch, edgeDirt));
+    } else {
+      float meadowPatch = smoothstep(0.28, 0.76, mgNoise(xz * 0.16));
+      float bladeGrain = (nMicro - 0.5) * 0.18 + (nFine - 0.5) * 0.14;
+      vec3 sunTip = diffuseColor.rgb * vec3(1.12, 1.10, 0.92);
+      vec3 coolShade = diffuseColor.rgb * vec3(0.72, 0.86, 0.80);
+      painted = mix(coolShade, sunTip, meadowPatch) * (1.0 + bladeGrain);
+    }
+    diffuseColor.rgb = mix(diffuseColor.rgb, painted, lushGrass * 0.94);
   }
 
-  // 3. Layered stratified cliff rock ledges on steep slopes
+  // 3. Layered stratified cliff rock ledges on steep slopes blended with painted soil crevices
   float cliffAmt = smoothstep(0.90, 0.72, vMgWNorm.y) * smoothstep(0.5, 1.4, vMgWPos.y);
   if (cliffAmt > 0.01) {
     float strata = sin(vMgWPos.y * 3.6 + nMed * 2.8) * 0.5 + 0.5;
-    vec3 rockDark = vec3(0.18, 0.19, 0.21);
-    vec3 rockLight = vec3(0.40, 0.41, 0.43);
+    vec3 rockDark = uHasGroundTex > 0.5 ? mgSampleDual(uSoilMap, xz + vec2(vMgWPos.y * 0.4, 0.0), 0.18, nFine) * vec3(0.55, 0.54, 0.56) : vec3(0.18, 0.19, 0.21);
+    vec3 rockLight = vec3(0.42, 0.41, 0.40);
     vec3 cliffCol = mix(rockDark, rockLight, strata * 0.72 + nFine * 0.28);
     diffuseColor.rgb = mix(diffuseColor.rgb, cliffCol, cliffAmt * 0.88);
   }
 
-  // 4. Golden rippled beach sand & glistening wet shoreline
+  // 4. Hand-painted rippled beach sand & glistening wet shoreline
   float beachAmt = (1.0 - smoothstep(0.65, 1.45, vMgWPos.y)) * smoothstep(-0.35, 0.20, vMgWPos.y);
   if (beachAmt > 0.01) {
-    float ripple = sin((xz.x * 2.2 + xz.y * 2.0) + nFine * 3.2) * 0.055;
     float wet = 1.0 - smoothstep(0.0, 0.45, vMgWPos.y);
-    vec3 sandCol = diffuseColor.rgb * (1.0 + ripple) * mix(1.0, 0.74, wet);
+    vec3 sandBase = uHasGroundTex > 0.5
+      ? mgSampleDual(uSandMap, xz, 0.12, nMacro) * 1.02
+      : diffuseColor.rgb * (1.0 + sin((xz.x * 2.2 + xz.y * 2.0) + nFine * 3.2) * 0.055);
+    vec3 sandCol = sandBase * mix(1.0, 0.72, wet);
     diffuseColor.rgb = mix(diffuseColor.rgb, sandCol, beachAmt);
   }
 
-  // 5. Sparkling winter snow blanket & snowdrifts across meadows, hills, cliffs & cobblestone borders!
+  // 5. Crisp Ghibli winter snow blanket with cool periwinkle shadows & sunlit cream crests
   if (uSnowCover > 0.02) {
-    float snowDrift = mgNoise(xz * 0.11) * 0.62 + nMed * 0.38;
-    float elevBoost = smoothstep(1.35, 5.2, vMgWPos.y) * 0.36;
+    float snowDrift = mgNoise(xz * 0.095) * 0.58 + nMed * 0.42;
+    float elevBoost = smoothstep(1.35, 5.2, vMgWPos.y) * 0.34;
     float flatSnow = smoothstep(0.68, 0.92, vMgWNorm.y);
     float aboveShore = smoothstep(0.95, 1.55, vMgWPos.y);
-    float rawSnow = smoothstep(0.32, 0.68, snowDrift + elevBoost) * flatSnow * aboveShore;
-    // Keep center of cobblestone paths walkable with soft snow dusting along edges
-    float roadClear = 1.0 - warmPath * 0.72;
+    float rawSnow = smoothstep(0.30, 0.66, snowDrift + elevBoost) * flatSnow * aboveShore;
+    float roadClear = 1.0 - warmPath * 0.94;
     float snowMask = clamp(rawSnow * roadClear * uSnowCover, 0.0, 0.96);
-    float sparkle = pow(mgHash(floor(xz * 14.0)), 14.0) * 0.35;
-    vec3 snowCol = mix(vec3(0.76, 0.84, 0.93), vec3(0.95, 0.98, 1.0), smoothstep(0.3, 0.8, nFine) * 0.65 + 0.35) + vec3(sparkle);
+    float glCell = mgHash(floor(xz * 15.0));
+    float glDot = 1.0 - smoothstep(0.08, 0.34, length(fract(xz * 15.0) - 0.5));
+    float sparkle = step(0.965, glCell) * glDot * 0.42;
+    vec3 shadowSnow = vec3(0.68, 0.78, 0.92);
+    vec3 sunlitSnow = vec3(0.96, 0.98, 1.0);
+    vec3 snowCol = mix(shadowSnow, sunlitSnow, smoothstep(0.28, 0.78, nMacro * 0.55 + nFine * 0.45)) + vec3(sparkle);
     diffuseColor.rgb = mix(diffuseColor.rgb, snowCol, snowMask);
   }
+}`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+if (uHasGroundTex > 0.5 && vMgWPos.y > 0.05) {
+  float nM = mgNoise(vMgWPos.xz * 0.085);
+  float gW = smoothstep(0.82, 0.94, vMgWNorm.y) * smoothstep(1.15, 1.55, vMgWPos.y);
+  float bW = 1.0 - smoothstep(0.65, 1.45, vMgWPos.y);
+  vec3 ng = mgSampleDual(uGrassNrm, vMgWPos.xz, 0.135, nM) * 2.0 - 1.0;
+  vec3 ns = mgSampleDual(uSoilNrm, vMgWPos.xz, 0.145, nM) * 2.0 - 1.0;
+  vec3 nd = mgSampleDual(uSandNrm, vMgWPos.xz, 0.12, nM) * 2.0 - 1.0;
+  vec3 nBlend = mix(ns, ng, gW);
+  nBlend = mix(nBlend, nd, bW);
+  vec3 perturbW = vec3(nBlend.x, 0.0, nBlend.y) * mix(0.28, 0.34, gW);
+  normal = normalize(normal + mat3(viewMatrix) * perturbW);
 }`);
   };
   mat.needsUpdate = true;
@@ -2727,9 +5150,9 @@ function terrainFootSpread(x, z, r = 2.0) {
 }
 
 function isSnowdriftBlocked(x, z, clearZones) {
-  if (Math.hypot(x, z - 32) < 18.5 || samplePathFactor(x, z) > 0.25) return true;
+  if (Math.hypot(x, z) < 25.0 || samplePathFactor(x, z) > 0.25) return true;
   const f = terrainFootSpread(x, z, 2.2);
-  if (f.lo < 1.25 || f.spread > 0.42) return true;
+  if (f.lo < 1.32 || f.spread > 0.42) return true;
   for (const h of GRAND_HALLS) {
     if (Math.abs(x - h.x) <= h.width * 0.5 + 4.0 && Math.abs(z - h.z) <= h.depth * 0.5 + 4.8) return true;
   }
@@ -2741,9 +5164,9 @@ function isSnowdriftBlocked(x, z, clearZones) {
 
 function buildSnowClearZones() {
   const zones = [
-    [0, 32, 18.5], [0, 12, 3.8], [34, 22, 5.8], [-44, 24, 5.8], [166, -66, 5.8],
-    [0, 56, 9.5], [-48, -16, 11.5], [-43.5, -5.5, 3.2], [-52.5, -5.5, 3.2],
-    [29, 40, 4.6], [-28, 30, 3.8], [62, 14, 13.5], [-202, 54, 4.2],
+    [0, 0, 23.0], [0, -10, 3.8], [-56, -10, 5.8], [-72, 22, 5.8], [52, 0, 5.8],
+    [0, 52, 9.5], [-108, -40, 11.5], [-103.5, -29.5, 3.2], [-112.5, -29.5, 3.2],
+    [-56, 10, 4.6], [-62, 21, 3.8], [-94, 34, 13.5], [-114, 18, 4.2],
   ];
   for (const s of SEAT_SPOTS) zones.push([s.x, s.z, 4.4]);
   for (const l of LANTERN_COORDS) zones.push([l.x, l.z, 4.0]);
@@ -2751,59 +5174,91 @@ function buildSnowClearZones() {
   for (const c of CATAPULT_SPOTS) zones.push([c.x, c.z, 5.2]);
   for (const n of OUTER_NPC_SPECS) zones.push([n.x, n.z, 4.0]);
   for (const [, x, z] of VILLAGE_BANNER_SPOTS) zones.push([x, z, 3.4]);
+  zones.push([-34, 74, 12.0]); // Keep Campfire clearing & explorer tent open
   for (const [, x, z] of VILLAGE_MARKET_PROPS) zones.push([x, z, 3.4]);
   for (const [, x, z] of VILLAGE_FLORA) zones.push([x, z, 2.8]);
-  for (const [, x, z] of VILLAGE_TREES) zones.push([x, z, 2.6]);
+  for (const s of generateAvenueTreeSlots()) zones.push([s.x, s.z, 2.8]);
   for (const [, x, z] of VILLAGE_ROCKS) zones.push([x, z, 2.8]);
   return zones;
 }
 
 function createSnowdrifts(scene) {
-  const { geo, mat } = buildSnowdriftGeoAndMat();
-  const clearZones = buildSnowClearZones();
-  const curated = [
-    [-22, -26, 1.35, 0.2], [22, -26, 1.35, -0.25], [-24, -10, 1.4, 1.4], [24, -10, 1.4, -1.3],
-    [-25, 22, 1.25, 0.6], [25, 22, 1.25, -0.6], [-24, 48, 1.2, -0.5], [24, 48, 1.2, 0.5],
-    [176, -54, 1.25, 0.2], [-122, -166, 1.3, 0.4], [-238, 42, 1.3, -0.1], [178, 198, 1.25, -0.3],
+  // Replace lumpy white SphereGeometry blobs with curated Polyfork CC BY 4.0 winter assets
+  const group = new THREE.Group();
+  group.name = 'WinterShowcase_Props';
+  scene.add(group);
+
+  const specs = [
+    // Central Plaza welcome snowman (clear of compass ring & bridges)
+    ['pf-snowman.glb', 9.2, -13.0, -0.65, 2.05],
+    // Campfire clearing winter storytelling (firewood stack + snowman)
+    ['pf-snow-logs.glb', -28.0, 72.8, 0.4, 1.15],
+    ['pf-snowman.glb', -39.0, 69.5, 0.75, 2.0],
+    // North Highland (Balai & Kincir) — mini snow fort + snow-laden spruces
+    ['pf-snow-fort.glb', 16.5, -67.0, -0.35, 1.85],
+    ['pf-snow-spruce.glb', -24.0, -72.0, 0.3, 7.6],
+    ['pf-snow-spruce.glb', 26.0, -76.0, 1.4, 8.2],
+    ['pf-snow-spruce.glb', 34.0, -104.0, 2.1, 7.4],
+    ['pf-snow-spruce.glb', -54.0, -112.0, 0.8, 8.6],
+    // East Sakura winter contrast (spruces + snowman)
+    ['pf-snowman.glb', 62.5, 12.0, -1.8, 1.95],
+    ['pf-snow-spruce.glb', 82.0, 38.0, 0.5, 8.0],
+    ['pf-snow-spruce.glb', 112.0, 14.0, 1.7, 7.5],
+    ['pf-snow-spruce.glb', 96.0, -22.0, 2.6, 8.4],
+    // West Bazaar & Observatory winter corner
+    ['pf-snowman.glb', -84.5, 28.5, 0.45, 2.0],
+    ['pf-snow-spruce.glb', -116.0, 26.0, 0.9, 8.2],
+    ['pf-snow-spruce.glb', -126.0, -24.0, 2.2, 8.6],
+    // South Harbor winter pines & firewood by spice warehouse
+    ['pf-snow-logs.glb', -27.5, 96.5, -0.5, 1.15],
+    ['pf-snow-spruce.glb', 26.0, 104.0, 0.4, 7.8],
+    ['pf-snow-spruce.glb', -42.0, 112.0, 1.9, 8.0],
   ];
-  const slots = curated.filter(([x, z]) => !isSnowdriftBlocked(x, z, clearZones));
-  let seed = 8831;
-  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-  for (const [idx, isl] of ISLANDS.entries()) {
-    let added = 0; const target = idx === 0 ? 130 : 38;
-    for (let i = 0; i < target * 8 && added < target; i++) {
-      const a = rand() * Math.PI * 2; const r = Math.sqrt(rand());
-      const x = isl.x + Math.cos(a) * isl.rx * 0.9 * r; const zc = isl.z + Math.sin(a) * isl.rz * 0.9 * r;
-      if (isSnowdriftBlocked(x, zc, clearZones)) continue;
-      slots.push([x, zc, 0.95 + rand() * 1.35, rand() * Math.PI * 2]); added++;
-    }
-  }
-  const inst = new THREE.InstancedMesh(geo, mat, slots.length); const dummy = new THREE.Object3D();
-  slots.forEach(([x, z, s, ry], idx) => {
-    const f = terrainFootSpread(x, z, s * 1.45);
-    dummy.position.set(x, f.lo - 0.04, z); dummy.rotation.set(0, ry, 0);
-    dummy.scale.set(s, s * (0.72 + (idx % 4) * 0.14), s * (0.85 + (idx % 3) * 0.12));
-    dummy.updateMatrix(); inst.setMatrixAt(idx, dummy.matrix);
+
+  const promises = specs.map(([file, x, z, ry, targetHeight], idx) => {
+    const y = sampleTerrainHeight(x, z);
+    if (y < 1.35) return Promise.resolve();
+    return spawnGlbProp(file, { targetHeight, cast: true, receive: true })
+      .then(m => {
+        m.name = `WinterPF_${idx}_${file.replace(/\.glb$/, '')}`;
+        m.position.set(x, y - 0.04, z);
+        m.rotation.y = ry;
+        group.add(m);
+      })
+      .catch(() => {});
   });
-  inst.instanceMatrix.needsUpdate = true; inst.receiveShadow = true; scene.add(inst);
+
   return {
-    mesh: inst, maxCount: slots.length,
-    setCoverage(ratio = 1.0) { inst.count = Math.round(slots.length * Math.max(0, Math.min(1, Number(ratio) || 0))); inst.visible = inst.count > 0; },
+    mesh: group,
+    maxCount: specs.length,
+    ready: Promise.allSettled(promises),
+    setCoverage(ratio = 0) {
+      group.visible = (Number(ratio) || 0) > 0.15;
+    },
   };
 }
 
 function buildMeadowGrassAssets(snowUniform = null) {
   const positions = []; const normals = []; const colors = [];
-  const cRoot = new THREE.Color(0x527a4d); const cTip = new THREE.Color(0x9ac07d); const cMid = cRoot.clone().lerp(cTip, 0.52);
+  // Delicate slender blades matched to painted ground-grass.png so tufts blend seamlessly into terrain
+  const cRoot = new THREE.Color(0x5b9146); const cTip = new THREE.Color(0xaad670); const cMid = cRoot.clone().lerp(cTip, 0.52);
   const addTri = (a, b, c, caCol, cbCol, ccCol) => {
-    positions.push(...a, ...b, ...c); normals.push(0, 1, 0, 0, 1, 0, 0, 1, 0);
+    positions.push(...a, ...b, ...c);
+    normals.push(0, 1, 0, 0, 1, 0, 0, 1, 0);
     colors.push(caCol.r, caCol.g, caCol.b, cbCol.r, cbCol.g, cbCol.b, ccCol.r, ccCol.g, ccCol.b);
   };
-  for (const [ang, ox, w, h, lean] of [[0, 0, 0.14, 0.34, 0.13], [2.09, 0.04, 0.13, 0.28, -0.11], [4.18, -0.04, 0.13, 0.31, 0.10]]) {
+  const blades = [
+    [0.0, 0.0, 0.052, 0.42, 0.14],
+    [1.26, 0.06, 0.048, 0.34, -0.11],
+    [2.51, -0.05, 0.050, 0.38, 0.12],
+    [3.77, 0.04, 0.046, 0.32, 0.13],
+    [5.03, -0.03, 0.044, 0.28, -0.09],
+  ];
+  for (const [ang, ox, w, h, lean] of blades) {
     const ca = Math.cos(ang); const sa = Math.sin(ang);
     const xm = ox + lean * ca; const zm = lean * sa;
     const bL = [ox - ca * w, 0, -sa * w]; const bR = [ox + ca * w, 0, sa * w];
-    const mL = [xm - ca * w * 0.62, h * 0.55, zm - sa * w * 0.62]; const mR = [xm + ca * w * 0.62, h * 0.55, zm + sa * w * 0.62];
+    const mL = [xm - ca * w * 0.54, h * 0.56, zm - sa * w * 0.54]; const mR = [xm + ca * w * 0.54, h * 0.56, zm + sa * w * 0.54];
     const tip = [ox + lean * 1.95 * ca, h, lean * 1.95 * sa];
     addTri(bL, bR, mR, cRoot, cRoot, cMid); addTri(bL, mR, mL, cRoot, cMid, cMid); addTri(mL, mR, tip, cMid, cMid, cTip);
   }
@@ -2813,16 +5268,17 @@ function buildMeadowGrassAssets(snowUniform = null) {
   grassGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   const windUniform = { value: 0 };
   const snowRef = snowUniform || { value: 0 };
-  const grassMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0, side: THREE.DoubleSide });
+  const grassMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, side: THREE.DoubleSide });
   grassMat.onBeforeCompile = shader => {
     shader.uniforms.uWindTime = windUniform;
     shader.uniforms.uSnowCover = snowRef;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nuniform float uWindTime;\nuniform float uSnowCover;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat tipW = clamp(position.y / 0.36, 0.0, 1.0);\nvec4 instOrigin = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);\nfloat gust = sin(uWindTime * 2.1 + instOrigin.x * 0.24 + instOrigin.z * 0.18) * 0.11 + cos(uWindTime * 3.4 - instOrigin.x * 0.45) * 0.04;\ntransformed.y *= mix(1.0, 0.06, smoothstep(0.22, 0.78, clamp(uSnowCover, 0.0, 1.0)));\ntransformed.x += gust * tipW * tipW;\ntransformed.z += gust * 0.55 * tipW * tipW;');
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat tipW = clamp(position.y / 0.42, 0.0, 1.0);\nvec4 instOrigin = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);\nfloat wave = sin(uWindTime * 1.65 + instOrigin.x * 0.14 + instOrigin.z * 0.11) * 0.13;\nfloat flutter = cos(uWindTime * 2.9 - instOrigin.x * 0.36 + instOrigin.z * 0.28) * 0.045;\ntransformed.y *= mix(1.0, 0.06, smoothstep(0.22, 0.78, clamp(uSnowCover, 0.0, 1.0)));\ntransformed.x += (wave + flutter) * tipW * tipW;\ntransformed.z += (wave * 0.62 - flutter * 0.4) * tipW * tipW;');
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', '#include <common>\nuniform float uSnowCover;')
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.84, 0.90, 0.94), clamp(uSnowCover * 0.55, 0.0, 0.55));');
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.84, 0.90, 0.94), clamp(uSnowCover * 0.55, 0.0, 0.55));')
+      .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n// Force upward terrain normal on both sides of DoubleSide blades (zero black backfaces)\nnormal = normalize(mat3(viewMatrix) * vec3(0.0, 1.0, 0.0));');
   };
   return { grassGeo, grassMat, windUniform };
 }
@@ -2831,20 +5287,44 @@ function scatterMeadowSlots(paletteCount) {
   let seed = 4219;
   const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   const grassSlots = []; const flowerSlots = [];
-  const nearHallApron = (x, z) => GRAND_HALLS.some(h => Math.abs(x - h.x) <= h.width * 0.5 + 2.6 && Math.abs(z - h.z) <= h.depth * 0.5 + 3.2);
-  for (const [idx, isl] of ISLANDS.entries()) {
-    const attempts = idx === 0 ? 3200 : 820;
-    for (let i = 0; i < attempts; i++) {
+  const nearHallApron = (x, z) => GRAND_HALLS.some(h => Math.abs(x - h.x) <= h.width * 0.5 + 2.8 && Math.abs(z - h.z) <= h.depth * 0.5 + 3.4);
+  const clearPts = [
+    [-34, 74, 8.2],    // Campfire clearing
+    [-94, 34, 9.6],    // Gateway of India plinth
+    [-108, -40, 9.4],  // Pendopo Joglo courtyard
+    [98, 26, 6.4],     // Five-Storey Pagoda plinth
+    [112, -38, 10.6],  // Jing'an Temple plinth
+    [24, -116, 5.2],   // Octagonal Pagoda plinth
+    [38, 110, 5.6],    // Harbour Lighthouse base
+    [-80, 14, 4.2],    // Khan el-Khalili stall
+    [-64, 34, 3.6],    // Mumbai Chai kiosk
+  ];
+  const isClear = (x, z) => Math.hypot(x, z) < 22.5 || nearHallApron(x, z) || samplePathFactor(x, z) > 0.22 || clearPts.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr);
+
+  // Per-island dense quotas so every single outer island gets lush wind-swept grass (single draw call!)
+  const quotas = [
+    { isl: ISLANDS[1], target: 2200, maxTries: 9500 }, // east-isle (Sakura)
+    { isl: ISLANDS[2], target: 1900, maxTries: 8500 }, // north-isle (Balai & Kincir)
+    { isl: ISLANDS[3], target: 2200, maxTries: 9500 }, // west-isle (Bazar & Observatorium)
+    { isl: ISLANDS[4], target: 2000, maxTries: 8800 }, // south-isle (Dermaga & Campfire)
+  ];
+  for (const { isl, target, maxTries } of quotas) {
+    let added = 0;
+    for (let i = 0; i < maxTries && added < target; i++) {
       const ang = rand() * Math.PI * 2; const rad = Math.sqrt(rand());
-      const x = isl.x + Math.cos(ang) * isl.rx * 0.92 * rad; const zc = isl.z + Math.sin(ang) * isl.rz * 0.92 * rad;
-      if (Math.hypot(x, zc - 32) < 15.5 || nearHallApron(x, zc) || samplePathFactor(x, zc) > 0.24) continue;
+      const x = isl.x + Math.cos(ang) * isl.rx * 0.94 * rad;
+      const zc = isl.z + Math.sin(ang) * isl.rz * 0.94 * rad;
+      if (isClear(x, zc)) continue;
       const h = sampleTerrainHeight(x, zc);
-      if (h < 1.32 || h > 9.5) continue;
-      if (Math.hypot(sampleTerrainHeight(x + 1.0, zc) - h, sampleTerrainHeight(x, zc + 1.0) - h) > 0.58) continue;
-      const s = 0.72 + rand() * 0.65; const ry = rand() * Math.PI * 2;
-      grassSlots.push([x, h - 0.04, zc, s, ry]);
-      if (rand() < 0.20 && flowerSlots.length < 680) flowerSlots.push([x + (rand() - 0.5) * 0.4, h - 0.02, zc + (rand() - 0.5) * 0.4, 0.58 + rand() * 0.45, ry, Math.floor(rand() * paletteCount)]);
-      if (grassSlots.length >= 2600) break;
+      if (h < 1.38 || h > 9.5) continue;
+      if (Math.hypot(sampleTerrainHeight(x + 1.0, zc) - h, sampleTerrainHeight(x, zc + 1.0) - h) > 0.56) continue;
+      const s = 0.78 + rand() * 0.72; const ry = rand() * Math.PI * 2;
+      grassSlots.push([x, h - 0.04, zc, s, ry, isl.id]);
+      if (rand() < 0.14 && flowerSlots.length < 1100) {
+        const cIdx = isl.id === 'east-isle' && rand() < 0.65 ? 2 : Math.floor(rand() * paletteCount);
+        flowerSlots.push([x + (rand() - 0.5) * 0.45, h - 0.01, zc + (rand() - 0.5) * 0.45, 0.55 + rand() * 0.48, ry, cIdx]);
+      }
+      added++;
     }
   }
   return { grassSlots, flowerSlots };
@@ -2852,17 +5332,25 @@ function scatterMeadowSlots(paletteCount) {
 
 function createLivingMeadow(scene, snowUniform = null) {
   const { grassGeo, grassMat, windUniform } = buildMeadowGrassAssets(snowUniform);
-  const flowerGeo = new THREE.ConeGeometry(0.14, 0.1, 5); flowerGeo.rotateX(Math.PI); flowerGeo.translate(0, 0.30, 0);
+  const flowerGeo = new THREE.ConeGeometry(0.14, 0.1, 5); flowerGeo.rotateX(Math.PI); flowerGeo.translate(0, 0.34, 0);
   const flowerMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65, metalness: 0, side: THREE.DoubleSide });
-  const flowerPalette = [0xffc947, 0xfff4c4, 0xffa6c4, 0xc5abff, 0xff8c66].map(hex => new THREE.Color(hex));
+  const flowerPalette = [0xffcf52, 0xfff7d6, 0xffb3cf, 0xc9b2ff, 0xff9a72].map(hex => new THREE.Color(hex));
   const { grassSlots, flowerSlots } = scatterMeadowSlots(flowerPalette.length);
   const grassInst = new THREE.InstancedMesh(grassGeo, grassMat, grassSlots.length);
   const flowerInst = new THREE.InstancedMesh(flowerGeo, flowerMat, flowerSlots.length);
   const dummy = new THREE.Object3D(); const tintTmp = new THREE.Color();
-  grassSlots.forEach(([x, y, z, s, ry], idx) => {
-    dummy.position.set(x, y, z); dummy.rotation.set(0, ry, 0); dummy.scale.set(s, s * (0.85 + (idx % 5) * 0.09), s); dummy.updateMatrix();
+  const islandTint = {
+    'east-isle': [0xdff2c8, 0xbfe6a8, 0xf2e2de],
+    'north-isle': [0xc8e8b8, 0xa8d8a2, 0xd8f0c2],
+    'west-isle': [0xeef2a8, 0xd2e08e, 0xf5ebb4],
+    'south-isle': [0xc2eb9e, 0x9cd886, 0xdbf0a8],
+  };
+  grassSlots.forEach(([x, y, z, s, ry, islId], idx) => {
+    dummy.position.set(x, y, z); dummy.rotation.set(0, ry, 0); dummy.scale.set(s, s * (0.82 + (idx % 5) * 0.10), s); dummy.updateMatrix();
     grassInst.setMatrixAt(idx, dummy.matrix);
-    tintTmp.setHex(idx % 4 === 0 ? 0xd9f2a8 : (idx % 3 === 0 ? 0xbce692 : 0xffffff)); grassInst.setColorAt(idx, tintTmp);
+    const pal = islandTint[islId] || [0xd9f2a8, 0xbce692, 0xffffff];
+    tintTmp.setHex(pal[idx % pal.length]);
+    grassInst.setColorAt(idx, tintTmp);
   });
   grassInst.instanceMatrix.needsUpdate = true; if (grassInst.instanceColor) grassInst.instanceColor.needsUpdate = true; grassInst.receiveShadow = true;
   flowerSlots.forEach(([x, y, z, s, ry, cIdx], idx) => {
@@ -2872,6 +5360,8 @@ function createLivingMeadow(scene, snowUniform = null) {
   flowerInst.instanceMatrix.needsUpdate = true; if (flowerInst.instanceColor) flowerInst.instanceColor.needsUpdate = true;
   scene.add(grassInst, flowerInst);
   return {
+    grassInst,
+    flowerInst,
     update(elapsed) {
       windUniform.value = elapsed;
       const snowHide = Math.max(0, Math.min(1, ((snowUniform?.value ?? 0) - 0.35) / 0.4));
@@ -3004,10 +5494,14 @@ export function createFestivalWorld3D({
   const pbr = createWorldPbrTextures();
   const snowUniform = { value: (currentWeather === 'berawan' && currentSnowEnabled) ? (graphics?.snowAmount ?? 0.85) : 0 };
   const skyDome = createSkyDomeAndStars(scene, preset, currentSkyMood);
-  const horizonVolcanoesReady = buildHorizonVolcanoes(scene);
+  const mountainRange = buildHorizonMountainRange(scene, preset);
+  const horizonVolcanoesReady = mountainRange.ready;
   const atmosphere = createCloudsAndSnow(scene, preset);
-  const ocean = createAnimatedOcean(scene, preset);
+  const groundTex = createTerrainGouacheTextures(maxAniso);
   const livingMeadow = createLivingMeadow(scene, snowUniform);
+  const reflSkip = [livingMeadow.grassInst, livingMeadow.flowerInst];
+  const reflRes = (graphics?.preset ?? 'high') === 'medium' ? 256 : 320;
+  const ocean = createAnimatedOcean(scene, preset, (graphics?.preset ?? 'high') !== 'low', reflSkip, reflRes);
   const snowdrifts = createSnowdrifts(scene);
 
   const colliders = createColliderWorld();
@@ -3022,7 +5516,7 @@ export function createFestivalWorld3D({
   const mountedWorldRoot = new THREE.Group();
   mountedWorldRoot.name = 'Archipelago_WorldRoot';
   scene.add(mountedWorldRoot);
-  const sculptedTerrain = createSculptedTerrainGroup(snowUniform);
+  const sculptedTerrain = createSculptedTerrainGroup(snowUniform, groundTex);
   mountedWorldRoot.add(sculptedTerrain.group);
   const village = populateBigVillage(mountedWorldRoot, colliders, spinningWheels, windowGlowMats, roofGroups, hearthFlames, pbr, glowEffects);
   const hallInteractables = village.hallInteractables;
@@ -3090,11 +5584,11 @@ export function createFestivalWorld3D({
   cullables.push({ obj: souvenirKiosk.group, x: souvenirKiosk.x, y: souvenirKiosk.y + 2, z: souvenirKiosk.z, radius: 6.5 });
 
   const npcs = [
-    buildGlbNpc(colliders, { x: 0, z: 12.0, glbFile: 'char-nara.glb', label: 'Nara · Pemandu Desa Festival', id: 'npc-nara', role: 'guide', ry: 0 }),
-    buildGlbNpc(colliders, { x: -18.0, z: 46.0, glbFile: 'char-witness-0.glb', label: 'Saksi 1 · Pedagang Rempah Bazar', id: 'npc-witness-0', role: 'witness', ry: 0.4, patrol: [[-18, 46], [-34, 34], [-22, 18], [-8, 36]] }),
-    buildGlbNpc(colliders, { x: 136.0, z: 178.0, glbFile: 'char-witness-1.glb', label: 'Saksi 2 · Nakhoda Dermaga', id: 'npc-witness-1', role: 'witness', ry: 0.8, patrol: [[136, 178], [154, 166], [146, 192], [128, 194]] }),
-    buildGlbNpc(colliders, { x: 66.0, z: -4.0, glbFile: 'char-witness-2.glb', label: 'Saksi 3 · Penjaga Gerbang Timur', id: 'npc-witness-2', role: 'witness', ry: -0.9, patrol: [[66, -4], [84, -14], [74, 12], [54, 8]] }),
-    buildGlbNpc(colliders, { x: -192.0, z: 34.0, glbFile: 'char-witness-3.glb', label: 'Saksi 4 · Kurator Observatorium', id: 'npc-witness-3', role: 'witness', ry: 1.1, patrol: [[-192, 34], [-208, 44], [-202, 20], [-182, 24]] }),
+    buildGlbNpc(colliders, { x: 0, z: -9.5, glbFile: 'char-nara.glb', label: 'Nara · Pemandu Kota Kanal', id: 'npc-nara', role: 'guide', ry: 0 }),
+    buildGlbNpc(colliders, { x: -64.0, z: 12.0, glbFile: 'char-witness-0.glb', label: 'Saksi 1 · Pedagang Rempah Bazar', id: 'npc-witness-0', role: 'witness', ry: 0.4, patrol: [[-64, 12], [-76, 10], [-74, 28], [-60, 26]] }),
+    buildGlbNpc(colliders, { x: -12.0, z: 76.0, glbFile: 'char-witness-1.glb', label: 'Saksi 2 · Nakhoda Dermaga', id: 'npc-witness-1', role: 'witness', ry: 0.8, patrol: [[-12, 76], [12, 76], [18, 104], [-18, 104]] }),
+    buildGlbNpc(colliders, { x: 58.0, z: -14.0, glbFile: 'char-witness-2.glb', label: 'Saksi 3 · Penjaga Gerbang Timur', id: 'npc-witness-2', role: 'witness', ry: -0.9, patrol: [[58, -14], [66, -24], [74, -8], [56, 12]] }),
+    buildGlbNpc(colliders, { x: -112.0, z: -14.0, glbFile: 'char-witness-3.glb', label: 'Saksi 4 · Kurator Observatorium', id: 'npc-witness-3', role: 'witness', ry: 1.1, patrol: [[-112, -14], [-122, -18], [-118, 12], [-102, -12]] }),
     ...OUTER_NPC_SPECS.map(s => buildGlbNpc(colliders, {
       x: s.x, z: s.z, glbFile: s.file, label: s.label, id: s.id, role: s.kind, ry: s.ry, customKind: s.kind, patrol: s.patrol || null,
     })),
@@ -3123,7 +5617,8 @@ export function createFestivalWorld3D({
   });
 
   const extraToyboxes = createExtraToyboxes(scene, colliders, sampleTerrainHeight);
-  const toyboxes = [...buildToyboxProps(colliders), ...extraToyboxes, ...hallInteractables];
+  const toyboxes = [...buildToyboxProps(colliders, pbr, windowGlowMats, glowEffects), ...extraToyboxes, ...hallInteractables];
+  toyboxes.forEach(t => { if (t.extraFleet) scene.add(t.extraFleet); });
   toyboxes.forEach(t => { if (!t.group.parent) scene.add(t.group); });
 
   const skyLanterns = [];
@@ -3427,7 +5922,16 @@ export function createFestivalWorld3D({
     artifacts.forEach((a, idx) => { if (a.group.visible) { a.bobGroup.rotation.y = elapsed * 1.2 + idx; a.bobGroup.position.y = 0.14 + Math.sin(elapsed * 2.8 + idx) * 0.08; } });
     souvenirKiosk.shelfItems?.forEach((item, idx) => { item.rotation.y = elapsed * 0.9 + idx * 1.2; });
     toyboxes.forEach(t => {
-      if (t.id === 'toy-boat') t.group.rotation.z = Math.sin(elapsed * 1.5) * 0.05 + t.pulse * 0.14;
+      if (t.id === 'toy-boat') {
+        t.group.rotation.z = Math.sin(elapsed * 1.15) * 0.032 + t.pulse * 0.10;
+        t.group.rotation.x = Math.sin(elapsed * 0.85 + 0.7) * 0.018;
+        t.group.position.y = -0.06 + Math.sin(elapsed * 1.35) * 0.14;
+        t.animMesh?.userData?.pennants?.forEach((p, pi) => { p.rotation.y = Math.PI / 2 + Math.sin(elapsed * 4.5 + pi) * 0.18; });
+        t.fleetBoats?.forEach((fb, fi) => {
+          fb.rotation.z = Math.sin(elapsed * 1.35 + fi * 1.7) * 0.045;
+          fb.position.y = -0.08 + Math.sin(elapsed * 1.55 + fi * 2.1) * 0.09;
+        });
+      }
       if (t.pulse <= 0) return;
       t.pulse = Math.max(0, t.pulse - dt * 1.8);
       if (t.id === 'toy-gong' && t.wave) { t.wave.scale.setScalar(1 + (1 - t.pulse) * 3.6); t.wave.material.opacity = t.pulse * 0.85; t.animMesh.rotation.z = Math.sin(elapsed * 26) * t.pulse * 0.12; }
@@ -3491,8 +5995,9 @@ export function createFestivalWorld3D({
     skyDome.update(targetSky, blend, nightFactor, elapsed, targetSky.skyCloudOpacity ?? 0.6, currentSkyMood);
     atmosphere.update(dt, elapsed, focusPos, currentDpr);
     ocean.update(dt, elapsed, targetSky, blend, nightFactor);
+    mountainRange.update(targetSky, blend, nightFactor);
     livingMeadow.update(elapsed);
-    village.fountainFx?.update(elapsed, camera.position);
+    village.fountainFx?.update(elapsed, camera.position, nightFactor);
     museumExhibits.update(elapsed);
     sparkRun.update(dt, elapsed, focusPos, sparkCollectCb);
     fireworks.update(dt);
@@ -3555,10 +6060,10 @@ export function createFestivalWorld3D({
   }
 
   function telescopePoseFor(target) {
-    const tx = -212;
-    const tz = 48;
+    const tx = -128;
+    const tz = -22;
     const ty = sampleTerrainHeight(tx, tz) + 2.6;
-    const look = target?.lookAt || [0, 8, 32];
+    const look = target?.lookAt || [0, 8, 0];
     return {
       position: new THREE.Vector3(tx, ty, tz),
       lookAt: new THREE.Vector3(look[0], look[1], look[2]),
@@ -3587,7 +6092,8 @@ export function createFestivalWorld3D({
     skyLanternGeo.dispose();
     skyLanternMat.dispose();
     skyLanternGlowMat.dispose();
-    ocean.waterTex.dispose();
+    ocean.dispose();
+    groundTex.dispose();
     atmosphere.snowTex.dispose();
     pbr.dispose();
     if (envRT) { envRT.dispose(); envRT = null; }
@@ -3600,6 +6106,9 @@ export function createFestivalWorld3D({
   const ready = Promise.allSettled([
     worldMountReady,
     horizonVolcanoesReady,
+    ocean.ready,
+    groundTex.ready,
+    snowdrifts.ready,
     kitchenStall.ready,
     souvenirKiosk.ready,
     seatBundle.ready,

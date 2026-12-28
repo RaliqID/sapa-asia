@@ -385,18 +385,18 @@ export function createThirdPersonController({
   checkObstacle,
   resolveObstacles,
   reducedMotion,
-  oceanBoundaryRadius = 372,
+  oceanBoundaryRadius = 192,
   onStep,
   onJump,
   onLand,
   onSwimStart,
   onBoundaryHit,
 }) {
-  const pos = new THREE.Vector3(0, 2.0, 22.0);
+  const pos = new THREE.Vector3(0, 2.0, 12.0);
   const vel = new THREE.Vector3(0, 0, 0);
   const moveInput = { x: 0, z: 0, sprint: false, jumpPressed: false, jumpHeld: false };
   const camState = { yaw: 0, pitch: 0.16, dist: 12.8, targetYaw: 0, targetPitch: 0.16 };
-  const smoothLook = new THREE.Vector3(0, 2, 22);
+  const smoothLook = new THREE.Vector3(0, 2, 12);
   const smoothCam = new THREE.Vector3(0, 8, 34);
   const desiredCam = new THREE.Vector3();
   const desiredLook = new THREE.Vector3();

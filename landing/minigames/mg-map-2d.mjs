@@ -10,7 +10,7 @@ import {
 } from './mg-world-3d.mjs';
 import { CATAPULT_SPOTS } from './mg-world-extras.mjs';
 
-const BASE_SPAN = WORLD_SPAN * 0.96;
+const BASE_SPAN = 430;
 const BAKED_SIZE = 320;
 const HALF_WORLD = WORLD_SPAN * 0.5;
 
@@ -59,7 +59,7 @@ function getTreeClusters() {
       const g = sampleIslandGround(wx, wz);
       if (!g.walkable || g.height < 1.1) continue;
       // Avoid houses, plaza fountain, and roads
-      if (Math.hypot(wx, wz - 32) < 28) continue;
+      if (Math.hypot(wx, wz) < 25) continue;
       let blocked = false;
       for (const h of GRAND_HALLS) {
         if (Math.abs(wx - h.x) < h.width * 0.72 && Math.abs(wz - h.z) < h.depth * 0.78) {
@@ -277,7 +277,7 @@ function drawMapRoadsAndBridges(ctx, toPx, scalePx) {
     ctx.beginPath(); ctx.moveTo(p1x, p1y); ctx.lineTo(p2x, p2y); ctx.stroke();
   }
   ctx.restore();
-  const [fx, fy] = toPx(0, 32);
+  const [fx, fy] = toPx(0, 0);
   ctx.fillStyle = '#e5d6b2'; ctx.strokeStyle = '#9c865e'; ctx.lineWidth = 1.6;
   ctx.beginPath(); ctx.arc(fx, fy, Math.max(10, scalePx(17)), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#6ad4eb'; ctx.strokeStyle = '#faf3e1'; ctx.lineWidth = 1.6;
@@ -297,28 +297,35 @@ function drawMapRoadsAndBridges(ctx, toPx, scalePx) {
     }
     ctx.restore();
   }
-  const [pierX, pierY] = toPx(112, 202);
-  ctx.save(); ctx.translate(pierX, pierY); ctx.fillStyle = '#8b5730'; ctx.fillRect(-10, -4, 22, 8);
-  ctx.fillStyle = '#5a3118'; ctx.beginPath(); ctx.ellipse(-18, 2, 11, 4.5, -0.2, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fbf3df'; ctx.beginPath(); ctx.moveTo(-22, 2); ctx.lineTo(-17, -10); ctx.lineTo(-13, 2); ctx.closePath(); ctx.fill();
+  const [pierX, pierY] = toPx(0, 152);
+  ctx.save(); ctx.translate(pierX, pierY); ctx.fillStyle = '#8b5730'; ctx.fillRect(-4, -12, 8, 24);
+  ctx.fillStyle = '#5a3118'; ctx.beginPath(); ctx.ellipse(4, 22, 12, 5, 0.1, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fbf3df'; ctx.beginPath(); ctx.moveTo(-2, 20); ctx.lineTo(4, 8); ctx.lineTo(10, 20); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
 
 function drawMapStationsAndHouses(ctx, toPx, scalePx, opts, hitPois) {
   const { showHouses, visitedHouses, selectedPoiId, clampedZoom } = opts;
   const stalls = [
-    { id: 'ramen', x: 34, z: 22, label: 'Kedai Ramen', sub: 'Dapur Jamuan Asia', color: '#e66a45' },
-    { id: 'shop', x: -44, z: 24, label: 'Kios Suvenir', sub: 'Kasir 24 Mata Uang', color: '#39b88b' },
-    { id: 'telescope', x: -212, z: 48, label: 'Teleskop Barat', sub: 'Observasi 5 Kawasan', color: '#60b6ff' },
-    { id: 'harbor', x: 112, z: 202, label: 'Dermaga Phinisi', sub: 'Misi Kurir Laut', color: '#e09a46' },
+    { id: 'ramen', x: -56, z: -10, label: 'Kedai Ramen', sub: 'Dapur Jamuan Asia', color: '#e66a45' },
+    { id: 'shop', x: -72, z: 22, label: 'Kios Suvenir', sub: 'Kasir 24 Mata Uang', color: '#39b88b' },
+    { id: 'telescope', x: -128, z: -22, label: 'Teleskop Barat', sub: 'Observasi 5 Kawasan', color: '#60b6ff' },
+    { id: 'harbor', x: 0, z: 162, label: 'Dermaga Phinisi', sub: 'Misi Kurir Laut', color: '#e09a46' },
+    { id: 'campfire', x: -34, z: 74, label: 'Api Unggun', sub: 'Wilayah Campfire Selatan', color: '#ff8a4c' },
+    { id: 'gateway', x: -94, z: 34, label: 'Gateway of India', sub: 'Monumen Bazar Barat', color: '#e6b355' },
+    { id: 'khan-bazaar', x: -80, z: 14, label: 'Bazar Lentera', sub: 'Kios Khan el-Khalili', color: '#f2c86b' },
+    { id: 'pagoda-5', x: 98, z: 26, label: 'Pagoda 5 Tingkat', sub: 'Tanjung Sakura Timur', color: '#d96a6a' },
+    { id: 'jingan', x: 112, z: -38, label: "Kuil Jing'an", sub: 'Taman Pesisir Timur', color: '#ecc34b' },
+    { id: 'pagoda-oct', x: 24, z: -116, label: 'Pagoda Oktagonal', sub: 'Bukit Utara Balai', color: '#68b0ab' },
+    { id: 'lighthouse', x: 38, z: 110, label: 'Mercusuar', sub: 'Pantai Selatan Dermaga', color: '#e06d53' },
   ];
   for (const st of stalls) {
     const [sx, sy] = toPx(st.x, st.z); const isSel = selectedPoiId === st.id;
     hitPois.push({ id: st.id, kind: 'station', x: sx, y: sy, wx: st.x, wz: st.z, r: 16, label: st.label, sub: st.sub });
     ctx.fillStyle = st.color; ctx.strokeStyle = isSel ? '#fff3a8' : '#11251e'; ctx.lineWidth = isSel ? 2.5 : 1.5;
-    ctx.beginPath(); ctx.arc(sx, sy, isSel ? 6.5 : 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    if (clampedZoom >= 1.15 || isSel) {
-      ctx.font = '700 10.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(10, 23, 20, 0.82)';
+    ctx.beginPath(); ctx.arc(sx, sy, isSel ? 6.8 : 5.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    if (clampedZoom >= 1.28 || isSel) {
+      ctx.font = '700 10.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(10, 23, 20, 0.86)';
       const tw = ctx.measureText(st.label).width + 10; ctx.fillRect(sx - tw * 0.5, sy + 8, tw, 15);
       ctx.fillStyle = '#faf3e1'; ctx.fillText(st.label, sx, sy + 19);
     }
@@ -337,7 +344,7 @@ function drawMapStationsAndHouses(ctx, toPx, scalePx, opts, hitPois) {
     drawHouseRoof(ctx, h, { hx, hy, rw, rd }, { isVisited, isSelected: isSel });
     ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center';
     const tw = ctx.measureText(shortName).width + 12; const lx = hx - tw * 0.5;
-    const ly = h.id === 'culinary-house' ? hy + rd * 0.5 + 4 : hy - rd * 0.5 - 20;
+    const ly = hy - rd * 0.5 - 20;
     ctx.fillStyle = isSel ? 'rgba(240, 165, 56, 0.96)' : 'rgba(12, 28, 24, 0.86)';
     ctx.beginPath(); ctx.roundRect(lx, ly, tw, 16, 6); ctx.fill();
     ctx.fillStyle = isSel ? '#181006' : (isVisited ? '#9bf5ca' : '#fff4d6');
@@ -418,7 +425,8 @@ export function drawFullMap2D(canvas, state = {}) {
   drawMapStationsAndHouses(ctx, toPx, scalePx, opts, hitPois);
   drawMapCatapultsAndDynamicPois(ctx, toPx, opts, hitPois);
   for (const isl of ISLANDS) {
-    const [cx, cy] = toPx(isl.x, isl.z + isl.rz * 0.78);
+    if (isl.id === 'main') continue;
+    const [cx, cy] = toPx(isl.x, isl.z + isl.rz * (isl.id === 'south-isle' ? 0.96 : 0.84));
     ctx.font = '700 12px "Instrument Serif", Georgia, serif'; ctx.textAlign = 'center';
     const label = isl.name.toUpperCase(); const tw = ctx.measureText(label).width + 16;
     ctx.fillStyle = 'rgba(10, 26, 28, 0.74)'; ctx.strokeStyle = 'rgba(235, 173, 87, 0.42)'; ctx.lineWidth = 1;
