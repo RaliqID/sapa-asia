@@ -6,11 +6,13 @@ import {
   loadGoogleIdentityScript,
   loginWithGoogleCredential,
   safeNextUrl,
+  serverForgotPassword,
   serverGoogleLogin,
   serverLogin,
   serverLogout,
   serverRegister,
   serverResendOtp,
+  serverResetPassword,
   serverVerifyEmail,
   serverVerifySession,
 } from './auth.mjs';
@@ -25,6 +27,27 @@ const loginCopy = {
   cardTitle: 'Masuk',
   cardSub: 'Masuk dengan Google atau email untuk membuka Meja 3D.',
 };
+
+const resetCopy = [
+  {
+    eyebrow: 'Pemulihan Akun',
+    heading: 'Pulihkan akses paspormu',
+    copy: 'Kirim kode verifikasi 6 digit ke Gmail terdaftar untuk mengatur ulang kata sandi dengan aman.',
+    cueTitle: 'Semua sesi lama akan dicabut',
+    cueHint: 'Demi keamanan, setelah reset kamu perlu masuk ulang di perangkat lain.',
+    cardTitle: 'Lupa kata sandi',
+    cardSub: 'Kami tidak membocorkan apakah suatu email terdaftar.',
+  },
+  {
+    eyebrow: 'Verifikasi Reset',
+    heading: 'Buat kata sandi baru',
+    copy: 'Masukkan kode 6 digit dari emailmu dan pilih kata sandi kuat yang berbeda dari sebelumnya.',
+    cueTitle: 'Kode sekali pakai · 10 menit',
+    cueHint: 'Setelah tersimpan, semua sesi aktif lama otomatis keluar.',
+    cardTitle: 'Atur ulang sandi',
+    cardSub: 'Minimal 8 karakter dengan kombinasi huruf dan angka.',
+  },
+];
 
 const registerStepCopy = [
   {
@@ -208,7 +231,22 @@ function collectAuthPageDom() {
     oauthWrap: byId('auth-oauth-wrap'),
     panelsWrap: byId('auth-panels'),
     panelLogin: byId('panel-login'),
+    panelReset: byId('panel-reset'),
     panelRegister: byId('panel-register'),
+    loginForgotBtn: byId('login-forgot-btn'),
+    resetWebsite: byId('reset-website'),
+    resetStepLabel: byId('reset-step-label'),
+    resetBars: [...document.querySelectorAll('[data-reset-bar]')],
+    resetStepEls: [...document.querySelectorAll('[data-reset-step]')],
+    resetEmailInput: byId('reset-email'),
+    resetEmailHint: byId('reset-email-hint'),
+    resetOtpInput: byId('reset-otp'),
+    resetPassInput: byId('reset-password'),
+    resetPwStrength: byId('reset-pw-strength'),
+    resetPwStrengthLabel: byId('reset-pw-strength-label'),
+    resetCancelBtn: byId('reset-cancel-btn'),
+    resetBack1: byId('reset-back-1'),
+    resetResendBtn: byId('reset-resend-btn'),
     switchPrompt: byId('auth-switch-prompt'),
     switchBtn: byId('auth-switch-btn'),
     notice: byId('auth-notice'),
@@ -257,12 +295,15 @@ function syncAuthHeightsDom(dom, state) {
     }
   }
   if (!dom.panelsWrap) return;
+  dom.panelsWrap.scrollTop = 0;
   if (state.currentMode === 'register' && dom.panelRegister) {
     const progressEl = dom.panelRegister.querySelector('.reg-progress');
     const progressH = progressEl ? progressEl.offsetHeight : 0;
     dom.panelsWrap.style.height = (progressH + 11 + regWrapTarget + 10) + 'px';
+  } else if (state.currentMode === 'reset' && dom.panelReset) {
+    dom.panelsWrap.style.height = (Math.max(dom.panelReset.offsetHeight, dom.panelReset.scrollHeight) + 14) + 'px';
   } else if (dom.panelLogin) {
-    dom.panelsWrap.style.height = (dom.panelLogin.offsetHeight + 10) + 'px';
+    dom.panelsWrap.style.height = (Math.max(dom.panelLogin.offsetHeight, dom.panelLogin.scrollHeight) + 10) + 'px';
   }
 }
 
@@ -299,9 +340,15 @@ function applyRegisterStepDom(dom, state) {
 
 function createAuthStepController({ dom, state, motion, desk, showNotice }) {
   const syncHeights = () => syncAuthHeightsDom(dom, state);
-  const activeCopy = () => (state.currentMode === 'register' ? (registerStepCopy[state.regStep] ?? registerStepCopy[0]) : loginCopy);
+  const activeCopy = () => (
+    state.currentMode === 'register'
+      ? (registerStepCopy[state.regStep] ?? registerStepCopy[0])
+      : state.currentMode === 'reset'
+        ? (resetCopy[state.resetStep] ?? resetCopy[0])
+        : loginCopy
+  );
   const syncExtrasVisibility = () => {
-    const hideExtras = state.currentMode === 'register' && state.regStep > 0;
+    const hideExtras = state.currentMode === 'reset' || (state.currentMode === 'register' && state.regStep > 0);
     if (dom.oauthWrap) dom.oauthWrap.hidden = hideExtras;
   };
   const swapCopySmooth = (animate = true) => {
@@ -339,24 +386,54 @@ function createAuthStepController({ dom, state, motion, desk, showNotice }) {
     }
   }
 
+  function setResetStep(nextStep, { focusInput = true, animate = true } = {}) {
+    state.resetStep = nextStep === 1 ? 1 : 0;
+    dom.resetStepEls.forEach(el => {
+      el.hidden = Number(el.dataset.resetStep) !== state.resetStep;
+    });
+    dom.resetBars.forEach(bar => { bar.dataset.filled = String(Number(bar.dataset.resetBar) <= state.resetStep); });
+    if (dom.resetStepLabel) dom.resetStepLabel.textContent = `Langkah ${state.resetStep + 1} dari 2`;
+    syncExtrasVisibility();
+    showNotice('');
+    syncHeights();
+    requestAnimationFrame(() => syncHeights());
+    swapCopySmooth(animate);
+    if (focusInput && state.currentMode === 'reset') {
+      const target = state.resetStep === 0 ? dom.resetEmailInput : dom.resetOtpInput;
+      window.setTimeout(() => {
+        syncHeights();
+        target?.focus({ preventScroll: true });
+      }, animate && !motion.matches ? 220 : 20);
+    }
+  }
+
   function switchTab(mode, { focusInput = true, animate = true } = {}) {
-    const nextMode = mode === 'register' ? 'register' : 'login';
+    const nextMode = mode === 'register' ? 'register' : mode === 'reset' ? 'reset' : 'login';
     const changed = nextMode !== state.currentMode;
     state.currentMode = nextMode;
     const isLogin = state.currentMode === 'login';
-    if (!isLogin) state.regStep = 0;
+    const isRegister = state.currentMode === 'register';
+    const isReset = state.currentMode === 'reset';
+    if (isRegister) state.regStep = 0;
+    if (isReset) state.resetStep = 0;
     if (dom.authCard) dom.authCard.dataset.mode = state.currentMode;
-    if (dom.panelLogin && dom.panelRegister) {
-      dom.panelLogin.dataset.state = isLogin ? 'active' : 'inactive-left';
-      dom.panelRegister.dataset.state = isLogin ? 'inactive-right' : 'active';
-      dom.panelLogin.setAttribute('aria-hidden', String(!isLogin));
-      dom.panelRegister.setAttribute('aria-hidden', String(isLogin));
-      dom.panelLogin.inert = !isLogin;
-      dom.panelRegister.inert = isLogin;
+    const panelStates = [
+      [dom.panelLogin, isLogin ? 'active' : 'inactive-left', isLogin],
+      [dom.panelReset, isReset ? 'active' : (isLogin ? 'inactive-right' : 'inactive-left'), isReset],
+      [dom.panelRegister, isRegister ? 'active' : 'inactive-right', isRegister],
+    ];
+    for (const [el, st, active] of panelStates) {
+      if (!el) continue;
+      el.dataset.state = st;
+      el.setAttribute('aria-hidden', String(!active));
+      el.inert = !active;
     }
-    if (dom.switchPrompt) dom.switchPrompt.textContent = isLogin ? 'Belum punya akun?' : 'Sudah punya akun?';
+    if (dom.switchPrompt) {
+      dom.switchPrompt.textContent = isLogin ? 'Belum punya akun?' : isReset ? 'Ingat kata sandimu?' : 'Sudah punya akun?';
+    }
     if (dom.switchBtn) dom.switchBtn.textContent = isLogin ? 'Daftar sekarang →' : 'Masuk →';
-    if (!isLogin) setRegisterStep(0, { focusInput: false, animate: false });
+    if (isRegister) setRegisterStep(0, { focusInput: false, animate: false });
+    else if (isReset) setResetStep(0, { focusInput: false, animate: false });
     else syncExtrasVisibility();
     syncHeights();
     if (changed || !animate) swapCopySmooth(animate && changed);
@@ -364,12 +441,12 @@ function createAuthStepController({ dom, state, motion, desk, showNotice }) {
     desk?.sync();
     if (focusInput) {
       window.setTimeout(() => {
-        (isLogin ? document.getElementById('login-email') : dom.regNameInput)?.focus({ preventScroll: true });
+        (isLogin ? document.getElementById('login-email') : isReset ? dom.resetEmailInput : dom.regNameInput)?.focus({ preventScroll: true });
       }, animate && !motion.matches ? 200 : 0);
     }
   }
 
-  return { syncHeights, setRegisterStep, switchTab };
+  return { syncHeights, setRegisterStep, setResetStep, switchTab };
 }
 
 async function initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal }) {
@@ -416,6 +493,71 @@ async function initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal })
     showNotice(error instanceof Error ? error.message : 'Gagal memuat Google Sign-In.', 'error');
     dom.googleFallbackBtn?.addEventListener('click', () => { void initGoogleSignInFlow(dom, { showNotice, enterDashboard, signal }); }, { once: true, signal });
   }
+}
+
+function bindResetFormEvents(dom, state, { setResetStep, switchTab, showNotice, startCooldownBtn, signal }) {
+  dom.loginForgotBtn?.addEventListener('click', () => {
+    const typedEmail = (document.getElementById('login-email')?.value || '').trim();
+    if (typedEmail && dom.resetEmailInput && !dom.resetEmailInput.value) dom.resetEmailInput.value = typedEmail;
+    switchTab('reset');
+  }, { signal });
+  dom.resetCancelBtn?.addEventListener('click', () => switchTab('login'), { signal });
+  dom.resetBack1?.addEventListener('click', () => setResetStep(0), { signal });
+  dom.resetPassInput?.addEventListener('input', () => {
+    const res = evaluatePasswordStrength(dom.resetPassInput.value);
+    if (dom.resetPwStrength) dom.resetPwStrength.dataset.score = String(res.score);
+    if (dom.resetPwStrengthLabel) dom.resetPwStrengthLabel.textContent = dom.resetPassInput.value ? `Kekuatan: ${res.label}` : 'Minimal 8 karakter, kombinasi huruf & angka.';
+  }, { signal });
+  dom.resetResendBtn?.addEventListener('click', async () => {
+    const email = (state.resetEmail || dom.resetEmailInput?.value || '').trim().toLowerCase();
+    if (!email) return;
+    dom.resetResendBtn.disabled = true;
+    const res = await serverForgotPassword({ email, website: dom.resetWebsite?.value || '' });
+    if (!res.ok) {
+      dom.resetResendBtn.disabled = false;
+      showNotice(res.data?.error || 'Gagal mengirim ulang kode reset.', 'error');
+      return;
+    }
+    showNotice(res.data?.message || 'Permintaan kode reset dikirim.', 'info');
+    startCooldownBtn(dom.resetResendBtn, 'resetResendTimer', res.data?.resendAfterSec || 60);
+  }, { signal });
+  dom.panelReset?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (state.resetStep === 0) {
+      const email = (dom.resetEmailInput?.value || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showNotice('Masukkan alamat email yang valid.', 'error');
+        dom.resetEmailInput?.focus();
+        return;
+      }
+      const res = await serverForgotPassword({ email, website: dom.resetWebsite?.value || '' });
+      if (!res.ok) { showNotice(res.data?.error || 'Permintaan reset gagal.', 'error'); return; }
+      state.resetEmail = email;
+      setResetStep(1);
+      if (dom.resetEmailHint) {
+        dom.resetEmailHint.textContent = res.data?.emailDelivery === 'local-terminal'
+          ? `Mode lokal: cek terminal server untuk ${email}.`
+          : `Jika terdaftar, kode 6 digit dikirim ke ${email}.`;
+      }
+      showNotice(res.data?.message || 'Periksa kotak masuk Gmail kamu.', 'info');
+      startCooldownBtn(dom.resetResendBtn, 'resetResendTimer', res.data?.resendAfterSec || 60);
+      return;
+    }
+    const email = (state.resetEmail || dom.resetEmailInput?.value || '').trim().toLowerCase();
+    const otp = (dom.resetOtpInput?.value || '').replace(/\D+/g, '').slice(0, 6);
+    const newPassword = dom.resetPassInput?.value || '';
+    if (otp.length !== 6) { showNotice('Masukkan kode reset 6 digit angka.', 'error'); dom.resetOtpInput?.focus(); return; }
+    const pw = evaluatePasswordStrength(newPassword);
+    if (!pw.ok) { showNotice('Kata sandi baru minimal 8 karakter, mengandung huruf & angka, dan bukan kata sandi umum.', 'error'); dom.resetPassInput?.focus(); return; }
+    const res = await serverResetPassword({ email, otp, newPassword, website: dom.resetWebsite?.value || '' });
+    if (!res.ok) { showNotice(res.data?.error || 'Gagal mengatur ulang kata sandi.', 'error'); return; }
+    if (dom.resetOtpInput) dom.resetOtpInput.value = '';
+    if (dom.resetPassInput) dom.resetPassInput.value = '';
+    const loginEmail = document.getElementById('login-email');
+    if (loginEmail) loginEmail.value = email;
+    switchTab('login', { focusInput: true });
+    showNotice(res.data?.message || 'Kata sandi diperbarui. Silakan masuk kembali.', 'success');
+  }, { signal });
 }
 
 function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, refreshChallenge, startResendCooldown, signal }) {
@@ -584,14 +726,17 @@ async function mountAuthPage() {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dom = collectAuthPageDom();
   const state = {
-    currentMode: params.get('mode') === 'daftar' ? 'register' : 'login',
+    currentMode: params.get('mode') === 'daftar' ? 'register' : params.get('mode') === 'reset' ? 'reset' : 'login',
     regStep: 0,
+    resetStep: 0,
+    resetEmail: '',
     navigating: false,
     swapTimer: 0,
     challenge: '',
     gmailOnly: true,
     pendingEmail: '',
     resendTimer: 0,
+    resetResendTimer: 0,
   };
   if (dom.googleOriginCode && location.origin && location.origin !== 'null') dom.googleOriginCode.textContent = location.origin;
 
@@ -606,21 +751,22 @@ async function mountAuthPage() {
         : 'Gunakan email aktif untuk menerima kode verifikasi 6 digit.';
     }
   };
-  const startResendCooldown = sec => {
-    window.clearInterval(state.resendTimer);
+  const startCooldownBtn = (btn, timerKey, sec) => {
+    window.clearInterval(state[timerKey]);
     let left = Math.max(0, Number(sec) || 60);
     const paint = () => {
-      if (!dom.regOtpResend) return;
-      dom.regOtpResend.disabled = left > 0;
-      dom.regOtpResend.textContent = left > 0 ? `Kirim ulang (${left} dtk)` : 'Kirim ulang kode';
+      if (!btn) return;
+      btn.disabled = left > 0;
+      btn.textContent = left > 0 ? `Kirim ulang (${left} dtk)` : 'Kirim ulang kode';
     };
     paint();
-    state.resendTimer = window.setInterval(() => {
+    state[timerKey] = window.setInterval(() => {
       left -= 1;
       paint();
-      if (left <= 0) window.clearInterval(state.resendTimer);
+      if (left <= 0) window.clearInterval(state[timerKey]);
     }, 1000);
   };
+  const startResendCooldown = sec => startCooldownBtn(dom.regOtpResend, 'resendTimer', sec);
 
   const showNotice = (message, tone = 'error') => {
     if (!dom.notice) return;
@@ -630,7 +776,7 @@ async function mountAuthPage() {
   };
   let switchTabRef = null;
   const desk = mountAuthDesk(() => ({ mode: state.currentMode, regStep: state.regStep }), mode => switchTabRef?.(mode), signal);
-  const { syncHeights, setRegisterStep, switchTab } = createAuthStepController({ dom, state, motion, desk, showNotice });
+  const { syncHeights, setRegisterStep, setResetStep, switchTab } = createAuthStepController({ dom, state, motion, desk, showNotice });
   switchTabRef = switchTab;
 
   const enterDashboard = () => {
@@ -643,6 +789,7 @@ async function mountAuthPage() {
   };
 
   bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, refreshChallenge, startResendCooldown, signal });
+  bindResetFormEvents(dom, state, { setResetStep, switchTab, showNotice, startCooldownBtn, signal });
   switchTab(state.currentMode, { focusInput: false, animate: false });
   window.addEventListener('resize', syncHeights, { passive: true, signal });
   if (document.fonts?.ready) document.fonts.ready.then(syncHeights);

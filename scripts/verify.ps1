@@ -116,7 +116,7 @@ try {
   if (Test-Path $envFile) {
     $envLines = Get-Content $envFile -Encoding UTF8
     foreach ($line in $envLines) {
-      if ($line -match '^\s*(TOKENHARBOR_API_KEY|TOKENROUTER_API_KEY|GEMINI_API_KEY|SMTP_PASS|RESEND_API_KEY|AUTH_SESSION_SECRET)\s*=\s*(.+?)\s*$') {
+      if ($line -match '^\s*(TOKENHARBOR_API_KEY|TOKENROUTER_API_KEY|GEMINI_API_KEY|SMTP_PASS|RESEND_API_KEY|AUTH_SESSION_SECRET|GOOGLE_CLIENT_SECRET)\s*=\s*(.+?)\s*$') {
         $secretName = $Matches[1]
         $secretVal = $Matches[2].Trim().Trim('"', "'")
         if ($secretVal.Length -ge 8) {

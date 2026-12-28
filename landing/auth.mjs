@@ -186,6 +186,38 @@ export async function serverGoogleLogin(credential) {
   return res;
 }
 
+export async function serverForgotPassword(payload) {
+  return postAuthJson('/api/auth/forgot-password', payload);
+}
+
+export async function serverResetPassword(payload) {
+  return postAuthJson('/api/auth/reset-password', payload);
+}
+
+export async function serverChangePassword(payload) {
+  return postAuthJson('/api/auth/change-password', payload);
+}
+
+export async function serverListSessions() {
+  try {
+    const res = await fetch('/api/auth/sessions', { credentials: 'same-origin', cache: 'no-store' });
+    const data = await res.json().catch(() => ({}));
+    return { status: res.status, ok: res.ok, data };
+  } catch {
+    return { status: 0, ok: false, networkError: true, data: { error: 'Tidak dapat memuat daftar sesi.' } };
+  }
+}
+
+export async function serverRevokeSession(sessionId) {
+  return postAuthJson('/api/auth/sessions/revoke', { sessionId });
+}
+
+export async function serverLogoutAll() {
+  const res = await postAuthJson('/api/auth/logout-all', {});
+  if (res.ok) logout();
+  return res;
+}
+
 export async function serverVerifySession() {
   try {
     const res = await fetch('/api/auth/me', { credentials: 'same-origin', cache: 'no-store' });

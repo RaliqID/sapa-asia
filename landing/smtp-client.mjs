@@ -128,6 +128,7 @@ export async function sendVerificationEmail({
   to,
   otp,
   name,
+  purpose = 'verify',
   smtpHost = 'smtp.gmail.com',
   smtpPort = 465,
   smtpUser = '',
@@ -137,15 +138,27 @@ export async function sendVerificationEmail({
   logLocal = msg => console.info(msg),
   fetchImpl = fetch,
 }) {
-  const subject = 'Kode Verifikasi Paspor Sapa Asia';
-  const text = [
-    `Halo ${sanitizeHeader(name || 'Penjelajah')},`,
-    '',
-    `Kode verifikasi akun Sapa Asia kamu adalah: ${otp}`,
-    '',
-    'Kode ini berlaku selama 10 menit dan hanya bisa dipakai sekali.',
-    'Jika kamu tidak merasa mendaftar di Sapa Asia, abaikan email ini.',
-  ].join('\n');
+  const isReset = purpose === 'reset';
+  const subject = isReset
+    ? 'Kode Reset Kata Sandi Sapa Asia'
+    : 'Kode Verifikasi Paspor Sapa Asia';
+  const text = isReset
+    ? [
+        `Halo ${sanitizeHeader(name || 'Penjelajah')},`,
+        '',
+        `Kode reset kata sandi akun Sapa Asia kamu adalah: ${otp}`,
+        '',
+        'Kode ini berlaku selama 10 menit dan hanya bisa dipakai sekali.',
+        'Jika kamu tidak meminta reset kata sandi, abaikan email ini. Akunmu tetap aman.',
+      ].join('\n')
+    : [
+        `Halo ${sanitizeHeader(name || 'Penjelajah')},`,
+        '',
+        `Kode verifikasi akun Sapa Asia kamu adalah: ${otp}`,
+        '',
+        'Kode ini berlaku selama 10 menit dan hanya bisa dipakai sekali.',
+        'Jika kamu tidak merasa mendaftar di Sapa Asia, abaikan email ini.',
+      ].join('\n');
 
   if (smtpUser && smtpPass) {
     return sendViaSmtp({
@@ -163,6 +176,6 @@ export async function sendVerificationEmail({
     return sendViaResend({ apiKey: resendApiKey, from: smtpFrom, to, subject, text, fetchImpl });
   }
   // Honest local dev fallback: OTP only printed to server terminal, NEVER returned in HTTP JSON.
-  logLocal(`[Sapa Asia Auth][DEV] Kode OTP untuk ${sanitizeHeader(to)}: ${otp} (berlaku 10 menit)`);
+  logLocal(`[Sapa Asia Auth][DEV] Kode ${isReset ? 'reset' : 'OTP'} untuk ${sanitizeHeader(to)}: ${otp} (berlaku 10 menit)`);
   return { delivered: false, transport: 'local-terminal' };
 }
