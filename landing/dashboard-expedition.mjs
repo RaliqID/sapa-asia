@@ -222,6 +222,7 @@ export function createExpeditionArchive({
   onOpenBasics,
   onStatsChange,
   onStartTour,
+  recordLesson,
 }) {
   const state = {
     activeTab: null,
@@ -451,6 +452,7 @@ export function createExpeditionArchive({
         saveDeskStamps(uid, current);
       }
       state.stampNotice = `Cap resmi ${label} (${cid}) tercetak di paspor 3D!`;
+      recordLesson?.({ countryId: cid, kind: 'mission', title: `Cap Meja 3D · ${label}` });
     } else {
       state.stampNotice = 'Stempel kayu 3D ditekan! Pilih 1 negara di atas untuk mengecap paspor negaranya.';
     }

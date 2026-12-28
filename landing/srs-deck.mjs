@@ -171,6 +171,48 @@ export function getSrsBonusXp(userId) {
   return loadSrsStore(userId).bonusXp || 0;
 }
 
+export function toLocalDateKey(ms) {
+  const d = new Date(ms);
+  const y = String(d.getFullYear()).padStart(4, '0');
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+export function getSrsForecast(userId, { catalog = [], nowMs = Date.now(), daysAhead = 35 } = {}) {
+  const store = loadSrsStore(userId);
+  const byId = new Map((catalog || []).map(c => [c.id, c]));
+  const todayKey = toLocalDateKey(nowMs);
+  const maxMs = nowMs + Math.max(1, daysAhead) * DAY_MS;
+  const dueByDate = {};
+  let dueNow = 0;
+
+  for (const [cardId, rec] of Object.entries(store.cards || {})) {
+    const fact = ASIA_FACTS[cardId];
+    if (!rec || !Number.isFinite(rec.dueAt) || !fact?.script) continue;
+    const overdue = rec.dueAt <= nowMs;
+    if (overdue) dueNow += 1;
+    if (rec.dueAt > maxMs && !overdue) continue;
+    const key = overdue ? todayKey : toLocalDateKey(rec.dueAt);
+    const meta = byId.get(cardId);
+    (dueByDate[key] ??= []).push({
+      id: cardId,
+      countryId: cardId,
+      countryName: meta?.name || cardId,
+      script: fact.script,
+      reading: fact.reading || fact.script,
+      meaning: fact.meaning || 'Sapaan lokal',
+      overdue,
+      dueAt: rec.dueAt,
+    });
+  }
+
+  for (const list of Object.values(dueByDate)) {
+    list.sort((a, b) => a.dueAt - b.dueAt);
+  }
+  return { todayKey, dueNow, dueByDate };
+}
+
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',

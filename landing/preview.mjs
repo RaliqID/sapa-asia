@@ -32,6 +32,7 @@ const routes = new Map([
   ['/landing/dashboard-minigame.css', ['dashboard-minigame.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-language.css', ['dashboard-language.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-expedition.css', ['dashboard-expedition.css', 'text/css; charset=utf-8']],
+  ['/landing/dashboard-journal-coach.css', ['dashboard-journal-coach.css', 'text/css; charset=utf-8']],
   ['/landing/vendor/driver.css', ['vendor/driver.css', 'text/css; charset=utf-8']],
   ['/landing/vendor/driver.js.mjs', ['vendor/driver.js.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world.mjs', ['world.mjs', 'text/javascript; charset=utf-8']],
@@ -48,6 +49,7 @@ const routes = new Map([
   ['/landing/dashboard-activity.mjs', ['dashboard-activity.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-country-starter.mjs', ['dashboard-country-starter.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-journal-view.mjs', ['dashboard-journal-view.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/dashboard-journal-store.mjs', ['dashboard-journal-store.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-learning.mjs', ['dashboard-learning.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-basics.mjs', ['dashboard-basics.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-quest.mjs', ['dashboard-quest.mjs', 'text/javascript; charset=utf-8']],
@@ -333,7 +335,10 @@ async function serveStaticPreviewRoute(pathname, request, response) {
 export async function startPreviewServer({
   port = 0,
   host: bindHost = host,
-  tokenRouterKey = process.env.TOKENROUTER_API_KEY,
+  tokenRouterKey,
+  tokenHarborKey,
+  naraProviderUrl = process.env.NARA_PROVIDER_URL,
+  naraAiModel = process.env.NARA_AI_MODEL,
   geminiApiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY,
   geminiTtsModel = process.env.GEMINI_TTS_MODEL,
 } = {}) {
@@ -342,7 +347,16 @@ export async function startPreviewServer({
     throw new RangeError('PORT harus berupa bilangan bulat antara 0 dan 65535.');
   }
 
-  const naraStudy = createNaraStudyHandler({ apiKey: tokenRouterKey?.trim() });
+  const resolvedAiKey = (
+    tokenHarborKey !== undefined ? tokenHarborKey
+      : tokenRouterKey !== undefined ? tokenRouterKey
+        : (process.env.TOKENHARBOR_API_KEY || process.env.TOKENROUTER_API_KEY || '')
+  ).trim();
+  const naraStudy = createNaraStudyHandler({
+    apiKey: resolvedAiKey,
+    providerUrl: naraProviderUrl?.trim(),
+    model: naraAiModel?.trim(),
+  });
   const geminiVoice = createGeminiVoiceHandler({
     apiKey: geminiApiKey?.trim(),
     model: geminiTtsModel?.trim(),
@@ -357,7 +371,7 @@ export async function startPreviewServer({
         return;
       }
       const payload = JSON.stringify({
-        naraStudyAi: Boolean(tokenRouterKey?.trim()),
+        naraStudyAi: Boolean(resolvedAiKey),
         geminiVoice: Boolean(geminiApiKey?.trim()),
       });
       response.writeHead(200, {
@@ -388,13 +402,17 @@ export async function startPreviewServer({
 
 const cli = globalThis.process;
 if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
-  let tokenRouterKey = cli.env.TOKENROUTER_API_KEY?.trim();
+  let tokenHarborKey = (cli.env.TOKENHARBOR_API_KEY || cli.env.TOKENROUTER_API_KEY || '').trim();
+  let naraProviderUrl = (cli.env.NARA_PROVIDER_URL || '').trim();
+  let naraAiModel = (cli.env.NARA_AI_MODEL || '').trim();
   let geminiApiKey = (cli.env.GEMINI_API_KEY || cli.env.GOOGLE_API_KEY || '').trim();
   let geminiTtsModel = (cli.env.GEMINI_TTS_MODEL || '').trim();
-  if (!tokenRouterKey || !geminiApiKey || !geminiTtsModel) {
+  if (!tokenHarborKey || !naraProviderUrl || !naraAiModel || !geminiApiKey || !geminiTtsModel) {
     try {
       const dotEnv = await readFile(new URL('../.env', import.meta.url), 'utf8');
-      if (!tokenRouterKey) tokenRouterKey = parseEnvValue(dotEnv, 'TOKENROUTER_API_KEY');
+      if (!tokenHarborKey) tokenHarborKey = parseEnvValue(dotEnv, 'TOKENHARBOR_API_KEY') || parseEnvValue(dotEnv, 'TOKENROUTER_API_KEY');
+      if (!naraProviderUrl) naraProviderUrl = parseEnvValue(dotEnv, 'NARA_PROVIDER_URL');
+      if (!naraAiModel) naraAiModel = parseEnvValue(dotEnv, 'NARA_AI_MODEL');
       if (!geminiApiKey) geminiApiKey = parseEnvValue(dotEnv, 'GEMINI_API_KEY') || parseEnvValue(dotEnv, 'GOOGLE_API_KEY');
       if (!geminiTtsModel) geminiTtsModel = parseEnvValue(dotEnv, 'GEMINI_TTS_MODEL');
     } catch (error) {
@@ -405,7 +423,9 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
   const { url, close } = await startPreviewServer({
     port: cli.env.PORT ?? 0,
     host: bindHost,
-    tokenRouterKey,
+    tokenHarborKey,
+    naraProviderUrl,
+    naraAiModel,
     geminiApiKey,
     geminiTtsModel,
   });

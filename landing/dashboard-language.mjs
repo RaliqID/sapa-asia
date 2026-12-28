@@ -868,7 +868,7 @@ export function createLanguageRoom({
         state.srsFeedback = quality >= 3
           ? `${active.countryName} (${active.reading}) dijadwalkan ${res.card.intervalDays} hari lagi · +${res.xpGain} XP.`
           : `${active.countryName} (${active.reading}) akan muncul kembali sebentar lagi untuk diulang.`;
-        recordLesson?.({ countryId: active.countryId, kind: 'journal', title: `Dek SRS · ${active.countryName}` });
+        recordLesson?.({ countryId: active.countryId, kind: 'review', title: `Dek SRS · ${active.countryName}` });
         onStatsChange?.();
         render();
       });

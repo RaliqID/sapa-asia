@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="/landing/dashboard-minigame.css">
   <link rel="stylesheet" href="/landing/dashboard-language.css">
   <link rel="stylesheet" href="/landing/dashboard-expedition.css">
+  <link rel="stylesheet" href="/landing/dashboard-journal-coach.css">
 </head>
 <body data-page="dashboard-studio">
   <div class="dash-shell" id="app-shell" data-view="atlas" hidden>
@@ -102,7 +103,7 @@
 
     <main class="dash-main" id="app-main" tabindex="-1">
       <div class="whip-veil" id="dash-whip-veil" aria-hidden="true"></div>
-      <section class="dash-view dash-view--journal" id="tab-calendar" data-view-panel="calendar" hidden aria-label="Kalender belajar">
+      <section class="dash-view dash-view--journal" id="tab-calendar" data-view-panel="calendar" hidden aria-label="Jurnal dan Kalender belajar">
         <div id="dashboard-calendar"></div>
       </section>
       <section class="dash-view dash-view--journal" id="tab-discover" data-view-panel="discover" hidden aria-label="Tantangan pengenalan negara">
@@ -196,7 +197,7 @@
       <!-- ============================================================
            PEMANDU AI (NARA STUDY GUIDE)
            ============================================================ -->
-      <section class="dash-view dash-view--learning" id="view-coach" data-view-panel="coach" hidden aria-label="Pemandu AI"></section>
+      <section class="dash-view dash-view--learning" id="view-coach" data-view-panel="coach" hidden aria-label="Rencana Nara"></section>
     </main>
 
     <nav class="mobile-stage-dock" id="mobile-stage-dock" aria-label="Navigasi 5 Tahap Ekspedisi">
@@ -265,7 +266,7 @@
       </header>
 
       <nav id="app-nav" class="workspace-index" aria-label="Ruang belajar">
-        <p class="workspace-group-label" aria-hidden="true">Alur Ekspedisi (4 Tahap)</p>
+        <p class="workspace-group-label" aria-hidden="true">Alur Ekspedisi (5 Tahap)</p>
         <button type="button" class="mode-btn is-active" data-nav-view="atlas" data-stage-id="atlas" aria-current="page">
           <span class="workspace-icon workspace-icon--step">01</span>
           <span class="workspace-link-copy"><strong id="nav-atlas-label">Atlas 3D</strong><small>Jelajahi 48 negara Asia</small></span>
@@ -274,7 +275,7 @@
         <button type="button" class="mode-btn" data-nav-view="desk" data-stage-id="desk">
           <span class="workspace-icon workspace-icon--step">02</span>
           <span class="workspace-link-copy"><strong>Ruang Bahasa</strong><small>Latih sapaan &amp; dialog lokal</small></span>
-          <span class="mode-pill" id="nav-desk-count">0/9</span>
+          <span class="mode-pill" id="nav-desk-count">0/36</span>
         </button>
         <button type="button" class="mode-btn" data-nav-view="quest" data-stage-id="quest">
           <span class="workspace-icon workspace-icon--step">03</span>
@@ -295,12 +296,12 @@
         <p class="workspace-group-label" aria-hidden="true">Catatan &amp; Asisten</p>
         <button type="button" class="mode-btn" data-nav-view="calendar">
           <span class="workspace-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 4-4"/></svg></span>
-          <span class="workspace-link-copy"><strong>Kalender belajar</strong><small>Rekam jejak &amp; streak harian</small></span>
+          <span class="workspace-link-copy"><strong>Jurnal &amp; Kalender</strong><small>Jejak harian, streak &amp; jadwal ulas</small></span>
           <span class="workspace-chevron" aria-hidden="true">&#8250;</span>
         </button>
         <button type="button" class="mode-btn" data-nav-view="coach">
           <span class="workspace-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4V5Zm4 5h8m-8 3h5"/></svg></span>
-          <span class="workspace-link-copy"><strong>Pemandu AI Nara</strong><small>Rencana belajar 5–15 menit</small></span>
+          <span class="workspace-link-copy"><strong>Rencana Nara</strong><small>Sesi fokus 5–15 mnt &amp; asisten</small></span>
           <span class="workspace-chevron" aria-hidden="true">&#8250;</span>
         </button>
       </nav>

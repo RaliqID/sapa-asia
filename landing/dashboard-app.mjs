@@ -1,5 +1,5 @@
 import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
-import { ASIA_FACTS, getCountryPhoto } from './asia-facts.mjs';
+import { ASIA_FACTS } from './asia-facts.mjs';
 import { getCurrentUser, loadUserExpedition, saveUserExpedition } from './auth.mjs';
 import { watchMobileDevice } from './mobile-guard.mjs';
 import { createLearningRooms } from './dashboard-learning.mjs';
@@ -10,7 +10,7 @@ import { createDashboardBasics } from './dashboard-basics.mjs';
 import { createDashboardQuest, getQuestBonusXp, getQuestConqueredIds, resetQuestState } from './dashboard-quest.mjs';
 import { createDashboardMinigame } from './dashboard-minigame.mjs';
 import { getMinigameBonusXp, getMinigameSummary, loadMinigameState, resetMinigameState } from './minigames/mg-storage.mjs';
-import { getSrsBonusXp, getSrsStats } from './srs-deck.mjs';
+import { getSrsBonusXp, getSrsForecast, getSrsStats } from './srs-deck.mjs';
 import { createLanguageRoom, getLanguageTopicXp } from './dashboard-language.mjs';
 import { clearExpeditionNotes, createExpeditionArchive } from './dashboard-expedition.mjs';
 import { createNaraDashboardTour } from './dashboard-tour.mjs';
@@ -93,6 +93,8 @@ async function loadDashboardCatalog({ dom, state, atlas, sub, renderGlobalSearch
     else if (state.view === 'expedition') sub.expeditionArchive.render();
     else if (state.view === 'discover') void sub.starter.open(state.selectedMapId);
     else if (state.view === 'basics') void sub.basics.open(state.selectedMapId);
+    else if (state.view === 'calendar') sub.journal.renderCalendar();
+    else if (state.view === 'coach') sub.rooms.render('coach');
   }
   const index = await profileIndex;
   if (Array.isArray(index?.completeIds)) {
@@ -101,18 +103,36 @@ async function loadDashboardCatalog({ dom, state, atlas, sub, renderGlobalSearch
   }
 }
 
-function createSecondaryLearningRooms({ dom, state, prefs, extras, activity, inspector, getUser, getDisplayName, currentCountry, speak, recordLesson, setView, selectMapCountry, openDiscover, openQuestCountry, getSub }) {
+function createSecondaryLearningRooms({ dom, state, prefs, extras, activity, atlas, inspector, getUser, currentCountry, speak, recordLesson, setView, selectMapCountry, openQuestCountry, getSub }) {
+  const openRegionInAtlas = reg => {
+    state.activeRegion = reg;
+    state.regionListOpen = true;
+    setView('atlas', { focus: false });
+    atlas.getWorld3D()?.setRegion(reg);
+    atlas.getAtlas2D()?.setRegion(reg);
+    atlas.renderAtlasHud();
+  };
+  const openSrsDeck = () => {
+    setView('desk', { focus: true });
+    getSub()?.languageRoom?.openSrsDeck?.();
+  };
   const journal = createDashboardJournal({
-    home: null, calendar: document.getElementById('dashboard-calendar'),
+    calendar: document.getElementById('dashboard-calendar'),
+    getUserId: () => getUser().id,
     getActivity: activity.snapshot,
-    getCountry: () => {
-      const c = state.catalogById.get(state.selectedMapId);
-      if (!c) return null;
-      const photo = state.cardCache.get(c.id)?.photo;
-      return { ...c, photo: photo?.src || c.photo || getCountryPhoto(c.id), photoAlt: photo?.alt, photoTitle: photo?.caption };
-    },
-    getGuidance: () => prefs.guidance, getCountryById: id => state.catalogById.get(id), getName: getDisplayName,
-    open: view => (view === 'discover' && state.catalogById.has(state.selectedMapId) ? openDiscover(state.selectedMapId) : setView(view, { focus: true })),
+    getCountryById: id => state.catalogById.get(id),
+    getCatalog: () => state.catalog,
+    getVisitedIds: () => extras.visitedCountries || [],
+    getSrsForecast: () => getSrsForecast(getUser().id, { catalog: state.catalog }),
+    open: (view, cid) => (
+      view === 'atlas' && cid ? void selectMapCountry(cid)
+        : view === 'desk' && cid && expeditionCountriesById.has(cid) ? setView('desk', { countryId: cid, focus: true })
+          : view === 'quest' && cid ? openQuestCountry(cid)
+            : setView(view, { focus: true })
+    ),
+    openCountry: id => void selectMapCountry(id),
+    openRegion: openRegionInAtlas,
+    openSrs: openSrsDeck,
   });
   const starter = createCountryStarter({
     container: document.getElementById('dashboard-starter'), getCountries: () => state.catalog, getCard: inspector.getCountryCard,
@@ -138,8 +158,16 @@ function createSecondaryLearningRooms({ dom, state, prefs, extras, activity, ins
   });
   const rooms = createLearningRooms({
     coach: dom.viewPanels.coach,
+    getUserId: () => getUser().id,
+    getActivity: activity.snapshot,
+    getCatalog: () => state.catalog,
+    getVisitedIds: () => extras.visitedCountries || [],
     openView: target => setView(target || 'desk', { focus: true }),
-    openSrs: () => { setView('desk', { focus: true }); getSub()?.languageRoom?.openSrsDeck?.(); },
+    openRegion: openRegionInAtlas,
+    openCountry: id => void selectMapCountry(id),
+    openBasics: id => setView('basics', { mapId: id, focus: true }),
+    openSrs: openSrsDeck,
+    openCalendar: () => setView('calendar', { focus: true }),
     getCoachTelemetry: () => {
       const uid = getUser().id;
       const snap = activity.snapshot();
@@ -189,7 +217,7 @@ function createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, rend
       setView(target, { focus: true });
     },
     onXpEarned({ gameKey, title }) {
-      recordLesson({ kind: 'quest', id: `minigame-${gameKey}-${Date.now()}`, countryId: state.selectedMapId || state.countryId || 'JPN', title: `Pulau 3D · ${title}` });
+      recordLesson({ kind: 'game', id: `minigame-${gameKey}-${Date.now()}`, countryId: state.selectedMapId || state.countryId || 'JPN', title: `Pulau 3D · ${title}` });
       renderTopStats();
       if (state.profileOpen) getProfileDrawer()?.render();
     },
@@ -234,7 +262,7 @@ function createDashboardSubsystems(ctx) {
     onOpenLanguage: id => setView('desk', id && expeditionCountriesById.has(id) ? { countryId: id, focus: true } : { focus: true }),
     onOpenQuest: id => (id ? openQuestCountry(id) : setView('quest', { focus: true })),
     onOpenBasics: id => setView('basics', { mapId: id, focus: true }),
-    onStatsChange: renderTopStats, onStartTour: () => naraTour?.startExpeditionTour(),
+    onStatsChange: renderTopStats, onStartTour: () => naraTour?.startExpeditionTour(), recordLesson,
   });
   qm = createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, renderTopStats, getProfileDrawer, setView, selectMapCountry, openQuestCountry });
   const secondary = createSecondaryLearningRooms({ ...ctx, inspector, openQuestCountry, getSub: () => ({ languageRoom, expeditionArchive }) });

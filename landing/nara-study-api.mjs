@@ -1,8 +1,20 @@
+import { readFileSync } from 'node:fs';
 import { expeditionCountriesById } from './expedition-data.mjs';
+import { ASIA_FACTS } from './asia-facts.mjs';
 
-const DEFAULT_PROVIDER_HOST = 'api.tokenrouter.com';
+const catalogNameById = (() => {
+  try {
+    const raw = JSON.parse(readFileSync(new URL('../assets/geo/country-catalog.json', import.meta.url), 'utf8'));
+    const list = Array.isArray(raw?.countries) ? raw.countries : (Array.isArray(raw) ? raw : []);
+    return new Map(list.map(c => [c.id, c.name]));
+  } catch {
+    return new Map();
+  }
+})();
+
+const DEFAULT_PROVIDER_HOST = 'tokenharbor.ai';
 const DEFAULT_PROVIDER_PATH = '/v1/chat/completions';
-const model = 'deepseek/deepseek-v4.1-flash-1214-free';
+const DEFAULT_MODEL = 'deepseek-v4.1-flash:free';
 const bodyLimit = 2048;
 const tooLarge = Symbol('request too large');
 const systemPrompt = [
@@ -57,25 +69,44 @@ async function readRequest(request) {
   return JSON.parse(Buffer.concat(chunks, size).toString('utf8'));
 }
 
+function resolveStudyCountry(countryId) {
+  const expedition = expeditionCountriesById.get(countryId);
+  if (expedition) {
+    return {
+      negara: expedition.name,
+      tujuanEkspedisi: expedition.city,
+      frasa: expedition.journal.phraseScript,
+      caraBaca: expedition.journal.phraseReading,
+      arti: expedition.journal.phraseMeaning,
+      penggunaan: expedition.journal.phraseNote,
+    };
+  }
+  const fact = ASIA_FACTS[countryId];
+  if (!fact?.script) return null;
+  return {
+    negara: catalogNameById.get(countryId) || countryId,
+    tujuanEkspedisi: fact.capital || countryId,
+    frasa: fact.script,
+    caraBaca: fact.reading || fact.script,
+    arti: fact.meaning || 'Sapaan lokal',
+    penggunaan: fact.etiquette || fact.summary || '',
+  };
+}
+
 function studyContext(input) {
   const { countryId, stepsDone, minutes, goal } = input ?? {};
-  const country = expeditionCountriesById.get(countryId);
+  const country = resolveStudyCountry(countryId);
   if (!country || ![5, 10, 15].includes(minutes) ||
       !Number.isInteger(stepsDone) || stepsDone < 0 || stepsDone > 4 ||
       typeof goal !== 'string' || !goal.trim() || goal.length > 160 ||
       Object.keys(input).length !== 4) return null;
 
   return {
-    negara: country.name,
-    tujuanEkspedisi: country.city,
+    ...country,
     tahapSelesai: stepsDone,
     totalTahap: 4,
     durasiMenit: minutes,
     tujuanBelajar: goal.trim(),
-    frasa: country.journal.phraseScript,
-    caraBaca: country.journal.phraseReading,
-    arti: country.journal.phraseMeaning,
-    penggunaan: country.journal.phraseNote,
   };
 }
 
@@ -114,21 +145,22 @@ async function parseStudyPayload(request, response) {
   }
 }
 
-async function fetchUpstreamAdvice({ endpoint, apiKey, context, signal, fetchCompletion }) {
+async function fetchUpstreamAdvice({ endpoint, apiKey, model, context, signal, fetchCompletion }) {
+  const body = {
+    model,
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: JSON.stringify(context) },
+    ],
+    max_tokens: 950,
+  };
+  if (/tokenrouter\.com/i.test(endpoint)) body.reasoning_effort = 'none';
   const upstream = await fetchCompletion(endpoint, {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     redirect: 'error',
     signal,
-    body: JSON.stringify({
-      model,
-      reasoning_effort: 'none',
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: JSON.stringify(context) },
-      ],
-      max_tokens: 950,
-    }),
+    body: JSON.stringify(body),
   });
   if (!upstream.ok) {
     await upstream.body?.cancel();
@@ -145,8 +177,14 @@ async function fetchUpstreamAdvice({ endpoint, apiKey, context, signal, fetchCom
   return { status: 200, advice };
 }
 
-export function createNaraStudyHandler({ apiKey, providerUrl = process.env.NARA_PROVIDER_URL, fetchCompletion = fetch } = {}) {
+export function createNaraStudyHandler({
+  apiKey,
+  providerUrl = process.env.NARA_PROVIDER_URL,
+  model = process.env.NARA_AI_MODEL,
+  fetchCompletion = fetch,
+} = {}) {
   const endpoint = resolveProviderEndpoint(providerUrl);
+  const resolvedModel = typeof model === 'string' && model.trim() ? model.trim() : DEFAULT_MODEL;
   let submissions = [];
   let inFlight = 0;
 
@@ -172,7 +210,7 @@ export function createNaraStudyHandler({ apiKey, providerUrl = process.env.NARA_
     const signal = AbortSignal.any([timeout, disconnect.signal]);
     response.once('close', cancelUpstream);
     try {
-      const outcome = await fetchUpstreamAdvice({ endpoint, apiKey, context, signal, fetchCompletion });
+      const outcome = await fetchUpstreamAdvice({ endpoint, apiKey, model: resolvedModel, context, signal, fetchCompletion });
       return respond(response, outcome.status, outcome.status === 200 ? { advice: outcome.advice } : { error: outcome.error });
     } catch {
       if (disconnect.signal.aborted) return;

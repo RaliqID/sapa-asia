@@ -44,7 +44,7 @@ test('preview exposes study guidance locally and keeps server code private', asy
   }
 });
 
-test('Nara sends only lesson context to TokenRouter and sanitizes failures', async () => {
+test('Nara sends only lesson context to TokenHarbor and sanitizes failures', async () => {
   const key = randomUUID();
   const plans = [
     Response.json({ choices: [{ message: { content: '1. Ulangi frasa selama 5 menit.' } }] }),
@@ -68,12 +68,12 @@ test('Nara sends only lesson context to TokenRouter and sanitizes failures', asy
     const reply = await post(origin);
     assert.equal(reply.status, 200);
     assert.deepEqual(await reply.json(), { advice: '1. Ulangi frasa selama 5 menit.' });
-    assert.equal(calls[0].url, 'https://api.tokenrouter.com/v1/chat/completions');
+    assert.equal(calls[0].url, 'https://tokenharbor.ai/v1/chat/completions');
     assert.equal(calls[0].options.headers.Authorization, 'Bearer ' + key);
     assert.equal(calls[0].options.redirect, 'error');
     const requestBody = JSON.parse(calls[0].options.body);
-    assert.equal(requestBody.model, 'deepseek/deepseek-v4.1-flash-1214-free');
-    assert.equal(requestBody.reasoning_effort, 'none');
+    assert.equal(requestBody.model, 'deepseek-v4.1-flash:free');
+    assert.equal(requestBody.reasoning_effort, undefined);
     const context = JSON.parse(requestBody.messages[1].content);
     assert.equal(context.negara, 'Jepang');
     assert.equal(context.durasiMenit, 5);
@@ -147,5 +147,36 @@ test('closing a study request promptly frees its provider slot', { timeout: 5000
       server.close(error => error ? reject(error) : resolve());
       server.closeAllConnections();
     });
+  }
+});
+
+test('Nara study API accepts non-expedition Asia countries from 48-country catalog', async () => {
+  const captured = [];
+  const server = createServer(createNaraStudyHandler({
+    apiKey: randomUUID(),
+    async fetchCompletion(_url, options) {
+      captured.push(JSON.parse(options.body));
+      return Response.json({ choices: [{ message: { content: 'Pelajari ibu kota dan salam lokal.' } }] });
+    },
+  }));
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  try {
+    const korRes = await post(origin, { countryId: 'KOR', stepsDone: 1, minutes: 10, goal: 'Kenali Korea Selatan' });
+    assert.equal(korRes.status, 200);
+    const korCtx = JSON.parse(captured[0].messages[1].content);
+    assert.equal(korCtx.negara, 'Korea Selatan');
+    assert.equal(korCtx.durasiMenit, 10);
+
+    const uzbRes = await post(origin, { countryId: 'UZB', stepsDone: 0, minutes: 15, goal: 'Persiapan lomba' });
+    assert.equal(uzbRes.status, 200);
+    const uzbCtx = JSON.parse(captured[1].messages[1].content);
+    assert.equal(uzbCtx.negara, 'Uzbekistan');
+    assert.equal(uzbCtx.durasiMenit, 15);
+
+    assert.equal((await post(origin, { countryId: 'ZZZ', stepsDone: 0, minutes: 5, goal: 'Tidak valid' })).status, 400);
+  } finally {
+    await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
   }
 });

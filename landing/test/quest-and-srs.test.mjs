@@ -203,3 +203,139 @@ test('Nara adaptive study coach prioritizes due SRS and builds honest offline ad
   assert.match(advice, /Persiapan lomba geografi/);
   assert.match(advice, /15 menit/);
 });
+
+test('Journal store classifies legacy & new kinds, persists notes/prefs/checks, and summarizes digest & coverage', async () => {
+  const {
+    classifyActivityEntry,
+    computeHeatLevel,
+    computeMonthMetrics,
+    computeRegionCoverage,
+    computeWeeklyDigest,
+    loadCoachPrefs,
+    loadDailyNote,
+    loadSessionChecks,
+    saveCoachPrefs,
+    saveDailyNote,
+    toggleSessionCheck,
+  } = await import('../dashboard-journal-store.mjs');
+  const uid = `qa-journal-${Date.now()}`;
+  assert.equal(classifyActivityEntry({ kind: 'game', title: 'Pulau 3D · Lentera' }), 'game');
+  assert.equal(classifyActivityEntry({ kind: 'quest', title: 'Pulau 3D · Lentera Lama' }), 'game');
+  assert.equal(classifyActivityEntry({ kind: 'review', title: 'Dek SRS · Jepang' }), 'review');
+  assert.equal(classifyActivityEntry({ kind: 'journal', title: 'Dek SRS · Jepang Lama' }), 'review');
+  assert.equal(classifyActivityEntry({ kind: 'quest', title: 'Quest · Thailand' }), 'quest');
+
+  assert.equal(computeHeatLevel(0), 0);
+  assert.equal(computeHeatLevel(1), 1);
+  assert.equal(computeHeatLevel(3), 2);
+  assert.equal(computeHeatLevel(4), 3);
+
+  saveDailyNote(uid, '2026-12-28', '  Catat salam Uzbek  ');
+  assert.equal(loadDailyNote(uid, '2026-12-28'), 'Catat salam Uzbek');
+  const longNote = 'A'.repeat(550);
+  saveDailyNote(uid, '2026-12-28', longNote);
+  assert.equal(loadDailyNote(uid, '2026-12-28').length, 550);
+  saveDailyNote(uid, '2026-12-28', '   ');
+  assert.equal(loadDailyNote(uid, '2026-12-28'), '');
+
+  saveCoachPrefs(uid, { minutes: 15, focus: 'contest', countryId: 'KOR' });
+  assert.deepEqual(loadCoachPrefs(uid), { minutes: 15, focus: 'contest', countryId: 'KOR' });
+  saveCoachPrefs(uid, { minutes: 99, focus: 'invalid', countryId: 'invalid' });
+  assert.deepEqual(loadCoachPrefs(uid), { minutes: 10, focus: 'balanced', countryId: '' });
+
+  const { formatWeeklyDigestText } = await import('../dashboard-journal-store.mjs');
+  const txt = formatWeeklyDigestText({
+    today: '2026-12-28',
+    streak: 3,
+    longestStreak: 5,
+    dueNow: 2,
+    weekly: { activeDays: 2, totalActions: 3, topRegion: 'Asia Tenggara' },
+    coverage: { rows: [{ region: 'Asia Tenggara', done: 2, total: 11, pct: 18 }] },
+  });
+  assert.match(txt, /Streak aktif: 3 hari/);
+  assert.match(txt, /Asia Tenggara: 2\/11 \(18%\)/);
+  assert.match(txt, /2 kartu/);
+
+  const { loadSavedAdvice, saveSavedAdvice } = await import('../dashboard-journal-store.mjs');
+  assert.equal(loadSavedAdvice(uid, '2026-12-28'), null);
+  saveSavedAdvice(uid, '2026-12-28', { text: '1. Latihan 5 menit', label: 'Saran AI Nara', countryId: 'KOR', countryName: 'Korea Selatan', minutes: 5 });
+  assert.deepEqual(loadSavedAdvice(uid, '2026-12-28'), {
+    text: '1. Latihan 5 menit',
+    label: 'Saran AI Nara',
+    countryId: 'KOR',
+    countryName: 'Korea Selatan',
+    minutes: 5,
+  });
+
+  toggleSessionCheck(uid, '2026-12-28', 'step-srs');
+  assert.equal(loadSessionChecks(uid, '2026-12-28').has('step-srs'), true);
+  toggleSessionCheck(uid, '2026-12-28', 'step-srs');
+  assert.equal(loadSessionChecks(uid, '2026-12-28').has('step-srs'), false);
+
+  const catalog = [
+    { id: 'IDN', name: 'Indonesia', region: 'Asia Tenggara' },
+    { id: 'THA', name: 'Thailand', region: 'Asia Tenggara' },
+    { id: 'JPN', name: 'Jepang', region: 'Asia Timur' },
+    { id: 'UZB', name: 'Uzbekistan', region: 'Asia Tengah' },
+  ];
+  const days = {
+    '2026-12-28': [
+      { kind: 'atlas', countryId: 'IDN', title: 'Atlas' },
+      { kind: 'game', countryId: 'THA', title: 'Pulau 3D' },
+    ],
+    '2026-12-26': [{ kind: 'review', countryId: 'IDN', title: 'Dek SRS · Indonesia' }],
+    '2026-11-10': [{ kind: 'atlas', countryId: 'JPN', title: 'Atlas Lama' }],
+  };
+  const month = computeMonthMetrics(days, '2026-12', '2026-12-28');
+  assert.deepEqual(month, { activeDays: 2, totalActivities: 3, todayCount: 2 });
+
+  const digest = computeWeeklyDigest(days, '2026-12-28', catalog);
+  assert.equal(digest.activeDays, 2);
+  assert.equal(digest.totalActions, 3);
+  assert.equal(digest.topRegion, 'Asia Tenggara');
+
+  const cov = computeRegionCoverage(catalog, ['IDN', 'THA'], []);
+  assert.equal(cov.weakest.region, 'Asia Timur');
+});
+
+test('getSrsForecast groups overdue cards to today and future cards to exact local dates', async () => {
+  const prevStorage = globalThis.localStorage;
+  const mem = new Map();
+  globalThis.localStorage = {
+    getItem: key => (mem.has(key) ? mem.get(key) : null),
+    setItem: (key, val) => { mem.set(key, String(val)); },
+    removeItem: key => { mem.delete(key); },
+  };
+  try {
+    const { getSrsForecast, recordSrsReview, toLocalDateKey } = await import('../srs-deck.mjs');
+    const uid = `qa-srs-fc-${Date.now()}`;
+    const nowMs = new Date(2026, 11, 28, 12, 0, 0).getTime();
+    const res = recordSrsReview(uid, 'JPN', 4, nowMs);
+    assert.ok(res.card.dueAt > nowMs);
+    const dueKey = toLocalDateKey(res.card.dueAt);
+    const todayKey = toLocalDateKey(nowMs);
+    const overdueMs = nowMs - 2 * 24 * 3600 * 1000;
+    recordSrsReview(uid, 'THA', 1, overdueMs);
+    const forecast = getSrsForecast(uid, { catalog: [{ id: 'JPN', name: 'Jepang' }, { id: 'THA', name: 'Thailand' }], nowMs, daysAhead: 60 });
+    assert.ok(Array.isArray(forecast.dueByDate[todayKey]));
+    assert.equal(forecast.dueNow, 1);
+    assert.equal(forecast.dueByDate[todayKey].some(card => card.id === 'THA' && card.overdue), true);
+    assert.ok(forecast.dueByDate[dueKey]?.some(card => card.id === 'JPN' && !card.overdue));
+    assert.equal(forecast.dueByDate[todayKey].some(card => card.id === 'JPN'), false);
+  } finally {
+    globalThis.localStorage = prevStorage;
+  }
+});
+
+test('buildAdaptiveCoachPlan respects focus modes and exact minute sums for 5/10/15 minutes', async () => {
+  const { buildAdaptiveCoachPlan } = await import('../dashboard-learning.mjs');
+  const telemetry = { exploredCount: 4, completedTopics: 1, totalTopics: 36, srsDue: 0, questConqueredCount: 1, litLanterns: 0, foundArtifacts: 0, deskStamps: 0 };
+  for (const minutes of [5, 10, 15]) {
+    for (const focusMode of ['balanced', 'language', 'contest', 'explore']) {
+      const steps = buildAdaptiveCoachPlan({ telemetry, minutes, countryName: 'Korea Selatan', focusMode });
+      const sum = steps.reduce((acc, s) => acc + s.minutes, 0);
+      assert.equal(sum, minutes, `expected sum=${minutes} for ${focusMode}, got ${sum}`);
+      assert.ok(steps.length >= 2);
+    }
+  }
+});

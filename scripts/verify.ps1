@@ -111,13 +111,14 @@ try {
   if (Test-Path $envFile) {
     $envLines = Get-Content $envFile -Encoding UTF8
     foreach ($line in $envLines) {
-      if ($line -match '^\s*TOKENROUTER_API_KEY\s*=\s*(.+?)\s*$') {
-        $secretVal = $Matches[1].Trim().Trim('"', "'")
+      if ($line -match '^\s*(TOKENHARBOR_API_KEY|TOKENROUTER_API_KEY|GEMINI_API_KEY)\s*=\s*(.+?)\s*$') {
+        $secretName = $Matches[1]
+        $secretVal = $Matches[2].Trim().Trim('"', "'")
         if ($secretVal.Length -ge 8) {
           foreach ($htmlRel in @('masuk\index.html', 'dashboard\index.html', 'landing\index.html')) {
             $htmlText = Get-Content (Join-Path $distRoot $htmlRel) -Raw -Encoding UTF8
             if ($htmlText.Contains($secretVal)) {
-              throw "Pelanggaran keamanan: TOKENROUTER_API_KEY bocor ke dist/$htmlRel."
+              throw "Pelanggaran keamanan: $secretName bocor ke dist/$htmlRel."
             }
           }
         }
