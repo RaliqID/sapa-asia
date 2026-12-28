@@ -1894,3 +1894,14 @@ html[data-theme="dark"] .rb-soon-audio {
   border-color: #385c4e;
   color: #f3eee3;
 }
+.rb-ask-nara-btn {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rb-lesson-topbar .rb-ask-nara-btn {
+  margin-inline-start: auto;
+}

@@ -118,6 +118,7 @@ export function createLanguageRoom({
   recordLesson,
   syncLegacyProgress,
   onNavigateAtlas,
+  onAskNara,
   onStartTour,
   onStatsChange,
 }) {
@@ -426,7 +427,7 @@ export function createLanguageRoom({
             </button>
           </div>
           <p class="rb-modal-context">${escapeHtml(p.context)}</p>
-          <p class="rb-modal-note">Kursus 3 topik lengkap untuk ${escapeHtml(item.languageName)} sedang disiapkan. Sementara itu, kamu sudah bisa belajar penuh di Bahasa Indonesia, Bahasa Jepang, dan Bahasa Inggris.</p>
+          <p class="rb-modal-note">Buka langsung kursus 3 topik lengkap untuk ${escapeHtml(item.languageName)} dari dossier, atau jelajahi seluruh 12 bahasa Asia di halaman Ruang Bahasa.</p>
           <div class="rb-modal-actions">
             <button type="button" class="rb-btn-primary" id="rb-preview-ok">Mengerti</button>
           </div>
@@ -484,8 +485,8 @@ export function createLanguageRoom({
           <section class="rb-section" id="rb-ready-section" aria-labelledby="rb-ready-heading">
             <div class="rb-section-head">
               <div>
-                <h2 class="rb-section-title" id="rb-ready-heading">Siap dipelajari sekarang</h2>
-                <p class="rb-section-sub">Tiga bahasa lengkap dengan 3 topik berurutan: Sapaan &amp; Etika, Tanya Arah, dan Pesan Makanan.</p>
+                <h2 class="rb-section-title" id="rb-ready-heading">Kursus bahasa unggulan</h2>
+                <p class="rb-section-sub">Semua 12 bahasa Asia (36 topik) aktif penuh. Mulai dari 3 bahasa inti di bawah atau gulir ke 9 bahasa lainnya.</p>
               </div>
             </div>
             <div class="rb-ready-grid">
@@ -625,6 +626,7 @@ export function createLanguageRoom({
                   ${mastered ? `✓ Cap ${escapeHtml(country.stampScript)} Tercap (${doneCount}/${totalCount})` : `${doneCount} dari ${totalCount} topik selesai`}
                 </span>
                 <a class="rb-profile-link" href="${escapeHtml(country.profileHref)}">Baca profil ${escapeHtml(country.name)} &#8599;</a>
+                <button type="button" class="rb-btn-secondary rb-ask-nara-btn" id="rb-hub-ask-nara" data-ask-nara="${escapeHtml(country.id)}">Tanya Nara</button>
               </div>
             </div>
           </header>
@@ -773,6 +775,7 @@ export function createLanguageRoom({
               <span aria-hidden="true">·</span>
               <strong>Topik 0${topic.num}: ${escapeHtml(topic.title)}</strong>
             </div>
+            <button type="button" class="rb-btn-secondary rb-ask-nara-btn" id="rb-lesson-ask-nara" data-ask-nara="${escapeHtml(country.id)}">Tanya Nara</button>
           </div>
 
           <nav class="rb-stepper" aria-label="Tahap belajar">
@@ -985,6 +988,7 @@ export function createLanguageRoom({
 
   function bindEvents() {
     container.querySelectorAll('[data-speak-text]').forEach(btn => btn.addEventListener('click', () => speak(btn.dataset.speakText, btn.dataset.speakLang, btn)));
+    container.querySelectorAll('[data-ask-nara]').forEach(btn => btn.addEventListener('click', () => onAskNara?.(btn.dataset.askNara || state.countryId)));
     if (state.phase === 'lobby') { bindLobbyEvents(); return; }
     if (state.phase === 'srs') { bindSrsEvents(); return; }
     if (state.phase === 'topics') {
