@@ -482,7 +482,7 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
   const repoRoot = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]+$/, '');
   const bindHost = cli.env.HOST?.trim() || (cli.env.K_SERVICE ? '0.0.0.0' : host);
   const { url, close } = await startPreviewServer({
-    port: cli.env.PORT ?? 0,
+    port: cli.env.PORT?.trim() || 3000,
     host: bindHost,
     tokenHarborKey,
     naraProviderUrl,

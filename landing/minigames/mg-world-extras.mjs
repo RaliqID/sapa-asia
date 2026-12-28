@@ -622,18 +622,18 @@ export function createExtraToyboxes(scene, colliders, sampleTerrainHeight) {
 }
 
 export const SEAT_SPOTS = [
-  { id: 'seat-alun-1', label: 'Bangku Alun-Alun Barat', x: -11.5, z: 22.0, ry: 0.72, model: 'stall-bench.glb', height: 0.92, seatOffset: 0.48 },
-  { id: 'seat-alun-2', label: 'Bangku Alun-Alun Timur', x: 11.5, z: 22.0, ry: -0.72, model: 'stall-bench.glb', height: 0.92, seatOffset: 0.48 },
-  { id: 'seat-hall-1', label: 'Kursi Balai Agung Barat', x: -7.2, z: -17.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.9, seatOffset: 0.48 },
-  { id: 'seat-hall-2', label: 'Kursi Balai Agung Timur', x: 7.2, z: -17.0, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.9, seatOffset: 0.48 },
-  { id: 'seat-culinary-1', label: 'Kursi Rumah Jamuan Asia', x: 50.0, z: 42.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.9, seatOffset: 0.48 },
-  { id: 'seat-ramen-2', label: 'Kursi Stool Kedai Ramen', x: 39.5, z: 24.5, ry: -0.45, model: 'stall-stool.glb', height: 0.74, seatOffset: 0.44 },
-  { id: 'seat-shop-1', label: 'Bangku Kios Suvenir', x: -46.5, z: 36.5, ry: 0.45, model: 'stall-bench.glb', height: 0.9, seatOffset: 0.48 },
-  { id: 'seat-sakura-1', label: 'Kursi Rumah Teh Sakura', x: 201.5, z: -95.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.88, seatOffset: 0.46 },
-  { id: 'seat-sakura-2', label: 'Bangku Taman Sakura', x: 192.0, z: -72.0, ry: 2.3, model: 'stall-bench.glb', height: 0.92, seatOffset: 0.48 },
-  { id: 'seat-west-1', label: 'Kursi Rumah Astronom Barat', x: -220.5, z: 22.0, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.92, seatOffset: 0.48 },
-  { id: 'seat-north-1', label: 'Kursi Balai Kincir Utara', x: -98.5, z: -194.0, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.92, seatOffset: 0.48 },
-  { id: 'seat-south-1', label: 'Kursi Rumah Nakhoda Senja', x: 160.5, z: 180.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.92, seatOffset: 0.48 },
+  { id: 'seat-alun-1', label: 'Bangku Alun-Alun Barat', x: -13.5, z: 25.5, ry: 0.48, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-alun-2', label: 'Bangku Alun-Alun Timur', x: 13.5, z: 25.5, ry: -0.48, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-hall-1', label: 'Kursi Balai Agung Barat', x: -6.8, z: -14.2, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-hall-2', label: 'Kursi Balai Agung Timur', x: 6.8, z: -14.2, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-culinary-1', label: 'Kursi Rumah Jamuan Asia', x: 50.0, z: 42.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-ramen-2', label: 'Kursi Stool Kedai Ramen', x: 39.5, z: 24.5, ry: -0.45, model: 'stall-stool.glb', height: 0.44, seatOffset: 0.44 },
+  { id: 'seat-shop-1', label: 'Bangku Kios Suvenir', x: -46.5, z: 36.5, ry: 0.45, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-sakura-1', label: 'Kursi Rumah Teh Sakura', x: 201.5, z: -95.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.46, seatOffset: 0.46 },
+  { id: 'seat-sakura-2', label: 'Bangku Taman Sakura', x: 192.0, z: -72.0, ry: 2.3, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-west-1', label: 'Kursi Rumah Astronom Barat', x: -220.8, z: 26.4, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-north-1', label: 'Kursi Balai Kincir Utara', x: -98.5, z: -194.0, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-south-1', label: 'Kursi Rumah Nakhoda Senja', x: 160.5, z: 180.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
 ];
 
 export function resolveSeatSurface(seat) {
@@ -678,7 +678,7 @@ export function createSittableSeats(scene, colliders, sampleGroundFn, spawnGlbPr
     grp.add(ring);
 
     const cushion = new THREE.Mesh(
-      new THREE.BoxGeometry(sp.model === 'stall-stool.glb' ? 0.62 : 1.38, 0.09, 0.48),
+      new THREE.BoxGeometry(sp.model === 'stall-stool.glb' ? 0.48 : 1.72, 0.09, 0.48),
       cushionMat,
     );
     cushion.position.set(0, sp.seatOffset + 0.04, 0);
@@ -686,9 +686,11 @@ export function createSittableSeats(scene, colliders, sampleGroundFn, spawnGlbPr
 
     const loadP = typeof spawnGlbProp === 'function'
       ? spawnGlbProp(sp.model, { targetHeight: sp.height }).then(m => {
+        // KayKit stall-bench long axis is Z; rotate so it aligns along local X with the cushion.
+        if (sp.model === 'stall-bench.glb') m.rotation.y = Math.PI / 2;
         grp.add(m);
       }).catch(() => {
-        const seatPlank = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.14, 0.56), fallbackWoodMat);
+        const seatPlank = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.14, 0.56), fallbackWoodMat);
         seatPlank.position.y = sp.seatOffset;
         grp.add(seatPlank);
       })

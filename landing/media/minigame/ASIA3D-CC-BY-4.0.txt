@@ -1,0 +1,19 @@
+Asia 3D Assets Attribution (CC BY 4.0)
+======================================
+
+Source project : Asia 3D Assets (https://pandhuwibowo.github.io/asia-3d-assets/)
+Repository     : https://github.com/PandhuWibowo/asia-3d-assets
+License        : Creative Commons Attribution 4.0 International (CC BY 4.0)
+                 https://creativecommons.org/licenses/by/4.0/
+
+Included assets (6.34 MB total):
+
+- world/asia-split-gate.glb   <- buildings/split_gate/split_gate.glb (original)
+- world/asia-joglo.glb        <- buildings/joglo/joglo.glb (original)
+- world/asia-monas.glb        <- landmarks/monas/monas.glb (Blender decimate 0.55, tex <= 512px)
+- world/asia-volcano.glb      <- nature/volcano/volcano.glb (Blender decimate 0.16, tex <= 512px)
+- props/asia-gong.glb         <- instruments/gong/gong.glb (Blender decimate 0.22, tex <= 512px)
+- props/asia-gambang.glb      <- instruments/gambang/gambang.glb (Blender roughness + tex <= 512px)
+- props/asia-saron.glb        <- instruments/saron/saron.glb (Blender roughness + tex <= 512px)
+- props/asia-bubble-tea.glb   <- buildings/bubble_tea_stand/bubble_tea_stand.glb (Blender roughness + tex <= 512px)
+- props/asia-becak.glb        <- vehicles/becak/becak.glb (Blender decimate 0.45, tex <= 512px)

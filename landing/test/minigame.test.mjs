@@ -194,7 +194,7 @@ test('U5 storage unlocks accessories, daily missions, weather themes, and photo 
     const initial = loadMinigameState('user-u5');
     assert.equal(initial.weatherMode, 'berawan');
     assert.equal(initial.snowEnabled, true);
-    assert.equal(initial.skyMood, 'pagi');
+    assert.equal(initial.skyMood, 'senja');
     assert.equal(initial.equippedAccessory, 'none');
     assert.equal(getUnlockedAccessories(initial).includes('none'), true);
     assert.equal(getUnlockedAccessories(initial).includes('caping'), false);
@@ -594,7 +594,7 @@ test('M3: weather/sky split migrates legacy modes, resolves presets, and gates a
     assert.deepEqual(resolveSkyTarget('cerah', mood), CERAH_SKY_PRESETS[mood]);
   }
   assert.notDeepEqual(BERAWAN_SKY_PRESETS.pagi, CERAH_SKY_PRESETS.pagi);
-  assert.deepEqual(resolveSkyTarget('unknown', 'unknown'), BERAWAN_SKY_PRESETS.pagi);
+  assert.deepEqual(resolveSkyTarget('unknown', 'unknown'), BERAWAN_SKY_PRESETS.senja);
   assert.equal(shouldSpawnAmbientLantern('malam', 0, 5), true);
   assert.equal(shouldSpawnAmbientLantern('malam', 18, 5), false);
   assert.equal(shouldSpawnAmbientLantern('malam', 0, 1), false);

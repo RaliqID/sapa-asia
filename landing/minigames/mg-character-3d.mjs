@@ -214,6 +214,7 @@ export function buildStylizedExplorer(characterOrTone = 'explorer', accessoryKey
   let currentChar = null;
   let currentCharKey = characterOrTone || 'explorer';
   let loadSeq = 0;
+  const modelCache = new Map();
   let activeAccessory = 'none';
   let photoPose = 'normal';
   let seated = false;
@@ -246,7 +247,11 @@ export function buildStylizedExplorer(characterOrTone = 'explorer', accessoryKey
     currentCharKey = nextKey || 'explorer';
     const file = resolveCharacterFile(currentCharKey);
     try {
-      const loaded = await loadAnimatedGlbCharacter(file, { targetHeight: 2.1 });
+      let loaded = modelCache.get(file);
+      if (!loaded) {
+        loaded = await loadAnimatedGlbCharacter(file, { targetHeight: 2.1 });
+        modelCache.set(file, loaded);
+      }
       if (seq !== loadSeq) return;
       while (modelSlot.children.length) modelSlot.remove(modelSlot.children[0]);
       loaded.holder.updateMatrixWorld(true);
@@ -329,7 +334,7 @@ export function buildStylizedExplorer(characterOrTone = 'explorer', accessoryKey
       if (!currentChar) return;
       if (!reduced) currentChar.mixer.update(dt);
       if (seated) {
-        modelSlot.position.y = 0;
+        modelSlot.position.y = 0.44;
         modelSlot.rotation.x = 0;
         currentChar.play('sit', 0.14);
         return;
@@ -390,7 +395,7 @@ export function createThirdPersonController({
   const pos = new THREE.Vector3(0, 2.0, 22.0);
   const vel = new THREE.Vector3(0, 0, 0);
   const moveInput = { x: 0, z: 0, sprint: false, jumpPressed: false, jumpHeld: false };
-  const camState = { yaw: 0, pitch: 0.31, dist: 12.8, targetYaw: 0, targetPitch: 0.31 };
+  const camState = { yaw: 0, pitch: 0.16, dist: 12.8, targetYaw: 0, targetPitch: 0.16 };
   const smoothLook = new THREE.Vector3(0, 2, 22);
   const smoothCam = new THREE.Vector3(0, 8, 34);
   const desiredCam = new THREE.Vector3();
@@ -413,6 +418,7 @@ export function createThirdPersonController({
   let showcaseOffsetY = 0;
   let locked = false;
   let currentSeat = null;
+  let snapCameraNext = false;
 
   avatar.root.position.copy(pos);
 
@@ -492,6 +498,9 @@ export function createThirdPersonController({
     pos.set(x, g.walkable ? g.height : WATER_SURFACE_Y, z);
     vel.set(0, 0, 0);
     facingYaw = yaw;
+    camState.yaw = yaw - Math.PI;
+    camState.targetYaw = yaw - Math.PI;
+    snapCameraNext = true;
     grounded = g.walkable;
     swimming = !g.walkable;
     catapultFlight = false;
@@ -710,7 +719,7 @@ export function createThirdPersonController({
     camState.pitch += (camState.targetPitch - camState.pitch) * Math.min(1, stepDt * 10);
 
     if (showcaseActive) {
-      const dist = 3.85;
+      const dist = 4.65;
       const fx = Math.sin(showcaseBaseYaw);
       const fz = Math.cos(showcaseBaseYaw);
       const rx = Math.cos(showcaseBaseYaw);
@@ -718,12 +727,12 @@ export function createThirdPersonController({
       const shiftRight = showcaseOffsetRight;
       desiredCam.set(
         pos.x + fx * dist + rx * shiftRight,
-        pos.y + 1.48 + showcaseOffsetY,
+        pos.y + 1.58 + showcaseOffsetY,
         pos.z + fz * dist + rz * shiftRight,
       );
       desiredLook.set(
         pos.x + rx * shiftRight,
-        pos.y + 1.12 + showcaseOffsetY,
+        pos.y + 1.05 + showcaseOffsetY,
         pos.z + rz * shiftRight,
       );
     } else if (cameraOverride) {
@@ -740,10 +749,12 @@ export function createThirdPersonController({
       );
       const camGround = Math.max(0.2, sampleGround(desiredCam.x, desiredCam.z).height);
       if (desiredCam.y < camGround + 1.4) desiredCam.y = camGround + 1.4;
-      desiredLook.set(pos.x, pos.y + (currentSeat ? 1.25 : 1.65), pos.z);
+      const skyLift = Math.max(0, -camState.pitch) * dynamicDist * 0.78;
+      desiredLook.set(pos.x, pos.y + (currentSeat ? 1.25 : 1.65) + skyLift, pos.z);
     }
 
-    const camAlpha = reducedMotion ? 1 : 1 - Math.exp(-((cameraOverride || showcaseActive) ? 7.5 : 8.5) * stepDt);
+    const camAlpha = (reducedMotion || snapCameraNext) ? 1 : 1 - Math.exp(-((cameraOverride || showcaseActive) ? 7.5 : 8.5) * stepDt);
+    snapCameraNext = false;
     smoothCam.lerp(desiredCam, camAlpha);
     smoothLook.lerp(desiredLook, camAlpha);
     camera.position.copy(smoothCam);
@@ -795,88 +806,27 @@ export function createThirdPersonController({
         return;
       }
       camState.targetYaw += dYaw;
-      camState.targetPitch = Math.max(0.24, Math.min(0.88, camState.targetPitch + dPitch));
+      camState.targetPitch = Math.max(-0.22, Math.min(0.88, camState.targetPitch + dPitch));
     },
     resetCamera() {
       camState.targetYaw = 0;
-      camState.targetPitch = 0.31;
+      camState.targetPitch = 0.16;
       cameraOverride = null;
       showcaseActive = false;
     },
   };
 }
 
-const portraitCache = new Map();
-
-export async function renderCharacterPortraits(renderer) {
-  if (!renderer || typeof document === 'undefined') return portraitCache;
-  if (portraitCache.size >= AVATAR_CHARACTERS.length) return portraitCache;
-
-  const size = 160;
-  const rt = new THREE.WebGLRenderTarget(size, size, {
-    minFilter: THREE.LinearFilter,
-    magFilter: THREE.LinearFilter,
-    format: THREE.RGBAFormat,
-  });
-  const studio = new THREE.Scene();
-  const keyLight = new THREE.DirectionalLight(0xfff4df, 2.3);
-  keyLight.position.set(2.2, 3.4, 3.2);
-  const fillLight = new THREE.HemisphereLight(0xd9ecff, 0x5c4c3a, 1.35);
-  const rimLight = new THREE.DirectionalLight(0xffcf82, 1.1);
-  rimLight.position.set(-2.5, 2.6, -2.2);
-  studio.add(keyLight, fillLight, rimLight);
-
-  const cam = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
-  cam.position.set(0.16, 1.56, 2.85);
-  cam.lookAt(0, 1.24, 0);
-
-  const pixels = new Uint8Array(size * size * 4);
-  const outCanvas = document.createElement('canvas');
-  outCanvas.width = size;
-  outCanvas.height = size;
-  const ctx = outCanvas.getContext('2d');
-  const prevTarget = renderer.getRenderTarget();
-  const prevClearColor = new THREE.Color();
-  renderer.getClearColor(prevClearColor);
-  const prevClearAlpha = renderer.getClearAlpha();
-
-  try {
-    for (const ch of AVATAR_CHARACTERS) {
-      if (portraitCache.has(ch.id)) continue;
-      let loaded = null;
-      try {
-        loaded = await loadAnimatedGlbCharacter(ch.file, { targetHeight: 2.1 });
-        loaded.holder.rotation.y = 0.24;
-        loaded.play('idle', 0);
-        loaded.mixer?.update(0.05);
-        studio.add(loaded.holder);
-
-        renderer.setRenderTarget(rt);
-        renderer.setClearColor(0x000000, 0);
-        renderer.clear(true, true, true);
-        renderer.render(studio, cam);
-        renderer.readRenderTargetPixels(rt, 0, 0, size, size, pixels);
-
-        if (ctx) {
-          const imgData = ctx.createImageData(size, size);
-          for (let y = 0; y < size; y++) {
-            const srcRow = (size - 1 - y) * size * 4;
-            const dstRow = y * size * 4;
-            imgData.data.set(pixels.subarray(srcRow, srcRow + size * 4), dstRow);
-          }
-          ctx.putImageData(imgData, 0, 0);
-          portraitCache.set(ch.id, outCanvas.toDataURL('image/png'));
-        }
-      } catch {
-        // Fallback initials badge is used if portrait render fails
-      } finally {
-        if (loaded?.holder) studio.remove(loaded.holder);
-      }
-    }
-  } finally {
-    renderer.setRenderTarget(prevTarget);
-    renderer.setClearColor(prevClearColor, prevClearAlpha);
-    rt.dispose();
+export function getStaticCharacterPortraits() {
+  const map = new Map();
+  for (const ch of AVATAR_CHARACTERS) {
+    map.set(ch.id, new URL(`../media/minigame/portraits/${ch.id}.png`, import.meta.url).href);
   }
+  return map;
+}
+
+const portraitCache = getStaticCharacterPortraits();
+
+export async function renderCharacterPortraits() {
   return portraitCache;
 }

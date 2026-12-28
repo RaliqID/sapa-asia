@@ -136,7 +136,7 @@ export function createEmptyMinigameState() {
     dailyCompleted: {},
     bestScores: { lantern: 0, kitchen: 0, detective: 0, shop: 0, artifacts: 0, tea: 0 },
     medals: { lantern: 'none', kitchen: 'none', detective: 'none', shop: 'none', artifacts: 'none', tea: 'none' },
-    skyMood: 'pagi',
+    skyMood: 'senja',
     weatherMode: 'berawan',
     snowEnabled: true,
     avatarTone: 'forest',

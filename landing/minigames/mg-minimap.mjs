@@ -135,17 +135,25 @@ export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
 
     ctx.clearRect(0, 0, size, size);
 
-    // Ocean backdrop
-    ctx.fillStyle = '#0d3047';
+    // Ocean backdrop with subtle cartographic crosshairs
+    ctx.fillStyle = '#0f2d3e';
     ctx.fillRect(0, 0, size, size);
 
-    // Dashed ocean swim boundary ring
     const [ox, oy] = toPx(0, 0, size);
     const boundR = (OCEAN_BOUNDARY_RADIUS / MAP_SPAN) * size;
     ctx.save();
+    ctx.strokeStyle = 'rgba(235, 173, 87, 0.14)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(ox, 0);
+    ctx.lineTo(ox, size);
+    ctx.moveTo(0, oy);
+    ctx.lineTo(size, oy);
+    ctx.stroke();
+
     ctx.setLineDash([3, 3]);
-    ctx.strokeStyle = 'rgba(240, 128, 96, 0.55)';
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = 'rgba(235, 173, 87, 0.36)';
+    ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.arc(ox, oy, boundR, 0, Math.PI * 2);
     ctx.stroke();
@@ -258,11 +266,21 @@ export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
     ctx.stroke();
     ctx.restore();
 
-    // Cardinal N marker
-    ctx.fillStyle = 'rgba(246, 238, 218, 0.85)';
-    ctx.font = 'bold 9px sans-serif';
+    // Cardinal N marker inside compact backing pill for consistent AA contrast
+    ctx.save();
+    ctx.fillStyle = 'rgba(18, 41, 34, 0.9)';
+    ctx.strokeStyle = 'rgba(235, 173, 87, 0.45)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(size * 0.5, 10, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#ffd17b';
+    ctx.font = 'bold 9px "DM Sans", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('U', size * 0.5, 11);
+    ctx.textBaseline = 'middle';
+    ctx.fillText('U', size * 0.5, 10.5);
+    ctx.restore();
   }
 
   return {
