@@ -101,6 +101,49 @@ const ACCESSORY_ICONS = {
 
 const MOVEMENT_CODES = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight'];
 const DIRECTIONS_ID = ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'];
+const DIRECTIONS_SHORT_ID = ['U', 'TL', 'T', 'TG', 'S', 'BD', 'B', 'BL'];
+const COMPASS_PX_PER_DEG = 1.4;
+const COMPASS_WIDTH_PX = 216;
+const COMPASS_PIN_MAX_DEG = 68;
+const COMPASS_TICKS_HTML = (() => {
+  const parts = [];
+  for (let deg = -360; deg <= 720; deg += 15) {
+    const left = Math.round((deg + 360) * COMPASS_PX_PER_DEG * 10) / 10;
+    const norm = ((deg % 360) + 360) % 360;
+    const isCard = norm % 45 === 0;
+    if (isCard) {
+      const idx = norm / 45;
+      const major = norm % 90 === 0;
+      parts.push(`<span class="mg-compass-tick ${major ? 'is-major' : ''}" style="left:${left}px">${DIRECTIONS_SHORT_ID[idx]}</span>`);
+    } else {
+      parts.push(`<i class="mg-compass-mark" style="left:${left}px"></i>`);
+    }
+  }
+  return parts.join('');
+})();
+
+export function computeCompassState({ camYaw = 0, playerPos = null, target = null, widthPx = COMPASS_WIDTH_PX } = {}) {
+  const headingDeg = (((-camYaw * 180) / Math.PI) % 360 + 360) % 360;
+  const tapeOffsetPx = widthPx * 0.5 - (headingDeg + 360) * COMPASS_PX_PER_DEG;
+  if (!playerPos || !target) {
+    return { headingDeg, tapeOffsetPx, hasTarget: false, pinX: widthPx * 0.5, clamped: false, dist: null, dirShort: '' };
+  }
+  const dx = target.x - playerPos.x;
+  const dz = target.z - playerPos.z;
+  const dist = Math.max(1, Math.round(Math.hypot(dx, dz)));
+  const targetDeg = (((Math.atan2(dx, -dz) * 180) / Math.PI) % 360 + 360) % 360;
+  const relDeg = ((((targetDeg - headingDeg) % 360) + 540) % 360) - 180;
+  const clamped = Math.abs(relDeg) > COMPASS_PIN_MAX_DEG;
+  const drawDeg = Math.max(-COMPASS_PIN_MAX_DEG, Math.min(COMPASS_PIN_MAX_DEG, relDeg));
+  const pinX = Math.max(10, Math.min(widthPx - 10, widthPx * 0.5 + drawDeg * COMPASS_PX_PER_DEG));
+  const dirShort = DIRECTIONS_SHORT_ID[Math.round(targetDeg / 45) % 8];
+  return { headingDeg, tapeOffsetPx, hasTarget: true, pinX, clamped, dist, dirShort };
+}
+
+function directionShortFromAngle(rad) {
+  const deg = ((Math.atan2(Math.sin(rad), -Math.cos(rad)) * 180) / Math.PI + 360) % 360;
+  return DIRECTIONS_SHORT_ID[Math.round(deg / 45) % 8];
+}
 
 export function shouldAcceptMovementKey(code, { playState = false, repeat = false } = {}) {
   return Boolean(playState) && !repeat && MOVEMENT_CODES.includes(code);
@@ -187,7 +230,9 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   let ambienceOpen = false;
   let exitTriggerEl = null;
   let charLockerTab = 'character';
-  let objectiveOpen = true;
+  let objectiveOpen = typeof window === 'undefined' ? true : window.innerWidth > 900;
+  let lastCompassYaw = NaN;
+  let lastCompassSig = '';
   let pointerLockManualRelease = false;
   let lockLostAt = 0;
   let lockAcquiredAt = 0;
@@ -507,12 +552,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         <div class="mg-fallback" data-mg-fallback hidden></div>
         <div class="mg-hud" data-mg-hud hidden></div>
         <div class="mg-minimap-box" data-mg-minimap-box hidden>
-          <button type="button" class="mg-minimap-mapbtn" data-mg-minimap-open aria-label="Buka peta lengkap dan pasang tujuan (M)" title="Buka peta lengkap (M)"><kbd>M</kbd></button>
-          <canvas class="mg-minimap-canvas" data-mg-minimap width="168" height="168" aria-label="Minimap kepulauan: chevron terang menandai posisi kamu, pin amber menandai tujuan"></canvas>
-          <div class="mg-minimap-legend" aria-hidden="true">
-            <span><i class="mg-leg-mark mg-leg-mark--you"></i>Kamu</span>
-            <span><i class="mg-leg-mark mg-leg-mark--pin"></i>Tujuan</span>
+          <div class="mg-minimap-dial">
+            <canvas class="mg-minimap-canvas" data-mg-minimap width="168" height="168" aria-label="Minimap kompas kepulauan: chevron terang menandai posisi kamu, pin amber menandai tujuan"></canvas>
           </div>
+          <button type="button" class="mg-minimap-mapbtn" data-mg-minimap-open aria-label="Buka peta lengkap dan pasang tujuan (M)" title="Buka peta lengkap (M)"><kbd>M</kbd></button>
         </div>
         <div class="mg-touch-controls" data-mg-touch hidden>
           <div class="mg-joystick" data-mg-joy aria-label="Kendali gerak karakter">
@@ -693,6 +736,59 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     `;
   }
 
+  function resolveActiveTarget() {
+    if (activeCourier) return { x: activeCourier.targetX, z: activeCourier.targetZ, label: activeCourier.item };
+    const pin = minimap?.getPin?.();
+    if (pin) return { x: pin.x, z: pin.z, label: 'Tujuan' };
+    const activeQ = getActiveQuest(getStore());
+    if (activeQ && !activeQ.claimed) return { x: activeQ.targetX, z: activeQ.targetZ, label: activeQ.chapter };
+    return null;
+  }
+
+  function computeShortDistLabel() {
+    if (!controller) return '';
+    const target = resolveActiveTarget();
+    if (!target) return '';
+    const dist = Math.max(1, Math.round(Math.hypot(target.x - controller.pos.x, target.z - controller.pos.z)));
+    const ang = Math.atan2(target.x - controller.pos.x, target.z - controller.pos.z);
+    return `${dist}m ${directionShortFromAngle(ang)}`;
+  }
+
+  function syncCompassUi(force = false) {
+    const track = root.querySelector('[data-mg-compass-track]');
+    const pinEl = root.querySelector('[data-mg-compass-pin]');
+    const distEl = root.querySelector('[data-mg-compass-dist]');
+    const edgeDistEl = root.querySelector('[data-mg-edge-dist]');
+    if (!track && !distEl && !edgeDistEl) return;
+    const camYaw = controller?.camState?.yaw ?? 0;
+    const target = resolveActiveTarget();
+    const targetKey = target ? `${Math.round(target.x)},${Math.round(target.z)}` : '';
+    const posKey = controller ? `${Math.round(controller.pos.x)},${Math.round(controller.pos.z)}` : '';
+    const sig = `${targetKey}|${posKey}`;
+    if (!force && Number.isFinite(lastCompassYaw) && Math.abs(camYaw - lastCompassYaw) < 0.008 && sig === lastCompassSig) return;
+    lastCompassYaw = camYaw;
+    lastCompassSig = sig;
+    const cs = computeCompassState({ camYaw, playerPos: controller?.pos || null, target, widthPx: COMPASS_WIDTH_PX });
+    if (track) track.style.transform = `translate3d(${cs.tapeOffsetPx.toFixed(1)}px, 0, 0)`;
+    if (pinEl) {
+      pinEl.hidden = !cs.hasTarget;
+      if (cs.hasTarget) {
+        pinEl.style.left = `${cs.pinX.toFixed(1)}px`;
+        pinEl.classList.toggle('is-clamped', cs.clamped);
+      }
+    }
+    const distText = cs.hasTarget ? `${cs.dist}m` : '';
+    if (distEl) {
+      distEl.hidden = !distText;
+      if (distEl.textContent !== distText) distEl.textContent = distText;
+    }
+    const shortText = cs.hasTarget ? `${cs.dist}m ${cs.dirShort}` : '';
+    if (edgeDistEl) {
+      edgeDistEl.hidden = !shortText;
+      if (edgeDistEl.textContent !== shortText) edgeDistEl.textContent = shortText;
+    }
+  }
+
   function objectiveSig(st) {
     const quests = computeQuestStates(st);
     const activeQ = getActiveQuest(st);
@@ -706,8 +802,8 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const activeQ = getActiveQuest(st);
     if (allClaimed || !activeQ) {
       return `
-        <p class="mg-objective-text">Semua bab selesai. Buka Tugas untuk rangkuman.</p>
-        <button type="button" class="mg-objective-link" data-mg-open-tasks>Lihat Rangkuman Tugas</button>
+        <p class="mg-objective-text">Semua bab selesai.</p>
+        <button type="button" class="mg-objective-link" data-mg-open-tasks>Rangkuman Tugas</button>
       `;
     }
     const curVal = Math.max(0, Number(activeQ.current) || 0);
@@ -716,7 +812,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const status = activeQ.claimed ? 'Selesai' : `${curVal}/${targetVal}`;
     return `
       <strong class="mg-objective-title">${escapeHtml(activeQ.title)}</strong>
-      <p class="mg-objective-text">${escapeHtml(activeQ.objective)}</p>
       <div class="mg-objective-meter" role="progressbar" aria-label="Progres ${escapeHtml(activeQ.chapter)}" aria-valuemin="0" aria-valuemax="${targetVal}" aria-valuenow="${curVal}">
         <span style="width:${pct}%"></span>
       </div>
@@ -743,20 +838,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     else if (objectiveOpen && activeEl === edge) collapse?.focus();
   }
 
-  function buildLiveBadgesHtml() {
-    const parts = [];
-    if (lanternTrialActive) {
-      parts.push(`<span class="mg-chip mg-chip--trial">Mode Festival: ${lanternTrialSeconds.toFixed(1)}d</span>`);
-    }
-    if (sparkComboLive > 0) {
-      parts.push(`<span class="mg-chip mg-chip--spark">Spark Kombo: ${sparkComboLive}/10</span>`);
-    }
-    if (activeCourier) {
-      parts.push(`<span class="mg-chip mg-chip--courier">Kurir: ${escapeHtml(activeCourier.item)}</span>`);
-    }
-    return parts.join('');
-  }
-
   function syncHudDynamicParts() {
     if (photoMode || webglFailed) return;
     const objBody = root.querySelector('[data-mg-objective-body]');
@@ -770,13 +851,15 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         if (chapterEl) {
           const qs = computeQuestStates(st);
           const aq = getActiveQuest(st);
-          chapterEl.textContent = qs.length > 0 && qs.every(q => q.claimed) ? 'Selesai' : (aq?.chapter || 'Objektif');
+          chapterEl.textContent = qs.length > 0 && qs.every(q => q.claimed) ? 'Selesai' : (aq?.chapter || 'Misi');
         }
         const zoneEl = root.querySelector('[data-mg-zone-name]');
         if (zoneEl) {
           zoneEl.textContent = currentZone;
           zoneEl.setAttribute('title', currentZone);
         }
+        const mobZoneEl = root.querySelector('[data-mg-zone-name-mob]');
+        if (mobZoneEl) mobZoneEl.textContent = currentZone;
       }
     }
 
@@ -784,17 +867,12 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const nextRadar = computeRadarLabel();
     if (radarEl && radarEl.textContent !== nextRadar) radarEl.textContent = nextRadar;
 
+    syncCompassUi(false);
+
     const lockedNow = Boolean(document.pointerLockElement);
     const stageEl = root.querySelector('[data-mg-stage]');
     if (stageEl) stageEl.classList.toggle('is-pointer-locked', lockedNow);
     const showDesktopPointerHint = pointerLockAvailable && isPlayState() && !isTouchDevice() && !photoMode;
-    const cursorHint = root.querySelector('[data-mg-cursor-hint]');
-    if (cursorHint) {
-      cursorHint.hidden = !showDesktopPointerHint;
-      const hintLabel = cursorHint.querySelector('[data-mg-cursor-hint-text]');
-      const nextText = lockedNow ? 'Buka akses mouse' : 'Kunci kursor mouse';
-      if (hintLabel && hintLabel.textContent !== nextText) hintLabel.textContent = nextText;
-    }
     const lockHint = root.querySelector('[data-mg-lock-hint]');
     if (lockHint) {
       lockHint.hidden = !(showDesktopPointerHint && !lockedNow);
@@ -817,7 +895,6 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         promptSlot.innerHTML = buildPromptHtml();
       }
     }
-
   }
 
   function syncCanvasFilter() {
@@ -884,62 +961,52 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const activeObj = getActiveQuest(store);
     const objHeadText = allQuests.length > 0 && allQuests.every(q => q.claimed)
       ? 'Selesai'
-      : (activeObj?.chapter || 'Objektif');
+      : (activeObj?.chapter || 'Misi');
+    const shortDist = computeShortDistLabel();
     const weatherLbl = WEATHER_THEMES[store.weatherMode]?.label || 'Berawan';
     const skyLbl = store.skyMood === 'senja' ? 'Senja' : (store.skyMood === 'malam' ? 'Malam' : 'Pagi');
     const snowDisabled = store.weatherMode === 'cerah';
 
     hud.innerHTML = `
+      <div class="mg-hud-scrim" aria-hidden="true"></div>
       <div class="mg-hud-top">
         <div class="mg-hud-left">
-          <div class="mg-hud-left-bar">
-            <div class="mg-hud-round-stack" role="toolbar" aria-label="Kontrol cepat Pulau Festival">
-              <button type="button" class="mg-round-hud-btn" data-mg-exit aria-label="Kembali ke dashboard" title="Kembali">
-                ${SVG_BACK}
-              </button>
-              <span class="mg-rail-sep" aria-hidden="true"></span>
-              <button type="button" class="mg-round-hud-btn mg-round-hud-btn--wide" data-mg-open-pause aria-label="Buka Pengaturan (Esc)" title="Pengaturan (Esc)">
-                ${SVG_GEAR}
-                <kbd class="mg-round-kbd" aria-hidden="true">Esc</kbd>
-              </button>
-              <span class="mg-rail-sep" aria-hidden="true"></span>
-              <button type="button" class="mg-round-hud-btn mg-round-hud-btn--wide" data-mg-open-chars aria-label="Ganti karakter dan aksesori 3D (G)" title="Karakter (G)">
-                ${SVG_USER}
-                <kbd class="mg-round-kbd" aria-hidden="true">G</kbd>
-              </button>
-            </div>
-            <div class="mg-cursor-hint" data-mg-cursor-hint hidden aria-live="polite">
-              <kbd>Alt</kbd>
-              <span data-mg-cursor-hint-text>Kunci kursor mouse</span>
-            </div>
+          <div class="mg-hud-round-stack" role="toolbar" aria-label="Kontrol cepat Pulau Festival">
+            <button type="button" class="mg-round-hud-btn mg-round-hud-btn--wide" data-mg-open-pause aria-label="Buka Pengaturan (Esc)" title="Pengaturan (Esc)">
+              ${SVG_GEAR}
+              <kbd class="mg-round-kbd" aria-hidden="true">Esc</kbd>
+            </button>
+            <span class="mg-rail-sep" aria-hidden="true"></span>
+            <button type="button" class="mg-round-hud-btn mg-round-hud-btn--text" data-mg-open-chars aria-label="Ganti karakter dan aksesori 3D (G)" title="Ganti Karakter (G)">
+              ${SVG_USER}
+              <span class="mg-char-btn-txt">Ganti Karakter</span>
+              <span class="mg-char-btn-short">Karakter</span>
+              <kbd class="mg-round-kbd" aria-hidden="true">G</kbd>
+            </button>
           </div>
-          <div class="mg-objective-panel" data-mg-objective-panel ${objectiveOpen ? '' : 'hidden'}>
-            <div class="mg-objective-head">
-              <span class="mg-objective-label">${SVG_COMPASS}<span data-mg-obj-chapter>${escapeHtml(objHeadText)}</span></span>
-              <span class="mg-objective-zone" data-mg-zone-name title="${escapeHtml(currentZone)}">${escapeHtml(currentZone)}</span>
-              <button type="button" class="mg-objective-collapse" data-mg-toggle-objective aria-expanded="${objectiveOpen ? 'true' : 'false'}" aria-controls="mg-objective-body" aria-label="Tutup panel objektif">
-                ${SVG_CHEVRON}
-              </button>
-            </div>
-            <div class="mg-objective-body" id="mg-objective-body" data-mg-objective-body data-sig="${escapeHtml(objectiveSig(store))}">
-              ${buildObjectiveBodyHtml(store)}
-            </div>
+          <div class="mg-mobile-zone" data-mg-mobile-zone>
+            <span data-mg-zone-name-mob>${escapeHtml(currentZone)}</span>
           </div>
-          <button type="button" class="mg-objective-edge" data-mg-toggle-objective aria-expanded="false" aria-controls="mg-objective-body" aria-label="Buka panel objektif (Tab)" ${objectiveOpen ? 'hidden' : ''}>
-            ${SVG_COMPASS}
-            <span class="mg-edge-txt">Misi</span>
-            <kbd>Tab</kbd>
-          </button>
         </div>
 
-        <div class="mg-hud-dock" role="toolbar" aria-label="Menu cepat Pulau Festival">
+        <div class="mg-compass" aria-hidden="true">
+          <div class="mg-compass-window">
+            <div class="mg-compass-track" data-mg-compass-track>${COMPASS_TICKS_HTML}</div>
+            <span class="mg-compass-center"></span>
+            <span class="mg-compass-pin" data-mg-compass-pin hidden></span>
+          </div>
+          <div class="mg-compass-meta">
+            <span class="mg-compass-zone" data-mg-zone-name title="${escapeHtml(currentZone)}">${escapeHtml(currentZone)}</span>
+            <span class="mg-compass-dist" data-mg-compass-dist hidden></span>
+          </div>
+        </div>
+
+        <div class="mg-hud-dock" role="toolbar" aria-label="Suasana dan Tugas Pulau Festival">
           <div class="mg-ambience-wrap">
-            <button type="button" class="mg-dock-btn mg-dock-btn--stack ${ambienceOpen ? 'is-open' : ''}" data-mg-toggle-ambience aria-expanded="${ambienceOpen ? 'true' : 'false'}" aria-label="Atur suasana awan, waktu, dan salju">
+            <button type="button" class="mg-dock-btn ${ambienceOpen ? 'is-open' : ''}" data-mg-toggle-ambience aria-expanded="${ambienceOpen ? 'true' : 'false'}" aria-label="Atur suasana awan, waktu, dan salju">
               ${SVG_AMBIENCE}
-              <span class="mg-dock-copy">
-                <span class="mg-dock-meta">Suasana</span>
-                <span class="mg-dock-val">${escapeHtml(weatherLbl)}, ${skyLbl}</span>
-              </span>
+              <span class="mg-dock-val mg-dock-val--full">${escapeHtml(weatherLbl)}, ${skyLbl}</span>
+              <span class="mg-dock-val mg-dock-val--short">${skyLbl}</span>
               ${SVG_CHEVRON}
             </button>
             ${ambienceOpen ? `
@@ -990,12 +1057,37 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       </div>
 
       <div class="mg-hud-bottom">
-        <div class="mg-prompt-slot" data-mg-prompt-slot data-item-key="${nearestItem && !activeModal && !menuOpen && !pauseOpen ? escapeHtml(nearestItem.id) : ''}">
-          ${buildPromptHtml()}
+        <div class="mg-hud-obj-slot">
+          <div class="mg-objective-panel" data-mg-objective-panel ${objectiveOpen ? '' : 'hidden'}>
+            <div class="mg-objective-head">
+              <span class="mg-objective-label">${SVG_COMPASS}<span data-mg-obj-chapter>${escapeHtml(objHeadText)}</span></span>
+              <button type="button" class="mg-objective-collapse" data-mg-toggle-objective aria-expanded="${objectiveOpen ? 'true' : 'false'}" aria-controls="mg-objective-body" aria-label="Tutup panel objektif">
+                ${SVG_CHEVRON}
+              </button>
+            </div>
+            <div class="mg-objective-body" id="mg-objective-body" data-mg-objective-body data-sig="${escapeHtml(objectiveSig(store))}">
+              ${buildObjectiveBodyHtml(store)}
+            </div>
+          </div>
+          <button type="button" class="mg-objective-edge" data-mg-toggle-objective aria-expanded="false" aria-controls="mg-objective-body" aria-label="Buka panel objektif (Tab)" ${objectiveOpen ? 'hidden' : ''}>
+            ${SVG_COMPASS}
+            <span class="mg-edge-txt">Misi</span>
+            <span class="mg-edge-dist" data-mg-edge-dist ${shortDist ? '' : 'hidden'}>${escapeHtml(shortDist)}</span>
+            <kbd>Tab</kbd>
+          </button>
         </div>
-        <div class="mg-lock-hint" data-mg-lock-hint hidden>Klik layar untuk lanjut bermain</div>
+
+        <div class="mg-hud-center-foot">
+          <div class="mg-prompt-slot" data-mg-prompt-slot data-item-key="${nearestItem && !activeModal && !menuOpen && !pauseOpen ? escapeHtml(nearestItem.id) : ''}">
+            ${buildPromptHtml()}
+          </div>
+          <div class="mg-lock-hint" data-mg-lock-hint hidden>Klik layar untuk putar kamera · Alt buka kursor</div>
+        </div>
+
+        <div class="mg-hud-map-spacer" aria-hidden="true"></div>
       </div>
     `;
+    syncCompassUi(true);
     syncHudDynamicParts();
   }
 
@@ -1051,6 +1143,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   function confirmExitToDashboard() {
     exitTriggerEl = null;
     activeModal = null;
+    pauseOpen = false;
     releasePointerLock();
     onExit?.();
   }
@@ -1225,7 +1318,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         <div class="mg-pause-card mg-pause-card--wide" role="dialog" aria-label="Pengaturan Grafis Pulau 3D">
           <div class="mg-pause-subhead">
             <button type="button" class="mg-pill-back" data-mg-pause-view="main">${SVG_BACK}<span>Kembali</span></button>
-            <h2>Graphics</h2>
+            <h2>Grafis</h2>
           </div>
 
           <div class="mg-perf-strip" data-mg-perf-strip>
@@ -1303,14 +1396,14 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
               <p>Otomatis menonaktifkan bangunan &amp; pohon di belakang layar agar lebih ringan.</p>
             </div>
             <button type="button" class="mg-order-pill ${gfx.backCull ? 'is-active' : ''}" data-mg-gfx-cull aria-pressed="${gfx.backCull ? 'true' : 'false'}">
-              ${gfx.backCull ? 'Aktif (ON)' : 'Mati (OFF)'}
+              ${gfx.backCull ? 'Aktif' : 'Mati'}
             </button>
           </div>
 
           <div class="mg-gfx-apply-bar">
             <button type="button" class="mg-order-pill" data-mg-gfx-reset ${isDirty ? '' : 'disabled'}>Batal</button>
             <button type="button" class="mg-pause-pill mg-pause-pill--primary mg-gfx-apply-btn" data-mg-gfx-apply ${isDirty ? '' : 'disabled'}>
-              ${isDirty ? 'Apply Grafis' : 'Sudah Diterapkan'}
+              ${isDirty ? 'Terapkan Grafis' : 'Sudah Diterapkan'}
             </button>
           </div>
         </div>
@@ -1349,9 +1442,9 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
             </div>
           </div>
 
-          <aside class="mg-char-locker" aria-label="Lemari Karakter dan Aksesori 3D">
+          <aside class="mg-char-locker" aria-label="Ganti Karakter dan Aksesori 3D">
             <div class="mg-char-locker-head">
-              <h3>Lemari Karakter</h3>
+              <h3>Ganti Karakter</h3>
               <button type="button" class="mg-close-btn" data-mg-close aria-label="Tutup">&times;</button>
             </div>
 
@@ -1440,10 +1533,11 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       <div class="mg-pause-card" role="dialog" aria-label="Pengaturan Pulau 3D">
         <div class="mg-pause-head-live">
           <h2 class="mg-pause-title">Pengaturan</h2>
-          <span class="mg-live-dot">Live · Game Tetap Berjalan</span>
+          <span class="mg-pause-subnote">Permainan tetap berjalan</span>
         </div>
         <div class="mg-pause-stack">
           <button type="button" class="mg-pause-pill mg-pause-pill--primary" data-mg-close>Tutup Pengaturan</button>
+          <button type="button" class="mg-pause-pill" data-mg-pause-view="character">Ganti Karakter &amp; Aksesori</button>
           <button type="button" class="mg-pause-pill" data-mg-pause-view="graphics">Grafis &amp; Performa</button>
           <button type="button" class="mg-pause-pill" data-mg-enter-photo>Mode Foto Kartu Pos</button>
           <button type="button" class="mg-pause-pill" data-mg-pause-view="controls">Kontrol</button>
@@ -1451,7 +1545,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
 
         <div class="mg-pause-audio-box">
           <label class="mg-slider-row">
-            <span class="mg-audio-pill">${SVG_MUSIC}<span>Music</span></span>
+            <span class="mg-audio-pill">${SVG_MUSIC}<span>Musik</span></span>
             <input type="range" class="mg-range" min="0" max="100" step="1" value="${musicPct}" data-mg-music-vol aria-label="Volume musik">
             <span class="mg-slider-pct" data-mg-music-pct>${musicPct}%</span>
           </label>
@@ -1466,13 +1560,13 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           </div>
 
           <div class="mg-order-row" role="group" aria-label="Mode urutan musik">
-            <button type="button" class="mg-order-pill ${store.musicOrder === 'order' ? 'is-active' : ''}" data-mg-music-order="order">In order</button>
-            <button type="button" class="mg-order-pill ${store.musicOrder === 'shuffle' ? 'is-active' : ''}" data-mg-music-order="shuffle">Shuffle</button>
-            <button type="button" class="mg-order-pill ${store.musicOrder === 'repeat' ? 'is-active' : ''}" data-mg-music-order="repeat">Repeat one</button>
+            <button type="button" class="mg-order-pill ${store.musicOrder === 'order' ? 'is-active' : ''}" data-mg-music-order="order">Berurutan</button>
+            <button type="button" class="mg-order-pill ${store.musicOrder === 'shuffle' ? 'is-active' : ''}" data-mg-music-order="shuffle">Acak</button>
+            <button type="button" class="mg-order-pill ${store.musicOrder === 'repeat' ? 'is-active' : ''}" data-mg-music-order="repeat">Ulangi satu</button>
           </div>
 
           <label class="mg-slider-row">
-            <span class="mg-audio-pill">${SVG_SPEAK}<span>Effects</span></span>
+            <span class="mg-audio-pill">${SVG_SPEAK}<span>Efek suara</span></span>
             <input type="range" class="mg-range" min="0" max="100" step="1" value="${sfxPct}" data-mg-sfx-vol aria-label="Volume efek suara">
             <span class="mg-slider-pct" data-mg-sfx-pct>${sfxPct}%</span>
           </label>
@@ -3159,6 +3253,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       ? 'Perairan Kepulauan Festival'
       : (enteredHall?.name || ground.zone?.name || currentZone);
     const nextNear = world.findNearestInteractable(controller.pos.x, controller.pos.z);
+    if (!photoMode && !activeModal && !menuOpen && !pauseOpen) syncCompassUi(false);
     hudRefreshAccum += dt;
     if (nextZone !== currentZone || nextNear?.id !== nearestItem?.id || hudRefreshAccum > 0.3) {
       currentZone = nextZone;

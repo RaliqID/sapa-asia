@@ -33,8 +33,8 @@ export const MAIN_QUESTS = [
     'Nara · Pemandu Festival',
     'Kota Festival Nusantara',
     'Masuk ke Balai Agung Sapa Asia lalu buka Papan Misi atau duduk sejenak di bangku.',
-    'Lurus ke utara dari Alun-Alun melewati gerbang merah Balai Agung.',
-    [0, -18],
+    'Lurus ke utara menuju Balai Agung di Bukit Balai & Kincir.',
+    [0, -76],
     40,
     st => {
       const done = (st.visitedHouses?.includes('grand-hall') ? 1 : 0) + (st.satOnChair || st.litLanterns.length > 0 ? 1 : 0);
@@ -49,8 +49,8 @@ export const MAIN_QUESTS = [
     'Nara · Pemandu Festival',
     'Kota Festival & 5 Pulau',
     'Nyalakan minimal 3 dari 10 Lentera Festival yang tersebar di seluruh pulau untuk memeriahkan malam festival.',
-    'Ikuti cahaya lentera emas di Alun-Alun, dekat Kedai Ramen, Kios Suvenir, atau pulau luar.',
-    [46, -18],
+    'Ikuti cahaya lentera emas di Alun-Alun atau dekat Gerbang Jembatan Sakura.',
+    [48, -12],
     55,
     st => {
       const n = st.litLanterns?.length || 0;
@@ -65,8 +65,8 @@ export const MAIN_QUESTS = [
     'Pedagang Rempah Bazar',
     'Kota Festival Nusantara',
     'Sajikan minimal 1 hidangan di Kedai Ramen dan selesaikan 1 transaksi di Kios Suvenir.',
-    'Rumah Jamuan & Kedai Ramen di sisi timur plaza, Kios Suvenir di sisi barat plaza.',
-    [56, 42],
+    'Rumah Jamuan & Kedai Ramen di Distrik Barat, Kios Suvenir di dekat plaza barat.',
+    [-78, -28],
     60,
     st => {
       const n = (st.servedStalls?.length >= 1 ? 1 : 0) + (st.shopCurrencies?.length >= 1 ? 1 : 0);
@@ -81,8 +81,8 @@ export const MAIN_QUESTS = [
     'Sensei Hana · Rumah Teh Sakura',
     'Tanjung Sakura & Teh (Timur Laut)',
     'Seberangi Jembatan Timur Laut ke Rumah Teh Sakura, selesaikan 1 Upacara Teh, lalu coba Katapel.',
-    'Dari Kota Festival jalan ke timur laut lewat jembatan atau berenang melintasi teluk.',
-    [208, -96],
+    'Dari Kota Kanal jalan ke timur lewat jembatan atau berenang melintasi teluk.',
+    [88, 0],
     75,
     st => {
       const n = (st.teaCeremonies?.length >= 1 ? 1 : 0) + ((st.catapultLaunches || 0) >= 1 ? 1 : 0);
@@ -97,8 +97,8 @@ export const MAIN_QUESTS = [
     'Astronom Farid · Observatorium',
     'Pulau Observatorium & Kincir Utara',
     'Amati 1 kawasan lewat Teleskop Barat, pecahkan 1 Kasus Detektif, dan kunjungi Balai Kincir Utara.',
-    'Lewati Jembatan Barat ke Pulau Observatorium atau meluncur memakai Katapel dari Tanjung Sakura.',
-    [-212, 48],
+    'Lewati Jembatan Barat ke Distrik Bazar & Observatorium atau meluncur memakai Katapel.',
+    [-126, 0],
     85,
     st => {
       const n = (st.telescopeSpots?.length >= 1 ? 1 : 0)
@@ -115,8 +115,8 @@ export const MAIN_QUESTS = [
     'Nakhoda Bima · Dermaga Jalur Sutra',
     'Pulau Dermaga Jalur Sutra (Tenggara)',
     'Temui Nakhoda Bima, antarkan 1 paket Kurir Antar-Pulau, dan kumpulkan minimal 5 Artefak Museum.',
-    'Ikuti Jembatan Tenggara ke Pulau Dermaga Jalur Sutra atau berenang melewati teluk selatan.',
-    [166, 180],
+    'Ikuti Jembatan Selatan ke Dermaga Jalur Sutra atau berenang melewati teluk selatan.',
+    [0, 88],
     100,
     st => {
       const n = (st.courierDeliveries?.length >= 1 ? 1 : 0) + ((st.foundArtifacts?.length || 0) >= 5 ? 1 : 0);

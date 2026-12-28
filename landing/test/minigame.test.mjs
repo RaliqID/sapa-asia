@@ -734,3 +734,33 @@ test('jalankan.bat and stop.bat keep CRLF format and preview CLI creates sapa-as
     await rm(isoTmp, { recursive: true, force: true });
   }
 });
+
+test('HUD A: computeCompassState headings, target clamping, and synced MAIN_QUESTS bounds', async () => {
+  const { computeCompassState } = await import('../dashboard-minigame.mjs');
+  const { MAIN_QUESTS } = await import('../minigames/mg-quests.mjs');
+  const { OCEAN_BOUNDARY_RADIUS } = await import('../minigames/mg-world-3d.mjs');
+
+  const north = computeCompassState({ camYaw: 0, playerPos: { x: 0, z: 0 }, target: { x: 0, z: -80 }, widthPx: 216 });
+  assert.equal(Math.round(north.headingDeg), 0);
+  assert.equal(north.dist, 80);
+  assert.equal(north.dirShort, 'U');
+  assert.equal(north.clamped, false);
+  assert.equal(Math.round(north.pinX), 108);
+
+  const eastLook = computeCompassState({ camYaw: -Math.PI / 2, playerPos: { x: 0, z: 0 }, target: { x: 50, z: 0 }, widthPx: 216 });
+  assert.equal(Math.round(eastLook.headingDeg), 90);
+  assert.equal(eastLook.dirShort, 'T');
+  assert.equal(Math.round(eastLook.pinX), 108);
+
+  const behind = computeCompassState({ camYaw: 0, playerPos: { x: 0, z: 0 }, target: { x: 1, z: 100 }, widthPx: 216 });
+  assert.equal(behind.clamped, true);
+  assert.equal(behind.dirShort, 'S');
+  assert.ok(behind.pinX >= 10 && behind.pinX <= 206);
+
+  const q1 = MAIN_QUESTS.find(q => q.id === 'quest-1');
+  assert.equal(q1?.targetX, 0);
+  assert.equal(q1?.targetZ, -76);
+  for (const q of MAIN_QUESTS) {
+    assert.ok(Math.hypot(q.targetX, q.targetZ) < OCEAN_BOUNDARY_RADIUS, `${q.id} must stay inside ocean boundary`);
+  }
+});

@@ -54,6 +54,13 @@ Progress **18/18 done** (`T1`–`T17`) · `verify.ps1` exit `0` (`126` modul, `9
 - `TIDAK DIUJI`: jalan nyata ke stool (`stall-stool.glb`) di dunia 3D (pose modal + unit test saja); aksesori state jalan/terbang katapel tidak difoto terpisah; duduk nyata karakter Nara di bangku (hanya pose modal).
 - Bug ditemukan saat QA (sudah ditutup): preload GLB abort → fetch buffer + `parseAsync`; ctx-lost retry → `render()` pengganti `mount3D()`.
 
+### Backlog · Optimasi Putaran 2 & Sinkron Pulau 3D (disimpan 2026-12-29)
+- ⏳ **Queued** — Decimate & kompres 5 aset pohon/tanaman `asia-*` (`landing/media/minigame/props/`): `asia-coconut-palm.glb` (728 KB), `asia-sakura-tree.glb` (521 KB), `asia-rain-tree.glb` (514 KB), `asia-mango-tree.glb` (504 KB), `asia-bamboo-clump.glb` (367 KB) lewat Blender (`scripts/blender/optimize_asia3d_trees.py`) untuk memangkas segitiga runtime.
+- ⏳ **Queued** — Kompres 6 GLB rumah besar `hall-*.glb` (`landing/media/minigame/world/`): `hall-grand-hall.glb` (3.148 KB), `hall-culinary-house.glb` (2.588 KB), `hall-harbor-house.glb` (2.575 KB), `hall-observatory-house.glb` (2.266 KB), `hall-windmill-house.glb` (2.259 KB), `hall-sakura-house.glb` (1.971 KB) (~14,5 MB total; masih diunduh saat dunia dibangun).
+- ⏳ **Queued** — Perkecil/konversi tekstur PNG besar (`landing/media/minigame/world/`): `mtn-coastal-hills.png` (2.015 KB), `mtn-hero-volcano.png` (1.798 KB), `mtn-distant-alpine.png` (995 KB), `ground-grass.png` (661 KB), `ground-grass-nrm.png` (645 KB), `ocean-outer-2d.png` (642 KB), `waternormals.png` (620 KB), `ground-soil-nrm.png` (605 KB), `ground-soil.png` (594 KB).
+- ⏳ **Queued** — Audit `castShadow` batang pohon (jumlah *shadow casters* masih 530 pada pengukuran putaran 1 karena nama material batang belum tersaring).
+- ⏳ **Queued** — Sinkron koordinat `MAIN_QUESTS` di `landing/minigames/mg-quests.mjs` (mis. `quest-1` masih `[0, -18]` sementara `grand-hall` pindah ke `(0, -76)` di `mg-world-3d.mjs`) dan z-order label `Teleskop Barat` vs `Rumah Astronom` saat zoom `1.45` di `mg-map-2d.mjs`.
+
 ## Misi · Profil Dashboard — panel padat interaktif, 48 negara setara, 48 landmark 3D · update: 2026-12-25
 
 **Goal**: Panel profil negara di Dashboard (Atlas 3D) tidak lagi berongga/polos, interaktif & profesional, konten lengkap setara untuk 48 negara, dan setiap negara punya landmark 3D khas di peta.

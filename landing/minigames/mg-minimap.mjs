@@ -7,7 +7,7 @@ import {
 } from './mg-world-3d.mjs';
 import { CATAPULT_SPOTS } from './mg-world-extras.mjs';
 
-const MAP_SPAN = WORLD_SPAN * 0.94;
+const MAP_SPAN = Math.max(410, OCEAN_BOUNDARY_RADIUS * 2.18);
 const HALF_SPAN = MAP_SPAN * 0.5;
 
 export const MINIMAP_PLAYER_MARKER = 'chevron';
@@ -135,8 +135,12 @@ export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
 
     ctx.clearRect(0, 0, size, size);
 
-    // Ocean backdrop with subtle cartographic crosshairs
-    ctx.fillStyle = '#0f2d3e';
+    // Radial ocean dial backdrop matched to the circular compass minimap
+    const oceanGrad = ctx.createRadialGradient(size * 0.48, size * 0.5, size * 0.08, size * 0.5, size * 0.5, size * 0.54);
+    oceanGrad.addColorStop(0, '#1d4653');
+    oceanGrad.addColorStop(0.7, '#102a38');
+    oceanGrad.addColorStop(1, '#0b1f29');
+    ctx.fillStyle = oceanGrad;
     ctx.fillRect(0, 0, size, size);
 
     const [ox, oy] = toPx(0, 0, size);
@@ -272,14 +276,14 @@ export function createIslandMinimap({ canvas, onSetPin, onOpenMap, isLocked }) {
     ctx.strokeStyle = 'rgba(235, 173, 87, 0.45)';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.arc(size * 0.5, 10, 7.5, 0, Math.PI * 2);
+    ctx.arc(size * 0.5, 11.5, 7, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = '#ffd17b';
-    ctx.font = 'bold 9px "DM Sans", sans-serif';
+    ctx.font = 'bold 8.5px "DM Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('U', size * 0.5, 10.5);
+    ctx.fillText('U', size * 0.5, 12);
     ctx.restore();
   }
 
