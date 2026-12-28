@@ -469,7 +469,7 @@ function buildWorldOverlaysAndPins(scene) {
 }
 
 function buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySanta = false) {
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'default' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap;
   asiaMap.colorSpace = SRGBColorSpace; asiaMap.flipY = false;
   asiaMap.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); asiaMap.needsUpdate = true;

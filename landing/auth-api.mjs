@@ -11,6 +11,10 @@ const OTP_MAX_ATTEMPTS = 5;
 const OTP_MAX_SENDS_PER_HOUR = 5;
 const CHALLENGE_TTL_MS = 15 * 60 * 1000;
 const BODY_LIMIT = 2048;
+const AVATAR_BODY_LIMIT = 200_000;
+const AVATAR_DATA_URL_LIMIT = 160_000;
+const AVATAR_RAW_BYTES_LIMIT = 120_000;
+const AVATAR_DATA_RE = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/;
 const TOO_LARGE = Symbol('body-too-large');
 const COMMON_PASSWORDS = new Set([
   '12345678', '123456789', '1234567890', 'password', 'password1', 'password123',
@@ -124,16 +128,54 @@ function getClientIp(request) {
   return String(request.socket?.remoteAddress || 'unknown').slice(0, 64);
 }
 
-async function readJsonBody(request) {
-  if (Number(request.headers['content-length'] ?? 0) > BODY_LIMIT) return TOO_LARGE;
+async function readJsonBody(request, limit = BODY_LIMIT) {
+  if (Number(request.headers['content-length'] ?? 0) > limit) return TOO_LARGE;
   const chunks = [];
   let size = 0;
   for await (const chunk of request.iterator({ destroyOnReturn: false })) {
     size += chunk.length;
-    if (size > BODY_LIMIT) return TOO_LARGE;
+    if (size > limit) return TOO_LARGE;
     chunks.push(chunk);
   }
   return JSON.parse(Buffer.concat(chunks, size).toString('utf8'));
+}
+
+function hasValidAvatarMagic(mime, buf) {
+  if (mime === 'image/jpeg') {
+    return buf.length >= 3 && buf[0] === 0xFF && buf[1] === 0xD8 && buf[2] === 0xFF;
+  }
+  if (mime === 'image/png') {
+    return buf.length >= 8
+      && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47
+      && buf[4] === 0x0D && buf[5] === 0x0A && buf[6] === 0x1A && buf[7] === 0x0A;
+  }
+  if (mime === 'image/webp') {
+    return buf.length >= 12
+      && buf.subarray(0, 4).toString('ascii') === 'RIFF'
+      && buf.subarray(8, 12).toString('ascii') === 'WEBP';
+  }
+  return false;
+}
+
+function validateAvatarUpdate(raw, existingAvatar) {
+  if (typeof raw !== 'string') return { ok: false, status: 400, error: 'Format foto profil tidak valid.' };
+  if (raw === '') return { ok: true, avatar: '' };
+  if (existingAvatar && raw === existingAvatar) return { ok: true, avatar: existingAvatar };
+  if (raw.length > AVATAR_DATA_URL_LIMIT) {
+    return { ok: false, status: 413, error: 'Ukuran foto profil terlalu besar (maks. 120 KB setelah dikompresi).' };
+  }
+  const match = AVATAR_DATA_RE.exec(raw);
+  if (!match) return { ok: false, status: 400, error: 'Gunakan foto JPG, PNG, atau WebP.' };
+  const [, mime, b64] = match;
+  if (b64.length % 4 !== 0) return { ok: false, status: 400, error: 'Data foto profil tidak valid.' };
+  const buf = Buffer.from(b64, 'base64');
+  if (!buf.length || buf.length > AVATAR_RAW_BYTES_LIMIT) {
+    return { ok: false, status: buf.length > AVATAR_RAW_BYTES_LIMIT ? 413 : 400, error: 'Ukuran foto profil terlalu besar.' };
+  }
+  if (!hasValidAvatarMagic(mime, buf)) {
+    return { ok: false, status: 400, error: 'Isi berkas tidak sesuai format JPG, PNG, atau WebP.' };
+  }
+  return { ok: true, avatar: raw };
 }
 
 function createAuthStore(storePath) {
@@ -402,7 +444,7 @@ export function createAuthHandler({
     };
   }
 
-  async function handlePostJson(request, response) {
+  async function handlePostJson(request, response, limit = BODY_LIMIT) {
     if (!hasLocalOrigin(request)) {
       audit('csrf_origin_blocked', { ip: getClientIp(request) });
       respond(response, 403, { error: 'Permintaan autentikasi ditolak karena asal tidak valid.' });
@@ -413,7 +455,7 @@ export function createAuthHandler({
       return null;
     }
     try {
-      const body = await readJsonBody(request);
+      const body = await readJsonBody(request, limit);
       if (body === TOO_LARGE) {
         respond(response, 413, { error: 'Ukuran data terlalu besar.' }, { Connection: 'close' });
         return null;
@@ -486,8 +528,35 @@ export function createAuthHandler({
       return respond(response, 405, { error: 'Gunakan POST.' }, { Allow: 'POST' });
     }
 
-    const body = await handlePostJson(request, response);
+    const body = await handlePostJson(request, response, pathname === '/api/auth/profile' ? AVATAR_BODY_LIMIT : BODY_LIMIT);
     if (!body) return;
+
+    if (pathname === '/api/auth/profile') {
+      const active = readSessionUser(request);
+      if (!active) return respond(response, 401, { error: 'Sesi tidak aktif.' });
+      const rate = checkRate(`profile:${active.user.id}`, 20, 15 * 60 * 1000, nowFn());
+      if (!rate.allowed) {
+        return respond(response, 429, { error: `Terlalu banyak pembaruan. Coba lagi dalam ${rate.retrySec} detik.` }, { 'Retry-After': String(rate.retrySec) });
+      }
+      const hasName = Object.hasOwn(body, 'name');
+      const hasAvatar = Object.hasOwn(body, 'avatar');
+      if (!hasName && !hasAvatar) return respond(response, 400, { error: 'Tidak ada perubahan profil.' });
+      if (hasName) {
+        const cleanName = String(body.name ?? '').trim();
+        if (cleanName.length < 2 || cleanName.length > 40) {
+          return respond(response, 400, { error: 'Nama panggilan harus 2 sampai 40 karakter.' });
+        }
+        active.user.name = cleanName;
+      }
+      if (hasAvatar) {
+        const avCheck = validateAvatarUpdate(body.avatar, active.user.avatar);
+        if (!avCheck.ok) return respond(response, avCheck.status, { error: avCheck.error });
+        active.user.avatar = avCheck.avatar;
+      }
+      store.persist();
+      audit('profile_updated', { ip, email: active.user.email, detail: `name=${hasName ? 1 : 0},avatar=${hasAvatar ? 1 : 0}` });
+      return respond(response, 200, { ok: true, user: publicUser(active.user) });
+    }
 
     if (pathname === '/api/auth/logout') {
       const cookies = parseCookies(request.headers.cookie);

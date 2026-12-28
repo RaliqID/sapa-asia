@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { createAuthHandler, validatePasswordStrength } from '../auth-api.mjs';
 import { decodeGoogleJwt, safeNextUrl } from '../auth.mjs';
+import { detectEmailDelivery, normalizeSmtpPass, sendVerificationEmail, sendViaResend } from '../smtp-client.mjs';
 import { startPreviewServer } from '../preview.mjs';
 
 function postJson(origin, path, payload, headers = {}) {
@@ -270,5 +271,115 @@ test('preview server sets OWASP security headers and keeps auth server modules p
     assert.equal((await fetch(`${origin}/landing/smtp-client.mjs`)).status, 404);
   } finally {
     await preview.close();
+  }
+});
+
+test('smtp-client normalizes Gmail App Password spaces, prioritizes SMTP, and sanitizes Resend errors', async () => {
+  assert.equal(normalizeSmtpPass('smtp.gmail.com', 'abcd efgh ijkl mnop'), 'abcdefghijklmnop');
+  assert.equal(normalizeSmtpPass('smtp.custom.org', 'keep space'), 'keep space');
+  assert.equal(detectEmailDelivery({ smtpUser: 'a@gmail.com', smtpPass: 'x', resendApiKey: 'r' }), 'smtp');
+  assert.equal(detectEmailDelivery({ smtpUser: '', smtpPass: '', resendApiKey: 'r' }), 'resend');
+  assert.equal(detectEmailDelivery({ smtpUser: '', smtpPass: '', resendApiKey: '' }), 'local-terminal');
+
+  const localLogs = [];
+  const verifyRes = await sendVerificationEmail({ to: 'uji@gmail.com', otp: '123456', name: 'Uji', purpose: 'verify', logLocal: m => localLogs.push(m) });
+  const resetRes = await sendVerificationEmail({ to: 'uji@gmail.com', otp: '654321', name: 'Uji', purpose: 'reset', logLocal: m => localLogs.push(m) });
+  assert.equal(verifyRes.transport, 'local-terminal');
+  assert.equal(resetRes.transport, 'local-terminal');
+  assert.match(localLogs[0], /OTP/);
+  assert.match(localLogs[1], /reset/);
+
+  const calls = [];
+  const resendOk = await sendViaResend({
+    apiKey: 'test-key',
+    to: 'uji@gmail.com',
+    subject: 'Tes',
+    text: 'Halo',
+    async fetchImpl(url, opts) {
+      calls.push({ url, opts });
+      return new Response('{}', { status: 200 });
+    },
+  });
+  assert.deepEqual(resendOk, { delivered: true, transport: 'resend' });
+  assert.equal(calls[0].opts.redirect, 'error');
+  assert.equal(calls[0].opts.headers.Authorization, 'Bearer test-key');
+
+  await assert.rejects(
+    () => sendViaResend({ apiKey: 'test-key', to: 'uji@gmail.com', subject: 'Tes', text: 'Halo', fetchImpl: async () => new Response('secret leak', { status: 500 }) }),
+    /Resend HTTP 500/,
+  );
+});
+
+test('POST /api/auth/profile enforces session, PNG/JPEG/WebP magic bytes, size limits, and clear', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'sapa-auth-profile-'));
+  const storePath = join(dir, 'auth-store.json');
+  const auditLogPath = join(dir, 'audit.log');
+  let clock = Date.now();
+  const capturedOtps = [];
+
+  const handler = createAuthHandler({
+    storePath,
+    auditLogPath,
+    sessionSecret: 'profile-test-secret-hmac-32bytes!',
+    gmailOnly: true,
+    minFillMs: 500,
+    nowFn: () => clock,
+    async sendEmailImpl({ to, otp }) {
+      capturedOtps.push({ to, otp });
+      return { delivered: true, transport: 'smtp' };
+    },
+  });
+
+  const server = createServer(async (req, res) => {
+    await handler(req.url?.split('?', 1)[0], req, res);
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = `http://127.0.0.1:${server.address().port}`;
+
+  try {
+    // 1. Unauthenticated blocked
+    assert.equal((await postJson(origin, '/api/auth/profile', { name: 'Anon' })).status, 401);
+
+    // 2. Register & verify a user
+    const ch = await (await fetch(`${origin}/api/auth/challenge`)).json();
+    clock += 1000;
+    await postJson(origin, '/api/auth/register', { name: 'Nadia', email: 'nadia@gmail.com', password: 'NadiaPass2026', challenge: ch.challenge, website: '' });
+    const otp = capturedOtps[0].otp;
+    const ver = await postJson(origin, '/api/auth/verify-email', { email: 'nadia@gmail.com', otp });
+    const sid = (ver.headers.get('set-cookie') || '').split(';', 1)[0];
+
+    // 3. Valid 1x1 PNG + display name update succeeds and persists in /api/auth/me
+    const tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    const okRes = await postJson(origin, '/api/auth/profile', { name: 'Nadia Asia', avatar: tinyPng }, { Cookie: sid });
+    assert.equal(okRes.status, 200);
+    const me1 = await (await fetch(`${origin}/api/auth/me`, { headers: { Cookie: sid } })).json();
+    assert.equal(me1.user.name, 'Nadia Asia');
+    assert.equal(me1.user.avatar, tinyPng);
+
+    // 4. Reject SVG, spoofed magic bytes, remote URL, invalid name
+    const svgRes = await postJson(origin, '/api/auth/profile', { avatar: 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=' }, { Cookie: sid });
+    assert.equal(svgRes.status, 400);
+    const spoofRes = await postJson(origin, '/api/auth/profile', { avatar: `data:image/png;base64,${Buffer.from('not-a-png').toString('base64')}` }, { Cookie: sid });
+    assert.equal(spoofRes.status, 400);
+    const urlRes = await postJson(origin, '/api/auth/profile', { avatar: 'https://evil.example/a.png' }, { Cookie: sid });
+    assert.equal(urlRes.status, 400);
+    const badName = await postJson(origin, '/api/auth/profile', { name: 'A' }, { Cookie: sid });
+    assert.equal(badName.status, 400);
+
+    // 5. Oversized avatar rejected (413)
+    const pngHeader = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    const bigPng = `data:image/png;base64,${Buffer.concat([pngHeader, Buffer.alloc(125_000, 1)]).toString('base64')}`;
+    const bigRes = await postJson(origin, '/api/auth/profile', { avatar: bigPng }, { Cookie: sid });
+    assert.equal(bigRes.status, 413);
+
+    // 6. Empty string clears avatar cleanly
+    const clearRes = await postJson(origin, '/api/auth/profile', { avatar: '' }, { Cookie: sid });
+    assert.equal(clearRes.status, 200);
+    const me2 = await (await fetch(`${origin}/api/auth/me`, { headers: { Cookie: sid } })).json();
+    assert.equal(me2.user.avatar, '');
+  } finally {
+    await new Promise((resolve, reject) => server.close(err => (err ? reject(err) : resolve())));
+    rmSync(dir, { recursive: true, force: true });
   }
 });

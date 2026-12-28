@@ -1,8 +1,11 @@
 import { formatExplorerCoachHint, loadExplorerProfile } from './explorer-onboarding.mjs';
 import {
+  appendCoachThread,
   classifyActivityEntry,
+  clearCoachThread,
   computeRegionCoverage,
   loadCoachPrefs,
+  loadCoachThread,
   loadDailyNote,
   loadSavedAdvice,
   loadSessionChecks,
@@ -32,6 +35,7 @@ import {
   formatTimer,
   renderChecklistHtml,
   renderPickerOptionsHtml,
+  renderThreadHistoryHtml,
   resolveSelectedCountry,
   sortedCountryCatalog,
 } from './dashboard-coach-plan.mjs';
@@ -94,7 +98,8 @@ function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps,
       <aside class="ed-sheet na-chat" aria-label="Tanya Nara">
         <div class="na-chat-head">
           <img src="/landing/media/nara-map.webp" width="44" height="44" alt="Nara" decoding="async">
-          <div><h2>Tanya Nara</h2><p class="na-chat-sub" id="nc-ai-badge" data-ai-ready="loading">Pendamping belajar 48 negara Asia</p></div>
+          <div class="na-chat-head-copy"><h2>Tanya Nara</h2><p class="na-chat-sub" id="nc-ai-badge" data-ai-ready="loading">Pendamping belajar 48 negara Asia</p></div>
+          <button type="button" class="ed-text-cta na-clear-thread" id="nc-clear-thread" hidden>Bersihkan</button>
         </div>
         <div class="na-country">
           <div class="na-picker" id="nc-country-picker">
@@ -119,6 +124,7 @@ function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps,
           <div class="na-chips" role="group" aria-label="Contoh pertanyaan">
             ${PROMPT_CHIPS.map(text => `<button type="button" class="na-chip" data-prompt-chip="${escapeHtml(text)}">${escapeHtml(text)}</button>`).join('')}
           </div>
+          <div class="na-thread" id="nc-thread-history" hidden></div>
           ${renderSentImageHtml()}
           <p class="ed-status" id="study-connect-status" role="status"></p>
           <div class="na-reply" id="study-advice" hidden></div>
@@ -243,8 +249,34 @@ export function createLearningRooms({
     const advice = coach.querySelector('#study-advice');
     const ask = coach.querySelector('#study-ask');
     const badgeEl = coach.querySelector('#nc-ai-badge');
+    const threadEl = coach.querySelector('#nc-thread-history');
+    const clearThreadBtn = coach.querySelector('#nc-clear-thread');
     let latestAdvice = loadSavedAdvice(uid, today);
-    if (latestAdvice) paintAdviceBubble(advice, latestAdvice);
+    const paintThread = list => {
+      if (!threadEl) return;
+      const items = Array.isArray(list) ? list : [];
+      const historyItems = items.slice(0, -1);
+      if (clearThreadBtn) clearThreadBtn.hidden = items.length === 0;
+      if (!historyItems.length) { threadEl.innerHTML = ''; threadEl.hidden = true; return; }
+      threadEl.innerHTML = renderThreadHistoryHtml(historyItems);
+      threadEl.hidden = false;
+    };
+    const initialThread = loadCoachThread(uid, targetCountry.id);
+    paintThread(initialThread);
+    if (latestAdvice && !initialThread.length) paintAdviceBubble(advice, latestAdvice);
+    else if (initialThread.length && initialThread.at(-1).role === 'nara') {
+      const last = initialThread.at(-1);
+      latestAdvice = { text: last.text, label: last.label || 'Catatan Nara', countryId: targetCountry.id, countryName: targetCountry.name, minutes: prefs.minutes };
+      paintAdviceBubble(advice, latestAdvice);
+    }
+    clearThreadBtn?.addEventListener('click', () => {
+      clearCoachThread(uid, targetCountry.id);
+      lastSentImage = null;
+      media.paintSent(null);
+      paintThread([]);
+      if (advice) advice.hidden = true;
+      if (status) status.textContent = 'Riwayat obrolan negara ini dibersihkan.';
+    });
 
     const media = bindCoachMediaControls({
       coach, goalInput, status, countryName: targetCountry.name,
@@ -290,16 +322,22 @@ export function createLearningRooms({
       lastSentImage = attached ? { dataUrl: attached.dataUrl, caption: goal } : null;
       media.paintSent(lastSentImage);
       if (attached) { pendingImage = null; media.paintPending(); goalInput.value = ''; }
+      else goalInput.value = '';
+      paintThread(appendCoachThread(uid, targetCountry.id, { role: 'user', text: goal, hasImage: Boolean(attached) }));
       status.textContent = attached ? 'Nara sedang membaca gambar...' : 'Nara sedang menyusun rencana...';
       try {
         const saved = await requestAdvice({ req, attached, goal, telemetry, targetCountry, prefs, weakestRegion, uid, today, advice, status });
-        if (saved) latestAdvice = saved;
+        if (saved) {
+          latestAdvice = saved;
+          paintThread(appendCoachThread(uid, targetCountry.id, { role: 'nara', text: saved.text, label: saved.label }));
+        }
       } catch {
         if (studyRequest !== req) return;
         if (attached) status.textContent = 'Koneksi sedang lambat. Coba kirim ulang gambar tersebut.';
         else {
           latestAdvice = { text: buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }), label: 'Panduan ringkas', countryId: targetCountry.id, countryName: targetCountry.name, minutes: prefs.minutes };
           saveSavedAdvice(uid, today, latestAdvice); paintAdviceBubble(advice, latestAdvice);
+          paintThread(appendCoachThread(uid, targetCountry.id, { role: 'nara', text: latestAdvice.text, label: latestAdvice.label }));
           status.textContent = 'Koneksi sedang lambat; memakai panduan ringkas.';
         }
       } finally {

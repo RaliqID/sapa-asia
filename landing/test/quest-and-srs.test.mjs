@@ -389,3 +389,103 @@ test('explorer onboarding derives archetypes, isolates accounts, and maps to coa
     globalThis.localStorage = prevStorage;
   }
 });
+
+test('dashboard-coach-plan helpers format legacy labels, greetings, country resolution, and picker filtering', async () => {
+  const {
+    buildGreetingText,
+    formatAdviceLabel,
+    renderPickerOptionsHtml,
+    resolveSelectedCountry,
+    sortedCountryCatalog,
+  } = await import('../dashboard-coach-plan.mjs');
+  assert.equal(formatAdviceLabel('Saran AI Nara'), 'Catatan Nara');
+  assert.equal(formatAdviceLabel('Rencana Adaptif Lokal'), 'Panduan ringkas');
+  assert.equal(formatAdviceLabel(''), 'Catatan Nara');
+  assert.match(buildGreetingText({ streak: 0, srsDue: 3, completedSteps: 0, totalSteps: 3 }), /3 frasa/);
+  assert.match(buildGreetingText({ streak: 4, srsDue: 0, completedSteps: 1, totalSteps: 3 }), /Streak 4 hari/);
+  assert.match(buildGreetingText({ streak: 2, srsDue: 0, completedSteps: 3, totalSteps: 3 }), /tuntas/);
+
+  const cat = sortedCountryCatalog([{ id: 'THA', name: 'Thailand', region: 'Asia Tenggara' }, { id: 'IDN', name: 'Indonesia', region: 'Asia Tenggara' }]);
+  assert.equal(cat[0].id, 'IDN');
+  assert.deepEqual(resolveSelectedCountry(cat, 'THA', 'IDN', 'Asia'), { id: 'THA', name: 'Thailand' });
+  assert.deepEqual(resolveSelectedCountry(cat, 'bad', 'IDN', 'Asia'), { id: 'IDN', name: 'Indonesia' });
+  assert.match(renderPickerOptionsHtml(cat, 'THA', 'thai'), /data-pick-country="THA"/);
+  assert.match(renderPickerOptionsHtml(cat, 'THA', 'zzz-tidak-ada'), /tidak ditemukan/);
+});
+
+function createMemoryStorage(initial = {}) {
+  const map = new Map(Object.entries(initial));
+  return {
+    get length() { return map.size; },
+    key: i => [...map.keys()][i] ?? null,
+    getItem: k => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => { map.set(k, String(v)); },
+    removeItem: k => { map.delete(k); },
+    dump: () => Object.fromEntries(map.entries()),
+  };
+}
+
+test('progress-backup exports real learning prefixes, blocks secrets/data-images, rebinds userId, and rejects bad payloads', async () => {
+  const { applyProgressBackup, buildProgressBackup, validateProgressBackup } = await import('../progress-backup.mjs');
+  const srcStorage = createMemoryStorage({
+    'sapa-asia.journal-notes.v1.alice': '{"2026-12-28":"Catatan Tokyo"}',
+    'sapa-asia.lang-topics.v1.alice': '{"JPN":["salam"]}',
+    'sapa-asia.dashboard.prefs.v1.alice': '{"theme":"dark"}',
+    'sapa-asia.expedition.user.alice': '{"visited":["JPN"]}',
+    'sapa-asia.coach-thread.v1.alice': '{"JPN":[{"role":"user","text":"Halo"}]}',
+    'sapa-asia.session.v2': '{"token":"MUST-NOT-EXPORT"}',
+    'sapa-asia.journal-notes.v1.bob': '{"2026-12-28":"Milik Bob"}',
+  });
+  const backup = buildProgressBackup('alice', srcStorage);
+  assert.equal(backup.entryCount, 5);
+  assert.equal('sapa-asia.session.v2' in backup.entries, false);
+  assert.equal('sapa-asia.journal-notes.v1.bob' in backup.entries, false);
+
+  const injected = JSON.stringify({
+    ...backup,
+    entries: {
+      ...backup.entries,
+      'sapa-asia.session.v2': '{"hijack":true}',
+      'sapa-asia.coach-advice.v1.alice': 'data:image/png;base64,AAAA',
+    },
+  });
+  const check = validateProgressBackup(injected);
+  assert.equal(check.ok, true);
+  assert.equal(check.count, 5);
+  assert.equal(check.skipped, 2);
+
+  const dstStorage = createMemoryStorage();
+  const applied = applyProgressBackup(injected, 'charlie', dstStorage);
+  assert.deepEqual(applied, { ok: true, restored: 5, skipped: 2 });
+  assert.equal(dstStorage.getItem('sapa-asia.journal-notes.v1.charlie'), '{"2026-12-28":"Catatan Tokyo"}');
+  assert.equal(dstStorage.getItem('sapa-asia.session.v2'), null);
+  assert.equal(dstStorage.getItem('sapa-asia.coach-advice.v1.charlie'), null);
+
+  assert.equal(validateProgressBackup('{bad-json').ok, false);
+  assert.equal(validateProgressBackup('x'.repeat(520 * 1024)).ok, false);
+  assert.equal(validateProgressBackup(JSON.stringify({ format: 'other', version: 1, entries: {} })).ok, false);
+});
+
+test('coach thread persists max 8 text-only messages per country and isolates accounts', async () => {
+  const prevStorage = globalThis.localStorage;
+  globalThis.localStorage = createMemoryStorage();
+  try {
+    const { appendCoachThread, clearCoachThread, loadCoachThread } = await import('../dashboard-journal-store.mjs');
+    const alice = 'thread-alice';
+    const bob = 'thread-bob';
+    for (let i = 1; i <= 10; i += 1) {
+      appendCoachThread(alice, 'JPN', { role: i % 2 ? 'user' : 'nara', text: `Pesan ${i}`, hasImage: i === 3 });
+    }
+    const jpn = loadCoachThread(alice, 'JPN');
+    assert.equal(jpn.length, 8);
+    assert.equal(jpn[0].text, 'Pesan 3');
+    assert.equal(jpn[0].hasImage, true);
+    assert.equal(jpn[7].text, 'Pesan 10');
+    assert.equal(loadCoachThread(alice, 'THA').length, 0);
+    assert.equal(loadCoachThread(bob, 'JPN').length, 0);
+    clearCoachThread(alice, 'JPN');
+    assert.equal(loadCoachThread(alice, 'JPN').length, 0);
+  } finally {
+    globalThis.localStorage = prevStorage;
+  }
+});

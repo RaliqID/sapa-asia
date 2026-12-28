@@ -222,3 +222,9 @@ export function bindCountryPicker({ coach, catalog, selectedId, onSelect, onEsca
     document.removeEventListener('keydown', escHandler);
   };
 }
+
+export function renderThreadHistoryHtml(historyItems) {
+  return historyItems.map(m => m.role === 'user'
+    ? `<div class="na-user-msg">${m.hasImage ? '<span class="na-msg-tag">Lampiran gambar</span>' : ''}${escapeHtml(m.text)}</div>`
+    : `<div class="na-prev-reply"><span class="na-reply-src">${escapeHtml(formatAdviceLabel(m.label))}</span><p>${escapeHtml(m.text)}</p></div>`).join('');
+}

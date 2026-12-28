@@ -20,6 +20,7 @@ const landingFiles = [
   'dashboard-language.css',
   'dashboard-expedition.css',
   'dashboard-journal-coach.css',
+  'dashboard-profile-drawer.css',
   'world.mjs',
   'auth.mjs',
   'auth-config.mjs',
@@ -29,12 +30,15 @@ const landingFiles = [
   'dashboard-navigation.mjs',
   'dashboard-prefs.mjs',
   'dashboard-profile-drawer.mjs',
+  'dashboard-profile-settings.mjs',
+  'avatar-upload.mjs',
   'dashboard-inspector-view.mjs',
   'dashboard-inspector.mjs',
   'dashboard-activity.mjs',
   'dashboard-country-starter.mjs',
   'dashboard-journal-view.mjs',
   'dashboard-journal-store.mjs',
+  'progress-backup.mjs',
   'dashboard-coach-media.mjs',
   'dashboard-coach-plan.mjs',
   'dashboard-learning.mjs',
@@ -56,6 +60,7 @@ const landingFiles = [
   'language-courses.mjs',
   'srs-deck.mjs',
   'passport-card.mjs',
+  'dashboard-expedition-views.mjs',
   'dashboard-expedition.mjs',
   'dashboard-tour.mjs',
   'explorer-onboarding.mjs',
@@ -94,6 +99,11 @@ const geoFiles = [
   'asia-admin0.geojson',
   'asia-context.geojson',
 ];
+
+const SKIP_DIST_MEDIA = new Set([
+  'nara.png',
+  'world-poster.png',
+]);
 
 async function copyIfExists(src, dest) {
   try {
@@ -162,7 +172,14 @@ async function copyStaticPagesAndAssets() {
   await copyIfExists(join(root, 'landing', 'favicon.ico'), join(dist, 'landing', 'favicon.ico'));
   await copyIfExists(join(root, 'landing', 'favicon.ico'), join(dist, 'favicon.ico'));
   for (const dir of landingDirs) {
-    await cp(join(root, 'landing', dir), join(dist, 'landing', dir), { recursive: true });
+    const srcDir = join(root, 'landing', dir);
+    const destDir = join(dist, 'landing', dir);
+    await cp(srcDir, destDir, {
+      recursive: true,
+      filter: dir === 'media'
+        ? src => !SKIP_DIST_MEDIA.has(src.split(/[\\/]/).pop())
+        : undefined,
+    });
   }
   for (const file of geoFiles) {
     await copyFile(join(root, 'assets', 'geo', file), join(dist, 'assets', 'geo', file));

@@ -1,6 +1,6 @@
 import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
 import { ASIA_FACTS } from './asia-facts.mjs';
-import { getCurrentUser, loadUserExpedition, saveUserExpedition, serverVerifySession } from './auth.mjs';
+import { getCurrentUser, isSafeAvatarUrl, loadUserExpedition, saveUserExpedition, serverVerifySession } from './auth.mjs';
 import { watchMobileDevice } from './mobile-guard.mjs';
 import { createLearningRooms } from './dashboard-learning.mjs';
 import { createDashboardActivity } from './dashboard-activity.mjs';
@@ -37,12 +37,23 @@ function syncIdentityChrome(dom, user, prefs) {
   const displayName = user.name || 'Penjelajah';
   const tone = AVATAR_TONES[prefs.avatarTone] || AVATAR_TONES.brass;
   const initial = displayName.trim().charAt(0).toUpperCase() || 'N';
+  const avatarUrl = isSafeAvatarUrl(user.avatar) ? user.avatar : '';
   for (const el of [dom.userName, dom.sidebarUserName]) if (el) el.textContent = displayName;
   for (const el of [dom.userAvatar, dom.sidebarUserAvatar]) {
     if (!el) continue;
-    el.textContent = initial;
     el.style.background = tone.bg;
     el.style.color = tone.ink;
+    if (avatarUrl) {
+      const img = document.createElement('img');
+      img.src = avatarUrl;
+      img.alt = '';
+      img.className = 'chrome-avatar-img';
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = () => { el.textContent = initial; };
+      el.replaceChildren(img);
+    } else {
+      el.textContent = initial;
+    }
   }
   return displayName;
 }

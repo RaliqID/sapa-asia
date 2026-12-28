@@ -135,6 +135,52 @@ export function saveSavedAdvice(userId, dayKey, entry) {
   return writeJson(key, map);
 }
 
+const COACH_THREAD_PREFIX = 'sapa-asia.coach-thread.v1.';
+const MAX_THREAD_MESSAGES = 8;
+
+export function loadCoachThread(userId, countryId) {
+  const cid = /^[A-Z]{3}$/.test(countryId || '') ? countryId : 'IDN';
+  const map = readJson(COACH_THREAD_PREFIX + (userId || 'guest'), {});
+  const list = Array.isArray(map[cid]) ? map[cid] : [];
+  return list
+    .filter(m => m && (m.role === 'user' || m.role === 'nara') && typeof m.text === 'string' && m.text.trim())
+    .slice(-MAX_THREAD_MESSAGES)
+    .map(m => ({
+      role: m.role,
+      text: m.text.slice(0, 1800),
+      label: typeof m.label === 'string' ? m.label.slice(0, 60) : '',
+      hasImage: Boolean(m.hasImage),
+    }));
+}
+
+export function appendCoachThread(userId, countryId, message) {
+  const cid = /^[A-Z]{3}$/.test(countryId || '') ? countryId : 'IDN';
+  const key = COACH_THREAD_PREFIX + (userId || 'guest');
+  const map = { ...readJson(key, {}) };
+  const text = String(message?.text || '').trim().slice(0, 1800);
+  if (!text) return loadCoachThread(userId, cid);
+  const next = [
+    ...loadCoachThread(userId, cid),
+    {
+      role: message.role === 'user' ? 'user' : 'nara',
+      text,
+      label: String(message.label || '').slice(0, 60),
+      hasImage: Boolean(message.hasImage),
+    },
+  ].slice(-MAX_THREAD_MESSAGES);
+  map[cid] = next;
+  writeJson(key, map);
+  return next;
+}
+
+export function clearCoachThread(userId, countryId) {
+  const cid = /^[A-Z]{3}$/.test(countryId || '') ? countryId : 'IDN';
+  const key = COACH_THREAD_PREFIX + (userId || 'guest');
+  const map = { ...readJson(key, {}) };
+  delete map[cid];
+  return writeJson(key, map);
+}
+
 export function computeHeatLevel(count) {
   if (count <= 0) return 0;
   if (count === 1) return 1;

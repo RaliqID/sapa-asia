@@ -519,19 +519,47 @@ export function saveUserExpedition(userId, state) {
   writeStorage(storageKey, state);
 }
 
-export function updateCurrentUserProfile({ name } = {}) {
+export function isSafeAvatarUrl(raw) {
+  if (typeof raw !== 'string' || !raw.trim()) return false;
+  const val = raw.trim();
+  if (/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(val) && val.length <= 160_000) return true;
+  try {
+    const parsed = new URL(val);
+    return parsed.protocol === 'https:' && /(?:^|\.)googleusercontent\.com$/i.test(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
+export async function serverUpdateProfile(payload = {}) {
+  const res = await postAuthJson('/api/auth/profile', payload);
+  if (res.ok && res.data?.user) {
+    return { ...res, user: syncLocalSessionFromServer(res.data.user) };
+  }
+  return res;
+}
+
+export function updateCurrentUserProfile({ name, avatar } = {}) {
   const current = getCurrentUser();
   if (!current) return { ok: false, error: 'Sesi akun tidak ditemukan.' };
-  const cleanName = String(name ?? '').trim();
-  if (cleanName.length < 2) {
-    return { ok: false, error: 'Nama panggilan minimal 2 karakter.' };
+  const updated = { ...current };
+  if (name !== undefined) {
+    const cleanName = String(name ?? '').trim();
+    if (cleanName.length < 2 || cleanName.length > 40) {
+      return { ok: false, error: 'Nama panggilan harus 2 sampai 40 karakter.' };
+    }
+    updated.name = cleanName;
   }
-  const updated = { ...current, name: cleanName };
+  if (avatar !== undefined) {
+    if (avatar === '') updated.avatar = '';
+    else if (isSafeAvatarUrl(avatar)) updated.avatar = avatar;
+    else return { ok: false, error: 'Format foto profil tidak valid.' };
+  }
   writeStorage(SESSION_KEY, updated);
   const users = readStorage(USERS_KEY, []);
   const idx = users.findIndex(u => u.id === current.id || u.email === current.email);
   if (idx >= 0) {
-    users[idx] = { ...users[idx], name: cleanName };
+    users[idx] = { ...users[idx], name: updated.name, avatar: updated.avatar || '' };
     writeStorage(USERS_KEY, users);
   }
   return { ok: true, user: updated };

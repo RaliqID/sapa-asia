@@ -319,7 +319,7 @@ function paintLeftPage(ctx, w, h, theme) {
   ctx.font = '600 20px "DM Sans", sans-serif';
   ctx.fillText(
     theme.mode === 'language-lobby'
-      ? '3 bahasa aktif · 48 sapaan Asia'
+      ? '12 bahasa aktif · 48 sapaan Asia'
       : `${theme.visitedCount || 0} dijelajahi · ${theme.conqueredCount || 0} ditaklukkan`,
     pad,
     190,

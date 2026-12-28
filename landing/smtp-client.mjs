@@ -47,6 +47,12 @@ async function sendSmtpCommand(socket, command, expectedCodes) {
   return reply;
 }
 
+export function normalizeSmtpPass(host, pass) {
+  return /gmail\.com$/i.test(String(host || 'smtp.gmail.com'))
+    ? String(pass ?? '').replace(/\s+/g, '')
+    : String(pass ?? '');
+}
+
 export async function sendViaSmtp({ host, port = 465, user, pass, from, to, subject, text }) {
   const safeTo = sanitizeHeader(to);
   const safeFrom = sanitizeHeader(from || user);
@@ -71,9 +77,7 @@ export async function sendViaSmtp({ host, port = 465, user, pass, from, to, subj
     rejectUnauthorized: true,
   });
 
-  const cleanPass = /gmail\.com$/i.test(String(host || 'smtp.gmail.com'))
-    ? String(pass ?? '').replace(/\s+/g, '')
-    : String(pass ?? '');
+  const cleanPass = normalizeSmtpPass(host, pass);
 
   try {
     await new Promise((resolve, reject) => {
