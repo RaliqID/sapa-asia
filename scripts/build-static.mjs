@@ -35,6 +35,8 @@ const landingFiles = [
   'dashboard-country-starter.mjs',
   'dashboard-journal-view.mjs',
   'dashboard-journal-store.mjs',
+  'dashboard-coach-media.mjs',
+  'dashboard-coach-plan.mjs',
   'dashboard-learning.mjs',
   'dashboard-basics.mjs',
   'dashboard-quest.mjs',
