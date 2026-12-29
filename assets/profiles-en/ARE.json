@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "ARE",
+  "summary": "In the heart of Al Ain City, shaded paths beneath over a hundred thousand date palms cross still-functioning aflaj gravity water channels. Learn about this UNESCO water-sharing system and Arabic phrases.",
+  "identity": {
+    "capital": {
+      "value": "Abu Dhabi",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "UAE Dirham",
+      "code": "AED",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Arabic",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 54.547256,
+      "lat": 23.466285,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Al Ain Oasis",
+    "coordinates": [
+      55.7669667,
+      24.2174278
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1343/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Abu Dhabi",
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah UEA (u.ae)",
+      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet",
+      "sourceQuote": "Capital of the United Arab Emirates: Abu Dhabi."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Arabic",
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah UEA (u.ae)",
+      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet",
+      "sourceQuote": "Official language: Arabic."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "UAE Dirham (AED)",
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah UEA (u.ae)",
+      "sourceUrl": "https://u.ae/en/about-the-uae/fact-sheet",
+      "sourceQuote": "Currency: UAE Dirham (AED)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World heritage",
+      "value": "Al Ain Cultural Sites (Hafit, Hili, Bidaa Bint Saud & Oases), UNESCO 2011",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1343/",
+      "sourceQuote": "Cultural Sites of Al Ain were inscribed on the World Heritage List in 2011."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "11.51 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ae",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 11,513,149 total population for United Arab Emirates."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "71,020 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ae",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 71,020 sq. km land area for United Arab Emirates."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Follow the path beneath the palms",
+      "body": "Different from the skyline shadows of the coastal glass towers of Abu Dhabi and Dubai, Al Ain City at the foot of the Hajar Mountains reveals the roots of oasis life in the UAE that have survived for thousands of years. Al Ain Oasis stretches across about 1,200 hectares right in the heart of the city, shaded by more than one hundred forty thousand date palm trees of dozens of local varieties along with mango, citrus, and fig orchards.\n\nStepping along the shaded footpaths bordered by low mud-brick walls, the hot desert air instantly drops dramatically to become cool and calm. At the edge of the oasis also stands the late 19th-century Al Jahili Fort, which was originally built to protect date farmers and their water sources.\n\nIn 2011, UNESCO inscribed the Al Ain Cultural Sites—including the oasis, Hafit tombs, and Hili archaeological park—as the first World Heritage Site in the United Arab Emirates.",
+      "sourceId": "s4",
+      "sourceName": "Experience Abu Dhabi",
+      "sourceUrl": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/free-things-to-do-al-ain",
+      "sourceQuote": "Al Ain Oasis covers 1,200 hectares of shaded pathways winding beneath more than 147,000 date palms as part of the UNESCO World Heritage site."
+    },
+    {
+      "id": "budaya",
+      "title": "Sharing water in the gardens",
+      "body": "The secret to the greenery of Al Ain Oasis in the middle of a desert climate lies in a network of narrow winding channels between palm trunks called falaj (plural: aflaj). In 2020, UNESCO inscribed the traditional irrigation system Al-Aflaj in the United Arab Emirates as Intangible Cultural Heritage of Humanity not only for its civil engineering, but also for the oral knowledge and social justice behind it.\n\nUnderground channels and open ditches of aflaj carry fresh water from foothill springs naturally using gravity without electric pumps. Each plot of date garden has a small sluice gate opened and closed in rotation according to a time-sharing schedule—formerly measured using midday sun shadows and star positions at night.\n\nCommunity officers trusted by farmers maintain the channels together so that every family receives a fair water right throughout the season.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
+      "sourceUrl": "https://ich.unesco.org/en/RL/al-aflaj-traditional-irrigation-network-system-in-the-uae-oral-traditions-knowledge-and-skills-of-construction-maintenance-and-equitable-water-distribution-01577",
+      "sourceQuote": "Al-Aflaj channels underground mountain spring water by gravity and relies on community rules for fair, time-measured distribution among farms."
+    },
+    {
+      "id": "frasa",
+      "title": "Thanking after being helped",
+      "body": "Although urban society in Abu Dhabi and Dubai is very cosmopolitan with many languages, saying polite vocabulary in the official Arabic of the UAE always radiates sincere respect to local citizens (Emiratis). UC Davis's Arabic Without Walls guide places the word “Shukran” (شكرًا) as the most basic expression of thanks after an oasis guard shows the falaj sluice gate or Al Jahili Fort staff explain historical photo archives.\n\nWhen opening a conversation with officers or keepers of Al Ain date stalls, first greet with “As-salāmu ʿalaykum” or “Marhaba” (مرحبا). In the Emirati Gulf dialect, you also often hear the warm greeting “Hala!” (hello/welcome).\n\nIf you need to ask directions to Al Jahili Fort or the price of fresh dates, open with “Law samaḥt” (excuse me) then continue “Bikam hādhā?” (بكم هذا؟, how much is this?).",
+      "sourceId": "s5",
+      "sourceName": "UC Davis · Arabic Without Walls",
+      "sourceUrl": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
+      "sourceQuote": "شكرًا (Shukran) means Thank you in Arabic, paired warmly with greetings like As-salāmu ʿalaykum and Marhaba.",
+      "phrase": {
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Thank you",
+        "useWhen": "Giving thanks after being shown the oasis path or having the falaj channels explained.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/ARE/al-ain-irrigation.webp",
+      "author": "Okhtyartist",
+      "license": "CC BY-SA 4.0",
+      "caption": "Date palms in Al Ain Oasis",
+      "alt": "A cluster of date palms and water between garden plots in Al Ain Oasis",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Date_palm_tree_irrigation.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 900,
+      "modification": "Derivative file resized and converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/ARE/al-ain-palm.webp",
+      "author": "traveljunction",
+      "license": "CC BY-SA 2.0",
+      "caption": "Date garden path in Al Ain Oasis",
+      "alt": "Vehicles on a narrow path with garden walls and palm fronds on both sides",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Date_farm_in_the_Al_Ain_Oasis,_United_Arab_Emirates_(16428891009).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 1200,
+      "height": 803,
+      "modification": "Derivative file resized and converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/ARE/al-ain-falaj.webp",
+      "author": "Sarkar.abhik",
+      "license": "CC BY-SA 4.0",
+      "caption": "Falaj channel in Al Ain Oasis",
+      "alt": "Straight irrigation channel between palms and grass",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Falaj_irrigation_system_at_Al_Ain_Oasis.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 2134,
+      "modification": "Derivative file resized and converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/ARE/al-ain-fort.webp",
+      "author": "Kaulike2b",
+      "license": "CC BY-SA 4.0",
+      "caption": "Al Jahili Fort, Al Ain",
+      "alt": "Earthen-colored tower of Al Jahili Fort behind trees",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Jahili_Fort_20180228_123016_HDR.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "OMN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "QAT",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Official Portal of the UAE Government (u.ae) — Fact Sheet",
+      "url": "https://u.ae/en/about-the-uae/fact-sheet",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Cultural Sites of Al Ain",
+      "url": "https://whc.unesco.org/en/list/1343/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Al-Aflaj Traditional Irrigation System in the UAE",
+      "url": "https://ich.unesco.org/en/RL/al-aflaj-traditional-irrigation-network-system-in-the-uae-oral-traditions-knowledge-and-skills-of-construction-maintenance-and-equitable-water-distribution-01577",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Experience Abu Dhabi — Al Ain Oasis",
+      "url": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/free-things-to-do-al-ain",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UC Davis Arabic Without Walls — Unit 3 Flashcards",
+      "url": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/ae",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

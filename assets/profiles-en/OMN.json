@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "OMN",
+  "summary": "In the midst of an inland Omani date-palm oasis, Bahla Fort rises from a stone base to earthen-brick towers. Discover the tradition of Bahla's pottery workshops and the warm greeting Marhaba.",
+  "identity": {
+    "capital": {
+      "value": "Muscat",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Omani Rial",
+      "code": "OMR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Arabic",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 57.336553,
+      "lat": 22.120427,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Bahla Fort",
+    "coordinates": [
+      57.3011111,
+      22.9641694
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/0433/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Muscat",
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Oman",
+      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/",
+      "sourceQuote": "Capital city of Oman: Muscat."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Arabic",
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Oman",
+      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/",
+      "sourceQuote": "Official language: Arabic."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Omani Rial (OMR)",
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Oman",
+      "sourceUrl": "https://www.fm.gov.om/en/about-oman/state/key-facts/",
+      "sourceQuote": "Currency: Omani Rial (OMR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Bahla Fort, inscribed by UNESCO in 1987",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/433/",
+      "sourceQuote": "Bahla Fort was inscribed on the UNESCO World Heritage List in 1987."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "5.49 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/om",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 5,494,691 total population for Oman."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "309,500 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/om",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 309,500 sq. km land area for Oman."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From stone base to earthen towers",
+      "body": "At the foot of the Al Hajar Mountains in inland Oman, Bahla Fort rises in golden hues amid a green expanse of date-palm groves and old clay settlements. Inscribed by UNESCO as a World Heritage Site in 1987, this colossal fort is the most outstanding example of oasis defensive architecture on the Arabian Peninsula.\n\nUNESCO traces the prosperity of the Bahla oasis to the Banu Nebhan dynasty between the 12th and 15th centuries, when Bahla served as the regional capital and a center for the trade in frankincense and agricultural produce. The fort's structure combines sturdy mountain-rock foundations with high walls and towers of sun-dried mudbrick mixed with straw.\n\nFrom the fort's upper courtyard, visitors can view the oasis's encircling wall network stretching more than ten kilometers, the remains of a traditional market, and the aflaj water channels that have sustained Bahla's date gardens for centuries.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/433/",
+      "sourceQuote": "Bahla Fort rises on stone foundations with unbaked mudbrick walls and towers overlooking the historic oasis of Banu Nebhan."
+    },
+    {
+      "id": "budaya",
+      "title": "Pottery from Bahla's workshops",
+      "body": "Just outside the thick walls of Bahla Fort, the local clay that once shaped its defensive towers also sustains one of the oldest pottery craft centers in the Sultanate of Oman. Visit Oman notes that Bahla's pottery art has been interwoven with the town's history, and to this day artisans still turn pottery wheels in family workshops.\n\nFine clay from the surrounding valleys is sifted, trodden until pliable, then shaped by hand into a variety of household vessels: from drinking-water cooling jugs (jahlah) whose natural porosity keeps water cool in desert weather, to frankincense burners (majmar), to large date-storage jars.\n\nUnder the shade of palm fronds, the pottery dries in the intense Omani sun and is then fired in traditional kilns. Observing Bahla's pottery workshops offers direct insight into the local material wisdom of inland Omani communities.",
+      "sourceId": "s3",
+      "sourceName": "Visit Oman",
+      "sourceUrl": "https://visitoman.om/en/destination/bahla-6/bahla",
+      "sourceQuote": "Bahla is Oman's historic pottery center where artisans continue shaping local clay into water jars and traditional vessels."
+    },
+    {
+      "id": "frasa",
+      "title": "Open a conversation at the market",
+      "body": "The Sultanate of Oman is renowned throughout Western Asia for the gentleness of its speech and the unhurried warmth of its people. When entering Bahla Market or greeting pottery artisans in their clay workshops, begin the conversation with the warm greeting “Marhaba” (مرحبا, hello) or the respectful formal greeting “As-salāmu ʿalaykum”.\n\nIn Oman, people often take a few seconds to inquire kindly after one another (“Kaifa ḥāluk?”) before discussing shopping or directions. After the host serves Omani coffee scented with cardamom and rosewater (kahwa) with sweet dates, express thanks with “Shukran” (شكرًا) or “Shukran jazīlan”.\n\nIf you wish to ask permission to inquire about the fort's location or ask the price of pottery jugs and frankincense (luban), use the polite opener “Law samaḥt” (excuse me) and then continue with “Bikam hādhā?” (بكم هذا؟, how much is this?).",
+      "sourceId": "s4",
+      "sourceName": "Oman Business Guide, Switzerland Global Enterprise",
+      "sourceUrl": "https://www.s-ge.com/en/downloads/11677/2025_E_x_x_Website_GatedContent_Text_CT9_EN-Oman-business-guide.pdf#page=8",
+      "sourceQuote": "مرحبا (Marhaba) is a warm Arabic greeting used to open polite conversation in Omani markets and workplaces.",
+      "phrase": {
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Hello",
+        "useWhen": "Opening a warm conversation at Bahla Market or a pottery workshop.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/OMN/bahla-town.webp",
+      "author": "Christoph Strässler",
+      "license": "CC BY-SA 2.0",
+      "caption": "Bahla Oasis and the hills behind it",
+      "alt": "Settlement and fort amid Bahla's palms with mountains in the background",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Bahla.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Derivative file converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/OMN/bahla-fort.webp",
+      "author": "Fabio Achilli",
+      "license": "CC BY 2.0",
+      "caption": "Walls and towers of Bahla Fort",
+      "alt": "Earthen-colored fort tower, stone walls and Omani flag in the courtyard",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahla_Fort_-_Oman.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 506,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/OMN/bahla-pottery.webp",
+      "author": "Bernhard Dunst",
+      "license": "CC BY-SA 4.0",
+      "caption": "Pottery in Bahla, February 2001",
+      "alt": "Large clay vessel in front of a workshop building and Bahla palms",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dunst_Oman_scan0509.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 626,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/OMN/bahla-oasis.webp",
+      "author": "Matthew Smith (mms2712)",
+      "license": "CC BY 2.0",
+      "caption": "View from Bahla Fort",
+      "alt": "Earthen building on a slope with palm groves and a settlement in the distance",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_view_from_Bahla_Fort_1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 576,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "ARE",
+      "sourceId": "sun"
+    },
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "YEM",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Foreign Ministry of Oman — State Key Facts",
+      "url": "https://www.fm.gov.om/en/about-oman/state/key-facts/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Bahla Fort",
+      "url": "https://whc.unesco.org/en/list/433/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Visit Oman — Bahla Heritage & Pottery",
+      "url": "https://visitoman.om/en/destination/bahla-6/bahla",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Switzerland Global Enterprise — Oman Business Guide",
+      "url": "https://www.s-ge.com/en/downloads/11677/2025_E_x_x_Website_GatedContent_Text_CT9_EN-Oman-business-guide.pdf#page=8",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Oman",
+      "url": "https://data.un.org/legacy/en/iso/om.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/om",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

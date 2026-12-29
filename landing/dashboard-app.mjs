@@ -28,7 +28,9 @@ import {
   AVATAR_TONES, ensureProgressEntry, firstUnfinishedStage,
   loadExtras, loadUserPrefs, normalizeProgress, saveExtras, saveUserPrefs, speakPhrase,
 } from './dashboard-prefs.mjs';
-import { preloadAudioManifest } from './audio-player.mjs';
+import { preloadAudioManifest, setAudioActivityListener } from './audio-player.mjs';
+import { soundEngine } from './sound-engine.mjs';
+import { initI18n } from './i18n.mjs';
 import { createProfileDrawer } from './dashboard-profile-drawer.mjs';
 import { createInspectorController } from './dashboard-inspector.mjs';
 import {
@@ -435,6 +437,7 @@ function createDashboardSubsystems(ctx) {
     onNavigateAtlas: () => setView('atlas', { focus: true }),
     onOpenCountryInAtlas: id => { setView('atlas', { focus: false }); void selectMapCountry(id); },
     onOpenBasics: id => setView('basics', { mapId: id, focus: true }),
+    onOpenQuest: id => openQuestCountry(id),
     onAskNara,
     onStartTour: () => naraTour?.startDeskTour({ force: true }),
     onStatsChange: renderTopStats,
@@ -807,6 +810,75 @@ function bootDashboard() {
   const applyTheme = (theme, opts) => applyDashboardThemeDom(prefs, theme, persistPrefs, opts);
   applyTheme(prefs.theme || 'light', { persist: false });
   setHolidayThemeEnabled(true);
+  initI18n();
+  soundEngine.configure(prefs);
+  setAudioActivityListener(active => soundEngine.setDucking(active));
+  const audioToggleBtn = document.getElementById('topbar-audio-btn');
+  if (audioToggleBtn) {
+    const syncAudioBtn = snap => {
+      audioToggleBtn.setAttribute('aria-pressed', snap.bgmEnabled ? 'true' : 'false');
+      audioToggleBtn.setAttribute('aria-label', snap.bgmEnabled ? 'Matikan musik latar ekspedisi' : 'Nyalakan musik latar ekspedisi');
+      audioToggleBtn.title = snap.bgmEnabled
+        ? `Musik aktif: ${snap.trackLabel || 'Standby'} (klik untuk mematikan)`
+        : 'Nyalakan musik latar (auto-pelan saat audio sapaan diputar)';
+    };
+    soundEngine.onChange(syncAudioBtn);
+    audioToggleBtn.addEventListener('click', () => {
+      prefs.bgmEnabled = !prefs.bgmEnabled;
+      soundEngine.configure({ bgmEnabled: prefs.bgmEnabled, bgmVolume: prefs.bgmVolume });
+      soundEngine.setBgmEnabled(prefs.bgmEnabled, { fromGesture: true });
+      if (prefs.bgmEnabled) soundEngine.playSfx('chimeSoft');
+      persistPrefs();
+    });
+  }
+  const domainSfxSelector = [
+    '[data-speak-text]', '[data-listen-opt]', '[data-dialogue-choice]', '[data-add-tile]',
+    '[data-remove-tile]', '[data-srs-rate]', '[data-srs-quiz-opt]', '[data-sky-mood]',
+    '[data-qt-opt]', '[data-qt-judge]', '[data-qt-geo-opt]', '[data-qt-press-stamp]',
+    '[data-pref-sfx]', '[data-pref-bgm]', '#rb-srs-reveal', '#rb-srs-unflip',
+    '#rb-build-check', '#rb-download-cert', '#rb-go-summary', '#pref-test-audio',
+    '#pref-test-sfx', '#topbar-audio-btn',
+  ].join(',');
+  document.addEventListener('click', event => {
+    const btn = event.target.closest('button, a.nav-link, [role="tab"], [data-nav-view]');
+    if (!btn || btn.disabled || btn.closest('#tab-minigame')) return;
+    if (btn.matches(domainSfxSelector)) return;
+    soundEngine.playSfx('click');
+  }, { passive: true });
+
+  const shortcutsDialog = document.getElementById('shortcuts-dialog');
+  const openShortcuts = () => {
+    if (!shortcutsDialog) return;
+    if (dom.workspaceMenu?.open) dom.workspaceMenu.close();
+    if (!shortcutsDialog.open) shortcutsDialog.showModal();
+  };
+  document.getElementById('open-shortcuts-btn')?.addEventListener('click', openShortcuts);
+  document.getElementById('shortcuts-dialog-close')?.addEventListener('click', () => shortcutsDialog?.close());
+  shortcutsDialog?.addEventListener('click', event => {
+    if (event.target === shortcutsDialog) shortcutsDialog.close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const tag = event.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target?.isContentEditable) return;
+    if (event.key === '?') {
+      event.preventDefault();
+      if (shortcutsDialog?.open) shortcutsDialog.close();
+      else openShortcuts();
+      return;
+    }
+    if (/^[1-5]$/.test(event.key) && !shortcutsDialog?.open && !dom.workspaceMenu?.open
+      && dom.profileDrawer?.hidden !== false
+      && !document.querySelector('.rb-option-card:not(:disabled), .qt-play-card, .rb-srs-stage, .driver-popover')) {
+      const stageViews = ['atlas', 'desk', 'quest', 'minigame', 'expedition'];
+      const targetView = stageViews[Number(event.key) - 1];
+      const stageBtn = document.querySelector(`.topbar-stage-rail [data-nav-view="${targetView}"]`);
+      if (stageBtn) {
+        event.preventDefault();
+        stageBtn.click();
+      }
+    }
+  });
   const speak = (text, lang, btn = null, rateOverride = null) => speakPhrase(text, lang, btn, rateOverride ?? prefs.audioRate);
   void preloadAudioManifest();
   const currentCountry = () => expeditionCountriesById.get(state.countryId) || expeditionCountries[0];
@@ -825,7 +897,10 @@ function bootDashboard() {
       getQuestBonusXp, getLanguageTopicXp, getMinigameBonusXp, getMinigameSummary, userId: currentUser.id,
     });
     if (prog) {
-      if (checkAndStoreLevelUp(currentUser.id, prog.level).leveledUp) syncBridge.showLevelUpToast(prog);
+      if (checkAndStoreLevelUp(currentUser.id, prog.level).leveledUp) {
+        soundEngine.playSfx('levelUp');
+        syncBridge.showLevelUpToast(prog);
+      }
       syncBridge.scheduleProgressSync(prog);
     }
   };

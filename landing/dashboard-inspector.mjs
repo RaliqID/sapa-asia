@@ -1,3 +1,4 @@
+import { onLocaleChange, profileDataBase } from './i18n.mjs';
 import {
   buildExpeditionFromDossier,
   expeditionCountries,
@@ -297,9 +298,16 @@ export function createInspectorController(deps) {
   const dossierCache = new Map();
   const pfUi = { tab: 'tempat', quiz: {}, sheet: 'half', token: 0, countryId: null, returnFocus: null, phrase: null, phraseIdx: 0, phrases: [] };
 
-  const getCountryCard = makeJsonFetcher(state.cardCache, pendingCards, id => `/landing/profile/data/${id}.json`);
-  const getCountryBasics = makeJsonFetcher(basicsCache, pendingBasics, id => `/landing/profile/basics/${id}.json`);
-  const getCountryDossier = makeJsonFetcher(dossierCache, pendingDossiers, id => `/landing/profile/dossier/${id}.json`);
+  const getCountryCard = makeJsonFetcher(state.cardCache, pendingCards, id => `${profileDataBase()}/data/${id}.json`);
+  const getCountryBasics = makeJsonFetcher(basicsCache, pendingBasics, id => `${profileDataBase()}/basics/${id}.json`);
+  const getCountryDossier = makeJsonFetcher(dossierCache, pendingDossiers, id => `${profileDataBase()}/dossier/${id}.json`);
+
+  onLocaleChange(() => {
+    state.cardCache.clear();
+    basicsCache.clear();
+    dossierCache.clear();
+    if (state.selectedMapId) void renderAtlasInspector();
+  });
 
   async function ensureExpeditionForCountry(countryId) {
     if (!countryId) return expeditionCountries[0];

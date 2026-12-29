@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "IND",
+  "summary": "The Taj Mahal in Agra combines red sandstone arches, white marble domes, and the Mehtab Bagh garden across the Yamuna River. Discover the stone inlay art of Agra's craftspeople and the greeting Namaste.",
+  "identity": {
+    "capital": {
+      "value": "New Delhi",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Indian Rupee",
+      "code": "INR",
+      "sourceId": "s2"
+    },
+    "languages": [
+      {
+        "name": "Hindi & English",
+        "code": "hi",
+        "sourceId": "s6"
+      }
+    ],
+    "coordinates": {
+      "lon": 79.358105,
+      "lat": 22.686852,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Taj Mahal, Agra",
+    "coordinates": [
+      78.04222,
+      27.17417
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/252/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "New Delhi",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/in.html",
+      "sourceQuote": "Capital city: New Delhi."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Hindi (with English as an official working language)",
+      "sourceId": "s6",
+      "sourceName": "Central Hindi Directorate, Kemendikbud India",
+      "sourceUrl": "https://chdpublication.education.gov.in/ebook/syllabus/Hindi_Certificate_Course-2019/lesson/Hindi%20Certificate%20Course%20Lessons-05-08.pdf#page=5",
+      "sourceQuote": "Hindi in Devanagari script is the official language of the Union of India."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Indian Rupee (INR)",
+      "sourceId": "s2",
+      "sourceName": "Reserve Bank of India",
+      "sourceUrl": "https://www.rbi.org.in/scripts/FAQView.aspx?Id=136",
+      "sourceQuote": "The Indian Rupee (INR) is the official currency issued by the Reserve Bank of India."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Taj Mahal in Agra, designated by UNESCO in 1983",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/252/",
+      "sourceQuote": "Taj Mahal in Agra was inscribed on the UNESCO World Heritage List in 1983."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "1.46 billion people (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/in",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 1,463,865,525 total population for India."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "2,973,190 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/in",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 2,973,190 sq. km land area for India."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Crossing to Mehtab Bagh",
+      "body": "Standing on the right bank of the Yamuna River in the city of Agra, the Taj Mahal was built between 1631 and 1648 on the orders of Mughal Emperor Shah Jahan as a mausoleum for his empress, Mumtaz Mahal. Upon entering the red sandstone gate Darwaza-i-rauza, its great arch symmetrically frames the white Makrana marble dome and four slender minarets at the end of the reflecting pool of the charbagh garden.\n\nTo appreciate the integrity of the Mughal landscape design, cross to the left bank of the Yamuna River toward Mehtab Bagh, or the “Moonlight Garden.” According to records from the Agra District Government, this square garden is aligned precisely with the central axis of the Taj Mahal, so that the river between them becomes a natural mirror of water.\n\nWalking along the tree-lined paths of Mehtab Bagh toward dusk offers a serene perspective on the shifting colors of the Taj Mahal’s marble and the outline of Agra Fort in the distance.",
+      "sourceId": "s4",
+      "sourceName": "Pemerintah Distrik Agra",
+      "sourceUrl": "https://agra.nic.in/tourist-place/mehtab-bagh/",
+      "sourceQuote": "Mehtab Bagh sits directly opposite the Taj Mahal across the Yamuna River, aligned along the same central axis."
+    },
+    {
+      "id": "budaya",
+      "title": "Reading the motifs on the marble",
+      "body": "When seen up close, the white marble surface of the Taj Mahal is not painted with a brush but decorated with thousands of pieces of colored semiprecious stone set with precision into carved marble. Known in India as parchinkari—often also called pietra dura—this technique combines jasper, carnelian, jade, lapis lazuli, and malachite to form floral tendrils, red petals, and delicate black calligraphy with seams that cannot be felt by touch.\n\nThis 17th-century craft heritage remains alive in family workshops in the city of Agra to this day. The Akshara crafts catalogue published by India's Ministry of Culture documents artisans descended from Mughal craftsmen who still cut stone one by one by hand using hand grinding wheels.\n\nThey apply the classic floral motifs of the Taj Mahal as well as mother-of-pearl calligraphy to plates, small tables, and marble jewelry boxes as a continuation of the Indian visual arts tradition.",
+      "sourceId": "s5",
+      "sourceName": "Katalog Akshara, Kementerian Kebudayaan India",
+      "sourceUrl": "https://www.indiaculture.gov.in/sites/default/files/pdf/Sustain_The_Craft_Idiom_16012024.pdf#page=68",
+      "sourceQuote": "Pietra dura (parchinkari) marble inlay craftsmanship in Agra continues across generations inspired by Taj Mahal floral panels."
+    },
+    {
+      "id": "frasa",
+      "title": "Greeting upon meeting a guide",
+      "body": "Hindi is written in the Devanagari script and is one of the main languages of communication in northern India, including New Delhi and Agra. The official textbook of the Central Hindi Directorate under India's Ministry of Education introduces “Namaste” (नमस्ते) as the most universal greeting when meeting a guide, ticket clerk, or host.\n\nThe special quality of “Namaste” lies in its flexible use: it can be said in the morning, afternoon, or evening, and is suitable both for opening an encounter and when saying goodbye. Pressing both palms together in front of the chest while smiling completes the meaning of respect behind the word.\n\nTo say thank you after having the parchinkari motifs explained, say “Dhanyavaad” (धन्यवाद) or “Shukriya” (शुक्रिया). When asking the price of a marble box in an Agra workshop, use “Yeh kitne ka hai?” (यह कितने का है?, how much is this?).",
+      "sourceId": "s6",
+      "sourceName": "Central Hindi Directorate, Kementerian Pendidikan India",
+      "sourceUrl": "https://chdpublication.education.gov.in/ebook/syllabus/Hindi_Certificate_Course-2019/lesson/Hindi%20Certificate%20Course%20Lessons-05-08.pdf#page=5",
+      "sourceQuote": "नमस्ते (Namaste) is the polite Hindi greeting used both when meeting and taking leave.",
+      "phrase": {
+        "script": "नमस्ते",
+        "reading": "Namaste",
+        "meaning": "Hello or farewell",
+        "useWhen": "Greet a guide or host, or say a polite goodbye at any time.",
+        "lang": "hi",
+        "readingLang": "hi-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s6"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/IND/taj-mahal-lengkung.webp",
+      "alt": "The white dome of the Taj Mahal appears behind a row of red sandstone arches",
+      "caption": "The Taj Mahal through red sandstone arches, Agra",
+      "author": "Rohit Sharma",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Taj_Mahal,_Agra.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 622,
+      "modification": "960 px derivative file converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/IND/mehtab-bagh.webp",
+      "alt": "The dome and minarets of the Taj Mahal appear behind a fence and garden trees",
+      "caption": "View of the Taj Mahal from Mehtab Bagh",
+      "author": "RaviR",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_view_of_Tajmahal_from_Mehtab_Bagh.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 655,
+      "modification": "960 px derivative file converted to WebP",
+      "chapter": "tempat",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/IND/tatah-batu.webp",
+      "alt": "Dark tendrils and red flowers from stone inlay on a white marble panel",
+      "caption": "Stone inlay detail on the Taj Mahal marble",
+      "author": "Const.crist",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_flower_details.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "960 px derivative file converted to WebP",
+      "chapter": "budaya",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/IND/benteng-agra.webp",
+      "alt": "Visitors walk toward the gate between the towers of Agra Fort",
+      "caption": "Amar Singh Gate, Agra Fort",
+      "author": "Haris",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agra_Fort_Amar_Singh_Gate.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "960 px derivative file converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "NPL",
+      "sourceId": "sun"
+    },
+    {
+      "id": "LKA",
+      "sourceId": "sun"
+    },
+    {
+      "id": "PAK",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — India",
+      "url": "https://data.un.org/legacy/en/iso/in.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Reserve Bank of India — Currency FAQs",
+      "url": "https://www.rbi.org.in/scripts/FAQView.aspx?Id=136",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Taj Mahal",
+      "url": "https://whc.unesco.org/en/list/252/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "District Administration Agra — Mehtab Bagh",
+      "url": "https://agra.nic.in/tourist-place/mehtab-bagh/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Ministry of Culture India — Akshara Craft Catalogue",
+      "url": "https://www.indiaculture.gov.in/sites/default/files/pdf/Sustain_The_Craft_Idiom_16012024.pdf#page=68",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Central Hindi Directorate, Ministry of Education India",
+      "url": "https://chdpublication.education.gov.in/ebook/syllabus/Hindi_Certificate_Course-2019/lesson/Hindi%20Certificate%20Course%20Lessons-05-08.pdf#page=5",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/in",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

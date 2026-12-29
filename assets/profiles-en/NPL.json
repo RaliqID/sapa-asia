@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "NPL",
+  "summary": "The Durbar Square in Kathmandu brings together the Hanuman Dhoka palace, tiered-roof temples, and the wood carvings of Kumari Ghar. Get to know the Newar community's Indra Jatra festival and the Namaste greeting.",
+  "identity": {
+    "capital": {
+      "value": "Kathmandu",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Nepalese rupee",
+      "code": "NPR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Nepali language",
+        "code": "ne",
+        "sourceId": "s5"
+      }
+    ],
+    "coordinates": {
+      "lon": 83.639914,
+      "lat": 28.297925,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Hanuman Dhoka Durbar Square, Kathmandu",
+    "coordinates": [
+      85.3083333333,
+      27.7038888889
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/121/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Kathmandu",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/np.html",
+      "sourceQuote": "Capital city: Kathmandu."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Nepali",
+      "sourceId": "s5",
+      "sourceName": "Nepal Tourism Board",
+      "sourceUrl": "https://trade.ntb.gov.np/travel-essentials/cultural-etiquette/",
+      "sourceQuote": "Nepali is the national official language of Nepal."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Nepalese rupee (NPR)",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/np.html",
+      "sourceQuote": "Currency: Nepalese Rupee (NPR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Kathmandu Valley (seven monument zones including Durbar Square), UNESCO 1979",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/121/",
+      "sourceQuote": "Kathmandu Valley encompasses seven monument zones inscribed on the World Heritage List in 1979."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "29.62 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/np",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 29,618,118 total population for Nepal."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "143,350 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/np",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 143,350 sq. km land area for Nepal."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From Hanuman Dhoka to Kumari Ghar",
+      "body": "The Durbar Square in Basantapur is the historic center of Kathmandu City and one of the seven monument zones of the Kathmandu Valley World Heritage Site designated by UNESCO since 1979. Here, the courtyards of the old Hanuman Dhoka palace stand side by side with dozens of multi-tiered pagoda temples of red brick and dark wood.\n\nStepping to the southern side of the square, visitors will encounter Kumari Ghar—the three-story brick residence where the Kumari lives, a living goddess tradition revered by the Hindu and Buddhist communities of the Kathmandu Valley. The front and inner courtyard display the traditional wood-carving skills of the Newar community in the form of intricate lattice windows, carved roof struts, and dragon-headed door frames.\n\nBy observing the comparison of tiered roofs at Hanuman Dhoka and the window carvings of Kumari Ghar, students can read the continuity of Himalayan wooden architecture over centuries.",
+      "sourceId": "s3",
+      "sourceName": "Nepal Tourism Board",
+      "sourceUrl": "https://trade.ntb.gov.np/tourist-destination/around-kathmandu/",
+      "sourceQuote": "Basantapur Durbar Square brings together the Hanuman Dhoka royal palace, pagoda temples, and the richly carved Kumari Ghar."
+    },
+    {
+      "id": "budaya",
+      "title": "The Indra Jatra chariots in the old city",
+      "body": "As the rainy season draws to a close around September, the alleys of Kathmandu's old city come alive with the grand Indra Jatra festival (Yenya Punhi in Nepal Bhasa). The Nepal Tourism Board notes that this eight-day-long celebration is an inseparable part of the life of the Newar community, to pray for good harvests and commemorate their ancestors.\n\nThe ceremony opens in front of the Hanuman Dhoka palace with the erection of a tall pinewood pole called Yosin (lingo), pulled from the mountain forests outside the city. The climax of the festival takes place when three large wooden chariots adorned with gold and flowers—led by the Kumari chariot—are pulled by residents across the historic street route of the old city to the accompaniment of drum and cymbal music.\n\nAmid the procession, red-masked, long-haired dancers called Lakhey dance energetically in the midst of the crowd packing the temple courtyards.",
+      "sourceId": "s4",
+      "sourceName": "Nepal Tourism Board",
+      "sourceUrl": "https://ntb.gov.np/en/indra-jatra",
+      "sourceQuote": "Indra Jatra is an eight-day Newar festival in Kathmandu featuring the erection of the ceremonial pole, Kumari chariot processions, and Lakhey masked dances."
+    },
+    {
+      "id": "frasa",
+      "title": "Greeting when meeting a host",
+      "body": "The Nepali language is written in the Devanagari script and places great value on humility in everyday greetings in both the valleys and the mountains. The Nepal Tourism Board's cultural etiquette guide explains that when meeting a host, a mountain guide, or a temple guard, say “Namaste” (नमस्ते) or the more respectful form “Namaskar” while pressing both palms together in front of the chest.\n\nThis gesture of joining the palms conveys a peaceful greeting without physical contact. After being served warm masala tea or shown the way to Basantapur square, say thank you with “Dhanyabaad” (धन्यवाद). If you wish to interrupt to ask for directions or apologize in a crowded alley, use “Maaf garnuhos” (माफ गर्नुहोस्).\n\nWhen shopping for lokta paper, Himalayan mountain tea, or brass bowls around Durbar Square, ask the price with the friendly phrase “Yo kati ho?” (यो कति हो?, how much is this?).",
+      "sourceId": "s5",
+      "sourceName": "Nepal Tourism Board",
+      "sourceUrl": "https://trade.ntb.gov.np/travel-essentials/cultural-etiquette/",
+      "sourceQuote": "Press palms together and say Namaste when greeting hosts and elders in Nepal.",
+      "phrase": {
+        "script": "नमस्ते",
+        "reading": "Namaste",
+        "meaning": "Greeting or hello",
+        "useWhen": "Greeting a host, guide, or local resident with palms pressed together.",
+        "lang": "ne",
+        "readingLang": "ne-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/NPL/durbar-kathmandu.webp",
+      "alt": "A multi-tiered-roof brick building facing pedestrians in the square.",
+      "caption": "Durbar Square, Kathmandu",
+      "author": "Bikash Darai",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square,_Kathmandu,_Nepal.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1280,
+      "height": 853,
+      "modification": "Size adjusted, format converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/NPL/kumari-ghar.webp",
+      "alt": "A courtyard with brick buildings, wooden balconies, and supporting pillars.",
+      "caption": "Kumari Ghar courtyard in Kathmandu in 2016",
+      "author": "Faj2323",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kumari_Ghar,_Kathmandu_Durbar_Square.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1280,
+      "height": 960,
+      "modification": "Size adjusted, format converted to WebP",
+      "chapter": "tempat",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/NPL/indra-jatra.webp",
+      "alt": "People crowd around a chariot adorned with strings of orange flowers.",
+      "caption": "Decorated chariot for Indra Jatra, Kathmandu",
+      "author": "Abhishek Singh",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_all_its_hues_-_The_Indra_Jatra_-_Flickr_-_askmeaks.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 638,
+      "modification": "Format converted to WebP",
+      "chapter": "budaya",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/NPL/detail-atap-durbar.webp",
+      "alt": "The upper part of a brick building with tiered roofs and wooden struts.",
+      "caption": "Roof detail at Durbar Square, Kathmandu",
+      "author": "Jeena Maharjan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square_-_2026.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 2111,
+      "modification": "Size adjusted, format converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "BTN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Nepal",
+      "url": "https://data.un.org/legacy/en/iso/np.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Kathmandu Valley",
+      "url": "https://whc.unesco.org/en/list/121/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Nepal Tourism Board — Around Kathmandu",
+      "url": "https://trade.ntb.gov.np/tourist-destination/around-kathmandu/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Nepal Tourism Board — Indra Jatra",
+      "url": "https://ntb.gov.np/en/indra-jatra",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Nepal Tourism Board — Cultural Etiquette",
+      "url": "https://trade.ntb.gov.np/travel-essentials/cultural-etiquette/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Nepali Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Nepali_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/np",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

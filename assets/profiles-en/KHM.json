@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 2,
+  "id": "KHM",
+  "summary": "Explore Angkor Wat and the stone faces of Bayon in Siem Reap, then observe the reliefs that depict daily life in the Angkor era. Learn Khmer greetings and expressions of thanks to open conversations at the temples.",
+  "identity": {
+    "capital": {
+      "value": "Phnom Penh",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Riel",
+      "code": "KHR",
+      "sourceId": "s2"
+    },
+    "languages": [
+      {
+        "name": "Khmer",
+        "code": "km",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 104.50487,
+      "lat": 12.647584,
+      "sourceId": "s9"
+    }
+  },
+  "location": {
+    "name": "Angkor",
+    "coordinates": [
+      103.8677778,
+      13.4388889
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/668/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Phnom Penh",
+      "sourceId": "s1",
+      "sourceName": "Press and Quick Reaction Unit, Office of the Council of Ministers — Constitution of Cambodia",
+      "sourceQuote": "Phnom Penh is the capital of the Kingdom of Cambodia.",
+      "sourceUrl": "https://pressocm.gov.kh/en/archives/9539"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Riel (KHR)",
+      "sourceId": "s2",
+      "sourceName": "National Bank of Cambodia — Overview",
+      "sourceQuote": "As the monetary authority, the NBC is the sole issuer of the Khmer riel, the national currency.",
+      "sourceUrl": "https://nbc.gov.kh/en/about/overview"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Khmer",
+      "sourceId": "s1",
+      "sourceName": "Press and Quick Reaction Unit, Office of the Council of Ministers — Constitution of Cambodia",
+      "sourceQuote": "The official language and script is Khmer.",
+      "sourceUrl": "https://pressocm.gov.kh/en/archives/9539"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Angkor, inscribed by UNESCO in 1992",
+      "sourceId": "s5",
+      "sourceName": "UNESCO World Heritage Centre — Angkor",
+      "sourceQuote": "Date of Inscription: 1992",
+      "sourceUrl": "https://whc.unesco.org/en/list/668/"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "17,280,543 people (2024)",
+      "sourceId": "s3",
+      "sourceName": "National Institute of Statistics (NIS) Cambodia",
+      "sourceQuote": "Total Population in 2024 Based on projections 17,280,543 people",
+      "sourceUrl": "https://nis.gov.kh/en/main-page-2"
+    },
+    {
+      "key": "bentuk-pemerintahan",
+      "label": "Form of government",
+      "value": "Constitutional monarchy",
+      "sourceId": "s1",
+      "sourceName": "Press and Quick Reaction Unit, Office of the Council of Ministers — Constitution of Cambodia",
+      "sourceQuote": "The King of Cambodia shall reign but shall not govern.",
+      "sourceUrl": "https://pressocm.gov.kh/en/archives/9539"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From the pools of Angkor Wat to Bayon",
+      "body": "The Angkor Archaeological Park is in Siem Reap Province, northern Cambodia. According to the APSARA National Authority, the area spans about 400 sq km and contains the remains of the capital of the Khmer Empire from the 9th to the 15th century. Within it stand Angkor Wat, Bayon at Angkor Thom, Preah Khan, and Ta Prohm.\n\nAngkor Wat is the most famous temple in the area. At Angkor Thom, Bayon has many carved decorations covering its towers and walls. The layout of the changing capitals reflects the degree of social order and hierarchy in the Khmer Empire.\n\nAngkor is also evidence of high cultural, religious, and symbolic value. The area is still inhabited; many villages whose ancestors are believed to date from the Angkor period are scattered within the park, and residents live from agriculture, especially rice cultivation. UNESCO established a program to protect this symbolic site and its surroundings.",
+      "sourceId": "s4",
+      "sourceName": "APSARA National Authority — World Heritage Committee",
+      "sourceUrl": "https://apsaraauthority.gov.kh/international-cooperation/world-heritage-committee/",
+      "sourceQuote": "Angkor is one of the most important archaeological sites in South-East Asia."
+    },
+    {
+      "id": "budaya",
+      "title": "Reading daily life through the Bayon reliefs",
+      "body": "Bayon was built during the reign of King Jayavarman VII in the form of a mountain. The temple has 54 towers, each decorated with four serene faces often interpreted as manifestations of Avalokiteshvara or possibly the king himself.\n\nBeyond its architecture, Bayon is famous for the bas-reliefs adorning its walls. The carvings depict various scenes of daily life in the Angkor era, including warfare, social customs, public service, and religious practices.\n\nThe reliefs serve as a historical narrative showing the cultural richness and complexity of their time. As you walk through the Bayon galleries, notice how the sculptors placed many figures and activities in a single long stone panel. The Bayon reliefs are one of the best ways to see how stone art tells the lives of ordinary people, not only the stories of kings. Therefore, pausing for a moment in the Bayon galleries helps visitors understand the lives of Angkor society beyond tales of kings and war.",
+      "sourceId": "s6",
+      "sourceName": "APSARA National Authority — The Bas-Reliefs at Bayon Temple",
+      "sourceUrl": "https://apsaraauthority.gov.kh/2024/08/31/the-bas-reliefs-at-bayon-temple/",
+      "sourceQuote": "The Bayon Temple, a remarkable architectural feat of the Angkorian period, was constructed during the reign of King Jayavarman VII."
+    },
+    {
+      "id": "frasa",
+      "title": "Khmer greetings near the temples",
+      "body": "Khmer is the official language and script of Cambodia. To greet informally, Khmer language guides list “Hello (informal) Sua s'dai”, while the formal greeting “Chum reap sua” is spoken with both palms pressed together, a gesture called sompiah.\n\nThanks is “Ar-koon”; for many thanks, the guide lists “ar-koon chran”. If you need to ask for help, use “Som”, and to apologize or attract attention, say “Sohm toh”. When asking directions, the phrase “Where is” is paired with “Noev ey na”.\n\nAt the market, the phrase “How much for this” is paired with “Teu nis thlay pun mann”. The same guide lists numbers 1 through 11 and the words “Yes” (Baat for men, Cha for women) and “No” (Otay). Around the temples, greet the guide with “Chum reap sua”, ask a question, then close with “Ar-koon”.",
+      "sourceId": "s7",
+      "sourceName": "Chumkriel Language School — An Introduction to Khmer Culture & Language",
+      "sourceUrl": "https://chumkriellanguageschool.org/wp-content/uploads/2023/02/An-Introduction-to-Khmer-Culture-and-Language.pdf",
+      "sourceQuote": "Thank you Ar-koon (thank you very much = ar-koon chran)",
+      "phrase": {
+        "script": "អរគុណ",
+        "reading": "Ar-koon",
+        "meaning": "Thank you",
+        "useWhen": "After the guide explains the reliefs or shows the way.",
+        "lang": "km",
+        "readingLang": "km-Latn",
+        "register": "netral",
+        "category": "terima-kasih",
+        "sourceId": "s7"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/KHM/angkor-wat.webp",
+      "alt": "A row of Angkor Wat towers and palm trees reflected in a pool",
+      "caption": "Angkor Wat, Siem Reap",
+      "author": "Satdeep Gill",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 641,
+      "modification": "960-pixel version of the source converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/KHM/bayon.webp",
+      "alt": "The face section on a Bayon tower is carved from an arrangement of stone blocks",
+      "caption": "Stone faces on Bayon towers",
+      "author": "Scorewith German",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bayon_Temple%2C_Siem_Reap%2C_Angkor_Area%2C_Cambodia_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "960-pixel version of the source converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/KHM/relief-bayon.webp",
+      "alt": "A seated figure carved on a stone wall with ornaments at its sides",
+      "caption": "Relief detail at Bayon, Angkor Thom",
+      "author": "Dudva",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bas_relief_in_Bayon,_Angkor_(4).JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/KHM/siem-reap-market.webp",
+      "alt": "Aisles and stalls at Old Market, Krong Siem Reap",
+      "caption": "Old Market, Siem Reap",
+      "author": "Kiensvay",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Market_(Krong_Siem_Reap).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "THA",
+      "sourceId": "s8"
+    },
+    {
+      "id": "VNM",
+      "sourceId": "s8"
+    },
+    {
+      "id": "LAO",
+      "sourceId": "s8"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s8",
+    "sourceName": "Nations Online Project — Cambodia",
+    "sourceQuote": "it is bordered by Vietnam to the east and south, Laos in northeast, Thailand in west/northwest"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Press and Quick Reaction Unit, Office of the Council of Ministers — Constitution of the Kingdom of Cambodia",
+      "url": "https://pressocm.gov.kh/en/archives/9539",
+      "kind": "primary",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "National Bank of Cambodia — Overview",
+      "url": "https://nbc.gov.kh/en/about/overview",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "National Institute of Statistics (NIS) Cambodia",
+      "url": "https://nis.gov.kh/en/main-page-2",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "APSARA National Authority — World Heritage Committee",
+      "url": "https://apsaraauthority.gov.kh/international-cooperation/world-heritage-committee/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UNESCO World Heritage Centre — Angkor",
+      "url": "https://whc.unesco.org/en/list/668/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "APSARA National Authority — The Bas-Reliefs at Bayon Temple",
+      "url": "https://apsaraauthority.gov.kh/2024/08/31/the-bas-reliefs-at-bayon-temple/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Chumkriel Language School — An Introduction to Khmer Culture & Language",
+      "url": "https://chumkriellanguageschool.org/wp-content/uploads/2023/02/An-Introduction-to-Khmer-Culture-and-Language.pdf",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Nations Online Project — Cambodia",
+      "url": "https://www.nationsonline.org/oneworld/cambodia.htm",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s10",
+      "name": "APSARA National Authority — Tourism Info",
+      "url": "https://apsaraauthority.gov.kh/our-work/tourism-info/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

@@ -1,0 +1,1011 @@
+{
+  "schemaVersion": 1,
+  "id": "KAZ",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Folkways — The Talking Kazakh (Qazaq) Phrasebook",
+      "url": "https://folkways.today/kazakh-talking-phrasebook/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d2",
+      "name": "Advantour — Kazakhstan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/kazakhstan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d3",
+      "name": "Konstitusi Republik Kazakhstan — gov.kz",
+      "url": "https://www.gov.kz/article/232335?lang=en",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d4",
+      "name": "UNESCO World Heritage Centre — Mausoleum of Khoja Ahmed Yasawi",
+      "url": "https://whc.unesco.org/en/list/1103/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d5",
+      "name": "UNESCO Intangible Cultural Heritage — Kazakh traditional art of Dombra Kuy",
+      "url": "https://ich.unesco.org/en/RL/kazakh-traditional-art-of-dombra-kuy-00996",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata — Country Profile: Kazakhstan",
+      "url": "https://data.un.org/legacy/en/iso/kz.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "KAZ-kk-01",
+      "script": "Сәлеметсіз бе!",
+      "reading": "Salemetsyz be!",
+      "meaning": "Hello, in a polite form",
+      "useWhen": "Politely greeting someone older or someone new.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Сәлеметсіз бе!"
+    },
+    {
+      "id": "KAZ-kk-02",
+      "script": "Қалайсыз?",
+      "reading": "Kalaysyz? (formal)",
+      "meaning": "How are you",
+      "useWhen": "Asking how someone older or not yet close is doing.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Қалайсыз?"
+    },
+    {
+      "id": "KAZ-kk-03",
+      "script": "Қайырлы күн!",
+      "reading": "Kayrly k’un!",
+      "meaning": "Good afternoon",
+      "useWhen": "Greeting someone during the day when entering a shop or office.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Қайырлы күн!"
+    },
+    {
+      "id": "KAZ-kk-04",
+      "script": "Рахмет!",
+      "reading": "Rahment!",
+      "meaning": "Thank you",
+      "useWhen": "After being helped or receiving something.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Рахмет!"
+    },
+    {
+      "id": "KAZ-kk-05",
+      "script": "Кешіріңіз!",
+      "reading": "Keshiriniz!",
+      "meaning": "Sorry or excuse me",
+      "useWhen": "Politely getting attention or interrupting before asking a question.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Кешіріңіз!"
+    },
+    {
+      "id": "KAZ-kk-06",
+      "script": "Сіздің атыңыз кім?",
+      "reading": "Syzdyn atynyz kim? (pl./formal)",
+      "meaning": "What is your name",
+      "useWhen": "Politely asking the other person's name after greeting them.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Сіздің атыңыз кім?"
+    },
+    {
+      "id": "KAZ-kk-07",
+      "script": "Бұл қанша болады?",
+      "reading": "Byl kansha bolady?",
+      "meaning": "How much does it cost",
+      "useWhen": "Asking the price of an item at a bazaar or shop.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Бұл қанша болады?"
+    },
+    {
+      "id": "KAZ-kk-08",
+      "script": "Дәретхана қайда?",
+      "reading": "Daretkhana kayda?",
+      "meaning": "Where is the toilet",
+      "useWhen": "Looking for a toilet at a station, bazaar, or tourist complex.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Дәретхана қайда?"
+    },
+    {
+      "id": "KAZ-kk-09",
+      "script": "маған дәрігерге қаралғым келеді",
+      "reading": "Magan darigerge karalgym keledi!",
+      "meaning": "I need to see a doctor",
+      "useWhen": "When feeling ill and needing medical help.",
+      "lang": "kk-Cyrl",
+      "readingLang": "kk-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "magan darigerge karalgym keledi! (маған дәрігерге қаралғым келеді)"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "KAZ.etq.01",
+      "situation": "Shopping at a bazaar and bargaining over prices.",
+      "do": "Ask the price first and then bargain calmly, as the initial price is often raised for foreign buyers.",
+      "dont": "Paying immediately without bargaining at a bazaar where prices are negotiable.",
+      "category": "uang-tawar",
+      "sourceId": "d2",
+      "sourceQuote": "Barter when shopping at the bazaars, as given prices will often be inflated, especially for foreigners."
+    },
+    {
+      "id": "KAZ.etq.02",
+      "situation": "Eating snacks in front of others.",
+      "do": "Offer a bite or some to people around you before eating yourself.",
+      "dont": "Eating snacks alone in front of others without offering any.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Snack in front of others without offering a bite to those around you."
+    },
+    {
+      "id": "KAZ.etq.03",
+      "situation": "Speaking with residents in a small town or village.",
+      "do": "Use Kazakh in villages and western regions, then switch to Russian if the other person uses it.",
+      "dont": "Assuming that everyone in big cities and northern regions does not understand Kazakh.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Kazakh and Russian are both widely spoken"
+    },
+    {
+      "id": "KAZ.etq.04",
+      "situation": "Visiting a Kazakh person's home.",
+      "do": "Accept the tea and food offered by the host with your right hand, then say thank you.",
+      "dont": "Declining an offering without politely explaining the reason.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "welcome visitors with open arms and traditional hospitality"
+    },
+    {
+      "id": "KAZ.etq.05",
+      "situation": "Visiting a small town or village outside Almaty and Astana.",
+      "do": "Bring cash, because payment systems outside city centers may rely on cash.",
+      "dont": "Relying on cards at small shops or restaurants that may not accept them.",
+      "category": "uang-tawar",
+      "sourceId": "d2",
+      "sourceQuote": "be prepared for a cash-only system outside of western shops and restaurants in almaty and astana"
+    },
+    {
+      "id": "KAZ.etq.06",
+      "situation": "Speaking with officials or staff who use Russian.",
+      "do": "Greet with Сәлеметсіз бе! and then use Russian if the other person starts in it.",
+      "dont": "Assuming Russian is always sufficient in all regions of Kazakhstan.",
+      "category": "sapaan",
+      "sourceId": "d3",
+      "sourceQuote": "the Russian language shall be officially used along with the Kazakh language."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Yasawi",
+      "script": "Yasawi",
+      "reading": "Yasawi",
+      "meaning": "Name of the mausoleum in Turkistan built during Timur's era",
+      "note": "UNESCO records the date of designation as a World Heritage Site as 2003.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Turkistan",
+      "script": "Turkistan",
+      "reading": "Turkistan",
+      "meaning": "City where the Yasawi Mausoleum stands",
+      "note": "Formerly called Yasi according to UNESCO.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "ubin glasir",
+      "script": "ubin glasir",
+      "reading": "ubin glasir",
+      "meaning": "Glazed tiles on the mausoleum walls",
+      "note": "UNESCO mentions geometric patterns with inscription ornaments on the exterior and interior walls.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Timur",
+      "script": "Timur",
+      "reading": "Timur",
+      "meaning": "Ruler who ordered the construction of the mausoleum",
+      "note": "Construction lasted from 1389 to 1405.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "dombra",
+      "script": "dombra",
+      "reading": "dombra",
+      "meaning": "Two-stringed pear-shaped plucked musical instrument",
+      "note": "It is the main instrument in the art of Dombra Kuy.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "kuy",
+      "script": "kuy",
+      "reading": "kuy",
+      "meaning": "Short solo composition for dombra",
+      "note": "Often accompanies stories and legends at social events.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Dombra Kuy",
+      "script": "Dombra Kuy",
+      "reading": "Dombra Kuy",
+      "meaning": "The art of playing the dombra, recorded by UNESCO in 2014",
+      "note": "Learned through a teacher-student relationship.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Сәлеметсіз бе!",
+      "script": "Сәлеметсіз бе!",
+      "reading": "Salemetsyz be!",
+      "meaning": "Polite form of hello greeting",
+      "note": "Used when meeting someone new or older.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Рахмет!",
+      "script": "Рахмет!",
+      "reading": "Rahment!",
+      "meaning": "Expression of thanks",
+      "note": "Paired with the translation Thank you in the guide.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Кешіріңіз!",
+      "script": "Кешіріңіз!",
+      "reading": "Keshiriniz!",
+      "meaning": "Sorry or excuse me",
+      "note": "Used to get attention before asking a question.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "қалайсыз",
+      "script": "Қалайсыз?",
+      "reading": "Kalaysyz?",
+      "meaning": "Formal way to ask how someone is",
+      "note": "Its informal equivalent is Қалайсың?",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "тенге",
+      "script": "тенге",
+      "reading": "tenge",
+      "meaning": "Kazakhstan's currency with code KZT",
+      "note": "UNdata records the Tenge (KZT) as the national currency.",
+      "chapter": "frasa",
+      "sourceId": "d6"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "KAZ.listen.01",
+        "script": "Сәлеметсіз бе!",
+        "reading": "Salemetsyz be!",
+        "meaning": "Hello, in a polite form",
+        "lang": "kk-KZ",
+        "prompt": "Which expression means a polite greeting in Kazakh?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Сәлеметсіз бе!",
+            "reading": "Salemetsyz be!"
+          },
+          {
+            "id": "b",
+            "text": "Рахмет!",
+            "reading": "Rahment!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The guide mentions Сәлеметсіз бе! as a more formal greeting.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KAZ.listen.02",
+        "script": "Қалайсыз?",
+        "reading": "Kalaysyz? (formal)",
+        "meaning": "How are you",
+        "lang": "kk-KZ",
+        "prompt": "Which expression is used to ask how someone is formally?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Қайырлы күн!",
+            "reading": "Kayrly k’un!"
+          },
+          {
+            "id": "b",
+            "text": "Қалайсыз?",
+            "reading": "Kalaysyz?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The guide marks Қалайсыз? as the formal form of How are you?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KAZ.listen.03",
+        "script": "Рахмет!",
+        "reading": "Rahment!",
+        "meaning": "Thank you",
+        "lang": "kk-KZ",
+        "prompt": "Which expression is used to say thank you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Рахмет!",
+            "reading": "Rahment!"
+          },
+          {
+            "id": "b",
+            "text": "Кешіріңіз!",
+            "reading": "Keshiriniz!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The guide pairs Thank you! with Рахмет!.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KAZ.listen.04",
+        "script": "Кешіріңіз!",
+        "reading": "Keshiriniz!",
+        "meaning": "Sorry or excuse me",
+        "lang": "kk-KZ",
+        "prompt": "Which expression is used to apologize or get attention?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Бұл қанша болады?",
+            "reading": "Byl kansha bolady?"
+          },
+          {
+            "id": "b",
+            "text": "Кешіріңіз!",
+            "reading": "Keshiriniz!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The guide pairs Excuse me! with Кешіріңіз!.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KAZ.listen.05",
+        "script": "Бұл қанша болады?",
+        "reading": "Byl kansha bolady?",
+        "meaning": "How much does it cost",
+        "lang": "kk-KZ",
+        "prompt": "Which expression is used to ask the price?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Сәлеметсіз бе!",
+            "reading": "Salemetsyz be!"
+          },
+          {
+            "id": "b",
+            "text": "Бұл қанша болады?",
+            "reading": "Byl kansha bolady?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The guide pairs How much does that cost? with Бұл қанша болады?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KAZ.listen.06",
+        "script": "Дәретхана қайда?",
+        "reading": "Daretkhana kayda?",
+        "meaning": "Where is the toilet",
+        "lang": "kk-KZ",
+        "prompt": "Which expression is used to ask where the toilet is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Дәретхана қайда?",
+            "reading": "Daretkhana kayda?"
+          },
+          {
+            "id": "b",
+            "text": "Сіздің атыңыз кім?",
+            "reading": "Syzdyn atynyz kim?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The guide pairs Where are the toilets? with Дәретхана қайда?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KAZ.listen.07",
+        "script": "маған дәрігерге қаралғым келеді",
+        "reading": "Magan darigerge karalgym keledi!",
+        "meaning": "I need to see a doctor",
+        "lang": "kk-KZ",
+        "prompt": "Which expression is used to ask for a doctor's help?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Қайырлы күн!",
+            "reading": "Kayrly k’un!"
+          },
+          {
+            "id": "b",
+            "text": "маған дәрігерге қаралғым келеді",
+            "reading": "Magan darigerge karalgym keledi!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The guide pairs I need a doctor! with the Kazakh phrase for needing to see a doctor.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KAZ.listen.08",
+        "script": "Қайырлы күн!",
+        "reading": "Kayrly k’un!",
+        "meaning": "Good afternoon",
+        "lang": "kk-KZ",
+        "prompt": "Which expression means good afternoon?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Қайырлы күн!",
+            "reading": "Kayrly k’un!"
+          },
+          {
+            "id": "b",
+            "text": "Қалайсыз?",
+            "reading": "Kalaysyz?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Guide to pairing Good afternoon! with Қайырлы күн!.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KAZ.listen.09",
+        "script": "Сіздің атыңыз кім?",
+        "reading": "Syzdyn atynyz kim? (pl./formal)",
+        "meaning": "What is your name",
+        "lang": "kk-KZ",
+        "prompt": "Which expression is used to ask someone's name politely?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Бұл қанша болады?",
+            "reading": "Byl kansha bolady?"
+          },
+          {
+            "id": "b",
+            "text": "Сіздің атыңыз кім?",
+            "reading": "Syzdyn atynyz kim?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Guide to pairing What is your name? (formal) with Сіздің атыңыз кім?.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "KAZ.build.01",
+        "meaning": "What is your name?",
+        "speakText": "Сіздің атыңыз кім?",
+        "speakLang": "kk-KZ",
+        "answerOrder": [
+          "Сіздің",
+          "атыңыз",
+          "кім?"
+        ],
+        "tiles": [
+          {
+            "id": "KAZ.build.01.t1",
+            "text": "атыңыз",
+            "gloss": "your name"
+          },
+          {
+            "id": "KAZ.build.01.t2",
+            "text": "кім?",
+            "gloss": "who?"
+          },
+          {
+            "id": "KAZ.build.01.t3",
+            "text": "Сіздің",
+            "gloss": "your (possessive)"
+          }
+        ]
+      },
+      {
+        "id": "KAZ.build.02",
+        "meaning": "Excuse me, where is the toilet?",
+        "speakText": "Кешіріңіз, дәретхана қайда?",
+        "speakLang": "kk-KZ",
+        "answerOrder": [
+          "Кешіріңіз,",
+          "Дәретхана",
+          "қайда?"
+        ],
+        "tiles": [
+          {
+            "id": "KAZ.build.02.t1",
+            "text": "Дәретхана",
+            "gloss": "toilet"
+          },
+          {
+            "id": "KAZ.build.02.t2",
+            "text": "қайда?",
+            "gloss": "where?"
+          },
+          {
+            "id": "KAZ.build.02.t3",
+            "text": "Кешіріңіз,",
+            "gloss": "excuse me,"
+          }
+        ]
+      },
+      {
+        "id": "KAZ.build.03",
+        "meaning": "How much is this?",
+        "speakText": "Бұл қанша болады?",
+        "speakLang": "kk-KZ",
+        "answerOrder": [
+          "Бұл",
+          "қанша",
+          "болады?"
+        ],
+        "tiles": [
+          {
+            "id": "KAZ.build.03.t1",
+            "text": "қанша",
+            "gloss": "how much"
+          },
+          {
+            "id": "KAZ.build.03.t2",
+            "text": "Бұл",
+            "gloss": "this"
+          },
+          {
+            "id": "KAZ.build.03.t3",
+            "text": "болады?",
+            "gloss": "to be or cost"
+          }
+        ]
+      },
+      {
+        "id": "KAZ.build.04",
+        "meaning": "I need to see a doctor!",
+        "speakText": "маған дәрігерге қаралғым келеді",
+        "speakLang": "kk-KZ",
+        "answerOrder": [
+          "маған",
+          "дәрігерге",
+          "қаралғым келеді!"
+        ],
+        "tiles": [
+          {
+            "id": "KAZ.build.04.t1",
+            "text": "дәрігерге",
+            "gloss": "to the doctor"
+          },
+          {
+            "id": "KAZ.build.04.t2",
+            "text": "қаралғым келеді!",
+            "gloss": "I would like to be examined"
+          },
+          {
+            "id": "KAZ.build.04.t3",
+            "text": "маған",
+            "gloss": "to me"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "KAZ.dlg.01",
+        "setting": "Green Bazaar, Almaty",
+        "npcName": "Seller at Green Bazaar",
+        "lead": "Greet the seller with a polite greeting, ask the price of dried fruit, then say thank you.",
+        "turns": [
+          {
+            "npcLine": "Сәлеметсіз бе! Сізге не керек?",
+            "hint": "Return the polite greeting before stating your purpose.",
+            "choices": [
+              {
+                "label": "«Сәлеметсіз бе! Бұл қанша болады?»",
+                "correct": true,
+                "npcReply": "Бұл қанша болады? Тогда цена указана на табличке."
+              },
+              {
+                "label": "Лаңғысыз: «Бұл қанша болады?»",
+                "correct": false,
+                "npcReply": "Return the greeting «Сәлеметсіз бе!» first."
+              }
+            ]
+          },
+          {
+            "npcLine": "Бұл 2500 теңге.",
+            "hint": "Respond to the price, then ask the seller to weigh some of the goods.",
+            "choices": [
+              {
+                "label": "«Кешіріңіз, аздап бересіз бе?»",
+                "correct": true,
+                "npcReply": "Әрине, аздап өлшеп берейін."
+              },
+              {
+                "label": "«Қош болыңыз!»",
+                "correct": false,
+                "npcReply": "Ask the seller to weigh the goods before saying goodbye."
+              }
+            ]
+          },
+          {
+            "npcLine": "Тағы не қажет?",
+            "hint": "Close the conversation with a thank-you.",
+            "choices": [
+              {
+                "label": "«Жоқ, рахмет!»",
+                "correct": true,
+                "npcReply": "Оқасы жоқ, кездескенше!"
+              },
+              {
+                "label": "Leave without saying anything.",
+                "correct": false,
+                "npcReply": "Say «Рахмет!» before leaving."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "KAZ.dlg.02",
+        "setting": "Information Post, Mausoleum of Khoja Ahmed Yasawi, Turkistan",
+        "npcName": "Yasawi Information Post Attendant",
+        "lead": "Greet the attendant, ask where the toilet is, then ask the admission ticket price.",
+        "turns": [
+          {
+            "npcLine": "Қайырлы күн! Сізге қалай көмектессе болады?",
+            "hint": "Open with an afternoon greeting and excuse me.",
+            "choices": [
+              {
+                "label": "«Қайырлы күн! Кешіріңіз, дәретхана қайда?»",
+                "correct": true,
+                "npcReply": "Дәретхана сол жақта, ғимараттың шетінде."
+              },
+              {
+                "label": "«Дәретхана қайда?» without greeting.",
+                "correct": false,
+                "npcReply": "Start with «Қайырлы күн!» and «Кешіріңіз!»."
+              }
+            ]
+          },
+          {
+            "npcLine": "Мүмкін сізге билет керек пе?",
+            "hint": "Ask the admission ticket price politely.",
+            "choices": [
+              {
+                "label": "«Иә, билет қанша болады?»",
+                "correct": true,
+                "npcReply": "Билет бағасы кассада көрсетілген."
+              },
+              {
+                "label": "«Билетсіз кіремін.»",
+                "correct": false,
+                "npcReply": "Ask the price with «Бұл қанша болады?»"
+              }
+            ]
+          },
+          {
+            "npcLine": "Сізге басқа сұрақ бар ма?",
+            "hint": "Say thank you before ending the conversation.",
+            "choices": [
+              {
+                "label": "«Жоқ, рахмет!»",
+                "correct": true,
+                "npcReply": "Оқасы жоқ, сапарыңыз сәтті болсын!"
+              },
+              {
+                "label": "Leave the post without saying anything.",
+                "correct": false,
+                "npcReply": "Say «Рахмет!» before leaving the post."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gate of the Yasawi Mausoleum",
+        "Information Post",
+        "Banna'i Terrace",
+        "Hilvet Courtyard"
+      ],
+      "steps": [
+        {
+          "id": "KAZ.route.01",
+          "prompt": "Station 1 · Nara arrives in front of the gate of the Yasawi Mausoleum. What is the right first step?",
+          "choices": [
+            {
+              "label": "Observe the brickwork on the façade and look for the visitor information board.",
+              "correct": true,
+              "reply": "Nara finds a sign pointing to the information post."
+            },
+            {
+              "label": "Climb the brick wall to see the dome up close.",
+              "correct": false,
+              "reply": "The wall is a heritage structure; observe it from the visitor path."
+            }
+          ]
+        },
+        {
+          "id": "KAZ.route.02",
+          "prompt": "Station 2 · At the information post, how does Nara ask where the toilet is?",
+          "choices": [
+            {
+              "label": "«Қайырлы күн! Кешіріңіз, дәретхана қайда?»",
+              "correct": true,
+              "reply": "The attendant points toward the toilet on the right side of the building."
+            },
+            {
+              "label": "«Дәретхана қайда?» while interrupting the attendant's conversation.",
+              "correct": false,
+              "reply": "Start with «Қайырлы күн!» and «Кешіріңіз!»."
+            }
+          ]
+        },
+        {
+          "id": "KAZ.route.03",
+          "prompt": "Station 3 · Nara sees glazed tiles on the mausoleum wall. What should be done?",
+          "choices": [
+            {
+              "label": "Observe the pattern from a safe distance and read the explanation on the board.",
+              "correct": true,
+              "reply": "Nara understands that the glazed tiles form a geometric pattern."
+            },
+            {
+              "label": "Touch the tiles to confirm their material.",
+              "correct": false,
+              "reply": "The tiles are part of a heritage structure; observe without touching."
+            }
+          ]
+        },
+        {
+          "id": "KAZ.route.04",
+          "prompt": "Station 4 · Nara wants to ask the attendant the ticket price. What does she say?",
+          "choices": [
+            {
+              "label": "«Кешіріңіз, бұл қанша болады?»",
+              "correct": true,
+              "reply": "The attendant gives the ticket price and points to the ticket office."
+            },
+            {
+              "label": "«Бұл қанша болады?» without first saying excuse me.",
+              "correct": false,
+              "reply": "Open with «Кешіріңіз!» so the question sounds polite."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "KZ",
+      "title": "Kazakhstan",
+      "city": "Turkistan",
+      "badge": "Kazakhstan · Turkistan"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "KAZ.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Yasawi"
+      },
+      {
+        "itemId": "KAZ.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "ubin glasir"
+      },
+      {
+        "itemId": "KAZ.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Turkistan"
+      },
+      {
+        "itemId": "KAZ.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Timur"
+      },
+      {
+        "itemId": "KAZ.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "tempat"
+      },
+      {
+        "itemId": "KAZ.rev.06",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "dombra"
+      },
+      {
+        "itemId": "KAZ.rev.07",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "kuy"
+      },
+      {
+        "itemId": "KAZ.rev.08",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Dombra Kuy"
+      },
+      {
+        "itemId": "KAZ.rev.09",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "budaya"
+      },
+      {
+        "itemId": "KAZ.rev.10",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-01"
+      },
+      {
+        "itemId": "KAZ.rev.11",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-04"
+      },
+      {
+        "itemId": "KAZ.rev.12",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-02"
+      },
+      {
+        "itemId": "KAZ.rev.13",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-07"
+      },
+      {
+        "itemId": "KAZ.rev.14",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-05"
+      },
+      {
+        "itemId": "KAZ.rev.15",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-03"
+      },
+      {
+        "itemId": "KAZ.rev.16",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-06"
+      },
+      {
+        "itemId": "KAZ.rev.17",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-09"
+      },
+      {
+        "itemId": "KAZ.rev.18",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-08"
+      },
+      {
+        "itemId": "KAZ.rev.19",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "тенге"
+      },
+      {
+        "itemId": "KAZ.rev.20",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "қалайсыз"
+      },
+      {
+        "itemId": "KAZ.rev.21",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KAZ-kk-04"
+      },
+      {
+        "itemId": "KAZ.rev.22",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Кешіріңіз!"
+      }
+    ]
+  }
+}

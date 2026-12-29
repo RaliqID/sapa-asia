@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "MDV",
+  "summary": "In the midst of densely packed Malé Island, Hukuru Miskiy Mosque showcases interlocking coral stone blocks and carved wooden panels. Learn about the Maldives’ maritime heritage and Dhivehi phrases.",
+  "identity": {
+    "capital": {
+      "value": "Malé",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Rufiyaa",
+      "code": "MVR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Dhivehi language",
+        "code": "dv",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 73.507554,
+      "lat": 4.174441,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Hukuru Miskiy, Malé",
+    "coordinates": [
+      73.51237777777777,
+      4.177997222222222
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/tentativelists/5812/",
+    "sourceName": "Daftar Tentatif UNESCO"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Malé",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mv.html",
+      "sourceQuote": "Capital city: Malé."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Dhivehi",
+      "sourceId": "s4",
+      "sourceName": "Panduan Destinasi Maladewa 2025",
+      "sourceUrl": "https://www.jp.mdvmission.gov.mv/images/Visit-Maldives/destination-guide-2025-english.pdf#page=53",
+      "sourceQuote": "Dhivehi is the national language of the Maldives, written in Thaana script."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Rufiyaa (MVR)",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mv.html",
+      "sourceQuote": "Currency: Rufiyaa (MVR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World heritage",
+      "value": "Maldives Coral Stone Mosque (Hukuru Miskiy, UNESCO Tentative List)",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Tentative Lists",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5812/",
+      "sourceQuote": "Coral Stone Mosques of Maldives including Hukuru Miskiy are inscribed on the UNESCO Tentative List."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "529,676 people (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/mv",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 529,676 total population for Maldives."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "298 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/mv",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 298 sq. km land area for Maldives."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From Malé’s streets to Hukuru Miskiy",
+      "body": "From the air, the capital Malé appears as a densely packed, colorful coral island surrounded by the clear blue waters of the Indian Ocean and rows of wooden boats at the docks. Yet as soon as you step into the Henveiru area near Sultan Park, the bustling city atmosphere turns calm in front of Hukuru Miskiy Mosque—the Old Friday Mosque built in 1658 during the reign of Sultan Ibrahim Iskandar I.\n\nThis historic complex is immediately recognizable by its ivory-white carved coral stone walls, tiered roof that was once thatched with palm fiber and is now protected by metal tiles, and the round Munnaaru minaret opposite it. In the mosque’s rear courtyard there are also carved coral stone tombs of former Maldivian sultans and nobles.\n\nFor students of maritime architecture, walking slowly from the busy streets of Malé to the walls of Hukuru Miskiy shows how island communities adapted intelligently to the natural resources of the sea.",
+      "sourceId": "s3",
+      "sourceName": "Visit Maldives",
+      "sourceUrl": "https://visitmaldives.com/index.php/en/experience/hirigaa-the-coral-stone-heritage-of-the-maldives",
+      "sourceQuote": "Hukuru Miskiy (Old Friday Mosque) in Malé is the oldest mosque in the city, built in 1658 from carved coral stone."
+    },
+    {
+      "id": "budaya",
+      "title": "Coral blocks and wooden panels",
+      "body": "Because the atoll islands of the Maldives have no mountain stone quarries, past builders developed a unique architectural technique using porous sea coral stone called hirigaa. The UNESCO Tentative List document explains that soft coral blocks were cut while still damp, dried until hard, and then tightly assembled using interlocking peg joints without mortar.\n\nThe exterior walls of Hukuru Miskiy were then carved with fine geometric motifs, lace patterns, and precise Arabic calligraphy. Equally striking, the interior of the mosque shows the skill of Maldivian carpenters in working teak, sandalwood, and local hardwoods into support columns, roof beams, and carved wall panels.\n\nVarious wooden surfaces are decorated with the distinctive Maldivian lacquer technique (laajehun) in red, yellow, and black—blending South Asian craft traditions, the Islamic world, and Indian Ocean maritime culture.",
+      "sourceId": "s2",
+      "sourceName": "Daftar Tentatif UNESCO",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5812/",
+      "sourceQuote": "Coral stone (hirigaa) blocks were cut, dried, and fitted together without mortar using interlocking carpentry-style joints."
+    },
+    {
+      "id": "frasa",
+      "title": "Thanking someone after receiving help",
+      "body": "Dhivehi is the national language of the Maldives, belongs to the Indo-Aryan family, and is historically related to Sinhala, but it is written from right to left using a distinctive script called Thaana with vowel diacritics. The 2025 Maldives Destination Guide lists the word “Shukuriyaa” (ޝުކުރިއްޔާ) as the most important expression of thanks for every visitor to master.\n\nSay “Shukuriyaa” after the guard at the gate of Hukuru Miskiy Mosque explains the carving technique of hirigaa blocks, or after a harbor official helps point out the inter-island ferry dock. To greet Maldivians warmly in everyday life, you can say “Assalaamu Alaikum” or the friendly greeting “Kihineh?” (ކިހިނެއް؟, how are you?).\n\nIf you want to ask the price of tropical fruit, dried fish, or lacquered wooden crafts at Malé market, say “Mee kihaavarakah?” (މީ ކިހާވަރަކަށް؟, how much is this?). Using simple Dhivehi vocabulary shows sincere appreciation for the cultural identity of the Maldivian islands.",
+      "sourceId": "s4",
+      "sourceName": "Panduan Destinasi Maladewa",
+      "sourceUrl": "https://www.jp.mdvmission.gov.mv/images/Visit-Maldives/destination-guide-2025-english.pdf#page=53",
+      "sourceQuote": "ޝުކުރިއްޔާ (Shukuriyaa) means Thank you in Dhivehi.",
+      "phrase": {
+        "script": "ޝުކުރިއްޔާ",
+        "reading": "Shukuriyaa",
+        "meaning": "Thank you",
+        "useWhen": "Thanking someone after receiving help or a site explanation.",
+        "lang": "dv",
+        "readingLang": "dv-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/MDV/udara-male.webp",
+      "alt": "Dense buildings along the city waterfront, next to docks and blue water",
+      "caption": "Malé from the air",
+      "author": "Ibrahim Asad",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male_City_Aerial,_The_Capital_city_of_Maldives_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "width": 960,
+      "height": 636,
+      "modification": "Source version converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/MDV/hukuru-miskiy.webp",
+      "alt": "Carved coral stone walls beneath a tiered roof",
+      "caption": "Hukuru Miskiy Mosque, Malé",
+      "author": "Zairon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male%27_Hukuru_Miskiy_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 561,
+      "modification": "Source version converted to WebP",
+      "chapter": "tempat",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/MDV/panel-kayu.webp",
+      "alt": "Coral stone structure and wood carvings of the Old Friday Mosque (Hukuru Miskiy) in Malé",
+      "caption": "Old Friday Mosque Hukuru Miskiy, Malé",
+      "author": "Zairon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male'_Hukuru_Miskiy_3.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 893,
+      "modification": "Resized to 1200x893 px and converted to WebP",
+      "chapter": "budaya",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/MDV/sultan-park.webp",
+      "alt": "White arched sculpture on a grassy lawn surrounded by trees",
+      "caption": "Sultan Park, Malé",
+      "author": "Zairon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male%27_Sultan_Park_04.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 1200,
+      "height": 899,
+      "modification": "Resized, converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "LKA",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IDN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Maldives",
+      "url": "https://data.un.org/legacy/en/iso/mv.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Tentative Lists — Coral Stone Mosques of Maldives",
+      "url": "https://whc.unesco.org/en/tentativelists/5812/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Visit Maldives — Hirigaa, The Coral Stone Heritage",
+      "url": "https://visitmaldives.com/index.php/en/experience/hirigaa-the-coral-stone-heritage-of-the-maldives",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Maldives Mission / Visit Maldives — Destination Guide 2025",
+      "url": "https://www.jp.mdvmission.gov.mv/images/Visit-Maldives/destination-guide-2025-english.pdf#page=53",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Dhivehi Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dhivehi_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "President's Office Republic of Maldives",
+      "url": "https://presidency.gov.mv/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/mv",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

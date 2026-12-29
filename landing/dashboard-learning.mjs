@@ -1,4 +1,5 @@
 import { formatExplorerCoachHint, loadExplorerProfile } from './explorer-onboarding.mjs';
+import { getLocale, onLocaleChange } from './i18n.mjs';
 import {
   appendCoachThread,
   classifyActivityEntry,
@@ -229,7 +230,7 @@ export function createLearningRooms({
     }
     const cid = /^[A-Z]{3}$/.test(targetCountry.id || '') ? targetCountry.id : 'IDN';
     const stepsDone = Math.min(4, Math.max(0, Math.trunc(Number(telemetry.completedTopics || 0))));
-    const payloadBody = { countryId: cid, stepsDone, minutes: prefs.minutes, goal };
+    const payloadBody = { countryId: cid, stepsDone, minutes: prefs.minutes, goal, locale: getLocale() };
     if (attached) payloadBody.image = attached.dataUrl;
     if (learnerState) payloadBody.learnerState = learnerState;
     const res = await fetch('/api/nara-study', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadBody), signal: req.signal });
@@ -413,6 +414,10 @@ export function createLearningRooms({
     coach.querySelector('[data-open-target-basics]')?.addEventListener('click', () => openBasics?.(targetCountry.id));
     bindAiChat({ uid, today, telemetry, targetCountry, prefs, weakestRegion, learnerSnapshot, shareContext });
   }
+
+  onLocaleChange(() => {
+    if (activeView === 'coach') renderCoach();
+  });
 
   return {
     setPendingPrompt(_countryId, text) {

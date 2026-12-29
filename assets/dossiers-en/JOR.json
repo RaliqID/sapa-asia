@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "JOR",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Jordan Tourism Board — Just the Facts",
+      "url": "https://international.visitjordan.com/page/16/justthefacts.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Petra",
+      "url": "https://whc.unesco.org/en/list/326/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Al-Mansaf in Jordan",
+      "url": "https://ich.unesco.org/en/RL/al-mansaf-in-jordan-a-festive-banquet-and-its-cultural-meanings-01849",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Jordanian Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Jordanian_Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Official Portal of the Government of Jordan",
+      "url": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Jordan",
+      "url": "https://data.un.org/legacy/en/iso/jo.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "JOR-ar-01",
+      "script": "مرحبا",
+      "reading": "Marhaba",
+      "meaning": "Hello",
+      "useWhen": "Opening a friendly conversation in Petra, Amman, or a local Jordanian market.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مرحبا (Marhaba) = Hello."
+    },
+    {
+      "id": "JOR-ar-02",
+      "script": "أهلًا وسهلًا",
+      "reading": "Ahlan wa sahlan",
+      "meaning": "Welcome",
+      "useWhen": "Welcoming or returning the warmth of a host in Jordan.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "أهلًا وسهلًا (Ahlan wa sahlan) = Welcome."
+    },
+    {
+      "id": "JOR-ar-03",
+      "script": "شكرًا",
+      "reading": "Shukran",
+      "meaning": "Thank you",
+      "useWhen": "Thanking someone after receiving help or being served mansaf and mint tea.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d4",
+      "sourceQuote": "شكرًا (Shukran) = Thank you."
+    },
+    {
+      "id": "JOR-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Excuse me or please",
+      "useWhen": "Getting attention before asking for directions or prices in a market.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "JOR-ar-05",
+      "script": "وين الخزنة؟",
+      "reading": "Weyn al-Khazneh?",
+      "meaning": "Where is Al-Khazneh?",
+      "useWhen": "Asking directions to Al-Khazneh, the Siq, or the Amman Citadel.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "وين...? (Weyn...?) = Where is...?"
+    },
+    {
+      "id": "JOR-ar-06",
+      "script": "قديش هادا؟",
+      "reading": "Gaddēsh hāda?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of local crafts, a shemagh scarf, or spices in the market.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "قديش هادا؟ (Gaddēsh hāda?) = How much is this?"
+    },
+    {
+      "id": "JOR-ar-07",
+      "script": "ساعدني لو سمحت!",
+      "reading": "Sāʿidnī law samaḥt!",
+      "meaning": "Please help me!",
+      "useWhen": "Requesting immediate help in an emergency.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "ساعدني لو سمحت = Please help me."
+    },
+    {
+      "id": "JOR-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Goodbye",
+      "useWhen": "Saying a polite goodbye after a visit or a meal.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "JOR-etq-01",
+      "situation": "Eating mansaf together from one large platter",
+      "do": "Use your right hand (or a spoon if one is provided for guests) and take rice and meat from the side of the platter in front of you.",
+      "dont": "Eating with the left hand or reaching for pieces on another guest’s side across the platter.",
+      "category": "meja-makan",
+      "sourceId": "d3",
+      "sourceQuote": "Eat mansaf using the right hand from the section of the communal platter directly in front of you."
+    },
+    {
+      "id": "JOR-etq-02",
+      "situation": "Accepting cardamom coffee (qahwa) and sage-leaf tea in Petra or Amman",
+      "do": "Accept the cup with your right hand and gently shake it side to side when you have had enough coffee.",
+      "dont": "Bluntly refusing the host’s first offer of tea.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Accept Bedouin tea or cardamom coffee warmly with the right hand."
+    },
+    {
+      "id": "JOR-etq-03",
+      "situation": "Walking through the Siq gorge and the archaeological site of Petra",
+      "do": "Walk or use official animal-friendly services, carry a refillable bottle, and keep the sandstone cliffs clean.",
+      "dont": "Scratching the rose-red sandstone or climbing carved ancient monuments.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Protect Petra's fragile sandstone carvings by staying on paths and never scratching rock surfaces."
+    },
+    {
+      "id": "JOR-etq-04",
+      "situation": "Dressing in old Amman and rural Jordan",
+      "do": "Wear modest clothing that covers shoulders and knees and sturdy footwear for hilly stone paths.",
+      "dont": "Wearing overly revealing clothing when entering traditional market areas or near mosques.",
+      "category": "pakaian",
+      "sourceId": "d1",
+      "sourceQuote": "Modest dress covering shoulders and knees is appreciated across Jordan."
+    },
+    {
+      "id": "JOR-etq-05",
+      "situation": "Greeting hosts and residents in Amman and Wadi Musa",
+      "do": "Open with “Marhaba” or “As-salāmu ʿalaykum” and wait for someone of the opposite sex to offer a hand before shaking hands.",
+      "dont": "Photographing local people in Petra or at markets without asking permission first.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Open conversations with Marhaba and ask consent before photographing local people."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Petra",
+      "script": "البتراء",
+      "reading": "Pet-ra",
+      "meaning": "Ancient rose-red sandstone city, former capital of the Nabataean Kingdom",
+      "note": "UNESCO World Heritage Site since 1985.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Siq",
+      "script": "السيق",
+      "reading": "Siq",
+      "meaning": "Narrow natural rock gorge 1.2 km long, the main entrance to Petra",
+      "note": "Its cliff walls still preserve traces of terracotta water pipes.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Al-Khazneh",
+      "script": "الخزنة",
+      "reading": "Al-Khaz-neh",
+      "meaning": "The 40 m-high 'Treasury' monument carved into the cliff at the end of the Siq",
+      "note": "The most iconic facade of Nabataean architecture in Petra.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Nabatea",
+      "script": "الأنباط",
+      "reading": "Na-ba-te-a",
+      "meaning": "Ancient Arab caravan-trading kingdom that built Petra and pioneered desert water engineering",
+      "note": "Skilled at collecting rainwater on desert cliffs for a prosperous city.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Mansaf",
+      "script": "منسف",
+      "reading": "Man-saf",
+      "meaning": "Jordan’s national banquet dish of lamb, jameed sauce, rice, and bread",
+      "note": "Recognized by UNESCO as Intangible Cultural Heritage in 2022.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Jameed",
+      "script": "جميد",
+      "reading": "Ja-meed",
+      "meaning": "Dried fermented yogurt balls used to make mansaf’s characteristic savory sauce",
+      "note": "Dissolved in warm broth, giving it rich flavor.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Roti Shrak",
+      "script": "خبز الشراك",
+      "reading": "Shrak",
+      "meaning": "Very thin flatbread baked on a convex saj griddle, the base of mansaf",
+      "note": "Absorbing the savory jameed sauce at the bottom of the banquet platter.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Citadel Amman",
+      "script": "جبل القلعة",
+      "reading": "Ci-ta-del Am-man",
+      "meaning": "Archaeological site hill in central Amman against the panorama of the seven-hill city",
+      "note": "Home to the Roman Temple of Hercules and the Umayyad Palace.",
+      "chapter": "tempat",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Dinar Yordania",
+      "script": "دينار أردني",
+      "reading": "Di-nar Yor-da-ni-a",
+      "meaning": "Official currency of the Hashemite Kingdom of Jordan, ISO code JOD",
+      "note": "Recorded on the official Jordanian government portal.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Marhaba",
+      "script": "مرحبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "A warm everyday greeting to open a conversation in Jordan",
+      "note": "Recommended by the Jordan Tourism Board for all visitors.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكرًا",
+      "reading": "Shuk-ran",
+      "meaning": "A polite thank-you in Arabic",
+      "note": "Shukran jazīlan means thank you very much.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Gaddēsh hāda",
+      "script": "قديش هادا؟",
+      "reading": "Gad-desh ha-da",
+      "meaning": "Jordanian Arabic dialect question meaning how much is this?",
+      "note": "Useful when shopping in Amman and Wadi Musa.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "JOR.listen.01",
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Hello",
+        "lang": "ar",
+        "prompt": "Which expression means “Hello” (Opening a friendly conversation in Petra, Amman, or a local Jordanian market)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "b",
+            "text": "أهلًا وسهلًا",
+            "reading": "Ahlan wa sahlan"
+          },
+          {
+            "id": "c",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Marhaba” means “Hello” and is used when opening a friendly conversation in Petra, Amman, or a local Jordanian market.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "JOR.listen.02",
+        "script": "أهلًا وسهلًا",
+        "reading": "Ahlan wa sahlan",
+        "meaning": "Welcome",
+        "lang": "ar",
+        "prompt": "Which expression means “Welcome” (Welcoming or returning the warmth of a host in Jordan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "أهلًا وسهلًا",
+            "reading": "Ahlan wa sahlan"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ahlan wa sahlan” means “Welcome” and is used when welcoming or returning the warmth of a host in Jordan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "JOR.listen.03",
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Thank you",
+        "lang": "ar",
+        "prompt": "Which expression means “Thank you” (Thanking someone after receiving help or being served mansaf and mint tea)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وين الخزنة؟",
+            "reading": "Weyn al-Khazneh?"
+          },
+          {
+            "id": "a",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shukran” means “Thank you” and is used when thanking someone after receiving help or being served mansaf and mint tea.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "JOR.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Excuse me or please",
+        "lang": "ar",
+        "prompt": "Which expression means “Excuse me or please” (Getting attention before asking for directions or prices in a market)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "وين الخزنة؟",
+            "reading": "Weyn al-Khazneh?"
+          },
+          {
+            "id": "c",
+            "text": "قديش هادا؟",
+            "reading": "Gaddēsh hāda?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Law samaḥt” means “Excuse me or please” and is used when getting attention before asking for directions or prices in a market.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "JOR.listen.05",
+        "script": "وين الخزنة؟",
+        "reading": "Weyn al-Khazneh?",
+        "meaning": "Where is Al-Khazneh?",
+        "lang": "ar",
+        "prompt": "Which expression means “Where is Al-Khazneh?” (Asking directions to Al-Khazneh, the Siq, or the Amman Citadel)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "قديش هادا؟",
+            "reading": "Gaddēsh hāda?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          },
+          {
+            "id": "a",
+            "text": "وين الخزنة؟",
+            "reading": "Weyn al-Khazneh?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Weyn al-Khazneh?” means “Where is Al-Khazneh?” and is used when asking directions to Al-Khazneh, the Siq, or the Amman Citadel.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "JOR.listen.06",
+        "script": "قديش هادا؟",
+        "reading": "Gaddēsh hāda?",
+        "meaning": "How much is this?",
+        "lang": "ar",
+        "prompt": "Which expression means “How much is this?” (Asking the price of local crafts, a shemagh scarf, or spices in the market)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "قديش هادا؟",
+            "reading": "Gaddēsh hāda?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Gaddēsh hāda?” means “How much is this?” and is used when asking the price of local crafts, a shemagh scarf, or spices in the market.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "JOR.build.01",
+        "meaning": "Excuse me, where is Al-Khazneh?",
+        "speakText": "لو سمحت، وين الخزنة؟",
+        "speakLang": "ar-JO",
+        "answerOrder": [
+          "لو سمحت،",
+          "وين",
+          "الخزنة؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "الخزنة؟",
+            "gloss": "Al-Khazneh?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "JOR.build.02",
+        "meaning": "Hello, how much is this?",
+        "speakText": "مرحبا، قديش هادا؟",
+        "speakLang": "ar-JO",
+        "answerOrder": [
+          "مرحبا،",
+          "قديش",
+          "هادا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هادا؟",
+            "gloss": "this?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "قديش",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "JOR.build.03",
+        "meaning": "Thank you very much, goodbye",
+        "speakText": "شكرًا جزيلاً، مع السلامة",
+        "speakLang": "ar-JO",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "goodbye"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "very much,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "JOR.dlg.01",
+        "setting": "Mouth of the Siq Gorge, Ancient City of Petra",
+        "npcName": "Petra Heritage Guide",
+        "lead": "Greet the guide in Petra with Marhaba and ask the distance to Al-Khazneh.",
+        "turns": [
+          {
+            "npcLine": "Ahlan wa sahlan! Marhaba! We will walk through the Siq rock gap into the heart of Petra.",
+            "hint": "Return the warm greeting and notice the Nabataean water channels.",
+            "choices": [
+              {
+                "label": "“Marhaba! Ahlan bik! These ancient water channels carved into the rock walls of the Siq are amazing.”",
+                "correct": true,
+                "npcReply": "True, the Nabataeans were highly skilled at capturing rainwater in this rocky desert."
+              },
+              {
+                "label": "Scratching your name into the rose-red sandstone cliff.",
+                "correct": false,
+                "npcReply": "Scratching or damaging the sandstone walls of Petra is strictly prohibited."
+              }
+            ]
+          },
+          {
+            "npcLine": "Soon we are approaching the final bend of this rock canyon.",
+            "hint": "Ask for the location of Al-Khazneh in Jordanian Arabic.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, weyn al-Khazneh?”",
+                "correct": true,
+                "npcReply": "Just around the next bend! Watch that forty-meter-high rose-red facade come into view."
+              },
+              {
+                "label": "“Gaddēsh hāda?”",
+                "correct": false,
+                "npcReply": "Use “Weyn al-Khazneh?” to ask where the monument is."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy the beauty of Petra!",
+            "hint": "Say thank you and goodbye.",
+            "choices": [
+              {
+                "label": "“Shukran jazīlan! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī law samaḥt!”",
+                "correct": false,
+                "npcReply": "Say “Shukran” and “Maʿa s-salāmah” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "JOR.dlg.02",
+        "setting": "Mansaf Banquet, Amman",
+        "npcName": "Jordanian Host",
+        "lead": "Attend a large mansaf platter banquet and practice Jordanian communal eating etiquette.",
+        "turns": [
+          {
+            "npcLine": "Ahlan wa sahlan! A tray of warm mansaf with jameed sauce has just been lifted.",
+            "hint": "Greet warmly and follow the communal platter etiquette.",
+            "choices": [
+              {
+                "label": "“Marhaba! Shukran!” then take rice and lamb from the side of the platter directly in front of you using your right hand.",
+                "correct": true,
+                "npcReply": "Sahtein! The jameed yogurt sauce and shrak bread underneath are hallmarks of mansaf."
+              },
+              {
+                "label": "Reaching for food on the other guest’s side across the platter with the left hand.",
+                "correct": false,
+                "npcReply": "Use your right hand and take food from the side closest to you."
+              }
+            ]
+          },
+          {
+            "npcLine": "After eating, please sip a cup of warm cardamom coffee.",
+            "hint": "Accept coffee and say thank you.",
+            "choices": [
+              {
+                "label": "Accept the cup with your right hand and say “Shukran jazīlan!”.",
+                "correct": true,
+                "npcReply": "You’re welcome! Gently shake the cup later when you have had enough."
+              },
+              {
+                "label": "Refusing outright without a word of thanks.",
+                "correct": false,
+                "npcReply": "Warmly welcome the hospitality of a Jordanian host."
+              }
+            ]
+          },
+          {
+            "npcLine": "Thank you for visiting our home in Amman!",
+            "hint": "Say a farewell greeting.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Weyn al-Khazneh?”",
+                "correct": false,
+                "npcReply": "Say “Maʿa s-salāmah” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Siq Rock Passage",
+        "Al-Khazneh Facade, Petra",
+        "Mansaf Banquet, Amman",
+        "Amman Citadel Hill"
+      ],
+      "steps": [
+        {
+          "id": "JOR.route.01",
+          "prompt": "Checkpoint 1 · Which ancient caravan-trading nation carved the city of Petra into the rose-red sandstone cliffs?",
+          "choices": [
+            {
+              "label": "Nabataean Kingdom.",
+              "correct": true,
+              "reply": "Correct! The Nabataeans combined stone carving with superior desert water engineering."
+            },
+            {
+              "label": "Dilmun Kingdom.",
+              "correct": false,
+              "reply": "Petra was the ancient capital of the Nabataean Kingdom."
+            }
+          ]
+        },
+        {
+          "id": "JOR.route.02",
+          "prompt": "Checkpoint 2 · What is the name of the long natural rock gorge passage that leads visitors to the facade of Al-Khazneh?",
+          "choices": [
+            {
+              "label": "Siq.",
+              "correct": true,
+              "reply": "Correct! At the end of the Siq passage, the facade of Al-Khazneh opens dramatically."
+            },
+            {
+              "label": "Wadi.",
+              "correct": false,
+              "reply": "The main entrance gorge of Petra is called the Siq."
+            }
+          ]
+        },
+        {
+          "id": "JOR.route.03",
+          "prompt": "Checkpoint 3 · Which characteristic sauce made from dried fermented yogurt gives mansaf its main flavor?",
+          "choices": [
+            {
+              "label": "Jameed.",
+              "correct": true,
+              "reply": "Correct! Al-Mansaf was recognized by UNESCO as Intangible Cultural Heritage in 2022."
+            },
+            {
+              "label": "Za’atar.",
+              "correct": false,
+              "reply": "Mansaf is cooked with a dried fermented yogurt sauce called jameed."
+            }
+          ]
+        },
+        {
+          "id": "JOR.route.04",
+          "prompt": "Checkpoint 4 · Which Arabic greeting is commonly used to open a conversation in Petra or Amman?",
+          "choices": [
+            {
+              "label": "“Marhaba” (مرحبا).",
+              "correct": true,
+              "reply": "Perfect! The Petra and Amman expedition is complete for the Jordan passport."
+            },
+            {
+              "label": "“Gaddēsh hāda?”",
+              "correct": false,
+              "reply": "Use “Marhaba” to open a friendly conversation."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "البتراء",
+      "title": "Jordan",
+      "city": "Petra & Amman",
+      "badge": "Jordan · Petra"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "JOR.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "JOR-ar-01"
+      },
+      {
+        "itemId": "JOR.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "JOR-ar-02"
+      },
+      {
+        "itemId": "JOR.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "JOR-ar-03"
+      },
+      {
+        "itemId": "JOR.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "JOR-ar-04"
+      },
+      {
+        "itemId": "JOR.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "JOR-ar-05"
+      },
+      {
+        "itemId": "JOR.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "JOR-ar-06"
+      },
+      {
+        "itemId": "JOR.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "JOR-ar-07"
+      },
+      {
+        "itemId": "JOR.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "JOR-ar-08"
+      },
+      {
+        "itemId": "JOR.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "JOR-ar-01"
+      },
+      {
+        "itemId": "JOR.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "JOR-ar-02"
+      },
+      {
+        "itemId": "JOR.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Petra"
+      },
+      {
+        "itemId": "JOR.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Siq"
+      },
+      {
+        "itemId": "JOR.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Al-Khazneh"
+      },
+      {
+        "itemId": "JOR.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Nabatea"
+      },
+      {
+        "itemId": "JOR.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Mansaf"
+      },
+      {
+        "itemId": "JOR.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Jameed"
+      },
+      {
+        "itemId": "JOR.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Roti Shrak"
+      },
+      {
+        "itemId": "JOR.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Citadel Amman"
+      },
+      {
+        "itemId": "JOR.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Dinar Yordania"
+      },
+      {
+        "itemId": "JOR.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhaba"
+      },
+      {
+        "itemId": "JOR.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "JOR.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Gaddēsh hāda"
+      }
+    ]
+  }
+}

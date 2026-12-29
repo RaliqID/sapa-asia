@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "CYP",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Visit-CY — Useful Greek Phrases for Cyprus",
+      "url": "https://visit-cy.com/guides/useful-greek-phrases-for-your-cyprus-trip",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Paphos",
+      "url": "https://whc.unesco.org/en/list/79/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Lefkara Laces",
+      "url": "https://ich.unesco.org/doc/src/ITH-09-4.COM-CONF.209-13-Rev.2-EN.pdf#page=48",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Visit Cyprus — Paphos Mosaics",
+      "url": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/pafos-paphos-mosaics/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "European Union Portal — Cyprus",
+      "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Cyprus",
+      "url": "https://data.un.org/legacy/en/iso/cy.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "CYP-el-01",
+      "script": "Καλημέρα",
+      "reading": "Kalimera",
+      "meaning": "Good morning",
+      "useWhen": "Greeting residents in the lanes of Pano Lefkara or Paphos staff in the morning.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Καλημέρα (Kalimera) = Good morning."
+    },
+    {
+      "id": "CYP-el-02",
+      "script": "Καλησπέρα",
+      "reading": "Kalispera",
+      "meaning": "Good afternoon or evening",
+      "useWhen": "Greeting shop hosts or residents in the afternoon.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Καλησπέρα (Kalispera) = Good evening."
+    },
+    {
+      "id": "CYP-el-03",
+      "script": "Ευχαριστώ",
+      "reading": "Efcharisto",
+      "meaning": "Thank you",
+      "useWhen": "Giving thanks after receiving help or being served Cypriot coffee.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Ευχαριστώ (Efcharisto) = Thank you."
+    },
+    {
+      "id": "CYP-el-04",
+      "script": "Συγγνώμη",
+      "reading": "Signomi",
+      "meaning": "Excuse me or sorry",
+      "useWhen": "Getting attention before asking for directions or apologizing.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Συγγνώμη (Signomi) = Excuse me / Sorry."
+    },
+    {
+      "id": "CYP-el-05",
+      "script": "Πού είναι το μουσείο;",
+      "reading": "Pou ine to musio?",
+      "meaning": "Where is the museum?",
+      "useWhen": "Asking the location of a museum, archaeological park, or bus stop.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Πού είναι...; (Pou ine...?) = Where is...?"
+    },
+    {
+      "id": "CYP-el-06",
+      "script": "Πόσο κάνει αυτό;",
+      "reading": "Poso kani afto?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of Lefkara lace embroidery or halloumi cheese.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Πόσο κάνει αυτό; (Poso kani afto?) = How much does this cost?"
+    },
+    {
+      "id": "CYP-el-07",
+      "script": "Βοήθεια, παρακαλώ!",
+      "reading": "Voithia, parakalo!",
+      "meaning": "Please help me!",
+      "useWhen": "Asking for immediate help in an emergency.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "Βοήθεια (Voithia) = Help!"
+    },
+    {
+      "id": "CYP-el-08",
+      "script": "Αντίο",
+      "reading": "Adio",
+      "meaning": "Goodbye",
+      "useWhen": "Saying a polite farewell after visiting a village or site.",
+      "lang": "el",
+      "readingLang": "el-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Αντίο (Adio) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "CYP-etq-01",
+      "situation": "Viewing Roman mosaic floors in Kato Paphos",
+      "do": "Stay on the viewing wooden walkways and avoid dropping objects onto the mosaic surface.",
+      "dont": "Stepping beyond the barrier onto tesserae stone floors nearly two thousand years old.",
+      "category": "foto",
+      "sourceId": "d4",
+      "sourceQuote": "Stay on elevated viewing walkways to preserve the Roman tesserae mosaics at Kato Paphos."
+    },
+    {
+      "id": "CYP-etq-02",
+      "situation": "Greeting lace artisans in the lanes of Pano Lefkara Village",
+      "do": "Say a friendly “Kalimera,” ask permission before photographing, and respect the time needed for hand lacemaking.",
+      "dont": "Photographing senior artisans’ faces up close without permission or comparing prices with machine-made products.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Greet Lefkara craftswomen warmly with Kalimera and ask consent before photographing them."
+    },
+    {
+      "id": "CYP-etq-03",
+      "situation": "Visiting historic churches or monasteries in Cyprus",
+      "do": "Wear modest clothing covering shoulders and knees and mute phones before entering places of worship.",
+      "dont": "Wearing beachwear or photographing ancient icons with a flash.",
+      "category": "ibadah",
+      "sourceId": "d1",
+      "sourceQuote": "Cover shoulders and knees and switch off flash photography inside historic churches and monasteries."
+    },
+    {
+      "id": "CYP-etq-04",
+      "situation": "Enjoying a relaxed dinner (meze) at a taverna",
+      "do": "Enjoy small dishes served in succession with friends at a relaxed pace called “siga-siga” (slowly).",
+      "dont": "Rushing the server during a meze service designed to be savored slowly.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "Cypriot meze dining unfolds unhurriedly in the spirit of siga-siga."
+    },
+    {
+      "id": "CYP-etq-05",
+      "situation": "Visiting or sitting at a village café (kafeneio)",
+      "do": "Greet those around you on arrival and accept the host’s invitation to enjoy coffee or a sweet fruit preserve (glyko).",
+      "dont": "Rejecting villagers’ hospitality stiffly without saying “Efcharisto.”",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Cypriot philoxenia (hospitality) welcomes guests warmly with coffee and fruit preserves."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Kato Paphos",
+      "script": "Κάτω Πάφος",
+      "reading": "Ka-to Pa-fos",
+      "meaning": "Seaside archaeological park in western Cyprus rich in Roman villa mosaics",
+      "note": "Part of the UNESCO World Heritage Site of Paphos since 1980.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Rumah Dionysos",
+      "script": "Οικία του Διονύσου",
+      "reading": "Di-o-ny-sos",
+      "meaning": "2nd-century Roman villa in Kato Paphos with the Four Seasons mosaic floor",
+      "note": "One of the best-preserved mosaic collections in the Eastern Mediterranean.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Tesserae",
+      "script": "Ψηφίδες",
+      "reading": "Tes-se-rae",
+      "meaning": "Small marble stone cubes and colored glass making up mosaic images",
+      "note": "Tightly arranged to form mythological figures and geometric borders.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Lefkaritika",
+      "script": "Λευκαρίτικα",
+      "reading": "Lef-ka-ri-ti-ka",
+      "meaning": "Hand-embroidered geometric lace typical of Pano Lefkara Village since the 14th century",
+      "note": "Recognized by UNESCO as Intangible Cultural Heritage in 2009.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Pano Lefkara",
+      "script": "Πάνω Λεύκαρα",
+      "reading": "Pa-no Lef-ka-ra",
+      "meaning": "Limestone hill village in Cyprus, a center of lace and silver crafts",
+      "note": "Known for neat stone lanes and artisans embroidering outside their homes.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Halloumi",
+      "script": "Χαλλούμι",
+      "reading": "Hal-lou-mi",
+      "meaning": "Traditional Cypriot cheese with a springy texture, delicious grilled",
+      "note": "An iconic dish in Cypriot meze.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Philoxenia",
+      "script": "Φιλοξενία",
+      "reading": "Fi-lo-kse-ni-a",
+      "meaning": "The value of hospitality and friendship toward guests in Cypriot culture",
+      "note": "Literally means love for strangers or guests.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Euro",
+      "script": "Ευρώ",
+      "reading": "Eu-ro",
+      "meaning": "Official currency of the Republic of Cyprus, ISO code EUR",
+      "note": "Cyprus is a member of the European Union and the Eurozone.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Kalimera",
+      "script": "Καλημέρα",
+      "reading": "Ka-li-me-ra",
+      "meaning": "Greek morning greeting meaning good morning",
+      "note": "A warm greeting that immediately builds familiarity in Lefkara and Paphos.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Efcharisto",
+      "script": "Ευχαριστώ",
+      "reading": "Ef-kha-ris-to",
+      "meaning": "Expression of thanks in Greek",
+      "note": "Efcharisto poli means thank you very much.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Signomi",
+      "script": "Συγγνώμη",
+      "reading": "Sig-no-mi",
+      "meaning": "Polite Greek word for excuse me or sorry",
+      "note": "Used before asking for a location or price.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Kafeneio",
+      "script": "Καφενείο",
+      "reading": "Ka-fe-ni-o",
+      "meaning": "Traditional village coffee shop where residents gather and chat",
+      "note": "A relaxed social hub in Cypriot villages.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "CYP.listen.01",
+        "script": "Καλημέρα",
+        "reading": "Kalimera",
+        "meaning": "Good morning",
+        "lang": "el",
+        "prompt": "Which expression means “Good morning” (Greeting residents in the lanes of Pano Lefkara or Paphos staff in the morning)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Καλημέρα",
+            "reading": "Kalimera"
+          },
+          {
+            "id": "b",
+            "text": "Καλησπέρα",
+            "reading": "Kalispera"
+          },
+          {
+            "id": "c",
+            "text": "Ευχαριστώ",
+            "reading": "Efcharisto"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Kalimera” means “Good morning” and is used when greeting residents in the lanes of Pano Lefkara or Paphos staff in the morning.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CYP.listen.02",
+        "script": "Καλησπέρα",
+        "reading": "Kalispera",
+        "meaning": "Good afternoon or evening",
+        "lang": "el",
+        "prompt": "Which expression means “Good afternoon or evening” (Greeting shop hosts or residents in the afternoon)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Ευχαριστώ",
+            "reading": "Efcharisto"
+          },
+          {
+            "id": "c",
+            "text": "Συγγνώμη",
+            "reading": "Signomi"
+          },
+          {
+            "id": "a",
+            "text": "Καλησπέρα",
+            "reading": "Kalispera"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Kalispera” means “Good afternoon or evening” and is used when greeting shop hosts or residents in the afternoon.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CYP.listen.03",
+        "script": "Ευχαριστώ",
+        "reading": "Efcharisto",
+        "meaning": "Thank you",
+        "lang": "el",
+        "prompt": "Which expression means “Thank you” (Giving thanks after receiving help or being served Cypriot coffee)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Πού είναι το μουσείο;",
+            "reading": "Pou ine to musio?"
+          },
+          {
+            "id": "a",
+            "text": "Ευχαριστώ",
+            "reading": "Efcharisto"
+          },
+          {
+            "id": "b",
+            "text": "Συγγνώμη",
+            "reading": "Signomi"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Efcharisto” means “Thank you” and is used when giving thanks after receiving help or being served Cypriot coffee.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CYP.listen.04",
+        "script": "Συγγνώμη",
+        "reading": "Signomi",
+        "meaning": "Excuse me or sorry",
+        "lang": "el",
+        "prompt": "Which expression means “Excuse me or sorry” (Getting attention before asking for directions or apologizing)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Συγγνώμη",
+            "reading": "Signomi"
+          },
+          {
+            "id": "b",
+            "text": "Πού είναι το μουσείο;",
+            "reading": "Pou ine to musio?"
+          },
+          {
+            "id": "c",
+            "text": "Πόσο κάνει αυτό;",
+            "reading": "Poso kani afto?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Signomi” means “Excuse me or sorry” and is used when getting attention before asking for directions or apologizing.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CYP.listen.05",
+        "script": "Πού είναι το μουσείο;",
+        "reading": "Pou ine to musio?",
+        "meaning": "Where is the museum?",
+        "lang": "el",
+        "prompt": "Which expression means “Where is the museum?” (Asking the location of a museum, archaeological park, or bus stop)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Πόσο κάνει αυτό;",
+            "reading": "Poso kani afto?"
+          },
+          {
+            "id": "c",
+            "text": "Βοήθεια, παρακαλώ!",
+            "reading": "Voithia, parakalo!"
+          },
+          {
+            "id": "a",
+            "text": "Πού είναι το μουσείο;",
+            "reading": "Pou ine to musio?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Pou ine to musio?” means “Where is the museum?” and is used when asking the location of a museum, archaeological park, or bus stop.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CYP.listen.06",
+        "script": "Πόσο κάνει αυτό;",
+        "reading": "Poso kani afto?",
+        "meaning": "How much is this?",
+        "lang": "el",
+        "prompt": "Which expression means “How much is this?” (Asking the price of Lefkara lace embroidery or halloumi cheese)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Αντίο",
+            "reading": "Adio"
+          },
+          {
+            "id": "a",
+            "text": "Πόσο κάνει αυτό;",
+            "reading": "Poso kani afto?"
+          },
+          {
+            "id": "b",
+            "text": "Βοήθεια, παρακαλώ!",
+            "reading": "Voithia, parakalo!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Poso kani afto?” means “How much is this?” and is used when asking the price of Lefkara lace embroidery or halloumi cheese.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "CYP.build.01",
+        "meaning": "Excuse me, where is the museum?",
+        "speakText": "Συγγνώμη, πού είναι το μουσείο;",
+        "speakLang": "el-CY",
+        "answerOrder": [
+          "Συγγνώμη,",
+          "πού είναι",
+          "το μουσείο;"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "το μουσείο;",
+            "gloss": "museum?"
+          },
+          {
+            "id": "t2",
+            "text": "Συγγνώμη,",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "πού είναι",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "CYP.build.02",
+        "meaning": "Good morning, how much is this?",
+        "speakText": "Καλημέρα, πόσο κάνει αυτό;",
+        "speakLang": "el-CY",
+        "answerOrder": [
+          "Καλημέρα,",
+          "πόσο κάνει",
+          "αυτό;"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "αυτό;",
+            "gloss": "this?"
+          },
+          {
+            "id": "t2",
+            "text": "Καλημέρα,",
+            "gloss": "Good morning,"
+          },
+          {
+            "id": "t3",
+            "text": "πόσο κάνει",
+            "gloss": "how much is"
+          }
+        ]
+      },
+      {
+        "id": "CYP.build.03",
+        "meaning": "Thank you very much, see you",
+        "speakText": "Ευχαριστώ πολύ, αντίο",
+        "speakLang": "el-CY",
+        "answerOrder": [
+          "Ευχαριστώ",
+          "πολύ,",
+          "αντίο"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "αντίο",
+            "gloss": "see you"
+          },
+          {
+            "id": "t2",
+            "text": "Ευχαριστώ",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t3",
+            "text": "πολύ,",
+            "gloss": "very much,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "CYP.dlg.01",
+        "setting": "Pano Lefkara Stone Alley, Cyprus",
+        "npcName": "Lefkara Lace Artisan",
+        "lead": "Greet the Lefkara lace artisan in the morning and ask the price of a hand-embroidered linen tablecloth.",
+        "turns": [
+          {
+            "npcLine": "Kalimera! Good morning at Pano Lefkara! I'm embroidering a potamos pattern.",
+            "hint": "Return the morning greeting and appreciate her handiwork.",
+            "choices": [
+              {
+                "label": "“Kalimera! Signomi, the geometric patterns of this Lefkara lace are so delicate. May I photograph the cloth?”",
+                "correct": true,
+                "npcReply": "Of course! This drawn-thread and cutwork technique has been passed down since the 14th century."
+              },
+              {
+                "label": "Photographing the artisan's face up close without greeting her or asking permission.",
+                "correct": false,
+                "npcReply": "Say “Kalimera” first and ask permission before taking photos."
+              }
+            ]
+          },
+          {
+            "npcLine": "These hand-embroidered linen coasters took two days to make.",
+            "hint": "Ask the price in Greek.",
+            "choices": [
+              {
+                "label": "“Signomi, poso kani afto?”",
+                "correct": true,
+                "npcReply": "Fifteen euros for one piece of genuine handmade lace."
+              },
+              {
+                "label": "“Pou ine to musio?”",
+                "correct": false,
+                "npcReply": "Use “Poso kani afto?” to ask the price."
+              }
+            ]
+          },
+          {
+            "npcLine": "This is the package, thank you for visiting our village!",
+            "hint": "Say thank you and take your leave politely.",
+            "choices": [
+              {
+                "label": "“Efcharisto poli! Adio!”",
+                "correct": true,
+                "npcReply": "Parakalo! Adio!"
+              },
+              {
+                "label": "“Voithia, parakalo!”",
+                "correct": false,
+                "npcReply": "Use “Efcharisto” and “Adio” when thanking someone and saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CYP.dlg.02",
+        "setting": "Kato Paphos Archaeological Park, Cyprus",
+        "npcName": "Paphos Site Guide",
+        "lead": "Visit the House of Dionysos and ask for directions to the local archaeological museum.",
+        "turns": [
+          {
+            "npcLine": "Kalimera! Beneath this protective roof stretches the mosaic floor of the Four Seasons in the House of Dionysos.",
+            "hint": "Return the greeting and follow the mosaic protection rules.",
+            "choices": [
+              {
+                "label": "“Kalimera!” then observe the mosaics from the wooden walkway without crossing the fence.",
+                "correct": true,
+                "npcReply": "Wonderful! These thousands of stone tesserae cubes have survived since the 2nd century CE."
+              },
+              {
+                "label": "Stepping down onto the mosaic floor to take a closer photo.",
+                "correct": false,
+                "npcReply": "Visitors must stay on the viewing walkway so the ancient mosaics are not damaged."
+              }
+            ]
+          },
+          {
+            "npcLine": "If you are interested in Roman pottery, also visit the Paphos archaeological museum.",
+            "hint": "Ask for directions to the museum in Greek.",
+            "choices": [
+              {
+                "label": "“Signomi, pou ine to musio?”",
+                "correct": true,
+                "npcReply": "In upper Paphos town center, about ten minutes by local bus."
+              },
+              {
+                "label": "“Poso kani afto?”",
+                "correct": false,
+                "npcReply": "Use “Pou ine to musio?” to ask where the museum is."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy the coastal atmosphere of Paphos!",
+            "hint": "Say thank you and take your leave.",
+            "choices": [
+              {
+                "label": "“Efcharisto! Adio!”",
+                "correct": true,
+                "npcReply": "Adio!"
+              },
+              {
+                "label": "“Kalispera” when it is still morning.",
+                "correct": false,
+                "npcReply": "Say “Efcharisto” and “Adio” when taking your leave."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Kato Paphos Archaeological Park",
+        "House of Dionysos Mosaics",
+        "Pano Lefkara Village",
+        "Village Kafeneio"
+      ],
+      "steps": [
+        {
+          "id": "CYP.route.01",
+          "prompt": "Stop 1 · What ancient artwork adorns the floor of the Roman villa House of Dionysos in Kato Paphos?",
+          "choices": [
+            {
+              "label": "Floor mosaics made of thousands of colored stone cubes (tesserae) depicting mythology and the Four Seasons.",
+              "correct": true,
+              "reply": "Correct! Kato Paphos has been a UNESCO World Heritage Site since 1980."
+            },
+            {
+              "label": "Bengal terracotta panels.",
+              "correct": false,
+              "reply": "The House of Dionysos in Kato Paphos is famous for its Roman mosaic floors."
+            }
+          ]
+        },
+        {
+          "id": "CYP.route.02",
+          "prompt": "Stop 2 · What 14th-century handicraft from Pano Lefkara Village is recognized by UNESCO?",
+          "choices": [
+            {
+              "label": "Lefkaritika hand-embroidered lace using drawn-thread and cutwork techniques.",
+              "correct": true,
+              "reply": "Correct! Lefkara lace was recognized by UNESCO as Intangible Cultural Heritage in 2009."
+            },
+            {
+              "label": "Shyrdak felt wool carpets.",
+              "correct": false,
+              "reply": "Pano Lefkara Village is famous for its Lefkaritika hand-embroidered lace."
+            }
+          ]
+        },
+        {
+          "id": "CYP.route.03",
+          "prompt": "Stop 3 · What are the two official languages of the Republic of Cyprus according to the Official Portal of the European Union?",
+          "choices": [
+            {
+              "label": "Greek and Turkish.",
+              "correct": true,
+              "reply": "Correct! And its official currency is the Euro (EUR)."
+            },
+            {
+              "label": "Arabic and Hebrew.",
+              "correct": false,
+              "reply": "The official languages of the Republic of Cyprus are Greek and Turkish."
+            }
+          ]
+        },
+        {
+          "id": "CYP.route.04",
+          "prompt": "Stop 4 · What friendly Greek morning greeting is appropriate to say in the alleys of Lefkara Village?",
+          "choices": [
+            {
+              "label": "“Kalimera” (Καλημέρα).",
+              "correct": true,
+              "reply": "Perfect! The Paphos and Lefkara expedition is complete for your Cyprus passport."
+            },
+            {
+              "label": "“Signomi.”",
+              "correct": false,
+              "reply": "Use “Kalimera” to say good morning."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "ΠΑΦΟΣ",
+      "title": "Cyprus",
+      "city": "Paphos & Lefkara",
+      "badge": "Cyprus · Paphos"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "CYP.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CYP-el-01"
+      },
+      {
+        "itemId": "CYP.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CYP-el-02"
+      },
+      {
+        "itemId": "CYP.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CYP-el-03"
+      },
+      {
+        "itemId": "CYP.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CYP-el-04"
+      },
+      {
+        "itemId": "CYP.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CYP-el-05"
+      },
+      {
+        "itemId": "CYP.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CYP-el-06"
+      },
+      {
+        "itemId": "CYP.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "CYP-el-07"
+      },
+      {
+        "itemId": "CYP.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "CYP-el-08"
+      },
+      {
+        "itemId": "CYP.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CYP-el-01"
+      },
+      {
+        "itemId": "CYP.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CYP-el-02"
+      },
+      {
+        "itemId": "CYP.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Kato Paphos"
+      },
+      {
+        "itemId": "CYP.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Rumah Dionysos"
+      },
+      {
+        "itemId": "CYP.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Tesserae"
+      },
+      {
+        "itemId": "CYP.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Lefkaritika"
+      },
+      {
+        "itemId": "CYP.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Pano Lefkara"
+      },
+      {
+        "itemId": "CYP.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Halloumi"
+      },
+      {
+        "itemId": "CYP.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Philoxenia"
+      },
+      {
+        "itemId": "CYP.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Euro"
+      },
+      {
+        "itemId": "CYP.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Kalimera"
+      },
+      {
+        "itemId": "CYP.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Efcharisto"
+      },
+      {
+        "itemId": "CYP.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Signomi"
+      },
+      {
+        "itemId": "CYP.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Kafeneio"
+      },
+      {
+        "itemId": "CYP.rev.23",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tesserae"
+      }
+    ]
+  }
+}

@@ -1,24 +1,38 @@
 import { createHash } from 'node:crypto';
 import { countrySlug } from './profile/slug.mjs';
 
-const topics = {
-  geografi: { label: 'Geografi', goal: 'Kenali kawasan dan identitas negara.' },
-  tempat: { label: 'Tempat', goal: 'Kenali satu tempat dan ciri yang membedakannya.' },
-  budaya: { label: 'Budaya', goal: 'Pahami satu praktik budaya dalam konteksnya.' },
-  frasa: { label: 'Frasa', goal: 'Ketahui arti frasa dan kapan frasa itu digunakan.' },
+const topicsByLocale = {
+  id: {
+    geografi: { label: 'Geografi', goal: 'Kenali kawasan dan identitas negara.' },
+    tempat: { label: 'Tempat', goal: 'Kenali satu tempat dan ciri yang membedakannya.' },
+    budaya: { label: 'Budaya', goal: 'Pahami satu praktik budaya dalam konteksnya.' },
+    frasa: { label: 'Frasa', goal: 'Ketahui arti frasa dan kapan frasa itu digunakan.' },
+  },
+  en: {
+    geografi: { label: 'Geography', goal: 'Discover the region and national identity.' },
+    tempat: { label: 'Places', goal: 'Explore one landmark and what makes it unique.' },
+    budaya: { label: 'Culture', goal: 'Understand one cultural practice in its context.' },
+    frasa: { label: 'Phrases', goal: 'Learn what the phrase means and when to use it.' },
+  },
 };
 
 function photoFor(photos, topicId) {
   return photos.find(photo => photo.chapter === topicId) ?? null;
 }
 
-export function buildCountryBasics(country, editorial, classification) {
+export function buildCountryBasics(country, editorial, classification, locale = 'id') {
+  const isEn = locale === 'en';
+  const topics = isEn ? topicsByLocale.en : topicsByLocale.id;
+  const displayName = country.displayName || country.name;
+  const displayRegion = country.displayRegion || country.region;
   const { summary, facts, sections, photos, location } = editorial;
   const subjects = [{
     id: 'geografi',
     ...topics.geografi,
-    title: `${country.name} di ${country.region}`,
-    body: `Dalam pembagian statistik PBB, ${country.name} berada di kawasan ${country.region}.`,
+    title: isEn ? `${displayName} in ${displayRegion}` : `${country.name} di ${country.region}`,
+    body: isEn
+      ? `In the UN statistical classification, ${displayName} belongs to the ${displayRegion} subregion.`
+      : `Dalam pembagian statistik PBB, ${country.name} berada di kawasan ${country.region}.`,
     source: { name: classification.source, url: classification.url },
     facts,
   }];
@@ -42,8 +56,8 @@ export function buildCountryBasics(country, editorial, classification) {
   const basics = {
     version: 1,
     id: country.id,
-    name: country.name,
-    region: country.region,
+    name: displayName,
+    region: displayRegion,
     profileHref: `/profil/${countrySlug(country.name)}`,
     summary,
     photo: photos[0] ?? null,

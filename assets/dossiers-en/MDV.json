@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "MDV",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Maldives Destination Guide 2025",
+      "url": "https://www.jp.mdvmission.gov.mv/images/Visit-Maldives/destination-guide-2025-english.pdf#page=53",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO Tentative Lists — Coral Stone Mosques of Maldives",
+      "url": "https://whc.unesco.org/en/tentativelists/5812/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Visit Maldives — Hirigaa Coral Stone Heritage",
+      "url": "https://visitmaldives.com/index.php/en/experience/hirigaa-the-coral-stone-heritage-of-the-maldives",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Dhivehi Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dhivehi_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UNdata Country Profile — Maldives",
+      "url": "https://data.un.org/legacy/en/iso/mv.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "President's Office Republic of Maldives",
+      "url": "https://presidency.gov.mv/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "MDV-dv-01",
+      "script": "ޝުކުރިއްޔާ",
+      "reading": "Shukuriyaa",
+      "meaning": "Thank you",
+      "useWhen": "Expressing thanks after receiving help or a site explanation.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "ޝުކުރިއްޔާ (Shukuriyaa) = Thank you."
+    },
+    {
+      "id": "MDV-dv-02",
+      "script": "އައްސަލާމު ޢަލައިކުމް",
+      "reading": "Assalaamu alaikum",
+      "meaning": "Peace be upon you",
+      "useWhen": "Standard polite greeting when meeting residents or officials in Malé.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Assalaamu alaikum = Standard polite greeting in the Maldives."
+    },
+    {
+      "id": "MDV-dv-03",
+      "script": "ކިހިނެއް؟",
+      "reading": "Kihineh?",
+      "meaning": "How are you?",
+      "useWhen": "Greeting vendors, dhoni boat crew, or local friends in a friendly way.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "akrab",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "ކިހިނެއް؟ (Kihineh?) = How are you?"
+    },
+    {
+      "id": "MDV-dv-04",
+      "script": "މަޢާފުކުރައްވާ",
+      "reading": "Ma-aafu kurahvaa",
+      "meaning": "Excuse me or I’m sorry",
+      "useWhen": "Getting attention before asking a question or apologizing politely.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Ma-aafu kurahvaa = Excuse me / Sorry."
+    },
+    {
+      "id": "MDV-dv-05",
+      "script": "މިތަން ކޮބާ؟",
+      "reading": "Mithan kobaa?",
+      "meaning": "Where is this place?",
+      "useWhen": "Asking directions to Hukuru Miskiy, Sultan Park, or the jetty.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "ކޮބާ؟ (Kobaa?) = Where is?"
+    },
+    {
+      "id": "MDV-dv-06",
+      "script": "މީ ކިހާވަރަކަށް؟",
+      "reading": "Mee kihaavarakah?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of fruit, lacquer crafts, or food at the Malé market.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "Mee kihaavarakah? = How much is this?"
+    },
+    {
+      "id": "MDV-dv-07",
+      "script": "އެހީތެރިވެދެއްވާ!",
+      "reading": "Eheetheri vedhehvaa!",
+      "meaning": "Please help me!",
+      "useWhen": "Asking for immediate help in an emergency.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Eheetheri vedhehvaa = Please help!"
+    },
+    {
+      "id": "MDV-dv-08",
+      "script": "ދަނީ",
+      "reading": "Dhanee",
+      "meaning": "I’ll be going now",
+      "useWhen": "Saying goodbye warmly after chatting or visiting.",
+      "lang": "dv",
+      "readingLang": "dv-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "ދަނީ (Dhanee) = Goodbye / I am leaving now."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "MDV-etq-01",
+      "situation": "Visiting Hukuru Miskiy Mosque in Malé",
+      "do": "Wear modest clothing covering shoulders and knees, ask the guard’s permission outside prayer times, and remove your shoes.",
+      "dont": "Entering the prayer hall while worshippers are praying or touching ancient coral carvings.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Dress modestly, respect prayer times, and avoid touching carved coral walls at Hukuru Miskiy."
+    },
+    {
+      "id": "MDV-etq-02",
+      "situation": "Dress code on inhabited islands and in Malé City",
+      "do": "Choose modest casual clothing covering shoulders and thighs when walking on inhabited islands.",
+      "dont": "Wearing revealing beachwear on the streets of Malé City or on local islands outside resort areas.",
+      "category": "pakaian",
+      "sourceId": "d1",
+      "sourceQuote": "Modest dress covering shoulders and thighs is expected on Malé and inhabited local islands."
+    },
+    {
+      "id": "MDV-etq-03",
+      "situation": "Protecting coral reefs and beaches",
+      "do": "Use reef-friendly sunscreen and take all plastic waste back with you when riding boats.",
+      "dont": "Breaking live coral or collecting coral shells as souvenirs, as they are protected by law.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Collecting or damaging coral is strictly prohibited to protect Maldives marine ecosystems."
+    },
+    {
+      "id": "MDV-etq-04",
+      "situation": "Eating and handing over items",
+      "do": "Use your right hand when eating local dishes such as mas huni and when paying at the market.",
+      "dont": "Handing over items or food with the left hand.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Use the right hand for eating and handing over money or items."
+    },
+    {
+      "id": "MDV-etq-05",
+      "situation": "Greeting residents in Malé’s narrow streets",
+      "do": "Smile, greet with “Assalaamu alaikum”, and give way to motorcyclists in narrow alleys.",
+      "dont": "Photographing local residents in front of their homes without permission.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Greet residents politely with Assalaamu alaikum and ask before taking portraits."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Hukuru Miskiy",
+      "script": "ހުކުރު މިސްކިތް",
+      "reading": "Hu-ku-ru Mis-kiy",
+      "meaning": "The Old Friday Mosque made of coral stone in Malé was built in 1658",
+      "note": "Listed on the UNESCO Tentative List as the Coral Stone Mosques of the Maldives.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Hirigaa",
+      "script": "ހިރިގާ",
+      "reading": "Hi-ri-gaa",
+      "meaning": "Porous sea coral stone blocks, a traditional Maldivian building material",
+      "note": "Interlocked without mortar.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Laajehun",
+      "script": "ލާޖެހުން",
+      "reading": "Laa-je-hun",
+      "meaning": "The craft of red, yellow, and black lacquer on wood",
+      "note": "Decorating the interiors of ancient mosques and local craft objects.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Sultan Park",
+      "script": "ސުލްޠާން ޕާކް",
+      "reading": "Sul-tan Park",
+      "meaning": "A shady public park in central Malé, formerly the grounds of the sultan’s palace",
+      "note": "Located not far from Hukuru Miskiy and the National Museum.",
+      "chapter": "tempat",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Munnaaru",
+      "script": "މުންނާރު",
+      "reading": "Mun-naa-ru",
+      "meaning": "Historic round white minaret in front of Hukuru Miskiy Mosque",
+      "note": "Built in the 17th century as a call-to-prayer marker in Malé.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Atol",
+      "script": "އަތޮޅު",
+      "reading": "A-tol",
+      "meaning": "A ring-shaped cluster of coral islands surrounding a sea lagoon",
+      "note": "The international word 'atoll' comes from the Dhivehi word 'atholhu'.",
+      "chapter": "tempat",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Rufiyaa",
+      "script": "ރުފިޔާ",
+      "reading": "Ru-fi-yaa",
+      "meaning": "The official currency of the Republic of Maldives, with code MVR",
+      "note": "Recorded in the UNdata country profile.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Dhivehi",
+      "script": "ދިވެހި",
+      "reading": "Dhi-ve-hi",
+      "meaning": "The national language of the Maldives, written in Thaana script",
+      "note": "Absorbs vocabulary influences from South Asia, Arabic, and maritime languages.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Thaana",
+      "script": "ތާނަ",
+      "reading": "Thaa-na",
+      "meaning": "The unique script of Dhivehi, written from right to left",
+      "note": "Vowel sounds are marked with diacritics above or below consonants.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukuriyaa",
+      "script": "ޝުކުރިއްޔާ",
+      "reading": "Shu-ku-ri-yaa",
+      "meaning": "Thank-you expression in Dhivehi",
+      "note": "Very easy to use at markets, jetties, and cultural sites.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Dhoni",
+      "script": "ދޯނި",
+      "reading": "Dho-ni",
+      "meaning": "Traditional Maldivian wooden boat with a curved bow",
+      "note": "Used for fishing and inter-island transport.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Mas huni",
+      "script": "މަސްހުނި",
+      "reading": "Mas hu-ni",
+      "meaning": "Traditional Maldivian breakfast of shredded tuna, grated coconut, and onion",
+      "note": "Eaten with roshi flatbread.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "MDV.listen.01",
+        "script": "ޝުކުރިއްޔާ",
+        "reading": "Shukuriyaa",
+        "meaning": "Thank you",
+        "lang": "dv",
+        "prompt": "Which expression means “Thank you” (expressing thanks after receiving help or a site explanation)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ޝުކުރިއްޔާ",
+            "reading": "Shukuriyaa"
+          },
+          {
+            "id": "b",
+            "text": "އައްސަލާމު ޢަލައިކުމް",
+            "reading": "Assalaamu alaikum"
+          },
+          {
+            "id": "c",
+            "text": "ކިހިނެއް؟",
+            "reading": "Kihineh?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shukuriyaa” means “Thank you” and is used to express thanks after receiving help or a site explanation.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MDV.listen.02",
+        "script": "އައްސަލާމު ޢަލައިކުމް",
+        "reading": "Assalaamu alaikum",
+        "meaning": "Peace be upon you",
+        "lang": "dv",
+        "prompt": "Which expression means “Peace be upon you” (standard polite greeting when meeting residents or officials in Malé)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "ކިހިނެއް؟",
+            "reading": "Kihineh?"
+          },
+          {
+            "id": "c",
+            "text": "މަޢާފުކުރައްވާ",
+            "reading": "Ma-aafu kurahvaa"
+          },
+          {
+            "id": "a",
+            "text": "އައްސަލާމު ޢަލައިކުމް",
+            "reading": "Assalaamu alaikum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Assalaamu alaikum” means “Peace be upon you” and is used as a standard polite greeting when meeting residents or officials in Malé.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MDV.listen.03",
+        "script": "ކިހިނެއް؟",
+        "reading": "Kihineh?",
+        "meaning": "How are you?",
+        "lang": "dv",
+        "prompt": "Which expression means “How are you?” (friendly greeting to vendors, dhoni boat crew, or local friends)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "މިތަން ކޮބާ؟",
+            "reading": "Mithan kobaa?"
+          },
+          {
+            "id": "a",
+            "text": "ކިހިނެއް؟",
+            "reading": "Kihineh?"
+          },
+          {
+            "id": "b",
+            "text": "މަޢާފުކުރައްވާ",
+            "reading": "Ma-aafu kurahvaa"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Kihineh?” means “How are you?” and is used to greet vendors, dhoni boat crew, or local friends in a friendly way.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MDV.listen.04",
+        "script": "މަޢާފުކުރައްވާ",
+        "reading": "Ma-aafu kurahvaa",
+        "meaning": "Excuse me or I’m sorry",
+        "lang": "dv",
+        "prompt": "Which expression means “Excuse me or I’m sorry” (getting attention before asking a question or apologizing politely)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "މަޢާފުކުރައްވާ",
+            "reading": "Ma-aafu kurahvaa"
+          },
+          {
+            "id": "b",
+            "text": "މިތަން ކޮބާ؟",
+            "reading": "Mithan kobaa?"
+          },
+          {
+            "id": "c",
+            "text": "މީ ކިހާވަރަކަށް؟",
+            "reading": "Mee kihaavarakah?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ma-aafu kurahvaa” means “Excuse me or I’m sorry” and is used to get attention before asking a question or to apologize politely.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "MDV.listen.05",
+        "script": "މިތަން ކޮބާ؟",
+        "reading": "Mithan kobaa?",
+        "meaning": "Where is this place?",
+        "lang": "dv",
+        "prompt": "Which expression means “Where is this place?” (asking directions to Hukuru Miskiy, Sultan Park, or the jetty)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "މީ ކިހާވަރަކަށް؟",
+            "reading": "Mee kihaavarakah?"
+          },
+          {
+            "id": "c",
+            "text": "އެހީތެރިވެދެއްވާ!",
+            "reading": "Eheetheri vedhehvaa!"
+          },
+          {
+            "id": "a",
+            "text": "މިތަން ކޮބާ؟",
+            "reading": "Mithan kobaa?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Mithan kobaa?” means “Where is this place?” and is used when asking directions to Hukuru Miskiy, Sultan Park, or the jetty.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "MDV.listen.06",
+        "script": "މީ ކިހާވަރަކަށް؟",
+        "reading": "Mee kihaavarakah?",
+        "meaning": "How much is this?",
+        "lang": "dv",
+        "prompt": "Which expression means “How much is this?” (asking the price of fruit, lacquer crafts, or food at the Malé market)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ދަނީ",
+            "reading": "Dhanee"
+          },
+          {
+            "id": "a",
+            "text": "މީ ކިހާވަރަކަށް؟",
+            "reading": "Mee kihaavarakah?"
+          },
+          {
+            "id": "b",
+            "text": "އެހީތެރިވެދެއްވާ!",
+            "reading": "Eheetheri vedhehvaa!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Mee kihaavarakah?” means “How much is this?” and is used when asking the price of fruit, lacquer crafts, or food at the Malé market.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "MDV.build.01",
+        "meaning": "Excuse me, where is this place?",
+        "speakText": "މަޢާފުކުރައްވާ، މިތަން ކޮބާ؟",
+        "speakLang": "dv-MV",
+        "answerOrder": [
+          "މަޢާފުކުރައްވާ،",
+          "މިތަން",
+          "ކޮބާ؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ކޮބާ؟",
+            "gloss": "where?"
+          },
+          {
+            "id": "t2",
+            "text": "މަޢާފުކުރައްވާ،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "މިތަން",
+            "gloss": "this place"
+          }
+        ]
+      },
+      {
+        "id": "MDV.build.02",
+        "meaning": "How much is this?",
+        "speakText": "މީ ކިހާވަރަކަށް؟",
+        "speakLang": "dv-MV",
+        "answerOrder": [
+          "މީ",
+          "ކިހާ",
+          "ވަރަކަށް؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ވަރަކަށް؟",
+            "gloss": "amount/price?"
+          },
+          {
+            "id": "t2",
+            "text": "މީ",
+            "gloss": "this"
+          },
+          {
+            "id": "t3",
+            "text": "ކިހާ",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "MDV.build.03",
+        "meaning": "How are you, thank you",
+        "speakText": "ކިހިނެއް؟ ޝުކުރިއްޔާ",
+        "speakLang": "dv-MV",
+        "answerOrder": [
+          "ކިހިނެއް؟",
+          "ޝުކުރިއްޔާ",
+          "ދަނީ"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ދަނީ",
+            "gloss": "I’ll be going now"
+          },
+          {
+            "id": "t2",
+            "text": "ކިހިނެއް؟",
+            "gloss": "How are you?"
+          },
+          {
+            "id": "t3",
+            "text": "ޝުކުރިއްޔާ",
+            "gloss": "Thank you"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "MDV.dlg.01",
+        "setting": "Gate of Hukuru Miskiy Mosque, Malé",
+        "npcName": "Hukuru Miskiy Site Guard",
+        "lead": "Greet the guard of the coral-stone mosque in Malé and learn about the hirigaa technique politely.",
+        "turns": [
+          {
+            "npcLine": "Assalaamu alaikum! Welcome to the Hukuru Miskiy Mosque from 1658.",
+            "hint": "Return the greeting and show readiness to observe etiquette.",
+            "choices": [
+              {
+                "label": "“Wa alaikum salaam! Kihineh?” then make sure clothing covers shoulders and knees.",
+                "correct": true,
+                "npcReply": "Very good! Look at this hirigaa coral-stone wall assembled without mortar."
+              },
+              {
+                "label": "Wearing beachwear and touching ancient coral carvings.",
+                "correct": false,
+                "npcReply": "Wear modest clothing in Malé City and do not touch historic coral carvings."
+              }
+            ]
+          },
+          {
+            "npcLine": "Near here there is also the shady garden of Sultan Park, the former palace grounds.",
+            "hint": "Ask for its location in Dhivehi.",
+            "choices": [
+              {
+                "label": "“Ma-aafu kurahvaa, Sultan Park mithan kobaa?”",
+                "correct": true,
+                "npcReply": "It’s just a three-minute walk west past the Munnaaru minaret."
+              },
+              {
+                "label": "“Mee kihaavarakah?”",
+                "correct": false,
+                "npcReply": "Use “kobaa?” to ask the location of a place."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy a relaxing walk in Malé!",
+            "hint": "Say thank you and goodbye in Dhivehi.",
+            "choices": [
+              {
+                "label": "“Shukuriyaa! Dhanee!”",
+                "correct": true,
+                "npcReply": "Maruhabaa! Take care on the way."
+              },
+              {
+                "label": "“Eheetheri vedhehvaa!”",
+                "correct": false,
+                "npcReply": "Say “Shukuriyaa” and “Dhanee” when thanking and saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MDV.dlg.02",
+        "setting": "Local Market & Lacquer Crafts, Malé",
+        "npcName": "Maldivian Lacquer Craftsman",
+        "lead": "Ask the price of a lacquered wooden vase (laajehun) and say thank you in Dhivehi.",
+        "turns": [
+          {
+            "npcLine": "Assalaamu alaikum! This is a laajehun wooden vase with the red and yellow pattern typical of our atoll.",
+            "hint": "Return the greeting and ask the price.",
+            "choices": [
+              {
+                "label": "“Wa alaikum salaam! Mee kihaavarakah?”",
+                "correct": true,
+                "npcReply": "Two hundred fifty rufiyaa for this small handmade vase."
+              },
+              {
+                "label": "Asking whether it is allowed to take pieces of live coral from the beach.",
+                "correct": false,
+                "npcReply": "Live coral is protected by law; choose legitimate laajehun wooden crafts."
+              }
+            ]
+          },
+          {
+            "npcLine": "Semua cat pernisnya dikerjakan manual di atas mesin bubut kayu.",
+            "hint": "Pay with your right hand and say thank you.",
+            "choices": [
+              {
+                "label": "Hand over the money with your right hand while saying “Shukuriyaa!”.",
+                "correct": true,
+                "npcReply": "You’re welcome! Here is the wrapping."
+              },
+              {
+                "label": "Handing over money with the left hand without a greeting.",
+                "correct": false,
+                "npcReply": "Use your right hand and say “Shukuriyaa”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy continuing your inter-island journey!",
+            "hint": "Say goodbye in Dhivehi.",
+            "choices": [
+              {
+                "label": "“Shukuriyaa! Dhanee!”",
+                "correct": true,
+                "npcReply": "Dhanee!"
+              },
+              {
+                "label": "“Mithan kobaa?”",
+                "correct": false,
+                "npcReply": "Say “Dhanee” to say goodbye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Malé Jetty",
+        "Munnaaru Minaret",
+        "Hukuru Miskiy Mosque",
+        "Sultan Park"
+      ],
+      "steps": [
+        {
+          "id": "MDV.route.01",
+          "prompt": "Station 1 · What natural material is cut and interlocked without mortar on the walls of Hukuru Miskiy Mosque?",
+          "choices": [
+            {
+              "label": "Sea coral stone blocks (hirigaa).",
+              "correct": true,
+              "reply": "Correct! The hirigaa technique is on the UNESCO Tentative List for the Maldives."
+            },
+            {
+              "label": "Mountain clay bricks.",
+              "correct": false,
+              "reply": "Hukuru Miskiy is built from hirigaa coral stone blocks."
+            }
+          ]
+        },
+        {
+          "id": "MDV.route.02",
+          "prompt": "Station 2 · What is the name of the unique Dhivehi script written from right to left?",
+          "choices": [
+            {
+              "label": "Thaana script.",
+              "correct": true,
+              "reply": "Correct! Vowels are marked with diacritics above or below the letters."
+            },
+            {
+              "label": "Devanagari script.",
+              "correct": false,
+              "reply": "Dhivehi is written using Thaana script."
+            }
+          ]
+        },
+        {
+          "id": "MDV.route.03",
+          "prompt": "Station 3 · What important rule applies when visiting a local inhabited island in the Maldives?",
+          "choices": [
+            {
+              "label": "Dress modestly covering shoulders and knees and do not collect sea coral.",
+              "correct": true,
+              "reply": "Correct! That respects residents and protects the atoll ecosystem."
+            },
+            {
+              "label": "Free to break coral as a souvenir.",
+              "correct": false,
+              "reply": "Collecting or damaging coral is strictly prohibited in the Maldives."
+            }
+          ]
+        },
+        {
+          "id": "MDV.route.04",
+          "prompt": "Station 4 · What Dhivehi word is said to thank someone?",
+          "choices": [
+            {
+              "label": "“Shukuriyaa” (ޝުކުރިއްޔާ).",
+              "correct": true,
+              "reply": "Perfect! The Malé expedition is complete for the Maldives passport."
+            },
+            {
+              "label": "“Kihineh?”",
+              "correct": false,
+              "reply": "Use “Shukuriyaa” to say thank you."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "މާލެ",
+      "title": "Maldives",
+      "city": "Malé",
+      "badge": "Maldives · Malé"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "MDV.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MDV-dv-01"
+      },
+      {
+        "itemId": "MDV.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MDV-dv-02"
+      },
+      {
+        "itemId": "MDV.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MDV-dv-03"
+      },
+      {
+        "itemId": "MDV.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MDV-dv-04"
+      },
+      {
+        "itemId": "MDV.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MDV-dv-05"
+      },
+      {
+        "itemId": "MDV.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MDV-dv-06"
+      },
+      {
+        "itemId": "MDV.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "MDV-dv-07"
+      },
+      {
+        "itemId": "MDV.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "MDV-dv-08"
+      },
+      {
+        "itemId": "MDV.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MDV-dv-01"
+      },
+      {
+        "itemId": "MDV.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MDV-dv-02"
+      },
+      {
+        "itemId": "MDV.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Hukuru Miskiy"
+      },
+      {
+        "itemId": "MDV.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Hirigaa"
+      },
+      {
+        "itemId": "MDV.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Laajehun"
+      },
+      {
+        "itemId": "MDV.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Sultan Park"
+      },
+      {
+        "itemId": "MDV.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Munnaaru"
+      },
+      {
+        "itemId": "MDV.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Atol"
+      },
+      {
+        "itemId": "MDV.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rufiyaa"
+      },
+      {
+        "itemId": "MDV.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Dhivehi"
+      },
+      {
+        "itemId": "MDV.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Thaana"
+      },
+      {
+        "itemId": "MDV.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukuriyaa"
+      },
+      {
+        "itemId": "MDV.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Dhoni"
+      },
+      {
+        "itemId": "MDV.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Mas huni"
+      },
+      {
+        "itemId": "MDV.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Hirigaa"
+      }
+    ]
+  }
+}

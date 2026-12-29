@@ -1,0 +1,1128 @@
+{
+  "schemaVersion": 1,
+  "id": "MMR",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Preply — Burmese words for real conversations",
+      "url": "https://preply.com/en/blog/burmese-words/",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "NASA Earth Observatory — The Land of Ten Thousand Temples",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-land-of-ten-thousand-temples-146332/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Travel Yangon — Traveler Tips for a Meaningful Journey in Yangon (Regional Tourism Executive Committee, Yangon Region)",
+      "url": "https://travelyangon.com/traveler-tips-for-a-meaningful-journey-in-yangon/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "UNIDO — Diagnostic Study on a Lacquerware Cluster in Bagan and Nyaung-U, Myanmar",
+      "url": "https://www.unido.org/sites/default/files/2015-05/Diagnostic_Study_on_a_Lacquerware_Cluster_in_Report_0.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Cultural Atlas (SBS) — Myanmar (Burmese) Culture: Etiquette",
+      "url": "https://www.culturalatlas.sbs.com.au/myanmar-burmese-culture/burmese-myanmar-culture-etiquette",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNESCO Intangible Cultural Heritage — Myanmar traditional New Year Atā Thingyan festival",
+      "url": "https://ich.unesco.org/en/RL/myanmar-traditional-new-year-at-thingyan-festival-02085",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "UNESCO Intangible Cultural Heritage — Practice of Thanakha culture in Myanmar",
+      "url": "https://ich.unesco.org/en/RL/practice-of-thanakha-culture-in-myanmar-02377",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d8",
+      "name": "Myanmar Digital News — About Myanmar (tourism)",
+      "url": "https://tourism.gov.mm/en/about-myanmar",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "MMR-my-01",
+      "script": "မင်္ဂလာပါ",
+      "reading": "min-ga-la-ba",
+      "meaning": "Hello, formal greeting",
+      "useWhen": "Greeting pagoda staff or shopkeepers at any time.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "မင်္ဂလာပါ ( min-ga-la-ba , hello): This is how to say hello in Myanmar and hello in Burmese language – it works any time of day"
+    },
+    {
+      "id": "MMR-my-02",
+      "script": "မင်္ဂလာ မနက်ခင်းပါ",
+      "reading": "min-ga-la ma-net-khin-ba",
+      "meaning": "Good morning",
+      "useWhen": "Greeting residents or guides before midday.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "မင်္ဂလာ မနက်ခင်းပါ ( min-ga-la ma-net-khin-ba , good morning)"
+    },
+    {
+      "id": "MMR-my-03",
+      "script": "နေကောင်းလား",
+      "reading": "nay-kaung-la",
+      "meaning": "How are you?",
+      "useWhen": "Asking how someone is after exchanging greetings.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "နေကောင်းလား ( nay-kaung-la , how are you?): This is how you say how are you in Burmese"
+    },
+    {
+      "id": "MMR-my-04",
+      "script": "ကျေးဇူးတင်ပါတယ်",
+      "reading": "kyay-zu tin-ba-deh",
+      "meaning": "Thank you",
+      "useWhen": "After receiving help or something.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "ကျေးဇူးတင်ပါတယ် ( kyay-zu tin-ba-deh , thank you)"
+    },
+    {
+      "id": "MMR-my-05",
+      "script": "တောင်းပန်ပါတယ်",
+      "reading": "taung-pan-ba-deh",
+      "meaning": "Sorry",
+      "useWhen": "When apologizing or accidentally bumping into someone.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "တောင်းပန်ပါတယ် ( taung-pan-ba-deh , sorry)"
+    },
+    {
+      "id": "MMR-my-06",
+      "script": "ခွင့်ပြုပါ",
+      "reading": "khwin-pyu-ba",
+      "meaning": "Excuse me, asking permission",
+      "useWhen": "Getting attention or asking permission to pass through a crowd.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "ခွင့်ပြုပါ ( khwin-pyu-ba , excuse me)"
+    },
+    {
+      "id": "MMR-my-07",
+      "script": "ကျေးဇူးပြု၍",
+      "reading": "kyay-zu pyu-yi",
+      "meaning": "Please, go ahead",
+      "useWhen": "Adding to a request so it sounds polite.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "ကျေးဇူးပြု၍ ( kyay-zu pyu-yi , please)"
+    },
+    {
+      "id": "MMR-my-08",
+      "script": "ဘယ်လောက်လဲ",
+      "reading": "beh-lout-leh",
+      "meaning": "How much is it?",
+      "useWhen": "Asking the price at a market or tea shop.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "ဘယ်လောက်လဲ ( beh-lout-leh , how much): Your go-to phrase for shopping, dining, and transport"
+    },
+    {
+      "id": "MMR-my-09",
+      "script": "ကူညီပါ",
+      "reading": "ku-nyi-ba",
+      "meaning": "Please help me",
+      "useWhen": "Asking for help in an emergency.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "ကူညီပါ ( ku-nyi-ba , help/please help): A direct request for assistance in any urgent situation"
+    },
+    {
+      "id": "MMR-my-10",
+      "script": "ဘယ်မှာ",
+      "reading": "beh-hma",
+      "meaning": "Where",
+      "useWhen": "Asking where a place or gate is.",
+      "lang": "my",
+      "readingLang": "my-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "ဘယ်မှာ ( beh-hma , where): Pair with any place name to ask for locations"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "MMR.etq.01",
+      "situation": "Meeting someone new at the office or when being introduced.",
+      "do": "A light, polite handshake.",
+      "dont": "Hugging or patting the back of someone you have just met.",
+      "category": "sapaan",
+      "sourceId": "d3",
+      "sourceQuote": "Gentle handshakes are common in business settings, but hugs or back pats are uncommon."
+    },
+    {
+      "id": "MMR.etq.02",
+      "situation": "Visiting a pagoda, monastery, or place of worship.",
+      "do": "Wear clothing that covers shoulders and knees.",
+      "dont": "Arriving in tight or revealing clothing.",
+      "category": "pakaian",
+      "sourceId": "d3",
+      "sourceQuote": "When visiting pagodas, monasteries, and religious sites, wear clothing that covers your shoulders and knees."
+    },
+    {
+      "id": "MMR.etq.03",
+      "situation": "About to go up to a pagoda terrace or enter a monastery.",
+      "do": "Remove shoes and socks before entering the terrace area.",
+      "dont": "Entering the pagoda terrace with shoes or socks on.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Always take off your shoes and socks before entering pagoda platforms, monasteries, or private homes."
+    },
+    {
+      "id": "MMR.etq.04",
+      "situation": "Meeting a monk or nun on the road or at a pagoda.",
+      "do": "Show respect and keep a polite distance.",
+      "dont": "Touching a monk or nun.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Never touch monks or nuns."
+    },
+    {
+      "id": "MMR.etq.05",
+      "situation": "A woman wants to make an offering to a monk.",
+      "do": "Place the offering on a table or cloth for him to take himself.",
+      "dont": "Handing an item directly into a monk's hand.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Women should avoid handing items directly to monks"
+    },
+    {
+      "id": "MMR.etq.06",
+      "situation": "Sitting in front of others or near a Buddha statue.",
+      "do": "Fold your legs to the side or behind you, away from people and statues.",
+      "dont": "Pointing the soles of your feet at people, Buddha statues, or sacred objects.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Avoid pointing your feet toward people, Buddha images, or sacred objects."
+    },
+    {
+      "id": "MMR.etq.07",
+      "situation": "Wanting to photograph people on the road or at a pagoda.",
+      "do": "Ask permission first before photographing, especially monks and children.",
+      "dont": "Photographing monks, elders, or children without asking.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Always ask for permission before photographing individuals, particularly monks, elders, children, or ethnic minority communities."
+    },
+    {
+      "id": "MMR.etq.08",
+      "situation": "Being offered extra food when already full.",
+      "do": "Politely decline using ma-houk-bu while smiling.",
+      "dont": "Feeling forced to accept and then leaving food on the plate.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "မဟုတ်ဘူး ( ma-houk-bu , no): A clear, polite way to decline or disagree"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Bagan",
+      "script": "Bagan",
+      "reading": "Bagan",
+      "meaning": "Ancient city, center of a Buddhist kingdom",
+      "note": "Designated a UNESCO World Heritage Site in 2019.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Ananda Pagoda",
+      "script": "Ananda Pagoda",
+      "reading": "Ananda Pagoda",
+      "meaning": "Large Buddhist temple in Bagan",
+      "note": "Built around 1105 and the best preserved.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Old Bagan",
+      "script": "Old Bagan",
+      "reading": "Old Bagan",
+      "meaning": "Core settlement in the Bagan archaeological zone",
+      "note": "A cluster of temples concentrated in about 26 sq km.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "New Bagan",
+      "script": "New Bagan",
+      "reading": "New Bagan",
+      "meaning": "Settlement in the Bagan archaeological area",
+      "note": "One of the four main settlements in the archaeological zone.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Nyaung U",
+      "script": "Nyaung U",
+      "reading": "Nyaung U",
+      "meaning": "Settlement in the Bagan archaeological area",
+      "note": "Named together with Old Bagan, New Bagan, and Myinkaba.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Ayeyarwady",
+      "script": "Ayeyarwady",
+      "reading": "Ayeyarwady",
+      "meaning": "Main river in Myanmar",
+      "note": "Runs along the edge of the Bagan archaeological zone.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "lacquerware",
+      "script": "lacquerware",
+      "reading": "lacquerware",
+      "meaning": "Craft of lacquerware containers",
+      "note": "Bagan became Myanmar's largest production center.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "thitsi",
+      "script": "thitsi",
+      "reading": "thitsi",
+      "meaning": "Myanmar name for lacquer sap",
+      "note": "The sap is harvested from trees in Myanmar's forests.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Thanakha",
+      "script": "Thanakha",
+      "reading": "Thanakha",
+      "meaning": "Aromatic wood paste for skin care",
+      "note": "Applied to the face and body as protective cosmetics.",
+      "chapter": "budaya",
+      "sourceId": "d7"
+    },
+    {
+      "term": "longyi",
+      "script": "longyi",
+      "reading": "longyi",
+      "meaning": "Traditional Myanmar sarong",
+      "note": "Worn daily by many people in Myanmar.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "kadaw",
+      "script": "kadaw",
+      "reading": "kadaw",
+      "meaning": "A gesture of respect with the forehead touching the floor",
+      "note": "Done to honor monks and Buddha statues.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "mingalaba",
+      "script": "မင်္ဂလာပါ",
+      "reading": "min-ga-la-ba",
+      "meaning": "Formal hello greeting",
+      "note": "Can be used at any time of day.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "kyay-zu tin-ba-deh",
+      "script": "ကျေးဇူးတင်ပါတယ်",
+      "reading": "kyay-zu tin-ba-deh",
+      "meaning": "Expression of thanks",
+      "note": "Used after receiving help or something.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "beh-lout-leh",
+      "script": "ဘယ်လောက်လဲ",
+      "reading": "beh-lout-leh",
+      "meaning": "Question asking how much it costs",
+      "note": "Used for shopping, eating, and transport.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "beh-hma",
+      "script": "ဘယ်မှာ",
+      "reading": "beh-hma",
+      "meaning": "Question word for place",
+      "note": "Pair it with a place name to ask for the location.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "ku-nyi-ba",
+      "script": "ကူညီပါ",
+      "reading": "ku-nyi-ba",
+      "meaning": "Request for help",
+      "note": "Used in an emergency.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "MMR.listen.01",
+        "script": "မင်္ဂလာပါ",
+        "reading": "min-ga-la-ba",
+        "meaning": "Hello, formal greeting",
+        "lang": "my-MM",
+        "prompt": "Which expression means hello and can be used at any time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "မင်္ဂလာပါ",
+            "reading": "min-ga-la-ba"
+          },
+          {
+            "id": "b",
+            "text": "ကျေးဇူးတင်ပါတယ်",
+            "reading": "kyay-zu tin-ba-deh"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. The source pairs မင်္ဂလာပါ with hello.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.02",
+        "script": "မင်္ဂလာ မနက်ခင်းပါ",
+        "reading": "min-ga-la ma-net-khin-ba",
+        "meaning": "Good morning",
+        "lang": "my-MM",
+        "prompt": "Which expression is used to greet before midday?",
+        "options": [
+          {
+            "id": "a",
+            "text": "နေကောင်းလား",
+            "reading": "nay-kaung-la"
+          },
+          {
+            "id": "b",
+            "text": "မင်္ဂလာ မနက်ခင်းပါ",
+            "reading": "min-ga-la ma-net-khin-ba"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Correct. The source pairs it with good morning.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.03",
+        "script": "နေကောင်းလား",
+        "reading": "nay-kaung-la",
+        "meaning": "How are you?",
+        "lang": "my-MM",
+        "prompt": "Which expression is used to ask how someone is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "နေကောင်းလား",
+            "reading": "nay-kaung-la"
+          },
+          {
+            "id": "b",
+            "text": "ဘယ်မှာ",
+            "reading": "beh-hma"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. The source pairs it with how are you?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.04",
+        "script": "ကျေးဇူးတင်ပါတယ်",
+        "reading": "kyay-zu tin-ba-deh",
+        "meaning": "Thank you",
+        "lang": "my-MM",
+        "prompt": "Which expression is said after receiving help?",
+        "options": [
+          {
+            "id": "a",
+            "text": "တောင်းပန်ပါတယ်",
+            "reading": "taung-pan-ba-deh"
+          },
+          {
+            "id": "b",
+            "text": "ကျေးဇူးတင်ပါတယ်",
+            "reading": "kyay-zu tin-ba-deh"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Correct. The source pairs it with thank you.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.05",
+        "script": "တောင်းပန်ပါတယ်",
+        "reading": "taung-pan-ba-deh",
+        "meaning": "Sorry",
+        "lang": "my-MM",
+        "prompt": "Which expression is used to apologize?",
+        "options": [
+          {
+            "id": "a",
+            "text": "တောင်းပန်ပါတယ်",
+            "reading": "taung-pan-ba-deh"
+          },
+          {
+            "id": "b",
+            "text": "ကျေးဇူးပြု၍",
+            "reading": "kyay-zu pyu-yi"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. The source pairs it with sorry.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.06",
+        "script": "ခွင့်ပြုပါ",
+        "reading": "khwin-pyu-ba",
+        "meaning": "Excuse me, asking permission",
+        "lang": "my-MM",
+        "prompt": "Which expression is used to get attention or ask permission to pass?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ဘယ်လောက်လဲ",
+            "reading": "beh-lout-leh"
+          },
+          {
+            "id": "b",
+            "text": "ခွင့်ပြုပါ",
+            "reading": "khwin-pyu-ba"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Correct. The source pairs it with excuse me.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.07",
+        "script": "ဘယ်လောက်လဲ",
+        "reading": "beh-lout-leh",
+        "meaning": "How much is it?",
+        "lang": "my-MM",
+        "prompt": "Which expression is used to ask the price of an item?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ဘယ်လောက်လဲ",
+            "reading": "beh-lout-leh"
+          },
+          {
+            "id": "b",
+            "text": "ဘယ်မှာ",
+            "reading": "beh-hma"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. The source pairs it with how much.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.08",
+        "script": "ကူညီပါ",
+        "reading": "ku-nyi-ba",
+        "meaning": "Please help me",
+        "lang": "my-MM",
+        "prompt": "Which expression is used to ask for urgent help?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ကျေးဇူးတင်ပါတယ်",
+            "reading": "kyay-zu tin-ba-deh"
+          },
+          {
+            "id": "b",
+            "text": "ကူညီပါ",
+            "reading": "ku-nyi-ba"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Correct. The source pairs it with help/please help.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.09",
+        "script": "ဘယ်မှာ",
+        "reading": "beh-hma",
+        "meaning": "Where",
+        "lang": "my-MM",
+        "prompt": "Which word is used to ask the location of a place?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ဘယ်မှာ",
+            "reading": "beh-hma"
+          },
+          {
+            "id": "b",
+            "text": "ခွင့်ပြုပါ",
+            "reading": "khwin-pyu-ba"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. The source pairs it with where.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MMR.listen.10",
+        "script": "ကျေးဇူးပြု၍",
+        "reading": "kyay-zu pyu-yi",
+        "meaning": "Please, go ahead",
+        "lang": "my-MM",
+        "prompt": "Which word is added to make a request sound polite?",
+        "options": [
+          {
+            "id": "a",
+            "text": "နေကောင်းလား",
+            "reading": "nay-kaung-la"
+          },
+          {
+            "id": "b",
+            "text": "ကျေးဇူးပြု၍",
+            "reading": "kyay-zu pyu-yi"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Correct. The source pairs it with please.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "MMR.build.01",
+        "meaning": "Thank you",
+        "speakText": "ကျေးဇူးတင်ပါတယ်",
+        "speakLang": "my-MM",
+        "answerOrder": [
+          "ကျေးဇူး",
+          "တင်",
+          "ပါတယ်"
+        ],
+        "tiles": [
+          {
+            "id": "MMR.build.01.t1",
+            "text": "တင်",
+            "gloss": "conveying"
+          },
+          {
+            "id": "MMR.build.01.t2",
+            "text": "ပါတယ်",
+            "gloss": "politeness marker"
+          },
+          {
+            "id": "MMR.build.01.t3",
+            "text": "ကျေးဇူး",
+            "gloss": "merit, service"
+          }
+        ]
+      },
+      {
+        "id": "MMR.build.02",
+        "meaning": "How are you?",
+        "speakText": "နေကောင်းလား",
+        "speakLang": "my-MM",
+        "answerOrder": [
+          "နေ",
+          "ကောင်း",
+          "လား"
+        ],
+        "tiles": [
+          {
+            "id": "MMR.build.02.t1",
+            "text": "လား",
+            "gloss": "question marker"
+          },
+          {
+            "id": "MMR.build.02.t2",
+            "text": "နေ",
+            "gloss": "live, be located"
+          },
+          {
+            "id": "MMR.build.02.t3",
+            "text": "ကောင်း",
+            "gloss": "well"
+          }
+        ]
+      },
+      {
+        "id": "MMR.build.03",
+        "meaning": "How much is it?",
+        "speakText": "ဘယ်လောက်လဲ",
+        "speakLang": "my-MM",
+        "answerOrder": [
+          "ဘယ်",
+          "လောက်",
+          "လဲ"
+        ],
+        "tiles": [
+          {
+            "id": "MMR.build.03.t1",
+            "text": "လောက်",
+            "gloss": "many, amount"
+          },
+          {
+            "id": "MMR.build.03.t2",
+            "text": "ဘယ်",
+            "gloss": "where"
+          },
+          {
+            "id": "MMR.build.03.t3",
+            "text": "လဲ",
+            "gloss": "question particle"
+          }
+        ]
+      },
+      {
+        "id": "MMR.build.04",
+        "meaning": "Hello, how are you?",
+        "speakText": "မင်္ဂလာပါ။ နေကောင်းလား",
+        "speakLang": "my-MM",
+        "answerOrder": [
+          "မင်္ဂလာပါ။",
+          "နေကောင်း",
+          "လား"
+        ],
+        "tiles": [
+          {
+            "id": "MMR.build.04.t1",
+            "text": "နေကောင်း",
+            "gloss": "well, healthy"
+          },
+          {
+            "id": "MMR.build.04.t2",
+            "text": "မင်္ဂလာပါ။",
+            "gloss": "hello."
+          },
+          {
+            "id": "MMR.build.04.t3",
+            "text": "လား",
+            "gloss": "question particle"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "MMR.dlg.01",
+        "setting": "Shwezigon Pagoda Gate, Bagan",
+        "npcName": "Pagoda Staff",
+        "lead": "Greet the staff with mingâlaba, ask the ticket price, then thank them.",
+        "turns": [
+          {
+            "npcLine": "Mingalaba! Welcome to Bagan.",
+            "hint": "Return the formal greeting before asking.",
+            "choices": [
+              {
+                "label": "“Mingalaba. May I ask the entrance ticket price?”",
+                "correct": true,
+                "npcReply": "The ticket price is posted on the board near the ticket counter."
+              },
+              {
+                "label": "“Beh-lout-leh?” without greeting.",
+                "correct": false,
+                "npcReply": "First return the greeting with mingalaba, then ask the price."
+              }
+            ]
+          },
+          {
+            "npcLine": "Before going up to the courtyard, visitors are required to take off their shoes and socks.",
+            "hint": "Show that you understand the staff's directions.",
+            "choices": [
+              {
+                "label": "“All right, I'll take them off here. Thank you for the information.”",
+                "correct": true,
+                "npcReply": "Please go up via the east-side stairs."
+              },
+              {
+                "label": "Keep your shoes on and go straight up.",
+                "correct": false,
+                "npcReply": "Remove your shoes and socks first, then follow the staff's directions."
+              }
+            ]
+          },
+          {
+            "npcLine": "Is there anything else you want to ask?",
+            "hint": "Close the conversation with thanks.",
+            "choices": [
+              {
+                "label": "“Kyay-zu tin-ba-deh. I will go see other temples.”",
+                "correct": true,
+                "npcReply": "Kyay-zu tin-ba-deh, enjoy Bagan."
+              },
+              {
+                "label": "Leave without saying anything.",
+                "correct": false,
+                "npcReply": "Say kyay-zu tin-ba-deh before saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MMR.dlg.02",
+        "setting": "Lacquer workshop in New Bagan",
+        "npcName": "Lacquer Artisan",
+        "lead": "Greet the artisan with mingâlaba, ask the price of the lacquer container, then thank them.",
+        "turns": [
+          {
+            "npcLine": "Mingalaba! Please take a look at the shellac containers we are working on.",
+            "hint": "Start with a formal greeting and excuse me.",
+            "choices": [
+              {
+                "label": "“Mingalaba. Khwin-pyu-ba, may I take a look?”",
+                "correct": true,
+                "npcReply": "Please do; this container is made from bamboo and lacquer sap."
+              },
+              {
+                "label": "“I'll just look without asking.”",
+                "correct": false,
+                "npcReply": "Begin with mingalaba and excuse me to be polite."
+              }
+            ]
+          },
+          {
+            "npcLine": "The shellac coating process can take months.",
+            "hint": "Ask the price politely.",
+            "choices": [
+              {
+                "label": "“Kyay-zu tin-ba-deh for the explanation. Beh-lout-leh for this container?”",
+                "correct": true,
+                "npcReply": "The price is shown on the container's label."
+              },
+              {
+                "label": "“Beh-lout-leh?” while pointing without thanking.",
+                "correct": false,
+                "npcReply": "Acknowledge the artisan's explanation with kyay-zu tin-ba-deh."
+              }
+            ]
+          },
+          {
+            "npcLine": "Would you like to buy one to take home?",
+            "hint": "Reply politely before saying goodbye.",
+            "choices": [
+              {
+                "label": "“Thank you, I'll look around first. Kyay-zu tin-ba-deh.”",
+                "correct": true,
+                "npcReply": "Please do, come again anytime."
+              },
+              {
+                "label": "“Ma-houk-bu!” then leave immediately.",
+                "correct": false,
+                "npcReply": "Decline politely and say thank you before leaving."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Bagan Plain",
+        "Shwezigon Pagoda",
+        "New Bagan Lacquer Workshop"
+      ],
+      "steps": [
+        {
+          "id": "MMR.route.01",
+          "prompt": "Stop 1 · Nara arrives at the edge of the Bagan Plain. What is the best step?",
+          "choices": [
+            {
+              "label": "Check the information board first, then greet the staff with “Mingalaba”.",
+              "correct": true,
+              "reply": "The staff point the way to the next pagoda."
+            },
+            {
+              "label": "Go up to the pagoda terrace without removing shoes.",
+              "correct": false,
+              "reply": "Remove shoes and socks before entering the pagoda terrace."
+            }
+          ]
+        },
+        {
+          "id": "MMR.route.02",
+          "prompt": "Stop 2 · In front of the pagoda gate, how does Nara ask the ticket price?",
+          "choices": [
+            {
+              "label": "“Mingalaba. Beh-lout-leh for the entrance ticket?”",
+              "correct": true,
+              "reply": "The staff state the entrance ticket price."
+            },
+            {
+              "label": "“Beh-hma?” while pointing at the board.",
+              "correct": false,
+              "reply": "To ask the price, use beh-lout-leh."
+            }
+          ]
+        },
+        {
+          "id": "MMR.route.03",
+          "prompt": "Stop 3 · Nara wants to go from the pagoda to the lacquer workshop. What does Nara say?",
+          "choices": [
+            {
+              "label": "“Khwin-pyu-ba, beh-hma is the lacquer workshop?”",
+              "correct": true,
+              "reply": "A local resident points the way toward New Bagan."
+            },
+            {
+              "label": "“Kyay-zu tin-ba-deh” then fall silent.",
+              "correct": false,
+              "reply": "Use beh-hma to ask where the workshop is."
+            }
+          ]
+        },
+        {
+          "id": "MMR.route.04",
+          "prompt": "Stop 4 · Nara is curious about the process of making lacquer containers. What is the right attitude?",
+          "choices": [
+            {
+              "label": "Watch from the side of the table and ask permission before photographing the artisan.",
+              "correct": true,
+              "reply": "The artisan allows Nara to watch and explains the process."
+            },
+            {
+              "label": "Approach and take photos without asking.",
+              "correct": false,
+              "reply": "Ask permission first before photographing the artisan."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "မြန်မာ",
+      "title": "Myanmar",
+      "city": "Bagan",
+      "badge": "Myanmar · Bagan"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "MMR.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Bagan"
+      },
+      {
+        "itemId": "MMR.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Ananda Pagoda"
+      },
+      {
+        "itemId": "MMR.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Old Bagan"
+      },
+      {
+        "itemId": "MMR.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "New Bagan"
+      },
+      {
+        "itemId": "MMR.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Nyaung U"
+      },
+      {
+        "itemId": "MMR.rev.06",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Ayeyarwady"
+      },
+      {
+        "itemId": "MMR.rev.07",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "lacquerware"
+      },
+      {
+        "itemId": "MMR.rev.08",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "thitsi"
+      },
+      {
+        "itemId": "MMR.rev.09",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Thanakha"
+      },
+      {
+        "itemId": "MMR.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "longyi"
+      },
+      {
+        "itemId": "MMR.rev.11",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "kadaw"
+      },
+      {
+        "itemId": "MMR.rev.12",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "lacquerware"
+      },
+      {
+        "itemId": "MMR.rev.13",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MMR-my-01"
+      },
+      {
+        "itemId": "MMR.rev.14",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MMR-my-02"
+      },
+      {
+        "itemId": "MMR.rev.15",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MMR-my-03"
+      },
+      {
+        "itemId": "MMR.rev.16",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MMR-my-04"
+      },
+      {
+        "itemId": "MMR.rev.17",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MMR-my-05"
+      },
+      {
+        "itemId": "MMR.rev.18",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MMR-my-06"
+      },
+      {
+        "itemId": "MMR.rev.19",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MMR-my-07"
+      },
+      {
+        "itemId": "MMR.rev.20",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MMR-my-08"
+      },
+      {
+        "itemId": "MMR.rev.21",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MMR-my-09"
+      },
+      {
+        "itemId": "MMR.rev.22",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MMR-my-10"
+      },
+      {
+        "itemId": "MMR.rev.23",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "mingalaba"
+      },
+      {
+        "itemId": "MMR.rev.24",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "beh-lout-leh"
+      }
+    ]
+  }
+}

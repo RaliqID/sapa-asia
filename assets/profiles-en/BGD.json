@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "BGD",
+  "summary": "The brick terraces of Somapura Mahavihara in Paharpur reveal the layout of an ancient South Asian monastery. Examine the terracotta flower and bird reliefs, then greet the locals in Bengali.",
+  "identity": {
+    "capital": {
+      "value": "Dhaka",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Taka",
+      "code": "BDT",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Bengali (Bangla)",
+        "code": "bn-BD",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 89.684963,
+      "lat": 24.214956,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Somapura Mahavihara, Paharpur",
+    "coordinates": [
+      88.9833333333,
+      25.0333333333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/322/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Dhaka",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bd.html",
+      "sourceQuote": "Capital city: Dhaka."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Bangla (Bengali)",
+      "sourceId": "s4",
+      "sourceName": "Bangladesh Culture Guide (govinfo.gov)",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo152038/pdf/GOVPUB-D301-PURL-gpo152038.pdf#page=78",
+      "sourceQuote": "Bangla (Bengali) is the official national language of Bangladesh."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Taka (BDT)",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bd.html",
+      "sourceQuote": "Currency: Taka (BDT)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Ruins of Somapura Buddhist Vihara at Paharpur, UNESCO 1985",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/322/",
+      "sourceQuote": "Ruins of the Buddhist Vihara at Paharpur inscribed on the World Heritage List in 1985."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "175.69 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bd",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 175,686,899 total population for Bangladesh."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "130,170 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bd",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 130,170 sq. km land area for Bangladesh."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Reading the Layout of Somapura Mahavihara",
+      "body": "In Naogaon District, northwestern Bangladesh, the ruins of Somapura Mahavihara at Paharpur are one of the largest Buddhist monastic complexes ever built south of the Himalayan Mountains. Built in the late eighth century during the Pala Dynasty, this red-brick complex flourished for four centuries as a center for the study of Buddhist teachings, philosophy, and art that attracted students from across Asia.\n\nWhen viewed from the air, the layout of Somapura Mahavihara is immediately legible as highly organized. In the center of a large rectangular courtyard covering more than eleven hectares stands a tiered main stupa whose four arms form a cross-like plan. Surrounding all four sides of the courtyard is a row of 177 former monastic cells that housed the monks.\n\nIn 1985, UNESCO designated Paharpur as a World Heritage Site. The tiered, terraced design at Paharpur even influenced the architecture of major temples in Southeast Asia, including Myanmar and Java.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/322/",
+      "sourceQuote": "Somapura Mahavihara in Paharpur features a cruciform central stupa surrounded by a quadrangular court of 177 monastic cells."
+    },
+    {
+      "id": "budaya",
+      "title": "Flowers and Birds on the Brick Walls",
+      "body": "The most vivid artistic attraction at Paharpur lies in the thousands of terracotta panels fitted closely along the base walls of the main building. The fertile clay of the Bengal rivers was shaped by artisans of the 8th to 9th centuries into thin slabs and then fired until they took on a weather-resistant reddish color.\n\nUnlike the rigid stone carvings of royal palaces, the terracotta reliefs of Paharpur record the life of rural Bengali people with movement and joy. Visitors walking along the lower terraces can find blooming lotus petals, curved-necked birds, musicians, dancers, elephants, and folk fables carved expressively within square frames.\n\nUNESCO notes this row of terracotta panels as a hallmark of Bengali brick architecture that continued to influence pottery traditions and the architecture of terracotta mosques in Bangladesh centuries later. The archaeological museum on the side of the complex also houses hundreds of original panels in good condition.",
+      "sourceId": "s3",
+      "sourceName": "Program World Heritage Volunteers UNESCO",
+      "sourceUrl": "https://whc.unesco.org/document/200182#page=1",
+      "sourceQuote": "Terracotta plaques along the lower walls of Somapura Mahavihara depict flora, fauna, musicians, and scenes of daily life."
+    },
+    {
+      "id": "frasa",
+      "title": "Giving Thanks After Asking",
+      "body": "Bengali (Bangla) is spoken by more than one hundred and seventy million people in Bangladesh and has a distinctive script with a horizontal line across the top of its letters. The Bangladesh Culture Guide notes the word “Dhonnobad” (ধন্যবাদ) as the standard expression of thanks, warm and polite throughout the country.\n\nSay “Dhonnobad” after the caretaker of the Paharpur site explains the stories on the terracotta panels, or after a cycle-rickshaw driver shows the way to the archaeological museum. In everyday greetings, Bangladeshi Muslims commonly greet with “Assalamu alaikum”, while a neutral greeting across communities, or for Hindu residents, is “Nomoshkar” (নমস্কার).\n\nWhen asking for directions or prices in the local markets of Naogaon or Dhaka, begin with “Maf korben” (মাফ করবেন, excuse me/sorry), then ask “Eta koto taka?” (এটা কত টাকা?, how much is this?). Friendly Bengali immediately invites a genuine smile from locals.",
+      "sourceId": "s4",
+      "sourceName": "Bangladesh Culture Guide, Air Force Culture and Language Center",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo152038/pdf/GOVPUB-D301-PURL-gpo152038.pdf#page=78",
+      "sourceQuote": "ধন্যবাদ (Dhonnobad) means Thank you in Bangla.",
+      "phrase": {
+        "script": "ধন্যবাদ",
+        "reading": "Dhonnobad",
+        "meaning": "Thank You",
+        "useWhen": "Saying thank you after being shown directions or having reliefs explained.",
+        "lang": "bn-BD",
+        "readingLang": "bn-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/BGD/paharpur-dari-udara.webp",
+      "alt": "Brick ruins form a cross pattern with several terraces visible from the air.",
+      "caption": "Somapura Mahavihara at Paharpur seen from the air",
+      "author": "Md. Ahsanul Haque Nayem",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Somapura_Mahavihara.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 646,
+      "modification": "Format converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/BGD/teras-paharpur.webp",
+      "alt": "Red-brick steps and remains of the main building in the center of a grassy courtyard.",
+      "caption": "Terraces of the Main Building of Somapura Mahavihara",
+      "author": "Huzaifa Al Mesbah",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sompur_Mahavihara_(Paharpur).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Format converted to WebP",
+      "chapter": "tempat",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/BGD/relief-bunga-burung.webp",
+      "alt": "Two clay reliefs show a flower with large petals and a bird.",
+      "caption": "Flower and Bird Reliefs from Paharpur",
+      "author": "Farhana Azad",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paharpur_Terracotta_by_Farhana_2.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 645,
+      "modification": "Format converted to WebP",
+      "chapter": "budaya",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/BGD/deretan-panel-paharpur.webp",
+      "alt": "A row of red terracotta panels attached to the lower part of the brick wall.",
+      "caption": "Row of Terracotta Panels on the Wall of Somapura Mahavihara",
+      "author": "Roydibakar87",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_panel_of_Pala_dynasty_terracotta_plaques.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Format converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "MMR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "BTN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Bangladesh",
+      "url": "https://data.un.org/legacy/en/iso/bd.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Ruins of the Buddhist Vihara at Paharpur",
+      "url": "https://whc.unesco.org/en/list/322/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Volunteers — Paharpur",
+      "url": "https://whc.unesco.org/document/200182#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Air Force Culture and Language Center — Bangladesh Culture Guide",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo152038/pdf/GOVPUB-D301-PURL-gpo152038.pdf#page=78",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Bengali Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Bengali_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Bangladesh National Portal — About Bangladesh",
+      "url": "https://bangladesh.gov.bd/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/bd",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

@@ -6,6 +6,24 @@ import {
   escapeHtml,
   firstUnfinishedStage,
 } from './dashboard-prefs.mjs';
+import { getLocale } from './i18n.mjs';
+
+const PHRASE_CATEGORY_LABELS = {
+  'terima-kasih': { id: 'terima kasih', en: 'thank you' },
+  sapaan: { id: 'sapaan', en: 'greeting' },
+  maaf: { id: 'maaf', en: 'apology' },
+  arah: { id: 'arah', en: 'directions' },
+  harga: { id: 'harga', en: 'price' },
+  darurat: { id: 'darurat', en: 'emergency' },
+  kecil: { id: 'percakapan ringan', en: 'small talk' },
+  bantuan: { id: 'bantuan', en: 'help' },
+  angka: { id: 'angka', en: 'numbers' },
+};
+const PHRASE_REGISTER_LABELS = {
+  sopan: { id: 'sopan', en: 'polite' },
+  netral: { id: 'netral', en: 'neutral' },
+  akrab: { id: 'akrab', en: 'casual' },
+};
 
 export const PF_TOPICS = [
   { id: 'geografi', label: 'Geografi' },
@@ -206,10 +224,14 @@ export function pfRenderPhraseCard({ cat, fact, slugHref, phrases, phraseIdx, sa
   const idx = Math.max(0, Math.min(phrases.length - 1, phraseIdx || 0));
   const active = phrases[idx];
   onSelectPhrase?.({ script: active.script, reading: active.reading || '', meaning: active.meaning || '', lang: active.lang || 'id-ID' });
-  const metaTag = [active.category, active.register].filter(Boolean).join(' · ');
+  const isEn = getLocale() === 'en';
+  const catLabel = PHRASE_CATEGORY_LABELS[active.category]?.[isEn ? 'en' : 'id'] || active.category;
+  const regLabel = PHRASE_REGISTER_LABELS[active.register]?.[isEn ? 'en' : 'id'] || active.register;
+  const metaTag = [catLabel, regLabel].filter(Boolean).join(' · ');
+  const kickerBase = isEn ? 'Daily phrase' : 'Frasa harian';
   return `<section class="pf-phrase" id="pf-phrase-box" aria-labelledby="pf-phrase-label">
     <header class="pf-phrase-head">
-      <span class="pf-kicker" id="pf-phrase-label">Frasa harian${metaTag ? ` · ${escapeHtml(metaTag)}` : ''}</span>
+      <span class="pf-kicker" id="pf-phrase-label">${kickerBase}${metaTag ? ` · ${escapeHtml(metaTag)}` : ''}</span>
       ${phrases.length > 1 ? `<div class="pf-phrase-pager"><button type="button" class="pf-phrase-nav" data-pf-phrase-prev aria-label="Frasa sebelumnya">${PF_ICON.prev}</button><span class="pf-phrase-count">${idx + 1}/${phrases.length}</span><button type="button" class="pf-phrase-nav" data-pf-phrase-next aria-label="Frasa berikutnya">${PF_ICON.next}</button></div>` : `<span class="pf-phrase-lang">${escapeHtml(fact?.language || '')}</span>`}
     </header>
     <p class="pf-phrase-script"${active.lang ? ` lang="${escapeHtml(active.lang)}"` : ''} dir="auto">${escapeHtml(active.script)}</p>
@@ -247,7 +269,7 @@ export function pfBuildHeroAndCaptionHtml({ name, countryId, photo, photoSrc, ph
 export function pfBuildFactsHtml({ name, region, fact, basicsData, loading }) {
   const geo = basicsData?.subjects?.find(s => s.id === 'geografi') || null;
   const geoFacts = Array.isArray(geo?.facts) ? geo.facts : [];
-  const currency = geoFacts.find(item => /mata uang/i.test(item?.label || ''))?.value || '';
+  const currency = geoFacts.find(item => item?.key === 'mata-uang' || /mata uang|currency/i.test(item?.label || ''))?.value || '';
   const factSourceUrl = pfSafeUrl(geoFacts[0]?.sourceUrl);
   const cell = (label, value) => `<div class="pf-fact"><dt>${label}</dt><dd${value ? '' : ' aria-label="Belum tersedia"'}>${escapeHtml(value || '-')}</dd></div>`;
   const currencyCell = loading && !basicsData

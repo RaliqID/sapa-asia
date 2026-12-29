@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "IRQ",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "ERIC — Some Iraqi Expressions",
+      "url": "https://files.eric.ed.gov/fulltext/ED386522.pdf#page=40",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Babylon",
+      "url": "https://whc.unesco.org/en/list/278/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Defense Language Institute — Iraqi Cultural Orientation",
+      "url": "https://fieldsupport.dliflc.edu/products/iraqi/ir_co/iraqi.pdf#page=53",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Iraqi Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Iraqi_Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Constitution of the Republic of Iraq",
+      "url": "https://iq.parliament.iq/en/wp-content/uploads/sites/3/2024/04/Constitution-of-the-Republic-of-Iraq.pdf#page=4",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UN World Statistics Pocketbook 2025",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "IRQ-ar-01",
+      "script": "مرحبا",
+      "reading": "Marhaba",
+      "meaning": "Hello",
+      "useWhen": "Opens a warm everyday conversation in Iraqi Arabic.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "akrab",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مرحبا (Marhaba) = Hello."
+    },
+    {
+      "id": "IRQ-ar-02",
+      "script": "السلام عليكم",
+      "reading": "As-salāmu ʿalaykum",
+      "meaning": "Peace be upon you",
+      "useWhen": "A formal, polite greeting to elders or staff at the Babylon site.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "السلام عليكم = Formal peaceful greeting."
+    },
+    {
+      "id": "IRQ-ar-03",
+      "script": "شكرًا",
+      "reading": "Shukran",
+      "meaning": "Thank you",
+      "useWhen": "Expressing thanks after receiving help or being served masgouf.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شكرًا (Shukran) = Thank you."
+    },
+    {
+      "id": "IRQ-ar-04",
+      "script": "بلا زحمة",
+      "reading": "Balā zaḥma",
+      "meaning": "Excuse me, if it’s no trouble",
+      "useWhen": "A distinctly Iraqi polite expression used before asking for directions or ordering.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "بلا زحمة (Balā zaḥma) = Excuse me / If it's no trouble."
+    },
+    {
+      "id": "IRQ-ar-05",
+      "script": "وين المتحف؟",
+      "reading": "Weyn il-matḥaf?",
+      "meaning": "Where is the museum?",
+      "useWhen": "Asking directions to a museum, bridge, or site gate in Iraqi dialect.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "وين (Weyn) = Where in Iraqi Arabic."
+    },
+    {
+      "id": "IRQ-ar-06",
+      "script": "بيش هذا؟",
+      "reading": "Besh hādhā?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of books, tea, or food in a Baghdad market.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "بيش هذا؟ (Besh hādhā?) = How much is this?"
+    },
+    {
+      "id": "IRQ-ar-07",
+      "script": "ساعدني من فضلك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Please help me!",
+      "useWhen": "Requesting immediate help in an urgent situation.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "ساعدني من فضلك = Please help me."
+    },
+    {
+      "id": "IRQ-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Goodbye",
+      "useWhen": "A polite farewell after a visit or a meal.",
+      "lang": "ar-IQ",
+      "readingLang": "ar-Latn-IQ",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "IRQ-etq-01",
+      "situation": "Sharing masgouf and warm bread on the banks of the Tigris",
+      "do": "Use your right hand when tearing tanoor bread and enjoying pieces of grilled fish with the group.",
+      "dont": "Eating with the left hand or throwing leftover bread on the floor.",
+      "category": "meja-makan",
+      "sourceId": "d3",
+      "sourceQuote": "Share masgouf and flatbread communally using the right hand."
+    },
+    {
+      "id": "IRQ-etq-02",
+      "situation": "Welcoming the hospitality of an Iraqi host’s hot tea (chai)",
+      "do": "Accept the glass of strong sweet tea in an istikan glass with your right hand and praise the host’s hospitality.",
+      "dont": "Coldly refusing the first offer of tea or pointing the sole of your foot at your interlocutor.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "Hospitality is foundational in Iraq; accept istikan tea warmly with the right hand."
+    },
+    {
+      "id": "IRQ-etq-03",
+      "situation": "Visiting the archaeological site of Babylon",
+      "do": "Walk on official visitor paths and avoid picking up ancient brick or ceramic fragments from the ground.",
+      "dont": "Scrawling on brick walls or taking archaeological fragments as souvenirs.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Protect fragile mudbrick walls and never remove archaeological fragments at Babylon."
+    },
+    {
+      "id": "IRQ-etq-04",
+      "situation": "Dressing appropriately in historic areas and places of worship",
+      "do": "Wear modest clothing covering shoulders and knees and follow staff instructions when visiting historic mosques.",
+      "dont": "Entering the courtyard of a place of worship in revealing clothing or without removing footwear in the prayer hall.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Dress conservatively when visiting mosques, shrines, and historic neighborhoods."
+    },
+    {
+      "id": "IRQ-etq-05",
+      "situation": "Greeting and speaking in markets or tea shops",
+      "do": "Open with “Marhaba” or “As-salāmu ʿalaykum” and use “Balā zaḥma” whenever asking for help.",
+      "dont": "Photographing security personnel or local residents without permission.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Use Balā zaḥma politely when asking for directions or assistance."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Babilon",
+      "script": "بابل",
+      "reading": "Ba-bi-lon",
+      "meaning": "Ancient Mesopotamian city on the Euphrates, center of the Neo-Babylonian Empire",
+      "note": "Designated a UNESCO World Heritage Site in 2019.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Gerbang Ishtar",
+      "script": "بوابة عشتار",
+      "reading": "Ger-bang Ish-tar",
+      "meaning": "Iconic glazed blue gate that begins Babylon’s Processional Way",
+      "note": "A full-color replica stands at the archaeological site of Babylon.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Jalan Upacara",
+      "script": "شارع الموكب",
+      "reading": "Ja-lan U-pa-ca-ra",
+      "meaning": "Main brick-paved axis through which Babylonian royal processions passed",
+      "note": "Once decorated with glazed-brick lion reliefs.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Sungai Tigris",
+      "script": "نهر دجلة",
+      "reading": "Ti-gris",
+      "meaning": "One of Mesopotamia’s two great rivers, bisecting Baghdad",
+      "note": "Its banks are known for masgouf restaurants and the Shuhada Bridge.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Masgouf",
+      "script": "مسكوف",
+      "reading": "Mas-gouf",
+      "meaning": "Split freshwater fish grilled upright around wood embers",
+      "note": "A signature Baghdad culinary dish on the banks of the Tigris.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Istikan",
+      "script": "استكان",
+      "reading": "Is-ti-kan",
+      "meaning": "Small slender glass used to serve Iraq’s sweet black tea",
+      "note": "An inseparable part of conversation in Baghdad tea shops.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Roti Tanoor",
+      "script": "خبز التنور",
+      "reading": "Ta-noor",
+      "meaning": "Warm flatbread baked on the wall of a clay oven",
+      "note": "The main accompaniment when eating masgouf.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Dinar Irak",
+      "script": "دينار عراقي",
+      "reading": "Di-nar I-rak",
+      "meaning": "Official currency of the Republic of Iraq, ISO code IQD",
+      "note": "Recorded in the UN World Statistics Pocketbook 2025.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Marhaba",
+      "script": "مرحبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "A friendly everyday greeting in Iraqi Arabic",
+      "note": "Great for opening a casual conversation with locals.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Balā zaḥma",
+      "script": "بلا زحمة",
+      "reading": "Ba-la zah-ma",
+      "meaning": "A distinctly Iraqi expression meaning if it’s no trouble",
+      "note": "Makes any request for directions sound very polite.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Besh hādhā",
+      "script": "بيش هذا؟",
+      "reading": "Besh ha-dha",
+      "meaning": "An Iraqi Arabic dialect question meaning how much is this?",
+      "note": "Used in markets, bookshops, and eateries.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Mesopotamia",
+      "script": "بلاد الرافدين",
+      "reading": "Me-so-po-ta-mi-a",
+      "meaning": "The land between the Tigris and Euphrates rivers, birthplace of early civilization",
+      "note": "A historical region now largely in Iraq.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "IRQ.listen.01",
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Hello",
+        "lang": "ar-IQ",
+        "prompt": "Which expression means “Hello” (Opens a warm everyday conversation in Iraqi Arabic)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "b",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          },
+          {
+            "id": "c",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Marhaba” means “Hello” and is used to open a warm everyday conversation in Iraqi Arabic.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IRQ.listen.02",
+        "script": "السلام عليكم",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "Peace be upon you",
+        "lang": "ar-IQ",
+        "prompt": "Which expression means “Peace be upon you” (A formal, polite greeting to elders or staff at the Babylon site)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "بلا زحمة",
+            "reading": "Balā zaḥma"
+          },
+          {
+            "id": "a",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “As-salāmu ʿalaykum” means “Peace be upon you” and is used as a formal, polite greeting to elders or staff at the Babylon site.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IRQ.listen.03",
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Thank you",
+        "lang": "ar-IQ",
+        "prompt": "Which expression means “Thank you” (Expressing thanks after receiving help or being served masgouf)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وين المتحف؟",
+            "reading": "Weyn il-matḥaf?"
+          },
+          {
+            "id": "a",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "بلا زحمة",
+            "reading": "Balā zaḥma"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shukran” means “Thank you” and is used when expressing thanks after receiving help or being served masgouf.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IRQ.listen.04",
+        "script": "بلا زحمة",
+        "reading": "Balā zaḥma",
+        "meaning": "Excuse me, if it’s no trouble",
+        "lang": "ar-IQ",
+        "prompt": "Which expression means “Excuse me, if it’s no trouble” (A distinctly Iraqi polite expression used before asking for directions or ordering)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "بلا زحمة",
+            "reading": "Balā zaḥma"
+          },
+          {
+            "id": "b",
+            "text": "وين المتحف؟",
+            "reading": "Weyn il-matḥaf?"
+          },
+          {
+            "id": "c",
+            "text": "بيش هذا؟",
+            "reading": "Besh hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Balā zaḥma” means “Excuse me, if it’s no trouble” and is used as a distinctly Iraqi polite expression before asking for directions or ordering.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "IRQ.listen.05",
+        "script": "وين المتحف؟",
+        "reading": "Weyn il-matḥaf?",
+        "meaning": "Where is the museum?",
+        "lang": "ar-IQ",
+        "prompt": "Which expression means “Where is the museum?” (Asking directions to a museum, bridge, or site gate in Iraqi dialect)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بيش هذا؟",
+            "reading": "Besh hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "وين المتحف؟",
+            "reading": "Weyn il-matḥaf?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Weyn il-matḥaf?” means “Where is the museum?” and is used when asking directions to a museum, bridge, or site gate in Iraqi dialect.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "IRQ.listen.06",
+        "script": "بيش هذا؟",
+        "reading": "Besh hādhā?",
+        "meaning": "How much is this?",
+        "lang": "ar-IQ",
+        "prompt": "Which expression means “How much is this?” (Asking the price of books, tea, or food in a Baghdad market)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بيش هذا؟",
+            "reading": "Besh hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Besh hādhā?” means “How much is this?” and is used when asking the price of books, tea, or food in Baghdad markets.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "IRQ.build.01",
+        "meaning": "Excuse me, where is the museum?",
+        "speakText": "بلا زحمة، وين المتحف؟",
+        "speakLang": "ar-IQ",
+        "answerOrder": [
+          "بلا زحمة،",
+          "وين",
+          "المتحف؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "المتحف؟",
+            "gloss": "museum?"
+          },
+          {
+            "id": "t2",
+            "text": "بلا زحمة،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "IRQ.build.02",
+        "meaning": "Hello, how much is this?",
+        "speakText": "مرحبا، بيش هذا؟",
+        "speakLang": "ar-IQ",
+        "answerOrder": [
+          "مرحبا،",
+          "بيش",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "this?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "بيش",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "IRQ.build.03",
+        "meaning": "Thank you, goodbye",
+        "speakText": "شكرًا، مع السلامة",
+        "speakLang": "ar-IQ",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "goodbye"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "very much,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "IRQ.dlg.01",
+        "setting": "Replica of the Ishtar Gate, Babylon Site",
+        "npcName": "Babylon Site Guide",
+        "lead": "Greet the guide at Babylon and ask directions to the site museum using Iraqi Arabic dialect.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! Welcome to the Ceremonial Road and replica of the Ishtar Gate, Babylon.",
+            "hint": "Return a warm greeting and respect the ancient structures.",
+            "choices": [
+              {
+                "label": "“Marhaba! As-salāmu ʿalaykum! The blue glazed brick of the Ishtar Gate is striking.”",
+                "correct": true,
+                "npcReply": "Wa ʿalaykum as-salām! This Processional Way was once flanked by glazed-brick lion reliefs."
+              },
+              {
+                "label": "Picking up ancient brick fragments from the ground to take home.",
+                "correct": false,
+                "npcReply": "Taking archaeological fragments from the Babylon World Heritage Site is prohibited."
+              }
+            ]
+          },
+          {
+            "npcLine": "A small museum on the south side of the site displays a mock-up of the ancient city of Babylon.",
+            "hint": "Ask the museum’s location using a polite Iraqi expression.",
+            "choices": [
+              {
+                "label": "“Balā zaḥma, weyn il-matḥaf?”",
+                "correct": true,
+                "npcReply": "Walk two hundred meters south past the palm garden."
+              },
+              {
+                "label": "“Besh hādhā?”",
+                "correct": false,
+                "npcReply": "Use “Weyn il-matḥaf?” to ask directions to the museum."
+              }
+            ]
+          },
+          {
+            "npcLine": "Welcome and this afternoon try masgouf on the banks of the Tigris, Baghdad!",
+            "hint": "Say thank you and take your leave.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "“Maʿa s-salāmah!”"
+              },
+              {
+                "label": "“Sāʿidnī min faḍlik!”",
+                "correct": false,
+                "npcReply": "Say “Shukran” and “Maʿa s-salāmah” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "IRQ.dlg.02",
+        "setting": "Masgouf Eatery on the Banks of the Tigris, Baghdad",
+        "npcName": "Baghdad Masgouf Chef",
+        "lead": "Order grilled masgouf fish on the banks of the Tigris and appreciate the istikan tea service.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! This river carp is being grilled around olive wood coals.",
+            "hint": "Greet back and ask the price of a serving of masgouf.",
+            "choices": [
+              {
+                "label": "“Marhaba! Balā zaḥma, besh hādhā?”",
+                "correct": true,
+                "npcReply": "Twenty-five thousand Iraqi dinars for one large fish, complete with tanoor bread and salad."
+              },
+              {
+                "label": "Sitting down immediately without greeting and demanding quick service.",
+                "correct": false,
+                "npcReply": "Masgouf is slow-grilled for more than an hour; start with “Marhaba”."
+              }
+            ]
+          },
+          {
+            "npcLine": "While waiting for it to cook, here's a glass of hot tea for you.",
+            "hint": "Accept the tea and eat with the correct hand.",
+            "choices": [
+              {
+                "label": "Accept the glass with your right hand and say “Shukran!”.",
+                "correct": true,
+                "npcReply": "Enjoy it while looking at the lights of Shuhada Bridge over the Tigris."
+              },
+              {
+                "label": "Taking the glass with the left hand without a word.",
+                "correct": false,
+                "npcReply": "Use your right hand when accepting tea or food in Iraq."
+              }
+            ]
+          },
+          {
+            "npcLine": "Thank you for dining with us tonight!",
+            "hint": "Say thank you and take a polite leave.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "“Maʿa s-salāmah!”"
+              },
+              {
+                "label": "“Weyn il-matḥaf?”",
+                "correct": false,
+                "npcReply": "Say “Shukran” and “Maʿa s-salāmah” when ending dinner."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Replica of the Ishtar Gate",
+        "Babylon Processional Way",
+        "Shuhada Bridge over the Tigris",
+        "Baghdad Masgouf Oven"
+      ],
+      "steps": [
+        {
+          "id": "IRQ.route.01",
+          "prompt": "Checkpoint 1 · What two official national languages are recognized in the Constitution of the Republic of Iraq?",
+          "choices": [
+            {
+              "label": "Arabic and Kurdish.",
+              "correct": true,
+              "reply": "Correct! Both are recorded as official national languages of Iraq."
+            },
+            {
+              "label": "Persian and Turkish.",
+              "correct": false,
+              "reply": "The Iraqi Constitution designates Arabic and Kurdish as official languages."
+            }
+          ]
+        },
+        {
+          "id": "IRQ.route.02",
+          "prompt": "Checkpoint 2 · What is the distinctive technique for grilling masgouf fish on the banks of the Tigris, Baghdad?",
+          "choices": [
+            {
+              "label": "The fish is split wide open and grilled upright slowly around wood embers.",
+              "correct": true,
+              "reply": "Correct! It is then served with lemon, tomato, and tanoor bread."
+            },
+            {
+              "label": "Boiled in a covered metal pot.",
+              "correct": false,
+              "reply": "Masgouf is grilled upright around wood embers until crisp and smoky."
+            }
+          ]
+        },
+        {
+          "id": "IRQ.route.03",
+          "prompt": "Checkpoint 3 · Which Iraqi Arabic expression for “Excuse me” means “if it’s no trouble”?",
+          "choices": [
+            {
+              "label": "“Balā zaḥma” (بلا زحمة).",
+              "correct": true,
+              "reply": "Correct! This expression makes your question sound very friendly in Iraq."
+            },
+            {
+              "label": "“Besh hādhā?”",
+              "correct": false,
+              "reply": "Use “Balā zaḥma” to say excuse me before asking."
+            }
+          ]
+        },
+        {
+          "id": "IRQ.route.04",
+          "prompt": "Checkpoint 4 · Which UNESCO World Heritage Site south of Baghdad is famous for the Processional Way and the Ishtar Gate?",
+          "choices": [
+            {
+              "label": "Babylon.",
+              "correct": true,
+              "reply": "Perfect! The Babylon and Baghdad expedition is complete for the Iraq passport."
+            },
+            {
+              "label": "Persepolis.",
+              "correct": false,
+              "reply": "The Ishtar Gate and Processional Way are at the archaeological site of Babylon."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "بابل",
+      "title": "Iraq",
+      "city": "Babilon & Baghdad",
+      "badge": "Iraq · Babylon"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "IRQ.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-01"
+      },
+      {
+        "itemId": "IRQ.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-02"
+      },
+      {
+        "itemId": "IRQ.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-03"
+      },
+      {
+        "itemId": "IRQ.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-04"
+      },
+      {
+        "itemId": "IRQ.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-05"
+      },
+      {
+        "itemId": "IRQ.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-06"
+      },
+      {
+        "itemId": "IRQ.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-07"
+      },
+      {
+        "itemId": "IRQ.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-08"
+      },
+      {
+        "itemId": "IRQ.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-01"
+      },
+      {
+        "itemId": "IRQ.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRQ-ar-02"
+      },
+      {
+        "itemId": "IRQ.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Babilon"
+      },
+      {
+        "itemId": "IRQ.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Gerbang Ishtar"
+      },
+      {
+        "itemId": "IRQ.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Jalan Upacara"
+      },
+      {
+        "itemId": "IRQ.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Sungai Tigris"
+      },
+      {
+        "itemId": "IRQ.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Masgouf"
+      },
+      {
+        "itemId": "IRQ.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Istikan"
+      },
+      {
+        "itemId": "IRQ.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Roti Tanoor"
+      },
+      {
+        "itemId": "IRQ.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Dinar Irak"
+      },
+      {
+        "itemId": "IRQ.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhaba"
+      },
+      {
+        "itemId": "IRQ.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Balā zaḥma"
+      },
+      {
+        "itemId": "IRQ.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Besh hādhā"
+      },
+      {
+        "itemId": "IRQ.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Mesopotamia"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1057 @@
+{
+  "schemaVersion": 1,
+  "id": "CHN",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "LTL Language School — Basic Mandarin",
+      "url": "https://ltl-school.com/basic-mandarin/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO Intangible Cultural Heritage — Peking opera",
+      "url": "https://ich.unesco.org/en/RL/peking-opera-00418",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d3",
+      "name": "The Palace Museum — About the Palace Museum",
+      "url": "https://intl.dpm.org.cn/about_us/126.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "CHN-zh-01",
+      "script": "你好",
+      "reading": "nǐ hǎo",
+      "meaning": "Hello",
+      "useWhen": "Greeting a seller or staff member when meeting for the first time.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "你好 nǐ hǎo Hello"
+    },
+    {
+      "id": "CHN-zh-02",
+      "script": "您好",
+      "reading": "nín hǎo",
+      "meaning": "Hello, formal form",
+      "useWhen": "Greeting a teacher, an older person, or a customer.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Use 您好 (nín hǎo) with teachers, older people and clients"
+    },
+    {
+      "id": "CHN-zh-03",
+      "script": "你好吗？",
+      "reading": "nǐ hǎo ma?",
+      "meaning": "How are you?",
+      "useWhen": "Asking how someone is after exchanging greetings.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "你好吗? nǐ hǎo ma How are you?"
+    },
+    {
+      "id": "CHN-zh-04",
+      "script": "谢谢",
+      "reading": "xiè xiè",
+      "meaning": "Thank you",
+      "useWhen": "After being helped or receiving something.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "谢谢 xiè xiè Thank you"
+    },
+    {
+      "id": "CHN-zh-05",
+      "script": "对不起",
+      "reading": "duì bu qǐ",
+      "meaning": "Sorry",
+      "useWhen": "When interrupting a conversation or admitting a minor mistake.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "对不起 duì bu qǐ I’m sorry"
+    },
+    {
+      "id": "CHN-zh-06",
+      "script": "打扰一下",
+      "reading": "dǎ rǎo yí xià",
+      "meaning": "Excuse me for a moment",
+      "useWhen": "Getting attention before asking a question in a public place.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "打扰一下 dǎ rǎo yí xià Excuse me"
+    },
+    {
+      "id": "CHN-zh-07",
+      "script": "帮助",
+      "reading": "bāng zhù",
+      "meaning": "Please, help",
+      "useWhen": "When asking someone else for help.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "帮助 bāng zhù Help"
+    },
+    {
+      "id": "CHN-zh-08",
+      "script": "它的价格是多少？",
+      "reading": "tā de jià gé shì duō shǎo?",
+      "meaning": "How much does it cost?",
+      "useWhen": "Asking the price of goods at a market or shop.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "它的价格是多少 ? tā de jià gé shì duō shǎo？ How much does it cost?"
+    },
+    {
+      "id": "CHN-zh-09",
+      "script": "你们有便宜一点的吗？",
+      "reading": "nǐ men yǒu pián yi yì diǎn de ma?",
+      "meaning": "Do you have anything cheaper?",
+      "useWhen": "Bargaining for goods such as souvenirs or fabric.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "你们有便宜一点的吗? nǐ men yǒu pián yi yì diǎn de ma? Do you have anything cheaper?"
+    },
+    {
+      "id": "CHN-zh-10",
+      "script": "再见",
+      "reading": "zài jiàn",
+      "meaning": "Goodbye",
+      "useWhen": "Saying goodbye after a conversation ends.",
+      "lang": "zh-Hans",
+      "readingLang": "zh-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "再见 zài jiàn Goodbye"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "CHN.etq.01",
+      "situation": "Greeting a teacher, an older person, or a customer.",
+      "do": "Say “nín hǎo” for a more formal greeting.",
+      "dont": "Using the familiar greeting “nǐ hǎo” with someone who should be respected.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Use 您好 (nín hǎo) with teachers, older people and clients"
+    },
+    {
+      "id": "CHN.etq.02",
+      "situation": "When asking a stranger in a crowd.",
+      "do": "Open with “dǎ rǎo yí xià” before asking your question.",
+      "dont": "Asking something directly without asking permission first.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "打扰一下 dǎ rǎo yí xià Excuse me"
+    },
+    {
+      "id": "CHN.etq.03",
+      "situation": "Watching a Beijing opera performance.",
+      "do": "Observe gestures, face makeup, and costumes to recognize the characters.",
+      "dont": "Assuming that minimal stage equipment means the performance is incomplete.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Traditionally, stage settings and props are kept to a minimum."
+    },
+    {
+      "id": "CHN.etq.04",
+      "situation": "Visiting the Forbidden City area.",
+      "do": "Follow the visitor route from the south gate and maintain order in the hall area.",
+      "dont": "Making noise or touching exhibits.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "In 1961, the State Council designated the former imperial residence as one of China's foremost-protected cultural heritage sites"
+    },
+    {
+      "id": "CHN.etq.05",
+      "situation": "Shopping at Wangfujing food market.",
+      "do": "Ask the price with “tā de jià gé shì duō shǎo?” then close with thanks.",
+      "dont": "Paying without asking the price first.",
+      "category": "uang-tawar",
+      "sourceId": "d1",
+      "sourceQuote": "它的价格是多少 ? tā de jià gé shì duō shǎo？ How much does it cost?"
+    },
+    {
+      "id": "CHN.etq.06",
+      "situation": "Checking in with a new acquaintance.",
+      "do": "Ask how they are with “nǐ hǎo ma?” after greeting.",
+      "dont": "Skipping greetings and asking directly about personal matters.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "你好吗? nǐ hǎo ma How are you?"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Forbidden City",
+      "script": "紫禁城",
+      "reading": "Zǐjìnchéng",
+      "meaning": "Ming and Qing imperial palace in Beijing",
+      "note": "Built 1406–1420 during the reign of Emperor Yongle.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Taihe dian",
+      "script": "太和殿",
+      "reading": "Taihe dian",
+      "meaning": "Hall of Supreme Harmony in the Forbidden City",
+      "note": "One of the three main halls in the Outer Court.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Bukit Jingshan",
+      "script": "景山",
+      "reading": "Jǐngshān",
+      "meaning": "Hill north of the Forbidden City",
+      "note": "Also known as Coal Hill.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Gerbang Harmoni Tertinggi",
+      "script": "太和门",
+      "reading": "Taihe men",
+      "meaning": "Main gate leading to the halls of the Forbidden City",
+      "note": "Flanked by bronze lion statues in front of the courtyard.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "opera Beijing",
+      "script": "京剧",
+      "reading": "Jīngjù",
+      "meaning": "Beijing opera performing art",
+      "note": "Inscribed on the UNESCO Representative List in 2010.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "rias wajah opera",
+      "script": "脸谱",
+      "reading": "Liǎnpǔ",
+      "meaning": "Facial makeup patterns that mark a character’s personality",
+      "note": "Using symbols, colors, and patterns to depict characters.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "jinghu",
+      "script": "京胡",
+      "reading": "Jīnghú",
+      "meaning": "High-pitched bowed string instrument in Beijing opera",
+      "note": "Prominent in civil plays alongside the dizi flute.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "dizi",
+      "script": "笛子",
+      "reading": "Dízi",
+      "meaning": "Bamboo flute in Beijing opera",
+      "note": "Played in civil plays alongside the jinghu.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "bangu",
+      "script": "板鼓",
+      "reading": "Bǎngǔ",
+      "meaning": "Drum that sets the performance tempo",
+      "note": "One of the percussion instruments in military plays.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "daluo",
+      "script": "大锣",
+      "reading": "Dàluó",
+      "meaning": "Large gong in the percussion instruments of Beijing opera",
+      "note": "Accompanies military plays alongside the bangu.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "nǐ hǎo",
+      "script": "你好",
+      "reading": "nǐ hǎo",
+      "meaning": "Hello, neutral everyday greeting",
+      "note": "Source pair: 你好 nǐ hǎo Hello.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "nín hǎo",
+      "script": "您好",
+      "reading": "nín hǎo",
+      "meaning": "Hello, formal greeting",
+      "note": "Used with teachers, older people, and customers.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "pinyin",
+      "script": "拼音",
+      "reading": "pīnyīn",
+      "meaning": "Latin spelling system for Mandarin sounds",
+      "note": "Pinyin (romanization of Mandarin sounds) is included alongside Hanzi for each phrase in this chapter.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "xiè xiè",
+      "script": "谢谢",
+      "reading": "xiè xiè",
+      "meaning": "Expression of thanks",
+      "note": "Source pair: 谢谢 xiè xiè Thank you.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "CHN.listen.01",
+        "script": "你好",
+        "reading": "nǐ hǎo",
+        "meaning": "Hello",
+        "lang": "zh-CN",
+        "prompt": "Which expression means hello?",
+        "options": [
+          {
+            "id": "a",
+            "text": "谢谢",
+            "reading": "xiè xiè"
+          },
+          {
+            "id": "b",
+            "text": "你好",
+            "reading": "nǐ hǎo"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Source pair: 你好 nǐ hǎo Hello.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.02",
+        "script": "您好",
+        "reading": "nín hǎo",
+        "meaning": "Hello, formal form",
+        "lang": "zh-CN",
+        "prompt": "Which formal greeting is for an older person?",
+        "options": [
+          {
+            "id": "a",
+            "text": "您好",
+            "reading": "nín hǎo"
+          },
+          {
+            "id": "b",
+            "text": "再见",
+            "reading": "zài jiàn"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Use 您好 with teachers, parents, and customers.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.03",
+        "script": "你好吗？",
+        "reading": "nǐ hǎo ma?",
+        "meaning": "How are you?",
+        "lang": "zh-CN",
+        "prompt": "Which expression asks how someone is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "对不起",
+            "reading": "duì bu qǐ"
+          },
+          {
+            "id": "b",
+            "text": "你好吗？",
+            "reading": "nǐ hǎo ma?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Source pair: 你好吗? nǐ hǎo ma How are you?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.04",
+        "script": "谢谢",
+        "reading": "xiè xiè",
+        "meaning": "Thank you",
+        "lang": "zh-CN",
+        "prompt": "Which expression is used after being helped?",
+        "options": [
+          {
+            "id": "a",
+            "text": "谢谢",
+            "reading": "xiè xiè"
+          },
+          {
+            "id": "b",
+            "text": "打扰一下",
+            "reading": "dǎ rǎo yí xià"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Source pair: 谢谢 xiè xiè Thank you.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.05",
+        "script": "对不起",
+        "reading": "duì bu qǐ",
+        "meaning": "Sorry",
+        "lang": "zh-CN",
+        "prompt": "Which expression is for apologizing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "帮助",
+            "reading": "bāng zhù"
+          },
+          {
+            "id": "b",
+            "text": "对不起",
+            "reading": "duì bu qǐ"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Source pair: 对不起 duì bu qǐ I’m sorry.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.06",
+        "script": "打扰一下",
+        "reading": "dǎ rǎo yí xià",
+        "meaning": "Excuse me for a moment",
+        "lang": "zh-CN",
+        "prompt": "Which expression gets attention before asking a question?",
+        "options": [
+          {
+            "id": "a",
+            "text": "打扰一下",
+            "reading": "dǎ rǎo yí xià"
+          },
+          {
+            "id": "b",
+            "text": "再见",
+            "reading": "zài jiàn"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Source pair: 打扰一下 dǎ rǎo yí xià Excuse me.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.07",
+        "script": "帮助",
+        "reading": "bāng zhù",
+        "meaning": "Please, help",
+        "lang": "zh-CN",
+        "prompt": "Which expression means please?",
+        "options": [
+          {
+            "id": "a",
+            "text": "谢谢",
+            "reading": "xiè xiè"
+          },
+          {
+            "id": "b",
+            "text": "帮助",
+            "reading": "bāng zhù"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Source pair: 帮助 bāng zhù Help.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.08",
+        "script": "它的价格是多少？",
+        "reading": "tā de jià gé shì duō shǎo?",
+        "meaning": "How much does it cost?",
+        "lang": "zh-CN",
+        "prompt": "Which sentence asks the price of an item?",
+        "options": [
+          {
+            "id": "a",
+            "text": "它的价格是多少？",
+            "reading": "tā de jià gé shì duō shǎo?"
+          },
+          {
+            "id": "b",
+            "text": "你好吗？",
+            "reading": "nǐ hǎo ma?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Source pair: How much does it cost?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.09",
+        "script": "你们有便宜一点的吗？",
+        "reading": "nǐ men yǒu pián yi yì diǎn de ma?",
+        "meaning": "Do you have anything cheaper?",
+        "lang": "zh-CN",
+        "prompt": "Which sentence is for bargaining?",
+        "options": [
+          {
+            "id": "a",
+            "text": "对不起",
+            "reading": "duì bu qǐ"
+          },
+          {
+            "id": "b",
+            "text": "你们有便宜一点的吗？",
+            "reading": "nǐ men yǒu pián yi yì diǎn de ma?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Source pair: Do you have anything cheaper?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "CHN.listen.10",
+        "script": "再见",
+        "reading": "zài jiàn",
+        "meaning": "Goodbye",
+        "lang": "zh-CN",
+        "prompt": "Which expression is used when saying goodbye?",
+        "options": [
+          {
+            "id": "a",
+            "text": "再见",
+            "reading": "zài jiàn"
+          },
+          {
+            "id": "b",
+            "text": "你好",
+            "reading": "nǐ hǎo"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Source pair: 再见 zài jiàn Goodbye.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "CHN.build.01",
+        "meaning": "Hello, how are you?",
+        "speakText": "你好，你好吗？",
+        "speakLang": "zh-CN",
+        "answerOrder": [
+          "你好，",
+          "你",
+          "好吗？"
+        ],
+        "tiles": [
+          {
+            "id": "CHN.build.01.t1",
+            "text": "好吗？",
+            "gloss": "how are you?"
+          },
+          {
+            "id": "CHN.build.01.t2",
+            "text": "你好，",
+            "gloss": "hello"
+          },
+          {
+            "id": "CHN.build.01.t3",
+            "text": "你",
+            "gloss": "you"
+          }
+        ]
+      },
+      {
+        "id": "CHN.build.02",
+        "meaning": "Excuse me, how much does it cost?",
+        "speakText": "打扰一下，它的价格是多少？",
+        "speakLang": "zh-CN",
+        "answerOrder": [
+          "打扰一下，",
+          "它的价格",
+          "是多少？"
+        ],
+        "tiles": [
+          {
+            "id": "CHN.build.02.t1",
+            "text": "它的价格",
+            "gloss": "the price"
+          },
+          {
+            "id": "CHN.build.02.t2",
+            "text": "打扰一下，",
+            "gloss": "excuse me"
+          },
+          {
+            "id": "CHN.build.02.t3",
+            "text": "是多少？",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "CHN.build.03",
+        "meaning": "Sorry, do you have anything cheaper?",
+        "speakText": "对不起，你们有便宜一点的吗？",
+        "speakLang": "zh-CN",
+        "answerOrder": [
+          "对不起，",
+          "你们有",
+          "便宜一点的吗？"
+        ],
+        "tiles": [
+          {
+            "id": "CHN.build.03.t1",
+            "text": "你们有",
+            "gloss": "do you have"
+          },
+          {
+            "id": "CHN.build.03.t2",
+            "text": "便宜一点的吗？",
+            "gloss": "anything cheaper?"
+          },
+          {
+            "id": "CHN.build.03.t3",
+            "text": "对不起，",
+            "gloss": "sorry"
+          }
+        ]
+      },
+      {
+        "id": "CHN.build.04",
+        "meaning": "Thank you, goodbye.",
+        "speakText": "谢谢，再见。",
+        "speakLang": "zh-CN",
+        "answerOrder": [
+          "谢谢，",
+          "再",
+          "见。"
+        ],
+        "tiles": [
+          {
+            "id": "CHN.build.04.t1",
+            "text": "见。",
+            "gloss": "meet"
+          },
+          {
+            "id": "CHN.build.04.t2",
+            "text": "再",
+            "gloss": "again"
+          },
+          {
+            "id": "CHN.build.04.t3",
+            "text": "谢谢，",
+            "gloss": "thank you"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "CHN.dlg.01",
+        "setting": "Food cart at Wangfujing market, Beijing",
+        "npcName": "Wangfujing Food Seller",
+        "lead": "Greet the seller, ask the price, then end with thanks.",
+        "turns": [
+          {
+            "npcLine": "欢迎！想吃点什么？",
+            "hint": "Open the conversation with a greeting.",
+            "choices": [
+              {
+                "label": "“你好！”",
+                "correct": true,
+                "npcReply": "你好！想吃点什么？"
+              },
+              {
+                "label": "“再见！”",
+                "correct": false,
+                "npcReply": "You have just arrived, greet first with “nǐ hǎo”."
+              }
+            ]
+          },
+          {
+            "npcLine": "这串十元。",
+            "hint": "Ask the price of the item before buying.",
+            "choices": [
+              {
+                "label": "“打扰一下，它的价格是多少？”",
+                "correct": true,
+                "npcReply": "一份十元。"
+              },
+              {
+                "label": "“谢谢。”",
+                "correct": false,
+                "npcReply": "You need to ask the price first: “tā de jià gé shì duō shǎo?”"
+              }
+            ]
+          },
+          {
+            "npcLine": "要买吗？",
+            "hint": "Close with thanks and a goodbye.",
+            "choices": [
+              {
+                "label": "“谢谢，再见。”",
+                "correct": true,
+                "npcReply": "再见！"
+              },
+              {
+                "label": "Leaving without saying anything.",
+                "correct": false,
+                "npcReply": "Close with “xiè xiè” and “zài jiàn”."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CHN.dlg.02",
+        "setting": "Front courtyard of the Forbidden City, Beijing",
+        "npcName": "Visitor Staff",
+        "lead": "Ask permission to ask a question, ask how they are, then thank them.",
+        "turns": [
+          {
+            "npcLine": "您好！欢迎来到故宫。",
+            "hint": "Return the greeting with the formal form.",
+            "choices": [
+              {
+                "label": "“您好！”",
+                "correct": true,
+                "npcReply": "有什么可以帮您？"
+              },
+              {
+                "label": "“你好！”",
+                "correct": false,
+                "npcReply": "The staff member greets formally; reply with “nín hǎo”."
+              }
+            ]
+          },
+          {
+            "npcLine": "您是第一次来吗？",
+            "hint": "Respond with an apology if you do not understand.",
+            "choices": [
+              {
+                "label": "“对不起，打扰一下，帮助。”",
+                "correct": true,
+                "npcReply": "没问题，我帮您。"
+              },
+              {
+                "label": "“再见。”",
+                "correct": false,
+                "npcReply": "Answer the question or ask permission to ask with “dǎ rǎo yí xià”."
+              }
+            ]
+          },
+          {
+            "npcLine": "请往这边走。",
+            "hint": "Say thank you before saying goodbye.",
+            "choices": [
+              {
+                "label": "“谢谢，再见。”",
+                "correct": true,
+                "npcReply": "祝您参观愉快！"
+              },
+              {
+                "label": "“对不起。”",
+                "correct": false,
+                "npcReply": "After being helped, say “xiè xiè”."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gate of Supreme Harmony",
+        "Outer courtyard of the three halls",
+        "Jingshan Hill"
+      ],
+      "steps": [
+        {
+          "id": "CHN.route.01",
+          "prompt": "Checkpoint 1 · Nara arrives in front of the Gate of Supreme Harmony. What is the first polite step?",
+          "choices": [
+            {
+              "label": "Ask the staff member for permission to ask a question with “dǎ rǎo yí xià”.",
+              "correct": true,
+              "reply": "The staff member points to the entrance route to the outer courtyard."
+            },
+            {
+              "label": "Enter directly without asking.",
+              "correct": false,
+              "reply": "Open with “dǎ rǎo yí xià” before asking."
+            }
+          ]
+        },
+        {
+          "id": "CHN.route.02",
+          "prompt": "Checkpoint 2 · In the outer courtyard, Nara sees the three main halls. What is correct?",
+          "choices": [
+            {
+              "label": "Observing Taihe dian, Zhonghe dian, and Baohe dian from the visitor route.",
+              "correct": true,
+              "reply": "The row of halls is clearly visible from the visitor route."
+            },
+            {
+              "label": "Entering the main hall without permission.",
+              "correct": false,
+              "reply": "Follow the visitor route and maintain order."
+            }
+          ]
+        },
+        {
+          "id": "CHN.route.03",
+          "prompt": "Checkpoint 3 · Nara wants to buy a souvenir at the shop near the gate. What does she say?",
+          "choices": [
+            {
+              "label": "“它的价格是多少？” to ask the price.",
+              "correct": true,
+              "reply": "The shopkeeper states the price."
+            },
+            {
+              "label": "“你好吗？” to ask the price.",
+              "correct": false,
+              "reply": "Use “tā de jià gé shì duō shǎo?” to ask the price."
+            }
+          ]
+        },
+        {
+          "id": "CHN.route.04",
+          "prompt": "Checkpoint 4 · Nara climbs Jingshan Hill to see the roofs of the Forbidden City. What is the proper attitude?",
+          "choices": [
+            {
+              "label": "Observe from the official viewpoint and thank the staff.",
+              "correct": true,
+              "reply": "Nara arrives at Jingshan Hill and gets a stamp."
+            },
+            {
+              "label": "Jumping over the barrier fence.",
+              "correct": false,
+              "reply": "Observe from the official viewpoint and maintain order."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "中国",
+      "title": "China",
+      "city": "Beijing",
+      "badge": "China · Beijing"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "CHN.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Kota Terlarang"
+      },
+      {
+        "itemId": "CHN.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Taihe dian"
+      },
+      {
+        "itemId": "CHN.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Bukit Jingshan"
+      },
+      {
+        "itemId": "CHN.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Gerbang Harmoni Tertinggi"
+      },
+      {
+        "itemId": "CHN.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "tempat"
+      },
+      {
+        "itemId": "CHN.rev.06",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "opera Beijing"
+      },
+      {
+        "itemId": "CHN.rev.07",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "rias wajah opera"
+      },
+      {
+        "itemId": "CHN.rev.08",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "jinghu"
+      },
+      {
+        "itemId": "CHN.rev.09",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "dizi"
+      },
+      {
+        "itemId": "CHN.rev.10",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "bangu"
+      },
+      {
+        "itemId": "CHN.rev.11",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "daluo"
+      },
+      {
+        "itemId": "CHN.rev.12",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CHN-zh-01"
+      },
+      {
+        "itemId": "CHN.rev.13",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CHN-zh-04"
+      },
+      {
+        "itemId": "CHN.rev.14",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CHN-zh-02"
+      },
+      {
+        "itemId": "CHN.rev.15",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "CHN-zh-08"
+      },
+      {
+        "itemId": "CHN.rev.16",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CHN-zh-03"
+      },
+      {
+        "itemId": "CHN.rev.17",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CHN-zh-06"
+      },
+      {
+        "itemId": "CHN.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CHN-zh-05"
+      },
+      {
+        "itemId": "CHN.rev.19",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CHN-zh-07"
+      },
+      {
+        "itemId": "CHN.rev.20",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "CHN-zh-09"
+      },
+      {
+        "itemId": "CHN.rev.21",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "pinyin"
+      },
+      {
+        "itemId": "CHN.rev.22",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "CHN-zh-10"
+      },
+      {
+        "itemId": "CHN.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "nín hǎo"
+      },
+      {
+        "itemId": "CHN.rev.24",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "xiè xiè"
+      }
+    ]
+  }
+}

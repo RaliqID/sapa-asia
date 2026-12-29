@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 2,
+  "id": "PHL",
+  "summary": "Stroll along Vigan's cobblestone street on Calle Crisologo, then watch artisans shape burnay jars in Vigan. Along the way, learn polite greetings and expressions of thanks to start conversations with locals.",
+  "identity": {
+    "capital": {
+      "value": "Manila",
+      "sourceId": "s6"
+    },
+    "currency": {
+      "name": "Philippine Peso",
+      "code": "PHP",
+      "sourceId": "s5"
+    },
+    "languages": [
+      {
+        "name": "Filipino",
+        "code": "fil",
+        "sourceId": "s4"
+      },
+      {
+        "name": "English",
+        "code": "en",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 122.465,
+      "lat": 11.198,
+      "sourceId": "s7"
+    }
+  },
+  "location": {
+    "name": "Historic City of Vigan",
+    "coordinates": [
+      120.3875,
+      17.575
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/502/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Manila",
+      "sourceId": "s6",
+      "sourceName": "Nations Online Project — Philippines",
+      "sourceQuote": "Located in the southwestern part of Luzon is the capital of the Philippines, Manila",
+      "sourceUrl": "https://www.nationsonline.org/oneworld/philippines.htm"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Philippine Peso (PHP)",
+      "sourceId": "s5",
+      "sourceName": "The LawPhil Project — Republic Act No. 7653",
+      "sourceQuote": "The unit of monetary value in the Philippines is the \"peso,\" which is represented by the sign \"P.\"",
+      "sourceUrl": "https://www.lawphil.net/statutes/repacts/ra1993/ra_7653_1993.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official languages",
+      "value": "Filipino and English",
+      "sourceId": "s4",
+      "sourceName": "The LawPhil Project — 1987 Constitution",
+      "sourceQuote": "the official languages of the Philippines are Filipino and, until otherwise provided by law, English.",
+      "sourceUrl": "https://www.lawphil.net/consti/cons1987.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Historic City of Vigan, inscribed by UNESCO in 1999",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre — Historic City of Vigan",
+      "sourceQuote": "Established in the 16th century, Vigan is the best-preserved example of a planned Spanish colonial town in Asia.",
+      "sourceUrl": "https://whc.unesco.org/en/list/502/"
+    },
+    {
+      "key": "bentuk-pemerintahan",
+      "label": "Form of government",
+      "value": "Democratic republic",
+      "sourceId": "s4",
+      "sourceName": "The LawPhil Project — 1987 Constitution",
+      "sourceQuote": "The Philippines is a democratic and republican State.",
+      "sourceUrl": "https://www.lawphil.net/consti/cons1987.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Vigan's cobblestone streets and shophouses",
+      "body": "The Historic City of Vigan stands on the delta of the Abra River, on the northwestern coast of Luzon, Ilocos Sur Province. UNESCO records Vigan as the most intact example of a planned Spanish colonial town in Asia, founded in the 16th century. Its layout follows a grid street network, with a historic center known as the Mestizo district.\n\nIn the Mestizo district, Latin traditions meet Chinese, Ilocano, and Filipino influences. Old houses face the street; Chinese merchants ran businesses from shops, offices, and warehouses on the ground floor, then lived upstairs. Calle Crisologo displays a row of facades and a cobblestone street that characterize the old town center.\n\nNearby, Plaza Salcedo opens a public space toward the cathedral and the town center. The area inscribed by UNESCO in 1999 covers 17.25 hectares and preserves its grid street pattern and historic layout. Vigan's economic decline after World War II meant that only a few old buildings changed function, so many original buildings survived.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre — Historic City of Vigan",
+      "sourceUrl": "https://whc.unesco.org/en/list/502/",
+      "sourceQuote": "Established in the 16th century, Vigan is the best-preserved example of a planned Spanish colonial town in Asia."
+    },
+    {
+      "id": "budaya",
+      "title": "Burnay jars in a Vigan workshop",
+      "body": "Maritime trade brought Chinese stoneware to the Philippine archipelago. The National Museum of the Philippines records that about 70% of ceramic finds in the country come from China, especially from kilns in southern China believed to have produced goods for the international market.\n\nGlazed stoneware jars have been found in various provinces, both recovered from shipwrecks and archaeological sites and passed down as heirlooms. These objects show extensive trade and cultural contact between China and the Philippines, possibly from the 10th to the 14th century. Among groups such as the Ifugao, Tagbanua, and Pala'wan, Chinese jars are among the most prized possessions.\n\nKnowledge and technology of stoneware production were also passed on by Chinese settlers to local artisans, especially in the production of burnay in Vigan City, Ilocos Sur. The National Museum describes its collection as one of the largest stoneware collections from various ethnolinguistic groups in the Philippines. For this reason, the burnay workshops in Vigan offer a window into centuries of technological exchange.",
+      "sourceId": "s2",
+      "sourceName": "National Museum of the Philippines — Stoneware Jars",
+      "sourceUrl": "https://www.nationalmuseum.gov.ph/2022/02/01/18444/",
+      "sourceQuote": "The knowledge and technology of stoneware production were also transferred by Chinese migrants to local artisans, particularly in the production of burnay in Vigan City, Ilocos Sur."
+    },
+    {
+      "id": "frasa",
+      "title": "Polite greetings before asking",
+      "body": "In the Philippines, polite greetings are marked by the particles po and opo. A University of the Philippines guide notes that po and opo are honorifics added to speech to show respect and humility, and many Filipinos use them from childhood. For example, “Magandang umaga po!” means good morning, while “Hello, kamusta po kayo?” asks how someone is in a respectful way.\n\nWhen you need help or directions, begin politely. The same guide pairs “Saan po ang ___?” with questions about location, “Pakiabot po.” for asking someone to pass something, and “Magkano po ito?” for asking the price. Don't forget, “Salamat po!” is used to say thank you and “Sorry po, pasensya na po!” to apologize or ask for patience.\n\nThe guide also notes short expressions such as “Opo” and “Hindi po” as respectful answers, as well as “Sandali lang po” to ask someone to wait a moment. In public places such as Calle Crisologo or the market, greet the staff first, then ask your question. The same short sentences are used in this chapter's practice: greeting a shopkeeper, asking for a location, then thanking them before saying goodbye.",
+      "sourceId": "s3",
+      "sourceName": "University of the Philippines School of Urban and Regional Planning — SPRING",
+      "sourceUrl": "https://surp.upd.edu.ph/spring.html",
+      "sourceQuote": "Magandang umaga po! Good morning! Greeting",
+      "phrase": {
+        "script": "Magandang umaga po!",
+        "reading": "Magandang umaga po!",
+        "meaning": "Good morning (polite)",
+        "useWhen": "Greeting a shopkeeper or staff member in the morning.",
+        "lang": "fil",
+        "readingLang": "fil-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s3"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/PHL/calle-crisologo.webp",
+      "alt": "Horse-drawn carriages and pedestrians among rows of old houses and shops",
+      "caption": "Calle Crisologo, Vigan",
+      "author": "lumoplank",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calle_Crisologo%2C_Vigan_City_-_Vigan2184.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "960-pixel version of the source converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/PHL/plaza-salcedo.webp",
+      "alt": "Obelisk at the edge of the Plaza Salcedo pool with the cathedral's white facade behind it",
+      "caption": "Plaza Salcedo and Vigan Cathedral",
+      "author": "Jesstine Co",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plaza_Salcedo_Vigan_Church.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 539,
+      "modification": "960-pixel version of the source converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/PHL/burnay.webp",
+      "alt": "An artisan shaping clay on a potter's wheel amid rows of jars",
+      "caption": "Making burnay jars in Pagburnayan, Vigan",
+      "author": "Ranieljosecastaneda",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burnayan_Pottery_making_of_Vigan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 624,
+      "modification": "960-pixel version of the source converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/PHL/vigan-calesa.webp",
+      "alt": "Kalesa and pedestrians along Calle Crisologo, Vigan",
+      "caption": "Kalesa on Calle Crisologo, Vigan",
+      "author": "Patrickroque01",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vigan_heritage_village_Calle_Crisologo-Gen_Luna_calesa_(Vigan,_Ilocos_Sur;_11-14-2022).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "IDN",
+      "sourceId": "s6"
+    },
+    {
+      "id": "MYS",
+      "sourceId": "s6"
+    },
+    {
+      "id": "VNM",
+      "sourceId": "s6"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s6",
+    "sourceName": "Nations Online Project — Philippines",
+    "sourceQuote": "It shares maritime borders with China, Indonesia, Japan, Malaysia, Palau, Vietnam, and Taiwan."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNESCO World Heritage Centre — Historic City of Vigan",
+      "url": "https://whc.unesco.org/en/list/502/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "National Museum of the Philippines — Stoneware Jars",
+      "url": "https://www.nationalmuseum.gov.ph/2022/02/01/18444/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "University of the Philippines School of Urban and Regional Planning — SPRING",
+      "url": "https://surp.upd.edu.ph/spring.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "The LawPhil Project — 1987 Constitution of the Republic of the Philippines",
+      "url": "https://www.lawphil.net/consti/cons1987.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "The LawPhil Project — Republic Act No. 7653",
+      "url": "https://www.lawphil.net/statutes/repacts/ra1993/ra_7653_1993.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Nations Online Project — Philippines",
+      "url": "https://www.nationsonline.org/oneworld/philippines.htm",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Tagalog.com — Tulong",
+      "url": "https://www.tagalog.com/dictionary/tulong",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "CIEE — Philippines: CultureGrams Orientation Guide",
+      "url": "https://www.ciee.org/sites/default/files/documents/hsib-orientation/philippines.pdf",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

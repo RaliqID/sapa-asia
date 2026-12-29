@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "TUR",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Cambridge Dictionary — English-Turkish Hello",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english-turkish/hello",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Historic Areas of Istanbul",
+      "url": "https://whc.unesco.org/en/list/356",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Go Türkiye — Historic Peninsula Guide",
+      "url": "https://goturkiye.com/routes/2-day-itinerary-istanbul-historic-peninsula",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Turkish Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Turkish_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Presidency of Migration Management Türkiye",
+      "url": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Türkiye",
+      "url": "https://data.un.org/legacy/en/iso/tr.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "TUR-tr-01",
+      "script": "Merhaba",
+      "reading": "Merhaba",
+      "meaning": "Hello",
+      "useWhen": "Greeting vendors, ferry staff, or locals before asking questions in Turkey.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Merhaba = Hello."
+    },
+    {
+      "id": "TUR-tr-02",
+      "script": "Günaydın",
+      "reading": "Gü-nay-dın",
+      "meaning": "Good morning",
+      "useWhen": "Greeting a simit shop owner or lodging staff in the morning.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Günaydın = Good morning."
+    },
+    {
+      "id": "TUR-tr-03",
+      "script": "Teşekkür ederim",
+      "reading": "Te-shek-kür e-de-rim",
+      "meaning": "Thank you",
+      "useWhen": "Offering a polite thank-you after being helped or served tea.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d4",
+      "sourceQuote": "Teşekkür ederim = Thank you."
+    },
+    {
+      "id": "TUR-tr-04",
+      "script": "Affedersiniz",
+      "reading": "Af-fe-der-si-niz",
+      "meaning": "Excuse me or sorry",
+      "useWhen": "Getting attention before asking for directions or apologizing.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Affedersiniz = Excuse me / Sorry."
+    },
+    {
+      "id": "TUR-tr-05",
+      "script": "Kapalıçarşı nerede?",
+      "reading": "Ka-pa-lı-char-shı ne-re-de?",
+      "meaning": "Where is the Grand Bazaar?",
+      "useWhen": "Asking directions to a covered market, mosque, or ferry dock.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Nerede? = Where is it?"
+    },
+    {
+      "id": "TUR-tr-06",
+      "script": "Bu ne kadar?",
+      "reading": "Bu ne ka-dar?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of Iznik ceramics, lokum, or spices at a bazaar.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "Bu ne kadar? = How much is this?"
+    },
+    {
+      "id": "TUR-tr-07",
+      "script": "Lütfen yardım edin!",
+      "reading": "Lüt-fen yar-dım e-din!",
+      "meaning": "Please help me!",
+      "useWhen": "Asking for help politely in an emergency.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Yardım edin! = Help!"
+    },
+    {
+      "id": "TUR-tr-08",
+      "script": "Hoşça kalın",
+      "reading": "Hosh-cha ka-lın",
+      "meaning": "Goodbye (polite)",
+      "useWhen": "Saying goodbye to a host or vendor who remains in place.",
+      "lang": "tr",
+      "readingLang": "tr-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "Hoşça kalın = Goodbye (stay well)."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "TUR-etq-01",
+      "situation": "Entering the Sultan Ahmed Mosque and historic mosques in Istanbul",
+      "do": "Visit outside prayer times, remove your shoes (put them in a shoe bag), wear modest clothing, and a headscarf for women.",
+      "dont": "Walking in front of someone who is praying or using a flash in a place of worship.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Remove shoes, dress modestly with headscarves for women, and avoid visiting during prayer times."
+    },
+    {
+      "id": "TUR-etq-02",
+      "situation": "Shopping at Kapalıçarşı (Grand Bazaar)",
+      "do": "Bargain with a friendly, relaxed smile; accepting a glass of apple tea or black tea does not obligate you to buy.",
+      "dont": "Making an overly low offer if you truly have no intention of buying the item.",
+      "category": "uang-tawar",
+      "sourceId": "d3",
+      "sourceQuote": "Friendly bargaining is customary in the Grand Bazaar, and hospitality tea carries no obligation to buy."
+    },
+    {
+      "id": "TUR-etq-03",
+      "situation": "Visiting a Turkish home",
+      "do": "Remove your shoes at the entrance and wear house slippers (terlik), which are usually provided by the host.",
+      "dont": "Stepping on the home carpet in outdoor shoes or curtly refusing an offered tea.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Remove street shoes at the door and accept house slippers and tea warmly."
+    },
+    {
+      "id": "TUR-etq-04",
+      "situation": "Greeting older people and officials",
+      "do": "Use the honorific suffix “Siz” and address people politely with “Bey” (Mr.) or “Hanım” (Ms.) after their first name.",
+      "dont": "Calling someone much older by first name alone without an honorific.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Use respectful titles Bey and Hanım and polite Siz verb forms with elders."
+    },
+    {
+      "id": "TUR-etq-05",
+      "situation": "Eating at a lokanta or local café in Istanbul",
+      "do": "Say “Elinize sağlık” (may your hands be healthy) to praise the cook, and finish bread respectfully.",
+      "dont": "Throwing leftover bread on the floor, as bread is highly respected in Turkish tradition.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Compliment meals with Elinize sağlık and never discard bread disrespectfully."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Sultanahmet",
+      "script": "Sultanahmet",
+      "reading": "Sul-tan-ah-met",
+      "meaning": "Core area of Istanbul’s historic peninsula, site of Hagia Sophia and the Blue Mosque",
+      "note": "Part of the UNESCO World Heritage site of Istanbul since 1985.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Selat Bosporus",
+      "script": "İstanbul Boğazı",
+      "reading": "Bos-po-rus",
+      "meaning": "Narrow waterway separating the continents of Europe and Asia in the middle of Istanbul",
+      "note": "Crossed by daily passenger ferries such as the Eminönü–Kadıköy route.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Menara Galata",
+      "script": "Galata Kulesi",
+      "reading": "Ga-la-ta",
+      "meaning": "14th-century stone watchtower on the northern side of the Golden Horn",
+      "note": "Best panoramic viewpoint for the silhouette of Sultanahmet’s domes.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Kapalıçarşı",
+      "script": "Kapalıçarşı",
+      "reading": "Ka-pa-lı-char-shı",
+      "meaning": "Istanbul’s Grand Bazaar, a 15th-century covered market with thousands of shops",
+      "note": "Its name literally means 'roofed market'.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Ubin Iznik",
+      "script": "İznik çinisi",
+      "reading": "Iz-nik",
+      "meaning": "Hand-painted ceramics in cobalt blue and turquoise adorning the Sultan Ahmed Mosque",
+      "note": "Giving the Sultan Ahmed Mosque the nickname Blue Mosque.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Çay",
+      "script": "Çay",
+      "reading": "Chay",
+      "meaning": "Hot-brewed black tea in a slender tulip-shaped glass",
+      "note": "Served on the deck of a Bosphorus ferry, at home, and in the passages of the Grand Bazaar.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Simit",
+      "script": "Simit",
+      "reading": "Si-mit",
+      "meaning": "Crisp ring-shaped bread topped with roasted sesame seeds, a typical Istanbul morning snack",
+      "note": "Delicious eaten warm on a ferry with a glass of çay.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Lira Turki",
+      "script": "Türk lirası",
+      "reading": "Li-ra Tur-ki",
+      "meaning": "Official currency of the Republic of Türkiye, ISO code TRY",
+      "note": "Recorded in the official guide of the Government of Türkiye.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Merhaba",
+      "script": "Merhaba",
+      "reading": "Mer-ha-ba",
+      "meaning": "Standard Turkish greeting meaning hello in any situation",
+      "note": "Used before asking for directions or prices.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Teşekkür ederim",
+      "script": "Teşekkür ederim",
+      "reading": "Te-shek-kür e-de-rim",
+      "meaning": "Polite thank-you in Turkish",
+      "note": "Usually answered with Rica ederim (you’re welcome).",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Affedersiniz",
+      "script": "Affedersiniz",
+      "reading": "Af-fe-der-si-niz",
+      "meaning": "Polite Turkish word for excuse me or sorry",
+      "note": "Useful when greeting ferry staff or locals on a busy street.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Hoşça kalın",
+      "script": "Hoşça kalın",
+      "reading": "Hosh-cha ka-lın",
+      "meaning": "Polite farewell from a guest who is about to leave",
+      "note": "The host replies with Güle güle (go with a smile).",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "TUR.listen.01",
+        "script": "Merhaba",
+        "reading": "Merhaba",
+        "meaning": "Hello",
+        "lang": "tr",
+        "prompt": "Which expression means “Hello” (Greeting vendors, ferry staff, or locals before asking questions in Turkey)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Merhaba",
+            "reading": "Merhaba"
+          },
+          {
+            "id": "b",
+            "text": "Günaydın",
+            "reading": "Gü-nay-dın"
+          },
+          {
+            "id": "c",
+            "text": "Teşekkür ederim",
+            "reading": "Te-shek-kür e-de-rim"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Merhaba” means “Hello” and is used when greeting vendors, ferry staff, or locals before asking questions in Turkey.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TUR.listen.02",
+        "script": "Günaydın",
+        "reading": "Gü-nay-dın",
+        "meaning": "Good morning",
+        "lang": "tr",
+        "prompt": "Which expression means “Good morning” (Greeting a simit shop owner or lodging staff in the morning)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Teşekkür ederim",
+            "reading": "Te-shek-kür e-de-rim"
+          },
+          {
+            "id": "c",
+            "text": "Affedersiniz",
+            "reading": "Af-fe-der-si-niz"
+          },
+          {
+            "id": "a",
+            "text": "Günaydın",
+            "reading": "Gü-nay-dın"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Gü-nay-dın” means “Good morning” and is used when greeting a simit shop owner or lodging staff in the morning.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "TUR.listen.03",
+        "script": "Teşekkür ederim",
+        "reading": "Te-shek-kür e-de-rim",
+        "meaning": "Thank you",
+        "lang": "tr",
+        "prompt": "Which expression means “Thank you” (Offering a polite thank-you after being helped or served tea)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Kapalıçarşı nerede?",
+            "reading": "Ka-pa-lı-char-shı ne-re-de?"
+          },
+          {
+            "id": "a",
+            "text": "Teşekkür ederim",
+            "reading": "Te-shek-kür e-de-rim"
+          },
+          {
+            "id": "b",
+            "text": "Affedersiniz",
+            "reading": "Af-fe-der-si-niz"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Te-shek-kür e-de-rim” means “Thank you” and is used when offering a polite thank-you after being helped or served tea.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "TUR.listen.04",
+        "script": "Affedersiniz",
+        "reading": "Af-fe-der-si-niz",
+        "meaning": "Excuse me or sorry",
+        "lang": "tr",
+        "prompt": "Which expression means “Excuse me or sorry” (Getting attention before asking for directions or apologizing)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Affedersiniz",
+            "reading": "Af-fe-der-si-niz"
+          },
+          {
+            "id": "b",
+            "text": "Kapalıçarşı nerede?",
+            "reading": "Ka-pa-lı-char-shı ne-re-de?"
+          },
+          {
+            "id": "c",
+            "text": "Bu ne kadar?",
+            "reading": "Bu ne ka-dar?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Af-fe-der-si-niz” means “Excuse me or sorry” and is used when getting attention before asking for directions or apologizing.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "TUR.listen.05",
+        "script": "Kapalıçarşı nerede?",
+        "reading": "Ka-pa-lı-char-shı ne-re-de?",
+        "meaning": "Where is the Grand Bazaar?",
+        "lang": "tr",
+        "prompt": "Which expression means “Where is the Grand Bazaar?” (Asking directions to a covered market, mosque, or ferry dock)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Bu ne kadar?",
+            "reading": "Bu ne ka-dar?"
+          },
+          {
+            "id": "c",
+            "text": "Lütfen yardım edin!",
+            "reading": "Lüt-fen yar-dım e-din!"
+          },
+          {
+            "id": "a",
+            "text": "Kapalıçarşı nerede?",
+            "reading": "Ka-pa-lı-char-shı ne-re-de?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ka-pa-lı-char-shı ne-re-de?” means “Where is the Grand Bazaar?” and is used when asking directions to a covered market, mosque, or ferry dock.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "TUR.listen.06",
+        "script": "Bu ne kadar?",
+        "reading": "Bu ne ka-dar?",
+        "meaning": "How much is this?",
+        "lang": "tr",
+        "prompt": "Which expression means “How much is this?” (Asking the price of Iznik ceramics, lokum, or spices at a bazaar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Hoşça kalın",
+            "reading": "Hosh-cha ka-lın"
+          },
+          {
+            "id": "a",
+            "text": "Bu ne kadar?",
+            "reading": "Bu ne ka-dar?"
+          },
+          {
+            "id": "b",
+            "text": "Lütfen yardım edin!",
+            "reading": "Lüt-fen yar-dım e-din!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Bu ne ka-dar?” means “How much is this?” and is used when asking the price of Iznik ceramics, lokum, or spices at a bazaar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "TUR.build.01",
+        "meaning": "Excuse me, where is the Grand Bazaar?",
+        "speakText": "Affedersiniz, Kapalıçarşı nerede?",
+        "speakLang": "tr-TR",
+        "answerOrder": [
+          "Affedersiniz,",
+          "Kapalıçarşı",
+          "nerede?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "nerede?",
+            "gloss": "where?"
+          },
+          {
+            "id": "t2",
+            "text": "Affedersiniz,",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "Kapalıçarşı",
+            "gloss": "Grand Bazaar"
+          }
+        ]
+      },
+      {
+        "id": "TUR.build.02",
+        "meaning": "Hello, how much is this?",
+        "speakText": "Merhaba, bu ne kadar?",
+        "speakLang": "tr-TR",
+        "answerOrder": [
+          "Merhaba,",
+          "bu",
+          "ne kadar?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ne kadar?",
+            "gloss": "how much is it?"
+          },
+          {
+            "id": "t2",
+            "text": "Merhaba,",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "bu",
+            "gloss": "this"
+          }
+        ]
+      },
+      {
+        "id": "TUR.build.03",
+        "meaning": "Thank you, goodbye",
+        "speakText": "Teşekkür ederim, hoşça kalın",
+        "speakLang": "tr-TR",
+        "answerOrder": [
+          "Teşekkür",
+          "ederim,",
+          "hoşça kalın"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "hoşça kalın",
+            "gloss": "goodbye"
+          },
+          {
+            "id": "t2",
+            "text": "Teşekkür",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t3",
+            "text": "ederim,",
+            "gloss": "I convey,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "TUR.dlg.01",
+        "setting": "Sultan Ahmed Mosque Courtyard toward Kapalıçarşı, Istanbul",
+        "npcName": "Old Istanbul Peninsula Guide",
+        "lead": "Greet the guide at Sultanahmet, follow the etiquette of the Blue Mosque, and ask for directions to the Grand Bazaar.",
+        "turns": [
+          {
+            "npcLine": "Merhaba! Günaydın! Welcome to the grounds of the Sultan Ahmed Mosque.",
+            "hint": "Return the greeting and prepare for mosque entry etiquette.",
+            "choices": [
+              {
+                "label": "“Merhaba! Günaydın!” then remove shoes at the door and wear modest clothing.",
+                "correct": true,
+                "npcReply": "Teşekkür ederim! See the blue Iznik ceramic tiles adorning the walls inside the dome."
+              },
+              {
+                "label": "Enter wearing shoes while turning on the flash toward worshippers praying.",
+                "correct": false,
+                "npcReply": "Remove shoes, turn off the flash, and visit outside prayer times."
+              }
+            ]
+          },
+          {
+            "npcLine": "From here, you can walk uphill to the 15th century covered market.",
+            "hint": "Ask for directions to the Grand Bazaar in Turkish.",
+            "choices": [
+              {
+                "label": "“Affedersiniz, Kapalıçarşı nerede?”",
+                "correct": true,
+                "npcReply": "Follow the tram route uphill for ten minutes to the main gate."
+              },
+              {
+                "label": "“Bu ne kadar?”",
+                "correct": false,
+                "npcReply": "Use “Kapalıçarşı nerede?” to ask for directions."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy exploring the halls of Kapalıçarşı!",
+            "hint": "Say thank you and politely excuse yourself in Turkish.",
+            "choices": [
+              {
+                "label": "“Teşekkür ederim! Hoşça kalın!”",
+                "correct": true,
+                "npcReply": "Rica ederim! Güle güle!"
+              },
+              {
+                "label": "“Lütfen yardım edin!”",
+                "correct": false,
+                "npcReply": "Say “Teşekkür ederim” and “Hoşça kalın” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TUR.dlg.02",
+        "setting": "Iznik Ceramic Shop in the Kapalıçarşı Passage",
+        "npcName": "Istanbul Ceramic Merchant",
+        "lead": "Greet the merchant at the Grand Bazaar, accept tulip-glass tea casually, and ask the price of the Iznik plate.",
+        "turns": [
+          {
+            "npcLine": "Merhaba! Sit down first, I order warm çay in a tulip glass while looking at the ceramics.",
+            "hint": "Respond to the tea hospitality warmly.",
+            "choices": [
+              {
+                "label": "“Merhaba! Teşekkür ederim!” and enjoy the warm tea without feeling obliged.",
+                "correct": true,
+                "npcReply": "This is a hand-painted Iznik ceramic plate with a traditional Ottoman tulip motif."
+              },
+              {
+                "label": "Worry and refuse rudely because you think drinking tea requires a purchase.",
+                "correct": false,
+                "npcReply": "Tea at Kapalıçarşı is pure hospitality; accept it warmly without pressure."
+              }
+            ]
+          },
+          {
+            "npcLine": "Are you interested in this small turquoise blue decorative plate?",
+            "hint": "Ask the price in Turkish.",
+            "choices": [
+              {
+                "label": "“Affedersiniz, bu ne kadar?”",
+                "correct": true,
+                "npcReply": "Four hundred fifty Turkish lira, safely packed for a suitcase."
+              },
+              {
+                "label": "“Kapalıçarşı nerede?”",
+                "correct": false,
+                "npcReply": "Use “Bu ne kadar?” to ask the price of an item."
+              }
+            ]
+          },
+          {
+            "npcLine": "Thank you for stopping by our shop!",
+            "hint": "Say thank you and goodbye.",
+            "choices": [
+              {
+                "label": "“Teşekkür ederim! Hoşça kalın!”",
+                "correct": true,
+                "npcReply": "Güle güle!"
+              },
+              {
+                "label": "“Günaydın!”",
+                "correct": false,
+                "npcReply": "Say “Hoşça kalın” when taking leave of the shop owner."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Kadıköy Bosphorus Ferry",
+        "Galata Tower",
+        "Sultan Ahmed Mosque",
+        "Kapalıçarşı Passage"
+      ],
+      "steps": [
+        {
+          "id": "TUR.route.01",
+          "prompt": "Checkpoint 1 · Which water strait in Istanbul separates the European side from the Asian side?",
+          "choices": [
+            {
+              "label": "The Bosphorus Strait.",
+              "correct": true,
+              "reply": "Correct! Kadıköy ferries cross this strait every day."
+            },
+            {
+              "label": "The Yamuna River.",
+              "correct": false,
+              "reply": "Istanbul is divided by the Bosphorus Strait between Europe and Asia."
+            }
+          ]
+        },
+        {
+          "id": "TUR.route.02",
+          "prompt": "Checkpoint 2 · What is the administrative capital of the Republic of Turkey?",
+          "choices": [
+            {
+              "label": "Ankara.",
+              "correct": true,
+              "reply": "Correct! Istanbul is the largest historical center, while its official capital is Ankara."
+            },
+            {
+              "label": "Istanbul.",
+              "correct": false,
+              "reply": "The official capital of Turkey is Ankara, not Istanbul."
+            }
+          ]
+        },
+        {
+          "id": "TUR.route.03",
+          "prompt": "Checkpoint 3 · What is the Turkish name for the historic covered Grand Bazaar on the Istanbul peninsula?",
+          "choices": [
+            {
+              "label": "Kapalıçarşı.",
+              "correct": true,
+              "reply": "Correct! It has been built since the 15th century with dozens of vaulted passages."
+            },
+            {
+              "label": "Al-Balad.",
+              "correct": false,
+              "reply": "The Grand Bazaar is called Kapalıçarşı in Turkish."
+            }
+          ]
+        },
+        {
+          "id": "TUR.route.04",
+          "prompt": "Checkpoint 4 · Which Turkish greeting is appropriate before asking locals for directions?",
+          "choices": [
+            {
+              "label": "“Merhaba” or “Günaydın” in the morning.",
+              "correct": true,
+              "reply": "Perfect! The Istanbul expedition is complete for the Turkish passport."
+            },
+            {
+              "label": "“Ne kadar?” directly without a greeting.",
+              "correct": false,
+              "reply": "Start a polite conversation with “Merhaba”."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "İSTANBUL",
+      "title": "Turkey",
+      "city": "Istanbul & Ankara",
+      "badge": "Turkey · Istanbul"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "TUR.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TUR-tr-01"
+      },
+      {
+        "itemId": "TUR.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TUR-tr-02"
+      },
+      {
+        "itemId": "TUR.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TUR-tr-03"
+      },
+      {
+        "itemId": "TUR.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TUR-tr-04"
+      },
+      {
+        "itemId": "TUR.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TUR-tr-05"
+      },
+      {
+        "itemId": "TUR.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TUR-tr-06"
+      },
+      {
+        "itemId": "TUR.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "TUR-tr-07"
+      },
+      {
+        "itemId": "TUR.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "TUR-tr-08"
+      },
+      {
+        "itemId": "TUR.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TUR-tr-01"
+      },
+      {
+        "itemId": "TUR.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TUR-tr-02"
+      },
+      {
+        "itemId": "TUR.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Sultanahmet"
+      },
+      {
+        "itemId": "TUR.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Selat Bosporus"
+      },
+      {
+        "itemId": "TUR.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Menara Galata"
+      },
+      {
+        "itemId": "TUR.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Kapalıçarşı"
+      },
+      {
+        "itemId": "TUR.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Ubin Iznik"
+      },
+      {
+        "itemId": "TUR.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Çay"
+      },
+      {
+        "itemId": "TUR.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Simit"
+      },
+      {
+        "itemId": "TUR.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Lira Turki"
+      },
+      {
+        "itemId": "TUR.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Merhaba"
+      },
+      {
+        "itemId": "TUR.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Teşekkür ederim"
+      },
+      {
+        "itemId": "TUR.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Affedersiniz"
+      },
+      {
+        "itemId": "TUR.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Hoşça kalın"
+      }
+    ]
+  }
+}

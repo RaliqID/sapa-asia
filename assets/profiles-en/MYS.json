@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "MYS",
+  "summary": "In Melaka, trace the footsteps of a port city from the Red Square to the banks of the Melaka River. Step inside a Peranakan family home at the Baba & Nyonya Heritage Museum as well.",
+  "identity": {
+    "capital": {
+      "value": "Kuala Lumpur",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Malaysian Ringgit",
+      "code": "MYR",
+      "sourceId": "s3"
+    },
+    "languages": [
+      {
+        "name": "Malay",
+        "code": "ms",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 113.83708,
+      "lat": 2.528667,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Historic City of Melaka",
+    "coordinates": [
+      102.2625,
+      2.1916667
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1223/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Kuala Lumpur (administrative center in Putrajaya)",
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Malaysia",
+      "sourceUrl": "https://www.kln.gov.my/web/fin_helsinki/post/federal-territory-day-hari-wilayah-persekutuan",
+      "sourceQuote": "Kuala Lumpur is the federal capital of Malaysia and Putrajaya serves as the federal administrative centre."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Malay",
+      "sourceId": "s2",
+      "sourceName": "Perlembagaan Persekutuan Malaysia",
+      "sourceUrl": "https://jac.gov.my/sites/default/files/documents/Federal%20Constitution.pdf#page=123",
+      "sourceQuote": "The national language shall be the Malay language."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Malaysian Ringgit (MYR)",
+      "sourceId": "s3",
+      "sourceName": "Bank Negara Malaysia",
+      "sourceUrl": "https://www.bnm.gov.my/currency",
+      "sourceQuote": "The Malaysian Ringgit (MYR) is the official currency issued by Bank Negara Malaysia."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Melaka and George Town, inscribed by UNESCO in 2008",
+      "sourceId": "s4",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1223/",
+      "sourceQuote": "Melaka and George Town, Historic Cities of the Straits of Malacca were inscribed in 2008."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "35.98 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/my",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 35,977,838 total population for Malaysia."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "328,550 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/my",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 328,550 sq. km land area for Malaysia."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From the Red Square to the Melaka River",
+      "body": "At the heart of Melaka's old town, the Red Square is an easily recognizable starting point thanks to its rows of terracotta brick walls. The Stadthuys and Christ Church facing the square reveal traces of urban planning from the Dutch era in the 17th and 18th centuries. From that cobblestone courtyard, visitors can trace the history of the Melaka Sultanate, the Portuguese, the Dutch, and the British within a single walking distance.\n\nA few minutes' walk to the banks of the Melaka River, the waterway that bisects the old town shows the river's role as the artery of trade in the Strait of Melaka. Old warehouses and shophouses on both sides of the river now sit alongside pedestrian paths and tourist boat jetties. Their facade architecture blends Malay, Chinese, Indian, and European influences that have grown side by side for more than five centuries.\n\nIn 2008, UNESCO inscribed Melaka together with George Town as a World Heritage Site under the category of Historic Cities of the Straits of Malacca. The area around St. Paul's Hill, Jalan Hang Jebat (Jonker Walk), and Jalan Tun Tan Cheng Lock preserves traces of a multicultural settlement still actively used by local residents today.",
+      "sourceId": "s4",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1223/",
+      "sourceQuote": "Melaka and George Town have developed over 500 years of trading and cultural exchanges between East and West."
+    },
+    {
+      "id": "budaya",
+      "title": "Visiting the Chan family home",
+      "body": "On Jalan Tun Tan Cheng Lock, the Baba & Nyonya Heritage Museum occupies three long terraced houses bought by the Chan family in 1861. Four generations of the Peranakan family lived in this complex before it finally opened as a house museum in March 1985. Its layout preserves the typical sequence of a Melaka shophouse, from the front veranda and formal living room to the open air well and the family dining room.\n\nThe Baba and Nyonya community was born from the cultural encounter between itinerant Chinese traders and the local Malay community along the coast of the Strait of Melaka. This is clearly reflected in black wooden furniture inlaid with mother-of-pearl, brightly colored European ceramic tiles, and the kebaya encim and batik sarong commonly worn by Nyonya women.\n\nPeranakan culinary traditions also combine Nusantara spices such as lemongrass, galangal, and belacan with Chinese cooking techniques. Observing the carved door panels, gilded wooden stairs, and banquet table in the Chan family home helps visitors understand how cultural exchange in a port city shaped everyday identity.",
+      "sourceId": "s5",
+      "sourceName": "Baba & Nyonya Heritage Museum",
+      "sourceUrl": "https://www.babanyonyamuseum.com/a-house-museum/",
+      "sourceQuote": "The Baba & Nyonya Heritage Museum is a combination of three lots acquired by the Chan family in 1861."
+    },
+    {
+      "id": "frasa",
+      "title": "Asking how someone is in Malay",
+      "body": "In Malaysian Malay, the greeting “Apa khabar?” is widely used when meeting acquaintances or starting a friendly chat at markets and eateries. The Pusat Rujukan Persuratan Melayu of Dewan Bahasa dan Pustaka records the example “Hai, apa khabar?” as a standard greeting for asking how the other person is doing. The most common reply is “Khabar baik, terima kasih.”\n\nBesides asking how someone is, time expressions such as “Selamat pagi” are used from dawn until around midday. When asking permission or getting an official's attention in Melaka or Kuala Lumpur, say “Maaf, tumpang tanya” before asking for directions or the location of a bus stop. The phrase “tumpang tanya” signals a distinctly Malay politeness that softens the tone of a request.\n\nIn busy areas such as Jonker Walk, add “Terima kasih” after receiving an order or assistance, and use “Berapa harga ini?” when shopping at craft stalls. Although Malaysian Malay vocabulary is close to Indonesian, paying attention to spellings such as “khabar”, “tumpang tanya”, and “sila” makes conversations with local residents feel more familiar.",
+      "sourceId": "s6",
+      "sourceName": "Dewan Bahasa dan Pustaka Malaysia",
+      "sourceUrl": "https://prpm.dbp.gov.my/Cari1?d=175768&keyword=khabar",
+      "sourceQuote": "Hai, apa khabar? Ungkapan sapaan untuk menanyakan keadaan seseorang.",
+      "phrase": {
+        "script": "Apa khabar?",
+        "reading": "a-pa kha-bar",
+        "meaning": "Apa kabar?",
+        "useWhen": "Greeting an acquaintance or opening a friendly chat with locals.",
+        "lang": "ms",
+        "readingLang": "ms-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s6"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/MYS/dataran-merah.webp",
+      "alt": "The row of red-brick buildings of the Stadthuys and Christ Church at the Red Square in Melaka",
+      "caption": "Red Square and Stadthuys, Melaka",
+      "author": "Marcin Konsek",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Malakka,_Ko%C5%9Bci%C3%B3%C5%82_Chrystusowy_(02).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 1800,
+      "modification": "Resized to 1200x1800 px and converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/MYS/sungai-melaka.webp",
+      "alt": "A pedestrian path along the banks of the Melaka River leading toward a bridge",
+      "caption": "Melaka River bank path",
+      "author": "Atlasmotor",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melaka_River.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Resized and converted to WebP",
+      "chapter": "tempat",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/MYS/museum-baba-nyonya.webp",
+      "alt": "Carved wooden door panels with red curtains framing a view into the museum's interior",
+      "caption": "Interior of the Baba & Nyonya Heritage Museum, Melaka",
+      "author": "Michael Coghlan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_the_Baba_and_Nyonya_Heritage_Museum.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 744,
+      "modification": "Resized and converted to WebP",
+      "chapter": "budaya",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/MYS/jonker-walk.webp",
+      "alt": "Visitors walking among stalls and shophouses lit up at night",
+      "caption": "Jonker Walk at night, Melaka",
+      "author": "Ente75",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jonker_Walk.JPG",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "960 px version converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SGP",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IDN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "THA",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Kementerian Luar Negeri Malaysia",
+      "url": "https://www.kln.gov.my/web/fin_helsinki/post/federal-territory-day-hari-wilayah-persekutuan",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Suruhanjaya Pelantikan Kehakiman Malaysia (Perlembagaan Persekutuan)",
+      "url": "https://jac.gov.my/sites/default/files/documents/Federal%20Constitution.pdf#page=123",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Bank Negara Malaysia",
+      "url": "https://www.bnm.gov.my/currency",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1223/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Baba & Nyonya Heritage Museum",
+      "url": "https://www.babanyonyamuseum.com/a-house-museum/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Dewan Bahasa dan Pustaka Malaysia (PRPM)",
+      "url": "https://prpm.dbp.gov.my/Cari1?d=175768&keyword=khabar",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/my",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

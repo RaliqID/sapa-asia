@@ -1,0 +1,280 @@
+{
+  "id": "TKM",
+  "name": "Turkmenistan",
+  "summary": "The Merv Oasis preserves the remains of cities four thousand years old, from the earthen walls of Great Kyz Kala to the dome of Sultan Sanjar's mausoleum. From there, discover Turkmen carpet patterns and the greeting Salam! at carpet stalls. Turkistan is the starting point for tracing the Silk Road.",
+  "identity": {
+    "capital": {
+      "value": "Ashgabat",
+      "sourceId": "s3"
+    },
+    "currency": {
+      "name": "Manat",
+      "code": "TMT",
+      "sourceId": "s3"
+    },
+    "languages": [
+      {
+        "name": "Turkmen",
+        "code": "tk",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 58.676647,
+      "lat": 39.855246,
+      "sourceId": "s6"
+    }
+  },
+  "location": {
+    "name": "Merv Oasis, Mary",
+    "coordinates": [
+      62.17489167,
+      37.66483056
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/886/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Ashgabat",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Turkmenistan",
+      "sourceQuote": "Capital city Ashgabat",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Turkmenistan manat (TMT)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Turkmenistan",
+      "sourceQuote": "National currency Turkmen. Manat (TMT)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Turkmen",
+      "sourceId": "s4",
+      "sourceName": "Konstitusi Turkmenistan 2008 (amandemen 2016) — ECOI.net",
+      "sourceQuote": "Turkmen language shall be the state language of Turkmenistan.",
+      "sourceUrl": "https://www.ecoi.net/en/file/local/1086053/1226_1484303330_turkmenistan-constitution-am2016-eng.pdf"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "488,100 sq km (UNdata)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Turkmenistan",
+      "sourceQuote": "Surface area (km2) 488 100",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "7.62 million (2025)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Turkmenistan",
+      "sourceQuote": "Population (000, 2025) 7 619",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "State Historical and Cultural Park 'Ancient Merv', inscribed 1999",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Date of Inscription: 1999",
+      "sourceUrl": "https://whc.unesco.org/en/list/886/"
+    },
+    {
+      "key": "mata-pencaharian",
+      "label": "Livelihood",
+      "value": "Service sector workforce 44.1% (2025)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Turkmenistan",
+      "sourceQuote": "Employment in services g (% employed) 42.4 43.4 44.1",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tm.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Merv, city by city",
+      "body": "Merv is the oldest and best-preserved oasis city along the Central Asian Silk Road. UNESCO notes that its ruins span four thousand years of human history, with a number of monuments from the last two millennia still visible. The site was inscribed as a World Heritage Site in 1999.\n\nIts historic urban core consists of adjacent walled cities: Erk Kala, Gyaur Kala, and medieval Sultan Kala. Erk Kala is a moated polygonal fortress with a citadel inside, while Gyaur Kala is nearly square with walls about two kilometers long. Within the walls of Sultan Kala stands the mausoleum of Sultan Sanjar, dating from 1118-1157.\n\nThe Merv Oasis preserves several cities from different periods, and each layer left its own architectural traces. Visitors can read the differences in wall techniques, layouts, and building materials among these sites. The presence of water and trade routes was key to why the city could grow over the centuries.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/886/",
+      "sourceQuote": "Merv is the oldest and best-preserved of the oasis-cities along the Silk Route in Central Asia."
+    },
+    {
+      "id": "budaya",
+      "title": "Repeating patterns on Turkmen carpets",
+      "body": "The traditional carpet-making art of Turkmenistan produces handwoven wool textiles with distinctive ornaments. UNESCO notes that Turkmen carpets have a dense texture with colorful patterns associated with the five major Turkmen tribes. In 2019 the practice was added to the Representative List of the Intangible Cultural Heritage of Humanity.\n\nThe motifs are arranged in a clear linear geometric composition. Craftspeople work on horizontal or vertical looms, mainly using colored wool yarn. Carpets are used as floor coverings and wall decorations, and special carpets are woven for childbirth, weddings, prayer, and mourning rituals.\n\nWeaving skills are passed down within families and safeguarded by communities. The annual Carpet Day celebration serves as a hub that brings different communities together and strengthens social bonds. At the Ashgabat Carpet Museum and the stalls of the Tolkuchka Bazaar, visitors can see variations in patterns and colors from different regions.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Traditional Turkmen carpet making art",
+      "sourceUrl": "https://ich.unesco.org/en/RL/traditional-turkmen-carpet-making-art-in-turkmenistan-01486",
+      "sourceQuote": "hand-woven woolen textile products decorated with ornamental art"
+    },
+    {
+      "id": "frasa",
+      "title": "Greeting amid rows of carpets",
+      "body": "The Turkmen language has used the Latin script since 1993. At carpet stalls, the most common greeting is Salam!, a neutral form used to open a conversation. A more formal form according to the book Colloquial Turkmen is Essalawmaleýkim, with the reply Waleýkimessalam.\n\nAfter greeting, ask how someone is with Nähili? then answer Gowy if you feel well. To thank someone or say goodbye, use Sag boluň; this expression means both thank you and see you later. If you want to apologize, say Bagyşlaň.\n\nAt the market, ask the price with Näçeden? and say Tualet nirede? if you are looking for a toilet. To introduce yourself, ask Seň adyň näme? then answer with Meň adym followed by your name. The phrase Gaýtalaň is used to ask the other person to repeat what they said. The sequence fits expedition practice: greet, ask how things are, ask the price, ask for repetition if needed, then thank them before parting.",
+      "sourceId": "s7",
+      "sourceName": "Peace Corps Turkmenistan — Colloquial Turkmen (Second Edition, 2011)",
+      "sourceUrl": "https://tm.usembassy.gov/wp-content/uploads/sites/186/2022/09/ColloquialTurkmen2011.pdf",
+      "sourceQuote": "salamlaşyk, tanyşlyk salam!",
+      "phrase": {
+        "script": "Salam!",
+        "reading": "Salam!",
+        "meaning": "Hello!",
+        "useWhen": "Casually greeting a carpet seller or local people at the market.",
+        "lang": "tk-Latn",
+        "readingLang": "tk-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s7"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/TKM/merv-lead.webp",
+      "alt": "Sultan Sanjar's rectangular mausoleum with a large dome on top",
+      "caption": "Sultan Sanjar's mausoleum in Sultan Kala, Merv",
+      "author": "Peretz Partensky",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sultan_Sanjar_mausoleum.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "960 px version converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/TKM/merv-fort.webp",
+      "alt": "The earthen walls of Great Kyz Kala with vertical grooves",
+      "caption": "Side of the Great Kyz Kala structure, Merv, 2019",
+      "author": "Dr. Alexey Yakovlev",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greater_Kyz_Kala,_Merv,_Turkmenistan_2019_02.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "960 px version converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/TKM/turkmen-carpet.webp",
+      "alt": "A large red carpet with rows of circular motifs and a patterned border",
+      "caption": "Turkmen carpet at the Ashgabat Carpet Museum",
+      "author": "John Pavelka",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turkmen_Carpet_at_the_Ashgabat_Carpet_Museum_(42327961882).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px width, converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/TKM/turkmen-bazaar.webp",
+      "alt": "A shopper walking beside rows of red carpets spread out outside the stalls",
+      "caption": "Carpet stalls at the Tolkuchka Bazaar, Ashgabat",
+      "author": "David Stanley",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tolkuchka_Bazaar_in_Ashgabat.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Resized to 960 px width and converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "UZB",
+      "sourceId": "s9"
+    },
+    {
+      "id": "KAZ",
+      "sourceId": "s9"
+    },
+    {
+      "id": "IRN",
+      "sourceId": "s9"
+    },
+    {
+      "id": "AFG",
+      "sourceId": "s9"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s9",
+    "sourceName": "WorldAtlas — Turkmenistan Map",
+    "sourceQuote": "It is bordered by four Asian countries: Kazakhstan bounds it to the northwest; Uzbekistan to the north and east; Afghanistan is located to the southeast; and Iran to the south and southwest."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNESCO World Heritage Centre — State Historical and Cultural Park 'Ancient Merv'",
+      "url": "https://whc.unesco.org/en/list/886/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional Turkmen carpet making art in Turkmenistan",
+      "url": "https://ich.unesco.org/en/RL/traditional-turkmen-carpet-making-art-in-turkmenistan-01486",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s3",
+      "name": "UNdata — Country Profile: Turkmenistan",
+      "url": "https://data.un.org/legacy/en/iso/tm.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s4",
+      "name": "Konstitusi Turkmenistan 2008 (amandemen 2016) — ECOI.net",
+      "url": "https://www.ecoi.net/en/file/local/1086053/1226_1484303330_turkmenistan-constitution-am2016-eng.pdf",
+      "kind": "primary",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s6",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s7",
+      "name": "Peace Corps Turkmenistan — Colloquial Turkmen (Second Edition, 2011)",
+      "url": "https://tm.usembassy.gov/wp-content/uploads/sites/186/2022/09/ColloquialTurkmen2011.pdf",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s9",
+      "name": "WorldAtlas — Turkmenistan Map",
+      "url": "https://www.worldatlas.com/maps/turkmenistan",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s10",
+      "name": "Advantour — Turkmenistan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/turkmenistan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    }
+  ]
+}

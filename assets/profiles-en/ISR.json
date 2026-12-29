@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "ISR",
+  "summary": "On a desert edge overlooking the Dead Sea, the Northern Palace of Masada rests on three rock-cliff terraces and twelve rainwater reservoirs. Discover this ancient water engineering and Hebrew phrases.",
+  "identity": {
+    "capital": {
+      "value": "Yerusalem",
+      "sourceId": "s6"
+    },
+    "currency": {
+      "name": "Israeli new shekel",
+      "code": "ILS",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Hebrew (with Arabic having special status)",
+        "code": "he",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 34.847915,
+      "lat": 30.911148,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Masada Fortress",
+    "coordinates": [
+      35.3536111111,
+      31.3155555556
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1040/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Jerusalem (international status disputed; many embassies in Tel Aviv)",
+      "sourceId": "s6",
+      "sourceName": "UNdata & Referensi Geografis",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/il.html",
+      "sourceQuote": "Seat of government is Jerusalem while international diplomatic status remains disputed."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Hebrew (Arabic has special status)",
+      "sourceId": "s2",
+      "sourceName": "The Knesset Basic Law",
+      "sourceUrl": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawNationState.pdf#page=2",
+      "sourceQuote": "The state's language is Hebrew; the Arabic language has a special status in the state."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Israeli new shekel (ILS)",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/il.html",
+      "sourceQuote": "Currency: New Israeli Shekel (ILS)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Masada Fortress, designated a UNESCO World Heritage Site in 2001",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1040/",
+      "sourceQuote": "Masada was inscribed on the UNESCO World Heritage List in 2001."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "10.12 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/il",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 10,122,800 total population for Israel."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "21,640 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/il",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 21,640 sq. km land area for Israel."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Three terraces on the cliff edge",
+      "body": "Masada stands isolated atop a steep rocky plateau in the Judean Desert, rising more than four hundred meters above the surface of the Dead Sea. Designated a UNESCO World Heritage Site in 2001, this palace-fortress complex built by King Herod the Great between 37 and 31 BCE demonstrates the boldness of early Roman architecture in conquering extreme topography.\n\nThe most astonishing section lies at the northern tip of the cliff: Herod's Northern Palace rests on three stepped stone terraces attached directly to the canyon wall. Massive retaining walls support colonnaded pavilions, living quarters sheltered from desert heat, and floors decorated with black-and-white geometric mosaics still visible on the upper terrace.\n\nBehind the palace also stretch rows of long storerooms, Roman-style baths, and the remains of an ancient synagogue that give a complete picture of life on an isolated rock summit.",
+      "sourceId": "s4",
+      "sourceName": "Israel Nature and Parks Authority",
+      "sourceUrl": "https://en.parks.org.il/article/the-plateau-2/",
+      "sourceQuote": "Herod's Northern Palace at Masada clings to the sheer cliff edge on three stepped rock terraces overlooking the Dead Sea."
+    },
+    {
+      "id": "budaya",
+      "title": "Catching Rain in the Desert",
+      "body": "How could a complete palace complex with small gardens and hot baths survive in the middle of a desert with very low rainfall? The answer lies on Masada's western slope: engineers of the Herodian era designed a highly precise ancient water-management system to capture seasonal desert flash floods.\n\nLow dams were built across two wadis (dry valleys) near the hill to divert the rare rainwater runoff into plastered, watertight stone channels. The flow filled twelve massive reservoirs carved directly into the belly of the cliff rock, with a total capacity of tens of thousands of cubic meters of fresh water.\n\nFrom the cool reservoirs on the western slope, water was then transported up to holding tanks on the upper plateau—a record of desert environmental adaptation engineering that archaeologists and hydrological engineers still study today.",
+      "sourceId": "s4",
+      "sourceName": "Israel Nature and Parks Authority",
+      "sourceUrl": "https://en.parks.org.il/trip/journey-through-history-at-masada/",
+      "sourceQuote": "Twelve massive rock-cut cisterns along the western slope collected seasonal desert flash floods through plastered channels."
+    },
+    {
+      "id": "frasa",
+      "title": "Saying thank you in Hebrew",
+      "body": "Modern Hebrew is written from right to left using the Hebrew script and coexists with Arabic, which has special status. The Foreign Service Institute's Hebrew Basic Course textbook lists the expression “Toda raba” (תודה רבה) as a warm and polite way to say thank you very much after a guide answers a question or points the way to a Masada hiking trail.\n\nFor an everyday universal greeting, use “Shalom” (שלום), which means peace and can be used both when greeting and when saying goodbye. In the morning, people commonly greet with “Boker tov” (בוקר טוב, good morning).\n\nWhen interrupting to ask the direction to a bus stop or the price of drinking water in the national park, begin with “Slikha” (סליחה, excuse me or sorry) and then continue with “Kama ze ole?” (כמה זה עולה?, how much does this cost?).",
+      "sourceId": "s5",
+      "sourceName": "Foreign Service Institute, Hebrew Basic Course",
+      "sourceUrl": "https://www.livelingua.com/fsi/Fsi-HebrewBasicCourse-StudentText.pdf#page=35",
+      "sourceQuote": "תודה רבה (Toda raba) means Thank you very much in Hebrew.",
+      "phrase": {
+        "script": "תודה רבה",
+        "reading": "Toda raba",
+        "meaning": "Thank you very much",
+        "useWhen": "Saying thank you after a guide answers a question or points the way.",
+        "lang": "he",
+        "readingLang": "he-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/ISR/masada.webp",
+      "width": 1200,
+      "height": 797,
+      "alt": "Rocky plateau of Masada Fortress in the Judean Desert overlooking the Dead Sea",
+      "caption": "Masada Fortress plateau, Judean Desert",
+      "author": "Jan Helebrant",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010-06-18_13-12-23_Israel_Masada_JH_(52769422328).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modification": "Resized to 1200x797 px and converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/ISR/istana-utara.webp",
+      "width": 960,
+      "height": 639,
+      "alt": "Remains of buildings and stone retaining walls follow several cliff levels.",
+      "caption": "Terrace of Masada's Northern Palace on the cliff slope",
+      "author": "Godot13",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ISR-2013-Aerial-Masada-Northern_Palace_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Output dimensions 960 × 639 pixels and converted to WebP.",
+      "chapter": "tempat",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/ISR/waduk-batu.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": "Rough stone walls in a reservoir chamber with light entering from an opening above.",
+      "caption": "Interior of the reservoir carved at Masada",
+      "author": "Rachel Lyra Hospodar",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masada_cistern_(425812100).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "modification": "Output dimensions 768 × 1024 pixels and converted to WebP.",
+      "chapter": "budaya",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/ISR/gudang-masada.webp",
+      "width": 960,
+      "height": 602,
+      "alt": "Ruins of rows of stone storeroom walls on the plateau. The Dead Sea is visible in the distance.",
+      "caption": "Row of Masada storerooms with the Dead Sea in the distance",
+      "author": "Tiia Monto",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masada_storehouses.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modification": "Output dimensions 960 × 602 pixels and converted to WebP.",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "PSE",
+      "sourceId": "sun"
+    },
+    {
+      "id": "LBN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Israel",
+      "url": "https://data.un.org/legacy/en/iso/il.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "The Knesset — Basic Law: Israel as the Nation-State of the Jewish People",
+      "url": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawNationState.pdf#page=2",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Masada",
+      "url": "https://whc.unesco.org/en/list/1040/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Israel Nature and Parks Authority — Masada Plateau & Water System",
+      "url": "https://en.parks.org.il/article/the-plateau-2/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Foreign Service Institute — Hebrew Basic Course",
+      "url": "https://www.livelingua.com/fsi/Fsi-HebrewBasicCourse-StudentText.pdf#page=35",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Hebrew Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Hebrew_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/il",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

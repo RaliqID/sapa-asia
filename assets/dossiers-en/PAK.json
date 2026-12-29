@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "PAK",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Rekhta Urdu Dictionary — Shukriya",
+      "url": "https://www.rekhtadictionary.com/meaning-of-shukriya?lang=ur",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Fort and Shalamar Gardens in Lahore",
+      "url": "https://whc.unesco.org/en/list/171/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Walled City of Lahore Authority — Picture Wall",
+      "url": "https://walledcitylahore.gop.pk/picture-wall/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Urdu Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Urdu_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UNdata Country Profile — Pakistan",
+      "url": "https://data.un.org/legacy/en/iso/pk.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Government of Pakistan Portal",
+      "url": "https://pakistan.gov.pk/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "PAK-ur-01",
+      "script": "شکریہ",
+      "reading": "Shukriya",
+      "meaning": "Thank you",
+      "useWhen": "Saying thank you after receiving directions or help.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شکریہ (Shukriya) = Thank you."
+    },
+    {
+      "id": "PAK-ur-02",
+      "script": "السلام علیکم",
+      "reading": "Assalamu alaikum",
+      "meaning": "Peace be upon you",
+      "useWhen": "A standard polite greeting when meeting residents or officials in Pakistan.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "السلام علیکم (Assalamu alaikum) = Standard polite greeting."
+    },
+    {
+      "id": "PAK-ur-03",
+      "script": "آداب",
+      "reading": "Aadaab",
+      "meaning": "Respectful greeting",
+      "useWhen": "A traditional polite Urdu greeting full of courtesy.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "آداب (Aadaab) = Courteous Urdu greeting."
+    },
+    {
+      "id": "PAK-ur-04",
+      "script": "معاف کیجیے",
+      "reading": "Maaf kijiye",
+      "meaning": "Excuse me or I apologize",
+      "useWhen": "Getting attention before asking for directions or apologizing.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "معاف کیجیے (Maaf kijiye) = Excuse me / Sorry."
+    },
+    {
+      "id": "PAK-ur-05",
+      "script": "شاہی قلعہ کہاں ہے؟",
+      "reading": "Shahi Qila kahan hai?",
+      "meaning": "Where is Lahore Fort?",
+      "useWhen": "Asking for the location of Lahore Fort, a park, or a station.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "کہاں ہے؟ (Kahan hai?) = Where is it?"
+    },
+    {
+      "id": "PAK-ur-06",
+      "script": "یہ کتنے کا ہے؟",
+      "reading": "Yeh kitne ka hai?",
+      "meaning": "How much does this cost?",
+      "useWhen": "Asking the price of crafts, textiles, or food in Lahore's bazaars.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "یہ کتنے کا ہے؟ = How much is this?"
+    },
+    {
+      "id": "PAK-ur-07",
+      "script": "براہ کرم مدد کریں!",
+      "reading": "Bara-e-karam madad karein!",
+      "meaning": "Please help me!",
+      "useWhen": "Politely asking for help in an urgent situation.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "مدد کریں (Madad karein) = Please help."
+    },
+    {
+      "id": "PAK-ur-08",
+      "script": "خدا حافظ",
+      "reading": "Khuda hafiz",
+      "meaning": "Goodbye",
+      "useWhen": "Saying a polite goodbye after a visit or conversation.",
+      "lang": "ur",
+      "readingLang": "ur-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "خدا حافظ (Khuda hafiz) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "PAK-etq-01",
+      "situation": "Welcoming the hospitality and tea of the Pakistani people",
+      "do": "Accept a cup of hot chai or a small dish with the right hand and praise the host's hospitality.",
+      "dont": "Flatly refusing the host's first offer in a cold tone.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Hospitality (mehman-nawazi) is deeply cherished in Pakistan; accept tea warmly with the right hand."
+    },
+    {
+      "id": "PAK-etq-02",
+      "situation": "Visiting Badshahi Mosque near Lahore Fort or a place of worship",
+      "do": "Remove shoes at the entrance, dress modestly and cover up, and keep your voice low.",
+      "dont": "Entering the prayer courtyard wearing shoes or disturbing worshippers.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Dress modestly and remove footwear at mosques and sacred shrines."
+    },
+    {
+      "id": "PAK-etq-03",
+      "situation": "Greeting older people",
+      "do": "Greet the oldest person first with “Assalamu alaikum” and use the honorific Urdu pronoun “Aap”.",
+      "dont": "Addressing an older person with the familiar pronoun “Tum” without familiarity.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Use Assalamu alaikum and the polite pronoun Aap when speaking to elders."
+    },
+    {
+      "id": "PAK-etq-04",
+      "situation": "Eating and handing over money or gifts",
+      "do": "Use the right hand when eating naan bread and when handing over payment.",
+      "dont": "Giving items or food with the left hand.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Use the right hand for eating and handing over money or gifts."
+    },
+    {
+      "id": "PAK-etq-05",
+      "situation": "Taking photos in Lahore's walled city and bazaars",
+      "do": "Ask permission first before photographing local residents and keep a distance from the mosaic surfaces of the Picture Wall.",
+      "dont": "Touching historic glazed tiles or photographing families without consent.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Ask consent before photographing residents and do not touch restored glazed tiles on the Picture Wall."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Benteng Lahore",
+      "script": "شاہی قلعہ",
+      "reading": "Sha-hi Qi-la",
+      "meaning": "A Mughal fort and palace complex in the center of Lahore",
+      "note": "Together with Shalimar Gardens, it became a UNESCO World Heritage Site in 1981.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Gerbang Alamgiri",
+      "script": "عالمگیری دروازہ",
+      "reading": "A-lam-gi-ri",
+      "meaning": "The monumental main gate of Lahore Fort faces Hazuri Bagh",
+      "note": "Built during the reign of Emperor Aurangzeb in the 17th century.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Taman Shalamar",
+      "script": "شالامار باغ",
+      "reading": "Sha-la-mar",
+      "meaning": "A three-terrace water garden from the Shah Jahan era in Lahore with hundreds of fountains",
+      "note": "About seven kilometers from Lahore Fort.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Picture Wall",
+      "script": "مصور دیوار",
+      "reading": "Pic-ture Wall",
+      "meaning": "A 450-meter glazed-tile mosaic wall in Lahore Fort",
+      "note": "Arranged in three tiers of decorative panels from the time of Jahangir and Shah Jahan.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Kashi kari",
+      "script": "کاشی کاری",
+      "reading": "Ka-shi ka-ri",
+      "meaning": "The multicolored glazed ceramic tile mosaic art characteristic of Lahore architecture",
+      "note": "Forms floral, geometric, and even elephant motifs on the Picture Wall.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Diwan-e-Aam",
+      "script": "دیوانِ عام",
+      "reading": "Di-wan-e-Aam",
+      "meaning": "An open hall with forty pillars in the courtyard of Lahore Fort",
+      "note": "The place where Mughal rulers met the people and royal guests.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Nastaliq",
+      "script": "نستعلیق",
+      "reading": "Nas-ta-liq",
+      "meaning": "A slanted, flowing calligraphic style used for writing Urdu script",
+      "note": "It is a distinctive visual feature of books, signboards, and Pakistani literature.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Rupee Pakistan",
+      "script": "پاکستانی روپیہ",
+      "reading": "Ru-pee Pa-kis-tan",
+      "meaning": "Pakistan's official currency, ISO code PKR",
+      "note": "Recorded in the UNdata country profile.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Shukriya",
+      "script": "شکریہ",
+      "reading": "Shu-kri-ya",
+      "meaning": "A polite thank-you in Urdu",
+      "note": "Bahut shukriya means thank you very much.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Aadaab",
+      "script": "آداب",
+      "reading": "Aa-daab",
+      "meaning": "A classic, highly courteous Urdu respectful greeting",
+      "note": "Often accompanied by slowly raising the right hand toward the forehead.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Mehman-nawazi",
+      "script": "مہمان نوازی",
+      "reading": "Meh-man na-wa-zi",
+      "meaning": "The tradition of welcoming guests warmly and generously",
+      "note": "Guests are often served chai and snacks soon after arriving.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Khuda hafiz",
+      "script": "خدا حافظ",
+      "reading": "Khu-da ha-fiz",
+      "meaning": "A polite farewell meaning may God protect you",
+      "note": "A closing for both friendly and formal conversations in Pakistan.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "PAK.listen.01",
+        "script": "شکریہ",
+        "reading": "Shukriya",
+        "meaning": "Thank you",
+        "lang": "ur",
+        "prompt": "Which expression means “Thank you” (Saying thank you after receiving directions or help)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "شکریہ",
+            "reading": "Shukriya"
+          },
+          {
+            "id": "b",
+            "text": "السلام علیکم",
+            "reading": "Assalamu alaikum"
+          },
+          {
+            "id": "c",
+            "text": "آداب",
+            "reading": "Aadaab"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shukriya” means “Thank you” and is used when saying thank you after receiving directions or help.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PAK.listen.02",
+        "script": "السلام علیکم",
+        "reading": "Assalamu alaikum",
+        "meaning": "Peace be upon you",
+        "lang": "ur",
+        "prompt": "Which expression means “Peace be upon you” (A standard polite greeting when meeting residents or officials in Pakistan)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "آداب",
+            "reading": "Aadaab"
+          },
+          {
+            "id": "c",
+            "text": "معاف کیجیے",
+            "reading": "Maaf kijiye"
+          },
+          {
+            "id": "a",
+            "text": "السلام علیکم",
+            "reading": "Assalamu alaikum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Assalamu alaikum” means “Peace be upon you” and is used as a standard polite greeting when meeting residents or officials in Pakistan.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "PAK.listen.03",
+        "script": "آداب",
+        "reading": "Aadaab",
+        "meaning": "Respectful greeting",
+        "lang": "ur",
+        "prompt": "Which expression means “Respectful greeting” (A traditional polite Urdu greeting full of courtesy)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "شاہی قلعہ کہاں ہے؟",
+            "reading": "Shahi Qila kahan hai?"
+          },
+          {
+            "id": "a",
+            "text": "آداب",
+            "reading": "Aadaab"
+          },
+          {
+            "id": "b",
+            "text": "معاف کیجیے",
+            "reading": "Maaf kijiye"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Aadaab” means “Respectful greeting” and is used as a traditional polite Urdu greeting full of courtesy.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "PAK.listen.04",
+        "script": "معاف کیجیے",
+        "reading": "Maaf kijiye",
+        "meaning": "Excuse me or I apologize",
+        "lang": "ur",
+        "prompt": "Which expression means “Excuse me or I apologize” (Getting attention before asking for directions or apologizing)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "معاف کیجیے",
+            "reading": "Maaf kijiye"
+          },
+          {
+            "id": "b",
+            "text": "شاہی قلعہ کہاں ہے؟",
+            "reading": "Shahi Qila kahan hai?"
+          },
+          {
+            "id": "c",
+            "text": "یہ کتنے کا ہے؟",
+            "reading": "Yeh kitne ka hai?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Maaf kijiye” means “Excuse me or I apologize” and is used to get attention before asking for directions or apologizing.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "PAK.listen.05",
+        "script": "شاہی قلعہ کہاں ہے؟",
+        "reading": "Shahi Qila kahan hai?",
+        "meaning": "Where is Lahore Fort?",
+        "lang": "ur",
+        "prompt": "Which expression means “Where is Lahore Fort?” (Asking for the location of Lahore Fort, a park, or a station)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "یہ کتنے کا ہے؟",
+            "reading": "Yeh kitne ka hai?"
+          },
+          {
+            "id": "c",
+            "text": "براہ کرم مدد کریں!",
+            "reading": "Bara-e-karam madad karein!"
+          },
+          {
+            "id": "a",
+            "text": "شاہی قلعہ کہاں ہے؟",
+            "reading": "Shahi Qila kahan hai?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shahi Qila kahan hai?” means “Where is Lahore Fort?” and is used when asking for the location of Lahore Fort, a park, or a station.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "PAK.listen.06",
+        "script": "یہ کتنے کا ہے؟",
+        "reading": "Yeh kitne ka hai?",
+        "meaning": "How much does this cost?",
+        "lang": "ur",
+        "prompt": "Which expression means “How much does this cost?” (Asking the price of crafts, textiles, or food in Lahore's bazaars)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "خدا حافظ",
+            "reading": "Khuda hafiz"
+          },
+          {
+            "id": "a",
+            "text": "یہ کتنے کا ہے؟",
+            "reading": "Yeh kitne ka hai?"
+          },
+          {
+            "id": "b",
+            "text": "براہ کرم مدد کریں!",
+            "reading": "Bara-e-karam madad karein!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Yeh kitne ka hai?” means “How much does this cost?” and is used when asking the price of crafts, textiles, or food in Lahore's bazaars.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "PAK.build.01",
+        "meaning": "Excuse me, where is Lahore Fort?",
+        "speakText": "معاف کیجیے، شاہی قلعہ کہاں ہے؟",
+        "speakLang": "ur-PK",
+        "answerOrder": [
+          "معاف کیجیے،",
+          "شاہی قلعہ",
+          "کہاں ہے؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "کہاں ہے؟",
+            "gloss": "where?"
+          },
+          {
+            "id": "t2",
+            "text": "معاف کیجیے،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "شاہی قلعہ",
+            "gloss": "Lahore Fort"
+          }
+        ]
+      },
+      {
+        "id": "PAK.build.02",
+        "meaning": "How much does this cost?",
+        "speakText": "یہ کتنے کا ہے؟",
+        "speakLang": "ur-PK",
+        "answerOrder": [
+          "یہ",
+          "کتنے کا",
+          "ہے؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ہے؟",
+            "gloss": "is?"
+          },
+          {
+            "id": "t2",
+            "text": "یہ",
+            "gloss": "this"
+          },
+          {
+            "id": "t3",
+            "text": "کتنے کا",
+            "gloss": "how much is it"
+          }
+        ]
+      },
+      {
+        "id": "PAK.build.03",
+        "meaning": "Thank you very much, goodbye",
+        "speakText": "بہت شکریہ، خدا حافظ",
+        "speakLang": "ur-PK",
+        "answerOrder": [
+          "بہت",
+          "شکریہ،",
+          "خدا حافظ"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "خدا حافظ",
+            "gloss": "goodbye"
+          },
+          {
+            "id": "t2",
+            "text": "بہت",
+            "gloss": "much"
+          },
+          {
+            "id": "t3",
+            "text": "شکریہ،",
+            "gloss": "thank you,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "PAK.dlg.01",
+        "setting": "Hazuri Bagh in front of Alamgiri Gate, Lahore",
+        "npcName": "Lahore Old City guide",
+        "lead": "Greet the guide at Hazuri Bagh and ask for the location of the Picture Wall in Urdu.",
+        "turns": [
+          {
+            "npcLine": "Assalamu alaikum! Welcome to Alamgiri Gate, Lahore Fort.",
+            "hint": "Return the greeting politely.",
+            "choices": [
+              {
+                "label": "“Wa alaikum assalam! Aadaab! This gate and courtyard are truly magnificent.”",
+                "correct": true,
+                "npcReply": "Shukriya! Let's enter Diwan-e-Aam and then walk along the outer side toward the Picture Wall."
+              },
+              {
+                "label": "Immediately jumping over the barrier fence around the glazed-tile panels.",
+                "correct": false,
+                "npcReply": "Stay on the visitor path so the 17th-century kashi kari mosaics remain preserved."
+              }
+            ]
+          },
+          {
+            "npcLine": "Picture Wall tersusun atas tiga tingkat panel ubin keramik dari zaman Jahangir dan Shah Jahan.",
+            "hint": "Ask for directions to Lahore Fort in Urdu if you get lost.",
+            "choices": [
+              {
+                "label": "“Maaf kijiye, Shahi Qila kahan hai?”",
+                "correct": true,
+                "npcReply": "Exactly! Lahore residents will immediately point the way happily."
+              },
+              {
+                "label": "“Yeh kitne ka hai?”",
+                "correct": false,
+                "npcReply": "Use “kahan hai?” to ask for directions to a location."
+              }
+            ]
+          },
+          {
+            "npcLine": "Later in the afternoon, don't miss the three water fountain terraces at Shalamar Park.",
+            "hint": "Say thank you and take polite leave in Urdu.",
+            "choices": [
+              {
+                "label": "“Bahut shukriya! Khuda hafiz!”",
+                "correct": true,
+                "npcReply": "Khuda hafiz! Enjoy the evening in Lahore."
+              },
+              {
+                "label": "“Bara-e-karam madad karein!”",
+                "correct": false,
+                "npcReply": "Say “Shukriya” and “Khuda hafiz” when thanking and taking leave."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "PAK.dlg.02",
+        "setting": "Kashi Kari Ceramics Shop, Walled City of Lahore",
+        "npcName": "Lahore Tile Artisan",
+        "lead": "Welcome the host's hospitality and buy a small decorative tile with Urdu etiquette.",
+        "turns": [
+          {
+            "npcLine": "Assalamu alaikum! Sit down first, I'll order warm chai for our guests.",
+            "hint": "Respect the host's tradition of mehman-nawazi.",
+            "choices": [
+              {
+                "label": "“Wa alaikum assalam! Bahut shukriya!” and accept the cup with the right hand.",
+                "correct": true,
+                "npcReply": "Please look at our kashi kari tiles with turquoise-blue floral motifs."
+              },
+              {
+                "label": "Brushing off the tea curtly and immediately handling items with the left hand.",
+                "correct": false,
+                "npcReply": "Hospitality toward guests is highly valued in Pakistan; respond warmly and use the right hand."
+              }
+            ]
+          },
+          {
+            "npcLine": "These small decorative tiles are inspired by the Picture Wall motif at Lahore Fort.",
+            "hint": "Ask the price in Urdu.",
+            "choices": [
+              {
+                "label": "“Maaf kijiye, yeh kitne ka hai?”",
+                "correct": true,
+                "npcReply": "Only eight hundred Pakistani rupees."
+              },
+              {
+                "label": "“Shahi Qila kahan hai?”",
+                "correct": false,
+                "npcReply": "Use “Yeh kitne ka hai?” to ask the price."
+              }
+            ]
+          },
+          {
+            "npcLine": "Thank you for visiting our workshop!",
+            "hint": "Say thank you and take leave.",
+            "choices": [
+              {
+                "label": "“Shukriya! Khuda hafiz!”",
+                "correct": true,
+                "npcReply": "Khuda hafiz!"
+              },
+              {
+                "label": "“Aadaab” alone without a thank-you.",
+                "correct": false,
+                "npcReply": "Say “Shukriya” and “Khuda hafiz” when concluding a purchase."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Alamgiri Gate",
+        "Diwan-e-Aam",
+        "Picture Wall",
+        "Shalimar Gardens"
+      ],
+      "steps": [
+        {
+          "id": "PAK.route.01",
+          "prompt": "Stop 1 · Which two Mughal rulers initiated and completed the Picture Wall at Lahore Fort?",
+          "choices": [
+            {
+              "label": "Emperor Jahangir and Emperor Shah Jahan.",
+              "correct": true,
+              "reply": "Correct! The 450-meter wall is decorated with three tiers of kashi kari panels."
+            },
+            {
+              "label": "Darius I and Xerxes I.",
+              "correct": false,
+              "reply": "The Picture Wall was built during Jahangir's reign and completed under Shah Jahan."
+            }
+          ]
+        },
+        {
+          "id": "PAK.route.02",
+          "prompt": "Stop 2 · How many terraced levels of gardens and water pools form the Shalimar Gardens in Lahore?",
+          "choices": [
+            {
+              "label": "Three descending terraces complete with water channels and hundreds of fountains.",
+              "correct": true,
+              "reply": "Correct! Its three-terrace design combines Mughal architecture and water engineering."
+            },
+            {
+              "label": "A single dry stone courtyard without pools.",
+              "correct": false,
+              "reply": "The Shalimar Gardens are famous for their three terraces with pools and fountains."
+            }
+          ]
+        },
+        {
+          "id": "PAK.route.03",
+          "prompt": "Stop 3 · What is the name of the flowing calligraphic style commonly used to write Urdu?",
+          "choices": [
+            {
+              "label": "The Nastaliq style.",
+              "correct": true,
+              "reply": "Correct! Nastaliq is a distinctive visual feature of Urdu writing in Pakistan."
+            },
+            {
+              "label": "Thaana script.",
+              "correct": false,
+              "reply": "Urdu is written using the Nastaliq calligraphic style."
+            }
+          ]
+        },
+        {
+          "id": "PAK.route.04",
+          "prompt": "Stop 4 · Which Urdu word do you say after receiving help with directions?",
+          "choices": [
+            {
+              "label": "“Shukriya” (شکریہ).",
+              "correct": true,
+              "reply": "Perfect! The Lahore expedition is complete for the Pakistan passport."
+            },
+            {
+              "label": "“Kahan hai?”",
+              "correct": false,
+              "reply": "Use “Shukriya” to say thank you."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "لاہور",
+      "title": "Pakistan",
+      "city": "Lahore & Islamabad",
+      "badge": "Pakistan · Lahore"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "PAK.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PAK-ur-01"
+      },
+      {
+        "itemId": "PAK.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PAK-ur-02"
+      },
+      {
+        "itemId": "PAK.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PAK-ur-03"
+      },
+      {
+        "itemId": "PAK.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PAK-ur-04"
+      },
+      {
+        "itemId": "PAK.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PAK-ur-05"
+      },
+      {
+        "itemId": "PAK.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PAK-ur-06"
+      },
+      {
+        "itemId": "PAK.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "PAK-ur-07"
+      },
+      {
+        "itemId": "PAK.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "PAK-ur-08"
+      },
+      {
+        "itemId": "PAK.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PAK-ur-01"
+      },
+      {
+        "itemId": "PAK.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PAK-ur-02"
+      },
+      {
+        "itemId": "PAK.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Benteng Lahore"
+      },
+      {
+        "itemId": "PAK.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Gerbang Alamgiri"
+      },
+      {
+        "itemId": "PAK.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Taman Shalamar"
+      },
+      {
+        "itemId": "PAK.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Picture Wall"
+      },
+      {
+        "itemId": "PAK.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kashi kari"
+      },
+      {
+        "itemId": "PAK.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Diwan-e-Aam"
+      },
+      {
+        "itemId": "PAK.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Nastaliq"
+      },
+      {
+        "itemId": "PAK.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rupee Pakistan"
+      },
+      {
+        "itemId": "PAK.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukriya"
+      },
+      {
+        "itemId": "PAK.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Aadaab"
+      },
+      {
+        "itemId": "PAK.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Mehman-nawazi"
+      },
+      {
+        "itemId": "PAK.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Khuda hafiz"
+      }
+    ]
+  }
+}

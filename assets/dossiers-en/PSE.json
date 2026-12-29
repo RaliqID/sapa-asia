@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "PSE",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "An-Najah National University — Arabic Guidebook 2022",
+      "url": "https://www-cdn.najah.edu/media/filer_public/1f/89/1f89463b-6b57-4eec-bbd6-8011c2dc89cc/guidebook_2022.pdf#page=10",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Ancient Jericho / Tell es-Sultan",
+      "url": "https://whc.unesco.org/en/list/1687",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Art of Embroidery in Palestine",
+      "url": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722?RL=01722",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "The Metropolitan Museum of Art — Tatreez in Time",
+      "url": "https://www.metmuseum.org/de/perspectives/tatreez-in-time",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Palestinian Basic Law",
+      "url": "https://tscc.pna.ps/en/pages?id=palestinian_basic_law",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — State of Palestine",
+      "url": "https://data.un.org/legacy/en/iso/ps.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "PSE-ar-01",
+      "script": "شكراً",
+      "reading": "Shukran",
+      "meaning": "Thank you",
+      "useWhen": "Thanking someone after an explanation of tatreez motifs or a site map.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شكراً (Shukran) = Thank you."
+    },
+    {
+      "id": "PSE-ar-02",
+      "script": "مرحبا",
+      "reading": "Marhaba",
+      "meaning": "Hello",
+      "useWhen": "Greeting traders, embroidery artisans, or residents warmly.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مرحبا (Marhaba) = Hello."
+    },
+    {
+      "id": "PSE-ar-03",
+      "script": "أهلاً وسهلاً",
+      "reading": "Ahlan wa sahlan",
+      "meaning": "Welcome",
+      "useWhen": "Welcoming guests or returning a host's warm greeting.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "أهلاً وسهلاً (Ahlan wa sahlan) = Welcome."
+    },
+    {
+      "id": "PSE-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Excuse me or please",
+      "useWhen": "Getting someone's attention before asking for directions or a price at the market.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "PSE-ar-05",
+      "script": "وين السوق؟",
+      "reading": "Weyn es-sūq?",
+      "meaning": "Where is the market?",
+      "useWhen": "Asking the way to the old market, a spring, or a crafts center.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "وين (Weyn) = Where in Levantine Arabic."
+    },
+    {
+      "id": "PSE-ar-06",
+      "script": "قديش هادا؟",
+      "reading": "Addēsh hāda?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of tatreez embroidery, olive oil, or food.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "قديش هادا؟ (Addēsh hāda?) = How much is this?"
+    },
+    {
+      "id": "PSE-ar-07",
+      "script": "ساعدني لو سمحت!",
+      "reading": "Sāʿidnī law samaḥt!",
+      "meaning": "Please help me!",
+      "useWhen": "Asking for immediate help in an emergency.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "ساعدني لو سمحت = Please help me."
+    },
+    {
+      "id": "PSE-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Goodbye",
+      "useWhen": "Saying a polite goodbye after a visit or an embroidery lesson.",
+      "lang": "ar-PS",
+      "readingLang": "ar-Latn-PS",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "PSE-etq-01",
+      "situation": "Welcoming a serving of sage-leaf tea (maramiya) or cardamom coffee",
+      "do": "Accept the glass with your right hand, enjoy it unhurriedly, and say “Shukran” with a sincere smile.",
+      "dont": "Coldly refusing a host's hospitality or leaving in a hurry without saying goodbye.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Accept Palestinian tea with sage or Arabic coffee warmly using the right hand."
+    },
+    {
+      "id": "PSE-etq-02",
+      "situation": "Visiting a women's cooperative of tatreez embroidery artisans",
+      "do": "Respect the dedication behind hand embroidery that takes weeks and ask permission before photographing artisans.",
+      "dont": "Haggling too low and thus undervaluing the artistry of handmade heritage.",
+      "category": "uang-tawar",
+      "sourceId": "d3",
+      "sourceQuote": "Value the intensive handcraft behind Palestinian tatreez embroidery and ask consent before photographing artisans."
+    },
+    {
+      "id": "PSE-etq-03",
+      "situation": "Dressing appropriately at historical heritage sites, old towns, and places of worship",
+      "do": "Wear modest clothing covering shoulders and knees, and follow the rules at mosques and historic churches.",
+      "dont": "Dressing too revealingly when visiting religious areas or traditional villages.",
+      "category": "ibadah",
+      "sourceId": "d1",
+      "sourceQuote": "Modest dress is expected at religious landmarks and historic neighborhoods."
+    },
+    {
+      "id": "PSE-etq-04",
+      "situation": "Visiting the archaeological mound of Tell es-Sultan in Jericho",
+      "do": "Walk on wooden walkways and behind official safety barriers so that the millennia-old mud-brick walls are not eroded.",
+      "dont": "Stepping into ancient excavation trenches or picking up pottery fragments.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Stay on designated walkways at Tell es-Sultan to protect fragile Neolithic and Bronze Age earth structures."
+    },
+    {
+      "id": "PSE-etq-05",
+      "situation": "Sharing a table with a family or local residents",
+      "do": "Use your right hand when eating flatbread, olive oil, and the main dish maqluba.",
+      "dont": "Starting to eat before the host invites you to or leaving bread on the floor.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "Wait for the host's invitation and eat using the right hand with respect for bread."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Tell es-Sultan",
+      "script": "تل السلطان",
+      "reading": "Tell es-Sul-tan",
+      "meaning": "The archaeological mound of Ancient Jericho, inhabited since Neolithic times",
+      "note": "Inscribed by UNESCO as a World Heritage Site in 2023.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "‘Ain es-Sultan",
+      "script": "عين السلطان",
+      "reading": "Ain es-Sul-tan",
+      "meaning": "The natural freshwater spring beside Tell es-Sultan that sustains the Jericho oasis",
+      "note": "It has supplied human settlements for thousands of years.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Tatreez",
+      "script": "تطريز",
+      "reading": "Ta-treez",
+      "meaning": "The traditional Palestinian cross-stitch embroidery art with distinctive regional motifs",
+      "note": "Recognized by UNESCO as Intangible Cultural Heritage in 2021.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Thob",
+      "script": "ثوب",
+      "reading": "Thob",
+      "meaning": "The traditional long dress of Palestinian women adorned with tatreez embroidery panels",
+      "note": "Its colors and motifs reflect the wearer's town or village of origin.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Qabbeh",
+      "script": "قبة",
+      "reading": "Qab-beh",
+      "meaning": "The square embroidered panel with the densest stitching on the chest of the thob",
+      "note": "It is the artistic focal point of the thob from the Bethlehem area.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Tahriri",
+      "script": "تحريري",
+      "reading": "Tah-ri-ri",
+      "meaning": "The gold and silver metallic cord embroidery technique characteristic of the Bethlehem area",
+      "note": "It appears distinctively on the historic 19th-century thob al-malek.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Lembah Yordan",
+      "script": "غور الأردن",
+      "reading": "Lem-bah Yor-dan",
+      "meaning": "The fertile valley below sea level where the Jericho oasis is located",
+      "note": "It has a warm climate year-round and is rich in dates and fruit.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Maramiya",
+      "script": "مريمية",
+      "reading": "Ma-ra-mi-ya",
+      "meaning": "Warm black tea scented with sage leaves, typical of Palestinian hospitality",
+      "note": "Served hot to welcome newly arrived guests.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكراً",
+      "reading": "Shuk-ran",
+      "meaning": "A polite expression of thanks in Arabic",
+      "note": "Recorded in the language guide of An-Najah National University.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Marhaba",
+      "script": "مرحبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "A warm everyday greeting meaning hello",
+      "note": "Commonly said when greeting local residents or artisans.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Ahlan wa sahlan",
+      "script": "أهلاً وسهلاً",
+      "reading": "Ah-lan wa sah-lan",
+      "meaning": "A warm welcome expression for guests",
+      "note": "It reflects the strong hospitality tradition of Palestinian society.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Maqluba",
+      "script": "مقلوبة",
+      "reading": "Maq-lu-ba",
+      "meaning": "A dish of spiced rice, vegetables, and meat turned out of the pot when served",
+      "note": "Its name literally means 'upside down' and it is eaten together.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "PSE.listen.01",
+        "script": "شكراً",
+        "reading": "Shukran",
+        "meaning": "Thank you",
+        "lang": "ar-PS",
+        "prompt": "Which expression means “Thank you” (thanking someone after an explanation of tatreez motifs or a site map)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "شكراً",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "c",
+            "text": "أهلاً وسهلاً",
+            "reading": "Ahlan wa sahlan"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shukran” means “Thank you” and is used when thanking someone after an explanation of tatreez motifs or a site map.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PSE.listen.02",
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Hello",
+        "lang": "ar-PS",
+        "prompt": "Which expression means “Hello” (greeting traders, embroidery artisans, or residents warmly)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "أهلاً وسهلاً",
+            "reading": "Ahlan wa sahlan"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Marhaba” means “Hello” and is used when greeting traders, embroidery artisans, or residents warmly.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PSE.listen.03",
+        "script": "أهلاً وسهلاً",
+        "reading": "Ahlan wa sahlan",
+        "meaning": "Welcome",
+        "lang": "ar-PS",
+        "prompt": "Which expression means “Welcome” (welcoming guests or returning a host's warm greeting)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          },
+          {
+            "id": "a",
+            "text": "أهلاً وسهلاً",
+            "reading": "Ahlan wa sahlan"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ahlan wa sahlan” means “Welcome” and is used when welcoming guests or returning a host's warm greeting.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PSE.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Excuse me or please",
+        "lang": "ar-PS",
+        "prompt": "Which expression means “Excuse me or please” (getting someone's attention before asking for directions or a price at the market)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          },
+          {
+            "id": "c",
+            "text": "قديش هادا؟",
+            "reading": "Addēsh hāda?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Law samaḥt” means “Excuse me or please” and is used when getting someone's attention before asking for directions or a price at the market.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PSE.listen.05",
+        "script": "وين السوق؟",
+        "reading": "Weyn es-sūq?",
+        "meaning": "Where is the market?",
+        "lang": "ar-PS",
+        "prompt": "Which expression means “Where is the market?” (asking the way to the old market, a spring, or a crafts center)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "قديش هادا؟",
+            "reading": "Addēsh hāda?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          },
+          {
+            "id": "a",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Weyn es-sūq?” means “Where is the market?” and is used when asking the way to the old market, a spring, or a crafts center.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "PSE.listen.06",
+        "script": "قديش هادا؟",
+        "reading": "Addēsh hāda?",
+        "meaning": "How much is this?",
+        "lang": "ar-PS",
+        "prompt": "Which expression means “How much is this?” (asking the price of tatreez embroidery, olive oil, or food)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "قديش هادا؟",
+            "reading": "Addēsh hāda?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Addēsh hāda?” means “How much is this?” and is used when asking the price of tatreez embroidery, olive oil, or food.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "PSE.build.01",
+        "meaning": "Excuse me, where is the market?",
+        "speakText": "لو سمحت، وين السوق؟",
+        "speakLang": "ar-PS",
+        "answerOrder": [
+          "لو سمحت،",
+          "وين",
+          "السوق؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "السوق؟",
+            "gloss": "market?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "PSE.build.02",
+        "meaning": "Hello, how much is this?",
+        "speakText": "مرحبا، قديش هادا؟",
+        "speakLang": "ar-PS",
+        "answerOrder": [
+          "مرحبا،",
+          "قديش",
+          "هادا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هادا؟",
+            "gloss": "this?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "قديش",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "PSE.build.03",
+        "meaning": "Thank you, safe travels",
+        "speakText": "شكراً، مع السلامة",
+        "speakLang": "ar-PS",
+        "answerOrder": [
+          "شكراً",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "safe travels"
+          },
+          {
+            "id": "t2",
+            "text": "شكراً",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "many,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "PSE.dlg.01",
+        "setting": "Tatreez Embroidery Cooperative, Bethlehem",
+        "npcName": "Palestinian Embroidery Artisans",
+        "lead": "Greet the tatreez embroidery artisans, learn about the qabbeh chest panel, and say thank you in Arabic.",
+        "turns": [
+          {
+            "npcLine": "Ahlan wa sahlan! Marhaba! Let's look at this tatreez embroidery motif typical of the Bethlehem area.",
+            "hint": "Return the greeting and appreciate their handiwork.",
+            "choices": [
+              {
+                "label": "“Marhaba! This qabbeh chest panel with gold-thread embroidery is so neat.”",
+                "correct": true,
+                "npcReply": "Shukran! Every geometric motif has a regional story passed down from generation to generation."
+              },
+              {
+                "label": "Taking photos of artisans without permission while haggling very low.",
+                "correct": false,
+                "npcReply": "Ask permission before taking photos and respect the hand-embroidery work."
+              }
+            ]
+          },
+          {
+            "npcLine": "We also embroidered a small bookmark with an eight-cornered star pattern.",
+            "hint": "Ask the price using the Palestinian Arabic dialect.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, addēsh hāda?”",
+                "correct": true,
+                "npcReply": "Thirty shekels for one hand-embroidered bookmark."
+              },
+              {
+                "label": "“Weyn es-sūq?”",
+                "correct": false,
+                "npcReply": "Use “Addēsh hāda?” to ask the price of an item."
+              }
+            ]
+          },
+          {
+            "npcLine": "Thank you for supporting our female crafters!",
+            "hint": "Say thank you and goodbye.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī law samaḥt!”",
+                "correct": false,
+                "npcReply": "Say “Shukran” and “Maʿa s-salāmah” when taking your leave."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "PSE.dlg.02",
+        "setting": "Tell es-Sultan Visitor Trail, Jericho",
+        "npcName": "Jericho Archaeological Guide",
+        "lead": "Greet the guide at Tell es-Sultan and learn about the role of the ‘Ain es-Sultan spring.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! You are standing next to the Tell es-Sultan mound from the Neolithic era.",
+            "hint": "Return the greeting and maintain site-preservation etiquette.",
+            "choices": [
+              {
+                "label": "“Marhaba!” then stay on the official wooden trail without stepping on the excavation walls.",
+                "correct": true,
+                "npcReply": "Excellent! Over there beside the path flows the ‘Ain es-Sultan spring, which sustains this oasis."
+              },
+              {
+                "label": "Climb down into the mud-brick excavation trench to take a close-up photo.",
+                "correct": false,
+                "npcReply": "Stay on the official safety trail so the Neolithic and Bronze Age walls are protected."
+              }
+            ]
+          },
+          {
+            "npcLine": "After leaving the site, you can walk to the date market in the center of Jericho.",
+            "hint": "Ask for the market location in Arabic.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, weyn es-sūq?”",
+                "correct": true,
+                "npcReply": "Straight southeast for about ten minutes past the palm groves."
+              },
+              {
+                "label": "“Addēsh hāda?”",
+                "correct": false,
+                "npcReply": "Use “Weyn es-sūq?” to ask for the market location."
+              }
+            ]
+          },
+          {
+            "npcLine": "Semoga kunjunganmu ke Yerikho berkesan!",
+            "hint": "Say thank you.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Ahlan wa sahlan! Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Law samaḥt.”",
+                "correct": false,
+                "npcReply": "Say “Shukran” to express thanks."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "‘Ain es-Sultan Spring",
+        "Tell es-Sultan Wall",
+        "1930s Excavation Archive",
+        "Tatreez Embroidery Gallery"
+      ],
+      "steps": [
+        {
+          "id": "PSE.route.01",
+          "prompt": "Post 1 · What natural water source beside Tell es-Sultan has sustained settlement in Jericho for thousands of years?",
+          "choices": [
+            {
+              "label": "The freshwater ‘Ain es-Sultan spring.",
+              "correct": true,
+              "reply": "Correct! This spring made the emergence of permanent Neolithic settlement possible."
+            },
+            {
+              "label": "A mountain ice lake.",
+              "correct": false,
+              "reply": "The Jericho oasis is fed by the perennial ‘Ain es-Sultan spring."
+            }
+          ]
+        },
+        {
+          "id": "PSE.route.02",
+          "prompt": "Post 2 · What is the name of the traditional Palestinian cross-stitch embroidery art recognized by UNESCO in 2021?",
+          "choices": [
+            {
+              "label": "Tatreez on the long thob garment.",
+              "correct": true,
+              "reply": "Correct! Its motifs tell of regional origins and the embroiderer's story."
+            },
+            {
+              "label": "Kashi kari.",
+              "correct": false,
+              "reply": "The traditional Palestinian embroidery art is called tatreez."
+            }
+          ]
+        },
+        {
+          "id": "PSE.route.03",
+          "prompt": "Post 3 · Which special part of the thob garment is most densely embroidered at the chest?",
+          "choices": [
+            {
+              "label": "The qabbeh chest panel.",
+              "correct": true,
+              "reply": "Correct! It is clearly visible on the Bethlehem-area thob al-malek at The Met."
+            },
+            {
+              "label": "Roshan.",
+              "correct": false,
+              "reply": "The embroidered chest panel on a thob is called qabbeh."
+            }
+          ]
+        },
+        {
+          "id": "PSE.route.04",
+          "prompt": "Post 4 · Which Arabic word does the An-Najah National University guide record for saying thank you?",
+          "choices": [
+            {
+              "label": "“Shukran” (شكراً).",
+              "correct": true,
+              "reply": "Perfect! The Jericho and Bethlehem expedition is complete for the Palestine passport."
+            },
+            {
+              "label": "“Weyn es-sūq?”",
+              "correct": false,
+              "reply": "Use “Shukran” to say thank you."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "أريحا",
+      "title": "Palestine",
+      "city": "Yerikho & Betlehem",
+      "badge": "Palestine · Jericho"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "PSE.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PSE-ar-01"
+      },
+      {
+        "itemId": "PSE.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PSE-ar-02"
+      },
+      {
+        "itemId": "PSE.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PSE-ar-03"
+      },
+      {
+        "itemId": "PSE.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PSE-ar-04"
+      },
+      {
+        "itemId": "PSE.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PSE-ar-05"
+      },
+      {
+        "itemId": "PSE.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PSE-ar-06"
+      },
+      {
+        "itemId": "PSE.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "PSE-ar-07"
+      },
+      {
+        "itemId": "PSE.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "PSE-ar-08"
+      },
+      {
+        "itemId": "PSE.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "PSE-ar-01"
+      },
+      {
+        "itemId": "PSE.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "PSE-ar-02"
+      },
+      {
+        "itemId": "PSE.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Tell es-Sultan"
+      },
+      {
+        "itemId": "PSE.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "‘Ain es-Sultan"
+      },
+      {
+        "itemId": "PSE.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Tatreez"
+      },
+      {
+        "itemId": "PSE.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Thob"
+      },
+      {
+        "itemId": "PSE.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Qabbeh"
+      },
+      {
+        "itemId": "PSE.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tahriri"
+      },
+      {
+        "itemId": "PSE.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Lembah Yordan"
+      },
+      {
+        "itemId": "PSE.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Maramiya"
+      },
+      {
+        "itemId": "PSE.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "PSE.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhaba"
+      },
+      {
+        "itemId": "PSE.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Ahlan wa sahlan"
+      },
+      {
+        "itemId": "PSE.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Maqluba"
+      }
+    ]
+  }
+}

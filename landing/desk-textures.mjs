@@ -1,4 +1,11 @@
 import { ASIA_FACTS } from './asia-facts.mjs';
+import { getLocale, onLocaleChange, readStoredLocale, translateString } from './i18n.mjs';
+
+const isEnLocale = () => (
+  getLocale() === 'en'
+  || (typeof document !== 'undefined' && !document.documentElement?.dataset?.locale && readStoredLocale() === 'en')
+);
+const trDesk = text => (isEnLocale() ? translateString(String(text || ''), 'en') : String(text || ''));
 
 let geoCachePromise = null;
 
@@ -250,21 +257,22 @@ function drawCountrySketch(ctx, cx, cy, kind) {
 }
 
 function paintLeftPageCountry(ctx, w, theme) {
+  const isEn = isEnLocale();
   const padL = 68;
   const padR = 46;
   const fact = ASIA_FACTS[theme.countryId] || {};
   ctx.fillStyle = '#8b5714';
   ctx.font = '700 18px "DM Sans", sans-serif';
-  ctx.fillText(`CATATAN · ${(theme.region || 'ASIA').toUpperCase()}`, padL, 84);
+  ctx.fillText(`${isEn ? 'NOTES' : 'CATATAN'} · ${trDesk(theme.region || 'ASIA').toUpperCase()}`, padL, 84);
 
   ctx.fillStyle = '#142a22';
-  drawFittedText(ctx, theme.countryName || theme.countryId, {
+  drawFittedText(ctx, trDesk(theme.countryName || theme.countryId), {
     x: padL, y: 150, maxWidth: w - padL - padR, baseSize: 58, fontFamily: '"Instrument Serif", Georgia, serif',
   });
 
   ctx.fillStyle = '#4a6258';
   ctx.font = '600 21px "DM Sans", sans-serif';
-  ctx.fillText(`Ibu kota · ${fact.capital || 'Asia'}`, padL, 192);
+  ctx.fillText(`${isEn ? 'Capital' : 'Ibu kota'} · ${fact.capital || 'Asia'}`, padL, 192);
 
   ctx.strokeStyle = '#c89b4b';
   ctx.lineWidth = 2.5;
@@ -278,7 +286,7 @@ function paintLeftPageCountry(ctx, w, theme) {
   const stages = theme.countryStages || [];
   ctx.fillStyle = '#8b5714';
   ctx.font = '700 16px "DM Sans", sans-serif';
-  ctx.fillText('TAHAPAN EKSPEDISI', padL, 548);
+  ctx.fillText(isEn ? 'EXPEDITION STAGES' : 'TAHAPAN EKSPEDISI', padL, 548);
 
   stages.slice(0, 4).forEach((st, idx) => {
     const y = 594 + idx * 54;
@@ -295,7 +303,7 @@ function paintLeftPageCountry(ctx, w, theme) {
 
     ctx.fillStyle = st.done ? '#142a22' : '#4a6258';
     ctx.font = `${st.done ? '700' : '600'} 21px "DM Sans", sans-serif`;
-    ctx.fillText(st.label, padL + 42, y);
+    ctx.fillText(trDesk(st.label), padL + 42, y);
   });
 }
 
@@ -306,21 +314,36 @@ function paintLeftPage(ctx, w, h, theme) {
     return;
   }
 
+  const isEn = isEnLocale();
   const pad = 64;
   ctx.fillStyle = '#8b5714';
   ctx.font = '700 18px "DM Sans", sans-serif';
-  ctx.fillText(theme.mode === 'language-lobby' ? 'KURIKULUM BAHASA' : 'ARSIP PENJELAJAH · 48 NEGARA', pad, 84);
+  ctx.fillText(
+    theme.mode === 'language-lobby'
+      ? (isEn ? 'LANGUAGE CURRICULUM' : 'KURIKULUM BAHASA')
+      : (isEn ? 'EXPLORER ARCHIVE · 48 COUNTRIES' : 'ARSIP PENJELAJAH · 48 NEGARA'),
+    pad,
+    84,
+  );
 
   ctx.fillStyle = '#142a22';
   ctx.font = '400 56px "Instrument Serif", Georgia, serif';
-  ctx.fillText(theme.mode === 'language-lobby' ? 'Ruang Bahasa' : 'Jurnal Asia', pad, 150);
+  ctx.fillText(
+    theme.mode === 'language-lobby'
+      ? (isEn ? 'Language Studio' : 'Ruang Bahasa')
+      : (isEn ? 'Asia Journal' : 'Jurnal Asia'),
+    pad,
+    150,
+  );
 
   ctx.fillStyle = '#4a6258';
   ctx.font = '600 20px "DM Sans", sans-serif';
   ctx.fillText(
     theme.mode === 'language-lobby'
-      ? '12 bahasa aktif · 48 sapaan Asia'
-      : `${theme.visitedCount || 0} dijelajahi · ${theme.conqueredCount || 0} ditaklukkan`,
+      ? (isEn ? '12 active languages · 48 Asian greetings' : '12 bahasa aktif · 48 sapaan Asia')
+      : (isEn
+        ? `${theme.visitedCount || 0} explored · ${theme.conqueredCount || 0} mastered`
+        : `${theme.visitedCount || 0} dijelajahi · ${theme.conqueredCount || 0} ditaklukkan`),
     pad,
     190,
   );
@@ -338,7 +361,7 @@ function paintLeftPage(ctx, w, h, theme) {
     const y = 516 + idx * 66;
     ctx.fillStyle = '#1d362c';
     ctx.font = '700 19px "DM Sans", sans-serif';
-    ctx.fillText(row.region, pad, y);
+    ctx.fillText(trDesk(row.region), pad, y);
     ctx.textAlign = 'right';
     ctx.fillStyle = '#8b5714';
     ctx.fillText(`${row.done}/${row.total}`, w - 44, y);
@@ -354,6 +377,7 @@ function paintLeftPage(ctx, w, h, theme) {
 }
 
 function paintRightPage(ctx, w, h, theme) {
+  const isEn = isEnLocale();
   paintPaperBase(ctx, w, h, 'left');
   const pad = 54;
 
@@ -363,12 +387,12 @@ function paintRightPage(ctx, w, h, theme) {
       script: fact.script || 'Halo',
       reading: fact.reading || '',
       meaning: fact.meaning || '',
-      language: fact.language || 'Bahasa Lokal',
+      language: fact.language || (isEn ? 'Local Language' : 'Bahasa Lokal'),
     };
 
     ctx.fillStyle = '#8b5714';
     ctx.font = '700 18px "DM Sans", sans-serif';
-    ctx.fillText(`CATATAN BAHASA · ${String(phrase.language || 'LOKAL').toUpperCase()}`, pad, 84);
+    ctx.fillText(`${isEn ? 'LANGUAGE NOTES' : 'CATATAN BAHASA'} · ${trDesk(phrase.language || (isEn ? 'LOCAL' : 'LOKAL')).toUpperCase()}`, pad, 84);
 
     ctx.fillStyle = '#142a22';
     drawFittedText(ctx, phrase.script || 'Halo', {
@@ -382,21 +406,21 @@ function paintRightPage(ctx, w, h, theme) {
 
     ctx.fillStyle = '#385247';
     ctx.font = '600 22px "DM Sans", sans-serif';
-    ctx.fillText(phrase.meaning ? `“${phrase.meaning}”` : 'Sapaan utama negara ini', pad, 282);
+    ctx.fillText(phrase.meaning ? `“${trDesk(phrase.meaning)}”` : (isEn ? 'Signature local greeting' : 'Sapaan utama negara ini'), pad, 282);
 
     ctx.fillStyle = '#8b5714';
     ctx.font = '700 16px "DM Sans", sans-serif';
-    ctx.fillText('ETIKA SETEMPAT', pad, 366);
+    ctx.fillText(isEn ? 'LOCAL ETIQUETTE' : 'ETIKA SETEMPAT', pad, 366);
 
     ctx.fillStyle = '#243c32';
     ctx.font = '500 22px "DM Sans", sans-serif';
-    const etqLines = wrapTextLines(ctx, fact.etiquette || fact.summary || '', w - pad * 2, 5);
+    const etqLines = wrapTextLines(ctx, trDesk(fact.etiquette || fact.summary || ''), w - pad * 2, 5);
     etqLines.forEach((line, idx) => ctx.fillText(line, pad, 412 + idx * 44));
 
     if (theme.latestNote) {
       ctx.fillStyle = '#8b5714';
       ctx.font = '700 16px "DM Sans", sans-serif';
-      ctx.fillText('CATATAN PRIBADIMU', pad, 690);
+      ctx.fillText(isEn ? 'YOUR PERSONAL NOTE' : 'CATATAN PRIBADIMU', pad, 690);
       ctx.fillStyle = '#174e3b';
       ctx.font = '600 21px "DM Sans", sans-serif';
       const noteLines = wrapTextLines(ctx, `“${theme.latestNote}”`, w - pad * 2, 3);
@@ -404,21 +428,27 @@ function paintRightPage(ctx, w, h, theme) {
     } else {
       ctx.fillStyle = '#5c7268';
       ctx.font = '600 19px "DM Sans", sans-serif';
-      ctx.fillText('Klik buku ini untuk memutar audio', pad, 738);
-      ctx.fillText('& menulis catatan ekspedisi.', pad, 774);
+      ctx.fillText(isEn ? 'Click this journal to play audio' : 'Klik buku ini untuk memutar audio', pad, 738);
+      ctx.fillText(isEn ? '& write your expedition notes.' : '& menulis catatan ekspedisi.', pad, 774);
     }
     return;
   }
 
   ctx.fillStyle = '#8b5714';
   ctx.font = '700 18px "DM Sans", sans-serif';
-  ctx.fillText(theme.mode === 'language-lobby' ? 'SAPAAN LINTAS ASIA' : 'KOLEKSI FRASA TERBARU', pad, 84);
+  ctx.fillText(
+    theme.mode === 'language-lobby'
+      ? (isEn ? 'GREETINGS ACROSS ASIA' : 'SAPAAN LINTAS ASIA')
+      : (isEn ? 'RECENT PHRASE COLLECTION' : 'KOLEKSI FRASA TERBARU'),
+    pad,
+    84,
+  );
 
   const list = theme.phrases?.length
     ? theme.phrases.slice(0, 4)
     : [
-        { countryName: 'Indonesia', script: 'Selamat pagi', reading: 'Sapaan ramah Nusantara' },
-        { countryName: 'Thailand', script: 'สวัสดี', reading: 'Sawasdee · Halo' },
+        { countryName: 'Indonesia', script: 'Selamat pagi', reading: isEn ? 'Warm archipelago greeting' : 'Sapaan ramah Nusantara' },
+        { countryName: 'Thailand', script: 'สวัสดี', reading: isEn ? 'Sawasdee · Hello' : 'Sawasdee · Halo' },
         { countryName: 'Korea Selatan', script: '안녕하세요', reading: 'Annyeonghaseyo' },
         { countryName: 'Arab Saudi', script: 'السلام عليكم', reading: 'As-salamu alaykum' },
       ];
@@ -427,7 +457,7 @@ function paintRightPage(ctx, w, h, theme) {
     const y = 166 + idx * 176;
     ctx.fillStyle = '#195f47';
     ctx.font = '700 17px "DM Sans", sans-serif';
-    ctx.fillText(String(item.countryName || '').toUpperCase(), pad, y);
+    ctx.fillText(trDesk(item.countryName || '').toUpperCase(), pad, y);
 
     ctx.fillStyle = '#142a22';
     drawFittedText(ctx, item.script || '', {
@@ -515,24 +545,33 @@ function paintMapSheet(ctx, w, h, theme, geo) {
   ctx.fillStyle = foldGrad;
   ctx.fillRect(w * 0.46, 0, w * 0.08, h);
 
+  const isEn = isEnLocale();
   ctx.fillStyle = '#183329';
   ctx.font = '400 66px "Instrument Serif", Georgia, serif';
-  ctx.fillText(theme.mode === 'country' ? 'Peta misi' : 'Peta Asia', 72, 118);
+  ctx.fillText(
+    theme.mode === 'country'
+      ? (isEn ? 'Mission Map' : 'Peta misi')
+      : (isEn ? 'Asia Map' : 'Peta Asia'),
+    72,
+    118,
+  );
 
   ctx.fillStyle = '#8a5514';
   ctx.font = '700 22px "DM Sans", sans-serif';
   const subtitle = theme.mode === 'country' && theme.countryName
-    ? `EKSPEDISI ${theme.countryName.toUpperCase()} · ${theme.countryId}`
-    : `JEJAK ${theme.visitedCount || 0}/48 NEGARA · ${theme.conqueredCount || 0} DITAKLUKKAN`;
+    ? `${isEn ? 'EXPEDITION' : 'EKSPEDISI'} ${trDesk(theme.countryName).toUpperCase()} · ${theme.countryId}`
+    : (isEn
+      ? `TRAIL ${theme.visitedCount || 0}/48 COUNTRIES · ${theme.conqueredCount || 0} MASTERED`
+      : `JEJAK ${theme.visitedCount || 0}/48 NEGARA · ${theme.conqueredCount || 0} DITAKLUKKAN`);
   ctx.fillText(subtitle, 74, 156);
 
   drawCompassEmblem(ctx, w - 122, 122, 54, '#516c60', '#c48324');
   paintMapGeography(ctx, w, theme, geo);
 
   const pins = [
-    { x: 168, y: 707, label: '01 KENALI' },
-    { x: 512, y: 741, label: '02 UJI SAPAAN' },
-    { x: 829, y: 573, label: '03 CAP PASPOR' },
+    { x: 168, y: 707, label: isEn ? '01 EXPLORE' : '01 KENALI' },
+    { x: 512, y: 741, label: isEn ? '02 GREETINGS' : '02 UJI SAPAAN' },
+    { x: 829, y: 573, label: isEn ? '03 STAMP' : '03 CAP PASPOR' },
   ];
   ctx.save();
   ctx.strokeStyle = '#b97b22';
@@ -574,10 +613,11 @@ function paintPassportCover(ctx, w, h, theme) {
   ctx.lineWidth = 2;
   ctx.strokeRect(50, 50, w - 100, h - 100);
 
+  const isEn = isEnLocale();
   ctx.textAlign = 'center';
   ctx.fillStyle = '#efd08a';
   ctx.font = '700 56px "Instrument Serif", Georgia, serif';
-  ctx.fillText('PASPOR', w * 0.5, 168);
+  ctx.fillText(isEn ? 'PASSPORT' : 'PASPOR', w * 0.5, 168);
 
   ctx.fillStyle = '#c9a65d';
   ctx.font = '700 22px "DM Sans", sans-serif';
@@ -587,8 +627,8 @@ function paintPassportCover(ctx, w, h, theme) {
 
   ctx.fillStyle = '#faf0d6';
   const focusTitle = theme.mode === 'country' && theme.countryName
-    ? theme.countryName.toUpperCase()
-    : (theme.explorerName || 'PENJELAJAH ASIA').toUpperCase();
+    ? trDesk(theme.countryName).toUpperCase()
+    : (theme.explorerName || (isEn ? 'ASIA EXPLORER' : 'PENJELAJAH ASIA')).toUpperCase();
   drawFittedText(ctx, focusTitle, {
     x: w * 0.5, y: 604, maxWidth: w - 130, baseSize: 36, fontFamily: '"DM Sans", sans-serif', weight: '700',
   });
@@ -596,13 +636,15 @@ function paintPassportCover(ctx, w, h, theme) {
   ctx.fillStyle = '#d7b56b';
   ctx.font = '600 21px "DM Sans", sans-serif';
   const badgeLine = theme.mode === 'country' && theme.countryId
-    ? `${theme.countryId} · ${theme.isStamped ? 'CAP RESMI TERCATAT' : 'SIAP DICAP DI MEJA'}`
-    : `${theme.totalStamps || 0} CAP · ${theme.visitedCount || 0}/48 NEGARA`;
+    ? `${theme.countryId} · ${theme.isStamped ? (isEn ? 'OFFICIAL STAMP RECORDED' : 'CAP RESMI TERCATAT') : (isEn ? 'READY TO STAMP ON DESK' : 'SIAP DICAP DI MEJA')}`
+    : (isEn
+      ? `${theme.totalStamps || 0} STAMPS · ${theme.visitedCount || 0}/48 COUNTRIES`
+      : `${theme.totalStamps || 0} CAP · ${theme.visitedCount || 0}/48 NEGARA`);
   ctx.fillText(badgeLine, w * 0.5, 646);
 
   ctx.fillStyle = 'rgba(239, 208, 138, 0.72)';
   ctx.font = '700 18px "DM Sans", sans-serif';
-  ctx.fillText('CATAT JEJAKMU · 48 NEGARA', w * 0.5, h - 72);
+  ctx.fillText(isEn ? 'RECORD YOUR TRAIL · 48 COUNTRIES' : 'CATAT JEJAKMU · 48 NEGARA', w * 0.5, h - 72);
 
   if (theme.isStamped) {
     ctx.save();
@@ -621,7 +663,7 @@ function paintPassportCover(ctx, w, h, theme) {
     ctx.stroke();
     ctx.fillStyle = '#ffd98a';
     ctx.font = '800 17px "DM Sans", sans-serif';
-    ctx.fillText('TERCAP', 0, -4);
+    ctx.fillText(isEn ? 'STAMPED' : 'TERCAP', 0, -4);
     ctx.font = '700 21px "DM Sans", sans-serif';
     ctx.fillText(theme.countryId || 'ASIA', 0, 20);
     ctx.restore();
@@ -640,6 +682,7 @@ function computeThemeKey(theme, geoLoaded) {
   const rows = Array.isArray(theme.regionRows) ? theme.regionRows.map(r => `${r.done}/${r.total}`).join(',') : '';
   const phrases = Array.isArray(theme.phrases) ? theme.phrases.map(p => `${p.countryName}|${p.script}|${p.reading}`).join(';') : '';
   return [
+    getLocale(),
     geoLoaded ? 'g1' : 'g0',
     theme.mode || '',
     theme.countryId || '',
@@ -702,6 +745,7 @@ export function createDynamicDeskTextures(three, renderer, model, onRepaint = nu
   function paintCachedMapSheet(ctx, w, h, theme) {
     if (theme.mode === 'country' && theme.countryId) {
       const cKey = [
+        getLocale(),
         geoLoaded ? 'g1' : 'g0',
         theme.countryId,
         theme.countryName || '',
@@ -729,6 +773,7 @@ export function createDynamicDeskTextures(three, renderer, model, onRepaint = nu
       return;
     }
     const key = [
+      getLocale(),
       geoLoaded ? 'g1' : 'g0',
       theme.visitedCount || 0,
       theme.conqueredCount || 0,
@@ -784,10 +829,19 @@ export function createDynamicDeskTextures(three, renderer, model, onRepaint = nu
     }
   });
 
+  const unsubLocale = onLocaleChange(() => {
+    if (disposed || !lastTheme) return;
+    asiaMapCacheKey = '';
+    countryMapCache.clear();
+    applyTheme(lastTheme, { force: true });
+    onRepaint?.();
+  });
+
   return {
     applyTheme,
     dispose() {
       disposed = true;
+      unsubLocale();
       asiaMapCacheCanvas = null;
       asiaMapCacheKey = '';
       countryMapCache.clear();

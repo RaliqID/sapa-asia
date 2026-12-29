@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "TUR",
+  "summary": "From Galata Tower and the Bosphorus ferry, the domes of Hagia Sophia and the Sultan Ahmed Mosque frame Istanbul's historic peninsula. Wander through Kapalıçarşı and greet locals with Merhaba.",
+  "identity": {
+    "capital": {
+      "value": "Ankara",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Turkish Lira",
+      "code": "TRY",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Turkish language",
+        "code": "tr",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 34.508268,
+      "lat": 39.345388,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Sultanahmet, Istanbul",
+    "coordinates": [
+      28.983333,
+      41.008333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/0356/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Ankara",
+      "sourceId": "s1",
+      "sourceName": "Panduan Hidup di Türkiye (goc.gov.tr)",
+      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17",
+      "sourceQuote": "Capital city of Türkiye: Ankara."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Turkish",
+      "sourceId": "s1",
+      "sourceName": "Panduan Hidup di Türkiye (goc.gov.tr)",
+      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17",
+      "sourceQuote": "Official language: Turkish."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Turkish Lira (TRY)",
+      "sourceId": "s1",
+      "sourceName": "Panduan Hidup di Türkiye (goc.gov.tr)",
+      "sourceUrl": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17",
+      "sourceQuote": "Currency: Turkish Lira (TRY)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World heritage",
+      "value": "Historic Areas of Istanbul (Sultanahmet & the Old Peninsula), UNESCO 1985",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/356",
+      "sourceQuote": "Historic Areas of Istanbul were inscribed on the World Heritage List in 1985."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "85.88 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/tr",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 85,878,556 total population for Turkiye."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "769,630 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/tr",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 769,630 sq. km land area for Turkiye."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Istanbul from across the water",
+      "body": "Although Turkey's administrative capital is Ankara on the Anatolian plateau, Istanbul remains a bridge of historical encounter between the continents of Asia and Europe separated by the Bosphorus Strait. The best way to read the layout of its historic peninsula is to look from the stone balcony of Galata Tower on the northern side of the Golden Horn, or from the deck of a city ferry crossing the Kadıköy route.\n\nFrom across the water, the tiered silhouette of the giant sixth-century dome of Hagia Sophia, the six slender minarets of the 17th-century Sultan Ahmed Mosque (Blue Mosque), and the Topkapı Palace complex rise in sequence above the hill. UNESCO designated the Historic Areas of Istanbul as a World Heritage Site in 1985 thanks to the rich Roman, Byzantine, and Ottoman heritage standing face to face.\n\nCrossing the Bosphorus by ferry while watching seagulls and sipping warm tea in a tulip-shaped glass offers a geographical experience spanning two continents in twenty minutes.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/356",
+      "sourceQuote": "Perched on a strategic peninsula between Europe and Asia, Istanbul preserves Roman, Byzantine, and Ottoman architectural landmarks."
+    },
+    {
+      "id": "budaya",
+      "title": "From the mosque courtyard to the covered market",
+      "body": "Stepping into the courtyard of the Sultanahmet area, visitors see firsthand how monumental architectural sites remain alive in the daily life of Istanbul's residents. The Sultan Ahmed Mosque, lined with more than twenty thousand blue-and-white Iznik ceramic tiles, is still actively used as a place of prayer five times a day. Non-worshipping visitors are warmly welcomed outside prayer times by wearing modest clothing, removing their shoes, and maintaining the quietness of the space.\n\nFrom Sultanahmet Square, a ten-minute uphill walk takes visitors through a stone gate to Kapalıçarşı (Grand Bazaar)—one of the oldest and largest covered markets in the world, begun in the 15th century. Beneath its painted vaulted ceilings, more than sixty passages connect thousands of shops selling jewelry, Iznik ceramics, mosaic lamps, carpets, and tea stalls.\n\nThe transition from the shade of the mosque courtyard to the friendly bustle of the bazaar's passages reflects the balance between spiritual and commercial culture in Turkish society.",
+      "sourceId": "s3",
+      "sourceName": "Go Türkiye",
+      "sourceUrl": "https://goturkiye.com/routes/2-day-itinerary-istanbul-historic-peninsula",
+      "sourceQuote": "Sultanahmet links active Ottoman worship at the Blue Mosque with centuries-old commerce along the vaulted alleys of the Grand Bazaar (Kapalıçarşı)."
+    },
+    {
+      "id": "frasa",
+      "title": "Greet before asking",
+      "body": "Modern Turkish is written in a phonetic Latin alphabet—each letter is pronounced consistently as written on signs—making it very friendly for Indonesian speakers to learn. The official Cambridge English–Turkish dictionary lists “Merhaba” as the most polite and warm standard greeting throughout Turkey, whether entering a ceramic shop in Kapalıçarşı or asking for the ferry pier.\n\nOn cool mornings, residents also commonly greet with “Günaydın” (good morning). After the ferry attendant helps show the route to Kadıköy or a vendor serves warm black tea in a tulip-shaped glass (çay), say thank you with “Teşekkür ederim” (thank you) or the short form “Teşekkürler”.\n\nWhen seeking attention before asking for directions or the price of souvenirs in the bazaar, begin with “Affedersiniz” (excuse me or sorry) then continue with “Bu ne kadar?” (how much is this?). Simple Turkish greetings immediately thaw the friendliness of Istanbul's residents.",
+      "sourceId": "s4",
+      "sourceName": "Cambridge Dictionary",
+      "sourceUrl": "https://dictionary.cambridge.org/us/dictionary/english-turkish/hello",
+      "sourceQuote": "Merhaba is the universal polite Turkish greeting meaning Hello.",
+      "phrase": {
+        "script": "Merhaba",
+        "reading": "Merhaba",
+        "meaning": "Hello",
+        "useWhen": "To greet vendors, ferry staff, or residents before asking in Turkey.",
+        "lang": "tr",
+        "readingLang": "tr-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/TUR/feri-kadikoy.webp",
+      "alt": "Şehir Hatları ferry on the Kadıköy route crossing the Bosphorus",
+      "caption": "Kadıköy route ferry on the Bosphorus, Istanbul",
+      "author": "Tarik Kaan Muslu",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sehir_Hatlari_ferry_Kadikoy_on_the_Bosphorus,_Istanbul_-_Tarik_Kaan_Muslu.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 640,
+      "modification": "Resized and converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/TUR/istanbul-galata.webp",
+      "alt": "Domes of Hagia Sophia and the Sultan Ahmed Mosque seen from Galata Tower",
+      "caption": "Silhouette of Istanbul's historic peninsula from Galata Tower",
+      "author": "© José Luiz Bernardes Ribeiro",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Hagia_Sophia_and_the_Blue_Mosque_from_the_Galata_Tower_(1).jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 960,
+      "height": 640,
+      "modification": "Resized and converted to WebP",
+      "chapter": "tempat",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/TUR/masjid-sultan-ahmed.webp",
+      "alt": "Courtyard of the Sultan Ahmed Mosque surrounded by vaulted arcades",
+      "caption": "Courtyard of the Sultan Ahmed Mosque, Sultanahmet",
+      "author": "Edal Anton Lefterov",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SultanAhmetMosqueCourtyard.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 768,
+      "modification": "Resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/TUR/kapali-carsi.webp",
+      "alt": "Entrance gate of Kapalıçarşı in Istanbul",
+      "caption": "Entrance to the Grand Bazaar, Istanbul",
+      "author": "Pamukova Haber",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kapal%C4%B1_%C3%87ar%C5%9F%C4%B1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 640,
+      "modification": "Resized and converted to WebP",
+      "chapter": "frasa",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "GEO",
+      "sourceId": "sun"
+    },
+    {
+      "id": "SYR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "CYP",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Presidency of Migration Management Türkiye — Living Guide",
+      "url": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Yasam-Rehberi/2023/2_ENG_Turkiyede-Yasam-Rehberi-.pdf#page=17",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Historic Areas of Istanbul",
+      "url": "https://whc.unesco.org/en/list/356",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Go Türkiye — Istanbul Historic Peninsula Itinerary",
+      "url": "https://goturkiye.com/routes/2-day-itinerary-istanbul-historic-peninsula",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Cambridge Dictionary — English-Turkish Hello",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english-turkish/hello",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Turkish Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Turkish_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Türkiye",
+      "url": "https://data.un.org/legacy/en/iso/tr.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/tr",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

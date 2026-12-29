@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "IRN",
+  "summary": "The stone terrace of Persepolis and the Apadana relief staircase record ancient Persian royal ceremonies. Get to know the haft-sin table of Nowruz celebrations and friendly greetings in Persian.",
+  "identity": {
+    "capital": {
+      "value": "Teheran",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Iranian rial",
+      "code": "IRR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Persian (Farsi)",
+        "code": "fa",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 54.931495,
+      "lat": 32.166225,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Persepolis",
+    "coordinates": [
+      52.89028,
+      29.93444
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/114/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Tehran",
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=143",
+      "sourceQuote": "Iran capital city: Tehran."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Persian (Farsi)",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Country Information",
+      "sourceUrl": "https://media.unesco.org/sites/default/files/webform/r2e002/1682115803c420149d27837b1a5aebdb50cdcc67.pdf#page=12",
+      "sourceQuote": "The official language of Iran is Persian (Farsi)."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Iranian rial (IRR)",
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=143",
+      "sourceQuote": "Currency: Iranian Rial (IRR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Persepolis, inscribed by UNESCO in 1979",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/114",
+      "sourceQuote": "Persepolis was inscribed on the UNESCO World Heritage List in 1979."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "92.42 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ir",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 92,417,681 total population for Iran, Islamic Rep.."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "1,622,500 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ir",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 1,622,500 sq. km land area for Iran, Islamic Rep.."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Ceremonies carved at Apadana",
+      "body": "About sixty kilometers northeast of Shiraz, the giant limestone terrace of Persepolis—known in Iran as Takht-e Jamshid—stands against the slope of Mount Rahmat. Darius I began building this complex in 518 BCE as the ceremonial capital of the Achaemenid Empire, and it was continued by Xerxes I and Artaxerxes I until it included the Gate of All Nations, the Palace of a Hundred Columns, and the Apadana Hall.\n\nOn the eastern staircase of the Apadana Hall, stone relief carvings show a long procession of delegates from twenty-three regions of the empire coming with distinctive local offerings while hand in hand with palace guards. Every detail of beards, robes, chariots, and carved animals remains sharply legible today.\n\nIn 1979, UNESCO designated Persepolis a World Heritage Site. Seeing the silhouette of the tall stone columns toward sunset reveals the scale of ancient Persian architecture in tangible form.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/114",
+      "sourceQuote": "Founded by Darius I in 518 BC, Persepolis was the ceremonial capital of the Achaemenid Empire centered on the Apadana palace terrace."
+    },
+    {
+      "id": "budaya",
+      "title": "Seven elements on the haft-sin table",
+      "body": "Every spring equinox around March 21, Iranians celebrate Nowruz—a new year handed down for more than three thousand years and recognized by UNESCO as Intangible Cultural Heritage. Household preparations reach their peak with the arrangement of a symbolic table called haft-sin.\n\nThe name haft-sin literally means “seven sin,” referring to seven natural items that in Persian all begin with the letter sin (س). Among them are sabzeh (green wheat sprouts symbolizing renewal), samanu (sweet wheat pudding symbolizing prosperity), sib (apple symbolizing health), sir (garlic symbolizing medicine), senjed (wild olive fruit symbolizing love), somaq (sumac spice symbolizing dawn), and serkeh (vinegar symbolizing patience).\n\nIranian families often complete the haft-sin table with a mirror, candles, decorated eggs, and a book of poetry by the classical poet Hafez to be read together at the turn of the year.",
+      "sourceId": "s4",
+      "sourceName": "Inventaris Warisan Budaya Takbenda Iran, UNESCO",
+      "sourceUrl": "https://ich.unesco.org/doc/src/30758.pdf#page=6",
+      "sourceQuote": "For Nowruz, Iranian families arrange the haft-sin table featuring seven symbolic items starting with the Persian letter sin."
+    },
+    {
+      "id": "frasa",
+      "title": "First greetings in Persian",
+      "body": "Persian (Farsi) is the official language of Iran, written right to left in the Persian script and possessing a refined tradition of verbal courtesy called taarof. The open textbook Basic Persian from Michigan State University Libraries places the word “Salam” (سلام) as the first flexible and polite greeting for opening a conversation anywhere.\n\nSay “Salam” to a guard at Persepolis, a spice merchant in the Shiraz bazaar, or a host before asking a question or ordering tea. If you want to greet someone in the morning, add “Sobh bekheyr” (صبح بخیر, good morning). To express warm thanks, Iranians in everyday life use “Mamnun” (ممنون) or “Kheyli mamnun” (thank you very much).\n\nIf you are about to interrupt or ask the way to a museum, begin with “Bebakhshid” (ببخشید, excuse me/sorry). A single “Salam” with a sincere smile immediately breaks the ice in Iran.",
+      "sourceId": "s5",
+      "sourceName": "Basic Persian, Michigan State University Libraries",
+      "sourceUrl": "https://openbooks.lib.msu.edu/persian/open/download?type=pdf#page=56",
+      "sourceQuote": "سلام (Salam) is the universal polite greeting meaning Hello in Persian.",
+      "phrase": {
+        "script": "سلام",
+        "reading": "Salam",
+        "meaning": "Hello",
+        "useWhen": "Opens a polite conversation anytime in Iran.",
+        "lang": "fa",
+        "readingLang": "fa-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/IRN/irn-sunset.webp",
+      "author": "Bockomet",
+      "license": "CC BY-SA 4.0",
+      "caption": "Persepolis at sunset",
+      "alt": "Silhouette of the Persepolis gate and stone columns against an orange sky",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Persepolis_sunset.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 641,
+      "modification": "Derived file converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/IRN/irn-apadana.webp",
+      "author": "Carole Raddato",
+      "license": "CC BY-SA 2.0",
+      "caption": "Eastern staircase of the Apadana, Persepolis",
+      "alt": "Staircase and relief walls under a roofed shelter on the eastern side of the Apadana",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_monumental_eastern_stairway_of_the_Apadana_adorned_with_registers_of_relief_sculpture_(32836019247).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 636,
+      "modification": "Derived file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/IRN/irn-haft.webp",
+      "author": "Z.sadeghi7",
+      "license": "CC BY-SA 4.0",
+      "caption": "Haft-sin arrangement in Iran, 2019",
+      "alt": "Green sprouts, candles, and an open book arranged on a cloth with a carpet in the background",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haft_Sin_on_the_occasion_of_Eid_in_Iran.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 1600,
+      "modification": "Derived file resized and converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/IRN/irn-pillars.webp",
+      "author": "Giorgio Montersino",
+      "license": "CC BY-SA 2.0",
+      "caption": "The columns of Persepolis",
+      "alt": "Three stone columns standing on the Persepolis terrace with hills behind them",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Columns_in_Persepolis.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Derived file converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "TUR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRQ",
+      "sourceId": "sun"
+    },
+    {
+      "id": "TKM",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UN World Statistics Pocketbook 2025 — Iran",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=143",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Country Information — Islamic Republic of Iran",
+      "url": "https://media.unesco.org/sites/default/files/webform/r2e002/1682115803c420149d27837b1a5aebdb50cdcc67.pdf#page=12",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Persepolis",
+      "url": "https://whc.unesco.org/en/list/114",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Intangible Cultural Heritage — Nowruz & Haft-Sin",
+      "url": "https://ich.unesco.org/doc/src/30758.pdf#page=6",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Michigan State University Libraries — Basic Persian",
+      "url": "https://openbooks.lib.msu.edu/persian/open/download?type=pdf#page=56",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Persian Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Persian_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/ir",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

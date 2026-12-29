@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "IND",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Central Hindi Directorate — Hindi Certificate Course",
+      "url": "https://chdpublication.education.gov.in/ebook/syllabus/Hindi_Certificate_Course-2019/lesson/Hindi%20Certificate%20Course%20Lessons-05-08.pdf#page=5",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Taj Mahal",
+      "url": "https://whc.unesco.org/en/list/252/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Ministry of Culture India — Akshara Craft Catalogue",
+      "url": "https://www.indiaculture.gov.in/sites/default/files/pdf/Sustain_The_Craft_Idiom_16012024.pdf#page=68",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "District Administration Agra — Mehtab Bagh",
+      "url": "https://agra.nic.in/tourist-place/mehtab-bagh/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Wikivoyage — Hindi Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Hindi_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Reserve Bank of India — Currency FAQs",
+      "url": "https://www.rbi.org.in/scripts/FAQView.aspx?Id=136",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "IND-hi-01",
+      "script": "नमस्ते",
+      "reading": "Namaste",
+      "meaning": "Hello or farewell greeting",
+      "useWhen": "Greeting a guide, host, or saying goodbye politely at any time.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "नमस्ते (Namaste) = Polite greeting and farewell."
+    },
+    {
+      "id": "IND-hi-02",
+      "script": "सुप्रभात",
+      "reading": "Suprabhat",
+      "meaning": "Good morning",
+      "useWhen": "Greeting formally in the morning.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d5",
+      "sourceQuote": "सुप्रभात (Suprabhat) = Good morning."
+    },
+    {
+      "id": "IND-hi-03",
+      "script": "धन्यवाद",
+      "reading": "Dhanyavaad",
+      "meaning": "Thank you",
+      "useWhen": "Thanking someone after receiving help or an explanation.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "धन्यवाद (Dhanyavaad) = Thank you."
+    },
+    {
+      "id": "IND-hi-04",
+      "script": "माफ़ कीजिए",
+      "reading": "Maaf kijiye",
+      "meaning": "Excuse me or please forgive me",
+      "useWhen": "Asking for attention in a crowded place or apologizing politely.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d5",
+      "sourceQuote": "माफ़ कीजिए (Maaf kijiye) = Excuse me / Sorry."
+    },
+    {
+      "id": "IND-hi-05",
+      "script": "मेहताब बाग़ कहाँ है?",
+      "reading": "Mehtab Bagh kahan hai?",
+      "meaning": "Where is Mehtab Bagh?",
+      "useWhen": "Asking for directions to a destination in Agra or another city.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d5",
+      "sourceQuote": "कहाँ है? (Kahan hai?) = Where is it?"
+    },
+    {
+      "id": "IND-hi-06",
+      "script": "यह कितने का है?",
+      "reading": "Yeh kitne ka hai?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of marble crafts, fabric, or food at the market.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d5",
+      "sourceQuote": "यह कितने का है? = How much is this?"
+    },
+    {
+      "id": "IND-hi-07",
+      "script": "कृपया मदद कीजिए!",
+      "reading": "Kripaya madad kijiye!",
+      "meaning": "Please help me!",
+      "useWhen": "Requesting immediate help in an emergency.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d5",
+      "sourceQuote": "कृपया मदद कीजिए = Please help me."
+    },
+    {
+      "id": "IND-hi-08",
+      "script": "फिर मिलेंगे",
+      "reading": "Phir milenge",
+      "meaning": "See you again",
+      "useWhen": "Saying a warm goodbye to new friends or local artisans.",
+      "lang": "hi",
+      "readingLang": "hi-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d5",
+      "sourceQuote": "फिर मिलेंगे (Phir milenge) = We will meet again."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "IND-etq-01",
+      "situation": "Entering the marble courtyard of the Taj Mahal, a temple, or a mosque",
+      "do": "Remove footwear or wear special shoe covers in marble courtyards and dress modestly.",
+      "dont": "Stepping on sacred marble floors with street shoes or making noise in the tomb chamber.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Shoe covers or barefoot entry and quiet respect are required on the marble mausoleum platform."
+    },
+    {
+      "id": "IND-etq-02",
+      "situation": "Greeting a host, guide, or elder",
+      "do": "Press both palms together in front of the chest while nodding slightly and saying “Namaste”.",
+      "dont": "Touching another person's head or pointing at statues or people with your foot.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Namaste with palms pressed together is a respectful greeting avoiding unnecessary contact."
+    },
+    {
+      "id": "IND-etq-03",
+      "situation": "Eating and handing over items or money",
+      "do": "Use the right hand when eating and when handing money to a seller.",
+      "dont": "Using the left hand to eat with others or hand over an object directly.",
+      "category": "meja-makan",
+      "sourceId": "d5",
+      "sourceQuote": "Eat and pass items or money using the right hand."
+    },
+    {
+      "id": "IND-etq-04",
+      "situation": "Bargaining at a market or craft workshop",
+      "do": "Bargain politely and with a smile if there is no fixed price label, and respect the artisans' handiwork.",
+      "dont": "Bargaining too low with a tone that belittles handcrafted work.",
+      "category": "uang-tawar",
+      "sourceId": "d3",
+      "sourceQuote": "Respect the manual skill of Agra marble craftspeople and bargain politely where customary."
+    },
+    {
+      "id": "IND-etq-05",
+      "situation": "Visiting a family home in India",
+      "do": "Remove your footwear on the entrance veranda and enjoy the masala chai spiced tea offered.",
+      "dont": "Walking straight in wearing shoes without asking about the host's customs.",
+      "category": "tamu",
+      "sourceId": "d5",
+      "sourceQuote": "Remove footwear at the doorstep when visiting Indian homes."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Taj Mahal",
+      "script": "ताजमहल",
+      "reading": "Taj Ma-hal",
+      "meaning": "17th-century Mughal white marble mausoleum on the banks of the Yamuna River, Agra",
+      "note": "Designated by UNESCO as a World Heritage Site since 1983.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Mehtab Bagh",
+      "script": "मेहताब बाग़",
+      "reading": "Meh-tab Bagh",
+      "meaning": "Moonlight Garden across the Yamuna River aligned with the Taj Mahal's axis",
+      "note": "Offers a view of the complete landscape without excessive crowds.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Sungai Yamuna",
+      "script": "यमुना नदी",
+      "reading": "Ya-mu-na",
+      "meaning": "Major river in northern India separating the Taj Mahal and Mehtab Bagh",
+      "note": "Played a vital role in Mughal-era riverside garden design.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Charbagh",
+      "script": "चारबाग़",
+      "reading": "Char-bagh",
+      "meaning": "Classic Mughal garden layout with four quadrants intersected by water channels",
+      "note": "Serves as the main sightline from the red gate to the Taj Mahal dome.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Parchinkari",
+      "script": "पर्चिनकारी",
+      "reading": "Par-chin-ka-ri",
+      "meaning": "The art of inlaying semi-precious stones into marble surfaces, characteristic of Agra",
+      "note": "Forms enduring floral motifs and calligraphy on the Taj Mahal panels.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Marmer Makrana",
+      "script": "मकराना संगमरमर",
+      "reading": "Ma-kra-na",
+      "meaning": "Translucent white marble from Rajasthan, the main material of the Taj Mahal",
+      "note": "Its color appears to change subtly with the morning and evening light.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Benteng Agra",
+      "script": "आगरा का क़िला",
+      "reading": "Ben-teng A-gra",
+      "meaning": "Mughal red sandstone palace complex near the Taj Mahal",
+      "note": "Features the iconic Amar Singh Gate.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Rupee India",
+      "script": "भारतीय रुपया",
+      "reading": "Ru-pee",
+      "meaning": "Official currency of the Republic of India, code INR",
+      "note": "Issued by the Reserve Bank of India.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Devanagari",
+      "script": "देवनागरी",
+      "reading": "De-va-na-ga-ri",
+      "meaning": "Script system with a top line used to write Hindi",
+      "note": "Each word is connected by a horizontal shirorekha line.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Namaste",
+      "script": "नमस्ते",
+      "reading": "Na-mas-te",
+      "meaning": "Polite Hindi greeting for both hello and goodbye",
+      "note": "Accompanied by pressing both palms together in front of the chest.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Dhanyavaad",
+      "script": "धन्यवाद",
+      "reading": "Dhan-ya-vaad",
+      "meaning": "Formal expression of thanks in Hindi",
+      "note": "Shukriya is also commonly used in everyday conversation.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Masala chai",
+      "script": "मसाला चाय",
+      "reading": "Ma-sa-la chai",
+      "meaning": "Boiled milk tea scented with cardamom, ginger, and cinnamon",
+      "note": "A warm welcoming drink familiar throughout India.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "IND.listen.01",
+        "script": "नमस्ते",
+        "reading": "Namaste",
+        "meaning": "Hello or farewell greeting",
+        "lang": "hi",
+        "prompt": "Which expression is for “Hello or farewell greeting” (Greeting a guide, host, or saying goodbye politely at any time)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "नमस्ते",
+            "reading": "Namaste"
+          },
+          {
+            "id": "b",
+            "text": "सुप्रभात",
+            "reading": "Suprabhat"
+          },
+          {
+            "id": "c",
+            "text": "धन्यवाद",
+            "reading": "Dhanyavaad"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Namaste” means “Hello or farewell greeting” and is used when greeting a guide, host, or saying goodbye politely at any time.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IND.listen.02",
+        "script": "सुप्रभात",
+        "reading": "Suprabhat",
+        "meaning": "Good morning",
+        "lang": "hi",
+        "prompt": "Which expression is for “Good morning” (Greeting formally in the morning)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "धन्यवाद",
+            "reading": "Dhanyavaad"
+          },
+          {
+            "id": "c",
+            "text": "माफ़ कीजिए",
+            "reading": "Maaf kijiye"
+          },
+          {
+            "id": "a",
+            "text": "सुप्रभात",
+            "reading": "Suprabhat"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Suprabhat” means “Good morning” and is used when greeting formally in the morning.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "IND.listen.03",
+        "script": "धन्यवाद",
+        "reading": "Dhanyavaad",
+        "meaning": "Thank you",
+        "lang": "hi",
+        "prompt": "Which expression is for “Thank you” (Thanking someone after being helped or receiving an explanation)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "मेहताब बाग़ कहाँ है?",
+            "reading": "Mehtab Bagh kahan hai?"
+          },
+          {
+            "id": "a",
+            "text": "धन्यवाद",
+            "reading": "Dhanyavaad"
+          },
+          {
+            "id": "b",
+            "text": "माफ़ कीजिए",
+            "reading": "Maaf kijiye"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Dhanyavaad” means “Thank you” and is used when thanking someone after being helped or receiving an explanation.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IND.listen.04",
+        "script": "माफ़ कीजिए",
+        "reading": "Maaf kijiye",
+        "meaning": "Excuse me or please forgive me",
+        "lang": "hi",
+        "prompt": "Which expression is for “Excuse me or please forgive me” (Asking for attention in a crowded place or apologizing politely)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "माफ़ कीजिए",
+            "reading": "Maaf kijiye"
+          },
+          {
+            "id": "b",
+            "text": "मेहताब बाग़ कहाँ है?",
+            "reading": "Mehtab Bagh kahan hai?"
+          },
+          {
+            "id": "c",
+            "text": "यह कितने का है?",
+            "reading": "Yeh kitne ka hai?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Maaf kijiye” means “Excuse me or please forgive me” and is used when asking for attention in a crowded place or apologizing politely.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "IND.listen.05",
+        "script": "मेहताब बाग़ कहाँ है?",
+        "reading": "Mehtab Bagh kahan hai?",
+        "meaning": "Where is Mehtab Bagh?",
+        "lang": "hi",
+        "prompt": "Which expression is for “Where is Mehtab Bagh?” (Asking for directions to a destination in Agra or another city)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "यह कितने का है?",
+            "reading": "Yeh kitne ka hai?"
+          },
+          {
+            "id": "c",
+            "text": "कृपया मदद कीजिए!",
+            "reading": "Kripaya madad kijiye!"
+          },
+          {
+            "id": "a",
+            "text": "मेहताब बाग़ कहाँ है?",
+            "reading": "Mehtab Bagh kahan hai?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Mehtab Bagh kahan hai?” means “Where is Mehtab Bagh?” and is used when asking for directions to a destination in Agra or another city.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "IND.listen.06",
+        "script": "यह कितने का है?",
+        "reading": "Yeh kitne ka hai?",
+        "meaning": "How much is this?",
+        "lang": "hi",
+        "prompt": "Which expression is for “How much is this?” (Asking the price of marble crafts, fabric, or food at the market)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "फिर मिलेंगे",
+            "reading": "Phir milenge"
+          },
+          {
+            "id": "a",
+            "text": "यह कितने का है?",
+            "reading": "Yeh kitne ka hai?"
+          },
+          {
+            "id": "b",
+            "text": "कृपया मदद कीजिए!",
+            "reading": "Kripaya madad kijiye!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Yeh kitne ka hai?” means “How much is this?” and is used when asking the price of marble crafts, fabric, or food at the market.",
+        "sourceId": "d5"
+      }
+    ],
+    "build": [
+      {
+        "id": "IND.build.01",
+        "meaning": "Excuse me, where is Mehtab Bagh?",
+        "speakText": "माफ़ कीजिए, मेहताब बाग़ कहाँ है?",
+        "speakLang": "hi-IN",
+        "answerOrder": [
+          "माफ़ कीजिए,",
+          "मेहताब बाग़",
+          "कहाँ है?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "कहाँ है?",
+            "gloss": "where?"
+          },
+          {
+            "id": "t2",
+            "text": "माफ़ कीजिए,",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "मेहताब बाग़",
+            "gloss": "Mehtab Bagh"
+          }
+        ]
+      },
+      {
+        "id": "IND.build.02",
+        "meaning": "How much is this?",
+        "speakText": "यह कितने का है?",
+        "speakLang": "hi-IN",
+        "answerOrder": [
+          "यह",
+          "कितने का",
+          "है?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "है?",
+            "gloss": "is?"
+          },
+          {
+            "id": "t2",
+            "text": "यह",
+            "gloss": "this"
+          },
+          {
+            "id": "t3",
+            "text": "कितने का",
+            "gloss": "how much does it cost"
+          }
+        ]
+      },
+      {
+        "id": "IND.build.03",
+        "meaning": "Hello, thank you very much",
+        "speakText": "नमस्ते, बहुत धन्यवाद",
+        "speakLang": "hi-IN",
+        "answerOrder": [
+          "नमस्ते,",
+          "बहुत",
+          "धन्यवाद"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "धन्यवाद",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t2",
+            "text": "नमस्ते,",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "बहुत",
+            "gloss": "a lot"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "IND.dlg.01",
+        "setting": "Parchinkari Marble Inlay Workshop, Agra",
+        "npcName": "Agra Marble Artisans",
+        "lead": "Greet the Agra marble artisans, learn the parchinkari technique, and ask the price of a small box.",
+        "turns": [
+          {
+            "npcLine": "Namaste! Welcome to our family marble inlay workshop in Agra.",
+            "hint": "Respond to the Hindi greeting with the appropriate hand gesture.",
+            "choices": [
+              {
+                "label": "Bring your palms together at your chest and say “Namaste! The floral motifs are very delicate.”",
+                "correct": true,
+                "npcReply": "Dhanyavaad! This is the parchinkari technique using carnelian, jasper, and malachite."
+              },
+              {
+                "label": "Photographing the artisans directly without greeting them.",
+                "correct": false,
+                "npcReply": "Greet them first with “Namaste” and ask permission before taking photos."
+              }
+            ]
+          },
+          {
+            "npcLine": "This small marble stone box required five days of stone cutting by hand.",
+            "hint": "Ask the price in Hindi.",
+            "choices": [
+              {
+                "label": "“Maaf kijiye, yeh kitne ka hai?”",
+                "correct": true,
+                "npcReply": "One thousand two hundred Indian rupees for one box inlaid with genuine stone."
+              },
+              {
+                "label": "“Mehtab Bagh kahan hai?”",
+                "correct": false,
+                "npcReply": "Use “Yeh kitne ka hai?” to ask the price of an item."
+              }
+            ]
+          },
+          {
+            "npcLine": "Thank you for supporting Agra artisans!",
+            "hint": "Pay with your right hand, say thank you, and take your leave.",
+            "choices": [
+              {
+                "label": "Hand over the money with your right hand and say “Dhanyavaad! Namaste!”",
+                "correct": true,
+                "npcReply": "Phir milenge! Enjoy the sunset at Mehtab Bagh."
+              },
+              {
+                "label": "Hand over the money with your left hand without a greeting.",
+                "correct": false,
+                "npcReply": "Use your right hand and close with “Dhanyavaad” or “Namaste”."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "IND.dlg.02",
+        "setting": "Taj Mahal Red Sandstone Gate, Agra",
+        "npcName": "Agra Site Guide",
+        "lead": "Follow the etiquette of the Taj Mahal marble terrace and ask for directions to Mehtab Bagh.",
+        "turns": [
+          {
+            "npcLine": "Suprabhat! Kita akan naik ke teras marmer putih Taj Mahal.",
+            "hint": "Remember footwear etiquette on the marble terrace.",
+            "choices": [
+              {
+                "label": "“Suprabhat! Namaste!” then put on the shoe covers provided by the staff.",
+                "correct": true,
+                "npcReply": "Very good, that keeps the shine of the Makrana marble clean."
+              },
+              {
+                "label": "Stepping onto the marble terrace in dusty shoes without covers.",
+                "correct": false,
+                "npcReply": "Visitors must remove their shoes or wear shoe covers on the marble terrace."
+              }
+            ]
+          },
+          {
+            "npcLine": "Later in the afternoon, the most peaceful view is in the park across the Yamuna River.",
+            "hint": "Ask for the location of the garden in Hindi.",
+            "choices": [
+              {
+                "label": "“Maaf kijiye, Mehtab Bagh kahan hai?”",
+                "correct": true,
+                "npcReply": "On the left bank of the Yamuna River, straight in line with the central axis of the Taj Mahal."
+              },
+              {
+                "label": "“Kripaya madad kijiye!”",
+                "correct": false,
+                "npcReply": "Use “Mehtab Bagh kahan hai?” to ask where the garden is."
+              }
+            ]
+          },
+          {
+            "npcLine": "Hopefully the sunset silhouette photo from across the river will be memorable!",
+            "hint": "Say thank you and goodbye.",
+            "choices": [
+              {
+                "label": "“Dhanyavaad! Phir milenge!”",
+                "correct": true,
+                "npcReply": "Namaste!"
+              },
+              {
+                "label": "“Maaf kijiye!”",
+                "correct": false,
+                "npcReply": "Use “Dhanyavaad” and “Phir milenge” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Agra Red Sandstone Gate",
+        "Taj Mahal Marble Terrace",
+        "Parchinkari Workshop",
+        "Mehtab Bagh Garden"
+      ],
+      "steps": [
+        {
+          "id": "IND.route.01",
+          "prompt": "Checkpoint 1 · You cross the Yamuna River to see the Taj Mahal from the other side. What is the name of the garden aligned with the building's axis?",
+          "choices": [
+            {
+              "label": "Mehtab Bagh (Moonlight Garden).",
+              "correct": true,
+              "reply": "Correct! The garden's axis is designed to align perfectly with the Taj Mahal's dome."
+            },
+            {
+              "label": "Shalamar Garden.",
+              "correct": false,
+              "reply": "The garden across the Yamuna River in Agra is called Mehtab Bagh."
+            }
+          ]
+        },
+        {
+          "id": "IND.route.02",
+          "prompt": "Checkpoint 2 · How are the red and dark floral motifs on the Taj Mahal's marble walls made?",
+          "choices": [
+            {
+              "label": "The semi-precious stone inlay technique (parchinkari) set into carved marble.",
+              "correct": true,
+              "reply": "Correct! The Akshara catalogue notes that this tradition is still carried on by Agra artisans."
+            },
+            {
+              "label": "Waterproof printed stickers.",
+              "correct": false,
+              "reply": "The motifs are made with parchinkari semi-precious stone inlay."
+            }
+          ]
+        },
+        {
+          "id": "IND.route.03",
+          "prompt": "Checkpoint 3 · Which Hindi word can be used both when greeting and when saying goodbye?",
+          "choices": [
+            {
+              "label": "“Namaste” (नमस्ते) with palms pressed together.",
+              "correct": true,
+              "reply": "Correct! This greeting is versatile and respectful."
+            },
+            {
+              "label": "“Kitne ka hai?”",
+              "correct": false,
+              "reply": "Use “Namaste” both for greeting and for saying goodbye."
+            }
+          ]
+        },
+        {
+          "id": "IND.route.04",
+          "prompt": "Checkpoint 4 · Before stepping onto the Taj Mahal marble terrace, what etiquette step is mandatory?",
+          "choices": [
+            {
+              "label": "Remove footwear or wear official shoe covers.",
+              "correct": true,
+              "reply": "Perfect! The Agra expedition is complete for the India passport."
+            },
+            {
+              "label": "Touching and scratching the decorative stone.",
+              "correct": false,
+              "reply": "Keep the marble clean with shoe covers and do not damage the stone inlay."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "आगरा",
+      "title": "India",
+      "city": "Agra & New Delhi",
+      "badge": "India · Agra"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "IND.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IND-hi-01"
+      },
+      {
+        "itemId": "IND.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IND-hi-02"
+      },
+      {
+        "itemId": "IND.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IND-hi-03"
+      },
+      {
+        "itemId": "IND.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IND-hi-04"
+      },
+      {
+        "itemId": "IND.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IND-hi-05"
+      },
+      {
+        "itemId": "IND.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IND-hi-06"
+      },
+      {
+        "itemId": "IND.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "IND-hi-07"
+      },
+      {
+        "itemId": "IND.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "IND-hi-08"
+      },
+      {
+        "itemId": "IND.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IND-hi-01"
+      },
+      {
+        "itemId": "IND.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IND-hi-02"
+      },
+      {
+        "itemId": "IND.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Taj Mahal"
+      },
+      {
+        "itemId": "IND.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Mehtab Bagh"
+      },
+      {
+        "itemId": "IND.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Sungai Yamuna"
+      },
+      {
+        "itemId": "IND.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Charbagh"
+      },
+      {
+        "itemId": "IND.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Parchinkari"
+      },
+      {
+        "itemId": "IND.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Marmer Makrana"
+      },
+      {
+        "itemId": "IND.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Benteng Agra"
+      },
+      {
+        "itemId": "IND.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rupee India"
+      },
+      {
+        "itemId": "IND.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Devanagari"
+      },
+      {
+        "itemId": "IND.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Namaste"
+      },
+      {
+        "itemId": "IND.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Dhanyavaad"
+      },
+      {
+        "itemId": "IND.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Masala chai"
+      },
+      {
+        "itemId": "IND.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Parchinkari"
+      }
+    ]
+  }
+}

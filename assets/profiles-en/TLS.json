@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 2,
+  "id": "TLS",
+  "summary": "At the tip of Tanjung Fatucama, the 27-meter-tall Cristo Rei statue gazes over Dili Bay, reached via more than 500 steps. After descending into the city, discover tais, woven from generation to generation, and the morning greeting bondia in Tetun.",
+  "identity": {
+    "capital": {
+      "value": "Dili",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "United States dollar",
+      "code": "USD",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Tetun",
+        "code": "tet",
+        "sourceId": "s5"
+      },
+      {
+        "name": "Portuguese",
+        "code": "pt",
+        "sourceId": "s5"
+      }
+    ],
+    "coordinates": {
+      "lon": 125.854679,
+      "lat": -8.803705,
+      "sourceId": "s8"
+    }
+  },
+  "location": {
+    "name": "Tais Market, Dili",
+    "coordinates": [
+      125.57003,
+      -8.55507
+    ],
+    "sourceUrl": "https://mapcarta.com/W169377633",
+    "sourceName": "Mapcarta, data OpenStreetMap"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Dili",
+      "sourceId": "s1",
+      "sourceName": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "sourceQuote": "Capital city Dili",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tl.html"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "United States dollar (USD)",
+      "sourceId": "s1",
+      "sourceName": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "sourceQuote": "National currency US Dollar (USD)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tl.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official languages",
+      "value": "Tetun and Portuguese",
+      "sourceId": "s5",
+      "sourceName": "Peace Corps East Timor â€” Tetun Language Course (3rd ed.)",
+      "sourceQuote": "Of these, Tetun and Portuguese are designated in the constitution as official languages",
+      "sourceUrl": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Tetun/Peace%2520Corps%2520Tetun.pdf"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "14,919 km²",
+      "sourceId": "s1",
+      "sourceName": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "sourceQuote": "Surface area (km2) 14 919 b",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tl.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "1,418,000 people (2025)",
+      "sourceId": "s1",
+      "sourceName": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "sourceQuote": "Population (000, 2025) 1 418 a",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tl.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World heritage",
+      "value": "Tais, traditional weaving, recognized by UNESCO in 2021",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage â€” Tais, traditional textile",
+      "sourceQuote": "Inscribed in 2021 ( 16.COM ) on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding",
+      "sourceUrl": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688"
+    },
+    {
+      "key": "mata-pencaharian",
+      "label": "Livelihood",
+      "value": "Agriculture absorbs 36.8% of workers (2025)",
+      "sourceId": "s1",
+      "sourceName": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "sourceQuote": "Employment in agriculture h (% of employed) 50.3 40.6 36.8",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/tl.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Cristo Rei at the tip of Tanjung Fatucama",
+      "body": "The Cristo Rei statue stands atop a globe at the tip of Cape Fatucama, at the eastern end of Dili city. The 27-meter-tall Christ statue spreads both arms toward Dili Bay and was inaugurated in 1996. Timor-Leste's official tourism site calls it the capital's most recognizable landmark.\n\nTo reach the top of the cape, visitors climb more than 500 steps. The route passes 14 Stations of the Cross flanked by frangipani trees, with wide views toward the city and Atauro Island in the distance. Most tourists come at dawn to avoid the heat and watch the sun rise over the water, about 7 kilometers or 15 minutes by taxi or minibus from central Dili.\n\nAt the foot of the cape are two sandy beaches: Cristo Rei Beach on the eastern side and the quieter Back Beach, or Dolok Oan, on the western side. Both are popular with Dili families on weekends and are good for cooling off after descending the steps. A morning visit also leaves enough time to continue on to the market in the city center.",
+      "sourceId": "s2",
+      "sourceName": "Timor-Leste Tourism â€” Cristo Rei",
+      "sourceUrl": "https://timorleste.tl/destinations/cristo-rei",
+      "sourceQuote": "A 27-metre statue of Christ standing on a globe at the tip of Cape Fatucama"
+    },
+    {
+      "id": "budaya",
+      "title": "Reading tais cloth motifs",
+      "body": "Tais is a traditional handwoven cloth from Timor-Leste that plays an important role in community life. It is used for decoration and traditional clothing, with distinct styles for men and women. People use it to welcome newborn babies and in traditional ceremonies and festivals.\n\nTais cloth also serves as a means of expressing cultural identity and social class, as its colors and motifs differ from one group to another. In addition, tais is a valuable item, for example as bridewealth or to strengthen ties between families. The cloth is made from cotton dyed with natural plants and handwoven using simple tools; even so, the process is complex and time-consuming.\n\nTais production is generally the domain of women. Men may play a role in gathering dye plants and making weaving tools, but it is women who pass this skill on to the next generation. UNESCO inscribed it on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding in 2021 because the practice is threatened, among other things by declining interest among younger generations. At Tais Market in Dili, kiosks sell the cloth directly from the weavers.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage â€” Tais, traditional textile",
+      "sourceUrl": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688",
+      "sourceQuote": "Tais, the handwoven traditional textile in Timor-Leste, plays an important role in the life of Timorese people."
+    },
+    {
+      "id": "frasa",
+      "title": "Morning greetings in Tetun",
+      "body": "In Timor-Leste, almost every morning greeting begins with bondia. The word comes from the Portuguese bom dia and, according to the Peace Corps-published book Tetun Language Course, is used from sunrise until about 11:30. After that, people switch to botardi for midday and afternoon, and bonoiti for the evening.\n\nWhen greeting someone, include an honorific as well. The same book explains that Timorese often use maun for an older brother and mana for an older sister, adding bondia. Remember, to say thank you, men say obrigadu and women say obrigada. Question phrases such as diak ka lae for how are you and ita naran saa for what is your name also appear in the book.\n\nThe most natural practice starts at a shop entrance or in the market. Greet the seller with bondia, follow with “Diak ka lae?” to ask how they are, then ask the price of the goods. When you receive the goods, say obrigadu or obrigada according to whom you are speaking to, then close with até amanhã if you will part until tomorrow.",
+      "sourceId": "s5",
+      "sourceName": "Peace Corps East Timor â€” Tetun Language Course (3rd ed.)",
+      "sourceUrl": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Tetun/Peace%2520Corps%2520Tetun.pdf",
+      "sourceQuote": "bondia good morning (until about 11.30am)",
+      "phrase": {
+        "script": "Bondia",
+        "reading": "bondia",
+        "meaning": "Good morning",
+        "useWhen": "Greeting a seller or resident in the morning before 11:30.",
+        "lang": "tet",
+        "readingLang": "tet-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/TLS/cristo-rei.webp",
+      "alt": "Cristo Rei statue seen from behind with the surface of the bay and ships in the distance",
+      "caption": "Cristo Rei at Cape Fatucama, Dili",
+      "author": "Naval Surface Warriors",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cristo_Rei_of_Dili%2C_Timor-Leste.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 686,
+      "modification": "Source version resized and converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/TLS/areia-branca.webp",
+      "alt": "A curve of bright sandy beach and green hills along blue waters",
+      "caption": "Areia Branca coast, Dili",
+      "author": "Philip Nalangan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Areia_Branca_Dili_Timor_Leste_2.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 638,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), downscaled to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/TLS/menenun-tais.webp",
+      "alt": "A weaver holds a red-striped cloth in front of rows of patterned fabrics",
+      "caption": "Tais weaver in Lospalos, Timor-Leste",
+      "author": "Department of Information, Republic of Indonesia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tais_weaving_in_Lospalos%2C_East_Timor.jpg",
+      "license": "Domain publik",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 960,
+      "height": 753,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), downscaled to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/TLS/pasar-tais.webp",
+      "alt": "A row of kiosk doors and the roof of Tais Market facing the street",
+      "caption": "Tais Market, Dili, 2023",
+      "author": "Bahnfrend",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tais_Market%2C_Dili%2C_2023_%2801%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 539,
+      "modification": "Source version resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "IDN",
+      "sourceId": "s9"
+    },
+    {
+      "id": "SGP",
+      "sourceId": "s1"
+    },
+    {
+      "id": "PHL",
+      "sourceId": "s1"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s9",
+    "sourceName": "Gabinete das Fronteiras Terrestres e MarÃ­timas â€” Timor-Leste Land Boundaries with Indonesia",
+    "sourceQuote": "Timor-Leste and Indonesia share the island of Timor. The western boundary between the countries is 125 km in length"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata â€” Timor-Leste (UN Statistics Division)",
+      "url": "https://data.un.org/legacy/en/iso/tl.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Timor-Leste Tourism â€” Cristo Rei",
+      "url": "https://timorleste.tl/destinations/cristo-rei",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage â€” Tais, traditional textile",
+      "url": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Timor-Leste Tourism â€” Local Markets",
+      "url": "https://timorleste.tl/experiences/local-markets/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Peace Corps East Timor â€” Tetun Language Course (3rd ed.)",
+      "url": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Tetun/Peace%2520Corps%2520Tetun.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNTAET â€” Language (Tetun phrase list)",
+      "url": "https://www.unmissions.org/sites/default/files/past/etimor/untaetPU/LanguageE.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Cultural Atlas â€” East Timorese Culture: Etiquette",
+      "url": "https://theculturalatlas.org/east-timorese-culture/east-timorese-culture-etiquette",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth â€” Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Gabinete das Fronteiras Terrestres e MarÃ­timas â€” Timor-Leste Land Boundaries with Indonesia",
+      "url": "https://www.gftm.gov.tl/boundaries/indonesia/land",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s10",
+      "name": "Smartraveller (DFAT Australia) â€” Timor-Leste",
+      "url": "https://www.smartraveller.gov.au/destinations/asia/timor-leste",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

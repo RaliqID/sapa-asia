@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 2,
+  "id": "LAO",
+  "summary": "Luang Prabang stands at the confluence of the Mekong River and the Nam Khan, with Wat Xieng Thong as the city's most intricate old temple. After exploring its wooden alleys and low roofs, discover the Naga-motif weaving and the sabaidee greeting used by residents every day.",
+  "identity": {
+    "capital": {
+      "value": "Vientiane",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Kip",
+      "code": "LAK",
+      "sourceId": "s2"
+    },
+    "languages": [
+      {
+        "name": "Lao",
+        "code": "lo",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 102.533912,
+      "lat": 19.431821,
+      "sourceId": "s8"
+    }
+  },
+  "location": {
+    "name": "Luang Prabang City",
+    "coordinates": [
+      102.13333,
+      19.88889
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/479/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Vientiane",
+      "sourceId": "s1",
+      "sourceName": "ASEAN 2024 · About Laos (Lao News Agency)",
+      "sourceQuote": "Its capital and largest city is Vientiane.",
+      "sourceUrl": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Kip (LAK)",
+      "sourceId": "s2",
+      "sourceName": "ASEAN 2024 · Entering Laos (Lao News Agency)",
+      "sourceQuote": "The Kip is the official currency of the Lao PDR",
+      "sourceUrl": "https://kpl.gov.la/asean2024/en/pages/entering-laos.aspx"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Lao",
+      "sourceId": "s2",
+      "sourceName": "ASEAN 2024 · Entering Laos (Lao News Agency)",
+      "sourceQuote": "The national language is Lao, but English is commonly used in major tourist centers.",
+      "sourceUrl": "https://kpl.gov.la/asean2024/en/pages/entering-laos.aspx"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "236,800 km²",
+      "sourceId": "s1",
+      "sourceName": "ASEAN 2024 · About Laos (Lao News Agency)",
+      "sourceQuote": "It has a total area of 236,800 km.",
+      "sourceUrl": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "7,588,447 people (2023)",
+      "sourceId": "s1",
+      "sourceName": "ASEAN 2024 · About Laos (Lao News Agency)",
+      "sourceQuote": "Laos has a total population of 7.588.447 people (2023)",
+      "sourceUrl": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx"
+    },
+    {
+      "key": "bentuk-pemerintahan",
+      "label": "Form of government",
+      "value": "People's Democratic Republic under the Lao People's Revolutionary Party",
+      "sourceId": "s1",
+      "sourceName": "ASEAN 2024 · About Laos (Lao News Agency)",
+      "sourceQuote": "Socialist regime or so-called people's democratic regime under the leadership of the Lao People's Revolutionary Party",
+      "sourceUrl": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx"
+    },
+    {
+      "key": "iklim",
+      "label": "Climate",
+      "value": "Mildly tropical, temperatures 10–40 °C in the Mekong Valley",
+      "sourceId": "s2",
+      "sourceName": "ASEAN 2024 · Entering Laos (Lao News Agency)",
+      "sourceQuote": "Laos generally enjoys a mild tropical climate, but it can get quite chilly in the cool season.",
+      "sourceUrl": "https://kpl.gov.la/asean2024/en/pages/entering-laos.aspx"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From Phou Si hill to Wat Xieng Thong",
+      "body": "Luang Prabang is located in northern Laos, in the heart of a mountainous region. The city stands on a peninsula formed by the Mekong River and the Nam Khan; the two rivers flank rows of wooden houses, narrow alleys, and temple courtyards that form the core of the old town.\n\nThe official ASEAN 2024 page managed by the Lao News Agency refers to Luang Prabang as a world heritage city designated by UNESCO. The same page lists Wat Xieng Thong, Wat Phosi taram, and Wat Visunarat as a series of old temples in the city. Besides temples, there are the Palace Museum, night market, Tat Kuang Si Waterfall, and Pak Ou Cave scattered around the city.\n\nA first-day trip usually starts on the main street in front of the palace complex, then climbs Phou Si hill in the middle of the old town to see the confluence of the two rivers. After descending, explore the alleys around Wat Xieng Thong, where the temple's tiered roofs almost touch the street. Visit the night market in the afternoon, then set aside time for Tat Kuang Si Waterfall or Pak Ou Cave outside the city center.",
+      "sourceId": "s6",
+      "sourceName": "ASEAN 2024 · Travel in Laos (Lao News Agency)",
+      "sourceUrl": "https://kpl.gov.la/asean2024/en/pages/travel.aspx",
+      "sourceQuote": "Luang Prabang, a world heritage town certified by UNESCO and one of the most famous tourist destinations in Laos."
+    },
+    {
+      "id": "budaya",
+      "title": "Naga-motif weaving on a wooden loom",
+      "body": "In Lao belief, the Naga is a serpent-shaped mythical creature that lives in rivers and is regarded as an ancestor who protects them. To show respect, Naga motifs are added to various objects, most often to textiles through weaving.\n\nNaga motifs are handwoven using traditional wooden looms. The motif is formed during the weaving process, not embroidered or printed. The threads can be silk, silk organza, or cotton; the Naga's body is generally woven in white or a single solid color, while bright colors are used for the crest. UNESCO notes that this centuries-old practice is passed down informally within families, vocational centers, cultural centers, and universities.\n\nNaga-motif cloth is used throughout people's lives: in baby blankets and carrying cloths to protect children from evil spirits, in everyday clothing, important ceremonies, and bridal attire. In 2023 UNESCO added the Naga-motif weaving craft of the Lao people to the Representative List of the Intangible Cultural Heritage of Humanity.",
+      "sourceId": "s5",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Traditional craft of Naga motif weaving in Lao communities",
+      "sourceUrl": "https://ich.unesco.org/en/RL/traditional-craft-of-naga-motif-weaving-in-lao-communities-01973",
+      "sourceQuote": "Naga motifs are woven by hand using a traditional wooden loom."
+    },
+    {
+      "id": "frasa",
+      "title": "Greeting with sabaidee",
+      "body": "In Laos, the first and most useful word is sabaidee. Lao language learning sources pair it with hello or hi, and note that this greeting can be used at any time of day. For the morning there is sabaidee ton sao, while laa kon is used for parting.\n\nAfter greeting, have khop chai ready for thank you and kho thot for apologizing or asking permission. When asking the price at the market, use thao dai, then respond politely. If you need help, say suay dae; if you do not yet understand, use khoi bor khao jai or ask the other person to slow down their speech.\n\nThe safest practice is at the Luang Prabang night market or in front of a temple gate. Greet the stallkeeper with sabaidee, mention the item you are looking for, then ask its price with thao dai. Close the conversation with khop chai before moving to the next stall.",
+      "sourceId": "s7",
+      "sourceName": "Preply — Lao words for beginners",
+      "sourceUrl": "https://preply.com/en/blog/lao-words/",
+      "sourceQuote": "If you remember only one word from this list, make it ສະບາຍດີ ( sabaidee ): it works as hi in Laos at any time of day and is the most common way to say hello in Laotian.",
+      "phrase": {
+        "script": "ສະບາຍດີ",
+        "reading": "sabaidee",
+        "meaning": "Hello, a common greeting",
+        "useWhen": "Greet officials, guides, or vendors at any time in Luang Prabang.",
+        "lang": "lo",
+        "readingLang": "lo-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s7"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/LAO/mekong-phou-si.webp",
+      "alt": "Luang Prabang settlements face the river and mist-covered hills",
+      "caption": "The Mekong at sunrise, seen from Phou Si",
+      "author": "Basile Morin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mountains_clouds_Mekong_and_dwellings_from_Mount_Phou_Si_at_sunrise_in_Luang_Prabang_Laos.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "960-pixel version of the source converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/LAO/wat-xieng-thong.webp",
+      "alt": "Tiered temple roofs shelter ornate doors and pillars",
+      "caption": "Wat Xieng Thong, Luang Prabang",
+      "author": "Basile Morin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 571,
+      "modification": "960-pixel version of the source converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/LAO/tak-bat.webp",
+      "alt": "A row of monks in orange robes receives offerings from residents by the roadside",
+      "caption": "Morning offerings in Luang Prabang",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alms_giving_ceremony_in_Luang_Prabang_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/LAO/haw-kham.webp",
+      "alt": "White stairs lead to a front pavilion with gold ornamentation under a pointed roof",
+      "caption": "Pavilion in the former Haw Kham palace complex",
+      "author": "Romain Pontida",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haw_Kham_(former_royal_palace)%2C_Luang_Prabang%2C_Laos_(10226523273).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "960-pixel version of the source converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "THA",
+      "sourceId": "s1"
+    },
+    {
+      "id": "VNM",
+      "sourceId": "s1"
+    },
+    {
+      "id": "KHM",
+      "sourceId": "s1"
+    },
+    {
+      "id": "MMR",
+      "sourceId": "s1"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "s1"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s1",
+    "sourceName": "ASEAN 2024 · About Laos (Lao News Agency)",
+    "sourceQuote": "Laos shares borders with Myanmar and China to the northwest, Vietnam to the east, Cambodia to the southeast, and Thailand to the west and southwest."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "ASEAN 2024 · About Laos (Lao News Agency)",
+      "url": "https://kpl.gov.la/asean2024/En/pages/about-lao.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "ASEAN 2024 · Entering Laos (Lao News Agency)",
+      "url": "https://kpl.gov.la/asean2024/en/pages/entering-laos.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNdata — Lao People's Democratic Republic (UN Statistics Division)",
+      "url": "https://data.un.org/legacy/en/iso/la.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Intangible Cultural Heritage — Khaen music of the Lao people",
+      "url": "https://ich.unesco.org/en/RL/khaen-music-of-the-lao-people-01296",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional craft of Naga motif weaving in Lao communities",
+      "url": "https://ich.unesco.org/en/RL/traditional-craft-of-naga-motif-weaving-in-lao-communities-01973",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "ASEAN 2024 · Travel in Laos (Lao News Agency)",
+      "url": "https://kpl.gov.la/asean2024/en/pages/travel.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Preply — Lao words for beginners",
+      "url": "https://preply.com/en/blog/lao-words/",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Tourism Savannakhet — Be Informed and Respectful (Do's & Don'ts)",
+      "url": "https://www.tourismsavannakhet.org/_files/ugd/f826c8_5365600eba6e4ba6b05caae7f6b58b50.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

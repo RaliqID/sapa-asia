@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 2,
+  "id": "JPN",
+  "summary": "Leaving the Kaminarimon gate, the Nakamise shopping street leads to the main hall of Sensō-ji, while the banks of the Sumida River offer views of Tokyo Skytree. In the temple hall, visitors press their palms together in prayer, and in the shopping alley, sumimasen opens a polite conversation.",
+  "identity": {
+    "capital": {
+      "value": "Tokyo",
+      "sourceId": "s3"
+    },
+    "currency": {
+      "name": "Yen",
+      "code": "JPY",
+      "sourceId": "s3"
+    },
+    "languages": [
+      {
+        "name": "Japan",
+        "code": "ja",
+        "sourceId": "s3"
+      }
+    ],
+    "coordinates": {
+      "lon": 138.44217,
+      "lat": 36.142538,
+      "sourceId": "s8"
+    }
+  },
+  "location": {
+    "name": "Kaminarimon, Asakusa",
+    "coordinates": [
+      139.79637,
+      35.71113
+    ],
+    "sourceUrl": "https://mapcarta.com/W173154849",
+    "sourceName": "Mapcarta / OpenStreetMap"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Tokyo",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Capital Tokyo",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Yen (JPY)",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Currency Japanese Yen",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Japanese",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Language Japanese",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "377,974.87 km² (April 1, 2026)",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Land Area 377,974.87 square kilometers",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "122,974,711 people (February 1, 2026)",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Population 122,974,711 (as of February 1, 2026",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    },
+    {
+      "key": "mata-pencaharian",
+      "label": "Livelihood",
+      "value": "Automotive, electronics, computers, other electronics",
+      "sourceId": "s3",
+      "sourceName": "Government of Japan (JapanGov) — About Japan",
+      "sourceQuote": "Main Industries Automobiles, consumer electronics, computers, other electronics",
+      "sourceUrl": "https://www.japan.go.jp/japan/index.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From Kaminarimon to the Sumida River",
+      "body": "Travel in Asakusa usually begins at Kaminarimon, the large red gate that JNTO calls the \"Thunder Gate.\" After passing through the gate, visitors walk through wafts of incense smoke before heading to Nakamise Street. This shopping street is bustling with traditional handicrafts, printed-pattern cotton kimono, and the aroma of sweet snacks such as dorayaki and fried manju bread.\n\nNakamise leads to the Sensoji temple complex, the temple at the heart of the Asakusa area. JNTO notes that the temple is a five-minute walk from Asakusa Station, served by the Ginza, Asakusa, and Tobu railway lines. From the temple grounds, the 634-meter-tall Tokyo Skytree is visible rising above the city rooftops, and on clear days the view extends to Mount Fuji.\n\nTo the east, Sumida Park stretches along the banks of the Sumida River. According to JNTO, in spring visitors gather in this park to photograph the tower surrounded by cherry blossoms. The Asakusa area also serves as the setting for the Sanja Matsuri festival in late May and the Sumida River fireworks display in summer, so the route from Kaminarimon to the riverbank is lively throughout the year.",
+      "sourceId": "s1",
+      "sourceName": "Japan National Tourism Organization (JNTO) — Asakusa",
+      "sourceUrl": "https://www.japan.travel/en/destinations/kanto/tokyo/asakusa-and-around/",
+      "sourceQuote": "Masuk melalui Kaminarimon berukuran sangat besar berwarna merah terang"
+    },
+    {
+      "id": "budaya",
+      "title": "In the main hall of Sensō-ji",
+      "body": "Senso-ji is Tokyo's oldest temple and is dedicated to Avalokitesvara Bodhisattva, known as Kannon, the embodiment of the compassion of all Buddhas. The temple's official website notes that this center of worship attracts 30 million pilgrims every year. Its founding story begins on March 18, 628, when two fisherman brothers found a Kannon statue in their nets in the Sumida River.\n\nThe official Senso-ji website recounts that in 645 a priest named Shokai built a hall for Kannon after receiving a revelation in a dream. He decided to hide the statue from view, and since then the main statue has never been shown. In 1590 Tokugawa Ieyasu designated Senso-ji as the temple where the shogunate's prayers were offered, and devotion to Kannon then spread among the common people during the Edo Period (1603–1867).\n\nFor visitors who wish to pray in the main hall, the temple's official website offers guidance: press both palms together in the Buddhist prayer position and say \"Namu Kanzeon Bosatsu.\" The main hall is called Kannon-do, and around it stand the Yogodo Hall, the five-story pagoda, and the Denboin. Visitors are asked to maintain quiet and give space to other worshippers.",
+      "sourceId": "s2",
+      "sourceName": "Senso-ji (Asakusa Kannon Sensoji) — Situs Resmi",
+      "sourceUrl": "https://www.senso-ji.jp/english/",
+      "sourceQuote": "To pray at the main hall, place your hands together in the Buddhist prayer position and chant"
+    },
+    {
+      "id": "frasa",
+      "title": "Starting a conversation politely",
+      "body": "In Japan, \"sumimasen\" is used to politely get someone's attention before asking a question. JNTO's official language page lists Sumimasen as the equivalent of \"Excuse me\" and places it on the same line as other greetings such as Ohayo gozaimasu and Konnichiwa. The expression also appears in the skit for the first lesson of NHK's Easy Japanese program, when the character Tam stops a person on the street to ask for directions.\n\nAfter receiving help, say \"arigatou gozaimasu\" as a polite expression of thanks. JNTO pairs Arigatou with \"Thank you,\" while NHK lists Arigatoo gozaimasu as the complete expression of gratitude. For practical purposes, also remember \"gomen nasai\" (sorry), \"doko desuka\" (where), and \"ikura desuka\" (how much does it cost), which appear on the same JNTO language page.\n\nThe pattern \"... wa doko desu ka\" is used to ask where a place is, for example \"eki wa doko desu ka\" for the station. When you have not caught what the other person said, NHK suggests the sentence \"yukkuri hanashite kudasai,\" meaning please speak slowly. If you need urgent help, use \"tasukete kudasai\"; lesson 18 of Easy Japanese gives it the meaning \"please help me.\" These phrases are used again in the expedition exercises: starting a conversation with a Nakamise shopkeeper, asking the way to the station, and then saying thank you.",
+      "sourceId": "s4",
+      "sourceName": "Japan National Tourism Organization (JNTO) — Japanese Language",
+      "sourceUrl": "https://www.japan.travel/en/plan/japanese-language/",
+      "sourceQuote": "Sumimasen Permisi",
+      "phrase": {
+        "script": "すみません",
+        "reading": "Sumimasen",
+        "meaning": "Excuse me",
+        "useWhen": "Getting the attention of a shopkeeper or another person before asking a question.",
+        "lang": "ja",
+        "readingLang": "ja-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/asakusa.jpg",
+      "width": 960,
+      "height": 720,
+      "alt": "The red Kaminarimon gate in the Sensō-ji area, Asakusa",
+      "caption": "Kaminarimon, the entrance gate to Sensō-ji in Asakusa",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaminarimon_at_Sens%C5%8Dji.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Resized to a width of 960 px",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/JPN/sumida.webp",
+      "alt": "View of the Sumida River and Tokyo buildings from Komagata Bridge",
+      "caption": "The Sumida River from Komagata Bridge",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_the_Komagata_Bridge.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 720,
+      "modification": "Resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/JPN/senso-ji.webp",
+      "alt": "Gate on the west side of the Sensō-ji complex with the hall visible behind",
+      "caption": "Entrance path from the west side leading to the Sensō-ji hall",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sensoji_from_the_west.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 720,
+      "modification": "Resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/JPN/nakamise.webp",
+      "alt": "Nakamise shopping street in Asakusa leading to the Sensō-ji area",
+      "caption": "Nakamise shopping street, Asakusa",
+      "author": "Aranril",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "width": 960,
+      "height": 710,
+      "modification": "Resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "KOR",
+      "sourceId": "s3"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "s3"
+    },
+    {
+      "id": "PHL",
+      "sourceId": "s3"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s3",
+    "sourceName": "Government of Japan (JapanGov) — About Japan",
+    "sourceQuote": "Japan's neighbors include the Republic of Korea, China and Russia."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Japan National Tourism Organization (JNTO) — Asakusa",
+      "url": "https://www.japan.travel/en/destinations/kanto/tokyo/asakusa-and-around/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Senso-ji (Asakusa Kannon Sensoji) — Situs Resmi",
+      "url": "https://www.senso-ji.jp/english/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Government of Japan (JapanGov) — About Japan",
+      "url": "https://www.japan.go.jp/japan/index.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Japan National Tourism Organization (JNTO) — Japanese Language",
+      "url": "https://www.japan.travel/en/plan/japanese-language/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "NHK World-Japan — Easy Japanese, Lesson 1",
+      "url": "https://www3.nhk.or.jp/nhkworld/lesson/en/lessons/01.html",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Japan National Tourism Organization (JNTO) — Japanese Manners Do’s and Don’ts",
+      "url": "https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Mapcarta / OpenStreetMap — Kaminarimon",
+      "url": "https://mapcarta.com/W173154849",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Japan National Tourism Organization (JNTO) — Etiquette",
+      "url": "https://www.japan.travel/en/ca/etiquette/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s10",
+      "name": "Japan National Tourism Organization (JNTO) — Shrine & Temple Visits: Best Practices",
+      "url": "https://www.japan.travel/en/us/blog/shrine-temple-visits-best-practices/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

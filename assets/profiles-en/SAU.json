@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "SAU",
+  "summary": "In Al-Balad, Jeddah, multi-story coral-stone merchant houses stand close together in the lanes of the Red Sea port. Discover the carved wooden roshan windows and the friendly Arabic greeting.",
+  "identity": {
+    "capital": {
+      "value": "Riyadh",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Saudi Riyal",
+      "code": "SAR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Arabic",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 44.6996,
+      "lat": 23.806908,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Historic Jeddah (Al-Balad)",
+    "coordinates": [
+      39.1875,
+      21.4838889
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1361/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Riyadh",
+      "sourceId": "s1",
+      "sourceName": "Saudi National Unified Portal",
+      "sourceUrl": "https://my.gov.sa/en/content/139",
+      "sourceQuote": "Capital city of Saudi Arabia: Riyadh."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Arabic",
+      "sourceId": "s1",
+      "sourceName": "Saudi National Unified Portal",
+      "sourceUrl": "https://my.gov.sa/en/content/139",
+      "sourceQuote": "Official language: Arabic."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Saudi Riyal (SAR)",
+      "sourceId": "s1",
+      "sourceName": "Saudi National Unified Portal",
+      "sourceUrl": "https://my.gov.sa/en/content/139",
+      "sourceQuote": "Currency: Saudi Riyal (SAR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Historic Jeddah (Al-Balad), UNESCO 2014",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1361/",
+      "sourceQuote": "Historic Jeddah, the Gate to Makkah was inscribed on the World Heritage List in 2014."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "36.97 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sa",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 36,973,555 total population for Saudi Arabia."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "2,149,690 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sa",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 2,149,690 sq. km land area for Saudi Arabia."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "A closer look at Al-Balad's merchant houses",
+      "body": "Since the seventh century, Jeddah has grown on the eastern coast of the Red Sea as a major Indian Ocean trading port and the gateway for pilgrims arriving from around the world on their way to Makkah. Traces of that historic role remain strongly preserved in Al-Balad—Jeddah's old city area designated by UNESCO as a World Heritage Site since 2014.\n\nAlong the shaded, winding lanes, four- to five-story merchant houses were built from Red Sea coral blocks reinforced with crossbeams so as to remain flexible against coastal heat and humidity. One of the iconic buildings is the Nassif House, which stands facing a small square and was once a cultural center and a stopping place for prominent Hijazi figures.\n\nWalking among traditional spice markets, old mosques, and historic gates of Al-Balad shows how the Saudi Arabian port city combined transcontinental trade with close-knit community life.",
+      "sourceId": "s3",
+      "sourceName": "Saudi Tourism Authority",
+      "sourceUrl": "https://www.visitsaudi.com/content/dam/documents/full-saudi-winter-guide.pdf#page=23",
+      "sourceQuote": "Historic Jeddah (Al-Balad) was the historic Red Sea port welcoming pilgrims to Makkah, characterized by multi-storey coral stone merchant houses."
+    },
+    {
+      "id": "budaya",
+      "title": "Wood carvings on a multi-story house",
+      "body": "The face of Al-Balad's architecture is immediately recognizable through rows of roshan—large wooden windows with fine latticework that project from the white coral-stone walls on the upper floors of multi-story houses. UNESCO places the wood-carving art and ventilation design of Jeddah's houses within the Red Sea coastal architectural tradition that cleverly adapts to the tropical desert climate.\n\nThe openable wooden lattice of the roshan performs two important functions at once: it catches sea breezes so they flow coolly into the room, while preserving family members' privacy so they can freely watch market activity below without exposure to direct harsh sunlight. Many families place clay water jugs near the window lattice so that the incoming air feels cooler.\n\nBesides the roshan, notice also the hard teak wooden doors on the ground floor carved with floral and geometric star motifs as a sign of the craftsmanship of Jeddah's carpenters.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1361/",
+      "sourceQuote": "Roshan projecting wooden lattice windows exemplify the Red Sea architectural tradition of natural cooling and residential privacy."
+    },
+    {
+      "id": "frasa",
+      "title": "Greeting before asking for directions",
+      "body": "In everyday life in Saudi Arabia, opening a conversation with a greeting is far more important than immediately asking a question. The University of Montana Arabic language guide gives “As-salāmu ʿalaykum” (السَّلَامُ عَلَيْكُمْ) as an example of a formal, respectful greeting meaning a prayer that peace may accompany the person addressed.\n\nThe standard reply that immediately returns that warmth is “Wa ʿalaykumu s-salām” (وَعَلَيْكُمُ السَّلَام). After a gallery guard in Al-Balad shows the way to the Nassif House or a host pours cardamom-scented Arabic coffee (qahwa), express thanks with “Shukran” (شكرًا) or “Shukran jazīlan” (thank you very much).\n\nWhen you need to get attention in the market or ask the price of dates and spices, begin with “Law samaḥt” (لو سمحت, excuse me) then continue with “Bikam hādhā?” (بكم هذا؟, how much is this?). Warm greeting etiquette always opens doors to hospitality throughout Saudi Arabia.",
+      "sourceId": "s4",
+      "sourceName": "University of Montana, Arabic Section",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceQuote": "As-salāmu ʿalaykum (peace be upon you) is the formal Arabic greeting, answered with wa ʿalaykumu s-salām.",
+      "phrase": {
+        "script": "السَّلَامُ عَلَيْكُمْ",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "May peace be with you",
+        "useWhen": "Opening a polite conversation before asking for directions in Al-Balad.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/SAU/jeddah-hero.webp",
+      "author": "Fawaz alsharif",
+      "license": "CC BY-SA 4.0",
+      "caption": "Facade of a house in Al-Balad, Jeddah",
+      "alt": "A white multi-story house with green wooden windows and a wheeled cart in front of it",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Historical_Jeddah.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 641,
+      "modification": "Derivative file converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/SAU/jeddah-naseef.webp",
+      "author": "Tahir mq",
+      "license": "CC BY-SA 4.0",
+      "caption": "Historic house in Al-Balad, Jeddah",
+      "alt": "Facade of a historic building with wooden rawashin windows in Al-Balad, Jeddah",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Balad,_Jeddah.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 675,
+      "modification": "Size adjusted to 1200x675 px and converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/SAU/jeddah-house.webp",
+      "author": "Nouf Kinani",
+      "license": "CC BY 2.0",
+      "caption": "Wooden window in an old Jeddah house",
+      "alt": "A row of carved wooden panels and windows covers the front of the house",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Building_in_Old_Jeddah_(3278277272).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/SAU/jeddah-door.webp",
+      "author": "Richard Mortel",
+      "license": "CC BY 2.0",
+      "caption": "Carved wooden door in old Jeddah",
+      "alt": "A double wooden door with geometric carvings and arched panels above it",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elaborately_carved_wooden_door,_old_Jeddah,_Saudi_Arabia_(2)_(50702743003).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 1200,
+      "height": 1827,
+      "modification": "Derivative file downsized and converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "ARE",
+      "sourceId": "sun"
+    },
+    {
+      "id": "OMN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Saudi National Unified Portal (my.gov.sa)",
+      "url": "https://my.gov.sa/en/content/139",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Historic Jeddah, the Gate to Makkah",
+      "url": "https://whc.unesco.org/en/list/1361/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Saudi Tourism Authority — Winter Guide (Al-Balad)",
+      "url": "https://www.visitsaudi.com/content/dam/documents/full-saudi-winter-guide.pdf#page=23",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Saudi Arabia",
+      "url": "https://data.un.org/legacy/en/iso/sa.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/sa",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

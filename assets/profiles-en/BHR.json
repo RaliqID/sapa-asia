@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "BHR",
+  "summary": "On the northern coast of Bahrain, the stone fortress of Qal’at al-Bahrain stands atop layers of the ancient port capital of Dilmun. Get to know the stamp seals at the Bahrain National Museum and the Arabic morning greeting.",
+  "identity": {
+    "capital": {
+      "value": "Manama",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Bahraini dinar",
+      "code": "BHD",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Arabic",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 50.554816,
+      "lat": 26.055972,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Qal’at al-Bahrain",
+    "coordinates": [
+      50.5183306,
+      26.2344417
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1192/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Manama",
+      "sourceId": "s1",
+      "sourceName": "Bahrain National Portal",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain",
+      "sourceQuote": "Capital city of Bahrain: Manama."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Arabic",
+      "sourceId": "s1",
+      "sourceName": "Bahrain National Portal",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain",
+      "sourceQuote": "Official language: Arabic."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Bahraini dinar (BHD)",
+      "sourceId": "s1",
+      "sourceName": "Bahrain National Portal",
+      "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain",
+      "sourceQuote": "National currency: Bahraini Dinar (BHD)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Qal’at al-Bahrain — Ancient Port and Capital of Dilmun, UNESCO 2005",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1192",
+      "sourceQuote": "Qal'at al-Bahrain – Ancient Harbour and Capital of Dilmun inscribed on the World Heritage List in 2005."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "1.60 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bh",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 1,603,260 total population for Bahrain."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "800 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bh",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 800 sq. km land area for Bahrain."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Fortress atop layers of city",
+      "body": "On the northern shore of Bahrain Island, the stone fortress of Qal’at al-Bahrain stands majestically facing the waters of the Gulf. However, the 16th-century fortress at its summit is only the youngest chapter in this site's history: beneath it lies an artificial archaeological mound (tell) twelve meters high, formed from accumulated layers of settlement over more than four thousand years.\n\nArchaeological excavations have revealed ancient city walls, straight streets, harbor quays, date-storage warehouses, and public buildings continuously inhabited since around 2300 BC. UNESCO associates Qal’at al-Bahrain with the main port and capital of the Dilmun Civilization—a strategic trade link between Mesopotamia and the Indus Valley during the Bronze Age.\n\nWalking along the low excavation walls around the fortress moat while looking at the palm groves and the Manama skyline helps one read the long maritime history of the Bahrain archipelago.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1192",
+      "sourceQuote": "Qal'at al-Bahrain is an archaeological tell revealing continuous human occupation from around 2300 BCE to the 16th century."
+    },
+    {
+      "id": "budaya",
+      "title": "Small details on Dilmun seals",
+      "body": "After reading the foundation layers of Qal’at al-Bahrain in the field, the next step is to visit the Hall of Dilmun at the Bahrain National Museum, which stands gracefully on the seafront of Manama. According to the Bahrain Authority for Culture and Antiquities, this gallery presents the everyday life of the Dilmun people through finds from excavations at Qal’at al-Bahrain and the ancient settlement of Saar.\n\nOne of the most captivating collections is a series of round stamp seals the size of coins, carved from soft steatite stone. Their backs are domed with three grooved lines and four dotted circles, while the seal surfaces depict antelopes, sailing boats, date palms, and human figures marking ownership of trade goods.\n\nThe discovery of Dilmun seals as far away as Iraq and the western coast of India proves how extensive the maritime network and trade standards of Bahrain's inhabitants were thousands of years ago.",
+      "sourceId": "s3",
+      "sourceName": "Bahrain Authority for Culture and Antiquities",
+      "sourceUrl": "https://culture.gov.bh/en/authority/cultural_sites/BahrainNationalMuseum/HallofDilmun/",
+      "sourceQuote": "The Hall of Dilmun at the Bahrain National Museum displays distinctive circular steatite Dilmun stamp seals, Saar artifacts, and Bronze Age pottery."
+    },
+    {
+      "id": "frasa",
+      "title": "Morning greeting before entering the museum",
+      "body": "When stepping into the front courtyard of the Bahrain National Museum on a bright morning, greet the reception staff with “Ṣabāḥ al-khayr” (صباح الخير), which means good morning in Arabic. The University of Montana Arabic Language Guide notes that the customary sweet reply given by the host is “Ṣabāḥ an-nūr” (a morning of light).\n\nTo greet someone at midday or in the afternoon in the Qal’at al-Bahrain area or Manama markets, use “Masāʾ al-khayr” (good afternoon) or the universal greeting “As-salāmu ʿalaykum”. After the staff member points the way to the Hall of Dilmun exhibition room or the curator explains the carvings on the steatite seals, say “Shukran” (شكرًا, thank you).\n\nIf you want to ask permission to ask for directions or ask the price of pottery souvenirs at the museum, open with “Law samaḥt” (لو سمحت, excuse me) then continue with “Ayna qāʿat Dilmūn?” (where is the Dilmun hall?).",
+      "sourceId": "s4",
+      "sourceName": "University of Montana, Arabic Section",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceQuote": "صباح الخير (Ṣabāḥ al-khayr) means Good morning in Arabic, traditionally answered with Ṣabāḥ an-nūr.",
+      "phrase": {
+        "script": "صباح الخير",
+        "reading": "Ṣabāḥ al-khayr",
+        "meaning": "Good morning",
+        "useWhen": "Greeting the staff of the Bahrain National Museum in the morning.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-fort-exterior.webp",
+      "author": "Shmyg",
+      "license": "CC BY-SA 3.0",
+      "caption": "Outer wall of Qal’at al-Bahrain",
+      "alt": "Round stone tower atop the fortress wall with blue sky",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_Bahrain.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Derivative file converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-ruins.webp",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "caption": "Remains of walls at the Qal’at al-Bahrain site",
+      "alt": "Low stone walls and excavation area beneath the fortress",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manama_Qal%27at_al-Bahrain_Ruins_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 753,
+      "modification": "Derivative file resized and converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-seals.webp",
+      "author": "Ciacho5",
+      "license": "CC BY-SA 3.0",
+      "caption": "Dilmun seals at the Bahrain National Museum",
+      "alt": "Small round and square seals arranged in a display case",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seals_from_Dilmun_A112.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 491,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/BHR/bahrain-museum.webp",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "caption": "Front courtyard of the Bahrain National Museum, Manama",
+      "alt": "Pillars and square panels on the museum building side facing the open courtyard",
+      "chapter": "frasa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manama_Bahrain_National_Museum_Exterior_Vorplatz_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 435,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "QAT",
+      "sourceId": "sun"
+    },
+    {
+      "id": "KWT",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Bahrain National Portal — About Bahrain",
+      "url": "https://www.bahrain.bh/wps/portal/en/BNP/BahrainAtAGlance/AboutBahrain",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Qal’at al-Bahrain",
+      "url": "https://whc.unesco.org/en/list/1192",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Bahrain Authority for Culture and Antiquities — Hall of Dilmun",
+      "url": "https://culture.gov.bh/en/authority/cultural_sites/BahrainNationalMuseum/HallofDilmun/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Bahrain",
+      "url": "https://data.un.org/legacy/en/iso/bh.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/bh",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

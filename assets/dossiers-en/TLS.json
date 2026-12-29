@@ -1,0 +1,1198 @@
+{
+  "schemaVersion": 1,
+  "id": "TLS",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "UNTAET — Language (Tetun phrase list)",
+      "url": "https://www.unmissions.org/sites/default/files/past/etimor/untaetPU/LanguageE.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "Peace Corps East Timor — Tetun Language Course (3rd ed., 2015)",
+      "url": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Tetun/Peace%2520Corps%2520Tetun.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Cultural Atlas — East Timorese Culture: Etiquette",
+      "url": "https://theculturalatlas.org/east-timorese-culture/east-timorese-culture-etiquette",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Timor-Leste Tourism — Cristo Rei",
+      "url": "https://timorleste.tl/destinations/cristo-rei",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Timor-Leste Tourism — Local Markets",
+      "url": "https://timorleste.tl/experiences/local-markets/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNESCO Intangible Cultural Heritage — Tais, traditional textile",
+      "url": "https://ich.unesco.org/en/RL/tais-traditional-textile-01688",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "Smartraveller (DFAT Australia) — Timor-Leste",
+      "url": "https://www.smartraveller.gov.au/destinations/asia/timor-leste",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d8",
+      "name": "Cultural Atlas — East Timorese Culture: Do's and Don'ts",
+      "url": "https://theculturalatlas.org/east-timorese-culture/east-timorese-culture-do-s-and-dont-s",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d9",
+      "name": "Cultural Atlas — East Timorese Culture: Religion",
+      "url": "https://theculturalatlas.org/east-timorese-culture/east-timorese-culture-religion",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "TLS-tet-01",
+      "script": "Bondia",
+      "reading": "bondia",
+      "meaning": "Good morning",
+      "useWhen": "Greeting a seller or resident in the morning before 11:30.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "bondia good morning (until about 11.30am)"
+    },
+    {
+      "id": "TLS-tet-02",
+      "script": "Botardi",
+      "reading": "botardi",
+      "meaning": "Good afternoon, good evening",
+      "useWhen": "Greeting residents from after midday until sunset.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "botardi good afternoon (until sunset)"
+    },
+    {
+      "id": "TLS-tet-03",
+      "script": "Bonoiti",
+      "reading": "bonoiti",
+      "meaning": "Good evening",
+      "useWhen": "Greeting residents or officials at night.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "bonoiti good evening, good night"
+    },
+    {
+      "id": "TLS-tet-04",
+      "script": "Di'ak ka lae?",
+      "reading": "Di'ak ka lae?",
+      "meaning": "How are you?",
+      "useWhen": "Asking how someone is after exchanging greetings.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Di'ak ka lae? Di'ak, obrigadu(a)"
+    },
+    {
+      "id": "TLS-tet-05",
+      "script": "Obrigadu(a) barak",
+      "reading": "Obrigadu barak",
+      "meaning": "Thank you very much",
+      "useWhen": "After being helped or receiving a gift.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Obrigadu(a) barak"
+    },
+    {
+      "id": "TLS-tet-06",
+      "script": "Deskulpa",
+      "reading": "Deskulpa",
+      "meaning": "Sorry",
+      "useWhen": "When apologizing or acknowledging a small mistake.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Deskulpa"
+    },
+    {
+      "id": "TLS-tet-07",
+      "script": "Ho lisensa",
+      "reading": "Ho lisensa",
+      "meaning": "Excuse me, asking permission",
+      "useWhen": "When asking to pass or interrupting a conversation.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Ho lisensa or Konlisensa"
+    },
+    {
+      "id": "TLS-tet-08",
+      "script": "Favór ida",
+      "reading": "Favór ida",
+      "meaning": "Please, go ahead",
+      "useWhen": "Adding to a request to sound polite.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "Favór ida"
+    },
+    {
+      "id": "TLS-tet-09",
+      "script": "Ne'e folin hira?",
+      "reading": "Ne'e folin hira?",
+      "meaning": "How much is it?",
+      "useWhen": "Asking the price of cloth or goods at the market.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Ne'e folin hira?"
+    },
+    {
+      "id": "TLS-tet-10",
+      "script": "Ita hela iha ne'ebé?",
+      "reading": "Ita hela iha ne'ebé?",
+      "meaning": "Where do you live?",
+      "useWhen": "Asking for someone's address or origin.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "sopan",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Ita hela iha ne'ebé?"
+    },
+    {
+      "id": "TLS-tet-11",
+      "script": "Kiik",
+      "reading": "kiik",
+      "meaning": "Small",
+      "useWhen": "Referring to a small size or a small portion.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d2",
+      "sourceQuote": "kiik small"
+    },
+    {
+      "id": "TLS-tet-12",
+      "script": "Adeus",
+      "reading": "adeus",
+      "meaning": "Goodbye",
+      "useWhen": "Saying goodbye when about to go home.",
+      "lang": "tet",
+      "readingLang": "tet-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "adeus goodbye"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "TLS.etq.01",
+      "situation": "Entering a church in Timor-Leste.",
+      "do": "Remove your hat or head covering before entering.",
+      "dont": "Entering a church with your hat still on.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "People are expected to remove their hats or caps when entering a church."
+    },
+    {
+      "id": "TLS.etq.02",
+      "situation": "Visiting the home of a Timor-Leste resident.",
+      "do": "Remove your footwear before stepping into the room.",
+      "dont": "Entering someone's home with sandals or shoes still on.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "It is polite to remove your shoes before entering a room."
+    },
+    {
+      "id": "TLS.etq.03",
+      "situation": "The host offers tea, coffee, or snacks.",
+      "do": "Accept the offer, even if only to take a small taste.",
+      "dont": "Refusing the host's offer.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "Refusing this offer is seen as impolite and a rejection of the host’s hospitality."
+    },
+    {
+      "id": "TLS.etq.04",
+      "situation": "Dressing when traveling in Timor-Leste.",
+      "do": "Dress modestly and keep covered, especially in churches and villages.",
+      "dont": "Wearing revealing clothing in public places, churches, or markets.",
+      "category": "pakaian",
+      "sourceId": "d7",
+      "sourceQuote": "Don't wear revealing clothing in public places, churches or markets."
+    },
+    {
+      "id": "TLS.etq.05",
+      "situation": "Attending a major religious holiday or church celebration.",
+      "do": "Keep a quiet and respectful atmosphere during worship.",
+      "dont": "Making noise or acting rowdily on religious holidays.",
+      "category": "ibadah",
+      "sourceId": "d7",
+      "sourceQuote": "Loud noise and rowdy behaviour on religious days are offensive."
+    },
+    {
+      "id": "TLS.etq.06",
+      "situation": "Giving or receiving gifts and money.",
+      "do": "Use your right hand or both hands.",
+      "dont": "Giving with only the left hand.",
+      "category": "sapaan",
+      "sourceId": "d3",
+      "sourceQuote": "Gifts are typically given with the right hand or with both hands."
+    },
+    {
+      "id": "TLS.etq.07",
+      "situation": "Being a guest at a family event or traditional ceremony.",
+      "do": "Dress neatly and modestly, following local customs.",
+      "dont": "Dressing excessively or wearing sexy clothing at a traditional ceremony.",
+      "category": "pakaian",
+      "sourceId": "d8",
+      "sourceQuote": "East Timorese tend to dress modestly and conservatively."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Cristo Rei",
+      "script": "Cristo Rei",
+      "reading": "Cristo Rei",
+      "meaning": "The 27-meter-tall Christ statue in Dili",
+      "note": "Stands at the tip of Cape Fatucama, inaugurated in 1996.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Tanjung Fatucama",
+      "script": "Tanjung Fatucama",
+      "reading": "Tanjung Fatucama",
+      "meaning": "The cape where the Cristo Rei statue stands",
+      "note": "Located 7 kilometers east of central Dili.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Teluk Dili",
+      "script": "Teluk Dili",
+      "reading": "Teluk Dili",
+      "meaning": "The bay in front of Dili city",
+      "note": "Serves as the backdrop for the Cristo Rei statue with outstretched arms.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "mikrolet",
+      "script": "mikrolet",
+      "reading": "mikrolet",
+      "meaning": "Small public transport in Dili",
+      "note": "Mentioned as a way to get to Cape Fatucama.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Pasar Tais",
+      "script": "Pasar Tais",
+      "reading": "Pasar Tais",
+      "meaning": "Woven cloth market in Dili",
+      "note": "A place to buy woven cloth directly from weavers.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "tais",
+      "script": "tais",
+      "reading": "tais",
+      "meaning": "Traditional handwoven cloth of Timor-Leste",
+      "note": "Used for decoration, traditional clothing, and ceremonies.",
+      "chapter": "budaya",
+      "sourceId": "d6"
+    },
+    {
+      "term": "salendang",
+      "script": "salendang",
+      "reading": "salendang",
+      "meaning": "Another name for tais cloth",
+      "note": "Often wrapped around the neck when given as a gift.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "uma lulik",
+      "script": "uma lulik",
+      "reading": "uma lulik",
+      "meaning": "Sacred traditional house of the people of Timor-Leste",
+      "note": "Built communally by villagers in rural areas.",
+      "chapter": "budaya",
+      "sourceId": "d9"
+    },
+    {
+      "term": "lulik",
+      "script": "lulik",
+      "reading": "lulik",
+      "meaning": "A word for something sacred or forbidden",
+      "note": "Forms the basis of local customs and beliefs.",
+      "chapter": "budaya",
+      "sourceId": "d9"
+    },
+    {
+      "term": "bondia",
+      "script": "Bondia",
+      "reading": "bondia",
+      "meaning": "Morning greeting",
+      "note": "Used until around 11:30.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    },
+    {
+      "term": "botardi",
+      "script": "Botardi",
+      "reading": "botardi",
+      "meaning": "Afternoon or evening greeting",
+      "note": "Used until sunset.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    },
+    {
+      "term": "bonoiti",
+      "script": "Bonoiti",
+      "reading": "bonoiti",
+      "meaning": "Evening greeting",
+      "note": "Used after sunset.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    },
+    {
+      "term": "obrigadu",
+      "script": "Obrigadu",
+      "reading": "obrigadu",
+      "meaning": "Expression of thanks",
+      "note": "Men say obrigadu, women obrigada.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    },
+    {
+      "term": "deskulpa",
+      "script": "Deskulpa",
+      "reading": "deskulpa",
+      "meaning": "Word for apologizing",
+      "note": "Listed in the UNTAET phrase list for Tetun.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "diak ka lae",
+      "script": "Di'ak ka lae?",
+      "reading": "diak ka lae",
+      "meaning": "The question \"how are you\"",
+      "note": "Answered with diak or obrigadu.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "TLS.listen.01",
+        "script": "Bondia",
+        "reading": "bondia",
+        "meaning": "Good morning",
+        "lang": "tet-TL",
+        "prompt": "Which expression is used to greet in the morning?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bondia",
+            "reading": "bondia"
+          },
+          {
+            "id": "b",
+            "text": "Bonoiti",
+            "reading": "bonoiti"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. The Tetun book pairs bondia with good morning.",
+        "sourceId": "d2"
+      },
+      {
+        "id": "TLS.listen.02",
+        "script": "Botardi",
+        "reading": "botardi",
+        "meaning": "Good afternoon, good evening",
+        "lang": "tet-TL",
+        "prompt": "Which expression is used in the afternoon or evening?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bonoiti",
+            "reading": "bonoiti"
+          },
+          {
+            "id": "b",
+            "text": "Botardi",
+            "reading": "botardi"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Correct. The Tetun book pairs botardi with good afternoon.",
+        "sourceId": "d2"
+      },
+      {
+        "id": "TLS.listen.03",
+        "script": "Bonoiti",
+        "reading": "bonoiti",
+        "meaning": "Good evening",
+        "lang": "tet-TL",
+        "prompt": "Which expression is used to greet at night?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bonoiti",
+            "reading": "bonoiti"
+          },
+          {
+            "id": "b",
+            "text": "Bondia",
+            "reading": "bondia"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. The Tetun book pairs bonoiti with good evening, good night.",
+        "sourceId": "d2"
+      },
+      {
+        "id": "TLS.listen.04",
+        "script": "Di'ak ka lae?",
+        "reading": "Di'ak ka lae?",
+        "meaning": "How are you?",
+        "lang": "tet-TL",
+        "prompt": "Which expression is used to ask how someone is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Di'ak ka lae?",
+            "reading": "Di'ak ka lae?"
+          },
+          {
+            "id": "b",
+            "text": "Ne'e folin hira?",
+            "reading": "Ne'e folin hira?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. The UNTAET phrase list pairs Di'ak ka lae? with how are you.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TLS.listen.05",
+        "script": "Obrigadu(a) barak",
+        "reading": "Obrigadu barak",
+        "meaning": "Thank you very much",
+        "lang": "tet-TL",
+        "prompt": "Which expression is used to say thank you very much?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Deskulpa",
+            "reading": "Deskulpa"
+          },
+          {
+            "id": "b",
+            "text": "Obrigadu(a) barak",
+            "reading": "Obrigadu barak"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Correct. The UNTAET phrase list includes Obrigadu(a) barak for thank you very much.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TLS.listen.06",
+        "script": "Deskulpa",
+        "reading": "Deskulpa",
+        "meaning": "Sorry",
+        "lang": "tet-TL",
+        "prompt": "Which expression is used to apologize?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Deskulpa",
+            "reading": "Deskulpa"
+          },
+          {
+            "id": "b",
+            "text": "Favór ida",
+            "reading": "Favór ida"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. The UNTAET phrase list pairs Deskulpa with I'm sorry.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TLS.listen.07",
+        "script": "Favór ida",
+        "reading": "Favór ida",
+        "meaning": "Please, go ahead",
+        "lang": "tet-TL",
+        "prompt": "Which expression is used to say please?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Adeus",
+            "reading": "adeus"
+          },
+          {
+            "id": "b",
+            "text": "Favór ida",
+            "reading": "Favór ida"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Correct. The UNTAET phrase list pairs Favór ida with Please.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TLS.listen.08",
+        "script": "Ne'e folin hira?",
+        "reading": "Ne'e folin hira?",
+        "meaning": "How much does it cost?",
+        "lang": "tet-TL",
+        "prompt": "Which expression is used to ask the price?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ne'e folin hira?",
+            "reading": "Ne'e folin hira?"
+          },
+          {
+            "id": "b",
+            "text": "Ita hela iha ne'ebé?",
+            "reading": "Ita hela iha ne'ebé?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. The UNTAET phrase list pairs Ne'e folin hira? with How much does this cost?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TLS.listen.09",
+        "script": "Ita hela iha ne'ebé?",
+        "reading": "Ita hela iha ne'ebé?",
+        "meaning": "Where do you live?",
+        "lang": "tet-TL",
+        "prompt": "Which expression is used to ask where someone lives?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ne'e folin hira?",
+            "reading": "Ne'e folin hira?"
+          },
+          {
+            "id": "b",
+            "text": "Ita hela iha ne'ebé?",
+            "reading": "Ita hela iha ne'ebé?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Correct. The UNTAET phrase list pairs it with Where do you live?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TLS.listen.10",
+        "script": "Kiik",
+        "reading": "kiik",
+        "meaning": "Small",
+        "lang": "tet-TL",
+        "prompt": "Which word means small?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Kiik",
+            "reading": "kiik"
+          },
+          {
+            "id": "b",
+            "text": "Bondia",
+            "reading": "bondia"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. The Tetun book lists kiik for small.",
+        "sourceId": "d2"
+      },
+      {
+        "id": "TLS.listen.11",
+        "script": "Adeus",
+        "reading": "adeus",
+        "meaning": "Goodbye",
+        "lang": "tet-TL",
+        "prompt": "Which word is used to say goodbye?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Deskulpa",
+            "reading": "Deskulpa"
+          },
+          {
+            "id": "b",
+            "text": "Adeus",
+            "reading": "adeus"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Correct. The Tetun book pairs adeus with goodbye.",
+        "sourceId": "d2"
+      }
+    ],
+    "build": [
+      {
+        "id": "TLS.build.01",
+        "meaning": "Good morning, how are you?",
+        "speakText": "Bondia, diak ka lae?",
+        "speakLang": "tet-TL",
+        "answerOrder": [
+          "Bondia,",
+          "diak",
+          "ka",
+          "lae?"
+        ],
+        "tiles": [
+          {
+            "id": "TLS.build.01.t1",
+            "text": "ka",
+            "gloss": "or"
+          },
+          {
+            "id": "TLS.build.01.t2",
+            "text": "Bondia,",
+            "gloss": "good morning,"
+          },
+          {
+            "id": "TLS.build.01.t3",
+            "text": "lae?",
+            "gloss": "no?"
+          },
+          {
+            "id": "TLS.build.01.t4",
+            "text": "diak",
+            "gloss": "good"
+          }
+        ]
+      },
+      {
+        "id": "TLS.build.02",
+        "meaning": "How much does it cost?",
+        "speakText": "Ne'e folin hira?",
+        "speakLang": "tet-TL",
+        "answerOrder": [
+          "Ne'e",
+          "folin",
+          "hira?"
+        ],
+        "tiles": [
+          {
+            "id": "TLS.build.02.t1",
+            "text": "hira?",
+            "gloss": "how much?"
+          },
+          {
+            "id": "TLS.build.02.t2",
+            "text": "Ne'e",
+            "gloss": "this"
+          },
+          {
+            "id": "TLS.build.02.t3",
+            "text": "folin",
+            "gloss": "price"
+          }
+        ]
+      },
+      {
+        "id": "TLS.build.03",
+        "meaning": "Sorry, how much does it cost?",
+        "speakText": "Deskulpa, ne'e folin hira?",
+        "speakLang": "tet-TL",
+        "answerOrder": [
+          "Deskulpa,",
+          "Ne'e",
+          "folin",
+          "hira?"
+        ],
+        "tiles": [
+          {
+            "id": "TLS.build.03.t1",
+            "text": "folin",
+            "gloss": "price"
+          },
+          {
+            "id": "TLS.build.03.t2",
+            "text": "Deskulpa,",
+            "gloss": "sorry,"
+          },
+          {
+            "id": "TLS.build.03.t3",
+            "text": "hira?",
+            "gloss": "how much?"
+          },
+          {
+            "id": "TLS.build.03.t4",
+            "text": "Ne'e",
+            "gloss": "this"
+          }
+        ]
+      },
+      {
+        "id": "TLS.build.04",
+        "meaning": "Where do you live?",
+        "speakText": "Ita hela iha ne'ebé?",
+        "speakLang": "tet-TL",
+        "answerOrder": [
+          "Ita",
+          "hela",
+          "iha",
+          "ne'ebé?"
+        ],
+        "tiles": [
+          {
+            "id": "TLS.build.04.t1",
+            "text": "iha",
+            "gloss": "in"
+          },
+          {
+            "id": "TLS.build.04.t2",
+            "text": "ne'ebé?",
+            "gloss": "where?"
+          },
+          {
+            "id": "TLS.build.04.t3",
+            "text": "Ita",
+            "gloss": "you"
+          },
+          {
+            "id": "TLS.build.04.t4",
+            "text": "hela",
+            "gloss": "live"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "TLS.dlg.01",
+        "setting": "Cloth kiosk at Tais Market, Dili",
+        "npcName": "Tais Cloth Seller",
+        "lead": "Greet the seller with bondia, ask the price of the tais cloth, then thank them.",
+        "turns": [
+          {
+            "npcLine": "Bondia! Please see the tais cloth that has just been woven.",
+            "hint": "Return the morning greeting before asking.",
+            "choices": [
+              {
+                "label": "“Bondia. May I see this cloth?”",
+                "correct": true,
+                "npcReply": "Go ahead. This cloth is handwoven in Lospalos."
+              },
+              {
+                "label": "“Ne'e folin hira?” without greeting.",
+                "correct": false,
+                "npcReply": "First reply with bondia, then ask the price."
+              }
+            ]
+          },
+          {
+            "npcLine": "This tais cloth is used for wedding ceremonies and gifts.",
+            "hint": "Ask the price politely.",
+            "choices": [
+              {
+                "label": "“Obrigadu. Ne'e folin hira?”",
+                "correct": true,
+                "npcReply": "The price is shown on the cloth label."
+              },
+              {
+                "label": "“Deskulpa.” then say nothing.",
+                "correct": false,
+                "npcReply": "If you want to know the price, ask with ne'e folin hira?"
+              }
+            ]
+          },
+          {
+            "npcLine": "Is there anything else you want to ask?",
+            "hint": "Close the conversation with thanks.",
+            "choices": [
+              {
+                "label": "“Obrigadu(a) barak. I will consider it.”",
+                "correct": true,
+                "npcReply": "Obrigadu! Please come again."
+              },
+              {
+                "label": "Leave without saying anything.",
+                "correct": false,
+                "npcReply": "Say obrigadu before saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TLS.dlg.02",
+        "setting": "Foot of Tanjung Fatucama, near Cristo Rei",
+        "npcName": "Ticket Counter Staff",
+        "lead": "Greet the staff, ask the ticket price, then thank them.",
+        "turns": [
+          {
+            "npcLine": "Bondia! Welcome to Cristo Rei.",
+            "hint": "Start with a bondia greeting and a polite “excuse me.”",
+            "choices": [
+              {
+                "label": "“Bondia, ho lisensa. Ne'e folin hira tiket masuknya?”",
+                "correct": true,
+                "npcReply": "The ticket price is shown on the board near the counter."
+              },
+              {
+                "label": "“I just want to go up.”",
+                "correct": false,
+                "npcReply": "Begin with bondia and ho lisensa, then ask the price."
+              }
+            ]
+          },
+          {
+            "npcLine": "Tangganya lebih dari 500 anak tangga. Bawa air minum.",
+            "hint": "Show that you understand the staff member's advice.",
+            "choices": [
+              {
+                "label": "“Diak. Obrigadu atas informasinya.”",
+                "correct": true,
+                "npcReply": "You're welcome, enjoy the view."
+              },
+              {
+                "label": "“Kiik!” while pointing at the stairs.",
+                "correct": false,
+                "npcReply": "The stairs are long; thank them for the advice."
+              }
+            ]
+          },
+          {
+            "npcLine": "Happy climbing. Is there anything else I can help you with?",
+            "hint": "Close the conversation politely.",
+            "choices": [
+              {
+                "label": "“Tidak, obrigadu. Adeus.”",
+                "correct": true,
+                "npcReply": "Adeus, safe travels."
+              },
+              {
+                "label": "Turn away immediately without saying anything.",
+                "correct": false,
+                "npcReply": "Say obrigadu or adeus before leaving."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Dili Port",
+        "Foot of Tanjung Fatucama",
+        "Cristo Rei Summit"
+      ],
+      "steps": [
+        {
+          "id": "TLS.route.01",
+          "prompt": "Post 1 · Nara arrives at the edge of Dili City. What is the best step toward Tanjung Fatucama?",
+          "choices": [
+            {
+              "label": "Ask a local for directions with “Ho lisensa, Tanjung Fatucama iha ne'ebé?”",
+              "correct": true,
+              "reply": "The local points out the direction: 7 kilometers east of the city center."
+            },
+            {
+              "label": "Walk without asking in any random direction.",
+              "correct": false,
+              "reply": "Ask for directions first so you don't go the wrong way."
+            }
+          ]
+        },
+        {
+          "id": "TLS.route.02",
+          "prompt": "Post 2 · At the ticket counter at the foot of the cape, how does Nara ask the ticket price?",
+          "choices": [
+            {
+              "label": "“Bondia, ne'e folin hira tiket masuknya?”",
+              "correct": true,
+              "reply": "The staff member states the entrance ticket price."
+            },
+            {
+              "label": "“Adeus” while pointing at the counter.",
+              "correct": false,
+              "reply": "Use ne'e folin hira? to ask the price."
+            }
+          ]
+        },
+        {
+          "id": "TLS.route.03",
+          "prompt": "Post 3 · Nara starts climbing the stairs. What should be kept in mind?",
+          "choices": [
+            {
+              "label": "Follow the stair path and stop calmly at the Stations of the Cross.",
+              "correct": true,
+              "reply": "Nara passes the 14 Stations of the Cross on the way to the summit."
+            },
+            {
+              "label": "Climb the fence and cut across the stair path.",
+              "correct": false,
+              "reply": "Follow the official stair path provided."
+            }
+          ]
+        },
+        {
+          "id": "TLS.route.04",
+          "prompt": "Post 4 · Nara wants to photograph locals around the statue. What is the appropriate approach?",
+          "choices": [
+            {
+              "label": "Ask permission first before taking photos.",
+              "correct": true,
+              "reply": "Nara gets permission and completes the journey to Cristo Rei."
+            },
+            {
+              "label": "Take photos up close without asking.",
+              "correct": false,
+              "reply": "Ask permission first before photographing other people."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "TL",
+      "title": "Timor-Leste",
+      "city": "Dili",
+      "badge": "Timor-Leste · Dili"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "TLS.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Cristo Rei"
+      },
+      {
+        "itemId": "TLS.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Tanjung Fatucama"
+      },
+      {
+        "itemId": "TLS.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Teluk Dili"
+      },
+      {
+        "itemId": "TLS.rev.04",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "mikrolet"
+      },
+      {
+        "itemId": "TLS.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Pasar Tais"
+      },
+      {
+        "itemId": "TLS.rev.06",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Cristo Rei"
+      },
+      {
+        "itemId": "TLS.rev.07",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "tais"
+      },
+      {
+        "itemId": "TLS.rev.08",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "salendang"
+      },
+      {
+        "itemId": "TLS.rev.09",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "uma lulik"
+      },
+      {
+        "itemId": "TLS.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "lulik"
+      },
+      {
+        "itemId": "TLS.rev.11",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "tais"
+      },
+      {
+        "itemId": "TLS.rev.12",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "salendang"
+      },
+      {
+        "itemId": "TLS.rev.13",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TLS-tet-01"
+      },
+      {
+        "itemId": "TLS.rev.14",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TLS-tet-02"
+      },
+      {
+        "itemId": "TLS.rev.15",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TLS-tet-03"
+      },
+      {
+        "itemId": "TLS.rev.16",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TLS-tet-04"
+      },
+      {
+        "itemId": "TLS.rev.17",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TLS-tet-05"
+      },
+      {
+        "itemId": "TLS.rev.18",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TLS-tet-06"
+      },
+      {
+        "itemId": "TLS.rev.19",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TLS-tet-07"
+      },
+      {
+        "itemId": "TLS.rev.20",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TLS-tet-08"
+      },
+      {
+        "itemId": "TLS.rev.21",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TLS-tet-09"
+      },
+      {
+        "itemId": "TLS.rev.22",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TLS-tet-10"
+      },
+      {
+        "itemId": "TLS.rev.23",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TLS-tet-11"
+      },
+      {
+        "itemId": "TLS.rev.24",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TLS-tet-12"
+      },
+      {
+        "itemId": "TLS.rev.25",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "obrigadu"
+      },
+      {
+        "itemId": "TLS.rev.26",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "diak ka lae"
+      }
+    ]
+  }
+}

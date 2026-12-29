@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "PAK",
+  "summary": "The Alamgiri Gate, the mosaic panels of the Picture Wall at Lahore Fort, and the pool terraces of Shalamar Gardens capture the pinnacle of Mughal art. Also learn polite Urdu expressions.",
+  "identity": {
+    "capital": {
+      "value": "Islamabad",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Pakistani rupee",
+      "code": "PKR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Urdu & English",
+        "code": "ur",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 68.545632,
+      "lat": 29.328389,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Lahore Fort",
+    "coordinates": [
+      74.31540277777778,
+      31.588383333333333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/171/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Islamabad",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/pk.html",
+      "sourceQuote": "Capital city: Islamabad."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official languages",
+      "value": "Urdu (national language) and English",
+      "sourceId": "s6",
+      "sourceName": "Government of Pakistan",
+      "sourceUrl": "https://pakistan.gov.pk/",
+      "sourceQuote": "Urdu is the national language of Pakistan."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Pakistani rupee (PKR)",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/pk.html",
+      "sourceQuote": "Currency: Pakistani Rupee (PKR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Lahore Fort and Shalamar Gardens, inscribed by UNESCO in 1981",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/171/",
+      "sourceQuote": "Fort and Shalamar Gardens in Lahore were inscribed on the World Heritage List in 1981."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "255.22 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/pk",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 255,219,554 total population for Pakistan."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "770,880 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/pk",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 770,880 sq. km land area for Pakistan."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From the fort courtyard to the Shalamar pools",
+      "body": "In the heart of Lahore, Lahore Fort (Shahi Qila) and Shalamar Gardens are a pair of architectural masterpieces of the Mughal Empire, designated by UNESCO as a World Heritage Site since 1981. The majestic Alamgiri Gate faces Hazuri Bagh directly, leading visitors toward a series of marble pavilions such as Sheesh Mahal (Palace of Mirrors) and the open-pillared hall of Diwan-e-Aam.\n\nAbout seven kilometers northeast of the fort, Shalamar Gardens showcase the skill of 17th-century hydraulic engineers in designing a tiered water garden. Built during the reign of Shah Jahan in 1641–1642, the garden complex is divided into three descending terraces connected by marble water channels, tiered cascades, and more than four hundred fountains.\n\nJuxtaposing the solidity of the fort's stone walls with the coolness of Shalamar's pools helps readers understand two sides of Mughal civilization in Punjab.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/171/",
+      "sourceQuote": "Lahore Fort and the Shalamar Gardens represent two masterpieces from the height of Mughal architecture and landscape design."
+    },
+    {
+      "id": "budaya",
+      "title": "Observing the decorative panels on the wall",
+      "body": "One of the longest and most captivating decorative walls in South Asia is the Picture Wall, which stretches more than 450 meters along the western and northern sides of Lahore Fort. According to records of the Walled City of Lahore Authority, construction of this wall began during the reign of Emperor Jahangir and was completed during the reign of Shah Jahan.\n\nThis brick wall is divided into three tiers of recessed panels filled with kashi kari—mosaics of glazed ceramic tiles in cobalt blue, mustard yellow, turquoise, and white—as well as fresco painting and terracotta relief techniques. The range of motifs is very rich, from geometric star patterns and lotus flowers to images of elephants, polo players, dragons, and winged angels.\n\nModern conservation efforts continue to clean old lime layers from the Picture Wall so that the original colors of the 17th-century ceramic tiles can once again be read clearly by visitors.",
+      "sourceId": "s3",
+      "sourceName": "Punjab Walled Cities and Heritage Areas Authority",
+      "sourceUrl": "https://walledcitylahore.gop.pk/picture-wall/",
+      "sourceQuote": "The Picture Wall of Lahore Fort spans over 450 meters with three tiers of recessed glazed tile mosaic panels commissioned under Jahangir and Shah Jahan."
+    },
+    {
+      "id": "frasa",
+      "title": "Giving thanks after receiving directions",
+      "body": "Urdu is Pakistan's unifying national language, written from right to left in a flowing calligraphic style called Nastaliq and known for its refined grammar. The Rekhta Urdu dictionary lists the word “Shukriya” (شکریہ) as a short, elegant expression of thanks familiar throughout Pakistan.\n\nSay “Shukriya” or “Bahut shukriya” (thank you very much) after the gatekeeper at Lahore Fort shows you the way to the Picture Wall, or after a shopkeeper in the old city serves you hot milk tea. To greet anyone politely, use “Assalamu alaikum” (السلام علیکم) or the poetic Urdu greeting “Aadaab” (آداب).\n\nWhen asking for directions or the price of souvenirs in the bazaar near Hazuri Bagh, start with “Maaf kijiye” (معاف کیجیے, excuse me/sorry) then continue with “Yeh kitne ka hai?” (یہ کتنے کا ہے?, how much is this?).",
+      "sourceId": "s4",
+      "sourceName": "Rekhta Dictionary",
+      "sourceUrl": "https://www.rekhtadictionary.com/meaning-of-shukriya?lang=ur",
+      "sourceQuote": "شکریہ (Shukriya) means Thank you in Urdu.",
+      "phrase": {
+        "script": "شکریہ",
+        "reading": "Shukriya",
+        "meaning": "Thank you",
+        "useWhen": "Saying thank you after receiving directions or assistance.",
+        "lang": "ur",
+        "readingLang": "ur-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/PAK/gerbang-alamgiri.webp",
+      "alt": "Fort gate visible behind three pavilion arches",
+      "caption": "Alamgiri Gate seen from Hazuri Bagh, Lahore",
+      "author": "Muhammad Umair Mirza",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alamgiri_Gate_of_Lahore_Fort_from_Huzuri_Bagh,_Lahore.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 562,
+      "modification": "Source version converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/PAK/taman-shalamar.webp",
+      "alt": "Pool and row of fountain heads visible behind the pavilion arch",
+      "caption": "Pool at Shalamar Gardens, Lahore",
+      "author": "Farhaj124",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shalimar_Garden_Lahore.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Source version converted to WebP",
+      "chapter": "tempat",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/PAK/picture-wall.webp",
+      "alt": "Facade of Lahore Fort with three rows of recessed panels and colored patterns",
+      "caption": "Picture Wall, Lahore Fort",
+      "author": "Azhar",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lahore_Fort%27s_Picture_Wall.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Source version converted to WebP",
+      "chapter": "budaya",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/PAK/pelataran-benteng.webp",
+      "alt": "Across the open courtyard, an old building has a row of arches and a small pavilion on its roof",
+      "caption": "Building in the Diwan-e-Aam courtyard, Lahore Fort",
+      "author": "Guilhem Vellut from Annecy, France",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dewan-e-Aam_@_Shahi_Qila_(Lahore_Fort)_@_Lahore_(15272900457).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "width": 960,
+      "height": 720,
+      "modification": "Source version converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "AFG",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Pakistan",
+      "url": "https://data.un.org/legacy/en/iso/pk.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Fort and Shalamar Gardens in Lahore",
+      "url": "https://whc.unesco.org/en/list/171/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Walled City of Lahore Authority — Picture Wall",
+      "url": "https://walledcitylahore.gop.pk/picture-wall/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Rekhta Urdu Dictionary — Shukriya",
+      "url": "https://www.rekhtadictionary.com/meaning-of-shukriya?lang=ur",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Urdu Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Urdu_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Government of Pakistan Portal",
+      "url": "https://pakistan.gov.pk/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/pk",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "LBN",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Lebanese Arabic Institute — Hello in Lebanese Arabic",
+      "url": "https://www.lebanesearabicinstitute.com/hello-in-lebanese-arabic/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Byblos",
+      "url": "https://whc.unesco.org/en/list/295/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Al-Man'ouché in Lebanon",
+      "url": "https://ich.unesco.org/en/RL/al-manouche-an-emblematic-culinary-practice-in-lebanon-02000",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Institut du monde arabe — Lebanon Heritage Guide",
+      "url": "https://www.imarabe.org/sites/default/files/2025-06/photographing-lebanon-s-heritage-visitor-s-guide.pdf#page=18",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Constitutional Council of Lebanon",
+      "url": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Lebanon",
+      "url": "https://data.un.org/legacy/en/iso/lb.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "LBN-ar-01",
+      "script": "مَرْحَبا",
+      "reading": "Marhabā",
+      "meaning": "Hello",
+      "useWhen": "Warmly greet vendors in Byblos Old Market or a guide.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مَرْحَبا (Marhabā) = Hello in Lebanese Arabic."
+    },
+    {
+      "id": "LBN-ar-02",
+      "script": "صَبَاح الْخَيْر",
+      "reading": "Ṣabāḥ el-kheyr",
+      "meaning": "Good morning",
+      "useWhen": "Greet the baker at the furn in the morning.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Ṣabāḥ el-kheyr = Good morning."
+    },
+    {
+      "id": "LBN-ar-03",
+      "script": "شُكْرًا",
+      "reading": "Shukran",
+      "meaning": "Thank you",
+      "useWhen": "Thank someone after receiving help or being served man’ouché.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Shukran = Thank you."
+    },
+    {
+      "id": "LBN-ar-04",
+      "script": "لَوْ سَمَحْت",
+      "reading": "Law samaḥt",
+      "meaning": "Excuse me or please",
+      "useWhen": "Get attention before asking directions or ordering food.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Law samaḥt = Excuse me / Please."
+    },
+    {
+      "id": "LBN-ar-05",
+      "script": "وَيْن الْقَلْعَة؟",
+      "reading": "Weyn el-qalʿa?",
+      "meaning": "Where is the fortress?",
+      "useWhen": "Ask directions to Byblos Castle or the old harbor.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Weyn el-qalʿa? = Where is the castle?"
+    },
+    {
+      "id": "LBN-ar-06",
+      "script": "أَدَّيْش هَيْدَا؟",
+      "reading": "Addēsh hayda?",
+      "meaning": "How much is this?",
+      "useWhen": "Ask the price of man’ouché, za’atar, or crafts in the souk.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Addēsh hayda? = How much is this? (Lebanese Arabic)."
+    },
+    {
+      "id": "LBN-ar-07",
+      "script": "سَاعِدْنِي لَوْ سَمَحْت!",
+      "reading": "Sāʿidnī law samaḥt!",
+      "meaning": "Please help me!",
+      "useWhen": "Ask for immediate help in an emergency.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "Sāʿidnī law samaḥt = Please help me."
+    },
+    {
+      "id": "LBN-ar-08",
+      "script": "بْخَاطْرَك",
+      "reading": "Bkhātrak",
+      "meaning": "I’ll take my leave (polite)",
+      "useWhen": "Say a warm goodbye to a host or vendor in Lebanon.",
+      "lang": "ar-LB",
+      "readingLang": "ar-Latn-LB",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Bkhātrak = Polite Lebanese goodbye (with your permission)."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "LBN-etq-01",
+      "situation": "Share a man’ouché breakfast or a mezze table together",
+      "do": "Enjoy a variety of small mezze plates and man’ouché casually with all the guests and praise the food's flavor.",
+      "dont": "Immediately finish a plate by yourself or eat in a hurry.",
+      "category": "meja-makan",
+      "sourceId": "d3",
+      "sourceQuote": "Sharing man'ouché and mezze dishes leisurely reflects Lebanese communal dining culture."
+    },
+    {
+      "id": "LBN-etq-02",
+      "situation": "Welcome the hospitality of a Lebanese host",
+      "do": "Accept thick Arabic coffee (ahwe) or tea with a warm smile and greet everyone present in the room.",
+      "dont": "Decline an invitation to sit and refreshments without a friendly “Shukran.”",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Greet everyone warmly and appreciate generous Lebanese hospitality."
+    },
+    {
+      "id": "LBN-etq-03",
+      "situation": "Visit Byblos archaeological sites and places of worship",
+      "do": "Wear modest clothing when entering mosques or historic churches, and stay on the paths of archaeological sites.",
+      "dont": "Climb Phoenician stone ruins or photograph worshippers.",
+      "category": "ibadah",
+      "sourceId": "d4",
+      "sourceQuote": "Dress modestly in historic churches and mosques and avoid climbing ancient Byblos ruins."
+    },
+    {
+      "id": "LBN-etq-04",
+      "situation": "Interact with vendors in Byblos Old Market",
+      "do": "Open with “Marhabā” and keep a friendly tone when asking about crafts or spices.",
+      "dont": "Photograph artisans or shop owners without permission.",
+      "category": "foto",
+      "sourceId": "d4",
+      "sourceQuote": "Greet shopkeepers with Marhabā and ask before photographing artisans in Byblos souk."
+    },
+    {
+      "id": "LBN-etq-05",
+      "situation": "Respect cultural and linguistic diversity in Lebanon",
+      "do": "Remain courteous, use basic Lebanese Arabic greetings, and avoid sensitive political debates with people you have just met.",
+      "dont": "Bring up sensitive political topics in a first conversation with local residents.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Keep initial conversations warm and focused on culture, food, and heritage."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Byblos (Jbeil)",
+      "script": "جبيل",
+      "reading": "Byb-los / Jbeil",
+      "meaning": "Ancient Lebanese port city continuously inhabited since the Neolithic",
+      "note": "Designated by UNESCO as a World Heritage Site since 1984.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Benteng Byblos",
+      "script": "قلعة جبيل",
+      "reading": "Ben-teng Byb-los",
+      "meaning": "12th-century stone fortress built atop Phoenician and Roman layers",
+      "note": "Faces directly onto the old Mediterranean harbor.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Kayu Aras",
+      "script": "أرز لبنان",
+      "reading": "Ka-yu A-ras",
+      "meaning": "The cedar tree of the Lebanon mountains, a symbol on the flag and an ancient commodity",
+      "note": "Once exported through Byblos harbor to ancient Egypt.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Alfabet Fenisia",
+      "script": "الأبجدية الفينيقية",
+      "reading": "Fe-ni-si-a",
+      "meaning": "Ancient consonantal writing system, the origin of many of the world's alphabets",
+      "note": "Its earliest inscriptions were found on a king's sarcophagus in Byblos.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Man’ouché",
+      "script": "منقوشة",
+      "reading": "Man-ou-she",
+      "meaning": "Lebanese breakfast flatbread topped with za’atar and olive oil",
+      "note": "Recognized by UNESCO as Intangible Cultural Heritage in 2023.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Za’atar",
+      "script": "زعتر",
+      "reading": "Za-a-tar",
+      "meaning": "A mixture of dried thyme, sumac, roasted sesame seeds, and salt",
+      "note": "The most popular classic topping on man’ouché bread.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Furn",
+      "script": "فرن",
+      "reading": "Furn",
+      "meaning": "Neighborhood bakery where fresh man’ouché is baked every morning",
+      "note": "Serves as a warm meeting point for residents in Lebanon's city alleys.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Labneh",
+      "script": "لبنة",
+      "reading": "Lab-neh",
+      "meaning": "Thick strained yogurt with a fresh taste, a complement to man’ouché and mezze",
+      "note": "Served with olive oil, tomatoes, and mint leaves.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Pound Lebanon",
+      "script": "ليرة لبنانية",
+      "reading": "Pound Le-ba-non",
+      "meaning": "Official currency of the Republic of Lebanon, ISO code LBP",
+      "note": "Recorded in the UNdata statistical profile.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Marhabā",
+      "script": "مَرْحَبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "A warm everyday greeting in Lebanese Arabic",
+      "note": "Suitable for use in the old market, bakeries, and the harbor.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Addēsh hayda",
+      "script": "أديش هيدا؟",
+      "reading": "Ad-desh hay-da",
+      "meaning": "A typical Lebanese dialect question meaning how much is this?",
+      "note": "Commonly used when shopping in the souk and furn.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Bkhātrak",
+      "script": "بخاطرك",
+      "reading": "B-kha-trak",
+      "meaning": "A polite Lebanese way to say goodbye",
+      "note": "Literally means I take my leave with your permission.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "LBN.listen.01",
+        "script": "مَرْحَبا",
+        "reading": "Marhabā",
+        "meaning": "Hello",
+        "lang": "ar-LB",
+        "prompt": "Which expression is for “Hello” (Greeting vendors in Byblos Old Market or a guide warmly)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "مَرْحَبا",
+            "reading": "Marhabā"
+          },
+          {
+            "id": "b",
+            "text": "صَبَاح الْخَيْر",
+            "reading": "Ṣabāḥ el-kheyr"
+          },
+          {
+            "id": "c",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Marhabā” means “Hello” and is used when greeting vendors in Byblos Old Market or a guide warmly.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LBN.listen.02",
+        "script": "صَبَاح الْخَيْر",
+        "reading": "Ṣabāḥ el-kheyr",
+        "meaning": "Good morning",
+        "lang": "ar-LB",
+        "prompt": "Which expression is for “Good morning” (Greeting the baker at the furn in the morning)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "صَبَاح الْخَيْر",
+            "reading": "Ṣabāḥ el-kheyr"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ṣabāḥ el-kheyr” means “Good morning” and is used when greeting the baker at the furn in the morning.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LBN.listen.03",
+        "script": "شُكْرًا",
+        "reading": "Shukran",
+        "meaning": "Thank you",
+        "lang": "ar-LB",
+        "prompt": "Which expression is for “Thank you” (Thanking someone after receiving help or being served man’ouché)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وَيْن الْقَلْعَة؟",
+            "reading": "Weyn el-qalʿa?"
+          },
+          {
+            "id": "a",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shukran” means “Thank you” and is used when thanking someone after receiving help or being served man’ouché.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LBN.listen.04",
+        "script": "لَوْ سَمَحْت",
+        "reading": "Law samaḥt",
+        "meaning": "Excuse me or please",
+        "lang": "ar-LB",
+        "prompt": "Which expression is for “Excuse me or please” (Getting attention before asking directions or ordering food)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "وَيْن الْقَلْعَة؟",
+            "reading": "Weyn el-qalʿa?"
+          },
+          {
+            "id": "c",
+            "text": "أَدَّيْش هَيْدَا؟",
+            "reading": "Addēsh hayda?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Law samaḥt” means “Excuse me or please” and is used when getting attention before asking directions or ordering food.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LBN.listen.05",
+        "script": "وَيْن الْقَلْعَة؟",
+        "reading": "Weyn el-qalʿa?",
+        "meaning": "Where is the fortress?",
+        "lang": "ar-LB",
+        "prompt": "Which expression is for “Where is the fortress?” (Asking directions to Byblos Castle or the old harbor)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "أَدَّيْش هَيْدَا؟",
+            "reading": "Addēsh hayda?"
+          },
+          {
+            "id": "c",
+            "text": "سَاعِدْنِي لَوْ سَمَحْت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          },
+          {
+            "id": "a",
+            "text": "وَيْن الْقَلْعَة؟",
+            "reading": "Weyn el-qalʿa?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Weyn el-qalʿa?” means “Where is the fortress?” and is used when asking directions to Byblos Castle or the old harbor.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LBN.listen.06",
+        "script": "أَدَّيْش هَيْدَا؟",
+        "reading": "Addēsh hayda?",
+        "meaning": "How much is this?",
+        "lang": "ar-LB",
+        "prompt": "Which expression is for “How much is this?” (Asking the price of man’ouché, za’atar, or crafts in the souk)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "بْخَاطْرَك",
+            "reading": "Bkhātrak"
+          },
+          {
+            "id": "a",
+            "text": "أَدَّيْش هَيْدَا؟",
+            "reading": "Addēsh hayda?"
+          },
+          {
+            "id": "b",
+            "text": "سَاعِدْنِي لَوْ سَمَحْت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Addēsh hayda?” means “How much is this?” and is used when asking the price of man’ouché, za’atar, or crafts in the souk.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "LBN.build.01",
+        "meaning": "Excuse me, where is the fortress?",
+        "speakText": "لو سمحت، وين القلعة؟",
+        "speakLang": "ar-LB",
+        "answerOrder": [
+          "لو سمحت،",
+          "وين",
+          "القلعة؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "القلعة؟",
+            "gloss": "citadel?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "LBN.build.02",
+        "meaning": "Hello, how much is this?",
+        "speakText": "مرحبا، أديش هيدا؟",
+        "speakLang": "ar-LB",
+        "answerOrder": [
+          "مرحبا،",
+          "أديش",
+          "هيدا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هيدا؟",
+            "gloss": "this?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "أديش",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "LBN.build.03",
+        "meaning": "Good morning, thank you",
+        "speakText": "صباح الخير، شكرًا",
+        "speakLang": "ar-LB",
+        "answerOrder": [
+          "صباح",
+          "الخير،",
+          "شكرًا"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "شكرًا",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t2",
+            "text": "صباح",
+            "gloss": "morning"
+          },
+          {
+            "id": "t3",
+            "text": "الخير،",
+            "gloss": "kindness,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "LBN.dlg.01",
+        "setting": "Neighborhood Bakery (Furn), Old Market of Byblos",
+        "npcName": "Byblos Man’ouché Maker",
+        "lead": "Order a warm man’ouché za’atar breakfast in Byblos using the Lebanese Arabic dialect.",
+        "turns": [
+          {
+            "npcLine": "Marhabā! Ṣabāḥ el-kheyr! Man'ouché za'atar just comes out of the hot stove.",
+            "hint": "Return the morning greeting and order politely.",
+            "choices": [
+              {
+                "label": "“Marhabā! Ṣabāḥ en-nūr! One man’ouché za’atar with labneh and tomato, law samaḥt.”",
+                "correct": true,
+                "npcReply": "Coming right up! The thyme and sesame aroma is still rising warm."
+              },
+              {
+                "label": "Pointing silently straight away without greeting.",
+                "correct": false,
+                "npcReply": "Greet the baker first with “Marhabā” or “Ṣabāḥ en-nūr”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Here are the warm man’ouché folds wrapped in clean paper.",
+            "hint": "Ask the price in Lebanese Arabic.",
+            "choices": [
+              {
+                "label": "“Shukran! Addēsh hayda?”",
+                "correct": true,
+                "npcReply": "Only one hundred fifty thousand Lebanese pounds."
+              },
+              {
+                "label": "“Weyn el-qalʿa?”",
+                "correct": false,
+                "npcReply": "Use “Addēsh hayda?” to ask the price in Lebanon."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sahtein! Enjoy breakfast before walking to Byblos harbor.",
+            "hint": "Say thank you and offer a typical Lebanese farewell.",
+            "choices": [
+              {
+                "label": "“Shukran! Bkhātrak!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī law samaḥt!”",
+                "correct": false,
+                "npcReply": "Say “Shukran” and “Bkhātrak” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "LBN.dlg.02",
+        "setting": "Old Port of Byblos (Jbeil)",
+        "npcName": "Byblos Heritage Guide",
+        "lead": "Greet the guide at the Byblos dock and ask for directions to Byblos Citadel.",
+        "turns": [
+          {
+            "npcLine": "Marhabā! From this small port, Lebanese cedar was shipped to ancient Egypt.",
+            "hint": "Return the greeting warmly.",
+            "choices": [
+              {
+                "label": "“Marhabā! This stone port and fishing boats are very historic.”",
+                "correct": true,
+                "npcReply": "Indeed, on the hill above are layers from the Phoenician, Roman, and Crusader periods."
+              },
+              {
+                "label": "Climbing the archaeological stone walls to find a photo angle.",
+                "correct": false,
+                "npcReply": "Please stay on the official paths so the ancient walls are not damaged."
+              }
+            ]
+          },
+          {
+            "npcLine": "Benteng batu abad ke-12 berdiri di puncak taman arkeologi di atas kita.",
+            "hint": "Ask for directions to the citadel in Lebanese Arabic.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, weyn el-qalʿa?”",
+                "correct": true,
+                "npcReply": "Climb the stone steps through the old souk alley for five minutes."
+              },
+              {
+                "label": "“Addēsh hayda?”",
+                "correct": false,
+                "npcReply": "Use “Weyn el-qalʿa?” to ask where the citadel is."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy exploring the Ancient City of Byblos!",
+            "hint": "Say thank you and say goodbye politely.",
+            "choices": [
+              {
+                "label": "“Shukran! Bkhātrak!”",
+                "correct": true,
+                "npcReply": "Ahlan wa sahlan! See you again."
+              },
+              {
+                "label": "“Ṣabāḥ el-kheyr!”",
+                "correct": false,
+                "npcReply": "Say “Shukran” and “Bkhātrak” when closing the conversation."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Old Port of Byblos",
+        "Byblos Citadel",
+        "Old Market (Souk)",
+        "Furn Man’ouché Bakery"
+      ],
+      "steps": [
+        {
+          "id": "LBN.route.01",
+          "prompt": "Checkpoint 1 · Which forest product from the Lebanon Mountains was once exported through the ancient port of Byblos?",
+          "choices": [
+            {
+              "label": "Lebanese cedar wood.",
+              "correct": true,
+              "reply": "Correct! The cedar tree is also the national emblem on the Lebanese flag."
+            },
+            {
+              "label": "Tropical sandalwood.",
+              "correct": false,
+              "reply": "The Port of Byblos was famous as an exporter of Lebanese cedar wood."
+            }
+          ]
+        },
+        {
+          "id": "LBN.route.02",
+          "prompt": "Checkpoint 2 · What spice mixture is the classic topping for the breakfast flatbread man’ouché?",
+          "choices": [
+            {
+              "label": "Za’atar (dried thyme, sumac, roasted sesame, salt) with olive oil.",
+              "correct": true,
+              "reply": "Correct! Al-Man’ouché was recognized by UNESCO as Intangible Cultural Heritage in 2023."
+            },
+            {
+              "label": "Thick chocolate sauce.",
+              "correct": false,
+              "reply": "The classic man’ouché topping is a mixture of za’atar herbs and olive oil."
+            }
+          ]
+        },
+        {
+          "id": "LBN.route.03",
+          "prompt": "Checkpoint 3 · Which Lebanese Arabic greeting is commonly used to greet merchants in the old market?",
+          "choices": [
+            {
+              "label": "“Marhabā” (مَرْحَبا).",
+              "correct": true,
+              "reply": "Correct! A warm and friendly greeting for everyday conversation."
+            },
+            {
+              "label": "“Addēsh hayda?”",
+              "correct": false,
+              "reply": "Use “Marhabā” to greet before asking the price."
+            }
+          ]
+        },
+        {
+          "id": "LBN.route.04",
+          "prompt": "Checkpoint 4 · What is the local name for the city of Byblos in Lebanon?",
+          "choices": [
+            {
+              "label": "Jbeil.",
+              "correct": true,
+              "reply": "Perfect! The Byblos expedition is complete for the Lebanon passport."
+            },
+            {
+              "label": "Beirut.",
+              "correct": false,
+              "reply": "Byblos is known locally as Jbeil, north of Beirut."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "جبيل",
+      "title": "Lebanon",
+      "city": "Byblos & Beirut",
+      "badge": "Lebanon · Byblos"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "LBN.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LBN-ar-01"
+      },
+      {
+        "itemId": "LBN.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LBN-ar-02"
+      },
+      {
+        "itemId": "LBN.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LBN-ar-03"
+      },
+      {
+        "itemId": "LBN.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LBN-ar-04"
+      },
+      {
+        "itemId": "LBN.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LBN-ar-05"
+      },
+      {
+        "itemId": "LBN.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LBN-ar-06"
+      },
+      {
+        "itemId": "LBN.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "LBN-ar-07"
+      },
+      {
+        "itemId": "LBN.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "LBN-ar-08"
+      },
+      {
+        "itemId": "LBN.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LBN-ar-01"
+      },
+      {
+        "itemId": "LBN.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LBN-ar-02"
+      },
+      {
+        "itemId": "LBN.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Byblos (Jbeil)"
+      },
+      {
+        "itemId": "LBN.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Benteng Byblos"
+      },
+      {
+        "itemId": "LBN.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Kayu Aras"
+      },
+      {
+        "itemId": "LBN.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Alfabet Fenisia"
+      },
+      {
+        "itemId": "LBN.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Man’ouché"
+      },
+      {
+        "itemId": "LBN.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Za’atar"
+      },
+      {
+        "itemId": "LBN.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Furn"
+      },
+      {
+        "itemId": "LBN.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Labneh"
+      },
+      {
+        "itemId": "LBN.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Pound Lebanon"
+      },
+      {
+        "itemId": "LBN.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhabā"
+      },
+      {
+        "itemId": "LBN.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Addēsh hayda"
+      },
+      {
+        "itemId": "LBN.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Bkhātrak"
+      }
+    ]
+  }
+}

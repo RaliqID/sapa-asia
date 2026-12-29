@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 2,
+  "id": "KOR",
+  "summary": "Standing at the edge of the pond inside Gyeongbokgung Palace, Gyeonghoeru Pavilion is an example of authentic Joseon architecture. At the gate of the same palace, the changing of the guard procession is demonstrated, and the thank-you expression gamsahamnida is used when greeting shop owners in Bukchon.",
+  "identity": {
+    "capital": {
+      "value": "Seoul",
+      "sourceId": "s5"
+    },
+    "currency": {
+      "name": "Won",
+      "code": "KRW",
+      "sourceId": "s4"
+    },
+    "languages": [
+      {
+        "name": "Korea",
+        "code": "ko",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 128.129504,
+      "lat": 36.384924,
+      "sourceId": "s8"
+    }
+  },
+  "location": {
+    "name": "Gyeongbokgung Palace, Seoul",
+    "coordinates": [
+      126.977085,
+      37.579898
+    ],
+    "sourceUrl": "https://data.seoul.go.kr/dataList/OA-21256/S/1/datasetView.do",
+    "sourceName": "Seoul Open Data Plaza"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Seoul",
+      "sourceId": "s5",
+      "sourceName": "Korea Tourism Organization (VisitKorea) — Korea Travel Itinerary",
+      "sourceQuote": "Seoul, Korea’s capital for over 600 years",
+      "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595359"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Won (KRW)",
+      "sourceId": "s4",
+      "sourceName": "Korea Tourism Organization (VisitKorea) — Korean Currency & Exchange Info",
+      "sourceQuote": "Korea's official monetary unit is the won (￦).",
+      "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140040"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Korean",
+      "sourceId": "s1",
+      "sourceName": "Korea.net — Overview of Korea",
+      "sourceQuote": "Korea uses its native language, Korean, and it is written in Hangeul",
+      "sourceUrl": "https://www.korea.net/AboutKorea/OverviewofKorea"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "100,459 km² (2025)",
+      "sourceId": "s1",
+      "sourceName": "Korea.net — Overview of Korea",
+      "sourceQuote": "occupies approximately 100,459 square kilometers (38,790 square miles) as of 2025",
+      "sourceUrl": "https://www.korea.net/AboutKorea/OverviewofKorea"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "51.77 million (2023)",
+      "sourceId": "s1",
+      "sourceName": "Korea.net — Overview of Korea",
+      "sourceQuote": "As of 2023, Korea’s population is approximately 51.77 million",
+      "sourceUrl": "https://www.korea.net/AboutKorea/OverviewofKorea"
+    },
+    {
+      "key": "iklim",
+      "label": "Climate",
+      "value": "Temperate, four seasons",
+      "sourceId": "s1",
+      "sourceName": "Korea.net — Overview of Korea",
+      "sourceQuote": "Korea has a temperate climate with four clearly defined seasons",
+      "sourceUrl": "https://www.korea.net/AboutKorea/OverviewofKorea"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Gyeonghoeru Pavilion at the edge of the pond",
+      "body": "Gyeongbokgung Palace was built in 1395 as the official palace of the Joseon Dynasty by Yi Seong-gye, who later became King Taejo and founder of the new regime. Because it is located north of Changdeokgung, this palace is commonly called the Northern Palace. The complex stands in the heart of Seoul, surrounded by gates, courtyards, and halls where the king ruled.\n\nAmong the surviving buildings, VisitKorea notes Gyeonghoeru as an authentic pavilion that is a prime example of Joseon architecture. The pavilion stands at the edge of a pond, so its roof's reflection appears on the water's surface when the sky is clear. Nearby is Hyangwonjeong Pavilion with its pond, which has also been preserved to this day.\n\nBecause of its beauty, the Gyeonghoeru area is often used as a backdrop for palace cultural events and special nighttime openings. Visitors can walk along the pedestrian paths between the palace courtyards, then stop at the edge of the pond to view the pavilion. Most events at the palace are limited to certain periods, so visitors should check the schedule on the official Korean tourism website before departure.",
+      "sourceId": "s2",
+      "sourceName": "Korea Tourism Organization (VisitKorea) — Gyeongbokgung Palace",
+      "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740",
+      "sourceQuote": "Gyeongbokgung Palace retains the original Gyeonghoeru Pavilion, a prime example of Joseon architecture, and the Hyangwonjeong Pavilion and pond."
+    },
+    {
+      "id": "budaya",
+      "title": "Changing of the guard at the palace gate",
+      "body": "One of the events maintained at Seoul's palaces is the Palace Royal Guard Changing Ceremony. This ceremony is held at Gyeongbokgung and Deoksugung, two palaces from the Joseon era. VisitKorea explains that dozens of people dressed as palace gate guards perform the ritual at scheduled times, accompanied by Chwitadae, the palace band.\n\nThe reenactment is based on historical records, thus bringing back the culture and grandeur of the palace guards of the Joseon Dynasty. At Gyeongbokgung, the ceremony takes place in the Heungnyemun Gate area on Wednesday through Monday at 10:00 and 14:00; the palace is closed on Tuesdays. Visitors are not charged to watch this procession.\n\nIn addition to the regular ceremony, the palace hosts various cultural events throughout the year, such as a palace culture festival and nighttime openings and special visits to Gyeonghoeru Pavilion. Because most events are limited to certain periods, tourists are advised to check the schedule first. Officers also remind visitors to comply with the paths and boundary lines during the procession.",
+      "sourceId": "s3",
+      "sourceName": "Korea Tourism Organization (VisitKorea) — Experience Royal Palace Life",
+      "sourceUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=124533",
+      "sourceQuote": "Dozens of people dressed as guards of the palace gates perform the ritual at scheduled times, accompanied by a Chwitadae (royal court band)."
+    },
+    {
+      "id": "frasa",
+      "title": "Saying thank you",
+      "body": "The most frequently used expression of thanks by tourists in Korea is “gamsahamnida”. KBS World Radio's phrasebook Let's Learn Korean, Chapter 1, pairs 고맙습니다.(감사합니다.) [Gomapseumnida. (Gamsahamnida.)] with the meaning “Thank you”. This polite form is used with older people, shop staff, or attendants who have just helped.\n\nThe same chapter includes the greeting 안녕하세요 [Annyeong-haseyo.] for hello, the apology 미안합니다.(죄송합니다.) [Mianhamnida. (Joesong-hamnida.)] for sorry, and 실례합니다. [Sillyehamnida.] for excuse me. When entering a shop in a Bukchon hanok alley, greet the owner with annyeonghaseyo; after they show you an item or direction, close with gamsahamnida.\n\nFor practical use on the street, remember 얼마예요? [Eolmayeyo?], which KBS pairs with “How much is it?”. KBS also notes 안녕히 가세요 [Annyeong-hi gaseyo.] as a farewell from host to guest. These phrases reappear in expedition exercises: greeting the palace guide, asking where Gyeonghoeru Pavilion is, then saying thank you.",
+      "sourceId": "s6",
+      "sourceName": "KBS World Radio — Let's Learn Korean, Chapter 1: Basic Conversation",
+      "sourceUrl": "https://rki.kbs.co.kr/learn_korean/lessons/e_index.htm?learn_id=0201",
+      "sourceQuote": "고맙습니다.(감사합니다.) [Gomapseumnida. (Gamsahamnida.)] Thank you.",
+      "phrase": {
+        "script": "감사합니다",
+        "reading": "Gamsahamnida",
+        "meaning": "Thank you",
+        "useWhen": "After a guide or local resident helps by giving directions.",
+        "lang": "ko",
+        "readingLang": "ko-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s6"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/KOR/gyeonghoeru.webp",
+      "alt": "Gyeonghoeru Pavilion illuminated and reflected in the pond at night",
+      "caption": "Gyeonghoeru Pavilion, Gyeongbokgung complex",
+      "author": "Suohros",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyeonghoeru_Pavilion_at_Gyeongbokgung_Palace.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 723,
+      "modification": "Resized and converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/KOR/gwanghwamun.webp",
+      "alt": "Gwanghwamun Gate in the Gyeongbokgung Palace complex",
+      "caption": "Gwanghwamun main gate, Seoul",
+      "author": "Tristan Surtel",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gwanghwamun,_Gyeongbokgung.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 638,
+      "modification": "Resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/KOR/penjaga-istana.webp",
+      "alt": "Palace guards in ceremonial dress during the changing of the guard at Gyeongbokgung",
+      "caption": "Gyeongbokgung Palace Changing of the Guard Ceremony",
+      "author": "Stevenliuyi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Guard_Changing_Ceremony_at_Gyeongbokgung.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/KOR/bukchon.webp",
+      "alt": "Row of hanok house roofs in Bukchon after dusk",
+      "caption": "Roofs of hanok houses in Bukchon, Seoul",
+      "author": "Ken Eckert",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanok_Roofs_at_Night,_Bukcheon_Village,_Seoul.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "JPN",
+      "sourceId": "s1"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "s1"
+    },
+    {
+      "id": "PRK",
+      "sourceId": "s1"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s1",
+    "sourceName": "Korea.net — Overview of Korea",
+    "sourceQuote": "It is bordered by China and Russia to the north and Japan to the south"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Korea.net — Overview of Korea",
+      "url": "https://www.korea.net/AboutKorea/OverviewofKorea",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Korea Tourism Organization (VisitKorea) — Gyeongbokgung Palace",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Korea Tourism Organization (VisitKorea) — Experience Royal Palace Life",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=124533",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Korea Tourism Organization (VisitKorea) — Korean Currency & Exchange Info: Korean Currency",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140040",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Korea Tourism Organization (VisitKorea) — Korea Travel Itinerary",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=12&menuSn=745&vcontsId=1595359",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "KBS World Radio — Let's Learn Korean, Chapter 1: Basic Conversation",
+      "url": "https://rki.kbs.co.kr/learn_korean/lessons/e_index.htm?learn_id=0201",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Seoul Metropolitan Government — Bukchon and Insa-dong, where traditional Korean beauty still lives and breathes",
+      "url": "https://english.seoul.go.kr/first-time-visitors-hoping-explore-insa-dong-first-visit-tourist-information-center-cultural-tour-gu",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Korea Tourism Organization (VisitKorea) — About Korean Food",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140727",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "YEM",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Old City of Sana'a",
+      "url": "https://whc.unesco.org/en/list/385/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Folk Culture — Qamariya Windows of Sana'a",
+      "url": "https://folkculturebh.org/en/index.php?id=1134&issue=54&page=article",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "UNESCO WHC — Socotra Archipelago",
+      "url": "https://whc.unesco.org/en/list/1263/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Constitution of the Republic of Yemen (UNODC)",
+      "url": "https://sherloc.unodc.org/cld/uploads/res/document/a/Constitution_of_The_Republic_of_Yemen_2001.pdf#page=2",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Yemen",
+      "url": "https://data.un.org/legacy/en/iso/ye.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "YEM-ar-01",
+      "script": "صَبَاحُ الْخَيْرِ",
+      "reading": "Ṣabāḥ al-khayr",
+      "meaning": "Good morning",
+      "useWhen": "Opening morning conversation at a market or qamariya workshop.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "صَبَاحُ الْخَيْرِ (Ṣabāḥ al-khayr) = Good morning."
+    },
+    {
+      "id": "YEM-ar-02",
+      "script": "السلام عليكم",
+      "reading": "As-salāmu ʿalaykum",
+      "meaning": "Peace be upon you",
+      "useWhen": "Greeting the host, elders, or old city guide politely.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "السلام عليكم = Peace be upon you."
+    },
+    {
+      "id": "YEM-ar-03",
+      "script": "شكرًا",
+      "reading": "Shukran",
+      "meaning": "Thank you",
+      "useWhen": "Thanking after being helped or served a qishr drink.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شكرًا (Shukran) = Thank you."
+    },
+    {
+      "id": "YEM-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Excuse me or please",
+      "useWhen": "Asking for attention before asking directions or item prices.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "YEM-ar-05",
+      "script": "أين باب اليمن؟",
+      "reading": "Ayna Bāb al-Yaman?",
+      "meaning": "Where is Bab al-Yaman?",
+      "useWhen": "Asking directions to the old city gate or traditional market.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "أين...? (Ayna...?) = Where is...?"
+    },
+    {
+      "id": "YEM-ar-06",
+      "script": "بكم هذا؟",
+      "reading": "Bikam hādhā?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of spices, Yemeni coffee, or qamariya decorative glass.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "بكم هذا؟ = How much is this?"
+    },
+    {
+      "id": "YEM-ar-07",
+      "script": "ساعدني من فضلك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Please help me!",
+      "useWhen": "Requesting immediate help in an emergency.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "ساعدني من فضلك = Please help me."
+    },
+    {
+      "id": "YEM-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Goodbye",
+      "useWhen": "Saying goodbye politely after a visit.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "YEM-etq-01",
+      "situation": "Visiting the upper sitting room (mafraj) of a Sana’a tower house",
+      "do": "Remove shoes at the entrance, greet the eldest first, and accept the qishr cup with the right hand.",
+      "dont": "Entering the family’s private room downstairs directly without being escorted by the host.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "Remove shoes and accept hospitality warmly in the upper mafraj reception room."
+    },
+    {
+      "id": "YEM-etq-02",
+      "situation": "Eating hot dishes such as saltah and malawah bread",
+      "do": "Use the right hand when tearing warm bread and eating from the nearest edge of the stone bowl.",
+      "dont": "Eating with the left hand or placing bread on the floor.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "Share Yemeni stews and flatbreads using the right hand."
+    },
+    {
+      "id": "YEM-etq-03",
+      "situation": "Dress in the old city and rural areas of Yemen",
+      "do": "Wear modest, loose clothing covering shoulders and legs according to local community norms.",
+      "dont": "Wearing tight or revealing clothing in markets or historical areas.",
+      "category": "pakaian",
+      "sourceId": "d2",
+      "sourceQuote": "Conservative, modest attire is expected across historic Yemeni quarters and souqs."
+    },
+    {
+      "id": "YEM-etq-04",
+      "situation": "Taking photos in the alleys of Bab al-Yaman market",
+      "do": "Ask politely for permission before photographing merchants or artisans, and prioritize photographing tower-house architecture.",
+      "dont": "Photographing local residents, especially women and families, without consent.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Ask consent before photographing people and focus on architectural heritage."
+    },
+    {
+      "id": "YEM-etq-05",
+      "situation": "Respecting historic mosques in Sana’a Old City",
+      "do": "Keep a quiet atmosphere around the mosque gate and comply with entry restrictions for non-worshipping visitors.",
+      "dont": "Forcing entry into prayer spaces or photographing worshippers during prayer.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Respect historic mosques and keep calm around prayer spaces in Old Sana'a."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Kota Tua Sana’a",
+      "script": "صنعاء القديمة",
+      "reading": "Sa-na-a",
+      "meaning": "Historic city at an elevation of 2,200 m famous for thousands of tower houses",
+      "note": "UNESCO World Heritage Site since 1986.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Bab al-Yaman",
+      "script": "باب اليمن",
+      "reading": "Bab al-Ya-man",
+      "meaning": "Iconic arched gate in the south of Sana’a Old City leading to the main market",
+      "note": "Has been a busy meeting point for pedestrians and traders for centuries.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Qamariya",
+      "script": "قمرية",
+      "reading": "Qa-ma-ri-ya",
+      "meaning": "Semicircular windows framed with gypsum and colored glass in Sana’a",
+      "note": "Cast colorful light into the room without glare.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Mafraj",
+      "script": "مفرج",
+      "reading": "Maf-raj",
+      "meaning": "The highest sitting room at the top of a Sana’a tower house with qamariya windows",
+      "note": "A place where the family welcomes guests while looking out at the mountain panorama.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Kepulauan Socotra",
+      "script": "سقطرى",
+      "reading": "So-co-tra",
+      "meaning": "UNESCO natural heritage islands belonging to Yemen in the Indian Ocean",
+      "note": "Famous for unique endemic flora such as the dragon’s blood tree.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Qishr",
+      "script": "قشر",
+      "reading": "Qishr",
+      "meaning": "Traditional Yemeni hot drink brewed from coffee cherry husks and ginger",
+      "note": "Fragrant with spices and commonly served to guests in Sana’a.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Kopi Mocha",
+      "script": "قهوة المخا",
+      "reading": "Ko-pi Mo-cha",
+      "meaning": "Legendary Yemeni coffee once exported through the port of Al-Mukha",
+      "note": "Gave rise to the term mocha coffee known worldwide.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Rial Yaman",
+      "script": "ريال يمني",
+      "reading": "Ri-al Ya-man",
+      "meaning": "Official currency of the Republic of Yemen with ISO code YER",
+      "note": "Recorded in the UNdata statistical profile.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Ṣabāḥ al-khayr",
+      "script": "صَبَاحُ الْخَيْرِ",
+      "reading": "Sa-bah al-khayr",
+      "meaning": "Arabic greeting meaning good morning",
+      "note": "Usually answered with Ṣabāḥ an-nūr.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكرًا",
+      "reading": "Shuk-ran",
+      "meaning": "Polite expression of thanks in Arabic",
+      "note": "Used after being helped or served a hot drink.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Law samaḥt",
+      "script": "لو سمحت",
+      "reading": "Law sa-maht",
+      "meaning": "Polite expression for excuse me or please before asking",
+      "note": "Maintaining politeness when speaking in market alleys.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Maʿa s-salāmah",
+      "script": "مع السلامة",
+      "reading": "Ma-a s-sa-la-mah",
+      "meaning": "Farewell greeting meaning goodbye",
+      "note": "Polite closing of conversation in markets and residents’ homes.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "YEM.listen.01",
+        "script": "صَبَاحُ الْخَيْرِ",
+        "reading": "Ṣabāḥ al-khayr",
+        "meaning": "Good morning",
+        "lang": "ar",
+        "prompt": "Which expression is for “Good morning” (Opening morning conversation at a market or qamariya workshop)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "صَبَاحُ الْخَيْرِ",
+            "reading": "Ṣabāḥ al-khayr"
+          },
+          {
+            "id": "b",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          },
+          {
+            "id": "c",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ṣabāḥ al-khayr” means “Good morning” and is used when opening morning conversation at a market or qamariya workshop.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "YEM.listen.02",
+        "script": "السلام عليكم",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "Peace be upon you",
+        "lang": "ar",
+        "prompt": "Which expression is for “Peace be upon you” (Greeting the host, elders, or old city guide politely)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “As-salāmu ʿalaykum” means “Peace be upon you” and is used when greeting the host, elders, or old city guide politely.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "YEM.listen.03",
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Thank you",
+        "lang": "ar",
+        "prompt": "Which expression is for “Thank you” (Thanking after being helped or served a qishr drink)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "أين باب اليمن؟",
+            "reading": "Ayna Bāb al-Yaman?"
+          },
+          {
+            "id": "a",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shukran” means “Thank you” and is used when thanking after being helped or served a qishr drink.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "YEM.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Excuse me or please",
+        "lang": "ar",
+        "prompt": "Which expression is for “Excuse me or please” (Asking for attention before asking directions or item prices)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "أين باب اليمن؟",
+            "reading": "Ayna Bāb al-Yaman?"
+          },
+          {
+            "id": "c",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Law samaḥt” means “Excuse me or please” and is used when asking for attention before asking directions or item prices.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "YEM.listen.05",
+        "script": "أين باب اليمن؟",
+        "reading": "Ayna Bāb al-Yaman?",
+        "meaning": "Where is Bab al-Yaman?",
+        "lang": "ar",
+        "prompt": "Which expression is for “Where is Bab al-Yaman?” (Asking directions to the old city gate or traditional market)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "أين باب اليمن؟",
+            "reading": "Ayna Bāb al-Yaman?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ayna Bāb al-Yaman?” means “Where is Bab al-Yaman?” and is used when asking directions to the old city gate or traditional market.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "YEM.listen.06",
+        "script": "بكم هذا؟",
+        "reading": "Bikam hādhā?",
+        "meaning": "How much is this?",
+        "lang": "ar",
+        "prompt": "Which expression is for “How much is this?” (Asking the price of spices, Yemeni coffee, or qamariya decorative glass)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Bikam hādhā?” means “How much is this?” and is used when asking the price of spices, Yemeni coffee, or qamariya decorative glass.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "YEM.build.01",
+        "meaning": "Excuse me, where is Bab al-Yaman?",
+        "speakText": "لو سمحت، أين باب اليمن؟",
+        "speakLang": "ar-YE",
+        "answerOrder": [
+          "لو سمحت،",
+          "أين",
+          "باب اليمن؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "باب اليمن؟",
+            "gloss": "Bab al-Yaman?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "أين",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "YEM.build.02",
+        "meaning": "Good morning, how much is this?",
+        "speakText": "صباح الخير، بكم هذا؟",
+        "speakLang": "ar-YE",
+        "answerOrder": [
+          "صباح الخير،",
+          "بكم",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "this?"
+          },
+          {
+            "id": "t2",
+            "text": "صباح الخير،",
+            "gloss": "Good morning,"
+          },
+          {
+            "id": "t3",
+            "text": "بكم",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "YEM.build.03",
+        "meaning": "Thank you very much, safe travels",
+        "speakText": "شكرًا جزيلاً، مع السلامة",
+        "speakLang": "ar-YE",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "safe travels"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "very much,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "YEM.dlg.01",
+        "setting": "Qamariya Stained Glass Workshop near Bab al-Yaman, Sana’a",
+        "npcName": "Sana’a Qamariya Artisan",
+        "lead": "Greet the qamariya artisan in the morning and learn about the stained-glass motifs of Sana’a’s tower houses.",
+        "turns": [
+          {
+            "npcLine": "Ṣabāḥ al-khayr! Check out this semi-circular plaster grid filled with red and blue glass.",
+            "hint": "Respond correctly to the Arabic morning greeting.",
+            "choices": [
+              {
+                "label": "“Ṣabāḥ an-nūr! The colored light from this qamariya window is so beautiful.”",
+                "correct": true,
+                "npcReply": "Shukran! Formerly, its older form used thin alabaster slabs before colored stained glass."
+              },
+              {
+                "label": "Photographing a family passing through the alley without asking permission.",
+                "correct": false,
+                "npcReply": "Return the morning greeting and prioritize photographing architectural works after asking permission."
+              }
+            ]
+          },
+          {
+            "npcLine": "We also make mini qamariya decorations for study tables.",
+            "hint": "Ask the price in Arabic.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, bikam hādhā?”",
+                "correct": true,
+                "npcReply": "Five thousand Yemeni rials for one small decorative panel."
+              },
+              {
+                "label": "“Ayna Bāb al-Yaman?”",
+                "correct": false,
+                "npcReply": "Use “Bikam hādhā?” to ask the price of an item."
+              }
+            ]
+          },
+          {
+            "npcLine": "This is the package, be careful of the glass!",
+            "hint": "Say thank you and a farewell greeting.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī min faḍlik!”",
+                "correct": false,
+                "npcReply": "Use “Shukran” and “Maʿa s-salāmah” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "YEM.dlg.02",
+        "setting": "Mafraj Room & Qishr Coffee Shop, Old City of Sana’a",
+        "npcName": "Old City of Sana’a Host",
+        "lead": "Enjoy a ginger-scented qishr brew in the mafraj room and ask for directions to Bab al-Yaman.",
+        "turns": [
+          {
+            "npcLine": "As-salāmu ʿalaykum! Please sit in the mafraj, here's a warm cup of qishr for you.",
+            "hint": "Remember footwear and right-hand etiquette.",
+            "choices": [
+              {
+                "label": "Remove your shoes at the door, say “Wa ʿalaykumu s-salām! Shukran!” and accept with your right hand.",
+                "correct": true,
+                "npcReply": "From this upper window we can see the row of rooftops of Sana’a’s tower houses."
+              },
+              {
+                "label": "Wearing street shoes on the mafraj carpet.",
+                "correct": false,
+                "npcReply": "Remove footwear before entering the family sitting room."
+              }
+            ]
+          },
+          {
+            "npcLine": "After resting, do you want to see the spice market near the south gate?",
+            "hint": "Ask for directions to Bab al-Yaman in Arabic.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, ayna Bāb al-Yaman?”",
+                "correct": true,
+                "npcReply": "Follow the main alley south for about five minutes on foot."
+              },
+              {
+                "label": "“Bikam hādhā?”",
+                "correct": false,
+                "npcReply": "Use “Ayna Bāb al-Yaman?” to ask the location of the gate."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy learning about Sana'a's architectural heritage!",
+            "hint": "Say thank you and take your leave.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Ṣabāḥ al-khayr!”",
+                "correct": false,
+                "npcReply": "Say “Shukran” and “Maʿa s-salāmah” when taking your leave."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Bab al-Yaman Gate",
+        "Row of Tower Houses",
+        "Qamariya Glass Window",
+        "Old Sana’a Market"
+      ],
+      "steps": [
+        {
+          "id": "YEM.route.01",
+          "prompt": "Post 1 · What is the name of the semicircular opening with colored glass or alabaster above the windows of old Sana’a houses?",
+          "choices": [
+            {
+              "label": "Qamariya.",
+              "correct": true,
+              "reply": "Correct! Its name comes from the word qamar (moon) and filters light into beautiful colors."
+            },
+            {
+              "label": "Roshan.",
+              "correct": false,
+              "reply": "The distinctive semicircular colored-glass window of Sana’a is called a qamariya."
+            }
+          ]
+        },
+        {
+          "id": "YEM.route.02",
+          "prompt": "Post 2 · Besides the Old City of Sana’a, what is Yemen’s famous UNESCO natural heritage site in the Indian Ocean?",
+          "choices": [
+            {
+              "label": "Socotra Archipelago (since 2008).",
+              "correct": true,
+              "reply": "Correct! Socotra is famous for its endemic biodiversity."
+            },
+            {
+              "label": "Malé Atoll.",
+              "correct": false,
+              "reply": "Yemen’s UNESCO natural heritage site is the Socotra Archipelago."
+            }
+          ]
+        },
+        {
+          "id": "YEM.route.03",
+          "prompt": "Post 3 · What is the distinctive architectural feature of traditional houses in the Old City of Sana’a?",
+          "choices": [
+            {
+              "label": "Multi-story tower houses made of rammed earth and brick with white plaster ornamentation.",
+              "correct": true,
+              "reply": "Correct! There are more than 6,000 historic tower houses in the Old City of Sana’a."
+            },
+            {
+              "label": "Wooden and bamboo stilt houses over a lake.",
+              "correct": false,
+              "reply": "Sana’a is famous for thousands of multi-story earthen tower houses decorated with white gypsum."
+            }
+          ]
+        },
+        {
+          "id": "YEM.route.04",
+          "prompt": "Post 4 · Which Arabic greeting means 'good morning'?",
+          "choices": [
+            {
+              "label": "“Ṣabāḥ al-khayr” (صَبَاحُ الْخَيْرِ).",
+              "correct": true,
+              "reply": "Perfect! The Sana’a expedition is complete for the Yemen passport."
+            },
+            {
+              "label": "“Maʿa s-salāmah.”",
+              "correct": false,
+              "reply": "Use “Ṣabāḥ al-khayr” to say good morning."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "صنعاء",
+      "title": "Yemen",
+      "city": "Sana’a & Socotra",
+      "badge": "Yemen · Sana’a"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "YEM.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "YEM-ar-01"
+      },
+      {
+        "itemId": "YEM.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "YEM-ar-02"
+      },
+      {
+        "itemId": "YEM.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "YEM-ar-03"
+      },
+      {
+        "itemId": "YEM.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "YEM-ar-04"
+      },
+      {
+        "itemId": "YEM.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "YEM-ar-05"
+      },
+      {
+        "itemId": "YEM.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "YEM-ar-06"
+      },
+      {
+        "itemId": "YEM.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "YEM-ar-07"
+      },
+      {
+        "itemId": "YEM.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "YEM-ar-08"
+      },
+      {
+        "itemId": "YEM.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "YEM-ar-01"
+      },
+      {
+        "itemId": "YEM.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "YEM-ar-02"
+      },
+      {
+        "itemId": "YEM.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Kota Tua Sana’a"
+      },
+      {
+        "itemId": "YEM.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Bab al-Yaman"
+      },
+      {
+        "itemId": "YEM.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Qamariya"
+      },
+      {
+        "itemId": "YEM.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Mafraj"
+      },
+      {
+        "itemId": "YEM.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Kepulauan Socotra"
+      },
+      {
+        "itemId": "YEM.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Qishr"
+      },
+      {
+        "itemId": "YEM.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kopi Mocha"
+      },
+      {
+        "itemId": "YEM.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rial Yaman"
+      },
+      {
+        "itemId": "YEM.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Ṣabāḥ al-khayr"
+      },
+      {
+        "itemId": "YEM.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "YEM.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Law samaḥt"
+      },
+      {
+        "itemId": "YEM.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Maʿa s-salāmah"
+      },
+      {
+        "itemId": "YEM.rev.23",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Qamariya"
+      }
+    ]
+  }
+}

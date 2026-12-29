@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "OMN",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Oman Business Guide — S-GE",
+      "url": "https://www.s-ge.com/en/downloads/11677/2025_E_x_x_Website_GatedContent_Text_CT9_EN-Oman-business-guide.pdf#page=8",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Bahla Fort",
+      "url": "https://whc.unesco.org/en/list/433/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Visit Oman — Bahla Destination Guide",
+      "url": "https://visitoman.om/en/destination/bahla-6/bahla",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Foreign Ministry of Oman — Key Facts",
+      "url": "https://www.fm.gov.om/en/about-oman/state/key-facts/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Oman",
+      "url": "https://data.un.org/legacy/en/iso/om.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "OMN-ar-01",
+      "script": "مرحبا",
+      "reading": "Marhaba",
+      "meaning": "Hello",
+      "useWhen": "Opening a warm conversation at Bahla Market or a pottery workshop.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مرحبا (Marhaba) = Hello."
+    },
+    {
+      "id": "OMN-ar-02",
+      "script": "السلام عليكم",
+      "reading": "As-salāmu ʿalaykum",
+      "meaning": "Peace be upon you",
+      "useWhen": "Greeting the host, elders, or fort guards with respect.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "السلام عليكم = Formal peaceful greeting."
+    },
+    {
+      "id": "OMN-ar-03",
+      "script": "شكرًا",
+      "reading": "Shukran",
+      "meaning": "Thank you",
+      "useWhen": "Thanking someone after being helped or served Omani kahwa coffee.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d4",
+      "sourceQuote": "شكرًا (Shukran) = Thank you."
+    },
+    {
+      "id": "OMN-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Excuse me or please",
+      "useWhen": "Getting attention before asking for directions or prices in the souq.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "OMN-ar-05",
+      "script": "أين القلعة؟",
+      "reading": "Ayna al-qalʿah?",
+      "meaning": "Where is the fort?",
+      "useWhen": "Asking for directions to Bahla Fort or the old market.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "أين القلعة؟ = Where is the fort?"
+    },
+    {
+      "id": "OMN-ar-06",
+      "script": "بكم هذا؟",
+      "reading": "Bikam hādhā?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of a pottery jug, luban incense, or dates at the market.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "بكم هذا؟ (Bikam hādhā?) = How much is this?"
+    },
+    {
+      "id": "OMN-ar-07",
+      "script": "ساعدني من فضلك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Please help me!",
+      "useWhen": "Politely asking for help in an urgent situation.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "ساعدني من فضلك = Please help me."
+    },
+    {
+      "id": "OMN-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Safe journey",
+      "useWhen": "Saying a polite goodbye after a visit.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "OMN-etq-01",
+      "situation": "Accepting Omani coffee (kahwa) and dates in Bahla",
+      "do": "Accept the small cup with your right hand and gently shake it left to right when you have had enough.",
+      "dont": "Accepting the cup with the left hand or refusing the first offering without a smile and thanks.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "Accept Omani kahwa and dates with the right hand as a cherished emblem of hospitality."
+    },
+    {
+      "id": "OMN-etq-02",
+      "situation": "Dress code at Bahla Market, oasis villages, and mosques",
+      "do": "Wear modest clothing that covers shoulders and knees to respect local Omani culture.",
+      "dont": "Wearing beachwear or overly revealing clothing in oasis villages or the souq.",
+      "category": "pakaian",
+      "sourceId": "d3",
+      "sourceQuote": "Dress modestly covering shoulders and knees across Omani towns, souqs, and heritage forts."
+    },
+    {
+      "id": "OMN-etq-03",
+      "situation": "Visiting a Bahla pottery workshop",
+      "do": "Greet artisans with “Marhaba” and ask permission before photographing their hands or faces while they work.",
+      "dont": "Touching wet clay pottery left to dry in the workshop courtyard.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Ask permission before photographing Bahla potters and avoid touching drying clay vessels."
+    },
+    {
+      "id": "OMN-etq-04",
+      "situation": "Bargaining in Omani traditional markets",
+      "do": "Bargain in a calm, patient, and smiling voice without being pushy.",
+      "dont": "Raising your voice or showing impatience in front of a vendor.",
+      "category": "uang-tawar",
+      "sourceId": "d1",
+      "sourceQuote": "Maintain a calm, unhurried, and courteous tone during negotiations in Oman."
+    },
+    {
+      "id": "OMN-etq-05",
+      "situation": "Visiting the Sultan Qaboos Grand Mosque or historic mosques",
+      "do": "Observe public visiting hours, remove your shoes, and, for women visitors, cover your head when entering prayer areas.",
+      "dont": "Speaking loudly or photographing worshippers during prayer.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Follow visiting hours, dress modestly, and keep quiet in Omani mosques."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Benteng Bahla",
+      "script": "قلعة بهلاء",
+      "reading": "Ben-teng Bah-la",
+      "meaning": "A massive mudbrick fort in the middle of an inland Omani oasis",
+      "note": "A UNESCO World Heritage Site since 1987.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Banu Nebhan",
+      "script": "بنو نبهان",
+      "reading": "Ba-nu Neb-han",
+      "meaning": "The Omani historical dynasty from the 12th to 15th century that made Bahla its capital",
+      "note": "Built the oasis prosperity and Bahla’s defensive walls.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Jahlah",
+      "script": "جحلة",
+      "reading": "Jah-lah",
+      "meaning": "A porous clay water jug made in Bahla that cools water naturally",
+      "note": "Highly suited to the hot desert climate of the Arabian Peninsula.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Majmar",
+      "script": "مجمر",
+      "reading": "Maj-mar",
+      "meaning": "A decorated clay vessel for burning traditional Omani incense",
+      "note": "Made by clay artisans in Bahla.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Luban",
+      "script": "لبان",
+      "reading": "Lu-ban",
+      "meaning": "Fragrant frankincense resin from the Boswellia tree, an ancient Omani commodity",
+      "note": "Burned to fragrance the home and welcome honored guests.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Kahwa Oman",
+      "script": "قهوة عمانية",
+      "reading": "Kah-wa O-man",
+      "meaning": "Traditional Omani coffee scented with cardamom and a little rose water",
+      "note": "Always served with sweet dates.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Aflaj",
+      "script": "الأفلاج",
+      "reading": "Af-laj",
+      "meaning": "An ancient gravity-fed irrigation channel system supplying Omani date palm groves",
+      "note": "Sustained life in the Bahla oasis for centuries.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Rial Oman",
+      "script": "ريال عماني",
+      "reading": "Ri-al O-man",
+      "meaning": "The official currency of the Sultanate of Oman with ISO code OMR",
+      "note": "One rial is divided into 1,000 baisa.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Marhaba",
+      "script": "مرحبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "A warm and friendly greeting to open a conversation in an Omani market",
+      "note": "Can be followed by politely asking how someone is.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكرًا",
+      "reading": "Shuk-ran",
+      "meaning": "An expression of thanks in Arabic",
+      "note": "Shukran jazīlan means thank you very much.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Law samaḥt",
+      "script": "لو سمحت",
+      "reading": "Law sa-maht",
+      "meaning": "A polite expression for excuse me or please before asking a question",
+      "note": "Maintains the courteous speech typical of Omani society.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Maʿa s-salāmah",
+      "script": "مع السلامة",
+      "reading": "Ma-a s-sa-la-mah",
+      "meaning": "A farewell greeting meaning may you arrive safely",
+      "note": "A friendly closing when leaving the market or a pottery workshop.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "OMN.listen.01",
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Hello",
+        "lang": "ar",
+        "prompt": "Which expression means “Hello” (Opening a warm conversation at Bahla Market or a pottery workshop)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "b",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          },
+          {
+            "id": "c",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Marhaba” means “Hello” and is used when opening a warm conversation at Bahla Market or a pottery workshop.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "OMN.listen.02",
+        "script": "السلام عليكم",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "Peace be upon you",
+        "lang": "ar",
+        "prompt": "Which expression means “Peace be upon you” (Greeting the host, elders, or fort guards with respect)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "السلام عليكم",
+            "reading": "As-salāmu ʿalaykum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “As-salāmu ʿalaykum” means “Peace be upon you” and is used when greeting the host, elders, or fort guards with respect.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "OMN.listen.03",
+        "script": "شكرًا",
+        "reading": "Shukran",
+        "meaning": "Thank you",
+        "lang": "ar",
+        "prompt": "Which expression means “Thank you” (Thanking someone after being helped or served Omani kahwa coffee)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "أين القلعة؟",
+            "reading": "Ayna al-qalʿah?"
+          },
+          {
+            "id": "a",
+            "text": "شكرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shukran” means “Thank you” and is used to thank someone after being helped or served Omani kahwa coffee.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "OMN.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Excuse me or please",
+        "lang": "ar",
+        "prompt": "Which expression means “Excuse me or please” (Getting attention before asking for directions or prices in the souq)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "أين القلعة؟",
+            "reading": "Ayna al-qalʿah?"
+          },
+          {
+            "id": "c",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Law samaḥt” means “Excuse me or please” and is used to get attention before asking for directions or prices in the souq.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "OMN.listen.05",
+        "script": "أين القلعة؟",
+        "reading": "Ayna al-qalʿah?",
+        "meaning": "Where is the fort?",
+        "lang": "ar",
+        "prompt": "Which expression means “Where is the fort?” (Asking for directions to Bahla Fort or the old market)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "أين القلعة؟",
+            "reading": "Ayna al-qalʿah?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ayna al-qalʿah?” means “Where is the fort?” and is used when asking for directions to Bahla Fort or the old market.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "OMN.listen.06",
+        "script": "بكم هذا؟",
+        "reading": "Bikam hādhā?",
+        "meaning": "How much is this?",
+        "lang": "ar",
+        "prompt": "Which expression means “How much is this?” (Asking the price of a pottery jug, luban incense, or dates at the market)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بكم هذا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني من فضلك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Bikam hādhā?” means “How much is this?” and is used when asking the price of a pottery jug, luban incense, or dates at the market.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "OMN.build.01",
+        "meaning": "Excuse me, where is the fort?",
+        "speakText": "لو سمحت، أين القلعة؟",
+        "speakLang": "ar-OM",
+        "answerOrder": [
+          "لو سمحت،",
+          "أين",
+          "القلعة؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "القلعة؟",
+            "gloss": "fort?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "أين",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "OMN.build.02",
+        "meaning": "Hello, how much is this?",
+        "speakText": "مرحبا، بكم هذا؟",
+        "speakLang": "ar-OM",
+        "answerOrder": [
+          "مرحبا،",
+          "بكم",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "this?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "بكم",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "OMN.build.03",
+        "meaning": "Thank you, safe journey",
+        "speakText": "شكرًا، مع السلامة",
+        "speakLang": "ar-OM",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "safe journey"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "very much,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "OMN.dlg.01",
+        "setting": "Clay Pottery Workshop, Bahla",
+        "npcName": "Bahla Pottery Artisan",
+        "lead": "Greet the pottery artisans in Bahla, ask the price of a majmar incense burner, and observe workshop etiquette.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! Welcome to our family pottery workshop under the Bahla palm grove.",
+            "hint": "Return the warm greeting and keep away from wet pottery.",
+            "choices": [
+              {
+                "label": "“Marhaba! As-salāmu ʿalaykum! The jahlah jugs on that shelf are so neatly arranged.”",
+                "correct": true,
+                "npcReply": "Wa ʿalaykumu s-salām! These clay jugs keep water naturally cool."
+              },
+              {
+                "label": "Pressing on wet clay jars left to dry.",
+                "correct": false,
+                "npcReply": "Be careful, do not touch unfired pottery so its shape is not damaged."
+              }
+            ]
+          },
+          {
+            "npcLine": "We also made small majmars to burn Omani luban incense.",
+            "hint": "Ask the price in Arabic.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, bikam hādhā?”",
+                "correct": true,
+                "npcReply": "Just four Omani rials for one clay majmar."
+              },
+              {
+                "label": "“Ayna al-qalʿah?”",
+                "correct": false,
+                "npcReply": "Use “Bikam hādhā?” to ask the price of an item."
+              }
+            ]
+          },
+          {
+            "npcLine": "Here's the package, don't forget to go up to Bahla Fort nearby.",
+            "hint": "Say thank you and a farewell greeting.",
+            "choices": [
+              {
+                "label": "“Shukran jazīlan! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī min faḍlik!”",
+                "correct": false,
+                "npcReply": "Use “Shukran” and “Maʿa s-salāmah” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "OMN.dlg.02",
+        "setting": "Old Market Gate leading to Bahla Fort",
+        "npcName": "Bahla Market Guard",
+        "lead": "Ask the way to the gate of Bahla Fort and politely accept the offer of kahwa coffee.",
+        "turns": [
+          {
+            "npcLine": "As-salāmu ʿalaykum! Please sit for a moment, taste the kahwa coffee and Bahla dates.",
+            "hint": "Accept with your right hand and greet warmly.",
+            "choices": [
+              {
+                "label": "“Wa ʿalaykumu s-salām! Shukran!” then accept the cup with your right hand.",
+                "correct": true,
+                "npcReply": "Please enjoy, these are dates from the Bahla oasis gardens."
+              },
+              {
+                "label": "Taking dates with the left hand and then walking straight away.",
+                "correct": false,
+                "npcReply": "Use your right hand and appreciate the Omani host’s pause of hospitality."
+              }
+            ]
+          },
+          {
+            "npcLine": "After resting, do you want to go to the main gate of the fort?",
+            "hint": "Ask where the fort is in Arabic.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, ayna al-qalʿah?”",
+                "correct": true,
+                "npcReply": "Go straight along the mudbrick wall two hundred meters ahead."
+              },
+              {
+                "label": "“Bikam hādhā?”",
+                "correct": false,
+                "npcReply": "Use “Ayna al-qalʿah?” to ask the way to the fort."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy the view of the oasis from the castle tower!",
+            "hint": "Say thank you and safe journey.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Law samaḥt!”",
+                "correct": false,
+                "npcReply": "Say “Shukran” and “Maʿa s-salāmah” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Bahla Palm Oasis",
+        "Bahla Fort Towers",
+        "Bahla Pottery Workshop",
+        "Luban Frankincense Market"
+      ],
+      "steps": [
+        {
+          "id": "OMN.route.01",
+          "prompt": "Checkpoint 1 · What traditional building material forms the walls and towers of Bahla Fort on its stone foundations?",
+          "choices": [
+            {
+              "label": "Sun-dried mudbrick (unfired).",
+              "correct": true,
+              "reply": "Correct! Bahla’s mudbrick architecture has been recognized by UNESCO since 1987."
+            },
+            {
+              "label": "White marble blocks.",
+              "correct": false,
+              "reply": "The walls of Bahla Fort are built from sun-dried mudbrick on a stone foundation."
+            }
+          ]
+        },
+        {
+          "id": "OMN.route.02",
+          "prompt": "Checkpoint 2 · What distinctive handicraft continues to thrive in workshops outside the walls of Bahla Fort?",
+          "choices": [
+            {
+              "label": "Clay pottery such as jahlah cooling jugs and majmar incense burners.",
+              "correct": true,
+              "reply": "Correct! Bahla is a historic center of Omani pottery craft."
+            },
+            {
+              "label": "Machine-woven silk fabric.",
+              "correct": false,
+              "reply": "Bahla is famous as a center of clay pottery craft."
+            }
+          ]
+        },
+        {
+          "id": "OMN.route.03",
+          "prompt": "Checkpoint 3 · Which Omani historical dynasty made the Bahla oasis their capital?",
+          "choices": [
+            {
+              "label": "Banu Nebhan.",
+              "correct": true,
+              "reply": "Correct! UNESCO records the prosperity of the Bahla oasis from the time of the Banu Nebhan."
+            },
+            {
+              "label": "Pala Dynasty.",
+              "correct": false,
+              "reply": "The prosperity of the Bahla oasis is closely linked to the Banu Nebhan Dynasty."
+            }
+          ]
+        },
+        {
+          "id": "OMN.route.04",
+          "prompt": "Checkpoint 4 · Which Arabic greeting is appropriate to say before asking a vendor at Bahla Market?",
+          "choices": [
+            {
+              "label": "“Marhaba” (مرحبا) or “As-salāmu ʿalaykum”.",
+              "correct": true,
+              "reply": "Perfect! The Bahla expedition is complete for your Oman passport."
+            },
+            {
+              "label": "“Bikam hādhā?” directly without a greeting.",
+              "correct": false,
+              "reply": "Open the conversation first with “Marhaba”."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "بهلاء",
+      "title": "Oman",
+      "city": "Bahla & Muscat",
+      "badge": "Oman · Bahla"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "OMN.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "OMN-ar-01"
+      },
+      {
+        "itemId": "OMN.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "OMN-ar-02"
+      },
+      {
+        "itemId": "OMN.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "OMN-ar-03"
+      },
+      {
+        "itemId": "OMN.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "OMN-ar-04"
+      },
+      {
+        "itemId": "OMN.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "OMN-ar-05"
+      },
+      {
+        "itemId": "OMN.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "OMN-ar-06"
+      },
+      {
+        "itemId": "OMN.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "OMN-ar-07"
+      },
+      {
+        "itemId": "OMN.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "OMN-ar-08"
+      },
+      {
+        "itemId": "OMN.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "OMN-ar-01"
+      },
+      {
+        "itemId": "OMN.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "OMN-ar-02"
+      },
+      {
+        "itemId": "OMN.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Benteng Bahla"
+      },
+      {
+        "itemId": "OMN.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Banu Nebhan"
+      },
+      {
+        "itemId": "OMN.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Jahlah"
+      },
+      {
+        "itemId": "OMN.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Majmar"
+      },
+      {
+        "itemId": "OMN.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Luban"
+      },
+      {
+        "itemId": "OMN.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kahwa Oman"
+      },
+      {
+        "itemId": "OMN.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Aflaj"
+      },
+      {
+        "itemId": "OMN.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rial Oman"
+      },
+      {
+        "itemId": "OMN.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhaba"
+      },
+      {
+        "itemId": "OMN.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "OMN.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Law samaḥt"
+      },
+      {
+        "itemId": "OMN.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Maʿa s-salāmah"
+      }
+    ]
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "id": "KAZ",
+  "name": "Kazakhstan",
+  "summary": "The Mausoleum of Khoja Ahmed Yasawi in Turkistan preserves patterns of glazed brick, and its terraces were built starting in 1389. The dombra carries kuy and folk tales on two strings. In the bazaar, the polite greeting Сәлеметсіз бе? opens a conversation.",
+  "identity": {
+    "capital": {
+      "value": "Astana",
+      "sourceId": "s3"
+    },
+    "currency": {
+      "name": "Tenge",
+      "code": "KZT",
+      "sourceId": "s3"
+    },
+    "languages": [
+      {
+        "name": "Kazakh",
+        "code": "kk",
+        "sourceId": "s4"
+      },
+      {
+        "name": "Russian",
+        "code": "ru",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 68.685548,
+      "lat": 49.054149,
+      "sourceId": "s6"
+    }
+  },
+  "location": {
+    "name": "Mausoleum of Khoja Ahmed Yasawi, Turkistan",
+    "coordinates": [
+      68.2710556,
+      43.2976944
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1103/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Astana",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kazakhstan",
+      "sourceQuote": "Capital city Astana",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Tenge (KZT)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kazakhstan",
+      "sourceQuote": "National currency Tenge (KZT)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official languages",
+      "value": "Kazakh (state); Russian official in state institutions",
+      "sourceId": "s4",
+      "sourceName": "Konstitusi Republik Kazakhstan — Gov.kz",
+      "sourceQuote": "The state language of the Republic of Kazakhstan shall be the Kazakh language.",
+      "sourceUrl": "https://www.gov.kz/article/232335?lang=en"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "2,724,902 sq km (UNdata)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kazakhstan",
+      "sourceQuote": "Surface area (km2) 2 724 902",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "20.84 million (2025)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kazakhstan",
+      "sourceQuote": "Population (000, 2025) 20 844",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kz.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Mausoleum of Khoja Ahmed Yasawi, inscribed 2003",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Date of Inscription: 2003",
+      "sourceUrl": "https://whc.unesco.org/en/list/1103/"
+    },
+    {
+      "key": "kuliner",
+      "label": "Cuisine",
+      "value": "Kumys, fermented mare's milk served cold",
+      "sourceId": "s10",
+      "sourceName": "Advantour — Kazakhstan Travel Guide",
+      "sourceQuote": "a cold bowl of fermented mare’s milk in summer is just the way to cool off kazakh-style",
+      "sourceUrl": "https://www.advantour.com/kazakhstan/customs.htm"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Brick patterns in Turkistan",
+      "body": "The Mausoleum of Khoja Ahmed Yasawi stands in Turkistan, a city formerly called Yasi. UNESCO records its construction during the Timurid period, from 1389 to 1405, and notes that the building was partly unfinished when work stopped. Persian masters tested architectural and structural solutions here before they were used more widely, including for the construction of Samarkand.\n\nApproach the façade and compare the surface of pale brick with the glazed brick that forms geometric patterns. UNESCO notes that the building was constructed of fired brick and contains thirty-five rooms with various functions, including tombs and a mosque. On the exterior and interior walls, glazed tiles form geometric patterns with calligraphic ornament, accompanied by fine Kufic and Suls inscriptions.\n\nThe unfinished sections make the building a source of study for researchers. Today UNESCO considers it one of the largest and best-preserved constructions of the Timurid period. The surrounding complex also includes the remains of the medieval city of Yasi, so a single visit can connect brick patterns, the layout of the old city, and traces of Timurid architecture preserved as World Heritage since 2003.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1103/",
+      "sourceQuote": "built at the time of Timur (Tamerlane), from 1389 to 1405"
+    },
+    {
+      "id": "budaya",
+      "title": "Tales from the dombra's two strings",
+      "body": "The dombra is a long-necked, pear-shaped plucked instrument with two strings. UNESCO describes the art of Dombra Kuy as short solo compositions played on this instrument, combining classical playing and improvisation. In 2014 this practice was inscribed on the Representative List of the Intangible Cultural Heritage of Humanity.\n\nAt family gatherings, holidays, and celebrations, kuy often accompanies stories and legends that are recited. According to UNESCO, musicians learn as pupils of a master, then refine their repertoire with senior players in their region. This kind of master-pupil relationship sustains the transmission of skills while strengthening a sense of community.\n\nOffstage, the dombra remains easy to recognize by its rounded body and long neck. Listeners of kuy are asked to experience the music emotionally, not merely to enjoy its sound. Among craftspeople, the surface of the wood, the number of strings, and the way of plucking determine the distinctive tone. That is why listening to the dombra in a private space or at a community event feels different from a large performance.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Kazakh traditional art of Dombra Kuy",
+      "sourceUrl": "https://ich.unesco.org/en/RL/kazakh-traditional-art-of-dombra-kuy-00996",
+      "sourceQuote": "short solo composition performed on a traditional pear-shaped, long-necked, two-stringed, plucked musical instrument known as a dombra"
+    },
+    {
+      "id": "frasa",
+      "title": "Polite greetings in the bazaar",
+      "body": "Kazakh is written in the Cyrillic script, and the most common polite greeting is Сәлеметсіз бе!. This form is more formal than Сәлем! and is suitable when meeting someone older or someone new. Official documents cite this greeting as the counterpart of the English \"more formal\" form in Kazakh language guides.\n\nAfter exchanging greetings, other phrases can follow, such as Қалайсыз? to ask how someone is, then Рахмет! to say thank you. The phrase Қайырлы күн! means good day. If you misspeak or want to attract attention, use Кешіріңіз! as a gentle opener.\n\nIn the bazaar, ask the price with Бұл қанша болады? and say Дәретхана қайда? if you are looking for a toilet. For an urgent need, memorize «маған дәрігерге қаралғым келеді», which means \"I need to see a doctor\". Ask the other person's name with Сіздің атыңыз кім? after greeting; do not go straight to a request. This pattern makes expedition practice natural: greet, ask how they are, state your need, then say thank you before parting.",
+      "sourceId": "s7",
+      "sourceName": "Folkways — The Talking Kazakh (Qazaq) Phrasebook",
+      "sourceUrl": "https://folkways.today/kazakh-talking-phrasebook/",
+      "sourceQuote": "Сәлеметсіз бе!",
+      "phrase": {
+        "script": "Сәлеметсіз бе!",
+        "reading": "Salemetsyz be!",
+        "meaning": "Hello, in the polite form",
+        "useWhen": "Greeting someone older or someone new politely.",
+        "lang": "kk-Cyrl",
+        "readingLang": "kk-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s7"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/KAZ/yasawi.webp",
+      "alt": "Geometric-patterned walls and turquoise domes of the Mausoleum of Khoja Ahmed Yasawi under a blue sky",
+      "caption": "Mausoleum of Khoja Ahmed Yasawi, Turkistan",
+      "author": "Petar Milošević",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 614,
+      "modification": "960 px version converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/KAZ/bannai.webp",
+      "alt": "Mausoleum walls clad in blue, yellow, and white tiles with square Kufic calligraphy",
+      "caption": "Glazed tiles on the Mausoleum of Khoja Ahmed Yasawi, Turkistan",
+      "author": "Yuriy75",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ханака_Ахмеда_Ясави_2010_017.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/KAZ/ensemble.webp",
+      "alt": "A singer stands in front of a group of musicians playing traditional instruments on a red stage",
+      "caption": "Performance by a Kazakh folk music ensemble, Pavlodar",
+      "author": "Graphique38",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Performance_of_a_Kazakh_folk_music_ensemble.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "960 px version converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/KAZ/bazaar.webp",
+      "alt": "Rows of stalls and overhanging covered walkways inside the Almaty Green Bazaar building",
+      "caption": "Green Bazaar (Zelyony Bazar), Almaty",
+      "author": "Spacekid",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Зелёный_базар_в_Алматы_(Казахстан).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "UZB",
+      "sourceId": "s9"
+    },
+    {
+      "id": "KGZ",
+      "sourceId": "s9"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "s9"
+    },
+    {
+      "id": "TKM",
+      "sourceId": "s9"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s9",
+    "sourceName": "WorldAtlas — Kazakhstan Map",
+    "sourceQuote": "bordered by 5 nations; the Russian Federation in the north and west; China in the east; Kyrgyzstan, Uzbekistan and Turkmenistan in the south"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNESCO World Heritage Centre — Mausoleum of Khoja Ahmed Yasawi",
+      "url": "https://whc.unesco.org/en/list/1103/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Intangible Cultural Heritage — Kazakh traditional art of Dombra Kuy",
+      "url": "https://ich.unesco.org/en/RL/kazakh-traditional-art-of-dombra-kuy-00996",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s3",
+      "name": "UNdata — Country Profile: Kazakhstan",
+      "url": "https://data.un.org/legacy/en/iso/kz.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s4",
+      "name": "Konstitusi Republik Kazakhstan — gov.kz",
+      "url": "https://www.gov.kz/article/232335?lang=en",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s6",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s7",
+      "name": "Folkways — The Talking Kazakh (Qazaq) Phrasebook",
+      "url": "https://folkways.today/kazakh-talking-phrasebook/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s9",
+      "name": "WorldAtlas — Kazakhstan Map",
+      "url": "https://www.worldatlas.com/maps/kazakhstan",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s10",
+      "name": "Advantour — Kazakhstan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/kazakhstan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    }
+  ]
+}

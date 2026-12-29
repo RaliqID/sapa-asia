@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "ARM",
+  "summary": "On the steep cliffs of the Azat Valley, Geghard Monastery combines churches carved from solid rock with volcanic stone structures. Learn the tradition of baking lavash bread in the tonir oven and Armenian greetings.",
+  "identity": {
+    "capital": {
+      "value": "Yerevan",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Dram",
+      "code": "AMD",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Armenian language (Hayeren)",
+        "code": "hy",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 44.800564,
+      "lat": 40.459077,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Geghard Monastery and the Upper Azat Valley",
+    "coordinates": [
+      44.818525,
+      40.1404389
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/0960/maps",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Yerevan",
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Armenia",
+      "sourceUrl": "https://www.mfa.am/en/overview",
+      "sourceQuote": "Capital of Armenia: Yerevan."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Armenian (Hayeren)",
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Armenia",
+      "sourceUrl": "https://www.mfa.am/en/overview",
+      "sourceQuote": "Official language: Armenian (Hayeren)."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Dram (AMD)",
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Armenia",
+      "sourceUrl": "https://www.mfa.am/en/overview",
+      "sourceQuote": "National currency: Armenian Dram (AMD)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Geghard Monastery and the Upper Azat Valley, inscribed by UNESCO in 2000",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/0960/",
+      "sourceQuote": "Monastery of Geghard and the Upper Azat Valley inscribed on the World Heritage List in 2000."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "3.09 million people (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/am",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 3,086,600 total population for Armenia."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "28,199 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/am",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 28,199 sq. km land area for Armenia."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Entering the rock chambers at Geghard",
+      "body": "About forty kilometers southeast of Yerevan, the rocky gorge of the Azat Valley opens the way to Geghard Monastery—a medieval monastic complex that embraces dark rock cliffs. From the front courtyard, visitors see the main 13th-century Katoghike church with its conical dome of distinctive Armenian volcanic stone, standing against steep cliffs and a row of khachkars (stone steles carved with crosses).\n\nThe special character of Geghard is fully felt only when stepping deeper into the mountainside: several chapels, vaulted halls, and 13th-century noble burial chambers are carved directly from top to bottom into a single mass of solid cliff rock. Sunlight entering through circular openings at the tops of the stone domes illuminates carved walls and creates a clear acoustic resonance.\n\nUNESCO inscribed Geghard Monastery and the Upper Azat Valley as a World Heritage Site in 2000 as a high point of medieval Armenian architecture.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/0960/",
+      "sourceQuote": "Geghard Monastery combines free-standing medieval Armenian churches with chapels and tombs hollowed directly out of the Azat Valley cliff face."
+    },
+    {
+      "id": "budaya",
+      "title": "Stretching lavash over the tonir",
+      "body": "In village kitchens and traditional Armenian restaurants, thin flatbread called lavash is the heart of shared meals. UNESCO inscribed the preparation, meaning, and presentation of lavash as Intangible Cultural Heritage of Humanity in 2014 because the process binds family and neighbor solidarity.\n\nWheat dough is rolled very thin, then spun deftly in the air before being stretched over a special oval-shaped cushion. With one nimble movement, the baker slaps the dough onto the inner wall of the tonir—a cylindrical clay oven sunk into the ground and heated with wood embers—until it is done in less than a minute.\n\nWarm lavash can be rolled immediately with local cheese, fresh tarragon leaves, spices, or grilled meat. If dried, this bread can be kept for months and then sprinkled with a little water to make it pliable again when eaten.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
+      "sourceUrl": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985",
+      "sourceQuote": "Lavash is a thin Armenian flatbread stretched over a padded cushion and slapped against the hot clay walls of an underground tonir oven."
+    },
+    {
+      "id": "frasa",
+      "title": "Greeting a vendor in Yerevan",
+      "body": "Armenian (Hayeren) is a separate branch of the Indo-European family with a unique alphabet created by Mesrop Mashtots in the fifth century that is still used today. The Peace Corps Armenian Language Guide introduces “Barev dzez” (Բարև ձեզ) as the most appropriate polite greeting when addressing a dried-fruit vendor at Yerevan's GUM Market, an older person, or a group of people at once.\n\nIn friendly conversation with peers, the greeting is simply shortened to “Barev” (Բարև). After tasting sweet dried apricots or receiving directions in central Yerevan, say thank you with “Shnorhakalutyun” (Շնորհակալություն) or the short, familiar form “Mersi”.\n\nWhen asking the price of warm lavash bread, fresh pomegranates, or obsidian stone crafts at a traditional market, begin with “Neroghutyun” (Ներողություն, excuse me or sorry) and then ask “Sa inch arje?” (Սա ի՞նչ արժե, how much is this?).",
+      "sourceId": "s4",
+      "sourceName": "Peace Corps Armenia, An Introduction to Armenian",
+      "sourceUrl": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Armenian/AR_Armenian_Language_Lessons.pdf#page=8",
+      "sourceQuote": "Բարև ձեզ (Barev dzez) is the polite Armenian greeting used for strangers, elders, or groups.",
+      "phrase": {
+        "script": "Բարև ձեզ",
+        "reading": "Barev dzez",
+        "meaning": "Hello",
+        "useWhen": "Greeting a vendor at Yerevan's GUM Market or someone you have just met.",
+        "lang": "hy",
+        "readingLang": "hy-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "alt": "Stone monastery with conical roofs among trees and rock cliffs",
+      "caption": "Geghard Monastery in the Azat Valley",
+      "author": "© Vyacheslav Argenberg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geghard_Monastery_2,_Armenia.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "src": "/landing/profile/photos/ARM/geghard.webp",
+      "width": 1200,
+      "height": 798,
+      "modification": "Width 864 px, converted to WebP",
+      "role": "lead"
+    },
+    {
+      "alt": "Altar lit by yellow lamps behind a row of stone arches",
+      "caption": "Interior of the church at Geghard Monastery",
+      "author": "Cédric Chapuis",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geghard,_churches_interior.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/ARM/interior.webp",
+      "width": 1200,
+      "height": 800,
+      "modification": "Width 900 px, converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "alt": "Fire burning at the base of a round clay oven sunk into the floor",
+      "caption": "Tonir, traditional oven for baking lavash",
+      "author": "Valen1988",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D4%B1%D5%BE%D5%A1%D5%B6%D5%A4%D5%A1%D5%AF%D5%A1%D5%B6_%D5%B0%D5%A1%D6%81%D5%AB_%D5%BA%D5%A1%D5%BF%D6%80%D5%A1%D5%BD%D5%BF%D5%B8%D6%82%D5%B4%D5%A8_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/ARM/lavash.webp",
+      "width": 1200,
+      "height": 900,
+      "modification": "Width 900 px, converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "alt": "Vendor standing behind a table of dried fruit and rows of hanging food strands",
+      "caption": "Dried fruit stall at GUM Market, Yerevan",
+      "author": "Armineaghayan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dried_fruits_in_Gum_Market,_Yerevan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapter": "frasa",
+      "src": "/landing/profile/photos/ARM/market.webp",
+      "width": 1200,
+      "height": 900,
+      "modification": "Width 900 px, converted to WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "GEO",
+      "sourceId": "sun"
+    },
+    {
+      "id": "AZE",
+      "sourceId": "sun"
+    },
+    {
+      "id": "TUR",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Ministry of Foreign Affairs of the Republic of Armenia — Overview",
+      "url": "https://www.mfa.am/en/overview",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Monastery of Geghard and the Upper Azat Valley",
+      "url": "https://whc.unesco.org/en/list/0960/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Lavash Traditional Bread in Armenia",
+      "url": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Peace Corps Armenia — An Introduction to Armenian",
+      "url": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages-peacecorps/Armenian/AR_Armenian_Language_Lessons.pdf#page=8",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Armenian Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Armenian_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Armenia",
+      "url": "https://data.un.org/legacy/en/iso/am.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/am",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

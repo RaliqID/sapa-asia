@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "KWT",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO Tentative Lists — Failaka Island",
+      "url": "https://whc.unesco.org/en/tentativelists/6800/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Central Bank of Kuwait — Banknotes",
+      "url": "https://www.cbk.gov.kw/en/banknotes-and-coins/banknotes/introduction",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Constitution of Kuwait",
+      "url": "https://e.gov.kw/sites/kgoEnglish/Forms/DastoorKuwaity.pdf#page=17",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UN World Statistics Pocketbook 2025",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=155",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "KWT-ar-01",
+      "script": "السَّلَامُ عَلَيْكُمْ",
+      "reading": "As-salāmu ʿalaykum",
+      "meaning": "Peace be upon you",
+      "useWhen": "Opening a polite conversation with anyone in Kuwait.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "As-salāmu ʿalaykum = Peace be upon you."
+    },
+    {
+      "id": "KWT-ar-02",
+      "script": "صَبَاحُ الْخَيْر",
+      "reading": "Ṣabāḥ al-khayr",
+      "meaning": "Good morning",
+      "useWhen": "Greeting Failaka ferry staff or museum guards in the morning.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Ṣabāḥ al-khayr = Good morning."
+    },
+    {
+      "id": "KWT-ar-03",
+      "script": "شُكْرًا",
+      "reading": "Shukran",
+      "meaning": "Thank you",
+      "useWhen": "Saying thank you after receiving help or hospitality.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d4",
+      "sourceQuote": "Shukran = Thank you."
+    },
+    {
+      "id": "KWT-ar-04",
+      "script": "لَوْ سَمَحْت",
+      "reading": "Law samaḥt",
+      "meaning": "Excuse me or please",
+      "useWhen": "Getting attention before asking directions to the pier or the price of goods.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Law samaḥt = Excuse me / Please."
+    },
+    {
+      "id": "KWT-ar-05",
+      "script": "وَيْن السُّوق؟",
+      "reading": "Weyn as-sūq?",
+      "meaning": "Where is the market?",
+      "useWhen": "Asking directions to Souq Al-Mubarakiya or the port.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Weyn...? = Where is...? (Gulf Arabic)."
+    },
+    {
+      "id": "KWT-ar-06",
+      "script": "بْكَم هٰذَا؟",
+      "reading": "Bikam hādhā?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of sadu woven fabric, dates, or souvenirs.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "Bikam hādhā? = How much is this?"
+    },
+    {
+      "id": "KWT-ar-07",
+      "script": "سَاعِدْنِي مِنْ فَضْلِك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Please help me!",
+      "useWhen": "Requesting immediate help in an emergency.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Sāʿidnī min faḍlik = Please help me."
+    },
+    {
+      "id": "KWT-ar-08",
+      "script": "مَعَ السَّلَامَة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Goodbye",
+      "useWhen": "Saying goodbye politely after finishing a visit.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Maʿa s-salāmah = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "KWT-etq-01",
+      "situation": "Attending a community gathering room (diwaniya) in Kuwait",
+      "do": "Greet the eldest person first with “As-salāmu ʿalaykum” and accept gahwa coffee and dates with your right hand.",
+      "dont": "Crossing your legs with the soles of your shoes pointing at another guest inside the diwaniya.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Greet elders first in a Kuwaiti diwaniya and accept coffee with the right hand."
+    },
+    {
+      "id": "KWT-etq-02",
+      "situation": "Visiting the archaeological excavation area of Failaka Island",
+      "do": "Follow official paths around the Al-Khidr and Tell Khazneh foundations without moving stones at the site.",
+      "dont": "Taking pottery shards or carved stones from the archaeological field.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Do not disturb foundations or collect pottery shards on Failaka Island archaeological sites."
+    },
+    {
+      "id": "KWT-etq-03",
+      "situation": "Dressing at Mubarakiya Market and public spaces in Kuwait City",
+      "do": "Wear modest clothing covering shoulders and knees and comfortable for the sunny Gulf coastal weather.",
+      "dont": "Dressing too revealingly in traditional markets, museums, or mosque areas.",
+      "category": "pakaian",
+      "sourceId": "d4",
+      "sourceQuote": "Modest dress is expected in souqs, heritage venues, and public places across Kuwait."
+    },
+    {
+      "id": "KWT-etq-04",
+      "situation": "Visiting the Grand Mosque of Kuwait",
+      "do": "Join an official guided tour outside prayer times, remove your shoes, and maintain quiet.",
+      "dont": "Photographing worshippers or entering prayer areas without staff guidance.",
+      "category": "ibadah",
+      "sourceId": "d4",
+      "sourceQuote": "Follow guided visiting hours and remove footwear inside Kuwait's Grand Mosque."
+    },
+    {
+      "id": "KWT-etq-05",
+      "situation": "Giving and receiving items or money in Kuwaiti Dinars",
+      "do": "Use your right hand when handing over money at the market or receiving a souvenir.",
+      "dont": "Handing over money or food using the left hand.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Use the right hand when eating or exchanging money."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Pulau Failaka",
+      "script": "جزيرة فيلكا",
+      "reading": "Fai-la-ka",
+      "meaning": "Historic island in the Gulf of Kuwait with Bronze Age and Hellenistic sites",
+      "note": "Included in Kuwait's UNESCO Tentative List.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Al-Khidr",
+      "script": "الخضر",
+      "reading": "Al-Khidr",
+      "meaning": "Bronze Age Dilmun-era port site in northwest Failaka",
+      "note": "Shows Failaka's role in Gulf trade routes since the 2nd millennium BC.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Tell Khazneh",
+      "script": "تل خزنة",
+      "reading": "Tell Khaz-neh",
+      "meaning": "Excavation mound on Failaka where ancient silver coins were found",
+      "note": "Associated with the era of Alexander the Great and the Hellenistic kingdoms.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Ikaros",
+      "script": "إيكاروس",
+      "reading": "I-ka-ros",
+      "meaning": "Ancient name of Failaka Island in Hellenistic Greek records and inscriptions",
+      "note": "Recorded in a limestone inscription found on the island.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Diwaniya",
+      "script": "ديوانية",
+      "reading": "Di-wa-ni-ya",
+      "meaning": "Traditional social gathering room of Kuwaiti families for discussion and hospitality",
+      "note": "Serves as a center for intergenerational social ties among Kuwaiti citizens.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Tenun Sadu",
+      "script": "السدو",
+      "reading": "Sa-du",
+      "meaning": "Traditional geometric-patterned wool weaving art of Kuwaiti Bedouin communities",
+      "note": "Preserved at the Sadu House in Kuwait City.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Souq Al-Mubarakiya",
+      "script": "سوق المباركية",
+      "reading": "Mu-ba-ra-ki-ya",
+      "meaning": "Historic traditional market in central Kuwait City more than 200 years old",
+      "note": "Bustling with spice, date, perfume, and local food sellers.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Dinar Kuwait",
+      "script": "دينار كويتي",
+      "reading": "Di-nar Ku-wait",
+      "meaning": "Official currency of the State of Kuwait with ISO code KWD",
+      "note": "Issued by the Central Bank of Kuwait.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "As-salāmu ʿalaykum",
+      "script": "السَّلَامُ عَلَيْكُمْ",
+      "reading": "As-sa-la-mu a-lay-kum",
+      "meaning": "Formal Arabic greeting opening every conversation in Kuwait",
+      "note": "Politely answered with Wa ʿalaykumu s-salām.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شُكْرًا",
+      "reading": "Shuk-ran",
+      "meaning": "Polite expression of thanks in Arabic",
+      "note": "In the Gulf dialect also often pronounced Mashkūr.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Law samaḥt",
+      "script": "لَوْ سَمَحْت",
+      "reading": "Law sa-maht",
+      "meaning": "Polite word for excuse me or please before asking",
+      "note": "Makes a question about directions sound gentle and courteous.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Maʿa s-salāmah",
+      "script": "مَعَ السَّلَامَة",
+      "reading": "Ma-a s-sa-la-mah",
+      "meaning": "A polite farewell greeting meaning safe journey",
+      "note": "Used when closing a conversation at the market or port.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "KWT.listen.01",
+        "script": "السَّلَامُ عَلَيْكُمْ",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "Peace be upon you",
+        "lang": "ar",
+        "prompt": "Which expression means “Peace be upon you” (Opening a polite conversation with anyone in Kuwait)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "السَّلَامُ عَلَيْكُمْ",
+            "reading": "As-salāmu ʿalaykum"
+          },
+          {
+            "id": "b",
+            "text": "صَبَاحُ الْخَيْر",
+            "reading": "Ṣabāḥ al-khayr"
+          },
+          {
+            "id": "c",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “As-salāmu ʿalaykum” means “Peace be upon you” and is used when opening a polite conversation with anyone in Kuwait.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KWT.listen.02",
+        "script": "صَبَاحُ الْخَيْر",
+        "reading": "Ṣabāḥ al-khayr",
+        "meaning": "Good morning",
+        "lang": "ar",
+        "prompt": "Which expression means “Good morning” (Greeting Failaka ferry staff or museum guards in the morning)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "صَبَاحُ الْخَيْر",
+            "reading": "Ṣabāḥ al-khayr"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ṣabāḥ al-khayr” means “Good morning” and is used when greeting Failaka ferry staff or museum guards in the morning.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KWT.listen.03",
+        "script": "شُكْرًا",
+        "reading": "Shukran",
+        "meaning": "Thank you",
+        "lang": "ar",
+        "prompt": "Which expression means “Thank you” (Saying thank you after receiving help or hospitality)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وَيْن السُّوق؟",
+            "reading": "Weyn as-sūq?"
+          },
+          {
+            "id": "a",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shukran” means “Thank you” and is used when saying thank you after receiving help or hospitality.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KWT.listen.04",
+        "script": "لَوْ سَمَحْت",
+        "reading": "Law samaḥt",
+        "meaning": "Excuse me or please",
+        "lang": "ar",
+        "prompt": "Which expression means “Excuse me or please” (Getting attention before asking directions to the pier or the price of goods)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "وَيْن السُّوق؟",
+            "reading": "Weyn as-sūq?"
+          },
+          {
+            "id": "c",
+            "text": "بْكَم هٰذَا؟",
+            "reading": "Bikam hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Law samaḥt” means “Excuse me or please” and is used when getting attention before asking directions to the pier or the price of goods.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KWT.listen.05",
+        "script": "وَيْن السُّوق؟",
+        "reading": "Weyn as-sūq?",
+        "meaning": "Where is the market?",
+        "lang": "ar",
+        "prompt": "Which expression means “Where is the market?” (Asking directions to Souq Al-Mubarakiya or the port)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بْكَم هٰذَا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "سَاعِدْنِي مِنْ فَضْلِك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "وَيْن السُّوق؟",
+            "reading": "Weyn as-sūq?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Weyn as-sūq?” means “Where is the market?” and is used when asking directions to Souq Al-Mubarakiya or the port.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KWT.listen.06",
+        "script": "بْكَم هٰذَا؟",
+        "reading": "Bikam hādhā?",
+        "meaning": "How much is this?",
+        "lang": "ar",
+        "prompt": "Which expression means “How much is this?” (Asking the price of sadu woven fabric, dates, or souvenirs)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مَعَ السَّلَامَة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بْكَم هٰذَا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "سَاعِدْنِي مِنْ فَضْلِك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Bikam hādhā?” means “How much is this?” and is used when asking the price of sadu woven fabric, dates, or souvenirs.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "KWT.build.01",
+        "meaning": "Excuse me, where is the market?",
+        "speakText": "لو سمحت، وين السوق؟",
+        "speakLang": "ar-KW",
+        "answerOrder": [
+          "لو سمحت،",
+          "وين",
+          "السوق؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "السوق؟",
+            "gloss": "market?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "KWT.build.02",
+        "meaning": "Good morning, how much is this?",
+        "speakText": "صباح الخير، بكم هذا؟",
+        "speakLang": "ar-KW",
+        "answerOrder": [
+          "صباح الخير،",
+          "بكم",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "this?"
+          },
+          {
+            "id": "t2",
+            "text": "صباح الخير،",
+            "gloss": "Good morning,"
+          },
+          {
+            "id": "t3",
+            "text": "بكم",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "KWT.build.03",
+        "meaning": "Thank you very much, safe travels",
+        "speakText": "شكرًا جزيلاً، مع السلامة",
+        "speakLang": "ar-KW",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "safe travels"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "very much,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "KWT.dlg.01",
+        "setting": "Failaka Island Excavation Area, Kuwait",
+        "npcName": "Failaka Field Archaeologist",
+        "lead": "Greet the archaeologist on Failaka Island and learn about the traces of Al-Khidr and Tell Khazneh.",
+        "turns": [
+          {
+            "npcLine": "As-salāmu ʿalaykum! Welcome to the Failaka Island excavation site.",
+            "hint": "Reply with a formal Arabic greeting.",
+            "choices": [
+              {
+                "label": "“Wa ʿalaykumu s-salām! These stone foundation lines from various periods are so neat.”",
+                "correct": true,
+                "npcReply": "To the northwest is Bronze Age Al-Khidr, and at Tell Khazneh Hellenistic silver coins were found."
+              },
+              {
+                "label": "Collecting pottery shards at the edge of the excavation as souvenirs.",
+                "correct": false,
+                "npcReply": "It is forbidden to take or remove archaeological finds from the Failaka site."
+              }
+            ]
+          },
+          {
+            "npcLine": "After returning to Kuwait City by ferry, you can visit Souq Al-Mubarakiya.",
+            "hint": "Ask how to ask for directions to the market in the Gulf dialect.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, weyn as-sūq?”",
+                "correct": true,
+                "npcReply": "Exactly! People at the pier will immediately help show the way."
+              },
+              {
+                "label": "“Bikam hādhā?”",
+                "correct": false,
+                "npcReply": "Use “Weyn as-sūq?” to ask where the market is."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy your cruise back to Kuwait City!",
+            "hint": "Say thank you and farewell.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī min faḍlik!”",
+                "correct": false,
+                "npcReply": "Say “Shukran” and “Maʿa s-salāmah” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "KWT.dlg.02",
+        "setting": "Souq Al-Mubarakiya, Kuwait City",
+        "npcName": "Sadu Weaving & Dates Seller",
+        "lead": "Buy a Sadu-woven pillowcase at Souq Al-Mubarakiya with Kuwaiti etiquette.",
+        "turns": [
+          {
+            "npcLine": "Ṣabāḥ al-khayr! Look at this geometric motif of Sadu weaving typical of the Kuwaiti desert.",
+            "hint": "Return the morning greeting and ask the price.",
+            "choices": [
+              {
+                "label": "“Ṣabāḥ an-nūr! Law samaḥt, bikam hādhā?”",
+                "correct": true,
+                "npcReply": "Twelve Kuwaiti dinars for one handwoven cover."
+              },
+              {
+                "label": "Handing over money with the left hand without greeting.",
+                "correct": false,
+                "npcReply": "Return the morning greeting first and use the right hand."
+              }
+            ]
+          },
+          {
+            "npcLine": "Please taste some dates and Arabic coffee while I wrap it up.",
+            "hint": "Receive it with the right hand and say thank you.",
+            "choices": [
+              {
+                "label": "Take it with the right hand while saying “Shukran!”",
+                "correct": true,
+                "npcReply": "You're welcome! Here is the package with the Sadu weaving."
+              },
+              {
+                "label": "Refusing while turning your back on the seller.",
+                "correct": false,
+                "npcReply": "Receive the host’s hospitality politely and say “Shukran”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Semoga perjalananmu di Kuwait menyenangkan!",
+            "hint": "Say a farewell greeting.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Weyn as-sūq?”",
+                "correct": false,
+                "npcReply": "Say “Maʿa s-salāmah” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Failaka Ferry Pier",
+        "Al-Khidr Site",
+        "Tell Khazneh Mound",
+        "Souq Al-Mubarakiya"
+      ],
+      "steps": [
+        {
+          "id": "KWT.route.01",
+          "prompt": "Post 1 · What important find did archaeologists excavate at the Tell Khazneh site, Failaka Island?",
+          "choices": [
+            {
+              "label": "Silver coins associated with Alexander the Great and Macedonian kings, along with Gulf trade artifacts.",
+              "correct": true,
+              "reply": "Correct! These finds prove Failaka's strategic position in ancient trade."
+            },
+            {
+              "label": "A 20th-century steel ship.",
+              "correct": false,
+              "reply": "Tell Khazneh is known for its discovery of Hellenistic-era silver coins."
+            }
+          ]
+        },
+        {
+          "id": "KWT.route.02",
+          "prompt": "Post 2 · Which site at the northwestern tip of Failaka Island is believed to have been a Bronze Age port?",
+          "choices": [
+            {
+              "label": "Al-Khidr.",
+              "correct": true,
+              "reply": "Correct! Al-Khidr was connected to the Dilmun trade network."
+            },
+            {
+              "label": "Mubarakiya.",
+              "correct": false,
+              "reply": "Al-Khidr is a Bronze Age port site on Failaka Island."
+            }
+          ]
+        },
+        {
+          "id": "KWT.route.03",
+          "prompt": "Post 3 · What is the name of the traditional social gathering space where Kuwaitis meet to host guests and hold discussions?",
+          "choices": [
+            {
+              "label": "Diwaniya.",
+              "correct": true,
+              "reply": "Correct! The diwaniya is the heart of Kuwaiti social life."
+            },
+            {
+              "label": "Tonir.",
+              "correct": false,
+              "reply": "The Kuwaiti community gathering space is called a diwaniya."
+            }
+          ]
+        },
+        {
+          "id": "KWT.route.04",
+          "prompt": "Post 4 · What is the official currency issued by the Central Bank of Kuwait?",
+          "choices": [
+            {
+              "label": "Kuwaiti Dinar (KWD).",
+              "correct": true,
+              "reply": "Perfect! The Failaka and Kuwait City expedition is complete for the Kuwait passport."
+            },
+            {
+              "label": "Dirham (AED).",
+              "correct": false,
+              "reply": "The official currency of Kuwait is the Kuwaiti Dinar (KWD)."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "فيلكا",
+      "title": "Kuwait",
+      "city": "Pulau Failaka & Kota Kuwait",
+      "badge": "Kuwait · Failaka"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "KWT.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KWT-ar-01"
+      },
+      {
+        "itemId": "KWT.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KWT-ar-02"
+      },
+      {
+        "itemId": "KWT.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KWT-ar-03"
+      },
+      {
+        "itemId": "KWT.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KWT-ar-04"
+      },
+      {
+        "itemId": "KWT.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KWT-ar-05"
+      },
+      {
+        "itemId": "KWT.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KWT-ar-06"
+      },
+      {
+        "itemId": "KWT.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KWT-ar-07"
+      },
+      {
+        "itemId": "KWT.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KWT-ar-08"
+      },
+      {
+        "itemId": "KWT.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KWT-ar-01"
+      },
+      {
+        "itemId": "KWT.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KWT-ar-02"
+      },
+      {
+        "itemId": "KWT.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Pulau Failaka"
+      },
+      {
+        "itemId": "KWT.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Al-Khidr"
+      },
+      {
+        "itemId": "KWT.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Tell Khazneh"
+      },
+      {
+        "itemId": "KWT.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Ikaros"
+      },
+      {
+        "itemId": "KWT.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Diwaniya"
+      },
+      {
+        "itemId": "KWT.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tenun Sadu"
+      },
+      {
+        "itemId": "KWT.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Souq Al-Mubarakiya"
+      },
+      {
+        "itemId": "KWT.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Dinar Kuwait"
+      },
+      {
+        "itemId": "KWT.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "As-salāmu ʿalaykum"
+      },
+      {
+        "itemId": "KWT.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "KWT.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Law samaḥt"
+      },
+      {
+        "itemId": "KWT.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Maʿa s-salāmah"
+      },
+      {
+        "itemId": "KWT.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tell Khazneh"
+      }
+    ]
+  }
+}

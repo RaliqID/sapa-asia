@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "KWT",
+  "summary": "Off the coast of Kuwait Bay, Failaka Island preserves the Bronze Age foundation grid of Al-Khidr through the silver coins of Tell Khazneh. Discover the Gulf's trade traces and Kuwaiti Arabic greetings.",
+  "identity": {
+    "capital": {
+      "value": "Kota Kuwait",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Kuwaiti Dinar",
+      "code": "KWD",
+      "sourceId": "s3"
+    },
+    "languages": [
+      {
+        "name": "Arabic",
+        "code": "ar",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 47.313999,
+      "lat": 29.413628,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Failaka Island",
+    "coordinates": [
+      48.3333333,
+      29.4333333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/tentativelists/6800/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Kuwait City",
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=155",
+      "sourceQuote": "Kuwait capital city: Kuwait City."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Arabic",
+      "sourceId": "s2",
+      "sourceName": "Konstitusi Negara Kuwait",
+      "sourceUrl": "https://e.gov.kw/sites/kgoEnglish/Forms/DastoorKuwaity.pdf#page=17",
+      "sourceQuote": "The official language of the State of Kuwait is Arabic."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Kuwaiti Dinar (KWD)",
+      "sourceId": "s3",
+      "sourceName": "Central Bank of Kuwait",
+      "sourceUrl": "https://www.cbk.gov.kw/en/banknotes-and-coins/banknotes/introduction",
+      "sourceQuote": "The Kuwaiti Dinar (KWD) is the official currency issued by the Central Bank of Kuwait."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World heritage",
+      "value": "Failaka Island Archaeological Landscape (UNESCO Tentative List)",
+      "sourceId": "s4",
+      "sourceName": "UNESCO Tentative Lists",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6800/",
+      "sourceQuote": "Failaka Island archaeological sites are inscribed on Kuwait's UNESCO Tentative List."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "4.87 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/kw",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 4,865,298 total population for Kuwait."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "17,820 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/kw",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 17,820 sq. km land area for Kuwait."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Foundation lines on Failaka Island",
+      "body": "About twenty kilometers off the coast of Kuwait City, Failaka Island is an open archive of the history of the northern Gulf coast spanning more than four millennia. From satellite imagery and field observations, the excavation area on this flat, sandy island reveals neatly arranged grids of stone foundation walls from various periods.\n\nAccording to Kuwait's UNESCO Tentative List records, at the northwestern tip of the island lies the Al-Khidr site, believed to have once served as a Bronze Age trading port within the Dilmun Civilization network. Meanwhile, in the southern part stand the ruins of a fortress and a colonnaded stone temple from the Hellenistic period (3rd to 2nd century BC), when Greek sailors called this island Ikaros.\n\nThe subsequent settlement layers from the pre-Islamic period to the early Islamic era complete Failaka's role as a stopover node for ships between the Tigris-Euphrates river mouths and the waters of the Indian Ocean.",
+      "sourceId": "s4",
+      "sourceName": "Daftar Tentatif UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6800/",
+      "sourceQuote": "Failaka Island preserves multi-period archaeological excavations from Bronze Age Al-Khidr to Hellenistic and Islamic settlements."
+    },
+    {
+      "id": "budaya",
+      "title": "Small objects that crossed the Gulf",
+      "body": "Beyond the rows of coral-stone foundation walls, the key to reading Failaka Island's cosmopolitan role lies in the small objects archaeologists have found in its soil layers. Hundreds of round Dilmun stamp seals, Mesopotamian-style pottery, and imported stone vessels show how active the exchange of goods was at this small port from the second millennium BC.\n\nAt the Tell Khazneh site, the archaeological team also found a hoard of tetradrachm silver coins linked to Alexander the Great and the Seleucid kings, along with ancient Greek inscriptions carved on limestone. These objects prove how the Gulf's maritime routes brought together Arab, Mesopotamian, Persian, and Mediterranean traders at a single quay.\n\nIn modern Kuwait City, the maritime heritage and sadu weaving kept alive in the national museum continue to bridge Failaka's story with the cultural pride of today's Kuwaiti society.",
+      "sourceId": "s4",
+      "sourceName": "Daftar Tentatif UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/6800/",
+      "sourceQuote": "Imported pottery, Dilmun stamp seals, and silver coins found at Tell Khazneh trace Failaka's far-reaching Gulf trade networks."
+    },
+    {
+      "id": "frasa",
+      "title": "Opening a conversation with a greeting",
+      "body": "At the ferry port to Failaka Island and in the traditional diwaniya meeting room in Kuwait City, greeting calmly and respectfully is the key to opening new friendships. The University of Montana Arabic Language Guide gives “As-salāmu ʿalaykum” (السَّلَامُ عَلَيْكُمْ), meaning “may peace be upon you,” as the most courteous opener for locals and visitors alike.\n\nThe other person will quickly reply with “Wa ʿalaykumu s-salām” and then kindly ask about your family. In everyday Kuwaiti Gulf dialect, you will also often hear the warm greeting “Shlonak?” (how are you?), commonly answered with “Alḥamdulillāh” (fine, praise be to God).\n\nAfter receiving help with ferry schedule information or being served hot tea and Arabic coffee at Mubarakiya Market, say thank you with “Shukran” (شكرًا) or the distinctive Gulf expression “Mashkūr”. Before asking the price of goods or directions, begin your sentence with “Law samaḥt” (excuse me).",
+      "sourceId": "s5",
+      "sourceName": "University of Montana, Arabic Section",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceQuote": "السَّلَامُ عَلَيْكُمْ (As-salāmu ʿalaykum) is the respected formal greeting across Kuwait and the Gulf, answered with wa ʿalaykumu s-salām.",
+      "phrase": {
+        "script": "السَّلَامُ عَلَيْكُمْ",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "May peace be upon you",
+        "useWhen": "Opening a polite conversation with anyone in Kuwait.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/KWT/failaka-hero.webp",
+      "author": "Kishore R Sudarsan",
+      "license": "CC BY-SA 4.0",
+      "caption": "Excavation landscape on Failaka Island",
+      "alt": "Stone walls form excavation squares in dry ground, with a few visitors in the distance",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Archeological_site_of_Failaka,Kuwait.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 721,
+      "modification": "Derivative file converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/KWT/failaka-detail.webp",
+      "author": "Yacoup almahdi",
+      "license": "CC BY-SA 4.0",
+      "caption": "A row of foundations on Failaka",
+      "alt": "Low stone walls appear terraced beneath a blue sky",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_archaeological_sites_on_Failaka_Island_-_1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 1614,
+      "modification": "Derivative file resized and converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/KWT/failaka-aerial.webp",
+      "author": "Ghasem bavi",
+      "license": "CC BY-SA 4.0",
+      "caption": "Detail of a carved stone in the Failaka excavation area",
+      "alt": "Black-and-white photo showing a carved stone with architectural fragments around it",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Archaeological_sites_in_Failaka_Island.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/KWT/failaka-satellite.webp",
+      "author": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team",
+      "license": "Domain publik di AS",
+      "caption": "Failaka Island from ASTER satellite imagery, 2012",
+      "alt": "A light-colored island silhouette appears amid dark blue waters",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Failaka_Island,_Kuwait_(ASTER).jpg",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Failaka_Island,_Kuwait_(ASTER).jpg#Licensing",
+      "width": 960,
+      "height": 631,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRQ",
+      "sourceId": "sun"
+    },
+    {
+      "id": "BHR",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UN World Statistics Pocketbook 2025 — Kuwait",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=155",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Kuwait Government Online — Constitution of Kuwait",
+      "url": "https://e.gov.kw/sites/kgoEnglish/Forms/DastoorKuwaity.pdf#page=17",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Central Bank of Kuwait — Banknotes and Coins",
+      "url": "https://www.cbk.gov.kw/en/banknotes-and-coins/banknotes/introduction",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Tentative Lists — Failaka Island",
+      "url": "https://whc.unesco.org/en/tentativelists/6800/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/kw",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

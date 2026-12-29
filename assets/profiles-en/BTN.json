@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "BTN",
+  "summary": "Follow the heavy roofed wooden bridge over the Mo Chhu to Punakha Dzong, Bhutan's white fortress at the confluence of two rivers. Learn the dzong's layout and greet warmly in Dzongkha.",
+  "identity": {
+    "capital": {
+      "value": "Thimphu",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Ngultrum",
+      "code": "BTN",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Dzongkha language",
+        "code": "dz",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 90.040294,
+      "lat": 27.536685,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Punakha Dzong",
+    "coordinates": [
+      89.8772222222,
+      27.5911111111
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/tentativelists/5695/",
+    "sourceName": "Daftar Tentatif UNESCO"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Thimphu",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bt.html",
+      "sourceQuote": "Capital city: Thimphu."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Dzongkha",
+      "sourceId": "s4",
+      "sourceName": "Dzongkha Development Commission",
+      "sourceUrl": "https://www.dzongkha.gov.bt/uploads/files/publications/phrasebook_text_final_d4a21539ba1c7e3afdc3518fe56262e0.pdf#page=119",
+      "sourceQuote": "Dzongkha is the national language of Bhutan."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Ngultrum (BTN)",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/bt.html",
+      "sourceQuote": "Currency: Ngultrum (BTN)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Punakha Dzong (UNESCO Tentative List as a center of religious and civil authority)",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Tentative Lists",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5695/",
+      "sourceQuote": "Punakha Dzong is listed on Bhutan's UNESCO Tentative List among five major dzongs."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "796,682 people (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bt",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 796,682 total population for Bhutan."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "38,140 km² (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/bt",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 38,140 sq. km land area for Bhutan."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Crossing the Mo Chhu",
+      "body": "Punakha Dzong stands majestically at the tip of a narrow spit where two Bhutanese glacial rivers meet: Pho Chhu and Mo Chhu. Built in 1637 by Zhabdrung Ngawang Namgyal, the complex once served as the center of royal government until the mid-20th century and remains the winter residence of Bhutan's central monastic body.\n\nTo reach its main gate, visitors cross the Bazam—a traditional cantilevered wooden bridge with a shingle roof spanning the clear current of the Mo Chhu. From the opposite bank, the whitewashed walls, leaning slightly inward, blend beautifully with maroon-red bands along the upper section and golden roofs reflecting sunlight in the valley.\n\nWhen spring arrives, rows of jacaranda trees in the outer courtyard bloom in soft purple, contrasting with the fortress's white walls and the green Himalayan foothills behind.",
+      "sourceId": "s3",
+      "sourceName": "Bhutan Travel",
+      "sourceUrl": "https://bhutan.travel/journal/editorial/why-bhutan-is-an-all-year-round-destination",
+      "sourceQuote": "Punakha Dzong stands at the confluence of the Pho Chhu and Mo Chhu rivers, approached across a traditional covered wooden bridge."
+    },
+    {
+      "id": "budaya",
+      "title": "Fortress courtyards and prayer spaces",
+      "body": "In Bhutanese architectural tradition, a dzong is not merely a defensive fortress but the heart of social life, uniting civil government and a monastic community within a single thick-walled complex. The UNESCO Tentative List nomination document explains that Punakha and four other major dzongs house district offices as well as residences for hundreds of monks.\n\nIts interior layout is divided into several stone-paved courtyards separated by a soaring central tower called the utse. The outer courtyard generally serves administrative matters for citizens and hosts the tshechu masked dance festival, while the inner courtyard houses temples, a library of sacred manuscripts, and quiet prayer spaces.\n\nAll wooden structures at doors, pillars, and balconies are crafted without metal nails using traditional peg-joint techniques, then decorated with carvings and colorful paintings of Bhutanese auspicious symbols.",
+      "sourceId": "s2",
+      "sourceName": "Daftar Tentatif UNESCO",
+      "sourceUrl": "https://whc.unesco.org/en/tentativelists/5695/",
+      "sourceQuote": "Traditional Bhutanese dzongs unite monastic quarters, sacred temples around the utse tower, and district administrative offices."
+    },
+    {
+      "id": "frasa",
+      "title": "Greeting upon arrival",
+      "body": "Bhutan's national language is Dzongkha—literally meaning “the language spoken inside the dzong”—written in classical Tibetan script throughout the kingdom's valleys. The official phrasebook published by the Dzongkha Development Commission lists “Kuzü zangpo” (ཀུ་ཟུ་བཟང་པོ།) as the main greeting when arriving at a guesthouse, shop, or fortress courtyard.\n\nIn meaning, “kuzü zangpo” wishes that the other person's body and health always remain in good condition. To show extra respect to elders, officials, or monks at Punakha Dzong, add the polite particle “la” at the end to make “Kuzü zangpo la”.\n\nAfter receiving directions to the Mo Chhu bridge or being served warm butter tea, suja, say thank you with “Kadrinchey la” (བཀའ་དྲིན་ཆེ་ལགས།). When shopping for local woven cloth or asking a price at the market, say “Di gadem chi mo?” (འདི་ག་དེམ་ཅིག་སྨོ།, how much is this?).",
+      "sourceId": "s4",
+      "sourceName": "Dzongkha Development Commission",
+      "sourceUrl": "https://www.dzongkha.gov.bt/uploads/files/publications/phrasebook_text_final_d4a21539ba1c7e3afdc3518fe56262e0.pdf#page=119",
+      "sourceQuote": "ཀུ་ཟུ་བཟང་པོ། (kuzü zangpo) — standard Dzongkha greeting wishing good health.",
+      "phrase": {
+        "script": "ཀུ་ཟུ་བཟང་པོ།",
+        "reading": "kuzü zangpo",
+        "meaning": "Hello",
+        "useWhen": "Greet the host, guide, or staff upon arrival.",
+        "lang": "dz",
+        "readingLang": "dz-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/BTN/punakha-dzong.webp",
+      "alt": "A white-walled fortress with tiered roofs stands by the river, in front of a green slope.",
+      "caption": "Punakha Dzong by the river",
+      "author": "Steve Evans",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 639,
+      "modification": "Converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/BTN/jembatan-mo-chhu.webp",
+      "alt": "A roofed wooden bridge stretches from a white tower over the Mo Chhu.",
+      "caption": "Bridge to Punakha Dzong over the Mo Chhu",
+      "author": "Richard Weil",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge_over_the_Mo_Chhu_to_Punakha_dzong.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 638,
+      "modification": "Converted to WebP",
+      "chapter": "tempat",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/BTN/pintu-punakha.webp",
+      "alt": "Double golden doors sit beneath colorful carved wooden trim.",
+      "caption": "Door detail at Punakha Dzong",
+      "author": "Bernard Gagnon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong,_Bhutan_22_-_Door.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 1653,
+      "modification": "Resized, converted to WebP",
+      "chapter": "budaya",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/BTN/punakha-dari-jembatan.webp",
+      "alt": "Pillars and wooden railings of the bridge frame the fortress walls and flowering trees.",
+      "caption": "Punakha Dzong seen from the roofed bridge",
+      "author": "RadioFreeBarton",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punakha_Dzong,_Bhutan.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 638,
+      "modification": "Converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "NPL",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Bhutan",
+      "url": "https://data.un.org/legacy/en/iso/bt.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Tentative Lists — Dzongs: the centre of temporal and religious authorities (Punakha Dzong)",
+      "url": "https://whc.unesco.org/en/tentativelists/5695/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Department of Tourism Bhutan — Bhutan Travel",
+      "url": "https://bhutan.travel/journal/editorial/why-bhutan-is-an-all-year-round-destination",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Dzongkha Development Commission — Official Phrasebook",
+      "url": "https://www.dzongkha.gov.bt/uploads/files/publications/phrasebook_text_final_d4a21539ba1c7e3afdc3518fe56262e0.pdf#page=119",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Dzongkha Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dzongkha_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Royal Government of Bhutan Portal",
+      "url": "https://www.gov.bt/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/bt",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "GEO",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Georgia National Tourism Administration — Useful Phrases",
+      "url": "https://georgia.travel/coming-to-georgia/useful-phrases",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Historical Monuments of Mtskheta",
+      "url": "https://whc.unesco.org/en/list/708/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Traditional Qvevri Method",
+      "url": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Georgian Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Georgian_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Geostat Georgia — 2025 Statistical Report",
+      "url": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Georgia",
+      "url": "https://data.un.org/legacy/en/iso/ge.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "GEO-ka-01",
+      "script": "გამარჯობა",
+      "reading": "Gamarjoba",
+      "meaning": "Hello",
+      "useWhen": "Greeting a seller at the Tbilisi market or Georgian residents at any time.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "გამარჯობა (Gamarjoba) = Hello."
+    },
+    {
+      "id": "GEO-ka-02",
+      "script": "დილა მშვიდობისა",
+      "reading": "Dila mshvidobisa",
+      "meaning": "Good morning",
+      "useWhen": "Greeting a host or guide in the morning.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "დილა მშვიდობისა (Dila mshvidobisa) = Good morning."
+    },
+    {
+      "id": "GEO-ka-03",
+      "script": "მადლობა",
+      "reading": "Madloba",
+      "meaning": "Thank you",
+      "useWhen": "Saying thank you after being helped or served food.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "მადლობა (Madloba) = Thank you."
+    },
+    {
+      "id": "GEO-ka-04",
+      "script": "უკაცრავად",
+      "reading": "Ukatsravad",
+      "meaning": "Excuse me or sorry",
+      "useWhen": "Getting attention before asking for directions or apologizing.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "უკაცრავად (Ukatsravad) = Excuse me / Sorry."
+    },
+    {
+      "id": "GEO-ka-05",
+      "script": "სად არის ბაზარი?",
+      "reading": "Sad aris bazari?",
+      "meaning": "Where is the market?",
+      "useWhen": "Asking the location of a traditional market, cathedral, or station.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "სად არის...? (Sad aris...?) = Where is...?"
+    },
+    {
+      "id": "GEO-ka-06",
+      "script": "რა ღირს?",
+      "reading": "Ra ghirs?",
+      "meaning": "How much does it cost?",
+      "useWhen": "Asking the price of khachapuri bread, churchkhela, or souvenirs.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "რა ღირს? (Ra ghirs?) = How much does it cost?"
+    },
+    {
+      "id": "GEO-ka-07",
+      "script": "დამეხმარეთ, გთხოვთ!",
+      "reading": "Damekhmaret, gtkhovt!",
+      "meaning": "Please help me!",
+      "useWhen": "Politely asking for help in an urgent situation.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "დამეხმარეთ (Damekhmaret) = Help me!"
+    },
+    {
+      "id": "GEO-ka-08",
+      "script": "ნახვამდის",
+      "reading": "Nakhvamdis",
+      "meaning": "Goodbye",
+      "useWhen": "Saying goodbye politely after a visit or finishing shopping.",
+      "lang": "ka",
+      "readingLang": "ka-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "ნახვამდის (Nakhvamdis) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "GEO-etq-01",
+      "situation": "Entering Svetitskhoveli Cathedral and Jvari Monastery",
+      "do": "Wear modest clothing covering shoulders and knees; men remove hats and women wear a scarf in the worship area if provided.",
+      "dont": "Taking photos near an ongoing worship service or speaking loudly inside the cathedral.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Dress modestly and keep quiet inside historic churches at Mtskheta."
+    },
+    {
+      "id": "GEO-etq-02",
+      "situation": "Attending a communal feast (supra) in Georgia",
+      "do": "Listen attentively to the toast or friendship prayer of the feast leader (tamada) before enjoying the meal.",
+      "dont": "Interrupting the tamada's speech during the feast.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Listen respectfully when the tamada delivers toasts at a Georgian supra table."
+    },
+    {
+      "id": "GEO-etq-03",
+      "situation": "Eating khinkali soup dumplings",
+      "do": "Hold the top dough tip of the khinkali with your hand, bite a little to sip the broth, and leave the dough knot on the plate.",
+      "dont": "Piercing khinkali with a knife and fork because the hot broth will spill.",
+      "category": "meja-makan",
+      "sourceId": "d1",
+      "sourceQuote": "Eat khinkali by hand from the top knot so the savoury broth is not lost."
+    },
+    {
+      "id": "GEO-etq-04",
+      "situation": "Visiting a Georgian resident's home",
+      "do": "Welcome the host's hospitality sincerely, as a Georgian proverb calls a guest a gift from God.",
+      "dont": "Stiffly refusing all the dishes on the table.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Georgian hospitality treats guests as a blessing; accept offerings warmly."
+    },
+    {
+      "id": "GEO-etq-05",
+      "situation": "Greeting traders and residents at the Tbilisi market",
+      "do": "Open with “Gamarjoba” and ask permission before photographing potters or traders.",
+      "dont": "Haggling harshly right away without greeting first.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Begin market interactions warmly with Gamarjoba."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Mtskheta",
+      "script": "მცხეთა",
+      "reading": "Mts-khe-ta",
+      "meaning": "Georgia's ancient capital at the confluence of the Aragvi and Mtkvari Rivers",
+      "note": "Its historic monuments have been on the UNESCO World Heritage List since 1994.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Svetitskhoveli",
+      "script": "სვეტიცხოველი",
+      "reading": "Sve-tit-skho-ve-li",
+      "meaning": "An 11th-century stone cathedral with a conical dome in central Mtskheta",
+      "note": "It is a classic example of Georgian church architecture.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Biara Jvari",
+      "script": "ჯვრის მონასტერი",
+      "reading": "Jva-ri",
+      "meaning": "A 6th-century stone church on a hilltop overlooking the confluence of two rivers",
+      "note": "The best viewpoint for the landscape of old Mtskheta.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Qvevri",
+      "script": "ქვევრი",
+      "reading": "Qvev-ri",
+      "meaning": "An elongated clay vessel buried in the ground for natural fermentation",
+      "note": "The traditional method was recognized by UNESCO as Intangible Heritage in 2013.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Marani",
+      "script": "მარანი",
+      "reading": "Ma-ra-ni",
+      "meaning": "A family's underground room where qvevri vessels are buried",
+      "note": "Keeps the fermentation temperature cool and stable throughout the year.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Supra",
+      "script": "სუფრა",
+      "reading": "Su-pra",
+      "meaning": "A traditional Georgian communal feast with various dishes and stories",
+      "note": "Warmly led by a master of ceremonies called a tamada.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Khachapuri",
+      "script": "ხაჭაპური",
+      "reading": "Kha-cha-pu-ri",
+      "meaning": "Warm baked bread filled with melted local cheese, typical of Georgian cuisine",
+      "note": "Each region has its own distinctive shape, such as the boat shape from Adjara.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Mkhedruli",
+      "script": "მხედრული",
+      "reading": "Mkhe-dru-li",
+      "meaning": "The modern rounded Georgian alphabet with 33 letters",
+      "note": "The tradition of the three Georgian scripts is recognized as UNESCO written cultural heritage.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Lari",
+      "script": "ლარი",
+      "reading": "La-ri",
+      "meaning": "Georgia's official currency with ISO code GEL",
+      "note": "Recorded in the official Geostat 2025 report.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Gamarjoba",
+      "script": "გამარჯობა",
+      "reading": "Ga-mar-jo-ba",
+      "meaning": "A polite Georgian greeting meaning hello (literally: may you be victorious)",
+      "note": "Used in markets, museums, and residents' homes.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Madloba",
+      "script": "მადლობა",
+      "reading": "Mad-lo-ba",
+      "meaning": "Thank-you expression in Georgian",
+      "note": "Didi madloba means thank you very much.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Nakhvamdis",
+      "script": "ნახვამდის",
+      "reading": "Nakh-vam-dis",
+      "meaning": "A polite farewell greeting meaning see you again",
+      "note": "A closing for friendly and formal conversations in Tbilisi.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "GEO.listen.01",
+        "script": "გამარჯობა",
+        "reading": "Gamarjoba",
+        "meaning": "Hello",
+        "lang": "ka",
+        "prompt": "Which expression is used for “Hello” (Greeting a seller at the Tbilisi market or Georgian residents at any time)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "გამარჯობა",
+            "reading": "Gamarjoba"
+          },
+          {
+            "id": "b",
+            "text": "დილა მშვიდობისა",
+            "reading": "Dila mshvidobisa"
+          },
+          {
+            "id": "c",
+            "text": "მადლობა",
+            "reading": "Madloba"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Gamarjoba” means “Hello” and is used when greeting a seller at the Tbilisi market or Georgian residents at any time.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "GEO.listen.02",
+        "script": "დილა მშვიდობისა",
+        "reading": "Dila mshvidobisa",
+        "meaning": "Good morning",
+        "lang": "ka",
+        "prompt": "Which expression is used for “Good morning” (Greeting a host or guide in the morning)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "მადლობა",
+            "reading": "Madloba"
+          },
+          {
+            "id": "c",
+            "text": "უკაცრავად",
+            "reading": "Ukatsravad"
+          },
+          {
+            "id": "a",
+            "text": "დილა მშვიდობისა",
+            "reading": "Dila mshvidobisa"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Dila mshvidobisa” means “Good morning” and is used when greeting a host or guide in the morning.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "GEO.listen.03",
+        "script": "მადლობა",
+        "reading": "Madloba",
+        "meaning": "Thank you",
+        "lang": "ka",
+        "prompt": "Which expression is used for “Thank you” (Saying thank you after being helped or served food)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "სად არის ბაზარი?",
+            "reading": "Sad aris bazari?"
+          },
+          {
+            "id": "a",
+            "text": "მადლობა",
+            "reading": "Madloba"
+          },
+          {
+            "id": "b",
+            "text": "უკაცრავად",
+            "reading": "Ukatsravad"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Madloba” means “Thank you” and is used when saying thank you after being helped or served food.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "GEO.listen.04",
+        "script": "უკაცრავად",
+        "reading": "Ukatsravad",
+        "meaning": "Excuse me or sorry",
+        "lang": "ka",
+        "prompt": "Which expression is used for “Excuse me or sorry” (Getting attention before asking for directions or apologizing)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "უკაცრავად",
+            "reading": "Ukatsravad"
+          },
+          {
+            "id": "b",
+            "text": "სად არის ბაზარი?",
+            "reading": "Sad aris bazari?"
+          },
+          {
+            "id": "c",
+            "text": "რა ღირს?",
+            "reading": "Ra ghirs?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ukatsravad” means “Excuse me or sorry” and is used when getting attention before asking for directions or apologizing.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "GEO.listen.05",
+        "script": "სად არის ბაზარი?",
+        "reading": "Sad aris bazari?",
+        "meaning": "Where is the market?",
+        "lang": "ka",
+        "prompt": "Which expression is used for “Where is the market?” (Asking the location of a traditional market, cathedral, or station)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "რა ღირს?",
+            "reading": "Ra ghirs?"
+          },
+          {
+            "id": "c",
+            "text": "დამეხმარეთ, გთხოვთ!",
+            "reading": "Damekhmaret, gtkhovt!"
+          },
+          {
+            "id": "a",
+            "text": "სად არის ბაზარი?",
+            "reading": "Sad aris bazari?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Sad aris bazari?” means “Where is the market?” and is used when asking the location of a traditional market, cathedral, or station.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "GEO.listen.06",
+        "script": "რა ღირს?",
+        "reading": "Ra ghirs?",
+        "meaning": "How much does it cost?",
+        "lang": "ka",
+        "prompt": "Which expression is used for “How much does it cost?” (Asking the price of khachapuri bread, churchkhela, or souvenirs)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ნახვამდის",
+            "reading": "Nakhvamdis"
+          },
+          {
+            "id": "a",
+            "text": "რა ღირს?",
+            "reading": "Ra ghirs?"
+          },
+          {
+            "id": "b",
+            "text": "დამეხმარეთ, გთხოვთ!",
+            "reading": "Damekhmaret, gtkhovt!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ra ghirs?” means “How much does it cost?” and is used when asking the price of khachapuri bread, churchkhela, or souvenirs.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "GEO.build.01",
+        "meaning": "Excuse me, where is the market?",
+        "speakText": "უკაცრავად, სად არის ბაზარი?",
+        "speakLang": "ka-GE",
+        "answerOrder": [
+          "უკაცრავად,",
+          "სად არის",
+          "ბაზარი?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ბაზარი?",
+            "gloss": "market?"
+          },
+          {
+            "id": "t2",
+            "text": "უკაცრავად,",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "სად არის",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "GEO.build.02",
+        "meaning": "Hello, how much does it cost?",
+        "speakText": "გამარჯობა, რა ღირს?",
+        "speakLang": "ka-GE",
+        "answerOrder": [
+          "გამარჯობა,",
+          "რა",
+          "ღირს?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ღირს?",
+            "gloss": "does it cost?"
+          },
+          {
+            "id": "t2",
+            "text": "გამარჯობა,",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "რა",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "GEO.build.03",
+        "meaning": "Thank you very much, goodbye",
+        "speakText": "დიდი მადლობა, ნახვამდის",
+        "speakLang": "ka-GE",
+        "answerOrder": [
+          "დიდი",
+          "მადლობა,",
+          "ნახვამდის"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ნახვამდის",
+            "gloss": "goodbye"
+          },
+          {
+            "id": "t2",
+            "text": "დიდი",
+            "gloss": "much/big"
+          },
+          {
+            "id": "t3",
+            "text": "მადლობა,",
+            "gloss": "thank you,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "GEO.dlg.01",
+        "setting": "Tbilisi Open Market",
+        "npcName": "Spice & Churchkhela Seller",
+        "lead": "Greet the trader at the Tbilisi market with Gamarjoba and ask the price of the churchkhela nut snack.",
+        "turns": [
+          {
+            "npcLine": "Gamarjoba! Dila mshvidocan! Check out this string of grape cider dipped walnuts.",
+            "hint": "Return the greeting in Georgian.",
+            "choices": [
+              {
+                "label": "“Gamarjoba! Dila mshvidobisa! These churchkhela strands are very interesting.”",
+                "correct": true,
+                "npcReply": "Didi madloba! All are made from fresh grape juice without artificial sweeteners."
+              },
+              {
+                "label": "Photographing the trader directly without greeting.",
+                "correct": false,
+                "npcReply": "Greet first with “Gamarjoba” before interacting."
+              }
+            ]
+          },
+          {
+            "npcLine": "You can try one piece first before choosing a flavor.",
+            "hint": "Ask the price in Georgian.",
+            "choices": [
+              {
+                "label": "“Ukatsravad, ra ghirs?”",
+                "correct": true,
+                "npcReply": "Four Georgian lari for one large strand."
+              },
+              {
+                "label": "“Sad aris bazari?”",
+                "correct": false,
+                "npcReply": "Use “Ra ghirs?” to ask the price of an item."
+              }
+            ]
+          },
+          {
+            "npcLine": "Here's the package, goodbye to Mtskheta!",
+            "hint": "Say thank you and bid a polite farewell.",
+            "choices": [
+              {
+                "label": "“Didi madloba! Nakhvamdis!”",
+                "correct": true,
+                "npcReply": "Nakhvamdis! Enjoy the view of Jvari Hill."
+              },
+              {
+                "label": "“Damekhmaret, gtkhovt!”",
+                "correct": false,
+                "npcReply": "Say “Madloba” and “Nakhvamdis” when thanking and saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "GEO.dlg.02",
+        "setting": "Svetitskhoveli Cathedral courtyard, Mtskheta",
+        "npcName": "Mtskheta Heritage Guide",
+        "lead": "Visit Svetitskhoveli Cathedral and learn about the qvevri clay vessels.",
+        "turns": [
+          {
+            "npcLine": "Gamarjoba! Dari bukit Jvari tadi terlihat pertemuan Sungai Aragvi dan Mtkvari, bukan?",
+            "hint": "Return the greeting and observe dress etiquette before entering the cathedral.",
+            "choices": [
+              {
+                "label": "“Gamarjoba!” then adjust modest clothing and remove hats at the cathedral door.",
+                "correct": true,
+                "npcReply": "Excellent! Inside we can observe the 11th-century stone pillars quietly."
+              },
+              {
+                "label": "Entering while speaking loudly and keeping a hat on.",
+                "correct": false,
+                "npcReply": "Keep quiet and follow the dress code inside Svetitskhoveli Cathedral."
+              }
+            ]
+          },
+          {
+            "npcLine": "Near Mtskheta square there is a pottery workshop showing qvevri planted in the ground.",
+            "hint": "Ask the way to the nearby craft market.",
+            "choices": [
+              {
+                "label": "“Ukatsravad, sad aris bazari?”",
+                "correct": true,
+                "npcReply": "Just outside the cathedral's eastern wall, only a two-minute walk."
+              },
+              {
+                "label": "“Ra ghirs?”",
+                "correct": false,
+                "npcReply": "Use “Sad aris bazari?” to ask for directions to the market."
+              }
+            ]
+          },
+          {
+            "npcLine": "Thank you for visiting Mtskheta!",
+            "hint": "Say thank you and goodbye.",
+            "choices": [
+              {
+                "label": "“Didi madloba! Nakhvamdis!”",
+                "correct": true,
+                "npcReply": "Nakhvamdis!"
+              },
+              {
+                "label": "“Ukatsravad.”",
+                "correct": false,
+                "npcReply": "Close the encounter with “Madloba” and “Nakhvamdis”."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Jvari Monastery Hill",
+        "Svetitskhoveli Cathedral",
+        "Qvevri Vessel Workshop",
+        "Tbilisi Market"
+      ],
+      "steps": [
+        {
+          "id": "GEO.route.01",
+          "prompt": "Checkpoint 1 · Which two rivers can be seen meeting from the top of Jvari Hill on the edge of old Mtskheta?",
+          "choices": [
+            {
+              "label": "The Aragvi and Mtkvari Rivers.",
+              "correct": true,
+              "reply": "Correct! The confluence of the two differently colored streams creates Mtskheta's distinctive landscape."
+            },
+            {
+              "label": "The Tigris and Euphrates Rivers.",
+              "correct": false,
+              "reply": "In Mtskheta, the Aragvi and Mtkvari Rivers meet."
+            }
+          ]
+        },
+        {
+          "id": "GEO.route.02",
+          "prompt": "Checkpoint 2 · How are qvevri clay vessels used in the traditional Georgian fermentation method?",
+          "choices": [
+            {
+              "label": "Sealed tightly and buried in the ground of the marani room to keep the temperature stable.",
+              "correct": true,
+              "reply": "Correct! This method is recognized by UNESCO as Intangible Cultural Heritage."
+            },
+            {
+              "label": "Heated over an open fire all day.",
+              "correct": false,
+              "reply": "Qvevri are buried in the ground to maintain the natural fermentation temperature."
+            }
+          ]
+        },
+        {
+          "id": "GEO.route.03",
+          "prompt": "Checkpoint 3 · Which Georgian word is used to greet a seller at the Tbilisi market at any time?",
+          "choices": [
+            {
+              "label": "“Gamarjoba” (გამარჯობა).",
+              "correct": true,
+              "reply": "Correct! This greeting also means a wish for success."
+            },
+            {
+              "label": "“Ra ghirs?”",
+              "correct": false,
+              "reply": "Use “Gamarjoba” to greet."
+            }
+          ]
+        },
+        {
+          "id": "GEO.route.04",
+          "prompt": "Checkpoint 4 · How do you eat khinkali soup dumplings so the hot broth does not spill?",
+          "choices": [
+            {
+              "label": "Hold the top dough tip with your hand and sip the broth slowly.",
+              "correct": true,
+              "reply": "Perfect! The Mtskheta and Tbilisi expedition is complete for the Georgia passport."
+            },
+            {
+              "label": "Cut straight through the middle with a knife and fork.",
+              "correct": false,
+              "reply": "Khinkali are enjoyed by hand from the top dough tip."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "მცხეთა",
+      "title": "Georgia",
+      "city": "Mtskheta & Tbilisi",
+      "badge": "Georgia · Mtskheta"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "GEO.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "GEO-ka-01"
+      },
+      {
+        "itemId": "GEO.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "GEO-ka-02"
+      },
+      {
+        "itemId": "GEO.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "GEO-ka-03"
+      },
+      {
+        "itemId": "GEO.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "GEO-ka-04"
+      },
+      {
+        "itemId": "GEO.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "GEO-ka-05"
+      },
+      {
+        "itemId": "GEO.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "GEO-ka-06"
+      },
+      {
+        "itemId": "GEO.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "GEO-ka-07"
+      },
+      {
+        "itemId": "GEO.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "GEO-ka-08"
+      },
+      {
+        "itemId": "GEO.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "GEO-ka-01"
+      },
+      {
+        "itemId": "GEO.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "GEO-ka-02"
+      },
+      {
+        "itemId": "GEO.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Mtskheta"
+      },
+      {
+        "itemId": "GEO.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Svetitskhoveli"
+      },
+      {
+        "itemId": "GEO.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Biara Jvari"
+      },
+      {
+        "itemId": "GEO.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Qvevri"
+      },
+      {
+        "itemId": "GEO.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Marani"
+      },
+      {
+        "itemId": "GEO.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Supra"
+      },
+      {
+        "itemId": "GEO.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Khachapuri"
+      },
+      {
+        "itemId": "GEO.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Mkhedruli"
+      },
+      {
+        "itemId": "GEO.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Lari"
+      },
+      {
+        "itemId": "GEO.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Gamarjoba"
+      },
+      {
+        "itemId": "GEO.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Madloba"
+      },
+      {
+        "itemId": "GEO.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Nakhvamdis"
+      }
+    ]
+  }
+}

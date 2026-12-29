@@ -1,3 +1,5 @@
+import { getLocale, translateString } from './i18n.mjs';
+
 const EVENTS_PREFIX = 'sapa-asia.nara-events.v1.';
 const SHARE_PREF_PREFIX = 'sapa-asia.nara-ctx-share.v1.';
 const MAX_EVENTS = 10;
@@ -127,32 +129,40 @@ export function buildNaraLearnerSnapshot({
 }
 
 export function buildContextualPromptChips({ snapshot = {}, targetCountry = { name: 'Asia' } } = {}) {
+  const isEn = getLocale() === 'en';
   const chips = [];
-  const name = targetCountry?.name || 'Asia';
+  const rawName = targetCountry?.name || 'Asia';
+  const name = isEn ? translateString(rawName, 'en') : rawName;
+  const weakReg = snapshot.kawasanTerlemah
+    ? (isEn ? translateString(snapshot.kawasanTerlemah, 'en') : snapshot.kawasanTerlemah)
+    : '';
   if (Array.isArray(snapshot.catatanSalah) && snapshot.catatanSalah.length > 0) {
-    chips.push('Evaluasi kesalahanku terakhir & cara perbaikannya');
+    chips.push(isEn ? 'Review my recent mistakes & how to fix them' : 'Evaluasi kesalahanku terakhir & cara perbaikannya');
   }
   if ((snapshot.srsJatuhTempo || 0) > 0) {
-    chips.push(`Bantu hafalkan ${snapshot.srsJatuhTempo} kartu SRS yang jatuh tempo`);
+    chips.push(isEn ? `Help me memorize ${snapshot.srsJatuhTempo} due SRS cards` : `Bantu hafalkan ${snapshot.srsJatuhTempo} kartu SRS yang jatuh tempo`);
   }
-  chips.push('Dari aktivitasku barusan, langkah belajarku selanjutnya apa?');
-  chips.push(`Latih sapaan & etika penting di ${name}`);
-  if (chips.length < 4 && snapshot.kawasanTerlemah) {
-    chips.push(`Rekomendasi jelajah kawasan ${snapshot.kawasanTerlemah}`);
+  chips.push(isEn ? 'Based on my recent activity, what should I study next?' : 'Dari aktivitasku barusan, langkah belajarku selanjutnya apa?');
+  chips.push(isEn ? `Practice greetings & local etiquette in ${name}` : `Latih sapaan & etika penting di ${name}`);
+  if (chips.length < 4 && weakReg) {
+    chips.push(isEn ? `Suggest countries to explore in ${weakReg}` : `Rekomendasi jelajah kawasan ${snapshot.kawasanTerlemah}`);
   }
   return chips.slice(0, 4);
 }
 
 export function formatContextRibbonText(snapshot = {}) {
+  const isEn = getLocale() === 'en';
   const parts = [
     `Lv. ${snapshot.level || 1}`,
-    `${snapshot.negaraDibuka || 0}/48 negara`,
+    isEn ? `${snapshot.negaraDibuka || 0}/48 countries` : `${snapshot.negaraDibuka || 0}/48 negara`,
   ];
-  if ((snapshot.srsJatuhTempo || 0) > 0) parts.push(`${snapshot.srsJatuhTempo} kartu SRS jatuh tempo`);
+  if ((snapshot.srsJatuhTempo || 0) > 0) {
+    parts.push(isEn ? `${snapshot.srsJatuhTempo} SRS cards due` : `${snapshot.srsJatuhTempo} kartu SRS jatuh tempo`);
+  }
   if (Array.isArray(snapshot.catatanSalah) && snapshot.catatanSalah.length > 0) {
-    parts.push(`${snapshot.catatanSalah.length} catatan salah`);
+    parts.push(isEn ? `${snapshot.catatanSalah.length} mistake notes` : `${snapshot.catatanSalah.length} catatan salah`);
   }
   const latest = snapshot.aktivitasTerbaru?.[0] || snapshot.catatanSalah?.[0] || '';
-  if (latest) parts.push(`Terakhir: ${safeClip(latest, 46)}`);
+  if (latest) parts.push(`${isEn ? 'Latest' : 'Terakhir'}: ${safeClip(latest, 46)}`);
   return parts.join(' · ');
 }

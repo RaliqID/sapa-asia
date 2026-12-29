@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "LKA",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Department of Official Languages Sri Lanka — Trilingual Dictionary",
+      "url": "https://languagesdept.gov.lk/web/images/PDF/2020/Trilingual_Dictionary.pdf#page=57",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Old Town of Galle and its Fortifications",
+      "url": "https://whc.unesco.org/en/list/451/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO Conservation Report — Galle",
+      "url": "https://whc.unesco.org/document/180038#page=3",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Sinhala Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Sinhala_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UNdata Country Profile — Sri Lanka",
+      "url": "https://data.un.org/legacy/en/iso/lk.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNGEGN Geographical Names — Galle",
+      "url": "https://ungegn.un.org/dashboard/cities/details?id=3161",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "LKA-si-01",
+      "script": "ආයුබෝවන්",
+      "reading": "Ayubowan",
+      "meaning": "May you live long",
+      "useWhen": "Greeting politely when meeting a host, guide, or local resident.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "ආයුබෝවන් (Ayubowan) = Welcome / May you live long."
+    },
+    {
+      "id": "LKA-si-02",
+      "script": "සුභ උදෑසනක්",
+      "reading": "Subha udesanak",
+      "meaning": "Good morning",
+      "useWhen": "Greeting people warmly in the morning in Galle or Colombo.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "සුභ උදෑසනක් (Subha udesanak) = Good morning."
+    },
+    {
+      "id": "LKA-si-03",
+      "script": "ස්තුතියි",
+      "reading": "Istuti",
+      "meaning": "Thank you",
+      "useWhen": "Expressing thanks after being helped or served Ceylon tea.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "ස්තුතියි (Istuti) = Thank you."
+    },
+    {
+      "id": "LKA-si-04",
+      "script": "සමාවෙන්න",
+      "reading": "Samawenna",
+      "meaning": "Excuse me or sorry",
+      "useWhen": "Getting someone’s attention before asking for directions or apologizing.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "සමාවෙන්න (Samawenna) = Excuse me / Sorry."
+    },
+    {
+      "id": "LKA-si-05",
+      "script": "ප්‍රදීපාගාරය කොහෙද?",
+      "reading": "Pradeepagaraya koheda?",
+      "meaning": "Where is the lighthouse?",
+      "useWhen": "Asking for directions to the Galle Lighthouse or the station.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "කොහෙද? (Koheda?) = Where is it?"
+    },
+    {
+      "id": "LKA-si-06",
+      "script": "මේක කීයද?",
+      "reading": "Meka keeyada?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of Ceylon tea, cinnamon, or lace crafts.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "මේක කීයද? (Meka keeyada?) = How much is this?"
+    },
+    {
+      "id": "LKA-si-07",
+      "script": "කරුණාකර උදව් කරන්න!",
+      "reading": "Karunakara udaw karanna!",
+      "meaning": "Please help me!",
+      "useWhen": "Politely asking for help in an emergency.",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "උදව් කරන්න (Udaw karanna) = Please help."
+    },
+    {
+      "id": "LKA-si-08",
+      "script": "ගිහින් එන්නම්",
+      "reading": "Gihin ennam",
+      "meaning": "I’m leaving, see you again",
+      "useWhen": "Saying goodbye politely to a host (literally: leaving and will return).",
+      "lang": "si",
+      "readingLang": "si-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d4",
+      "sourceQuote": "ගිහින් එන්නම් (Gihin ennam) = Polite goodbye (I will go and return)."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "LKA-etq-01",
+      "situation": "Visiting a Buddhist monastery or temple in Sri Lanka",
+      "do": "Wear modest clothing that covers the shoulders and knees, remove shoes and hats, and maintain a respectful demeanor before Buddha statues.",
+      "dont": "Posing for photos with your back to a Buddha statue, as this is considered disrespectful in Sri Lanka.",
+      "category": "ibadah",
+      "sourceId": "d4",
+      "sourceQuote": "Never pose with your back turned to a Buddha statue; dress modestly and remove shoes and hats at temples."
+    },
+    {
+      "id": "LKA-etq-02",
+      "situation": "Greeting a host or guide",
+      "do": "Press both palms together while smiling and say “Ayubowan” (or “Vanakkam” in Tamil communities).",
+      "dont": "Touching children’s or other people’s heads, because the head is considered the most honored part of the body.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Greet respectfully with Ayubowan and pressed palms; avoid touching anyone's head."
+    },
+    {
+      "id": "LKA-etq-03",
+      "situation": "Eating rice and curry and handing over money",
+      "do": "Use the right hand when eating and when giving or receiving money or gifts.",
+      "dont": "Handing over items or food with the left hand.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Use the right hand for eating and exchanging money or gifts."
+    },
+    {
+      "id": "LKA-etq-04",
+      "situation": "Strolling through the residential areas and verandas of Galle Old Town",
+      "do": "Respect the privacy of residents of veranda houses and ask permission before photographing the interior of a home’s courtyard.",
+      "dont": "Entering the veranda of a private home without the owner’s invitation.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "Galle Fort is a living residential neighborhood; respect private verandas and ask before photographing residents."
+    },
+    {
+      "id": "LKA-etq-05",
+      "situation": "Understanding the distinctive South Asian head movement when speaking",
+      "do": "Understand that a gentle side-to-side head wobble often means friendly agreement (“yes” or “okay”).",
+      "dont": "Immediately interpreting locals’ side-to-side head wobble as a blunt refusal.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "A gentle side-to-side head wobble commonly signals friendly agreement or acknowledgement."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Benteng Galle",
+      "script": "ගාල්ල කොටුව",
+      "reading": "Ga-lle Ko-tu-wa",
+      "meaning": "A coral-and-granite fortified city on Sri Lanka’s southwestern coast",
+      "note": "Designated by UNESCO as a World Heritage Site in 1988.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Mercusuar Galle",
+      "script": "ගාල්ල ප්‍රදීපාගාරය",
+      "reading": "Mer-cu-su-ar Ga-lle",
+      "meaning": "The iconic white lighthouse on the southeastern bastion of Galle Fort",
+      "note": "Guiding ships crossing the Indian Ocean route.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Groote Kerk",
+      "script": "ඕලන්ද පල්ලිය",
+      "reading": "Groo-te Kerk",
+      "meaning": "A historic 18th-century church within Galle Old Town",
+      "note": "One of the oldest well-preserved colonial buildings in Sri Lanka.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Beranda tropis",
+      "script": "ආලින්දය",
+      "reading": "Be-ran-da Ga-lle",
+      "meaning": "A shaded, pillared space in front of Galle houses that shields against heat and rain",
+      "note": "Embodies the meeting of European architecture and South Asian traditions.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Teh Ceylon",
+      "script": "සිලෝන් තේ",
+      "reading": "Teh Cey-lon",
+      "meaning": "The world-famous fragrant black tea of Sri Lanka’s highland plantations",
+      "note": "The name Ceylon refers to the historical name of the island of Sri Lanka.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Kayu manis",
+      "script": "කුරුඳු",
+      "reading": "Ku-run-du",
+      "meaning": "Aromatic bark spice native to Sri Lanka and a historic trading commodity",
+      "note": "Galle Port was once the center of cinnamon exports.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Rupee Sri Lanka",
+      "script": "ශ්‍රී ලංකා රුපියල",
+      "reading": "Ru-pee Sri Lan-ka",
+      "meaning": "Sri Lanka’s official currency, with ISO code LKR",
+      "note": "Recorded in the UNdata statistical profile.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Sinhala",
+      "script": "සිංහල",
+      "reading": "Sin-ha-la",
+      "meaning": "One of Sri Lanka’s official languages, written in a distinctive rounded script",
+      "note": "Has official status alongside Tamil.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Ayubowan",
+      "script": "ආයුබෝවන්",
+      "reading": "A-yu-bo-wan",
+      "meaning": "A Sinhala welcome greeting meaning may you live long",
+      "note": "Said while pressing both palms together.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Istuti",
+      "script": "ස්තුතියි",
+      "reading": "Is-tu-ti",
+      "meaning": "An expression of thanks in Sinhala",
+      "note": "Bohoma istuti means thank you very much.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Gihin ennam",
+      "script": "ගිහින් එන්නම්",
+      "reading": "Gi-hin en-nam",
+      "meaning": "A warm farewell meaning I am leaving and will return",
+      "note": "Friendlier than simply saying goodbye.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Bastion",
+      "script": "කොටු පවුර",
+      "reading": "Bas-ti-on",
+      "meaning": "A projecting corner tower on the wall of Galle Fort facing the sea",
+      "note": "Serves as a main sunset viewpoint on the Galle coast.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "LKA.listen.01",
+        "script": "ආයුබෝවන්",
+        "reading": "Ayubowan",
+        "meaning": "May you live long",
+        "lang": "si",
+        "prompt": "Which expression means “May you live long” (greeting politely when meeting a host, guide, or local resident)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ආයුබෝවන්",
+            "reading": "Ayubowan"
+          },
+          {
+            "id": "b",
+            "text": "සුභ උදෑසනක්",
+            "reading": "Subha udesanak"
+          },
+          {
+            "id": "c",
+            "text": "ස්තුතියි",
+            "reading": "Istuti"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ayubowan” means “May you live long” and is used when greeting politely upon meeting a host, guide, or local resident.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LKA.listen.02",
+        "script": "සුභ උදෑසනක්",
+        "reading": "Subha udesanak",
+        "meaning": "Good morning",
+        "lang": "si",
+        "prompt": "Which expression means “Good morning” (greeting people warmly in the morning in Galle or Colombo)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "ස්තුතියි",
+            "reading": "Istuti"
+          },
+          {
+            "id": "c",
+            "text": "සමාවෙන්න",
+            "reading": "Samawenna"
+          },
+          {
+            "id": "a",
+            "text": "සුභ උදෑසනක්",
+            "reading": "Subha udesanak"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Subha udesanak” means “Good morning” and is used when greeting people warmly in the morning in Galle or Colombo.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LKA.listen.03",
+        "script": "ස්තුතියි",
+        "reading": "Istuti",
+        "meaning": "Thank you",
+        "lang": "si",
+        "prompt": "Which expression means “Thank you” (expressing thanks after being helped or served Ceylon tea)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ප්‍රදීපාගාරය කොහෙද?",
+            "reading": "Pradeepagaraya koheda?"
+          },
+          {
+            "id": "a",
+            "text": "ස්තුතියි",
+            "reading": "Istuti"
+          },
+          {
+            "id": "b",
+            "text": "සමාවෙන්න",
+            "reading": "Samawenna"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Istuti” means “Thank you” and is used when expressing thanks after being helped or served Ceylon tea.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "LKA.listen.04",
+        "script": "සමාවෙන්න",
+        "reading": "Samawenna",
+        "meaning": "Excuse me or sorry",
+        "lang": "si",
+        "prompt": "Which expression means “Excuse me or sorry” (getting someone’s attention before asking for directions or apologizing)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "සමාවෙන්න",
+            "reading": "Samawenna"
+          },
+          {
+            "id": "b",
+            "text": "ප්‍රදීපාගාරය කොහෙද?",
+            "reading": "Pradeepagaraya koheda?"
+          },
+          {
+            "id": "c",
+            "text": "මේක කීයද?",
+            "reading": "Meka keeyada?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Samawenna” means “Excuse me or sorry” and is used when getting someone’s attention before asking for directions or apologizing.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "LKA.listen.05",
+        "script": "ප්‍රදීපාගාරය කොහෙද?",
+        "reading": "Pradeepagaraya koheda?",
+        "meaning": "Where is the lighthouse?",
+        "lang": "si",
+        "prompt": "Which expression means “Where is the lighthouse?” (asking for directions to the Galle Lighthouse or the station)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "මේක කීයද?",
+            "reading": "Meka keeyada?"
+          },
+          {
+            "id": "c",
+            "text": "කරුණාකර උදව් කරන්න!",
+            "reading": "Karunakara udaw karanna!"
+          },
+          {
+            "id": "a",
+            "text": "ප්‍රදීපාගාරය කොහෙද?",
+            "reading": "Pradeepagaraya koheda?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Pradeepagaraya koheda?” means “Where is the lighthouse?” and is used when asking for directions to the Galle Lighthouse or the station.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "LKA.listen.06",
+        "script": "මේක කීයද?",
+        "reading": "Meka keeyada?",
+        "meaning": "How much is this?",
+        "lang": "si",
+        "prompt": "Which expression means “How much is this?” (asking the price of Ceylon tea, cinnamon, or lace crafts)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ගිහින් එන්නම්",
+            "reading": "Gihin ennam"
+          },
+          {
+            "id": "a",
+            "text": "මේක කීයද?",
+            "reading": "Meka keeyada?"
+          },
+          {
+            "id": "b",
+            "text": "කරුණාකර උදව් කරන්න!",
+            "reading": "Karunakara udaw karanna!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Meka keeyada?” means “How much is this?” and is used when asking the price of Ceylon tea, cinnamon, or lace crafts.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "LKA.build.01",
+        "meaning": "Excuse me, where is the lighthouse?",
+        "speakText": "සමාවෙන්න, ප්‍රදීපාගාරය කොහෙද?",
+        "speakLang": "si-LK",
+        "answerOrder": [
+          "සමාවෙන්න,",
+          "ප්‍රදීපාගාරය",
+          "කොහෙද?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "කොහෙද?",
+            "gloss": "where?"
+          },
+          {
+            "id": "t2",
+            "text": "සමාවෙන්න,",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "ප්‍රදීපාගාරය",
+            "gloss": "lighthouse"
+          }
+        ]
+      },
+      {
+        "id": "LKA.build.02",
+        "meaning": "Hello, how much is this?",
+        "speakText": "ආයුබෝවන්, මේක කීයද?",
+        "speakLang": "si-LK",
+        "answerOrder": [
+          "ආයුබෝවන්,",
+          "මේක",
+          "කීයද?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "කීයද?",
+            "gloss": "how much does it cost?"
+          },
+          {
+            "id": "t2",
+            "text": "ආයුබෝවන්,",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "මේක",
+            "gloss": "this"
+          }
+        ]
+      },
+      {
+        "id": "LKA.build.03",
+        "meaning": "Thank you very much, I’ll be going now",
+        "speakText": "බොහොම ස්තුතියි, ගිහින් එන්නම්",
+        "speakLang": "si-LK",
+        "answerOrder": [
+          "බොහොම",
+          "ස්තුතියි,",
+          "ගිහින් එන්නම්"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ගිහින් එන්නම්",
+            "gloss": "I’ll be going now"
+          },
+          {
+            "id": "t2",
+            "text": "බොහොම",
+            "gloss": "a lot"
+          },
+          {
+            "id": "t3",
+            "text": "ස්තුතියි,",
+            "gloss": "thank you,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "LKA.dlg.01",
+        "setting": "Bastion Wall & Veranda House Street, Galle Old Town",
+        "npcName": "Galle Old Town Guide",
+        "lead": "Greet the guide at Galle Fort and ask for directions to Galle Lighthouse in Sinhala.",
+        "turns": [
+          {
+            "npcLine": "Ayubowan! Subha udesanak! Welcome to Galle Fort.",
+            "hint": "Return the Sinhala greeting with a respectful gesture.",
+            "choices": [
+              {
+                "label": "Press your palms together and say “Ayubowan! The house veranda here is very shady.”",
+                "correct": true,
+                "npcReply": "Bohoma istuti! The combination of European street layout and tropical verandas keeps the houses cool."
+              },
+              {
+                "label": "Entering a resident’s private veranda without permission to take photos.",
+                "correct": false,
+                "npcReply": "Galle Old Town is a living settlement; respect residents’ home privacy."
+              }
+            ]
+          },
+          {
+            "npcLine": "The white beacon tower at the southeastern end of the fort wall is especially beautiful in the morning.",
+            "hint": "Ask for directions to the lighthouse in Sinhala.",
+            "choices": [
+              {
+                "label": "“Samawenna, pradeepagaraya koheda?”",
+                "correct": true,
+                "npcReply": "Follow the straight grid street toward the sea, then climb the southeastern bastion wall."
+              },
+              {
+                "label": "“Meka keeyada?”",
+                "correct": false,
+                "npcReply": "Use “koheda?” to ask where a place is."
+              }
+            ]
+          },
+          {
+            "npcLine": "Nikmati angin Samudra Hindia dari dinding benteng!",
+            "hint": "Say thank you and a polite goodbye in Sinhala.",
+            "choices": [
+              {
+                "label": "“Bohoma istuti! Gihin ennam!”",
+                "correct": true,
+                "npcReply": "Ayubowan! See you again."
+              },
+              {
+                "label": "“Karunakara udaw karanna!”",
+                "correct": false,
+                "npcReply": "Use “Istuti” and “Gihin ennam” when thanking and saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "LKA.dlg.02",
+        "setting": "Ceylon Tea & Cinnamon Shop, Galle",
+        "npcName": "Galle Tea & Spice Seller",
+        "lead": "Buy a box of Ceylon tea and cinnamon while practicing Sinhala greetings.",
+        "turns": [
+          {
+            "npcLine": "Ayubowan! Come smell the aroma of authentic Sri Lankan cinnamon and mountain Ceylon tea.",
+            "hint": "Greet back and ask the price.",
+            "choices": [
+              {
+                "label": "“Ayubowan! Samawenna, meka keeyada?”",
+                "correct": true,
+                "npcReply": "One thousand five hundred Sri Lankan rupees for one box of tea and cinnamon."
+              },
+              {
+                "label": "Taking the box without greeting and handing over money with the left hand.",
+                "correct": false,
+                "npcReply": "Greet with “Ayubowan” and always use your right hand for transactions."
+              }
+            ]
+          },
+          {
+            "npcLine": "The seller nodded gently to the side while smiling as he wrapped the tea.",
+            "hint": "What does that gentle head movement mean in Sri Lanka?",
+            "choices": [
+              {
+                "label": "A friendly sign of agreement, then accept the package with your right hand and say “Istuti!”.",
+                "correct": true,
+                "npcReply": "Thank you! May the tea be delicious when brewed at home."
+              },
+              {
+                "label": "Thinking the seller is angry and canceling the purchase.",
+                "correct": false,
+                "npcReply": "A gentle sideways head wobble is a friendly gesture meaning 'good' or 'yes'."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy your afternoon in Galle Old Town!",
+            "hint": "Say a friendly goodbye in Sinhala.",
+            "choices": [
+              {
+                "label": "“Bohoma istuti! Gihin ennam!”",
+                "correct": true,
+                "npcReply": "Ayubowan!"
+              },
+              {
+                "label": "“Subha udesanak!”",
+                "correct": false,
+                "npcReply": "Use “Gihin ennam” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Galle Fort Stone Wall",
+        "Galle Lighthouse",
+        "Row of Veranda Houses",
+        "Groote Kerk Church"
+      ],
+      "steps": [
+        {
+          "id": "LKA.route.01",
+          "prompt": "Station 1 · What architectural uniqueness did UNESCO record for the Old Town and Fort of Galle?",
+          "choices": [
+            {
+              "label": "The combination of European grid town planning with South Asian tropical building traditions.",
+              "correct": true,
+              "reply": "Correct! It is clearly visible in the coral stone walls and shady verandas along the streets."
+            },
+            {
+              "label": "A modern skyscraper glass tower.",
+              "correct": false,
+              "reply": "Galle is renowned for the interaction between 17th-century European architecture and South Asian tropical traditions."
+            }
+          ]
+        },
+        {
+          "id": "LKA.route.02",
+          "prompt": "Station 2 · What is the literal meaning of the Sinhala greeting 'Ayubowan' (ආයුබෝවන්)?",
+          "choices": [
+            {
+              "label": "May you live long.",
+              "correct": true,
+              "reply": "Correct! The dictionary of Sri Lanka’s Department of Official Languages records that blessing’s meaning."
+            },
+            {
+              "label": "How much does it cost?",
+              "correct": false,
+              "reply": "Ayubowan is a welcoming greeting meaning may you live long."
+            }
+          ]
+        },
+        {
+          "id": "LKA.route.03",
+          "prompt": "Station 3 · What important photography etiquette must be observed when visiting a Buddhist temple in Sri Lanka?",
+          "choices": [
+            {
+              "label": "Do not photograph with your back to the Buddha statue, and remove shoes and hats.",
+              "correct": true,
+              "reply": "Correct! Posing with your back to a Buddha statue is considered disrespectful in Sri Lanka."
+            },
+            {
+              "label": "You may climb onto the altar to take photos.",
+              "correct": false,
+              "reply": "Keep a respectful distance and avoid turning your back to the statue when taking photos."
+            }
+          ]
+        },
+        {
+          "id": "LKA.route.04",
+          "prompt": "Station 4 · How do you say a polite farewell in Sinhala after a visit?",
+          "choices": [
+            {
+              "label": "“Bohoma istuti! Gihin ennam!”",
+              "correct": true,
+              "reply": "Perfect! The Galle Fort expedition is complete for the Sri Lanka passport."
+            },
+            {
+              "label": "“Pradeepagaraya koheda?”",
+              "correct": false,
+              "reply": "Say “Istuti” and “Gihin ennam” when saying goodbye."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "ගාල්ල",
+      "title": "Sri Lanka",
+      "city": "Galle & Kolombo",
+      "badge": "Sri Lanka · Galle"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "LKA.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LKA-si-01"
+      },
+      {
+        "itemId": "LKA.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LKA-si-02"
+      },
+      {
+        "itemId": "LKA.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LKA-si-03"
+      },
+      {
+        "itemId": "LKA.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LKA-si-04"
+      },
+      {
+        "itemId": "LKA.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LKA-si-05"
+      },
+      {
+        "itemId": "LKA.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LKA-si-06"
+      },
+      {
+        "itemId": "LKA.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "LKA-si-07"
+      },
+      {
+        "itemId": "LKA.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "LKA-si-08"
+      },
+      {
+        "itemId": "LKA.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "LKA-si-01"
+      },
+      {
+        "itemId": "LKA.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "LKA-si-02"
+      },
+      {
+        "itemId": "LKA.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Benteng Galle"
+      },
+      {
+        "itemId": "LKA.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Mercusuar Galle"
+      },
+      {
+        "itemId": "LKA.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Groote Kerk"
+      },
+      {
+        "itemId": "LKA.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Beranda tropis"
+      },
+      {
+        "itemId": "LKA.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Teh Ceylon"
+      },
+      {
+        "itemId": "LKA.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Kayu manis"
+      },
+      {
+        "itemId": "LKA.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rupee Sri Lanka"
+      },
+      {
+        "itemId": "LKA.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Sinhala"
+      },
+      {
+        "itemId": "LKA.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Ayubowan"
+      },
+      {
+        "itemId": "LKA.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Istuti"
+      },
+      {
+        "itemId": "LKA.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Gihin ennam"
+      },
+      {
+        "itemId": "LKA.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Bastion"
+      }
+    ]
+  }
+}

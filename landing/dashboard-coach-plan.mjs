@@ -1,3 +1,5 @@
+import { getLocale, translateString } from './i18n.mjs';
+
 export const MINUTES_OPTIONS = [5, 10, 15];
 export const FOCUS_MODES = [
   { id: 'balanced', label: 'Seimbang' },
@@ -37,42 +39,47 @@ function splitMinutes(totalMinutes, count) {
 }
 
 function buildCandidates(t, countryName, weakestRegion) {
+  const isEn = getLocale() === 'en';
+  const cName = isEn ? translateString(countryName, 'en') : countryName;
+  const wReg = weakestRegion ? (isEn ? translateString(weakestRegion.region, 'en') : weakestRegion.region) : '';
   return {
     srs: (t.srsDue || 0) > 0 ? {
-      id: 'step-srs', category: 'review', stage: 'Ulas SRS',
-      title: `Ulas ${t.srsDue} kartu sapaan jatuh tempo`,
-      detail: 'Biar frasa yang sudah dipelajari tidak mudah lupa.',
-      actionLabel: 'Ulas', target: 'srs',
+      id: 'step-srs', category: 'review', stage: isEn ? 'SRS Review' : 'Ulas SRS',
+      title: isEn ? `Review ${t.srsDue} due greeting cards` : `Ulas ${t.srsDue} kartu sapaan jatuh tempo`,
+      detail: isEn ? 'Keep previously studied phrases fresh in memory.' : 'Biar frasa yang sudah dipelajari tidak mudah lupa.',
+      actionLabel: isEn ? 'Review' : 'Ulas', target: 'srs',
     } : null,
     desk: (t.completedTopics || 0) < (t.totalTopics || 36) ? {
-      id: 'step-desk', category: 'language', stage: 'Ruang Bahasa',
-      title: `Lanjut 1 topik bahasa (${t.completedTopics || 0}/${t.totalTopics || 36})`,
-      detail: 'Dengar audio asli dan coba dialog singkat.',
-      actionLabel: 'Buka', target: 'desk',
+      id: 'step-desk', category: 'language', stage: isEn ? 'Language Room' : 'Ruang Bahasa',
+      title: isEn ? `Complete 1 language topic (${t.completedTopics || 0}/${t.totalTopics || 36})` : `Lanjut 1 topik bahasa (${t.completedTopics || 0}/${t.totalTopics || 36})`,
+      detail: isEn ? 'Listen to native audio and practice a short dialogue.' : 'Dengar audio asli dan coba dialog singkat.',
+      actionLabel: isEn ? 'Open' : 'Buka', target: 'desk',
     } : null,
     quest: (t.questConqueredCount || 0) < 48 ? {
       id: 'step-quest', category: 'quest', stage: 'Quest',
-      title: `Main Quest ${countryName}`,
-      detail: `Baru ${t.questConqueredCount || 0} dari 48 negara ditaklukkan.`,
-      actionLabel: 'Main', target: 'quest',
+      title: isEn ? `Play ${cName} Quest` : `Main Quest ${countryName}`,
+      detail: isEn ? `${t.questConqueredCount || 0} of 48 countries mastered so far.` : `Baru ${t.questConqueredCount || 0} dari 48 negara ditaklukkan.`,
+      actionLabel: isEn ? 'Play' : 'Main', target: 'quest',
     } : null,
     minigame: ((t.litLanterns || 0) < 10 || (t.foundArtifacts || 0) < 15) ? {
-      id: 'step-game', category: 'game', stage: 'Pulau 3D',
-      title: 'Jelajah Pulau Festival 3D',
-      detail: `${t.litLanterns || 0}/10 lentera · ${t.foundArtifacts || 0}/15 artefak.`,
-      actionLabel: 'Masuk', target: 'minigame',
+      id: 'step-game', category: 'game', stage: isEn ? '3D Island' : 'Pulau 3D',
+      title: isEn ? 'Explore 3D Festival Island' : 'Jelajah Pulau Festival 3D',
+      detail: isEn ? `${t.litLanterns || 0}/10 lanterns · ${t.foundArtifacts || 0}/15 artifacts.` : `${t.litLanterns || 0}/10 lentera · ${t.foundArtifacts || 0}/15 artefak.`,
+      actionLabel: isEn ? 'Enter' : 'Masuk', target: 'minigame',
     } : null,
     atlas: (t.exploredCount || 0) < 48 ? {
-      id: 'step-atlas', category: 'atlas', stage: 'Atlas 3D',
-      title: weakestRegion ? `Jelajahi ${weakestRegion.region}` : 'Buka 1 negara baru di Atlas',
-      detail: weakestRegion ? `Kawasan ini baru ${weakestRegion.done}/${weakestRegion.total} dibuka.` : `${t.exploredCount || 0}/48 negara sudah dibuka.`,
-      actionLabel: 'Lihat', target: 'atlas', region: weakestRegion?.region || '',
+      id: 'step-atlas', category: 'atlas', stage: '3D Atlas',
+      title: weakestRegion ? (isEn ? `Explore ${wReg}` : `Jelajahi ${weakestRegion.region}`) : (isEn ? 'Open 1 new country in Atlas' : 'Buka 1 negara baru di Atlas'),
+      detail: weakestRegion
+        ? (isEn ? `${weakestRegion.done}/${weakestRegion.total} opened in this region.` : `Kawasan ini baru ${weakestRegion.done}/${weakestRegion.total} dibuka.`)
+        : (isEn ? `${t.exploredCount || 0}/48 countries explored.` : `${t.exploredCount || 0}/48 negara sudah dibuka.`),
+      actionLabel: isEn ? 'View' : 'Lihat', target: 'atlas', region: weakestRegion?.region || '',
     } : null,
     expedition: (t.deskStamps || 0) < 48 ? {
-      id: 'step-desk3d', category: 'expedition', stage: 'Meja 3D',
-      title: 'Cetak 1 cap paspor di Meja 3D',
-      detail: `${t.deskStamps || 0}/48 stempel negara terkumpul.`,
-      actionLabel: 'Buka', target: 'expedition',
+      id: 'step-desk3d', category: 'expedition', stage: isEn ? '3D Desk' : 'Meja 3D',
+      title: isEn ? 'Stamp 1 passport country on 3D Desk' : 'Cetak 1 cap paspor di Meja 3D',
+      detail: isEn ? `${t.deskStamps || 0}/48 country stamps collected.` : `${t.deskStamps || 0}/48 stempel negara terkumpul.`,
+      actionLabel: isEn ? 'Open' : 'Buka', target: 'expedition',
     } : null,
   };
 }
@@ -88,12 +95,26 @@ export function buildAdaptiveCoachPlan({ telemetry = {}, minutes = 10, countryNa
 }
 
 export function buildOfflineAiAdvice({ telemetry = {}, minutes = 10, goal = '', countryName = 'Indonesia', focusMode = 'balanced', weakestRegion = null, learnerState = null } = {}) {
+  const isEn = getLocale() === 'en';
   const plan = buildAdaptiveCoachPlan({ telemetry, minutes, countryName, focusMode, weakestRegion });
   const focus = plan[0];
   const cleanGoal = String(goal || '').trim();
   const latestMistake = Array.isArray(learnerState?.catatanSalah) ? learnerState.catatanSalah[0] : '';
   const duePreview = Array.isArray(learnerState?.kartuJatuhTempo) ? learnerState.kartuJatuhTempo.slice(0, 2).join(', ') : '';
   const latestAct = Array.isArray(learnerState?.aktivitasTerbaru) ? learnerState.aktivitasTerbaru[0] : '';
+  if (isEn) {
+    const prefix = cleanGoal
+      ? `Your goal (“${cleanGoal}”) for this ${minutes}-minute session pairs well with your current progress`
+      : `Nara local study tip for a ${minutes}-minute session (${telemetry.exploredCount || 0}/48 countries, ${telemetry.completedTopics || 0}/36 topics)`;
+    const contextBits = [];
+    if (latestMistake) contextBits.push(`Recent mistake note: ${latestMistake}.`);
+    else if (latestAct) contextBits.push(`Continuing from your recent activity (${latestAct}).`);
+    if (duePreview) contextBits.push(`Due phrases to review first: ${duePreview}.`);
+    const nextLine = focus
+      ? `Top priority: ${focus.title}. ${focus.detail}`
+      : 'All main milestones are complete. Revisit the SRS Deck to keep your recall sharp.';
+    return [`${prefix}:`, ...contextBits, nextLine].join(' ');
+  }
   const prefix = cleanGoal
     ? `Targetmu (“${cleanGoal}”) untuk sesi ${minutes} menit cocok dipadukan dengan progresmu saat ini`
     : `Saran lokal Nara untuk sesi ${minutes} menit (${telemetry.exploredCount || 0}/48 negara, ${telemetry.completedTopics || 0}/36 topik)`;
@@ -104,7 +125,7 @@ export function buildOfflineAiAdvice({ telemetry = {}, minutes = 10, goal = '', 
   const nextLine = focus
     ? `Prioritas utama: ${focus.title}. ${focus.detail}`
     : 'Semua target utama sudah selesai. Ulangi Dek SRS untuk menjaga hafalan.';
-  return [ `${prefix}:`, ...contextBits, nextLine ].join(' ');
+  return [`${prefix}:`, ...contextBits, nextLine].join(' ');
 }
 
 export function formatTimer(sec) {
@@ -140,6 +161,12 @@ export function renderPickerOptionsHtml(list, selectedId, query = '') {
 }
 
 export function buildGreetingText({ streak, srsDue, completedSteps, totalSteps }) {
+  if (getLocale() === 'en') {
+    if (totalSteps > 0 && completedSteps >= totalSteps) return 'All steps for today are complete. Check your trail in the Calendar.';
+    if (srsDue > 0) return `${srsDue} phrases are waiting for review today.`;
+    if (streak > 0) return `Your ${streak}-day streak is active. Keep it going with one short session.`;
+    return 'Pick a short duration, then finish each step one by one.';
+  }
   if (totalSteps > 0 && completedSteps >= totalSteps) return 'Semua langkah hari ini tuntas. Cek jejakmu di Kalender.';
   if (srsDue > 0) return `Ada ${srsDue} frasa menunggu diulas hari ini.`;
   if (streak > 0) return `Streak ${streak} harimu sedang jalan. Lanjutkan satu sesi singkat.`;

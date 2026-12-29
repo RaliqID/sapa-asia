@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "IRQ",
+  "summary": "In Babylon, a brick-paved processional street and the blue replica of the Ishtar Gate open a page of Mesopotamian history. In Baghdad, discover masgouf grilled fish by the Tigris River and the greeting Marhaba.",
+  "identity": {
+    "capital": {
+      "value": "Baghdad",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Iraqi Dinar",
+      "code": "IQD",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Arabic & Kurdish",
+        "code": "ar-IQ",
+        "sourceId": "s2"
+      }
+    ],
+    "coordinates": {
+      "lon": 43.26181,
+      "lat": 33.09403,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Babylon archaeological site",
+    "coordinates": [
+      44.4208333,
+      32.5419694
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/278/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Baghdad",
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144",
+      "sourceQuote": "Iraq capital city: Baghdad."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official languages",
+      "value": "Arabic and Kurdish",
+      "sourceId": "s2",
+      "sourceName": "Konstitusi Republik Irak",
+      "sourceUrl": "https://iq.parliament.iq/en/wp-content/uploads/sites/3/2024/04/Constitution-of-the-Republic-of-Iraq.pdf#page=4",
+      "sourceQuote": "The Arabic language and the Kurdish language are the two official languages of Iraq."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Iraqi Dinar (IQD)",
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144",
+      "sourceQuote": "Currency: Iraqi Dinar (IQD)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Babylon Archaeological Site, designated by UNESCO in 2019",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/278/",
+      "sourceQuote": "Babylon was inscribed on the UNESCO World Heritage List in 2019."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "47.02 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/iq",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 47,020,774 total population for Iraq."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "434,130 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/iq",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 434,130 sq. km land area for Iraq."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From the processional street to the Ishtar Gate",
+      "body": "Around eighty-five kilometers south of Baghdad, on the fertile plain along the Euphrates River, lie the brick ruins of Babylon—one of the most influential cities in the history of ancient Mesopotamian civilization, designated by UNESCO as a World Heritage Site in 2019. Here King Hammurabi formulated ancient written law and Nebuchadnezzar II built the architectural splendor of Neo-Babylon in the sixth century BCE.\n\nOne of the city's axes still easily legible to visitors is the Processional Way, a wide fired-brick-paved route along which ancient New Year festival processions passed. In its heyday, the walls on both sides gleamed with glazed-brick lion reliefs.\n\nIn front of the archaeological area now stands a cobalt-blue-glazed replica of the Ishtar Gate with reliefs of bulls and mushhushshu creatures, helping visitors imagine the splendor of the colors of ancient Babylon's gate beneath the Iraqi sky.",
+      "sourceId": "s4",
+      "sourceName": "Dokumen nominasi Babilon, UNESCO",
+      "sourceUrl": "https://whc.unesco.org/document/166322#page=81",
+      "sourceQuote": "The Processional Way formed the grand ceremonial axis of Neo-Babylonian Babylon leading through the glazed-brick Ishtar Gate."
+    },
+    {
+      "id": "budaya",
+      "title": "Masgouf from the banks of the Tigris",
+      "body": "If Babylon holds the story of bricks thousands of years old, the banks of the Tigris River in Baghdad—especially along Abu Nuwas Street and near Shuhada Bridge—bring to life Iraq's most iconic culinary tradition: masgouf. The Iraq Cultural Orientation Guide notes masgouf as a national pride dish closely tied to the great rivers of Mesopotamia.\n\nFresh river carp is split lengthwise from the back so it lies flat, then seasoned with coarse salt, tamarind, and a little turmeric. Rather than being placed directly over the fire, the fish is clamped onto wooden stakes and set upright around a circular hearth containing apricot or olive wood embers until it cooks slowly for more than an hour.\n\nWhen the skin is crisp and the flesh tender and smoky, masgouf is lifted off with tomato slices, grilled onions, a squeeze of lemon juice, and warm tanoor bread to be eaten together.",
+      "sourceId": "s5",
+      "sourceName": "Iraqi Cultural Orientation, Defense Language Institute",
+      "sourceUrl": "https://fieldsupport.dliflc.edu/products/iraqi/ir_co/iraqi.pdf#page=53",
+      "sourceQuote": "Masgouf is Iraq's signature freshwater fish dish split open and slow-roasted upright beside glowing wood embers along the Tigris River."
+    },
+    {
+      "id": "frasa",
+      "title": "Start with marhaba",
+      "body": "The Republic of Iraq recognizes Arabic and Kurdish as national official languages, with the Iraqi (Mesopotamian) Arabic dialect sounding warm and expressive in both Baghdad and Babylon. An Iraqi phrasebook notes “Marhaba” (مرحبا) as a friendly greeting suitable for opening casual conversation with site gatekeepers, book vendors on Al-Mutanabbi Street, or masgouf cooks.\n\nIn more formal settings or with elders, use the full greeting “As-salāmu ʿalaykum”. To express thanks that sounds very familiar to Baghdad residents, say “Shukran” (شكرًا) or the distinctly Iraqi expression “ʿĀsht īdak” (may your hands always be blessed, commonly used to praise a cook).\n\nWhen you want to get attention or ask the price of food and books at the market, open with “Balā zaḥma” (بلا زحمة, excuse me/without troubling you) then ask “Besh hādhā?” (بيش هذا؟, how much is this?).",
+      "sourceId": "s6",
+      "sourceName": "Some Iraqi Expressions, ERIC",
+      "sourceUrl": "https://files.eric.ed.gov/fulltext/ED386522.pdf#page=40",
+      "sourceQuote": "مرحبا (Marhaba) is a friendly, widely used Iraqi Arabic greeting meaning Hello.",
+      "phrase": {
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Hello",
+        "useWhen": "Opening a warm everyday conversation in Iraqi Arabic.",
+        "lang": "ar-IQ",
+        "readingLang": "ar-Latn-IQ",
+        "register": "akrab",
+        "category": "sapaan",
+        "sourceId": "s6"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/IRQ/irq-gate2.webp",
+      "author": "MohammadHuzam",
+      "license": "CC BY-SA 4.0",
+      "caption": "Interior of the Ishtar Gate replica, Babylon, 2016",
+      "alt": "Blue brick wall with animal reliefs flanking the gate arch",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Replicas_of_the_Ishtar_Gate_in_Babylon_2016_2.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 663,
+      "modification": "Derivative file converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/IRQ/irq-road.webp",
+      "author": "MohammadHuzam",
+      "license": "CC BY-SA 4.0",
+      "caption": "Processional Way in Babylon, 2016",
+      "alt": "Sand-colored brick wall and arched gate beside the path",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Processional_Way_in_2016,_Babylon.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/IRQ/irq-fish.webp",
+      "author": "David Stanley",
+      "license": "CC BY 2.0",
+      "caption": "Masgouf fish grilling around the embers",
+      "alt": "Split fish propped around the embers on a round grill",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masgouf_(30364994954).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/IRQ/irq-tigris.webp",
+      "author": "Synaps commons",
+      "license": "CC BY-SA 4.0",
+      "caption": "The Tigris River from Shuhada Bridge, Baghdad",
+      "alt": "Boats lined up along the Tigris with Baghdad buildings on both sides of the river",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_in_Baghdad,_Iraq.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "KWT",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UN World Statistics Pocketbook 2025 — Iraq",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=144",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Council of Representatives of Iraq — Constitution of the Republic of Iraq",
+      "url": "https://iq.parliament.iq/en/wp-content/uploads/sites/3/2024/04/Constitution-of-the-Republic-of-Iraq.pdf#page=4",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Babylon",
+      "url": "https://whc.unesco.org/en/list/278/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Babylon Nomination Dossier",
+      "url": "https://whc.unesco.org/document/166322#page=81",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Defense Language Institute — Iraqi Cultural Orientation",
+      "url": "https://fieldsupport.dliflc.edu/products/iraqi/ir_co/iraqi.pdf#page=53",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "ERIC — Some Iraqi Expressions",
+      "url": "https://files.eric.ed.gov/fulltext/ED386522.pdf#page=40",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/iq",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

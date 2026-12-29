@@ -1,0 +1,1059 @@
+{
+  "schemaVersion": 1,
+  "id": "VNM",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Vietnam Tourism — Vietnamese Phrases",
+      "url": "https://vietnam.travel/plan-your-trip/vietnamese-phrases/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "Vietnam Tourism — Vietnamese etiquette for travellers",
+      "url": "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Viet Nam Government Portal — Geography",
+      "url": "https://vietnam.gov.vn/geography-68963",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Vietnam Tourism — The best ways to explore the ancient town of Hoi An",
+      "url": "https://vietnam.travel/things-to-do/the-best-ways-to-explore-the-ancient-town-of-hoi-an/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Hoi An World Cultural Heritage Conservation Center — Information on the restoration results of the Japanese Covered Bridge",
+      "url": "https://hoianheritage.danang.gov.vn/en/specialised-exchanges/research-exchange/information-on-the-restoration-results-of-the-japanese-covered-bridge-hoi-an-12.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Vietnam Tourism — Currency and payments in Vietnam",
+      "url": "https://vietnam.travel/things-to-do/currency-and-payments-vietnam/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "Vietnam Tourism — 20 Vietnamese Phrases Every Traveler Should Know",
+      "url": "https://www.vietnamtourism.com/en/20-vietnamese-phrases-every-traveler-should-know-with-pronunciation",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "VNM-vi-01",
+      "script": "Xin chào",
+      "reading": "Sin chow",
+      "meaning": "Hello",
+      "useWhen": "Greeting a shopkeeper or residents when meeting for the first time.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Xin chào /Sin chow!/ Hello"
+    },
+    {
+      "id": "VNM-vi-02",
+      "script": "Khỏe không?",
+      "reading": "kweh kohng?",
+      "meaning": "How are you?",
+      "useWhen": "Asking how someone is after exchanging greetings.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Khỏe không? /kweh kohng?/ How are you?"
+    },
+    {
+      "id": "VNM-vi-03",
+      "script": "Cảm ơn.",
+      "reading": "gauhm uhhn",
+      "meaning": "Thank you",
+      "useWhen": "After receiving help or something.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Cảm ơn. /gauhm uhhn/ Thank you."
+    },
+    {
+      "id": "VNM-vi-04",
+      "script": "Tôi xin lỗi",
+      "reading": "sin loy",
+      "meaning": "Sorry",
+      "useWhen": "When interrupting or acknowledging a small mistake.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Tôi xin lỗi /sin loy/"
+    },
+    {
+      "id": "VNM-vi-05",
+      "script": "Bao nhiêu?",
+      "reading": "bow nyew",
+      "meaning": "How much is it?",
+      "useWhen": "When asking the price of goods at a market or shop.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Bao nhiêu? /bow nyew/ How much?"
+    },
+    {
+      "id": "VNM-vi-06",
+      "script": "Tạm biệt",
+      "reading": "tam byet",
+      "meaning": "Goodbye",
+      "useWhen": "When saying farewell after a conversation.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Tạm biệt /tam byet/ Good bye"
+    },
+    {
+      "id": "VNM-vi-07",
+      "script": "Tôi không hiểu",
+      "reading": "toy kohng hugh",
+      "meaning": "I don't understand",
+      "useWhen": "When not understanding what the other person says.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "Tôi không hiểu /toy kohng hugh/"
+    },
+    {
+      "id": "VNM-vi-08",
+      "script": "Không sao đâu",
+      "reading": "kohng sao dwoh",
+      "meaning": "It's all right",
+      "useWhen": "When replying to an apology or reassuring the other person.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Không sao đâu /kohng sao dwoh/"
+    },
+    {
+      "id": "VNM-vi-09",
+      "script": "Giúp tôi với!",
+      "reading": "zoop toy vuy",
+      "meaning": "Help me!",
+      "useWhen": "When needing immediate help in a public place.",
+      "lang": "vi",
+      "readingLang": "vi-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d7",
+      "sourceQuote": "Giúp tôi với! (zoop toy vuy) Help me!"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "VNM.etq.01",
+      "situation": "Visiting a resident's home or a family shop.",
+      "do": "Remove your shoes outside the door before stepping inside.",
+      "dont": "Entering a house with shoes still on.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "take your shoes off just outside the door."
+    },
+    {
+      "id": "VNM.etq.02",
+      "situation": "Entering a temple or house of worship.",
+      "do": "Wear modest clothing and remove shoes and hats.",
+      "dont": "Entering a temple with shoes or a hat still on.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "When visiting temples, wear modest clothing and always remove your shoes and hat."
+    },
+    {
+      "id": "VNM.etq.03",
+      "situation": "Photographing residents or street vendors.",
+      "do": "Ask permission first before raising your camera.",
+      "dont": "Photographing people secretly without asking.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "always ask before you lift up your camera."
+    },
+    {
+      "id": "VNM.etq.04",
+      "situation": "Eating together at a table with shared dishes.",
+      "do": "Pass a plate with both hands or your right hand.",
+      "dont": "Passing a plate with only your left hand.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Pass dishes at the table with both hands or your right hand (not the left)"
+    },
+    {
+      "id": "VNM.etq.05",
+      "situation": "Walking around a city or visiting a village.",
+      "do": "Wear appropriate clothing according to local customs.",
+      "dont": "Going shirtless in public or wearing swimwear away from the beach.",
+      "category": "pakaian",
+      "sourceId": "d2",
+      "sourceQuote": "men should not be seen shirtless in public, and swimwear is welcome only on the beach or in your resort."
+    },
+    {
+      "id": "VNM.etq.06",
+      "situation": "Meeting family members or older people.",
+      "do": "Greet older people first and shake hands with your right hand.",
+      "dont": "Ignoring older people or greeting with your left hand.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Greet the older members of a family first, shake hands with your right hand and offer plenty of smiles to everyone!"
+    },
+    {
+      "id": "VNM.etq.07",
+      "situation": "Negotiating prices at a market or small shop.",
+      "do": "Bargain calmly and politely while keeping the atmosphere friendly.",
+      "dont": "Bargaining by shouting or making a scene in front of others.",
+      "category": "uang-tawar",
+      "sourceId": "d2",
+      "sourceQuote": "As a general rule, keep your cool and avoid loud arguments, making a scene, berating others for mistakes, or pointing out anything that may cause the locals to feel shamed."
+    },
+    {
+      "id": "VNM.etq.08",
+      "situation": "Bringing a gift when visiting a resident's home.",
+      "do": "Bring biscuits, fruit, flowers, or drinks as a token of appreciation.",
+      "dont": "Bringing a gift or item that is black.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "bring a box of biscuits or cake, fruit, flowers or soft drinks as a gift -- never bring anything black."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Hội An",
+      "script": "Hội An",
+      "reading": "Hội An",
+      "meaning": "Old port town in central Vietnam",
+      "note": "Listed as a UNESCO World Heritage Site since 1999.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Chùa Cầu",
+      "script": "Chùa Cầu",
+      "reading": "Chùa Cầu",
+      "meaning": "Historic covered bridge in Hội An old town",
+      "note": "Built by the Japanese community around 1593.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Namazu",
+      "script": "Namazu",
+      "reading": "Namazu",
+      "meaning": "Mythical giant Japanese catfish that causes earthquakes",
+      "note": "Some stories say the bridge was built to pacify it.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "phố cổ",
+      "script": "phố cổ",
+      "reading": "phố cổ",
+      "meaning": "Preserved old town area in Hội An",
+      "note": "844 of the 1,107 buildings in this area are UNESCO-listed.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Thu Bon",
+      "script": "Thu Bon",
+      "reading": "Thu Bon",
+      "meaning": "River where lanterns are floated during the festival",
+      "note": "Lanterns are released into the river to bring good luck.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "đèn lồng",
+      "script": "đèn lồng",
+      "reading": "đèn lồng",
+      "meaning": "Traditional paper lanterns of Hội An old town",
+      "note": "Introduced by Chinese and Japanese traders hundreds of years ago.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "lantern festival",
+      "script": "lantern festival",
+      "reading": "lantern festival",
+      "meaning": "Lantern festival every full-moon night",
+      "note": "Held on the 14th day of each lunar month.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Xin chào",
+      "script": "Xin chào",
+      "reading": "Sin chow",
+      "meaning": "Hello greeting in Vietnamese",
+      "note": "The source writes it with the phonetic spelling /Sin chow!/",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Cảm ơn",
+      "script": "Cảm ơn",
+      "reading": "gauhm uhhn",
+      "meaning": "Thank-you expression in Vietnamese",
+      "note": "The source writes it with the phonetic spelling /gauhm uhhn/.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Tôi xin lỗi",
+      "script": "Tôi xin lỗi",
+      "reading": "sin loy",
+      "meaning": "Apology expression in Vietnamese",
+      "note": "The source writes it with the phonetic spelling /sin loy/.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Bao nhiêu?",
+      "script": "Bao nhiêu?",
+      "reading": "bow nyew",
+      "meaning": "How-much price question in Vietnamese",
+      "note": "The source pairs it with “How much?”.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Giúp tôi với!",
+      "script": "Giúp tôi với!",
+      "reading": "zoop toy vuy",
+      "meaning": "Call for help in Vietnamese",
+      "note": "The source recommends this expression for emergencies.",
+      "chapter": "frasa",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Em ơi",
+      "script": "Em ơi",
+      "reading": "em oi",
+      "meaning": "Greeting for a younger person",
+      "note": "Em means younger sibling; used to address someone politely.",
+      "chapter": "frasa",
+      "sourceId": "d2"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "VNM.listen.01",
+        "script": "Xin chào",
+        "reading": "Sin chow",
+        "meaning": "Hello",
+        "lang": "vi-VN",
+        "prompt": "Which expression means hello in Vietnamese?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Xin chào",
+            "reading": "Sin chow"
+          },
+          {
+            "id": "b",
+            "text": "Tạm biệt",
+            "reading": "tam byet"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The source pairs Xin chào /Sin chow!/ with Hello.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.02",
+        "script": "Khỏe không?",
+        "reading": "kweh kohng?",
+        "meaning": "How are you?",
+        "lang": "vi-VN",
+        "prompt": "Which expression is used to ask how someone is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Cảm ơn.",
+            "reading": "gauhm uhhn"
+          },
+          {
+            "id": "b",
+            "text": "Khỏe không?",
+            "reading": "kweh kohng?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The source pairs Khỏe không? /kweh kohng?/ with How are you?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.03",
+        "script": "Cảm ơn.",
+        "reading": "gauhm uhhn",
+        "meaning": "Thank you",
+        "lang": "vi-VN",
+        "prompt": "Which expression is used after receiving help?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Cảm ơn.",
+            "reading": "gauhm uhhn"
+          },
+          {
+            "id": "b",
+            "text": "Tôi xin lỗi",
+            "reading": "sin loy"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The source pairs Cảm ơn. /gauhm uhhn/ with Thank you.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.04",
+        "script": "Tôi xin lỗi",
+        "reading": "sin loy",
+        "meaning": "Sorry",
+        "lang": "vi-VN",
+        "prompt": "Which expression is used to apologize?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bao nhiêu?",
+            "reading": "bow nyew"
+          },
+          {
+            "id": "b",
+            "text": "Tôi xin lỗi",
+            "reading": "sin loy"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The source pairs Tôi xin lỗi /sin loy/ with I'm sorry.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.05",
+        "script": "Bao nhiêu?",
+        "reading": "bow nyew",
+        "meaning": "How much is it?",
+        "lang": "vi-VN",
+        "prompt": "Which expression is used to ask the price?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bao nhiêu?",
+            "reading": "bow nyew"
+          },
+          {
+            "id": "b",
+            "text": "Tôi không hiểu",
+            "reading": "toy kohng hugh"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The source pairs Bao nhiêu? /bow nyew/ with How much?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.06",
+        "script": "Tạm biệt",
+        "reading": "tam byet",
+        "meaning": "Goodbye",
+        "lang": "vi-VN",
+        "prompt": "Which expression is used to say goodbye?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Xin chào",
+            "reading": "Sin chow"
+          },
+          {
+            "id": "b",
+            "text": "Tạm biệt",
+            "reading": "tam byet"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The source pairs Tạm biệt /tam byet/ with Good bye.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.07",
+        "script": "Tôi không hiểu",
+        "reading": "toy kohng hugh",
+        "meaning": "I don't understand",
+        "lang": "vi-VN",
+        "prompt": "Which expression is used when you don't understand what the other person says?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tôi không hiểu",
+            "reading": "toy kohng hugh"
+          },
+          {
+            "id": "b",
+            "text": "Không sao đâu",
+            "reading": "kohng sao dwoh"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The source pairs Tôi không hiểu /toy kohng hugh/ with I don't understand.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.08",
+        "script": "Không sao đâu",
+        "reading": "kohng sao dwoh",
+        "meaning": "It's all right",
+        "lang": "vi-VN",
+        "prompt": "Which expression is used to reply to an apology?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Giúp tôi với!",
+            "reading": "zoop toy vuy"
+          },
+          {
+            "id": "b",
+            "text": "Không sao đâu",
+            "reading": "kohng sao dwoh"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The source pairs Không sao đâu with You're welcome.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "VNM.listen.09",
+        "script": "Giúp tôi với!",
+        "reading": "zoop toy vuy",
+        "meaning": "Help me!",
+        "lang": "vi-VN",
+        "prompt": "Which expression is used to ask for help in an emergency?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Giúp tôi với!",
+            "reading": "zoop toy vuy"
+          },
+          {
+            "id": "b",
+            "text": "Bao nhiêu?",
+            "reading": "bow nyew"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The source pairs Giúp tôi với! (zoop toy vuy) with Help me!.",
+        "sourceId": "d7"
+      }
+    ],
+    "build": [
+      {
+        "id": "VNM.build.01",
+        "meaning": "Hello, how are you?",
+        "speakText": "Xin chào, khỏe không?",
+        "speakLang": "vi-VN",
+        "answerOrder": [
+          "Xin chào",
+          "khỏe",
+          "không?"
+        ],
+        "tiles": [
+          {
+            "id": "VNM.build.01.t1",
+            "text": "khỏe",
+            "gloss": "healthy"
+          },
+          {
+            "id": "VNM.build.01.t2",
+            "text": "Xin chào",
+            "gloss": "hello"
+          },
+          {
+            "id": "VNM.build.01.t3",
+            "text": "không?",
+            "gloss": "no?"
+          }
+        ]
+      },
+      {
+        "id": "VNM.build.02",
+        "meaning": "How much money? (this price)",
+        "speakText": "Bao nhiêu tiền?",
+        "speakLang": "vi-VN",
+        "answerOrder": [
+          "Bao",
+          "nhiêu",
+          "tiền?"
+        ],
+        "tiles": [
+          {
+            "id": "VNM.build.02.t1",
+            "text": "nhiêu",
+            "gloss": "how much"
+          },
+          {
+            "id": "VNM.build.02.t2",
+            "text": "tiền?",
+            "gloss": "money?"
+          },
+          {
+            "id": "VNM.build.02.t3",
+            "text": "Bao",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "VNM.build.03",
+        "meaning": "Sorry, I don't understand.",
+        "speakText": "Tôi xin lỗi, tôi không hiểu",
+        "speakLang": "vi-VN",
+        "answerOrder": [
+          "Tôi xin lỗi,",
+          "tôi",
+          "không hiểu"
+        ],
+        "tiles": [
+          {
+            "id": "VNM.build.03.t1",
+            "text": "không hiểu",
+            "gloss": "don't understand"
+          },
+          {
+            "id": "VNM.build.03.t2",
+            "text": "Tôi xin lỗi,",
+            "gloss": "sorry"
+          },
+          {
+            "id": "VNM.build.03.t3",
+            "text": "tôi",
+            "gloss": "I"
+          }
+        ]
+      },
+      {
+        "id": "VNM.build.04",
+        "meaning": "Help me!",
+        "speakText": "Giúp tôi với!",
+        "speakLang": "vi-VN",
+        "answerOrder": [
+          "Giúp",
+          "tôi",
+          "với!"
+        ],
+        "tiles": [
+          {
+            "id": "VNM.build.04.t1",
+            "text": "với!",
+            "gloss": "emphatic particle"
+          },
+          {
+            "id": "VNM.build.04.t2",
+            "text": "Giúp",
+            "gloss": "help"
+          },
+          {
+            "id": "VNM.build.04.t3",
+            "text": "tôi",
+            "gloss": "I"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "VNM.dlg.01",
+        "setting": "Lantern shop in Hội An old town",
+        "npcName": "Lantern Shopkeeper",
+        "lead": "Greet the shopkeeper, ask the price of a lantern, then say thank you.",
+        "turns": [
+          {
+            "npcLine": "Xin chào! Bạn muốn xem lanterns or not?",
+            "hint": "Return the shopkeeper's greeting warmly.",
+            "choices": [
+              {
+                "label": "Say “Xin chào” with a smile.",
+                "correct": true,
+                "npcReply": "Chào bạn! Please have a look at the lanterns in this shop."
+              },
+              {
+                "label": "Asking the price directly without greeting.",
+                "correct": false,
+                "npcReply": "Greet the shopkeeper first with Xin chào so the conversation feels warm."
+              }
+            ]
+          },
+          {
+            "npcLine": "This floral motif lantern is handmade, the color is bright.",
+            "hint": "Ask the price with the phrase Bao nhiêu?",
+            "choices": [
+              {
+                "label": "“Bao nhiêu?” — how much is it?",
+                "correct": true,
+                "npcReply": "It's 80,000 đồng, friend."
+              },
+              {
+                "label": "“Tôi không hiểu” — I don't understand.",
+                "correct": false,
+                "npcReply": "That phrase expresses not understanding; for the price use Bao nhiêu?."
+              }
+            ]
+          },
+          {
+            "npcLine": "Want to buy this one?",
+            "hint": "Close the conversation with a thank-you.",
+            "choices": [
+              {
+                "label": "“Cảm ơn.” — thank you.",
+                "correct": true,
+                "npcReply": "Không có gì! Have a safe journey."
+              },
+              {
+                "label": "Leaving without saying anything.",
+                "correct": false,
+                "npcReply": "Say Cảm ơn before leaving the shop."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "VNM.dlg.02",
+        "setting": "Hội An old town information post",
+        "npcName": "Information Post Officer",
+        "lead": "Greet the officer, ask the way to Chùa Cầu, then say goodbye.",
+        "turns": [
+          {
+            "npcLine": "Xin chào! Tôi có thể giúp gì cho bạn?",
+            "hint": "Greet them back and then ask your question.",
+            "choices": [
+              {
+                "label": "Say “Xin chào” and then ask politely.",
+                "correct": true,
+                "npcReply": "Vâng, which place are you looking for?"
+              },
+              {
+                "label": "Pointing at the map without greeting the officer.",
+                "correct": false,
+                "npcReply": "Start with Xin chào and ask your question."
+              }
+            ]
+          },
+          {
+            "npcLine": "Bạn đang mencari jembatan Chùa Cầu?",
+            "hint": "Say that you don't understand the directions given.",
+            "choices": [
+              {
+                "label": "“Tôi không hiểu” — I don't understand.",
+                "correct": true,
+                "npcReply": "It's all right, I'll show you on the map."
+              },
+              {
+                "label": "“Giúp tôi với!” — help me!",
+                "correct": false,
+                "npcReply": "Save Giúp tôi với! for emergencies; here Tôi không hiểu is enough."
+              }
+            ]
+          },
+          {
+            "npcLine": "Follow this road straight until the covered bridge.",
+            "hint": "Say goodbye politely before leaving.",
+            "choices": [
+              {
+                "label": "“Cảm ơn. Tạm biệt.” — thank you, goodbye.",
+                "correct": true,
+                "npcReply": "Chào bạn, enjoy Hội An."
+              },
+              {
+                "label": "Turning away without saying anything.",
+                "correct": false,
+                "npcReply": "Say Cảm ơn then Tạm biệt before leaving."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Hội An Old Town Gate",
+        "Chùa Cầu",
+        "Old Town and Lantern Shop",
+        "Thu Bon River Boat Dock"
+      ],
+      "steps": [
+        {
+          "id": "VNM.route.01",
+          "prompt": "Post 1 · Nara arrives at the Hội An old town gate. What is the first step?",
+          "choices": [
+            {
+              "label": "Greet the officer with “Xin chào” and then ask for directions.",
+              "correct": true,
+              "reply": "The officer returns the greeting and shows the way to Chùa Cầu."
+            },
+            {
+              "label": "Entering without greeting anyone.",
+              "correct": false,
+              "reply": "Greet the officer first to make it easier to get directions."
+            }
+          ]
+        },
+        {
+          "id": "VNM.route.02",
+          "prompt": "Post 2 · In front of Chùa Cầu, Nara wants to photograph the covered bridge.",
+          "choices": [
+            {
+              "label": "Take photos from the pedestrian path without climbing fences or heritage structures.",
+              "correct": true,
+              "reply": "Nara captures Chùa Cầu from the edge of the waterway."
+            },
+            {
+              "label": "Climbing the bridge wall to get a closer photo.",
+              "correct": false,
+              "reply": "Protect heritage buildings; take photos from the available paths."
+            }
+          ]
+        },
+        {
+          "id": "VNM.route.03",
+          "prompt": "Post 3 · Nara wants to buy a lantern at a shop in the old town.",
+          "choices": [
+            {
+              "label": "Ask “Bao nhiêu?” and then say “Cảm ơn.”",
+              "correct": true,
+              "reply": "The shopkeeper states the price and wraps the lantern."
+            },
+            {
+              "label": "Ask “Khỏe không?” to ask the price.",
+              "correct": false,
+              "reply": "Khỏe không? asks how someone is; for the price use Bao nhiêu?."
+            }
+          ]
+        },
+        {
+          "id": "VNM.route.04",
+          "prompt": "Post 4 · On the full-moon night, Nara sees lanterns on the Thu Bon River and then prepares to go home.",
+          "choices": [
+            {
+              "label": "Say goodbye with “Tạm biệt” and cross in an orderly manner.",
+              "correct": true,
+              "reply": "Nara goes home with a lantern and a Vietnamese stamp."
+            },
+            {
+              "label": "Shout “Giúp tôi với!” to call a boat.",
+              "correct": false,
+              "reply": "Giúp tôi với! is for emergencies; hire a boat politely."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "VN",
+      "title": "Vietnam",
+      "city": "Hội An",
+      "badge": "Vietnam · Hội An"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "VNM.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Hội An"
+      },
+      {
+        "itemId": "VNM.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Chùa Cầu"
+      },
+      {
+        "itemId": "VNM.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Namazu"
+      },
+      {
+        "itemId": "VNM.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "phố cổ"
+      },
+      {
+        "itemId": "VNM.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Chùa Cầu"
+      },
+      {
+        "itemId": "VNM.rev.06",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Hội An"
+      },
+      {
+        "itemId": "VNM.rev.07",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Thu Bon"
+      },
+      {
+        "itemId": "VNM.rev.08",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "đèn lồng"
+      },
+      {
+        "itemId": "VNM.rev.09",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "lantern festival"
+      },
+      {
+        "itemId": "VNM.rev.10",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "đèn lồng"
+      },
+      {
+        "itemId": "VNM.rev.11",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Thu Bon"
+      },
+      {
+        "itemId": "VNM.rev.12",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "lantern festival"
+      },
+      {
+        "itemId": "VNM.rev.13",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "VNM-vi-01"
+      },
+      {
+        "itemId": "VNM.rev.14",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "VNM-vi-03"
+      },
+      {
+        "itemId": "VNM.rev.15",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "VNM-vi-05"
+      },
+      {
+        "itemId": "VNM.rev.16",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "VNM-vi-09"
+      },
+      {
+        "itemId": "VNM.rev.17",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "VNM-vi-02"
+      },
+      {
+        "itemId": "VNM.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "VNM-vi-04"
+      },
+      {
+        "itemId": "VNM.rev.19",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "VNM-vi-07"
+      },
+      {
+        "itemId": "VNM.rev.20",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "VNM-vi-06"
+      },
+      {
+        "itemId": "VNM.rev.21",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "VNM-vi-08"
+      },
+      {
+        "itemId": "VNM.rev.22",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "Xin chào"
+      },
+      {
+        "itemId": "VNM.rev.23",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "Cảm ơn"
+      },
+      {
+        "itemId": "VNM.rev.24",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Em ơi"
+      }
+    ]
+  }
+}

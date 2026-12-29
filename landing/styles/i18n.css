@@ -1,0 +1,141 @@
+/* Luxury bilingual ID / EN SVG flag toggle (shared across Landing, Auth, Dashboard, Profile). */
+
+.locale-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.locale-switch--light {
+  background: rgb(23 52 43 / 0.06);
+  border: 1px solid rgb(23 52 43 / 0.16);
+}
+
+.locale-switch--dark {
+  background: rgb(250 244 228 / 0.08);
+  border: 1px solid rgb(250 244 228 / 0.22);
+}
+
+.locale-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-block-size: 30px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: background-color 160ms ease-out, color 160ms ease-out, opacity 160ms ease-out, transform 120ms ease-out;
+}
+
+.locale-switch--light .locale-btn {
+  color: #17342b;
+}
+
+.locale-switch--dark .locale-btn {
+  color: #e6efe9;
+}
+
+.locale-btn:hover {
+  opacity: 1;
+}
+
+.locale-btn:active {
+  transform: scale(0.96);
+}
+
+.locale-btn:focus-visible {
+  outline: 2px solid #ebad54;
+  outline-offset: 2px;
+}
+
+.locale-switch--light .locale-btn.is-active {
+  background: #17342b;
+  color: #faf4e4;
+  opacity: 1;
+}
+
+.locale-switch--dark .locale-btn.is-active {
+  background: #eab354;
+  color: #12261f;
+  opacity: 1;
+}
+
+.locale-flag {
+  display: block;
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.locale-code {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.locale-switch.is-compact .locale-btn {
+  padding: 0 7px;
+  min-block-size: 28px;
+  gap: 4px;
+}
+
+.locale-switch.is-compact .locale-code {
+  display: none;
+}
+
+/* Placement wrappers */
+.auth-locale-wrap {
+  position: fixed;
+  inset: 18px 20px auto auto;
+  z-index: 30;
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.i18n-editorial-note {
+  margin: 0.95rem 0 0;
+  padding: 0.58rem 0.9rem;
+  border-left: 2px solid #ebad54;
+  background: rgb(235 173 84 / 0.11);
+  color: #3a4f46;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  border-radius: 0 8px 8px 0;
+}
+
+html.is-locale-switching main {
+  opacity: 0.86;
+  transition: opacity 150ms ease-out;
+}
+
+@media (max-width: 720px) {
+  .locale-switch .locale-code {
+    display: none;
+  }
+  .locale-btn {
+    padding: 0 7px;
+  }
+  .auth-locale-wrap {
+    inset: 14px 14px auto auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .locale-btn,
+  html.is-locale-switching main {
+    transition: none;
+  }
+}

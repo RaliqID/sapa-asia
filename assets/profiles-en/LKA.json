@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "LKA",
+  "summary": "The stone walls of Galle Fort on the edge of the Indian Ocean shelter a lighthouse, historic churches, and pillared verandas. Discover Sri Lanka’s coastal architecture and the greeting Ayubowan.",
+  "identity": {
+    "capital": {
+      "value": "Sri Jayewardenepura Kotte",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Sri Lankan rupee",
+      "code": "LKR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Sinhala & Tamil",
+        "code": "si",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 80.704823,
+      "lat": 7.581097,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Galle City",
+    "coordinates": [
+      80.2172444,
+      6.0324611
+    ],
+    "sourceUrl": "https://ungegn.un.org/dashboard/cities/details?id=3161",
+    "sourceName": "UNGEGN · Survey Department Sri Lanka"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Sri Jayewardenepura Kotte (legislative) and Colombo (commercial)",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/lk.html",
+      "sourceQuote": "Capital city: Sri Jayewardenepura Kotte (administrative/legislative) and Colombo."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official languages",
+      "value": "Sinhala and Tamil",
+      "sourceId": "s4",
+      "sourceName": "Department of Official Languages Sri Lanka",
+      "sourceUrl": "https://languagesdept.gov.lk/web/images/PDF/2020/Trilingual_Dictionary.pdf#page=57",
+      "sourceQuote": "Sinhala and Tamil are the official languages of Sri Lanka."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Sri Lankan rupee (LKR)",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/lk.html",
+      "sourceQuote": "Currency: Sri Lanka Rupee (LKR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Old Town of Galle and its Fortifications, inscribed by UNESCO in 1988",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/451/",
+      "sourceQuote": "Old Town of Galle and its Fortifications were inscribed on the World Heritage List in 1988."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "21.76 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/lk",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 21,756,000 total population for Sri Lanka."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "61,860 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/lk",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 61,860 sq. km land area for Sri Lanka."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Walking along the ramparts beside the reef",
+      "body": "The Old Town of Galle stands on a small rocky peninsula jutting into the Indian Ocean on Sri Lanka’s southwest coast. The fort was originally built by the Portuguese in the late 16th century, then extensively expanded by the Dutch in the 17th century with coral and granite stone walls several metres thick and fourteen defensive bastions.\n\nFrom the pedestrian path atop the ramparts, visitors can follow the curve of the coastline where breaking waves meet the rocks while watching locals take their evening walk. On the southeast side, the white tower of the Galle Lighthouse stands among palm trees, marking the route for ships crossing the island’s southern waters.\n\nIn 1988, UNESCO inscribed the Old Town of Galle and its Fortifications as a World Heritage Site. To this day, the area behind its walls remains alive as a neighbourhood with homes, schools, churches, mosques, and arts centres.",
+      "sourceId": "s3",
+      "sourceName": "Laporan konservasi Sri Lanka untuk UNESCO",
+      "sourceUrl": "https://whc.unesco.org/document/180038#page=3",
+      "sourceQuote": "Galle Fort stands on a rocky promontory on Sri Lanka's southwest coast, encircled by massive coral and granite ramparts."
+    },
+    {
+      "id": "budaya",
+      "title": "Verandas behind the fort walls",
+      "body": "Entering the grid-patterned street network behind the fort walls, one immediately sees a unique blend of 17th-century European town planning and South Asian tropical building wisdom. UNESCO notes that the interaction of these two traditions produced port-town houses with thick coral-stone walls and curved tiled roofs capable of softening the coastal sun.\n\nThe most familiar feature of Galle’s houses is the front veranda with wooden or stone pillars that runs along the street. This shaded space at the front door not only lets sea breezes flow into the house but also serves as a place for families to greet neighbours and take shelter from monsoon rain.\n\nNot far from the row of veranda houses, the 18th-century Groote Kerk church and the National Maritime Museum hold a long story of cinnamon, spice, and Indian Ocean trade.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/451/",
+      "sourceQuote": "Galle represents the interaction of European urban grid architecture with South Asian building traditions adapted to the tropical climate."
+    },
+    {
+      "id": "frasa",
+      "title": "Greetings at the entrance",
+      "body": "Sri Lanka has two official languages that coexist across the island: Sinhala, with its distinctive rounded script, and Tamil. The official Trilingual Dictionary published by Sri Lanka’s Department of Official Languages records “Ayubowan” (ආයුබෝවන්) as the warmest welcome greeting in Sinhala.\n\nLiterally, “Ayubowan” means “may you live long” and is usually said with both palms pressed together in front of the chest and a gentle smile. To greet Sri Lanka’s Tamil-speaking community, you can say “Vanakkam” (வணக்கம்) with a similar respectful gesture.\n\nAfter a museum guard shows you the map of Galle Fort’s bastions or a vendor pours you fragrant Ceylon tea, say thank you with “Istuti” (ස්තුතියි) or “Bohoma istuti” (thank you very much). When asking the price of cinnamon spice at a local market, use “Meka keeyada?” (මේක කීයද?, how much is this?).",
+      "sourceId": "s4",
+      "sourceName": "Departemen Bahasa Resmi Sri Lanka",
+      "sourceUrl": "https://languagesdept.gov.lk/web/images/PDF/2020/Trilingual_Dictionary.pdf#page=57",
+      "sourceQuote": "ආයුබෝවන් (Ayubowan) is the traditional Sinhala greeting wishing long life.",
+      "phrase": {
+        "script": "ආයුබෝවන්",
+        "reading": "Ayubowan",
+        "meaning": "May you live long",
+        "useWhen": "A polite greeting when meeting a host, guide, or local resident.",
+        "lang": "si",
+        "readingLang": "si-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/LKA/pesisir-galle.webp",
+      "alt": "Fortifications and grassy path facing the rocky reef in blue water",
+      "caption": "Galle Fort walls and rocky coast",
+      "author": "Eleleleven from Bielefeld, Deutschland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Festung_Galle_(25608031820).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "width": 960,
+      "height": 375,
+      "modification": "Resized, converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/LKA/mercusuar-galle.webp",
+      "alt": "Lighthouse tower near the stone wall and palm trees",
+      "caption": "Galle Lighthouse",
+      "author": "shankar s. from Dubai, united arab emirates",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galle_Fort_Lighthouse_(7567621712).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "width": 1200,
+      "height": 1600,
+      "modification": "Resized, converted to WebP",
+      "chapter": "tempat",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/LKA/beranda-galle.webp",
+      "alt": "A row of white pillars in front of wooden shutters and a house terrace",
+      "caption": "House veranda in Galle Old Town",
+      "author": "Jérôme Decq from Boulogne-Billancourt, France",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ades_de_Galle_(8412667594).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "width": 960,
+      "height": 642,
+      "modification": "Source version converted to WebP",
+      "chapter": "budaya",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/LKA/groote-kerk.webp",
+      "alt": "White church façade visible behind tiled-roof buildings",
+      "caption": "Groote Kerk Church, Galle",
+      "author": "Francisco Anzola from United States",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galle-_Groote_Kerk_(32095847627).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "width": 960,
+      "height": 638,
+      "modification": "Source version converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "IND",
+      "sourceId": "sun"
+    },
+    {
+      "id": "MDV",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IDN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Sri Lanka",
+      "url": "https://data.un.org/legacy/en/iso/lk.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Old Town of Galle and its Fortifications",
+      "url": "https://whc.unesco.org/en/list/451/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Conservation Report — Old Town of Galle",
+      "url": "https://whc.unesco.org/document/180038#page=3",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Department of Official Languages Sri Lanka — Trilingual Dictionary",
+      "url": "https://languagesdept.gov.lk/web/images/PDF/2020/Trilingual_Dictionary.pdf#page=57",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UNGEGN World Geographical Names — Galle",
+      "url": "https://ungegn.un.org/dashboard/cities/details?id=3161",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Sinhala Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Sinhala_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/lk",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

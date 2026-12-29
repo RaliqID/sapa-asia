@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": 1,
+  "id": "TKM",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Peace Corps Turkmenistan — Colloquial Turkmen (Second Edition, 2011)",
+      "url": "https://tm.usembassy.gov/wp-content/uploads/sites/186/2022/09/ColloquialTurkmen2011.pdf",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d2",
+      "name": "Advantour — Turkmenistan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/turkmenistan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d3",
+      "name": "Konstitusi Turkmenistan 2008 (amandemen 2016) — ECOI.net",
+      "url": "https://www.ecoi.net/en/file/local/1086053/1226_1484303330_turkmenistan-constitution-am2016-eng.pdf",
+      "kind": "primary",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d4",
+      "name": "UNESCO World Heritage Centre — State Historical and Cultural Park 'Ancient Merv'",
+      "url": "https://whc.unesco.org/en/list/886/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d5",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional Turkmen carpet making art",
+      "url": "https://ich.unesco.org/en/RL/traditional-turkmen-carpet-making-art-in-turkmenistan-01486",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata — Country Profile: Turkmenistan",
+      "url": "https://data.un.org/legacy/en/iso/tm.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "TKM-tk-01",
+      "script": "Salam!",
+      "reading": "Salam!",
+      "meaning": "Hello!",
+      "useWhen": "Greeting carpet sellers or locals at the market in a relaxed way.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "salamlaşyk, tanyşlyk salam!"
+    },
+    {
+      "id": "TKM-tk-02",
+      "script": "Nähili?",
+      "reading": "Nähili?",
+      "meaning": "How are you",
+      "useWhen": "Asking how someone is after a greeting at the market or in a teahouse.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "nähili? gowy. özüň nähili?"
+    },
+    {
+      "id": "TKM-tk-03",
+      "script": "Sag boluň.",
+      "reading": "Sag boluň.",
+      "meaning": "Thank you",
+      "useWhen": "After being helped or receiving something; also used when saying goodbye.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "sag boluň. / sag bol."
+    },
+    {
+      "id": "TKM-tk-04",
+      "script": "Bagyşlaň.",
+      "reading": "Bagyşlaň.",
+      "meaning": "Sorry or excuse me",
+      "useWhen": "Getting a seller's attention or apologizing politely.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "bagyşlaň."
+    },
+    {
+      "id": "TKM-tk-05",
+      "script": "Näçeden?",
+      "reading": "Näçeden?",
+      "meaning": "How much is it",
+      "useWhen": "Asking the price of a carpet or goods at the bazaar.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "kartoşka näçeden?"
+    },
+    {
+      "id": "TKM-tk-06",
+      "script": "Tualet nirede?",
+      "reading": "Tualet nirede?",
+      "meaning": "Where is the toilet",
+      "useWhen": "Looking for a toilet at the bazaar or near the Merv site.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "tualet nirede?"
+    },
+    {
+      "id": "TKM-tk-07",
+      "script": "Seň adyň näme?",
+      "reading": "Seň adyň näme?",
+      "meaning": "What is your name",
+      "useWhen": "Asking the other person's name after greeting them.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "seň adyň näme? meň adym jon."
+    },
+    {
+      "id": "TKM-tk-08",
+      "script": "Gaýtalaň.",
+      "reading": "Gaýtalaň.",
+      "meaning": "Please repeat",
+      "useWhen": "Asking the other person to repeat something that was unclear.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "gaýtalaň."
+    },
+    {
+      "id": "TKM-tk-09",
+      "script": "Essalawmaleýkim.",
+      "reading": "Essalawmaleýkim.",
+      "meaning": "Formal greeting",
+      "useWhen": "Greeting officials or respected people formally.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "essalawmaleýkim. → waleýkimessalam."
+    },
+    {
+      "id": "TKM-tk-10",
+      "script": "kiçi",
+      "reading": "kiçi",
+      "meaning": "small",
+      "useWhen": "Referring to a small size or portion when bargaining at the market.",
+      "lang": "tk-Latn",
+      "readingLang": "tk-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "uly big kiçi small"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "TKM.etq.01",
+      "situation": "Photographing people or government buildings.",
+      "do": "Ask permission first before pointing a camera at people or government buildings.",
+      "dont": "Photographing people or government buildings without permission.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Take photos of people or government buildings without first asking permission"
+    },
+    {
+      "id": "TKM.etq.02",
+      "situation": "Talking about politics with locals.",
+      "do": "Keep the conversation neutral and avoid comments about leaders.",
+      "dont": "Expressing political opinions or speaking negatively about leadership.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Voice your opinion on political matters or speak negatively of the leadership"
+    },
+    {
+      "id": "TKM.etq.03",
+      "situation": "Visiting historical sites or places of worship.",
+      "do": "Speak softly and do not disturb ongoing rituals.",
+      "dont": "Speaking loudly or joking during a ceremony.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "many historical and religious sites are considered sacred by the Turkmen, so avoid speaking loudly, goofing off or interfering with rituals"
+    },
+    {
+      "id": "TKM.etq.04",
+      "situation": "Meeting new people in public spaces.",
+      "do": "Respect gender boundaries by directing questions or greetings to people of the same gender when possible.",
+      "dont": "Directly greeting the opposite gender in a familiar way without context.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Respect gender boundaries, when possible directing your questions or friendly interactions to someone of the same sex"
+    },
+    {
+      "id": "TKM.etq.05",
+      "situation": "Smoking in public places.",
+      "do": "Avoid smoking in public spaces because it is prohibited.",
+      "dont": "Smoking in public places.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "Smoke in public, as this is strictly prohibited"
+    },
+    {
+      "id": "TKM.etq.06",
+      "situation": "Using the official language in government offices.",
+      "do": "Use Turkmen in official matters because Turkmen is the state language.",
+      "dont": "Assuming Russian always applies in all offices.",
+      "category": "sapaan",
+      "sourceId": "d3",
+      "sourceQuote": "Turkmen language shall be the state language of Turkmenistan."
+    },
+    {
+      "id": "TKM.etq.07",
+      "situation": "Eating together at a local's home.",
+      "do": "Accept the bread and tea offered by the host with your right hand.",
+      "dont": "Refusing the offering without a clear reason.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "observe and ask appropriate questions along the way"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Merv",
+      "script": "Merv",
+      "reading": "Merv",
+      "meaning": "Ancient oasis city on the Silk Road",
+      "note": "UNESCO calls Merv the oldest and best-preserved oasis city.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Sultan Sanjar",
+      "script": "Sultan Sanjar",
+      "reading": "Sultan Sanjar",
+      "meaning": "Seljuk sultan whose domed mausoleum is in Merv",
+      "note": "Marks the Seljuk era at Sultan Kala.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Erk Kala",
+      "script": "Erk Kala",
+      "reading": "Erk Kala",
+      "meaning": "Moated polygonal fortress in old Merv",
+      "note": "UNESCO describes it as a walled water fortress with an internal citadel.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Gyaur Kala",
+      "script": "Gyaur Kala",
+      "reading": "Gyaur Kala",
+      "meaning": "Nearly square walled city in the Merv complex",
+      "note": "Its walls stretch about two kilometers according to UNESCO.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "karpet Turkmen",
+      "script": "karpet Turkmen",
+      "reading": "karpet Turkmen",
+      "meaning": "Handwoven wool textile with distinctive ornaments",
+      "note": "Inscribed on the UNESCO Representative List in 2019.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "alat tenun",
+      "script": "alat tenun",
+      "reading": "alat tenun",
+      "meaning": "Equipment for weaving carpets",
+      "note": "Craftspeople use horizontal or vertical looms.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Carpet Day",
+      "script": "Carpet Day",
+      "reading": "Carpet Day",
+      "meaning": "Annual Turkmen carpet celebration",
+      "note": "Unites communities and strengthens weaving traditions.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Salam!",
+      "script": "Salam!",
+      "reading": "Salam!",
+      "meaning": "Hello greeting in Turkmen",
+      "note": "Used to open a casual conversation.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Nähili?",
+      "script": "Nähili?",
+      "reading": "Nähili?",
+      "meaning": "How are you question",
+      "note": "The PC book uses Nähili? as the greeting how are you?.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Sag boluň.",
+      "script": "Sag boluň.",
+      "reading": "Sag boluň.",
+      "meaning": "Thank you or goodbye",
+      "note": "According to the book, this phrase means thank you and goodbye.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "manat",
+      "script": "manat",
+      "reading": "manat",
+      "meaning": "Turkmenistan's currency with the code TMT",
+      "note": "UNdata lists Turkmen. Manat (TMT) as the national currency.",
+      "chapter": "frasa",
+      "sourceId": "d6"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "TKM.listen.01",
+        "script": "Salam!",
+        "reading": "Salam!",
+        "meaning": "Hello!",
+        "lang": "tk-TM",
+        "prompt": "Which expression means a general greeting in Turkmen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Salam!",
+            "reading": "Salam!"
+          },
+          {
+            "id": "b",
+            "text": "Sag boluň.",
+            "reading": "Sag boluň."
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The PC book pairs the greeting hello with Salam!.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TKM.listen.02",
+        "script": "Nähili?",
+        "reading": "Nähili?",
+        "meaning": "How are you",
+        "lang": "tk-TM",
+        "prompt": "Which expression is used to ask how someone is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bagyşlaň.",
+            "reading": "Bagyşlaň."
+          },
+          {
+            "id": "b",
+            "text": "Nähili?",
+            "reading": "Nähili?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The PC book pairs how are you? with Nähili?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TKM.listen.03",
+        "script": "Sag boluň.",
+        "reading": "Sag boluň.",
+        "meaning": "Thank you",
+        "lang": "tk-TM",
+        "prompt": "Which expression is used to say thank you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sag boluň.",
+            "reading": "Sag boluň."
+          },
+          {
+            "id": "b",
+            "text": "Näçeden?",
+            "reading": "Näçeden?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The PC book pairs thank you with Sag boluň.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TKM.listen.04",
+        "script": "Bagyşlaň.",
+        "reading": "Bagyşlaň.",
+        "meaning": "Sorry or excuse me",
+        "lang": "tk-TM",
+        "prompt": "Which expression is used to apologize?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tualet nirede?",
+            "reading": "Tualet nirede?"
+          },
+          {
+            "id": "b",
+            "text": "Bagyşlaň.",
+            "reading": "Bagyşlaň."
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The PC book pairs Bagyşlaň with Excuse me or Sorry.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TKM.listen.05",
+        "script": "Näçeden?",
+        "reading": "Näçeden?",
+        "meaning": "How much is it",
+        "lang": "tk-TM",
+        "prompt": "Which expression is used to ask the price?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Näçeden?",
+            "reading": "Näçeden?"
+          },
+          {
+            "id": "b",
+            "text": "Salam!",
+            "reading": "Salam!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The PC book uses Näçeden? in a bargaining dialogue at the market.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TKM.listen.06",
+        "script": "Tualet nirede?",
+        "reading": "Tualet nirede?",
+        "meaning": "Where is the toilet",
+        "lang": "tk-TM",
+        "prompt": "Which expression is used to ask where the toilet is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Gaýtalaň.",
+            "reading": "Gaýtalaň."
+          },
+          {
+            "id": "b",
+            "text": "Tualet nirede?",
+            "reading": "Tualet nirede?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The PC book lists Tualet nirede? as the question for the toilet's location.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TKM.listen.07",
+        "script": "Seň adyň näme?",
+        "reading": "Seň adyň näme?",
+        "meaning": "What is your name",
+        "lang": "tk-TM",
+        "prompt": "Which expression is used to ask someone's name?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Seň adyň näme?",
+            "reading": "Seň adyň näme?"
+          },
+          {
+            "id": "b",
+            "text": "Sag boluň.",
+            "reading": "Sag boluň."
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The name dialogue in the PC book begins with the question Seň adyň näme?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TKM.listen.08",
+        "script": "Gaýtalaň.",
+        "reading": "Gaýtalaň.",
+        "meaning": "Please repeat",
+        "lang": "tk-TM",
+        "prompt": "Which expression is used to ask the other person to repeat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bagyşlaň.",
+            "reading": "Bagyşlaň."
+          },
+          {
+            "id": "b",
+            "text": "Gaýtalaň.",
+            "reading": "Gaýtalaň."
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The PC book pairs Gaýtalaň with Please repeat.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TKM.listen.09",
+        "script": "Essalawmaleýkim.",
+        "reading": "Essalawmaleýkim.",
+        "meaning": "Formal greeting",
+        "lang": "tk-TM",
+        "prompt": "Which expression is a formal greeting in Turkmen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Essalawmaleýkim.",
+            "reading": "Essalawmaleýkim."
+          },
+          {
+            "id": "b",
+            "text": "Nähili?",
+            "reading": "Nähili?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The PC book marks essalawmaleýkim as a formal greeting.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "TKM.build.01",
+        "meaning": "Hello! My name is Jon.",
+        "speakText": "Salam! Meň adym Jon.",
+        "speakLang": "tk-TM",
+        "answerOrder": [
+          "Salam!",
+          "Meň",
+          "adym Jon."
+        ],
+        "tiles": [
+          {
+            "id": "TKM.build.01.t1",
+            "text": "Meň",
+            "gloss": "my"
+          },
+          {
+            "id": "TKM.build.01.t2",
+            "text": "adym Jon.",
+            "gloss": "my name is Jon"
+          },
+          {
+            "id": "TKM.build.01.t3",
+            "text": "Salam!",
+            "gloss": "hello!"
+          }
+        ]
+      },
+      {
+        "id": "TKM.build.02",
+        "meaning": "Excuse me, how much is this carpet?",
+        "speakText": "Bagyşlaň, bu karpet näçeden?",
+        "speakLang": "tk-TM",
+        "answerOrder": [
+          "Bagyşlaň,",
+          "bu karpet",
+          "näçeden?"
+        ],
+        "tiles": [
+          {
+            "id": "TKM.build.02.t1",
+            "text": "bu karpet",
+            "gloss": "this carpet"
+          },
+          {
+            "id": "TKM.build.02.t2",
+            "text": "näçeden?",
+            "gloss": "how much is it?"
+          },
+          {
+            "id": "TKM.build.02.t3",
+            "text": "Bagyşlaň,",
+            "gloss": "sorry or excuse me"
+          }
+        ]
+      },
+      {
+        "id": "TKM.build.03",
+        "meaning": "Excuse me, where is the toilet?",
+        "speakText": "Bagyşlaň, tualet nirede?",
+        "speakLang": "tk-TM",
+        "answerOrder": [
+          "Bagyşlaň,",
+          "tualet",
+          "nirede?"
+        ],
+        "tiles": [
+          {
+            "id": "TKM.build.03.t1",
+            "text": "tualet",
+            "gloss": "toilet"
+          },
+          {
+            "id": "TKM.build.03.t2",
+            "text": "nirede?",
+            "gloss": "where?"
+          },
+          {
+            "id": "TKM.build.03.t3",
+            "text": "Bagyşlaň,",
+            "gloss": "sorry or excuse me"
+          }
+        ]
+      },
+      {
+        "id": "TKM.build.04",
+        "meaning": "Hello! What is your name?",
+        "speakText": "Salam! Seň adyň näme?",
+        "speakLang": "tk-TM",
+        "answerOrder": [
+          "Salam!",
+          "Seň adyň",
+          "näme?"
+        ],
+        "tiles": [
+          {
+            "id": "TKM.build.04.t1",
+            "text": "Seň adyň",
+            "gloss": "your name"
+          },
+          {
+            "id": "TKM.build.04.t2",
+            "text": "näme?",
+            "gloss": "what?"
+          },
+          {
+            "id": "TKM.build.04.t3",
+            "text": "Salam!",
+            "gloss": "hello!"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "TKM.dlg.01",
+        "setting": "Carpet stall, Tolkuchka Bazaar, Ashgabat",
+        "npcName": "Carpet seller",
+        "lead": "Greet the seller with Salam!, ask the carpet's price, then say thank you.",
+        "turns": [
+          {
+            "npcLine": "Salam! Hoş geldiňiz!",
+            "hint": "Return the greeting and ask the price.",
+            "choices": [
+              {
+                "label": "«Salam! Bu karpet näçeden?»",
+                "correct": true,
+                "npcReply": "Bu gyzyl karpet bäş müň manat."
+              },
+              {
+                "label": "«Tualet nirede?»",
+                "correct": false,
+                "npcReply": "The carpet seller does not handle toilets; ask the price."
+              }
+            ]
+          },
+          {
+            "npcLine": "Bu karpet el bilen dokalandyr.",
+            "hint": "Say thank you for the information.",
+            "choices": [
+              {
+                "label": "«Sag boluň! Men muňa seredeýin.»",
+                "correct": true,
+                "npcReply": "Elbedde, göz aýlaň."
+              },
+              {
+                "label": "«Men bula hiç zat diýmeýärin.» then leave.",
+                "correct": false,
+                "npcReply": "Say «Sag boluň!» to close the conversation."
+              }
+            ]
+          },
+          {
+            "npcLine": "Başga zat gerekmi?",
+            "hint": "Close the conversation by saying thank you and goodbye.",
+            "choices": [
+              {
+                "label": "«Ýok, sag boluň!»",
+                "correct": true,
+                "npcReply": "Hoş, ýoluňyz ak bolsun!"
+              },
+              {
+                "label": "Leave without answering.",
+                "correct": false,
+                "npcReply": "Say «Sag boluň!» before leaving."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TKM.dlg.02",
+        "setting": "Entrance to the Merv site, Mary",
+        "npcName": "Merv Site Officer",
+        "lead": "Greet the officer, ask how they are, then ask for directions to Sultan Sanjar's mausoleum.",
+        "turns": [
+          {
+            "npcLine": "Salam! Merv şäherine hoş geldiňiz!",
+            "hint": "Return the greeting and ask how they are.",
+            "choices": [
+              {
+                "label": "«Salam! Nähili?»",
+                "correct": true,
+                "npcReply": "Gowy, sag boluň. Siz nähili?"
+              },
+              {
+                "label": "«Tualet nirede?» without returning the greeting.",
+                "correct": false,
+                "npcReply": "Return the greeting «Salam!» and «Nähili?» first."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sol tarapda Sultan Sanjar mawzoleýi ýerleşýär.",
+            "hint": "Politely ask for directions to the mausoleum.",
+            "choices": [
+              {
+                "label": "«Bagyşlaň, Sultan Sanjar mawzoleýi nirede?»",
+                "correct": true,
+                "npcReply": "Sag tarapa ýöräniňizde, köne diwardan geçýärsiňiz."
+              },
+              {
+                "label": "«Sultan Sanjar nirede?» in a loud tone.",
+                "correct": false,
+                "npcReply": "Open with «Bagyşlaň,» so it sounds polite."
+              }
+            ]
+          },
+          {
+            "npcLine": "Başga soraglaryňyz barmy?",
+            "hint": "Say thank you before continuing.",
+            "choices": [
+              {
+                "label": "«Ýok, sag boluň!»",
+                "correct": true,
+                "npcReply": "Sag boluň, sag-salamat boluň!"
+              },
+              {
+                "label": "Walk straight on without answering.",
+                "correct": false,
+                "npcReply": "Say «Sag boluň!» before continuing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Merv Site Gate",
+        "Merv Ticket Booth",
+        "Road to Sultan Kala",
+        "Sultan Sanjar's Mausoleum"
+      ],
+      "steps": [
+        {
+          "id": "TKM.route.01",
+          "prompt": "Stop 1 · Nara arrives at the Merv site gate. What is the right first step?",
+          "choices": [
+            {
+              "label": "Look for the site information board and the visitor ticket booth.",
+              "correct": true,
+              "reply": "Nara finds the ticket booth and the Merv site map."
+            },
+            {
+              "label": "Enter without a ticket to save time.",
+              "correct": false,
+              "reply": "Follow the official route and buy a ticket at the booth."
+            }
+          ]
+        },
+        {
+          "id": "TKM.route.02",
+          "prompt": "Stop 2 · At the ticket booth, Nara wants to ask the ticket price. What should be said?",
+          "choices": [
+            {
+              "label": "«Bagyşlaň, bilet näçeden?»",
+              "correct": true,
+              "reply": "The officer states the site entrance ticket price."
+            },
+            {
+              "label": "«Näçeden?» without opening the conversation.",
+              "correct": false,
+              "reply": "Open with «Bagyşlaň,» then ask the price."
+            }
+          ]
+        },
+        {
+          "id": "TKM.route.03",
+          "prompt": "Stop 3 · Nara walks to Sultan Kala. She meets an officer. How should she greet him politely?",
+          "choices": [
+            {
+              "label": "«Salam! Nähili?»",
+              "correct": true,
+              "reply": "The officer returns the greeting and points the way to the mausoleum."
+            },
+            {
+              "label": "Ask directly without greeting.",
+              "correct": false,
+              "reply": "Greet with «Salam!» first before asking."
+            }
+          ]
+        },
+        {
+          "id": "TKM.route.04",
+          "prompt": "Stop 4 · Nara arrives at Sultan Sanjar's mausoleum. What is the right attitude?",
+          "choices": [
+            {
+              "label": "Speak softly, do not disturb rituals, and ask permission before photographing people.",
+              "correct": true,
+              "reply": "Nara gets a stamp for visiting Merv."
+            },
+            {
+              "label": "Take group photos in front of the mausoleum while speaking loudly.",
+              "correct": false,
+              "reply": "Keep quiet because this site is revered."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "TM",
+      "title": "Turkmenistan",
+      "city": "Merv",
+      "badge": "Turkmenistan · Merv"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "TKM.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Merv"
+      },
+      {
+        "itemId": "TKM.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Sultan Sanjar"
+      },
+      {
+        "itemId": "TKM.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Erk Kala"
+      },
+      {
+        "itemId": "TKM.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Gyaur Kala"
+      },
+      {
+        "itemId": "TKM.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "tempat"
+      },
+      {
+        "itemId": "TKM.rev.06",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "karpet Turkmen"
+      },
+      {
+        "itemId": "TKM.rev.07",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "alat tenun"
+      },
+      {
+        "itemId": "TKM.rev.08",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Carpet Day"
+      },
+      {
+        "itemId": "TKM.rev.09",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "budaya"
+      },
+      {
+        "itemId": "TKM.rev.10",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TKM-tk-01"
+      },
+      {
+        "itemId": "TKM.rev.11",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TKM-tk-02"
+      },
+      {
+        "itemId": "TKM.rev.12",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TKM-tk-03"
+      },
+      {
+        "itemId": "TKM.rev.13",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TKM-tk-04"
+      },
+      {
+        "itemId": "TKM.rev.14",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TKM-tk-05"
+      },
+      {
+        "itemId": "TKM.rev.15",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "TKM-tk-06"
+      },
+      {
+        "itemId": "TKM.rev.16",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TKM-tk-07"
+      },
+      {
+        "itemId": "TKM.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TKM-tk-08"
+      },
+      {
+        "itemId": "TKM.rev.18",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "TKM-tk-09"
+      },
+      {
+        "itemId": "TKM.rev.19",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "Sag boluň."
+      },
+      {
+        "itemId": "TKM.rev.20",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "Nähili?"
+      },
+      {
+        "itemId": "TKM.rev.21",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "manat"
+      }
+    ]
+  }
+}

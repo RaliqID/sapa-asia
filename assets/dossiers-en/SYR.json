@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "SYR",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Vancouver School Board — Syrian Arabic Guide",
+      "url": "https://media.vsb.bc.ca/docs/758c406d-7f21-4a8f-b7f7-b94cc559a502_Syrian%20Refugees%20-%20A%20Guide%20for%20Educators%20%28PowerPoint%20Without%20Sound%20-%20June%2028%29_1.pdf#page=31",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Ancient City of Damascus",
+      "url": "https://whc.unesco.org/en/list/20",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Traditional Syrian Glassblowing",
+      "url": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Syrian Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Syrian_Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UNdata Country Profile — Syria",
+      "url": "https://data.un.org/legacy/en/iso/sy.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNESCO Observatory of Syrian Cultural Heritage",
+      "url": "https://en.unesco.org/syrian-observatory/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "SYR-ar-01",
+      "script": "شكراً",
+      "reading": "Shukran",
+      "meaning": "Thank you",
+      "useWhen": "Thanking someone after they explain a craft motif or show directions.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "شكراً (Shukran) = Thank you."
+    },
+    {
+      "id": "SYR-ar-02",
+      "script": "مرحبا",
+      "reading": "Marhaba",
+      "meaning": "Hello",
+      "useWhen": "Greeting a vendor in Souk al-Hamidiyah or a glass artisan warmly.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "مرحبا (Marhaba) = Hello."
+    },
+    {
+      "id": "SYR-ar-03",
+      "script": "صباح الخير",
+      "reading": "Ṣabāḥ el-kheyr",
+      "meaning": "Good morning",
+      "useWhen": "Greeting a host or old-city guide in the morning.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "صباح الخير (Ṣabāḥ el-kheyr) = Good morning."
+    },
+    {
+      "id": "SYR-ar-04",
+      "script": "لو سمحت",
+      "reading": "Law samaḥt",
+      "meaning": "Excuse me or please",
+      "useWhen": "Getting attention before asking for directions or a price at the market.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "لو سمحت (Law samaḥt) = Excuse me / Please."
+    },
+    {
+      "id": "SYR-ar-05",
+      "script": "وين السوق؟",
+      "reading": "Weyn es-sūq?",
+      "meaning": "Where is the market?",
+      "useWhen": "Asking the way to Souk al-Hamidiyah or Azm Palace.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "وين السوق؟ (Weyn es-sūq?) = Where is the market?"
+    },
+    {
+      "id": "SYR-ar-06",
+      "script": "قديش هاد؟",
+      "reading": "Addēsh hād?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of a blown-glass cup, olive-oil soap, or spices.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "قديش هاد؟ (Addēsh hād?) = How much is this?"
+    },
+    {
+      "id": "SYR-ar-07",
+      "script": "ساعدني لو سمحت!",
+      "reading": "Sāʿidnī law samaḥt!",
+      "meaning": "Please help me!",
+      "useWhen": "Asking for immediate help in an emergency.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "ساعدني لو سمحت = Please help me."
+    },
+    {
+      "id": "SYR-ar-08",
+      "script": "مع السلامة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "Goodbye",
+      "useWhen": "Saying a polite goodbye after a visit.",
+      "lang": "ar-SY",
+      "readingLang": "ar-Latn-SY",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "مع السلامة = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "SYR-etq-01",
+      "situation": "Visiting the Umayyad Great Mosque in the Old City of Damascus",
+      "do": "Wear modest clothing that covers the body, remove footwear at the courtyard entrance, and keep your voice low.",
+      "dont": "Photographing worshippers at prayer or walking in shoes on the mosque’s marble floor.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Dress modestly, remove shoes, and maintain quiet respect inside the Umayyad Mosque."
+    },
+    {
+      "id": "SYR-etq-02",
+      "situation": "Watching glass artisans blow glass at a workshop in Bab Sharqi",
+      "do": "Ask permission before photographing, keep a safe distance from the glowing furnace, and respect this rare craft.",
+      "dont": "Touching metal tools or glass vessels just finished being shaped because they are still very hot.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Stay safely clear of glowing kilns and freshly blown glass while respecting traditional Damascus artisans."
+    },
+    {
+      "id": "SYR-etq-03",
+      "situation": "Welcoming a host’s hospitality with tea or cardamom coffee",
+      "do": "Accept the offering with your right hand, take time for friendly conversation, and say “Shukran”.",
+      "dont": "Declining an invitation to sit and have tea coldly or hurriedly.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Hospitality is deeply rooted in Syrian culture; receive tea or coffee warmly with the right hand."
+    },
+    {
+      "id": "SYR-etq-04",
+      "situation": "Walking and shopping in Souk al-Hamidiyah",
+      "do": "Greet vendors with “Marhaba” and bargain with a friendly smile if it suits the stall’s custom.",
+      "dont": "Bargaining too aggressively while disparaging the quality of local crafts.",
+      "category": "uang-tawar",
+      "sourceId": "d4",
+      "sourceQuote": "Greet souk merchants with Marhaba and keep price discussions friendly."
+    },
+    {
+      "id": "SYR-etq-05",
+      "situation": "Sharing bread and dishes with a Syrian family",
+      "do": "Use your right hand when tearing flatbread to dip into hummus or mutabbal.",
+      "dont": "Discarding leftover bread carelessly or eating with your left hand.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Eat flatbread and mezze dishes with the right hand and treat bread with respect."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Masjid Umayyah",
+      "script": "الجامع الأموي",
+      "reading": "U-may-yah",
+      "meaning": "An 8th-century historic mosque with a vast marble courtyard in the heart of Damascus",
+      "note": "Famous for its arcaded porticoes and gold-glinting glass mosaics.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Istana Azm",
+      "script": "قصر العظم",
+      "reading": "Is-ta-na Azm",
+      "meaning": "An 18th-century palace in Damascus with a courtyard pool garden and ablaq stonework",
+      "note": "It now serves as the Damascus Museum of Arts and Popular Traditions.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Souk al-Hamidiyah",
+      "script": "سوق الحميدية",
+      "reading": "Ha-mi-di-yah",
+      "meaning": "The main covered market of the Old City of Damascus, ending at the gate of the Umayyad Mosque",
+      "note": "Bustling with brocade textiles, spices, sweets, and woodwork.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Ablaq",
+      "script": "أبلق",
+      "reading": "Ab-laq",
+      "meaning": "An architectural technique of arranging alternating rows of light and dark stone",
+      "note": "It is a distinctive visual feature of the walls of Azm Palace and buildings in the Levant.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Tiup kaca Damaskus",
+      "script": "نفخ الزجاج الدمشقي",
+      "reading": "Ti-up Ka-ca",
+      "meaning": "The art of recycling and blowing molten glass using a long iron pipe",
+      "note": "Inscribed on UNESCO’s 2023 List of Intangible Cultural Heritage in Need of Urgent Safeguarding.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Via Recta",
+      "script": "الشارع المستقيم",
+      "reading": "Vi-a Rec-ta",
+      "meaning": "A historic straight Roman-era street that bisects the Old City of Damascus",
+      "note": "It connects the western gate to the eastern gate, Bab Sharqi.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Sungai Barada",
+      "script": "نهر بردى",
+      "reading": "Ba-ra-da",
+      "meaning": "The main river that forms a fertile oasis around Damascus",
+      "note": "It has supported the city’s urban settlement since the third millennium BC.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Pound Suriah",
+      "script": "ليرة سورية",
+      "reading": "Pound Su-ri-ah",
+      "meaning": "The official currency of the Syrian Arab Republic, with ISO code SYP",
+      "note": "Recorded in the UNdata statistical profile.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Shukran",
+      "script": "شكراً",
+      "reading": "Shuk-ran",
+      "meaning": "A polite expression of thanks in Syrian Arabic",
+      "note": "The host replies with Afwan (you’re welcome).",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Marhaba",
+      "script": "مرحبا",
+      "reading": "Mar-ha-ba",
+      "meaning": "A warm everyday greeting that opens a conversation at the market",
+      "note": "It can be followed by Ṣabāḥ el-kheyr in the morning.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Addēsh hād",
+      "script": "قديش هاد؟",
+      "reading": "Ad-desh had",
+      "meaning": "A Syrian Arabic dialect question meaning how much is this?",
+      "note": "Very practical in Souk al-Hamidiyah and craft workshops.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Maʿa s-salāmah",
+      "script": "مع السلامة",
+      "reading": "Ma-a s-sa-la-mah",
+      "meaning": "A farewell greeting meaning may you arrive safely",
+      "note": "A polite way to close a conversation in Damascus.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "SYR.listen.01",
+        "script": "شكراً",
+        "reading": "Shukran",
+        "meaning": "Thank you",
+        "lang": "ar-SY",
+        "prompt": "Which expression means “Thank you” (thanking someone after they explain a craft motif or show directions)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "شكراً",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          },
+          {
+            "id": "c",
+            "text": "صباح الخير",
+            "reading": "Ṣabāḥ el-kheyr"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shukran” means “Thank you” and is used when thanking someone after they explain a craft motif or show directions.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "SYR.listen.02",
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Hello",
+        "lang": "ar-SY",
+        "prompt": "Which expression means “Hello” (greeting a vendor in Souk al-Hamidiyah or a glass artisan warmly)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "صباح الخير",
+            "reading": "Ṣabāḥ el-kheyr"
+          },
+          {
+            "id": "c",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "مرحبا",
+            "reading": "Marhaba"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Marhaba” means “Hello” and is used when greeting a vendor in Souk al-Hamidiyah or a glass artisan warmly.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "SYR.listen.03",
+        "script": "صباح الخير",
+        "reading": "Ṣabāḥ el-kheyr",
+        "meaning": "Good morning",
+        "lang": "ar-SY",
+        "prompt": "Which expression means “Good morning” (greeting a host or old-city guide in the morning)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          },
+          {
+            "id": "a",
+            "text": "صباح الخير",
+            "reading": "Ṣabāḥ el-kheyr"
+          },
+          {
+            "id": "b",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ṣabāḥ el-kheyr” means “Good morning” and is used when greeting a host or old-city guide in the morning.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "SYR.listen.04",
+        "script": "لو سمحت",
+        "reading": "Law samaḥt",
+        "meaning": "Excuse me or please",
+        "lang": "ar-SY",
+        "prompt": "Which expression means “Excuse me or please” (getting attention before asking for directions or a price at the market)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لو سمحت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          },
+          {
+            "id": "c",
+            "text": "قديش هاد؟",
+            "reading": "Addēsh hād?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Law samaḥt” means “Excuse me or please” and is used to get attention before asking for directions or a price at the market.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "SYR.listen.05",
+        "script": "وين السوق؟",
+        "reading": "Weyn es-sūq?",
+        "meaning": "Where is the market?",
+        "lang": "ar-SY",
+        "prompt": "Which expression means “Where is the market?” (asking the way to Souk al-Hamidiyah or Azm Palace)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "قديش هاد؟",
+            "reading": "Addēsh hād?"
+          },
+          {
+            "id": "c",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          },
+          {
+            "id": "a",
+            "text": "وين السوق؟",
+            "reading": "Weyn es-sūq?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Weyn es-sūq?” means “Where is the market?” and is used when asking the way to Souk al-Hamidiyah or Azm Palace.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "SYR.listen.06",
+        "script": "قديش هاد؟",
+        "reading": "Addēsh hād?",
+        "meaning": "How much is this?",
+        "lang": "ar-SY",
+        "prompt": "Which expression means “How much is this?” (asking the price of a blown-glass cup, olive-oil soap, or spices)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مع السلامة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "قديش هاد؟",
+            "reading": "Addēsh hād?"
+          },
+          {
+            "id": "b",
+            "text": "ساعدني لو سمحت!",
+            "reading": "Sāʿidnī law samaḥt!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Addēsh hād?” means “How much is this?” and is used when asking the price of a blown-glass cup, olive-oil soap, or spices.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "SYR.build.01",
+        "meaning": "Excuse me, where is the market?",
+        "speakText": "لو سمحت، وين السوق؟",
+        "speakLang": "ar-SY",
+        "answerOrder": [
+          "لو سمحت،",
+          "وين",
+          "السوق؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "السوق؟",
+            "gloss": "market?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "وين",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "SYR.build.02",
+        "meaning": "Hello, how much is this?",
+        "speakText": "مرحبا، قديش هاد؟",
+        "speakLang": "ar-SY",
+        "answerOrder": [
+          "مرحبا،",
+          "قديش",
+          "هاد؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هاد؟",
+            "gloss": "this?"
+          },
+          {
+            "id": "t2",
+            "text": "مرحبا،",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "قديش",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "SYR.build.03",
+        "meaning": "Good morning, thank you",
+        "speakText": "صباح الخير، شكراً",
+        "speakLang": "ar-SY",
+        "answerOrder": [
+          "صباح",
+          "الخير،",
+          "شكراً"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "شكراً",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t2",
+            "text": "صباح",
+            "gloss": "morning"
+          },
+          {
+            "id": "t3",
+            "text": "الخير،",
+            "gloss": "goodness,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "SYR.dlg.01",
+        "setting": "Traditional Glassblowing Workshop, Bab Sharqi, Damascus",
+        "npcName": "Damascus Glass Artisan",
+        "lead": "Greet the glass artisan in Damascus, safely observe the glass-recycling technique, and ask the price of a small vase.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! Ṣabāḥ el-kheyr! We're melting broken glass into a cobalt blue vase.",
+            "hint": "Return the morning greeting and stay safe near the furnace.",
+            "choices": [
+              {
+                "label": "“Marhaba! Ṣabāḥ en-nūr!” then stand at a safe distance and ask permission to take photos.",
+                "correct": true,
+                "npcReply": "Ahlan wa sahlan! This brick furnace is very hot, so please watch from the edge of the workbench."
+              },
+              {
+                "label": "Touching a glass vessel just set down from the end of the iron pipe.",
+                "correct": false,
+                "npcReply": "Danger! Freshly blown glass is still very hot even if it no longer glows red."
+              }
+            ]
+          },
+          {
+            "npcLine": "This blue vase is cold on the front shelf, ready to be taken home.",
+            "hint": "Ask its price using Syrian Arabic dialect.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, addēsh hād?”",
+                "correct": true,
+                "npcReply": "Sixty thousand Syrian pounds for one hand-blown vase."
+              },
+              {
+                "label": "“Weyn es-sūq?”",
+                "correct": false,
+                "npcReply": "Use “Addēsh hād?” to ask the price of an item."
+              }
+            ]
+          },
+          {
+            "npcLine": "Thank you for supporting the preservation of Damascus glass crafts!",
+            "hint": "Say thank you and a farewell greeting.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Afwan! Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī law samaḥt!”",
+                "correct": false,
+                "npcReply": "Say “Shukran” and “Maʿa s-salāmah” when taking your leave."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SYR.dlg.02",
+        "setting": "Courtyard of Azm Palace leading to Souk al-Hamidiyah",
+        "npcName": "Old City of Damascus Guide",
+        "lead": "Greet the guide at Azm Palace and ask the way to the covered market Souk al-Hamidiyah.",
+        "turns": [
+          {
+            "npcLine": "Marhaba! See the ablaq striped stone arrangement and fountain pool in the courtyard of the Azm Palace.",
+            "hint": "Return the greeting warmly.",
+            "choices": [
+              {
+                "label": "“Marhaba! Shukran! The combination of light and dark stone is so soothing.”",
+                "correct": true,
+                "npcReply": "That’s right; from here we are also very close to the Umayyad Mosque and the old market."
+              },
+              {
+                "label": "Entering the Umayyad Mosque wearing street shoes.",
+                "correct": false,
+                "npcReply": "Remove footwear before stepping onto the marble courtyard of the Umayyad Mosque."
+              }
+            ]
+          },
+          {
+            "npcLine": "Do you want to stop by the Souk al-Hamidiyah covered market after this?",
+            "hint": "Ask for directions to the market in Syrian Arabic.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, weyn es-sūq?”",
+                "correct": true,
+                "npcReply": "Exit through the north gate of Azm Palace, turn left past the wall of the Umayyad Mosque."
+              },
+              {
+                "label": "“Addēsh hād?”",
+                "correct": false,
+                "npcReply": "Use “Weyn es-sūq?” to ask the market’s location."
+              }
+            ]
+          },
+          {
+            "npcLine": "Have a relaxing walk in the Old City of Damascus!",
+            "hint": "Say thank you and take your leave.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Afwan! Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Ṣabāḥ el-kheyr!”",
+                "correct": false,
+                "npcReply": "Say “Shukran” and “Maʿa s-salāmah” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Umayyad Mosque Courtyard",
+        "Azm Palace Courtyard",
+        "Bab Sharqi Glass Workshop",
+        "Souk al-Hamidiyah"
+      ],
+      "steps": [
+        {
+          "id": "SYR.route.01",
+          "prompt": "Station 1 · Which 8th-century historic mosque is the architectural center of the Old City of Damascus?",
+          "choices": [
+            {
+              "label": "The Umayyad Great Mosque, with its arcaded porticoes and glass mosaics.",
+              "correct": true,
+              "reply": "Correct! This mosque is an important part of the 1979 Old City of Damascus World Heritage Site."
+            },
+            {
+              "label": "Hukuru Miskiy Mosque.",
+              "correct": false,
+              "reply": "The center of the Old City of Damascus is marked by the Umayyad Great Mosque."
+            }
+          ]
+        },
+        {
+          "id": "SYR.route.02",
+          "prompt": "Station 2 · What main raw material do traditional Damascus glass artisans melt in brick furnaces?",
+          "choices": [
+            {
+              "label": "Recycled used-glass fragments blown through a long iron pipe.",
+              "correct": true,
+              "reply": "Correct! This heritage is inscribed on UNESCO’s 2023 List of Intangible Cultural Heritage in Need of Urgent Safeguarding."
+            },
+            {
+              "label": "Synthetic molten plastic.",
+              "correct": false,
+              "reply": "Damascus artisans melt used-glass fragments and then blow them with a metal pipe."
+            }
+          ]
+        },
+        {
+          "id": "SYR.route.03",
+          "prompt": "Station 3 · What is the name of the alternating light-and-dark striped stone technique on the walls of Azm Palace?",
+          "choices": [
+            {
+              "label": "Ablaq stonework.",
+              "correct": true,
+              "reply": "Correct! Ablaq is a hallmark of classical architecture in the Levant."
+            },
+            {
+              "label": "Bannai technique.",
+              "correct": false,
+              "reply": "The distinctive Damascus arrangement of light-and-dark striped stone is called ablaq."
+            }
+          ]
+        },
+        {
+          "id": "SYR.route.04",
+          "prompt": "Station 4 · Which Arabic word is said to give thanks in Damascus markets and workshops?",
+          "choices": [
+            {
+              "label": "“Shukran” (شكراً).",
+              "correct": true,
+              "reply": "Perfect! The Damascus expedition is complete for the Syria passport."
+            },
+            {
+              "label": "“Weyn es-sūq?”",
+              "correct": false,
+              "reply": "Use “Shukran” to say thank you."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "دمشق",
+      "title": "Syria",
+      "city": "Damaskus",
+      "badge": "Syria · Damascus"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "SYR.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SYR-ar-01"
+      },
+      {
+        "itemId": "SYR.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SYR-ar-02"
+      },
+      {
+        "itemId": "SYR.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SYR-ar-03"
+      },
+      {
+        "itemId": "SYR.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SYR-ar-04"
+      },
+      {
+        "itemId": "SYR.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SYR-ar-05"
+      },
+      {
+        "itemId": "SYR.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SYR-ar-06"
+      },
+      {
+        "itemId": "SYR.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "SYR-ar-07"
+      },
+      {
+        "itemId": "SYR.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "SYR-ar-08"
+      },
+      {
+        "itemId": "SYR.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SYR-ar-01"
+      },
+      {
+        "itemId": "SYR.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SYR-ar-02"
+      },
+      {
+        "itemId": "SYR.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Masjid Umayyah"
+      },
+      {
+        "itemId": "SYR.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Istana Azm"
+      },
+      {
+        "itemId": "SYR.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Souk al-Hamidiyah"
+      },
+      {
+        "itemId": "SYR.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Ablaq"
+      },
+      {
+        "itemId": "SYR.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tiup kaca Damaskus"
+      },
+      {
+        "itemId": "SYR.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Via Recta"
+      },
+      {
+        "itemId": "SYR.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Sungai Barada"
+      },
+      {
+        "itemId": "SYR.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Pound Suriah"
+      },
+      {
+        "itemId": "SYR.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "SYR.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Marhaba"
+      },
+      {
+        "itemId": "SYR.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Addēsh hād"
+      },
+      {
+        "itemId": "SYR.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Maʿa s-salāmah"
+      },
+      {
+        "itemId": "SYR.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tiup kaca Damaskus"
+      }
+    ]
+  }
+}

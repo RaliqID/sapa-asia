@@ -1,3 +1,4 @@
+import { getLocale, onLocaleChange, profileDataBase } from './i18n.mjs';
 import { ASIA_FACTS } from './asia-facts.mjs';
 import {
   deskLanguageCatalog,
@@ -206,37 +207,53 @@ export function buildLanguageCourseFromDossier(meta, dossier, cardData = null) {
 
 export function registerLanguageCourse(course) {
   if (!course?.id || !Array.isArray(course.topics) || !course.topics.length) return null;
-  if (!expeditionCountriesById.has(course.id)) {
-    expeditionCountries.push(course);
-    expeditionCountriesById.set(course.id, course);
-  }
-  return expeditionCountriesById.get(course.id);
+  const idx = expeditionCountries.findIndex(c => c.id === course.id);
+  if (idx >= 0) expeditionCountries[idx] = course;
+  else expeditionCountries.push(course);
+  expeditionCountriesById.set(course.id, course);
+  return course;
 }
+
+onLocaleChange(() => {
+  courseCache.clear();
+  for (const id of DOSSIER_LANGUAGE_IDS) {
+    if (expeditionCountriesById.get(id)?.fromDossier) {
+      expeditionCountriesById.delete(id);
+      const idx = expeditionCountries.findIndex(c => c.id === id);
+      if (idx >= 0) expeditionCountries.splice(idx, 1);
+    }
+  }
+});
 
 export async function loadDossierLanguageCourse(countryId) {
   const id = String(countryId || '').toUpperCase();
-  if (expeditionCountriesById.has(id)) return expeditionCountriesById.get(id);
-  if (courseCache.has(id)) return courseCache.get(id);
+  const locale = getLocale();
+  const cacheKey = `${locale}:${id}`;
+  const existing = expeditionCountriesById.get(id);
+  if (existing && (!existing.fromDossier || existing.locale === locale)) return existing;
+  if (courseCache.has(cacheKey)) return courseCache.get(cacheKey);
   const meta = deskLanguageCatalog.find(item => item.id === id);
   if (!meta) return null;
 
   const task = (async () => {
+    const base = profileDataBase(locale);
     const [dossierRes, cardRes] = await Promise.all([
-      fetch(`/landing/profile/dossier/${encodeURIComponent(id)}.json`),
-      fetch(`/landing/profile/data/${encodeURIComponent(id)}.json`).catch(() => null),
+      fetch(`${base}/dossier/${encodeURIComponent(id)}.json`),
+      fetch(`${base}/data/${encodeURIComponent(id)}.json`).catch(() => null),
     ]);
     if (!dossierRes.ok) throw new Error(`HTTP ${dossierRes.status}`);
     const dossier = await dossierRes.json();
     const cardData = cardRes?.ok ? await cardRes.json().catch(() => null) : null;
     const course = buildLanguageCourseFromDossier(meta, dossier, cardData);
+    if (course) course.locale = locale;
     return course ? registerLanguageCourse(course) : null;
   })();
 
-  courseCache.set(id, task);
+  courseCache.set(cacheKey, task);
   try {
     return await task;
   } catch (err) {
-    courseCache.delete(id);
+    courseCache.delete(cacheKey);
     throw err;
   }
 }

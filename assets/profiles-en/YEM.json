@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "YEM",
+  "summary": "Rows of multi-storey earthen tower houses in the Old City of Sana’a frame the market alley of Bab al-Yaman. Observe the colourful light from qamariya arched windows and the morning greeting in Arabic.",
+  "identity": {
+    "capital": {
+      "value": "Sana’a",
+      "sourceId": "s6"
+    },
+    "currency": {
+      "name": "Yemeni rial",
+      "code": "YER",
+      "sourceId": "s6"
+    },
+    "languages": [
+      {
+        "name": "Arabic",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 45.874383,
+      "lat": 15.328226,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Old City of Sana’a",
+    "coordinates": [
+      44.2080556,
+      15.3555556
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/0385/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Sana’a",
+      "sourceId": "s6",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/ye.html",
+      "sourceQuote": "Capital city: Sana'a."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Arabic",
+      "sourceId": "s1",
+      "sourceName": "Konstitusi Republik Yaman",
+      "sourceUrl": "https://sherloc.unodc.org/cld/uploads/res/document/a/Constitution_of_The_Republic_of_Yemen_2001.pdf#page=2",
+      "sourceQuote": "Arabic is the official language of the Republic of Yemen."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Yemeni rial (YER)",
+      "sourceId": "s6",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/ye.html",
+      "sourceQuote": "Currency: Yemeni Rial (YER)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Old City of Sana’a (1986) and Socotra Archipelago (2008), UNESCO",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/385/",
+      "sourceQuote": "Old City of Sana'a was inscribed in 1986 and Socotra Archipelago in 2008."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "41.77 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ye",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 41,773,878 total population for Yemen, Rep.."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "527,968 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ye",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 527,968 sq. km land area for Yemen, Rep.."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Houses towering over the alley",
+      "body": "Located in a cool mountain valley at an altitude of about 2,200 metres above sea level, the Old City of Sana’a has been inhabited for more than two thousand five hundred years and has been designated by UNESCO as a World Heritage Site since 1986. This historic area preserves more than six thousand multi-storey tower houses—built with volcanic stone bases and upper floors of red fired brick and compacted earth (zabur).\n\nThe facade of each house is decorated with white geometric patterns of gypsum plaster (qadad and juss) encircling window frames and floor bands, creating a dramatic, fairy-tale city appearance when viewed from the city's rooftops. In the southern part of the walled city, the arched gate of Bab al-Yaman opens a route to the Old Market (Souq al-Milh), which was formerly divided into dozens of alleys specializing in spices, Mocha coffee, silver, and cloth.\n\nBeyond Sana’a's architectural riches, Yemen also protects the unique natural heritage of the Socotra Archipelago, recognized by UNESCO since 2008.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/385/",
+      "sourceQuote": "Situated in a mountain valley at 2,200 meters, the Old City of Sana'a features over 6,000 multi-storey rammed-earth and baked-brick tower houses."
+    },
+    {
+      "id": "budaya",
+      "title": "Light from the qamariya window",
+      "body": "One of the artistic wonders of Sana’a’s tower houses lies in the semicircular opening perched just above each wooden window: the qamariya, whose name is rooted in the Arabic word qamar (moon) because its shape resembles a rising moon. The cultural studies journal Folk Culture explains that the oldest qamariya technique used thin alabaster stone slabs that transmit sunlight into a warm yellowish glow.\n\nIn later developments, Yemeni craftsmen carved white gypsum plaster frames into intricate latticework with floral, star, tree-of-life, and arch motifs, then inserted pieces of stained glass in ruby red, cobalt blue, golden yellow, and emerald green.\n\nWhen mountain sunlight penetrates the qamariya lattice from outside, the topmost sitting room of the house (mafraj) is bathed in a painting of multicolored light while keeping the room temperature cool and protected from dust.",
+      "sourceId": "s4",
+      "sourceName": "Folk Culture, Bahrain",
+      "sourceUrl": "https://folkculturebh.org/en/index.php?id=1134&issue=54&page=article",
+      "sourceQuote": "Qamariya semicircular fanlights above Sana'a windows use carved gypsum lattices inset with alabaster or colored glass to filter sunlight."
+    },
+    {
+      "id": "frasa",
+      "title": "Morning Greetings",
+      "body": "Yemen has a wealth of oral literature and warm, poetic Arabic greeting etiquette in markets and family homes. The University of Montana Arabic Language Guide gives the example of “Ṣabāḥ al-khayr” (صَبَاحُ الْخَيْرِ), meaning “good morning,” as the friendliest opener when greeting a spice seller or qamariya glass artisan in the alleys around Bab al-Yaman.\n\nThe seller will smile and reply, “Ṣabāḥ an-nūr” (morning of light). At other times, you can open a conversation with “As-salāmu ʿalaykum” or “Marhaba”. After receiving help with an explanation or being served a brew of Yemeni coffee cherry husks aromatic with ginger and cinnamon (qishr), say thank you with “Shukran” (شكرًا).\n\nWhen asking permission to ask for directions or asking the price of spices and silver handicrafts, start with “Law samaḥt” (excuse me) and then continue with “Bikam hādhā?” (بكم هذا؟, how much is this?).",
+      "sourceId": "s5",
+      "sourceName": "University of Montana, Arabic Section",
+      "sourceUrl": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "sourceQuote": "صَبَاحُ الْخَيْرِ (Ṣabāḥ al-khayr) means Good morning in Arabic, answered with Ṣabāḥ an-nūr.",
+      "phrase": {
+        "script": "صَبَاحُ الْخَيْرِ",
+        "reading": "Ṣabāḥ al-khayr",
+        "meaning": "Good morning",
+        "useWhen": "Opening a morning conversation at the market or in a qamariya workshop.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/YEM/sanaa-rooftops.webp",
+      "author": "Jtamad",
+      "license": "CC BY-SA 4.0",
+      "caption": "Roofs of tower houses in the Old City of Sana’a, 2009",
+      "alt": "A row of earth-colored tower houses with white patterns on their facades and roofs beneath a blue sky",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:OldtownSanaa.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Derivative file converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/YEM/sanaa-gate.webp",
+      "author": "Okansoyluturk",
+      "license": "CC BY-SA 4.0",
+      "caption": "Market alley in the Bab al-Yaman area, Sana’a, 2010",
+      "alt": "Pedestrians walk through an alley between kiosks and multi-story houses with white facades",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bab_al-Yaman_-_Yemen_-_Sana%27a.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/YEM/sanaa-window.webp",
+      "author": "Rod Waddington",
+      "license": "CC BY-SA 2.0",
+      "caption": "Detail of a stained-glass window in Sana’a",
+      "alt": "Light passes through pieces of blue, yellow, red, and white glass in a patterned frame",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanaa_Window,_Yemen_(10716059805).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 1200,
+      "height": 1797,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/YEM/sanaa-market.webp",
+      "author": "Rod Waddington",
+      "license": "CC BY-SA 2.0",
+      "caption": "Market in the Old City of Sana’a, 2013",
+      "alt": "Colorful goods hang along the side of a wet market street, with buyers and sellers among them",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_City_Market,_Sanaa_(10035332343).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 1200,
+      "height": 801,
+      "modification": "Derivative file resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "OMN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNODC SHERLOC — Constitution of the Republic of Yemen",
+      "url": "https://sherloc.unodc.org/cld/uploads/res/document/a/Constitution_of_The_Republic_of_Yemen_2001.pdf#page=2",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Old City of Sana'a",
+      "url": "https://whc.unesco.org/en/list/385/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Socotra Archipelago",
+      "url": "https://whc.unesco.org/en/list/1263/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Folk Culture Bahrain — Qamariya Stained-Glass Windows of Sana'a",
+      "url": "https://folkculturebh.org/en/index.php?id=1134&issue=54&page=article",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Yemen",
+      "url": "https://data.un.org/legacy/en/iso/ye.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/ye",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

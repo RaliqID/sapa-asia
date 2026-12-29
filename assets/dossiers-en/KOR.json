@@ -1,0 +1,1050 @@
+{
+  "schemaVersion": 1,
+  "id": "KOR",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "KBS World Radio — Let's Learn Korean, Chapter 1: Basic Conversation",
+      "url": "https://rki.kbs.co.kr/learn_korean/lessons/e_index.htm?learn_id=0201",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "KBS World Radio — Let's Learn Korean, Chapter 11: Asking for Directions",
+      "url": "https://rki.kbs.co.kr/learn_korean/lessons/e_index.htm?learn_id=0211",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "KBS World Radio — Let's Learn Korean, Chapter 14: Going Shopping Part 1",
+      "url": "https://rki.kbs.co.kr/learn_korean/lessons/e_index.htm?learn_id=0214",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "KBS World Radio — Let's Learn Korean, Chapter 15: Going Shopping Part 2",
+      "url": "https://rki.kbs.co.kr/learn_korean/lessons/e_index.htm?learn_id=0215",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "KBS World Radio — Short Dialogue: Lesson 2 In a Taxi",
+      "url": "https://rki.kbs.co.kr/service/mobile/learn_korean/learn_korean_detail.htm?kubun=Short&lang=e&no=3",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Korea Tourism Organization (VisitKorea) — Experience Royal Palace Life",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=124533",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "Korea Tourism Organization (VisitKorea) — About Korean Food",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140727",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d8",
+      "name": "Korea Tourism Organization (VisitKorea) — Celebrate the New Year with Korea’s Traditional Seollal Culture",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=220322",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d9",
+      "name": "Korea.net — [While in Korea] Episode 7: Table manners",
+      "url": "https://www.korea.net/NewsFocus/Culture/view?articleId=175173",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d10",
+      "name": "Seoul Metropolitan Government — Bukchon and Insa-dong, where traditional Korean beauty still lives and breathes",
+      "url": "https://english.seoul.go.kr/first-time-visitors-hoping-explore-insa-dong-first-visit-tourist-information-center-cultural-tour-gu",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d11",
+      "name": "Korea Tourism Organization (VisitKorea) — Gyeongbokgung Palace",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=87740",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "KOR-ko-01",
+      "script": "감사합니다",
+      "reading": "Gamsahamnida",
+      "meaning": "Thank you",
+      "useWhen": "After a guide or local helps give directions.",
+      "lang": "ko",
+      "readingLang": "ko-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "고맙습니다.(감사합니다.) [Gomapseumnida. (Gamsahamnida.)] Thank you."
+    },
+    {
+      "id": "KOR-ko-02",
+      "script": "안녕하세요",
+      "reading": "Annyeonghaseyo",
+      "meaning": "Hello",
+      "useWhen": "Greeting an attendant or shop owner upon entering.",
+      "lang": "ko",
+      "readingLang": "ko-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "안녕하세요. [Annyeong-haseyo.] Hello."
+    },
+    {
+      "id": "KOR-ko-03",
+      "script": "안녕히 가세요",
+      "reading": "Annyeonghi gaseyo",
+      "meaning": "Goodbye",
+      "useWhen": "Saying goodbye to guests or customers who are leaving.",
+      "lang": "ko",
+      "readingLang": "ko-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "안녕히 가세요. [Annyeong-hi gaseyo.] Good bye (when you, the host, are bidding your guests good bye)."
+    },
+    {
+      "id": "KOR-ko-04",
+      "script": "죄송합니다",
+      "reading": "Joesonghamnida",
+      "meaning": "Sorry",
+      "useWhen": "Interrupting a conversation or politely admitting a mistake.",
+      "lang": "ko",
+      "readingLang": "ko-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "미안합니다.(죄송합니다.) [Mianhamnida. (Joesong-hamnida.)] Sorry."
+    },
+    {
+      "id": "KOR-ko-05",
+      "script": "실례합니다",
+      "reading": "Sillyehamnida",
+      "meaning": "Excuse me",
+      "useWhen": "Getting attention or asking permission to pass through a crowd.",
+      "lang": "ko",
+      "readingLang": "ko-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "실례합니다. [Sillyehamnida.] Excuse me."
+    },
+    {
+      "id": "KOR-ko-06",
+      "script": "얼마예요?",
+      "reading": "Eolmayeyo?",
+      "meaning": "How much is it?",
+      "useWhen": "Asking the price of an item in a shop or market.",
+      "lang": "ko",
+      "readingLang": "ko-Latn",
+      "register": "sopan",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "얼마예요? [Eolmayeyo?] How much is it?"
+    },
+    {
+      "id": "KOR-ko-07",
+      "script": "잠시만 기다려 주세요",
+      "reading": "Jamsiman gidaryeo juseyo",
+      "meaning": "Please wait a moment",
+      "useWhen": "Asking someone to wait a moment at a counter or in a taxi.",
+      "lang": "ko",
+      "readingLang": "ko-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d5",
+      "sourceQuote": "여기에서 잠시만 기다려 주세요. 5분이면 됩니다. [Yeogieseo jamsiman gidaryeo juseyo. Obunimyeon doemnida.] Please wait here for a minute."
+    },
+    {
+      "id": "KOR-ko-08",
+      "script": "가까운 은행이 어디 있는 지 아세요?",
+      "reading": "Gakkaun eunhaeng-i eodi inneunji aseyo?",
+      "meaning": "Where is the nearest bank?",
+      "useWhen": "Asking the location of the nearest bank or public place.",
+      "lang": "ko",
+      "readingLang": "ko-Latn",
+      "register": "sopan",
+      "category": "arah",
+      "sourceId": "d2",
+      "sourceQuote": "가까운 은행이 어디 있는 지 아세요? [Sillyehamnida. Gakkaun eunhaeng-i eodi inneunji aseyo?] Excuse me. Where is the closest bank around here?"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "KOR.etq.01",
+      "situation": "Dining with Korean family members or older colleagues.",
+      "do": "Wait for the older person at the table to start eating first.",
+      "dont": "Picking up utensils and eating before the older person starts eating.",
+      "category": "meja-makan",
+      "sourceId": "d9",
+      "sourceQuote": "Younger people usually don't hold their dining utensils and eat until the older people at the table do so."
+    },
+    {
+      "id": "KOR.etq.02",
+      "situation": "Enjoying dinner at a Korean restaurant.",
+      "do": "Place chopsticks on the table or on top of the bowl after eating.",
+      "dont": "Sticking chopsticks into a rice bowl or lifting a soup bowl while eating.",
+      "category": "meja-makan",
+      "sourceId": "d9",
+      "sourceQuote": "you shouldn't stick chopsticks in a bowl of rice or lift your soup or rice dish when eating"
+    },
+    {
+      "id": "KOR.etq.03",
+      "situation": "Pouring a drink for an older person or receiving a pour from them.",
+      "do": "Hold the glass or bottle with both hands.",
+      "dont": "Pouring or receiving with one hand.",
+      "category": "meja-makan",
+      "sourceId": "d9",
+      "sourceQuote": "When pouring alcohol for someone older or receiving it from the latter, a person must hold the cup or the bottle with both hands."
+    },
+    {
+      "id": "KOR.etq.04",
+      "situation": "Eating at a Korean restaurant and then wanting to leave a tip.",
+      "do": "Pay the menu price because service is already included.",
+      "dont": "Leaving a tip as is customary in other countries.",
+      "category": "uang-tawar",
+      "sourceId": "d7",
+      "sourceQuote": "Tipping is not required or expected in Korea."
+    },
+    {
+      "id": "KOR.etq.05",
+      "situation": "Giving a Seollal New Year bow to older people.",
+      "do": "Bring both hands together in front of the body, then kneel, starting with the left knee.",
+      "dont": "Bowing without placing both hands correctly.",
+      "category": "sapaan",
+      "sourceId": "d8",
+      "sourceQuote": "To complete the bow, hands are held together in front of the body before kneeling down, first with the left knee and then the right."
+    },
+    {
+      "id": "KOR.etq.06",
+      "situation": "Eating with others at a Korean table.",
+      "do": "Maintain table manners and avoid habits considered rude.",
+      "dont": "Picking one's teeth or blowing one's nose while eating.",
+      "category": "meja-makan",
+      "sourceId": "d9",
+      "sourceQuote": "you shouldn't pick your teeth or blow your nose during a meal in Korea"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Gyeongbokgung",
+      "script": "Gyeongbokgung",
+      "reading": "Gyeongbokgung",
+      "meaning": "The main palace of the Joseon Dynasty in Seoul",
+      "note": "Built in 1395 by Yi Seong-gye, the future King Taejo.",
+      "chapter": "tempat",
+      "sourceId": "d11"
+    },
+    {
+      "term": "Gyeonghoeru",
+      "script": "Gyeonghoeru",
+      "reading": "Gyeonghoeru",
+      "meaning": "A pavilion by the pond at Gyeongbokgung",
+      "note": "A prime example of authentic Joseon architecture.",
+      "chapter": "tempat",
+      "sourceId": "d11"
+    },
+    {
+      "term": "Hyangwonjeong",
+      "script": "Hyangwonjeong",
+      "reading": "Hyangwonjeong",
+      "meaning": "Pavilion and pond at Gyeongbokgung",
+      "note": "Mentioned together with Gyeonghoeru as preserved heritage.",
+      "chapter": "tempat",
+      "sourceId": "d11"
+    },
+    {
+      "term": "Northern Palace",
+      "script": "Northern Palace",
+      "reading": "Northern Palace",
+      "meaning": "Another name for Gyeongbokgung",
+      "note": "Used because of its location north of Changdeokgung.",
+      "chapter": "tempat",
+      "sourceId": "d11"
+    },
+    {
+      "term": "Dinasti Joseon",
+      "script": "Dinasti Joseon",
+      "reading": "Dinasti Joseon",
+      "meaning": "The dynasty that built Gyeongbokgung in 1395",
+      "note": "The royal guard ceremony brings this era back to life.",
+      "chapter": "tempat",
+      "sourceId": "d11"
+    },
+    {
+      "term": "Chwitadae",
+      "script": "Chwitadae",
+      "reading": "Chwitadae",
+      "meaning": "The palace band accompanying the guard ceremony",
+      "note": "Accompanies the changing-of-the-guard procession at the palace.",
+      "chapter": "budaya",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Deoksugung",
+      "script": "Deoksugung",
+      "reading": "Deoksugung",
+      "meaning": "A palace that also holds a changing-of-the-guard ceremony",
+      "note": "Similar ceremonies are held at Gyeongbokgung and Deoksugung.",
+      "chapter": "budaya",
+      "sourceId": "d6"
+    },
+    {
+      "term": "hanbok",
+      "script": "hanbok",
+      "reading": "hanbok",
+      "meaning": "Traditional Korean clothing",
+      "note": "Its design has endured since the Joseon Dynasty.",
+      "chapter": "budaya",
+      "sourceId": "d8"
+    },
+    {
+      "term": "Seollal",
+      "script": "Seollal",
+      "reading": "Seollal",
+      "meaning": "Lunar New Year in the Korean calendar",
+      "note": "When families gather and pay respect to their elders.",
+      "chapter": "budaya",
+      "sourceId": "d8"
+    },
+    {
+      "term": "sebae",
+      "script": "sebae",
+      "reading": "sebae",
+      "meaning": "New Year bow to older people",
+      "note": "Both hands are brought together in front of the body before kneeling.",
+      "chapter": "budaya",
+      "sourceId": "d8"
+    },
+    {
+      "term": "hanok",
+      "script": "hanok",
+      "reading": "hanok",
+      "meaning": "Traditional Korean house",
+      "note": "Many stand in Bukchon, Seoul's traditional residential area.",
+      "chapter": "budaya",
+      "sourceId": "d10"
+    },
+    {
+      "term": "gamsahamnida",
+      "script": "감사합니다",
+      "reading": "Gamsahamnida",
+      "meaning": "A polite expression of thanks",
+      "note": "Used after receiving help from a guide or local.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "annyeonghaseyo",
+      "script": "안녕하세요",
+      "reading": "Annyeonghaseyo",
+      "meaning": "A hello greeting in Korean",
+      "note": "Used when entering a shop or meeting an attendant.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "eolmayeyo",
+      "script": "얼마예요?",
+      "reading": "Eolmayeyo?",
+      "meaning": "How much is it?",
+      "note": "Used to ask the price in a shop or market.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "jamsiman gidaryeo juseyo",
+      "script": "잠시만 기다려 주세요",
+      "reading": "Jamsiman gidaryeo juseyo",
+      "meaning": "Please wait a moment",
+      "note": "Appears in a KBS taxi dialogue.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "KOR.listen.01",
+        "script": "안녕하세요",
+        "reading": "Annyeonghaseyo",
+        "meaning": "Hello",
+        "lang": "ko-KR",
+        "prompt": "Which expression is used to greet someone with hello?",
+        "options": [
+          {
+            "id": "a",
+            "text": "안녕하세요",
+            "reading": "Annyeonghaseyo"
+          },
+          {
+            "id": "b",
+            "text": "감사합니다",
+            "reading": "Gamsahamnida"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "KBS pairs Annyeonghaseyo with hello.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KOR.listen.02",
+        "script": "감사합니다",
+        "reading": "Gamsahamnida",
+        "meaning": "Thank you",
+        "lang": "ko-KR",
+        "prompt": "Which expression is used to say thank you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "죄송합니다",
+            "reading": "Joesonghamnida"
+          },
+          {
+            "id": "b",
+            "text": "감사합니다",
+            "reading": "Gamsahamnida"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Gamsahamnida is a polite expression of thanks.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KOR.listen.03",
+        "script": "죄송합니다",
+        "reading": "Joesonghamnida",
+        "meaning": "Sorry",
+        "lang": "ko-KR",
+        "prompt": "Which expression is used to apologize?",
+        "options": [
+          {
+            "id": "a",
+            "text": "죄송합니다",
+            "reading": "Joesonghamnida"
+          },
+          {
+            "id": "b",
+            "text": "안녕히 가세요",
+            "reading": "Annyeonghi gaseyo"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "KBS pairs Joesonghamnida with sorry.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KOR.listen.04",
+        "script": "실례합니다",
+        "reading": "Sillyehamnida",
+        "meaning": "Excuse me",
+        "lang": "ko-KR",
+        "prompt": "Which expression is used to ask permission to pass before asking a question?",
+        "options": [
+          {
+            "id": "a",
+            "text": "실례합니다",
+            "reading": "Sillyehamnida"
+          },
+          {
+            "id": "b",
+            "text": "얼마예요?",
+            "reading": "Eolmayeyo?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "KBS pairs Sillyehamnida with excuse me.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KOR.listen.05",
+        "script": "얼마예요?",
+        "reading": "Eolmayeyo?",
+        "meaning": "How much is it?",
+        "lang": "ko-KR",
+        "prompt": "Which expression is used to ask the price?",
+        "options": [
+          {
+            "id": "a",
+            "text": "얼마예요?",
+            "reading": "Eolmayeyo?"
+          },
+          {
+            "id": "b",
+            "text": "안녕하세요",
+            "reading": "Annyeonghaseyo"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "KBS pairs Eolmayeyo with how much is it.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "KOR.listen.06",
+        "script": "잠시만 기다려 주세요",
+        "reading": "Jamsiman gidaryeo juseyo",
+        "meaning": "Please wait a moment",
+        "lang": "ko-KR",
+        "prompt": "Which sentence asks someone to wait a moment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "감사합니다",
+            "reading": "Gamsahamnida"
+          },
+          {
+            "id": "b",
+            "text": "잠시만 기다려 주세요",
+            "reading": "Jamsiman gidaryeo juseyo"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "This sentence asks the listener to wait a moment.",
+        "sourceId": "d5"
+      },
+      {
+        "id": "KOR.listen.07",
+        "script": "안녕히 가세요",
+        "reading": "Annyeonghi gaseyo",
+        "meaning": "Goodbye",
+        "lang": "ko-KR",
+        "prompt": "Which phrase is used to say goodbye to guests who are leaving?",
+        "options": [
+          {
+            "id": "a",
+            "text": "안녕히 가세요",
+            "reading": "Annyeonghi gaseyo"
+          },
+          {
+            "id": "b",
+            "text": "실례합니다",
+            "reading": "Sillyehamnida"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Annyeonghi gaseyo is a farewell from the host.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KOR.listen.08",
+        "script": "가까운 은행이 어디 있는 지 아세요?",
+        "reading": "Gakkaun eunhaeng-i eodi inneunji aseyo?",
+        "meaning": "Where is the nearest bank?",
+        "lang": "ko-KR",
+        "prompt": "Which sentence asks where the nearest bank is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "얼마예요?",
+            "reading": "Eolmayeyo?"
+          },
+          {
+            "id": "b",
+            "text": "가까운 은행이 어디 있는 지 아세요?",
+            "reading": "Gakkaun eunhaeng-i eodi inneunji aseyo?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "This sentence asks the location of the nearest bank.",
+        "sourceId": "d2"
+      }
+    ],
+    "build": [
+      {
+        "id": "KOR.build.01",
+        "meaning": "Hello, thank you very much!",
+        "speakText": "안녕하세요, 정말 감사합니다!",
+        "speakLang": "ko-KR",
+        "answerOrder": [
+          "안녕하세요,",
+          "정말",
+          "감사합니다!"
+        ],
+        "tiles": [
+          {
+            "id": "KOR.build.01.t1",
+            "text": "정말",
+            "gloss": "really"
+          },
+          {
+            "id": "KOR.build.01.t2",
+            "text": "감사합니다!",
+            "gloss": "thank you!"
+          },
+          {
+            "id": "KOR.build.01.t3",
+            "text": "안녕하세요,",
+            "gloss": "Hello,"
+          }
+        ]
+      },
+      {
+        "id": "KOR.build.02",
+        "meaning": "Excuse me, how much is this?",
+        "speakText": "실례합니다, 이거 얼마예요?",
+        "speakLang": "ko-KR",
+        "answerOrder": [
+          "실례합니다,",
+          "이거",
+          "얼마예요?"
+        ],
+        "tiles": [
+          {
+            "id": "KOR.build.02.t1",
+            "text": "이거",
+            "gloss": "this"
+          },
+          {
+            "id": "KOR.build.02.t2",
+            "text": "얼마예요?",
+            "gloss": "how much is it?"
+          },
+          {
+            "id": "KOR.build.02.t3",
+            "text": "실례합니다,",
+            "gloss": "Excuse me,"
+          }
+        ]
+      },
+      {
+        "id": "KOR.build.03",
+        "meaning": "Please wait a moment.",
+        "speakText": "잠시만 기다려 주세요.",
+        "speakLang": "ko-KR",
+        "answerOrder": [
+          "잠시만",
+          "기다려",
+          "주세요."
+        ],
+        "tiles": [
+          {
+            "id": "KOR.build.03.t1",
+            "text": "기다려",
+            "gloss": "wait"
+          },
+          {
+            "id": "KOR.build.03.t2",
+            "text": "주세요.",
+            "gloss": "please"
+          },
+          {
+            "id": "KOR.build.03.t3",
+            "text": "잠시만",
+            "gloss": "a moment"
+          }
+        ]
+      },
+      {
+        "id": "KOR.build.04",
+        "meaning": "Sorry, please wait a moment.",
+        "speakText": "죄송합니다, 잠시만 기다려 주세요.",
+        "speakLang": "ko-KR",
+        "answerOrder": [
+          "죄송합니다,",
+          "잠시만",
+          "기다려 주세요."
+        ],
+        "tiles": [
+          {
+            "id": "KOR.build.04.t1",
+            "text": "잠시만",
+            "gloss": "a moment"
+          },
+          {
+            "id": "KOR.build.04.t2",
+            "text": "죄송합니다,",
+            "gloss": "Sorry,"
+          },
+          {
+            "id": "KOR.build.04.t3",
+            "text": "기다려 주세요.",
+            "gloss": "please wait"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "KOR.dlg.01",
+        "setting": "Guide post near the gate of Gyeongbokgung, Seoul",
+        "npcName": "Gyeongbokgung Palace Guide",
+        "lead": "Greet the guide, ask where to watch the procession, then close with thanks.",
+        "turns": [
+          {
+            "npcLine": "Annyeonghaseyo! The changing of the guard ceremony will soon begin in the front yard.",
+            "hint": "Greet the guide in return and ask for the best viewing spot.",
+            "choices": [
+              {
+                "label": "“Annyeonghaseyo! Where is the best place to watch the procession?”",
+                "correct": true,
+                "npcReply": "Stand on the east side of the gate for a clear view without blocking the route."
+              },
+              {
+                "label": "Crossing the procession boundary line to take close-up photos.",
+                "correct": false,
+                "npcReply": "The attendant asks visitors to stay behind the line. Ask the guide politely."
+              }
+            ]
+          },
+          {
+            "npcLine": "The guide shows the map to Gyeonghoeru Pavilion by the pond.",
+            "hint": "Ask the admission price politely.",
+            "choices": [
+              {
+                "label": "“Sil-lye-ham-ni-da, how much is the admission ticket?”",
+                "correct": true,
+                "npcReply": "Palace admission tickets are bought at the counter near the gate."
+              },
+              {
+                "label": "“I'll just go in without a ticket.”",
+                "correct": false,
+                "npcReply": "Ask the ticket price politely first."
+              }
+            ]
+          },
+          {
+            "npcLine": "The guide finished showing the map to Gyeonghoeru. What do you say?",
+            "hint": "Use the thank-you phrase just learned.",
+            "choices": [
+              {
+                "label": "“Gamsahamnida!”",
+                "correct": true,
+                "npcReply": "You're welcome. Enjoy the pond view at Gyeonghoeru."
+              },
+              {
+                "label": "Just nod and leave without saying anything.",
+                "correct": false,
+                "npcReply": "Say “Gamsahamnida” to close the conversation warmly."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "KOR.dlg.02",
+        "setting": "Souvenir shop in Bukchon Hanok Village, Seoul",
+        "npcName": "Owner of the Bukchon Souvenir Shop",
+        "lead": "Greet the shop owner, ask the price of the handicraft, then thank them before leaving.",
+        "turns": [
+          {
+            "npcLine": "Eoseo oseyo! Can I help you?",
+            "hint": "Return the shop owner's greeting before asking the price.",
+            "choices": [
+              {
+                "label": "“Annyeonghaseyo. Sil-lye-ham-ni-da, i-geo eol-ma-ye-yo?”",
+                "correct": true,
+                "npcReply": "This handicraft costs ten thousand won."
+              },
+              {
+                "label": "“How much is this?” while pointing without greeting.",
+                "correct": false,
+                "npcReply": "Start with “Annyeonghaseyo” and “Sil-lye-ham-ni-da” to be more polite."
+              }
+            ]
+          },
+          {
+            "npcLine": "The shop owner explained that the crafts were made by hand in Bukchon.",
+            "hint": "Appreciate the shop owner's explanation.",
+            "choices": [
+              {
+                "label": "“Ah, I see. Gamsahamnida.”",
+                "correct": true,
+                "npcReply": "You're welcome, please feel free to look at the others."
+              },
+              {
+                "label": "“I'm not interested.”",
+                "correct": false,
+                "npcReply": "Thank them for the explanation."
+              }
+            ]
+          },
+          {
+            "npcLine": "Anything else you want to buy?",
+            "hint": "Close the conversation with thanks and a farewell.",
+            "choices": [
+              {
+                "label": "“Aniyo, gamsahamnida. Annyeonghi gyeseyo.”",
+                "correct": true,
+                "npcReply": "Thank you, goodbye."
+              },
+              {
+                "label": "Just leave without saying anything.",
+                "correct": false,
+                "npcReply": "Close with “Gamsahamnida” and a farewell to be polite."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gwanghwamun",
+        "Guide Post",
+        "Gyeonghoeru Pondside"
+      ],
+      "steps": [
+        {
+          "id": "KOR.route.01",
+          "prompt": "Post 1 · Nara enters through Gwanghwamun Gate and sees two branching paths. What is her first step?",
+          "choices": [
+            {
+              "label": "Check the palace map board, then approach the guide post at the side of the courtyard.",
+              "correct": true,
+              "reply": "Nara immediately finds the palace guide post."
+            },
+            {
+              "label": "Enter through the staff side door without checking the direction board.",
+              "correct": false,
+              "reply": "The staff door is not a visitor route. Study the map and find the guide post first."
+            }
+          ]
+        },
+        {
+          "id": "KOR.route.02",
+          "prompt": "Post 2 · The guide gives directions to Gyeonghoeru Pavilion. How does Nara respond before moving on?",
+          "choices": [
+            {
+              "label": "“Gamsahamnida!” then follows the pedestrian path toward the pond.",
+              "correct": true,
+              "reply": "The guide smiles warmly. Nara walks toward the pond's edge."
+            },
+            {
+              "label": "Running off immediately before the guide finishes explaining.",
+              "correct": false,
+              "reply": "Listen to the directions until the end and say “Gamsahamnida”."
+            }
+          ]
+        },
+        {
+          "id": "KOR.route.03",
+          "prompt": "Post 3 · In the Heungnyemun Gate area, the changing-of-the-guard procession is underway. What is Nara's attitude?",
+          "choices": [
+            {
+              "label": "Stand behind the line and watch from the east side of the gate.",
+              "correct": true,
+              "reply": "The procession proceeds in order; Nara sees the Chwitadae accompanying the guards."
+            },
+            {
+              "label": "Crossing the procession line to take close-up photos.",
+              "correct": false,
+              "reply": "Stay behind the line; visitors may take photos from outside the procession route."
+            }
+          ]
+        },
+        {
+          "id": "KOR.route.04",
+          "prompt": "Post 4 · Nara arrives at the edge of the Gyeonghoeru pond. What is the proper attitude?",
+          "choices": [
+            {
+              "label": "Observe the pavilion from the path and thank the guide.",
+              "correct": true,
+              "reply": "Nara arrives at the edge of the Gyeonghoeru Pavilion pond and gets a stamp."
+            },
+            {
+              "label": "Climbing the pond fence to take a photo in front of the pavilion.",
+              "correct": false,
+              "reply": "Stay on the provided path and protect the historic area."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "한국",
+      "title": "South Korea",
+      "city": "Gyeongbokgung, Seoul",
+      "badge": "South Korea · Seoul"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "KOR.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Gyeongbokgung"
+      },
+      {
+        "itemId": "KOR.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Gyeonghoeru"
+      },
+      {
+        "itemId": "KOR.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Hyangwonjeong"
+      },
+      {
+        "itemId": "KOR.rev.04",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Northern Palace"
+      },
+      {
+        "itemId": "KOR.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Dinasti Joseon"
+      },
+      {
+        "itemId": "KOR.rev.06",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Gyeongbokgung"
+      },
+      {
+        "itemId": "KOR.rev.07",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Chwitadae"
+      },
+      {
+        "itemId": "KOR.rev.08",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Deoksugung"
+      },
+      {
+        "itemId": "KOR.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "hanbok"
+      },
+      {
+        "itemId": "KOR.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Seollal"
+      },
+      {
+        "itemId": "KOR.rev.11",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "sebae"
+      },
+      {
+        "itemId": "KOR.rev.12",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "hanok"
+      },
+      {
+        "itemId": "KOR.rev.13",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KOR-ko-01"
+      },
+      {
+        "itemId": "KOR.rev.14",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KOR-ko-02"
+      },
+      {
+        "itemId": "KOR.rev.15",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KOR-ko-04"
+      },
+      {
+        "itemId": "KOR.rev.16",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KOR-ko-05"
+      },
+      {
+        "itemId": "KOR.rev.17",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KOR-ko-06"
+      },
+      {
+        "itemId": "KOR.rev.18",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KOR-ko-08"
+      },
+      {
+        "itemId": "KOR.rev.19",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KOR-ko-03"
+      },
+      {
+        "itemId": "KOR.rev.20",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KOR-ko-07"
+      },
+      {
+        "itemId": "KOR.rev.21",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "gamsahamnida"
+      },
+      {
+        "itemId": "KOR.rev.22",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "annyeonghaseyo"
+      },
+      {
+        "itemId": "KOR.rev.23",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "eolmayeyo"
+      },
+      {
+        "itemId": "KOR.rev.24",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "jamsiman gidaryeo juseyo"
+      }
+    ]
+  }
+}

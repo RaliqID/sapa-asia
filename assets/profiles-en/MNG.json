@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 2,
+  "id": "MNG",
+  "summary": "Follow the bends of the Orkhon River in the Orkhon Valley to Erdene Zuu Monastery, then get to know the morin khuur with its carved horse head at the tip of the neck. Along the way, learn Mongolian greetings such as sain bainuu to start a conversation.",
+  "identity": {
+    "capital": {
+      "value": "Ulaanbaatar",
+      "sourceId": "s4"
+    },
+    "currency": {
+      "name": "Tugrik",
+      "code": "MNT",
+      "sourceId": "s4"
+    },
+    "languages": [
+      {
+        "name": "Mongolian (Khalkh)",
+        "code": "mn",
+        "sourceId": "s7"
+      }
+    ],
+    "coordinates": {
+      "lon": 104.150405,
+      "lat": 45.997488,
+      "sourceId": "s6"
+    }
+  },
+  "location": {
+    "name": "Orkhon Valley Cultural Landscape",
+    "coordinates": [
+      102.6784819,
+      47.4792139
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1081/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Ulaanbaatar",
+      "sourceId": "s4",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Capital city Ulaanbaatar Capital city pop. (000, 2025) 1 552.7",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mn.html"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Tugrik, code MNT",
+      "sourceId": "s4",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "National currency Tugrik (MNT)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mn.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "3,517 thousand (2025)",
+      "sourceId": "s4",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Region Eastern Asia Population (000, 2025) 3 517",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mn.html"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "1,564,116 sq km (UN Data)",
+      "sourceId": "s4",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Surface area (km2) 1 564 116",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mn.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Khalkh Mongolian, written in Cyrillic script",
+      "sourceId": "s7",
+      "sourceName": "Invest Mongolia — Regional logistics hub",
+      "sourceQuote": "The official language of Mongolia and first language of the vast majority of Mongolian nationals is Khalkh Mongolian (written in the Russian Cyrillic alphabet).",
+      "sourceUrl": "https://investmongolia.gov.mn/regional-logistics-hub/"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Orkhon Valley Cultural Landscape, inscribed 2004",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Home for centuries to major political, trade, cultural and religious activities of successive nomadic empires, the Orkhon Valley served as a crossroads of civilizations",
+      "sourceUrl": "https://whc.unesco.org/en/list/1081/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Traces of Karakorum in the Orkhon Valley",
+      "body": "The Orkhon Valley Cultural Landscape lies in central Mongolia, about 360 kilometers southwest of Ulaanbaatar. UNESCO notes that this 121,967-hectare area stretches along the Orkhon River, with a buffer zone of 61,044 hectares. The grasslands along the river are still grazed by nomadic herders.\n\nThe valley was once a hub of civilization linking east and west. In the same area are Turkic tombs from the 6th to 7th centuries, the Uighur capital Khar Balgas from the 8th to 9th centuries, and Karakorum, capital of the Mongol Empire in the 13th and 14th centuries. The site was inscribed on the UNESCO World Heritage List in 2004.\n\nNot far from the ruins of Karakorum stands Erdene Zuu, Mongolia's oldest surviving Buddhist monastery, along with Tuvkhun Hermitage and Shankh Monastery. These monasteries bear witness to the long-standing Buddhist tradition in the Orkhon Valley. To this day the area is used by nomadic herders, in keeping with the pastoral tradition that makes the valley worthy of the title of world heritage.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1081/",
+      "sourceQuote": "The Orkhon Valley Cultural Landscape (OVCL) lies in the central part of Mongolia, some 360 km southwest of Ulaanbaatar."
+    },
+    {
+      "id": "budaya",
+      "title": "Two strings and a horse's head",
+      "body": "The morin khuur is a two-stringed fiddle prominent in Mongolian nomadic culture. This instrument with a carved horse's head has been recorded in written sources since the time of the Mongol Empire in the 13th and 14th centuries. UNESCO added the Traditional music of the Morin Khuur to the Representative List in 2008, after it was first proclaimed in 2003.\n\nIts form is distinctive: a hollow trapezoidal body, a long fretless neck with a carved horse's head at the tip, and two tuning pegs projecting like ears on the sides of the neck. The body is covered with animal skin, while the strings and bow are made from horsehair. Its characteristic sound is produced when the bow is drawn or swung across the two strings.\n\nFor herding communities, the morin khuur is more than just a musical instrument. UNESCO notes that the instrument is part of the rituals and daily life of nomads, in keeping with the high regard for horses. The instrument also features in the Naadam celebrations, the national festival held on 11-13 July that features horse racing, wrestling, and archery.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Traditional music of the Morin Khuur",
+      "sourceUrl": "https://ich.unesco.org/en/RL/traditional-music-of-the-morin-khuur-00068",
+      "sourceQuote": "The two-stringed fiddle morin khuur has figured prominently in Mongolia’s nomad culture."
+    },
+    {
+      "id": "frasa",
+      "title": "The sain bainuu greeting and words of thanks",
+      "body": "The most common Mongolian greeting is “Сайн байна уу?” or “Sain bainuu?”. The Peace Corps Mongolia language guide places it in dialogues for people meeting for the first time, meeting for the first time that day, or in formal situations. The short reply is “Sain,” meaning good. For friends, there is the familiar form “Сайн уу?” (Sainuu?).\n\nTo say thank you, say “Баярлалаа” (Bayarllaa), to which the reply is “Зүгээр зүгээр” (Zugair zugair), meaning you're welcome. An apology or excuse me uses “Уучлаарай” (Uuchlaarai). When you need help, “Надад туслана уу?” (Nadad tuslana uu?) means would you help me, while “Туслаарай!” (Tuslaaray!) means help!\n\nTo ask the price, the guide lists “Энэ ямар үнэтэй вэ?” (En yamar unetei wei?), meaning how much does it cost. All phrases are written in Cyrillic script along with Latin transliteration to make pronunciation easier. In the expedition exercise, these phrases are strung together into a short conversation: greeting, thanking, then asking for help.",
+      "sourceId": "s5",
+      "sourceName": "Peace Corps Mongolia — Basic Mongolian Expressions",
+      "sourceUrl": "https://files.peacecorps.gov/multimedia/audio/languagelessons/mongolia/MN_Mongolian_Language_Lessons.pdf",
+      "sourceQuote": "The following greetings should be used between people meeting for the first time, seeing each other for the first time in a day, or in an official situation.",
+      "phrase": {
+        "script": "Сайн байна уу?",
+        "reading": "Sain bainuu?",
+        "meaning": "Hello, how are you?",
+        "useWhen": "Greeting someone you have just met or opening a formal meeting.",
+        "lang": "mn-Cyrl",
+        "readingLang": "mn-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/MNG/lembah-orkhon.webp",
+      "alt": "A winding river between cliffs and grasslands of the Orkhon Valley",
+      "caption": "Orkhon Valley, central Mongolia",
+      "author": "Jonashtand",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:202408_Orkhon_Valley_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "960 px version, converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/MNG/kuil-lavrin.webp",
+      "alt": "The white facade of Lavrin Temple with a golden circular ornament above the door",
+      "caption": "Lavrin Temple in the Erdene Zuu Monastery complex",
+      "author": "Brücke-Osteuropa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erdene_Zuu_1.JPG",
+      "license": "Domain publik menurut pernyataan fotografer",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Erdene_Zuu_1.JPG#Licensing",
+      "width": 960,
+      "height": 720,
+      "modification": "960 px version, converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/MNG/morin-khuur.webp",
+      "alt": "A morin khuur player at the Zaisan Monument in Ulaanbaatar",
+      "caption": "A morin khuur performance at the Zaisan Monument, Ulaanbaatar",
+      "author": "Quintin Soloviev",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morin_Khuur_performance_in_Ulaanbaatar.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/MNG/ulzii.webp",
+      "alt": "A row of buildings at Ulzii Temple in the Erdene Zuu Monastery complex with grassland in the background",
+      "caption": "Ulzii Temple in the Erdene Zuu Monastery complex, Hovd",
+      "author": "Jonashtand",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:202408_Erdene_Zuu_Monastery_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "CHN",
+      "sourceId": "s1"
+    },
+    {
+      "id": "KAZ",
+      "sourceId": "s1"
+    },
+    {
+      "id": "KOR",
+      "sourceId": "s1"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s1",
+    "sourceName": "UNESCO World Heritage Centre — Orkhon Valley Cultural Landscape",
+    "sourceQuote": "The Orkhon Valley Cultural Landscape (OVCL) lies in the central part of Mongolia, some 360 km southwest of Ulaanbaatar.",
+    "note": "Daftar tetangga mengikuti katalog Sapa Asia (asia-facts.mjs); UNESCO tidak memakai daftar ini, jadi sourceId menandai klaim lokasi Mongolia, bukan klaim perbatasan."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNESCO World Heritage Centre — Orkhon Valley Cultural Landscape",
+      "url": "https://whc.unesco.org/en/list/1081/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional music of the Morin Khuur",
+      "url": "https://ich.unesco.org/en/RL/traditional-music-of-the-morin-khuur-00068",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s4",
+      "name": "United Nations Data — Country Profile: Mongolia",
+      "url": "https://data.un.org/legacy/en/iso/mn.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s5",
+      "name": "Peace Corps Mongolia — Basic Mongolian Expressions",
+      "url": "https://files.peacecorps.gov/multimedia/audio/languagelessons/mongolia/MN_Mongolian_Language_Lessons.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s6",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s7",
+      "name": "Invest Mongolia — Regional logistics hub",
+      "url": "https://investmongolia.gov.mn/regional-logistics-hub/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    }
+  ]
+}

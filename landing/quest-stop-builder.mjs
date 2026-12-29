@@ -151,7 +151,7 @@ export function buildCountryStops(country, caches) {
   const subjects = caches.basicsDataCache.get(country.id)?.subjects || [];
   const placeSub = subjects.find(s => s.id === 'tempat');
   const cultureSub = subjects.find(s => s.id === 'budaya');
-  const currencyFact = (subjects.find(s => s.id === 'geografi')?.facts || []).find(f => /mata uang/i.test(f.label));
+  const currencyFact = (subjects.find(s => s.id === 'geografi')?.facts || []).find(f => f?.key === 'mata-uang' || /mata uang|currency/i.test(f?.label || ''));
   const captions = photos.map(src => resolvePhotoCaption(country.id, src, caches));
   return [
     { idx: 0, id: 'map', num: '01', title: 'Mendarat di Peta', sub: `Temukan ${country.name}`, icon: QUEST_SVG.pin, photo: photos[0], photoCaption: captions[0], xp: XP_PER_STOP },
@@ -445,7 +445,7 @@ function filterCurrencyDecoys(curVal) {
 }
 
 function buildEconomyPlay({ country, fact, others, geoSub, phraseSub, cultureSub, photos }) {
-  const curVal = (geoSub?.facts || []).find(f => /mata uang/i.test(f.label))?.value || `Mata uang lokal ${country.name}`;
+  const curVal = (geoSub?.facts || []).find(f => f?.key === 'mata-uang' || /mata uang|currency/i.test(f?.label || ''))?.value || `Mata uang lokal ${country.name}`;
   const curDecoys = shuffle(filterCurrencyDecoys(curVal)).slice(0, 2);
   const decoyCap1 = ASIA_FACTS[others[0]?.id]?.capital || 'Manila';
   const altReg = REGION_FILTERS.find(r => r !== 'Semua' && r !== country.region) || 'Asia Tengah';
@@ -524,7 +524,7 @@ function buildBossPlay({ country, fact, others, geoSub, placeSub, cultureSub, ph
   const bespokeBoss = BESPOKE_BOSS[country.id] || null;
   const decoys = others.slice(0, 2).map(c => ASIA_FACTS[c.id]);
   const meaningDecoys = pickDistinctDecoys(fact.meaning, others.map(c => ASIA_FACTS[c.id]), 2);
-  const curVal = (geoSub?.facts || []).find(f => /mata uang/i.test(f.label))?.value;
+  const curVal = (geoSub?.facts || []).find(f => f?.key === 'mata-uang' || /mata uang|currency/i.test(f?.label || ''))?.value;
   const pPhrase = phraseSub?.photo?.src || photos[1];
   const pCulture = cultureSub?.photo?.src || photos[2];
   const pPlace = placeSub?.photo?.src || photos[3];
@@ -646,7 +646,7 @@ export function buildStopPlayState({ stopIdx, country, pool, basics, caches, tim
       capital: fact.capital, region: country.region, language: fact.language,
       script: fact.script, reading: fact.reading, meaning: fact.meaning, lang: fact.lang || 'en-US',
       etiquette: trimSentence(fact.etiquette, 148),
-      currency: (geoSub?.facts || []).find(f => /mata uang/i.test(f.label))?.value || '',
+      currency: (geoSub?.facts || []).find(f => f?.key === 'mata-uang' || /mata uang|currency/i.test(f?.label || ''))?.value || '',
       heritage: cultureSub?.title || placeSub?.title || '',
       summary: trimSentence(fact.summary, 140),
     },

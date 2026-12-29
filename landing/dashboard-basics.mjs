@@ -1,3 +1,4 @@
+import { getLocale, onLocaleChange, profileDataBase, translateString } from './i18n.mjs';
 import { countrySlug } from './profile/slug.mjs';
 
 const escapeMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -263,9 +264,11 @@ function topLine(profileHref = '', countryId = '', actionLabel = 'Mulai Quest Ne
 }
 
 function isPackage(data, id, country) {
+  const validName = !country || data.name === country.name || data.name === translateString(country.name, 'en');
+  const validRegion = !country || data.region === country.region || data.region === translateString(country.region, 'en');
   return data?.id === id && data.version === 1 && typeof data.name === 'string' && data.name.trim()
     && typeof data.region === 'string' && data.region.trim()
-    && (!country || (data.name === country.name && data.region === country.region))
+    && validName && validRegion
     && Array.isArray(data.subjects) && data.subjects.length > 0
     && new Set(data.subjects.map(topic => topic?.id)).size === data.subjects.length
     && data.subjects.every(topic => topicIds.has(topic?.id) && typeof topic.title === 'string'
@@ -399,11 +402,12 @@ export function createDashboardBasics({
       </div>`, 'empty', focus);
       return;
     }
+    const cacheKey = `${getLocale()}:${countryId}`;
     const dossierPromise = typeof getDossier === 'function'
       ? Promise.resolve(getDossier(countryId)).catch(() => null)
       : Promise.resolve(null);
-    if (cache.has(countryId)) {
-      const cached = cache.get(countryId);
+    if (cache.has(cacheKey)) {
+      const cached = cache.get(cacheKey);
       const dossier = await dossierPromise;
       if (activeId !== countryId) return;
       display(cached, dossier, focus, topic);
@@ -417,7 +421,7 @@ export function createDashboardBasics({
     </div>`, 'loading', focus);
     try {
       const [response, dossier] = await Promise.all([
-        fetch(`/landing/profile/basics/${countryId}.json`, { signal: request.signal }),
+        fetch(`${profileDataBase()}/basics/${countryId}.json`, { signal: request.signal }),
         dossierPromise,
       ]);
       const data = response.ok ? await response.json() : null;
@@ -433,7 +437,7 @@ export function createDashboardBasics({
       if (!isPackage(data, countryId, selectedCountry)) throw new Error('Paket Dasar tidak bisa dibaca.');
       const profileHref = `/profil/${countrySlug(selectedCountry?.name ?? data.name)}`;
       const checked = { ...data, profileHref, complete: isCompletePackage(data, profileHref) };
-      if (checked.complete) cache.set(countryId, checked);
+      if (checked.complete) cache.set(cacheKey, checked);
       display(checked, dossier, focus && container.contains(document.activeElement), topic);
     } catch {
       if (request.signal.aborted) return;
@@ -515,6 +519,13 @@ export function createDashboardBasics({
     const notice = event.target.closest('figure')?.querySelector('[data-basics-photo-error]');
     if (notice) notice.hidden = false;
   }, true);
+
+  onLocaleChange(() => {
+    cache.clear();
+    if (activeId && !container.closest('[hidden]')) {
+      void open(activeId, { topic: activeTopic, focus: false });
+    }
+  });
 
   return { open, close: () => { activeRequest?.abort(); scrollObserver?.disconnect(); scrollObserver = null; } };
 }

@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "ISR",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Foreign Service Institute — Hebrew Basic Course",
+      "url": "https://www.livelingua.com/fsi/Fsi-HebrewBasicCourse-StudentText.pdf#page=35",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Masada",
+      "url": "https://whc.unesco.org/en/list/1040/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Israel Nature and Parks Authority — Masada",
+      "url": "https://en.parks.org.il/article/the-plateau-2/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Hebrew Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Hebrew_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "The Knesset Basic Law",
+      "url": "https://main.knesset.gov.il/EN/activity/documents/BasicLawsPDF/BasicLawNationState.pdf#page=2",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Israel",
+      "url": "https://data.un.org/legacy/en/iso/il.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "ISR-he-01",
+      "script": "תודה רבה",
+      "reading": "Toda raba",
+      "meaning": "Thank you very much",
+      "useWhen": "Expressing thanks after a guide answers a question or points the way.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "תודה רבה (Toda raba) = Thank you very much."
+    },
+    {
+      "id": "ISR-he-02",
+      "script": "שלום",
+      "reading": "Shalom",
+      "meaning": "Hello or a greeting of peace",
+      "useWhen": "Greeting or saying goodbye politely at any time.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "שלום (Shalom) = Hello / Peace / Goodbye."
+    },
+    {
+      "id": "ISR-he-03",
+      "script": "בוקר טוב",
+      "reading": "Boker tov",
+      "meaning": "Good morning",
+      "useWhen": "Greeting national park staff or residents in the morning.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "בוקר טוב (Boker tov) = Good morning."
+    },
+    {
+      "id": "ISR-he-04",
+      "script": "סליחה",
+      "reading": "Slikha",
+      "meaning": "Excuse me or sorry",
+      "useWhen": "Getting attention before asking for directions or apologizing.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "סליחה (Slikha) = Excuse me / Sorry."
+    },
+    {
+      "id": "ISR-he-05",
+      "script": "איפה המוזיאון?",
+      "reading": "Eifo ha-muzeon?",
+      "meaning": "Where is the museum?",
+      "useWhen": "Asking where the museum, cable car station, or exit is located.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "איפה...? (Eifo...?) = Where is...?"
+    },
+    {
+      "id": "ISR-he-06",
+      "script": "כמה זה עולה?",
+      "reading": "Kama ze ole?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of tickets, drinking water, or goods at the market.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "כמה זה עולה? (Kama ze ole?) = How much does this cost?"
+    },
+    {
+      "id": "ISR-he-07",
+      "script": "בבקשה תעזרו לי!",
+      "reading": "Bevakasha ta'azru li!",
+      "meaning": "Please help me!",
+      "useWhen": "Asking for immediate help in an emergency.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "בבקשה תעזרו לי = Please help me."
+    },
+    {
+      "id": "ISR-he-08",
+      "script": "להתראות",
+      "reading": "Lehitra'ot",
+      "meaning": "See you again",
+      "useWhen": "Saying goodbye after a visit or conversation.",
+      "lang": "he",
+      "readingLang": "he-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "להתראות (Lehitra'ot) = See you later."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "ISR-etq-01",
+      "situation": "Visiting the Masada desert archaeological site",
+      "do": "Bring enough drinking water, a hat, and sturdy footwear, and stay on officially marked stone paths.",
+      "dont": "Climbing ancient ruin walls or going down cliff slopes beyond safety railings.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Stay on marked archaeological trails and prepare adequately for desert heat at Masada."
+    },
+    {
+      "id": "ISR-etq-02",
+      "situation": "Entering a place of worship or a historic religious setting",
+      "do": "Wear modest clothing covering shoulders and knees and follow head-covering rules at the relevant holy site.",
+      "dont": "Photographing worshippers inside a prayer room on the Sabbath or during religious ceremonies.",
+      "category": "ibadah",
+      "sourceId": "d4",
+      "sourceQuote": "Dress modestly and refrain from photography in religious sites during Shabbat or worship."
+    },
+    {
+      "id": "ISR-etq-03",
+      "situation": "Understanding the Sabbath schedule (Friday evening to Saturday evening)",
+      "do": "Check the operating hours of public transport, museums, and shops well before Friday afternoon.",
+      "dont": "Assuming all transport and shops remain fully open on the Sabbath.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Many public transit routes and shops pause from Friday sunset to Saturday evening for Shabbat."
+    },
+    {
+      "id": "ISR-etq-04",
+      "situation": "Direct everyday communication style",
+      "do": "Speak directly and clearly while being friendly, inserting “Slikha” (excuse me) and “Toda raba” (thank you).",
+      "dont": "Being offended by locals’ way of speaking, which tends to be direct and quick to the point.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Everyday speech tends to be direct; pair clear questions with Slikha and Toda raba."
+    },
+    {
+      "id": "ISR-etq-05",
+      "situation": "Respecting halal or kosher dining rules at certain eateries",
+      "do": "Pay attention to eatery labels and do not bring outside food into specially certified restaurants.",
+      "dont": "Requesting menu items that conflict with local kosher or halal kitchen standards.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Respect kosher and halal kitchen rules in restaurants and hospitality venues."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Masada",
+      "script": "מצדה",
+      "reading": "Ma-sa-da",
+      "meaning": "Ancient stone fortress and palace on a plateau overlooking the Dead Sea",
+      "note": "Designated by UNESCO as a World Heritage Site since 2001.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Istana Utara",
+      "script": "הארמון הצפוני",
+      "reading": "Is-ta-na U-ta-ra",
+      "meaning": "Herod’s three-tiered palace complex built against the Masada cliff",
+      "note": "Houses geometric mosaics on its upper terrace.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Laut Mati",
+      "script": "ים המלח",
+      "reading": "La-ut Ma-ti",
+      "meaning": "Salt lake at the lowest land point on Earth, visible from Masada",
+      "note": "In Hebrew it is called Yam HaMelakh (Salt Sea).",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Waduk batu",
+      "script": "בורות מים",
+      "reading": "Wa-duk ba-tu",
+      "meaning": "Twelve massive water cisterns carved into the western slope of Masada",
+      "note": "Hold tens of thousands of cubic meters of desert rainwater.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Wadi",
+      "script": "ואדי",
+      "reading": "Wa-di",
+      "meaning": "Dry desert river valley filled with rushing water during seasonal rains",
+      "note": "Dammed by Masada’s engineers to fill the reservoir water channels.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Mosaik geometris",
+      "script": "פסיפס",
+      "reading": "Mo-sa-ik",
+      "meaning": "Floor pattern made of small colored stones in an ancient palace room",
+      "note": "Still preserved on the upper terrace of Masada’s Northern Palace.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Gurun Yudea",
+      "script": "מדבר יהודה",
+      "reading": "Gu-run Yu-de-a",
+      "meaning": "Rocky hilly desert area stretching down to the Dead Sea",
+      "note": "Forms the natural landscape surrounding the Masada plateau.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Shekel baru",
+      "script": "שקל חדש",
+      "reading": "She-kel",
+      "meaning": "Israel’s official currency with ISO code ILS",
+      "note": "Recorded in the UNdata statistical profile.",
+      "chapter": "tempat",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Toda raba",
+      "script": "תודה רבה",
+      "reading": "To-da ra-ba",
+      "meaning": "Hebrew expression of many thanks",
+      "note": "Its short form is Toda.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shalom",
+      "script": "שלום",
+      "reading": "Sha-lom",
+      "meaning": "Peace greeting used for both hello and goodbye",
+      "note": "Its root is related to the Arabic word salam.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Slikha",
+      "script": "סליחה",
+      "reading": "Sli-kha",
+      "meaning": "Hebrew polite word for excuse me or sorry",
+      "note": "Useful before asking for directions or cable car schedules.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Lehitra'ot",
+      "script": "להתראות",
+      "reading": "Le-hit-ra-ot",
+      "meaning": "Farewell expression meaning until we meet again",
+      "note": "Commonly used when leaving a museum or market.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "ISR.listen.01",
+        "script": "תודה רבה",
+        "reading": "Toda raba",
+        "meaning": "Thank you very much",
+        "lang": "he",
+        "prompt": "Which expression means “Thank you very much” (Expressing thanks after a guide answers a question or points the way)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "תודה רבה",
+            "reading": "Toda raba"
+          },
+          {
+            "id": "b",
+            "text": "שלום",
+            "reading": "Shalom"
+          },
+          {
+            "id": "c",
+            "text": "בוקר טוב",
+            "reading": "Boker tov"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Toda raba” means “Thank you very much” and is used when expressing thanks after a guide answers a question or points the way.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ISR.listen.02",
+        "script": "שלום",
+        "reading": "Shalom",
+        "meaning": "Hello or a greeting of peace",
+        "lang": "he",
+        "prompt": "Which expression means “Hello or a greeting of peace” (Greeting or saying goodbye politely at any time)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "בוקר טוב",
+            "reading": "Boker tov"
+          },
+          {
+            "id": "c",
+            "text": "סליחה",
+            "reading": "Slikha"
+          },
+          {
+            "id": "a",
+            "text": "שלום",
+            "reading": "Shalom"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shalom” means “Hello or a greeting of peace” and is used when greeting or saying goodbye politely at any time.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ISR.listen.03",
+        "script": "בוקר טוב",
+        "reading": "Boker tov",
+        "meaning": "Good morning",
+        "lang": "he",
+        "prompt": "Which expression means “Good morning” (Greeting national park staff or residents in the morning)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "איפה המוזיאון?",
+            "reading": "Eifo ha-muzeon?"
+          },
+          {
+            "id": "a",
+            "text": "בוקר טוב",
+            "reading": "Boker tov"
+          },
+          {
+            "id": "b",
+            "text": "סליחה",
+            "reading": "Slikha"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Boker tov” means “Good morning” and is used when greeting national park staff or residents in the morning.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ISR.listen.04",
+        "script": "סליחה",
+        "reading": "Slikha",
+        "meaning": "Excuse me or sorry",
+        "lang": "he",
+        "prompt": "Which expression means “Excuse me or sorry” (Getting attention before asking for directions or apologizing)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "סליחה",
+            "reading": "Slikha"
+          },
+          {
+            "id": "b",
+            "text": "איפה המוזיאון?",
+            "reading": "Eifo ha-muzeon?"
+          },
+          {
+            "id": "c",
+            "text": "כמה זה עולה?",
+            "reading": "Kama ze ole?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Slikha” means “Excuse me or sorry” and is used when getting attention before asking for directions or apologizing.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "ISR.listen.05",
+        "script": "איפה המוזיאון?",
+        "reading": "Eifo ha-muzeon?",
+        "meaning": "Where is the museum?",
+        "lang": "he",
+        "prompt": "Which expression means “Where is the museum?” (Asking where the museum, cable car station, or exit is located)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "כמה זה עולה?",
+            "reading": "Kama ze ole?"
+          },
+          {
+            "id": "c",
+            "text": "בבקשה תעזרו לי!",
+            "reading": "Bevakasha ta'azru li!"
+          },
+          {
+            "id": "a",
+            "text": "איפה המוזיאון?",
+            "reading": "Eifo ha-muzeon?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Eifo ha-muzeon?” means “Where is the museum?” and is used when asking where the museum, cable car station, or exit is located.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "ISR.listen.06",
+        "script": "כמה זה עולה?",
+        "reading": "Kama ze ole?",
+        "meaning": "How much is this?",
+        "lang": "he",
+        "prompt": "Which expression means “How much is this?” (Asking the price of tickets, drinking water, or goods at the market)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "להתראות",
+            "reading": "Lehitra'ot"
+          },
+          {
+            "id": "a",
+            "text": "כמה זה עולה?",
+            "reading": "Kama ze ole?"
+          },
+          {
+            "id": "b",
+            "text": "בבקשה תעזרו לי!",
+            "reading": "Bevakasha ta'azru li!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Kama ze ole?” means “How much is this?” and is used when asking the price of tickets, drinking water, or goods at the market.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "ISR.build.01",
+        "meaning": "Excuse me, where is the museum?",
+        "speakText": "סליחה, איפה המוזיאון?",
+        "speakLang": "he-IL",
+        "answerOrder": [
+          "סליחה,",
+          "איפה",
+          "המוזיאון?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "המוזיאון?",
+            "gloss": "museum?"
+          },
+          {
+            "id": "t2",
+            "text": "סליחה,",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "איפה",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "ISR.build.02",
+        "meaning": "How much is this?",
+        "speakText": "כמה זה עולה?",
+        "speakLang": "he-IL",
+        "answerOrder": [
+          "כמה",
+          "זה",
+          "עולה?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "עולה?",
+            "gloss": "does it cost?"
+          },
+          {
+            "id": "t2",
+            "text": "כמה",
+            "gloss": "how much"
+          },
+          {
+            "id": "t3",
+            "text": "זה",
+            "gloss": "this"
+          }
+        ]
+      },
+      {
+        "id": "ISR.build.03",
+        "meaning": "Thank you very much, goodbye",
+        "speakText": "תודה רבה, להתראות",
+        "speakLang": "he-IL",
+        "answerOrder": [
+          "תודה",
+          "רבה,",
+          "להתראות"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "להתראות",
+            "gloss": "goodbye"
+          },
+          {
+            "id": "t2",
+            "text": "תודה",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t3",
+            "text": "רבה,",
+            "gloss": "very much,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "ISR.dlg.01",
+        "setting": "Masada National Park Visitor Center",
+        "npcName": "Masada National Park Ranger",
+        "lead": "Greet the national park ranger in the morning and ask for the location of the Masada archaeological museum.",
+        "turns": [
+          {
+            "npcLine": "Boker tov! Shalom! Welcome to the Masada plateau overlooking the Dead Sea.",
+            "hint": "Return the morning greeting in Hebrew.",
+            "choices": [
+              {
+                "label": "“Boker tov! Shalom! I have prepared drinking water and a hat for the desert trail.”",
+                "correct": true,
+                "npcReply": "Perfect preparation! At the summit you can see the three terraces of the Northern Palace and ancient stone cisterns."
+              },
+              {
+                "label": "Walking off the fenced trail toward the cliff edge without drinking water.",
+                "correct": false,
+                "npcReply": "Stay on officially marked trails and stay hydrated in the desert climate."
+              }
+            ]
+          },
+          {
+            "npcLine": "In the lower building there is a museum with original finds from the Masada excavations.",
+            "hint": "Ask for the museum's location in Hebrew.",
+            "choices": [
+              {
+                "label": "“Slikha, eifo ha-muzeon?”",
+                "correct": true,
+                "npcReply": "To the right of the cable car entrance, straight past the map board."
+              },
+              {
+                "label": "“Kama ze ole?”",
+                "correct": false,
+                "npcReply": "Use “Eifo ha-muzeon?” to ask for directions to the museum."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy exploring the history of Masada's water engineering!",
+            "hint": "Say thank you very much and goodbye.",
+            "choices": [
+              {
+                "label": "“Toda raba! Lehitra'ot!”",
+                "correct": true,
+                "npcReply": "Bevakasha! Lehitra'ot!"
+              },
+              {
+                "label": "“Bevakasha ta'azru li!”",
+                "correct": false,
+                "npcReply": "Say “Toda raba” and “Lehitra'ot” when thanking and saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ISR.dlg.02",
+        "setting": "Map Book & Drinking Water Kiosk at the Lower Station",
+        "npcName": "Masada Kiosk Attendant",
+        "lead": "Ask for the price of the Masada architecture guidebook in Hebrew.",
+        "turns": [
+          {
+            "npcLine": "Shalom! There is a map of Masada's system of twelve water reservoirs and a picture book.",
+            "hint": "Greet back and ask for the price.",
+            "choices": [
+              {
+                "label": "“Shalom! Slikha, kama ze ole?”",
+                "correct": true,
+                "npcReply": "Forty new Israeli shekels for the complete guidebook."
+              },
+              {
+                "label": "“Eifo ha-muzeon?”",
+                "correct": false,
+                "npcReply": "Use “Kama ze ole?” to ask the price of an item."
+              }
+            ]
+          },
+          {
+            "npcLine": "Here is the guidebook along with a map of the safe route to the North Palace.",
+            "hint": "Say thank you very much in Hebrew.",
+            "choices": [
+              {
+                "label": "“Toda raba!”",
+                "correct": true,
+                "npcReply": "Bevakasha! Don't forget to check the return schedule before the afternoon."
+              },
+              {
+                "label": "“Slikha.”",
+                "correct": false,
+                "npcReply": "Use “Toda raba” to say thank you very much."
+              }
+            ]
+          },
+          {
+            "npcLine": "Sampai bertemu lagi!",
+            "hint": "Return the farewell greeting.",
+            "choices": [
+              {
+                "label": "“Lehitra'ot! Shalom!”",
+                "correct": true,
+                "npcReply": "Shalom!"
+              },
+              {
+                "label": "“Boker tov!”",
+                "correct": false,
+                "npcReply": "Say “Lehitra'ot” or “Shalom” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Northern Palace Terraces",
+        "Upper Mosaic Floor",
+        "Western Slope Stone Cistern",
+        "Masada Storeroom Row"
+      ],
+      "steps": [
+        {
+          "id": "ISR.route.01",
+          "prompt": "Station 1 · Beside which famous body of water does the Masada Fortress plateau face?",
+          "choices": [
+            {
+              "label": "The Dead Sea in the Judean Desert.",
+              "correct": true,
+              "reply": "Correct! The Masada plateau rises more than 400 meters above the Dead Sea."
+            },
+            {
+              "label": "The Caspian Sea.",
+              "correct": false,
+              "reply": "Masada Fortress faces the Dead Sea."
+            }
+          ]
+        },
+        {
+          "id": "ISR.route.02",
+          "prompt": "Station 2 · How did the Masada complex meet its water needs in the middle of a desert environment?",
+          "choices": [
+            {
+              "label": "Channeling wadi rainwater floods into twelve large cisterns carved into the rock.",
+              "correct": true,
+              "reply": "Correct! This ancient hydrological engineering could hold tens of thousands of cubic meters of water."
+            },
+            {
+              "label": "Taking salt water directly from the Dead Sea without treatment.",
+              "correct": false,
+              "reply": "Masada collected seasonal rainwater through channels into twelve stone cisterns."
+            }
+          ]
+        },
+        {
+          "id": "ISR.route.03",
+          "prompt": "Station 3 · How many levels of stone terraces support the Northern Palace on the cliff side of Masada?",
+          "choices": [
+            {
+              "label": "Three stepped stone terraces.",
+              "correct": true,
+              "reply": "Correct! Its upper terrace still preserves a geometric mosaic floor."
+            },
+            {
+              "label": "A single wooden tower.",
+              "correct": false,
+              "reply": "The Northern Palace stands on three stone terraces on the cliff slope."
+            }
+          ]
+        },
+        {
+          "id": "ISR.route.04",
+          "prompt": "Station 4 · Which Hebrew phrase means 'thank you very much'?",
+          "choices": [
+            {
+              "label": "“Toda raba” (תודה רבה).",
+              "correct": true,
+              "reply": "Perfect! The Masada expedition is complete."
+            },
+            {
+              "label": "“Eifo ha-muzeon?”",
+              "correct": false,
+              "reply": "Use “Toda raba” to say thank you very much."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "מצדה",
+      "title": "Israel",
+      "city": "Masada & Yerusalem",
+      "badge": "Israel · Masada"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "ISR.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ISR-he-01"
+      },
+      {
+        "itemId": "ISR.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ISR-he-02"
+      },
+      {
+        "itemId": "ISR.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ISR-he-03"
+      },
+      {
+        "itemId": "ISR.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ISR-he-04"
+      },
+      {
+        "itemId": "ISR.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ISR-he-05"
+      },
+      {
+        "itemId": "ISR.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ISR-he-06"
+      },
+      {
+        "itemId": "ISR.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "ISR-he-07"
+      },
+      {
+        "itemId": "ISR.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "ISR-he-08"
+      },
+      {
+        "itemId": "ISR.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "ISR-he-01"
+      },
+      {
+        "itemId": "ISR.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "ISR-he-02"
+      },
+      {
+        "itemId": "ISR.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Masada"
+      },
+      {
+        "itemId": "ISR.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Istana Utara"
+      },
+      {
+        "itemId": "ISR.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Laut Mati"
+      },
+      {
+        "itemId": "ISR.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Waduk batu"
+      },
+      {
+        "itemId": "ISR.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Wadi"
+      },
+      {
+        "itemId": "ISR.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Mosaik geometris"
+      },
+      {
+        "itemId": "ISR.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Gurun Yudea"
+      },
+      {
+        "itemId": "ISR.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Shekel baru"
+      },
+      {
+        "itemId": "ISR.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Toda raba"
+      },
+      {
+        "itemId": "ISR.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shalom"
+      },
+      {
+        "itemId": "ISR.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Slikha"
+      },
+      {
+        "itemId": "ISR.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Lehitra'ot"
+      }
+    ]
+  }
+}

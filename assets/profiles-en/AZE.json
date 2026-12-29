@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "AZE",
+  "summary": "In the Walled City of Baku (Icherisheher), the Qız Qalası Tower and the Palace of the Shirvanshahs preserve traces of the Caspian Sea shore. Discover the art of Azerbaijani carpet weaving and the warm greeting Salam.",
+  "identity": {
+    "capital": {
+      "value": "Baku",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Azerbaijani manat",
+      "code": "AZN",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Azerbaijani language",
+        "code": "az",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 47.210994,
+      "lat": 40.402387,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Walled City of Baku",
+    "coordinates": [
+      49.8333333,
+      40.3666667
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/958/maps",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Baku",
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56",
+      "sourceQuote": "Azerbaijan capital city: Baku."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Azerbaijan (Azerbaijani)",
+      "sourceId": "s4",
+      "sourceName": "Azerbaijan Tourism Board",
+      "sourceUrl": "https://azerbaijan.travel/useful-vocabulary",
+      "sourceQuote": "Azerbaijani is the official state language of Azerbaijan."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Azerbaijani manat (AZN)",
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56",
+      "sourceQuote": "Currency: Azerbaijan Manat (AZN)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Walled City of Baku, Palace of the Shirvanshahs, and Qız Qalası Tower, UNESCO 2000",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/958/",
+      "sourceQuote": "Walled City of Baku with the Shirvanshah's Palace and Maiden Tower inscribed in 2000."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "10.24 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/az",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 10,243,620 total population for Azerbaijan."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "82,650 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/az",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 82,650 sq. km land area for Azerbaijan."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Towers and palaces in the walled city",
+      "body": "On the western shore of the Caspian Sea, the Walled Old City of Baku—known to locals as Icherisheher—forms the historic core of Azerbaijan's capital, layered with Zoroastrian, Sasanian, Arab, Persian, Shirvani, and Ottoman cultures. Sand-colored limestone walls enclose a network of narrow alleys, former caravanserais, and old mosques.\n\nOne of its most iconic landmarks is the Qız Qalası (Maiden Tower), nearly thirty meters tall, with thick cylindrical walls marked by circular grooves. UNESCO notes that the tower structure visible today dates from the 12th century, standing on the foundations of a much older building from the 7th to 6th centuries BC.\n\nWalking uphill through stone alleys toward the upper part of the walled city brings visitors to the 15th-century Palace of the Shirvanshahs—the residential complex of the Shirvan rulers, complete with the Divankhana pavilion hall, stone-arched courtyards, and domed tombs.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/958/",
+      "sourceQuote": "Icherisheher preserves the 12th-century Maiden Tower built atop earlier foundations and the 15th-century Shirvanshah's Palace."
+    },
+    {
+      "id": "budaya",
+      "title": "Distinguishing knots and interlacing threads",
+      "body": "The art of carpet weaving has been an integral part of Azerbaijani family life for centuries and was recognized by UNESCO as Intangible Cultural Heritage in 2010. In Baku, a dedicated museum shaped like a giant rolled carpet on the shore of the Caspian Sea displays a range of regional motif schools—such as Guba, Shirvan, Baku, Ganja, and Karabakh.\n\nVisitors can distinguish the two main weaving techniques by observing the surface texture. On soft-pile carpets (xovlu), weavers tie thousands of knots of naturally dyed wool thread one by one around vertical warp threads and then trim them even. By contrast, on flat-woven, pileless carpets (xovsuz, such as kilim and sumakh), geometric patterns are built by tightly interlacing colorful weft threads.\n\nEach motif—flowers, buta (curved teardrop shapes), and birds—symbolizes prayers for fertility, protection of the home, and harmony with the nature of the Caucasus.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
+      "sourceUrl": "https://ich.unesco.org/en/RL/traditional-art-of-azerbaijani-carpet-weaving-in-the-republic-of-azerbaijan-00389",
+      "sourceQuote": "Azerbaijani carpet weaving includes both knotted pile carpets and flat-woven varieties using regional motifs passed across generations."
+    },
+    {
+      "id": "frasa",
+      "title": "Greeting at the start of a conversation",
+      "body": "Azerbaijani belongs to the Southwestern Turkic language group and is written in a modern Latin alphabet that is easy for Indonesian speakers to read. The official vocabulary guide from the Azerbaijan Tourism Board places “Salam” as a versatile, warm first greeting for opening a conversation with museum guards, carpet weavers, or hosts.\n\nIn the morning in the alleys of Icherisheher, you can also greet with “Sabahınız xeyir” (good morning). After being helped to find the gate of the Palace of the Shirvanshahs or served black tea in a slender pear-shaped glass (armudu), say thank you with “Çox sağ olun” (thank you very much) or “Təşəkkür edirəm”.\n\nWhen asking for directions or the price of a small carpet craft at the bazaar, open with “Bağışlayın” (excuse me/sorry) and then continue with “Bu neçəyədir?” (how much is this?). Greetings in Azerbaijani are always met with genuine warmth.",
+      "sourceId": "s4",
+      "sourceName": "Azerbaijan Tourism Board",
+      "sourceUrl": "https://azerbaijan.travel/useful-vocabulary",
+      "sourceQuote": "Salam means Hello in Azerbaijani, used politely to open conversations across Baku and regional towns.",
+      "phrase": {
+        "script": "Salam",
+        "reading": "Salam",
+        "meaning": "Hello",
+        "useWhen": "Opening a friendly conversation with a museum guard or resident in Baku.",
+        "lang": "az",
+        "readingLang": "az-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/AZE/baku-tower.webp",
+      "author": "farizabasov",
+      "license": "CC BY-SA 3.0",
+      "caption": "Qız Qalası Tower, Baku",
+      "alt": "The round stone walls of the Qız Qalası Tower seen from below and lit by warm light",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maiden_Tower_(Baku,Azerbaijan).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Derivative file converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/AZE/baku-palace.webp",
+      "author": "Frokor",
+      "license": "CC BY-SA 3.0",
+      "caption": "Palace of the Shirvanshahs complex",
+      "alt": "A footpath in front of the stone palace complex with arches, domes, and a tower beside the garden",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_the_Shirvanshahs_-_outside.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 612,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/AZE/baku-carpets.webp",
+      "author": "Interfase",
+      "license": "CC BY-SA 4.0",
+      "caption": "Carpets in the museum collection in Baku",
+      "alt": "Earth-toned and red carpets with repeating motifs displayed at an angle in a museum room",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Azerbaijani_carpets_in_Museum_of_Azerbaijani_carpet.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 1800,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/AZE/baku-rooftops.webp",
+      "author": "Самый древний",
+      "license": "Domain publik",
+      "caption": "Rooftops of Baku's Old City from the Qız Qalası Tower, 2009",
+      "alt": "Stone rooftops of the Old City seen below; taller buildings and a tower appear in the distance",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_city_baku_azerbaijan7.jpg",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "GEO",
+      "sourceId": "sun"
+    },
+    {
+      "id": "ARM",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UN World Statistics Pocketbook 2025 — Azerbaijan",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Walled City of Baku with the Shirvanshah's Palace and Maiden Tower",
+      "url": "https://whc.unesco.org/en/list/958/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional Art of Azerbaijani Carpet Weaving",
+      "url": "https://ich.unesco.org/en/RL/traditional-art-of-azerbaijani-carpet-weaving-in-the-republic-of-azerbaijan-00389",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Azerbaijan Tourism Board — Useful Vocabulary",
+      "url": "https://azerbaijan.travel/useful-vocabulary",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Azerbaijani Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Azerbaijani_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Azerbaijan",
+      "url": "https://data.un.org/legacy/en/iso/az.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/az",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

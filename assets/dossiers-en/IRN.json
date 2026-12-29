@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "IRN",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Michigan State University Libraries — Basic Persian",
+      "url": "https://openbooks.lib.msu.edu/persian/open/download?type=pdf#page=56",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Persepolis",
+      "url": "https://whc.unesco.org/en/list/114",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Nowruz and Haft-Sin",
+      "url": "https://ich.unesco.org/doc/src/30758.pdf#page=6",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Persian Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Persian_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UN World Statistics Pocketbook 2025",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=143",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNESCO Country Information — Iran",
+      "url": "https://media.unesco.org/sites/default/files/webform/r2e002/1682115803c420149d27837b1a5aebdb50cdcc67.pdf#page=12",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "IRN-fa-01",
+      "script": "سلام",
+      "reading": "Salam",
+      "meaning": "Hello",
+      "useWhen": "Opening a polite conversation at any time in Iran.",
+      "lang": "fa",
+      "readingLang": "fa-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "سلام (Salam) = Hello."
+    },
+    {
+      "id": "IRN-fa-02",
+      "script": "صبح بخیر",
+      "reading": "Sobh bekheyr",
+      "meaning": "Good morning",
+      "useWhen": "Greeting a guide or museum staff in the morning.",
+      "lang": "fa",
+      "readingLang": "fa-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "صبح بخیر (Sobh bekheyr) = Good morning."
+    },
+    {
+      "id": "IRN-fa-03",
+      "script": "ممنون",
+      "reading": "Mamnun",
+      "meaning": "Thank you",
+      "useWhen": "Thanking someone after being helped or served warm black tea.",
+      "lang": "fa",
+      "readingLang": "fa-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "ممنون (Mamnun) = Thank you."
+    },
+    {
+      "id": "IRN-fa-04",
+      "script": "ببخشید",
+      "reading": "Bebakhshid",
+      "meaning": "Excuse me or sorry",
+      "useWhen": "Getting attention before asking for directions or apologizing.",
+      "lang": "fa",
+      "readingLang": "fa-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "ببخشید (Bebakhshid) = Excuse me / Sorry."
+    },
+    {
+      "id": "IRN-fa-05",
+      "script": "موزه کجاست؟",
+      "reading": "Muzeh kojast?",
+      "meaning": "Where is the museum?",
+      "useWhen": "Asking the location of a museum, site gate, or station.",
+      "lang": "fa",
+      "readingLang": "fa-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "کجاست؟ (Kojast?) = Where is it?"
+    },
+    {
+      "id": "IRN-fa-06",
+      "script": "این چند است؟",
+      "reading": "In chand ast?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of spices, crafts, or drinks at the bazaar.",
+      "lang": "fa",
+      "readingLang": "fa-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "این چند است؟ (In chand ast?) = How much is this?"
+    },
+    {
+      "id": "IRN-fa-07",
+      "script": "لطفاً کمک کنید!",
+      "reading": "Lotfan komak konid!",
+      "meaning": "Please help me!",
+      "useWhen": "Politely asking for help in an emergency.",
+      "lang": "fa",
+      "readingLang": "fa-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "لطفاً کمک کنید (Lotfan komak konid) = Please help."
+    },
+    {
+      "id": "IRN-fa-08",
+      "script": "خداحافظ",
+      "reading": "Khodahafez",
+      "meaning": "Goodbye",
+      "useWhen": "Politely saying goodbye to a host or guide.",
+      "lang": "fa",
+      "readingLang": "fa-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "خداحافظ (Khodahafez) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "IRN-etq-01",
+      "situation": "Understanding taarof etiquette during transactions or when hosted",
+      "do": "Be humble: if a seller refuses payment once out of taarof politeness, politely offer payment again.",
+      "dont": "Leaving immediately without paying when the seller politely says “ghabel nadare” (no need to bother).",
+      "category": "uang-tawar",
+      "sourceId": "d4",
+      "sourceQuote": "Taarof is Persian ceremonial politeness; politely insist on paying when a vendor initially refuses out of courtesy."
+    },
+    {
+      "id": "IRN-etq-02",
+      "situation": "Visiting an Iranian family’s home",
+      "do": "Take off your shoes at the entrance, bring fruit or a small sweet, and enjoy warm black tea (chai) poured fresh.",
+      "dont": "Refusing offers repeatedly until the host feels unappreciated.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Remove shoes at the entrance and warmly accept Persian tea and sweets."
+    },
+    {
+      "id": "IRN-etq-03",
+      "situation": "Greeting and behaving in public spaces",
+      "do": "Open with “Salam” accompanied by a smile and a nod; wait for the opposite sex to extend a hand first.",
+      "dont": "Using a thumbs-up as a sign of praise because it is traditionally considered inappropriate.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Greet with Salam and be mindful of respectful personal space."
+    },
+    {
+      "id": "IRN-etq-04",
+      "situation": "Visiting Persepolis and historic mosques",
+      "do": "Wear modest clothing that covers the body and keep a safe distance so as not to touch ancient relief carvings.",
+      "dont": "Leaning on or scratching stone columns and the Apadana stairway reliefs.",
+      "category": "pakaian",
+      "sourceId": "d2",
+      "sourceQuote": "Dress modestly and refrain from touching ancient carved stone reliefs at Persepolis."
+    },
+    {
+      "id": "IRN-etq-05",
+      "situation": "Sharing a meal at the family dining table",
+      "do": "Wait for the eldest person or the host to start eating, and thank the host.",
+      "dont": "Starting to eat before the host invites you with “Befarmaid”.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Wait for the host to invite guests to begin eating with Befarmaid."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Persepolis",
+      "script": "تخت جمشید",
+      "reading": "Per-se-po-lis",
+      "meaning": "The ceremonial capital of the Achaemenid Empire, founded by Darius I",
+      "note": "Called Takht-e Jamshid in Persian; a World Heritage Site since 1979.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Apadana",
+      "script": "آپادانا",
+      "reading": "A-pa-da-na",
+      "meaning": "The colossal high-columned reception hall at Persepolis",
+      "note": "Its eastern stairway is filled with reliefs of delegations from 23 regions.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Akhemeniyah",
+      "script": "هخامنشیان",
+      "reading": "A-khe-me-ni-yah",
+      "meaning": "Ancient Persian imperial dynasty from the 6th to 4th century BC",
+      "note": "Led by, among others, Cyrus the Great, Darius I, and Xerxes I.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Nowruz",
+      "script": "نوروز",
+      "reading": "Now-ruz",
+      "meaning": "Persian spring New Year celebration at the March equinox",
+      "note": "Meaning 'new day'; UNESCO Intangible Cultural Heritage.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Haft-sin",
+      "script": "هفت‌سین",
+      "reading": "Haft-sin",
+      "meaning": "Arrangement of seven symbolic elements beginning with the letter sin during Nowruz",
+      "note": "Includes sabzeh, samanu, sib, sir, senjed, somaq, and serkeh.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Sabzeh",
+      "script": "سبزه",
+      "reading": "Sab-zeh",
+      "meaning": "Green wheat or lentil sprouts on the haft-sin table",
+      "note": "Symbolizing rebirth and the freshness of spring.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Taarof",
+      "script": "تعارف",
+      "reading": "Ta-a-rof",
+      "meaning": "A system of politeness and social humility characteristic of Iranian culture",
+      "note": "Seen when a host or seller humbles themselves politely.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Rial Iran",
+      "script": "ریال ایران",
+      "reading": "Ri-al",
+      "meaning": "Iran’s official currency, code IRR (in daily use often called toman)",
+      "note": "Recorded in the UN World Statistics Pocketbook 2025.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Farsi",
+      "script": "فارسی",
+      "reading": "Far-si",
+      "meaning": "Local name for the official Persian language in Iran",
+      "note": "Written from right to left in the Persian script.",
+      "chapter": "frasa",
+      "sourceId": "d6"
+    },
+    {
+      "term": "Salam",
+      "script": "سلام",
+      "reading": "Sa-lam",
+      "meaning": "A universal polite Persian greeting meaning hello",
+      "note": "Used in all situations and at all times.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Mamnun",
+      "script": "ممنون",
+      "reading": "Mam-nun",
+      "meaning": "A friendly and common expression of thanks in Iran",
+      "note": "Kheyli mamnun means thank you very much.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Khodahafez",
+      "script": "خداحافظ",
+      "reading": "Kho-da-ha-fez",
+      "meaning": "A polite farewell expression in Persian",
+      "note": "Means may God protect you.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "IRN.listen.01",
+        "script": "سلام",
+        "reading": "Salam",
+        "meaning": "Hello",
+        "lang": "fa",
+        "prompt": "Which expression is for “Hello” (Opening a polite conversation at any time in Iran)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "سلام",
+            "reading": "Salam"
+          },
+          {
+            "id": "b",
+            "text": "صبح بخیر",
+            "reading": "Sobh bekheyr"
+          },
+          {
+            "id": "c",
+            "text": "ممنون",
+            "reading": "Mamnun"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Salam” means “Hello” and is used when opening a polite conversation at any time in Iran.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IRN.listen.02",
+        "script": "صبح بخیر",
+        "reading": "Sobh bekheyr",
+        "meaning": "Good morning",
+        "lang": "fa",
+        "prompt": "Which expression is for “Good morning” (Greeting a guide or museum staff in the morning)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "ممنون",
+            "reading": "Mamnun"
+          },
+          {
+            "id": "c",
+            "text": "ببخشید",
+            "reading": "Bebakhshid"
+          },
+          {
+            "id": "a",
+            "text": "صبح بخیر",
+            "reading": "Sobh bekheyr"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Sobh bekheyr” means “Good morning” and is used when greeting a guide or museum staff in the morning.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IRN.listen.03",
+        "script": "ممنون",
+        "reading": "Mamnun",
+        "meaning": "Thank you",
+        "lang": "fa",
+        "prompt": "Which expression is for “Thank you” (Thanking someone after being helped or served warm black tea)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "موزه کجاست؟",
+            "reading": "Muzeh kojast?"
+          },
+          {
+            "id": "a",
+            "text": "ممنون",
+            "reading": "Mamnun"
+          },
+          {
+            "id": "b",
+            "text": "ببخشید",
+            "reading": "Bebakhshid"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Mamnun” means “Thank you” and is used when thanking someone after being helped or served warm black tea.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IRN.listen.04",
+        "script": "ببخشید",
+        "reading": "Bebakhshid",
+        "meaning": "Excuse me or sorry",
+        "lang": "fa",
+        "prompt": "Which expression is for “Excuse me or sorry” (Getting attention before asking for directions or apologizing)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ببخشید",
+            "reading": "Bebakhshid"
+          },
+          {
+            "id": "b",
+            "text": "موزه کجاست؟",
+            "reading": "Muzeh kojast?"
+          },
+          {
+            "id": "c",
+            "text": "این چند است؟",
+            "reading": "In chand ast?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Bebakhshid” means “Excuse me or sorry” and is used when getting attention before asking for directions or apologizing.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "IRN.listen.05",
+        "script": "موزه کجاست؟",
+        "reading": "Muzeh kojast?",
+        "meaning": "Where is the museum?",
+        "lang": "fa",
+        "prompt": "Which expression is for “Where is the museum?” (Asking the location of a museum, site gate, or station)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "این چند است؟",
+            "reading": "In chand ast?"
+          },
+          {
+            "id": "c",
+            "text": "لطفاً کمک کنید!",
+            "reading": "Lotfan komak konid!"
+          },
+          {
+            "id": "a",
+            "text": "موزه کجاست؟",
+            "reading": "Muzeh kojast?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Muzeh kojast?” means “Where is the museum?” and is used when asking the location of a museum, site gate, or station.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "IRN.listen.06",
+        "script": "این چند است؟",
+        "reading": "In chand ast?",
+        "meaning": "How much is this?",
+        "lang": "fa",
+        "prompt": "Which expression is for “How much is this?” (Asking the price of spices, crafts, or drinks at the bazaar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "خداحافظ",
+            "reading": "Khodahafez"
+          },
+          {
+            "id": "a",
+            "text": "این چند است؟",
+            "reading": "In chand ast?"
+          },
+          {
+            "id": "b",
+            "text": "لطفاً کمک کنید!",
+            "reading": "Lotfan komak konid!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “In chand ast?” means “How much is this?” and is used when asking the price of spices, crafts, or drinks at the bazaar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "IRN.build.01",
+        "meaning": "Excuse me, where is the museum?",
+        "speakText": "ببخشید، موزه کجاست؟",
+        "speakLang": "fa-IR",
+        "answerOrder": [
+          "ببخشید،",
+          "موزه",
+          "کجاست؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "کجاست؟",
+            "gloss": "where?"
+          },
+          {
+            "id": "t2",
+            "text": "ببخشید،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "موزه",
+            "gloss": "museum"
+          }
+        ]
+      },
+      {
+        "id": "IRN.build.02",
+        "meaning": "How much is this?",
+        "speakText": "این چند است؟",
+        "speakLang": "fa-IR",
+        "answerOrder": [
+          "این",
+          "چند",
+          "است؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "است؟",
+            "gloss": "is?"
+          },
+          {
+            "id": "t2",
+            "text": "این",
+            "gloss": "this"
+          },
+          {
+            "id": "t3",
+            "text": "چند",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "IRN.build.03",
+        "meaning": "Hello, thank you very much",
+        "speakText": "سلام، خیلی ممنون",
+        "speakLang": "fa-IR",
+        "answerOrder": [
+          "سلام،",
+          "خیلی",
+          "ممنون"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ممنون",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t2",
+            "text": "سلام،",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "خیلی",
+            "gloss": "much"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "IRN.dlg.01",
+        "setting": "East Stairway of the Apadana Hall, Persepolis",
+        "npcName": "Persepolis Archaeology Guide",
+        "lead": "Greet the guide at Persepolis and ask for directions to the site museum in Persian.",
+        "turns": [
+          {
+            "npcLine": "Salam! Brother bekheyr! Welcome to the stone terraces of Takht-e Jamshid.",
+            "hint": "Return the Persian greeting warmly.",
+            "choices": [
+              {
+                "label": "“Salam! Sobh bekheyr! This Apadana stairway relief is very detailed.”",
+                "correct": true,
+                "npcReply": "True, this relief depicts delegations from 23 regions during the time of Darius I."
+              },
+              {
+                "label": "Touching and leaning on the stone relief carvings.",
+                "correct": false,
+                "npcReply": "Please keep a safe distance so the 6th-century BC stone carvings do not wear away."
+              }
+            ]
+          },
+          {
+            "npcLine": "On the south side of the terrace there is a museum of the former Queen's Palace.",
+            "hint": "Ask the location of the museum in Persian.",
+            "choices": [
+              {
+                "label": "“Bebakhshid, muzeh kojast?”",
+                "correct": true,
+                "npcReply": "Walk straight past the southern columns toward that flat-roofed building."
+              },
+              {
+                "label": "“In chand ast?”",
+                "correct": false,
+                "npcReply": "Use “Muzeh kojast?” to ask the location of the museum."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy exploring the Persepolis museum!",
+            "hint": "Say thank you and take your leave politely.",
+            "choices": [
+              {
+                "label": "“Kheyli mamnun! Khodahafez!”",
+                "correct": true,
+                "npcReply": "Khodahafez!"
+              },
+              {
+                "label": "“Lotfan komak konid!”",
+                "correct": false,
+                "npcReply": "Use “Mamnun” and “Khodahafez” when thanking someone and saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "IRN.dlg.02",
+        "setting": "Nowruz Spice & Sweets Kiosk, Shiraz",
+        "npcName": "Shiraz Spice Seller",
+        "lead": "Recognize the haft-sin elements and respond appropriately to the seller’s taarof politeness.",
+        "turns": [
+          {
+            "npcLine": "Salam! As Nowruz approaches, we provide somaq and sweets for the haft-sin table.",
+            "hint": "Greet back and ask the price of somaq spice.",
+            "choices": [
+              {
+                "label": "“Salam! Bebakhshid, in chand ast?”",
+                "correct": true,
+                "npcReply": "Ah, ghabel nadare—for a guest from afar, no need to bother paying."
+              },
+              {
+                "label": "Taking the spice without asking the price.",
+                "correct": false,
+                "npcReply": "Greet with “Salam” then ask the price using “In chand ast?”."
+              }
+            ]
+          },
+          {
+            "npcLine": "The seller smiled kindly and refused the first payment as a polite taarof.",
+            "hint": "What is the appropriate response to taarof?",
+            "choices": [
+              {
+                "label": "Smile, say “Kheyli mamnun”, then still politely offer payment.",
+                "correct": true,
+                "npcReply": "All right, thank you! The price is eighty thousand toman."
+              },
+              {
+                "label": "Taking the spice home for free without paying.",
+                "correct": false,
+                "npcReply": "In taarof, the first refusal is politeness; offer your payment again."
+              }
+            ]
+          },
+          {
+            "npcLine": "May this year's Nowruz bring happiness!",
+            "hint": "Say thank you and take your leave.",
+            "choices": [
+              {
+                "label": "“Kheyli mamnun! Khodahafez!”",
+                "correct": true,
+                "npcReply": "Khodahafez!"
+              },
+              {
+                "label": "“Bebakhshid!”",
+                "correct": false,
+                "npcReply": "Close the conversation with “Mamnun” and “Khodahafez”."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Gate of All Nations",
+        "Apadana East Stairway",
+        "Persepolis Museum",
+        "Shiraz Haft-sin Table"
+      ],
+      "steps": [
+        {
+          "id": "IRN.route.01",
+          "prompt": "Post 1 · Which Achaemenid ruler began the construction of Persepolis in 518 BC?",
+          "choices": [
+            {
+              "label": "Darius I.",
+              "correct": true,
+              "reply": "Correct! It was then continued by Xerxes I and Artaxerxes I."
+            },
+            {
+              "label": "Emperor Shah Jahan.",
+              "correct": false,
+              "reply": "Persepolis began to be built by Darius I in 518 BC."
+            }
+          ]
+        },
+        {
+          "id": "IRN.route.02",
+          "prompt": "Post 2 · What is the literal meaning of the haft-sin table arrangement during Nowruz?",
+          "choices": [
+            {
+              "label": "Seven symbolic elements beginning with the letter sin in Persian.",
+              "correct": true,
+              "reply": "Correct! Such as sabzeh (green sprouts) and sir (garlic)."
+            },
+            {
+              "label": "Seven types of stringed musical instruments.",
+              "correct": false,
+              "reply": "Haft-sin means seven symbolic objects beginning with the letter sin."
+            }
+          ]
+        },
+        {
+          "id": "IRN.route.03",
+          "prompt": "Post 3 · When a seller in Shiraz says 'no need to pay' at the first offer (taarof), what should you do?",
+          "choices": [
+            {
+              "label": "Say thank you and still politely offer payment.",
+              "correct": true,
+              "reply": "Correct! That shows you understand Iranian taarof politeness."
+            },
+            {
+              "label": "Leaving immediately with the item without paying.",
+              "correct": false,
+              "reply": "Politely offer payment again."
+            }
+          ]
+        },
+        {
+          "id": "IRN.route.04",
+          "prompt": "Post 4 · Which first Persian greeting is suitable for opening a conversation anywhere?",
+          "choices": [
+            {
+              "label": "“Salam” (سلام).",
+              "correct": true,
+              "reply": "Perfect! The Persepolis expedition is complete for the Iran passport."
+            },
+            {
+              "label": "“Kojast?”",
+              "correct": false,
+              "reply": "Use “Salam” to greet."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "پرسپولیس",
+      "title": "Iran",
+      "city": "Persepolis & Teheran",
+      "badge": "Iran · Persepolis"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "IRN.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRN-fa-01"
+      },
+      {
+        "itemId": "IRN.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRN-fa-02"
+      },
+      {
+        "itemId": "IRN.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRN-fa-03"
+      },
+      {
+        "itemId": "IRN.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRN-fa-04"
+      },
+      {
+        "itemId": "IRN.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRN-fa-05"
+      },
+      {
+        "itemId": "IRN.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRN-fa-06"
+      },
+      {
+        "itemId": "IRN.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "IRN-fa-07"
+      },
+      {
+        "itemId": "IRN.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "IRN-fa-08"
+      },
+      {
+        "itemId": "IRN.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "IRN-fa-01"
+      },
+      {
+        "itemId": "IRN.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "IRN-fa-02"
+      },
+      {
+        "itemId": "IRN.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Persepolis"
+      },
+      {
+        "itemId": "IRN.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Apadana"
+      },
+      {
+        "itemId": "IRN.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Akhemeniyah"
+      },
+      {
+        "itemId": "IRN.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Nowruz"
+      },
+      {
+        "itemId": "IRN.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Haft-sin"
+      },
+      {
+        "itemId": "IRN.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Sabzeh"
+      },
+      {
+        "itemId": "IRN.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Taarof"
+      },
+      {
+        "itemId": "IRN.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Rial Iran"
+      },
+      {
+        "itemId": "IRN.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Farsi"
+      },
+      {
+        "itemId": "IRN.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Salam"
+      },
+      {
+        "itemId": "IRN.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Mamnun"
+      },
+      {
+        "itemId": "IRN.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Khodahafez"
+      }
+    ]
+  }
+}

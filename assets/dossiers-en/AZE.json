@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "AZE",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Azerbaijan Tourism Board — Useful Vocabulary",
+      "url": "https://azerbaijan.travel/useful-vocabulary",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Walled City of Baku",
+      "url": "https://whc.unesco.org/en/list/958/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO ICH — Traditional Art of Azerbaijani Carpet Weaving",
+      "url": "https://ich.unesco.org/en/RL/traditional-art-of-azerbaijani-carpet-weaving-in-the-republic-of-azerbaijan-00389",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Azerbaijani Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Azerbaijani_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UN World Statistics Pocketbook 2025",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=56",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Azerbaijan",
+      "url": "https://data.un.org/legacy/en/iso/az.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "AZE-az-01",
+      "script": "Salam",
+      "reading": "Salam",
+      "meaning": "Hello",
+      "useWhen": "Opening a friendly conversation with a museum guard or local in Baku.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Salam = Hello."
+    },
+    {
+      "id": "AZE-az-02",
+      "script": "Sabahınız xeyir",
+      "reading": "Sabahınız xeyir",
+      "meaning": "Good morning",
+      "useWhen": "Greeting a host or old-town guide in the morning.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Sabahınız xeyir = Good morning."
+    },
+    {
+      "id": "AZE-az-03",
+      "script": "Çox sağ olun",
+      "reading": "Chokh sagh olun",
+      "meaning": "Thank you very much",
+      "useWhen": "Expressing thanks after receiving help or armudu tea.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Çox sağ olun = Thank you very much."
+    },
+    {
+      "id": "AZE-az-04",
+      "script": "Bağışlayın",
+      "reading": "Baghıshlayın",
+      "meaning": "Excuse me or sorry",
+      "useWhen": "Getting attention before asking directions or apologizing.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Bağışlayın = Excuse me / Sorry."
+    },
+    {
+      "id": "AZE-az-05",
+      "script": "Muzey haradadır?",
+      "reading": "Muzey haradadır?",
+      "meaning": "Where is the museum?",
+      "useWhen": "Asking directions to the Carpet Museum, the tower, or the Shirvanshah Palace.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Haradadır? = Where is it?"
+    },
+    {
+      "id": "AZE-az-06",
+      "script": "Bu neçəyədir?",
+      "reading": "Bu necheyedir?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of woven crafts, spices, or souvenirs.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Bu neçəyədir? = How much is this?"
+    },
+    {
+      "id": "AZE-az-07",
+      "script": "Zəhmət olmasa, kömək edin!",
+      "reading": "Zehmet olmasa, kömek edin!",
+      "meaning": "Please help me!",
+      "useWhen": "Asking for help politely in an emergency.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Kömək edin! = Please help!"
+    },
+    {
+      "id": "AZE-az-08",
+      "script": "Sağ olun",
+      "reading": "Sagh olun",
+      "meaning": "Goodbye (polite)",
+      "useWhen": "Saying a warm farewell while wishing the other person good health.",
+      "lang": "az",
+      "readingLang": "az-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Sağ olun = Goodbye / Be well."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "AZE-etq-01",
+      "situation": "Enjoying the tea tradition (çay) in an armudu glass",
+      "do": "Accept an invitation to drink warm black tea with fruit jam or pakhlava sweets as a gesture of friendship.",
+      "dont": "Leaving hurriedly before tasting the tea offered by the host.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "Tea served in pear-shaped armudu glasses with preserves is the hallmark of Azerbaijani hospitality."
+    },
+    {
+      "id": "AZE-etq-02",
+      "situation": "Visiting an Azerbaijani family home",
+      "do": "Remove your shoes at the entrance and bring a box of pastries, flowers (an odd number), or small sweets.",
+      "dont": "Giving an even number of flowers because in Azerbaijan an even number is associated with mourning.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Remove shoes indoors and bring an odd number of flowers when invited to a home."
+    },
+    {
+      "id": "AZE-etq-03",
+      "situation": "Visiting mosques and historical sites in Icherisheher",
+      "do": "Wear modest clothing, keep quiet, and follow the rules without touching antique carpets in the museum.",
+      "dont": "Photographing the antique carpet collection using a flash that can fade natural dyes.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Avoid flash photography on historic dyed carpets and respect dress codes at mosques."
+    },
+    {
+      "id": "AZE-etq-04",
+      "situation": "Greeting elders",
+      "do": "Greet the oldest person first and use the respectful pronoun “Siz” in conversation.",
+      "dont": "Interrupting elders or greeting someone newly met casually.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "Address elders first and use polite Siz forms in Azerbaijani."
+    },
+    {
+      "id": "AZE-etq-05",
+      "situation": "Shopping for carpets or crafts in Baku's Old City",
+      "do": "Make sure modern carpet crafts have an official certificate if you intend to take them abroad.",
+      "dont": "Buying an antique carpet without an export certificate from the Ministry of Culture of Azerbaijan.",
+      "category": "uang-tawar",
+      "sourceId": "d3",
+      "sourceQuote": "Obtain official documentation from cultural authorities when purchasing carpets for export."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Icherisheher",
+      "script": "İçərişəhər",
+      "reading": "I-che-ri-she-her",
+      "meaning": "Baku's Walled Old City on the Caspian Sea, a UNESCO World Heritage site",
+      "note": "It houses the Qız Qalası Tower, the Shirvanshah Palace, and caravanserais.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Qız Qalası",
+      "script": "Qız Qalası",
+      "reading": "Qyz Qa-la-sy",
+      "meaning": "Iconic 12th-century cylindrical stone tower on the southern edge of Baku's Old City",
+      "note": "Known in English as Maiden Tower.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Istana Shirvanshah",
+      "script": "Şirvanşahlar sarayı",
+      "reading": "Shir-van-shah",
+      "meaning": "15th-century stone palace complex of the rulers of the Shirvan Dynasty",
+      "note": "Includes the Divankhana hall, stone courtyard, mosque, and mausoleum.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Xovlu",
+      "script": "Xovlu xalça",
+      "reading": "Khov-lu",
+      "meaning": "Azerbaijani carpet with a thick pile surface made using a knotting technique",
+      "note": "Each knot is tied by hand around the warp threads.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Xovsuz",
+      "script": "Xovsuz xalça",
+      "reading": "Khov-suz",
+      "meaning": "Flat-woven carpet without pile (such as kilim) made by interlacing threads",
+      "note": "Lightweight, with bold geometric patterns, and durable.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Buta",
+      "script": "Buta",
+      "reading": "Bu-ta",
+      "meaning": "Curved motif resembling a water drop or flame typical of Azerbaijan",
+      "note": "Often appears on carpets, kelaghayi silk fabrics, and even stone carvings.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Armudu",
+      "script": "Armudu stəkan",
+      "reading": "Ar-mu-du",
+      "meaning": "Slender pear-shaped glass for serving hot tea",
+      "note": "Its waisted shape keeps the lower part of the tea warm longer.",
+      "chapter": "budaya",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Karavanserai",
+      "script": "Karvansara",
+      "reading": "Ka-ra-van-se-rai",
+      "meaning": "Inn with a central courtyard where Silk Road merchants rested",
+      "note": "Several medieval buildings still stand in Icherisheher.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Manat",
+      "script": "Azərbaycan manatı",
+      "reading": "Ma-nat",
+      "meaning": "Official currency of the Republic of Azerbaijan with ISO code AZN",
+      "note": "Listed in the UN World Statistics Pocketbook 2025.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Salam",
+      "script": "Salam",
+      "reading": "Sa-lam",
+      "meaning": "A friendly, common greeting to open a conversation in Azerbaijan",
+      "note": "Easy to pronounce and immediately understood across the country.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Çox sağ olun",
+      "script": "Çox sağ olun",
+      "reading": "Chokh sagh o-lun",
+      "meaning": "Expression of many thanks in Azerbaijani",
+      "note": "Literally means may you always be healthy.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Bağışlayın",
+      "script": "Bağışlayın",
+      "reading": "Ba-ghysh-la-yyn",
+      "meaning": "Polite word for excuse me or sorry before asking",
+      "note": "Useful when greeting museum staff or asking for directions.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "AZE.listen.01",
+        "script": "Salam",
+        "reading": "Salam",
+        "meaning": "Hello",
+        "lang": "az",
+        "prompt": "Which expression means “Hello” (Opening a friendly conversation with a museum guard or local in Baku)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Salam",
+            "reading": "Salam"
+          },
+          {
+            "id": "b",
+            "text": "Sabahınız xeyir",
+            "reading": "Sabahınız xeyir"
+          },
+          {
+            "id": "c",
+            "text": "Çox sağ olun",
+            "reading": "Chokh sagh olun"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Salam” means “Hello” and is used when opening a friendly conversation with a museum guard or local in Baku.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AZE.listen.02",
+        "script": "Sabahınız xeyir",
+        "reading": "Sabahınız xeyir",
+        "meaning": "Good morning",
+        "lang": "az",
+        "prompt": "Which expression means “Good morning” (Greeting a host or old-town guide in the morning)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Çox sağ olun",
+            "reading": "Chokh sagh olun"
+          },
+          {
+            "id": "c",
+            "text": "Bağışlayın",
+            "reading": "Baghıshlayın"
+          },
+          {
+            "id": "a",
+            "text": "Sabahınız xeyir",
+            "reading": "Sabahınız xeyir"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Sabahınız xeyir” means “Good morning” and is used when greeting a host or old-town guide in the morning.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AZE.listen.03",
+        "script": "Çox sağ olun",
+        "reading": "Chokh sagh olun",
+        "meaning": "Thank you very much",
+        "lang": "az",
+        "prompt": "Which expression means “Thank you very much” (Expressing thanks after receiving help or armudu tea)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Muzey haradadır?",
+            "reading": "Muzey haradadır?"
+          },
+          {
+            "id": "a",
+            "text": "Çox sağ olun",
+            "reading": "Chokh sagh olun"
+          },
+          {
+            "id": "b",
+            "text": "Bağışlayın",
+            "reading": "Baghıshlayın"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Chokh sagh olun” means “Thank you very much” and is used when expressing thanks after receiving help or armudu tea.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AZE.listen.04",
+        "script": "Bağışlayın",
+        "reading": "Baghıshlayın",
+        "meaning": "Excuse me or sorry",
+        "lang": "az",
+        "prompt": "Which expression means “Excuse me or sorry” (Getting attention before asking directions or apologizing)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bağışlayın",
+            "reading": "Baghıshlayın"
+          },
+          {
+            "id": "b",
+            "text": "Muzey haradadır?",
+            "reading": "Muzey haradadır?"
+          },
+          {
+            "id": "c",
+            "text": "Bu neçəyədir?",
+            "reading": "Bu necheyedir?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Baghıshlayın” means “Excuse me or sorry” and is used when getting attention before asking directions or apologizing.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AZE.listen.05",
+        "script": "Muzey haradadır?",
+        "reading": "Muzey haradadır?",
+        "meaning": "Where is the museum?",
+        "lang": "az",
+        "prompt": "Which expression means “Where is the museum?” (Asking directions to the Carpet Museum, the tower, or the Shirvanshah Palace)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "Bu neçəyədir?",
+            "reading": "Bu necheyedir?"
+          },
+          {
+            "id": "c",
+            "text": "Zəhmət olmasa, kömək edin!",
+            "reading": "Zehmet olmasa, kömek edin!"
+          },
+          {
+            "id": "a",
+            "text": "Muzey haradadır?",
+            "reading": "Muzey haradadır?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Muzey haradadır?” means “Where is the museum?” and is used when asking directions to the Carpet Museum, the tower, or the Shirvanshah Palace.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "AZE.listen.06",
+        "script": "Bu neçəyədir?",
+        "reading": "Bu necheyedir?",
+        "meaning": "How much is this?",
+        "lang": "az",
+        "prompt": "Which expression means “How much is this?” (Asking the price of woven crafts, spices, or souvenirs)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "Sağ olun",
+            "reading": "Sagh olun"
+          },
+          {
+            "id": "a",
+            "text": "Bu neçəyədir?",
+            "reading": "Bu necheyedir?"
+          },
+          {
+            "id": "b",
+            "text": "Zəhmət olmasa, kömək edin!",
+            "reading": "Zehmet olmasa, kömek edin!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Bu necheyedir?” means “How much is this?” and is used when asking the price of woven crafts, spices, or souvenirs.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "AZE.build.01",
+        "meaning": "Excuse me, where is the museum?",
+        "speakText": "Bağışlayın, muzey haradadır?",
+        "speakLang": "az-AZ",
+        "answerOrder": [
+          "Bağışlayın,",
+          "muzey",
+          "haradadır?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "haradadır?",
+            "gloss": "where?"
+          },
+          {
+            "id": "t2",
+            "text": "Bağışlayın,",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "muzey",
+            "gloss": "museum"
+          }
+        ]
+      },
+      {
+        "id": "AZE.build.02",
+        "meaning": "Hello, how much is this?",
+        "speakText": "Salam, bu neçəyədir?",
+        "speakLang": "az-AZ",
+        "answerOrder": [
+          "Salam,",
+          "bu",
+          "neçəyədir?"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "neçəyədir?",
+            "gloss": "how much is it?"
+          },
+          {
+            "id": "t2",
+            "text": "Salam,",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "bu",
+            "gloss": "this"
+          }
+        ]
+      },
+      {
+        "id": "AZE.build.03",
+        "meaning": "Thank you very much",
+        "speakText": "Çox sağ olun",
+        "speakLang": "az-AZ",
+        "answerOrder": [
+          "Çox",
+          "sağ",
+          "olun"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "olun",
+            "gloss": "be (polite)"
+          },
+          {
+            "id": "t2",
+            "text": "Çox",
+            "gloss": "much"
+          },
+          {
+            "id": "t3",
+            "text": "sağ",
+            "gloss": "healthy"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "AZE.dlg.01",
+        "setting": "Courtyard of Qız Qalası Tower, Icherisheher, Baku",
+        "npcName": "Baku Old City Guide",
+        "lead": "Greet the guide in Baku and ask for the location of the Carpet Museum in Azerbaijani.",
+        "turns": [
+          {
+            "npcLine": "Salam! Sabahınız xeyir! Welcome to the Old Walled City of Baku.",
+            "hint": "Return the morning greeting warmly.",
+            "choices": [
+              {
+                "label": "“Salam! Sabahınız xeyir! The stone walls of the Qız Qalası Tower are very sturdy.”",
+                "correct": true,
+                "npcReply": "Çox sağ olun! This 12th-century tower stands on even older foundations."
+              },
+              {
+                "label": "Immediately jumping over the tower fence without greeting anyone.",
+                "correct": false,
+                "npcReply": "Greet with “Salam” and follow the safe path around the monument."
+              }
+            ]
+          },
+          {
+            "npcLine": "After the Shirvanshah Palace, don't miss the collection of knotted and flat-woven carpets on the beach.",
+            "hint": "Ask for directions to the museum in Azerbaijani.",
+            "choices": [
+              {
+                "label": "“Bağışlayın, muzey haradadır?”",
+                "correct": true,
+                "npcReply": "Exit the old city's southern gate and walk along the Caspian Sea boulevard."
+              },
+              {
+                "label": "“Bu neçəyədir?”",
+                "correct": false,
+                "npcReply": "Use “Muzey haradadır?” to ask for the museum's location."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy the collection of Azerbaijani weaving!",
+            "hint": "Say thank you very much and take leave politely.",
+            "choices": [
+              {
+                "label": "“Çox sağ olun! Sağ olun!”",
+                "correct": true,
+                "npcReply": "Xoş gəlmisiniz! See you again."
+              },
+              {
+                "label": "“Zəhmət olmasa, kömək edin!”",
+                "correct": false,
+                "npcReply": "Say “Çox sağ olun” and “Sağ olun” when thanking and taking leave."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AZE.dlg.02",
+        "setting": "Carpet Gallery & Armudu Tea Shop, Baku",
+        "npcName": "Shirvan Carpet Weaver",
+        "lead": "Distinguish knotted carpets from flat-woven ones and appreciate the armudu-glass tea service.",
+        "turns": [
+          {
+            "npcLine": "Salam! Let's sit for a moment, I pour hot black tea in an Armudu glass.",
+            "hint": "Warmly welcome Azerbaijani tea hospitality.",
+            "choices": [
+              {
+                "label": "“Salam! Çox sağ olun!” then enjoy warm tea with sweets.",
+                "correct": true,
+                "npcReply": "Please look at the difference between the xovlu pile carpet and the xovsuz flat weave beside you."
+              },
+              {
+                "label": "Immediately firing the camera flash at antique carpets while curtly refusing tea.",
+                "correct": false,
+                "npcReply": "Turn off the flash on historical carpets and accept tea politely."
+              }
+            ]
+          },
+          {
+            "npcLine": "This blind patterned flat woven tablecloth is made from natural dyed wool yarn.",
+            "hint": "Ask the price in Azerbaijani.",
+            "choices": [
+              {
+                "label": "“Bağışlayın, bu neçəyədir?”",
+                "correct": true,
+                "npcReply": "Forty-five Azerbaijani manat, including the official certificate."
+              },
+              {
+                "label": "“Muzey haradadır?”",
+                "correct": false,
+                "npcReply": "Use “Bu neçəyədir?” to ask the price of an item."
+              }
+            ]
+          },
+          {
+            "npcLine": "Thank you for supporting local weaving crafts!",
+            "hint": "Say thank you and take leave.",
+            "choices": [
+              {
+                "label": "“Çox sağ olun! Sağ olun!”",
+                "correct": true,
+                "npcReply": "Sağ olun!"
+              },
+              {
+                "label": "“Sabahınız xeyir!”",
+                "correct": false,
+                "npcReply": "Use “Çox sağ olun” and “Sağ olun” when taking leave."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Qız Qalası Tower",
+        "Shirvanshah Palace",
+        "Baku Carpet Museum",
+        "Armudu Tea Shop"
+      ],
+      "steps": [
+        {
+          "id": "AZE.route.01",
+          "prompt": "Checkpoint 1 · What two medieval monuments are the main landmarks of Baku's Walled City (Icherisheher)?",
+          "choices": [
+            {
+              "label": "Qız Qalası Tower (12th century) and Shirvanshah Palace (15th century).",
+              "correct": true,
+              "reply": "Correct! Both have been part of the UNESCO World Heritage Site since 2000."
+            },
+            {
+              "label": "Galle Fort and the Lighthouse.",
+              "correct": false,
+              "reply": "Icherisheher in Baku is known for the Qız Qalası Tower and the Shirvanshah Palace."
+            }
+          ]
+        },
+        {
+          "id": "AZE.route.02",
+          "prompt": "Checkpoint 2 · What is the technical difference between Azerbaijani pile carpets (xovlu) and flat carpets (xovsuz)?",
+          "choices": [
+            {
+              "label": "Xovlu uses knots around the warp threads, while xovsuz interlaces threads flatly.",
+              "correct": true,
+              "reply": "Correct! Both techniques are recognized by UNESCO as Intangible Cultural Heritage."
+            },
+            {
+              "label": "Both are printed using plastic glue.",
+              "correct": false,
+              "reply": "The difference lies in the knotting technique (pile) and thread interlacing (flat)."
+            }
+          ]
+        },
+        {
+          "id": "AZE.route.03",
+          "prompt": "Checkpoint 3 · What is distinctive about the armudu glass used to serve tea in Azerbaijan?",
+          "choices": [
+            {
+              "label": "Its slender pear shape keeps the tea warm longer.",
+              "correct": true,
+              "reply": "Correct! Armudu tea is a symbol of friendship in Azerbaijan."
+            },
+            {
+              "label": "A large stone bowl with a wooden lid.",
+              "correct": false,
+              "reply": "Armudu is a slender pear-shaped glass."
+            }
+          ]
+        },
+        {
+          "id": "AZE.route.04",
+          "prompt": "Checkpoint 4 · How do you say thank you very much in Azerbaijani?",
+          "choices": [
+            {
+              "label": "“Çox sağ olun”.",
+              "correct": true,
+              "reply": "Perfect! The Baku expedition is complete for the Azerbaijan passport."
+            },
+            {
+              "label": "“Haradadır?”",
+              "correct": false,
+              "reply": "Use “Çox sağ olun” to say thank you very much."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "BAKI",
+      "title": "Azerbaijan",
+      "city": "Baku",
+      "badge": "Azerbaijan · Baku"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "AZE.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AZE-az-01"
+      },
+      {
+        "itemId": "AZE.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AZE-az-02"
+      },
+      {
+        "itemId": "AZE.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AZE-az-03"
+      },
+      {
+        "itemId": "AZE.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AZE-az-04"
+      },
+      {
+        "itemId": "AZE.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AZE-az-05"
+      },
+      {
+        "itemId": "AZE.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AZE-az-06"
+      },
+      {
+        "itemId": "AZE.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "AZE-az-07"
+      },
+      {
+        "itemId": "AZE.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "AZE-az-08"
+      },
+      {
+        "itemId": "AZE.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AZE-az-01"
+      },
+      {
+        "itemId": "AZE.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AZE-az-02"
+      },
+      {
+        "itemId": "AZE.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Icherisheher"
+      },
+      {
+        "itemId": "AZE.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Qız Qalası"
+      },
+      {
+        "itemId": "AZE.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Istana Shirvanshah"
+      },
+      {
+        "itemId": "AZE.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Xovlu"
+      },
+      {
+        "itemId": "AZE.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Xovsuz"
+      },
+      {
+        "itemId": "AZE.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Buta"
+      },
+      {
+        "itemId": "AZE.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Armudu"
+      },
+      {
+        "itemId": "AZE.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Karavanserai"
+      },
+      {
+        "itemId": "AZE.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "tempat",
+        "refId": "Manat"
+      },
+      {
+        "itemId": "AZE.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Salam"
+      },
+      {
+        "itemId": "AZE.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Çox sağ olun"
+      },
+      {
+        "itemId": "AZE.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Bağışlayın"
+      }
+    ]
+  }
+}

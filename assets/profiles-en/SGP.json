@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "SGP",
+  "summary": "From the Bandstand pavilion at Singapore Botanic Gardens and the Marina Bay landscape, get to know Singapore, the garden city. Continue by exploring the tradition of communal dining at Maxwell Food Centre.",
+  "identity": {
+    "capital": {
+      "value": "Singapura",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Singapore Dollar",
+      "code": "SGD",
+      "sourceId": "s2"
+    },
+    "languages": [
+      {
+        "name": "Malay, Mandarin, Tamil, and English",
+        "code": "ms",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 103.816925,
+      "lat": 1.366587,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Singapore Botanic Gardens",
+    "coordinates": [
+      103.816111,
+      1.315278
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1483/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Singapore (city-state)",
+      "sourceId": "s1",
+      "sourceName": "Konstitusi Republik Singapura",
+      "sourceUrl": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-&ViewType=Within",
+      "sourceQuote": "Singapore is a sovereign island city-state in Southeast Asia."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official languages",
+      "value": "Malay, Mandarin, Tamil, and English",
+      "sourceId": "s1",
+      "sourceName": "Konstitusi Republik Singapura",
+      "sourceUrl": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-&ViewType=Within",
+      "sourceQuote": "Malay, Mandarin, Tamil and English shall be the 4 official languages in Singapore; Malay is the national language."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Singapore Dollar (SGD)",
+      "sourceId": "s2",
+      "sourceName": "Currency Act 1967 Singapore",
+      "sourceUrl": "https://sso.agc.gov.sg/Act/CA1967?ProvIds=pr11-",
+      "sourceQuote": "The unit of currency of Singapore shall be the Singapore dollar (SGD)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Singapore Botanic Gardens, inscribed by UNESCO in 2015",
+      "sourceId": "s3",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1483/",
+      "sourceQuote": "Singapore Botanic Gardens was inscribed as a UNESCO World Heritage Site in 2015."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "6.11 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sg",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 6,111,175 total population for Singapore."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "725 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sg",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 725 sq. km land area for Singapore."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Stop by the Bandstand and Marina Bay",
+      "body": "Amid the density of Singapore, Singapore Botanic Gardens preserves a historic green space founded in 1859. In the Tanglin section, the white octagonal pavilion known as the Bandstand has stood atop a grassy hill since 1930 and retains its original design. From there, a looping footpath descends toward Swan Lake and the tropical orchid garden.\n\nIn 2015, UNESCO inscribed Singapore Botanic Gardens as Singapore's first World Heritage Site and the only tropical botanic garden on the list. Its landscape records the region's history of botanical research, including the garden's role in developing rubber cultivation in Southeast Asia in the late 19th century.\n\nMoving to the southern coast, the Marina Bay area and the historic shophouses of Chinatown reveal another side of this city-state: a blend of modern bayfront architecture and heritage neighborhoods closely connected by the MRT network and shaded pedestrian paths.",
+      "sourceId": "s4",
+      "sourceName": "Singapore Botanic Gardens, NParks",
+      "sourceUrl": "https://sbg.nparks.gov.sg/attractions/heritage-trees-and-landscapes/",
+      "sourceQuote": "Built in 1930, the iconic octagonal Bandstand gazebo stands at the heart of the Singapore Botanic Gardens."
+    },
+    {
+      "id": "budaya",
+      "title": "Dining at a hawker centre",
+      "body": "Hawker centres are communal dining spaces that bring together people of Chinese, Malay, Indian, and Eurasian backgrounds under one open roof. At well-known spots such as Maxwell Food Centre near Chinatown, anyone is free to order Hainanese chicken rice, laksa, roti prata, or nasi lemak from different stalls, then sit and eat at the same long tables.\n\nThis tradition has its roots in 19th-century street hawkers, who in the mid-20th century were organized into permanent food centres with sanitation and clean water. Because of its strong cross-cultural social and culinary role, UNESCO inscribed Hawker Culture in Singapore on the Intangible Cultural Heritage list in 2020.\n\nThere is a distinctive habit that visitors can easily observe at hawker centres: after finishing a meal, every diner must return their tray and utensils to the tray return rack so the table stays clean for the next visitor.",
+      "sourceId": "s5",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
+      "sourceUrl": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568",
+      "sourceQuote": "Hawker centres serve as community dining rooms where people from diverse backgrounds gather and share meals."
+    },
+    {
+      "id": "frasa",
+      "title": "Saying thank you after ordering",
+      "body": "Singapore has four official languages—Malay, Mandarin, Tamil, and English—with Malay holding the status of national language under the Constitution. At food centres such as Maxwell Food Centre and at MRT stations, saying “Terima kasih” after receiving an order or assistance sounds familiar and warm to local ears.\n\nThe phrasebook from the National University of Singapore's Centre for Language Studies lists “Terima kasih” along with greetings such as “Selamat pagi”, “Apa khabar?”, and “Sama-sama” as basic phrases for everyday communication. When queuing at a food stall or asking staff for help, you will also often hear brief blends with English and local dialect such as “Boleh?” to ask permission.\n\nFor everyday needs from Chinatown to the Botanic Gardens, pair the greeting “Selamat pagi” with the polite question “Tumpang tanya” when looking for the nearest MRT station, then close every transaction at a hawker stall with “Terima kasih” before taking your tray to the tray return rack.",
+      "sourceId": "s6",
+      "sourceName": "Buku Saku Pusat Studi Bahasa, National University of Singapore",
+      "sourceUrl": "https://fass.nus.edu.sg/cls/wp-content/uploads/sites/32/2020/10/CLS-Phrase-Book.pdf#page=22",
+      "sourceQuote": "Terima kasih: Thank you (Malay phrase listed in the NUS Centre for Language Studies Phrase Book).",
+      "phrase": {
+        "script": "Terima kasih",
+        "reading": "te-ri-ma ka-sih",
+        "meaning": "Thank you",
+        "useWhen": "Saying thank you after receiving an order at a hawker stall.",
+        "lang": "ms",
+        "readingLang": "ms",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s6"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/SGP/botanic-gardens.webp",
+      "alt": "The white Bandstand pavilion among the trees of the botanic gardens",
+      "caption": "Bandstand, Singapore Botanic Gardens",
+      "author": "Calvin Teo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bandstand,_Singapore_Botanic_Gardens_-_20060805.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Resized and converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/SGP/marina-bay.webp",
+      "alt": "The Merlion statue and downtown office buildings at night",
+      "caption": "Marina Bay from Merlion Park",
+      "author": "Shahinmusthafa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SingaporeMarina.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 602,
+      "modification": "Resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/SGP/maxwell.webp",
+      "alt": "Rows of stalls and dining tables inside Maxwell Food Centre",
+      "caption": "Maxwell Food Centre dining area, Chinatown",
+      "author": "Bahnfrend",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maxwell_Food_Centre,_2024_(06).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Resized and converted to WebP",
+      "chapter": "budaya",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/SGP/chinatown-ruko.webp",
+      "alt": "Row of colorful shophouse facades in Chinatown with high-rises behind",
+      "caption": "Shophouses in the Chinatown area, Singapore",
+      "author": "Kueline Seria",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ChinatownSG.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 675,
+      "modification": "Resized to 832 px wide and converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "MYS",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IDN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "BRN",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Singapore Statutes Online — Constitution of the Republic of Singapore",
+      "url": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-&ViewType=Within",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Singapore Statutes Online — Currency Act 1967",
+      "url": "https://sso.agc.gov.sg/Act/CA1967?ProvIds=pr11-",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO World Heritage Centre — Singapore Botanic Gardens",
+      "url": "https://whc.unesco.org/en/list/1483/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "National Parks Board (NParks) — Singapore Botanic Gardens",
+      "url": "https://sbg.nparks.gov.sg/attractions/heritage-trees-and-landscapes/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UNESCO Intangible Cultural Heritage — Hawker Culture in Singapore",
+      "url": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "National University of Singapore — Centre for Language Studies Phrase Book",
+      "url": "https://fass.nus.edu.sg/cls/wp-content/uploads/sites/32/2020/10/CLS-Phrase-Book.pdf#page=22",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/sg",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

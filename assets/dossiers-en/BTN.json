@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "id": "BTN",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Dzongkha Development Commission — Official Phrasebook",
+      "url": "https://www.dzongkha.gov.bt/uploads/files/publications/phrasebook_text_final_d4a21539ba1c7e3afdc3518fe56262e0.pdf#page=119",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO Tentative Lists — Dzongs of Bhutan",
+      "url": "https://whc.unesco.org/en/tentativelists/5695/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Bhutan Travel — Department of Tourism",
+      "url": "https://bhutan.travel/journal/editorial/why-bhutan-is-an-all-year-round-destination",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Dzongkha Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dzongkha_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UNdata Country Profile — Bhutan",
+      "url": "https://data.un.org/legacy/en/iso/bt.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "Royal Government of Bhutan",
+      "url": "https://www.gov.bt/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "BTN-dz-01",
+      "script": "ཀུ་ཟུ་བཟང་པོ།",
+      "reading": "kuzü zangpo",
+      "meaning": "Hello",
+      "useWhen": "Greeting hosts, guides, or staff upon first arrival.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "ཀུ་ཟུ་བཟང་པོ། (kuzü zangpo) = Hello."
+    },
+    {
+      "id": "BTN-dz-02",
+      "script": "ཀུ་ཟུ་བཟང་པོ་ལགས།",
+      "reading": "Kuzü zangpo la",
+      "meaning": "Hello (very polite form)",
+      "useWhen": "Greeting elders, officials, or monks at a dzong.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Adding la (ལགས) conveys warm politeness in Dzongkha greetings."
+    },
+    {
+      "id": "BTN-dz-03",
+      "script": "བཀའ་དྲིན་ཆེ་ལགས།",
+      "reading": "Kadrinchey la",
+      "meaning": "Thank you very much",
+      "useWhen": "Expressing thanks after receiving help or being served tea.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "བཀའ་དྲིན་ཆེ་ལགས། (Kadrinchey la) = Thank you politely."
+    },
+    {
+      "id": "BTN-dz-04",
+      "script": "དགོངས་མ་ཁྲེལ་ལགས།",
+      "reading": "Gong ma threl la",
+      "meaning": "Excuse me or I apologize",
+      "useWhen": "Asking permission to interrupt a conversation or apologizing politely.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Gong ma threl la = Excuse me / Sorry."
+    },
+    {
+      "id": "BTN-dz-05",
+      "script": "ག་ཏེ་ཡོད།",
+      "reading": "Gatey yoe?",
+      "meaning": "Where is it located?",
+      "useWhen": "Asking directions to the wooden bridge, market, or ticket office.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Gatey yoe? = Where is it?"
+    },
+    {
+      "id": "BTN-dz-06",
+      "script": "འདི་ག་དེམ་ཅིག་སྨོ།",
+      "reading": "Di gadem chi mo?",
+      "meaning": "How much does this cost?",
+      "useWhen": "Asking the price of textiles or souvenirs at a craft market.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Di gadem chi mo? = How much is this?"
+    },
+    {
+      "id": "BTN-dz-07",
+      "script": "གྲོགས་རམ་གནང་གནང་།",
+      "reading": "Drogram nang nang!",
+      "meaning": "Please help me!",
+      "useWhen": "Politely asking for help in an emergency.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Drogram nang = Please help."
+    },
+    {
+      "id": "BTN-dz-08",
+      "script": "ལོག་མཇལ་གེ",
+      "reading": "Log jay ge",
+      "meaning": "See you again",
+      "useWhen": "Saying a warm farewell after a visit.",
+      "lang": "dz",
+      "readingLang": "dz-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Log jay ge = See you again."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "BTN-etq-01",
+      "situation": "Entering the courtyards and temples at Punakha Dzong",
+      "do": "Wear long-sleeved clothing and long trousers or skirts, remove hats, and take off shoes before entering temple rooms.",
+      "dont": "Photographing inside the main altar room of a temple or wearing shorts inside the dzong.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Dress respectfully covering shoulders and legs, remove hats and shoes, and avoid interior temple photography."
+    },
+    {
+      "id": "BTN-etq-02",
+      "situation": "Walking around stupas (chortens) and prayer walls",
+      "do": "Always walk clockwise (keeping the sacred site on your right side).",
+      "dont": "Stepping over sacred texts or walking counterclockwise on ritual paths.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Walk clockwise around chortens, prayer wheels, and sacred structures in Bhutan."
+    },
+    {
+      "id": "BTN-etq-03",
+      "situation": "Receiving tea, food, or gifts from a host",
+      "do": "Receive with both hands or with the right hand supported at the wrist by the left hand as a sign of respect.",
+      "dont": "Snatching a gift hastily with one hand only.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Receive gifts or cups with both hands (or right hand supported by the left) to show respect."
+    },
+    {
+      "id": "BTN-etq-04",
+      "situation": "Greeting monks and elders",
+      "do": "Say “Kuzü zangpo la” while bowing slightly in a gentle voice.",
+      "dont": "Pointing at statues, altars, or other people with a single index finger.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Use Kuzü zangpo la and point with an open palm rather than a single finger."
+    },
+    {
+      "id": "BTN-etq-05",
+      "situation": "Talking and eating in community spaces",
+      "do": "Keep your tone calm and taste local dishes such as ema datshi according to your tolerance for spice.",
+      "dont": "Littering around the Mo Chhu River or the dzong grounds.",
+      "category": "meja-makan",
+      "sourceId": "d3",
+      "sourceQuote": "Keep voices calm and preserve the cleanliness of riverbanks and monastic courtyards."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Punakha Dzong",
+      "script": "སྤུ་ན་ཁ་རྫོང་།",
+      "reading": "Pu-na-kha Dzong",
+      "meaning": "17th-century monastery fortress at the confluence of the Pho Chhu and Mo Chhu rivers",
+      "note": "Listed on Bhutan’s UNESCO Tentative List.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Dzong",
+      "script": "རྫོང་།",
+      "reading": "Dzong",
+      "meaning": "Traditional Bhutanese fortress complex uniting government and monastic functions",
+      "note": "Its white walls slope slightly inward for structural stability.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Utse",
+      "script": "དབུ་རྩེ།",
+      "reading": "Ut-se",
+      "meaning": "Tiered central tower in the middle of the dzong housing sacred rooms",
+      "note": "Separates the administrative courtyard from the monastic courtyard.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Mo Chhu",
+      "script": "མོ་ཆུ།",
+      "reading": "Mo Chu",
+      "meaning": "The 'Mother' River that meets the Pho Chhu River in front of Punakha Dzong",
+      "note": "Crossed via the roofed wooden Bazam bridge.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Bazam",
+      "script": "བ་ཟམ།",
+      "reading": "Ba-zam",
+      "meaning": "Traditional cantilever wooden bridge with a Bhutanese-style shingle roof",
+      "note": "Connects the main road to the gate of Punakha Dzong.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Tshechu",
+      "script": "ཚེས་བཅུ།",
+      "reading": "Tse-chu",
+      "meaning": "Annual religious festival featuring masked dances in the dzong courtyard",
+      "note": "Brings the district community together in traditional dress.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Gho dan Kira",
+      "script": "གོ་དང་དཀྱི་ར།",
+      "reading": "Gho dan Ki-ra",
+      "meaning": "Traditional woven Bhutanese attire for men (gho) and women (kira)",
+      "note": "Required for Bhutanese citizens when entering dzongs and official offices.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Ngultrum",
+      "script": "དངུལ་ཀྲམ།",
+      "reading": "Ngul-trum",
+      "meaning": "Official currency of the Kingdom of Bhutan, code BTN",
+      "note": "Recorded in the UNdata statistical profile.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Dzongkha",
+      "script": "རྫོང་ཁ།",
+      "reading": "Dzong-kha",
+      "meaning": "Bhutan’s national official language, written in classical Tibetan script",
+      "note": "Literally means the language used inside the dzong.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Kuzü zangpo",
+      "script": "ཀུ་ཟུ་བཟང་པོ།",
+      "reading": "Ku-zü zang-po",
+      "meaning": "Standard Dzongkha greeting wishing good health",
+      "note": "Add 'la' at the end to sound more respectful.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Kadrinchey la",
+      "script": "བཀའ་དྲིན་ཆེ་ལགས།",
+      "reading": "Ka-drin-chey la",
+      "meaning": "Polite expression of thanks in Dzongkha",
+      "note": "Often used in lodgings, markets, and dzongs.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Suja",
+      "script": "བསྲུབས་ཇ།",
+      "reading": "Su-ja",
+      "meaning": "Warm salted butter tea typical of Bhutan’s Himalayan mountains",
+      "note": "Served to warm newly arrived guests.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "BTN.listen.01",
+        "script": "ཀུ་ཟུ་བཟང་པོ།",
+        "reading": "kuzü zangpo",
+        "meaning": "Hello",
+        "lang": "dz",
+        "prompt": "Which expression means “Hello” (Greeting hosts, guides, or staff upon first arrival)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ཀུ་ཟུ་བཟང་པོ།",
+            "reading": "kuzü zangpo"
+          },
+          {
+            "id": "b",
+            "text": "ཀུ་ཟུ་བཟང་པོ་ལགས།",
+            "reading": "Kuzü zangpo la"
+          },
+          {
+            "id": "c",
+            "text": "བཀའ་དྲིན་ཆེ་ལགས།",
+            "reading": "Kadrinchey la"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “kuzü zangpo” means “Hello” and is used when greeting hosts, guides, or staff upon first arrival.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BTN.listen.02",
+        "script": "ཀུ་ཟུ་བཟང་པོ་ལགས།",
+        "reading": "Kuzü zangpo la",
+        "meaning": "Hello (very polite form)",
+        "lang": "dz",
+        "prompt": "Which expression means “Hello (very polite form)” (Greeting elders, officials, or monks at a dzong)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "བཀའ་དྲིན་ཆེ་ལགས།",
+            "reading": "Kadrinchey la"
+          },
+          {
+            "id": "c",
+            "text": "དགོངས་མ་ཁྲེལ་ལགས།",
+            "reading": "Gong ma threl la"
+          },
+          {
+            "id": "a",
+            "text": "ཀུ་ཟུ་བཟང་པོ་ལགས།",
+            "reading": "Kuzü zangpo la"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Kuzü zangpo la” means “Hello (very polite form)” and is used when greeting elders, officials, or monks at a dzong.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BTN.listen.03",
+        "script": "བཀའ་དྲིན་ཆེ་ལགས།",
+        "reading": "Kadrinchey la",
+        "meaning": "Thank you very much",
+        "lang": "dz",
+        "prompt": "Which expression means “Thank you very much” (Expressing thanks after receiving help or being served tea)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ག་ཏེ་ཡོད།",
+            "reading": "Gatey yoe?"
+          },
+          {
+            "id": "a",
+            "text": "བཀའ་དྲིན་ཆེ་ལགས།",
+            "reading": "Kadrinchey la"
+          },
+          {
+            "id": "b",
+            "text": "དགོངས་མ་ཁྲེལ་ལགས།",
+            "reading": "Gong ma threl la"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Kadrinchey la” means “Thank you very much” and is used to express thanks after receiving help or being served tea.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "BTN.listen.04",
+        "script": "དགོངས་མ་ཁྲེལ་ལགས།",
+        "reading": "Gong ma threl la",
+        "meaning": "Excuse me or I apologize",
+        "lang": "dz",
+        "prompt": "Which expression means “Excuse me or I apologize” (Asking permission to interrupt a conversation or apologizing politely)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "དགོངས་མ་ཁྲེལ་ལགས།",
+            "reading": "Gong ma threl la"
+          },
+          {
+            "id": "b",
+            "text": "ག་ཏེ་ཡོད།",
+            "reading": "Gatey yoe?"
+          },
+          {
+            "id": "c",
+            "text": "འདི་ག་དེམ་ཅིག་སྨོ།",
+            "reading": "Di gadem chi mo?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Gong ma threl la” means “Excuse me or I apologize” and is used when asking permission to interrupt a conversation or apologizing politely.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "BTN.listen.05",
+        "script": "ག་ཏེ་ཡོད།",
+        "reading": "Gatey yoe?",
+        "meaning": "Where is it located?",
+        "lang": "dz",
+        "prompt": "Which expression means “Where is it located?” (Asking directions to the wooden bridge, market, or ticket office)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "འདི་ག་དེམ་ཅིག་སྨོ།",
+            "reading": "Di gadem chi mo?"
+          },
+          {
+            "id": "c",
+            "text": "གྲོགས་རམ་གནང་གནང་།",
+            "reading": "Drogram nang nang!"
+          },
+          {
+            "id": "a",
+            "text": "ག་ཏེ་ཡོད།",
+            "reading": "Gatey yoe?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Gatey yoe?” means “Where is it located?” and is used when asking directions to the wooden bridge, market, or ticket office.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "BTN.listen.06",
+        "script": "འདི་ག་དེམ་ཅིག་སྨོ།",
+        "reading": "Di gadem chi mo?",
+        "meaning": "How much does this cost?",
+        "lang": "dz",
+        "prompt": "Which expression means “How much does this cost?” (Asking the price of textiles or souvenirs at a craft market)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "ལོག་མཇལ་གེ",
+            "reading": "Log jay ge"
+          },
+          {
+            "id": "a",
+            "text": "འདི་ག་དེམ་ཅིག་སྨོ།",
+            "reading": "Di gadem chi mo?"
+          },
+          {
+            "id": "b",
+            "text": "གྲོགས་རམ་གནང་གནང་།",
+            "reading": "Drogram nang nang!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Di gadem chi mo?” means “How much does this cost?” and is used when asking the price of textiles or souvenirs at a craft market.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "BTN.build.01",
+        "meaning": "Very polite hello",
+        "speakText": "ཀུ་ཟུ་བཟང་པོ་ལགས།",
+        "speakLang": "dz-BT",
+        "answerOrder": [
+          "ཀུ་ཟུ་",
+          "བཟང་པོ་",
+          "ལགས།"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ལགས།",
+            "gloss": "honorific particle"
+          },
+          {
+            "id": "t2",
+            "text": "ཀུ་ཟུ་",
+            "gloss": "body/health"
+          },
+          {
+            "id": "t3",
+            "text": "བཟང་པོ་",
+            "gloss": "good"
+          }
+        ]
+      },
+      {
+        "id": "BTN.build.02",
+        "meaning": "How much does this cost?",
+        "speakText": "འདི་ག་དེམ་ཅིག་སྨོ།",
+        "speakLang": "dz-BT",
+        "answerOrder": [
+          "འདི་",
+          "ག་དེམ་ཅིག་",
+          "སྨོ།"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "སྨོ།",
+            "gloss": "question particle"
+          },
+          {
+            "id": "t2",
+            "text": "འདི་",
+            "gloss": "this"
+          },
+          {
+            "id": "t3",
+            "text": "ག་དེམ་ཅིག་",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "BTN.build.03",
+        "meaning": "Thank you, see you again",
+        "speakText": "བཀའ་དྲིན་ཆེ་ལགས། ལོག་མཇལ་གེ",
+        "speakLang": "dz-BT",
+        "answerOrder": [
+          "བཀའ་དྲིན་ཆེ་",
+          "ལགས།",
+          "ལོག་མཇལ་གེ"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "ལོག་མཇལ་གེ",
+            "gloss": "see you"
+          },
+          {
+            "id": "t2",
+            "text": "བཀའ་དྲིན་ཆེ་",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t3",
+            "text": "ལགས།",
+            "gloss": "polite (la)"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "BTN.dlg.01",
+        "setting": "Bazam Bridge over the Mo Chhu River, Punakha",
+        "npcName": "Punakha Dzong guide",
+        "lead": "Greet the guide at the gate of Punakha Dzong and follow etiquette before entering the courtyard.",
+        "turns": [
+          {
+            "npcLine": "Kuzü zangpo la! Welcome to Punakha Dzong at the confluence of Pho Chhu and Mo Chhu.",
+            "hint": "Return the respectful greeting in Dzongkha.",
+            "choices": [
+              {
+                "label": "Bow slightly and say “Kuzü zangpo la! The wooden bridge is very beautiful.”",
+                "correct": true,
+                "npcReply": "Kadrinchey la! Before entering the gate, let us observe the rules for sacred spaces."
+              },
+              {
+                "label": "Pointing at the altar with one index finger without greeting.",
+                "correct": false,
+                "npcReply": "Greet with “Kuzü zangpo la” and use an open palm when pointing."
+              }
+            ]
+          },
+          {
+            "npcLine": "Di pelataran dalam terdapat menara utse dan ruang ibadah para biarawan.",
+            "hint": "Show respectful behavior in the dzong temple area.",
+            "choices": [
+              {
+                "label": "Remove hats and shoes at the temple door and turn off the camera in the altar room.",
+                "correct": true,
+                "npcReply": "Very polite! That preserves the tranquility of the monks inside the utse."
+              },
+              {
+                "label": "Keeping a hat on and using a flash in front of the altar.",
+                "correct": false,
+                "npcReply": "Hats, shoes, and photography in the altar room are prohibited inside the temple."
+              }
+            ]
+          },
+          {
+            "npcLine": "Thank you for visiting Punakha Dzong today.",
+            "hint": "Say thank you and goodbye in Dzongkha.",
+            "choices": [
+              {
+                "label": "“Kadrinchey la! Log jay ge!”",
+                "correct": true,
+                "npcReply": "Log jay ge! May your journey in Bhutan be full of peace."
+              },
+              {
+                "label": "“Di gadem chi mo?”",
+                "correct": false,
+                "npcReply": "Say “Kadrinchey la” and “Log jay ge” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BTN.dlg.02",
+        "setting": "Punakha Valley Lodge",
+        "npcName": "Lodge Host",
+        "lead": "Greet the host upon arrival and respectfully accept the offered suja tea.",
+        "turns": [
+          {
+            "npcLine": "Kuzü zangpo! Please come in, the journey through the mountain passes will definitely be cool.",
+            "hint": "Greet in return using polite Dzongkha.",
+            "choices": [
+              {
+                "label": "“Kuzü zangpo la!”",
+                "correct": true,
+                "npcReply": "Please sit down; I’ll bring you a cup of warm suja tea."
+              },
+              {
+                "label": "“Gatey yoe?”",
+                "correct": false,
+                "npcReply": "Begin the encounter with the greeting “Kuzü zangpo la”."
+              }
+            ]
+          },
+          {
+            "npcLine": "Here's a cup of warm suja butter tea for you.",
+            "hint": "Remember the etiquette for receiving a cup in Bhutan.",
+            "choices": [
+              {
+                "label": "Receive the cup with both hands and say “Kadrinchey la!”.",
+                "correct": true,
+                "npcReply": "Please enjoy it while it’s hot!"
+              },
+              {
+                "label": "Grabbing the cup quickly with one left hand.",
+                "correct": false,
+                "npcReply": "Receiving with both hands is a sign of respect in Bhutan."
+              }
+            ]
+          },
+          {
+            "npcLine": "Tomorrow morning you can also walk to the local craft market.",
+            "hint": "Ask for the market’s location in Dzongkha.",
+            "choices": [
+              {
+                "label": "“Gong ma threl la, pasar gatey yoe?”",
+                "correct": true,
+                "npcReply": "It’s just a ten-minute walk east along the riverbank."
+              },
+              {
+                "label": "“Log jay ge!”",
+                "correct": false,
+                "npcReply": "Use “Gatey yoe?” to ask for a location."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Bazam Wooden Bridge",
+        "Administrative Courtyard",
+        "Utse Central Tower",
+        "Punakha Valley Market"
+      ],
+      "steps": [
+        {
+          "id": "BTN.route.01",
+          "prompt": "Checkpoint 1 · You cross the Mo Chhu River toward Punakha Dzong. What two main functions are united within a dzong?",
+          "choices": [
+            {
+              "label": "A district government office center and a religious monastic community.",
+              "correct": true,
+              "reply": "Correct! That is the meaning of dzong in the UNESCO Tentative List nomination."
+            },
+            {
+              "label": "A trading port and a railway station.",
+              "correct": false,
+              "reply": "A dzong unites civil and religious governing authority."
+            }
+          ]
+        },
+        {
+          "id": "BTN.route.02",
+          "prompt": "Checkpoint 2 · What is the name of the central tower inside Punakha Dzong that houses sacred worship rooms?",
+          "choices": [
+            {
+              "label": "Utse.",
+              "correct": true,
+              "reply": "Correct! The utse tower stands between the outer and inner courtyards."
+            },
+            {
+              "label": "Bazam.",
+              "correct": false,
+              "reply": "Bazam is the wooden bridge; its central tower is called the utse."
+            }
+          ]
+        },
+        {
+          "id": "BTN.route.03",
+          "prompt": "Checkpoint 3 · When passing a chorten (stupa) on the path to the dzong, in which direction do pedestrians walk around it?",
+          "choices": [
+            {
+              "label": "Clockwise.",
+              "correct": true,
+              "reply": "Correct! Walking clockwise keeps the sacred site on the right."
+            },
+            {
+              "label": "Counterclockwise.",
+              "correct": false,
+              "reply": "In Bhutan, pedestrians always walk around chortens clockwise."
+            }
+          ]
+        },
+        {
+          "id": "BTN.route.04",
+          "prompt": "Checkpoint 4 · How do you politely greet Bhutanese people upon arrival?",
+          "choices": [
+            {
+              "label": "“Kuzü zangpo la”.",
+              "correct": true,
+              "reply": "Perfect! The Punakha Dzong expedition is complete for the Bhutan passport."
+            },
+            {
+              "label": "“Di gadem chi mo?”",
+              "correct": false,
+              "reply": "Use “Kuzü zangpo la” to greet."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "སྤུ་ན་ཁ",
+      "title": "Bhutan",
+      "city": "Punakha & Thimphu",
+      "badge": "Bhutan · Punakha"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "BTN.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BTN-dz-01"
+      },
+      {
+        "itemId": "BTN.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BTN-dz-02"
+      },
+      {
+        "itemId": "BTN.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BTN-dz-03"
+      },
+      {
+        "itemId": "BTN.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BTN-dz-04"
+      },
+      {
+        "itemId": "BTN.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BTN-dz-05"
+      },
+      {
+        "itemId": "BTN.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BTN-dz-06"
+      },
+      {
+        "itemId": "BTN.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "BTN-dz-07"
+      },
+      {
+        "itemId": "BTN.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "BTN-dz-08"
+      },
+      {
+        "itemId": "BTN.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "BTN-dz-01"
+      },
+      {
+        "itemId": "BTN.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "BTN-dz-02"
+      },
+      {
+        "itemId": "BTN.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Punakha Dzong"
+      },
+      {
+        "itemId": "BTN.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Dzong"
+      },
+      {
+        "itemId": "BTN.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Utse"
+      },
+      {
+        "itemId": "BTN.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Mo Chhu"
+      },
+      {
+        "itemId": "BTN.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Bazam"
+      },
+      {
+        "itemId": "BTN.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Tshechu"
+      },
+      {
+        "itemId": "BTN.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Gho dan Kira"
+      },
+      {
+        "itemId": "BTN.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Ngultrum"
+      },
+      {
+        "itemId": "BTN.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Dzongkha"
+      },
+      {
+        "itemId": "BTN.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Kuzü zangpo"
+      },
+      {
+        "itemId": "BTN.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Kadrinchey la"
+      },
+      {
+        "itemId": "BTN.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Suja"
+      },
+      {
+        "itemId": "BTN.rev.23",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Utse"
+      }
+    ]
+  }
+}

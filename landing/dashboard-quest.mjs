@@ -1,3 +1,4 @@
+import { onLocaleChange, profileDataBase } from './i18n.mjs';
 import { ASIA_FACTS, getCountryPhoto } from './asia-facts.mjs';
 import {
   DAILY_CHALLENGE_XP, buildDailySession, computeNextDailyStreak, renderDailyView,
@@ -196,15 +197,24 @@ export function createDashboardQuest({
     return req;
   }
 
-  const ensureCountryBasicsData = id => fetchCountryJson('basics', id, `/landing/profile/basics/${id}.json`, d => (d && Array.isArray(d.subjects) ? d : null));
+  const ensureCountryBasicsData = id => fetchCountryJson('basics', id, `${profileDataBase()}/basics/${id}.json`, d => (d && Array.isArray(d.subjects) ? d : null));
   const ensureCountryCardData = id => {
     void ensureCountryBasicsData(id);
-    return fetchCountryJson('card', id, `/landing/profile/data/${id}.json`, c => ({
+    return fetchCountryJson('card', id, `${profileDataBase()}/data/${id}.json`, c => ({
       loading: false,
       photo: (c?.photo && typeof c.photo.src === 'string' && c.photo.src.startsWith('/landing/profile/')) ? c.photo : null,
       photos: Array.isArray(c?.photos) ? c.photos.filter(p => typeof p?.src === 'string' && p.src.startsWith('/landing/profile/')) : [],
     }));
   };
+
+  onLocaleChange(() => {
+    caches.basics.clear();
+    caches.card.clear();
+    if (state.countryId && !state.activePlay) {
+      void ensureCountryCardData(state.countryId);
+      render();
+    }
+  });
 
   const cleanupDiorama = () => { if (activeDiorama) { try { activeDiorama.dispose(); } catch { /* disposed */ } activeDiorama = null; } };
   const cleanupActiveMap = () => {

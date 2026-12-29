@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "GEO",
+  "summary": "From Jvari hill, the confluence of the Aragvi and Mtkvari Rivers frames the historic town of Mtskheta and Svetitskhoveli Cathedral. Discover qvevri clay jar fermentation and the greeting Gamarjoba.",
+  "identity": {
+    "capital": {
+      "value": "Tbilisi",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Lari",
+      "code": "GEL",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Georgian language",
+        "code": "ka",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 43.735724,
+      "lat": 41.870087,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Svetitskhoveli Cathedral, Mtskheta",
+    "coordinates": [
+      44.7209444,
+      41.8428333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/708/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Tbilisi",
+      "sourceId": "s1",
+      "sourceName": "Geostat Georgia 2025",
+      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8",
+      "sourceQuote": "Capital city of Georgia: Tbilisi."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Georgian (and Abkhaz in the Autonomous Republic of Abkhazia)",
+      "sourceId": "s1",
+      "sourceName": "Geostat Georgia 2025",
+      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8",
+      "sourceQuote": "Official language: Georgian; Abkhaz is also official in the Autonomous Republic of Abkhazia."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Lari (GEL)",
+      "sourceId": "s1",
+      "sourceName": "Geostat Georgia 2025",
+      "sourceUrl": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8",
+      "sourceQuote": "National currency: Georgian Lari (GEL)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Historical Monuments of Mtskheta (Jvari, Svetitskhoveli, Samtavro), UNESCO 1994",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/708/",
+      "sourceQuote": "Historical Monuments of Mtskheta inscribed on the UNESCO World Heritage List in 1994."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "3.94 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ge",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 3,935,766 total population for Georgia."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "69,490 km2 (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/ge",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 69,490 sq. km land area for Georgia."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From the river confluence to Svetitskhoveli",
+      "body": "About twenty kilometers north of Tbilisi, the sweeping view from the top of Jvari Hill reveals the dramatic confluence of two rivers of different colors: the bluish Aragvi River merges with the flow of the Mtkvari River right on the edge of the old town of Mtskheta. As the former ancient capital of the Kingdom of Iberia in the Caucasus, the strategic location of this river confluence explains why past builders established a spiritual and administrative center in the valley.\n\nDescending from the sixth-century Jvari Monastery toward the old town center of Mtskheta, the eleventh-century Svetitskhoveli Cathedral stands majestically, surrounded by sturdy stone walls. The cathedral's golden-yellow stone facade is adorned with blind arcade carvings, vine scrolls, and a conical dome that became a model of Georgian church architecture.\n\nTogether with the Samtavro Monastery complex, these three historical monuments of Mtskheta were designated by UNESCO as a World Heritage Site in 1994.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/708/",
+      "sourceQuote": "Standing where the Aragvi and Mtkvari rivers meet, Mtskheta encompasses Jvari Monastery, Svetitskhoveli Cathedral, and Samtavro."
+    },
+    {
+      "id": "budaya",
+      "title": "Fermentation in qvevri clay jars",
+      "body": "Georgia has one of the world's oldest fermentation pottery traditions, dating back about eight thousand years, centered on a giant, elongated, tapering clay vessel called a qvevri. In 2013, UNESCO recognized the traditional Georgian qvevri fermentation method as an Intangible Cultural Heritage of Humanity that continues to thrive in various regions.\n\nPotters in villages such as Vardisubani shape qvevri gradually from coils of mineral-rich clay, fire them in brick kilns, then line the interiors with natural beeswax. The jars are then buried up to the neck in the ground of a family cellar (marani) to keep the temperature stable throughout the seasons.\n\nGrape juice along with skins, seeds, and stems is added together and sealed tightly. Knowledge of caring for qvevri and the supra feast of friendship is passed down warmly across generations of Georgian families.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
+      "sourceUrl": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870",
+      "sourceQuote": "Qvevri are large egg-shaped clay vessels buried underground for fermenting and ageing grape juice together with skins, stalks, and pips."
+    },
+    {
+      "id": "frasa",
+      "title": "One greeting in the Tbilisi market",
+      "body": "The Georgian language (Kartuli) has a beautifully curving alphabet called Mkhedruli, also recognized as a world written cultural heritage. The official Georgia Travel tourism guide suggests visitors begin every conversation in Tbilisi's open markets, khachapuri bakeries, or museums with one keyword: “Gamarjoba” (გამარჯობა).\n\nThis greeting, suitable for use at any time, is literally rooted in the word “victory”—a warm prayer that the other person may succeed in their affairs. As a word of thanks after a vendor helps choose spices or explains qvevri, say “Madloba” (მადლობა) or “Didi madloba” (thank you very much).\n\nIf you want to interrupt to ask for directions or a price in the Tbilisi market, start with “Ukatsravad” (უკაცრავად, excuse me/sorry) then continue with “Ra ghirs?” (რა ღირს?, how much is it?). Georgians greatly appreciate visitors' efforts to greet them in their language.",
+      "sourceId": "s4",
+      "sourceName": "Georgia Travel",
+      "sourceUrl": "https://georgia.travel/coming-to-georgia/useful-phrases",
+      "sourceQuote": "გამარჯობა (Gamarjoba) is the standard Georgian greeting meaning Hello, literally wishing victory.",
+      "phrase": {
+        "script": "გამარჯობა",
+        "reading": "Gamarjoba",
+        "meaning": "Hello",
+        "useWhen": "Greeting vendors at the Tbilisi market or Georgian residents at any time.",
+        "lang": "ka",
+        "readingLang": "ka-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "alt": "Two river streams meet beside the settlement of Mtskheta, surrounded by hills",
+      "caption": "The confluence of the Aragvi and Mtkvari Rivers from Jvari hill",
+      "author": "BRUTE",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Jvari_monastery.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "src": "/landing/profile/photos/GEO/jvari.webp",
+      "width": 960,
+      "height": 720,
+      "modification": "Width 960 px, converted to WebP",
+      "role": "lead"
+    },
+    {
+      "alt": "A stone cathedral with a conical dome stands in the middle of an open courtyard",
+      "caption": "Svetitskhoveli Cathedral, Mtskheta",
+      "author": "© Vyacheslav Argenberg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mtskheta,_Svetitskhoveli_Cathedral,_Georgia.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/GEO/sveti.webp",
+      "width": 1200,
+      "height": 798,
+      "modification": "Width 900 px, converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "alt": "Two elongated clay jars lying on a grassy yard",
+      "caption": "Qvevri clay jars",
+      "author": "Levan Totosashvili",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Georgian_Kvevri.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/GEO/qvevri.webp",
+      "width": 1200,
+      "height": 800,
+      "modification": "Width 810 px, converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "alt": "Visitors walk among market stalls with tarp roofs and colorful umbrellas",
+      "caption": "Open-air market in Tbilisi",
+      "author": "DAVID HOLT",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Market_Tbilisi.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "chapter": "frasa",
+      "src": "/landing/profile/photos/GEO/tbilisi.webp",
+      "width": 1200,
+      "height": 900,
+      "modification": "Width 900 px, converted to WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "TUR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "ARM",
+      "sourceId": "sun"
+    },
+    {
+      "id": "AZE",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "National Statistics Office of Georgia (Geostat) — 2025 Report",
+      "url": "https://www.geostat.ge/media/83002/2025-VS-Report-%28eng%29.pdf#page=8",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Historical Monuments of Mtskheta",
+      "url": "https://whc.unesco.org/en/list/708/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Ancient Georgian Traditional Qvevri Wine-Making Method",
+      "url": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Georgia National Tourism Administration — Useful Phrases",
+      "url": "https://georgia.travel/coming-to-georgia/useful-phrases",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Georgian Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Georgian_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Georgia",
+      "url": "https://data.un.org/legacy/en/iso/ge.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/ge",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

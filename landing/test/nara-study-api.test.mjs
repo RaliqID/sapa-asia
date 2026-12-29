@@ -259,3 +259,33 @@ test('Nara study API accepts bounded sanitized learnerState context and rejects 
     await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
   }
 });
+
+test('Nara study API switches system prompt to English when locale is en and rejects unsupported locales', async () => {
+  const validPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGP4z8AARwzEcAAMfwH/5R0P4gAAAABJRU5ErkJggg==';
+  const captured = [];
+  const server = createServer(createNaraStudyHandler({
+    apiKey: randomUUID(),
+    async fetchCompletion(_url, options) {
+      captured.push(JSON.parse(options.body));
+      return Response.json({ choices: [{ message: { content: '1. Practice Sumimasen aloud for 5 minutes.' } }] });
+    },
+  }));
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  try {
+    const enText = await post(origin, { ...session, locale: 'en' });
+    assert.equal(enText.status, 200);
+    assert.match(captured[0].messages[0].content, /natural English/i);
+
+    const enVision = await post(origin, { ...session, locale: 'en', image: validPng });
+    assert.equal(enVision.status, 200);
+    assert.match(captured[1].messages[0].content, /attached an image/i);
+    assert.match(captured[1].messages[0].content, /natural English/i);
+
+    assert.equal((await post(origin, { ...session, locale: 'fr' })).status, 400);
+    assert.equal(captured.length, 2);
+  } finally {
+    await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+  }
+});

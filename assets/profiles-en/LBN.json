@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "LBN",
+  "summary": "The old port of Byblos, its stone fortress, and market alleys encapsulate thousands of years of Lebanon’s Mediterranean coastal history. Discover the flatbread man’ouché topped with za’atar and the greeting Marhabā.",
+  "identity": {
+    "capital": {
+      "value": "Beirut",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Lebanese Pound",
+      "code": "LBP",
+      "sourceId": "s2"
+    },
+    "languages": [
+      {
+        "name": "Arabic",
+        "code": "ar-LB",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 35.992892,
+      "lat": 34.133368,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "City of Byblos (Jbeil)",
+    "coordinates": [
+      35.648056,
+      34.121111
+    ],
+    "sourceUrl": "https://geographic.org/geographic_names/name.php?c=lebanon&fid=3650&uni=-1162966",
+    "sourceName": "NGA Geographic Names, melalui Geographic.org"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Beirut",
+      "sourceId": "s1",
+      "sourceName": "Constitutional Council of Lebanon",
+      "sourceUrl": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/",
+      "sourceQuote": "Beirut is the capital of Lebanon."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Arabic",
+      "sourceId": "s1",
+      "sourceName": "Constitutional Council of Lebanon",
+      "sourceUrl": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/",
+      "sourceQuote": "Arabic is the official national language of Lebanon."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Lebanese Pound (LBP)",
+      "sourceId": "s2",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/lb.html",
+      "sourceQuote": "Currency: Lebanese Pound (LBP)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Ancient City of Byblos (Jbeil), inscribed by UNESCO in 1984",
+      "sourceId": "s6",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/295/",
+      "sourceQuote": "Byblos was inscribed on the UNESCO World Heritage List in 1984."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "5.85 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/lb",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 5,849,421 total population for Lebanon."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "10,230 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/lb",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 10,230 sq. km land area for Lebanon."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From the port to the fortress walls",
+      "body": "About forty kilometers north of Beirut, the City of Byblos—known to locals as Jbeil—is one of the world’s longest continuously inhabited port cities, dating back to the Neolithic period. Its tiny harbor, sheltered by a rocky promontory, was once the export gateway for cedar wood from the Lebanon Mountains to ancient Egypt and a trade route for papyrus scrolls that gave rise to the Greek word for “book.”\n\nWalking up from the fishermen’s quay to the hill above, visitors immediately read the layered history of Eastern Mediterranean civilization. There stands the robust 12th-century Byblos Fortress from the Crusader era, surrounded by the foundations of Phoenician temples, royal tombs where early inscriptions of the Phoenician alphabet were found, and the remains of a Roman stone theater.\n\nOutside the archaeological park, the old cobbled market alleys (souk) and medieval churches make Byblos a warm blend of UNESCO heritage and everyday coastal life.",
+      "sourceId": "s3",
+      "sourceName": "Institut du monde arabe",
+      "sourceUrl": "https://www.imarabe.org/sites/default/files/2025-06/photographing-lebanon-s-heritage-visitor-s-guide.pdf#page=18",
+      "sourceQuote": "Byblos harbour grew on a rocky headland exporting cedar timber, overlooked by a Crusader citadel built atop Phoenician and Roman layers."
+    },
+    {
+      "id": "budaya",
+      "title": "Man’ouché flatbread",
+      "body": "Every morning in Lebanon, the aroma of freshly baked bread mingles with the scent of herbs from neighborhood bakeries (furn), marking the start of the day with man’ouché (plural: manakish). In December 2023, UNESCO inscribed Al-Man’ouché as Intangible Cultural Heritage of Humanity for its social role in bringing together people from diverse backgrounds over a shared breakfast.\n\nThe name man’ouché comes from an Arabic verb meaning “to press or imprint,” referring to the movement of the baker’s fingertips pressing the surface of the flat dough so that oil and seasonings are absorbed evenly when baked on a convex saj griddle or in a hot stone oven.\n\nThe most classic topping is za’atar—a blend of dried thyme leaves, reddish sumac spice, roasted sesame seeds, salt, and pure olive oil. In bakeries in Byblos and Beirut, customers often complete the warm folded man’ouché with a spread of labneh (thick strained yogurt), mint leaves, tomato slices, and crisp cucumber.",
+      "sourceId": "s4",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
+      "sourceUrl": "https://ich.unesco.org/en/RL/al-manouche-an-emblematic-culinary-practice-in-lebanon-02000",
+      "sourceQuote": "Al-Man'ouché is an emblematic Lebanese flatbread topped with za'atar and olive oil, prepared in homes and neighbourhood bakeries."
+    },
+    {
+      "id": "frasa",
+      "title": "Opening a conversation at the market",
+      "body": "The Lebanese Arabic dialect (Levantine/Shami) is known for its gentle rhythm and rich vocabulary of everyday hospitality along the coast and in the mountains. The official guide of the Lebanese Arabic Institute places “Marhabā” (مَرْحَبا) as the most familiar and versatile greeting when meeting a baker at a furn, a merchant in Byblos’s old market, or an archaeological guide.\n\nOn a bright morning, Lebanese also enjoy exchanging the greeting “Ṣabāḥ el-kheyr” (good morning), usually answered warmly with “Ṣabāḥ en-nūr.” After receiving a piece of warm za’atar man’ouché or being shown the way to the old port, say thank you with “Shukran” (شكرًا) or the warm local expression “Yislamo” (may your hands be blessed).\n\nWhen you want to get someone’s attention before asking for directions or the price of spices in the souk alley, start with “Law samaḥt” (excuse me), then continue with “Addēsh hayda?” (أديش هيدا؟, how much is this?). The gentle greetings of the Lebanese dialect quickly build familiarity.",
+      "sourceId": "s5",
+      "sourceName": "Lebanese Arabic Institute",
+      "sourceUrl": "https://www.lebanesearabicinstitute.com/hello-in-lebanese-arabic/",
+      "sourceQuote": "مَرْحَبا (Marhabā) is the friendly, everyday Lebanese Arabic greeting meaning Hello.",
+      "phrase": {
+        "script": "مَرْحَبا",
+        "reading": "Marhabā",
+        "meaning": "Hello",
+        "useWhen": "Greet a seller in Byblos’s old market or a guide warmly.",
+        "lang": "ar-LB",
+        "readingLang": "ar-Latn-LB",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "alt": "Boats lined up in a small cove with stone buildings and trees along the edge",
+      "caption": "Old port of Byblos",
+      "author": "© Vyacheslav Argenberg / www.vascoplanet.com",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_harbor_in_the_old_city_of_Byblos,_Lebanon.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "src": "/landing/profile/photos/LBN/byblos-port.webp",
+      "width": 960,
+      "height": 720,
+      "modification": "960 px wide, converted to WebP",
+      "role": "lead"
+    },
+    {
+      "alt": "Stone walls and towers of the fortress beside a cobbled road",
+      "caption": "Byblos Fortress",
+      "author": "© Vyacheslav Argenberg / www.vascoplanet.com",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Byblos_Castle,_Byblos,_Lebanon.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/LBN/byblos-castle.webp",
+      "width": 1200,
+      "height": 900,
+      "modification": "809 px wide, converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "alt": "Flatbread topped with dark seasoning served in a dish on a table",
+      "caption": "Manakish with za’atar seasoning",
+      "author": "myahya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manakish_Za%27atar.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/LBN/manakish.webp",
+      "width": 1200,
+      "height": 900,
+      "modification": "900 px wide, converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "alt": "Pedestrians pass shops and goods in a stone alley",
+      "caption": "Old market of Byblos",
+      "author": "Elgaard",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ByblosOldSouk.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "chapter": "frasa",
+      "src": "/landing/profile/photos/LBN/souk-old.webp",
+      "width": 1200,
+      "height": 800,
+      "modification": "900 px wide, converted to WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SYR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "CYP",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Constitutional Council of Lebanon — Fundamental Provisions",
+      "url": "https://www.cc.gov.lb/en/constitution-and-laws/constitution/fundamental-provisions/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNdata Country Profile — Lebanon",
+      "url": "https://data.un.org/legacy/en/iso/lb.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Institut du monde arabe — Photographing Lebanon's Heritage Guide",
+      "url": "https://www.imarabe.org/sites/default/files/2025-06/photographing-lebanon-s-heritage-visitor-s-guide.pdf#page=18",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Intangible Cultural Heritage — Al-Man'ouché in Lebanon",
+      "url": "https://ich.unesco.org/en/RL/al-manouche-an-emblematic-culinary-practice-in-lebanon-02000",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Lebanese Arabic Institute — Hello in Lebanese Arabic",
+      "url": "https://www.lebanesearabicinstitute.com/hello-in-lebanesearabic/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNESCO World Heritage Centre — Byblos",
+      "url": "https://whc.unesco.org/en/list/295/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/lb",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

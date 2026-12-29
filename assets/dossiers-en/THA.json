@@ -1,0 +1,1020 @@
+{
+  "schemaVersion": 1,
+  "id": "THA",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Portail Asie — Basic Thai Phrases for Travelers in Thailand",
+      "url": "https://portail-asie.com/en/basic-thai-phrases",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "Thailand.go.th — Do's and Don'ts in Thailand",
+      "url": "https://thailand.go.th/issue-focus-detail/009_151",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Royal Thai Embassy Budapest — Tips and Facts for Tourists",
+      "url": "https://budapest.thaiembassy.org/en/content/https-budapest-thaiembassy-org-en-page-17410-tips",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Thailand.go.th — Things You Should Know Before Traveling to Thailand",
+      "url": "https://thailand.go.th/issue-focus-detail/009_026",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Chulalongkorn University — Quick Win: Mastering the Thai Language",
+      "url": "https://chula.ac.th/en/highlight/194628",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNESCO Intangible Cultural Heritage — Songkran in Thailand, traditional Thai New Year festival",
+      "url": "https://ich.unesco.org/en/RL/songkran-in-thailand-01719",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d7",
+      "name": "Thailand.go.th — Traveling to Cultural World Heritage Sites: Ayutthaya Historical City",
+      "url": "https://thailand.go.th/visit-thailand-detail/001_02_284",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d8",
+      "name": "Thailand.go.th — Popularity of Ayutthaya and its Three Famous Temples",
+      "url": "https://www.thailand.go.th/useful-information-detail/001_02_374",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "THA-th-01",
+      "script": "สวัสดี",
+      "reading": "Sawasdee",
+      "meaning": "Hello",
+      "useWhen": "Greeting a guide, officer, or shopkeeper when first meeting.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Hello: สวัสดี ( sawasdee kha/khrap )"
+    },
+    {
+      "id": "THA-th-02",
+      "script": "คุณสบายดีไหม",
+      "reading": "khun sabai di mai?",
+      "meaning": "How are you?",
+      "useWhen": "Asking how someone is after exchanging greetings.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "คุณสบายดีไหม ( sawasdee, khun sabai di mai? )"
+    },
+    {
+      "id": "THA-th-03",
+      "script": "ขอบคุณ",
+      "reading": "khop khun",
+      "meaning": "Thank you",
+      "useWhen": "After being helped or receiving goods from a seller.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Thank you: ขอบคุณ ( khop khun kha/khrap )"
+    },
+    {
+      "id": "THA-th-04",
+      "script": "ขอโทษ",
+      "reading": "kho thot",
+      "meaning": "Excuse me",
+      "useWhen": "When interrupting or apologizing for a small mistake.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Excuse me / Sorry: ขอโทษ ( kho thot )"
+    },
+    {
+      "id": "THA-th-05",
+      "script": "ช่วยด้วย!",
+      "reading": "chuai duai!",
+      "meaning": "Help!",
+      "useWhen": "When needing immediate help in a public place.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "Help me!: ช่วยด้วย! ( chuai duai! )"
+    },
+    {
+      "id": "THA-th-06",
+      "script": "ห้องน้ำอยู่ที่ไหน",
+      "reading": "hong nam yu thi nai?",
+      "meaning": "Where is the toilet?",
+      "useWhen": "When looking for a toilet in a station, temple, or restaurant.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Where is the toilet?: ห้องน้ำอยู่ที่ไหน ( hong nam yu thi nai? )"
+    },
+    {
+      "id": "THA-th-07",
+      "script": "อันนี้ราคาเท่าไหร่",
+      "reading": "an ni rakha thao rai?",
+      "meaning": "How much is this?",
+      "useWhen": "When asking the price of fabric or souvenirs at a market.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Asking the price: อันนี้ราคาเท่าไหร่ ( an ni rakha thao rai? )"
+    },
+    {
+      "id": "THA-th-08",
+      "script": "ไม่เป็นไร",
+      "reading": "mai pen rai",
+      "meaning": "It's okay",
+      "useWhen": "When responding to an apology or declining politely.",
+      "lang": "th",
+      "readingLang": "th-Latn",
+      "register": "netral",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Closing politely: ไม่เป็นไร ขอบคุณ ( mai pen rai, khop khun )"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "THA.etq.01",
+      "situation": "Meeting someone older or of higher status.",
+      "do": "Perform a wai by pressing both palms together in front of the chest and bowing slightly.",
+      "dont": "Greeting with a hug or kiss as is customary in other countries.",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "A wai is a traditional Thai greeting often used for people of higher status or age."
+    },
+    {
+      "id": "THA.etq.02",
+      "situation": "Meeting a female Thai acquaintance.",
+      "do": "Respond with a nod and a smile to make it feel warm.",
+      "dont": "Hugging or kissing on the cheek when greeting, especially women.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Do not greet Thai people, especially ladies, with hugs or kisses."
+    },
+    {
+      "id": "THA.etq.03",
+      "situation": "Entering a place of worship in a Buddhist temple.",
+      "do": "Remove shoes before entering and wear clothing that covers shoulders and knees.",
+      "dont": "Wearing shorts or a miniskirt inside a temple.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Dress properly when entering a Buddhist temple, Mini-skirts and shorts are not allowed."
+    },
+    {
+      "id": "THA.etq.04",
+      "situation": "Meeting a monk at a temple.",
+      "do": "Keep a polite distance; women pass or receive items through an intermediary.",
+      "dont": "Touching a monk or giving and receiving items directly from hand.",
+      "category": "ibadah",
+      "sourceId": "d3",
+      "sourceQuote": "Ladies must not on any account touch a Buddhist monk, give things direct to him or receive things direct from him."
+    },
+    {
+      "id": "THA.etq.05",
+      "situation": "Visiting a local resident's home.",
+      "do": "Remove shoes at the door before stepping inside.",
+      "dont": "Entering a house with shoes still on.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "Shoes should be removed when entering houses or places of worship, such as chapels, temples, etc."
+    },
+    {
+      "id": "THA.etq.06",
+      "situation": "Being invited to eat or visit a local resident's home.",
+      "do": "Bring a small gift to show good intentions to the host.",
+      "dont": "Arriving as a guest without bringing anything.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "When invited or visiting, guests should have a gift to show goodwill"
+    },
+    {
+      "id": "THA.etq.07",
+      "situation": "Eating with family or colleagues at the dining table.",
+      "do": "Eat with a spoon and fork and respect elders before starting.",
+      "dont": "Talking or chewing loudly while eating.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Do not talk or chew loudly while eating."
+    },
+    {
+      "id": "THA.etq.08",
+      "situation": "Attending a celebration such as a wedding or birthday.",
+      "do": "Choose brightly colored, appropriate clothing for a happy occasion.",
+      "dont": "Wearing black clothes to a celebration.",
+      "category": "pakaian",
+      "sourceId": "d2",
+      "sourceQuote": "Do not wear black for auspicious events such as weddings, patient visits, birthdays, etc."
+    },
+    {
+      "id": "THA.etq.09",
+      "situation": "Viewing a Buddha statue at a temple.",
+      "do": "Treat the statue as a respected object and follow the management's rules.",
+      "dont": "Climbing on the statue or placing it in a low position.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Buddha images are something that Thai people highly respect."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Ayutthaya",
+      "script": "Ayutthaya",
+      "reading": "Ayutthaya",
+      "meaning": "Historic city of the Siamese kingdom in central Thailand",
+      "note": "Designated a cultural heritage site on 13 December 1991.",
+      "chapter": "tempat",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Wat Phra Si Sanphet",
+      "script": "Wat Phra Si Sanphet",
+      "reading": "Wat Phra Si Sanphet",
+      "meaning": "Temple that is among the important sites of Ayutthaya",
+      "note": "Listed among the important sites of Phra Nakhon Si Ayutthaya Historical Park.",
+      "chapter": "tempat",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Wat Mahathat",
+      "script": "Wat Mahathat",
+      "reading": "Wat Mahathat",
+      "meaning": "Temple with a Buddha statue head in tree roots",
+      "note": "The sandstone statue head there has been cradled by roots since the city fell.",
+      "chapter": "tempat",
+      "sourceId": "d8"
+    },
+    {
+      "term": "Wat Chaiwatthanaram",
+      "script": "Wat Chaiwatthanaram",
+      "reading": "Wat Chaiwatthanaram",
+      "meaning": "Temple on the list of important sites of Ayutthaya",
+      "note": "One of the important sites in the Ayutthaya Historic City area.",
+      "chapter": "tempat",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Wat Ratchaburana",
+      "script": "Wat Ratchaburana",
+      "reading": "Wat Ratchaburana",
+      "meaning": "Ancient temple in the Phra Nakhon Si Ayutthaya area",
+      "note": "Mentioned together with Wat Mahathat and Wat Phra Ram in the core area.",
+      "chapter": "tempat",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Wiharn Wat Mongkhon Bophit",
+      "script": "Wiharn Wat Mongkhon Bophit",
+      "reading": "Wiharn Wat Mongkhon Bophit",
+      "meaning": "Place of worship in the Ayutthaya Historic City area",
+      "note": "Part of the 1,810-rai area designated in 1991.",
+      "chapter": "tempat",
+      "sourceId": "d7"
+    },
+    {
+      "term": "Songkran",
+      "script": "Songkran",
+      "reading": "Songkran",
+      "meaning": "Traditional Thai New Year festival in April",
+      "note": "Inscribed by UNESCO in 2023 as intangible cultural heritage.",
+      "chapter": "budaya",
+      "sourceId": "d6"
+    },
+    {
+      "term": "wai",
+      "script": "wai",
+      "reading": "wai",
+      "meaning": "Traditional greeting with palms pressed together",
+      "note": "Used for people who are older or of higher status.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "biksu",
+      "script": "biksu",
+      "reading": "biksu",
+      "meaning": "Ordained Buddhist religious leader",
+      "note": "According to Thai tradition, women must not touch monks.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "sawasdee",
+      "script": "สวัสดี",
+      "reading": "sawasdee",
+      "meaning": "Thai greeting expression for hello",
+      "note": "Usually followed by the particle khrap or kha.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "khop khun",
+      "script": "ขอบคุณ",
+      "reading": "khop khun",
+      "meaning": "Thai expression for thank you",
+      "note": "The source gives the polite form as khop khun kha/khrap.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "khrap",
+      "script": "khrap",
+      "reading": "khrap",
+      "meaning": "Polite particle for male speakers",
+      "note": "Placed at the end of polite sentences, according to the phrase guide source.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    },
+    {
+      "term": "kha",
+      "script": "kha",
+      "reading": "kha",
+      "meaning": "Polite particle for female speakers",
+      "note": "Counterpart to khrap used by female speakers.",
+      "chapter": "frasa",
+      "sourceId": "d5"
+    },
+    {
+      "term": "mai pen rai",
+      "script": "mai pen rai",
+      "reading": "mai pen rai",
+      "meaning": "Expression for it's okay and relaxed",
+      "note": "Used to close a conversation politely.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "THA.listen.01",
+        "script": "สวัสดี",
+        "reading": "Sawasdee",
+        "meaning": "Hello",
+        "lang": "th-TH",
+        "prompt": "Which expression means hello in Thai?",
+        "options": [
+          {
+            "id": "a",
+            "text": "สวัสดี",
+            "reading": "Sawasdee"
+          },
+          {
+            "id": "b",
+            "text": "ขอโทษ",
+            "reading": "kho thot"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The source pairs Hello with สวัสดี (sawasdee kha/khrap).",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.02",
+        "script": "ขอบคุณ",
+        "reading": "khop khun",
+        "meaning": "Thank you",
+        "lang": "th-TH",
+        "prompt": "Which expression is used after being helped by a shopkeeper?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ไม่เป็นไร",
+            "reading": "mai pen rai"
+          },
+          {
+            "id": "b",
+            "text": "ขอบคุณ",
+            "reading": "khop khun"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The source pairs Thank you with ขอบคุณ (khop khun kha/khrap).",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.03",
+        "script": "ขอโทษ",
+        "reading": "kho thot",
+        "meaning": "Sorry",
+        "lang": "th-TH",
+        "prompt": "Which expression is for apologizing or interrupting?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ขอโทษ",
+            "reading": "kho thot"
+          },
+          {
+            "id": "b",
+            "text": "สวัสดี",
+            "reading": "Sawasdee"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The source pairs Excuse me / Sorry with ขอโทษ (kho thot).",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.04",
+        "script": "ช่วยด้วย!",
+        "reading": "chuai duai!",
+        "meaning": "Help!",
+        "lang": "th-TH",
+        "prompt": "Which expression is for asking for help in an emergency?",
+        "options": [
+          {
+            "id": "a",
+            "text": "อันนี้ราคาเท่าไหร่",
+            "reading": "an ni rakha thao rai?"
+          },
+          {
+            "id": "b",
+            "text": "ช่วยด้วย!",
+            "reading": "chuai duai!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The source pairs Help me! with ช่วยด้วย! (chuai duai!).",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.05",
+        "script": "ห้องน้ำอยู่ที่ไหน",
+        "reading": "hong nam yu thi nai?",
+        "meaning": "Where is the toilet?",
+        "lang": "th-TH",
+        "prompt": "Which expression is for asking where the toilet is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ห้องน้ำอยู่ที่ไหน",
+            "reading": "hong nam yu thi nai?"
+          },
+          {
+            "id": "b",
+            "text": "คุณสบายดีไหม",
+            "reading": "khun sabai di mai?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The source pairs Where is the toilet? with ห้องน้ำอยู่ที่ไหน.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.06",
+        "script": "อันนี้ราคาเท่าไหร่",
+        "reading": "an ni rakha thao rai?",
+        "meaning": "How much is this?",
+        "lang": "th-TH",
+        "prompt": "Which expression is for asking the price of an item?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ขอบคุณ",
+            "reading": "khop khun"
+          },
+          {
+            "id": "b",
+            "text": "อันนี้ราคาเท่าไหร่",
+            "reading": "an ni rakha thao rai?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The source pairs How much is this? with อันนี้ราคาเท่าไหร่.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.07",
+        "script": "ไม่เป็นไร",
+        "reading": "mai pen rai",
+        "meaning": "It's okay",
+        "lang": "th-TH",
+        "prompt": "Which expression is for responding casually to an apology?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ไม่เป็นไร",
+            "reading": "mai pen rai"
+          },
+          {
+            "id": "b",
+            "text": "ช่วยด้วย!",
+            "reading": "chuai duai!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The source pairs that expression with “it's okay” in the polite conversation closing section.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "THA.listen.08",
+        "script": "คุณสบายดีไหม",
+        "reading": "khun sabai di mai?",
+        "meaning": "How are you?",
+        "lang": "th-TH",
+        "prompt": "Which expression is for asking how someone is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ขอโทษ",
+            "reading": "kho thot"
+          },
+          {
+            "id": "b",
+            "text": "คุณสบายดีไหม",
+            "reading": "khun sabai di mai?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The source pairs Hello, how are you? with คุณสบายดีไหม.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "THA.build.01",
+        "meaning": "Hello, how are you?",
+        "speakText": "สวัสดี คุณสบายดีไหม",
+        "speakLang": "th-TH",
+        "answerOrder": [
+          "สวัสดี",
+          "คุณ",
+          "สบายดีไหม"
+        ],
+        "tiles": [
+          {
+            "id": "THA.build.01.t1",
+            "text": "คุณ",
+            "gloss": "you"
+          },
+          {
+            "id": "THA.build.01.t2",
+            "text": "สบายดีไหม",
+            "gloss": "how are you"
+          },
+          {
+            "id": "THA.build.01.t3",
+            "text": "สวัสดี",
+            "gloss": "hello"
+          }
+        ]
+      },
+      {
+        "id": "THA.build.02",
+        "meaning": "Excuse me, where is the toilet?",
+        "speakText": "ขอโทษ ห้องน้ำอยู่ที่ไหน",
+        "speakLang": "th-TH",
+        "answerOrder": [
+          "ขอโทษ",
+          "ห้องน้ำ",
+          "อยู่ที่ไหน"
+        ],
+        "tiles": [
+          {
+            "id": "THA.build.02.t1",
+            "text": "อยู่ที่ไหน",
+            "gloss": "where"
+          },
+          {
+            "id": "THA.build.02.t2",
+            "text": "ขอโทษ",
+            "gloss": "excuse me"
+          },
+          {
+            "id": "THA.build.02.t3",
+            "text": "ห้องน้ำ",
+            "gloss": "toilet"
+          }
+        ]
+      },
+      {
+        "id": "THA.build.03",
+        "meaning": "How much is this?",
+        "speakText": "อันนี้ราคาเท่าไหร่",
+        "speakLang": "th-TH",
+        "answerOrder": [
+          "อันนี้",
+          "ราคา",
+          "เท่าไหร่"
+        ],
+        "tiles": [
+          {
+            "id": "THA.build.03.t1",
+            "text": "เท่าไหร่",
+            "gloss": "how much"
+          },
+          {
+            "id": "THA.build.03.t2",
+            "text": "อันนี้",
+            "gloss": "this"
+          },
+          {
+            "id": "THA.build.03.t3",
+            "text": "ราคา",
+            "gloss": "price"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "THA.dlg.01",
+        "setting": "Night market in Ayutthaya",
+        "npcName": "Night Market Seller",
+        "lead": "Greet the seller, ask the price of the fabric, then close with thanks.",
+        "turns": [
+          {
+            "npcLine": "Sawasdee khrap! Want to see Thai fabric?",
+            "hint": "Return the seller's greeting politely.",
+            "choices": [
+              {
+                "label": "Say “สวัสดี” with a smile.",
+                "correct": true,
+                "npcReply": "Sawasdee khrap! Please have a look at these fabrics."
+              },
+              {
+                "label": "Asking the price directly without greeting.",
+                "correct": false,
+                "npcReply": "Greet the seller first with สวัสดี to make the conversation feel warm."
+              }
+            ]
+          },
+          {
+            "npcLine": "This silk fabric is locally made. Very good!",
+            "hint": "Ask the price of the fabric using the right phrase.",
+            "choices": [
+              {
+                "label": "“อันนี้ราคาเท่าไหร่” — how much is this?",
+                "correct": true,
+                "npcReply": "It costs 350 baht, khrap."
+              },
+              {
+                "label": "“ห้องน้ำอยู่ที่ไหน” — where is the toilet?",
+                "correct": false,
+                "npcReply": "That phrase asks about the toilet; for the price, use อันนี้ราคาเท่าไหร่."
+              }
+            ]
+          },
+          {
+            "npcLine": "Anything else you want to buy?",
+            "hint": "Close the conversation with thanks.",
+            "choices": [
+              {
+                "label": "“ขอบคุณ” — thank you, then say goodbye.",
+                "correct": true,
+                "npcReply": "Khop khun khrap, safe travels!"
+              },
+              {
+                "label": "Leaving without saying anything.",
+                "correct": false,
+                "npcReply": "Say ขอบคุณ before leaving the shop."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "THA.dlg.02",
+        "setting": "Ayutthaya Historic City Information Post",
+        "npcName": "Information Post Officer",
+        "lead": "Greet the officer, ask where the toilet is, then say thank you.",
+        "turns": [
+          {
+            "npcLine": "Sawasdee khrap! Can I help you?",
+            "hint": "Greet back, then state what you need.",
+            "choices": [
+              {
+                "label": "Say “สวัสดี” then ask politely.",
+                "correct": true,
+                "npcReply": "Please, what can I help you with?"
+              },
+              {
+                "label": "Pointing in a direction without saying anything.",
+                "correct": false,
+                "npcReply": "Start with สวัสดี and state your question."
+              }
+            ]
+          },
+          {
+            "npcLine": "We can help you find a location in the old city area.",
+            "hint": "Ask where the toilet is with the phrase ห้องน้ำอยู่ที่ไหน.",
+            "choices": [
+              {
+                "label": "“ห้องน้ำอยู่ที่ไหน” — where is the toilet?",
+                "correct": true,
+                "npcReply": "The toilet is near the entrance gate; follow the path to the left."
+              },
+              {
+                "label": "“อันนี้ราคาเท่าไหร่” — how much is this?",
+                "correct": false,
+                "npcReply": "That phrase is for the price; ask about the toilet with ห้องน้ำอยู่ที่ไหน."
+              }
+            ]
+          },
+          {
+            "npcLine": "Is there anything else I can do to help?",
+            "hint": "Say thank you before saying goodbye.",
+            "choices": [
+              {
+                "label": "“ขอบคุณ” — thank you.",
+                "correct": true,
+                "npcReply": "Khop khun khrap, enjoy Ayutthaya."
+              },
+              {
+                "label": "“ช่วยด้วย!” — help!",
+                "correct": false,
+                "npcReply": "Save ช่วยด้วย! for emergencies; here ขอบคุณ is enough."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Ayutthaya Old City Gate",
+        "Wat Mahathat",
+        "Wat Phra Si Sanphet",
+        "Night Market"
+      ],
+      "steps": [
+        {
+          "id": "THA.route.01",
+          "prompt": "Post 1 · Nara arrives at the gate of the Ayutthaya old city area. What is the first step?",
+          "choices": [
+            {
+              "label": "Greet the information officer with สวัสดี then ask for directions.",
+              "correct": true,
+              "reply": "The officer responds with a wai and shows the area map."
+            },
+            {
+              "label": "Going straight in without greeting anyone.",
+              "correct": false,
+              "reply": "Greet the officer first so it is easier to get directions."
+            }
+          ]
+        },
+        {
+          "id": "THA.route.02",
+          "prompt": "Post 2 · In front of Wat Mahathat, Nara wants to photograph the Buddha statue head among the tree roots.",
+          "choices": [
+            {
+              "label": "Taking photos from the path without climbing on the statue or tree roots.",
+              "correct": true,
+              "reply": "Nara captures the Buddha statue head respectfully."
+            },
+            {
+              "label": "Climbing on the tree roots to get a closer photo.",
+              "correct": false,
+              "reply": "Buddha statues are respected; do not climb on them or place them in a low position."
+            }
+          ]
+        },
+        {
+          "id": "THA.route.03",
+          "prompt": "Post 3 · Nara needs a toilet near the area gate.",
+          "choices": [
+            {
+              "label": "Asking the officer “ห้องน้ำอยู่ที่ไหน”.",
+              "correct": true,
+              "reply": "The officer points to the toilet near the entrance gate."
+            },
+            {
+              "label": "Asking the officer “อันนี้ราคาเท่าไหร่”.",
+              "correct": false,
+              "reply": "That phrase asks the price; use ห้องน้ำอยู่ที่ไหน."
+            }
+          ]
+        },
+        {
+          "id": "THA.route.04",
+          "prompt": "Post 4 · Night falls and Nara wants to buy fabric at the night market.",
+          "choices": [
+            {
+              "label": "Asking “อันนี้ราคาเท่าไหร่” then closing with “ขอบคุณ”.",
+              "correct": true,
+              "reply": "Nara returns home with fabric and gets a Thailand stamp."
+            },
+            {
+              "label": "Shouting “ช่วยด้วย!” to bargain.",
+              "correct": false,
+              "reply": "ช่วยด้วย! means help; ask the price politely."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "TH",
+      "title": "Thailand",
+      "city": "Ayutthaya",
+      "badge": "Thailand · Ayutthaya"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "THA.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Ayutthaya"
+      },
+      {
+        "itemId": "THA.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Wat Phra Si Sanphet"
+      },
+      {
+        "itemId": "THA.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Wat Mahathat"
+      },
+      {
+        "itemId": "THA.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Wat Chaiwatthanaram"
+      },
+      {
+        "itemId": "THA.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Wat Ratchaburana"
+      },
+      {
+        "itemId": "THA.rev.06",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Wiharn Wat Mongkhon Bophit"
+      },
+      {
+        "itemId": "THA.rev.07",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Songkran"
+      },
+      {
+        "itemId": "THA.rev.08",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "wai"
+      },
+      {
+        "itemId": "THA.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "biksu"
+      },
+      {
+        "itemId": "THA.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Songkran"
+      },
+      {
+        "itemId": "THA.rev.11",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "wai"
+      },
+      {
+        "itemId": "THA.rev.12",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "biksu"
+      },
+      {
+        "itemId": "THA.rev.13",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "THA-th-01"
+      },
+      {
+        "itemId": "THA.rev.14",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "THA-th-03"
+      },
+      {
+        "itemId": "THA.rev.15",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "THA-th-05"
+      },
+      {
+        "itemId": "THA.rev.16",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "THA-th-07"
+      },
+      {
+        "itemId": "THA.rev.17",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "THA-th-02"
+      },
+      {
+        "itemId": "THA.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "THA-th-06"
+      },
+      {
+        "itemId": "THA.rev.19",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "THA-th-04"
+      },
+      {
+        "itemId": "THA.rev.20",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "THA-th-08"
+      },
+      {
+        "itemId": "THA.rev.21",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "sawasdee"
+      },
+      {
+        "itemId": "THA.rev.22",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "khop khun"
+      },
+      {
+        "itemId": "THA.rev.23",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "khrap"
+      },
+      {
+        "itemId": "THA.rev.24",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "mai pen rai"
+      }
+    ]
+  }
+}

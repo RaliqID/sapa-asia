@@ -1,0 +1,995 @@
+{
+  "schemaVersion": 1,
+  "id": "TJK",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Folkways — The Talking Tajik Phrasebook",
+      "url": "https://folkways.today/tajik-talking-phrasebook/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d2",
+      "name": "Advantour — Tajikistan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/tajikistan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d3",
+      "name": "Konstitusi Republik Tajikistan — Kementerian Luar Negeri Tajikistan",
+      "url": "https://www.mfa.tj/en/main/view/70/constitution-of-the-republic-of-tajikistan",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d4",
+      "name": "UNESCO World Heritage Centre — Proto-urban Site of Sarazm",
+      "url": "https://whc.unesco.org/en/list/1141/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d5",
+      "name": "UNESCO Intangible Cultural Heritage — Oshi Palav",
+      "url": "https://ich.unesco.org/en/RL/oshi-palav-a-traditional-meal-and-its-social-and-cultural-contexts-in-tajikistan-01191",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata — Country Profile: Tajikistan",
+      "url": "https://data.un.org/legacy/en/iso/tj.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "TJK-tg-01",
+      "script": "Салом!",
+      "reading": "Salom!",
+      "meaning": "Hello!",
+      "useWhen": "Greeting friends at the market or casual events.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "akrab",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Salom! (Салом!)"
+    },
+    {
+      "id": "TJK-tg-02",
+      "script": "Ассалому алайкум!",
+      "reading": "Assalomu allaikum!",
+      "meaning": "Hello, the more formal form",
+      "useWhen": "Greeting teachers, officials, or older people.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Assalomu allaikum! (Ассалому алайкум!)"
+    },
+    {
+      "id": "TJK-tg-03",
+      "script": "Саломатиатон чӣ тавр?",
+      "reading": "Salomatiaton chy tavr? (pl./formal)",
+      "meaning": "How are you, formal form",
+      "useWhen": "Asking how an older person or someone new is doing.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Salomatiaton chy tavr? (pl./formal)"
+    },
+    {
+      "id": "TJK-tg-04",
+      "script": "Ташаккур!",
+      "reading": "Tashakkur!",
+      "meaning": "Thank you",
+      "useWhen": "After being helped or receiving something.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "tashakkur!tashakkury ziyod! (ташаккур!ташаккури зиёд!)"
+    },
+    {
+      "id": "TJK-tg-05",
+      "script": "Бубахшед.",
+      "reading": "Bubakhshed.",
+      "meaning": "Sorry or excuse me",
+      "useWhen": "Getting a seller's attention or interrupting politely.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Bubakhshed. (Бубахшед)"
+    },
+    {
+      "id": "TJK-tg-06",
+      "script": "Илтимос, такрор кунед?",
+      "reading": "Iltimos, takror kuned?",
+      "meaning": "Please repeat",
+      "useWhen": "Asking the other person to repeat unclear speech.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "Iltimos, takror kuned? (Илтимос, такрор кунед?)"
+    },
+    {
+      "id": "TJK-tg-07",
+      "script": "Ин чанд пул аст?",
+      "reading": "In chand pul ast?",
+      "meaning": "How much does it cost",
+      "useWhen": "Asking the price of goods at Panjakent market.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "In chand pul ast? (Ин чанд пул аст?)"
+    },
+    {
+      "id": "TJK-tg-08",
+      "script": "Ҳоҷатхона дар куҷо?",
+      "reading": "Hojatkhona dar kujo?",
+      "meaning": "Where is the toilet",
+      "useWhen": "Looking for a toilet at the market or near the Sarazm site.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Hojatkhona dar kujo? (Ҳоҷатхона дар куҷо?)"
+    },
+    {
+      "id": "TJK-tg-09",
+      "script": "Ба ман духтур лозим аст!",
+      "reading": "Ba man dukhtur lozim ast!",
+      "meaning": "I need a doctor",
+      "useWhen": "When needing medical help.",
+      "lang": "tg-Cyrl",
+      "readingLang": "tg-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "ba man dukhtur lozim ast! (ба ман духтур лозим аст)"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "TJK.etq.01",
+      "situation": "Eating at a Tajik family's home for the first time.",
+      "do": "Avoid stepping on or over the tablecloth spread on the floor.",
+      "dont": "Stepping on the tablecloth because it is considered rude.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Step on or over the tablecloth, traditionally spread across the floor, as this is considered rude"
+    },
+    {
+      "id": "TJK.etq.02",
+      "situation": "At a dinner hosted by the host.",
+      "do": "Eat everything if you want to be seen as enjoying the meal; ask for more if you still want some.",
+      "dont": "Finishing everything served if you want to be served again.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Eat or drink all the food and tea served to you in someone’s home unless you wish for seconds"
+    },
+    {
+      "id": "TJK.etq.03",
+      "situation": "Visiting a Tajik person's home as a guest.",
+      "do": "Bring a small gift and take off your shoes before entering the house.",
+      "dont": "Entering the house with shoes still on.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "If going as a guest to someone’s home, bring a gift and remove your shoes before entering the house"
+    },
+    {
+      "id": "TJK.etq.04",
+      "situation": "Speaking with residents of a village or valley.",
+      "do": "Dress modestly and covered outside major cities.",
+      "dont": "Wearing overly revealing clothes in rural areas.",
+      "category": "pakaian",
+      "sourceId": "d2",
+      "sourceQuote": "Dress conservatively in rural areas out of respect for local customs"
+    },
+    {
+      "id": "TJK.etq.05",
+      "situation": "Being asked about salary or marital status by locals.",
+      "do": "Answer casually; such personal questions are considered normal.",
+      "dont": "Feeling offended or considering it rude.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Be offended by personal questions regarding your salary, marital status, etc., as such questions are normal"
+    },
+    {
+      "id": "TJK.etq.06",
+      "situation": "Ordering drinks or food at a Dushanbe teahouse.",
+      "do": "Drink only bottled or filtered water to avoid stomach upset.",
+      "dont": "Drinking tap water without filtering or boiling.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "Drink only bottled or filtered water to avoid unpleasantries during your travels"
+    },
+    {
+      "id": "TJK.etq.07",
+      "situation": "Speaking with a Tajik government official.",
+      "do": "Greet with Ассалому алайкум! as the official greeting.",
+      "dont": "Using the familiar greeting Салом! for older or authoritative people.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Assalomu allaikum! (Ассалому алайкум!)"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Sarazm",
+      "script": "Sarazm",
+      "reading": "Sarazm",
+      "meaning": "Ancient proto-urban site in the Zarafshan Valley",
+      "note": "UNESCO listed it as a World Heritage Site in 2010.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Iranian plateau",
+      "script": "Iranian plateau",
+      "reading": "Iranian plateau",
+      "meaning": "Iranian plateau, western end of the Sarazm trade network",
+      "note": "UNESCO states that Sarazm's exchanges reached the Iranian plateau.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "proto-urbanization",
+      "script": "proto-urbanization",
+      "reading": "proto-urbanization",
+      "meaning": "Growth of early urban planning",
+      "note": "Evidence of early urban development in Central Asia.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Indus valley",
+      "script": "Indus valley",
+      "reading": "Indus valley",
+      "meaning": "Indus River Valley, eastern end of the Sarazm trade network",
+      "note": "Included among the areas reached by Sarazm's exchanges according to UNESCO.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "oshi palav",
+      "script": "oshi palav",
+      "reading": "oshi palav",
+      "meaning": "Traditional Tajik rice dish",
+      "note": "Known as the King of meals and listed by UNESCO in 2016.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "pilaf",
+      "script": "pilaf",
+      "reading": "pilaf",
+      "meaning": "Another name for oshi palav",
+      "note": "Up to 200 variations of this dish exist in Tajikistan.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "teahouse",
+      "script": "teahouse",
+      "reading": "teahouse",
+      "meaning": "Teahouse for cooking oshi",
+      "note": "According to UNESCO, oshi is also cooked in teahouses.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Салом!",
+      "script": "Салом!",
+      "reading": "Salom!",
+      "meaning": "Familiar greeting for friends",
+      "note": "The guide calls it informal, conversational.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Ташаккур!",
+      "script": "Ташаккур!",
+      "reading": "Tashakkur!",
+      "meaning": "Expression of thanks",
+      "note": "Paired with Thank you! in the guide.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "сомонӣ",
+      "script": "сомонӣ",
+      "reading": "somoni",
+      "meaning": "Tajikistan's currency with code TJS",
+      "note": "UNdata records the Somoni (TJS) as the national currency.",
+      "chapter": "frasa",
+      "sourceId": "d6"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "TJK.listen.01",
+        "script": "Салом!",
+        "reading": "Salom!",
+        "meaning": "Hello!",
+        "lang": "tg-TJ",
+        "prompt": "Which expression means a familiar greeting in Tajik?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Салом!",
+            "reading": "Salom!"
+          },
+          {
+            "id": "b",
+            "text": "Ташаккур!",
+            "reading": "Tashakkur!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The guide pairs Hello! with Салом! as a familiar greeting.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TJK.listen.02",
+        "script": "Ассалому алайкум!",
+        "reading": "Assalomu allaikum!",
+        "meaning": "Hello, the more formal form",
+        "lang": "tg-TJ",
+        "prompt": "Which expression is the formal greeting for older people?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Салом!",
+            "reading": "Salom!"
+          },
+          {
+            "id": "b",
+            "text": "Ассалому алайкум!",
+            "reading": "Assalomu allaikum!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The guide calls Ассалому алайкум! more formal.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TJK.listen.03",
+        "script": "Ташаккур!",
+        "reading": "Tashakkur!",
+        "meaning": "Thank you",
+        "lang": "tg-TJ",
+        "prompt": "Which expression is used to thank someone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ташаккур!",
+            "reading": "Tashakkur!"
+          },
+          {
+            "id": "b",
+            "text": "Бубахшед.",
+            "reading": "Bubakhshed."
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The guide pairs Thank you! with Ташаккур!.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TJK.listen.04",
+        "script": "Бубахшед.",
+        "reading": "Bubakhshed.",
+        "meaning": "Sorry or excuse me",
+        "lang": "tg-TJ",
+        "prompt": "Which expression is used to apologize?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ин чанд пул аст?",
+            "reading": "In chand pul ast?"
+          },
+          {
+            "id": "b",
+            "text": "Бубахшед.",
+            "reading": "Bubakhshed."
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The guide pairs Excuse me! with Бубахшед.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TJK.listen.05",
+        "script": "Ин чанд пул аст?",
+        "reading": "In chand pul ast?",
+        "meaning": "How much does it cost",
+        "lang": "tg-TJ",
+        "prompt": "Which expression is used to ask the price?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ин чанд пул аст?",
+            "reading": "In chand pul ast?"
+          },
+          {
+            "id": "b",
+            "text": "Ташаккур!",
+            "reading": "Tashakkur!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The guide pairs How much does that cost? with Ин чанд пул аст?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TJK.listen.06",
+        "script": "Ҳоҷатхона дар куҷо?",
+        "reading": "Hojatkhona dar kujo?",
+        "meaning": "Where is the toilet",
+        "lang": "tg-TJ",
+        "prompt": "Which expression is used to ask where the toilet is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ҳоҷатхона дар куҷо?",
+            "reading": "Hojatkhona dar kujo?"
+          },
+          {
+            "id": "b",
+            "text": "Ба ман духтур лозим аст!",
+            "reading": "Ba man dukhtur lozim ast!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The guide pairs Where are the toilets? with Ҳоҷатхона дар куҷо?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TJK.listen.07",
+        "script": "Ба ман духтур лозим аст!",
+        "reading": "Ba man dukhtur lozim ast!",
+        "meaning": "I need a doctor",
+        "lang": "tg-TJ",
+        "prompt": "Which expression is used to ask for a doctor's help?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ташаккур!",
+            "reading": "Tashakkur!"
+          },
+          {
+            "id": "b",
+            "text": "Ба ман духтур лозим аст!",
+            "reading": "Ba man dukhtur lozim ast!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The guide pairs I need a doctor! with Ба ман духтур лозим аст!.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TJK.listen.08",
+        "script": "Илтимос, такрор кунед?",
+        "reading": "Iltimos, takror kuned?",
+        "meaning": "Please repeat",
+        "lang": "tg-TJ",
+        "prompt": "Which expression is used to ask the other person to repeat what they said?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Илтимос, такрор кунед?",
+            "reading": "Iltimos, takror kuned?"
+          },
+          {
+            "id": "b",
+            "text": "Салом!",
+            "reading": "Salom!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "The guide pairs Could you repeat, please? with Илтимос, такрор кунед?.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "TJK.listen.09",
+        "script": "Саломатиатон чӣ тавр?",
+        "reading": "Salomatiaton chy tavr? (pl./formal)",
+        "meaning": "How are you, formal form",
+        "lang": "tg-TJ",
+        "prompt": "Which expression is used to ask how someone is doing formally?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Бубахшед.",
+            "reading": "Bubakhshed."
+          },
+          {
+            "id": "b",
+            "text": "Саломатиатон чӣ тавр?",
+            "reading": "Salomatiaton chy tavr?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The guide pairs How are you? with the formal form Саломатиатон чӣ тавр?.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "TJK.build.01",
+        "meaning": "Hello, how are you, is everything well?",
+        "speakText": "Салом! Саломатиатон чӣ тавр?",
+        "speakLang": "tg-TJ",
+        "answerOrder": [
+          "Салом!",
+          "Саломатиатон",
+          "чӣ тавр?"
+        ],
+        "tiles": [
+          {
+            "id": "TJK.build.01.t1",
+            "text": "Саломатиатон",
+            "gloss": "your health"
+          },
+          {
+            "id": "TJK.build.01.t2",
+            "text": "чӣ тавр?",
+            "gloss": "how?"
+          },
+          {
+            "id": "TJK.build.01.t3",
+            "text": "Салом!",
+            "gloss": "hello"
+          }
+        ]
+      },
+      {
+        "id": "TJK.build.02",
+        "meaning": "Sorry, how much does it cost?",
+        "speakText": "Бубахшед, ин чанд пул аст?",
+        "speakLang": "tg-TJ",
+        "answerOrder": [
+          "Бубахшед,",
+          "ин",
+          "чанд пул аст?"
+        ],
+        "tiles": [
+          {
+            "id": "TJK.build.02.t1",
+            "text": "ин",
+            "gloss": "this"
+          },
+          {
+            "id": "TJK.build.02.t2",
+            "text": "чанд пул аст?",
+            "gloss": "how much money is it?"
+          },
+          {
+            "id": "TJK.build.02.t3",
+            "text": "Бубахшед,",
+            "gloss": "sorry"
+          }
+        ]
+      },
+      {
+        "id": "TJK.build.03",
+        "meaning": "Where is the toilet?",
+        "speakText": "Ҳоҷатхона дар куҷо?",
+        "speakLang": "tg-TJ",
+        "answerOrder": [
+          "Ҳоҷатхона",
+          "дар",
+          "куҷо?"
+        ],
+        "tiles": [
+          {
+            "id": "TJK.build.03.t1",
+            "text": "дар",
+            "gloss": "at"
+          },
+          {
+            "id": "TJK.build.03.t2",
+            "text": "куҷо?",
+            "gloss": "where?"
+          },
+          {
+            "id": "TJK.build.03.t3",
+            "text": "Ҳоҷатхона",
+            "gloss": "toilet"
+          }
+        ]
+      },
+      {
+        "id": "TJK.build.04",
+        "meaning": "I need a doctor!",
+        "speakText": "Ба ман духтур лозим аст!",
+        "speakLang": "tg-TJ",
+        "answerOrder": [
+          "Ба ман",
+          "духтур",
+          "лозим аст!"
+        ],
+        "tiles": [
+          {
+            "id": "TJK.build.04.t1",
+            "text": "духтур",
+            "gloss": "doctor"
+          },
+          {
+            "id": "TJK.build.04.t2",
+            "text": "лозим аст!",
+            "gloss": "needed"
+          },
+          {
+            "id": "TJK.build.04.t3",
+            "text": "Ба ман",
+            "gloss": "to me"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "TJK.dlg.01",
+        "setting": "Panjakent Market, Zarafshan Valley",
+        "npcName": "Fruit seller at the market",
+        "lead": "Greet the seller with a casual greeting, ask the price of apples, then thank them.",
+        "turns": [
+          {
+            "npcLine": "Салом! Чӣ кор доред?",
+            "hint": "Return the greeting and state your purpose.",
+            "choices": [
+              {
+                "label": "«Салом! Ин чанд пул аст?»",
+                "correct": true,
+                "npcReply": "Алмаҳо нав ҳастанд, як қуттӣ бисту панҷ сомонӣ."
+              },
+              {
+                "label": "«Ҳоҷатхона дар куҷо?»",
+                "correct": false,
+                "npcReply": "The fruit seller does not handle toilets; ask about the price of fruit."
+              }
+            ]
+          },
+          {
+            "npcLine": "Алмаҳо ширин ҳастанд, аз Бохтар овардаам.",
+            "hint": "Thank them for the information.",
+            "choices": [
+              {
+                "label": "«Ташаккур! Як қуттӣ лозим аст.»",
+                "correct": true,
+                "npcReply": "Бо камол, ҳозир боғ мекунам."
+              },
+              {
+                "label": "«Не, ташаккур.» then leave.",
+                "correct": false,
+                "npcReply": "No need to leave yet; first ask the price and quantity."
+              }
+            ]
+          },
+          {
+            "npcLine": "Чизи дигар лозим аст?",
+            "hint": "Close the conversation with a polite goodbye.",
+            "choices": [
+              {
+                "label": "«Не, ташаккур! То дидор!»",
+                "correct": true,
+                "npcReply": "То дидор, сафари хуш!"
+              },
+              {
+                "label": "Leaving without responding.",
+                "correct": false,
+                "npcReply": "Say «Ташаккур!» and «То дидор!»."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TJK.dlg.02",
+        "setting": "Entrance to the Sarazm site, Panjakent",
+        "npcName": "Sarazm Site Officer",
+        "lead": "Greet the officer with a formal greeting, ask for the toilet's direction, then ask for help if needed.",
+        "turns": [
+          {
+            "npcLine": "Ассалому алайкум! Хуш омадед ба Сараҷм.",
+            "hint": "Reply with the same formal greeting.",
+            "choices": [
+              {
+                "label": "«Ассалому алайкум! Саломатиатон чӣ тавр?»",
+                "correct": true,
+                "npcReply": "Хуб, ташаккур. Ҳама чиз омода аст."
+              },
+              {
+                "label": "«Ҳоҷатхона дар куҷо?» without returning the greeting.",
+                "correct": false,
+                "npcReply": "First return the formal greeting with «Ассалому алайкум!»."
+              }
+            ]
+          },
+          {
+            "npcLine": "Хонаҳои асосиро дар тарафи чап мебинед.",
+            "hint": "Ask where the toilet is politely.",
+            "choices": [
+              {
+                "label": "«Бубахшед, ҳоҷатхона дар куҷо?»",
+                "correct": true,
+                "npcReply": "Ҳоҷатхона дар паси бинои маъмурист."
+              },
+              {
+                "label": "«Ҳоҷатхона дар куҷо?» in a raised tone.",
+                "correct": false,
+                "npcReply": "Open with «Бубахшед,» so it sounds polite."
+              }
+            ]
+          },
+          {
+            "npcLine": "Оё шумо ба маълумоти иловагӣ ниёз доред?",
+            "hint": "Say thank you before leaving the post.",
+            "choices": [
+              {
+                "label": "«Не, ташаккур!»",
+                "correct": true,
+                "npcReply": "Хуш омадед, сафари хуш!"
+              },
+              {
+                "label": "Leaving the post without saying anything.",
+                "correct": false,
+                "npcReply": "Say «Ташаккур!» before leaving."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Sarazm Site Gate",
+        "Ticket Post",
+        "Earthen Wall Ruins",
+        "Open-air Museum"
+      ],
+      "steps": [
+        {
+          "id": "TJK.route.01",
+          "prompt": "Post 1 · Nara arrives at the gate of the Sarazm site. What is the right first step?",
+          "choices": [
+            {
+              "label": "Look for the ticket post and visitor information board.",
+              "correct": true,
+              "reply": "Nara finds the information board pointing to the ticket post."
+            },
+            {
+              "label": "Jumping the fence to enter without a ticket.",
+              "correct": false,
+              "reply": "Follow the official visitor route and buy a ticket at the post."
+            }
+          ]
+        },
+        {
+          "id": "TJK.route.02",
+          "prompt": "Post 2 · At the ticket post, Nara wants to ask the ticket price. What should be said?",
+          "choices": [
+            {
+              "label": "«Бубахшед, ин чанд пул аст?»",
+              "correct": true,
+              "reply": "The officer states the site entrance ticket price."
+            },
+            {
+              "label": "«Ин чанд пул аст?» without greeting.",
+              "correct": false,
+              "reply": "Open with «Бубахшед,» then ask the price."
+            }
+          ]
+        },
+        {
+          "id": "TJK.route.03",
+          "prompt": "Post 3 · Nara sees the remains of an earthen wall under a protective roof. What should be done?",
+          "choices": [
+            {
+              "label": "Observe from the visitor route and read the explanatory board.",
+              "correct": true,
+              "reply": "Nara understands that the wall holds traces of an ancient settlement."
+            },
+            {
+              "label": "Touching the wall to check its material.",
+              "correct": false,
+              "reply": "The wall is part of the cultural heritage; just observe it."
+            }
+          ]
+        },
+        {
+          "id": "TJK.route.04",
+          "prompt": "Post 4 · Nara wants to see the cylinder seal in the open-air museum. How should she ask for directions?",
+          "choices": [
+            {
+              "label": "Greet the officer with «Ассалому алайкум!» then ask for directions.",
+              "correct": true,
+              "reply": "The officer directs Nara to the exhibition room."
+            },
+            {
+              "label": "Entering the exhibition room without asking.",
+              "correct": false,
+              "reply": "Ask for directions first so as not to enter the wrong place."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "TJ",
+      "title": "Tajikistan",
+      "city": "Panjakent",
+      "badge": "Tajikistan · Panjakent"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "TJK.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Sarazm"
+      },
+      {
+        "itemId": "TJK.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Iranian plateau"
+      },
+      {
+        "itemId": "TJK.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "proto-urbanization"
+      },
+      {
+        "itemId": "TJK.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Indus valley"
+      },
+      {
+        "itemId": "TJK.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "tempat"
+      },
+      {
+        "itemId": "TJK.rev.06",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "oshi palav"
+      },
+      {
+        "itemId": "TJK.rev.07",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "pilaf"
+      },
+      {
+        "itemId": "TJK.rev.08",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "teahouse"
+      },
+      {
+        "itemId": "TJK.rev.09",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "budaya"
+      },
+      {
+        "itemId": "TJK.rev.10",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TJK-tg-01"
+      },
+      {
+        "itemId": "TJK.rev.11",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TJK-tg-02"
+      },
+      {
+        "itemId": "TJK.rev.12",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TJK-tg-04"
+      },
+      {
+        "itemId": "TJK.rev.13",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TJK-tg-05"
+      },
+      {
+        "itemId": "TJK.rev.14",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TJK-tg-03"
+      },
+      {
+        "itemId": "TJK.rev.15",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "TJK-tg-07"
+      },
+      {
+        "itemId": "TJK.rev.16",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "TJK-tg-06"
+      },
+      {
+        "itemId": "TJK.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "TJK-tg-08"
+      },
+      {
+        "itemId": "TJK.rev.18",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "TJK-tg-09"
+      },
+      {
+        "itemId": "TJK.rev.19",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "Салом!"
+      },
+      {
+        "itemId": "TJK.rev.20",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "Ташаккур!"
+      },
+      {
+        "itemId": "TJK.rev.21",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "сомонӣ"
+      }
+    ]
+  }
+}

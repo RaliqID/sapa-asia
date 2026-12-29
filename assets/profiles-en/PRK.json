@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 2,
+  "id": "PRK",
+  "summary": "Discover Kaesong through Namdae Gate and Sonjuk Bridge, two parts of the Koryo Dynasty heritage inscribed on the UNESCO World Heritage List in 2013. Then get to know Pyongyang raengmyon in a brass bowl and formal Korean greetings such as 안녕하십니까?.",
+  "identity": {
+    "capital": {
+      "value": "Pyongyang",
+      "sourceId": "s3"
+    },
+    "currency": {
+      "name": "North Korean won",
+      "code": "KPW",
+      "sourceId": "s3"
+    },
+    "languages": [
+      {
+        "name": "Korea",
+        "code": "ko",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 126.444516,
+      "lat": 39.885252,
+      "sourceId": "s6"
+    }
+  },
+  "location": {
+    "name": "Namdae Gate, Kaesong",
+    "coordinates": [
+      126.5564839,
+      37.97178
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1278/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Pyongyang",
+      "sourceId": "s3",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Capital city Pyongyang Capital city pop. (000, 2025) 3 060.9",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "North Korean won, code KPW",
+      "sourceId": "s3",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "National currency North Korean Won (KPW)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "26,571 thousand (2025)",
+      "sourceId": "s3",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Region Eastern Asia Population (000, 2025) 26 571",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "120,538 sq km",
+      "sourceId": "s3",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Surface area (km2) 120 538",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kp.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World heritage",
+      "value": "Historic Monuments and Sites in Kaesong, inscribed 2013",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Date of Inscription: 2013",
+      "sourceUrl": "https://whc.unesco.org/en/list/1278/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Two landmarks of the old city of Kaesong",
+      "body": "The Historic Monuments and Sites in Kaesong are located in a basin surrounded by mountains, in Kaesong City, and extend to the foothills to the west. UNESCO records the area as a collection of remains of the seat of power of the Koryo Dynasty (918-1392) together with its tombs. The serial property consists of twelve separate components.\n\nFive components are sections of the Kaesong City Wall, part of the Koryo three-tier defence system. The other seven components include the Manwoldae Palace Site, the remains of the Kaesong Chomsongdae observatory, Namdae Gate in Kaesong, the Koryo educational centre Songgyungwan, Sungyang Sowon, Sonjuk Bridge with the Phyochung Monument, and the tombs of King Wang Kon and King Kongmin.\n\nNamdae Gate served as the main gate on the southern side of the Inner Wall. Sonjuk Bridge is where the Koryo official Jong Mong Ju was killed. The area was inscribed on the UNESCO World Heritage List in 2013. The traditional houses north of Namdae Gate are also protected as part of the heritage area.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1278/",
+      "sourceQuote": "the Kaesong Namdae Gate (the main southern city gate in the Inner Wall)"
+    },
+    {
+      "id": "budaya",
+      "title": "Raengmyon in a brass bowl",
+      "body": "Pyongyang Raengmyon is a cold noodle dish made mainly from buckwheat. UNESCO records it as a social and cultural dish common in North Korea, served in a brass bowl and topped with slices of meat, kimchi, vegetables, fruit, and garnishes. The broth is cold meat stock or a thin radish kimchi liquid poured over the noodles.\n\nThe dish is embedded in the lives of Pyongyang residents. Local people associate it with longevity, happiness, hospitality, and unity. On the day before Jongwoldaeborum, the Korean people's winter festival, family members and neighbours gather to enjoy these noodles while wishing for a life as long as the noodles, and they also serve them at birthdays and weddings.\n\nAccording to UNESCO, the custom of eating raengmyon is commonly preceded by a liquor-drinking course at banquets. In 2022, UNESCO added the Pyongyang Raengmyon custom to the Representative List of the Intangible Cultural Heritage of Humanity at the 17th session of the Committee.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Pyongyang Raengmyon custom",
+      "sourceUrl": "https://ich.unesco.org/en/RL/custom-of-preparing-pyongyang-raengmyeon-01695",
+      "sourceQuote": "Pyongyang Raengmyon (cold noodles made primarily from buckwheat) is a customary social and cultural dish in North Korea."
+    },
+    {
+      "id": "frasa",
+      "title": "Formal greetings when receiving guests",
+      "body": "Korean uses several levels of politeness, and the formal register is used when meeting people who are respected. A study by the National Institute of Korean Language on North Korean language etiquette records the greeting “안녕하십니까?” as a respectful greeting within the family, and “어서 오십시오” as a welcome to guests. When guests leave, the host says “안녕히 가십시오”.\n\nFor everyday use, there is “고맙습니다” for thanking and “미안합니다” for apologising. When asking a staff member to wait, “잠간만 기다리십시오” is used. In a restaurant, “접대원 동무, 수고합니다. 평양랭면 두 사람분 신청합니다” is used to order two portions of Pyongyang cold noodles.\n\nThe Latin transliterations in this chapter follow the National Institute of Korean Language's Romanization of Korean guidelines, which state that romanization is based on standard Korean pronunciation. Readings such as “Annyeonghasimnikka?” and “Eoseo osipsio” are written alongside Hangul script so that pronunciation can be practised. In the expedition exercises, these phrases are strung together into a short conversation: greeting, ordering, and then thanking.",
+      "sourceId": "s4",
+      "sourceName": "National Institute of Korean Language — Romanization of Korean",
+      "sourceUrl": "https://www.korean.go.kr/front_eng/roman/roman_01.do",
+      "sourceQuote": "Romanization is based on standard Korean pronunciation.",
+      "phrase": {
+        "script": "안녕하십니까?",
+        "reading": "Annyeonghasimnikka?",
+        "meaning": "Hello (polite form)",
+        "useWhen": "Greeting someone older or respected in a formal setting.",
+        "lang": "ko",
+        "readingLang": "ko-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/PRK/kota-kaesong.webp",
+      "alt": "Low house roofs, trees, and hills in Kaesong",
+      "caption": "View of Kaesong, 2014",
+      "author": "David Clayton Ellsworth",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaesong_view.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "960 px version converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/PRK/gerbang-namdae.webp",
+      "alt": "Stone gate with a curved-roof pavilion and a cyclist on the road",
+      "caption": "Namdae Gate, Kaesong, 2010",
+      "author": "David Stanley",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nam_Gate_in_Kaesong_(5063812320).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "960 px version converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/PRK/raengmyon.webp",
+      "alt": "A bowl of cold noodles in broth with sliced meat and garnishes",
+      "caption": "Raengmyon in Pyongyang, 2019",
+      "author": "Jan Engelhardt",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Food_from_North_Korea_-_09_-_Pyongyang_Cold_Noodles.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "960 px version converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/PRK/pyongyang.webp",
+      "alt": "Residents walking on the pavement in front of a red-brick apartment block in Pyongyang",
+      "caption": "A road in Pyongyang, August 2013",
+      "author": "Shafquat Towheed",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:3282_August_2013_in_Pyongyang.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 639,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), reduced to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "KOR",
+      "sourceId": "s1"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "s1"
+    },
+    {
+      "id": "JPN",
+      "sourceId": "s1"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s1",
+    "sourceName": "UNESCO World Heritage Centre — Historic Monuments and Sites in Kaesong",
+    "sourceQuote": "the Historic Monuments and Sites in Kaesong comprise an ensemble representing the ruling base of the Koryo dynasty (918-1392) with its associated tombs",
+    "note": "Daftar tetangga mengikuti katalog Sapa Asia (asia-facts.mjs); sourceId menandai klaim lokasi Korea Utara, bukan klaim perbatasan."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNESCO World Heritage Centre — Historic Monuments and Sites in Kaesong",
+      "url": "https://whc.unesco.org/en/list/1278/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Intangible Cultural Heritage — Pyongyang Raengmyon custom",
+      "url": "https://ich.unesco.org/en/RL/custom-of-preparing-pyongyang-raengmyeon-01695",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s3",
+      "name": "United Nations Data — Country Profile: Democratic People's Republic of Korea",
+      "url": "https://data.un.org/legacy/en/iso/kp.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s4",
+      "name": "National Institute of Korean Language — Romanization of Korean",
+      "url": "https://www.korean.go.kr/front_eng/roman/roman_01.do",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s5",
+      "name": "National Institute of Korean Language — Kajian Perbandingan Tata Krama Berbahasa Korea Selatan dan Korea Utara",
+      "url": "https://www.korean.go.kr/common/download.do?c_file_name=9a4860b2-1bd6-4cca-8893-c087d6414098_0.pdf&file_path=reportData&o_file_name=%EB%82%A8%EB%B6%81+%EC%96%B8%EC%96%B4%EC%98%88%EC%A0%88+%EB%B9%84%EA%B5%90+%EC%97%B0%EA%B5%AC.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s6",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    }
+  ]
+}

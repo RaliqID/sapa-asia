@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "CYP",
+  "summary": "The ruins of Kato Paphos harbor the Roman mosaic floors of the House of Dionysos on the western coast of Cyprus. Discover the UNESCO-recognized Lefkara lace embroidery art and the morning greeting Kalimera.",
+  "identity": {
+    "capital": {
+      "value": "Nikosia",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Euro",
+      "code": "EUR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Greek & Turkish",
+        "code": "el",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 33.084182,
+      "lat": 34.913329,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Sanctuary of Aphrodite at Kouklia (Palaipaphos)",
+    "coordinates": [
+      32.5733333,
+      34.7086111
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/79/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Nicosia",
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Uni Eropa",
+      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en",
+      "sourceQuote": "Capital city of Cyprus: Nicosia."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official languages",
+      "value": "Greek and Turkish",
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Uni Eropa",
+      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en",
+      "sourceQuote": "Official languages of the Republic of Cyprus: Greek and Turkish."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Euro (EUR)",
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Uni Eropa",
+      "sourceUrl": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en",
+      "sourceQuote": "Currency of the Republic of Cyprus: Euro (EUR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Paphos Archaeological Site (Kato Paphos & Palaipaphos), UNESCO 1980",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/79/",
+      "sourceQuote": "Paphos was inscribed on the UNESCO World Heritage List in 1980."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "1.37 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/cy",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 1,370,754 total population for Cyprus."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "9,240 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/cy",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 9,240 sq. km land area for Cyprus."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Reading the mosaic floors of Kato Paphos",
+      "body": "On the southwestern coast of the island of Cyprus, the Kato Paphos Archaeological Park together with the Sanctuary of Aphrodite at Kouklia (Palaipaphos) has been designated a UNESCO World Heritage Site since 1980. Once the capital of Cyprus during the Hellenistic and Roman periods, this open area along the Mediterranean Sea holds the foundations of noble villas, the stone Odeon theatre, and underground tombs.\n\nThe main attraction lies right beneath visitors' feet, sheltered by wooden roofs along the viewing walkway: a series of colored stone (tesserae) mosaic floors from the 2nd to 5th centuries AD, remarkably well preserved. In the House of Dionysos, thousands of marble and colored glass cubes are carefully arranged into panels of the Four Seasons, Greek mythological tales, the grape harvest, and intricate geometric pattern borders.\n\nWalking along the viewing bridge of the House of Dionysos reveals how refined the artistic taste of Eastern Mediterranean coastal society was in Roman times.",
+      "sourceId": "s3",
+      "sourceName": "Visit Cyprus",
+      "sourceUrl": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/pafos-paphos-mosaics/",
+      "sourceQuote": "The Roman villas of Kato Paphos preserve some of the finest floor mosaics in the Eastern Mediterranean, notably in the House of Dionysos."
+    },
+    {
+      "id": "budaya",
+      "title": "Embroidering Lefkara lace patterns",
+      "body": "Moving to the limestone hillside between Larnaca and Limassol, the stone village of Pano Lefkara has been famous since the 14th century for its hand-embroidered lace tradition called Lefkaritika. In 2009, UNESCO inscribed the Lefkara lace art into the Representative List of the Intangible Cultural Heritage of Humanity.\n\nThe village's women artisans embroider on plain linen cloth using white, ivory, or soft brown cotton threads through a combination of intricate techniques: drawing threads to form a border grid, cutting out parts of the fabric (cutwork), then filling the spaces with symmetrical geometric satin stitches—such as river motifs (potamos) and flower petals.\n\nTo this day, visitors strolling the narrow stone alleys of Pano Lefkara in the morning still often come across senior artisans sitting in front of wooden house doors, slowly embroidering together with neighbors.",
+      "sourceId": "s4",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
+      "sourceUrl": "https://ich.unesco.org/doc/src/ITH-09-4.COM-CONF.209-13-Rev.2-EN.pdf#page=48",
+      "sourceQuote": "Lefkara lace (Lefkaritika) combines cutwork, drawn-thread work, and satin-stitch geometric motifs practiced in Pano Lefkara since at least the 14th century."
+    },
+    {
+      "id": "frasa",
+      "title": "Saying good morning in Lefkara",
+      "body": "The Republic of Cyprus has two official languages, Greek and Turkish, with Cypriot Greek most widely spoken in both the Paphos area and Lefkara Village. The Visit-CY phrase guide lists “Kalimera” (Καλημέρα) as the most familiar morning greeting to use when passing residents in the stone alleys of Pano Lefkara or the guards of the Kato Paphos archaeological park.\n\nToward the afternoon, switch the greeting to “Kalispera” (Καλησπέρα, good afternoon). After tasting hot Cypriot coffee at a village café (kafeneio) or getting an explanation of the cutwork technique of Lefkara lace, say thank you with “Efcharisto” (Ευχαριστώ) or “Efcharisto poli” (thank you very much).\n\nWhen you want to get someone's attention before asking for directions or the price of linen lace in a craft shop, start with “Signomi” (Συγγνώμη, excuse me or sorry), then ask “Poso kani afto?” (Πόσο κάνει αυτό;, how much is this?).",
+      "sourceId": "s5",
+      "sourceName": "Panduan frasa Visit-CY",
+      "sourceUrl": "https://visit-cy.com/guides/useful-greek-phrases-for-your-cyprus-trip",
+      "sourceQuote": "Καλημέρα (Kalimera) is the friendly Greek morning greeting used throughout Cyprus.",
+      "phrase": {
+        "script": "Καλημέρα",
+        "reading": "Kalimera",
+        "meaning": "Good morning",
+        "useWhen": "Greeting residents in the alleys of Pano Lefkara or Paphos staff in the morning.",
+        "lang": "el",
+        "readingLang": "el-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "alt": "A row of stone columns visible behind ruin walls with the sea in the distance",
+      "caption": "Ruins at the Kato Paphos archaeological park",
+      "author": "Nikodem Nijaki",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Archaeological_Park_Paphos_Cyprus_08.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "src": "/landing/profile/photos/CYP/paphos.webp",
+      "width": 960,
+      "height": 496,
+      "modification": "Width 960 px, converted to WebP",
+      "role": "lead"
+    },
+    {
+      "alt": "Floor mosaic panels depicting faces and objects separated by geometric frames",
+      "caption": "The Four Seasons mosaic at the House of Dionysos, Paphos",
+      "author": "Punteador",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paphos_%E2%80%93_House_of_Dionysos,_Four_Seasons_mosaic.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/CYP/mosaic.webp",
+      "width": 1200,
+      "height": 900,
+      "modification": "Width 728 px, converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "alt": "White geometrically patterned lace layered with colored embroidered fabric",
+      "caption": "Lefkara lace and embroidery detail",
+      "author": "Cyprus Tourism CH",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lefkara_lace.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/CYP/lace.webp",
+      "width": 1200,
+      "height": 800,
+      "modification": "Width 729 px, converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "alt": "A stone alley under arches with red flower pots on both sides",
+      "caption": "Alley in Pano Lefkara",
+      "author": "Serhio Magpie",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bystreet_in_Pano_Lefkara.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "chapter": "frasa",
+      "src": "/landing/profile/photos/CYP/lefkara.webp",
+      "width": 1200,
+      "height": 1812,
+      "modification": "Width 514 px, converted to WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "TUR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "LBN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "SYR",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "European Union Official Portal — Cyprus",
+      "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Paphos",
+      "url": "https://whc.unesco.org/en/list/79/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Visit Cyprus — Paphos Mosaics",
+      "url": "https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/pafos-paphos-mosaics/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UNESCO Intangible Cultural Heritage — Lefkara Laces (Lefkaritika)",
+      "url": "https://ich.unesco.org/doc/src/ITH-09-4.COM-CONF.209-13-Rev.2-EN.pdf#page=48",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Visit-CY — Useful Greek Phrases for Cyprus",
+      "url": "https://visit-cy.com/guides/useful-greek-phrases-for-your-cyprus-trip",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Cyprus",
+      "url": "https://data.un.org/legacy/en/iso/cy.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/cy",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

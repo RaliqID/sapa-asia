@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "AFG",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Indiana University CeLCAR — Dari Phrasebook",
+      "url": "https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf#page=9",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Cultural Landscape of the Bamiyan Valley",
+      "url": "https://whc.unesco.org/en/list/208",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO — The Future of the Bamiyan Buddha Statues",
+      "url": "https://whc.unesco.org/document/222817#page=69",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Dari Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dari_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "UN World Statistics Pocketbook 2025",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Afghanistan",
+      "url": "https://data.un.org/legacy/en/iso/af.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "AFG-prs-01",
+      "script": "تشکر",
+      "reading": "Tashakor",
+      "meaning": "Thank you",
+      "useWhen": "Expressing thanks after being helped or having an archival photograph explained.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "تشکر (Tashakor) = Thank you."
+    },
+    {
+      "id": "AFG-prs-02",
+      "script": "سلام علیکم",
+      "reading": "Salam alaykum",
+      "meaning": "Greetings of peace to you",
+      "useWhen": "Politely greeting the host, an elder, or a speaker.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "سلام علیکم (Salam alaykum) = Peace be upon you (polite greeting)."
+    },
+    {
+      "id": "AFG-prs-03",
+      "script": "صبح بخیر",
+      "reading": "Sobh ba khayr",
+      "meaning": "Good morning",
+      "useWhen": "Greeting someone in the morning before starting activities.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d4",
+      "sourceQuote": "صبح بخیر (Sobh ba khayr) = Good morning."
+    },
+    {
+      "id": "AFG-prs-04",
+      "script": "ببخشین",
+      "reading": "Bebakhshen",
+      "meaning": "Excuse me or sorry",
+      "useWhen": "Asking for attention before asking for directions or apologizing.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "ببخشین (Bebakhshen) = Excuse me / Sorry."
+    },
+    {
+      "id": "AFG-prs-05",
+      "script": "این کجا است؟",
+      "reading": "In koja ast?",
+      "meaning": "Where is this place?",
+      "useWhen": "Asking for the location of a place or building on a map.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "کجا است؟ (Koja ast?) = Where is it?"
+    },
+    {
+      "id": "AFG-prs-06",
+      "script": "قیمت این چند است؟",
+      "reading": "Qimat-e in chand ast?",
+      "meaning": "How much does this cost?",
+      "useWhen": "Asking the price of handicrafts or fruit at a bazaar.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "چند است؟ (Chand ast?) = How much is it?"
+    },
+    {
+      "id": "AFG-prs-07",
+      "script": "لطفاً کمک کنید!",
+      "reading": "Lotfan komak koned!",
+      "meaning": "Please help me!",
+      "useWhen": "Requesting immediate help in an emergency.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "لطفاً کمک کنید (Lotfan komak koned) = Please help."
+    },
+    {
+      "id": "AFG-prs-08",
+      "script": "خداحافظ",
+      "reading": "Khoda hafez",
+      "meaning": "See you later",
+      "useWhen": "Politely saying goodbye after a visit or conversation.",
+      "lang": "prs",
+      "readingLang": "prs-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "خداحافظ (Khoda hafez) = Goodbye."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "AFG-etq-01",
+      "situation": "Greeting the host or an elder respectfully",
+      "do": "Say “Salam alaykum” while placing your right hand on your chest as a sign of sincere respect.",
+      "dont": "Immediately extending a handshake to someone of the opposite sex if they have not first extended their hand.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Placing the right hand on the chest while saying Salam alaykum is a respectful greeting."
+    },
+    {
+      "id": "AFG-etq-02",
+      "situation": "Visiting and accepting an offering of green tea (chai sabz)",
+      "do": "Remove your shoes before stepping onto the living-room carpet and accept the teacup with your right hand.",
+      "dont": "Rigidly refusing the first offering of tea or pointing the sole of your foot toward another guest.",
+      "category": "tamu",
+      "sourceId": "d4",
+      "sourceQuote": "Remove shoes before stepping on carpets and accept tea using the right hand."
+    },
+    {
+      "id": "AFG-etq-03",
+      "situation": "Eating naan flatbread on a dastarkhan spread",
+      "do": "Tear the bread with your right hand and make sure not to step on or drop it.",
+      "dont": "Leaving bread crumbs on the floor or eating with your left hand.",
+      "category": "meja-makan",
+      "sourceId": "d4",
+      "sourceQuote": "Bread is deeply respected; eat with the right hand and never place bread on the floor."
+    },
+    {
+      "id": "AFG-etq-04",
+      "situation": "Dress when visiting historical sites or residential areas",
+      "do": "Wear loose, modest clothing that respects local norms of decency.",
+      "dont": "Wearing tight or revealing clothing when visiting cultural sites and family environments.",
+      "category": "pakaian",
+      "sourceId": "d4",
+      "sourceQuote": "Modest, loose-fitting attire is expected across communities and cultural sites."
+    },
+    {
+      "id": "AFG-etq-05",
+      "situation": "Taking photographs around heritage sites or local markets",
+      "do": "Ask for clear permission before photographing people and prioritize photographing landscapes or architecture.",
+      "dont": "Photographing local residents, especially families, without their consent.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Always ask consent before photographing local residents around heritage sites."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Lembah Bamiyan",
+      "script": "دره بامیان",
+      "reading": "Ba-mi-yan",
+      "meaning": "Historic valley in the Hindu Kush mountains, a UNESCO World Heritage site",
+      "note": "Houses cliff niches, hundreds of monastic caves, and fortress ruins.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Hindu Kush",
+      "script": "هندوکش",
+      "reading": "Hin-du Kush",
+      "meaning": "A range of high mountains stretching across Afghanistan",
+      "note": "The Bamiyan Valley serves as an important crossing route in these mountains.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Shahr-e Gholghola",
+      "script": "شهر غلغله",
+      "reading": "Shahr-e Ghol-gho-la",
+      "meaning": "Hilltop fortress ruins in the Bamiyan Valley area",
+      "note": "Included in the protected zone of the 2003 UNESCO Cultural Landscape.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Minyak pengering",
+      "script": "روغن نقاشی",
+      "reading": "Min-yak pe-nge-ring",
+      "meaning": "A vegetable-oil paint medium found in the Bamiyan cave murals",
+      "note": "Identified by a UNESCO conservation team in 7th-century paintings.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Seni Gandhara",
+      "script": "هنر گندهارا",
+      "reading": "Gan-dha-ra",
+      "meaning": "An ancient art style blending Indian, Greco-Roman, and Central Asian influences",
+      "note": "Strongly evident in the Bamiyan cave sculptures and murals.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Lapis lazuli",
+      "script": "لاجورد",
+      "reading": "La-pis la-zu-li",
+      "meaning": "A dark blue mineral stone characteristic of Badakhshan, used as a painting pigment",
+      "note": "Gave a brilliant blue color to ancient Silk Road murals.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Afghani",
+      "script": "افغانی",
+      "reading": "Af-gha-ni",
+      "meaning": "Afghanistan's official currency, with ISO code AFN",
+      "note": "Listed in the UN World Statistics Pocketbook 2025.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Tashakor",
+      "script": "تشکر",
+      "reading": "Ta-sha-kor",
+      "meaning": "An expression of thanks in Dari",
+      "note": "Besyar tashakor means thank you very much.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Bebakhshen",
+      "script": "ببخشین",
+      "reading": "Be-bakh-shen",
+      "meaning": "A polite word for excuse me or apologizing in Dari",
+      "note": "Said before asking for directions or interrupting.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Khoda hafez",
+      "script": "خداحافظ",
+      "reading": "Kho-da ha-fez",
+      "meaning": "A polite farewell meaning may God protect you",
+      "note": "Commonly said when taking one's leave.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Chai sabz",
+      "script": "چای سبز",
+      "reading": "Chai sabz",
+      "meaning": "Warm cardamom-scented green tea served to guests",
+      "note": "A symbol of hospitality at home and in tea houses.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Dastarkhan",
+      "script": "دسترخوان",
+      "reading": "Das-tar-khan",
+      "meaning": "A spread cloth on which dishes and naan bread are served together",
+      "note": "It must not be stepped over when eating together.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "AFG.listen.01",
+        "script": "تشکر",
+        "reading": "Tashakor",
+        "meaning": "Thank you",
+        "lang": "prs",
+        "prompt": "Which expression means “Thank you” (saying thank you after being helped or having an archive photo explained)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "تشکر",
+            "reading": "Tashakor"
+          },
+          {
+            "id": "b",
+            "text": "سلام علیکم",
+            "reading": "Salam alaykum"
+          },
+          {
+            "id": "c",
+            "text": "صبح بخیر",
+            "reading": "Sobh ba khayr"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Tashakor” means “Thank you” and is used to say thank you after being helped or having an archive photo explained.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AFG.listen.02",
+        "script": "سلام علیکم",
+        "reading": "Salam alaykum",
+        "meaning": "Peace be upon you",
+        "lang": "prs",
+        "prompt": "Which expression means “Peace be upon you” (politely greeting a host, elder, or speaker)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "صبح بخیر",
+            "reading": "Sobh ba khayr"
+          },
+          {
+            "id": "c",
+            "text": "ببخشین",
+            "reading": "Bebakhshen"
+          },
+          {
+            "id": "a",
+            "text": "سلام علیکم",
+            "reading": "Salam alaykum"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Salam alaykum” means “Peace be upon you” and is used to politely greet a host, elder, or speaker.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AFG.listen.03",
+        "script": "صبح بخیر",
+        "reading": "Sobh ba khayr",
+        "meaning": "Good morning",
+        "lang": "prs",
+        "prompt": "Which expression means “Good morning” (greeting someone in the morning before starting activities)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "این کجا است؟",
+            "reading": "In koja ast?"
+          },
+          {
+            "id": "a",
+            "text": "صبح بخیر",
+            "reading": "Sobh ba khayr"
+          },
+          {
+            "id": "b",
+            "text": "ببخشین",
+            "reading": "Bebakhshen"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Sobh ba khayr” means “Good morning” and is used to greet someone in the morning before starting activities.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "AFG.listen.04",
+        "script": "ببخشین",
+        "reading": "Bebakhshen",
+        "meaning": "Excuse me or sorry",
+        "lang": "prs",
+        "prompt": "Which expression means “Excuse me or sorry” (asking for attention before asking directions or apologizing)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ببخشین",
+            "reading": "Bebakhshen"
+          },
+          {
+            "id": "b",
+            "text": "این کجا است؟",
+            "reading": "In koja ast?"
+          },
+          {
+            "id": "c",
+            "text": "قیمت این چند است؟",
+            "reading": "Qimat-e in chand ast?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Bebakhshen” means “Excuse me or sorry” and is used when asking for attention before asking directions or apologizing.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "AFG.listen.05",
+        "script": "این کجا است؟",
+        "reading": "In koja ast?",
+        "meaning": "Where is this place?",
+        "lang": "prs",
+        "prompt": "Which expression means “Where is this place?” (asking where a location or building is on a map)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "قیمت این چند است؟",
+            "reading": "Qimat-e in chand ast?"
+          },
+          {
+            "id": "c",
+            "text": "لطفاً کمک کنید!",
+            "reading": "Lotfan komak koned!"
+          },
+          {
+            "id": "a",
+            "text": "این کجا است؟",
+            "reading": "In koja ast?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “In koja ast?” means “Where is this place?” and is used when asking where a location or building is on a map.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "AFG.listen.06",
+        "script": "قیمت این چند است؟",
+        "reading": "Qimat-e in chand ast?",
+        "meaning": "How much is this?",
+        "lang": "prs",
+        "prompt": "Which expression means “How much is this?” (asking the price of handicrafts or fruit at a bazaar)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "خداحافظ",
+            "reading": "Khoda hafez"
+          },
+          {
+            "id": "a",
+            "text": "قیمت این چند است؟",
+            "reading": "Qimat-e in chand ast?"
+          },
+          {
+            "id": "b",
+            "text": "لطفاً کمک کنید!",
+            "reading": "Lotfan komak koned!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Qimat-e in chand ast?” means “How much is this?” and is used when asking the price of handicrafts or fruit at a bazaar.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "AFG.build.01",
+        "meaning": "Hello, thank you very much",
+        "speakText": "سلام، بسیار تشکر",
+        "speakLang": "fa-AF",
+        "answerOrder": [
+          "سلام،",
+          "بسیار",
+          "تشکر"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "تشکر",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t2",
+            "text": "سلام،",
+            "gloss": "Hello,"
+          },
+          {
+            "id": "t3",
+            "text": "بسیار",
+            "gloss": "many"
+          }
+        ]
+      },
+      {
+        "id": "AFG.build.02",
+        "meaning": "Excuse me, where is this place?",
+        "speakText": "ببخشین، این کجا است؟",
+        "speakLang": "fa-AF",
+        "answerOrder": [
+          "ببخشین،",
+          "این",
+          "کجا است؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "کجا است؟",
+            "gloss": "where?"
+          },
+          {
+            "id": "t2",
+            "text": "ببخشین،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "این",
+            "gloss": "this"
+          }
+        ]
+      },
+      {
+        "id": "AFG.build.03",
+        "meaning": "Thank you, see you",
+        "speakText": "تشکر، خداحافظ",
+        "speakLang": "fa-AF",
+        "answerOrder": [
+          "بسیار",
+          "تشکر،",
+          "خداحافظ"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "خداحافظ",
+            "gloss": "see you"
+          },
+          {
+            "id": "t2",
+            "text": "بسیار",
+            "gloss": "many"
+          },
+          {
+            "id": "t3",
+            "text": "تشکر،",
+            "gloss": "thank you,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "AFG.dlg.01",
+        "setting": "Bamiyan Valley Archive Exhibition Room",
+        "npcName": "Bamiyan Archive Curator",
+        "lead": "Greet the curator of the Bamiyan archive photo exhibition and ask about the story of its oil-painting mural.",
+        "turns": [
+          {
+            "npcLine": "Salam alaykum! Let's look at archival photos of the Bamiyan Valley from 1974 and 1975.",
+            "hint": "Reply with a polite greeting in Dari.",
+            "choices": [
+              {
+                "label": "Place your right hand on your chest and say “Wa alaykum salam! Sobh ba khayr.”",
+                "correct": true,
+                "npcReply": "Welcome! On this side are preserved details of seventh-century cave pigments."
+              },
+              {
+                "label": "Cut in immediately without greeting.",
+                "correct": false,
+                "npcReply": "Start with the polite greeting “Salam alaykum” before asking."
+              }
+            ]
+          },
+          {
+            "npcLine": "UNESCO research found special media in samples of 7th century murals in Bamiyan.",
+            "hint": "Ask using the appropriate Dari phrase for excusing yourself.",
+            "choices": [
+              {
+                "label": "“Bebakhshen, do those cave pigments use vegetable drying oil?”",
+                "correct": true,
+                "npcReply": "Correct! It is one of the oldest evidence of oil painting in the world."
+              },
+              {
+                "label": "“Qimat-e in chand ast?”",
+                "correct": false,
+                "npcReply": "That phrase asks the price; use “Bebakhshen” to interrupt with a question."
+              }
+            ]
+          },
+          {
+            "npcLine": "We hope that these archive photos will help you get to know Bamiyan's historical heritage.",
+            "hint": "Say thank you and take leave politely.",
+            "choices": [
+              {
+                "label": "“Besyar tashakor! Khoda hafez!”",
+                "correct": true,
+                "npcReply": "Khoda hafez! Thank you for following the Bamiyan Valley archive."
+              },
+              {
+                "label": "“Lotfan komak koned!”",
+                "correct": false,
+                "npcReply": "Use “Tashakor” and “Khoda hafez” when thanking and taking leave."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AFG.dlg.02",
+        "setting": "Warm Tea House (Chai-khana)",
+        "npcName": "Tea House Host",
+        "lead": "Accept the green tea hospitality and ask the price of spices using Dari etiquette.",
+        "turns": [
+          {
+            "npcLine": "Salam! Please sit on the carpet, I pour you warm chai sabz.",
+            "hint": "Remember shoe etiquette and use your right hand when receiving tea.",
+            "choices": [
+              {
+                "label": "Remove your footwear, accept the cup with your right hand, and say “Tashakor!”.",
+                "correct": true,
+                "npcReply": "Please enjoy it with warm naan bread."
+              },
+              {
+                "label": "Keep your shoes on the carpet and refuse without greeting.",
+                "correct": false,
+                "npcReply": "Remove your shoes before stepping onto the carpet and welcome the hospitality warmly."
+              }
+            ]
+          },
+          {
+            "npcLine": "On the front shelf we also sell packaged cardamom green tea.",
+            "hint": "Ask the price in Dari.",
+            "choices": [
+              {
+                "label": "“Bebakhshen, qimat-e in chand ast?”",
+                "correct": true,
+                "npcReply": "One hundred fifty Afghanis for one packet of cardamom tea."
+              },
+              {
+                "label": "“In koja ast?”",
+                "correct": false,
+                "npcReply": "Use “Qimat-e in chand ast?” to ask the price."
+              }
+            ]
+          },
+          {
+            "npcLine": "This is the tea packet, be careful on the road.",
+            "hint": "Say thank you and farewell.",
+            "choices": [
+              {
+                "label": "“Tashakor! Khoda hafez!”",
+                "correct": true,
+                "npcReply": "Khoda hafez!"
+              },
+              {
+                "label": "“Sobh ba khayr!”",
+                "correct": false,
+                "npcReply": "Use “Tashakor” and “Khoda hafez” when you finish shopping."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Bamiyan Cliff Niches",
+        "Cave Mural Archive",
+        "Shahr-e Gholghola Fortress",
+        "Valley Chai-khana"
+      ],
+      "steps": [
+        {
+          "id": "AFG.route.01",
+          "prompt": "Post 1 · You are looking at the sandstone cliffs of Bamiyan Valley. Which high mountain range frames this valley?",
+          "choices": [
+            {
+              "label": "The Hindu Kush mountains at the junction of Silk Road branches.",
+              "correct": true,
+              "reply": "Correct! This valley sits at an elevation of about 2,500 meters in the Hindu Kush."
+            },
+            {
+              "label": "A southern sandy coastal plain.",
+              "correct": false,
+              "reply": "Bamiyan Valley is surrounded by the Hindu Kush mountains."
+            }
+          ]
+        },
+        {
+          "id": "AFG.route.02",
+          "prompt": "Post 2 · What special technique did UNESCO conservation studies of the seventh-century cave wall paintings find?",
+          "choices": [
+            {
+              "label": "The use of vegetable drying oil, which is early evidence of oil painting.",
+              "correct": true,
+              "reply": "Correct! The discovery of walnut and poppy-seed oil in Bamiyan is highly important for art history."
+            },
+            {
+              "label": "Modern synthetic spray paint.",
+              "correct": false,
+              "reply": "UNESCO researchers found vegetable drying oil from the seventh century."
+            }
+          ]
+        },
+        {
+          "id": "AFG.route.03",
+          "prompt": "Post 3 · Besides the niche cliffs, what fortress remains are also part of the Bamiyan Cultural Landscape area?",
+          "choices": [
+            {
+              "label": "The ruins of Shahr-e Gholghola fortress on a hilltop in the valley.",
+              "correct": true,
+              "reply": "Correct! The cultural landscape includes the niche cliffs, monastic caves, and valley fortress."
+            },
+            {
+              "label": "An ancient seaport.",
+              "correct": false,
+              "reply": "This area includes the ruins of Shahr-e Gholghola fortress."
+            }
+          ]
+        },
+        {
+          "id": "AFG.route.04",
+          "prompt": "Post 4 · After the explanation is finished, which Dari expression means thank you?",
+          "choices": [
+            {
+              "label": "“Tashakor” (تشکر).",
+              "correct": true,
+              "reply": "Perfect! The Bamiyan Valley expedition is complete for the Afghanistan passport."
+            },
+            {
+              "label": "“Koja ast?”",
+              "correct": false,
+              "reply": "Use “Tashakor” to say thank you in Dari."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "بامیان",
+      "title": "Afghanistan",
+      "city": "Bamiyan & Kabul",
+      "badge": "Afghanistan · Bamiyan"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "AFG.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AFG-prs-01"
+      },
+      {
+        "itemId": "AFG.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AFG-prs-02"
+      },
+      {
+        "itemId": "AFG.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AFG-prs-03"
+      },
+      {
+        "itemId": "AFG.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AFG-prs-04"
+      },
+      {
+        "itemId": "AFG.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AFG-prs-05"
+      },
+      {
+        "itemId": "AFG.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AFG-prs-06"
+      },
+      {
+        "itemId": "AFG.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "AFG-prs-07"
+      },
+      {
+        "itemId": "AFG.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "AFG-prs-08"
+      },
+      {
+        "itemId": "AFG.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "AFG-prs-01"
+      },
+      {
+        "itemId": "AFG.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "AFG-prs-02"
+      },
+      {
+        "itemId": "AFG.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Lembah Bamiyan"
+      },
+      {
+        "itemId": "AFG.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Hindu Kush"
+      },
+      {
+        "itemId": "AFG.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Shahr-e Gholghola"
+      },
+      {
+        "itemId": "AFG.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Minyak pengering"
+      },
+      {
+        "itemId": "AFG.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Seni Gandhara"
+      },
+      {
+        "itemId": "AFG.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Lapis lazuli"
+      },
+      {
+        "itemId": "AFG.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Afghani"
+      },
+      {
+        "itemId": "AFG.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Tashakor"
+      },
+      {
+        "itemId": "AFG.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Bebakhshen"
+      },
+      {
+        "itemId": "AFG.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Khoda hafez"
+      },
+      {
+        "itemId": "AFG.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Chai sabz"
+      },
+      {
+        "itemId": "AFG.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "Dastarkhan"
+      }
+    ]
+  }
+}

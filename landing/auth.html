@@ -4,17 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12231e">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2317342b'/%3E%3Ccircle cx='16' cy='16' r='11.2' fill='none' stroke='%23ebad54' stroke-width='1.4'/%3E%3Cpath d='M21.4 10.6 18.2 18.2 10.6 21.4 13.8 13.8 21.4 10.6Z' fill='%23faf4e4'/%3E%3Cpath d='M21.4 10.6 18.2 18.2 16 16 13.8 13.8 21.4 10.6Z' fill='%23ebad54'/%3E%3C/svg%3E">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/landing/icon.svg">
   <meta name="google-client-id" content="">
   <meta name="description" content="Masuk atau daftar akun Sapa Asia dengan Google atau Gmail OTP untuk mengakses Meja Ekspedisi 3D dan menyimpan koleksi stempel Paspor Asia.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Sapa Asia">
   <meta property="og:title" content="Masuk · Sapa Asia">
   <meta property="og:description" content="Masuk ke Sapa Asia untuk membuka Atlas 3D, 12 bahasa Asia, Quest 10 Pos, dan koleksi stempel Paspor Asia.">
+  <meta property="og:image" content="/landing/media/expedition-poster.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Masuk · Sapa Asia">
+  <meta name="twitter:description" content="Masuk ke Sapa Asia untuk membuka Atlas 3D, 12 bahasa Asia, Quest 10 Pos, dan koleksi stempel Paspor Asia.">
+  <meta name="twitter:image" content="/landing/media/expedition-poster.webp">
+  <link rel="preload" href="/landing/media/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/landing/media/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <title>Masuk · Sapa Asia</title>
   <link rel="stylesheet" href="/landing/auth.css">
+  <link rel="stylesheet" href="/landing/styles/i18n.css">
   <script type="module" src="/landing/auth-page.mjs"></script>
+  <script type="module" src="/landing/i18n-boot.mjs"></script>
 </head>
 <body>
+  <a class="skip-link" href="#auth-card-title">Lewati ke formulir masuk</a>
+  <div class="auth-locale-wrap" data-locale-switch data-locale-variant="dark"></div>
   <div id="auth-desk-stage" class="auth-stage" data-desk-render="loading" aria-hidden="true">
     <img id="auth-desk-poster" src="/landing/media/expedition-poster.webp" alt="" width="1200" height="750">
     <canvas id="auth-desk-canvas"></canvas>

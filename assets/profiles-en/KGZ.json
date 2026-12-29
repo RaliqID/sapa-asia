@@ -1,0 +1,276 @@
+{
+  "id": "KGZ",
+  "name": "Kirgizstan",
+  "summary": "Sulaiman-Too Mountain in Osh preserves worship routes, rock-carved caves, and a 16th-century mosque above the city. On its slopes, shyrdak motifs made from felted wool are passed down through generations. Greet with Саламатсызбы? before asking.",
+  "identity": {
+    "capital": {
+      "value": "Bishkek",
+      "sourceId": "s3"
+    },
+    "currency": {
+      "name": "Som",
+      "code": "KGS",
+      "sourceId": "s3"
+    },
+    "languages": [
+      {
+        "name": "Kyrgyz",
+        "code": "ky",
+        "sourceId": "s4"
+      },
+      {
+        "name": "Russian",
+        "code": "ru",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 74.532637,
+      "lat": 41.66854,
+      "sourceId": "s6"
+    }
+  },
+  "location": {
+    "name": "Sulaiman-Too Mountain, Osh",
+    "coordinates": [
+      72.7827778,
+      40.5311111
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1230/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Bishkek",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kyrgyzstan",
+      "sourceQuote": "Capital city Bishkek",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Som (KGS)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kyrgyzstan",
+      "sourceQuote": "National currency Som (KGS)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official languages",
+      "value": "Kyrgyz (state language); Russian (official language)",
+      "sourceId": "s4",
+      "sourceName": "Konstitusi Republik Kirgizstan — UNESCO EDUrеights",
+      "sourceQuote": "The state language of the Kyrgyz Republic shall be the Kyrgyz language.",
+      "sourceUrl": "https://www.unesco.org/education/edurights/media/docs/8d14aa24616b3a0f9c34872f8eba0c9bff940b90.pdf"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "199,949 sq km (UNdata)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kyrgyzstan",
+      "sourceQuote": "Surface area (km2) 199 949",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "7.30 million (2025)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Kyrgyzstan",
+      "sourceQuote": "Population (000, 2025) 7 295",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/kg.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Sulaiman-Too Sacred Mountain, inscribed 2009",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Date of Inscription: 2009",
+      "sourceUrl": "https://whc.unesco.org/en/list/1230/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Sacred mountain in the middle of Osh",
+      "body": "Sulaiman-Too dominates the Fergana Valley and forms the backdrop of Osh. UNESCO records the mountain as a junction of important Silk Road routes in Central Asia, and for more than one and a half millennia it has been a landmark for travelers. In 2009 the site was inscribed on the UNESCO World Heritage List.\n\nIts five peaks contain numerous ancient worship sites, caves with rock-carved images, and two 16th-century mosques that were largely rebuilt. Registered petroglyph sites number 101, depicting humans, animals, and geometric forms. Seventeen places of worship are still in use today, all connected by footpaths on the slopes.\n\nFrom the summit, Osh's settlements can be seen spread between the mountain and the valley. Hiking trails connect worship sites with caves and viewpoints. UNESCO describes the veneration, or reverence, of this mountain as combining pre-Islamic and Islamic beliefs, and considers it the most complete example of a sacred mountain in Central Asia venerated for centuries.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1230/",
+      "sourceQuote": "dominates the Fergana Valley and forms the backdrop to the city of Osh"
+    },
+    {
+      "id": "budaya",
+      "title": "Recognizing patterns on shyrdak",
+      "body": "Traditional felt carpets are one of the most important arts of the Kyrgyz people. UNESCO records two main types: ala-kiyiz and shyrdak. Their making is closely tied to nomadic life, as nomads used carpets to warm and decorate their homes. In 2012 both were inscribed on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding.\n\nCarpet making requires collective work. Knowledge and skills are usually passed from older women to younger women in the family, especially in rural and mountainous areas. Colors, shapes, and ways of cutting felt pieces are inherited through direct practice, not guidebooks.\n\nMotifs on shyrdak are generally repeating patterns assembled from contrasting colored felt pieces and sewn onto a fabric base. UNESCO notes this art is at risk of disappearing: the number of craftswomen is declining, many are over forty, and interest among younger generations is waning. Documentation of techniques and training for young craftswomen are therefore part of the safeguarding agenda.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Ala-kiyiz and Shyrdak",
+      "sourceUrl": "https://ich.unesco.org/en/USL/ala-kiyiz-and-shyrdak-art-of-kyrgyz-traditional-felt-carpets-00693",
+      "sourceQuote": "Creation of felt carpets demands unity among the community and fosters the transmission of traditional knowledge"
+    },
+    {
+      "id": "frasa",
+      "title": "A polite greeting in Osh",
+      "body": "Kyrgyz is written in Cyrillic script. A common polite greeting is Саламатсызбы!, which uses the honorific ending -сызбы. Kyrgyz language guides pair this phrase with Hello! for formal situations, while the casual form is Салам. In villages, Kyrgyz is used more often, while Russian is more common in large cities such as Bishkek.\n\nAfter greeting, you can ask how someone is with Кандайсыз? then thank them with Рахмат!. If you want to ask someone's name, say Атыңыз ким?. The phrase Кош калың! is used to say goodbye after the conversation ends.\n\nIf you need to apologize or attract attention, use Кечиресиз!. At Jayma Bazaar, ask the price with Тээтиги канча турат? then close with Чоң рахмат! if satisfied. For urgent needs, the phrase Мага доктурду чакыргыла! means request that a doctor be called. The expedition practice sequence follows the same order: greet, ask how someone is, make a request, then thank them.",
+      "sourceId": "s7",
+      "sourceName": "Folkways — The Talking Kyrgyz Phrasebook",
+      "sourceUrl": "https://folkways.today/the-talking-kyrgyz-phrasebook/",
+      "sourceQuote": "Саламатсызбы!",
+      "phrase": {
+        "script": "Саламатсызбы!",
+        "reading": "Salamatsyzby!",
+        "meaning": "Hello, in a polite form",
+        "useWhen": "Greeting an older person or someone new at the bazaar.",
+        "lang": "ky-Cyrl",
+        "readingLang": "ky-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s7"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/KGZ/museum.webp",
+      "alt": "The rocky slope of Sulaiman-Too rises above the curved facade of the cave museum",
+      "caption": "Sulaiman-Too slope and archaeological museum, Osh",
+      "author": "Adam Harangozó",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Historical_and_Archaeological_Museum_Complex_Sulayman_in_Osh.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "960 px version converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/KGZ/osh-view.webp",
+      "alt": "Stone steps on the slope of Sulaiman-Too with Osh city visible in the distance",
+      "caption": "Stairway route on Sulaiman-Too, Osh",
+      "author": "Hzewo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osh_sulaiman_Too.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Downloaded from Wikimedia Commons, resized to 960 px width, converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/KGZ/shyrdak.webp",
+      "alt": "Shyrdak carpet with repeating motifs in red, orange, teal, and cream",
+      "caption": "Shyrdak in a home in Kyzyl-Jar, Aksy District",
+      "author": "Firespeaker",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shyrdak_on_floor.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px width, converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/KGZ/jayma.webp",
+      "alt": "Colorfully dressed mannequins arranged near rows of stalls at Jayma Bazaar",
+      "caption": "Rows of clothing at Jayma Bazaar, Osh",
+      "author": "Bgag",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jayma_Bazaar,_Osh.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 635,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px width, converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "KAZ",
+      "sourceId": "s9"
+    },
+    {
+      "id": "UZB",
+      "sourceId": "s9"
+    },
+    {
+      "id": "TJK",
+      "sourceId": "s9"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "s9"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s9",
+    "sourceName": "WorldAtlas — Kyrgyzstan Map",
+    "sourceQuote": "It is bordered by four nations; Kazakhstan in the north, Uzbekistan in the west and southwest, Tajikistan in the southwest and China in the east."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNESCO World Heritage Centre — Sulaiman-Too Sacred Mountain",
+      "url": "https://whc.unesco.org/en/list/1230/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO Intangible Cultural Heritage — Ala-kiyiz and Shyrdak, art of Kyrgyz traditional felt carpets",
+      "url": "https://ich.unesco.org/en/USL/ala-kiyiz-and-shyrdak-art-of-kyrgyz-traditional-felt-carpets-00693",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s3",
+      "name": "UNdata — Country Profile: Kyrgyzstan",
+      "url": "https://data.un.org/legacy/en/iso/kg.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s4",
+      "name": "Konstitusi Republik Kirgizstan — UNESCO EDUrеights (terjemahan tidak resmi)",
+      "url": "https://www.unesco.org/education/edurights/media/docs/8d14aa24616b3a0f9c34872f8eba0c9bff940b90.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s6",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s7",
+      "name": "Folkways — The Talking Kyrgyz Phrasebook",
+      "url": "https://folkways.today/the-talking-kyrgyz-phrasebook/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s9",
+      "name": "WorldAtlas — Kyrgyzstan Map",
+      "url": "https://www.worldatlas.com/maps/kyrgyzstan",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s10",
+      "name": "Advantour — Kyrgyzstan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/kyrgyzstan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    }
+  ]
+}

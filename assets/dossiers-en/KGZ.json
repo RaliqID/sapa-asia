@@ -1,0 +1,995 @@
+{
+  "schemaVersion": 1,
+  "id": "KGZ",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Folkways — The Talking Kyrgyz Phrasebook",
+      "url": "https://folkways.today/the-talking-kyrgyz-phrasebook/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d2",
+      "name": "Advantour — Kyrgyzstan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/kyrgyzstan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d3",
+      "name": "Konstitusi Republik Kirgizstan — UNESCO EDUrеights",
+      "url": "https://www.unesco.org/education/edurights/media/docs/8d14aa24616b3a0f9c34872f8eba0c9bff940b90.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d4",
+      "name": "UNESCO World Heritage Centre — Sulaiman-Too Sacred Mountain",
+      "url": "https://whc.unesco.org/en/list/1230/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d5",
+      "name": "UNESCO Intangible Cultural Heritage — Ala-kiyiz and Shyrdak",
+      "url": "https://ich.unesco.org/en/USL/ala-kiyiz-and-shyrdak-art-of-kyrgyz-traditional-felt-carpets-00693",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata — Country Profile: Kyrgyzstan",
+      "url": "https://data.un.org/legacy/en/iso/kg.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "KGZ-ky-01",
+      "script": "Саламатсызбы!",
+      "reading": "Salamatsyzby!",
+      "meaning": "Hello, in the polite form",
+      "useWhen": "Greeting someone older or a new person at the bazaar.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Саламатсызбы!"
+    },
+    {
+      "id": "KGZ-ky-02",
+      "script": "Кандайсыз?",
+      "reading": "Kandaysiz?",
+      "meaning": "How are you",
+      "useWhen": "Asking how someone is after exchanging polite greetings.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Кандайсыз?"
+    },
+    {
+      "id": "KGZ-ky-03",
+      "script": "Рахмат!",
+      "reading": "Rahmat!",
+      "meaning": "Thank you",
+      "useWhen": "After being helped or receiving something at the market.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "Рахмат!"
+    },
+    {
+      "id": "KGZ-ky-04",
+      "script": "Кечиресиз!",
+      "reading": "Kechiresiz!",
+      "meaning": "Sorry or excuse me",
+      "useWhen": "Getting a seller's attention before asking a price.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "Кечиресиз!"
+    },
+    {
+      "id": "KGZ-ky-05",
+      "script": "Туалет кайда?",
+      "reading": "Tualet kayda?",
+      "meaning": "Where is the toilet",
+      "useWhen": "Looking for a toilet at the market or in the mountain area.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Туалет кайда?"
+    },
+    {
+      "id": "KGZ-ky-06",
+      "script": "Тээтиги канча турат?",
+      "reading": "Tetigi kancha turat?",
+      "meaning": "How much is it",
+      "useWhen": "Asking the price of goods displayed at the bazaar.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "Тээтиги канча турат?"
+    },
+    {
+      "id": "KGZ-ky-07",
+      "script": "Атыңыз ким?",
+      "reading": "Atyngyz kim?",
+      "meaning": "What is your name",
+      "useWhen": "Politely asking the other person's name.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Атыңыз ким?"
+    },
+    {
+      "id": "KGZ-ky-08",
+      "script": "Кош калың!",
+      "reading": "Kosh kalyng!",
+      "meaning": "Goodbye",
+      "useWhen": "Saying goodbye after bargaining.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Кош калың!"
+    },
+    {
+      "id": "KGZ-ky-09",
+      "script": "мага догдурду чакыргыла!",
+      "reading": "Maga dogdurdu chakyrgyla!",
+      "meaning": "Please call a doctor",
+      "useWhen": "When medical help is needed in a public place.",
+      "lang": "ky-Cyrl",
+      "readingLang": "ky-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "maga dogdurdu chakyrgyla! (мага догдурду чакыргыла!)"
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "KGZ.etq.01",
+      "situation": "Visiting a local resident's home in a village or mountainous area.",
+      "do": "Remove your shoes at the door when entering a home.",
+      "dont": "Entering a home with shoes still on.",
+      "category": "tamu",
+      "sourceId": "d2",
+      "sourceQuote": "removing your shoes at the door"
+    },
+    {
+      "id": "KGZ.etq.02",
+      "situation": "Accepting a ride or an offer to stay overnight from locals.",
+      "do": "Pay the driver or host, because this is a common practice in Kyrgyzstan.",
+      "dont": "Accepting the offer without giving anything in return for their service.",
+      "category": "uang-tawar",
+      "sourceId": "d2",
+      "sourceQuote": "Hitchhike or accept a homestay offer without paying the driver or owner for their kindness and services, which is standard protocol in Kyrgyzstan."
+    },
+    {
+      "id": "KGZ.etq.03",
+      "situation": "Eating at a local resident's home or a yurt camp.",
+      "do": "Sit on the floor with the host and follow local dining customs.",
+      "dont": "Refusing the floor-eating tradition, as it is considered impolite to the host.",
+      "category": "meja-makan",
+      "sourceId": "d2",
+      "sourceQuote": "sitting on the ground for meals"
+    },
+    {
+      "id": "KGZ.etq.04",
+      "situation": "Shopping at a café or a family souvenir shop.",
+      "do": "Shop at homestays, small cafés, or family shops so money circulates in the local community.",
+      "dont": "Buying only from large chains and bypassing local businesses.",
+      "category": "uang-tawar",
+      "sourceId": "d2",
+      "sourceQuote": "investing your money at homestays, small cafes, family-run souvenir shops"
+    },
+    {
+      "id": "KGZ.etq.05",
+      "situation": "Talking with residents in rural areas.",
+      "do": "Try Kyrgyz and greet first; Kyrgyz is more dominant in villages.",
+      "dont": "Relying on English, because Russian is more common only in cities.",
+      "category": "sapaan",
+      "sourceId": "d2",
+      "sourceQuote": "Kyrgyz and Russian are the official languages of the nation, with the former dominating in rural areas and the latter in the capital."
+    },
+    {
+      "id": "KGZ.etq.06",
+      "situation": "Taking photos at places of worship or on the slopes of Sulaiman-Too.",
+      "do": "Ask permission first before pointing a camera at people.",
+      "dont": "Photographing people without their consent.",
+      "category": "foto",
+      "sourceId": "d2",
+      "sourceQuote": "Overlook the rich culture found in Kyrgyzstan’s cities and small towns"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Sulaiman-Too",
+      "script": "Sulaiman-Too",
+      "reading": "Sulaiman-Too",
+      "meaning": "Sacred mountain near the city of Osh",
+      "note": "Inscribed as a UNESCO World Heritage Site in 2009.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Osh",
+      "script": "Osh",
+      "reading": "Osh",
+      "meaning": "City below the slopes of Sulaiman-Too",
+      "note": "A crossroads of Central Asian Silk Road routes.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Fergana",
+      "script": "Fergana",
+      "reading": "Fergana",
+      "meaning": "Valley dominated by the Sulaiman-Too mountain",
+      "note": "UNESCO calls it the face of the region's landscape.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "petroglyphs",
+      "script": "petroglyphs",
+      "reading": "petroglyphs",
+      "meaning": "Carved images on rock on the mountain slopes",
+      "note": "UNESCO records 101 petroglyph locations at this site.",
+      "chapter": "tempat",
+      "sourceId": "d4"
+    },
+    {
+      "term": "shyrdak",
+      "script": "shyrdak",
+      "reading": "shyrdak",
+      "meaning": "Traditional felt carpet with stitched patterns",
+      "note": "Includes two types of felt carpet along with ala-kiyiz.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "ala-kiyiz",
+      "script": "ala-kiyiz",
+      "reading": "ala-kiyiz",
+      "meaning": "A Kyrgyz felt carpet type along with shyrdak",
+      "note": "Both types were placed on the urgent safeguarding list in 2012.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "felt",
+      "script": "felt",
+      "reading": "felt",
+      "meaning": "Wool compacted into thick fabric",
+      "note": "The main material of carpets that warm nomadic homes.",
+      "chapter": "budaya",
+      "sourceId": "d5"
+    },
+    {
+      "term": "Саламатсызбы!",
+      "script": "Саламатсызбы!",
+      "reading": "Salamatsyzby!",
+      "meaning": "Polite form of hello greeting",
+      "note": "Used when greeting someone older.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Рахмат!",
+      "script": "Рахмат!",
+      "reading": "Rahmat!",
+      "meaning": "Expression of thanks",
+      "note": "Used to thank someone after being helped.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Кандайсыз?",
+      "script": "Кандайсыз?",
+      "reading": "Kandaysiz?",
+      "meaning": "Polite form of asking how someone is",
+      "note": "Used after the greeting Саламатсызбы!",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "сом",
+      "script": "сом",
+      "reading": "som",
+      "meaning": "Currency of Kyrgyzstan with code KGS",
+      "note": "UNdata lists the som (KGS) as the national currency.",
+      "chapter": "frasa",
+      "sourceId": "d6"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "KGZ.listen.01",
+        "script": "Саламатсызбы!",
+        "reading": "Salamatsyzby!",
+        "meaning": "Hello, in the polite form",
+        "lang": "ky-KG",
+        "prompt": "Which expression means a polite greeting in Kyrgyz?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Саламатсызбы!",
+            "reading": "Salamatsyzby!"
+          },
+          {
+            "id": "b",
+            "text": "Рахмат!",
+            "reading": "Rahmat!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Guide to matching Hello! with Саламатсызбы!",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KGZ.listen.02",
+        "script": "Кандайсыз?",
+        "reading": "Kandaysiz?",
+        "meaning": "How are you",
+        "lang": "ky-KG",
+        "prompt": "Which expression is used to ask how someone is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Кош калың!",
+            "reading": "Kosh kalyng!"
+          },
+          {
+            "id": "b",
+            "text": "Кандайсыз?",
+            "reading": "Kandaysiz?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Guide to matching How are you? with Кандайсыз?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KGZ.listen.03",
+        "script": "Рахмат!",
+        "reading": "Rahmat!",
+        "meaning": "Thank you",
+        "lang": "ky-KG",
+        "prompt": "Which expression is used to thank someone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Рахмат!",
+            "reading": "Rahmat!"
+          },
+          {
+            "id": "b",
+            "text": "Кечиресиз!",
+            "reading": "Kechiresiz!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Guide to matching Thank you! with Рахмат!",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KGZ.listen.04",
+        "script": "Кечиресиз!",
+        "reading": "Kechiresiz!",
+        "meaning": "Sorry or excuse me",
+        "lang": "ky-KG",
+        "prompt": "Which expression is used to apologize or get attention?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Туалет кайда?",
+            "reading": "Tualet kayda?"
+          },
+          {
+            "id": "b",
+            "text": "Кечиресиз!",
+            "reading": "Kechiresiz!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Guide to matching Excuse me! with Кечиресиз!",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KGZ.listen.05",
+        "script": "Туалет кайда?",
+        "reading": "Tualet kayda?",
+        "meaning": "Where is the toilet",
+        "lang": "ky-KG",
+        "prompt": "Which expression is used to ask where the toilet is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Туалет кайда?",
+            "reading": "Tualet kayda?"
+          },
+          {
+            "id": "b",
+            "text": "Атыңыз ким?",
+            "reading": "Atyngyz kim?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Guide to matching Where are the toilets? with Туалет кайда?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KGZ.listen.06",
+        "script": "Тээтиги канча турат?",
+        "reading": "Tetigi kancha turat?",
+        "meaning": "How much is it",
+        "lang": "ky-KG",
+        "prompt": "Which expression is used to ask the price of an item?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Кандайсыз?",
+            "reading": "Kandaysiz?"
+          },
+          {
+            "id": "b",
+            "text": "Тээтиги канча турат?",
+            "reading": "Tetigi kancha turat?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Guide to matching How much does that cost? with Тээтиги канча турат?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KGZ.listen.07",
+        "script": "Атыңыз ким?",
+        "reading": "Atyngyz kim?",
+        "meaning": "What is your name",
+        "lang": "ky-KG",
+        "prompt": "Which expression is used to ask someone's name?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Атыңыз ким?",
+            "reading": "Atyngyz kim?"
+          },
+          {
+            "id": "b",
+            "text": "Кош калың!",
+            "reading": "Kosh kalyng!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Guide to matching What is your name? with Атыңыз ким?",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KGZ.listen.08",
+        "script": "Кош калың!",
+        "reading": "Kosh kalyng!",
+        "meaning": "Goodbye",
+        "lang": "ky-KG",
+        "prompt": "Which expression is used to say goodbye?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Рахмат!",
+            "reading": "Rahmat!"
+          },
+          {
+            "id": "b",
+            "text": "Кош калың!",
+            "reading": "Kosh kalyng!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Guide to matching Good bye! with Кош калың!",
+        "sourceId": "d1"
+      },
+      {
+        "id": "KGZ.listen.09",
+        "script": "мага догдурду чакыргыла!",
+        "reading": "Maga dogdurdu chakyrgyla!",
+        "meaning": "Please call a doctor",
+        "lang": "ky-KG",
+        "prompt": "Which expression is used to ask for a doctor's help?",
+        "options": [
+          {
+            "id": "a",
+            "text": "мага догдурду чакыргыла!",
+            "reading": "Maga dogdurdu chakyrgyla!"
+          },
+          {
+            "id": "b",
+            "text": "Кош калың!",
+            "reading": "Kosh kalyng!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Guide to matching I need a doctor! with the Kyrgyz phrase for calling a doctor.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "KGZ.build.01",
+        "meaning": "What is your name?",
+        "speakText": "Атыңыз ким?",
+        "speakLang": "ky-KG",
+        "answerOrder": [
+          "Сиздин",
+          "атыңыз",
+          "ким?"
+        ],
+        "tiles": [
+          {
+            "id": "KGZ.build.01.t1",
+            "text": "ким?",
+            "gloss": "who?"
+          },
+          {
+            "id": "KGZ.build.01.t2",
+            "text": "атыңыз",
+            "gloss": "your name"
+          },
+          {
+            "id": "KGZ.build.01.t3",
+            "text": "Сиздин",
+            "gloss": "your (possessive)"
+          }
+        ]
+      },
+      {
+        "id": "KGZ.build.02",
+        "meaning": "Excuse me, where is the toilet?",
+        "speakText": "Кечиресиз, туалет кайда?",
+        "speakLang": "ky-KG",
+        "answerOrder": [
+          "Кечиресиз,",
+          "туалет",
+          "кайда?"
+        ],
+        "tiles": [
+          {
+            "id": "KGZ.build.02.t1",
+            "text": "туалет",
+            "gloss": "toilet"
+          },
+          {
+            "id": "KGZ.build.02.t2",
+            "text": "кайда?",
+            "gloss": "where?"
+          },
+          {
+            "id": "KGZ.build.02.t3",
+            "text": "Кечиресиз,",
+            "gloss": "sorry or excuse me"
+          }
+        ]
+      },
+      {
+        "id": "KGZ.build.03",
+        "meaning": "How much does that item cost?",
+        "speakText": "Тээтиги канча турат?",
+        "speakLang": "ky-KG",
+        "answerOrder": [
+          "Тээтиги",
+          "канча",
+          "турат?"
+        ],
+        "tiles": [
+          {
+            "id": "KGZ.build.03.t1",
+            "text": "канча",
+            "gloss": "how much"
+          },
+          {
+            "id": "KGZ.build.03.t2",
+            "text": "Тээтиги",
+            "gloss": "that item"
+          },
+          {
+            "id": "KGZ.build.03.t3",
+            "text": "турат?",
+            "gloss": "costs"
+          }
+        ]
+      },
+      {
+        "id": "KGZ.build.04",
+        "meaning": "Please call a doctor!",
+        "speakText": "мага догдурду чакыргыла!",
+        "speakLang": "ky-KG",
+        "answerOrder": [
+          "мага",
+          "догдурду",
+          "чакыргыла!"
+        ],
+        "tiles": [
+          {
+            "id": "KGZ.build.04.t1",
+            "text": "догдурду",
+            "gloss": "doctor"
+          },
+          {
+            "id": "KGZ.build.04.t2",
+            "text": "чакыргыла!",
+            "gloss": "call"
+          },
+          {
+            "id": "KGZ.build.04.t3",
+            "text": "мага",
+            "gloss": "to me"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "KGZ.dlg.01",
+        "setting": "Jayma Bazaar, Osh",
+        "npcName": "Seller at Jayma Bazaar",
+        "lead": "Greet the seller politely, ask the price of the felt carpet, then say goodbye.",
+        "turns": [
+          {
+            "npcLine": "Саламатсызбы! Келгениңизге рахмат.",
+            "hint": "Return the polite greeting before asking.",
+            "choices": [
+              {
+                "label": "«Саламатсызбы! Тээтиги канча турат?»",
+                "correct": true,
+                "npcReply": "Бул жамылгы бир миң сом турат."
+              },
+              {
+                "label": "«Канча турат?» without greeting.",
+                "correct": false,
+                "npcReply": "First reply with «Саламатсызбы!»."
+              }
+            ]
+          },
+          {
+            "npcLine": "Бул кыргызча жасалган шырдак.",
+            "hint": "Acknowledge the seller's explanation with thanks.",
+            "choices": [
+              {
+                "label": "«Рахмат! Мен аны карап көрөйүн.»",
+                "correct": true,
+                "npcReply": "Албетте, карап көрүңүз."
+              },
+              {
+                "label": "«Мага жакпайт.»",
+                "correct": false,
+                "npcReply": "Say «Рахмат!» for the explanation."
+              }
+            ]
+          },
+          {
+            "npcLine": "Дагы бир нерсе керекпи?",
+            "hint": "Close the conversation with a polite goodbye.",
+            "choices": [
+              {
+                "label": "«Жок, рахмат! Кош калың!»",
+                "correct": true,
+                "npcReply": "Кош болуңуз, сапарыңыз сәттүү болсун!"
+              },
+              {
+                "label": "Leave without saying anything.",
+                "correct": false,
+                "npcReply": "Say goodbye with «Кош калың!»."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "KGZ.dlg.02",
+        "setting": "Sulaiman-Too Stairway Route, Osh",
+        "npcName": "Sulaiman-Too Trail Guide",
+        "lead": "Greet the guide, ask how they are, then ask for directions to the toilet.",
+        "turns": [
+          {
+            "npcLine": "Саламатсызбы! Сиз Сулайман-Тоо чокусуна келесизби?",
+            "hint": "Start with a polite greeting and ask how they are.",
+            "choices": [
+              {
+                "label": "«Саламатсызбы! Кандайсыз?»",
+                "correct": true,
+                "npcReply": "Жакшы, рахмат. Сизге канчалык жардам берейин?"
+              },
+              {
+                "label": "«Туалет кайда?» without greeting.",
+                "correct": false,
+                "npcReply": "Begin with «Саламатсызбы!» and «Кандайсыз?»."
+              }
+            ]
+          },
+          {
+            "npcLine": "Жолдун узундукка кетет, эни пайдалуу.",
+            "hint": "Politely ask where the toilet is.",
+            "choices": [
+              {
+                "label": "«Кечиресиз, туалет кайда?»",
+                "correct": true,
+                "npcReply": "Туалет төмөн жагында, кире бериште."
+              },
+              {
+                "label": "«Туалет кайда?» in a raised voice.",
+                "correct": false,
+                "npcReply": "Open with «Кечиресиз,» so it sounds polite."
+              }
+            ]
+          },
+          {
+            "npcLine": "Сулайман-Тоо боюнча суроолор барбы?",
+            "hint": "Say thank you before continuing the climb.",
+            "choices": [
+              {
+                "label": "«Жок, рахмат!»",
+                "correct": true,
+                "npcReply": "Ооба, жакшы жол сизге!"
+              },
+              {
+                "label": "Go straight up without saying anything.",
+                "correct": false,
+                "npcReply": "Say «Рахмат!» before continuing."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Foot of Sulaiman-Too Mountain",
+        "Footpath Trail to the Summit",
+        "Petroglyph Cave",
+        "16th-Century Mosque"
+      ],
+      "steps": [
+        {
+          "id": "KGZ.route.01",
+          "prompt": "Post 1 · Nara stops at the foot of Sulaiman-Too Mountain. What is the right first step?",
+          "choices": [
+            {
+              "label": "Look for the trail information board and follow the marked path.",
+              "correct": true,
+              "reply": "Nara finds a trail map to the summit."
+            },
+            {
+              "label": "Climbing off-trail to arrive faster.",
+              "correct": false,
+              "reply": "Follow the official trail to stay safe and avoid damaging the site."
+            }
+          ]
+        },
+        {
+          "id": "KGZ.route.02",
+          "prompt": "Post 2 · Midway up the climb, Nara meets a guide. How should Nara politely ask how the guide is?",
+          "choices": [
+            {
+              "label": "«Саламатсызбы! Кандайсыз?»",
+              "correct": true,
+              "reply": "The guide returns the greeting and points out the correct trail."
+            },
+            {
+              "label": "Immediately asking «Туалет кайда?»",
+              "correct": false,
+              "reply": "Greet and ask how they are first before asking for directions."
+            }
+          ]
+        },
+        {
+          "id": "KGZ.route.03",
+          "prompt": "Post 3 · Nara sees a cave with carved rock images. What is the right attitude?",
+          "choices": [
+            {
+              "label": "Observe from a safe distance and ask permission before taking photos.",
+              "correct": true,
+              "reply": "Nara gets permission to photograph the cave from a safe distance."
+            },
+            {
+              "label": "Touching the rock carvings to feel their shape.",
+              "correct": false,
+              "reply": "Do not touch the carvings; observe from the trail."
+            }
+          ]
+        },
+        {
+          "id": "KGZ.route.04",
+          "prompt": "Post 4 · Nara arrives at the 16th-century mosque. How should Nara greet the mosque caretaker?",
+          "choices": [
+            {
+              "label": "«Саламатсызбы!» then remove shoes before entering.",
+              "correct": true,
+              "reply": "The caretaker welcomes Nara and shows the ablution area."
+            },
+            {
+              "label": "Entering with shoes on because the mosque is just a stop.",
+              "correct": false,
+              "reply": "Remove shoes before entering the mosque."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "KG",
+      "title": "Kyrgyzstan",
+      "city": "Osh",
+      "badge": "Kyrgyzstan · Osh"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "KGZ.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Sulaiman-Too"
+      },
+      {
+        "itemId": "KGZ.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Osh"
+      },
+      {
+        "itemId": "KGZ.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Fergana"
+      },
+      {
+        "itemId": "KGZ.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "petroglyphs"
+      },
+      {
+        "itemId": "KGZ.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "tempat"
+      },
+      {
+        "itemId": "KGZ.rev.06",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "shyrdak"
+      },
+      {
+        "itemId": "KGZ.rev.07",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "ala-kiyiz"
+      },
+      {
+        "itemId": "KGZ.rev.08",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "felt"
+      },
+      {
+        "itemId": "KGZ.rev.09",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "budaya"
+      },
+      {
+        "itemId": "KGZ.rev.10",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-01"
+      },
+      {
+        "itemId": "KGZ.rev.11",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-02"
+      },
+      {
+        "itemId": "KGZ.rev.12",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-03"
+      },
+      {
+        "itemId": "KGZ.rev.13",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-04"
+      },
+      {
+        "itemId": "KGZ.rev.14",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-05"
+      },
+      {
+        "itemId": "KGZ.rev.15",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-06"
+      },
+      {
+        "itemId": "KGZ.rev.16",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-07"
+      },
+      {
+        "itemId": "KGZ.rev.17",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-08"
+      },
+      {
+        "itemId": "KGZ.rev.18",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "KGZ-ky-09"
+      },
+      {
+        "itemId": "KGZ.rev.19",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "Кандайсыз?"
+      },
+      {
+        "itemId": "KGZ.rev.20",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "Рахмат!"
+      },
+      {
+        "itemId": "KGZ.rev.21",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "сом"
+      }
+    ]
+  }
+}

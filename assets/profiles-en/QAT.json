@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "QAT",
+  "summary": "From Al Zubarah Fort and the traces of an 18th-century coastal port town to the sails of wooden dhows on Doha Corniche, the history of pearl diving has shaped the face of Qatar. Get to know the greeting Ahlan wa sahlan.",
+  "identity": {
+    "capital": {
+      "value": "Doha",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Qatari riyal",
+      "code": "QAR",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Arabic",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 51.143509,
+      "lat": 25.237383,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Al Zubarah Archaeological Site",
+    "coordinates": [
+      51.0297222,
+      25.9780556
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1402/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Doha",
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Qatar",
+      "sourceUrl": "https://mofa.gov.qa/en/state-of-qatar/Key-Facts-and-Information/general-information",
+      "sourceQuote": "Capital city of Qatar: Doha."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Arabic",
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Qatar",
+      "sourceUrl": "https://mofa.gov.qa/en/state-of-qatar/Key-Facts-and-Information/general-information",
+      "sourceQuote": "Official language: Arabic."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Qatari riyal (QAR)",
+      "sourceId": "s1",
+      "sourceName": "Kementerian Luar Negeri Qatar",
+      "sourceUrl": "https://mofa.gov.qa/en/state-of-qatar/Key-Facts-and-Information/general-information",
+      "sourceQuote": "Currency: Qatari Riyal (QAR)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Al Zubarah Archaeological Site, inscribed by UNESCO in 2013",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/1402/",
+      "sourceQuote": "Al Zubarah Archaeological Site was inscribed on the World Heritage List in 2013."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "2.87 million people (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/qa",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 2,873,401 total population for Qatar."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "11,490 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/qa",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 11,490 sq. km land area for Qatar."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Reading the traces of a coastal town",
+      "body": "On the northwest coast of the Qatar Peninsula, about one hundred kilometers from Doha's skyscrapers, stands Al Zubarah Fort, with pale limestone walls built in 1938. But the real story unfolds across a sixty-hectare coastal plain between the fort and the shoreline: the intact remains of a walled trading town from the 18th and early 19th centuries.\n\nBecause it was buried by gently blowing desert sand after being abandoned in 1811, Qatar Museums and UNESCO record Al Zubarah as one of the best-preserved examples of Gulf coastal town planning before the oil era. Visitors can directly read the layout of courtyard houses, madbasa pressing rooms for making date syrup, mosques, and market warehouses near the shore.\n\nIn 2013, UNESCO inscribed the Al Zubarah Archaeological Site as Qatar's first World Heritage Site.",
+      "sourceId": "s3",
+      "sourceName": "Qatar Museums",
+      "sourceUrl": "https://qm.org.qa/en/visit/heritage-sites/al-zubarah/",
+      "sourceQuote": "Al Zubarah preserves the complete urban plan of an 18th–19th century walled Gulf pearling and trading town alongside its 1938 fort."
+    },
+    {
+      "id": "budaya",
+      "title": "Traces of the pearl divers",
+      "body": "Al Zubarah's prosperity in the eighteenth century rested on the Gulf's shallow waters, rich in natural pearls with a high luster. For months during the scorching summer, hundreds of pearl divers sailed far aboard traditional wooden dhow sailing vessels—relying on a distinctive rhythmic sea chant called fijri to unite spirit and strength as they rowed together and hauled heavy anchor ropes.\n\nArchaeological excavations at Al Zubarah have revealed stone diver weights, precision brass scales belonging to pearl merchants, and fragments of imported ceramics from China, Japan, and the Indian coast, showing how far the Qatari coastal town's trade reached.\n\nTo this day, dozens of wooden dhows moored gracefully along Doha Corniche against the modern West Bay skyline—along with the traditional atmosphere of Souq Waqif's alleys—are a living reminder of Qatar's maritime identity.",
+      "sourceId": "s3",
+      "sourceName": "Qatar Museums",
+      "sourceUrl": "https://qm.org.qa/en/visit/heritage-sites/al-zubarah/",
+      "sourceQuote": "Al Zubarah thrived as a Gulf pearl-diving and trading hub whose maritime heritage lives on in traditional wooden dhows moored along Doha Corniche."
+    },
+    {
+      "id": "frasa",
+      "title": "Welcoming friends when meeting at the market",
+      "body": "When taking an evening stroll through the warmly lit alleys of Souq Waqif in Doha or meeting a colleague at the dhow harbor, you will soon be greeted with the friendly expression “Ahlan wa sahlan” (أهلًا وسهلًا). UC Davis's Arabic Without Walls learning materials note that this phrase can mean both “hello” and “welcome,” putting guests at ease.\n\nA familiar short reply when greeted this way is “Ahlan bik” (glad to meet you too). In formal settings or when greeting older people in Qatar, begin with “As-salāmu ʿalaykum”. After being served Arabic gahwa coffee or receiving directions to the Corniche pier, say “Shukran” (شكرًا, thank you).\n\nTo politely get someone's attention before asking the price of spices, oud perfume, or handicrafts at Souq Waqif, start with “Law samaḥt” (excuse me), then ask “Bikam hādhā?” (how much is this?).",
+      "sourceId": "s4",
+      "sourceName": "University of California, Davis · Arabic Without Walls",
+      "sourceUrl": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
+      "sourceQuote": "أهلًا وسهلًا (Ahlan wa sahlan) is the warm Arabic greeting meaning Hello and Welcome.",
+      "phrase": {
+        "script": "أهلًا وسهلًا",
+        "reading": "Ahlan wa sahlan",
+        "meaning": "Hello or welcome",
+        "useWhen": "Welcoming friends or returning a warm greeting at Souq Waqif, Doha.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/QAT/zubarah-fort.webp",
+      "author": "Ray4287",
+      "license": "CC BY-SA 4.0",
+      "caption": "Al Zubarah Fort, Qatar",
+      "alt": "A sand-colored fort with a round tower and the Qatari flag on open ground",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Zubarah_Fort.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Derivative file converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/QAT/zubarah-ruins.webp",
+      "author": "Vincent van Zeijst",
+      "license": "CC BY-SA 3.0",
+      "caption": "Partially restored ruins of Al Zubarah",
+      "alt": "Low stone walls of several rooms at the Al Zubarah archaeological site",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qatar,_Zubarah_(10),_ruined_city.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 1200,
+      "height": 900,
+      "modification": "Derivative file resized and converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/QAT/qatar-dhow.webp",
+      "author": "StellarD",
+      "license": "CC BY-SA 4.0",
+      "caption": "Dhows in front of West Bay buildings, Doha",
+      "alt": "Wooden dhows on the Corniche waters with Doha's high-rises behind",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corniche_Doha_Qatar.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 632,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/QAT/qatar-souq.webp",
+      "author": "Arifdoha",
+      "license": "CC BY-SA 4.0",
+      "caption": "Pedestrian path at Souq Waqif, Doha",
+      "alt": "Pedestrians among shop terraces and market buildings of Souq Waqif",
+      "chapter": "frasa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Souq_Waqif1.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "BHR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "ARE",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Ministry of Foreign Affairs Qatar — General Information",
+      "url": "https://mofa.gov.qa/en/state-of-qatar/Key-Facts-and-Information/general-information",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Al Zubarah Archaeological Site",
+      "url": "https://whc.unesco.org/en/list/1402/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Qatar Museums — Al Zubarah Heritage Site",
+      "url": "https://qm.org.qa/en/visit/heritage-sites/al-zubarah/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "UC Davis Arabic Without Walls — Unit 3 Flashcards",
+      "url": "https://arabicwithoutwalls.ucdavis.edu/alifbaa_unit3/ab3_flashcards.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Qatar",
+      "url": "https://data.un.org/legacy/en/iso/qa.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/qa",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

@@ -1,0 +1,922 @@
+{
+  "schemaVersion": 1,
+  "id": "SAU",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "University of Montana Arabic Section — Greetings",
+      "url": "https://www.umt.edu/world-languages-culture/arabic/resources/greetings.pdf#page=1",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO WHC — Historic Jeddah, the Gate to Makkah",
+      "url": "https://whc.unesco.org/en/list/1361/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d3",
+      "name": "Saudi Tourism Authority — Winter Guide",
+      "url": "https://www.visitsaudi.com/content/dam/documents/full-saudi-winter-guide.pdf#page=23",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d4",
+      "name": "Wikivoyage — Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d5",
+      "name": "Saudi National Unified Portal",
+      "url": "https://my.gov.sa/en/content/139",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "d6",
+      "name": "UNdata Country Profile — Saudi Arabia",
+      "url": "https://data.un.org/legacy/en/iso/sa.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "SAU-ar-01",
+      "script": "السَّلَامُ عَلَيْكُمْ",
+      "reading": "As-salāmu ʿalaykum",
+      "meaning": "May peace be upon you",
+      "useWhen": "Opening a polite conversation before asking for directions in Al-Balad.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "As-salāmu ʿalaykum = Peace be upon you."
+    },
+    {
+      "id": "SAU-ar-02",
+      "script": "صَبَاحُ الْخَيْر",
+      "reading": "Ṣabāḥ al-khayr",
+      "meaning": "Good morning",
+      "useWhen": "Greeting a host, guide, or merchant in the morning.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Ṣabāḥ al-khayr = Good morning."
+    },
+    {
+      "id": "SAU-ar-03",
+      "script": "شُكْرًا",
+      "reading": "Shukran",
+      "meaning": "Thank you",
+      "useWhen": "Thanking someone after receiving help or being served Arabic qahwa coffee.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "terima-kasih",
+      "sourceId": "d4",
+      "sourceQuote": "Shukran = Thank you."
+    },
+    {
+      "id": "SAU-ar-04",
+      "script": "لَوْ سَمَحْت",
+      "reading": "Law samaḥt",
+      "meaning": "Excuse me or please",
+      "useWhen": "Getting attention before asking for directions or ordering at a shop.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d4",
+      "sourceQuote": "Law samaḥt = Excuse me / Please."
+    },
+    {
+      "id": "SAU-ar-05",
+      "script": "أَيْنَ بَيْت نَصِيف؟",
+      "reading": "Ayna Bayt Naṣīf?",
+      "meaning": "Where is Nassif House?",
+      "useWhen": "Asking directions to a historical site or station.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d4",
+      "sourceQuote": "Ayna...? = Where is...?"
+    },
+    {
+      "id": "SAU-ar-06",
+      "script": "بِكَم هٰذَا؟",
+      "reading": "Bikam hādhā?",
+      "meaning": "How much is this?",
+      "useWhen": "Asking the price of dates, spices, or handicrafts at the Al-Balad market.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d4",
+      "sourceQuote": "Bikam hādhā? = How much is this?"
+    },
+    {
+      "id": "SAU-ar-07",
+      "script": "سَاعِدْنِي مِنْ فَضْلِك!",
+      "reading": "Sāʿidnī min faḍlik!",
+      "meaning": "Please help me!",
+      "useWhen": "Asking for immediate help in an emergency.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "darurat",
+      "sourceId": "d4",
+      "sourceQuote": "Sāʿidnī min faḍlik = Please help me."
+    },
+    {
+      "id": "SAU-ar-08",
+      "script": "مَعَ السَّلَامَة",
+      "reading": "Maʿa s-salāmah",
+      "meaning": "May you arrive safely",
+      "useWhen": "Saying goodbye politely after a visit or shopping.",
+      "lang": "ar",
+      "readingLang": "ar-Latn",
+      "register": "sopan",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "Maʿa s-salāmah = Goodbye (go in peace)."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "SAU-etq-01",
+      "situation": "Accepting Arabic coffee (qahwa) and dates",
+      "do": "Accept the small cup (finjan) with your right hand; gently shake the cup left and right when you have had enough so it is not refilled.",
+      "dont": "Accepting the coffee cup or eating dates with the left hand.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "Accept Saudi qahwa and dates with the right hand; gently tilt the cup side to side when finished."
+    },
+    {
+      "id": "SAU-etq-02",
+      "situation": "Dress in the historic Al-Balad area and public spaces",
+      "do": "Wear modest clothing covering shoulders and knees and comfortable for warm coastal weather.",
+      "dont": "Wearing tight or overly revealing clothing in mosque surroundings and family markets.",
+      "category": "pakaian",
+      "sourceId": "d3",
+      "sourceQuote": "Modest public attire covering shoulders and knees is respected across historic districts."
+    },
+    {
+      "id": "SAU-etq-03",
+      "situation": "Respecting prayer times in markets and public spaces",
+      "do": "Keep a quiet atmosphere near the mosque when the adhan sounds and give space to worshippers.",
+      "dont": "Photographing people at prayer or speaking loudly at the mosque door.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "Respect prayer calls and avoid photographing worshippers near historic mosques."
+    },
+    {
+      "id": "SAU-etq-04",
+      "situation": "Greeting the host or shopkeeper",
+      "do": "Open with “As-salāmu ʿalaykum” with a warm smile and greet the eldest first.",
+      "dont": "Demanding answers directly or pointing with the sole of your foot while seated in a majlis.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "Open encounters with As-salāmu ʿalaykum and avoid pointing the soles of feet toward others."
+    },
+    {
+      "id": "SAU-etq-05",
+      "situation": "Photographing roshan architecture and the Al-Balad market",
+      "do": "Ask clear permission before photographing merchants or local residents.",
+      "dont": "Photographing local families or entering private homes without an invitation.",
+      "category": "foto",
+      "sourceId": "d3",
+      "sourceQuote": "Ask permission before photographing people in Al-Balad markets."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Al-Balad",
+      "script": "البلد",
+      "reading": "Al-Ba-lad",
+      "meaning": "Historic old town area of Jeddah, port gateway to Makkah",
+      "note": "UNESCO World Heritage Site since 2014.",
+      "chapter": "tempat",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Roshan",
+      "script": "روشن",
+      "reading": "Ro-shan",
+      "meaning": "Latticed wooden windows projecting from the facades of Hijazi coral-stone houses",
+      "note": "Channel sea breezes while preserving privacy and keeping rooms cool.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Rumah Nassif",
+      "script": "بيت نصيف",
+      "reading": "Bayt Na-sif",
+      "meaning": "Historic multistory trading house in the heart of Al-Balad, Jeddah",
+      "note": "Now serves as a museum and cultural center of the old town.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Hijaz",
+      "script": "الحجاز",
+      "reading": "Hi-jaz",
+      "meaning": "Western coastal region of Saudi Arabia comprising Jeddah, Makkah, and Madinah",
+      "note": "Has distinctive coastal architecture, cuisine, and music.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Qahwa",
+      "script": "قهوة سعودية",
+      "reading": "Qah-wa",
+      "meaning": "Light-roasted coffee scented with cardamom, served with dates",
+      "note": "The main symbol of hospitality in Saudi homes and majlis.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Finjan",
+      "script": "فنجان",
+      "reading": "Fin-jan",
+      "meaning": "Small handleless cup used to serve Saudi coffee",
+      "note": "Shaken gently when finished drinking as a sign of having had enough.",
+      "chapter": "budaya",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Majlis",
+      "script": "مجلس",
+      "reading": "Maj-lis",
+      "meaning": "Shared sitting room where the family receives and hosts guests",
+      "note": "Guests sit relaxed on carpets and cushions without pointing the soles of their feet.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Riyal Saudi",
+      "script": "ريال سعودي",
+      "reading": "Ri-yal Sau-di",
+      "meaning": "Official currency of the Kingdom of Saudi Arabia with ISO code SAR",
+      "note": "Recorded on the official Saudi government portal.",
+      "chapter": "tempat",
+      "sourceId": "d5"
+    },
+    {
+      "term": "As-salāmu ʿalaykum",
+      "script": "السَّلَامُ عَلَيْكُمْ",
+      "reading": "As-sa-la-mu a-lay-kum",
+      "meaning": "Formal Arabic greeting meaning may peace be upon you",
+      "note": "Answered with Wa ʿalaykumu s-salām.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "Shukran",
+      "script": "شُكْرًا",
+      "reading": "Shuk-ran",
+      "meaning": "Expression of thanks in Arabic",
+      "note": "Shukran jazīlan means thank you very much.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Law samaḥt",
+      "script": "لَوْ سَمَحْت",
+      "reading": "Law sa-maht",
+      "meaning": "Polite expression for excuse me or please before asking",
+      "note": "Very useful in markets, cafes, and museums.",
+      "chapter": "frasa",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Maʿa s-salāmah",
+      "script": "مَعَ السَّلَامَة",
+      "reading": "Ma-a s-sa-la-mah",
+      "meaning": "Farewell greeting meaning go in peace",
+      "note": "Commonly said to guests who are taking their leave.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "SAU.listen.01",
+        "script": "السَّلَامُ عَلَيْكُمْ",
+        "reading": "As-salāmu ʿalaykum",
+        "meaning": "May peace be upon you",
+        "lang": "ar",
+        "prompt": "Which expression means “May peace be upon you” (Opening a polite conversation before asking for directions in Al-Balad)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "السَّلَامُ عَلَيْكُمْ",
+            "reading": "As-salāmu ʿalaykum"
+          },
+          {
+            "id": "b",
+            "text": "صَبَاحُ الْخَيْر",
+            "reading": "Ṣabāḥ al-khayr"
+          },
+          {
+            "id": "c",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “As-salāmu ʿalaykum” means “May peace be upon you” and is used when opening a polite conversation before asking for directions in Al-Balad.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "SAU.listen.02",
+        "script": "صَبَاحُ الْخَيْر",
+        "reading": "Ṣabāḥ al-khayr",
+        "meaning": "Good morning",
+        "lang": "ar",
+        "prompt": "Which expression means “Good morning” (Greeting a host, guide, or merchant in the morning)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "c",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "a",
+            "text": "صَبَاحُ الْخَيْر",
+            "reading": "Ṣabāḥ al-khayr"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ṣabāḥ al-khayr” means “Good morning” and is used when greeting a host, guide, or merchant in the morning.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "SAU.listen.03",
+        "script": "شُكْرًا",
+        "reading": "Shukran",
+        "meaning": "Thank you",
+        "lang": "ar",
+        "prompt": "Which expression means “Thank you” (Thanking someone after receiving help or being served Arabic qahwa coffee)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "أَيْنَ بَيْت نَصِيف؟",
+            "reading": "Ayna Bayt Naṣīf?"
+          },
+          {
+            "id": "a",
+            "text": "شُكْرًا",
+            "reading": "Shukran"
+          },
+          {
+            "id": "b",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Shukran” means “Thank you” and is used when thanking someone after receiving help or being served Arabic qahwa coffee.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "SAU.listen.04",
+        "script": "لَوْ سَمَحْت",
+        "reading": "Law samaḥt",
+        "meaning": "Excuse me or please",
+        "lang": "ar",
+        "prompt": "Which expression means “Excuse me or please” (Getting attention before asking for directions or ordering at a shop)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "لَوْ سَمَحْت",
+            "reading": "Law samaḥt"
+          },
+          {
+            "id": "b",
+            "text": "أَيْنَ بَيْت نَصِيف؟",
+            "reading": "Ayna Bayt Naṣīf?"
+          },
+          {
+            "id": "c",
+            "text": "بِكَم هٰذَا؟",
+            "reading": "Bikam hādhā?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Law samaḥt” means “Excuse me or please” and is used when getting attention before asking for directions or ordering at a shop.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "SAU.listen.05",
+        "script": "أَيْنَ بَيْت نَصِيف؟",
+        "reading": "Ayna Bayt Naṣīf?",
+        "meaning": "Where is Nassif House?",
+        "lang": "ar",
+        "prompt": "Which expression means “Where is Nassif House?” (Asking directions to a historical site or station)?",
+        "options": [
+          {
+            "id": "b",
+            "text": "بِكَم هٰذَا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "c",
+            "text": "سَاعِدْنِي مِنْ فَضْلِك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          },
+          {
+            "id": "a",
+            "text": "أَيْنَ بَيْت نَصِيف؟",
+            "reading": "Ayna Bayt Naṣīf?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Ayna Bayt Naṣīf?” means “Where is Nassif House?” and is used when asking directions to a historical site or station.",
+        "sourceId": "d4"
+      },
+      {
+        "id": "SAU.listen.06",
+        "script": "بِكَم هٰذَا؟",
+        "reading": "Bikam hādhā?",
+        "meaning": "How much is this?",
+        "lang": "ar",
+        "prompt": "Which expression means “How much is this?” (Asking the price of dates, spices, or handicrafts at the Al-Balad market)?",
+        "options": [
+          {
+            "id": "c",
+            "text": "مَعَ السَّلَامَة",
+            "reading": "Maʿa s-salāmah"
+          },
+          {
+            "id": "a",
+            "text": "بِكَم هٰذَا؟",
+            "reading": "Bikam hādhā?"
+          },
+          {
+            "id": "b",
+            "text": "سَاعِدْنِي مِنْ فَضْلِك!",
+            "reading": "Sāʿidnī min faḍlik!"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Correct. “Bikam hādhā?” means “How much is this?” and is used when asking the price of dates, spices, or handicrafts at the Al-Balad market.",
+        "sourceId": "d4"
+      }
+    ],
+    "build": [
+      {
+        "id": "SAU.build.01",
+        "meaning": "Excuse me, where is Nassif House?",
+        "speakText": "لو سمحت، أين بيت نصيف؟",
+        "speakLang": "ar-SA",
+        "answerOrder": [
+          "لو سمحت،",
+          "أين",
+          "بيت نصيف؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "بيت نصيف؟",
+            "gloss": "Nassif House?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "أين",
+            "gloss": "where is"
+          }
+        ]
+      },
+      {
+        "id": "SAU.build.02",
+        "meaning": "Excuse me, how much is this?",
+        "speakText": "لو سمحت، بكم هذا؟",
+        "speakLang": "ar-SA",
+        "answerOrder": [
+          "لو سمحت،",
+          "بكم",
+          "هذا؟"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "هذا؟",
+            "gloss": "this?"
+          },
+          {
+            "id": "t2",
+            "text": "لو سمحت،",
+            "gloss": "Excuse me,"
+          },
+          {
+            "id": "t3",
+            "text": "بكم",
+            "gloss": "how much"
+          }
+        ]
+      },
+      {
+        "id": "SAU.build.03",
+        "meaning": "Thank you very much, goodbye",
+        "speakText": "شكرًا جزيلاً، مع السلامة",
+        "speakLang": "ar-SA",
+        "answerOrder": [
+          "شكرًا",
+          "جزيلاً،",
+          "مع السلامة"
+        ],
+        "tiles": [
+          {
+            "id": "t1",
+            "text": "مع السلامة",
+            "gloss": "goodbye"
+          },
+          {
+            "id": "t2",
+            "text": "شكرًا",
+            "gloss": "thank you"
+          },
+          {
+            "id": "t3",
+            "text": "جزيلاً،",
+            "gloss": "very much,"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "SAU.dlg.01",
+        "setting": "Al-Balad Alley, Old Town Jeddah",
+        "npcName": "Al-Balad Heritage Guide",
+        "lead": "Greet the guide in Jeddah with the Arabic greeting and ask where Nassif House is.",
+        "turns": [
+          {
+            "npcLine": "As-salāmu ʿalaykum! Welcome to the historical area of ​​Al-Balad.",
+            "hint": "Reply correctly to the formal Arabic greeting.",
+            "choices": [
+              {
+                "label": "“Wa ʿalaykumu s-salām! The roshan window carvings on this coral-stone house are amazing.”",
+                "correct": true,
+                "npcReply": "Shukran! The roshan wooden lattice helps Red Sea breezes cool the interior."
+              },
+              {
+                "label": "Immediately photographing a resident's door without greeting them.",
+                "correct": false,
+                "npcReply": "Start with the greeting “Wa ʿalaykumu s-salām” and respect residents’ homes."
+              }
+            ]
+          },
+          {
+            "npcLine": "Near the small square is the Nassif House which is now a cultural center.",
+            "hint": "Ask for directions in Arabic.",
+            "choices": [
+              {
+                "label": "“Law samaḥt, ayna Bayt Naṣīf?”",
+                "correct": true,
+                "npcReply": "Walk straight through the spice market for one hundred meters to the right."
+              },
+              {
+                "label": "“Bikam hādhā?”",
+                "correct": false,
+                "npcReply": "Use “Ayna Bayt Naṣīf?” to ask where the location is."
+              }
+            ]
+          },
+          {
+            "npcLine": "Enjoy your Jeddah old city tour!",
+            "hint": "Say thank you and a farewell greeting.",
+            "choices": [
+              {
+                "label": "“Shukran jazīlan! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Sāʿidnī min faḍlik!”",
+                "correct": false,
+                "npcReply": "Use “Shukran” and “Maʿa s-salāmah” when thanking someone and saying goodbye."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SAU.dlg.02",
+        "setting": "Majlis & Saudi Coffee Shop, Al-Balad",
+        "npcName": "Majlis Host, Jeddah",
+        "lead": "Enjoy the cardamom qahwa and dates with Saudi etiquette.",
+        "turns": [
+          {
+            "npcLine": "Ṣabāḥ al-khayr! Please sit down, I pour warm qahwa with dates.",
+            "hint": "Remember which hand to use when accepting the finjan.",
+            "choices": [
+              {
+                "label": "“Ṣabāḥ an-nūr! Shukran!” then accept the finjan with your right hand.",
+                "correct": true,
+                "npcReply": "Please enjoy; this cardamom aroma is characteristic of Hijazi hospitality."
+              },
+              {
+                "label": "Taking the cup with the left hand while pointing the sole of your foot toward another guest.",
+                "correct": false,
+                "npcReply": "Accept the hospitality with your right hand and maintain a polite sitting posture."
+              }
+            ]
+          },
+          {
+            "npcLine": "You've had two cups of finjan and want to signal that you've had enough.",
+            "hint": "What polite gesture is used for Saudi coffee?",
+            "choices": [
+              {
+                "label": "Gently shake the empty finjan left and right while saying “Shukran”.",
+                "correct": true,
+                "npcReply": "Excellent! That is a polite sign in Saudi Arabia that you have had enough coffee."
+              },
+              {
+                "label": "Turning the cup upside down on the table.",
+                "correct": false,
+                "npcReply": "Just gently shake the finjan left and right as a sign that you have had enough."
+              }
+            ]
+          },
+          {
+            "npcLine": "Thank you for stopping by our event!",
+            "hint": "Say the Arabic farewell greeting.",
+            "choices": [
+              {
+                "label": "“Shukran! Maʿa s-salāmah!”",
+                "correct": true,
+                "npcReply": "Maʿa s-salāmah!"
+              },
+              {
+                "label": "“Law samaḥt.”",
+                "correct": false,
+                "npcReply": "Say “Maʿa s-salāmah” when saying goodbye."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Al-Balad Gate",
+        "Row of Roshan Windows",
+        "Nassif House",
+        "Qahwa Coffee Majlis"
+      ],
+      "steps": [
+        {
+          "id": "SAU.route.01",
+          "prompt": "Stop 1 · What is the main function of the projecting latticed wooden roshan windows on the facades of Al-Balad houses?",
+          "choices": [
+            {
+              "label": "Channel sea breezes for natural cooling while preserving family privacy.",
+              "correct": true,
+              "reply": "Correct! Roshan is a hallmark of smart architecture in Red Sea coastal cities."
+            },
+            {
+              "label": "Block mountain snow.",
+              "correct": false,
+              "reply": "Roshan is designed for cool ventilation and privacy in the warm Red Sea climate."
+            }
+          ]
+        },
+        {
+          "id": "SAU.route.02",
+          "prompt": "Stop 2 · What is the main material forming the walls of old multistory houses in Al-Balad, Jeddah?",
+          "choices": [
+            {
+              "label": "Red Sea coral-stone blocks reinforced with crossbeams of wood.",
+              "correct": true,
+              "reply": "Right! This structure has survived for hundreds of years on the Hijaz coast."
+            },
+            {
+              "label": "Modern steel and glass.",
+              "correct": false,
+              "reply": "Old Al-Balad houses are built from Red Sea coral-stone blocks and wood."
+            }
+          ]
+        },
+        {
+          "id": "SAU.route.03",
+          "prompt": "Stop 3 · What is the polite gesture to indicate you have had enough when served Saudi coffee (qahwa) in a finjan?",
+          "choices": [
+            {
+              "label": "Gently shake the small finjan cup left and right.",
+              "correct": true,
+              "reply": "Right! Without that gesture, the host will keep refilling your coffee."
+            },
+            {
+              "label": "Cover the cup with your left hand.",
+              "correct": false,
+              "reply": "Gently shake the finjan with your right hand."
+            }
+          ]
+        },
+        {
+          "id": "SAU.route.04",
+          "prompt": "Stop 4 · What is the correct reply when someone greets you with 'As-salāmu ʿalaykum'?",
+          "choices": [
+            {
+              "label": "“Wa ʿalaykumu s-salām”.",
+              "correct": true,
+              "reply": "Perfect! The Al-Balad expedition is complete for the Saudi Arabia passport."
+            },
+            {
+              "label": "“Bikam hādhā?”",
+              "correct": false,
+              "reply": "Reply to that greeting with “Wa ʿalaykumu s-salām”."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "جدة",
+      "title": "Saudi Arabia",
+      "city": "Jeddah & Riyadh",
+      "badge": "Saudi Arabia · Jeddah"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "SAU.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SAU-ar-01"
+      },
+      {
+        "itemId": "SAU.rev.02",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SAU-ar-02"
+      },
+      {
+        "itemId": "SAU.rev.03",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SAU-ar-03"
+      },
+      {
+        "itemId": "SAU.rev.04",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SAU-ar-04"
+      },
+      {
+        "itemId": "SAU.rev.05",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SAU-ar-05"
+      },
+      {
+        "itemId": "SAU.rev.06",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SAU-ar-06"
+      },
+      {
+        "itemId": "SAU.rev.07",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "SAU-ar-07"
+      },
+      {
+        "itemId": "SAU.rev.08",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "SAU-ar-08"
+      },
+      {
+        "itemId": "SAU.rev.09",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "SAU-ar-01"
+      },
+      {
+        "itemId": "SAU.rev.10",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "SAU-ar-02"
+      },
+      {
+        "itemId": "SAU.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Al-Balad"
+      },
+      {
+        "itemId": "SAU.rev.12",
+        "skill": "production",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "Roshan"
+      },
+      {
+        "itemId": "SAU.rev.13",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Rumah Nassif"
+      },
+      {
+        "itemId": "SAU.rev.14",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Hijaz"
+      },
+      {
+        "itemId": "SAU.rev.15",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Qahwa"
+      },
+      {
+        "itemId": "SAU.rev.16",
+        "skill": "recognition",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Finjan"
+      },
+      {
+        "itemId": "SAU.rev.17",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Majlis"
+      },
+      {
+        "itemId": "SAU.rev.18",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Riyal Saudi"
+      },
+      {
+        "itemId": "SAU.rev.19",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "As-salāmu ʿalaykum"
+      },
+      {
+        "itemId": "SAU.rev.20",
+        "skill": "recall",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Shukran"
+      },
+      {
+        "itemId": "SAU.rev.21",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Law samaḥt"
+      },
+      {
+        "itemId": "SAU.rev.22",
+        "skill": "recognition",
+        "difficulty": 3,
+        "chapter": "frasa",
+        "refId": "Maʿa s-salāmah"
+      }
+    ]
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "id": "UZB",
+  "name": "Uzbekistan",
+  "summary": "In Samarkand, the Registan square is framed by the tiled facades of madrasahs, and the Bibi-Khanym Mosque closes the journey with its blue domes. Palov brings residents together in one large cauldron, and the greeting Assalomu aleykum! opens conversations at the Siyob Bazaar.",
+  "identity": {
+    "capital": {
+      "value": "Tashkent",
+      "sourceId": "s4"
+    },
+    "currency": {
+      "name": "Som",
+      "code": "UZS",
+      "sourceId": "s3"
+    },
+    "languages": [
+      {
+        "name": "Uzbek",
+        "code": "uz",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 64.005429,
+      "lat": 41.693603,
+      "sourceId": "s6"
+    }
+  },
+  "location": {
+    "name": "Registan, Samarkand",
+    "coordinates": [
+      66.9666667,
+      39.65
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/603/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Tashkent",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Uzbekistan",
+      "sourceQuote": "Capital city Tashkent",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/uz.html"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Uzbekistan Som (UZS)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Uzbekistan",
+      "sourceQuote": "National currency Uzbekistan Sum (UZS)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/uz.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Uzbek",
+      "sourceId": "s4",
+      "sourceName": "Konstitusi Republik Uzbekistan — constitution.uz",
+      "sourceQuote": "The state language of the Republic of Uzbekistan shall be Uzbek.",
+      "sourceUrl": "https://constitution.uz/en/clause"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "448,969 sq km (UNdata)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Uzbekistan",
+      "sourceQuote": "Surface area (km2) 448 969",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/uz.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "37.05 million (2025)",
+      "sourceId": "s3",
+      "sourceName": "UNdata — Country Profile: Uzbekistan",
+      "sourceQuote": "Population (000, 2025) 37 053",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/uz.html"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Samarkand – Crossroad of Cultures, inscribed 2001",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "Date of Inscription: 2001",
+      "sourceUrl": "https://whc.unesco.org/en/list/603/"
+    },
+    {
+      "key": "kuliner",
+      "label": "Cuisine",
+      "value": "Palov, rice with meat, spices, and vegetables, inscribed by UNESCO in 2016",
+      "sourceId": "s5",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Palov culture and tradition",
+      "sourceQuote": "It is prepared with ingredients such as rice, meat, spices and vegetables",
+      "sourceUrl": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From Registan to Bibi-Khanym",
+      "body": "The historic city of Samarkand is described by UNESCO as a crossroads and melting pot of world cultures. Founded in the 7th century BCE under the name Afrasiab, the city experienced its most important development during the Timurid period, from the 14th to the 15th century. The site was inscribed on the World Heritage List in 2001.\n\nStart at Registan Square, where the facades of madrasas and mosques face the same open space. Patterned ceramic tiles cover building surfaces that originally used earth bricks. Visitors can compare tile patterns on each facade before moving on to the courtyard of Bibi-Khanym Mosque.\n\nIn the Bibi-Khanym courtyard, blue domes rise above high walls. This complex is among Samarkand's main monuments, together with the Registan Mosque and madrasas, Shah-i-Zinda compound, Gur-Emir ensemble, and Ulugh-Beg Observatory. This arrangement shows how a single city became a gathering place for architectural works from different periods.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/603/",
+      "sourceQuote": "The historic town of Samarkand is a crossroad and melting pot of the world's cultures."
+    },
+    {
+      "id": "budaya",
+      "title": "Palov as a shared meal",
+      "body": "Palov is a traditional dish made and shared in village and urban communities in Uzbekistan. UNESCO notes its ingredients include rice, meat, spices, and vegetables. Beyond being enjoyed as an everyday food, palov is served as a sign of hospitality at weddings, New Year celebrations, aid for those in need, or homage to the deceased.\n\nThere is a saying in Uzbekistan that guests may only go home after the host has served palov. The dish is cooked by both men and women and often appears alongside other rituals such as prayers and traditional music performances. In 2016, this practice was inscribed on UNESCO's Representative List.\n\nIn Samarkand, palov is served on large platters with rice, pieces of meat, and sliced carrots. It is served in groups following a communal pattern: one large cauldron for many plates. That is why palov is also a reason for people to gather, not merely a menu item.",
+      "sourceId": "s5",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Palov culture and tradition",
+      "sourceUrl": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166",
+      "sourceQuote": "There is a saying in Uzbekistan that guests can only leave their host’s house after palov has been offered."
+    },
+    {
+      "id": "frasa",
+      "title": "Greeting before buying bread",
+      "body": "Uzbek uses the Latin script. At Siyob Bazaar, open the conversation with Assalomu aleykum! before asking the price. The Talking Uzbek Phrasebook pairs this greeting with Hello!, and a shorter, more casual form is Salom!.\n\nAfter greeting, ask how they are with Yaxshimisiz? then say Rahmat! to thank them. If you need to apologize or attract the seller's attention, say Kechirasiz!. The morning greeting Hayirli tong! can also be used when the market has just opened.\n\nTo ask the price, use Necha pul turadi? and ask their name with Ismingiz nima?. If you are looking for a toilet, ask Hojatxona qayerda? to the nearest staff member or shopkeeper. For an urgent need, memorize Menga shifokor kerak! which means \"I need a doctor\". The rule is the same as in expedition practice: greet, ask how they are, state your need, ask for repetition if necessary, then say thank you before saying goodbye.",
+      "sourceId": "s7",
+      "sourceName": "Folkways — The Talking Uzbek Phrasebook",
+      "sourceUrl": "https://folkways.today/the-talking-uzbek-phrasebook/",
+      "sourceQuote": "Assalomu aleykum!",
+      "phrase": {
+        "script": "Assalomu aleykum!",
+        "reading": "Assalomu aleykum!",
+        "meaning": "Peace and well-being to you",
+        "useWhen": "Greet vendors or local residents at the bazaar before asking a question.",
+        "lang": "uz-Latn",
+        "readingLang": "uz-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s7"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/UZB/registan.webp",
+      "alt": "Tile-ornamented madrasa facade facing Registan Square in Samarkand",
+      "caption": "Registan Square, Samarkand",
+      "author": "Benjamin Goetzinger",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Registan_square,_Samarkand,_Uzbekistan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "960 px version, converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/UZB/bibi-khanym.webp",
+      "alt": "Blue domes and brick walls surround the courtyard of Bibi-Khanym Mosque",
+      "caption": "Courtyard of Bibi-Khanym Mosque, Samarkand",
+      "author": "Bgag",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque,_Samarkand.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 526,
+      "modification": "960 px version, converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/UZB/palov-samarkand.webp",
+      "alt": "A server carries several large platters of Uzbek palov with rice, meat, and carrots",
+      "caption": "Platters of Uzbek palov ready to be served",
+      "author": "AIDEPCUL",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palov_ko%E2%80%98tarayotgan_xizmatchi.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/UZB/bazar-siyob.webp",
+      "alt": "A bread seller serves a customer among stacks of round bread at Siyob Bazaar",
+      "caption": "Samarkand bread stall at Siyob Bazaar",
+      "author": "Yoshi Canopus",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samarkand_naan_at_Siyob_Bazaar.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 755,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "KAZ",
+      "sourceId": "s9"
+    },
+    {
+      "id": "KGZ",
+      "sourceId": "s9"
+    },
+    {
+      "id": "TKM",
+      "sourceId": "s9"
+    },
+    {
+      "id": "TJK",
+      "sourceId": "s9"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s9",
+    "sourceName": "WorldAtlas — Uzbekistan Map",
+    "sourceQuote": "It is bordered by 5 Asian nations; Kazakhstan borders it to the north; Kyrgyzstan to the north-east and Tajikistan to the south-east."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNESCO World Heritage Centre — Samarkand – Crossroad of Cultures",
+      "url": "https://whc.unesco.org/en/list/603/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s3",
+      "name": "UNdata — Country Profile: Uzbekistan",
+      "url": "https://data.un.org/legacy/en/iso/uz.html",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s4",
+      "name": "Konstitusi Republik Uzbekistan — constitution.uz",
+      "url": "https://constitution.uz/en/clause",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s5",
+      "name": "UNESCO Intangible Cultural Heritage — Palov culture and tradition",
+      "url": "https://ich.unesco.org/en/RL/palov-culture-and-tradition-01166",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s6",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s7",
+      "name": "Folkways — The Talking Uzbek Phrasebook",
+      "url": "https://folkways.today/the-talking-uzbek-phrasebook/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s9",
+      "name": "WorldAtlas — Uzbekistan Map",
+      "url": "https://www.worldatlas.com/maps/uzbekistan",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s10",
+      "name": "Advantour — Uzbekistan Travel Guide: Dos and Don'ts",
+      "url": "https://www.advantour.com/uzbekistan/customs.htm",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    }
+  ]
+}

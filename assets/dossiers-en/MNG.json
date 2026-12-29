@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": 1,
+  "id": "MNG",
+  "tier": "P0",
+  "sources": [
+    {
+      "id": "d1",
+      "name": "Peace Corps Mongolia — Basic Mongolian Expressions",
+      "url": "https://files.peacecorps.gov/multimedia/audio/languagelessons/mongolia/MN_Mongolian_Language_Lessons.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d2",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional music of the Morin Khuur",
+      "url": "https://ich.unesco.org/en/RL/traditional-music-of-the-morin-khuur-00068",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d3",
+      "name": "UNESCO World Heritage Centre — Orkhon Valley Cultural Landscape",
+      "url": "https://whc.unesco.org/en/list/1081/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "d4",
+      "name": "UNESCO Intangible Cultural Heritage — Naadam, Mongolian traditional festival",
+      "url": "https://ich.unesco.org/en/RL/naadam-traditional-festival-00395",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "MNG-mn-01",
+      "script": "Сайн байна уу?",
+      "reading": "Sain bainuu?",
+      "meaning": "Hello, how are you?",
+      "useWhen": "Greeting someone you have just met or opening a formal meeting.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "sopan",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "A: - Hello, How are you? - Sain bainuu? - Сайн байна уу?"
+    },
+    {
+      "id": "MNG-mn-02",
+      "script": "Сайн уу?",
+      "reading": "Sainuu?",
+      "meaning": "Hello, how are you?",
+      "useWhen": "Greeting a friend or someone younger.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "akrab",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "The following greetings are used frequently by young people and between friends."
+    },
+    {
+      "id": "MNG-mn-03",
+      "script": "Баярлалаа",
+      "reading": "Bayarllaa",
+      "meaning": "Thank you",
+      "useWhen": "After being helped or receiving something.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "netral",
+      "category": "terima-kasih",
+      "sourceId": "d1",
+      "sourceQuote": "A: - Thank you. - Bayarllaa. - Баярлалаа."
+    },
+    {
+      "id": "MNG-mn-04",
+      "script": "Уучлаарай",
+      "reading": "Uuchlaarai",
+      "meaning": "Sorry, excuse me",
+      "useWhen": "Apologizing or interrupting while asking permission.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "sopan",
+      "category": "maaf",
+      "sourceId": "d1",
+      "sourceQuote": "A: - I’m sorry. / Excuse me. - Uuchlaarai. - Уучлаарай."
+    },
+    {
+      "id": "MNG-mn-05",
+      "script": "Надад туслана уу?",
+      "reading": "Nadad tuslana uu?",
+      "meaning": "Would you help me?",
+      "useWhen": "Asking someone else for help.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "sopan",
+      "category": "bantuan",
+      "sourceId": "d1",
+      "sourceQuote": "A: - Can you help me? Nadad tuslan u? Надад туслана уу?"
+    },
+    {
+      "id": "MNG-mn-06",
+      "script": "Туслаарай!",
+      "reading": "Tuslaaray!",
+      "meaning": "Help!",
+      "useWhen": "Calling for immediate help in an emergency.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "netral",
+      "category": "darurat",
+      "sourceId": "d1",
+      "sourceQuote": "It’s an emergency! Ene bol yaraltai Энэ бол яаралтай Help! Tuslaaray!"
+    },
+    {
+      "id": "MNG-mn-07",
+      "script": "Энэ ямар үнэтэй вэ?",
+      "reading": "En yamar unetei wei?",
+      "meaning": "How much is it?",
+      "useWhen": "Asking the price of goods at a market or shop.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "netral",
+      "category": "harga",
+      "sourceId": "d1",
+      "sourceQuote": "How much does it cost? En yamar unetei wei? Энэ ямар үнэтэй вэ?"
+    },
+    {
+      "id": "MNG-mn-08",
+      "script": "Баяртай",
+      "reading": "Bayartai",
+      "meaning": "Goodbye",
+      "useWhen": "Saying goodbye when parting.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "netral",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "A: - Goodbye! - Bayartai. - Баяртай."
+    },
+    {
+      "id": "MNG-mn-09",
+      "script": "Шуудан хаана байдаг вэ?",
+      "reading": "Shohdan haan baidag wei?",
+      "meaning": "Where is the post office?",
+      "useWhen": "Asking directions to the post office or a public location.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "netral",
+      "category": "arah",
+      "sourceId": "d1",
+      "sourceQuote": "Where is the post office? Shohdan haan baidag wei? Шуудан хаана байдаг вэ?"
+    },
+    {
+      "id": "MNG-mn-10",
+      "script": "Зүгээр зүгээр",
+      "reading": "Zugair zugair",
+      "meaning": "You're welcome, no problem.",
+      "useWhen": "Responding to thanks or an apology.",
+      "lang": "mn-Cyrl",
+      "readingLang": "mn-Latn",
+      "register": "netral",
+      "category": "kecil",
+      "sourceId": "d1",
+      "sourceQuote": "B: - You are welcome. - Zugair zugair. - Зүгээр зүгээр."
+    }
+  ],
+  "etiquette": [
+    {
+      "id": "MNG.etq.01",
+      "situation": "Meeting someone new.",
+      "do": "Greet with “Sain bainuu?” then answer “Sain” if asked back.",
+      "dont": "Saying “nice to meet you” as in Western custom.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "When Americans first meet each other, they say “Nice to meet you.” Mongolians don’t say anything like this at the beginning of a conversation."
+    },
+    {
+      "id": "MNG.etq.02",
+      "situation": "Greeting someone younger or a close friend.",
+      "do": "Use the familiar form “Sainuu?”.",
+      "dont": "Using the more formal “Sain bainuu?” with a close friend.",
+      "category": "sapaan",
+      "sourceId": "d1",
+      "sourceQuote": "The following greetings are used frequently by young people and between friends."
+    },
+    {
+      "id": "MNG.etq.03",
+      "situation": "Receiving help or a gift.",
+      "do": "Say “Bayarllaa” to express thanks.",
+      "dont": "Receiving without saying thank you.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "A: - Thank you. - Bayarllaa. - Баярлалаа."
+    },
+    {
+      "id": "MNG.etq.04",
+      "situation": "Interrupting a conversation or asking permission.",
+      "do": "Say “Uuchlaarai” politely.",
+      "dont": "Interrupting the agenda without apologizing first.",
+      "category": "tamu",
+      "sourceId": "d1",
+      "sourceQuote": "A: - I’m sorry. / Excuse me. - Uuchlaarai. - Уучлаарай."
+    },
+    {
+      "id": "MNG.etq.05",
+      "situation": "Watching a morin khuur performance.",
+      "do": "Listen quietly and watch how the bow moves across the two strings.",
+      "dont": "Treating this sacred musical instrument as an ordinary souvenir.",
+      "category": "ibadah",
+      "sourceId": "d2",
+      "sourceQuote": "The fiddle’s significance extends beyond its function as a musical instrument, for it was traditionally an integral part of rituals and everyday activities of the Mongolian nomads."
+    },
+    {
+      "id": "MNG.etq.06",
+      "situation": "Visiting the Orkhon Valley area.",
+      "do": "Respect the customary grasslands and surrounding archaeological heritage.",
+      "dont": "Leaving rubbish or damaging the site.",
+      "category": "tamu",
+      "sourceId": "d3",
+      "sourceQuote": "The grassland is still grazed by Mongolian nomadic pastoralists."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Lembah Orkhon",
+      "script": "Орхоны хөндий",
+      "reading": "Orkhony khöndii",
+      "meaning": "World Heritage cultural landscape in central Mongolia",
+      "note": "It covers 121,967 hectares with a buffer zone of 61,044 hectares.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Karakorum",
+      "script": "Хархорин",
+      "reading": "Kharkhorin",
+      "meaning": "Capital of the Mongol Empire in the 13th and 14th centuries",
+      "note": "Its ruins are in the Orkhon Valley.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Erdene Zuu",
+      "script": "Эрдэнэ Зуу",
+      "reading": "Erdene Zuu",
+      "meaning": "The oldest surviving Mongolian Buddhist monastery",
+      "note": "Located near the former city of Karakorum.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "Khar Balgas",
+      "script": "Хар Балгас",
+      "reading": "Khar Balgas",
+      "meaning": "Uighur capital of the 8th and 9th centuries",
+      "note": "Archaeological remains in the Orkhon area.",
+      "chapter": "tempat",
+      "sourceId": "d3"
+    },
+    {
+      "term": "morin khuur",
+      "script": "морин хуур",
+      "reading": "morin khuur",
+      "meaning": "Two-stringed fiddle carved with a horse's head",
+      "note": "Proclaimed by UNESCO in 2003, inscribed on the Representative List in 2008.",
+      "chapter": "budaya",
+      "sourceId": "d2"
+    },
+    {
+      "term": "Naadam",
+      "script": "Наадам",
+      "reading": "Naadam",
+      "meaning": "Mongolia's national festival every 11–13 July",
+      "note": "Features horse racing, wrestling, and archery.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "Khöömei",
+      "script": "Хөөмий",
+      "reading": "Khöömei",
+      "meaning": "The art of overtone singing with two simultaneous voices",
+      "note": "Inscribed on the UNESCO Representative List in 2010.",
+      "chapter": "budaya",
+      "sourceId": "d4"
+    },
+    {
+      "term": "sain bainuu",
+      "script": "Сайн байна уу?",
+      "reading": "Sain bainuu?",
+      "meaning": "Hello, how are you",
+      "note": "A greeting for people you have just met and formal situations.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "sain uu",
+      "script": "Сайн уу?",
+      "reading": "Sainuu?",
+      "meaning": "Hello, familiar form among friends",
+      "note": "Often used by young people and close friends.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "bayarlalaa",
+      "script": "Баярлалаа",
+      "reading": "Bayarllaa",
+      "meaning": "Thank you",
+      "note": "Answered with “Zugair zugair”.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "uuchlaarai",
+      "script": "Уучлаарай",
+      "reading": "Uuchlaarai",
+      "meaning": "Sorry or excuse me",
+      "note": "Used when apologizing and interrupting.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "bayartai",
+      "script": "Баяртай",
+      "reading": "Bayartai",
+      "meaning": "Goodbye",
+      "note": "Used when saying goodbye.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    },
+    {
+      "term": "tuslaaray",
+      "script": "Туслаарай!",
+      "reading": "Tuslaaray!",
+      "meaning": "Help, call for immediate assistance",
+      "note": "Used in emergency situations.",
+      "chapter": "frasa",
+      "sourceId": "d1"
+    }
+  ],
+  "exercises": {
+    "listen": [
+      {
+        "id": "MNG.listen.01",
+        "script": "Сайн байна уу?",
+        "reading": "Sain bainuu?",
+        "meaning": "Hello, how are you?",
+        "lang": "mn-MN",
+        "prompt": "Which greeting is for someone you have just met?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Сайн байна уу?",
+            "reading": "Sain bainuu?"
+          },
+          {
+            "id": "b",
+            "text": "Баяртай",
+            "reading": "Bayartai"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "This greeting is used for people you have just met and formal situations.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.02",
+        "script": "Сайн уу?",
+        "reading": "Sainuu?",
+        "meaning": "Hello, how are you?",
+        "lang": "mn-MN",
+        "prompt": "Which greeting is often used by close friends?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Баярлалаа",
+            "reading": "Bayarllaa"
+          },
+          {
+            "id": "b",
+            "text": "Сайн уу?",
+            "reading": "Sainuu?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "The familiar form is used by young people and friends.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.03",
+        "script": "Баярлалаа",
+        "reading": "Bayarllaa",
+        "meaning": "Thank you",
+        "lang": "mn-MN",
+        "prompt": "Which expression means thank you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Баярлалаа",
+            "reading": "Bayarllaa"
+          },
+          {
+            "id": "b",
+            "text": "Уучлаарай",
+            "reading": "Uuchlaarai"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Bayarllaa means thank you.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.04",
+        "script": "Уучлаарай",
+        "reading": "Uuchlaarai",
+        "meaning": "Sorry, excuse me",
+        "lang": "mn-MN",
+        "prompt": "Which expression is for apologizing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Туслаарай!",
+            "reading": "Tuslaaray!"
+          },
+          {
+            "id": "b",
+            "text": "Уучлаарай",
+            "reading": "Uuchlaarai"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Uuchlaarai means sorry or excuse me.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.05",
+        "script": "Надад туслана уу?",
+        "reading": "Nadad tuslana uu?",
+        "meaning": "Would you help me?",
+        "lang": "mn-MN",
+        "prompt": "Which sentence is for asking for help?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Надад туслана уу?",
+            "reading": "Nadad tuslana uu?"
+          },
+          {
+            "id": "b",
+            "text": "Баяртай",
+            "reading": "Bayartai"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Nadad tuslana uu? means would you help me.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.06",
+        "script": "Туслаарай!",
+        "reading": "Tuslaaray!",
+        "meaning": "Help!",
+        "lang": "mn-MN",
+        "prompt": "Which expression is for calling for help in an emergency?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Баярлалаа",
+            "reading": "Bayarllaa"
+          },
+          {
+            "id": "b",
+            "text": "Туслаарай!",
+            "reading": "Tuslaaray!"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Tuslaaray! is used in emergency situations.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.07",
+        "script": "Энэ ямар үнэтэй вэ?",
+        "reading": "En yamar unetei wei?",
+        "meaning": "How much is it?",
+        "lang": "mn-MN",
+        "prompt": "Which sentence is for asking the price?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Энэ ямар үнэтэй вэ?",
+            "reading": "En yamar unetei wei?"
+          },
+          {
+            "id": "b",
+            "text": "Сайн уу?",
+            "reading": "Sainuu?"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "En yamar unetei wei? means how much is it.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.08",
+        "script": "Энэ хэд вэ?",
+        "reading": "En hed ve?",
+        "meaning": "How much is this?",
+        "lang": "mn-MN",
+        "prompt": "Which sentence means how much is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Баяртай",
+            "reading": "Bayartai"
+          },
+          {
+            "id": "b",
+            "text": "Энэ хэд вэ?",
+            "reading": "En hed ve?"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "En hed ve? is used to ask the price.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.09",
+        "script": "Шуудан хаана байдаг вэ?",
+        "reading": "Shohdan haan baidag wei?",
+        "meaning": "Where is the post office?",
+        "lang": "mn-MN",
+        "prompt": "Which sentence is for asking where the post office is?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Шуудан хаана байдаг вэ?",
+            "reading": "Shohdan haan baidag wei?"
+          },
+          {
+            "id": "b",
+            "text": "Уучлаарай",
+            "reading": "Uuchlaarai"
+          }
+        ],
+        "correctId": "a",
+        "feedback": "Shohdan haan baidag wei? means where is the post office.",
+        "sourceId": "d1"
+      },
+      {
+        "id": "MNG.listen.10",
+        "script": "Баяртай",
+        "reading": "Bayartai",
+        "meaning": "Goodbye",
+        "lang": "mn-MN",
+        "prompt": "Which expression is used when saying goodbye?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Сайн байна уу?",
+            "reading": "Sain bainuu?"
+          },
+          {
+            "id": "b",
+            "text": "Баяртай",
+            "reading": "Bayartai"
+          }
+        ],
+        "correctId": "b",
+        "feedback": "Bayartai means goodbye.",
+        "sourceId": "d1"
+      }
+    ],
+    "build": [
+      {
+        "id": "MNG.build.01",
+        "meaning": "Hello, I am fine.",
+        "speakText": "Сайн байна уу? Сайн.",
+        "speakLang": "mn-MN",
+        "answerOrder": [
+          "Сайн",
+          "байна уу?",
+          "Сайн."
+        ],
+        "tiles": [
+          {
+            "id": "MNG.build.01.t1",
+            "text": "байна уу?",
+            "gloss": "how are you?"
+          },
+          {
+            "id": "MNG.build.01.t2",
+            "text": "Сайн.",
+            "gloss": "fine"
+          },
+          {
+            "id": "MNG.build.01.t3",
+            "text": "Сайн",
+            "gloss": "hello"
+          }
+        ]
+      },
+      {
+        "id": "MNG.build.02",
+        "meaning": "Thank you, friend.",
+        "speakText": "Баярлалаа, найз.",
+        "speakLang": "mn-MN",
+        "answerOrder": [
+          "Баярлалаа,",
+          "найз",
+          "."
+        ],
+        "tiles": [
+          {
+            "id": "MNG.build.02.t1",
+            "text": ".",
+            "gloss": "period"
+          },
+          {
+            "id": "MNG.build.02.t2",
+            "text": "Баярлалаа,",
+            "gloss": "thank you"
+          },
+          {
+            "id": "MNG.build.02.t3",
+            "text": "найз",
+            "gloss": "friend"
+          }
+        ]
+      },
+      {
+        "id": "MNG.build.03",
+        "meaning": "Sorry, how much is this?",
+        "speakText": "Уучлаарай, энэ ямар үнэтэй вэ?",
+        "speakLang": "mn-MN",
+        "answerOrder": [
+          "Уучлаарай,",
+          "энэ",
+          "ямар үнэтэй вэ?"
+        ],
+        "tiles": [
+          {
+            "id": "MNG.build.03.t1",
+            "text": "энэ",
+            "gloss": "this"
+          },
+          {
+            "id": "MNG.build.03.t2",
+            "text": "ямар үнэтэй вэ?",
+            "gloss": "how much is it?"
+          },
+          {
+            "id": "MNG.build.03.t3",
+            "text": "Уучлаарай,",
+            "gloss": "sorry"
+          }
+        ]
+      },
+      {
+        "id": "MNG.build.04",
+        "meaning": "Please, help me.",
+        "speakText": "Туслаарай! Надад туслана уу?",
+        "speakLang": "mn-MN",
+        "answerOrder": [
+          "Туслаарай!",
+          "Надад",
+          "туслана уу?"
+        ],
+        "tiles": [
+          {
+            "id": "MNG.build.04.t1",
+            "text": "Надад",
+            "gloss": "to me"
+          },
+          {
+            "id": "MNG.build.04.t2",
+            "text": "туслана уу?",
+            "gloss": "will you help?"
+          },
+          {
+            "id": "MNG.build.04.t3",
+            "text": "Туслаарай!",
+            "gloss": "help!"
+          }
+        ]
+      }
+    ],
+    "dialogue": [
+      {
+        "id": "MNG.dlg.01",
+        "setting": "Souvenir market near Erdene Zuu Monastery",
+        "npcName": "Erdene Zuu Souvenir Seller",
+        "lead": "Greet the seller, ask the price, then thank them.",
+        "turns": [
+          {
+            "npcLine": "Сайн байна уу? Юу авах вэ?",
+            "hint": "Return the greeting with the same greeting.",
+            "choices": [
+              {
+                "label": "“Сайн байна уу?”",
+                "correct": true,
+                "npcReply": "Сайн байна уу? Энэ сувенир."
+              },
+              {
+                "label": "“Баяртай!”",
+                "correct": false,
+                "npcReply": "You have just met; greet first with “Sain bainuu?”"
+              }
+            ]
+          },
+          {
+            "npcLine": "Энэ ямар үнэтэй вэ гэж асуугаарай.",
+            "hint": "Ask the price of the item.",
+            "choices": [
+              {
+                "label": "“Энэ ямар үнэтэй вэ?”",
+                "correct": true,
+                "npcReply": "Арван таван мянган төгрөг."
+              },
+              {
+                "label": "“Баярлалаа.”",
+                "correct": false,
+                "npcReply": "Use “En yamar unetei wei?” to ask the price."
+              }
+            ]
+          },
+          {
+            "npcLine": "Өөр юу хэрэгтэй вэ?",
+            "hint": "Close with thanks and a goodbye.",
+            "choices": [
+              {
+                "label": "“Баярлалаа. Баяртай.”",
+                "correct": true,
+                "npcReply": "Баяртай!"
+              },
+              {
+                "label": "Leave without saying anything.",
+                "correct": false,
+                "npcReply": "Say “Bayarllaa” then “Bayartai”."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MNG.dlg.02",
+        "setting": "Road to Orkhon Valley",
+        "npcName": "Local Herder",
+        "lead": "Greet the herder, ask for help, then thank them.",
+        "turns": [
+          {
+            "npcLine": "Сайн байна уу? Хаанаас ирсэн бэ?",
+            "hint": "Return the greeting in a polite form.",
+            "choices": [
+              {
+                "label": "“Сайн байна уу?”",
+                "correct": true,
+                "npcReply": "Сайн, таван уулна уу?"
+              },
+              {
+                "label": "“Уучлаарай.”",
+                "correct": false,
+                "npcReply": "First return the greeting with “Sain bainuu?”"
+              }
+            ]
+          },
+          {
+            "npcLine": "Аялалд хүндрэл байна уу?",
+            "hint": "Ask for help politely.",
+            "choices": [
+              {
+                "label": "“Надад туслана уу?”",
+                "correct": true,
+                "npcReply": "Тийм ээ, туслая."
+              },
+              {
+                "label": "“Баяртай.”",
+                "correct": false,
+                "npcReply": "Use “Nadad tuslana uu?” to ask for help."
+              }
+            ]
+          },
+          {
+            "npcLine": "За, чиглэл нь тэр хавьд.",
+            "hint": "Say thank you before saying goodbye.",
+            "choices": [
+              {
+                "label": "“Баярлалаа. Баяртай.”",
+                "correct": true,
+                "npcReply": "За, сайн байгаарай!"
+              },
+              {
+                "label": "“Уучлаарай.”",
+                "correct": false,
+                "npcReply": "After being helped, say “Bayarllaa”."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "route": {
+      "checkpoints": [
+        "Ulaanbaatar",
+        "Orkhon River",
+        "Erdene Zuu Monastery"
+      ],
+      "steps": [
+        {
+          "id": "MNG.route.01",
+          "prompt": "Post 1 · Nara departs from Ulaanbaatar for the Orkhon Valley. What is the appropriate greeting for the herder?",
+          "choices": [
+            {
+              "label": "“Сайн байна уу?”",
+              "correct": true,
+              "reply": "The herder replies warmly."
+            },
+            {
+              "label": "Asking directly without greeting.",
+              "correct": false,
+              "reply": "Open with “Sain bainuu?” first."
+            }
+          ]
+        },
+        {
+          "id": "MNG.route.02",
+          "prompt": "Post 2 · On the bank of the Orkhon River, Nara sees a herder driving livestock. What is correct?",
+          "choices": [
+            {
+              "label": "Keeping a distance and respecting the customary grasslands.",
+              "correct": true,
+              "reply": "Nara continues the journey safely."
+            },
+            {
+              "label": "Passing through the middle of the livestock without asking permission.",
+              "correct": false,
+              "reply": "Respect the grasslands and ask permission first."
+            }
+          ]
+        },
+        {
+          "id": "MNG.route.03",
+          "prompt": "Post 3 · Nara arrives at the Erdene Zuu complex and sees Buddhist relics. What is the appropriate attitude?",
+          "choices": [
+            {
+              "label": "Observing calmly and not touching sacred objects.",
+              "correct": true,
+              "reply": "The monastery guard nods respectfully."
+            },
+            {
+              "label": "Taking sacred objects as souvenirs.",
+              "correct": false,
+              "reply": "Respect the monastery's sacred objects."
+            }
+          ]
+        },
+        {
+          "id": "MNG.route.04",
+          "prompt": "Post 4 · Nara hears a morin khuur from afar. What is the appropriate action?",
+          "choices": [
+            {
+              "label": "Listen quietly, then say thank you.",
+              "correct": true,
+              "reply": "Nara arrives at the destination and gets a stamp."
+            },
+            {
+              "label": "Taking a picture as close as possible.",
+              "correct": false,
+              "reply": "Ask permission, then listen quietly."
+            }
+          ]
+        }
+      ]
+    },
+    "stamp": {
+      "script": "Монгол",
+      "title": "Mongolia",
+      "city": "Lembah Orkhon",
+      "badge": "Mongolia · Orkhon Valley"
+    }
+  },
+  "review": {
+    "items": [
+      {
+        "itemId": "MNG.rev.01",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "Lembah Orkhon"
+      },
+      {
+        "itemId": "MNG.rev.02",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Karakorum"
+      },
+      {
+        "itemId": "MNG.rev.03",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Erdene Zuu"
+      },
+      {
+        "itemId": "MNG.rev.04",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "tempat",
+        "refId": "Khar Balgas"
+      },
+      {
+        "itemId": "MNG.rev.05",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "tempat",
+        "refId": "tempat"
+      },
+      {
+        "itemId": "MNG.rev.06",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "morin khuur"
+      },
+      {
+        "itemId": "MNG.rev.07",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Naadam"
+      },
+      {
+        "itemId": "MNG.rev.08",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "budaya",
+        "refId": "Khöömei"
+      },
+      {
+        "itemId": "MNG.rev.09",
+        "skill": "production",
+        "difficulty": 3,
+        "chapter": "budaya",
+        "refId": "budaya"
+      },
+      {
+        "itemId": "MNG.rev.10",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "budaya",
+        "refId": "morin khuur"
+      },
+      {
+        "itemId": "MNG.rev.11",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MNG-mn-01"
+      },
+      {
+        "itemId": "MNG.rev.12",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MNG-mn-03"
+      },
+      {
+        "itemId": "MNG.rev.13",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MNG-mn-02"
+      },
+      {
+        "itemId": "MNG.rev.14",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MNG-mn-07"
+      },
+      {
+        "itemId": "MNG.rev.15",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MNG-mn-04"
+      },
+      {
+        "itemId": "MNG.rev.16",
+        "skill": "recall",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MNG-mn-05"
+      },
+      {
+        "itemId": "MNG.rev.17",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MNG-mn-06"
+      },
+      {
+        "itemId": "MNG.rev.18",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MNG-mn-08"
+      },
+      {
+        "itemId": "MNG.rev.19",
+        "skill": "recognition",
+        "difficulty": 1,
+        "chapter": "frasa",
+        "refId": "MNG-mn-09"
+      },
+      {
+        "itemId": "MNG.rev.20",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "MNG-mn-10"
+      },
+      {
+        "itemId": "MNG.rev.21",
+        "skill": "recall",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "sain bainuu"
+      },
+      {
+        "itemId": "MNG.rev.22",
+        "skill": "production",
+        "difficulty": 2,
+        "chapter": "frasa",
+        "refId": "bayarlalaa"
+      }
+    ]
+  }
+}

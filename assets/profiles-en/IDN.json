@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 2,
+  "id": "IDN",
+  "summary": "Explore the stone terraces of Borobudur in Magelang, then discover the traces of malam and the canting behind Yogyakarta’s batik tulis. On Malioboro, learn morning greetings to open a conversation politely.",
+  "identity": {
+    "capital": {
+      "value": "Jakarta",
+      "sourceId": "s7"
+    },
+    "currency": {
+      "name": "Rupiah",
+      "code": "IDR",
+      "sourceId": "s5"
+    },
+    "languages": [
+      {
+        "name": "Indonesian",
+        "code": "id",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 101.892949,
+      "lat": -0.954404,
+      "sourceId": "s8"
+    }
+  },
+  "location": {
+    "name": "Borobudur Temple, Magelang",
+    "coordinates": [
+      110.203861,
+      -7.607778
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/592/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Jakarta",
+      "sourceId": "s7",
+      "sourceName": "Kementerian Pariwisata RI",
+      "sourceQuote": "Jakarta is the capital city of the Republic of Indonesia.",
+      "sourceUrl": "https://www.indonesia.travel/us/en/destination/java/jakarta/dki-jakarta"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Rupiah (IDR)",
+      "sourceId": "s5",
+      "sourceName": "Bank Indonesia",
+      "sourceQuote": "Rupiah merupakan salah satu simbol kedaulatan negara yang wajib dihormati dan dibanggakan oleh seluruh warga negara Indonesia.",
+      "sourceUrl": "https://www.bi.go.id/id/rupiah/komunikasi-merawat-rupiah/default.aspx"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Indonesian",
+      "sourceId": "s4",
+      "sourceName": "Kementerian Pariwisata RI",
+      "sourceQuote": "Bahasa Indonesia is the national and official language of Indonesia and is used in the entire country.",
+      "sourceUrl": "https://www.indonesia.travel/us/en/general-information/bahasa"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Borobudur Temple, designated by UNESCO in 1991",
+      "sourceId": "s2",
+      "sourceName": "Kementerian Pariwisata RI",
+      "sourceQuote": "Sejak tahun 1991, Candi Borobudur ditetapkan sebagai Situs Warisan Dunia UNESCO",
+      "sourceUrl": "https://www.indonesia.travel/id/id/travel-ideas/heritage/candi-borobudur"
+    },
+    {
+      "key": "hari-kemerdekaan",
+      "label": "Independence Day",
+      "value": "17 August 1945",
+      "sourceId": "s9",
+      "sourceName": "Kementerian Pariwisata RI",
+      "sourceQuote": "Finally, on the 17th of August 1945, after the defeat of the Japanese in the Second World War, the Indonesian people declared their Independence",
+      "sourceUrl": "https://www.indonesia.travel/us/en/general-information/history"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Climbing the terraces of Borobudur",
+      "body": "Borobudur Temple stands in Borobudur District, Magelang Regency, Central Java, in the Kedu Valley. UNESCO records the complex as one of the largest Buddhist monuments in the world and estimates that it was built between the 8th and 9th centuries CE, during the Syailendra Dynasty. Its plan is a stepped pyramid without a roof.\n\nIts layout is tiered: six square terraces at the lower level, followed by three circular platforms at the top. In Arupadhatu, 72 perforated stupas surround the main stupa. The walls and balustrades are covered with thousands of relief panels.\n\nAfter its heyday, the centre of government in Java shifted to the eastern region around the 10th century, and Borobudur gradually ceased to be used as a centre of religious activity. Major restoration took place in 1973–1983 through cooperation between the Indonesian Government and UNESCO. Since 1991, UNESCO has designated Borobudur Temple as a World Heritage Site, and to this day the temple continues to be used by Buddhists, especially during the Tri Suci Waisak celebration.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/592/",
+      "sourceQuote": "The monument is located in the Kedu Valley, in the southern part of Central Java, at the centre of the island of Java, Indonesia."
+    },
+    {
+      "id": "budaya",
+      "title": "Tracing the canting",
+      "body": "Javanese batik is a tradition of decorating cloth using a resist-dyeing technique with malam, or wax. Patterns are made on the cloth, then the areas not covered by malam absorb colour during the dyeing process. These stages can be repeated to produce more complex colour arrangements and motifs.\n\nIn batik tulis, artisans apply malam to the cloth using a canting. The malam on the cloth’s surface acts as a colour resist when the cloth is dipped. Batik cap uses a copper stamp to transfer malam to the cloth’s surface, so repeating patterns can be made more quickly and uniformly.\n\nBatik does not refer only to the cloth product, but also encompasses the making techniques, symbolism, artisans’ skills, and its use in community life. UNESCO included Indonesian Batik in the Representative List of the Intangible Cultural Heritage of Humanity on 2 October 2009; the recognition covers the techniques, symbolism, and culture associated with batik, not merely particular motifs or cloth. Yogyakarta and Surakarta are known for their court batik traditions, while Pekalongan, Lasem, and Cirebon developed as centres of coastal batik.",
+      "sourceId": "s3",
+      "sourceName": "Kementerian Pariwisata RI",
+      "sourceUrl": "https://www.indonesia.travel/id/id/travel-ideas/culture/batik-jawa",
+      "sourceQuote": "Batik tulis dibuat dengan menorehkan malam pada kain menggunakan canting."
+    },
+    {
+      "id": "frasa",
+      "title": "Greeting before asking",
+      "body": "In Indonesia, a morning greeting opens with “Selamat pagi”. The official language page of the Ministry of Tourism lists the pairs Good Morning = Selamat Pagi, Good Day = Selamat Siang, and Good Evening/Good Night = Selamat Malam. After greeting, you can ask, “Apa kabar?” and then continue with the question you need.\n\nThe expression “Permisi” is used to ask permission or attract attention, for example before asking a staff member for directions. “Maaf” follows when you need to interrupt or acknowledge a small mistake. For practical purposes, also keep “Terima kasih” as a closing to a conversation and “Tolong!” when you need immediate help.\n\nAt tourist sites such as Borobudur or Malioboro, greet the staff member or shopkeeper first, then ask your question. If you want to buy something, ask “Berapa harganya?” and close with “Terima kasih” after being helped. These short phrases are also used in expedition practice: greeting the guide, asking where the entrance is, and then thanking them before saying goodbye.",
+      "sourceId": "s4",
+      "sourceName": "Kementerian Pariwisata RI",
+      "sourceUrl": "https://www.indonesia.travel/us/en/general-information/bahasa",
+      "sourceQuote": "Good Morning = Selamat Pagi",
+      "phrase": {
+        "script": "Selamat pagi",
+        "reading": "Selamat pagi",
+        "meaning": "Morning greeting",
+        "useWhen": "Greeting a guide or shopkeeper in the morning.",
+        "lang": "id",
+        "readingLang": "id-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/IDN/borobudur.webp",
+      "alt": "Tiered Borobudur Temple viewed from the garden",
+      "caption": "Borobudur Temple, Magelang",
+      "author": "Photo by CEphoto, Uwe Aranas",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_View_of_the_temple-01.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 960,
+      "height": 600,
+      "modification": "Resized and converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/IDN/relief.webp",
+      "alt": "Carved detail on the stone wall of Borobudur Temple",
+      "caption": "Relief at Borobudur Temple, Magelang",
+      "author": "PL09Puryono",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Relief_yang_ada_di_candi_Borobudur_Magelang_Jawa_Tengah_Indonesia.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 624,
+      "modification": "Resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/IDN/batik-tulis.webp",
+      "alt": "Artisan applying malam to cloth using a canting",
+      "caption": "Batik tulis artisan applying malam with a canting in Trusmi, Cirebon",
+      "author": "Ahaetulla",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Batik_Artisan_Applying_Wax_with_Canting_in_Trusmi_Cirebon_Indonesia.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 960,
+      "height": 640,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), reduced to width 960 px, converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/IDN/malioboro.webp",
+      "alt": "Shops and traffic on Jalan Malioboro",
+      "caption": "Jalan Malioboro, Yogyakarta, 2010",
+      "author": "Gunawan Kartapranata",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malioboro_Street,_Yogyakarta.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SGP",
+      "sourceId": "s6"
+    },
+    {
+      "id": "MYS",
+      "sourceId": "s6"
+    },
+    {
+      "id": "TLS",
+      "sourceId": "s6"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s6",
+    "sourceName": "UU No. 43 Tahun 2008 tentang Wilayah Negara",
+    "sourceQuote": "di laut berbatas dengan Wilayah Negara Malaysia, Papua Nugini, Singapura, dan Timor Leste"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNESCO World Heritage Centre — Borobudur Temple Compounds",
+      "url": "https://whc.unesco.org/en/list/592/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Kementerian Pariwisata RI — Candi Borobudur: Sejarah, Arsitektur, dan Panduan Kunjungan",
+      "url": "https://www.indonesia.travel/id/id/travel-ideas/heritage/candi-borobudur",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Kementerian Pariwisata RI — Batik Jawa: Sejarah, Makna Motif, dan Perkembangannya",
+      "url": "https://www.indonesia.travel/id/id/travel-ideas/culture/batik-jawa",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Kementerian Pariwisata RI — Language",
+      "url": "https://www.indonesia.travel/us/en/general-information/bahasa",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Bank Indonesia — Komunikasi Merawat Rupiah",
+      "url": "https://www.bi.go.id/id/rupiah/komunikasi-merawat-rupiah/default.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UU No. 43 Tahun 2008 tentang Wilayah Negara — JDIH Kementerian Keuangan",
+      "url": "https://jdih.kemenkeu.go.id/api/download/fulltext/2008/43TAHUN2008UU.htm",
+      "kind": "primary",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Kementerian Pariwisata RI — Jakarta, DKI Jakarta",
+      "url": "https://www.indonesia.travel/us/en/destination/java/jakarta/dki-jakarta",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Kementerian Pariwisata RI — History",
+      "url": "https://www.indonesia.travel/us/en/general-information/history",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s10",
+      "name": "UNESCO Intangible Cultural Heritage — Indonesian Batik",
+      "url": "https://ich.unesco.org/en/RL/indonesian-batik-00170",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

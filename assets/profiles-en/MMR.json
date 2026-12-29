@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 2,
+  "id": "MMR",
+  "summary": "On the plains of Bagan, thousands of brick temples and stupas stand among trees, remnants of the kingdom's glory from the 11th to 13th centuries. After exploring the plains, watch artisans shape lacquer-coated vessels and learn the greeting mingâlaba to start a conversation.",
+  "identity": {
+    "capital": {
+      "value": "Nay Pyi Taw",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Kyat",
+      "code": "MMK",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Burma (Myanmar)",
+        "code": "my",
+        "sourceId": "s3"
+      }
+    ],
+    "coordinates": {
+      "lon": 95.804497,
+      "lat": 21.573855,
+      "sourceId": "s8"
+    }
+  },
+  "location": {
+    "name": "Bagan, main component of the heritage area",
+    "coordinates": [
+      94.884438889,
+      21.148888889
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/1588/maps/",
+    "sourceName": "UNESCO World Heritage Centre, komponen 1588-001"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Nay Pyi Taw",
+      "sourceId": "s1",
+      "sourceName": "UNdata — Myanmar (UN Statistics Division)",
+      "sourceQuote": "Capital city Nay Pyi Taw",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mm.html"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Kyat (MMK)",
+      "sourceId": "s1",
+      "sourceName": "UNdata — Myanmar (UN Statistics Division)",
+      "sourceQuote": "National currency Kyat (MMK)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mm.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Burmese (Myanmar)",
+      "sourceId": "s3",
+      "sourceName": "University of Washington — Center for Southeast Asia and its Diasporas: Burmese",
+      "sourceQuote": "Burmese is the official language of Myanmar (Also known as Burma)",
+      "sourceUrl": "https://jsis.washington.edu/csead/programs/language-instruction/burmese"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "676,578 km²",
+      "sourceId": "s2",
+      "sourceName": "Myanmar Digital News — Geography",
+      "sourceQuote": "The total area of the country is 676,578 square km (261,227 square miles).",
+      "sourceUrl": "https://myanmar.gov.mm/geography"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "54.8 million (2025)",
+      "sourceId": "s1",
+      "sourceName": "UNdata — Myanmar (UN Statistics Division)",
+      "sourceQuote": "Population (000, 2025) 54 851",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mm.html"
+    },
+    {
+      "key": "bentuk-pemerintahan",
+      "label": "Form of government",
+      "value": "Republic of the Union of Myanmar",
+      "sourceId": "s2",
+      "sourceName": "Myanmar Digital News — Geography",
+      "sourceQuote": "It is officially known as the Republic of the Union of Myanmar.",
+      "sourceUrl": "https://myanmar.gov.mm/geography"
+    },
+    {
+      "key": "mata-pencaharian",
+      "label": "Livelihoods",
+      "value": "Agriculture, industry, services (2025)",
+      "sourceId": "s1",
+      "sourceName": "UNdata — Myanmar (UN Statistics Division)",
+      "sourceQuote": "Employment in agriculture i (% of employed) 51.7 46.5 45.2",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/mm.html"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Temples at the bend of the Ayeyarwady",
+      "body": "Bagan lies at the bend of the Ayeyarwady River on Myanmar's central plain, within the country's dry zone. According to the U.S. space agency NASA, visitors today encounter more than 3,000 standing historic structures and ruins, making the area one of Asia's most prominent archaeological sites.\n\nThe first power in this region was centered in Bagan from the 9th to the 13th centuries. During that period about 10,000 temples and religious buildings were constructed, and the kingdom eventually collapsed in the mid-13th century due to attacks and earthquakes. NASA describes Ananda Pagoda, built around 1105, as one of Bagan's largest and best-preserved temples.\n\nThe Bagan archaeological area now encompasses four main settlements: Old Bagan, New Bagan, Myinkaba, and Nyaung U. Temples, pagodas, and other religious buildings are mainly concentrated in an area of about 26 sq km in Old Bagan. In 2019 UNESCO designated Bagan as a World Heritage Site.",
+      "sourceId": "s4",
+      "sourceName": "NASA Earth Observatory — The Land of Ten Thousand Temples",
+      "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/the-land-of-ten-thousand-temples-146332/",
+      "sourceQuote": "The zone includes four main settlements : Old Bagan, New Bagan, Myinkaba, and Nyaung U."
+    },
+    {
+      "id": "budaya",
+      "title": "From bamboo strips to lacquerware",
+      "body": "UNIDO notes that Myanmar is among the few countries that produce lacquerware with the entire process done by hand, and Bagan is the largest production center in the country. The industry has existed since the 11th century and survives today. The Bagan area was the livelihood base for about 4,000 people working directly in the lacquer cluster in 2014.\n\nThe raw materials are bamboo, wood, and lacquer sap, or thitsi, harvested from trees in Myanmar. The process is divided into three main phases: preparing the frame or base, coating with lacquer sap, and decorating. The coating phase can take months because each layer must dry before the next.\n\nIn New Bagan workshops, artisans sit in rows working on small dark-colored vessels at wooden tables. They use their hands to turn, carve, and polish, while younger craftspeople learn through traditional apprenticeships lasting years.",
+      "sourceId": "s5",
+      "sourceName": "UNIDO — Diagnostic Study on a Lacquerware Cluster in Bagan and Nyaung-U, Myanmar",
+      "sourceUrl": "https://www.unido.org/sites/default/files/2015-05/Diagnostic_Study_on_a_Lacquerware_Cluster_in_Report_0.pdf",
+      "sourceQuote": "The cluster provides direct employment to at least 4,000 locals."
+    },
+    {
+      "id": "frasa",
+      "title": "Formal greetings in Burmese",
+      "body": "To greet someone new in Myanmar, use mingâlaba. The Burmese Language source from Northern Illinois University describes it as a formal greeting that can be used at any time, not tied to the time of day. Greet pagoda staff or shopkeepers with this phrase before stating your needs, and listen calmly to their reply.\n\nIf you need to ask a question, prepare a few short functional sentences. To ask where a place is, use beh-hma, paired with the place name. To ask the price at a market or tea shop, use beh-lout-leh. Both begin with common question words used in Myanmar. When your interlocutor answers, pay attention to the sentence-final tone so you do not misinterpret the meaning.\n\nThe easiest practice is on the Bagan plains. Greet a pagoda attendant with mingâlaba, ask where the gate is to see a temple with beh-hma, then ask the admission ticket price with beh-lout-leh. Close the conversation politely, for example with a thank-you, before continuing to the next temple.",
+      "sourceId": "s6",
+      "sourceName": "Preply — Burmese words for real conversations",
+      "sourceUrl": "https://preply.com/en/blog/burmese-words/",
+      "sourceQuote": "မင်္ဂလာပါ ( min-ga-la-ba , hello): This is how to say hello in Myanmar and hello in Burmese language – it works any time of day",
+      "phrase": {
+        "script": "မင်္ဂလာပါ",
+        "reading": "min-ga-la-ba",
+        "meaning": "Hello, formal greeting",
+        "useWhen": "Greeting pagoda staff, guides, or shopkeepers in Bagan.",
+        "lang": "my",
+        "readingLang": "my-Latn",
+        "register": "sopan",
+        "category": "sapaan",
+        "sourceId": "s6"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/MMR/dataran-bagan.webp",
+      "alt": "Brownish temples and stupas spread across green plains lit by low sunlight",
+      "caption": "Bagan plains near sunset",
+      "author": "© Vyacheslav Argenberg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Bagan%2C_Myanmar%2C_Bagan_plains_at_sunset.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 540,
+      "modification": "Source version resized and converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/MMR/candi-ananda.webp",
+      "alt": "The tiered tower and golden peak of Ananda Temple visible above the trees",
+      "caption": "Ananda Temple from Minochantha",
+      "author": "Christophe95",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ananda_Temple_from_Minochantha.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Source version resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/MMR/pernis-bagan.webp",
+      "alt": "Two artisans seated and working on dark lacquerware vessels by hand",
+      "caption": "Lacquerware work at U Ba Nyein's workshop, New Bagan, 2006",
+      "author": "Gerd Eichmann",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_Bagan-U_Ba_Nyein-Lacquerware-36-2006-gje.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 708,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/MMR/paya-shwezigon.webp",
+      "alt": "The golden Shwezigon Stupa and the courtyard surrounding it",
+      "caption": "Shwezigon Pagoda, Bagan, 2006",
+      "author": "Gerd Eichmann",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shwezigon-Bagan-Myanmar-02-gje.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Source version resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "THA",
+      "sourceId": "s2"
+    },
+    {
+      "id": "BGD",
+      "sourceId": "s2"
+    },
+    {
+      "id": "LAO",
+      "sourceId": "s2"
+    },
+    {
+      "id": "IND",
+      "sourceId": "s2"
+    },
+    {
+      "id": "CHN",
+      "sourceId": "s2"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s2",
+    "sourceName": "Myanmar Digital News — Geography",
+    "sourceQuote": "on the east by China, Laos, and Thailand; on the south by the Andaman Sea and the Bay of Bengal; and on the west by the Bay of Bengal, Bangladesh, and India."
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata — Myanmar (UN Statistics Division)",
+      "url": "https://data.un.org/legacy/en/iso/mm.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Myanmar Digital News — Geography",
+      "url": "https://myanmar.gov.mm/geography",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "University of Washington — Center for Southeast Asia and its Diasporas: Burmese",
+      "url": "https://jsis.washington.edu/csead/programs/language-instruction/burmese",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "NASA Earth Observatory — The Land of Ten Thousand Temples",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-land-of-ten-thousand-temples-146332/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UNIDO — Diagnostic Study on a Lacquerware Cluster in Bagan and Nyaung-U, Myanmar",
+      "url": "https://www.unido.org/sites/default/files/2015-05/Diagnostic_Study_on_a_Lacquerware_Cluster_in_Report_0.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Preply — Burmese words for real conversations",
+      "url": "https://preply.com/en/blog/burmese-words/",
+      "kind": "media",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "UNESCO Intangible Cultural Heritage — Myanmar traditional New Year Atā Thingyan festival",
+      "url": "https://ich.unesco.org/en/RL/myanmar-traditional-new-year-at-thingyan-festival-02085",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Travel Yangon — Traveler Tips for a Meaningful Journey in Yangon (Regional Tourism Executive Committee, Yangon Region)",
+      "url": "https://travelyangon.com/traveler-tips-for-a-meaningful-journey-in-yangon/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

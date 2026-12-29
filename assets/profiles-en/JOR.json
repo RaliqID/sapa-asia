@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "JOR",
+  "summary": "Walking through the Siq sandstone gorge in Petra, the facade of Al-Khazneh opens majestically amid the rose-colored cliffs of the Nabataean caravan city. Discover the UNESCO-listed mansaf feast and the greeting Marhaba.",
+  "identity": {
+    "capital": {
+      "value": "Amman",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Jordanian dinar",
+      "code": "JOD",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Arabic",
+        "code": "ar",
+        "sourceId": "s1"
+      }
+    ],
+    "coordinates": {
+      "lon": 36.375991,
+      "lat": 30.805025,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Petra",
+    "coordinates": [
+      35.443333,
+      30.330556
+    ],
+    "sourceUrl": "https://whc.unesco.org/document/218288#page=2",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Amman",
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah Yordania",
+      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance",
+      "sourceQuote": "Capital city of Jordan: Amman."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Arabic",
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah Yordania",
+      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance",
+      "sourceQuote": "Official language: Arabic."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Jordanian dinar (JOD)",
+      "sourceId": "s1",
+      "sourceName": "Portal Resmi Pemerintah Yordania",
+      "sourceUrl": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance",
+      "sourceQuote": "Official currency: Jordanian Dinar (JOD)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Ancient City of Petra, inscribed by UNESCO in 1985",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/326/",
+      "sourceQuote": "Petra was inscribed on the UNESCO World Heritage List in 1985."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "11.52 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/jo",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 11,520,684 total population for Jordan."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "88,794 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/jo",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 88,794 sq. km land area for Jordan."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "From the Siq to the facade of Al-Khazneh",
+      "body": "In the rose-red sandstone mountain valley of southern Jordan, Petra was once the prosperous capital of the Nabataean Kingdom and a crossroads for caravans trading frankincense, myrrh, and spices between Arabia, Egypt, and the Mediterranean Sea. Designated by UNESCO as a World Heritage Site in 1985, half of Petra's structures were built from stacked stone and the other half carved directly into the cliff walls.\n\nThe approach to Petra is as important as its main monuments: visitors walk more than a kilometer through the Siq, a natural sandstone gorge rising eighty meters high, with traces of terracotta pipes and carved niches in the rock walls. At the end of the narrow gorge's final bend, the nearly forty-meter-high facade of Al-Khazneh (the Treasury) suddenly opens into the sunlight.\n\nFurther into the valley lie a rock-cut theater, royal tombs, and the summit of the Citadel Hill in the capital, Amman, completing Jordan's historical story.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/326/",
+      "sourceQuote": "Half-built, half-carved into rose-red sandstone cliffs, the Nabataean caravan city of Petra is reached through the dramatic Siq gorge."
+    },
+    {
+      "id": "budaya",
+      "title": "Sharing the mansaf meal",
+      "body": "In Jordan, family bonds, the welcoming of honored guests, and even dispute resolution always converge around one large platter of mansaf. In 2022, UNESCO inscribed Al-Mansaf and its social significance as Intangible Cultural Heritage of Humanity, uniting urban and Bedouin communities across the country.\n\nThe key to mansaf's flavor is jameed—goat's or sheep's milk yogurt fermented and dried into solid balls, then dissolved back into a thick, savory, spice-scented sauce used to cook pieces of lamb until very tender. On a wide round platter, a sheet of thin shrak bread is spread as a base, topped with fragrant yellow rice, lamb, a scattering of toasted almonds and pine nuts, and then drenched in warm jameed sauce.\n\nTraditionally, guests stand or sit around the platter and eat mansaf together with their right hand as a symbol of Jordanian generosity.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
+      "sourceUrl": "https://ich.unesco.org/en/RL/al-mansaf-in-jordan-a-festive-banquet-and-its-cultural-meanings-01849",
+      "sourceQuote": "Al-Mansaf is Jordan's iconic festive dish of lamb cooked in fermented dried yogurt sauce (jameed), served over shrak flatbread and rice on a large communal platter."
+    },
+    {
+      "id": "frasa",
+      "title": "Start a conversation with marhaba",
+      "body": "Jordanian hospitality is felt immediately upon first stepping into the streets of central Amman or through the gate of Wadi Musa toward Petra. The official Jordan Tourism Board guide lists “Marhaba” (مرحبا) as the most familiar and versatile greeting to open a conversation before asking directions, ordering mint tea, or greeting a local guide.\n\nYou will also often be warmly welcomed by locals with “Ahlan wa sahlan!” (welcome to Jordan!). In more formal settings or when greeting elders, use “As-salāmu ʿalaykum”. After enjoying a mansaf meal or being helped with directions to the Siq route, say thank you with “Shukran” (شكرًا) or “Shukran jazīlan”.\n\nWhen seeking attention or asking the price of colored sand crafts and spices in the market, begin with “Law samaḥt” (excuse me), then continue with “Gaddēsh hāda?” (قديش هادا؟, how much is this?).",
+      "sourceId": "s4",
+      "sourceName": "Jordan Tourism Board",
+      "sourceUrl": "https://international.visitjordan.com/page/16/justthefacts.aspx",
+      "sourceQuote": "مرحبا (Marhaba) is a warm everyday Arabic greeting used throughout Jordan.",
+      "phrase": {
+        "script": "مرحبا",
+        "reading": "Marhaba",
+        "meaning": "Hello",
+        "useWhen": "Opening a friendly conversation in Petra, Amman, or a local Jordanian market.",
+        "lang": "ar",
+        "readingLang": "ar-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/JOR/al-khazneh.webp",
+      "alt": "Detail of the Al-Khazneh facade on the sandstone cliff in Petra",
+      "caption": "Al-Khazneh, Petra",
+      "author": "© Vyacheslav Argenberg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Resized and converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/JOR/siq-petra.webp",
+      "alt": "Sandstone layers on the wall of the Siq gorge in Petra",
+      "caption": "Sandstone wall of the Siq, Petra",
+      "author": "Boris Debic",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Siq_in_Petra.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Resized and converted to WebP",
+      "chapter": "tempat",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/JOR/mansaf-amman.webp",
+      "alt": "Traditional Jordanian mansaf dish with rice, lamb, and jameed sauce",
+      "caption": "Traditional Jordanian mansaf dish",
+      "author": "Goingtosafar",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Family_mansaf.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 1200,
+      "modification": "Resized to 1200x1200 px and converted to WebP",
+      "chapter": "budaya",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/JOR/amman-dari-citadel.webp",
+      "alt": "Amman buildings on the hills, seen from the Citadel",
+      "caption": "View of Amman from the Citadel, 2005",
+      "author": "David Bjorgen",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amman.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "SAU",
+      "sourceId": "sun"
+    },
+    {
+      "id": "SYR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "PSE",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Official Portal of the Government of Jordan — Jordan at a Glance",
+      "url": "https://jordan.gov.jo/EN/Pages/Jordan_at_a_Glance",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Petra",
+      "url": "https://whc.unesco.org/en/list/326/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Al-Mansaf in Jordan",
+      "url": "https://ich.unesco.org/en/RL/al-mansaf-in-jordan-a-festive-banquet-and-its-cultural-meanings-01849",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Jordan Tourism Board — Just the Facts",
+      "url": "https://international.visitjordan.com/page/16/justthefacts.aspx",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Jordanian Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Jordanian_Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNdata Country Profile — Jordan",
+      "url": "https://data.un.org/legacy/en/iso/jo.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/jo",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "AFG",
+  "summary": "Fields, sandstone cliffs, and the Hindu Kush mountains frame the Bamiyan Valley. Archival photos of cave murals and greetings in Dari open the history of the route linking South and Central Asia.",
+  "identity": {
+    "capital": {
+      "value": "Kabul",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Afghani",
+      "code": "AFN",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Dari & Pashto",
+        "code": "prs",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 66.496586,
+      "lat": 34.164262,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Bamiyan Cliffs",
+    "coordinates": [
+      67.8252472,
+      34.8469417
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/208/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Kabul",
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43",
+      "sourceQuote": "Afghanistan capital city: Kabul."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official languages",
+      "value": "Dari and Pashto",
+      "sourceId": "s4",
+      "sourceName": "Indiana University CeLCAR",
+      "sourceUrl": "https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf#page=9",
+      "sourceQuote": "Dari is one of the two official languages of Afghanistan alongside Pashto."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Afghani (AFN)",
+      "sourceId": "s1",
+      "sourceName": "UN World Statistics Pocketbook 2025",
+      "sourceUrl": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43",
+      "sourceQuote": "Currency: Afghani (AFN)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Cultural Landscape and Archaeological Remains of the Bamiyan Valley, UNESCO 2003",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/208",
+      "sourceQuote": "Cultural Landscape and Archaeological Remains of the Bamiyan Valley inscribed in 2003."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "43.84 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/af",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 43,844,111 total population for Afghanistan."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "652,230 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/af",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 652,230 sq. km land area for Afghanistan."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Niches in the Bamiyan cliffs",
+      "body": "The Bamiyan Valley lies on the high plateau of the Hindu Kush mountains at an elevation of about 2,500 meters in central Afghanistan. From the first through the thirteenth centuries, this fertile valley, split by a river and green fields, was an important stopover for traders and pilgrims on the southern branch of the Silk Road connecting India, Central Asia, and Persia.\n\nOn the sandstone cliff wall on the northern side of the valley, two giant niches that once housed Buddha statues 38 and 55 meters tall are still clearly visible even though the main statues were destroyed in 2001. Around these large niches stretch hundreds of carved caves that were formerly used as monastic quarters, places of retreat, and places of worship for communities of monks.\n\nThe cultural landscape designated by UNESCO as a World Heritage Site since 2003 includes not only the cliff niches but also the ruins of the Shahr-e Gholghola and Shahr-e Zohak fortresses on hilltops in the valley.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/208",
+      "sourceQuote": "The Bamiyan Valley represents artistic and religious developments from the 1st to the 13th centuries along the Silk Roads."
+    },
+    {
+      "id": "budaya",
+      "title": "Colors on the cave walls",
+      "body": "Many caves on the slopes of the Bamiyan cliffs are decorated with religious wall paintings that show a rare blend of Gandharan art from northern India, Persian Sasanian style, and Central Asian aesthetic elements. Archival photos from 1975 still record details of faces, robes, and bright colors on the vaulted ceilings above the eastern niche before the 2001 destruction.\n\nJoint conservation research by UNESCO and Japanese cultural heritage research institutes brought historic findings about Bamiyan painting techniques. Laboratory analysis of pigment samples from seventh-century caves showed the use of vegetable drying oils such as walnut oil and poppy seed oil—making them one of the oldest known pieces of evidence of oil painting in the world.\n\nBeyond the richness of mineral pigments such as blue lapis lazuli from Badakhshan, archival documentation and conservation of stone fragments continue in order to preserve the memory of Afghanistan's ancient art history for generations of students worldwide.",
+      "sourceId": "s3",
+      "sourceName": "The Future of the Bamiyan Buddha Statues, UNESCO",
+      "sourceUrl": "https://whc.unesco.org/document/222817#page=69",
+      "sourceQuote": "Conservation research by UNESCO and Japanese specialists identified drying oils in mid-7th century Bamiyan cave murals."
+    },
+    {
+      "id": "frasa",
+      "title": "Saying thank you in Dari",
+      "body": "Dari—a variety of Persian widely spoken in Afghanistan—has a very warm speech etiquette that values human hospitality. A Dari phrasebook published by Indiana University lists the word “Tashakor” (تشکر) as a short, polite expression of thanks that is easy for new learners to remember.\n\nYou can say “Tashakor” right after someone explains an archival photo of the Bamiyan cliffs, pours warm green tea, or points out the location of a building on a map. If you want to emphasize deeper gratitude, add “Besyar tashakor” (بسیار تشکر), which means thank you very much.\n\nTo open a conversation before asking a question, use the greeting “Salam alaykum” (سلام علیکم) or the familiar greeting “Salam” (سلام), then insert “Bebakhshen” (ببخشین, excuse me or sorry) when you want to interrupt. Showing politeness through a few words of Dari always opens a bridge to friendly conversation.",
+      "sourceId": "s4",
+      "sourceName": "Dari Phrasebook for Refugee Assistance, Indiana University",
+      "sourceUrl": "https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf#page=9",
+      "sourceQuote": "تشکر (Tashakor) means Thank you in Dari.",
+      "phrase": {
+        "script": "تشکر",
+        "reading": "Tashakor",
+        "meaning": "Thank you",
+        "useWhen": "Saying thank you after being helped or having an archival photo explained.",
+        "lang": "prs",
+        "readingLang": "prs-Latn",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/AFG/afg-valley.webp",
+      "author": "Wendy Tanner",
+      "license": "CC BY 2.0",
+      "caption": "The Bamiyan Valley from the Buddha niche, archival photo 1974",
+      "alt": "Fields, rows of trees, and settlements in the Bamiyan Valley with snow-capped mountains in the distance",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 649,
+      "modification": "Derivative file converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/AFG/afg-niche.webp",
+      "author": "JialiangGao (peace-on-earth.org)",
+      "license": "CC BY-SA 4.0",
+      "caption": "Western Buddha niche, Bamiyan, 2025",
+      "alt": "Scaffolding fills the tall niche carved into the rock cliff",
+      "chapter": "tempat",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Western_Buddha_Niche_Bamyan.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 900,
+      "modification": "Derivative file resized and converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/AFG/afg-mural.webp",
+      "author": "Françoise Foliot",
+      "license": "CC BY-SA 4.0",
+      "caption": "Mural above the eastern Buddha statue, archival photo 1975",
+      "alt": "Colored painting on the arch of the niche above the carved folds of the Buddha statue's robe",
+      "chapter": "budaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mural_of_the_Sun_God_riding_his_golden_chariot,_over_the_head_of_the_smaller_38_meter_Eastern_Buddha.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 691,
+      "modification": "Derivative file converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "src": "/landing/profile/photos/AFG/afg-fort.webp",
+      "author": "EFarid",
+      "license": "CC BY-SA 4.0",
+      "caption": "Ruins of Shahr-e Gholghola fortress, Bamiyan",
+      "alt": "Remains of a tower and fortress walls on a slope overlooking farmland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:14-_Gholghola_Wall.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1200,
+      "height": 800,
+      "modification": "Derivative file resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "PAK",
+      "sourceId": "sun"
+    },
+    {
+      "id": "IRN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "UZB",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UN World Statistics Pocketbook 2025 — Afghanistan",
+      "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf#page=43",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Cultural Landscape of the Bamiyan Valley",
+      "url": "https://whc.unesco.org/en/list/208",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO — The Future of the Bamiyan Buddha Statues",
+      "url": "https://whc.unesco.org/document/222817#page=69",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Indiana University CeLCAR — Dari Phrasebook",
+      "url": "https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf#page=9",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "UNdata Country Profile — Afghanistan",
+      "url": "https://data.un.org/legacy/en/iso/af.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Wikivoyage — Dari Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Dari_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/af",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 2,
+  "id": "BRN",
+  "summary": "Follow the wooden walkways of Kampong Ayer over the Brunei River, then stop at the cultural gallery to see residents' crafts. Along the way, learn Malay greetings such as Selamat pagi and Terima kasih to accompany your conversations.",
+  "identity": {
+    "capital": {
+      "value": "Bandar Seri Begawan",
+      "sourceId": "s5"
+    },
+    "currency": {
+      "name": "Brunei dollar",
+      "code": "BND",
+      "sourceId": "s6"
+    },
+    "languages": [
+      {
+        "name": "Malay language",
+        "code": "ms",
+        "sourceId": "s5"
+      }
+    ],
+    "coordinates": {
+      "lon": 114.551943,
+      "lat": 4.448298,
+      "sourceId": "s9"
+    }
+  },
+  "location": {
+    "name": "Kampong Ayer Cultural and Tourism Gallery",
+    "coordinates": [
+      114.9445023,
+      4.8841431
+    ],
+    "sourceUrl": "https://www.bruneitourism.com/places/kampong-ayer-cultural-and-tourism-gallery/",
+    "sourceName": "Brunei Tourism, peta galeri"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Bandar Seri Begawan",
+      "sourceId": "s5",
+      "sourceName": "Information Department, Prime Minister's Office — Brunei Darussalam In Seconds",
+      "sourceQuote": "The capital of Brunei Darussalam is Bandar Seri Begawan (100.36 km2); located in the Brunei-Muara District.",
+      "sourceUrl": "https://www.information.gov.bn/wp-content/uploads/2026/04/Brunei_In_Seconds_2018.pdf"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Brunei dollar (BND)",
+      "sourceId": "s6",
+      "sourceName": "Brunei Darussalam Central Bank — Currency Security Features",
+      "sourceQuote": "In accordance to the Currency Order, 2004, the unit of currency of Brunei Darussalam is Brunei Dollar and abbreviated form is B$ or BND.",
+      "sourceUrl": "https://www.bdcb.gov.bn/currency/security-features"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Malay",
+      "sourceId": "s5",
+      "sourceName": "Information Department, Prime Minister's Office — Brunei Darussalam In Seconds",
+      "sourceQuote": "The official language of Brunei Darussalam is Bahasa Melayu (Malay), though English is widely spoken.",
+      "sourceUrl": "https://www.information.gov.bn/wp-content/uploads/2026/04/Brunei_In_Seconds_2018.pdf"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "5,765 km²",
+      "sourceId": "s5",
+      "sourceName": "Information Department, Prime Minister's Office — Brunei Darussalam In Seconds",
+      "sourceQuote": "Total land area is 5,765 square kilometres (km2) and a coastline of 161 kilometres.",
+      "sourceUrl": "https://www.information.gov.bn/wp-content/uploads/2026/04/Brunei_In_Seconds_2018.pdf"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "458,600 people (2025)",
+      "sourceId": "s7",
+      "sourceName": "Department of Economic Planning and Statistics (DEPS) — Population",
+      "sourceQuote": "Population estimates of Brunei Darussalam for 2025 was 458,600 persons, comprising 244,800 males (53.4 per cent) and 213,800 females (46.6 per cent).",
+      "sourceUrl": "https://www.deps.gov.bn/population-social-statistics/"
+    },
+    {
+      "key": "hari-kemerdekaan",
+      "label": "Independence day",
+      "value": "1 January 1984",
+      "sourceId": "s5",
+      "sourceName": "Information Department, Prime Minister's Office — Brunei Darussalam In Seconds",
+      "sourceQuote": "While Brunei gained Independence on 1st January 1984, the national day is annually celebrated on the 23rd of February.",
+      "sourceUrl": "https://www.information.gov.bn/wp-content/uploads/2026/04/Brunei_In_Seconds_2018.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Crossing to Kampong Ayer",
+      "body": "Kampong Ayer is one of the largest water settlements in Southeast Asia. Brunei Tourism describes it as an expanse of stilt houses over the Brunei River that is home to a living and thriving community. The settlement is a tourist destination that complements a journey in Brunei.\n\nBoats are the way into the village. Visitors can start with a boat trip along the Brunei River, then walk along the wooden walkways and bridges rich in culture and history. From the boat, houses can be seen standing on stilts with wooden walkways connecting the buildings.\n\nAt the heart of Kampong Ayer stands the Kampong Ayer Cultural and Tourism Gallery. The gallery is an entry point for understanding riverside traditions, crafts, and community life over centuries. Brunei Tourism notes that Kampong Ayer is nicknamed “Venice of The East”, and the journey can end by learning why the nickname sticks.",
+      "sourceId": "s1",
+      "sourceName": "Brunei Tourism — Kampong Ayer",
+      "sourceUrl": "https://www.bruneitourism.com/places/kampong-ayer/",
+      "sourceQuote": "Kampong Ayer is one of the largest water settlements in Southeast Asia, this expanse of settlements on stilts is a must-visit for any traveler wishing to complete their tour of Brunei."
+    },
+    {
+      "id": "budaya",
+      "title": "Crafts at the riverside gallery",
+      "body": "The Kampong Ayer Cultural and Tourism Gallery is located at the heart of Kampong Ayer, Brunei's iconic water village. The gallery opened in 2009 and is a window into centuries-old riverside traditions, handicrafts, and community lifestyle.\n\nInside the gallery, visitors find artifacts, photographs, and exhibits outlining the history of this floating settlement and its distinctive culture. The exhibits show how residents' lives are shaped by the river, wooden walkways, and family ties over the water. The gallery is part of efforts to introduce the water village heritage to tourists coming to Bandar Seri Begawan.\n\nThe gallery also displays residents' handicrafts passed down from generation to generation. After exploring the exhibition rooms, visitors can continue along Kampong Ayer's wooden paths to see the settlement that is still inhabited. In this way, the gallery serves as a starting point for reading the life of the water village, not merely a stopover.",
+      "sourceId": "s2",
+      "sourceName": "Brunei Tourism — Kampong Ayer Cultural and Tourism Gallery",
+      "sourceUrl": "https://www.bruneitourism.com/places/kampong-ayer-cultural-and-tourism-gallery/",
+      "sourceQuote": "Established in 2009, the gallery showcases artifacts, photographs, and displays detailing the history of this floating village and its unique culture."
+    },
+    {
+      "id": "frasa",
+      "title": "Saying thank you after crossing",
+      "body": "Malay is the official language of Brunei Darussalam, although English is widely used. Brunei Tourism's Mini Guide pairs greetings as “Good morning Selamat pagi”, “Good afternoon Selamat petang”, and “Goodnight Selamat malam”. For thanks, it lists “Thank you Terima kasih” and “You’re welcome Sama-sama”.\n\nWhen you need to get attention, the same guide includes “Excuse me Maafkan saya”. For asking directions, there are “Turn right Belok ke kanan”, “Turn left Belok ke kiri”, and “Go straight Jalan terus”. The phrase “I want to go to ... Saya mahu pergi ke...” helps state a destination to a water taxi driver.\n\nAt a market or shop, “How much? Berapa?” is used to ask the price, while “Where is the toilet? Di mana tandas?” is useful when looking for a public toilet. Basic numbers are also available: “Satu, Dua, Tiga”. In Brunei, greet the seller or driver with Selamat pagi, continue with your question, then close with Terima kasih.",
+      "sourceId": "s4",
+      "sourceName": "Brunei Tourism — Mini Guide to Brunei Darussalam",
+      "sourceUrl": "https://www.bruneitourism.com/wp-content/uploads/2025/03/Mini-Guide-Brochure_English.pdf",
+      "sourceQuote": "Thank you Terima kasih",
+      "phrase": {
+        "script": "Selamat pagi",
+        "reading": "Selamat pagi",
+        "meaning": "Morning greeting",
+        "useWhen": "Greeting a water taxi driver or seller in the morning.",
+        "lang": "ms",
+        "readingLang": "ms-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/BRN/kampong-ayer.webp",
+      "alt": "Kampong Ayer stilt houses with a golden dome in the distance",
+      "caption": "Kampong Ayer, Bandar Seri Begawan",
+      "author": "Bernard Spragg. NZ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bandar_Seri_Begawan_water_village_%288112159906%29.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 576,
+      "modification": "Source version resized and converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/BRN/teksi-air.webp",
+      "alt": "Three roofed boats on the river with Kampong Ayer buildings across the way",
+      "caption": "Water taxi on the Brunei River",
+      "author": "Yu Chu Chin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kampong_Ayer%2C_Brunei_in_January_2026_%28DSCF1416%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Source version resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/BRN/perajin.webp",
+      "alt": "A craftsperson sits in front of a wooden loom with purple thread",
+      "caption": "Craftsperson at the Kampong Ayer Gallery, 2009",
+      "author": "e_chaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Handicraft_making_at_the_Kampong_Ayer_Cultural_and_Tourism_Gallery.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Source version resized and converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/BRN/tamu-kianggeh.webp",
+      "alt": "Rows of produce and vegetables are sold at tables in Tamu Kianggeh market",
+      "caption": "Tamu Kianggeh Market, Bandar Seri Begawan",
+      "author": "Bernard Spragg. NZ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Local_produce._Tamu_Kianggeh_Brunei._(11194506414).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 611,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), reduced to 960 px width, converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "MYS",
+      "sourceId": "s10"
+    },
+    {
+      "id": "IDN",
+      "sourceId": "s10"
+    },
+    {
+      "id": "SGP",
+      "sourceId": "s10"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s10",
+    "sourceName": "Nations Online Project — Brunei",
+    "sourceQuote": "a small oil-rich sultanate along the northern coast of the island of Borneo, bordering the South China Sea and Malaysia"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "Brunei Tourism — Kampong Ayer",
+      "url": "https://www.bruneitourism.com/places/kampong-ayer/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "Brunei Tourism — Kampong Ayer Cultural and Tourism Gallery",
+      "url": "https://www.bruneitourism.com/places/kampong-ayer-cultural-and-tourism-gallery/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "Tourism Development Department Brunei — Kampong Ayer Cultural and Tourism Gallery",
+      "url": "https://www.tourism.gov.bn/v2-11-kactg/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Brunei Tourism — Mini Guide to Brunei Darussalam",
+      "url": "https://www.bruneitourism.com/wp-content/uploads/2025/03/Mini-Guide-Brochure_English.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Information Department, Prime Minister's Office — Brunei Darussalam In Seconds",
+      "url": "https://www.information.gov.bn/wp-content/uploads/2026/04/Brunei_In_Seconds_2018.pdf",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "Brunei Darussalam Central Bank — Currency Security Features",
+      "url": "https://www.bdcb.gov.bn/currency/security-features",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s7",
+      "name": "Department of Economic Planning and Statistics (DEPS) — Population",
+      "url": "https://www.deps.gov.bn/population-social-statistics/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s8",
+      "name": "Brunei Tourism — Useful Tips & Advice",
+      "url": "https://www.bruneitourism.com/useful-tips/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s9",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s10",
+      "name": "Nations Online Project — Brunei",
+      "url": "https://www.nationsonline.org/oneworld/brunei.htm",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

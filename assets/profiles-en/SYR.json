@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "id": "SYR",
+  "summary": "The arched porticoes of the Umayyad Mosque, Azm Palace, and the alleyways of Souk al-Hamidiyah encapsulate the history of Old Damascus. Discover Damascus's traditional glassblowing art and Syrian Arabic greetings.",
+  "identity": {
+    "capital": {
+      "value": "Damaskus",
+      "sourceId": "s1"
+    },
+    "currency": {
+      "name": "Syrian Pound",
+      "code": "SYP",
+      "sourceId": "s1"
+    },
+    "languages": [
+      {
+        "name": "Arabic",
+        "code": "ar-SY",
+        "sourceId": "s4"
+      }
+    ],
+    "coordinates": {
+      "lon": 38.277783,
+      "lat": 35.006636,
+      "sourceId": "sun"
+    }
+  },
+  "location": {
+    "name": "Old City of Damascus",
+    "coordinates": [
+      36.3097222,
+      33.5108333
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/20/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Damascus",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/sy.html",
+      "sourceQuote": "Capital city: Damascus."
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Arabic",
+      "sourceId": "s4",
+      "sourceName": "Vancouver School Board Educator Guide",
+      "sourceUrl": "https://media.vsb.bc.ca/docs/758c406d-7f21-4a8f-b7f7-b94cc559a502_Syrian%20Refugees%20-%20A%20Guide%20for%20Educators%20%28PowerPoint%20Without%20Sound%20-%20June%2028%29_1.pdf#page=31",
+      "sourceQuote": "Arabic is the primary official language of Syria."
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Syrian Pound (SYP)",
+      "sourceId": "s1",
+      "sourceName": "UNdata Country Profile",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/sy.html",
+      "sourceQuote": "Currency: Syrian Pound (SYP)."
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Old City of Damascus, designated by UNESCO in 1979",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/20",
+      "sourceQuote": "Ancient City of Damascus was inscribed on the UNESCO World Heritage List in 1979."
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "25.73 million (2025)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sy",
+      "sourceQuote": "World Bank SP.POP.TOTL (2025): 25,731,836 total population for Syrian Arab Republic."
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "183,630 sq km (2024)",
+      "sourceId": "swb",
+      "sourceName": "World Bank Open Data",
+      "sourceUrl": "https://data.worldbank.org/country/sy",
+      "sourceQuote": "World Bank AG.LND.TOTL.K2 (2024): 183,630 sq. km land area for Syrian Arab Republic."
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "Courtyard in the center of the old city",
+      "body": "Founded in the third millennium BC in the lush oasis of the Barada River, the Old City of Damascus is one of the world's oldest continuously inhabited cities and has been on UNESCO's World Heritage List since 1979. Its street network still retains traces of the Roman straight axis Via Recta connecting to the city gates, courtyard houses scented with jasmine, and the covered market of Souk al-Hamidiyah.\n\nAt the heart of this walled city stands the Umayyad Great Mosque from the early eighth century—one of the largest and most influential historic mosques in Islamic architectural art. Double-arched stone colonnades surround a vast marble courtyard, adorned with glass mosaic panels shimmering in gold and green depicting rivers and lush gardens.\n\nNot far south of the mosque, the shaded courtyard of the 18th-century Azm Palace displays the black-and-white striped ablaq stone style and fountain pools characteristic of Damascene aristocratic houses.",
+      "sourceId": "s2",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/20",
+      "sourceQuote": "Founded in the 3rd millennium BCE, the Ancient City of Damascus centers on the 8th-century Great Umayyad Mosque, Azm Palace, and historic souks."
+    },
+    {
+      "id": "budaya",
+      "title": "Shaping glass by blowing",
+      "body": "In a corner of the traditional workshops of the Bab Sharqi area in Old Damascus, the art of hand-blown glass, rooted for thousands of years in the Levant, survives through the dedication of a few artisan families. In December 2023, UNESCO inscribed the traditional glassblowing art of Syria on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding.\n\nThe process begins by recycling used glass shards melted in a brick furnace at temperatures above one thousand degrees Celsius, sometimes with mineral oxides added to produce cobalt blue, emerald green, or honey yellow. The artisan gathers a gob of molten glass at the end of a long iron pipe, blows it slowly to form a cavity, then shapes the rims of glasses, vases, and hanging lamps using metal tongs.\n\nOnce cooled, the pieces can be decorated with hand-painted motifs or fine engraving, reflecting the precious craftsmanship of Damascene artisans.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage",
+      "sourceUrl": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956",
+      "sourceQuote": "Traditional Syrian glassblowing melts recycled glass shards in brick kilns and shapes vessels by blowing air through hollow iron pipes."
+    },
+    {
+      "id": "frasa",
+      "title": "Thanking after asking",
+      "body": "The Syrian Arabic dialect (Levantine) is known for being very melodious, warm, and easily understood throughout the Middle East thanks to the strong literary tradition and hospitality of Damascus residents. An educator's guide published by the Vancouver School Board pairs the Arabic script “Shukran” (شكراً) as the main expression of thanks that should be said right after someone shows you the alleys of Souk al-Hamidiyah or explains the motifs of hand-blown glass.\n\nTo open a friendly everyday chat in the market or shop, say “Marhaba” (مرحبا, hello) or “Ṣabāḥ el-kheyr” (good morning). A host or merchant in Damascus usually replies warmly with “Ahlan wa sahlan” (welcome) or “Afwan” (you're welcome).\n\nWhen seeking attention before asking for directions or the price of Damascene brocade fabric and decorative glass in the souk, start with “Law samaḥt” (excuse me) then continue with “Addēsh hād?” (قديش هاد؟, how much is this?).",
+      "sourceId": "s4",
+      "sourceName": "Vancouver School Board Educator Guide",
+      "sourceUrl": "https://media.vsb.bc.ca/docs/758c406d-7f21-4a8f-b7f7-b94cc559a502_Syrian%20Refugees%20-%20A%20Guide%20for%20Educators%20%28PowerPoint%20Without%20Sound%20-%20June%2028%29_1.pdf#page=31",
+      "sourceQuote": "شكراً (Shukran) means Thank you in Syrian Arabic.",
+      "phrase": {
+        "script": "شكراً",
+        "reading": "Shukran",
+        "meaning": "Thank you",
+        "useWhen": "Giving thanks after a craft motif is explained or directions are shown.",
+        "lang": "ar-SY",
+        "readingLang": "ar-Latn-SY",
+        "register": "sopan",
+        "category": "terima-kasih",
+        "sourceId": "s4"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "alt": "Tiered arches and columns surround a vast stone-paved courtyard",
+      "caption": "Courtyard of the Umayyad Mosque, Damascus",
+      "author": "© Vyacheslav Argenberg / www.vascoplanet.com",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Umayyad_Mosque,_Courtyard,_Damascus,_Syria.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "src": "/landing/profile/photos/SYR/umayyad.webp",
+      "width": 960,
+      "height": 720,
+      "modification": "960 px wide, converted to WebP",
+      "role": "lead"
+    },
+    {
+      "alt": "Arched porticoes and flowering plants in a stone-patterned courtyard",
+      "caption": "Courtyard of Azm Palace, Old City of Damascus",
+      "author": "Bassel Khabbaz",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Azm_Palace_-_Damascus,_Syria.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapter": "tempat",
+      "src": "/landing/profile/photos/SYR/azem.webp",
+      "width": 1200,
+      "height": 1200,
+      "modification": "810 px wide, converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "alt": "An artisan blows through a metal pipe with glowing glass at its end",
+      "caption": "Artisan blowing glass in Damascus",
+      "author": "Tmnadili",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Damascene_glass_blower_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "chapter": "budaya",
+      "src": "/landing/profile/photos/SYR/glassblower.webp",
+      "width": 1200,
+      "height": 900,
+      "modification": "900 px wide, converted to WebP",
+      "role": "chapter"
+    },
+    {
+      "alt": "Iron-roofed alley bustling with merchants in Souq Al-Hamidiyah, Damascus",
+      "caption": "Alley in Souq Al-Hamidiyah, Damascus",
+      "author": "Bernard Gagnon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Hamidiyah_Souq_02.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "chapter": "frasa",
+      "src": "/landing/profile/photos/SYR/syria-souk.webp",
+      "width": 1200,
+      "height": 900,
+      "modification": "Resized to 1200x900 px and converted to WebP",
+      "role": "chapter"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "JOR",
+      "sourceId": "sun"
+    },
+    {
+      "id": "LBN",
+      "sourceId": "sun"
+    },
+    {
+      "id": "TUR",
+      "sourceId": "sun"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "sun",
+    "sourceName": "United Nations Statistics Division (M49)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNdata Country Profile — Syrian Arab Republic",
+      "url": "https://data.un.org/legacy/en/iso/sy.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s2",
+      "name": "UNESCO World Heritage Centre — Ancient City of Damascus",
+      "url": "https://whc.unesco.org/en/list/20",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Traditional Syrian Glassblowing",
+      "url": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s4",
+      "name": "Vancouver School Board — Guide for Educators (Syrian Arabic Phrases)",
+      "url": "https://media.vsb.bc.ca/docs/758c406d-7f21-4a8f-b7f7-b94cc559a502_Syrian%20Refugees%20-%20A%20Guide%20for%20Educators%20%28PowerPoint%20Without%20Sound%20-%20June%2028%29_1.pdf#page=31",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s5",
+      "name": "Wikivoyage — Syrian Arabic Phrasebook",
+      "url": "https://en.wikivoyage.org/wiki/Syrian_Arabic_phrasebook",
+      "kind": "reference",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "s6",
+      "name": "UNESCO Observatory of Syrian Cultural Heritage",
+      "url": "https://en.unesco.org/syrian-observatory/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "swb",
+      "name": "World Bank Open Data",
+      "url": "https://data.worldbank.org/country/sy",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    },
+    {
+      "id": "sun",
+      "name": "United Nations Statistics Division (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-25"
+    }
+  ]
+}

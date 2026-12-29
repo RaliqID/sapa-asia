@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 2,
+  "id": "CHN",
+  "summary": "Trace Beijing’s historic axis from the gate of the Forbidden City to the halls of the Temple of Heaven, then learn the gestures and face makeup of Beijing opera. At Wangfujing Market, learn Mandarin greetings such as nǐ hǎo to start a conversation with vendors.",
+  "identity": {
+    "capital": {
+      "value": "Beijing",
+      "sourceId": "s4"
+    },
+    "currency": {
+      "name": "Renminbi (yuan)",
+      "code": "CNY",
+      "sourceId": "s4"
+    },
+    "languages": [
+      {
+        "name": "Mandarin Chinese (Putonghua)",
+        "code": "zh",
+        "sourceId": "s7"
+      }
+    ],
+    "coordinates": {
+      "lon": 106.337289,
+      "lat": 32.498178,
+      "sourceId": "s6"
+    }
+  },
+  "location": {
+    "name": "Imperial Palaces of the Ming and Qing Dynasties in Beijing",
+    "coordinates": [
+      116.39715,
+      39.9171167
+    ],
+    "sourceUrl": "https://whc.unesco.org/en/list/439/maps/",
+    "sourceName": "UNESCO World Heritage Centre"
+  },
+  "facts": [
+    {
+      "key": "ibu-kota",
+      "label": "Capital",
+      "value": "Beijing",
+      "sourceId": "s4",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Capital city Beijing Capital city pop. (000, 2025) 20 035.5",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html"
+    },
+    {
+      "key": "mata-uang",
+      "label": "Currency",
+      "value": "Renminbi (yuan), code CNY",
+      "sourceId": "s4",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "National currency Yuan Renminbi (CNY)",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html"
+    },
+    {
+      "key": "populasi",
+      "label": "Population",
+      "value": "1,416,096 thousand (2025)",
+      "sourceId": "s4",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "Region Eastern Asia Population (000, 2025) 1 416 096",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html"
+    },
+    {
+      "key": "luas",
+      "label": "Area",
+      "value": "9,600,000 sq km (2023)",
+      "sourceId": "s4",
+      "sourceName": "United Nations Data",
+      "sourceQuote": "UN membership date 24 October 1945 Surface area (km2) 9 600 000",
+      "sourceUrl": "https://data.un.org/legacy/en/iso/cn.html"
+    },
+    {
+      "key": "bahasa",
+      "label": "Official language",
+      "value": "Putonghua (Standard Chinese), based on the Beijing dialect",
+      "sourceId": "s7",
+      "sourceName": "Kedutaan Besar Republik Rakyat Tiongkok di Nigeria",
+      "sourceQuote": "Languages: Standard Chinese or Putonghua, based on the Beijing dialect",
+      "sourceUrl": "https://ng.china-embassy.gov.cn/eng/jrzg/ff/"
+    },
+    {
+      "key": "warisan-dunia",
+      "label": "World Heritage",
+      "value": "Imperial Palaces of the Ming and Qing Dynasties, inscribed 1987",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceQuote": "The Imperial Palace of the Ming and Qing Dynasties in Beijing known as the Forbidden City was constructed between 1406 and 1420 by the Ming emperor Zhu Di",
+      "sourceUrl": "https://whc.unesco.org/en/list/439/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempat",
+      "title": "The Forbidden City from gate to hill",
+      "body": "The Imperial Palaces of the Ming and Qing Dynasties in Beijing are known as the Forbidden City. According to UNESCO records, the complex was built between 1406 and 1420 during the reign of Emperor Yongle of the Ming Dynasty, who moved the seat of government north from Nanjing. For nearly five centuries, the palace served as the residence and seat of government for twenty-four emperors.\n\nIn front of the complex stands the Gate of Supreme Harmony. Behind it lies the outer courtyard, which The Palace Museum calls the Outer Court, with three main halls: the Hall of Supreme Harmony (Taihe dian), the Hall of Central Harmony (Zhonghe dian), and the Hall of Preserving Harmony (Baohe dian). These buildings were the center of state ceremonies during the imperial era.\n\nThe Forbidden City is surrounded by a ten-meter-high wall and a 52-meter-wide moat. It covers 1,120,000 square meters, stretching 961 meters from north to south and 753 meters from east to west. UNESCO records that the site was inscribed on the World Heritage List in 1987. From Jingshan Hill to the north, the rows of roofs across the complex appear to stretch along the city’s axis.",
+      "sourceId": "s1",
+      "sourceName": "UNESCO World Heritage Centre",
+      "sourceUrl": "https://whc.unesco.org/en/list/439/",
+      "sourceQuote": "The Imperial Palace of the Ming and Qing Dynasties in Beijing known as the Forbidden City was constructed between 1406 and 1420 by the Ming emperor Zhu Di"
+    },
+    {
+      "id": "budaya",
+      "title": "Gestures and makeup in Beijing opera",
+      "body": "Beijing opera is a performing art that combines singing, recitation, acting, and martial arts. UNESCO inscribed Beijing opera on the Representative List of the Intangible Cultural Heritage of Humanity in 2010. Its performances are centered in Beijing, Tianjin, and Shanghai, with singing and recitation based on the Beijing dialect.\n\nThe stage is built on strict rules. Scripts are composed according to rules of form and rhyme, then performed with standardized choreography for the hands, eyes, body, and feet. Stage props are kept to a minimum. Instead, striking costumes and exaggerated face makeup use symbols, colors, and concise patterns to depict a character’s personality and social status.\n\nMusic sets the tempo of the performance. Civil plays highlight bowed and wind instruments such as the jinghu and the dizi flute, while military plays use percussion instruments such as the bangu and daluo. This knowledge is passed down through teacher-student training: students imitate oral instructions and observe their teacher. The photo in this chapter shows two Beijing opera performers applying makeup backstage.",
+      "sourceId": "s3",
+      "sourceName": "UNESCO Intangible Cultural Heritage — Peking opera",
+      "sourceUrl": "https://ich.unesco.org/en/RL/peking-opera-00418",
+      "sourceQuote": "Peking opera is a performance art incorporating singing, reciting, acting, martial arts."
+    },
+    {
+      "id": "frasa",
+      "title": "Greeting with nǐ hǎo",
+      "body": "In Mandarin, the most basic greeting is “nǐ hǎo” (你好), meaning hello. Mandarin learning guides note that when greeting an older person, a teacher, or a customer, the greeting changes to “nín hǎo” (您好), using the more respectful form of “you.” After greeting someone, “nǐ hǎo ma?” (你好吗?) is used to ask how they are.\n\nQuestion etiquette begins with permission. “Dǎ rǎo yí xià” (打扰一下) means excuse me and is used to get attention before asking a question. When you need help, “bāng zhù” (帮助) means please help. To ask the price at a market, use “tā de jià gé shì duō shǎo?” (它的价格是多少?), meaning how much is it. The phrase is suitable for use at food markets such as Wangfujing.\n\nTo close, “xiè xiè” (谢谢) means thank you, while “duì bu qǐ” (对不起) means sorry. In the expedition exercise, these phrases are assembled into a short conversation: greeting a vendor, asking the price, and then closing with thanks. Pinyin readings are given alongside Hanzi characters so that tone pronunciation can be practiced from the start.",
+      "sourceId": "s5",
+      "sourceName": "LTL Language School — Basic Mandarin",
+      "sourceUrl": "https://ltl-school.com/basic-mandarin/",
+      "sourceQuote": "Basic Mandarin Greetings HANZI PINYIN ENGLISH",
+      "phrase": {
+        "script": "你好",
+        "reading": "nǐ hǎo",
+        "meaning": "Hello",
+        "useWhen": "Greeting a vendor or staff member when meeting for the first time.",
+        "lang": "zh-Hans",
+        "readingLang": "zh-Latn",
+        "register": "netral",
+        "category": "sapaan",
+        "sourceId": "s5"
+      }
+    }
+  ],
+  "photos": [
+    {
+      "src": "/landing/profile/photos/CHN/gerbang-harmoni.webp",
+      "alt": "Bronze lion statue on a stone base in front of a yellow-roofed gate",
+      "caption": "Bronze lion in front of the Gate of Supreme Harmony, Forbidden City",
+      "author": "xiquinhosilva",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gate_of_Supreme_Harmony_at_the_Forbidden_City.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "960 px version, converted to WebP",
+      "role": "lead"
+    },
+    {
+      "src": "/landing/profile/photos/CHN/kota-terlarang.webp",
+      "alt": "Rows of roofs of the Forbidden City seen through the trees of Jingshan Hill",
+      "caption": "The Forbidden City seen from Jingshan Hill, Beijing",
+      "author": "CNHowey",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Forbidden_City_(20240627).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 960,
+      "height": 754,
+      "modification": "960 px version, converted to WebP",
+      "role": "chapter",
+      "chapter": "tempat"
+    },
+    {
+      "src": "/landing/profile/photos/CHN/opera-beijing.webp",
+      "alt": "Two Beijing opera performers applying makeup before a performance, one brushing on makeup",
+      "caption": "Beijing opera performers applying makeup backstage, Beijing, 2009",
+      "author": "Jim van de Burgt",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009,_Beijing,_Beijing_opera,_China_-_1110436_(54582627505).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "width": 960,
+      "height": 720,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "budaya"
+    },
+    {
+      "src": "/landing/profile/photos/CHN/wangfujing.webp",
+      "alt": "Two vendors in red aprons serving customers at a food cart in Wangfujing Market",
+      "caption": "Food cart in Wangfujing Market, Beijing",
+      "author": "Nikolaj Potanin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wangfujing_Food_Market_(9466867096).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 960,
+      "height": 640,
+      "modification": "Downloaded from Wikimedia Commons (1280 px), resized to 960 px wide, converted to WebP",
+      "role": "chapter",
+      "chapter": "frasa"
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "MNG",
+      "sourceId": "s8"
+    },
+    {
+      "id": "KAZ",
+      "sourceId": "s8"
+    },
+    {
+      "id": "PRK",
+      "sourceId": "s8"
+    }
+  ],
+  "neighborsSource": {
+    "sourceId": "s8",
+    "sourceName": "United Nations Open Data Portal — Country Profile: China",
+    "sourceQuote": "National currency Yuan Renminbi (CNY)"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "name": "UNESCO World Heritage Centre — Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang",
+      "url": "https://whc.unesco.org/en/list/439/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s2",
+      "name": "The Palace Museum — About the Palace Museum",
+      "url": "https://intl.dpm.org.cn/about_us/126.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s3",
+      "name": "UNESCO Intangible Cultural Heritage — Peking opera",
+      "url": "https://ich.unesco.org/en/RL/peking-opera-00418",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s4",
+      "name": "United Nations Data — Country Profile: China",
+      "url": "https://data.un.org/legacy/en/iso/cn.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s5",
+      "name": "LTL Language School — Basic Mandarin",
+      "url": "https://ltl-school.com/basic-mandarin/",
+      "kind": "media",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s6",
+      "name": "Natural Earth — Admin 0 Countries (label coordinates)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "kind": "reference",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s7",
+      "name": "Embassy of the People's Republic of China in Nigeria — Fast Facts",
+      "url": "https://ng.china-embassy.gov.cn/eng/jrzg/ff/",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    },
+    {
+      "id": "s8",
+      "name": "United Nations Open Data Portal — Country Profile: China",
+      "url": "https://data.un.org/legacy/en/iso/cn.html",
+      "kind": "institutional",
+      "accessedAt": "2026-12-27"
+    }
+  ]
+}
