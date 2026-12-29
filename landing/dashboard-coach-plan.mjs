@@ -87,17 +87,24 @@ export function buildAdaptiveCoachPlan({ telemetry = {}, minutes = 10, countryNa
   return picked.map((step, i) => ({ ...step, minutes: alloc[i] }));
 }
 
-export function buildOfflineAiAdvice({ telemetry = {}, minutes = 10, goal = '', countryName = 'Indonesia', focusMode = 'balanced', weakestRegion = null } = {}) {
+export function buildOfflineAiAdvice({ telemetry = {}, minutes = 10, goal = '', countryName = 'Indonesia', focusMode = 'balanced', weakestRegion = null, learnerState = null } = {}) {
   const plan = buildAdaptiveCoachPlan({ telemetry, minutes, countryName, focusMode, weakestRegion });
   const focus = plan[0];
   const cleanGoal = String(goal || '').trim();
+  const latestMistake = Array.isArray(learnerState?.catatanSalah) ? learnerState.catatanSalah[0] : '';
+  const duePreview = Array.isArray(learnerState?.kartuJatuhTempo) ? learnerState.kartuJatuhTempo.slice(0, 2).join(', ') : '';
+  const latestAct = Array.isArray(learnerState?.aktivitasTerbaru) ? learnerState.aktivitasTerbaru[0] : '';
   const prefix = cleanGoal
     ? `Targetmu (“${cleanGoal}”) untuk sesi ${minutes} menit cocok dipadukan dengan progresmu saat ini`
     : `Saran lokal Nara untuk sesi ${minutes} menit (${telemetry.exploredCount || 0}/48 negara, ${telemetry.completedTopics || 0}/36 topik)`;
+  const contextBits = [];
+  if (latestMistake) contextBits.push(`Catatan perbaikan terbaru: ${latestMistake}.`);
+  else if (latestAct) contextBits.push(`Melanjutkan dari aktivitas terakhirmu (${latestAct}).`);
+  if (duePreview) contextBits.push(`Frasa jatuh tempo yang sebaiknya diulas dulu: ${duePreview}.`);
   const nextLine = focus
     ? `Prioritas utama: ${focus.title}. ${focus.detail}`
     : 'Semua target utama sudah selesai. Ulangi Dek SRS untuk menjaga hafalan.';
-  return `${prefix}: ${nextLine}`;
+  return [ `${prefix}:`, ...contextBits, nextLine ].join(' ');
 }
 
 export function formatTimer(sec) {

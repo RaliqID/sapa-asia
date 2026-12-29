@@ -953,3 +953,169 @@ test('V5: static audio manifest resolves exact/base/dual keys cleanly and every 
   }
   assert.ok(coveredGreetings >= 40, `Expected >=40/48 greetings covered in manifest, got ${coveredGreetings}`);
 });
+
+test('A2: deep-link negara works for all 48 countries in Quest/Expedition/Coach and Quest cards use Etika Khas badge', async () => {
+  const { JOURNEY_VIEWS, readWorkspaceRoute } = await import('../dashboard-shell-helpers.mjs');
+  const { renderLobbyView } = await import('../quest-views.mjs');
+
+  assert.equal(JOURNEY_VIEWS.has('quest'), true);
+  assert.equal(JOURNEY_VIEWS.has('expedition'), true);
+  assert.equal(JOURNEY_VIEWS.has('coach'), true);
+
+  const prevWindow = globalThis.window;
+  const viewPanels = { atlas: {}, desk: {}, quest: {}, expedition: {}, coach: {}, calendar: {}, basics: {}, discover: {} };
+  try {
+    globalThis.window = { location: { search: '?tab=quest&negara=SAU' } };
+    const rQuest = readWorkspaceRoute(viewPanels, 'atlas');
+    assert.equal(rQuest.view, 'quest');
+    assert.equal(rQuest.mapId, 'SAU');
+
+    globalThis.window = { location: { search: '?tab=expedition&negara=UZB' } };
+    const rDesk = readWorkspaceRoute(viewPanels, 'atlas');
+    assert.equal(rDesk.view, 'expedition');
+    assert.equal(rDesk.mapId, 'UZB');
+
+    globalThis.window = { location: { search: '?tab=coach&negara=THA' } };
+    const rCoach = readWorkspaceRoute(viewPanels, 'atlas');
+    assert.equal(rCoach.view, 'coach');
+    assert.equal(rCoach.mapId, 'THA');
+  } finally {
+    globalThis.window = prevWindow;
+  }
+
+  const pool = [
+    { id: 'IDN', name: 'Indonesia', region: 'Asia Tenggara', lon: 106.8, lat: -6.2 },
+    { id: 'SAU', name: 'Arab Saudi', region: 'Asia Barat', lon: 46.7, lat: 24.7 },
+    { id: 'JPN', name: 'Jepang', region: 'Asia Timur', lon: 139.7, lat: 35.7 },
+  ];
+  const html = renderLobbyView({
+    state: { lobbyRegion: 'Semua', lobbyQuery: '' },
+    pool,
+    store: { stars: {}, conquered: [], lastCountryId: 'IDN', today: '2026-12-29', dailyChallenge: {}, rankedMode: false },
+    todayDone: 0,
+    atlasSelectedId: 'SAU',
+  });
+  assert.match(html, /qt-resume-iso">SAU<\/span>/, 'Quest lobby resume card must honor active deep-link country SAU');
+  assert.match(html, /qt-badge-flagship[^>]*>Etika Khas<\/span>/, 'Quest bespoke etiquette badge must read Etika Khas');
+  assert.doesNotMatch(html, /qt-badge-flagship">Mini-game<\/span>/, 'Quest cards must not confuse users with Mini-game label');
+});
+
+test('B2: Quest live chronometer speed pace, bestTimes persistence, bespoke etiquette photos, and per-round Boss photos', async () => {
+  const { existsSync } = await import('node:fs');
+  const { computeSpeedPace, formatClockSec } = await import('../quest-challenge.mjs');
+  const { BESPOKE_ETIQUETTE, readQuestStore, writeQuestStore } = await import('../quest-data.mjs');
+  const { buildStopPlayState } = await import('../quest-stop-builder.mjs');
+  const { renderPlayView } = await import('../quest-play-views.mjs');
+
+  assert.equal(formatClockSec(0), '00:00');
+  assert.equal(formatClockSec(18), '00:18');
+  assert.equal(formatClockSec(125), '02:05');
+
+  const fast = computeSpeedPace(19);
+  assert.equal(fast.id, 'kilat');
+  assert.equal(fast.bonusXp, 10);
+  const mid = computeSpeedPace(38);
+  assert.equal(mid.id, 'sigap');
+  assert.equal(mid.bonusXp, 5);
+  const slow = computeSpeedPace(64);
+  assert.equal(slow.id, 'teliti');
+  assert.equal(slow.bonusXp, 0);
+  assert.equal(computeSpeedPace(70, { isBoss: true }).id, 'kilat');
+
+  // Every bespoke etiquette photo must exist on disk and THA must use dedicated wai-greeting.webp
+  assert.equal(BESPOKE_ETIQUETTE.THA.photo, '/landing/profile/photos/THA/wai-greeting.webp');
+  assert.equal(BESPOKE_ETIQUETTE.SAU.photo, '/landing/profile/photos/SAU/jeddah-naseef.webp');
+  for (const [cid, entry] of Object.entries(BESPOKE_ETIQUETTE)) {
+    const rel = entry.photo.replace(/^\/landing\//, '');
+    assert.equal(existsSync(new URL(`../${rel}`, import.meta.url)), true, `Missing bespoke photo for ${cid}: ${entry.photo}`);
+  }
+
+  // bestTimes persistence
+  const prevStorage = globalThis.localStorage;
+  globalThis.localStorage = createMemoryStorage();
+  try {
+    const store = readQuestStore('u-b2');
+    store.bestTimes = { JPN: { 0: 14, 1: 22 } };
+    writeQuestStore('u-b2', store);
+    const reloaded = readQuestStore('u-b2');
+    assert.deepEqual(reloaded.bestTimes, { JPN: { 0: 14, 1: 22 } });
+  } finally {
+    globalThis.localStorage = prevStorage;
+  }
+
+  // Boss rounds carry chapter-matched photos & chronometer renders on normal play
+  const caches = {
+    cardDataCache: new Map([['IDN', { photo: { src: '/landing/profile/photos/IDN/borobudur.webp', caption: 'Candi Borobudur' }, photos: [] }]]),
+    basicsDataCache: new Map([['IDN', {
+      subjects: [
+        { id: 'tempat', title: 'Mendaki teras Borobudur', photo: { src: '/landing/profile/photos/IDN/borobudur.webp', caption: 'Candi Borobudur' } },
+        { id: 'budaya', title: 'Membatik tulis Yogyakarta', photo: { src: '/landing/profile/photos/IDN/batik-tulis.webp', caption: 'Batik Tulis' } },
+        { id: 'frasa', title: 'Menyapa di Malioboro', photo: { src: '/landing/profile/photos/IDN/malioboro.webp', caption: 'Jalan Malioboro' } },
+        { id: 'geografi', facts: [{ label: 'Mata uang', value: 'Rupiah Indonesia (IDR)' }] },
+      ],
+    }]]),
+  };
+  const pool = [
+    { id: 'IDN', name: 'Indonesia', region: 'Asia Tenggara', lon: 106.8, lat: -6.2 },
+    { id: 'JPN', name: 'Jepang', region: 'Asia Timur', lon: 139.7, lat: 35.7 },
+    { id: 'SAU', name: 'Arab Saudi', region: 'Asia Barat', lon: 46.7, lat: 24.7 },
+  ];
+  const boss = buildStopPlayState({ stopIdx: 9, country: pool[0], pool, basics: caches.basicsDataCache.get('IDN'), caches });
+  assert.equal(boss.questions[0].photo, '/landing/profile/photos/IDN/malioboro.webp');
+  assert.equal(boss.questions[1].photo, '/landing/profile/photos/IDN/batik-tulis.webp');
+  assert.equal(boss.questions[2].photo, '/landing/profile/photos/IDN/borobudur.webp');
+  assert.equal(boss.questions[2].hidePhotoSpoiler, true);
+
+  const playHtml = renderPlayView({ state: { activePlay: boss, animKind: 'none' }, country: pool[0], caches });
+  assert.match(playHtml, /data-qt-chrono-pill/, 'Chronometer must render on Quest play topbar');
+  assert.match(playHtml, /data-qt-chrono-clock>00:00<\/strong>/, 'Chronometer must initialize at 00:00');
+});
+
+test('B5: Nara context tracker records deduplicated learning events, builds bounded snapshots, and adapts prompt chips', async () => {
+  const {
+    buildContextualPromptChips,
+    buildNaraLearnerSnapshot,
+    clearLearningEvents,
+    formatContextRibbonText,
+    loadLearningEvents,
+    loadShareContextPref,
+    recordLearningEvent,
+    saveShareContextPref,
+  } = await import('../nara-context-tracker.mjs');
+  const prevStorage = globalThis.localStorage;
+  globalThis.localStorage = createMemoryStorage();
+  try {
+    assert.equal(loadShareContextPref('u-b5'), true);
+    saveShareContextPref('u-b5', false);
+    assert.equal(loadShareContextPref('u-b5'), false);
+
+    recordLearningEvent('u-b5', { area: 'atlas', countryId: 'SAU', label: 'Membuka Arab Saudi di Atlas 3D' });
+    recordLearningEvent('u-b5', { area: 'atlas', countryId: 'SAU', label: 'Membuka Arab Saudi di Atlas 3D' });
+    assert.equal(loadLearningEvents('u-b5').length, 1, 'rapid duplicate consecutive event must deduplicate');
+
+    recordLearningEvent('u-b5', { area: 'quest', countryId: 'JPN', kind: 'mistake', label: 'Salah Pos 03 Jepang', detail: 'Tepatnya: Hashioki' });
+    const snap = buildNaraLearnerSnapshot({
+      userId: 'u-b5',
+      telemetry: { level: 2, totalXp: 155, exploredCount: 5, completedTopics: 2, srsDue: 3, srsDuePreview: ['Jepang: Sumimasen (Permisi)'] },
+      activitySnap: { streak: 3, today: '2026-12-29', days: { '2026-12-29': [{ title: 'Tuntas Sapaan Jepang' }] } },
+      weakestRegion: { region: 'Asia Tengah' },
+      dailyNote: 'Fokus belajar sapaan hari ini',
+    });
+    assert.equal(snap.level, 2);
+    assert.equal(snap.srsJatuhTempo, 3);
+    assert.equal(snap.catatanSalah.length, 1);
+    assert.match(snap.catatanSalah[0], /Hashioki/);
+    assert.ok(snap.aktivitasTerbaru.length >= 2);
+
+    const chips = buildContextualPromptChips({ snapshot: snap, targetCountry: { name: 'Jepang' } });
+    assert.equal(chips.length, 4);
+    assert.match(chips[0], /Evaluasi kesalahanku/);
+    assert.match(chips[1], /3 kartu SRS/);
+    assert.match(formatContextRibbonText(snap), /Lv\. 2 · 5\/48 negara · 3 kartu SRS jatuh tempo/);
+
+    clearLearningEvents('u-b5');
+    assert.equal(loadLearningEvents('u-b5').length, 0);
+  } finally {
+    globalThis.localStorage = prevStorage;
+  }
+});

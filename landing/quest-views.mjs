@@ -7,7 +7,7 @@ import {
   buildRoadCruiserHtml, getCountrySceneryTheme, getMaxUnlockedStopIdx,
   getSceneryThemeLabel, getThemePanoramaPoints,
 } from './quest-scenery.mjs';
-import { RANKED_TIMER_BONUS_XP, computeQuestTierRank } from './quest-challenge.mjs';
+import { RANKED_TIMER_BONUS_XP, computeQuestTierRank, formatClockSec } from './quest-challenge.mjs';
 import {
   BESPOKE_ETIQUETTE, BOSS_STOP_IDX, COUNTRY_RANKS, DAILY_QUEST_GOAL,
   QUEST_SVG, REGION_FILTERS, TOTAL_STOPS, XP_COUNTRY_BONUS,
@@ -16,8 +16,8 @@ import {
 import { buildCountryStops, buildStopStudyBrief } from './quest-stop-builder.mjs';
 
 function renderLobbyDispatch({ pool, store, atlasSelectedId }) {
-  const resumeCountry = (store.lastCountryId && pool.find(c => c.id === store.lastCountryId))
-    || (atlasSelectedId && pool.find(c => c.id === atlasSelectedId))
+  const resumeCountry = (atlasSelectedId && pool.find(c => c.id === atlasSelectedId))
+    || (store.lastCountryId && pool.find(c => c.id === store.lastCountryId))
     || pool.find(c => c.id === 'JPN')
     || pool[0];
   const resumeFact = resumeCountry ? ASIA_FACTS[resumeCountry.id] : null;
@@ -89,7 +89,7 @@ function renderLobbyGrid(filtered, store, lobbyQuery) {
       <div class="qt-stamp-head"><span class="qt-stamp-iso">${escapeHtml(c.id)}</span><span>${escapeHtml(formatCoordinates(c.lon, c.lat))}</span></div>
       <div class="qt-tile-photo">
         <img src="${escapeHtml(getCountryPhoto(c.id))}" alt="${escapeHtml(c.name)}" width="320" height="190" loading="lazy" decoding="async" />
-        ${isStamped ? `<span class="qt-badge-stamp">${QUEST_SVG.check} Tercap</span>` : isFlagship ? '<span class="qt-badge-flagship">Mini-game</span>' : ''}
+        ${isStamped ? `<span class="qt-badge-stamp">${QUEST_SVG.check} Tercap</span>` : isFlagship ? '<span class="qt-badge-flagship" title="Memuat skenario etika khusus negara ini">Etika Khas</span>' : ''}
       </div>
       <div class="qt-tile-copy">
         <div class="qt-tile-top"><h3>${escapeHtml(c.name)}</h3><span class="qt-tile-region">${escapeHtml(c.region.replace('Asia ', ''))}</span></div>
@@ -327,6 +327,10 @@ export function renderTrailView({ state, country, store, pool, caches, onOpenBas
         ? `Seluruh ${TOTAL_STOPS} pos terbuka · Geser kiri–kanan untuk menelusuri peta negara`
         : `Pos 01–${padPos(maxUnlocked + 1)} terbuka · Selesaikan Pos ${padPos(maxUnlocked + 1)} untuk menyibak awan berikutnya`;
 
+  const bestSec = store?.bestTimes?.[country.id]?.[activeStop.idx];
+  const bestBadgeHtml = Number.isFinite(bestSec)
+    ? `<span class="qt-dock-best" title="Rekor waktu tercepat pos ini">${QUEST_SVG.timer} ${formatClockSec(bestSec)}</span>`
+    : '';
   return `<div class="qt-trail-panorama-wrap">
     <section class="qt-panorama-card qt-panorama-theme-${themeId}" aria-label="Peta Rute Ekspedisi ${TOTAL_STOPS} Pos ${escapeHtml(country.name)}">
       <div class="qt-panorama-head">
@@ -387,6 +391,7 @@ export function renderTrailView({ state, country, store, pool, caches, onOpenBas
           <div class="qt-dock-kicker-row">
             <span class="qt-dock-step" data-qt-brief-step>Pos ${activeStop.num} dari ${padPos(TOTAL_STOPS)} · ${escapeHtml(PANORAMA_POINTS[activeStop.idx]?.branch || '')}</span>
             <span class="qt-dock-xp" data-qt-brief-badge>${activeLocked ? 'Terkunci' : activeDone ? 'Bintang diraih' : `+${activeStop.xp} XP`}</span>
+            ${bestBadgeHtml}
           </div>
           <div class="qt-dock-title-row">
             <strong data-qt-brief-title>${escapeHtml(activeStop.title)}</strong><span class="qt-dock-sep" aria-hidden="true">·</span><p data-qt-brief-desc>${escapeHtml(studyBrief.desc)}</p>

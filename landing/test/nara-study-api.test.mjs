@@ -216,3 +216,46 @@ test('Nara study API validates image data URLs by magic bytes and forwards visio
     await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
   }
 });
+
+test('Nara study API accepts bounded sanitized learnerState context and rejects unknown keys', async () => {
+  const captured = [];
+  const server = createServer(createNaraStudyHandler({
+    apiKey: randomUUID(),
+    async fetchCompletion(_url, options) {
+      captured.push(JSON.parse(options.body));
+      return Response.json({ choices: [{ message: { content: 'Berdasarkan salah Pos 03 Jepang, coba ulang etika sumpit.' } }] });
+    },
+  }));
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  try {
+    const res = await post(origin, {
+      ...session,
+      learnerState: {
+        level: 3,
+        gelar: 'Penjelajah Budaya',
+        totalXp: 340,
+        streakHari: 4,
+        negaraDibuka: 9,
+        topikBahasa: 5,
+        srsJatuhTempo: 2,
+        questTercap: 2,
+        akurasiQuest: 86,
+        kawasanTerlemah: 'Asia Tengah',
+        kartuJatuhTempo: ['Jepang: Sumimasen (Permisi)'],
+        aktivitasTerbaru: ['Tuntas Pos 02 Arab Saudi (00:19 · Kilat)'],
+        catatanSalah: ['Salah Pos 03 Jepang: Posisi sumpit'],
+        catatanHariIni: 'Ingin fokus hafalan sapaan Asia Timur',
+      },
+    });
+    assert.equal(res.status, 200);
+    const ctx = JSON.parse(captured[0].messages[1].content);
+    assert.equal(ctx.jejakPengguna.level, 3);
+    assert.deepEqual(ctx.jejakPengguna.catatanSalah, ['Salah Pos 03 Jepang: Posisi sumpit']);
+    assert.equal((await post(origin, { ...session, learnerState: { email: 'leak@example.com' } })).status, 400);
+    assert.equal(captured.length, 1);
+  } finally {
+    await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+  }
+});

@@ -7,6 +7,7 @@ import {
   RANKED_TIMER_BONUS_XP,
   TIMED_ROUND_SEC,
   computeComboBonusXp,
+  computeSpeedPace,
   recordChallengeAttempt,
 } from './quest-challenge.mjs';
 import {
@@ -22,6 +23,7 @@ import {
 import { renderPlayView } from './quest-play-views.mjs';
 import { mountDailyMap, mountPlayMap, runRouletteOverlay, spawnXpFloat } from './quest-maps.mjs';
 import { bindQuestEvents } from './quest-events.mjs';
+import { recordLearningEvent } from './nara-context-tracker.mjs';
 
 export { getQuestBonusXp, getQuestConqueredIds, resetQuestState };
 
@@ -64,12 +66,27 @@ function awardStopProgress({ store, stopIdx, country, play }) {
   const timerBonusXp = play?.timedMode && !play?.failed && stopIdx > 0 ? RANKED_TIMER_BONUS_XP : 0;
   if (timerBonusXp > 0) store.rankedClears = (store.rankedClears || 0) + 1;
 
+  const elapsedSec = Math.max(1, Math.floor(Number(play?.elapsedSec) || 1));
+  const speedPace = computeSpeedPace(elapsedSec, { isBoss: stopIdx === BOSS_STOP_IDX });
+  store.bestTimes ??= {};
+  const countryTimes = store.bestTimes[country.id] && typeof store.bestTimes[country.id] === 'object'
+    ? store.bestTimes[country.id]
+    : {};
+  const prevBest = Number.isFinite(countryTimes[stopIdx]) ? countryTimes[stopIdx] : null;
+  const isNewRecord = prevBest === null || elapsedSec < prevBest;
+  if (isNewRecord) {
+    countryTimes[stopIdx] = elapsedSec;
+    store.bestTimes[country.id] = countryTimes;
+  }
+  const speedBonusXp = isNewStar && !play?.failed ? speedPace.bonusXp : 0;
+
   const baseStopXp = stopIdx === BOSS_STOP_IDX ? XP_COUNTRY_BONUS : XP_PER_STOP;
   const comboBonusXp = isNewStar || isNewFlawless ? computeComboBonusXp(baseStopXp, playBestCombo) : 0;
   let awardedXp = (isNewStar && stopIdx < BOSS_STOP_IDX ? XP_PER_STOP : 0)
     + (isNewFlawless ? XP_FLAWLESS_BONUS : 0)
     + comboBonusXp
-    + (isNewStar ? timerBonusXp : 0);
+    + (isNewStar ? timerBonusXp : 0)
+    + speedBonusXp;
   let isFullStamp = false;
   if (stopIdx === BOSS_STOP_IDX && isBossUnlocked(nextStars)) {
     const isNewConquer = !store.conquered.includes(country.id);
@@ -88,6 +105,10 @@ function awardStopProgress({ store, stopIdx, country, play }) {
     playBestCombo,
     comboBonusXp,
     timerBonusXp,
+    elapsedSec,
+    speedPace,
+    speedBonusXp,
+    isNewRecord,
   };
 }
 
@@ -107,7 +128,7 @@ function renderTrailTopbar(country, starsCount, pickerOpen, todayDone) {
 }
 
 export function createDashboardQuest({
-  root, getUserId, getCatalog, getSelectedCountryId, speak, onXpEarned, onOpenCountryInAtlas, onOpenBasics, onStartTour,
+  root, getUserId, getCatalog, getSelectedCountryId, speak, onCountryChange, onXpEarned, onOpenCountryInAtlas, onOpenBasics, onStartTour, onAskNara,
 }) {
   if (!root) {
     return { render: () => null, openCountry: () => null, getSummary: () => ({ completedToday: 0, totalMissions: DAILY_QUEST_GOAL, totalXp: 0 }), destroy: () => null };
@@ -117,7 +138,7 @@ export function createDashboardQuest({
   const caches = { cardDataCache: new Map(), basicsDataCache: new Map() };
   const pending = { card: new Map(), basics: new Map() };
   let fallbackCatalog = [], catalogLoading = false, catalogError = '';
-  let activeMapCleanup = null, activeDiorama = null, speakTimer = 0, roundTimerId = 0, arrivalKeyHandler = null;
+  let activeMapCleanup = null, activeDiorama = null, speakTimer = 0, roundTimerId = 0, stopChronoId = 0, arrivalKeyHandler = null;
 
   const state = {
     screen: 'lobby', countryId: 'JPN', syncedInitial: false, arrivedCountries: new Set(),
@@ -191,7 +212,45 @@ export function createDashboardQuest({
     if (activeMapCleanup) { try { activeMapCleanup(); } catch { /* cleaned */ } activeMapCleanup = null; }
     if (speakTimer) { clearTimeout(speakTimer); speakTimer = 0; }
     if (roundTimerId) { clearInterval(roundTimerId); roundTimerId = 0; }
+    if (stopChronoId) { clearInterval(stopChronoId); stopChronoId = 0; }
   };
+
+  function syncChronoDom(play) {
+    const pill = root.querySelector('[data-qt-chrono-pill]');
+    if (!pill || !play) return;
+    const pace = computeSpeedPace(play.elapsedSec || 0, { isBoss: play.stopIdx === BOSS_STOP_IDX });
+    const paused = Boolean(play.noteOpen || document.hidden);
+    pill.dataset.pace = pace.id;
+    pill.dataset.paused = paused ? 'true' : 'false';
+    const clk = pill.querySelector('[data-qt-chrono-clock]');
+    if (clk) clk.textContent = pace.clock;
+    const lbl = pill.querySelector('[data-qt-chrono-pace]');
+    if (lbl) lbl.textContent = paused ? 'Jeda' : pace.label;
+    const ring = pill.querySelector('[data-qt-chrono-ring]');
+    if (ring) {
+      const circ = 50.265;
+      ring.setAttribute('stroke-dashoffset', String((circ * (1 - pace.ringPct / 100)).toFixed(2)));
+    }
+  }
+
+  function startStopChronoIfActive() {
+    if (stopChronoId) { clearInterval(stopChronoId); stopChronoId = 0; }
+    const play = state.activePlay;
+    if (!play || play.failed || play.solved || play.verified) return;
+    syncChronoDom(play);
+    stopChronoId = window.setInterval(() => {
+      const cur = state.activePlay;
+      if (!cur || cur.failed || cur.solved || cur.verified) {
+        clearInterval(stopChronoId); stopChronoId = 0; return;
+      }
+      if (cur.noteOpen || document.hidden) {
+        syncChronoDom(cur);
+        return;
+      }
+      cur.elapsedSec = (Number(cur.elapsedSec) || 0) + 1;
+      syncChronoDom(cur);
+    }, 1000);
+  }
 
   function startRoundTimerIfActive() {
     if (roundTimerId) { clearInterval(roundTimerId); roundTimerId = 0; }
@@ -203,6 +262,7 @@ export function createDashboardQuest({
       if (!cur || !cur.timedMode || cur.failed || cur.solved || cur.verified || cur.roundLocked) {
         clearInterval(roundTimerId); roundTimerId = 0; return;
       }
+      if (cur.noteOpen || document.hidden) return;
       cur.timeLeftSec = Math.max(0, (cur.timeLeftSec ?? TIMED_ROUND_SEC) - 1);
       const chip = root.querySelector('[data-qt-timer-chip]');
       if (chip) {
@@ -256,6 +316,7 @@ export function createDashboardQuest({
     const store = readQuestStore(uid);
     store.lastCountryId = countryId;
     writeQuestStore(uid, store);
+    onCountryChange?.(countryId);
     state.selectedStopIdx = getNextStopIdx(getCountryStars(store, countryId));
     const showArrival = !skipArrival && !state.arrivedCountries.has(countryId);
     state.arrivedCountries.add(countryId);
@@ -291,6 +352,21 @@ export function createDashboardQuest({
     const store = readQuestStore(uid);
     const res = awardStopProgress({ store, stopIdx, country, play: state.activePlay });
     writeQuestStore(uid, store);
+    recordLearningEvent(uid, {
+      area: 'quest',
+      countryId: country.id,
+      label: `Tuntas Pos ${padPos(stopIdx + 1)} ${country.name}`,
+      detail: `${res.speedPace.clock} · ${res.speedPace.label}${res.isFlawless ? ' · Sempurna' : ''}`,
+    });
+    for (const m of (state.activePlay?.mistakesLog || []).slice(0, 2)) {
+      recordLearningEvent(uid, {
+        area: 'quest',
+        countryId: country.id,
+        kind: 'mistake',
+        label: `Salah Pos ${padPos(stopIdx + 1)} ${country.name}: ${m.kicker || 'Soal'}`,
+        detail: `Tepatnya: ${m.expected}`,
+      });
+    }
     if (res.awardedXp > 0 && typeof onXpEarned === 'function') {
       onXpEarned({
         countryId: country.id, missionId: `${country.id.toLowerCase()}-pos-${stopIdx + 1}`,
@@ -302,6 +378,7 @@ export function createDashboardQuest({
     state.justCelebrated = {
       stopIdx, countryName: country.name, countryId: country.id, starsCount: res.nextStars.length,
       xp: res.awardedXp, flawless: res.isFlawless, flawlessBonusXp: res.flawlessBonusXp, isFullStamp: res.isFullStamp,
+      elapsedSec: res.elapsedSec, speedPace: res.speedPace, speedBonusXp: res.speedBonusXp, isNewRecord: res.isNewRecord,
     };
     if (stopIdx === BOSS_STOP_IDX) {
       state.celebrationModal = {
@@ -404,7 +481,7 @@ export function createDashboardQuest({
     bindQuestEvents({
       root, state, country, pool, caches, sfx, speak, render, markAnim,
       currentUserId, selectCountry, openStop, completeStop, cleanupActiveMap,
-      startDailyChallenge, completeDailyChallenge, onOpenCountryInAtlas, onOpenBasics, onStartTour,
+      startDailyChallenge, completeDailyChallenge, onOpenCountryInAtlas, onOpenBasics, onStartTour, onAskNara,
       getActiveDiorama: () => activeDiorama,
       runRoulette: p => runRouletteOverlay({ state, pool: p, store: readQuestStore(currentUserId()), sfx, onSelect: id => selectCountry(id, p) }),
       setSpeakTimer: (fn, ms) => { clearTimeout(speakTimer); speakTimer = window.setTimeout(fn, ms); },
@@ -420,6 +497,7 @@ export function createDashboardQuest({
     } else if (showTrailBar) {
       mountTrailRoute2D(country, store);
     }
+    startStopChronoIfActive();
     startRoundTimerIfActive();
   }
 

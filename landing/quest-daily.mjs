@@ -1,4 +1,5 @@
 // Deterministic Daily Expedition (3-round challenge) for Sapa Asia Quest.
+import { areMeaningsConfusable } from './quest-challenge.mjs';
 
 export const DAILY_CHALLENGE_XP = 45;
 
@@ -70,10 +71,23 @@ function buildDailyRounds(picked, valid, rng, asiaFacts, getCountryPhoto) {
   const mapFact = asiaFacts[mapCountry.id];
   const audioFact = asiaFacts[audioCountry.id];
   const etiqFact = asiaFacts[etiqCountry.id];
-  const audioDecoys = seededShuffle(valid.filter(c => c.id !== audioCountry.id), rng).slice(0, 2);
+  const audioDecoyPool = seededShuffle(valid.filter(c => c.id !== audioCountry.id), rng);
+  const audioDecoys = [];
+  for (const cand of audioDecoyPool) {
+    if (audioDecoys.length >= 2) break;
+    const cm = asiaFacts[cand.id]?.meaning || '';
+    if (areMeaningsConfusable(audioFact.meaning, cm)) continue;
+    if (audioDecoys.some(d => areMeaningsConfusable(asiaFacts[d.id]?.meaning || '', cm))) continue;
+    audioDecoys.push(cand);
+  }
+  while (audioDecoys.length < 2) {
+    const fb = audioDecoyPool.find(c => !audioDecoys.includes(c));
+    if (!fb) break;
+    audioDecoys.push(fb);
+  }
   const audioOptions = seededShuffle([
-    { id: audioCountry.id, label: `${audioCountry.name} — "${audioFact.meaning}"`, sub: `Bahasa ${audioFact.language}`, correct: true },
-    ...audioDecoys.map(d => ({ id: d.id, label: `${d.name} — "${asiaFacts[d.id]?.meaning || 'Halo'}"`, sub: `Bahasa ${asiaFacts[d.id]?.language || d.region}`, correct: false })),
+    { id: audioCountry.id, label: `${audioCountry.name} · "${audioFact.meaning}"`, sub: `Bahasa ${audioFact.language}`, correct: true },
+    ...audioDecoys.map(d => ({ id: d.id, label: `${d.name} · "${asiaFacts[d.id]?.meaning || 'Halo'}"`, sub: `Bahasa ${asiaFacts[d.id]?.language || d.region}`, correct: false })),
   ], rng);
   const isPositiveCard = rng() >= 0.45;
   const tabooPool = (etiqCountry.region === 'Asia Timur' || CHOPSTICK_COUNTRY_IDS.has(etiqCountry.id))

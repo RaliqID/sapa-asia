@@ -1659,3 +1659,116 @@ html[data-theme="dark"] .na-min-btn[aria-pressed="true"] {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   B4 + B5: Open Two-Page Expedition Ledger Spread & Context-Aware Nara Ribbon
+   Unifies Kalender Belajar and Asisten Nara into a continuous book spread
+   with a subtle central spine crease instead of two disconnected SaaS boxes.
+   ========================================================================== */
+.ed-spread,
+.na-grid {
+  gap: 0;
+  border-radius: 16px;
+  border: 1px solid var(--ed-line);
+  background: var(--ed-paper);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgb(16 32 26 / 0.08);
+}
+.ed-spread > .ed-sheet,
+.na-grid > .ed-sheet {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 24px 28px;
+}
+.ed-spread > .ed-sheet:nth-child(2),
+.na-grid > .ed-sheet:nth-child(2) {
+  border-left: 1px solid var(--ed-line);
+  background: rgb(23 39 33 / 0.018);
+  box-shadow: inset 14px 0 22px -18px rgb(23 39 33 / 0.18);
+}
+html[data-theme="dark"] .ed-spread,
+html[data-theme="dark"] .na-grid {
+  box-shadow: 0 16px 36px rgb(0 0 0 / 0.28);
+}
+html[data-theme="dark"] .ed-spread > .ed-sheet:nth-child(2),
+html[data-theme="dark"] .na-grid > .ed-sheet:nth-child(2) {
+  background: rgb(255 255 255 / 0.02);
+  box-shadow: inset 16px 0 24px -18px rgb(0 0 0 / 0.45);
+}
+
+/* Context-Aware Nara Live Journey Ribbon (B5) */
+.na-context-strip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0 10px;
+  margin-bottom: 10px;
+  border-top: 1px solid var(--ed-line-soft);
+  border-bottom: 1px solid var(--ed-line-soft);
+  font-size: 0.77rem;
+  color: var(--ed-muted);
+}
+.na-context-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  min-width: 0;
+  line-height: 1.38;
+}
+.na-context-summary strong {
+  color: var(--ed-amber);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.na-context-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--ed-line);
+  background: transparent;
+  color: var(--ed-ink);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.na-context-toggle:hover {
+  border-color: var(--ed-forest);
+  background: var(--ed-paper-muted);
+}
+.na-context-toggle[aria-pressed="true"] {
+  border-color: var(--ed-forest);
+  color: var(--ed-forest);
+}
+html[data-theme="dark"] .na-context-toggle[aria-pressed="true"] {
+  border-color: #6fd3ab;
+  color: #9be5c7;
+}
+
+@media (max-width: 960px) {
+  .ed-spread > .ed-sheet:nth-child(2),
+  .na-grid > .ed-sheet:nth-child(2) {
+    border-left: 0;
+    border-top: 1px solid var(--ed-line);
+    box-shadow: none;
+  }
+}
+@media (max-width: 640px) {
+  .ed-spread > .ed-sheet,
+  .na-grid > .ed-sheet {
+    padding: 18px 16px;
+  }
+  .na-context-strip {
+    flex-wrap: wrap;
+  }
+}

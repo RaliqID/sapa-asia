@@ -8221,3 +8221,249 @@ html[data-theme="dark"] .qt-eval-mistakes small {
     justify-content: flex-start;
   }
 }
+
+/* ==========================================================================
+   B2: Live Expedition Chronometer, Speed Pace Bonus & Editorial Anti-Boxy Polish
+   ========================================================================== */
+.qt-chrono-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 7px;
+  border-radius: 999px;
+  border: 1px solid #d2b47c;
+  background: #fbf4e2;
+  color: #5b3806;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.qt-chrono-dial {
+  flex: none;
+  display: block;
+}
+.qt-chrono-track {
+  stroke: rgb(130 75 14 / 0.22);
+}
+.qt-chrono-arc {
+  stroke: #b57310;
+  transition: stroke-dashoffset .35s linear, stroke .2s ease;
+}
+.qt-chrono-clock {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.qt-chrono-pace {
+  font-size: 11px;
+  font-weight: 700;
+  padding-left: 5px;
+  border-left: 1px solid rgb(91 56 6 / 0.24);
+}
+.qt-chrono-pill[data-pace="sigap"] {
+  border-color: #7bb49b;
+  background: #edf7f2;
+  color: #13543d;
+}
+.qt-chrono-pill[data-pace="sigap"] .qt-chrono-track {
+  stroke: rgb(19 84 61 / 0.2);
+}
+.qt-chrono-pill[data-pace="sigap"] .qt-chrono-arc {
+  stroke: #1a7253;
+}
+.qt-chrono-pill[data-pace="sigap"] .qt-chrono-pace {
+  border-left-color: rgb(19 84 61 / 0.24);
+}
+.qt-chrono-pill[data-pace="teliti"] {
+  border-color: #c2cfc9;
+  background: #f3f6f4;
+  color: #2f4940;
+}
+.qt-chrono-pill[data-pace="teliti"] .qt-chrono-track {
+  stroke: rgb(47 73 64 / 0.2);
+}
+.qt-chrono-pill[data-pace="teliti"] .qt-chrono-arc {
+  stroke: #4c6c61;
+}
+.qt-chrono-pill[data-paused="true"] {
+  opacity: 0.78;
+}
+
+.qt-speed-bonus-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f8ebd0;
+  color: #6b4106;
+  font-size: 12px;
+  font-weight: 700;
+}
+.qt-dock-best {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(235 173 87 / 0.18);
+  color: #7b4a06;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Open Editorial Ledger instead of 4 Nested Boxes inside Evaluation & Study Brief */
+.qt-eval-strip {
+  gap: 0;
+  border-top: 1px solid var(--q-line);
+  border-bottom: 1px solid var(--q-line);
+  background: transparent;
+  padding: 4px 0;
+}
+.qt-eval-strip > div {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 12px;
+}
+.qt-eval-strip > div + div {
+  border-left: 1px solid var(--q-line);
+}
+.qt-eval-strip strong {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.qt-study-facts {
+  gap: 0;
+  border-top: 1px solid var(--q-line);
+  border-bottom: 1px solid var(--q-line);
+}
+.qt-study-facts > div {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 9px 10px;
+}
+.qt-study-facts > div + div {
+  border-left: 1px solid var(--q-line);
+}
+
+/* Editorial Hairline Answer Rows (replace heavy boxed pills inside Play Stage) */
+.qt-stage-card .qt-options-list {
+  gap: 0;
+  border-top: 1px solid var(--q-line);
+}
+.qt-stage-card .qt-opt-btn {
+  border: 0;
+  border-bottom: 1px solid var(--q-line);
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  padding: 13px 14px;
+  transition: background-color .16s ease, border-left-color .16s ease, color .16s ease;
+}
+.qt-stage-card .qt-opt-btn:hover:not(:disabled) {
+  background: rgb(23 46 39 / 0.05);
+  border-left-color: var(--q-amber);
+  transform: none;
+}
+.qt-stage-card .qt-opt-btn.is-good {
+  background: rgb(26 114 83 / 0.11);
+  border-left-color: #1a7253;
+}
+.qt-stage-card .qt-opt-btn.is-warn {
+  background: rgb(166 53 38 / 0.1);
+  border-left-color: #b43c2c;
+}
+
+/* Dark Mode for B2 Chronometer & Editorial Anti-Boxy Quest */
+html[data-theme="dark"] .qt-chrono-pill {
+  border-color: #9e7530;
+  background: #271f11;
+  color: #f6cf84;
+}
+html[data-theme="dark"] .qt-chrono-track {
+  stroke: rgb(246 207 132 / 0.24);
+}
+html[data-theme="dark"] .qt-chrono-arc {
+  stroke: #f3c67c;
+}
+html[data-theme="dark"] .qt-chrono-pace {
+  border-left-color: rgb(246 207 132 / 0.28);
+}
+html[data-theme="dark"] .qt-chrono-pill[data-pace="sigap"] {
+  border-color: #367d62;
+  background: #132c22;
+  color: #94e6c6;
+}
+html[data-theme="dark"] .qt-chrono-pill[data-pace="sigap"] .qt-chrono-track {
+  stroke: rgb(148 230 198 / 0.22);
+}
+html[data-theme="dark"] .qt-chrono-pill[data-pace="sigap"] .qt-chrono-arc {
+  stroke: #68d6ac;
+}
+html[data-theme="dark"] .qt-chrono-pill[data-pace="sigap"] .qt-chrono-pace {
+  border-left-color: rgb(148 230 198 / 0.28);
+}
+html[data-theme="dark"] .qt-chrono-pill[data-pace="teliti"] {
+  border-color: #3a594d;
+  background: #152820;
+  color: #d2e3db;
+}
+html[data-theme="dark"] .qt-chrono-pill[data-pace="teliti"] .qt-chrono-arc {
+  stroke: #8bb2a2;
+}
+html[data-theme="dark"] .qt-speed-bonus-chip {
+  background: #362811;
+  color: #f6cf84;
+}
+html[data-theme="dark"] .qt-dock-best {
+  background: rgb(235 173 87 / 0.18);
+  color: #f3c67c;
+}
+html[data-theme="dark"] .qt-eval-strip > div {
+  background: transparent;
+  border: 0;
+}
+html[data-theme="dark"] .qt-eval-strip > div + div {
+  border-left: 1px solid #2f5144;
+}
+html[data-theme="dark"] .qt-study-facts > div {
+  background: transparent;
+  border: 0;
+}
+html[data-theme="dark"] .qt-study-facts > div + div {
+  border-left: 1px solid #2f5144;
+}
+html[data-theme="dark"] .qt-stage-card .qt-opt-btn {
+  background: transparent;
+  border-bottom-color: #2c4c3f;
+}
+html[data-theme="dark"] .qt-stage-card .qt-opt-btn:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.05);
+  border-left-color: #ebad57;
+}
+html[data-theme="dark"] .qt-stage-card .qt-opt-btn.is-good {
+  background: rgb(42 146 108 / 0.18);
+  border-left-color: #68d6ac;
+}
+html[data-theme="dark"] .qt-stage-card .qt-opt-btn.is-warn {
+  background: rgb(208 86 68 / 0.18);
+  border-left-color: #f18d7f;
+}
+
+@media (max-width: 720px) {
+  .qt-eval-strip > div + div {
+    border-left: 0;
+  }
+  .qt-eval-strip > div:nth-child(even) {
+    border-left: 1px solid var(--q-line);
+  }
+  .qt-eval-strip > div:nth-child(n + 3) {
+    border-top: 1px solid var(--q-line);
+  }
+}

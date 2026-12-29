@@ -111,8 +111,8 @@ export const BESPOKE_ETIQUETTE = {
   },
   SAU: {
     kind: 'cup-shake',
-    host: 'Tuan Tariq · Majelis Tamu AlUla',
-    photo: '/landing/media/countries/SAU.webp',
+    host: 'Tuan Tariq · Majelis Tamu Rumah Naseef, Jeddah',
+    photo: '/landing/profile/photos/SAU/jeddah-naseef.webp',
     prompt: 'Kamu sudah menikmati dua cangkir kopi qahwa. Lakukan isyarat sopan bahwa kamu sudah cukup:',
     reactionBest: 'Tuan Tariq tersenyum penuh hormat: menggoyangkan cangkir finjan 3 kali menandakan tamu puas.',
     reactionFlip: 'Jangan dibalik ya: cukup goyangkan cangkir finjan perlahan dengan tangan kanan.',
@@ -120,8 +120,8 @@ export const BESPOKE_ETIQUETTE = {
   },
   THA: {
     kind: 'wai-height',
-    host: 'Pemandu Somchai · Wat Arun, Bangkok',
-    photo: '/landing/media/countries/THA.webp',
+    host: 'Pemandu Somchai · Sapaan Wai, Thailand',
+    photo: '/landing/profile/photos/THA/wai-greeting.webp',
     prompt: 'Pemandu senior menyambutmu dengan salam Wai. Pilih tinggi posisi telapak tangan yang tepat:',
     levels: [
       { id: 'waist', label: 'Setinggi perut (terlalu rendah)', best: false, reaction: 'Angkat sedikit lebih tinggi ya agar penghormatan kepada senior terasa hangat.' },
@@ -129,7 +129,7 @@ export const BESPOKE_ETIQUETTE = {
       { id: 'forehead', label: 'Di atas dahi (khusus biksu / altar)', best: false, reaction: 'Terlalu tinggi: posisi dahi dikhususkan untuk menghormati biksu atau altar kuil.' },
     ],
   },
-  IDN: twoStepEtiquette('Ibu Sari · Rumah Joglo Yogyakarta', '/landing/profile/photos/IDN/malioboro.webp', [
+  IDN: twoStepEtiquette('Ibu Sari · Pendopo Batik Yogyakarta', '/landing/profile/photos/IDN/batik-tulis.webp', [
     ['LANGKAH 1 / 2 · TERAS RUMAH', 'Kamu tiba di depan pintu rumah keluarga Jawa dan melihat rak sandal rapi di teras.',
       ['shoes-off', 'Lepas sepatu di teras + ucap permisi', 'Ibu Sari tersenyum hangat: melepas alas kaki menjaga kebersihan rumah tuan rumah.'],
       ['shoes-on', 'Masuk langsung memakai sepatu luar', 'Sebaiknya lepas alas kaki di teras dulu sebelum melangkah masuk.']],
@@ -145,7 +145,7 @@ export const BESPOKE_ETIQUETTE = {
       ['keep-free', 'Biarkan kosong untuk penumpang prioritas', 'Teladan! Kursi prioritas di Seoul dijaga sangat ketat bahkan saat gerbong lengang.'],
       ['sit-anyway', 'Duduk saja mumpung belum ada yang naik', 'Warga Korea selalu membiarkan kursi prioritas tetap kosong untuk lansia dan ibu hamil.']],
   ]),
-  CHN: twoStepEtiquette('Tuan Wei · Kedai Teh Beijing', '/landing/profile/photos/CHN/gerbang-harmoni.webp', [
+  CHN: twoStepEtiquette('Tuan Wei · Distrik Wangfujing, Beijing', '/landing/profile/photos/CHN/wangfujing.webp', [
     ['LANGKAH 1 / 2 · KARTU NAMA', 'Rekan lokal menyerahkan kartu nama dan bingkisan teh melati kepadamu.',
       ['both-hands', 'Terima dengan kedua tangan dan baca sejenak', 'Tuan Wei mengangguk hormat: menerima dengan dua tangan dan melirik isi kartu menunjukkan penghargaan.'],
       ['pocket-fast', 'Ambil satu tangan lalu langsung masuk saku', 'Di China, serahkan dan terima kartu nama atau hadiah memakai kedua tangan.']],
@@ -153,7 +153,7 @@ export const BESPOKE_ETIQUETTE = {
       ['finger-tap', 'Ketuk meja pelan dengan dua jari (Kou Shou Li)', 'Keren banget! Mengetuk meja dua kali dengan jari adalah isyarat terima kasih klasik saat dituangi teh.'],
       ['wave-stop', 'Tutup atas cangkir dengan telapak tangan', 'Cukup ketuk meja pelan dengan dua jari sambil tersenyum untuk berterima kasih.']],
   ]),
-  IND: twoStepEtiquette('Ibu Priya · Halaman Rumah Jaipur', '/landing/media/countries/IND.webp', [
+  IND: twoStepEtiquette('Ibu Priya · Halaman Tamu Agra', '/landing/profile/photos/IND/benteng-agra.webp', [
     ['LANGKAH 1 / 2 · SAPAAN TAMU', 'Keluarga tuan rumah menyambutmu di gerbang dengan mengatupkan kedua telapak tangan.',
       ['namaste', 'Katupkan tangan di dada sambil ucap Namaste', 'Ibu Priya tersenyum hangat: salam Namaste penuh rasa hormat dan keakraban.'],
       ['shoes-in', 'Langsung melangkah masuk kuil keluarga tanpa salam', 'Membalas Namaste dan melepas alas kaki sebelum masuk rumah selalu membuat tuan rumah senang.']],
@@ -312,6 +312,7 @@ export function readQuestStore(userId) {
     bestCombo: Number.isFinite(raw?.bestCombo) ? raw.bestCombo : 0,
     rankedMode: Boolean(raw?.rankedMode),
     rankedClears: Number.isFinite(raw?.rankedClears) ? raw.rankedClears : 0,
+    bestTimes: raw?.bestTimes && typeof raw.bestTimes === 'object' ? raw.bestTimes : {},
     lastCountryId: typeof raw?.lastCountryId === 'string' && /^[A-Z]{3}$/.test(raw.lastCountryId) ? raw.lastCountryId : null,
     dailyChallenge: {
       dateKey: typeof rawDc.dateKey === 'string' ? rawDc.dateKey : '',
@@ -331,6 +332,7 @@ export function writeQuestStore(userId, store) {
       totalRuns: store.totalRuns, totalCorrect: store.totalCorrect || 0,
       totalAnswered: store.totalAnswered || 0, bestCombo: store.bestCombo || 0,
       rankedMode: Boolean(store.rankedMode), rankedClears: store.rankedClears || 0,
+      bestTimes: store.bestTimes && typeof store.bestTimes === 'object' ? store.bestTimes : {},
       lastCountryId: store.lastCountryId || null,
       dailyChallenge: store.dailyChallenge || null,
     }));

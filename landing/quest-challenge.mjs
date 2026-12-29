@@ -4,6 +4,41 @@ export const RANKED_TIMER_BONUS_XP = 5;
 export const MAX_COMBO_BONUS_XP = 30;
 export const MAX_DECOY_OVERLAP = 0.39;
 
+export const SPEED_PACE_TIERS = Object.freeze({
+  kilat: { id: 'kilat', label: 'Kilat', maxSec: 25, bossMaxSec: 75, bonusXp: 10 },
+  sigap: { id: 'sigap', label: 'Sigap', maxSec: 50, bossMaxSec: 120, bonusXp: 5 },
+  teliti: { id: 'teliti', label: 'Teliti', maxSec: Infinity, bossMaxSec: Infinity, bonusXp: 0 },
+});
+
+export function formatClockSec(totalSec) {
+  const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+export function computeSpeedPace(elapsedSec, { isBoss = false } = {}) {
+  const sec = Math.max(0, Math.floor(Number(elapsedSec) || 0));
+  const kilatLimit = isBoss ? SPEED_PACE_TIERS.kilat.bossMaxSec : SPEED_PACE_TIERS.kilat.maxSec;
+  const sigapLimit = isBoss ? SPEED_PACE_TIERS.sigap.bossMaxSec : SPEED_PACE_TIERS.sigap.maxSec;
+  const tier = sec <= kilatLimit
+    ? SPEED_PACE_TIERS.kilat
+    : sec <= sigapLimit
+      ? SPEED_PACE_TIERS.sigap
+      : SPEED_PACE_TIERS.teliti;
+  const ringPct = Math.max(0, Math.min(100, Math.round((1 - Math.min(sec, sigapLimit) / sigapLimit) * 100)));
+  return {
+    id: tier.id,
+    label: tier.label,
+    bonusXp: tier.bonusXp,
+    elapsedSec: sec,
+    clock: formatClockSec(sec),
+    kilatLimit,
+    sigapLimit,
+    ringPct,
+  };
+}
+
 const BASE_STOPWORDS = new Set([
   'dan', 'atau', 'yang', 'di', 'ke', 'ini', 'itu', 'pada', 'dengan', 'untuk',
   'dari', 'sebuah', 'dalam', 'foto', 'kota', 'desa', 'situs', 'asia', 'bahasa',
@@ -273,6 +308,7 @@ export function createChallengeMeta({ timedMode = false } = {}) {
     timedMode: Boolean(timedMode),
     timeLeftSec: TIMED_ROUND_SEC,
     timedOut: false,
+    elapsedSec: 0,
     evalReady: false,
     mistakes: 0,
     noteOpen: false,

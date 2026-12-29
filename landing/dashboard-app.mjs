@@ -11,9 +11,11 @@ import { createDashboardJournal } from './dashboard-journal-view.mjs';
 import { loadCoachPrefs, saveCoachPrefs } from './dashboard-journal-store.mjs';
 import { createDashboardBasics } from './dashboard-basics.mjs';
 import { createDashboardQuest, getQuestBonusXp, getQuestConqueredIds, resetQuestState } from './dashboard-quest.mjs';
+import { readQuestStore } from './quest-data.mjs';
 import { createDashboardMinigame } from './dashboard-minigame.mjs';
 import { getMinigameBonusXp, getMinigameSummary, loadMinigameState, resetMinigameState } from './minigames/mg-storage.mjs';
-import { getSrsBonusXp, getSrsForecast, getSrsStats } from './srs-deck.mjs';
+import { buildSrsDeckCards, getSrsBonusXp, getSrsForecast, getSrsStats } from './srs-deck.mjs';
+import { recordLearningEvent } from './nara-context-tracker.mjs';
 import { createLanguageRoom, getLanguageTopicXp } from './dashboard-language.mjs';
 import { clearExpeditionNotes, createExpeditionArchive } from './dashboard-expedition.mjs';
 import { createNaraDashboardTour } from './dashboard-tour.mjs';
@@ -129,36 +131,68 @@ async function loadDashboardCatalog({ dom, state, atlas, sub, renderGlobalSearch
   }
 }
 
-function createSecondaryLearningRooms({ dom, state, prefs, extras, activity, atlas, inspector, getUser, currentCountry, speak, recordLesson, setView, selectMapCountry, openQuestCountry, getSub }) {
+function buildCoachTelemetry({ state, extras, activity, getUser, getProgression, getSub }) {
+  const uid = getUser().id;
+  const snap = activity.snapshot();
+  const s = getSub();
+  const lang = s?.languageRoom?.getSummary?.() || { completedTopics: 0, totalTopics: 36 };
+  const srs = getSrsStats(uid);
+  const island = getMinigameSummary(uid);
+  const prog = getProgression?.() || { level: 1, levelName: 'Awal Ekspedisi', totalXp: 0 };
+  const qStore = readQuestStore(uid);
+  const questAccuracyPct = qStore.totalAnswered > 0 ? Math.round((qStore.totalCorrect / qStore.totalAnswered) * 100) : 0;
+  const srsDuePreview = buildSrsDeckCards(uid, state.catalog)
+    .filter(c => c.due)
+    .slice(0, 4)
+    .map(c => `${c.countryName}: ${c.reading || c.script} (${c.meaning})`);
+  const visited = new Set([...(extras.visitedCountries || []), ...(snap.journey?.stamps || [])]);
+  return {
+    countryId: state.selectedMapId || state.countryId || 'IDN',
+    level: prog.level || 1,
+    levelName: prog.levelName || 'Awal Ekspedisi',
+    totalXp: prog.totalXp || 0,
+    exploredCount: visited.size,
+    completedTopics: lang.completedTopics || 0,
+    totalTopics: lang.totalTopics || 36,
+    srsDue: srs.dueCount || 0,
+    srsMastered: srs.masteredCount || 0,
+    srsDuePreview,
+    questConqueredCount: getQuestConqueredIds(uid).length,
+    questAccuracyPct,
+    litLanterns: island.litCount || 0,
+    foundArtifacts: island.artifactCount || 0,
+    deskStamps: s?.expeditionArchive?.getCounts?.().totalStamps || 0,
+  };
+}
+
+function getCountryRegionPeers(state, id) {
+  const current = state.catalogById.get(id);
+  if (!current) return [];
+  const neighborIds = (ASIA_FACTS[id]?.neighbors || []).filter(nid => nid !== id && state.catalogById.has(nid));
+  const sameRegion = state.catalog.filter(c => c.region === current.region && c.id !== id && !neighborIds.includes(c.id)).map(c => c.id);
+  return [...neighborIds, ...sameRegion].slice(0, 4).map(pid => state.catalogById.get(pid)).filter(Boolean);
+}
+
+function createSecondaryLearningRooms(ctx) {
+  const { dom, state, prefs, extras, activity, atlas, inspector, getUser, currentCountry, speak, recordLesson, setView, selectMapCountry, openQuestCountry, getSub } = ctx;
   const openRegionInAtlas = reg => {
-    state.activeRegion = reg;
-    state.regionListOpen = true;
+    state.activeRegion = reg; state.regionListOpen = true;
     setView('atlas', { focus: false });
-    atlas.getWorld3D()?.setRegion?.(reg);
-    atlas.getAtlas2D()?.setRegion?.(reg);
-    atlas.renderAtlasHud();
+    atlas.getWorld3D()?.setRegion?.(reg); atlas.getAtlas2D()?.setRegion?.(reg); atlas.renderAtlasHud();
   };
-  const openSrsDeck = () => {
-    setView('desk', { focus: true });
-    getSub()?.languageRoom?.openSrsDeck?.();
-  };
+  const openSrsDeck = () => { setView('desk', { focus: true }); getSub()?.languageRoom?.openSrsDeck?.(); };
   const journal = createDashboardJournal({
     calendar: document.getElementById('dashboard-calendar'),
-    getUserId: () => getUser().id,
-    getActivity: activity.snapshot,
-    getCountryById: id => state.catalogById.get(id),
-    getCatalog: () => state.catalog,
+    getUserId: () => getUser().id, getActivity: activity.snapshot,
+    getCountryById: id => state.catalogById.get(id), getCatalog: () => state.catalog,
     getVisitedIds: () => extras.visitedCountries || [],
     getSrsForecast: () => getSrsForecast(getUser().id, { catalog: state.catalog }),
     open: (view, cid) => (
       view === 'atlas' && cid ? void selectMapCountry(cid)
         : view === 'desk' && cid && expeditionCountriesById.has(cid) ? setView('desk', { countryId: cid, focus: true })
-          : view === 'quest' && cid ? openQuestCountry(cid)
-            : setView(view, { focus: true })
+          : view === 'quest' && cid ? openQuestCountry(cid) : setView(view, { focus: true })
     ),
-    openCountry: id => void selectMapCountry(id),
-    openRegion: openRegionInAtlas,
-    openSrs: openSrsDeck,
+    openCountry: id => void selectMapCountry(id), openRegion: openRegionInAtlas, openSrs: openSrsDeck,
   });
   const starter = createCountryStarter({
     container: document.getElementById('dashboard-starter'), getCountries: () => state.catalog, getCard: inspector.getCountryCard,
@@ -168,13 +202,7 @@ function createSecondaryLearningRooms({ dom, state, prefs, extras, activity, atl
   const basics = createDashboardBasics({
     container: document.getElementById('dashboard-basics'), getCountry: id => state.catalogById.get(id),
     getDossier: id => inspector.getCountryDossier(id),
-    getRegionPeers: id => {
-      const current = state.catalogById.get(id);
-      if (!current) return [];
-      const neighborIds = (ASIA_FACTS[id]?.neighbors || []).filter(nid => nid !== id && state.catalogById.has(nid));
-      const sameRegion = state.catalog.filter(c => c.region === current.region && c.id !== id && !neighborIds.includes(c.id)).map(c => c.id);
-      return [...neighborIds, ...sameRegion].slice(0, 4).map(pid => state.catalogById.get(pid)).filter(Boolean);
-    },
+    getRegionPeers: id => getCountryRegionPeers(state, id),
     isGuided: () => prefs.guidance === 'guided',
     goBack: id => setView('atlas', { mapId: state.catalogById.has(id) || state.catalogStatus === 'loading' ? id : null, focus: true, focusReading: true }),
     getActionLabel: id => (expeditionCountriesById.has(id) ? 'Belajar di Ruang Bahasa' : 'Mulai Quest Negara'),
@@ -183,45 +211,19 @@ function createSecondaryLearningRooms({ dom, state, prefs, extras, activity, atl
     speak,
   });
   const rooms = createLearningRooms({
-    coach: dom.viewPanels.coach,
-    getUserId: () => getUser().id,
-    getActivity: activity.snapshot,
-    getCatalog: () => state.catalog,
-    getVisitedIds: () => extras.visitedCountries || [],
+    coach: dom.viewPanels.coach, getUserId: () => getUser().id, getActivity: activity.snapshot,
+    getCatalog: () => state.catalog, getVisitedIds: () => extras.visitedCountries || [],
     openView: target => setView(target || 'desk', { focus: true }),
-    openRegion: openRegionInAtlas,
-    openCountry: id => void selectMapCountry(id),
-    openBasics: id => setView('basics', { mapId: id, focus: true }),
-    openSrs: openSrsDeck,
+    openRegion: openRegionInAtlas, openCountry: id => void selectMapCountry(id),
+    openBasics: id => setView('basics', { mapId: id, focus: true }), openSrs: openSrsDeck,
     openCalendar: () => setView('calendar', { focus: true }),
     onCountryChange: cid => {
       state.selectedMapId = cid;
       const url = new URL(window.location.href);
-      url.searchParams.set('tab', 'coach');
-      url.searchParams.set('negara', cid);
+      url.searchParams.set('tab', 'coach'); url.searchParams.set('negara', cid);
       if (url.href !== window.location.href) history.replaceState(history.state, '', url);
     },
-    getCoachTelemetry: () => {
-      const uid = getUser().id;
-      const snap = activity.snapshot();
-      const s = getSub();
-      const lang = s?.languageRoom?.getSummary?.() || { completedTopics: 0, totalTopics: 36 };
-      const srs = getSrsStats(uid);
-      const island = getMinigameSummary(uid);
-      const visited = new Set([...(extras.visitedCountries || []), ...(snap.journey?.stamps || [])]);
-      return {
-        countryId: state.selectedMapId || state.countryId || 'IDN',
-        exploredCount: visited.size,
-        completedTopics: lang.completedTopics || 0,
-        totalTopics: lang.totalTopics || 36,
-        srsDue: srs.dueCount || 0,
-        srsMastered: srs.masteredCount || 0,
-        questConqueredCount: getQuestConqueredIds(uid).length,
-        litLanterns: island.litCount || 0,
-        foundArtifacts: island.artifactCount || 0,
-        deskStamps: s?.expeditionArchive?.getCounts?.().totalStamps || 0,
-      };
-    },
+    getCoachTelemetry: () => buildCoachTelemetry({ state, extras, activity, getUser, getProgression: ctx.getProgression, getSub }),
     getCountryName: () => state.catalogById.get(state.selectedMapId)?.name || currentCountry()?.name || 'Asia',
   });
   return { journal, starter, basics, rooms };
@@ -284,13 +286,6 @@ function createStage04Controller({ dom, getUserId, pulau }) {
         });
     }
     return globeLoad;
-  };
-
-  const activateGlobe = () => {
-    void ensureGlobe().then(inst => {
-      if (!inst || !active || mode !== 'globe') return;
-      inst.onActivate?.();
-    });
   };
 
   const setMode = (next) => {
@@ -366,11 +361,16 @@ function createStage04Controller({ dom, getUserId, pulau }) {
   };
 }
 
-function createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, renderTopStats, getProfileDrawer, setView, selectMapCountry, openQuestCountry }) {
+function createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, renderTopStats, getProfileDrawer, setView, selectMapCountry, writeWorkspaceRoute, onAskNara }) {
   let questController = null;
   questController = createDashboardQuest({
     root: dom.viewPanels.quest, getUserId: () => getUser().id, getCatalog: () => state.catalog,
     getSelectedCountryId: () => state.selectedMapId || state.countryId || null, speak: state.speakRef,
+    onCountryChange(countryId) {
+      if (!countryId) return;
+      state.selectedMapId = countryId;
+      writeWorkspaceRoute?.('replaceState');
+    },
     onXpEarned({ countryId: questCountryId, missionId, title, conquered }) {
       recordLesson({ kind: 'quest', id: `quest-${missionId}`, countryId: questCountryId || state.selectedMapId || state.countryId || 'JPN', title: `Quest · ${title}` });
       if (Array.isArray(conquered)) atlas.setConqueredCountries(conquered);
@@ -381,6 +381,7 @@ function createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, rend
     onOpenBasics: id => setView('basics', { mapId: id, focus: true }),
     onOpenDesk: () => setView('desk', { focus: true }),
     onStartTour: () => state.naraTourRef?.startQuestTour(),
+    onAskNara,
   });
   const minigameController = createDashboardMinigame({
     root: dom.minigamePulauHost, getUserId: () => getUser().id, getCatalog: () => state.catalog, speak: state.speakRef,
@@ -394,15 +395,19 @@ function createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, rend
       if (state.profileOpen) getProfileDrawer()?.render();
     },
   });
-  return { questController, minigameController, openQuestCountry };
+  return { questController, minigameController };
 }
 
 function createDashboardSubsystems(ctx) {
-  const { dom, state, prefs, progress, extras, motion, inlineAtlas, activity, atlas, getUser, speak, recordLesson, persistProgress, renderTopStats, getProfileDrawer, getMenuCtrl, setView, selectMapCountry, openDiscover } = ctx;
+  const { dom, state, prefs, progress, extras, motion, inlineAtlas, activity, atlas, getUser, speak, recordLesson, persistProgress, renderTopStats, getProfileDrawer, getMenuCtrl, setView, selectMapCountry, openDiscover, writeWorkspaceRoute } = ctx;
   state.speakRef = speak;
   let qm = null;
   let naraTour = null;
-  const openQuestCountry = countryId => { setView('quest', { focus: true }); qm?.questController?.openCountry(countryId); };
+  const openQuestCountry = countryId => {
+    if (countryId) state.selectedMapId = countryId;
+    setView('quest', { mapId: countryId, focus: true });
+    qm?.questController?.openCountry(countryId);
+  };
   const getSavedPhraseIds = () => {
     const set = new Set(extras.savedPhrases);
     for (const c of expeditionCountries) if (progress[c.id]?.journal) set.add(c.id);
@@ -433,7 +438,7 @@ function createDashboardSubsystems(ctx) {
     onStatsChange: renderTopStats,
   });
   const expeditionArchive = createExpeditionArchive({
-    container: dom.mejaEkspedisiRoot, getUser, getPrefs: () => prefs, getCatalog: () => state.catalog,
+    container: dom.mejaEkspedisiRoot, getUser, getCatalog: () => state.catalog,
     getSelectedCountryId: () => state.selectedMapId || null, getVisitedIds: () => extras.visitedCountries || [],
     getSavedPhraseIds, getDossier: id => inspector.dossierCache.get(id) || null,
     getQuestConqueredIds: () => getQuestConqueredIds(getUser().id), getQuestBonusXp: () => getQuestBonusXp(getUser().id),
@@ -446,13 +451,24 @@ function createDashboardSubsystems(ctx) {
     onOpenBasics: id => setView('basics', { mapId: id, focus: true }),
     onStatsChange: renderTopStats, onStartTour: () => naraTour?.startExpeditionTour(), recordLesson,
   });
-  qm = createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, renderTopStats, getProfileDrawer, setView, selectMapCountry, openQuestCountry });
+  let secondary = null;
+  const openCoachWithContext = (countryId, prefillGoal = '') => {
+    const cid = /^[A-Z]{3}$/.test(countryId || '') ? countryId : (state.selectedMapId || state.countryId || 'IDN');
+    saveCoachPrefs(getUser().id, { ...loadCoachPrefs(getUser().id), countryId: cid });
+    state.selectedMapId = cid;
+    secondary?.rooms?.setPendingPrompt?.(cid, prefillGoal);
+    setView('coach', { mapId: cid, focus: true });
+  };
+  qm = createQuestAndMinigame({
+    dom, state, getUser, atlas, recordLesson, renderTopStats, getProfileDrawer, setView, selectMapCountry, writeWorkspaceRoute,
+    onAskNara: openCoachWithContext,
+  });
   const stage04Controller = createStage04Controller({
     dom,
     getUserId: () => getUser().id,
     pulau: qm.minigameController,
   });
-  const secondary = createSecondaryLearningRooms({ ...ctx, inspector, openQuestCountry, getSub: () => ({ languageRoom, expeditionArchive }) });
+  secondary = createSecondaryLearningRooms({ ...ctx, inspector, openQuestCountry, getSub: () => ({ languageRoom, expeditionArchive }) });
   naraTour = createNaraDashboardTour({
     getUserId: () => getUser().id,
     isMobile: atlas.isMobile,
@@ -638,13 +654,79 @@ function renderTopStatsAfterMount({ dom, state, prefs, atlas, sub, renderGlobalS
   void loadDashboardCatalog({ dom, state, atlas, sub, renderGlobalSearch, writeWorkspaceRoute });
 }
 
+function createProgressSyncBridge({ getUser, state, getProfileDrawer, getProgression }) {
+  let syncStatus = 'local', lastSyncedXp = -1, syncTimer = 0, toastTimer = 0;
+  const showLevelUpToast = prog => {
+    let toast = document.getElementById('level-up-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'level-up-toast';
+      toast.className = 'level-up-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = `<span class="level-up-kicker">Naik Level</span><strong>Lv. ${prog.level} · ${prog.levelName}</strong><small>Tier ${prog.rankLabel} · ${prog.totalXp} XP total</small>`;
+    toast.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 4600);
+  };
+  const scheduleProgressSync = prog => {
+    if (!prog || prog.totalXp === lastSyncedXp) return;
+    window.clearTimeout(syncTimer);
+    syncTimer = window.setTimeout(async () => {
+      const res = await serverSyncProgress({ sources: prog.sources, learningEntries: collectUserLearningSnapshot(getUser().id) });
+      if (res.ok) {
+        syncStatus = 'account';
+        lastSyncedXp = prog.totalXp;
+        if (state.profileOpen) getProfileDrawer()?.render();
+      }
+    }, 900);
+  };
+  const hydrateFromServer = () => void serverLoadProgress().then(res => {
+    if (!res.supported || !res.ok) return;
+    syncStatus = 'account';
+    const uid = getUser().id;
+    const localProg = getProgression();
+    const remote = res.progress;
+    if (remote && Number(remote.totalXp) > localProg.totalXp && remote.learningEntries && typeof remote.learningEntries === 'object') {
+      const marker = `sapa-asia.hydrated-once.${uid}`;
+      const stamp = `${remote.totalXp}:${remote.updatedAt || ''}`;
+      let prevMarker = '';
+      try { prevMarker = sessionStorage.getItem(marker) || ''; } catch { /* ignore */ }
+      if (prevMarker !== stamp && hydrateLearningSnapshot(remote.learningEntries, uid) > 0) {
+        try { sessionStorage.setItem(marker, stamp); } catch { /* ignore */ }
+        window.location.reload();
+        return;
+      }
+    }
+    if (localProg.totalXp > Number(remote?.totalXp || 0) || (!remote && localProg.totalXp >= 0)) {
+      lastSyncedXp = -1;
+      scheduleProgressSync(localProg);
+    } else {
+      lastSyncedXp = Number(remote?.totalXp || 0);
+    }
+    if (state.profileOpen) getProfileDrawer()?.render();
+  });
+  return { getSyncStatus: () => syncStatus, showLevelUpToast, scheduleProgressSync, hydrateFromServer };
+}
+
+function scheduleInitialAtlasGuidance({ dom, state, userId, sub, launchIdentityWizard }) {
+  const params = new URLSearchParams(window.location.search);
+  const isDeepLink = Boolean(params.get('negara') || params.get('tahap') || (params.get('tab') && params.get('tab') !== 'atlas'));
+  if (isDeepLink || state.view !== 'atlas') return;
+  if (!hasCompletedExplorerOnboarding(userId)) {
+    window.setTimeout(() => { if (!dom.appShell.hidden) launchIdentityWizard({ offerTourAfter: true }); }, 380);
+  } else {
+    sub.naraTour.scheduleAutoStart(700);
+  }
+}
+
 function bootDashboard() {
   const user = getCurrentUser();
   if (!user) { window.location.replace(`/masuk?reason=auth&next=${encodeURIComponent(window.location.pathname + window.location.search)}`); return; }
   void serverVerifySession().then(check => {
-    if (check.supported && !check.authenticated) {
-      window.location.replace(`/masuk?reason=auth&next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
-    }
+    if (check.supported && !check.authenticated) window.location.replace(`/masuk?reason=auth&next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
   });
   const dom = collectDomRefs();
   if (!dom.appShell || !dom.atlasStage || !dom.atlasCanvas) return;
@@ -670,44 +752,11 @@ function bootDashboard() {
   const currentCountry = () => expeditionCountriesById.get(state.countryId) || expeditionCountries[0];
 
   let sub = null, profileDrawer = null, menuCtrl = null, selectMapCountryRef = null;
-  let syncStatus = 'local', lastSyncedXp = -1, syncTimer = 0, toastTimer = 0;
   const getProgression = () => computeXpBreakdown({
-    atlasXp: activity.snapshot().journey?.xp || 0,
-    languageXp: getLanguageTopicXp(currentUser.id),
-    questXp: getQuestBonusXp(currentUser.id),
-    srsXp: getSrsBonusXp(currentUser.id),
-    minigameXp: getMinigameBonusXp(currentUser.id),
+    atlasXp: activity.snapshot().journey?.xp || 0, languageXp: getLanguageTopicXp(currentUser.id),
+    questXp: getQuestBonusXp(currentUser.id), srsXp: getSrsBonusXp(currentUser.id), minigameXp: getMinigameBonusXp(currentUser.id),
   });
-  const showLevelUpToast = prog => {
-    let toast = document.getElementById('level-up-toast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.id = 'level-up-toast';
-      toast.className = 'level-up-toast';
-      toast.setAttribute('role', 'status');
-      toast.setAttribute('aria-live', 'polite');
-      document.body.appendChild(toast);
-    }
-    toast.innerHTML = `<span class="level-up-kicker">Naik Level</span><strong>Lv. ${prog.level} · ${prog.levelName}</strong><small>Tier ${prog.rankLabel} · ${prog.totalXp} XP total</small>`;
-    toast.classList.add('is-visible');
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 4600);
-  };
-  const scheduleProgressSync = prog => {
-    if (!prog || prog.totalXp === lastSyncedXp) return;
-    window.clearTimeout(syncTimer);
-    syncTimer = window.setTimeout(async () => {
-      const res = await serverSyncProgress({
-        sources: prog.sources,
-        learningEntries: collectUserLearningSnapshot(currentUser.id),
-      });
-      if (res.ok) {
-        syncStatus = 'account';
-        lastSyncedXp = prog.totalXp;
-        if (state.profileOpen) profileDrawer?.render();
-      }
-    }, 900);
-  };
+  const syncBridge = createProgressSyncBridge({ getUser: () => currentUser, state, getProfileDrawer: () => profileDrawer, getProgression });
   const renderTopStats = () => {
     if (!sub) return;
     const prog = renderDashboardStatsChrome({
@@ -716,12 +765,22 @@ function bootDashboard() {
       getQuestBonusXp, getLanguageTopicXp, getMinigameBonusXp, getMinigameSummary, userId: currentUser.id,
     });
     if (prog) {
-      const lvCheck = checkAndStoreLevelUp(currentUser.id, prog.level);
-      if (lvCheck.leveledUp) showLevelUpToast(prog);
-      scheduleProgressSync(prog);
+      if (checkAndStoreLevelUp(currentUser.id, prog.level).leveledUp) syncBridge.showLevelUpToast(prog);
+      syncBridge.scheduleProgressSync(prog);
     }
   };
-  const recordLesson = event => { const r = activity.record(event); renderTopStats(); return r; };
+  const recordLesson = event => {
+    const r = activity.record(event);
+    if (event?.title) {
+      recordLearningEvent(currentUser.id, {
+        area: event.kind || 'belajar',
+        countryId: event.countryId || state.selectedMapId || '',
+        label: event.title,
+      });
+    }
+    renderTopStats();
+    return r;
+  };
   const writeWorkspaceRoute = createWorkspaceRouteWriter({ state });
   const atlas = createAtlasManager({
     dom, state, prefs, motion, getSelectMapCountry: () => selectMapCountryRef,
@@ -730,7 +789,11 @@ function bootDashboard() {
   });
   const setView = createViewController({ dom, state, progress, motion, atlas, writeWorkspaceRoute, renderTopStats, getSubsystems: () => sub });
   const selectMapCountry = async countryId => {
-    if (countryId) window.__sapaCloseHolidayCard?.();
+    if (countryId) {
+      window.__sapaCloseHolidayCard?.();
+      const cname = state.catalogById.get(countryId)?.name || countryId;
+      recordLearningEvent(currentUser.id, { area: 'atlas', countryId, label: `Membuka ${cname} di Atlas 3D` });
+    }
     state.selectedMapId = countryId || null; state.regionListOpen = false;
     if (expeditionCountriesById.has(countryId) && countryId !== state.countryId) {
       state.countryId = countryId; state.stageId = firstUnfinishedStage(ensureProgressEntry(progress, countryId)); state.overview = false;
@@ -747,7 +810,7 @@ function bootDashboard() {
     dom, state, prefs, progress, extras, motion, inlineAtlas, activity, atlas,
     getUser: () => currentUser, getDisplayName: () => displayName, getProgression, currentCountry, speak, recordLesson,
     persistProgress, persistExtras, renderTopStats, getProfileDrawer: () => profileDrawer, getMenuCtrl: () => menuCtrl,
-    setView, selectMapCountry, openDiscover: id => setView('discover', { mapId: id, focus: true }),
+    setView, selectMapCountry, openDiscover: id => setView('discover', { mapId: id, focus: true }), writeWorkspaceRoute,
   });
   const launchIdentityWizard = createExplorerIdentityLauncher({
     state, atlas, sub, getUser: () => currentUser, getDisplayName: () => displayName,
@@ -757,49 +820,14 @@ function bootDashboard() {
     dom, state, prefs, progress, extras, activity, atlas, sub,
     getUser: () => currentUser, setUser: u => { currentUser = u; },
     getDisplayName: () => displayName, setDisplayName: n => { displayName = n; },
-    getSyncStatus: () => syncStatus,
-    persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats,
-    launchIdentityWizard,
+    getSyncStatus: syncBridge.getSyncStatus,
+    persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats, launchIdentityWizard,
   });
   menuCtrl = createWorkspaceMenuController({ dom, state, motion, profileDrawer, setView, currentCountry, progress });
   renderTopStats();
-  void serverLoadProgress().then(res => {
-    if (!res.supported || !res.ok) return;
-    syncStatus = 'account';
-    const localProg = getProgression();
-    const remote = res.progress;
-    if (remote && Number(remote.totalXp) > localProg.totalXp && remote.learningEntries && typeof remote.learningEntries === 'object') {
-      const marker = `sapa-asia.hydrated-once.${currentUser.id}`;
-      const stamp = `${remote.totalXp}:${remote.updatedAt || ''}`;
-      let prevMarker = '';
-      try { prevMarker = sessionStorage.getItem(marker) || ''; } catch { /* ignore */ }
-      if (prevMarker !== stamp) {
-        const restored = hydrateLearningSnapshot(remote.learningEntries, currentUser.id);
-        if (restored > 0) {
-          try { sessionStorage.setItem(marker, stamp); } catch { /* ignore */ }
-          window.location.reload();
-          return;
-        }
-      }
-    }
-    if (localProg.totalXp > Number(remote?.totalXp || 0) || (!remote && localProg.totalXp >= 0)) {
-      lastSyncedXp = -1;
-      scheduleProgressSync(localProg);
-    } else {
-      lastSyncedXp = Number(remote?.totalXp || 0);
-    }
-    if (state.profileOpen) profileDrawer?.render();
-  });
+  syncBridge.hydrateFromServer();
   setView(state.view, { fromHistory: true });
-  const params = new URLSearchParams(window.location.search);
-  const isDeepLink = Boolean(params.get('negara') || params.get('tahap') || (params.get('tab') && params.get('tab') !== 'atlas'));
-  if (!isDeepLink && state.view === 'atlas') {
-    if (!hasCompletedExplorerOnboarding(currentUser.id)) {
-      window.setTimeout(() => { if (!dom.appShell.hidden) launchIdentityWizard({ offerTourAfter: true }); }, 380);
-    } else {
-      sub.naraTour.scheduleAutoStart(700);
-    }
-  }
+  scheduleInitialAtlasGuidance({ dom, state, userId: currentUser.id, sub, launchIdentityWizard });
   wireDashboardInteractions({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView, writeWorkspaceRoute });
 }
 

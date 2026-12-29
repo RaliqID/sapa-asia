@@ -11,6 +11,7 @@ import {
   getCountryStars, hasSystemVoice, isBossUnlocked, padPos, playSpeechWithRate, readQuestStore, writeQuestStore,
 } from './quest-data.mjs';
 import { buildCountryStops, buildStopStudyBrief } from './quest-stop-builder.mjs';
+import { recordLearningEvent } from './nara-context-tracker.mjs';
 
 function unlockNextOrEval(play, isLastRound) {
   if (!play || play.failed) return;
@@ -70,10 +71,15 @@ function bindGlobalAndLobbyEvents(ctx) {
     const play = state.activePlay;
     if (!play || play.stopIdx >= BOSS_STOP_IDX) return;
     play.noteOpen = !play.noteOpen; sfx.tick(); render();
+    if (play.noteOpen) root.querySelector('.qt-note-sheet [data-qt-close-note]')?.focus();
+    else root.querySelector('[data-qt-toggle-note]')?.focus();
   });
   root.querySelectorAll('[data-qt-close-note]').forEach(el => el.addEventListener('click', e => {
     if (e.target !== el && !el.classList.contains('qt-icon-btn')) return;
-    if (state.activePlay) { state.activePlay.noteOpen = false; sfx.tick(); render(); }
+    if (state.activePlay) {
+      state.activePlay.noteOpen = false; sfx.tick(); render();
+      root.querySelector('[data-qt-toggle-note]')?.focus();
+    }
   }));
   root.querySelector('[data-qt-note-audio]')?.addEventListener('click', () => {
     const note = state.activePlay?.pocketNote;
@@ -102,6 +108,24 @@ function bindGlobalAndLobbyEvents(ctx) {
   root.querySelectorAll('[data-qt-stop-retry]').forEach(btn => btn.addEventListener('click', () => {
     if (state.activePlay) openStop(state.activePlay.stopIdx, country, pool);
   }));
+  root.querySelectorAll('[data-qt-ask-nara]').forEach(btn => btn.addEventListener('click', () => {
+    const play = state.activePlay;
+    const uid = currentUserId();
+    for (const m of (play?.mistakesLog || []).slice(0, 3)) {
+      recordLearningEvent(uid, {
+        area: 'quest',
+        countryId: country.id,
+        kind: 'mistake',
+        label: `Salah Pos ${padPos((play?.stopIdx ?? 0) + 1)} ${country.name}: ${m.kicker || 'Soal'}`,
+        detail: `Tepatnya: ${m.expected}`,
+      });
+    }
+    const stopNum = padPos((play?.stopIdx ?? 0) + 1);
+    sfx.tick();
+    cleanupActiveMap();
+    state.activePlay = null;
+    ctx.onAskNara?.(country.id, `Bantu evaluasi kesalahanku di Pos ${stopNum} ${country.name}`);
+  }));
   root.querySelector('[data-qt-open-eval]')?.addEventListener('click', () => {
     if (state.activePlay && !state.activePlay.failed) {
       state.activePlay.evalReady = true;
@@ -114,11 +138,36 @@ function bindGlobalAndLobbyEvents(ctx) {
   root.querySelector('[data-qt-enter-trail]')?.addEventListener('click', () => { sfx.tick(); state.screen = 'trail'; render(); window.scrollTo?.({ top: 0, behavior: 'auto' }); });
   root.querySelector('[data-qt-arrival-speak]')?.addEventListener('click', () => { if (fact) speakOrChime(fact.script, fact.lang, 1, ctx); });
 
-  if (state.screen === 'arrival' && !state.activePlay) {
+  const hasOpenModal = Boolean(state.celebrationModal || state.pickerOpen || state.materialDrawerOpen || state.activePlay?.noteOpen);
+  if (hasOpenModal || (state.screen === 'arrival' && !state.activePlay)) {
     setArrivalKeyHandler(event => {
+      if (event.key === 'Escape') {
+        if (state.celebrationModal) {
+          event.preventDefault(); sfx.tick(); state.celebrationModal = null; render(); return;
+        }
+        if (state.pickerOpen) {
+          event.preventDefault(); sfx.tick(); state.pickerOpen = false; render();
+          root.querySelector('[data-qt-open-picker]')?.focus(); return;
+        }
+        if (state.materialDrawerOpen) {
+          event.preventDefault(); sfx.tick(); state.materialDrawerOpen = false; render();
+          root.querySelector('[data-qt-open-materials]')?.focus(); return;
+        }
+        if (state.activePlay?.noteOpen) {
+          event.preventDefault(); sfx.tick(); state.activePlay.noteOpen = false; render();
+          root.querySelector('[data-qt-toggle-note]')?.focus(); return;
+        }
+        if (state.screen === 'arrival' && !state.activePlay) {
+          if (event.target?.tagName === 'INPUT' || event.target?.tagName === 'TEXTAREA') return;
+          event.preventDefault(); sfx.tick(); state.screen = 'lobby'; render(); window.scrollTo?.({ top: 0, behavior: 'auto' });
+        }
+        return;
+      }
+      if (hasOpenModal) return;
       if (event.target?.tagName === 'INPUT' || event.target?.tagName === 'TEXTAREA') return;
-      if (event.key === 'Escape') { event.preventDefault(); sfx.tick(); state.screen = 'lobby'; render(); window.scrollTo?.({ top: 0, behavior: 'auto' }); }
-      else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); sfx.tick(); state.screen = 'trail'; render(); window.scrollTo?.({ top: 0, behavior: 'auto' }); }
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault(); sfx.tick(); state.screen = 'trail'; render(); window.scrollTo?.({ top: 0, behavior: 'auto' });
+      }
     });
   }
 }
@@ -234,8 +283,14 @@ function bindTrailAndPickerEvents(ctx) {
   bindLiveSearch(root, '[data-qt-search]', v => { state.pickerQuery = v; }, render);
   root.querySelectorAll('[data-qt-pick-country]').forEach(b => b.addEventListener('click', () => { sfx.tick(); state.pickerOpen = false; selectCountry(b.dataset.qtPickCountry, pool); }));
   root.querySelectorAll('[data-qt-dossier-tab]').forEach(b => b.addEventListener('click', () => { sfx.tick(); state.dossierTab = b.dataset.qtDossierTab || 'geo'; render(); }));
-  root.querySelectorAll('[data-qt-open-materials]').forEach(b => b.addEventListener('click', () => { sfx.tick(); state.materialDrawerOpen = true; render(); }));
-  root.querySelectorAll('[data-qt-close-materials]').forEach(b => b.addEventListener('click', () => { sfx.tick(); state.materialDrawerOpen = false; render(); }));
+  root.querySelectorAll('[data-qt-open-materials]').forEach(b => b.addEventListener('click', () => {
+    sfx.tick(); state.materialDrawerOpen = true; render();
+    root.querySelector('.qt-material-drawer [data-qt-close-materials]')?.focus();
+  }));
+  root.querySelectorAll('[data-qt-close-materials]').forEach(b => b.addEventListener('click', () => {
+    sfx.tick(); state.materialDrawerOpen = false; render();
+    root.querySelector('[data-qt-open-materials]')?.focus();
+  }));
   root.querySelectorAll('[data-qt-pan-dir]').forEach(b => b.addEventListener('click', () => getActiveDiorama()?.panBy?.((Number(b.dataset.qtPanDir) || 1) * 420)));
   root.querySelectorAll('[data-qt-node]').forEach(b => b.addEventListener('click', () => updateSelectedTrailNode(ctx, Number(b.dataset.qtNode))));
   root.querySelectorAll('[data-qt-play-stop]').forEach(b => b.addEventListener('click', e => openStop(Number(e.currentTarget.dataset.qtPlayStop), country, pool)));

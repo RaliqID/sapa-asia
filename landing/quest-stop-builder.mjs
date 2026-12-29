@@ -127,15 +127,21 @@ export function getStopPhotos(countryId, { cardDataCache, basicsDataCache }) {
   const basics = basicsDataCache.get(countryId);
   const placePhoto = basics?.subjects?.find(s => s.id === 'tempat')?.photo?.src;
   const culturePhoto = basics?.subjects?.find(s => s.id === 'budaya')?.photo?.src;
-  if (!cached.length && !placePhoto && !culturePhoto) {
+  const phrasePhoto = basics?.subjects?.find(s => s.id === 'frasa')?.photo?.src;
+  if (!cached.length && !placePhoto && !culturePhoto && !phrasePhoto) {
     return Array.from({ length: TOTAL_STOPS }, () => hero);
   }
   return [
-    hero, cached[0]?.src || hero, cached[1]?.src || culturePhoto || hero,
+    hero,
+    phrasePhoto || cached[0]?.src || hero,
+    culturePhoto || cached[1]?.src || hero,
     placePhoto || cached[2]?.src || cached[0]?.src || hero,
-    cached[2]?.src || cached[1]?.src || hero, culturePhoto || cached[1]?.src || cached[0]?.src || hero,
-    cached[0]?.src || placePhoto || hero, cached[3]?.src || cached[0]?.src || hero,
-    cached[3]?.src || hero, cached[3]?.src || cached[2]?.src || hero,
+    cached[2]?.src || cached[1]?.src || placePhoto || hero,
+    culturePhoto || cached[1]?.src || cached[0]?.src || hero,
+    phrasePhoto || cached[0]?.src || placePhoto || hero,
+    phrasePhoto || cached[3]?.src || cached[0]?.src || hero,
+    hero,
+    hero,
   ];
 }
 
@@ -248,7 +254,7 @@ function buildLandmarkPlay({ country, fact, others, placeSub, galleryPhotos, pho
     });
     const placeSrc = placeSub.photo?.src || photos[3];
     beats.push({
-      kicker: 'SOROTAN DESTINASI', photo: placeSrc, photoCaption: captionFor(placeSrc),
+      kicker: 'SOROTAN DESTINASI', photo: placeSrc, photoCaption: captionFor(placeSrc), hidePhotoSpoiler: true,
       title: `Di ${placeSub.location?.name || fact.capital}, destinasi atau rute khas apakah yang disorot di ${country.name}?`,
       options: shuffle([{ label: placeSub.title, correct: true }, ...placeDecoys.map(d => ({ label: d, correct: false }))]),
       factLine: trimSentence(placeSub.body || `${placeSub.title} menjadi destinasi penting di ${country.name}.`, 132),
@@ -295,9 +301,14 @@ function buildGalleryPlay({ country, fact, others, basics, placeSub, galleryPhot
       const decoys = pickNonOverlappingOptions(pair.target.caption, otherCaptions, 2, {
         fallbackPool: CURATED_LANDMARK_DECOYS,
       });
+      const subjectLabel = pair.target.chapter === 'budaya'
+        ? 'dokumentasi tradisi dan budaya'
+        : pair.target.chapter === 'frasa'
+          ? 'dokumentasi suasana lokal'
+          : 'dokumentasi lokasi asli';
       beats.push({
         kicker: pair.kicker, photo: pair.target.src, photoCaption: pair.target.caption || captionFor(pair.target.src), hidePhotoSpoiler: true,
-        title: `Cocokkan dokumentasi foto asli ${country.name} berikut dengan judul lokasinya:`,
+        title: `Cocokkan ${subjectLabel} ${country.name} berikut dengan keterangan yang tepat:`,
         options: shuffle([{ label: pair.target.caption, correct: true }, ...decoys.map(d => ({ label: d, correct: false }))]),
         factLine: `${pair.target.caption}: ${trimSentence(pair.target.alt || fact.summary, 128)}`,
       });
@@ -334,15 +345,16 @@ function buildGalleryPlay({ country, fact, others, basics, placeSub, galleryPhot
   return makeGeoPlay(4, beats);
 }
 
-function buildCulturePlay({ country, fact, others, geoSub, placeSub, cultureSub, photos }) {
+function buildCulturePlay({ country, fact, others, geoSub, placeSub, cultureSub, phraseSub, photos, captionFor }) {
   const beats = [];
   const heritageFact = (geoSub?.facts || []).find(f => /warisan/i.test(f.label));
   if (cultureSub?.title) {
     const cultDecoys = pickNonOverlappingOptions(cultureSub.title, shuffle(CULTURE_TITLE_DECOYS), 2, {
       fallbackPool: CURATED_PLACE_DECOYS,
     });
+    const cultPhoto = cultureSub.photo?.src || photos[5];
     beats.push({
-      kicker: 'PRAKTIK BUDAYA', photo: cultureSub.photo?.src || photos[5],
+      kicker: 'PRAKTIK BUDAYA', photo: cultPhoto, photoCaption: captionFor(cultPhoto), hidePhotoSpoiler: true,
       title: `Tradisi atau praktik budaya apakah yang menjadi sorotan autentik di ${country.name}?`,
       options: shuffle([{ label: cultureSub.title, correct: true }, ...cultDecoys.map(d => ({ label: d, correct: false }))]),
       factLine: trimSentence(cultureSub.body || `${cultureSub.title} adalah warisan budaya penting ${country.name}.`, 136),
@@ -355,8 +367,18 @@ function buildCulturePlay({ country, fact, others, geoSub, placeSub, cultureSub,
       'Observatorium Astronomi Bukit Utara',
       'Taman Teras Batu di lembah sungai timur',
     ], 2, { fallbackPool: CURATED_LANDMARK_DECOYS });
+    const placePhotoSrc = placeSub?.photo?.src || '';
+    const placeCaption = placePhotoSrc ? captionFor(placePhotoSrc) : '';
+    const placeMatchesHeritage = Boolean(placePhotoSrc && (
+      tokenOverlapRatio(placeCaption, heritageFact.value) > 0.15
+      || tokenOverlapRatio(placeSub?.title || '', heritageFact.value) > 0.15
+    ));
+    const whPhoto = placeMatchesHeritage ? placePhotoSrc : (photos[0] || photos[5]);
     beats.push({
-      kicker: 'WARISAN DUNIA', photo: placeSub?.photo?.src || photos[5],
+      kicker: 'WARISAN DUNIA',
+      photo: whPhoto,
+      photoCaption: placeMatchesHeritage ? placeCaption : (captionFor(whPhoto) || `Lanskap ${country.name}`),
+      hidePhotoSpoiler: placeMatchesHeritage,
       title: `Situs atau warisan bersejarah manakah yang tercatat berasal dari ${country.name}?`,
       options: shuffle([{ label: heritageFact.value, correct: true }, ...whDecoys.map(d => ({ label: d, correct: false }))]),
       factLine: `Tercatat resmi: ${heritageFact.value}.`,
@@ -364,7 +386,7 @@ function buildCulturePlay({ country, fact, others, geoSub, placeSub, cultureSub,
   }
   const decoyLangs = pickDistinctLanguages(fact.language, others, 2);
   beats.push({
-    kicker: 'IDENTITAS BAHASA', photo: photos[1],
+    kicker: 'IDENTITAS BAHASA', photo: phraseSub?.photo?.src || photos[1],
     title: `Dalam kehidupan budaya di ${country.name}, bahasa utama apa yang digunakan untuk menyapa "${fact.reading}"?`,
     options: shuffle([{ label: fact.language, correct: true }, ...decoyLangs.map(l => ({ label: l, correct: false }))]),
     factLine: `"${fact.reading}" (${fact.meaning}) berasal dari bahasa ${fact.language}.`,
@@ -422,20 +444,21 @@ function filterCurrencyDecoys(curVal) {
   return CURRENCY_DECOYS.filter(c => !isCurrencyTooSimilar(c, curVal));
 }
 
-function buildEconomyPlay({ country, fact, others, geoSub, placeSub, photos }) {
+function buildEconomyPlay({ country, fact, others, geoSub, phraseSub, cultureSub, photos }) {
   const curVal = (geoSub?.facts || []).find(f => /mata uang/i.test(f.label))?.value || `Mata uang lokal ${country.name}`;
   const curDecoys = shuffle(filterCurrencyDecoys(curVal)).slice(0, 2);
   const decoyCap1 = ASIA_FACTS[others[0]?.id]?.capital || 'Manila';
   const altReg = REGION_FILTERS.find(r => r !== 'Semua' && r !== country.region) || 'Asia Tengah';
+  const streetPhoto = phraseSub?.photo?.src || photos[7];
   return makeGeoPlay(7, [
     {
-      kicker: 'MATA UANG RESMI', photo: placeSub?.photo?.src || photos[7],
+      kicker: 'MATA UANG RESMI', photo: streetPhoto,
       title: `Jika bertransaksi di pasar tradisional ${fact.capital} (${country.name}), mata uang resmi apa yang digunakan?`,
       options: shuffle([{ label: curVal, correct: true }, ...curDecoys.map(d => ({ label: d, correct: false }))]),
       factLine: `Tepat! Transaksi harian di ${country.name} memakai ${curVal}.`,
     },
     {
-      kicker: 'PUSAT KOTA & KAWASAN', photo: photos[7],
+      kicker: 'PUSAT KOTA & KAWASAN', photo: photos[0],
       title: `Pasangan ibu kota dan kawasan PBB manakah yang tepat untuk ${country.name}?`,
       options: shuffle([
         { label: `${fact.capital} · ${country.region}`, correct: true },
@@ -445,7 +468,7 @@ function buildEconomyPlay({ country, fact, others, geoSub, placeSub, photos }) {
       factLine: `${country.name} beribu kota di ${fact.capital} dan berada di kawasan ${country.region}.`,
     },
     {
-      kicker: 'ETIKA TRANSAKSI', photo: photos[2],
+      kicker: 'ETIKA TRANSAKSI', photo: cultureSub?.photo?.src || streetPhoto,
       title: `Saat membeli cendera mata atau jamuan di ${fact.capital}, sikap tamu manakah yang paling dianjurkan?`,
       options: shuffle([
         { label: trimSentence(fact.etiquette, 114), correct: true },
@@ -497,31 +520,38 @@ function buildRegionPlay({ country, fact, others, pool, photos }) {
   ]);
 }
 
-function buildBossPlay({ country, fact, others, geoSub, placeSub, photos }) {
+function buildBossPlay({ country, fact, others, geoSub, placeSub, cultureSub, phraseSub, photos, captionFor }) {
   const bespokeBoss = BESPOKE_BOSS[country.id] || null;
   const decoys = others.slice(0, 2).map(c => ASIA_FACTS[c.id]);
   const meaningDecoys = pickDistinctDecoys(fact.meaning, others.map(c => ASIA_FACTS[c.id]), 2);
   const curVal = (geoSub?.facts || []).find(f => /mata uang/i.test(f.label))?.value;
+  const pPhrase = phraseSub?.photo?.src || photos[1];
+  const pCulture = cultureSub?.photo?.src || photos[2];
+  const pPlace = placeSub?.photo?.src || photos[3];
+  const pCover = photos[0] || photos[BOSS_STOP_IDX];
   const q1 = {
     kicker: 'RONDE 1 / 5 · UJI DENGAR SAPAAN', hasAudio: true, audioScript: fact.script, audioLang: fact.lang || 'en-US',
+    photo: pPhrase, photoCaption: captionFor(pPhrase),
     prompt: `Dengarkan sapaan asli ${country.name} ("${fact.script}") tanpa panduan latin. Apa maknanya?`,
     options: shuffle([
       { label: fact.meaning, correct: true, reaction: `Tepat! "${fact.reading}" bermakna "${fact.meaning}".` },
-      ...meaningDecoys.map(d => ({ label: d, correct: false, reaction: 'Belum tepat — dengarkan lagi pelafalannya.' })),
+      ...meaningDecoys.map(d => ({ label: d, correct: false, reaction: 'Belum tepat. Dengarkan lagi pelafalannya.' })),
     ]),
   };
   const q2 = {
     kicker: 'RONDE 2 / 5 · ETIKA TAMU SETEMPAT',
+    photo: pCulture, photoCaption: captionFor(pCulture),
     prompt: `Saat disambut warga lokal di ${fact.capital}, sikap manakah yang paling santun?`,
     options: shuffle([
       { label: trimSentence(fact.etiquette, 112), correct: true, reaction: `Santun! Tata krama ini sangat dihargai di ${country.name}.` },
-      { label: REALISTIC_TABOOS[(country.id.charCodeAt(0) + 1) % REALISTIC_TABOOS.length], correct: false, reaction: 'Kurang santun untuk tamu — perhatikan adat setempat!' },
+      { label: REALISTIC_TABOOS[(country.id.charCodeAt(0) + 1) % REALISTIC_TABOOS.length], correct: false, reaction: 'Kurang santun untuk tamu. Perhatikan adat setempat!' },
       { label: trimSentence(REALISTIC_TABOOS[(country.id.charCodeAt(0) + 4) % REALISTIC_TABOOS.length], 112), correct: false, reaction: 'Sikap ini sebaiknya dihindari di ruang publik lokal.' },
     ]),
   };
   const q3 = placeSub?.title
     ? {
         kicker: 'RONDE 3 / 5 · DESTINASI & BUDAYA',
+        photo: pPlace, photoCaption: captionFor(pPlace), hidePhotoSpoiler: true,
         prompt: `Sorotan tempat atau situs autentik manakah yang menjadi bagian dari ekspedisi ${country.name}?`,
         options: shuffle([
           { label: placeSub.title, correct: true, reaction: `Tepat! ${placeSub.title} tercatat di arsip ekspedisi ${country.name}.` },
@@ -536,7 +566,9 @@ function buildBossPlay({ country, fact, others, geoSub, placeSub, photos }) {
         ]),
       }
     : {
-        kicker: 'RONDE 3 / 5 · BAHASA UTAMA', prompt: `Bahasa utama apa yang digunakan warga di ${fact.capital} (${country.name})?`,
+        kicker: 'RONDE 3 / 5 · BAHASA UTAMA',
+        photo: pPhrase, photoCaption: captionFor(pPhrase),
+        prompt: `Bahasa utama apa yang digunakan warga di ${fact.capital} (${country.name})?`,
         options: shuffle([
           { label: fact.language, correct: true, reaction: `Benar! Bahasa ${fact.language} digunakan di ${country.name}.` },
           ...pickDistinctLanguages(fact.language, others, 2).map(l => ({
@@ -546,29 +578,35 @@ function buildBossPlay({ country, fact, others, geoSub, placeSub, photos }) {
       };
   const q4 = curVal
     ? {
-        kicker: 'RONDE 4 / 5 · MATA UANG RESMI', prompt: `Mata uang resmi manakah yang sah digunakan saat berbelanja di ${fact.capital}?`,
+        kicker: 'RONDE 4 / 5 · MATA UANG RESMI',
+        photo: pPhrase, photoCaption: captionFor(pPhrase),
+        prompt: `Mata uang resmi manakah yang sah digunakan saat berbelanja di ${fact.capital}?`,
         options: shuffle([
           { label: curVal, correct: true, reaction: `Tepat! ${curVal} adalah mata uang resmi ${country.name}.` },
-          ...shuffle(filterCurrencyDecoys(curVal)).slice(0, 2).map(d => ({ label: d, correct: false, reaction: 'Itu mata uang negara lain — cek kembali bekal Ekonomi.' })),
+          ...shuffle(filterCurrencyDecoys(curVal)).slice(0, 2).map(d => ({ label: d, correct: false, reaction: 'Itu mata uang negara lain. Cek kembali bekal Ekonomi.' })),
         ]),
       }
     : {
-        kicker: 'RONDE 4 / 5 · KAWASAN ASIA', prompt: `Di sub-kawasan UN M49 manakah ${country.name} berada?`,
+        kicker: 'RONDE 4 / 5 · KAWASAN ASIA',
+        photo: pCover, photoCaption: captionFor(pCover),
+        prompt: `Di sub-kawasan UN M49 manakah ${country.name} berada?`,
         options: shuffle([
           { label: country.region, correct: true, reaction: `Benar! ${country.name} berada di ${country.region}.` },
-          ...shuffle(REGION_FILTERS.filter(r => r !== 'Semua' && r !== country.region)).slice(0, 2).map(r => ({ label: r, correct: false, reaction: 'Belum tepat — periksa posisi negaranya di peta Asia.' })),
+          ...shuffle(REGION_FILTERS.filter(r => r !== 'Semua' && r !== country.region)).slice(0, 2).map(r => ({ label: r, correct: false, reaction: 'Belum tepat. Periksa posisi negaranya di peta Asia.' })),
         ]),
       };
   const q5 = {
-    kicker: 'RONDE 5 / 5 · VERIFIKASI PASPOR', prompt: `Konfirmasi identitas resmi ${country.name} sebelum petugas mencap paspormu:`,
+    kicker: 'RONDE 5 / 5 · VERIFIKASI PASPOR',
+    photo: pCover, photoCaption: captionFor(pCover),
+    prompt: `Konfirmasi identitas resmi ${country.name} sebelum petugas mencap paspormu:`,
     options: shuffle([
       { label: `${fact.capital} · bahasa ${fact.language} · ${country.region}`, correct: true, reaction: `Identitas terverifikasi! Meja stempel paspor ${country.name} resmi terbuka.` },
       { label: `${decoys[0]?.capital || 'Manila'} · bahasa ${decoys[0]?.language || 'Tagalog'} · ${others[0]?.region || 'Asia Tenggara'}`, correct: false, reaction: 'Kombinasi ibu kota dan bahasa itu milik negara Asia lain.' },
-      { label: `${decoys[1]?.capital || 'Astana'} · bahasa ${decoys[1]?.language || 'Kazakh'} · ${others[1]?.region || 'Asia Tengah'}`, correct: false, reaction: 'Belum cocok — periksa ulang ibu kota, bahasa, dan kawasannya.' },
+      { label: `${decoys[1]?.capital || 'Astana'} · bahasa ${decoys[1]?.language || 'Kazakh'} · ${others[1]?.region || 'Asia Tengah'}`, correct: false, reaction: 'Belum cocok. Periksa ulang ibu kota, bahasa, dan kawasannya.' },
     ]),
   };
   return {
-    stopIdx: BOSS_STOP_IDX, kind: 'boss-passport', host: `Petugas Paspor · ${fact.capital}`, photo: photos[BOSS_STOP_IDX],
+    stopIdx: BOSS_STOP_IDX, kind: 'boss-passport', host: `Petugas Paspor · ${fact.capital}`, photo: pCover, photoCaption: captionFor(pCover),
     questions: [q1, q2, q3, q4, q5], qIdx: 0, qPassed: false, picked: null,
     bowChallenge: bespokeBoss, bowAngle: 12, bowDone: !bespokeBoss, bowFeedback: '',
     verified: false, stamped: false, speaking: false, feedback: '', solved: false,

@@ -25,7 +25,6 @@ import {
 import {
   FOCUS_MODES,
   MINUTES_OPTIONS,
-  PROMPT_CHIPS,
   bindCountryPicker,
   buildAdaptiveCoachPlan,
   buildGreetingText,
@@ -39,16 +38,27 @@ import {
   resolveSelectedCountry,
   sortedCountryCatalog,
 } from './dashboard-coach-plan.mjs';
+import {
+  buildContextualPromptChips,
+  buildNaraLearnerSnapshot,
+  formatContextRibbonText,
+  loadShareContextPref,
+  saveShareContextPref,
+} from './nara-context-tracker.mjs';
 
 export { buildAdaptiveCoachPlan, buildOfflineAiAdvice };
 
 const SVG_SEND = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>';
 const SVG_CHEVRON = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>';
 
-function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps, pct, prefs, manualChecks, autoCats, defaultTimerSec, targetCountry, catalog }) {
+function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps, pct, prefs, manualChecks, autoCats, defaultTimerSec, targetCountry, catalog, learnerSnapshot, shareContext }) {
   const hint = formatExplorerCoachHint(explorerProfile) || buildGreetingText({
     streak: snap.streak || 0, srsDue: telemetry.srsDue || 0, completedSteps: doneSteps, totalSteps: steps.length,
   });
+  const dynamicChips = buildContextualPromptChips({ snapshot: learnerSnapshot, targetCountry });
+  const ribbonText = shareContext
+    ? formatContextRibbonText(learnerSnapshot)
+    : 'Konteks aktivitas dimatikan · Nara hanya membaca negara dan tujuan yang kamu tulis.';
   return `<div class="learning-room learning-room--coach ed-page">
     <header class="ed-head">
       <div class="ed-head-copy">
@@ -119,10 +129,19 @@ function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps,
             <button type="button" class="ed-text-cta" data-open-target-basics="${escapeHtml(targetCountry.id)}">Bacaan</button>
           </div>
         </div>
+        <div class="na-context-strip" aria-label="Status konteks belajar yang dibaca Nara">
+          <div class="na-context-summary">
+            <strong>Jejak terbaca</strong>
+            <span>${escapeHtml(ribbonText)}</span>
+          </div>
+          <button type="button" class="na-context-toggle" id="nc-context-toggle" aria-pressed="${shareContext ? 'true' : 'false'}" title="Aktifkan agar Nara membaca progres, kesalahan terbaru, dan kartu SRS jatuh tempo">
+            ${shareContext ? 'Konteks: Aktif' : 'Konteks: Mati'}
+          </button>
+        </div>
         <div class="na-chat-stream">
           <p class="na-greeting">Mau belajar apa tentang <strong>${escapeHtml(targetCountry.name)}</strong> dalam ${prefs.minutes} menit?</p>
-          <div class="na-chips" role="group" aria-label="Contoh pertanyaan">
-            ${PROMPT_CHIPS.map(text => `<button type="button" class="na-chip" data-prompt-chip="${escapeHtml(text)}">${escapeHtml(text)}</button>`).join('')}
+          <div class="na-chips" role="group" aria-label="Saran pertanyaan sesuai progresmu">
+            ${dynamicChips.map(text => `<button type="button" class="na-chip" data-prompt-chip="${escapeHtml(text)}">${escapeHtml(text)}</button>`).join('')}
           </div>
           <div class="na-thread" id="nc-thread-history" hidden></div>
           ${renderSentImageHtml()}
@@ -168,6 +187,7 @@ export function createLearningRooms({
   let disposePicker = null;
   let pendingImage = null;
   let lastSentImage = null;
+  let pendingPromptDraft = null;
 
   const stopTimer = () => { if (timerId) { clearInterval(timerId); timerId = 0; } timerRunning = false; };
   const clearPicker = () => { disposePicker?.(); disposePicker = null; };
@@ -216,7 +236,7 @@ export function createLearningRooms({
     if (stream) requestAnimationFrame(() => stream.scrollTo({ top: Math.max(0, adviceEl.offsetTop - stream.offsetTop - 6), behavior: 'smooth' }));
   }
 
-  async function requestAdvice({ req, attached, goal, telemetry, targetCountry, prefs, weakestRegion, uid, today, advice, status }) {
+  async function requestAdvice({ req, attached, goal, telemetry, targetCountry, prefs, weakestRegion, uid, today, advice, status, learnerState }) {
     const aiReady = await hasStudyAi();
     if (studyRequest !== req) return;
     const commit = (text, label, note) => {
@@ -226,14 +246,16 @@ export function createLearningRooms({
       status.textContent = note;
       return entry;
     };
-    const fallback = () => commit(buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }), 'Panduan ringkas', 'Disusun dari panduan bawaan.');
+    const fallback = () => commit(buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion, learnerState }), 'Panduan ringkas', 'Disusun dari panduan bawaan sesuai progresmu.');
     if (!aiReady) {
       if (attached) { status.textContent = 'Pembacaan gambar butuh koneksi ke layanan belajar Nara. Ketik teks dari gambar bila sedang offline.'; return null; }
       return fallback();
     }
     const cid = /^[A-Z]{3}$/.test(targetCountry.id || '') ? targetCountry.id : 'IDN';
     const stepsDone = Math.min(4, Math.max(0, Math.trunc(Number(telemetry.completedTopics || 0))));
-    const payloadBody = attached ? { countryId: cid, stepsDone, minutes: prefs.minutes, goal, image: attached.dataUrl } : { countryId: cid, stepsDone, minutes: prefs.minutes, goal };
+    const payloadBody = { countryId: cid, stepsDone, minutes: prefs.minutes, goal };
+    if (attached) payloadBody.image = attached.dataUrl;
+    if (learnerState) payloadBody.learnerState = learnerState;
     const res = await fetch('/api/nara-study', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadBody), signal: req.signal });
     const payload = await res.json().catch(() => null);
     if (studyRequest !== req) return null;
@@ -242,7 +264,7 @@ export function createLearningRooms({
     return fallback();
   }
 
-  function bindAiChat({ uid, today, telemetry, targetCountry, prefs, weakestRegion }) {
+  function bindAiChat({ uid, today, telemetry, targetCountry, prefs, weakestRegion, learnerSnapshot, shareContext }) {
     const form = coach.querySelector('#study-request');
     const goalInput = coach.querySelector('#study-goal');
     const status = coach.querySelector('#study-connect-status');
@@ -309,6 +331,12 @@ export function createLearningRooms({
       goalInput.focus({ preventScroll: true });
     }));
 
+    if (pendingPromptDraft && goalInput) {
+      goalInput.value = pendingPromptDraft;
+      pendingPromptDraft = null;
+      goalInput.focus({ preventScroll: true });
+    }
+
     form?.addEventListener('submit', async event => {
       event.preventDefault();
       if (studyRequest) return;
@@ -317,6 +345,7 @@ export function createLearningRooms({
       studyRequest = req;
       const deadline = setTimeout(() => req.abort(), attached ? 34000 : 26000);
       const goal = goalInput.value.trim() || (attached ? 'Baca dan jelaskan gambar ini untuk belajar' : 'Lanjutkan ekspedisi');
+      const activeLearnerState = shareContext ? learnerSnapshot : null;
       advice.hidden = true; ask.disabled = true;
       if (media.attachBtn) media.attachBtn.disabled = true;
       lastSentImage = attached ? { dataUrl: attached.dataUrl, caption: goal } : null;
@@ -326,7 +355,7 @@ export function createLearningRooms({
       paintThread(appendCoachThread(uid, targetCountry.id, { role: 'user', text: goal, hasImage: Boolean(attached) }));
       status.textContent = attached ? 'Nara sedang membaca gambar...' : 'Nara sedang menyusun rencana...';
       try {
-        const saved = await requestAdvice({ req, attached, goal, telemetry, targetCountry, prefs, weakestRegion, uid, today, advice, status });
+        const saved = await requestAdvice({ req, attached, goal, telemetry, targetCountry, prefs, weakestRegion, uid, today, advice, status, learnerState: activeLearnerState });
         if (saved) {
           latestAdvice = saved;
           paintThread(appendCoachThread(uid, targetCountry.id, { role: 'nara', text: saved.text, label: saved.label }));
@@ -335,7 +364,7 @@ export function createLearningRooms({
         if (studyRequest !== req) return;
         if (attached) status.textContent = 'Koneksi sedang lambat. Coba kirim ulang gambar tersebut.';
         else {
-          latestAdvice = { text: buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion }), label: 'Panduan ringkas', countryId: targetCountry.id, countryName: targetCountry.name, minutes: prefs.minutes };
+          latestAdvice = { text: buildOfflineAiAdvice({ telemetry, minutes: prefs.minutes, goal, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion, learnerState: activeLearnerState }), label: 'Panduan ringkas', countryId: targetCountry.id, countryName: targetCountry.name, minutes: prefs.minutes };
           saveSavedAdvice(uid, today, latestAdvice); paintAdviceBubble(advice, latestAdvice);
           paintThread(appendCoachThread(uid, targetCountry.id, { role: 'nara', text: latestAdvice.text, label: latestAdvice.label }));
           status.textContent = 'Koneksi sedang lambat; memakai panduan ringkas.';
@@ -364,8 +393,23 @@ export function createLearningRooms({
     const pct = steps.length ? Math.round((doneSteps / steps.length) * 100) : 0;
     const defaultTimerSec = ((steps.find(s => !manualChecks.has(s.id) && !autoCats.has(s.category)) || steps[0])?.minutes || 5) * 60;
 
+    const explorerProfile = loadExplorerProfile(uid);
+    const shareContext = loadShareContextPref(uid);
+    const learnerSnapshot = buildNaraLearnerSnapshot({
+      userId: uid,
+      telemetry,
+      activitySnap: snap,
+      weakestRegion,
+      explorerProfile,
+      dailyNote: loadDailyNote(uid, today),
+    });
+
     coach.innerHTML = renderCoachMarkup({
-      telemetry, explorerProfile: loadExplorerProfile(uid), snap, steps, doneSteps, pct, prefs, manualChecks, autoCats, defaultTimerSec, targetCountry, catalog,
+      telemetry, explorerProfile, snap, steps, doneSteps, pct, prefs, manualChecks, autoCats, defaultTimerSec, targetCountry, catalog, learnerSnapshot, shareContext,
+    });
+    coach.querySelector('#nc-context-toggle')?.addEventListener('click', () => {
+      saveShareContextPref(uid, !shareContext);
+      renderCoach();
     });
     coach.querySelector('#nc-open-calendar')?.addEventListener('click', () => openCalendar?.());
     coach.querySelector('#nc-open-srs')?.addEventListener('click', () => openSrs?.());
@@ -386,10 +430,14 @@ export function createLearningRooms({
     coach.querySelector('[data-open-target-atlas]')?.addEventListener('click', () => openCountry?.(targetCountry.id));
     coach.querySelector('[data-open-target-basics]')?.addEventListener('click', () => openBasics?.(targetCountry.id));
     bindTimerUi(defaultTimerSec);
-    bindAiChat({ uid, today, telemetry, targetCountry, prefs, weakestRegion });
+    bindAiChat({ uid, today, telemetry, targetCountry, prefs, weakestRegion, learnerSnapshot, shareContext });
   }
 
   return {
+    setPendingPrompt(_countryId, text) {
+      const clean = String(text || '').trim().slice(0, 160);
+      if (clean) pendingPromptDraft = clean;
+    },
     reset() { clearPicker(); stopTimer(); studyRequest?.abort(); studyRequest = undefined; activeView = undefined; },
     render(viewName) {
       if (activeView === 'coach' && viewName !== activeView) { clearPicker(); stopTimer(); studyRequest?.abort(); studyRequest = undefined; }

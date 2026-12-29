@@ -2,6 +2,7 @@ import { ASIA_FACTS } from './asia-facts.mjs';
 import {
   RANKED_TIMER_BONUS_XP,
   computeComboBonusXp,
+  computeSpeedPace,
   formatComboMultiplier,
   getComboMultiplier,
 } from './quest-challenge.mjs';
@@ -34,18 +35,37 @@ function renderMistakesReview(play) {
   </section>`;
 }
 
+function renderChronometerPill(play) {
+  const pace = computeSpeedPace(play?.elapsedSec || 0, { isBoss: play?.stopIdx === BOSS_STOP_IDX });
+  const paused = Boolean(play?.noteOpen);
+  const done = Boolean(play?.failed || play?.solved || play?.verified);
+  const circ = 50.265;
+  const dashOffset = (circ * (1 - pace.ringPct / 100)).toFixed(2);
+  const titleText = `Timer ekspedisi · Kilat <= ${pace.kilatLimit}d (+10 XP), Sigap <= ${pace.sigapLimit}d (+5 XP). Otomatis jeda saat Catatan Nara terbuka.`;
+  return `<span class="qt-chrono-pill${done ? ' is-done' : ''}" data-qt-chrono-pill data-pace="${pace.id}" data-paused="${paused ? 'true' : 'false'}" title="${titleText}" aria-label="Waktu berjalan ${pace.clock}, kecepatan ${pace.label}">
+    <svg class="qt-chrono-dial" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+      <circle class="qt-chrono-track" cx="10" cy="10" r="8" fill="none" stroke-width="2.1"/>
+      <circle class="qt-chrono-arc" data-qt-chrono-ring cx="10" cy="10" r="8" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}" transform="rotate(-90 10 10)"/>
+    </svg>
+    <strong class="qt-chrono-clock" data-qt-chrono-clock>${pace.clock}</strong>
+    <span class="qt-chrono-pace" data-qt-chrono-pace>${paused ? 'Jeda' : pace.label}</span>
+  </span>`;
+}
+
 function renderEvalSummary(play, stopIdx) {
   const baseXp = stopIdx === BOSS_STOP_IDX ? XP_COUNTRY_BONUS : XP_PER_STOP;
   const isFlawless = (play?.mistakes || 0) === 0;
   const comboBonus = computeComboBonusXp(baseXp, play?.bestCombo || 0);
   const timerBonus = play?.timedMode && !play?.failed ? RANKED_TIMER_BONUS_XP : 0;
+  const pace = computeSpeedPace(play?.elapsedSec || 0, { isBoss: stopIdx === BOSS_STOP_IDX });
+  const speedBonus = !play?.failed ? pace.bonusXp : 0;
   const totalAnswered = Math.max(1, play?.answeredCount || 1);
   const pct = Math.round(((play?.correctCount || 0) / totalAnswered) * 100);
   return `<div class="qt-eval-strip">
     <div><small>Akurasi</small><strong>${play?.correctCount || 0}/${totalAnswered} (${pct}%)</strong></div>
-    <div><small>Hati sisa</small><strong>${play?.lives ?? 0}/${play?.maxLives ?? 3}</strong></div>
-    <div><small>Kombo terbaik</small><strong>${play?.bestCombo || 0} (${formatComboMultiplier(play?.bestCombo || 0)})</strong></div>
-    <div><small>Bonus</small><strong>+${(isFlawless ? XP_FLAWLESS_BONUS : 0) + comboBonus + timerBonus} XP</strong></div>
+    <div><small>Waktu · ${pace.label}</small><strong>${pace.clock}</strong></div>
+    <div><small>Kombo</small><strong>${play?.bestCombo || 0} (${formatComboMultiplier(play?.bestCombo || 0)})</strong></div>
+    <div><small>Bonus</small><strong>+${(isFlawless ? XP_FLAWLESS_BONUS : 0) + comboBonus + timerBonus + speedBonus} XP</strong></div>
   </div>`;
 }
 
@@ -59,6 +79,7 @@ function renderStopFailedCard({ play, country, stop, stageAnim }) {
   </div>`;
   const footer = `<div class="qt-stage-footer-row qt-fail-footer-row">
     <button type="button" class="qt-btn-secondary" data-qt-back-trail><span>Kembali ke Jalur</span></button>
+    <button type="button" class="qt-btn-secondary" data-qt-ask-nara>${QUEST_SVG.book}<span>Tanya Nara</span></button>
     <button type="button" class="qt-btn-primary" data-qt-stop-retry>${QUEST_SVG.reset}<span>Ulangi Pos ${stop.num}</span></button>
   </div>`;
   return renderStageCard({
@@ -74,20 +95,24 @@ export function renderClaimFooter(stopIdx, country, play, customLabel = null) {
   const baseXp = isBoss ? XP_COUNTRY_BONUS : XP_PER_STOP;
   const comboBonus = computeComboBonusXp(baseXp, play?.bestCombo || 0);
   const timerBonus = play?.timedMode ? RANKED_TIMER_BONUS_XP : 0;
+  const pace = computeSpeedPace(play?.elapsedSec || 0, { isBoss });
+  const speedBonus = !play?.failed ? pace.bonusXp : 0;
   const label = customLabel || (isBoss
-    ? `Cap Paspor ${country.name} (+${baseXp + (isFlawless ? XP_FLAWLESS_BONUS : 0) + comboBonus + timerBonus} XP)`
+    ? `Cap Paspor ${country.name} (+${baseXp + (isFlawless ? XP_FLAWLESS_BONUS : 0) + comboBonus + timerBonus + speedBonus} XP)`
     : `Klaim & Lanjut Pos ${padPos(stopIdx + 2)}`);
   const chips = !isBoss
     ? [
         isFlawless ? `<span class="qt-flawless-chip" title="Tuntas tanpa kesalahan">${QUEST_SVG.star} Sempurna +${XP_FLAWLESS_BONUS} XP</span>` : '',
+        speedBonus > 0 ? `<span class="qt-speed-bonus-chip" title="Bonus kecepatan ${pace.label}">${QUEST_SVG.timer} ${pace.label} ${pace.clock} +${speedBonus} XP</span>` : '',
         comboBonus > 0 ? `<span class="qt-combo-bonus-chip">Kombo ${formatComboMultiplier(play.bestCombo)} +${comboBonus} XP</span>` : '',
-        timerBonus > 0 ? `<span class="qt-timer-bonus-chip">Waktu +${timerBonus} XP</span>` : '',
+        timerBonus > 0 ? `<span class="qt-timer-bonus-chip">Ranked +${timerBonus} XP</span>` : '',
       ].filter(Boolean).join('')
     : '';
   return `<div class="qt-claim-stack">
     ${chips ? `<div class="qt-footer-chips">${chips}</div>` : ''}
     <div class="qt-stage-footer-row qt-footer-btns">
       ${!isBoss ? '<button type="button" class="qt-btn-secondary" data-qt-claim-stop="trail"><span>Simpan ke Jalur</span></button>' : ''}
+      ${!isFlawless ? `<button type="button" class="qt-btn-secondary" data-qt-ask-nara>${QUEST_SVG.book}<span>Tanya Nara</span></button>` : ''}
       <button type="button" class="qt-btn-primary" data-qt-claim-stop="${isBoss ? 'trail' : 'next'}">
         <span>${escapeHtml(label)}</span>${QUEST_SVG.arrowR}
       </button>
@@ -419,7 +444,11 @@ function renderBossPassportPlay({ play, country, stageAnim, stepAnim }) {
   const baseXp = XP_COUNTRY_BONUS;
   const comboBonus = computeComboBonusXp(baseXp, play.bestCombo || 0);
   const timerBonus = play.timedMode ? RANKED_TIMER_BONUS_XP : 0;
-  const totalBossXp = baseXp + (play.mistakes === 0 ? XP_FLAWLESS_BONUS : 0) + comboBonus + timerBonus;
+  const pace = computeSpeedPace(play.elapsedSec || 0, { isBoss: true });
+  const totalBossXp = baseXp + (play.mistakes === 0 ? XP_FLAWLESS_BONUS : 0) + comboBonus + timerBonus + pace.bonusXp;
+  const roundPhoto = (!play.verified && !play.inBowPhase && curQ?.photo) ? curQ.photo : play.photo;
+  const hideRoundCaption = Boolean(!play.verified && !play.inBowPhase && curQ?.hidePhotoSpoiler && !play.qPassed);
+  const roundCaption = (!play.verified && !play.inBowPhase && curQ?.photoCaption) ? curQ.photoCaption : play.photoCaption;
 
   const inner = play.inBowPhase && play.bowChallenge && !play.bowDone
     ? `<h2>${escapeHtml(play.bowChallenge.prompt)}</h2>${renderBowSection(play.bowChallenge, play.bowAngle, play.bowFeedback, false)}`
@@ -452,10 +481,12 @@ function renderBossPassportPlay({ play, country, stageAnim, stepAnim }) {
     ? `<button type="button" class="qt-btn-primary" data-qt-boss-next><span>${nextLabel}</span>${QUEST_SVG.arrowR}</button>`
     : `<span class="qt-footer-hint">${play.verified ? 'Tekan stempel kayu untuk mengesahkan negara ini' : play.inBowPhase ? 'Atur sudut Keirei sekitar 30°' : 'Jawaban terkunci pada klik pertama'}</span>`;
   return renderStageCard({
-    photo: play.photo, alt: play.photoCaption || country.name, stageAnim, stepAnim, tag: play.host,
+    photo: roundPhoto, alt: hideRoundCaption ? `Dokumentasi ujian ${country.name}` : (roundCaption || country.name), stageAnim, stepAnim, tag: play.host,
     caption: play.verified
       ? `Siap dicap resmi (+${totalBossXp} XP)`
-      : (play.photoCaption ? `${play.photoCaption} · ${play.lives}/${play.maxLives} hati` : `Ujian ${play.questions.length}${play.bowChallenge ? '+1' : ''} ronde · ${play.lives}/${play.maxLives} hati tersisa`),
+      : hideRoundCaption
+        ? `Cocokkan dokumentasi autentik ${country.name} · ${play.lives}/${play.maxLives} hati`
+        : (roundCaption ? `${roundCaption} · ${play.lives}/${play.maxLives} hati` : `Ujian ${play.questions.length}${play.bowChallenge ? '+1' : ''} ronde · ${play.lives}/${play.maxLives} hati tersisa`),
     body, footer,
   });
 }
@@ -511,6 +542,7 @@ export function renderPlayView({ state, country, caches }) {
         <div class="qt-progress-track" aria-hidden="true"><i class="qt-progress-fill" style="width:${prog.pct}%"></i></div>
       </div>
       <div class="qt-play-right-tools">
+        ${renderChronometerPill(play)}
         ${play.stopIdx > 0 ? `<span class="qt-lives-pill" aria-label="Hati tersisa">${renderLivesStrip(play)}</span>` : ''}
         ${play.timedMode && play.stopIdx > 0 && !play.failed && !play.solved && !play.verified ? `<span class="qt-timer-pill${(play.timeLeftSec ?? 20) <= 5 ? ' is-low' : ''}" data-qt-timer-chip>${QUEST_SVG.timer}<span>${play.timeLeftSec ?? 20}d</span></span>` : ''}
         ${mult > 1 ? `<span class="qt-combo-pill" aria-live="polite">Kombo ${play.combo} (${formatComboMultiplier(play.combo)})</span>` : ''}
