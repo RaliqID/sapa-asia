@@ -1,0 +1,19 @@
+{
+  "name": "Sapa Asia · Atlas & Bahasa 48 Negara",
+  "short_name": "Sapa Asia",
+  "description": "Atlas 3D interaktif 48 negara Asia, 12 kursus bahasa, dek hafalan SRS, Quest 10 Pos, Meja Ekspedisi 3D, dan Asisten Nara.",
+  "lang": "id",
+  "start_url": "/landing/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f9f6",
+  "theme_color": "#17342b",
+  "icons": [
+    {
+      "src": "/landing/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

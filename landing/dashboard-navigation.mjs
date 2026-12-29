@@ -38,6 +38,8 @@ function updateAtlasRegionButtons(bar, state, syncThumb) {
   requestAnimationFrame(() => syncThumb(false));
 }
 
+import { soundEngine } from './sound-engine.mjs';
+
 function bindAtlasSkyButtons(dom, prefs, persistPrefs, getWorld3D) {
   const applyAtlasSky = (mood, { instant = false, persist = true } = {}) => {
     const nextMood = mood === 'malam' ? 'malam' : (mood === 'senja' ? 'senja' : 'pagi');
@@ -49,6 +51,8 @@ function bindAtlasSkyButtons(dom, prefs, persistPrefs, getWorld3D) {
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     getWorld3D()?.setSkyMood?.(nextMood, instant);
+    soundEngine.setScene('atlas', { atlasSky: nextMood });
+    if (!instant) soundEngine.playSfx('skyShift');
     if (persist) persistPrefs();
   };
   dom.atlasSkyBar?.querySelectorAll('[data-sky-mood]').forEach(btn => {
@@ -272,6 +276,7 @@ export function createViewController({ dom, state, progress, motion, atlas, writ
 
     state.view = viewName;
     dom.appShell.dataset.view = viewName;
+    soundEngine.setScene(viewName);
     hasMountedInitialView = true;
     if (Object.hasOwn(options, 'mapId')) state.selectedMapId = options.mapId;
     if (viewName === 'minigame' && prevView && prevView !== 'minigame') {

@@ -16,6 +16,7 @@ import { buildDrawerHeadHtml, buildSettingsTabHtml } from './dashboard-profile-s
 import { applyProgressBackup, downloadProgressBackup, validateProgressBackup } from './progress-backup.mjs';
 import { downloadPassportCardPng, evaluateAchievements } from './passport-card.mjs';
 import { computeXpBreakdown } from './progression.mjs';
+import { soundEngine } from './sound-engine.mjs';
 
 function buildAchievementsHtml(achievements) {
   const tiles = achievements.items.map(item => `
@@ -270,6 +271,25 @@ function bindSettingsTabEvents(ctx) {
   });
   drawerBody.querySelectorAll('[data-pref-theme]').forEach(btn => btn.addEventListener('click', () => { applyTheme(btn.dataset.prefTheme, { persist: true }); render(); }));
   drawerBody.querySelectorAll('[data-pref-rate]').forEach(btn => btn.addEventListener('click', () => { prefs.audioRate = Number(btn.dataset.prefRate); persistPrefs(); render(); }));
+  drawerBody.querySelectorAll('[data-pref-sfx]').forEach(btn => btn.addEventListener('click', () => {
+    const val = Number(btn.dataset.prefSfx);
+    prefs.sfxEnabled = val > 0;
+    if (val > 0) prefs.sfxVolume = val;
+    soundEngine.configure({ sfxEnabled: prefs.sfxEnabled, sfxVolume: prefs.sfxVolume });
+    if (val > 0) soundEngine.playSfx('correct', { combo: 2 });
+    persistPrefs();
+    render();
+  }));
+  drawerBody.querySelectorAll('[data-pref-bgm]').forEach(btn => btn.addEventListener('click', () => {
+    const val = Number(btn.dataset.prefBgm);
+    prefs.bgmEnabled = val > 0;
+    if (val > 0) prefs.bgmVolume = val;
+    soundEngine.configure({ bgmEnabled: prefs.bgmEnabled, bgmVolume: prefs.bgmVolume });
+    soundEngine.setBgmEnabled(prefs.bgmEnabled, { fromGesture: true });
+    persistPrefs();
+    render();
+  }));
+  document.getElementById('pref-test-sfx')?.addEventListener('click', () => soundEngine.playSfx('stamp'));
   document.getElementById('pref-test-audio')?.addEventListener('click', event => speak('すみません', 'ja-JP', event.currentTarget));
   document.getElementById('dashboard-tour-replay-btn')?.addEventListener('click', () => { close(); startTour(); });
   document.getElementById('pd-edit-onboarding-btn')?.addEventListener('click', () => { close(); editExplorerProfile?.(); });

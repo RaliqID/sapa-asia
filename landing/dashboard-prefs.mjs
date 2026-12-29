@@ -44,6 +44,10 @@ export const DEFAULT_PREFS = {
   defaultTab: 'atlas',
   audioRate: 0.94,
   autoSpeak: true,
+  sfxEnabled: true,
+  sfxVolume: 0.65,
+  bgmEnabled: false,
+  bgmVolume: 0.22,
   keyboardShortcuts: true,
 };
 

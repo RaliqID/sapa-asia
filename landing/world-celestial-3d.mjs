@@ -200,14 +200,14 @@ function applyCelestialArc(rig, anchors, colors, nightProgress) {
   rig.sunOuterMat.opacity = 0.58 * sunVis;
   rig.sunGroup.visible = sunVis > 0.01;
 
-  const moonT = MathUtils.smoothstep(nightProgress, 0.28, 1.0);
+  const moonT = MathUtils.smoothstep(nightProgress, 0.56, 1.0);
   const moonEase = moonT * moonT * (3 - 2 * moonT);
   rig.moonGroup.position.set(
     MathUtils.lerp(anchors.moonRiseStartPos.x, anchors.moonHighPos.x, moonEase) - Math.sin(moonEase * Math.PI) * 1.8,
     MathUtils.lerp(anchors.moonRiseStartPos.y, anchors.moonHighPos.y, moonEase) + Math.sin(moonEase * Math.PI) * 1.6,
     MathUtils.lerp(anchors.moonRiseStartPos.z, anchors.moonHighPos.z, moonEase),
   );
-  const moonVis = MathUtils.smoothstep(nightProgress, 0.30, 0.62);
+  const moonVis = MathUtils.smoothstep(nightProgress, 0.58, 0.85);
   rig.moonMat.opacity = 0.98 * moonVis;
   rig.moonGlowMat.opacity = 0.78 * moonVis;
   rig.moonGroup.visible = moonVis > 0.01;

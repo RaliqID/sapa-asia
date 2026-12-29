@@ -2300,6 +2300,8 @@ html[data-theme="dark"] .passport-badge.is-unlocked small {
   background: var(--surface-raised);
 }
 .seg-row--2 { grid-template-columns: repeat(2, 1fr); }
+.seg-row--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.seg-row--4 .seg-btn { padding: 7px 4px; font-size: 0.78rem; white-space: nowrap; }
 .seg-btn {
   padding: 7px 8px;
   border: 0;

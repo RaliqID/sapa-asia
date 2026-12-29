@@ -1,5 +1,6 @@
 import { isSafeAvatarUrl } from './auth.mjs';
 import { AVATAR_TONES, SPEAKER_ICON, escapeHtml } from './dashboard-prefs.mjs';
+import { FLAG_EN_SVG, FLAG_ID_SVG, getLocale } from './i18n.mjs';
 
 const SVG_CAMERA = '<svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h1.7l1.2-1.8h4.2L13.3 5H15a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><circle cx="10" cy="10.5" r="2.6"/></svg>';
 const SVG_CLOSE = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9"/></svg>';
@@ -96,6 +97,13 @@ function buildGeneralSectionHtml({ user, displayName, tone, prefs, state }) {
         </div>
       </div>
       <div class="pref-field">
+        <label>Bahasa Aplikasi</label>
+        <div class="seg-row seg-row--2" data-i18n-skip>
+          <button type="button" class="seg-btn${getLocale() !== 'en' ? ' is-active' : ''}" data-set-locale="id" aria-pressed="${getLocale() !== 'en' ? 'true' : 'false'}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">${FLAG_ID_SVG}<span>Indonesia</span></button>
+          <button type="button" class="seg-btn${getLocale() === 'en' ? ' is-active' : ''}" data-set-locale="en" aria-pressed="${getLocale() === 'en' ? 'true' : 'false'}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">${FLAG_EN_SVG}<span>English</span></button>
+        </div>
+      </div>
+      <div class="pref-field">
         <div class="pd-audio-head">
           <label>Kecepatan Suara Sapaan</label>
           <button type="button" class="pd-btn" id="pref-test-audio" style="min-height:28px;padding:0 10px;font-size:0.74rem;">${SPEAKER_ICON} Uji</button>
@@ -104,6 +112,30 @@ function buildGeneralSectionHtml({ user, displayName, tone, prefs, state }) {
           <button type="button" class="seg-btn${prefs.audioRate === 0.78 ? ' is-active' : ''}" data-pref-rate="0.78">Lambat</button>
           <button type="button" class="seg-btn${prefs.audioRate === 0.94 ? ' is-active' : ''}" data-pref-rate="0.94">Normal</button>
           <button type="button" class="seg-btn${prefs.audioRate === 1.08 ? ' is-active' : ''}" data-pref-rate="1.08">Cepat</button>
+        </div>
+      </div>
+      <div class="pref-field">
+        <div class="pd-audio-head">
+          <label>Efek Suara Interaksi (SFX)</label>
+          <button type="button" class="pd-btn" id="pref-test-sfx" style="min-height:28px;padding:0 10px;font-size:0.74rem;">Uji SFX</button>
+        </div>
+        <div class="seg-row seg-row--4">
+          <button type="button" class="seg-btn${!prefs.sfxEnabled ? ' is-active' : ''}" data-pref-sfx="0">Mati</button>
+          <button type="button" class="seg-btn${prefs.sfxEnabled && prefs.sfxVolume <= 0.35 ? ' is-active' : ''}" data-pref-sfx="0.3">Lembut</button>
+          <button type="button" class="seg-btn${prefs.sfxEnabled && prefs.sfxVolume > 0.35 && prefs.sfxVolume < 0.75 ? ' is-active' : ''}" data-pref-sfx="0.55">Sedang</button>
+          <button type="button" class="seg-btn${prefs.sfxEnabled && prefs.sfxVolume >= 0.75 ? ' is-active' : ''}" data-pref-sfx="0.85">Kuat</button>
+        </div>
+      </div>
+      <div class="pref-field">
+        <div class="pd-audio-head">
+          <label>Musik Latar Ekspedisi (BGM)</label>
+          <span style="font-size:0.72rem;color:var(--pd-muted);">Auto-pelan saat audio frasa</span>
+        </div>
+        <div class="seg-row seg-row--4">
+          <button type="button" class="seg-btn${!prefs.bgmEnabled ? ' is-active' : ''}" data-pref-bgm="0">Mati</button>
+          <button type="button" class="seg-btn${prefs.bgmEnabled && prefs.bgmVolume <= 0.2 ? ' is-active' : ''}" data-pref-bgm="0.14">Pelan</button>
+          <button type="button" class="seg-btn${prefs.bgmEnabled && prefs.bgmVolume > 0.2 && prefs.bgmVolume < 0.38 ? ' is-active' : ''}" data-pref-bgm="0.26">Sedang</button>
+          <button type="button" class="seg-btn${prefs.bgmEnabled && prefs.bgmVolume >= 0.38 ? ' is-active' : ''}" data-pref-bgm="0.44">Kuat</button>
         </div>
       </div>
     </section>

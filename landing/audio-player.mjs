@@ -5,6 +5,15 @@ let manifestPromise = null;
 let activeAudio = null;
 let activeButton = null;
 let playbackSeq = 0;
+let activityListener = null;
+
+export function setAudioActivityListener(listener) {
+  activityListener = typeof listener === 'function' ? listener : null;
+}
+
+function notifyAudioActivity(active) {
+  try { activityListener?.(Boolean(active)); } catch { /* listener errors must not break audio */ }
+}
 
 function normalizeText(text) {
   return String(text ?? '')
@@ -32,6 +41,7 @@ export function clearActiveAudioState() {
     activeButton.classList.remove('is-speaking');
     activeButton = null;
   }
+  notifyAudioActivity(false);
 }
 
 const LANG_ALIASES = new Map([
@@ -103,6 +113,7 @@ function startAudioPlayback(url, { button, rate, onFallback, onFinish, text, lan
     activeAudio = audio;
     activeButton = button || null;
     if (activeButton) activeButton.classList.add('is-speaking');
+    notifyAudioActivity(true);
 
     let fellBack = false;
     const finish = notify => {
@@ -110,6 +121,7 @@ function startAudioPlayback(url, { button, rate, onFallback, onFinish, text, lan
         activeAudio = null;
         if (activeButton) activeButton.classList.remove('is-speaking');
         activeButton = null;
+        notifyAudioActivity(false);
       }
       if (notify) onFinish?.(button);
     };

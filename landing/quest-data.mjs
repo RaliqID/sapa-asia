@@ -177,9 +177,19 @@ export const BESPOKE_BOSS = {
   },
 };
 
+import { soundEngine } from './sound-engine.mjs';
+
 export function createSfxEngine() {
-  const noop = () => undefined;
-  return { tick: noop, snap: noop, dialTick: noop, chimeSoft: noop, clink: noop, correct: noop, wrong: noop, stamp: noop };
+  return {
+    tick: () => soundEngine.playSfx('tick'),
+    snap: () => soundEngine.playSfx('snap'),
+    dialTick: () => soundEngine.playSfx('dialTick'),
+    chimeSoft: () => soundEngine.playSfx('chimeSoft'),
+    clink: () => soundEngine.playSfx('clink'),
+    correct: (combo = 1) => soundEngine.playSfx('correct', { combo }),
+    wrong: () => soundEngine.playSfx('wrong'),
+    stamp: () => soundEngine.playSfx('stamp'),
+  };
 }
 
 export function padPos(num) {

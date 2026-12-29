@@ -197,7 +197,7 @@ function bindDailyEvents(ctx) {
     if (opt.correct) {
       d.score += 1;
       r.feedback = `Tepat! "${r.reading}" adalah sapaan bahasa ${r.language} (${r.country.name}) yang berarti "${r.meaning}".`;
-      sfx.correct();
+      sfx.correct(d.score || 1);
     } else {
       r.firstTry = false;
       r.feedback = `Jawaban terkunci. Yang tepat: ${rightOpt?.label || r.country.name} ("${r.reading}" · "${r.meaning}").`;
@@ -212,7 +212,7 @@ function bindDailyEvents(ctx) {
     const correct = (choice === 'do') === r.shouldDo;
     r.verdict = correct ? 'right' : 'wrong';
     r.solved = true;
-    if (correct) { d.score += 1; r.feedback = r.explain; sfx.correct(); }
+    if (correct) { d.score += 1; r.feedback = r.explain; sfx.correct(d.score || 1); }
     else { r.firstTry = false; r.feedback = `Jawaban terkunci. ${r.explain}`; sfx.wrong(); }
     render();
   };
@@ -309,7 +309,7 @@ function evaluateAssembleSlots(play, sfx) {
     play.assembleSolved = true;
     recordChallengeAttempt(play, { roundKey: 'greet:assemble', correct: true, lockRound: true });
     if (!play.extraPhrase) unlockNextOrEval(play, true);
-    sfx.correct();
+    sfx.correct(play.combo || 1);
   } else {
     play.assembleWrong = true;
     play.assembleAttempts = (play.assembleAttempts || 0) + 1;
@@ -422,7 +422,7 @@ function bindGreetingEvents(ctx) {
       explain: `"${fact.reading}" berarti "${fact.meaning}".`,
       correct: Boolean(opt.correct),
     });
-    if (opt.correct) sfx.correct(); else sfx.wrong();
+    if (opt.correct) sfx.correct(play.combo || 1); else sfx.wrong();
     render();
   }));
   root.querySelector('[data-qt-greeting-phase2]')?.addEventListener('click', () => {
@@ -495,7 +495,7 @@ function bindGreetingEvents(ctx) {
       explain: play.extraPhrase.context || '',
       correct: Boolean(opt.correct),
     });
-    if (opt.correct) sfx.correct(); else sfx.wrong();
+    if (opt.correct) sfx.correct(play.combo || 1); else sfx.wrong();
     unlockNextOrEval(play, true);
     render();
   }));
@@ -521,7 +521,7 @@ function bindEtiquetteAndGeoEvents(ctx) {
         explain: rightItem?.reaction || item.reaction,
         correct: Boolean(item.best),
       });
-      if (item.best) sfx.correct(); else sfx.wrong();
+      if (item.best) sfx.correct(play.combo || 1); else sfx.wrong();
       unlockNextOrEval(play, true);
       render();
     }));
@@ -539,7 +539,7 @@ function bindEtiquetteAndGeoEvents(ctx) {
         recordChallengeAttempt(play, { roundKey: 'cup:shake', correct: true });
         play.feedback = play.scene.reactionBest;
         unlockNextOrEval(play, true);
-        sfx.correct();
+        sfx.correct(play.combo || 1);
       } else {
         play.feedback = `Goyangan ke-${play.shakes}: teruskan hingga 3 kali!`;
       }
@@ -576,7 +576,7 @@ function bindEtiquetteAndGeoEvents(ctx) {
       explain: rightAct?.reaction || act.reaction,
       correct: Boolean(act.best),
     });
-    if (act.best) sfx.correct(); else sfx.wrong();
+    if (act.best) sfx.correct(play.combo || 1); else sfx.wrong();
     if (!play.failed) {
       if (play.stepIdx + 1 >= play.scene.steps.length) unlockNextOrEval(play, true);
       else play.stepPassed = true;
@@ -605,7 +605,7 @@ function bindEtiquetteAndGeoEvents(ctx) {
       explain: cur.explain,
       correct,
     });
-    if (correct) sfx.correct(); else sfx.wrong();
+    if (correct) sfx.correct(play.combo || 1); else sfx.wrong();
     if (!play.failed) {
       if (play.cardIdx + 1 >= play.cards.length) unlockNextOrEval(play, true);
       else play.cardPassed = true;
@@ -642,7 +642,7 @@ function bindEtiquetteAndGeoEvents(ctx) {
       explain: beat.factLine,
       correct: Boolean(opt.correct),
     });
-    if (opt.correct) sfx.correct(); else sfx.wrong();
+    if (opt.correct) sfx.correct(play.combo || 1); else sfx.wrong();
     if (!play.failed) {
       if (play.beatIdx + 1 >= play.beats.length) unlockNextOrEval(play, true);
       else play.beatPassed = true;
@@ -691,7 +691,7 @@ function bindBossEvents(ctx) {
       explain: scene.reactionBest,
       correct: ok,
     });
-    if (ok) sfx.correct(); else sfx.wrong();
+    if (ok) sfx.correct(play.combo || 1); else sfx.wrong();
     if (!play.failed) {
       if (play.kind === 'bow') unlockNextOrEval(play, true);
       else { play.bowDone = true; play.verified = true; play.feedback = `Semua verifikasi lolos! Tekan stempel kayu untuk mengesahkan paspor ${country.name}.`; }
@@ -726,7 +726,7 @@ function bindBossEvents(ctx) {
       explain: rightOpt?.reaction || opt.reaction,
       correct: Boolean(opt.correct),
     });
-    if (opt.correct) sfx.correct(); else sfx.wrong();
+    if (opt.correct) sfx.correct(play.combo || 1); else sfx.wrong();
     if (!play.failed) play.qPassed = true;
     render();
   }));

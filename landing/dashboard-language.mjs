@@ -1,3 +1,4 @@
+import { onLocaleChange } from './i18n.mjs';
 import { deskLanguageCatalog, expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
 import { loadDossierLanguageCourse } from './language-courses.mjs';
 import { getPureDialogue, isRtlLang, normalizeDialogueLine } from './language-dialogues.mjs';
@@ -23,6 +24,7 @@ import {
 } from './srs-deck.mjs';
 import { renderSrsStudioHtml } from './srs-deck-view.mjs';
 import { downloadLanguageCertificatePng } from './passport-card.mjs';
+import { soundEngine } from './sound-engine.mjs';
 
 const TOPIC_STORAGE_PREFIX = 'sapa-asia.lang-topics.v1.';
 const TOPIC_IDS = ['greetings', 'directions', 'ordering'];
@@ -134,11 +136,22 @@ export function createLanguageRoom({
   onNavigateAtlas,
   onOpenCountryInAtlas,
   onOpenBasics,
+  onOpenQuest,
   onAskNara,
   onStartTour,
   onStatsChange,
 }) {
   let topicProgress = loadTopicProgress(getUser()?.id);
+  let speakDelayTimer = 0;
+  let lastSummaryCueKey = '';
+  let lastPulseKey = '';
+  const scheduleAutoSpeak = (text, lang) => {
+    if (speakDelayTimer) window.clearTimeout(speakDelayTimer);
+    speakDelayTimer = window.setTimeout(() => {
+      speakDelayTimer = 0;
+      speak(text, lang);
+    }, 290);
+  };
   const state = {
     phase: 'lobby', // 'lobby' | 'topics' | 'lesson' | 'srs'
     countryId: expeditionCountries[0].id,
@@ -430,7 +443,7 @@ export function createLanguageRoom({
                         <strong>${done}/${total} topik</strong>
                       </div>
                       <h3 class="rb-lang-name">${escapeHtml(item.languageName)}</h3>
-                      <p class="rb-lang-preview">Sapaan awal: <strong>${escapeHtml(c.topics[0].materi.phraseScript)}</strong> <span>(${escapeHtml(c.topics[0].materi.phraseMeaning)})</span></p>
+                      <p class="rb-lang-preview">Sapaan awal: <strong data-i18n-skip>${escapeHtml(c.topics[0].materi.phraseScript)}</strong> <span>(${escapeHtml(c.topics[0].materi.phraseMeaning)})</span></p>
                       <div class="rb-progress-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
                       <ul class="rb-topic-dots" aria-label="Daftar topik ${escapeHtml(item.languageName)}">
                         ${c.topics.map(t => {
@@ -762,7 +775,20 @@ export function createLanguageRoom({
   }
 
   function renderSummaryStep(country, topic, entry, key) {
-    const score = finalizeTopicAssessment(country, topic, entry, key);
+    const rawScore = finalizeTopicAssessment(country, topic, entry, key);
+    const savedPct = Math.max(PASS_ACCURACY_PCT, Math.min(100, Number(entry.bestScore) || 100));
+    const savedCorrect = Math.round((savedPct / 100) * rawScore.total);
+    const score = (!rawScore.isAllAnswered && entry.completed)
+      ? {
+          ...rawScore,
+          passed: true,
+          pct: savedPct,
+          stars: Number(entry.stars) || (savedPct >= 90 ? 3 : 2),
+          correct: savedCorrect,
+          wrong: Math.max(0, rawScore.total - savedCorrect),
+          mistakes: [],
+        }
+      : rawScore;
     const doneInLang = countCompletedTopics(country.id), mastered = isLanguageMastered(country.id);
     const nextTopic = country.topics[country.topics.findIndex(t => t.id === topic.id) + 1] || null, m = topic.materi;
     const starText = score.stars === 3 ? '★★★' : (score.stars === 2 ? '★★☆' : '☆☆☆');
@@ -785,11 +811,26 @@ export function createLanguageRoom({
       : '';
     const actionsHtml = !score.passed
       ? `<button type="button" class="rb-btn-secondary" id="rb-back-materi">Baca Materi Lagi</button><button type="button" class="rb-btn-primary" id="rb-start-remedi">Ulangi ${score.mistakes.length} Soal Salah (Remedi) &#8594;</button>`
-      : `<button type="button" class="rb-btn-secondary" id="rb-summary-topics">Kembali ke Daftar Topik</button><div class="rb-action-group">${score.mistakes.length ? '<button type="button" class="rb-btn-secondary" id="rb-start-remedi">Perbaiki ke 100%</button>' : ''}${nextTopic ? `<button type="button" class="rb-btn-primary" id="rb-summary-next" data-next-topic="${escapeHtml(nextTopic.id)}">Lanjut: ${escapeHtml(nextTopic.title)} &#8594;</button>` : `<button type="button" class="rb-btn-primary" id="rb-summary-lobby">Pilih Bahasa Lain &#8594;</button>`}</div>`;
+      : (mastered
+        ? `<button type="button" class="rb-btn-secondary" id="rb-summary-topics">Daftar Topik</button><div class="rb-action-group">${score.mistakes.length ? '<button type="button" class="rb-btn-secondary" id="rb-start-remedi">Perbaiki ke 100%</button>' : ''}<button type="button" class="rb-btn-secondary" id="rb-summary-cert">Unduh Sertifikat (PNG)</button>${onOpenQuest ? `<button type="button" class="rb-btn-primary" id="rb-summary-quest">Lanjut: Quest ${escapeHtml(country.name)} &#8594;</button>` : `<button type="button" class="rb-btn-primary" id="rb-summary-lobby">Pilih Bahasa Lain &#8594;</button>`}</div>`
+        : `<button type="button" class="rb-btn-secondary" id="rb-summary-topics">Kembali ke Daftar Topik</button><div class="rb-action-group">${score.mistakes.length ? '<button type="button" class="rb-btn-secondary" id="rb-start-remedi">Perbaiki ke 100%</button>' : ''}${nextTopic ? `<button type="button" class="rb-btn-primary" id="rb-summary-next" data-next-topic="${escapeHtml(nextTopic.id)}">Lanjut: ${escapeHtml(nextTopic.title)} &#8594;</button>` : `<button type="button" class="rb-btn-primary" id="rb-summary-lobby">Pilih Bahasa Lain &#8594;</button>`}</div>`);
+    const burstSparks = score.passed
+      ? `<span class="rb-celebrate-burst" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</span>`
+      : '';
+    const summaryCueKey = `${key}:${score.pct}:${mastered ? 1 : 0}`;
+    const shouldCelebrate = score.passed && lastSummaryCueKey !== summaryCueKey;
+    if (lastSummaryCueKey !== summaryCueKey) {
+      lastSummaryCueKey = summaryCueKey;
+      if (score.passed) soundEngine.playSfx(mastered ? 'mastered' : 'complete');
+      else soundEngine.playSfx('wrong');
+    }
     const earnedXp = (entry.listen ? TOPIC_XP.listen : 0) + (entry.build ? TOPIC_XP.build : 0) + (entry.dialogue ? TOPIC_XP.dialogue : 0);
     return `
-      <div class="rb-summary-hero">
-        <div class="rb-stamp-seal${mastered ? ' is-mastered' : ''}" aria-hidden="true"><span>${escapeHtml(country.stampScript)}</span><small>${score.passed ? (mastered ? 'TERCAP' : `${score.pct}%`) : 'REMEDI'}</small></div>
+      <div class="rb-summary-hero${score.passed && shouldCelebrate ? ' is-celebrate' : ''}">
+        <div class="rb-stamp-wrap">
+          ${shouldCelebrate ? burstSparks : ''}
+          <div class="rb-stamp-seal${mastered ? ' is-mastered' : ''}${shouldCelebrate ? ' is-stamp-slam' : ''}" aria-hidden="true"><span>${escapeHtml(country.stampScript)}</span><small>${score.passed ? (mastered ? 'TERCAP' : `${score.pct}%`) : 'REMEDI'}</small></div>
+        </div>
         <span class="rb-kicker">Langkah 4 dari 4 · ${score.passed ? 'Hasil Evaluasi' : `Perlu Remedi (Min. ${PASS_ACCURACY_PCT}%)`}</span>
         <h1 class="rb-sheet-title">${score.passed ? `${escapeHtml(topic.title)} lulus!` : 'Belum lulus, tinjau dulu yang salah'}</h1>
         <p class="rb-sheet-lead">${score.passed ? `Akurasi ${score.pct}% (${score.correct}/${score.total} tepat). ${mastered ? `Semua 3 topik ${escapeHtml(country.languageName)} tuntas!` : `${doneInLang}/${country.topics.length} topik selesai.`}` : `Skor ${score.pct}% (${score.correct}/${score.total} tepat). Ulangi soal yang salah untuk mengunci topik dan membuka stempel.`}</p>
@@ -978,8 +1019,8 @@ export function createLanguageRoom({
         render();
       }
     });
-    container.querySelector('#rb-srs-reveal')?.addEventListener('click', () => setFlipCardFace(true));
-    container.querySelector('#rb-srs-unflip')?.addEventListener('click', () => setFlipCardFace(false));
+    container.querySelector('#rb-srs-reveal')?.addEventListener('click', () => { soundEngine.playSfx('flip'); setFlipCardFace(true); });
+    container.querySelector('#rb-srs-unflip')?.addEventListener('click', () => { soundEngine.playSfx('flip'); setFlipCardFace(false); });
     container.querySelector('#rb-srs-prev')?.addEventListener('click', () => {
       const { queue } = getSrsContext();
       if (queue.length <= 1) return;
@@ -1044,7 +1085,8 @@ export function createLanguageRoom({
         state.srsQuizPick = { optionId: picked.id, correct: picked.correct };
         state.srsFeedback = '';
         recordLesson?.({ countryId: active.countryId, kind: 'review', title: `Dek SRS · ${active.countryName}` });
-        if (state.srsMode === 'quiz-audio' || getPrefs?.()?.autoSpeak) speak(active.script, active.lang);
+        soundEngine.playSfx(picked.correct ? 'correct' : 'wrong');
+        if (state.srsMode === 'quiz-audio' || getPrefs?.()?.autoSpeak) scheduleAutoSpeak(active.script, active.lang);
         onStatsChange?.();
         render();
       });
@@ -1056,6 +1098,7 @@ export function createLanguageRoom({
         if (!active) return;
         const quality = Number(btn.dataset.srsRate);
         const res = recordSrsReview(getUser()?.id, active.id, quality);
+        soundEngine.playSfx('srsRate', { quality });
         state.srsSessionCount += 1;
         state.srsSessionXp += res.xpGain;
         state.srsRevealed = false;
@@ -1104,8 +1147,10 @@ export function createLanguageRoom({
           speakLang: rightOpt.lang,
         };
         state.listenPick[key] = { optionId: opt.id, correct: opt.correct, feedback: opt.correct ? opt.feedback : `Belum tepat. Jawaban benar: ${rightOpt.script} (${rightOpt.reading}). ${opt.feedback}` };
+        soundEngine.playSfx(opt.correct ? 'correct' : 'wrong');
+        lastPulseKey = `listen:${key}`;
         recordLesson?.({ countryId: country.id, kind: 'journal', title: `${topic.title} · Dengar & Tangkap` });
-        if (getPrefs?.()?.autoSpeak) speak(rightOpt.script, rightOpt.lang);
+        if (getPrefs?.()?.autoSpeak) scheduleAutoSpeak(rightOpt.script, rightOpt.lang);
         render();
       });
     });
@@ -1116,6 +1161,7 @@ export function createLanguageRoom({
         if (cur.includes(btn.dataset.addTile)) return;
         state.buildTiles[key] = [...cur, btn.dataset.addTile];
         state.buildFeedback[key] = null;
+        soundEngine.playSfx('tileAdd');
         render();
       });
     });
@@ -1124,6 +1170,7 @@ export function createLanguageRoom({
         if (sess.build) return;
         state.buildTiles[key] = (state.buildTiles[key] || []).filter(id => id !== btn.dataset.removeTile);
         state.buildFeedback[key] = null;
+        soundEngine.playSfx('tileRemove');
         render();
       });
     });
@@ -1147,11 +1194,14 @@ export function createLanguageRoom({
         speakLang: b.speakLang,
       };
       if (ok) {
+        soundEngine.playSfx('correct', { combo: 2 });
         state.buildFeedback[key] = { kind: 'success', text: `Tepat! “${b.speakText}” artinya ${b.meaning.toLowerCase()}.` };
       } else {
+        soundEngine.playSfx('wrong');
         state.buildFeedback[key] = { kind: 'wrong', text: `Susunan belum tepat (terkunci & dicatat ke revisi). Susunan benar: “${b.answerOrder.join(' ')}”.` };
       }
-      if (getPrefs?.()?.autoSpeak) speak(b.speakText, b.speakLang);
+      lastPulseKey = `build:${key}`;
+      if (getPrefs?.()?.autoSpeak) scheduleAutoSpeak(b.speakText, b.speakLang);
       render();
     });
   }
@@ -1211,6 +1261,7 @@ export function createLanguageRoom({
           recordLesson?.({ countryId: country.id, kind: 'dialogue', title: `${topic.title} · Simulasi Dialog` });
         }
         state.dialogueLog[key] = nextLog;
+        soundEngine.playSfx(choice.correct ? 'correct' : 'wrong', { combo: choice.correct ? turnIdx + 1 : 1 });
         render();
       });
     });
@@ -1232,6 +1283,18 @@ export function createLanguageRoom({
       state.practiceSub = dest.practiceSub;
       render();
     });
+    container.querySelector('#rb-summary-cert')?.addEventListener('click', () => {
+      soundEngine.playSfx('cert');
+      downloadLanguageCertificatePng({
+        displayName: getUser()?.name || 'Penjelajah Asia',
+        countryId: country.id,
+        countryName: country.name,
+        languageName: country.languageName,
+        nativeName: country.languageNative || country.languageName,
+        stampScript: country.stampScript || country.id,
+      });
+    });
+    container.querySelector('#rb-summary-quest')?.addEventListener('click', () => onOpenQuest?.(country.id));
     container.querySelector('#rb-summary-topics')?.addEventListener('click', () => openLanguage(country.id));
     container.querySelector('#rb-summary-next')?.addEventListener('click', event => { if (event.currentTarget.dataset.nextTopic) openTopic(country.id, event.currentTarget.dataset.nextTopic); });
     container.querySelector('#rb-summary-lobby')?.addEventListener('click', () => openLobby());
@@ -1251,6 +1314,7 @@ export function createLanguageRoom({
     if (state.phase === 'topics') {
       container.querySelector('#rb-to-lobby')?.addEventListener('click', () => openLobby());
       container.querySelector('#rb-download-cert')?.addEventListener('click', () => {
+        soundEngine.playSfx('cert');
         const c = currentCountry();
         downloadLanguageCertificatePng({
           displayName: getUser()?.name || 'Penjelajah Asia',
@@ -1270,7 +1334,9 @@ export function createLanguageRoom({
     container.querySelectorAll('[data-jump-step]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (btn.disabled) return;
-        state.step = btn.dataset.jumpStep;
+        const nextStep = btn.dataset.jumpStep;
+        if (nextStep === 'summary') { lastSummaryCueKey = ''; window.scrollTo?.({ top: 0, behavior: 'smooth' }); }
+        state.step = nextStep;
         if (state.step === 'practice') state.practiceSub = isItemAnswered('listen', getSession(key)) && !isItemAnswered('build', getSession(key)) ? 'build' : 'listen';
         render();
       });
@@ -1302,7 +1368,10 @@ export function createLanguageRoom({
     container.querySelector('#rb-go-summary')?.addEventListener('click', () => {
       const sess = getSession(key);
       if (!isStepUnlocked('summary', topic, sess, entry)) return;
-      state.step = 'summary'; render();
+      lastSummaryCueKey = '';
+      state.step = 'summary';
+      window.scrollTo?.({ top: 0, behavior: 'smooth' });
+      render();
     });
     bindPracticeEvents(country, topic, entry, key);
     bindDialogueAndSummaryEvents(country, topic, entry, key);
@@ -1313,16 +1382,36 @@ export function createLanguageRoom({
     if (state.phase === 'lobby') {
       container.innerHTML = renderLobby();
       bindEvents();
+      if (lastPulseKey) {
+        const pulseEl = container.querySelector('.rb-option-card.is-correct, .rb-option-card.is-wrong, .rb-feedback');
+        pulseEl?.classList.add('is-pulse-once');
+        lastPulseKey = '';
+      }
       void mountAmbient3DBanner();
     } else if (state.phase === 'srs') {
       container.innerHTML = renderSrsView();
       bindEvents();
+      if (lastPulseKey) {
+        const pulseEl = container.querySelector('.rb-option-card.is-correct, .rb-option-card.is-wrong, .rb-feedback');
+        pulseEl?.classList.add('is-pulse-once');
+        lastPulseKey = '';
+      }
     } else if (state.phase === 'topics') {
       container.innerHTML = renderTopicsHub();
       bindEvents();
+      if (lastPulseKey) {
+        const pulseEl = container.querySelector('.rb-option-card.is-correct, .rb-option-card.is-wrong, .rb-feedback');
+        pulseEl?.classList.add('is-pulse-once');
+        lastPulseKey = '';
+      }
     } else {
       container.innerHTML = renderLesson();
       bindEvents();
+      if (lastPulseKey) {
+        const pulseEl = container.querySelector('.rb-option-card.is-correct, .rb-option-card.is-wrong, .rb-feedback');
+        pulseEl?.classList.add('is-pulse-once');
+        lastPulseKey = '';
+      }
     }
   }
 
@@ -1404,6 +1493,15 @@ export function createLanguageRoom({
     syncLegacyProgress?.(getLegacySummary());
     render();
   }
+
+  onLocaleChange(() => {
+    if (container.closest('[hidden]')) return;
+    if (state.phase === 'topics' || state.phase === 'lesson') {
+      void loadDossierLanguageCourse(state.countryId).catch(() => null).finally(() => render());
+    } else {
+      render();
+    }
+  });
 
   return {
     render,

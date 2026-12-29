@@ -45,8 +45,20 @@ export function renderJapanTopicPage(rawTopic) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17342b">
   <title>${meta.pageTitle}</title>
   <meta name="description" content="${meta.description}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sapa Asia">
+  <meta property="og:title" content="${meta.pageTitle}">
+  <meta property="og:description" content="${meta.description}">
+  <meta property="og:image" content="/landing/profile/asakusa.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${meta.pageTitle}">
+  <meta name="twitter:description" content="${meta.description}">
+  <meta name="twitter:image" content="/landing/profile/asakusa.jpg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/landing/icon.svg">
   <link rel="stylesheet" href="/landing/profile/profile.css">
   <link rel="stylesheet" href="/landing/profile/japan-topic.css">
   <script type="module" src="/landing/profile/japan-topic-app.mjs"></script>
@@ -59,7 +71,7 @@ export function renderJapanTopicPage(rawTopic) {
     </nav>
     <div class="jps-hud-right">
       <span class="jps-clock" id="jps-clock">Tokyo JST</span>
-      <button type="button" class="jps-sound-btn" id="jps-sound" aria-pressed="false" title="Suara lonceng angin Furin Tokyo">音 <span>Suara</span></button>
+      <button type="button" class="jps-sound-btn" id="jps-sound" aria-pressed="false" title="Suara lonceng angin Furin Tokyo"><span aria-hidden="true">音</span> <span>Suara</span></button>
     </div>
   </header>
 

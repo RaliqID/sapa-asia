@@ -62,40 +62,10 @@ export function clearExpeditionNotes(userId) {
   }
 }
 
+import { soundEngine } from './sound-engine.mjs';
+
 export function playWoodenStampSfx() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const now = ctx.currentTime;
-
-    const thud = ctx.createOscillator();
-    const thudGain = ctx.createGain();
-    thud.type = 'triangle';
-    thud.frequency.setValueAtTime(145, now + 0.36);
-    thud.frequency.exponentialRampToValueAtTime(48, now + 0.5);
-    thudGain.gain.setValueAtTime(0.001, now + 0.36);
-    thudGain.gain.exponentialRampToValueAtTime(0.18, now + 0.38);
-    thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.54);
-    thud.connect(thudGain).connect(ctx.destination);
-    thud.start(now + 0.36);
-    thud.stop(now + 0.56);
-
-    const chime = ctx.createOscillator();
-    const chimeGain = ctx.createGain();
-    chime.type = 'sine';
-    chime.frequency.setValueAtTime(659.25, now + 0.44);
-    chime.frequency.setValueAtTime(880, now + 0.54);
-    chimeGain.gain.setValueAtTime(0.001, now + 0.44);
-    chimeGain.gain.exponentialRampToValueAtTime(0.06, now + 0.46);
-    chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.78);
-    chime.connect(chimeGain).connect(ctx.destination);
-    chime.start(now + 0.44);
-    chime.stop(now + 0.8);
-    window.setTimeout(() => { void ctx.close().catch(() => {}); }, 1000);
-  } catch {
-    // Audio playback is optional.
-  }
+  soundEngine.playSfx('stamp');
 }
 
 export function cameraForArchive(tab) {
