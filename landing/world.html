@@ -81,6 +81,7 @@
         <a id="nav-auth-link" class="nav-auth-link" href="/masuk">Masuk</a>
       </nav>
     </div>
+    <span id="landing-scroll-line" class="landing-scroll-line" aria-hidden="true"></span>
   </header>
 
   <main>
@@ -195,40 +196,50 @@
             </div>
           </div>
           <div class="chapter-caption chapter-caption--atlas">
-            <div class="atlas-card-head">
-              <p class="chapter-label">03 / 03 · Atlas</p>
-              <span class="atlas-card-meta">48 Negara · 5 Kawasan</span>
-            </div>
-            <h2 id="destinations-title">Ke mana dulu?</h2>
-            <p class="atlas-map-copy">Arahkan kursor ke daratan 3D untuk melihat batas, lalu klik negara mana pun untuk membuka profil lengkapnya.</p>
-            <p class="atlas-touch-copy">Ketuk daratan pada peta untuk memilih negara dan membuka profil lengkapnya.</p>
-            <p class="atlas-search-copy">Cari negara di bawah untuk membuka panel dan profil lengkapnya.</p>
-            <div class="atlas-quick-group" role="group" aria-label="Singgah cepat ke negara perwakilan kawasan">
-              <span class="atlas-quick-label">Singgah cepat</span>
-              <div class="atlas-quick-chips">
-                <button type="button" class="atlas-quick-chip" data-quick-country="IDN">Indonesia</button>
-                <button type="button" class="atlas-quick-chip" data-quick-country="JPN">Jepang</button>
-                <button type="button" class="atlas-quick-chip" data-quick-country="IND">India</button>
-                <button type="button" class="atlas-quick-chip" data-quick-country="UZB">Uzbekistan</button>
-                <button type="button" class="atlas-quick-chip" data-quick-country="TUR">Turki</button>
+            <div class="atlas-masthead">
+              <div class="atlas-masthead-main">
+                <div class="atlas-card-head">
+                  <p class="chapter-label">03 / 03 · Atlas · 48 Negara</p>
+                </div>
+                <h2 id="destinations-title">Ke mana dulu?</h2>
               </div>
+              <p class="atlas-map-copy">Sorot daratan 3D untuk melihat batas negara, lalu klik untuk membuka profil lengkapnya.</p>
+              <p class="atlas-touch-copy">Ketuk daratan pada peta untuk membuka profil negara, atau pilih pintasan di bawah.</p>
+              <p class="atlas-search-copy">Pilih pintasan kawasan atau cari dari 48 negara Asia.</p>
             </div>
-            <div class="atlas-nara-tip">
-              <img src="./media/nara-map.webp" alt="" width="560" height="536" loading="lazy" decoding="async">
-              <span>48 profil lengkap dengan foto budaya, etika lokal, dan audio sapaan.</span>
-            </div>
-            <div class="atlas-card-actions">
-              <button class="atlas-card-search" type="button" data-country-open aria-haspopup="dialog" aria-controls="world-country-search">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                  <circle cx="10.75" cy="10.75" r="5.75"/>
-                  <path d="m15 15 4.25 4.25"/>
-                </svg>
-                Cari 48 negara
-              </button>
-              <a id="atlas-dashboard-cta" class="atlas-card-dash" href="/masuk">Dashboard 3D</a>
+            <div class="atlas-dock">
+              <div class="atlas-quick-group" role="group" aria-label="Singgah cepat ke negara perwakilan kawasan">
+                <span class="atlas-quick-label">Singgah cepat</span>
+                <div class="atlas-quick-chips">
+                  <button type="button" class="atlas-quick-chip" data-quick-country="IDN">Indonesia</button>
+                  <button type="button" class="atlas-quick-chip" data-quick-country="JPN">Jepang</button>
+                  <button type="button" class="atlas-quick-chip" data-quick-country="IND">India</button>
+                  <button type="button" class="atlas-quick-chip" data-quick-country="UZB">Uzbekistan</button>
+                  <button type="button" class="atlas-quick-chip" data-quick-country="TUR">Turki</button>
+                </div>
+              </div>
+              <span class="atlas-dock-divider" aria-hidden="true"></span>
+              <div class="atlas-card-actions">
+                <button class="atlas-card-search" type="button" data-country-open aria-haspopup="dialog" aria-controls="world-country-search">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="10.75" cy="10.75" r="5.75"/>
+                    <path d="m15 15 4.25 4.25"/>
+                  </svg>
+                  Cari 48 negara
+                </button>
+                <a id="atlas-dashboard-cta" class="atlas-card-dash" href="/masuk">Dashboard 3D</a>
+              </div>
             </div>
           </div>
         </div>
+        <nav id="story-rail" class="story-rail" aria-label="Lompat bab atlas 3D">
+          <div class="story-rail-track" aria-hidden="true"><span id="story-rail-fill" class="story-rail-fill"></span></div>
+          <ol>
+            <li><button type="button" class="story-rail-btn" data-story-jump="panorama" aria-current="step"><span class="story-rail-num">01</span><span class="story-rail-label">Panorama</span></button></li>
+            <li><button type="button" class="story-rail-btn" data-story-jump="permukaan"><span class="story-rail-num">02</span><span class="story-rail-label">Himalaya</span></button></li>
+            <li><button type="button" class="story-rail-btn" data-story-jump="tujuan"><span class="story-rail-num">03</span><span class="story-rail-label">Atlas</span></button></li>
+          </ol>
+        </nav>
         <p id="world-status" class="world-status" role="status">Menyiapkan benua 3D…</p>
         <noscript><p class="no-script">Aktifkan JavaScript untuk membuka lanskap dan daftar negara.</p></noscript>
       </div>
@@ -516,30 +527,64 @@
 
     <section id="mulai" class="boarding-section" aria-labelledby="boarding-title">
       <div class="boarding-pass">
-        <div class="boarding-main">
-          <p class="boarding-eyebrow">Tiket ekspedisi Sapa Asia · 5 Kawasan</p>
-          <h2 id="boarding-title">Mulai ekspedisimu</h2>
-          <p class="boarding-holder-line">Pemegang Tiket: <strong id="boarding-holder">Penjelajah Baru</strong></p>
-          <dl class="boarding-specs" aria-label="Ringkasan ruang belajar Sapa Asia">
-            <div><dt>Cakupan</dt><dd>48 Negara Asia</dd></div>
-            <div><dt>Ruang 3D</dt><dd>Atlas &amp; Meja Ekspedisi</dd></div>
-            <div><dt>Pemandu</dt><dd>Nara · 5 Tahap</dd></div>
-          </dl>
-          <div class="boarding-actions">
-            <a id="boarding-primary-cta" class="boarding-cta-primary" href="/masuk">Masuk ke Dashboard →</a>
-            <a id="boarding-register-cta" class="boarding-cta-demo" href="/masuk?mode=daftar">Daftar akun baru</a>
+        <div class="boarding-ribbon" aria-hidden="true">
+          <div class="boarding-ribbon-brand">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9.2"/>
+              <path d="m15.8 8.2-2.1 5.5-5.5 2.1 2.1-5.5 5.5-2.1Z" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>SAPA ASIA · TIKET EKSPEDISI</span>
+          </div>
+          <div class="boarding-ribbon-meta">
+            <span>GERBANG 05</span>
+            <span>34° LU · 103° BT</span>
+            <span>NO. SA-048</span>
           </div>
         </div>
-        <div class="boarding-stub">
-          <img class="boarding-nara" src="./media/nara-wave.webp" alt="Nara siap memandu ekspedisi" width="560" height="536" loading="lazy" decoding="async">
-          <button id="boarding-stamp-preview" class="boarding-stamp" type="button" aria-label="Coba tekan stempel Paspor Sapa Asia">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="m15.6 8.4-1.8 5.4-5.4 1.8 1.8-5.4 5.4-1.8Z" fill="currentColor" stroke="none"/>
-            </svg>
-            <strong>SAPA ASIA</strong>
-            <small>48 NEGARA · CAP</small>
-          </button>
+        <div class="boarding-body">
+          <div class="boarding-main">
+            <p class="boarding-eyebrow">Kelas Penjelajah · 5 Kawasan Asia</p>
+            <h2 id="boarding-title">Mulai ekspedisimu</h2>
+            <p class="boarding-holder-line">Pemegang Tiket · <strong id="boarding-holder">Penjelajah Baru</strong></p>
+            <dl class="boarding-specs" aria-label="Ringkasan ruang belajar Sapa Asia">
+              <div><dt>Cakupan</dt><dd>48 Negara Asia</dd></div>
+              <div><dt>Ruang 3D</dt><dd>Atlas &amp; Meja PBR</dd></div>
+              <div><dt>Bahasa</dt><dd>12 Kursus · 48 SRS</dd></div>
+              <div><dt>Pemandu</dt><dd>Nara · 5 Tahap</dd></div>
+            </dl>
+            <div class="boarding-actions">
+              <a id="boarding-primary-cta" class="boarding-cta-primary" href="/masuk">Masuk ke Dashboard →</a>
+              <a id="boarding-register-cta" class="boarding-cta-demo" href="/masuk?mode=daftar">Daftar akun baru</a>
+              <span class="boarding-note">Progres paspor, XP, &amp; hafalan tersimpan otomatis</span>
+            </div>
+          </div>
+          <div class="boarding-stub">
+            <div class="boarding-stub-head">
+              <span>PASPOR EKSPEDISI</span>
+              <strong>TIMUR → BARAT</strong>
+            </div>
+            <div class="boarding-stub-seal-row">
+              <figure class="boarding-nara-frame">
+                <img class="boarding-nara" src="./media/nara-wave.webp" alt="Nara siap memandu ekspedisi" width="560" height="536" loading="lazy" decoding="async">
+              </figure>
+              <button id="boarding-stamp-preview" class="boarding-stamp" type="button" aria-label="Coba tekan stempel Paspor Sapa Asia">
+                <span class="boarding-stamp-inner">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m15.6 8.4-1.8 5.4-5.4 1.8 1.8-5.4 5.4-1.8Z" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <strong>SAPA ASIA</strong>
+                  <small>48 NEGARA · CAP</small>
+                </span>
+              </button>
+            </div>
+            <div class="boarding-stub-foot" aria-hidden="true">
+              <svg class="boarding-barcode" viewBox="0 0 220 28" width="220" height="28" fill="currentColor">
+                <rect x="0" y="0" width="3" height="28"/><rect x="5" y="0" width="1.5" height="28"/><rect x="9" y="0" width="4" height="28"/><rect x="16" y="0" width="2" height="28"/><rect x="21" y="0" width="1.5" height="28"/><rect x="25" y="0" width="3.5" height="28"/><rect x="31" y="0" width="2" height="28"/><rect x="36" y="0" width="5" height="28"/><rect x="44" y="0" width="1.5" height="28"/><rect x="48" y="0" width="3" height="28"/><rect x="54" y="0" width="2" height="28"/><rect x="59" y="0" width="4" height="28"/><rect x="66" y="0" width="1.5" height="28"/><rect x="70" y="0" width="2.5" height="28"/><rect x="76" y="0" width="4.5" height="28"/><rect x="83" y="0" width="2" height="28"/><rect x="88" y="0" width="1.5" height="28"/><rect x="93" y="0" width="3.5" height="28"/><rect x="100" y="0" width="2" height="28"/><rect x="105" y="0" width="4.5" height="28"/><rect x="112" y="0" width="1.5" height="28"/><rect x="116" y="0" width="3" height="28"/><rect x="122" y="0" width="2" height="28"/><rect x="127" y="0" width="4" height="28"/><rect x="134" y="0" width="1.5" height="28"/><rect x="138" y="0" width="3" height="28"/><rect x="144" y="0" width="4.5" height="28"/><rect x="151" y="0" width="2" height="28"/><rect x="156" y="0" width="1.5" height="28"/><rect x="160" y="0" width="3.5" height="28"/><rect x="166" y="0" width="2" height="28"/><rect x="171" y="0" width="4" height="28"/><rect x="178" y="0" width="1.5" height="28"/><rect x="182" y="0" width="3" height="28"/><rect x="188" y="0" width="2" height="28"/><rect x="193" y="0" width="4.5" height="28"/><rect x="200" y="0" width="1.5" height="28"/><rect x="204" y="0" width="3" height="28"/><rect x="210" y="0" width="2" height="28"/><rect x="215" y="0" width="5" height="28"/>
+              </svg>
+              <span>SA · 048 · ASIA · NARA</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

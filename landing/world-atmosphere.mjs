@@ -23,30 +23,27 @@ const cloudForms = [
 ];
 
 const cloudPositions = [
-  [-23.5, -5.4, -15.5, 28, 6.2, 0.62, 0.03, 0, 5, 0.20],
-  [-3.5, -5.0, -17.0, 25, 5.6, 0.56, -0.04, 1, 1, 0.33],
-  [16.5, -4.8, -15.0, 26, 5.9, 0.62, 0.02, 0, 0, 0.16],
-  [27.0, -4.5, -10.0, 17, 4.2, 0.58, -0.07, 1, 2, 0.40],
-  [-20.5, -4.0, -8.5, 21, 5.2, 0.74, -0.03, 0, 2, 0.26],
-  [-8.0, -3.6, -6.5, 18, 4.6, 0.68, 0.06, 1, 4, 0.36],
-  [8.5, -3.5, -8.0, 22, 5.3, 0.72, -0.02, 0, 0, 0.24],
-  [22.5, -3.9, -3.5, 18, 4.5, 0.66, 0.05, 1, 3, 0.38],
-  [-25.0, -3.4, 1.5, 19, 4.8, 0.70, 0.02, 1, 5, 0.30],
-  [-15.0, -3.0, 2.5, 17, 4.5, 0.80, -0.05, 0, 0, 0.24],
-  [-1.5, -2.9, 3.5, 20, 5.0, 0.72, 0.03, 1, 1, 0.42],
-  [11.5, -2.9, 1.0, 17, 4.3, 0.78, -0.02, 0, 2, 0.30],
-  [21.0, -3.3, 5.5, 15, 4.0, 0.70, 0.06, 1, 4, 0.48],
-  [-9.5, -4.2, 5.5, 10, 3.2, 0.52, 0.08, 0, 4, 0.54],
-  [4.0, -4.5, 10.5, 11, 3.3, 0.54, -0.07, 1, 1, 0.44],
-  [-19.0, -3.7, 8.0, 21, 5.2, 0.80, 0.04, 0, 3, 0.22],
-  [-6.0, -3.8, 8.5, 18, 4.6, 0.82, -0.03, 1, 5, 0.34],
-  [7.0, -4.0, 9.5, 21, 5.0, 0.78, 0.02, 0, 0, 0.28],
-  [17.5, -4.3, 8.0, 17, 4.5, 0.74, -0.05, 1, 2, 0.44],
-  [-22.5, -5.0, 12.5, 19, 5.0, 0.72, 0.03, 1, 1, 0.20],
-  [-10.5, -5.4, 13.5, 17, 4.5, 0.70, -0.04, 0, 4, 0.36],
-  [2.0, -5.3, 14.5, 22, 5.2, 0.74, 0.02, 1, 0, 0.26],
-  [13.5, -5.5, 13.0, 18, 4.6, 0.70, 0.05, 0, 3, 0.32],
-  [-1.0, -6.4, 17.0, 19, 4.9, 0.62, -0.03, 1, 2, 0.28],
+  // Far northern & western horizon bank (clear upper-right celestial window for Sun & Moon)
+  [-24.5, -5.8, -15.5, 22, 4.6, 0.56, 0.03, 0, 5, 0.18],
+  [-8.5, -5.4, -17.0, 20, 4.2, 0.50, -0.04, 1, 1, 0.28],
+  [2.5, -5.8, -16.8, 15, 3.6, 0.42, 0.02, 0, 4, 0.16],
+  // Western rim framing Arabian & Central Asia
+  [-22.5, -4.6, -7.5, 18, 4.0, 0.64, -0.03, 0, 2, 0.24],
+  [-17.0, -4.4, -1.0, 15, 3.6, 0.60, 0.05, 1, 4, 0.30],
+  [-25.5, -4.4, 2.5, 17, 3.8, 0.62, 0.02, 1, 5, 0.26],
+  [-20.5, -4.6, 9.0, 18, 4.0, 0.68, 0.04, 0, 3, 0.22],
+  // Eastern Pacific rim (strictly south of the upper-right Sun/Moon corridor)
+  [24.5, -5.0, -2.5, 16, 3.8, 0.54, 0.05, 1, 3, 0.32],
+  [21.5, -4.4, 5.5, 15, 3.6, 0.62, 0.06, 1, 4, 0.38],
+  [18.5, -4.8, 10.5, 16, 3.8, 0.64, -0.05, 1, 2, 0.36],
+  // Subtle low mist wisps beneath southern seas (never covering continent)
+  [-11.5, -4.8, 8.0, 13, 3.1, 0.54, -0.04, 0, 0, 0.24],
+  [6.5, -4.9, 10.5, 14, 3.2, 0.52, 0.03, 1, 1, 0.28],
+  [-21.5, -5.6, 13.5, 17, 4.0, 0.60, 0.03, 1, 1, 0.20],
+  [-9.5, -5.8, 14.5, 16, 3.8, 0.62, -0.04, 0, 4, 0.30],
+  [2.5, -5.7, 15.0, 18, 4.0, 0.64, 0.02, 1, 0, 0.24],
+  [14.5, -5.8, 14.0, 16, 3.8, 0.60, 0.05, 0, 3, 0.28],
+  [-1.5, -6.6, 18.0, 17, 4.0, 0.54, -0.03, 1, 2, 0.26],
 ];
 
 function hash3(x, y, z, seed) {
@@ -94,7 +91,7 @@ function periodicTurbulence3(u, v, w, baseFrequency, seed) {
 }
 
 function makeCloudNoiseTexture() {
-  const size = 40;
+  const size = 32;
   const data = new Uint8Array(size * size * size * 4);
   let offset = 0;
   for (let z = 0; z < size; z++) {
@@ -171,27 +168,30 @@ void main() {
   vec4 wispSample = texture(uNoise, vWorld * 0.95 + offset);
   float wisp = wispSample.r * 0.55 + wispSample.b * 0.45;
   float billow = coarse.r * 0.34 + coarse.g * 0.26 + coarse.b * 0.40;
-  billow = clamp(billow + (fine.r - 0.5) * 0.12 + (wisp - 0.5) * 0.08, 0.0, 1.0);
-  float erosion = rho + (1.0 - billow) * 0.40 + (0.5 - fine.r) * 0.24 + (0.5 - wisp) * 0.14;
-  if (erosion > 0.92) discard;
+  billow = clamp(billow + (fine.r - 0.5) * 0.14 + (wisp - 0.5) * 0.10, 0.0, 1.0);
+  float erosion = rho + (1.0 - billow) * 0.38 + (0.5 - fine.r) * 0.22 + (0.5 - wisp) * 0.14;
+  float softEdge = smoothstep(0.94, 0.30, erosion);
+  float angleFade = smoothstep(0.03, 0.38, facing);
+  float alpha = softEdge * angleFade * clamp(uOpacity * vOpacity * 1.24, 0.0, 0.92);
+  if (alpha < 0.015) discard;
   float sun = clamp(dot(normal, uSunDir) * 0.5 + 0.5, 0.0, 1.0);
   float top = clamp(vLocal.y * 0.5 + 0.5, 0.0, 1.0);
-  float sky = top * 0.40 + 0.20;
-  float direct = pow(sun, 1.6) * 0.34;
+  float sky = top * 0.44 + 0.16;
+  float direct = pow(sun, 1.5) * 0.40;
   float detail = coarse.b * 0.45 + fine.g * 0.33 + wisp * 0.22;
-  float light = clamp(sky + direct + (billow - 0.5) * 0.72 + (detail - 0.5) * 0.40, 0.0, 1.0);
-  float crease = smoothstep(0.74, 0.30, coarse.b + (1.0 - top) * 0.22);
-  light *= 1.0 - crease * 0.26;
-  vec3 shadowColor = uTint * vec3(0.48, 0.58, 0.78);
-  vec3 midColor = uTint * vec3(0.84, 0.89, 0.96);
-  vec3 litColor = uTint * 1.07;
-  vec3 color = mix(shadowColor, midColor, smoothstep(0.06, 0.52, light));
-  color = mix(color, litColor, smoothstep(0.52, 0.92, light));
-  float rim = pow(1.0 - facing, 2.4) * smoothstep(0.35, 0.85, sun);
-  color += uTint * rim * (0.10 + (fine.r - 0.5) * 0.06);
-  color *= 0.80 + 0.20 * vOpacity;
-  color *= 0.20 + 0.80 * pow(clamp(uMood, 0.0, 1.0), 1.5);
-  gl_FragColor = vec4(color, 1.0);
+  float light = clamp(sky + direct + (billow - 0.5) * 0.72 + (detail - 0.5) * 0.38, 0.0, 1.0);
+  float crease = smoothstep(0.76, 0.26, coarse.b + (1.0 - top) * 0.26);
+  light *= 1.0 - crease * 0.32;
+  vec3 shadowColor = uTint * vec3(0.58, 0.70, 0.81);
+  vec3 midColor = uTint * vec3(0.88, 0.92, 0.96);
+  vec3 litColor = mix(uTint * 1.06, vec3(1.0, 0.97, 0.90), sun * 0.30);
+  vec3 color = mix(shadowColor, midColor, smoothstep(0.08, 0.52, light));
+  color = mix(color, litColor, smoothstep(0.50, 0.90, light));
+  float rim = pow(1.0 - facing, 2.2) * smoothstep(0.30, 0.88, sun);
+  color += uTint * rim * (0.18 + (fine.r - 0.5) * 0.06);
+  color *= 0.84 + 0.16 * vOpacity;
+  color *= 0.34 + 0.66 * pow(clamp(uMood, 0.0, 1.0), 1.25);
+  gl_FragColor = vec4(color, alpha);
   #include <colorspace_fragment>
 }
 `;
@@ -264,7 +264,7 @@ export function createCloudBank(centerX, centerZ) {
   const clouds = cloudPositions.map((definition, index) => {
     const [x, y, z, , , opacity, , , formIndex, drift] = definition;
     const { puffs, yaw } = buildCloudPuffs(definition, cloudForms[formIndex % cloudForms.length], index);
-    const geometry = new IcosahedronGeometry(1, 3);
+    const geometry = new IcosahedronGeometry(1, 2);
     const opacityValues = new Float32Array(puffs.length);
     const phaseValues = new Float32Array(puffs.length);
     const material = new ShaderMaterial({
@@ -277,11 +277,12 @@ export function createCloudBank(centerX, centerZ) {
         uMood: shared.mood,
         uOpacity: { value: opacity },
       },
-      transparent: false,
-      depthWrite: true,
+      transparent: true,
+      depthWrite: false,
       toneMapped: false,
     });
     const mesh = new InstancedMesh(geometry, material, puffs.length);
+    mesh.renderOrder = -2;
     puffs.forEach((puff, puffIndex) => {
       rotation.setFromAxisAngle(axis, puff.yaw);
       matrix.compose(localPos.set(puff.x, puff.y, puff.z), rotation, localScale.set(puff.rx, puff.ry, puff.rz));

@@ -453,6 +453,16 @@ test('GET/POST /api/auth/progress persists unified XP server-side, clamps cheats
     const resetRes = await postJson(origin, '/api/auth/progress', { reset: true }, { Cookie: alice.sid });
     assert.equal(resetRes.status, 200);
     assert.equal((await resetRes.json()).progress.totalXp, 0);
+
+    // Self-serve delete account requires exact HAPUS + valid password, revokes session & prevents re-login
+    assert.equal((await postJson(origin, '/api/auth/delete-account', { confirm: 'HAPUS', password: 'StrongPass2026' })).status, 401);
+    assert.equal((await postJson(origin, '/api/auth/delete-account', { confirm: 'YA', password: 'StrongPass2026' }, { Cookie: alice.sid })).status, 400);
+    assert.equal((await postJson(origin, '/api/auth/delete-account', { confirm: 'HAPUS', password: 'WrongPassword1!' }, { Cookie: alice.sid })).status, 403);
+    const delOk = await postJson(origin, '/api/auth/delete-account', { confirm: 'HAPUS', password: 'StrongPass2026' }, { Cookie: alice.sid });
+    assert.equal(delOk.status, 200);
+    assert.equal((await delOk.json()).deleted, true);
+    assert.equal((await fetch(`${origin}/api/auth/me`, { headers: { Cookie: alice.sid } })).status, 401);
+    assert.equal((await postJson(origin, '/api/auth/login', { email: 'alice@gmail.com', password: 'StrongPass2026' })).status, 401);
   } finally {
     await new Promise((resolve, reject) => server.close(err => (err ? reject(err) : resolve())));
     rmSync(dir, { recursive: true, force: true });

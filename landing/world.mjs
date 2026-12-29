@@ -702,14 +702,39 @@ function updateStoryHudDom(hud, chapter, progress, reduce, state) {
 function setupStoryPlayback({ story, stage, canvas, signal, renderFrame }) {
   const chapters = [...story.querySelectorAll('[data-world-stop]')].map(chapter => ({ chapter, progress: Number(chapter.dataset.worldStop) }));
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const hud = { index: document.getElementById('hud-chapter-index'), name: document.getElementById('hud-chapter-name'), fill: document.getElementById('hud-progress-fill'), coords: document.getElementById('hud-coords') };
+  const hud = {
+    index: document.getElementById('hud-chapter-index'),
+    name: document.getElementById('hud-chapter-name'),
+    fill: document.getElementById('hud-progress-fill'),
+    coords: document.getElementById('hud-coords'),
+    railFill: document.getElementById('story-rail-fill'),
+    railBtns: [...document.querySelectorAll('[data-story-jump]')],
+    scrollLine: document.getElementById('landing-scroll-line'),
+  };
   const state = {
-    lastHudChapter: '', lastFillScale: '', lastCoords: '', lastProgressStr: '',
+    lastHudChapter: '', lastFillScale: '', lastCoords: '', lastProgressStr: '', lastPageScroll: '', lastAtlasReady: null,
     cachedAnchor: null, canvasRect: null,
     camera: { progress: 0, atlas: false, panorama: true },
     shown: undefined, lastFrame: undefined, frame: undefined,
     measurePending: true, resizePending: false, stageInStory: undefined,
     offsetX: 0, offsetY: 0, aimX: 0, aimY: 0,
+  };
+
+  for (const btn of hud.railBtns) {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.storyJump || '');
+      if (target) target.scrollIntoView({ block: 'start', behavior: motion.matches ? 'instant' : 'smooth' });
+    }, { signal });
+  }
+
+  const updateGlobalScrollLine = () => {
+    if (!hud.scrollLine) return;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll)).toFixed(4);
+    if (ratio !== state.lastPageScroll) {
+      state.lastPageScroll = ratio;
+      hud.scrollLine.style.transform = `scaleX(${ratio})`;
+    }
   };
 
   const refreshAnchorAndRect = () => {
@@ -718,6 +743,7 @@ function setupStoryPlayback({ story, stage, canvas, signal, renderFrame }) {
   };
   const measure = () => {
     state.measurePending = false;
+    updateGlobalScrollLine();
     if (state.cachedAnchor === null || state.resizePending) refreshAnchorAndRect();
     const anchor = state.cachedAnchor;
     if (stage.getBoundingClientRect().top < anchor - 2) { if (state.stageInStory !== false) renderFrame(null); state.stageInStory = false; state.shown = undefined; return; }
@@ -736,15 +762,27 @@ function setupStoryPlayback({ story, stage, canvas, signal, renderFrame }) {
     state.offsetX = reduce ? 0 : easeCameraValue(state.offsetX, state.aimX, elapsed);
     state.offsetY = reduce ? 0 : easeCameraValue(state.offsetY, state.aimY, elapsed);
     const chapter = storyChapter(state.shown);
-    if (story.dataset.worldChapter !== chapter) story.dataset.worldChapter = chapter;
+    if (story.dataset.worldChapter !== chapter) {
+      story.dataset.worldChapter = chapter;
+      for (const btn of hud.railBtns) {
+        if (btn.dataset.storyJump === chapter) btn.setAttribute('aria-current', 'step');
+        else btn.removeAttribute('aria-current');
+      }
+    }
     const progress = reduce ? STORY_CHAPTER_META[chapter].shot : state.shown;
     const progressStr = progress.toFixed(4);
     if (progressStr !== state.lastProgressStr) {
       state.lastProgressStr = progressStr;
       canvas.dataset.worldProgress = progressStr;
+      if (hud.railFill) hud.railFill.style.transform = `scaleY(${Math.max(0.08, progress).toFixed(4)})`;
+    }
+    const interactiveAtlas = reduce ? chapter === 'tujuan' : state.shown >= 0.80;
+    if (interactiveAtlas !== state.lastAtlasReady) {
+      state.lastAtlasReady = interactiveAtlas;
+      story.toggleAttribute('data-atlas-live', interactiveAtlas);
     }
     updateStoryHudDom(hud, chapter, progress, reduce, state);
-    renderFrame({ progress, offsetX: state.offsetX, offsetY: state.offsetY, atlas: reduce ? chapter === 'tujuan' : state.camera.atlas && state.shown === 1, panorama: state.camera.panorama && state.shown <= 0.05 }, state.resizePending);
+    renderFrame({ progress, offsetX: state.offsetX, offsetY: state.offsetY, atlas: interactiveAtlas, panorama: state.camera.panorama && state.shown <= 0.05 }, state.resizePending);
     state.resizePending = false;
     const moving = state.shown !== target || (!reduce && (state.offsetX !== state.aimX || state.offsetY !== state.aimY));
     state.lastFrame = moving ? time : undefined;
@@ -871,7 +909,12 @@ function startStory() {
     story, stage, canvas, signal,
     renderFrame(camera, resize) {
       story.toggleAttribute('data-world-atlas-ready', Boolean(state.scene && camera?.atlas && state.boundariesReady));
-      if (!state.scene || !camera) { interaction.syncFrame({ atlas: false, panorama: false }); return; }
+      if (!state.scene || !camera) {
+        state.scene?.setPaused?.(true);
+        interaction.syncFrame({ atlas: false, panorama: false });
+        return;
+      }
+      state.scene.setPaused?.(false);
       if (resize) state.scene.resize();
       state.scene.setProgress(camera.progress, camera.offsetX, camera.offsetY);
       interaction.syncFrame(camera);

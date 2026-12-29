@@ -204,6 +204,26 @@ function buildSecuritySectionHtml({ user, state }) {
          </form>
        </section>`
     : '';
+  const deleteBlock = state.confirmDeleteAccount
+    ? `<section class="pd-section" aria-label="Konfirmasi hapus akun permanen">
+         <h3 class="pd-section-title">Hapus Akun Permanen</h3>
+         <p class="pd-section-desc">Semua data progres, catatan jurnal, stempel paspor, dan sesi aktif akan dihapus permanen dan tidak bisa dikembalikan.</p>
+         <form id="account-delete-form" class="profile-details-form">
+           ${isLocalEmail ? '<input id="del-acc-password" class="pref-input" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi saat ini" required>' : ''}
+           <input id="del-acc-confirm" class="pref-input" type="text" autocomplete="off" placeholder="Ketik HAPUS untuk konfirmasi" required>
+           ${buildStatusLine(state.deleteFeedback)}
+           <div class="pd-backup-confirm-btns">
+             <button type="submit" class="pd-btn pd-btn--danger">Ya, Hapus Permanen</button>
+             <button type="button" class="pd-btn" id="sec-delete-cancel">Batal</button>
+           </div>
+         </form>
+       </section>`
+    : `<section class="pd-section" aria-label="Zona berbahaya">
+         <h3 class="pd-section-title">Hapus Akun</h3>
+         <p class="pd-section-desc">Menghapus akun beserta seluruh progres dan sesi server secara permanen.</p>
+         ${buildStatusLine(state.deleteFeedback)}
+         <button type="button" class="pd-btn pd-btn--danger" id="sec-delete-ask">Hapus Akun Permanen</button>
+       </section>`;
   return `
     <section class="pd-section" aria-label="Sesi perangkat aktif">
       <div class="pd-section-head">
@@ -214,7 +234,8 @@ function buildSecuritySectionHtml({ user, state }) {
       ${listHtml}
       ${state.sessions?.length ? logoutAllUi : ''}
     </section>
-    ${pwBlock}`;
+    ${pwBlock}
+    ${deleteBlock}`;
 }
 
 export function buildSettingsTabHtml({ user, displayName, tone, prefs, state }) {

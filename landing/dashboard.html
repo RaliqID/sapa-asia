@@ -59,6 +59,7 @@
           <span class="stage-num" aria-hidden="true">02</span>
           <span class="stage-label">Bahasa</span>
           <span class="stage-badge" id="stage-badge-desk">0/36</span>
+          <span class="stage-due-pill" id="stage-srs-due" hidden></span>
         </button>
         <span class="stage-connector" data-after-stage="desk" aria-hidden="true"></span>
         <button type="button" class="stage-step" data-nav-view="quest" data-stage-id="quest" title="Tahap 03: Taklukkan 10 pos Quest ber-XP">
@@ -87,17 +88,17 @@
             type="search"
             id="global-search-input"
             class="search-input"
-            placeholder="Cari negara…"
+            placeholder="Cari / Ctrl+K…"
             autocomplete="off"
-            aria-label="Cari dari 48 negara Asia"
+            aria-label="Cari negara, 12 bahasa, atau lompat menu cepat"
           >
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
-          <div class="search-dropdown" id="global-search-results" hidden role="listbox" aria-label="Hasil pencarian negara"></div>
+          <div class="search-dropdown" id="global-search-results" hidden role="listbox" aria-label="Hasil pencarian cepat"></div>
         </div>
 
         <button type="button" class="topbar-xp" data-nav-view="calendar" aria-label="Lihat catatan belajar di kalender">
           <span class="topbar-xp-copy">
-            <strong id="topbar-xp-value">0 / 300 XP</strong>
+            <strong id="topbar-xp-value">0 / 100 XP</strong>
             <span class="topbar-xp-bar" aria-hidden="true"><i id="topbar-xp-fill"></i></span>
           </span>
         </button>
@@ -158,6 +159,9 @@
             <div class="atlas-sky-bar" id="atlas-sky-bar" role="group" aria-label="Suasana langit peta 3D">
               <button type="button" class="sky-mode-btn is-active" data-sky-mood="pagi" aria-pressed="true" aria-label="Langit Pagi" title="Langit Pagi">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2M5.28 5.28l1.42 1.42m10.6 10.6 1.42 1.42M2.5 12h2m15 0h2M5.28 18.72l1.42-1.42m10.6-10.6 1.42-1.42"/></svg>
+              </button>
+              <button type="button" class="sky-mode-btn" data-sky-mood="senja" aria-pressed="false" aria-label="Langit Senja" title="Langit Senja">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v2M5.6 8.1l1.4 1.4m11.4-1.4-1.4 1.4M3 16.5h18"/><path d="M7.5 16.5a4.5 4.5 0 0 1 9 0"/><path d="M8 20h8"/></svg>
               </button>
               <button type="button" class="sky-mode-btn" data-sky-mood="malam" aria-pressed="false" aria-label="Langit Malam" title="Langit Malam">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>

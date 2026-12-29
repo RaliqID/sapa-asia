@@ -81,7 +81,7 @@ export function applyWalnutDeskPbr(three, model, renderer, { cinema = false, onR
   const loader = new TextureLoader();
   const repeatX = cinema ? 4.4 : 2.8;
   const repeatY = cinema ? 3.2 : 2.2;
-  const maxAniso = Math.min(8, renderer.capabilities?.getMaxAnisotropy?.() || 4);
+  const maxAniso = Math.min(4, renderer.capabilities?.getMaxAnisotropy?.() || 2);
   const loaded = [];
   let disposed = false;
 
@@ -160,7 +160,7 @@ function groundAndScaleProp(three, root, spec, deskTopY) {
   return new Box3().setFromObject(root);
 }
 
-export function mountPolyhavenDeskProps({ three, scene, model, interactiveMeshes, cinema = false, onUpdated }) {
+export function mountPolyhavenDeskProps({ three, scene, model, cinema = false, onUpdated }) {
   const { Box3, Group, Mesh, MeshBasicMaterial, PointLight, SphereGeometry, Vector3 } = three;
   const wood = model.getObjectByName('wood');
   model.updateMatrixWorld(true);
@@ -196,12 +196,8 @@ export function mountPolyhavenDeskProps({ three, scene, model, interactiveMeshes
 
         wrap.traverse(obj => {
           if (!obj.isMesh) return;
-          obj.castShadow = true;
+          obj.castShadow = spec.id !== 'compass';
           obj.receiveShadow = true;
-          if (spec.deskTarget) {
-            obj.userData.deskTarget = spec.deskTarget;
-            interactiveMeshes.push(obj);
-          }
         });
 
         if (spec.hasLampGlow) {

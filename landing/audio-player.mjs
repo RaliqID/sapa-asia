@@ -4,6 +4,7 @@ let manifestCache = null;
 let manifestPromise = null;
 let activeAudio = null;
 let activeButton = null;
+let playbackSeq = 0;
 
 function normalizeText(text) {
   return String(text ?? '')
@@ -17,6 +18,7 @@ function normalizeLang(lang) {
 }
 
 export function clearActiveAudioState() {
+  playbackSeq += 1;
   if (activeAudio) {
     try {
       activeAudio.pause();
@@ -32,6 +34,18 @@ export function clearActiveAudioState() {
   }
 }
 
+const LANG_ALIASES = new Map([
+  ['prs', 'fa'],
+  ['fil', 'tl'],
+  ['nb', 'no'],
+  ['he', 'iw'],
+]);
+
+function baseLangKey(normLang) {
+  const base = normLang.split('-')[0];
+  return LANG_ALIASES.get(base) || base;
+}
+
 export function resolveAudioClipUrl(text, lang, manifest = manifestCache) {
   const entries = manifest?.entries;
   if (!entries || typeof entries !== 'object') return null;
@@ -40,7 +54,7 @@ export function resolveAudioClipUrl(text, lang, manifest = manifestCache) {
   const normLang = normalizeLang(lang);
   const exact = entries[`${normLang}|${cleanText}`];
   if (exact) return exact;
-  const baseLang = normLang.split('-')[0];
+  const baseLang = baseLangKey(normLang);
   if (baseLang && baseLang !== normLang) {
     const baseHit = entries[`${baseLang}|${cleanText}`];
     if (baseHit) return baseHit;
@@ -50,7 +64,7 @@ export function resolveAudioClipUrl(text, lang, manifest = manifestCache) {
     const sep = k.indexOf('|');
     if (sep <= 0) continue;
     const kLang = k.slice(0, sep);
-    if (kLang !== normLang && kLang.split('-')[0] !== baseLang) continue;
+    if (kLang !== normLang && baseLangKey(kLang) !== baseLang) continue;
     const kText = normalizeText(k.slice(sep + 1));
     if (kText === cleanText) return url;
     if (kText.includes(' / ') && kText.split(' / ')[0].trim() === cleanText) return url;
@@ -74,7 +88,7 @@ export function preloadAudioManifest() {
   return manifestPromise;
 }
 
-function startAudioPlayback(url, { button, rate, onFallback, text, lang }) {
+function startAudioPlayback(url, { button, rate, onFallback, onFinish, text, lang }) {
   if (typeof Audio === 'undefined') {
     onFallback?.(text, lang, button, rate);
     return;
@@ -91,16 +105,17 @@ function startAudioPlayback(url, { button, rate, onFallback, text, lang }) {
     if (activeButton) activeButton.classList.add('is-speaking');
 
     let fellBack = false;
-    const finish = () => {
+    const finish = notify => {
       if (activeAudio === audio) {
         activeAudio = null;
         if (activeButton) activeButton.classList.remove('is-speaking');
         activeButton = null;
       }
+      if (notify) onFinish?.(button);
     };
-    audio.addEventListener('ended', finish, { once: true });
+    audio.addEventListener('ended', () => finish(true), { once: true });
     audio.addEventListener('error', () => {
-      finish();
+      finish(false);
       if (!fellBack) {
         fellBack = true;
         onFallback?.(text, lang, button, rate);
@@ -110,7 +125,7 @@ function startAudioPlayback(url, { button, rate, onFallback, text, lang }) {
     const played = audio.play();
     if (played && typeof played.catch === 'function') {
       played.catch(() => {
-        finish();
+        finish(false);
         if (!fellBack) {
           fellBack = true;
           onFallback?.(text, lang, button, rate);
@@ -123,14 +138,15 @@ function startAudioPlayback(url, { button, rate, onFallback, text, lang }) {
   }
 }
 
-export function playPhraseWithManifest(text, lang, { button = null, rate = 1, onFallback } = {}) {
+export function playPhraseWithManifest(text, lang, { button = null, rate = 1, onFallback, onFinish } = {}) {
   const cleanText = normalizeText(text);
   if (!cleanText) return false;
   clearActiveAudioState();
+  const mySeq = playbackSeq;
 
   const cachedUrl = resolveAudioClipUrl(cleanText, lang, manifestCache);
   if (cachedUrl) {
-    startAudioPlayback(cachedUrl, { button, rate, onFallback, text: cleanText, lang });
+    startAudioPlayback(cachedUrl, { button, rate, onFallback, onFinish, text: cleanText, lang });
     return true;
   }
 
@@ -140,8 +156,9 @@ export function playPhraseWithManifest(text, lang, { button = null, rate = 1, on
   }
 
   preloadAudioManifest().then(loaded => {
+    if (mySeq !== playbackSeq) return;
     const url = resolveAudioClipUrl(cleanText, lang, loaded);
-    if (url) startAudioPlayback(url, { button, rate, onFallback, text: cleanText, lang });
+    if (url) startAudioPlayback(url, { button, rate, onFallback, onFinish, text: cleanText, lang });
     else onFallback?.(cleanText, lang, button, rate);
   });
   return true;

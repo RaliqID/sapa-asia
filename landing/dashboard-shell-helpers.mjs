@@ -1,7 +1,7 @@
-import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
+import { deskLanguageCatalog, expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
 import { ASIA_FACTS } from './asia-facts.mjs';
 import { computeExpeditionOverview, getAtlasNaraMood, getNaraPose, getNextExpeditionAction } from './nara-companion.mjs';
-import { getSrsBonusXp } from './srs-deck.mjs';
+import { getSrsBonusXp, getSrsStats } from './srs-deck.mjs';
 import { computeXpBreakdown } from './progression.mjs';
 import {
   REGIONS,
@@ -12,6 +12,7 @@ import {
 } from './dashboard-prefs.mjs';
 
 export const JOURNEY_VIEWS = new Set(['atlas', 'calendar', 'discover', 'basics', 'quest', 'expedition', 'coach']);
+const ACTIVE_DESK_IDS = new Set(deskLanguageCatalog.map(item => item.id));
 
 export function collectDomRefs() {
   const byId = id => document.getElementById(id);
@@ -59,6 +60,7 @@ export function collectDomRefs() {
     topbarStageRail: byId('topbar-stage-rail'),
     stageBadgeAtlas: byId('stage-badge-atlas'),
     stageBadgeDesk: byId('stage-badge-desk'),
+    stageSrsDue: byId('stage-srs-due'),
     stageBadgeQuest: byId('stage-badge-quest'),
     stageBadgeMinigame: byId('stage-badge-minigame'),
     stageBadgeExpedition: byId('stage-badge-expedition'),
@@ -101,12 +103,13 @@ export function readWorkspaceRoute(viewPanels, defaultTab) {
   const requestedCountry = /^[A-Z]{3}$/.test(countryParam ?? '') ? countryParam : null;
   const requestedView = params.get('tab');
   const isValidView = Object.hasOwn(viewPanels, requestedView) && viewPanels[requestedView];
-  const isKnownDesk = expeditionCountriesById.has(requestedCountry);
+  const isKnownDesk = ACTIVE_DESK_IDS.has(requestedCountry);
   const view = isValidView ? requestedView : (isKnownDesk ? 'desk' : (requestedCountry ? 'atlas' : defaultTab));
   const stage = params.get('tahap');
   return {
     view,
     countryId: isKnownDesk ? requestedCountry : expeditionCountries[0].id,
+    hasExplicitDeskCountry: isKnownDesk,
     mapId: JOURNEY_VIEWS.has(view) ? requestedCountry : null,
     stageId: view === 'desk' && STAGES.some(item => item.id === stage) ? stage : undefined,
   };
@@ -202,7 +205,16 @@ export function runCameraDiveAnimation({ prevPanel, nextPanel, dashMainEl, whipV
   return { anims, timer };
 }
 
-export function bindGlobalSearch({ input, results, state, isMobile, selectMapCountry, setView, openQuestCountry }) {
+const QUICK_COMMANDS = Object.freeze([
+  { id: 'cmd:srs', title: 'Dek Hafalan 48 Bahasa (SRS)', sub: 'Ulas kartu spasi ulang adaptif · +5 XP', tag: 'SRS' },
+  { id: 'cmd:coach', title: 'Asisten Nara', sub: 'Rencana belajar harian & tanya jawab', tag: 'AI' },
+  { id: 'cmd:calendar', title: 'Kalender Belajar', sub: 'Rekap mingguan, target XP & catatan', tag: 'Jurnal' },
+  { id: 'cmd:expedition', title: 'Meja Ekspedisi 3D', sub: 'Jurnal, peta misi & stempel paspor', tag: '3D' },
+  { id: 'cmd:minigame', title: 'Pulau Festival 3D', sub: 'Jelajah dunia 3D & 7 mini-game', tag: 'Game' },
+  { id: 'cmd:settings', title: 'Pengaturan & Profil', sub: 'Tema, suara, backup data & keamanan', tag: 'Akun' },
+]);
+
+export function bindGlobalSearch({ input, results, state, isMobile, selectMapCountry, setView, openQuestCountry, openSrsDeck, openSettings }) {
   let activeIdx = 0;
   function clearMenu() { if (results) results.hidden = true; if (input) input.value = ''; activeIdx = 0; }
   function syncActiveRow() {
@@ -212,36 +224,74 @@ export function bindGlobalSearch({ input, results, state, isMobile, selectMapCou
   function render() {
     if (!input || !results) return;
     const q = input.value.trim().toLowerCase();
-    if (!q) { results.hidden = true; results.innerHTML = ''; return; }
-    if (!state.catalog.length) { results.textContent = 'Memuat daftar negara…'; results.hidden = false; return; }
-    const matches = state.catalog.filter(c =>
-      c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q) || c.id.toLowerCase().includes(q),
-    );
-    if (!matches.length) {
-      results.innerHTML = '<div style="padding:11px;font-size:12.5px;color:var(--ink-muted);text-align:center;">Negara tidak ditemukan.</div>';
+    const cmdMatches = QUICK_COMMANDS.filter(cmd => !q || cmd.title.toLowerCase().includes(q) || cmd.sub.toLowerCase().includes(q) || cmd.tag.toLowerCase().includes(q));
+    const langMatches = q
+      ? deskLanguageCatalog.filter(l => l.languageName.toLowerCase().includes(q) || l.countryName.toLowerCase().includes(q) || l.nativeName.toLowerCase().includes(q) || l.id.toLowerCase().includes(q))
+      : [];
+    const countryMatches = q && state.catalog.length
+      ? state.catalog.filter(c => c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q) || c.id.toLowerCase().includes(q))
+      : [];
+
+    if (q && !cmdMatches.length && !langMatches.length && !countryMatches.length) {
+      results.innerHTML = '<div class="search-empty">Tidak ditemukan negara, bahasa, atau menu yang cocok.</div>';
       results.hidden = false;
       return;
     }
+
     const mobile = isMobile();
-    const visible = matches.slice(0, 7);
-    activeIdx = Math.min(activeIdx, Math.max(0, visible.length - 1));
-    results.innerHTML = visible.map((c, idx) => `
-      <div class="search-result-row${idx === activeIdx ? ' is-active' : ''}">
-        <button type="button" class="search-result-item" data-search-pick="${c.id}">
-          <span class="search-result-main"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.region)} · ${escapeHtml(c.id)}</small></span>
-          <span class="search-result-tags">
-            ${state.completeIds.has(c.id) ? '<span class="tag tag--mint">Lengkap</span>' : `<span class="tag tag--muted">${mobile ? 'Peta 2D' : 'Atlas 3D'}</span>`}
-          </span>
-        </button>
-        <div class="search-quick-acts" aria-label="Aksi cepat ${escapeHtml(c.name)}">
-          <button type="button" class="search-quick-btn" data-search-go="basics:${c.id}" title="Bacaan Dasar ${escapeHtml(c.name)}">Bacaan</button>
-          <button type="button" class="search-quick-btn" data-search-go="quest:${c.id}" title="Quest 10-Pos ${escapeHtml(c.name)}">Quest</button>
-          ${expeditionCountriesById.has(c.id) ? `<button type="button" class="search-quick-btn is-accent" data-search-go="desk:${c.id}" title="Kursus Bahasa ${escapeHtml(c.name)}">Bahasa</button>` : ''}
-        </div>
-      </div>`).join('');
+    const parts = [];
+    if (countryMatches.length) {
+      parts.push('<div class="search-group-label">Negara Asia</div>');
+      parts.push(...countryMatches.slice(0, 6).map(c => `
+        <div class="search-result-row">
+          <button type="button" class="search-result-item" data-search-pick="${c.id}">
+            <span class="search-result-main"><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.region)} · ${escapeHtml(c.id)}</small></span>
+            <span class="search-result-tags">${state.completeIds.has(c.id) ? '<span class="tag tag--mint">Lengkap</span>' : `<span class="tag tag--muted">${mobile ? 'Peta 2D' : 'Atlas 3D'}</span>`}</span>
+          </button>
+          <div class="search-quick-acts" aria-label="Aksi cepat ${escapeHtml(c.name)}">
+            <button type="button" class="search-quick-btn" data-search-go="basics:${c.id}" title="Bacaan Dasar ${escapeHtml(c.name)}">Bacaan</button>
+            <button type="button" class="search-quick-btn" data-search-go="quest:${c.id}" title="Quest 10-Pos ${escapeHtml(c.name)}">Quest</button>
+            ${ACTIVE_DESK_IDS.has(c.id) ? `<button type="button" class="search-quick-btn is-accent" data-search-go="desk:${c.id}" title="Kursus Bahasa ${escapeHtml(c.name)}">Bahasa</button>` : ''}
+          </div>
+        </div>`));
+    }
+    if (langMatches.length) {
+      parts.push('<div class="search-group-label">Kursus Bahasa (12 Aktif)</div>');
+      parts.push(...langMatches.slice(0, 4).map(l => `
+        <div class="search-result-row">
+          <button type="button" class="search-result-item" data-search-pick="lang:${l.id}">
+            <span class="search-result-main"><strong>${escapeHtml(l.languageName)}</strong><small>${escapeHtml(l.countryName)} · ${escapeHtml(l.nativeName)} · 3 topik</small></span>
+            <span class="search-result-tags"><span class="tag tag--brass">Bahasa</span></span>
+          </button>
+        </div>`));
+    }
+    if (cmdMatches.length) {
+      parts.push(`<div class="search-group-label">${q ? 'Menu & Aksi Cepat' : 'Lompat Cepat · Ctrl+K'}</div>`);
+      parts.push(...cmdMatches.slice(0, 6).map(cmd => `
+        <div class="search-result-row">
+          <button type="button" class="search-result-item" data-search-pick="${cmd.id}">
+            <span class="search-result-main"><strong>${escapeHtml(cmd.title)}</strong><small>${escapeHtml(cmd.sub)}</small></span>
+            <span class="search-result-tags"><span class="tag tag--muted">${escapeHtml(cmd.tag)}</span></span>
+          </button>
+        </div>`));
+    }
+
+    results.innerHTML = parts.join('');
+    const rowEls = results.querySelectorAll('.search-result-row');
+    activeIdx = Math.min(activeIdx, Math.max(0, rowEls.length - 1));
+    rowEls.forEach((row, idx) => row.classList.toggle('is-active', idx === activeIdx));
     results.hidden = false;
+
     results.querySelectorAll('[data-search-pick]').forEach(btn => {
-      btn.addEventListener('click', () => { const id = btn.dataset.searchPick; clearMenu(); void selectMapCountry(id); });
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.searchPick || '';
+        clearMenu();
+        if (val === 'cmd:srs') openSrsDeck?.();
+        else if (val === 'cmd:settings') openSettings?.();
+        else if (val.startsWith('cmd:')) setView?.(val.slice(4), { focus: true });
+        else if (val.startsWith('lang:')) setView?.('desk', { countryId: val.slice(5), focus: true });
+        else void selectMapCountry(val);
+      });
     });
     results.querySelectorAll('[data-search-go]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -260,7 +310,7 @@ export function bindGlobalSearch({ input, results, state, isMobile, selectMapCou
     if (event.key === 'ArrowDown' && rows.length) { event.preventDefault(); activeIdx = (activeIdx + 1) % rows.length; syncActiveRow(); }
     else if (event.key === 'ArrowUp' && rows.length) { event.preventDefault(); activeIdx = (activeIdx - 1 + rows.length) % rows.length; syncActiveRow(); }
     else if (event.key === 'Enter') { const pick = (rows[activeIdx] || results)?.querySelector('[data-search-pick]'); if (pick) { event.preventDefault(); pick.click(); } }
-    else if (event.key === 'Escape' && results && !results.hidden) { event.preventDefault(); results.hidden = true; }
+    else if (event.key === 'Escape' && results && !results.hidden) { event.preventDefault(); results.hidden = true; input.blur(); }
   });
   document.addEventListener('click', event => { if (!event.target.closest('#global-search-box') && results) results.hidden = true; });
   return render;
@@ -328,7 +378,15 @@ export function bindAtlasPointerEvents({ atlasCanvas, atlasInspector, atlasHover
 
 export function bindGlobalKeyboardShortcuts({ dom, state, prefs, selectMapCountry, closeProfileDrawer, getLanguageRoom, getExpeditionArchive }) {
   window.addEventListener('keydown', event => {
-    if (event.defaultPrevented || dom.workspaceMenu?.open || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.defaultPrevented || dom.workspaceMenu?.open) return;
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (state.profileOpen) closeProfileDrawer();
+      dom.globalSearchInput?.focus();
+      dom.globalSearchInput?.select();
+      return;
+    }
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
     const tag = event.target?.tagName;
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     if (event.key === 'Escape') {
@@ -485,12 +543,12 @@ export function renderAtlasRegionList({ container, state, onClose, onPick }) {
   const items = state.catalog
     .filter(c => state.activeRegion === 'Semua' || c.region === state.activeRegion)
     .sort((a, b) => {
-      const s = x => (expeditionCountriesById.has(x.id) ? 2 : 0) + (state.completeIds.has(x.id) ? 1 : 0);
+      const s = x => (ACTIVE_DESK_IDS.has(x.id) ? 2 : 0) + (state.completeIds.has(x.id) ? 1 : 0);
       return (s(b) - s(a)) || a.name.localeCompare(b.name, 'id');
     });
   container.innerHTML = `
     <div class="region-list-head"><span>${escapeHtml(state.activeRegion)} · ${items.length} negara</span><button type="button" class="region-list-close" id="close-region-list" aria-label="Tutup daftar">&#10005;</button></div>
-    ${items.map(c => `<button type="button" class="region-country-btn${state.selectedMapId === c.id ? ' is-selected' : ''}" data-pick-region-country="${c.id}"><span>${escapeHtml(c.name)}</span><span style="display:inline-flex;gap:4px;">${expeditionCountriesById.has(c.id) ? '<span class="tag tag--brass">Bahasa</span>' : ''}${state.completeIds.has(c.id) ? '<span class="tag tag--mint">Lengkap</span>' : ''}</span></button>`).join('')}
+    ${items.map(c => `<button type="button" class="region-country-btn${state.selectedMapId === c.id ? ' is-selected' : ''}" data-pick-region-country="${c.id}"><span>${escapeHtml(c.name)}</span><span style="display:inline-flex;gap:4px;">${ACTIVE_DESK_IDS.has(c.id) ? '<span class="tag tag--brass">Bahasa</span>' : ''}${state.completeIds.has(c.id) ? '<span class="tag tag--mint">Lengkap</span>' : ''}</span></button>`).join('')}
   `;
   container.hidden = false;
   document.getElementById('close-region-list')?.addEventListener('click', onClose);
@@ -621,6 +679,12 @@ export function renderDashboardStatsChrome({ dom, state, extras, currentCountry,
 
   if (dom.stageBadgeAtlas) dom.stageBadgeAtlas.textContent = overview.stages.atlas.badge;
   if (dom.stageBadgeDesk) dom.stageBadgeDesk.textContent = overview.stages.desk.badge;
+  if (dom.stageSrsDue) {
+    const srsDue = getSrsStats(userId)?.dueCount || 0;
+    dom.stageSrsDue.hidden = srsDue <= 0;
+    dom.stageSrsDue.textContent = srsDue > 0 ? `${srsDue} ulas` : '';
+    dom.stageSrsDue.title = srsDue > 0 ? `${srsDue} kartu SRS siap diulas hari ini` : '';
+  }
   if (dom.stageBadgeQuest) dom.stageBadgeQuest.textContent = overview.stages.quest.badge;
   if (dom.stageBadgeMinigame) dom.stageBadgeMinigame.textContent = minigameSummary.badgeLabel;
   if (dom.stageBadgeExpedition) dom.stageBadgeExpedition.textContent = overview.stages.expedition.badge;

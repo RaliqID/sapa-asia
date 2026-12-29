@@ -600,6 +600,113 @@
 }
 
 /* Calm Bottom Coverage Strip */
+.ed-weekly-band {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ed-line);
+}
+.ed-weekly-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ed-weekly-head h2 {
+  margin: 0;
+  font: 400 1.25rem / 1.2 var(--serif);
+}
+.ed-weekly-head p {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: var(--ed-muted);
+}
+.ed-goal-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ed-goal-pill {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ed-line);
+  background: var(--ed-surface);
+  color: var(--ed-ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.ed-goal-pill:hover {
+  border-color: var(--ed-ink);
+}
+.ed-goal-pill.is-active {
+  background: #172e27;
+  border-color: #172e27;
+  color: #faf4e4;
+}
+html[data-theme="dark"] .ed-goal-pill.is-active {
+  background: #ebad57;
+  border-color: #ebad57;
+  color: #12261f;
+}
+.ed-week-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 6px;
+}
+.ed-week-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.ed-week-track {
+  width: 100%;
+  max-width: 52px;
+  height: 58px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ed-line) 55%, transparent);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.ed-week-track i {
+  display: block;
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  background: #2f7d5f;
+  transition: height .22s ease;
+}
+.ed-week-col.is-met .ed-week-track i {
+  background: #b97d22;
+}
+.ed-week-col.is-future .ed-week-track i {
+  opacity: 0.2;
+}
+.ed-week-lbl {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ed-muted);
+}
+.ed-week-col.is-today .ed-week-lbl {
+  color: var(--ed-ink);
+}
+.ed-week-val {
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ed-muted);
+}
+html[data-theme="dark"] .ed-week-track i {
+  background: #53b38c;
+}
+html[data-theme="dark"] .ed-week-col.is-met .ed-week-track i {
+  background: #ebad57;
+}
+
 .ed-coverage {
   margin-top: 24px;
   padding-top: 18px;
@@ -898,39 +1005,46 @@
   color: #fcf8ee;
 }
 
-.na-timer {
+.na-session-foot {
   flex: none;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 10px 14px;
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--ed-line);
 }
 
-.na-timer-left {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
+.na-session-foot-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 180px;
 }
 
-.na-timer-clock {
-  font: 400 1.5rem / 1 var(--serif);
+.na-session-foot-copy strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ed-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.na-session-foot-copy span {
+  font-size: 0.76rem;
+  color: var(--ed-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.na-timer-actions {
-  display: inline-flex;
-  gap: 6px;
-}
-
-.na-timer-go {
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 8px;
-  font-size: 0.8rem;
+.na-next-cta {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 /* Conversational "Tanya Nara" Panel */

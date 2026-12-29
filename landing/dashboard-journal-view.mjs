@@ -2,6 +2,7 @@ import {
   STAGE_CATEGORIES,
   classifyActivityEntry,
   computeHeatLevel,
+  computeDailyWeekBars,
   computeMonthMetrics,
   computeRegionCoverage,
   computeWeeklyDigest,
@@ -165,6 +166,27 @@ function renderCoverageStripHtml(weekly, coverage) {
   </section>`;
 }
 
+function renderWeeklyBarsHtml(weekBars) {
+  const goalPills = [50, 100, 150].map(v => `
+    <button type="button" class="ed-goal-pill${weekBars.goal === v ? ' is-active' : ''}" data-journal-xp-goal="${v}" aria-pressed="${weekBars.goal === v}">${v} XP</button>`).join('');
+  const cols = weekBars.bars.map(b => `
+    <div class="ed-week-col${b.isToday ? ' is-today' : ''}${b.met ? ' is-met' : ''}${b.isFuture ? ' is-future' : ''}" title="${escapeHtml(`${b.label}: ${b.count} aktivitas (~${b.estXp} XP)`)}">
+      <div class="ed-week-track"><i style="height:${b.heightPct}%"></i></div>
+      <span class="ed-week-lbl">${escapeHtml(b.label)}</span>
+      <small class="ed-week-val">${b.isFuture ? '–' : b.count}</small>
+    </div>`).join('');
+  return `<section class="ed-weekly-band" aria-label="Target harian dan grafik mingguan">
+    <div class="ed-weekly-head">
+      <div>
+        <h2>Target Harian &amp; Rekap Minggu Ini</h2>
+        <p>Hari ini ~<strong>${weekBars.todayEstXp} / ${weekBars.goal} XP</strong> (${weekBars.todayPct}%) · ${weekBars.totalCount} aktivitas minggu ini · ${weekBars.goalsMet} hari capai target</p>
+      </div>
+      <div class="ed-goal-group" role="group" aria-label="Pilih target XP harian">${goalPills}</div>
+    </div>
+    <div class="ed-week-bars" role="img" aria-label="Grafik aktivitas Senin sampai Minggu">${cols}</div>
+  </section>`;
+}
+
 export function createDashboardJournal({
   calendar,
   getUserId = () => 'guest',
@@ -172,6 +194,8 @@ export function createDashboardJournal({
   getCountryById = () => null,
   getCatalog = () => [],
   getVisitedIds = () => [],
+  getDailyXpGoal = () => 100,
+  onSetDailyXpGoal = null,
   getSrsForecast = () => ({ dueNow: 0, dueByDate: {} }),
   open = () => {},
   openCountry = null,
@@ -200,6 +224,7 @@ export function createDashboardJournal({
     const dueTodayOrFuture = dueByDate[selectedDay] || [];
     const note = loadDailyNote(uid, selectedDay);
     const weekly = computeWeeklyDigest(days, today, catalog);
+    const weekBars = computeDailyWeekBars(days, today, getDailyXpGoal());
     const coverage = computeRegionCoverage(catalog, getVisitedIds(), journey?.stamps || []);
     lastDigestText = formatWeeklyDigestText({ today, streak, longestStreak, dueNow: forecast.dueNow || 0, weekly, coverage });
     const isFuture = selectedDay > today;
@@ -255,6 +280,7 @@ export function createDashboardJournal({
           </div>
         </section>
       </div>
+      ${renderWeeklyBarsHtml(weekBars)}
       ${renderCoverageStripHtml(weekly, coverage)}
     </div>`;
 
@@ -296,6 +322,15 @@ export function createDashboardJournal({
         navigator.clipboard.writeText(lastDigestText).then(() => done(true), fallbackCopy);
       } else {
         fallbackCopy();
+      }
+      return;
+    }
+    const goalBtn = target.closest('[data-journal-xp-goal]');
+    if (goalBtn) {
+      const nextGoal = Number(goalBtn.dataset.journalXpGoal);
+      if ([50, 100, 150].includes(nextGoal)) {
+        onSetDailyXpGoal?.(nextGoal);
+        renderCalendar(`[data-journal-xp-goal="${nextGoal}"]`);
       }
       return;
     }

@@ -409,7 +409,7 @@ async function createFlythroughWebGL({ canvas, pinRecords, metrics, reducedMotio
     resize() {
       const rect = canvas.getBoundingClientRect();
       viewSize.w = Math.max(1, Math.round(rect.width)); viewSize.h = Math.max(1, Math.round(rect.height));
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
       renderer.setSize(viewSize.w, viewSize.h, false);
       camera.aspect = viewSize.w / viewSize.h;
       camera.updateProjectionMatrix();

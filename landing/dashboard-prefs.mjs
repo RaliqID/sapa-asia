@@ -33,6 +33,7 @@ export const DEFAULT_PREFS = {
   avatarTone: 'brass',
   favoriteRegion: 'Asia Timur',
   dailyGoal: 2,
+  dailyXpGoal: 100,
   showMapPins: true,
   showNaraGuide: true,
   guidance: null,
@@ -158,6 +159,7 @@ export function loadUserPrefs(userId) {
       seasonalEdition: true,
       guidance: Object.hasOwn(GUIDANCE_LABELS, raw.guidance) ? raw.guidance : null,
       defaultTab: ['atlas', 'desk', 'quest', 'calendar', 'coach', 'expedition'].includes(raw.defaultTab) ? raw.defaultTab : 'atlas',
+      dailyXpGoal: [50, 100, 150].includes(Number(raw.dailyXpGoal)) ? Number(raw.dailyXpGoal) : 100,
       audioRate: [0.78, 0.94, 1.08].includes(Number(raw.audioRate)) ? Number(raw.audioRate) : 0.94,
     };
   } catch {

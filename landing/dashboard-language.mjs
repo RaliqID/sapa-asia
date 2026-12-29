@@ -22,6 +22,7 @@ import {
   resetSrsStore,
 } from './srs-deck.mjs';
 import { renderSrsStudioHtml } from './srs-deck-view.mjs';
+import { downloadLanguageCertificatePng } from './passport-card.mjs';
 
 const TOPIC_STORAGE_PREFIX = 'sapa-asia.lang-topics.v1.';
 const TOPIC_IDS = ['greetings', 'directions', 'ordering'];
@@ -144,9 +145,9 @@ export function createLanguageRoom({
     topicId: expeditionCountries[0].topics[0].id,
     step: 'materi', // 'materi' | 'practice' | 'dialogue' | 'summary'
     practiceSub: 'listen', // 'listen' | 'build'
-    previewLangId: null,
     loadingLangId: null,
     loadError: null,
+    audioSlow: false,
     srsFilter: 'Semua',
     srsMode: 'flip',
     srsIndex: 0,
@@ -170,12 +171,7 @@ export function createLanguageRoom({
     assess: {},
   };
 
-  // Ambient 3D desk banner controller (desktop lobby only)
-  let deskView3D = null;
-  let deskInitPromise = null;
-  let deskRafId = 0;
-  let lastDeskTime = 0;
-  let mountedBannerHost = null;
+  // Banner uses static expedition-poster.webp (zero extra WebGL context or background zoom).
 
   function persistTopics() {
     saveTopicProgress(getUser()?.id, topicProgress);
@@ -269,87 +265,16 @@ export function createLanguageRoom({
   }
 
   function stopAmbient3D() {
-    if (deskRafId) {
-      cancelAnimationFrame(deskRafId);
-      deskRafId = 0;
-    }
-    lastDeskTime = 0;
+    // Banner uses a static poster image for zero VRAM overhead and no camera zoom.
   }
 
   function destroyAmbient3D() {
     stopAmbient3D();
-    deskInitPromise = null;
-    if (deskView3D) {
-      try { deskView3D.dispose(); } catch { /* renderer already disposed */ }
-      deskView3D = null;
-    }
-    mountedBannerHost = null;
-  }
-
-  function tickAmbient3D(now) {
-    deskRafId = 0;
-    if (!deskView3D || state.phase !== 'lobby' || container.closest('[hidden]')) return;
-    const dt = lastDeskTime ? Math.min(0.05, (now - lastDeskTime) / 1000) : 0.016;
-    lastDeskTime = now;
-    const keepGoing = deskView3D.step(dt);
-    if (keepGoing) deskRafId = requestAnimationFrame(tickAmbient3D);
   }
 
   async function mountAmbient3DBanner() {
-    if (state.phase !== 'lobby' || isMobile?.()) {
-      destroyAmbient3D();
-      return;
-    }
     const host = container.querySelector('#rb-banner-stage');
-    const canvas = container.querySelector('#rb-banner-canvas');
-    if (!host || !canvas) {
-      destroyAmbient3D();
-      return;
-    }
-    if (deskView3D && mountedBannerHost === host) {
-      deskView3D.resize();
-      if (!deskRafId) {
-        lastDeskTime = 0;
-        deskRafId = requestAnimationFrame(tickAmbient3D);
-      }
-      return;
-    }
-    destroyAmbient3D();
-    mountedBannerHost = host;
-    deskInitPromise = (async () => {
-      try {
-        const { createExpeditionView } = await import('./expedition-table.mjs');
-        if (mountedBannerHost !== host || state.phase !== 'lobby' || isMobile?.()) return;
-        const view = await createExpeditionView(host, canvas, {
-          cinema: false,
-          initialTheme: {
-            mode: 'language-lobby',
-            explorerName: getUser()?.name || 'Penjelajah',
-            totalStamps: getSummary().masteredLanguages,
-          },
-        });
-        if (mountedBannerHost !== host || state.phase !== 'lobby' || isMobile?.()) {
-          view.dispose();
-          return;
-        }
-        deskView3D = view;
-        deskView3D.setTargets({
-          activity: 'journal',
-          missionStep: 1,
-          overview: true,
-          hover: null,
-          pointerAim: { x: 0, y: 0 },
-          customCamera: { pos: [0.25, 7.6, 6.8], look: [0.25, 0.08, 0.1] },
-        });
-        deskView3D.resize();
-        host.dataset.deskState = 'ready';
-        lastDeskTime = 0;
-        deskRafId = requestAnimationFrame(tickAmbient3D);
-      } catch {
-        host.dataset.deskState = 'poster';
-      }
-    })();
-    return deskInitPromise;
+    if (host) host.dataset.deskState = 'poster';
   }
 
   function firstUnfinishedTopic(countryId) {
@@ -359,7 +284,6 @@ export function createLanguageRoom({
 
   function openLobby() {
     state.phase = 'lobby';
-    state.previewLangId = null;
     state.loadError = null;
     render();
   }
@@ -399,7 +323,6 @@ export function createLanguageRoom({
       }
     }
     state.countryId = id;
-    state.previewLangId = null;
     state.loadError = null;
     const recommended = firstUnfinishedTopic(id);
     state.topicId = recommended.id;
@@ -420,46 +343,18 @@ export function createLanguageRoom({
     state.phase = 'lesson';
     state.step = 'materi';
     state.practiceSub = 'listen';
-    state.previewLangId = null;
     destroyAmbient3D();
     render();
     container.scrollIntoView?.({ block: 'start', behavior: 'instant' });
   }
 
-  function renderPreviewModal() {
-    if (!state.previewLangId) return '';
-    const item = deskLanguageCatalog.find(l => l.id === state.previewLangId && !l.available);
-    if (!item?.preview) return '';
-    const p = item.preview;
-    return `
-      <div class="rb-modal-backdrop" id="rb-preview-backdrop" role="presentation">
-        <div class="rb-modal-card" role="dialog" aria-modal="true" aria-labelledby="rb-preview-title">
-          <div class="rb-modal-head">
-            <div>
-              <span class="rb-kicker">Cuplikan Sapaan · Segera Hadir</span>
-              <h3 id="rb-preview-title">${escapeHtml(item.languageName)}</h3>
-              <p class="rb-modal-sub">${escapeHtml(item.countryName)} · ${escapeHtml(item.nativeName)}</p>
-            </div>
-            <button type="button" class="rb-modal-close" id="rb-preview-close" aria-label="Tutup cuplikan">✕</button>
-          </div>
-          <div class="rb-phrase-hero">
-            <div>
-              <span class="rb-phrase-label">Sapaan Dasar</span>
-              <strong class="rb-phrase-script">${escapeHtml(p.script)}</strong>
-              <span class="rb-phrase-reading">${escapeHtml(p.reading)} · “${escapeHtml(p.meaning)}”</span>
-            </div>
-            <button type="button" class="rb-audio-btn" id="rb-preview-audio" data-speak-text="${escapeHtml(p.script)}" data-speak-lang="${escapeHtml(p.lang)}">
-              ${SPEAKER_ICON}<span>Dengar</span>
-            </button>
-          </div>
-          <p class="rb-modal-context">${escapeHtml(p.context)}</p>
-          <p class="rb-modal-note">Buka langsung kursus 3 topik lengkap untuk ${escapeHtml(item.languageName)} dari dossier, atau jelajahi seluruh 12 bahasa Asia di halaman Ruang Bahasa.</p>
-          <div class="rb-modal-actions">
-            <button type="button" class="rb-btn-primary" id="rb-preview-ok">Mengerti</button>
-          </div>
-        </div>
-      </div>
-    `;
+  function playRate() {
+    return state.audioSlow ? 0.75 : (getPrefs?.()?.audioRate ?? 0.94);
+  }
+
+  function renderSlowToggleBtn() {
+    const active = Boolean(state.audioSlow);
+    return `<button type="button" class="rb-speed-pill${active ? ' is-active' : ''}" data-rb-slow-toggle aria-pressed="${active ? 'true' : 'false'}" title="${active ? 'Kembali ke kecepatan normal' : 'Putar lebih lambat (0.75x) untuk belajar pelafalan'}">${active ? '0.75×' : '1.0×'}</button>`;
   }
 
   function renderLobby() {
@@ -472,8 +367,7 @@ export function createLanguageRoom({
       <div class="rb-shell rb-shell--lobby">
         <header class="rb-hero-banner" id="rb-hero-banner">
           ${!mobile ? `
-            <div class="rb-banner-stage" id="rb-banner-stage" data-desk-state="loading" aria-hidden="true">
-              <canvas id="rb-banner-canvas" class="rb-banner-canvas"></canvas>
+            <div class="rb-banner-stage" id="rb-banner-stage" data-desk-state="poster" aria-hidden="true">
               <img class="rb-banner-poster" src="/landing/media/expedition-poster.webp" alt="" width="1600" height="1000" decoding="async">
             </div>
           ` : ''}
@@ -614,8 +508,6 @@ export function createLanguageRoom({
             </div>
           </section>
         </div>
-
-        ${renderPreviewModal()}
       </div>
     `;
   }
@@ -653,6 +545,7 @@ export function createLanguageRoom({
                 </span>
                 <a class="rb-profile-link" href="${escapeHtml(country.profileHref)}">Baca profil ${escapeHtml(country.name)} &#8599;</a>
                 <button type="button" class="rb-btn-secondary rb-ask-nara-btn" id="rb-hub-ask-nara" data-ask-nara="${escapeHtml(country.id)}">Tanya Nara</button>
+                ${mastered ? '<button type="button" class="rb-btn-primary" id="rb-download-cert">Unduh Sertifikat (PNG)</button>' : ''}
               </div>
             </div>
           </header>
@@ -696,7 +589,7 @@ export function createLanguageRoom({
       <div class="rb-sheet-head"><span class="rb-kicker">Langkah 1 dari 4 · Materi &amp; Audio</span><h1 class="rb-sheet-title">${escapeHtml(topic.title)}</h1><p class="rb-sheet-lead">${escapeHtml(m.lead)}</p></div>
       <div class="rb-phrase-hero">
         <div><span class="rb-phrase-label">Frasa Kunci · ${escapeHtml(country.languageName)}</span><strong class="rb-phrase-script">${escapeHtml(m.phraseScript)}</strong><span class="rb-phrase-reading">${escapeHtml(m.phraseReading)} · “${escapeHtml(m.phraseMeaning)}”</span></div>
-        <button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(m.phraseScript)}" data-speak-lang="${escapeHtml(m.phraseLang)}">${SPEAKER_ICON}<span>Dengar suara</span></button>
+        <div class="rb-audio-group">${renderSlowToggleBtn()}<button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(m.phraseScript)}" data-speak-lang="${escapeHtml(m.phraseLang)}">${SPEAKER_ICON}<span>Dengar suara</span></button></div>
       </div>
       <div class="rb-materi-blocks">
         <div class="rb-materi-block"><span class="rb-block-label">Kapan dipakai</span><p>${escapeHtml(m.whenToUse)}</p></div>
@@ -766,7 +659,7 @@ export function createLanguageRoom({
       : `<button type="button" class="rb-btn-primary" id="rb-build-check" ${placedTiles.length < b.answerOrder.length ? 'disabled' : ''}>Periksa Susunan</button>`;
     return `
       <div class="rb-sheet-head"><div class="rb-sheet-head-row"><button type="button" class="rb-inline-back" id="rb-back-listen">&#8592; Kembali ke Dengar &amp; Tangkap</button><span class="rb-xp-chip${earned ? ' is-earned' : ''}">${earned ? '✓ +25 XP' : '+25 XP'}</span></div><span class="rb-kicker">Langkah 2 dari 4 · Latihan 2/2 (Susun Kalimat)</span><h1 class="rb-sheet-title">${escapeHtml(b.prompt)}</h1></div>
-      <div class="rb-target-box"><div><span class="rb-phrase-label">Target Arti</span><strong>${escapeHtml(b.meaning)}</strong></div><button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(b.speakText)}" data-speak-lang="${escapeHtml(b.speakLang)}">${SPEAKER_ICON}<span>Dengar target</span></button></div>
+      <div class="rb-target-box"><div><span class="rb-phrase-label">Target Arti</span><strong>${escapeHtml(b.meaning)}</strong></div><div class="rb-audio-group">${renderSlowToggleBtn()}<button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(b.speakText)}" data-speak-lang="${escapeHtml(b.speakLang)}">${SPEAKER_ICON}<span>Dengar target</span></button></div></div>
       <div class="rb-answer-tray${feedback?.kind === 'success' ? ' is-correct' : ''}${feedback?.kind === 'wrong' ? ' is-wrong' : ''}">${placedTiles.length ? placedTiles.map(tile => `<button type="button" class="rb-word-tile is-placed" data-remove-tile="${escapeHtml(tile.id)}" ${locked ? 'disabled' : ''}><strong>${escapeHtml(tile.text)}</strong><small>${escapeHtml(tile.gloss)}</small></button>`).join('') : `<span class="rb-tray-empty">Ketuk ubin kata di bawah secara berurutan...</span>`}</div>
       <div class="rb-tile-bank">${b.tiles.map(tile => `<button type="button" class="rb-word-tile" data-add-tile="${escapeHtml(tile.id)}" ${(locked || placedIds.includes(tile.id)) ? 'disabled' : ''}><strong>${escapeHtml(tile.text)}</strong><small>${escapeHtml(tile.gloss)}</small></button>`).join('')}</div>
       ${feedback ? `<div class="rb-feedback ${feedback.kind === 'success' ? 'is-success' : 'is-wrong'}" role="status">${escapeHtml(feedback.text)}</div>` : ''}
@@ -833,12 +726,11 @@ export function createLanguageRoom({
       }
     }
 
-    const togglesHtml = (hasReading || hasTranslation)
-      ? `<div class="rb-dlg-toggles" role="group" aria-label="Tampilan bantuan bahasa">
-          ${hasReading ? `<button type="button" class="rb-dlg-toggle-btn${showReading ? ' is-active' : ''}" id="rb-toggle-reading" aria-pressed="${showReading ? 'true' : 'false'}">Cara baca</button>` : ''}
-          ${hasTranslation ? `<button type="button" class="rb-dlg-toggle-btn${showTranslation ? ' is-active' : ''}" id="rb-toggle-translation" aria-pressed="${showTranslation ? 'true' : 'false'}">Terjemahan ID</button>` : ''}
-        </div>`
-      : '';
+    const togglesHtml = `<div class="rb-dlg-toggles" role="group" aria-label="Tampilan bantuan bahasa">
+      ${renderSlowToggleBtn()}
+      ${hasReading ? `<button type="button" class="rb-dlg-toggle-btn${showReading ? ' is-active' : ''}" id="rb-toggle-reading" aria-pressed="${showReading ? 'true' : 'false'}">Cara baca</button>` : ''}
+      ${hasTranslation ? `<button type="button" class="rb-dlg-toggle-btn${showTranslation ? ' is-active' : ''}" id="rb-toggle-translation" aria-pressed="${showTranslation ? 'true' : 'false'}">Terjemahan ID</button>` : ''}
+    </div>`;
 
     const choicesHtml = activeTurn
       ? `<div class="rb-dlg-meta-row">
@@ -1188,15 +1080,10 @@ export function createLanguageRoom({
     container.querySelectorAll('[data-speak-preview]').forEach(btn => {
       btn.addEventListener('click', () => {
         const item = deskLanguageCatalog.find(entry => entry.id === btn.dataset.speakPreview);
-        if (item?.preview?.script) speak?.(item.preview.script, item.preview.lang || 'en-US', btn);
+        if (item?.preview?.script) speak?.(item.preview.script, item.preview.lang || 'en-US', btn, playRate());
       });
     });
     container.querySelectorAll('[data-open-lang]').forEach(btn => btn.addEventListener('click', () => void openLanguage(btn.dataset.openLang)));
-    container.querySelectorAll('[data-preview-lang]').forEach(btn => btn.addEventListener('click', () => { state.previewLangId = btn.dataset.previewLang; render(); }));
-    const closePreview = () => { state.previewLangId = null; render(); };
-    container.querySelector('#rb-preview-close')?.addEventListener('click', closePreview);
-    container.querySelector('#rb-preview-ok')?.addEventListener('click', closePreview);
-    container.querySelector('#rb-preview-backdrop')?.addEventListener('click', event => { if (event.target.id === 'rb-preview-backdrop') closePreview(); });
   }
 
   function bindPracticeEvents(country, topic, entry, key) {
@@ -1351,12 +1238,29 @@ export function createLanguageRoom({
   }
 
   function bindEvents() {
-    container.querySelectorAll('[data-speak-text]').forEach(btn => btn.addEventListener('click', () => speak(btn.dataset.speakText, btn.dataset.speakLang, btn)));
+    container.querySelectorAll('[data-rb-slow-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.audioSlow = !state.audioSlow;
+        render();
+      });
+    });
+    container.querySelectorAll('[data-speak-text]').forEach(btn => btn.addEventListener('click', () => speak(btn.dataset.speakText, btn.dataset.speakLang, btn, playRate())));
     container.querySelectorAll('[data-ask-nara]').forEach(btn => btn.addEventListener('click', () => onAskNara?.(btn.dataset.askNara || state.countryId)));
     if (state.phase === 'lobby') { bindLobbyEvents(); return; }
     if (state.phase === 'srs') { bindSrsEvents(); return; }
     if (state.phase === 'topics') {
       container.querySelector('#rb-to-lobby')?.addEventListener('click', () => openLobby());
+      container.querySelector('#rb-download-cert')?.addEventListener('click', () => {
+        const c = currentCountry();
+        downloadLanguageCertificatePng({
+          displayName: getUser()?.name || 'Penjelajah Asia',
+          countryId: c.id,
+          countryName: c.name,
+          languageName: c.languageName,
+          nativeName: c.languageNative || c.languageName,
+          stampScript: c.stampScript || c.id,
+        });
+      });
       container.querySelectorAll('[data-switch-lang]').forEach(btn => btn.addEventListener('click', () => void openLanguage(btn.dataset.switchLang)));
       container.querySelectorAll('[data-open-topic]').forEach(btn => btn.addEventListener('click', () => openTopic(state.countryId, btn.dataset.openTopic)));
       return;
@@ -1409,7 +1313,7 @@ export function createLanguageRoom({
     if (state.phase === 'lobby') {
       container.innerHTML = renderLobby();
       bindEvents();
-      requestAnimationFrame(() => void mountAmbient3DBanner());
+      void mountAmbient3DBanner();
     } else if (state.phase === 'srs') {
       container.innerHTML = renderSrsView();
       bindEvents();

@@ -46,7 +46,7 @@ void main() {
 }
 `;
 
-const SNOW_CFG = { count: 1240, skyMinY: 6.2, skyMaxY: 12.6, oceanFloorY: -0.45, padX: 3.6, padZ: 2.8 };
+const SNOW_CFG = { count: 680, skyMinY: 6.2, skyMaxY: 12.6, oceanFloorY: -0.45, padX: 3.6, padZ: 2.8 };
 
 function randomRange(min, max) {
   return min + Math.random() * (max - min);
@@ -114,7 +114,8 @@ function stepSnowFlake(ctx, i, clamped, elapsed) {
   f.y -= f.vy * clamped;
   f.x += (f.windX + Math.sin(elapsed * f.driftFreq + f.driftPhase) * f.driftAmp) * clamped;
   f.z += (f.windZ + Math.cos(elapsed * f.driftFreq * 0.82 + f.driftPhase) * f.driftAmp * 0.72) * clamped;
-  if (f.y <= 2.35 && ctx.sampleSurface) {
+  const groundHint = f.landY !== null ? f.landY + 0.14 : 2.35;
+  if (f.y <= groundHint && ctx.sampleSurface) {
     const exactLand = ctx.sampleSurface(f.x, f.z);
     if (exactLand !== null && f.y <= exactLand + 0.032) {
       f.y = exactLand + 0.032;
@@ -124,6 +125,7 @@ function stepSnowFlake(ctx, i, clamped, elapsed) {
       writeFlakeArrays(ctx, i, f, f.size * 0.88, 0.94);
       return;
     }
+    f.landY = exactLand;
   }
   if (f.y <= SNOW_CFG.oceanFloorY) { initSnowFlake(ctx, i, false); return; }
   const fadeIn = MathUtils.smoothstep(f.spawnY - f.y, 0, 1.35);

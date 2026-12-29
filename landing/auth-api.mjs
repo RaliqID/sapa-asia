@@ -608,6 +608,34 @@ export function createAuthHandler({
       return respond(response, 200, { ok: true, revokedCount: removed }, { 'Set-Cookie': makeSessionCookie('', request, 0) });
     }
 
+    if (pathname === '/api/auth/delete-account') {
+      const active = readSessionUser(request);
+      if (!active) return respond(response, 401, { error: 'Sesi tidak aktif.' });
+      const rate = checkRate(`delacc:${active.user.id}`, 5, 15 * 60 * 1000, nowFn());
+      if (!rate.allowed) {
+        return respond(response, 429, { error: `Terlalu banyak percobaan. Tunggu ${rate.retrySec} detik.` }, { 'Retry-After': String(rate.retrySec) });
+      }
+      if (String(body.confirm ?? '').trim().toUpperCase() !== 'HAPUS') {
+        return respond(response, 400, { error: 'Ketik HAPUS untuk mengonfirmasi penghapusan akun permanen.' });
+      }
+      if (active.user.provider !== 'google') {
+        const pw = String(body.password ?? '');
+        if (!pw || !verifyPassword(pw, active.user.passHash)) {
+          audit('account_delete_wrong_password', { ip, email: active.user.email });
+          return respond(response, 403, { error: 'Kata sandi saat ini tidak sesuai.' });
+        }
+      }
+      const deletedEmail = active.user.email;
+      const deletedId = active.user.id;
+      const removed = revokeUserSessions(deletedId);
+      delete store.data.users[deletedEmail];
+      if (store.data.otps) delete store.data.otps[deletedEmail];
+      if (store.data.resetOtps) delete store.data.resetOtps[deletedEmail];
+      store.persist();
+      audit('account_deleted', { ip, email: deletedEmail, detail: `revoked=${removed}` });
+      return respond(response, 200, { ok: true, deleted: true }, { 'Set-Cookie': makeSessionCookie('', request, 0) });
+    }
+
     if (pathname === '/api/auth/sessions/revoke') {
       const active = readSessionUser(request);
       if (!active) return respond(response, 401, { error: 'Sesi tidak aktif.' });

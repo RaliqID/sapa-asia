@@ -218,6 +218,24 @@ export async function serverLogoutAll() {
   return res;
 }
 
+export async function serverDeleteAccount({ confirm, password = '' } = {}) {
+  const activeUser = getCurrentUser();
+  const res = await postAuthJson('/api/auth/delete-account', { confirm, password });
+  if (res.ok) {
+    const uid = activeUser?.id;
+    if (uid && typeof localStorage !== 'undefined') {
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('sapa-asia.') && key.endsWith(`.${uid}`)) toRemove.push(key);
+      }
+      for (const key of toRemove) localStorage.removeItem(key);
+    }
+    logout();
+  }
+  return res;
+}
+
 export async function serverVerifySession() {
   try {
     const res = await fetch('/api/auth/me', { credentials: 'same-origin', cache: 'no-store' });

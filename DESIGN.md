@@ -1,44 +1,38 @@
-# DESIGN.md: Sapa Asia
+# DESIGN.md — Sapa Asia (Editorial Atlas & Tactile Expedition Studio)
 
-## Design Read
+## 1. Product Read & Archetype
+- **Audience & Stakes:** Pelajar, pelancong budaya, dan juri kompetisi yang menjelajahi 48 negara Asia (geografi, bahasa, etika, dan koleksi paspor 3D). Keputusan utama: mulai ekspedisi nyata di Atlas 3D lalu berlatih bahasa & quest secara konsisten.
+- **Primary JTBD:** Mengubah pembelajaran budaya dan bahasa 48 negara Asia menjadi perjalanan ekspedisi yang terasa nyata, jelas langkah berikutnya, dan dapat dipercaya secara sumber.
+- **Archetype:** **Editorial Monograph + Tactile Craft Studio** (satu identitas konsisten: buku catatan ekspedisi kertas krem hangat + tinta hijau hutan + kuningan antik; tidak pernah memakai tema SaaS gelap generik atau gradasi ungu-biru).
+- **Density:** Spacious pada Landing Page; Balanced Editorial pada Ruang Bahasa, Kalender, Asisten Nara, dan Quest; Focused Canvas pada Atlas 3D & Meja Ekspedisi 3D.
+- **Signature Moment:** Relief 3D Benua Asia melayang di atas awan lembut dengan pesawat ekspedisi (Landing) dan kereta Santa dengan langit Pagi/Senja/Malam (Dashboard), dilanjutkan Meja Ekspedisi 3D kayu walnut PBR dan Tiket Ekspedisi cetak-timbul.
 
-Reading this as: interactive 3D geographic and cultural learning landing page for students, general learners, and competition judges (IDN International Festival 2026), in a Light Botanical Cartographic Editorial style (hijau-putih + satu aksen amber hangat), dial ENERGY 2 / RHYTHM 3 / MOTION 3.
+## 2. Direction Dials (antislop R-37)
+- **Light/Dark Posture:** Light-primary editorial (`#faf5e8` / `#f4f9f6`), dengan Dark Mode Hutan Malam (`#0c1b16` / `#142821`) penuh WCAG AA di Dashboard.
+- **Warmth:** Warm parchment & antique brass berimbang dengan forest emerald yang tenang.
+- **Contrast Tier:** Editorial crisp (teks normal >= 4.5:1, teks besar/ikon >= 3.0:1 di Terang & Gelap).
+- **Radius Strategy:** Balanced editorial (`8px–12px` tombol & kontrol, `16px–20px` lembar/bentangan buku utama, `999px` hanya untuk pill status ringkas).
+- **Motion Personality:** Editorial calm (`160ms–240ms`, properti composited `transform`/`opacity` saja, tunduk `prefers-reduced-motion`).
 
-Dial: ENERGY 2 / RHYTHM 3 / MOTION 3
+## 3. Typography
+- **Display / Headings:** `Instrument Serif` (tracking `-0.02em`, line-height `0.98–1.12`).
+- **Body / UI:** `DM Sans` (`14px–16px`, line-height `1.5–1.6`, batas lebar bacaan `<= 65ch`).
+- **Numbers / Metadata:** `DM Sans` dengan `font-variant-numeric: tabular-nums`.
 
-## Brand Identity & Core Motif
+## 4. Verified Palette (2 Core + Neutral Paper + 1 Accent)
+- **Forest Ink (Core 1):** `#122922` (Light ink / Dark CTA surface) · `#17342b` (Primary CTA)
+- **Warm Parchment (Neutral Canvas):** `#faf5e8` (Paper) · `#f2ead8` (Soft vellum) · `#f4f9f6` (Sky mist)
+- **Night Forest (Dark Canvas):** `#0c1b16` (Page) · `#142821` (Sheet) · `#eef3ef` (Primary ink) · `#b6cbc1` (Muted ink)
+- **Antique Brass (Single Brand Accent):** `#8a5409` (Light ink >= 5.6:1 on paper) · `#eab354` / `#f3c67c` (Dark accent & physical brass highlight >= 9.5:1 on dark forest)
+- **Semantic Status:** Emerald `#1b6f50` (lulus/selesai) · Crimson `#b9382c` (salah/hati)
 
-- **Product soul:** Sapa Asia bridges a sunlit 3D physical atlas of 48 Asian countries with Nara's warm wooden expedition desk for language, culture, and travel notes.
-- **Identity motif (cartographic framing):** Fine meridian/contour arcs in the sky canvas, numbered editorial chapter progression (`01 / 04` to `04 / 04`), live geographic coordinates interpolated along the camera path, and a 17px cartographic graticule behind country silhouettes (R-07).
-- **Two-act visual rhythm (RHYTHM 3, R-05):**
-  1. **Act 1 (Sky, Himalaya, Atlas):** Crisp daylight botanical green-white (`#f5f9f6` -> `#dceae3` -> `#c6ddd4`) so the 3D relief, white clouds, and editorial typography feel airy, clear, and legible.
-  2. **Act 2 (Meja Ekspedisi Nara):** Deep forest green (`#172e27`) framing warm cream paper (`#faf4e4`) to evoke an explorer's wooden desk and paper journal, creating clear compositional contrast between the two halves of the page.
+## 5. Layout Rhythm & Surface Contract
+- **No Nested Boxes:** Maksimal 1 lapis kontainer (lembar buku/tiket); gunakan spasi, tipografi serif/sans, dan garis hairline `1px` alih-alih kartu bersarang.
+- **Zero Placebo Controls:** Setiap tombol, angka, dan indikator harus terhubung ke aksi atau data nyata (tanpa timer hiasan atau metrik fiktif).
+- **Mandatory 4 States:** Loading (eksplisit), Empty (alasan + 1 aksi pengisi), Error (pesan jelas + coba lagi), Success/Partial.
 
-## Color System (Verified WCAG AA via contrast-check.py)
-
-Active palette is restricted to **3 core colors + 1 deliberate accent** (R-29):
-
-| Role | Token | Hex | Purpose & Verified Contrast |
-| --- | --- | --- | --- |
-| Core 1: Daylight Surface | `--sky-top`, `--sky-mid`, `--sky-horizon`, `--header-bg` | `#f5f9f6`, `#dceae3`, `#c6ddd4`, `#f1f6ef` | Sunlit botanical green-white base with deeper sage horizon so white 3D clouds remain visible. |
-| Core 2: Deep Forest Ink | `--ink`, `--ink-muted`, `--forest-desk`, `--forest-card` | `#122922`, `#2d4c42`, `#172e27`, `#213c32` | High-contrast primary ink on light (**14.47:1** on `#f5f9f6`, **11.38:1** on `#cfe2da`) and cohesive desk background for Act 2. |
-| Core 3: Editorial Paper | `--paper`, `--paper-soft` | `#faf4e4`, `#f0e4c9` | Warm journal paper for dialogs, country preview cards, and expedition reading sheets (`#142a23` text at **13.81:1**). |
-| Deliberate Accent: Burnished Amber | `--amber-ink`, `--amber-ui`, `--amber`, `--amber-glow` | `#824b0e`, `#9e6215`, `#ebad57`, `#ffd17b` | Used sparingly at key moments only: chapter numerals on light (**6.67:1**), active progress track (**4.69:1**), 3D country highlight outline, and expedition active markers (**7.31:1** on `#172e27`). |
-| Control Borders (Non-Text >= 3:1) | `--border-header`, `--border-sky`, `--border-paper` | `#527063`, `#476558`, `#8a7856` | Meets WCAG 1.4.11 non-text contrast (**4.97:1** on `#f1f6ef`, **5.17:1** on `#dceae3`, **4.75:1** on `#cfe2da`). |
-
-## Typography (R-06, R-31)
-
-- **Display (`Instrument Serif`):** Editorial serif chosen for atlas chapter titles and country names to convey the character of a printed travel journal and modern cartography. Italic emphasis (`<em>`) highlights one focal noun in the hero headline.
-- **UI & Body (`DM Sans`):** Geometric humanist sans-serif chosen for crisp legibility at small UI sizes (navigation, HUD telemetry, search results, and country profiles).
-- **Chapter Metadata:** Numbered chapter labels (`01 · Panorama`, `02 · Bentang alam`, `03 · Atlas negara`) use clean sentence case with modest `.04em` tracking and a burnished amber numeral instead of generic wide-tracked uppercase labels.
-
-## Radius, Elevation, Glass & Motion Discipline
-
-- **Border Radius Scale (R-11):**
-  - `--radius-sm: 8px` for primary/secondary buttons, inputs, and list items.
-  - `--radius-md: 14px` for expedition cards, relief caption card, and reading paper.
-  - `--radius-lg: 20px` for modal dialogs and the 3D expedition desk frame.
-  - `999px` pill shape is reserved strictly for floating 3D atlas markers/tooltips and desk hotspots.
-- **Elevation Shadows (R-12):** Applied strictly to 4 truly floating surfaces (modal dialogs, atlas hover tooltip, relief caption card over 3D terrain, and the 3D expedition desk stage). Header, buttons, and flat cards rely on crisp borders instead of soft shadows.
-- **Glassmorphism (R-10):** Limited to **1 element** (`.site-header` with `backdrop-filter: blur(12px)`).
-- **Motion (MOTION 3, R-19, R-39):** Scroll-driven 3D camera choreography (Panorama -> Himalaya -> Atlas) with subtle pointer parallax in panorama and synchronized HUD progress/coordinate readouts. All transitions, animations, and parallax disable cleanly under `prefers-reduced-motion: reduce`.
+## 6. Hard Anti-Slop Locks (antislop v4.1.4)
+- Nol gradasi ungu-biru/cyan atau glow orb dekoratif (R-01).
+- Nol em-dash pada teks UI (R-02); nol emoji sebagai ikon UI, gunakan SVG relevan (R-04).
+- Nol kontrol placebo (R-26); nol `transition: all` (R-19).
+- Gerbang mekanis wajib: `uislop_scan` strict `0/100`, `aislop_scan` `0` error non-minigame, WCAG AA `0` gagal di `375/768/1280/1440` Terang & Gelap.

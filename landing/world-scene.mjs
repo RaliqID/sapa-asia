@@ -801,9 +801,9 @@ function createWorldSkyController({ objs, state, reducedMotion, render, startPla
     },
     setSkyMood(mood, instant = false) {
       if (state.disposed) return;
-      const isNight = mood === 'malam';
-      targetSkyProgress = isNight ? 1 : 0;
-      objs.holidaySanta3D?.setSkyMood?.(isNight ? 'malam' : 'pagi');
+      const mode = mood === 'malam' ? 'malam' : (mood === 'senja' ? 'senja' : 'pagi');
+      targetSkyProgress = mode === 'malam' ? 1 : (mode === 'senja' ? 0.5 : 0);
+      objs.holidaySanta3D?.setSkyMood?.(mode === 'malam' ? 'malam' : 'pagi');
       if (instant || reducedMotion.matches) {
         skyProgress = targetSkyProgress; skySettling = false;
         applySkyMoodBlend(objs, state, moods, scratch, skyProgress); render();
@@ -982,12 +982,12 @@ function createWorldPlaneAudioRig({ objs, state, camera, interactiveOrbit, muteP
 }
 
 function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiveOrbit, mutePlane, reducedMotion, onZoomFrame, render, getSky }) {
-  let planeVisible = true, planeRaf = 0, lastPlaneNow = 0, shadowTick = 0;
-  const audio = createWorldPlaneAudioRig({ objs, state, camera, interactiveOrbit, mutePlane, reducedMotion, isVisible: () => planeVisible });
+  let planeVisible = true, loopPaused = false, planeRaf = 0, lastPlaneNow = 0, shadowTick = 0;
+  const audio = createWorldPlaneAudioRig({ objs, state, camera, interactiveOrbit, mutePlane, reducedMotion, isVisible: () => planeVisible && !loopPaused });
   const shouldKeepRunning = () => state.progress < panoramaPlaneEnd || state.zoomMoving || isWorldOrbitSettling(state, interactiveOrbit) || getSky()?.isSettling() || interactiveOrbit;
   const tickPlane = now => {
     planeRaf = 0;
-    if (state.disposed || !planeVisible || document.hidden || reducedMotion.matches) return;
+    if (state.disposed || !planeVisible || loopPaused || document.hidden || reducedMotion.matches) return;
     const dt = lastPlaneNow ? Math.max(0, (now - lastPlaneNow) / 1000) : 0.016;
     lastPlaneNow = now;
     const planeActive = state.progress < panoramaPlaneEnd;
@@ -1002,7 +1002,7 @@ function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiv
     const skySettling = Boolean(getSky()?.isSettling());
     if (skySettling) getSky().step(dt);
     animateWorldBeacon(objs, now);
-    shadowTick = (shadowTick + 1) & 1;
+    shadowTick = (shadowTick + 1) % 6;
     if (skySettling || (shadowTick === 0 && (planeActive || Boolean(objs.holidaySanta3D)))) {
       objs.renderer.shadowMap.needsUpdate = true;
     }
@@ -1012,7 +1012,19 @@ function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiv
     if (shouldKeepRunning()) planeRaf = requestAnimationFrame(tickPlane);
   };
   const startPlaneLoop = () => {
-    if (!state.disposed && planeVisible && !document.hidden && !reducedMotion.matches && !planeRaf && shouldKeepRunning()) { lastPlaneNow = 0; planeRaf = requestAnimationFrame(tickPlane); }
+    if (!state.disposed && planeVisible && !loopPaused && !document.hidden && !reducedMotion.matches && !planeRaf && shouldKeepRunning()) { lastPlaneNow = 0; planeRaf = requestAnimationFrame(tickPlane); }
+  };
+  const setLoopPaused = paused => {
+    const next = Boolean(paused);
+    if (loopPaused === next) return;
+    loopPaused = next;
+    if (loopPaused) {
+      if (planeRaf) { cancelAnimationFrame(planeRaf); planeRaf = 0; }
+      audio.muteNow();
+    } else {
+      startPlaneLoop();
+      audio.updateSpatial();
+    }
   };
   const onVisibility = () => {
     if (document.hidden) { if (planeRaf) { cancelAnimationFrame(planeRaf); planeRaf = 0; } }
@@ -1032,7 +1044,7 @@ function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiv
     if (state.zoomMoving) { stepWorldZoom(state, vecs, 1); stepWorldOrbit(state, interactiveOrbit, Infinity); render(); onZoomFrame?.(); }
   });
   return {
-    startPlaneLoop, updatePlaneAudioSpatial: audio.updateSpatial, setAudioPaused: audio.setPaused,
+    startPlaneLoop, setLoopPaused, updatePlaneAudioSpatial: audio.updateSpatial, setAudioPaused: audio.setPaused,
     destroy() { if (planeRaf) cancelAnimationFrame(planeRaf); document.removeEventListener('visibilitychange', onVisibility); planeObserver.disconnect(); audio.dispose(); },
   };
 }
@@ -1067,7 +1079,7 @@ function createWorldPublicApi({ canvas, objs, state, vecs, terrain, asiaMap, ele
   };
   return {
     setProgress(value, offsetX = 0, offsetY = 0) { state.progress = MathUtils.clamp(value, 0, 1); vecs.drift.set(offsetX, offsetY); render(); loop.updatePlaneAudioSpatial(); loop.startPlaneLoop(); },
-    resize, countriesReady, resetOrbit, isOrbitModified, setAudioPaused: loop.setAudioPaused,
+    resize, countriesReady, resetOrbit, isOrbitModified, setAudioPaused: loop.setAudioPaused, setPaused: loop.setLoopPaused,
     setSkyMood: (mood, instant = false) => sky.setSkyMood(mood, instant),
     setConqueredCountries(ids) { if (!state.disposed) { overlays.syncConqueredPins(Array.isArray(ids) ? ids : []); render(); } },
     pick(clientX, clientY) {

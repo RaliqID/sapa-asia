@@ -1,4 +1,4 @@
-import { expeditionCountriesById } from './expedition-data.mjs';
+import { deskLanguageCatalog, expeditionCountriesById } from './expedition-data.mjs';
 import { mountAtlas2D } from './atlas-2d.mjs';
 import { isMobileDevice } from './mobile-guard.mjs';
 import { STAGES, ensureProgressEntry, firstUnfinishedStage } from './dashboard-prefs.mjs';
@@ -6,6 +6,8 @@ import {
   bindAtlasRegionBar, glideAtlasArrival, renderAtlasRegionList,
   runCameraDiveAnimation, syncSlidingThumb, updateAtlasNaraHud,
 } from './dashboard-shell-helpers.mjs';
+
+const ACTIVE_DESK_IDS = new Set(deskLanguageCatalog.map(item => item.id));
 
 export function syncNavHighlight(viewName, workspaceName) {
   const stageKey = viewName === 'basics' || viewName === 'discover' ? 'atlas' : viewName;
@@ -38,7 +40,7 @@ function updateAtlasRegionButtons(bar, state, syncThumb) {
 
 function bindAtlasSkyButtons(dom, prefs, persistPrefs, getWorld3D) {
   const applyAtlasSky = (mood, { instant = false, persist = true } = {}) => {
-    const nextMood = mood === 'malam' ? 'malam' : 'pagi';
+    const nextMood = mood === 'malam' ? 'malam' : (mood === 'senja' ? 'senja' : 'pagi');
     prefs.atlasSky = nextMood;
     if (dom.atlasStage) dom.atlasStage.dataset.sky = nextMood;
     dom.atlasSkyBar?.querySelectorAll('[data-sky-mood]').forEach(btn => {
@@ -183,6 +185,7 @@ function mountActiveViewContent({ viewName, options, shouldAnimate, state, atlas
   if (viewName === 'atlas') {
     sub.stopDeskLoop();
     atlas.syncMobile2DChrome();
+    world3D?.setPaused?.(atlas.isMobile());
     world3D?.setAudioPaused?.(atlas.isMobile());
     world3D?.setActiveCountry(state.selectedMapId);
     world3D?.focusCountry(state.selectedMapId);
@@ -195,8 +198,9 @@ function mountActiveViewContent({ viewName, options, shouldAnimate, state, atlas
   }
   if (viewName === 'desk') {
     sub.expeditionArchive.stop3D();
+    world3D?.setPaused?.(true);
     world3D?.setAudioPaused?.(true);
-    if (options.countryId && expeditionCountriesById.has(options.countryId)) {
+    if (options.countryId && ACTIVE_DESK_IDS.has(options.countryId)) {
       sub.languageRoom.openLanguage(options.countryId);
     } else {
       sub.languageRoom.openLobby();
@@ -206,6 +210,7 @@ function mountActiveViewContent({ viewName, options, shouldAnimate, state, atlas
   }
   if (viewName === 'expedition') {
     sub.languageRoom.stopAmbient3D();
+    world3D?.setPaused?.(true);
     world3D?.setAudioPaused?.(true);
     sub.expeditionArchive.render();
     return;
@@ -213,11 +218,13 @@ function mountActiveViewContent({ viewName, options, shouldAnimate, state, atlas
   if (viewName === 'minigame') {
     sub.languageRoom.stopAmbient3D();
     sub.expeditionArchive.stop3D();
+    world3D?.setPaused?.(true);
     world3D?.setAudioPaused?.(true);
     sub.stage04Controller?.enter();
     return;
   }
   sub.stopDeskLoop();
+  world3D?.setPaused?.(true);
   world3D?.setAudioPaused?.(true);
   if (viewName === 'calendar') sub.journal.renderCalendar();
   if (viewName === 'quest') sub.questController.render();

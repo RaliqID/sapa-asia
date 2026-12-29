@@ -74,7 +74,8 @@ function lightStage({ Color, DirectionalLight, FogExp2, HemisphereLight, PointLi
   const sun = new DirectionalLight(cfg.sunColor, cfg.sunIntensity);
   sun.position.set(...cfg.sunPos);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  const shadowSize = 1024;
+  sun.shadow.mapSize.set(shadowSize, shadowSize);
   sun.shadow.camera.left = sun.shadow.camera.bottom = -cfg.shadowSpan;
   sun.shadow.camera.right = sun.shadow.camera.top = cfg.shadowSpan;
   sun.shadow.normalBias = 0.018;
@@ -226,7 +227,7 @@ function setupDeskModelAndProps(three, scene, model, cinema) {
   return { activities, interactiveMeshes, collectorProps, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, marker, halo, anchors, stampRipple };
 }
 
-function stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec) {
+function stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec, cinema = false) {
   const { activities, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, stampRipple } = props;
   let needsMore = false;
   let shadowDirty = false;
@@ -237,7 +238,7 @@ function stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec) {
     item.currentLift += (targetLift - item.currentLift) * smooth;
     if (Math.abs(targetLift - item.currentLift) < 0.001) item.currentLift = targetLift;
     else needsMore = true;
-    if (Math.abs(item.currentLift - prevLift) > 0.0001) shadowDirty = true;
+    if (Math.abs(item.currentLift - prevLift) > 0.008) shadowDirty = true;
     item.group.position.y = item.restY + item.currentLift;
   }
   if (pencilGroup && pencilRest) {
@@ -248,7 +249,7 @@ function stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec) {
     pencilGroup.position.z += (pencilRest.z + (writePose ? -0.35 : 0) - pencilGroup.position.z) * smooth;
     pencilGroup.rotation.z += (pencilRestRotZ + (writePose ? 0.18 : 0) - pencilGroup.rotation.z) * smooth;
     if (Math.abs(targetX - pencilGroup.position.x) > 0.002) needsMore = true;
-    if (Math.abs(pencilGroup.position.x - prevX) > 0.0005) shadowDirty = true;
+    if (Math.abs(pencilGroup.position.x - prevX) > 0.008) shadowDirty = true;
   }
   if (anim.stampAnim >= 0) {
     const prev = anim.stampAnim;
@@ -269,11 +270,13 @@ function stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec) {
     else needsMore = true;
   }
   if (lampLight) {
-    lampLight.position.x += (anim.currentLook.x - lampLight.position.x) * smooth;
-    lampLight.position.z += ((anim.currentLook.z + 1.2) - lampLight.position.z) * smooth;
-    if (!reducedMotion) lampLight.intensity = 21 + Math.sin(nowSec * 1.4) * 1.2;
+    const lampDelta = Math.abs(anim.currentLook.x - lampLight.position.x) + Math.abs((anim.currentLook.z + 1.2) - lampLight.position.z);
+    if (lampDelta > 0.008) {
+      lampLight.position.x += (anim.currentLook.x - lampLight.position.x) * smooth;
+      lampLight.position.z += ((anim.currentLook.z + 1.2) - lampLight.position.z) * smooth;
+    }
   }
-  props.pbrProps?.update?.(nowSec, reducedMotion);
+  props.pbrProps?.update?.(nowSec, reducedMotion || cinema);
   return { needsMore, shadowDirty };
 }
 
@@ -352,7 +355,7 @@ function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, pro
   const cameraActive = anim.currentPos.distanceToSquared(anim.targetPos) > 0.0002
     || anim.currentLook.distanceToSquared(anim.targetLook) > 0.0002
     || !zoomSettled || Math.abs(anim.targetMission - anim.missionProgress) > 0.002;
-  const { needsMore: propsActive, shadowDirty } = stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec);
+  const { needsMore: propsActive, shadowDirty } = stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec, cinema);
   if (shadowDirty || Math.abs(anim.missionProgress - prevMission) > 0.001) {
     renderer.shadowMap.needsUpdate = true;
     perf.shadowUpdates++;
@@ -362,13 +365,13 @@ function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, pro
     anim.hotspotsDirty = false;
   }
   const activeMotion = prevCamMoved || cameraActive || propsActive || shadowDirty;
-  const dueAmbient = !reducedMotion && (nowSec - anim.lastAmbientSec >= 0.042);
+  const dueAmbient = !cinema && !reducedMotion && (nowSec - anim.lastAmbientSec >= 0.095);
   if (activeMotion || dueAmbient || anim.firstRenderPending) {
     anim.lastAmbientSec = nowSec;
     anim.firstRenderPending = false;
     renderer.render(scene, camera);
   }
-  return cameraActive || propsActive || !reducedMotion;
+  return cameraActive || propsActive || (!cinema && !reducedMotion);
 }
 
 export async function createExpeditionView(host, canvas, options = {}) {
@@ -409,7 +412,7 @@ export async function createExpeditionView(host, canvas, options = {}) {
     const perf = { shadowUpdates: 1 };
     walnutPbr = applyWalnutDeskPbr(three, model, renderer, { cinema, onReady: triggerDeskRefresh });
     pbrProps = mountPolyhavenDeskProps({
-      three, scene, model, interactiveMeshes: props.interactiveMeshes, cinema, onUpdated: triggerDeskRefresh,
+      three, scene, model, cinema, onUpdated: triggerDeskRefresh,
     });
     props.pbrProps = pbrProps;
     const hotspotCache = new Map();
@@ -445,7 +448,7 @@ export async function createExpeditionView(host, canvas, options = {}) {
       resize() {
         const w = canvas.clientWidth, h = canvas.clientHeight;
         if (w < 1 || h < 1) return;
-        const dpr = Math.min(cinema ? 1.75 : 1.5, window.devicePixelRatio || 1);
+        const dpr = Math.min(cinema ? 1.25 : 1.35, window.devicePixelRatio || 1);
         if (w === viewSize.w && h === viewSize.h && dpr === viewSize.dpr) return;
         viewSize.w = w;
         viewSize.h = h;

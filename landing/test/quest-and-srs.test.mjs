@@ -1119,3 +1119,164 @@ test('B5: Nara context tracker records deduplicated learning events, builds boun
     globalThis.localStorage = prevStorage;
   }
 });
+
+test('C3/C4: active country beats stale coach pref, no placebo timer, and audio manifest resolves LANG_ALIASES + 100% 48-country dossier phrases', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const { resolveAudioClipUrl } = await import('../audio-player.mjs');
+  const { resolveSelectedCountry } = await import('../dashboard-coach-plan.mjs');
+
+  const catalog = [
+    { id: 'IDN', name: 'Indonesia', region: 'Asia Tenggara' },
+    { id: 'AFG', name: 'Afganistan', region: 'Asia Selatan' },
+  ];
+  assert.equal(resolveSelectedCountry(catalog, 'AFG', 'IDN').id, 'AFG', 'active URL/workspace country AFG must override stale pref IDN');
+
+  const learningSrc = readFileSync(new URL('../dashboard-learning.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(learningSrc, /nc-timer-clock|nc-timer-toggle/, 'Placebo coach timer must stay removed');
+
+  const aliasManifest = {
+    entries: {
+      'fa|سلام': '/landing/media/audio/phrases/aaaa1111bbbb.mp3',
+      'tl|Salamat po': '/landing/media/audio/phrases/cccc2222dddd.mp3',
+    },
+  };
+  assert.equal(resolveAudioClipUrl('سلام', 'prs-AF', aliasManifest), '/landing/media/audio/phrases/aaaa1111bbbb.mp3');
+  assert.equal(resolveAudioClipUrl('Salamat po', 'fil-PH', aliasManifest), '/landing/media/audio/phrases/cccc2222dddd.mp3');
+
+  const manifest = JSON.parse(readFileSync(new URL('../media/audio/manifest.json', import.meta.url), 'utf8'));
+  const dossierDir = new URL('../../assets/dossiers/', import.meta.url);
+  const files = readdirSync(dossierDir).filter(f => f.endsWith('.json'));
+  assert.equal(files.length, 48);
+  const missing = [];
+  for (const file of files) {
+    const doc = JSON.parse(readFileSync(new URL(file, dossierDir), 'utf8'));
+    const phrases = [...(doc.phrases || []), ...(doc.greeting ? [doc.greeting] : [])];
+    for (const p of phrases) {
+      if (!p?.script) continue;
+      if (!resolveAudioClipUrl(p.script, p.lang || 'id-ID', manifest)) {
+        missing.push(`${doc.id}:${p.lang}:${p.script}`);
+      }
+    }
+  }
+  assert.deepEqual(missing, [], `Unmapped dossier phrases: ${missing.slice(0, 8).join(', ')}`);
+});
+
+test('C6: Ruang Bahasa banner is static (no background zoom canvas), world-scene exposes setPaused, and all 12 courses resolve static MP3 audio', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { expeditionCountries } = await import('../expedition-data.mjs');
+  const { DOSSIER_LANGUAGE_IDS, loadDossierLanguageCourse } = await import('../language-courses.mjs');
+  const { getPureDialogue } = await import('../language-dialogues.mjs');
+  const { resolveAudioClipUrl } = await import('../audio-player.mjs');
+
+  const langSrc = readFileSync(new URL('../dashboard-language.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(langSrc, /id="rb-banner-canvas"/, 'Hero banner must not mount a second WebGL zoom canvas');
+
+  const navSrc = readFileSync(new URL('../dashboard-navigation.mjs', import.meta.url), 'utf8');
+  assert.match(navSrc, /world3D\?\.setPaused\?\.\(true\)/, 'Switching away from Atlas 3D must pause its render loop');
+
+  const prevFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async url => {
+      const name = String(url).split('/').pop();
+      const target = new URL(`../../assets/dossiers/${name}`, import.meta.url);
+      return { ok: true, async json() { return JSON.parse(readFileSync(target, 'utf8')); } };
+    };
+    const manifest = JSON.parse(readFileSync(new URL('../media/audio/manifest.json', import.meta.url), 'utf8'));
+    const allCountries = [...expeditionCountries];
+    for (const id of DOSSIER_LANGUAGE_IDS) {
+      const loaded = await loadDossierLanguageCourse(id);
+      if (loaded) allCountries.push(loaded);
+    }
+    const misses = [];
+    const check = (text, lang, ctx) => {
+      if (text && !resolveAudioClipUrl(text, lang, manifest)) misses.push(`${ctx}:${lang}:${text}`);
+    };
+    for (const c of allCountries) {
+      for (const t of c.topics || []) {
+        check(t.materi?.phraseScript, t.materi?.phraseLang, `${c.id}/${t.id}/materi`);
+        check(t.materi?.exampleScript, t.materi?.phraseLang, `${c.id}/${t.id}/example`);
+        for (const o of t.listen?.options || []) check(o.script, o.lang, `${c.id}/${t.id}/listen`);
+        check(t.build?.speakText, t.build?.speakLang, `${c.id}/${t.id}/build`);
+        const dlg = getPureDialogue(c.id, t.id);
+        if (dlg) {
+          const lang = dlg.lang || t.materi?.phraseLang || 'id-ID';
+          for (const msg of dlg.messages || []) check(msg.script, lang, `${c.id}/${t.id}/dlg`);
+          for (const turn of dlg.turns || []) {
+            for (const o of turn.options || []) check(o.script, o.lang || lang, `${c.id}/${t.id}/dlgOpt`);
+          }
+        }
+      }
+    }
+    assert.deepEqual(misses, [], `Unmapped Ruang Bahasa course phrases: ${misses.slice(0, 8).join(', ')}`);
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+});
+
+test('D1: all 12 languages deep-link into Ruang Bahasa, XP placeholder is 0/100, dead coming-soon modal removed, and revision-based sync handles offline', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { readWorkspaceRoute } = await import('../dashboard-shell-helpers.mjs');
+  const viewPanels = { atlas: {}, desk: {}, quest: {}, expedition: {}, coach: {}, calendar: {}, basics: {}, discover: {} };
+  const prevWindow = globalThis.window;
+  try {
+    for (const id of ['IDN', 'JPN', 'SGP', 'KOR', 'CHN', 'THA', 'VNM', 'MYS', 'SAU', 'IND', 'TUR', 'PHL']) {
+      globalThis.window = { location: { search: `?tab=desk&negara=${id}` } };
+      const r = readWorkspaceRoute(viewPanels, 'atlas');
+      assert.equal(r.view, 'desk');
+      assert.equal(r.countryId, id, `Deep-link ?tab=desk&negara=${id} must resolve to ${id}`);
+    }
+  } finally {
+    globalThis.window = prevWindow;
+  }
+
+  const dashHtml = readFileSync(new URL('../dashboard.html', import.meta.url), 'utf8');
+  assert.match(dashHtml, /id="topbar-xp-value">0 \/ 100 XP</, 'Topbar XP placeholder must match Lv. 1 requirement (100 XP)');
+  assert.match(dashHtml, /id="stage-srs-due"/, 'Topbar rail must expose SRS due pill element');
+
+  const langSrc = readFileSync(new URL('../dashboard-language.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(langSrc, /Cuplikan Sapaan · Segera Hadir|renderPreviewModal/, 'Dead coming-soon modal must be removed');
+  assert.match(langSrc, /data-rb-slow-toggle/, 'Ruang Bahasa must expose inline 0.75x/1.0x speed toggle');
+
+  const appSrc = readFileSync(new URL('../dashboard-app.mjs', import.meta.url), 'utf8');
+  assert.match(appSrc, /lastSyncedDigest/, 'Progress sync must track content digest, not totalXp only');
+  assert.match(appSrc, /addEventListener\('offline'/, 'Dashboard must handle offline/online sync events');
+});
+
+test('D2: dossier courses pair matching exampleScript/Reading/Meaning, weekly XP bars compute accurately, and Ctrl+K command palette exists', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { DOSSIER_LANGUAGE_IDS, loadDossierLanguageCourse } = await import('../language-courses.mjs');
+  const { computeDailyWeekBars } = await import('../dashboard-journal-store.mjs');
+
+  const prevFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async url => {
+      const name = String(url).split('/').pop();
+      const target = new URL(`../../assets/dossiers/${name}`, import.meta.url);
+      return { ok: true, async json() { return JSON.parse(readFileSync(target, 'utf8')); } };
+    };
+    for (const id of DOSSIER_LANGUAGE_IDS) {
+      const doc = JSON.parse(readFileSync(new URL(`../../assets/dossiers/${id}.json`, import.meta.url), 'utf8'));
+      const course = await loadDossierLanguageCourse(id);
+      for (const topic of course.topics) {
+        const m = topic.materi;
+        const match = doc.phrases.find(p => p.script === m.exampleScript);
+        assert.ok(match, `${id}/${topic.id}: exampleScript "${m.exampleScript}" must match a verified dossier phrase`);
+        assert.equal(m.exampleReading, match.reading || match.script, `${id}/${topic.id}: exampleReading mismatch`);
+        assert.equal(m.exampleMeaning, match.meaning, `${id}/${topic.id}: exampleMeaning mismatch`);
+      }
+    }
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+
+  const week = computeDailyWeekBars({ '2026-12-28': [{}, {}, {}], '2026-12-29': [{}, {}, {}, {}, {}] }, '2026-12-29', 100);
+  assert.equal(week.goal, 100);
+  assert.equal(week.todayEstXp, 100);
+  assert.equal(week.todayPct, 100);
+  assert.equal(week.goalsMet, 1);
+  assert.equal(week.bars.length, 7);
+
+  const helperSrc = readFileSync(new URL('../dashboard-shell-helpers.mjs', import.meta.url), 'utf8');
+  assert.match(helperSrc, /QUICK_COMMANDS/, 'Global search must expose quick command palette actions');
+  assert.match(helperSrc, /event\.key\.toLowerCase\(\) === 'k'/, 'Global shortcuts must handle Ctrl+K / Cmd+K');
+});

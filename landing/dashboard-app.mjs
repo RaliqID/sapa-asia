@@ -1,4 +1,4 @@
-import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
+import { deskLanguageCatalog, expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
 import { ASIA_FACTS } from './asia-facts.mjs';
 import { getCurrentUser, isSafeAvatarUrl, loadUserExpedition, saveUserExpedition, serverLoadProgress, serverSyncProgress, serverVerifySession } from './auth.mjs';
 import { setHolidayThemeEnabled } from './holiday-theme.mjs';
@@ -174,7 +174,7 @@ function getCountryRegionPeers(state, id) {
 }
 
 function createSecondaryLearningRooms(ctx) {
-  const { dom, state, prefs, extras, activity, atlas, inspector, getUser, currentCountry, speak, recordLesson, setView, selectMapCountry, openQuestCountry, getSub } = ctx;
+  const { dom, state, prefs, extras, activity, atlas, inspector, getUser, currentCountry, speak, recordLesson, persistPrefs, setView, selectMapCountry, openQuestCountry, getSub } = ctx;
   const openRegionInAtlas = reg => {
     state.activeRegion = reg; state.regionListOpen = true;
     setView('atlas', { focus: false });
@@ -186,10 +186,12 @@ function createSecondaryLearningRooms(ctx) {
     getUserId: () => getUser().id, getActivity: activity.snapshot,
     getCountryById: id => state.catalogById.get(id), getCatalog: () => state.catalog,
     getVisitedIds: () => extras.visitedCountries || [],
+    getDailyXpGoal: () => prefs.dailyXpGoal || 100,
+    onSetDailyXpGoal: val => { prefs.dailyXpGoal = val; persistPrefs(); },
     getSrsForecast: () => getSrsForecast(getUser().id, { catalog: state.catalog }),
     open: (view, cid) => (
       view === 'atlas' && cid ? void selectMapCountry(cid)
-        : view === 'desk' && cid && expeditionCountriesById.has(cid) ? setView('desk', { countryId: cid, focus: true })
+        : view === 'desk' && cid && deskLanguageCatalog.some(l => l.id === cid) ? setView('desk', { countryId: cid, focus: true })
           : view === 'quest' && cid ? openQuestCountry(cid) : setView(view, { focus: true })
     ),
     openCountry: id => void selectMapCountry(id), openRegion: openRegionInAtlas, openSrs: openSrsDeck,
@@ -639,7 +641,10 @@ function wireDashboardInteractions({ dom, state, prefs, extras, motion, atlas, s
   bindAtlasPointerEvents({ atlasCanvas: dom.atlasCanvas, atlasInspector: dom.atlasInspector, atlasHoverTip: dom.atlasHoverTip, state, getWorld3D: atlas.getWorld3D, selectMapCountry });
   const renderGlobalSearch = bindGlobalSearch({
     input: dom.globalSearchInput, results: dom.globalSearchResults, state, isMobile: atlas.isMobile,
-    selectMapCountry, setView, openQuestCountry: id => { setView('quest', { focus: true }); sub.questController?.openCountry?.(id); },
+    selectMapCountry, setView,
+    openQuestCountry: id => { setView('quest', { focus: true }); sub.questController?.openCountry?.(id); },
+    openSrsDeck: () => { setView('desk', { focus: true }); sub.languageRoom?.openSrsDeck?.(); },
+    openSettings: () => profileDrawer?.open?.('prefs'),
   });
   bindGlobalKeyboardShortcuts({ dom, state, prefs, selectMapCountry, closeProfileDrawer: profileDrawer.close, getLanguageRoom: () => sub.languageRoom, getExpeditionArchive: () => sub.expeditionArchive });
   wireDashboardGlobalControls({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView });
@@ -655,7 +660,23 @@ function renderTopStatsAfterMount({ dom, state, prefs, atlas, sub, renderGlobalS
 }
 
 function createProgressSyncBridge({ getUser, state, getProfileDrawer, getProgression }) {
-  let syncStatus = 'local', lastSyncedXp = -1, syncTimer = 0, toastTimer = 0;
+  let syncStatus = (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'local';
+  let lastSyncedDigest = '', syncTimer = 0, toastTimer = 0, pendingProg = null;
+  const computeDigest = (prog, entries) => {
+    try {
+      const raw = JSON.stringify({ s: prog?.sources || {}, e: entries || {} });
+      let h = 2166136261;
+      for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return `${prog?.totalXp || 0}:${raw.length}:${(h >>> 0).toString(36)}`;
+    } catch {
+      return `${prog?.totalXp || 0}:err`;
+    }
+  };
+  const updateStatus = next => {
+    if (syncStatus === next) return;
+    syncStatus = next;
+    if (state.profileOpen) getProfileDrawer()?.render();
+  };
   const showLevelUpToast = prog => {
     let toast = document.getElementById('level-up-toast');
     if (!toast) {
@@ -671,27 +692,64 @@ function createProgressSyncBridge({ getUser, state, getProfileDrawer, getProgres
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 4600);
   };
-  const scheduleProgressSync = prog => {
-    if (!prog || prog.totalXp === lastSyncedXp) return;
+  const scheduleProgressSync = (prog, { force = false } = {}) => {
+    if (!prog) return;
+    const uid = getUser()?.id;
+    const entries = collectUserLearningSnapshot(uid);
+    const digest = computeDigest(prog, entries);
+    if (!force && digest === lastSyncedDigest) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      pendingProg = prog;
+      updateStatus('offline');
+      return;
+    }
     window.clearTimeout(syncTimer);
     syncTimer = window.setTimeout(async () => {
-      const res = await serverSyncProgress({ sources: prog.sources, learningEntries: collectUserLearningSnapshot(getUser().id) });
-      if (res.ok) {
-        syncStatus = 'account';
-        lastSyncedXp = prog.totalXp;
-        if (state.profileOpen) getProfileDrawer()?.render();
+      updateStatus('syncing');
+      try {
+        const res = await serverSyncProgress({ sources: prog.sources, learningEntries: entries });
+        if (res.ok) {
+          pendingProg = null;
+          lastSyncedDigest = digest;
+          updateStatus('account');
+        } else if (res.status === 0 || res.networkError) {
+          pendingProg = prog;
+          updateStatus('offline');
+        } else {
+          updateStatus('error');
+        }
+      } catch {
+        pendingProg = prog;
+        updateStatus('offline');
       }
     }, 900);
   };
+  if (typeof window !== 'undefined') {
+    window.addEventListener('offline', () => updateStatus('offline'));
+    window.addEventListener('online', () => {
+      const next = pendingProg || getProgression();
+      if (next) scheduleProgressSync(next, { force: true });
+    });
+  }
   const hydrateFromServer = () => void serverLoadProgress().then(res => {
-    if (!res.supported || !res.ok) return;
-    syncStatus = 'account';
+    if (!res.supported || !res.ok) {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) updateStatus('offline');
+      return;
+    }
+    updateStatus('account');
     const uid = getUser().id;
     const localProg = getProgression();
+    const localEntries = collectUserLearningSnapshot(uid);
+    const localCount = Object.keys(localEntries || {}).length;
     const remote = res.progress;
-    if (remote && Number(remote.totalXp) > localProg.totalXp && remote.learningEntries && typeof remote.learningEntries === 'object') {
+    const remoteCount = remote?.learningEntries && typeof remote.learningEntries === 'object' ? Object.keys(remote.learningEntries).length : 0;
+    const shouldHydrate = Boolean(
+      remote && remote.learningEntries && typeof remote.learningEntries === 'object'
+      && (Number(remote.totalXp) > localProg.totalXp || (Number(remote.totalXp) === localProg.totalXp && remoteCount > localCount)),
+    );
+    if (shouldHydrate) {
       const marker = `sapa-asia.hydrated-once.${uid}`;
-      const stamp = `${remote.totalXp}:${remote.updatedAt || ''}`;
+      const stamp = `${remote.totalXp}:${remoteCount}:${remote.updatedAt || ''}`;
       let prevMarker = '';
       try { prevMarker = sessionStorage.getItem(marker) || ''; } catch { /* ignore */ }
       if (prevMarker !== stamp && hydrateLearningSnapshot(remote.learningEntries, uid) > 0) {
@@ -700,13 +758,14 @@ function createProgressSyncBridge({ getUser, state, getProfileDrawer, getProgres
         return;
       }
     }
-    if (localProg.totalXp > Number(remote?.totalXp || 0) || (!remote && localProg.totalXp >= 0)) {
-      lastSyncedXp = -1;
-      scheduleProgressSync(localProg);
+    const localDigest = computeDigest(localProg, localEntries);
+    const remoteDigest = remote ? computeDigest(remote, remote.learningEntries || {}) : '';
+    if (!remote || localDigest !== remoteDigest) {
+      lastSyncedDigest = '';
+      scheduleProgressSync(localProg, { force: true });
     } else {
-      lastSyncedXp = Number(remote?.totalXp || 0);
+      lastSyncedDigest = localDigest;
     }
-    if (state.profileOpen) getProfileDrawer()?.render();
   });
   return { getSyncStatus: () => syncStatus, showLevelUpToast, scheduleProgressSync, hydrateFromServer };
 }
@@ -737,7 +796,8 @@ function bootDashboard() {
   const progress = normalizeProgress(loadUserExpedition(currentUser.id, expeditionCountries.map(c => c.id)));
   const extras = loadExtras(currentUser.id);
   const activity = createDashboardActivity({ userId: currentUser.id });
-  const state = createInitialState(readWorkspaceRoute(dom.viewPanels, prefs.defaultTab), progress);
+  const initialRoute = readWorkspaceRoute(dom.viewPanels, prefs.defaultTab);
+  const state = createInitialState(initialRoute, progress);
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const inlineAtlas = window.matchMedia('(max-width: 900px)');
 
@@ -747,7 +807,7 @@ function bootDashboard() {
   const applyTheme = (theme, opts) => applyDashboardThemeDom(prefs, theme, persistPrefs, opts);
   applyTheme(prefs.theme || 'light', { persist: false });
   setHolidayThemeEnabled(true);
-  const speak = (text, lang, btn = null) => speakPhrase(text, lang, btn, prefs.audioRate);
+  const speak = (text, lang, btn = null, rateOverride = null) => speakPhrase(text, lang, btn, rateOverride ?? prefs.audioRate);
   void preloadAudioManifest();
   const currentCountry = () => expeditionCountriesById.get(state.countryId) || expeditionCountries[0];
 
@@ -809,7 +869,7 @@ function bootDashboard() {
   sub = createDashboardSubsystems({
     dom, state, prefs, progress, extras, motion, inlineAtlas, activity, atlas,
     getUser: () => currentUser, getDisplayName: () => displayName, getProgression, currentCountry, speak, recordLesson,
-    persistProgress, persistExtras, renderTopStats, getProfileDrawer: () => profileDrawer, getMenuCtrl: () => menuCtrl,
+    persistProgress, persistExtras, persistPrefs, renderTopStats, getProfileDrawer: () => profileDrawer, getMenuCtrl: () => menuCtrl,
     setView, selectMapCountry, openDiscover: id => setView('discover', { mapId: id, focus: true }), writeWorkspaceRoute,
   });
   const launchIdentityWizard = createExplorerIdentityLauncher({
@@ -826,7 +886,10 @@ function bootDashboard() {
   menuCtrl = createWorkspaceMenuController({ dom, state, motion, profileDrawer, setView, currentCountry, progress });
   renderTopStats();
   syncBridge.hydrateFromServer();
-  setView(state.view, { fromHistory: true });
+  setView(state.view, {
+    fromHistory: true,
+    countryId: state.view === 'desk' && initialRoute.hasExplicitDeskCountry ? initialRoute.countryId : undefined,
+  });
   scheduleInitialAtlasGuidance({ dom, state, userId: currentUser.id, sub, launchIdentityWizard });
   wireDashboardInteractions({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView, writeWorkspaceRoute });
 }

@@ -417,6 +417,27 @@ async function serveStaticPreviewRoute(pathname, request, response) {
       body = await compress(body, { level: 4 });
       response.setHeader('Content-Encoding', 'gzip');
     }
+    if (contentType === 'audio/mpeg') {
+      response.setHeader('Accept-Ranges', 'bytes');
+      const rangeHeader = request.headers.range;
+      const rangeMatch = typeof rangeHeader === 'string' ? /^bytes=(\d*)-(\d*)$/.exec(rangeHeader) : null;
+      if (rangeMatch && request.method === 'GET') {
+        const start = rangeMatch[1] ? Number(rangeMatch[1]) : 0;
+        const end = rangeMatch[2] ? Math.min(body.length - 1, Number(rangeMatch[2])) : body.length - 1;
+        if (Number.isInteger(start) && Number.isInteger(end) && start >= 0 && start <= end && start < body.length) {
+          const slice = body.subarray(start, end + 1);
+          response.writeHead(206, {
+            'Content-Type': contentType,
+            'Content-Range': `bytes ${start}-${end}/${body.length}`,
+            'Content-Length': slice.length,
+          });
+          response.end(slice);
+          return;
+        }
+        response.writeHead(416, { 'Content-Range': `bytes */${body.length}` }).end();
+        return;
+      }
+    }
     response.writeHead(200, { 'Content-Type': contentType, 'Content-Length': body.length });
     response.end(request.method === 'HEAD' ? undefined : body);
   } catch (error) {

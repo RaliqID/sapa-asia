@@ -155,9 +155,14 @@ export function formatAdviceLabel(label) {
 export function renderChecklistHtml(steps, manualChecks, autoCats) {
   let foundCurrent = false;
   return steps.map((step, idx) => {
-    const done = manualChecks.has(step.id) || autoCats.has(step.category);
+    const autoDone = autoCats.has(step.category);
+    const done = manualChecks.has(step.id) || autoDone;
     const isCurrent = !done && !foundCurrent;
     if (isCurrent) foundCurrent = true;
+    const detailCopy = autoDone
+      ? 'Tercatat hari ini · klik untuk lanjut atau ulangi.'
+      : step.detail;
+    const btnLabel = done ? 'Ulangi' : step.actionLabel;
     return `<li class="na-item${done ? ' is-done' : ''}${isCurrent ? ' is-current' : ''}">
       <button type="button" class="na-check nc-check" data-coach-toggle="${escapeHtml(step.id)}" aria-pressed="${done}" aria-label="Tandai selesai: ${escapeHtml(step.title)}">${done ? SVG_CHECK : idx + 1}</button>
       <div class="na-item-copy">
@@ -165,9 +170,9 @@ export function renderChecklistHtml(steps, manualChecks, autoCats) {
           <strong>${escapeHtml(step.title)}</strong>
           <span class="nc-step-min">${step.minutes} mnt</span>
         </div>
-        <p>${escapeHtml(step.detail)}</p>
+        <p>${escapeHtml(detailCopy)}</p>
       </div>
-      <button type="button" class="na-go" data-coach-target="${escapeHtml(step.target)}" data-coach-region="${escapeHtml(step.region || '')}">${escapeHtml(step.actionLabel)}</button>
+      <button type="button" class="na-go" data-coach-target="${escapeHtml(step.target)}" data-coach-region="${escapeHtml(step.region || '')}">${escapeHtml(btnLabel)}</button>
     </li>`;
   }).join('');
 }

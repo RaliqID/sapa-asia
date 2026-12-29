@@ -232,6 +232,51 @@ export function computeWeeklyDigest(days = {}, todayKey, catalog = []) {
   return { totalActions, activeDays, topRegion, topCount, stageHits: Object.fromEntries(stageHits) };
 }
 
+export function computeDailyWeekBars(days = {}, todayKey, dailyXpGoal = 100) {
+  const goal = [50, 100, 150].includes(Number(dailyXpGoal)) ? Number(dailyXpGoal) : 100;
+  const base = new Date(`${todayKey}T12:00:00Z`);
+  const dayOfWeek = (base.getUTCDay() + 6) % 7; // Mon=0 .. Sun=6
+  const monday = new Date(base);
+  monday.setUTCDate(monday.getUTCDate() - dayOfWeek);
+  const labels = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+  const bars = [];
+  let totalCount = 0;
+  let totalEstXp = 0;
+  let goalsMet = 0;
+  let todayEstXp = 0;
+  let peakXp = goal;
+
+  for (let i = 0; i < 7; i += 1) {
+    const d = new Date(monday);
+    d.setUTCDate(monday.getUTCDate() + i);
+    const key = d.toISOString().slice(0, 10);
+    const entries = Array.isArray(days[key]) ? days[key] : [];
+    const count = entries.length;
+    const estXp = count * 20;
+    const isToday = key === todayKey;
+    const isFuture = key > todayKey;
+    const met = estXp >= goal;
+    if (isToday) todayEstXp = estXp;
+    if (!isFuture) {
+      totalCount += count;
+      totalEstXp += estXp;
+      if (met) goalsMet += 1;
+    }
+    if (estXp > peakXp) peakXp = estXp;
+    bars.push({ label: labels[i], key, count, estXp, isToday, isFuture, met });
+  }
+  const todayPct = Math.min(100, Math.round((todayEstXp / goal) * 100));
+  return {
+    goal,
+    todayEstXp,
+    todayPct,
+    totalCount,
+    totalEstXp,
+    goalsMet,
+    bars: bars.map(b => ({ ...b, heightPct: b.count > 0 ? Math.max(14, Math.round((b.estXp / peakXp) * 100)) : 4 })),
+  };
+}
+
 export function computeRegionCoverage(catalog = [], visitedIds = [], stamps = []) {
   const seen = new Set([...(visitedIds || []), ...(stamps || [])]);
   const rows = REGIONS.map(region => {

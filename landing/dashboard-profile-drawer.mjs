@@ -1,6 +1,7 @@
 import {
   logout,
   serverChangePassword,
+  serverDeleteAccount,
   serverListSessions,
   serverLogout,
   serverLogoutAll,
@@ -181,6 +182,20 @@ function bindSecurityEvents(ctx) {
     if (res.ok) await loadSessions();
     else render();
   });
+  document.getElementById('sec-delete-ask')?.addEventListener('click', () => { state.confirmDeleteAccount = true; state.deleteFeedback = null; render(); });
+  document.getElementById('sec-delete-cancel')?.addEventListener('click', () => { state.confirmDeleteAccount = false; state.deleteFeedback = null; render(); });
+  document.getElementById('account-delete-form')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const confirmText = document.getElementById('del-acc-confirm')?.value?.trim() || '';
+    const password = document.getElementById('del-acc-password')?.value || '';
+    const res = await serverDeleteAccount({ confirm: confirmText, password });
+    if (!res.ok) {
+      state.deleteFeedback = { ok: false, text: res.data?.error || 'Gagal menghapus akun.' };
+      render();
+      return;
+    }
+    window.location.assign('/masuk?deleted=1');
+  });
 }
 
 function bindDataEvents(ctx) {
@@ -282,7 +297,16 @@ function renderPassportDrawerTab(deps, render, close) {
   });
   const exploredCount = new Set([...(extras.visitedCountries || []), ...(journey.stamps || [])]).size;
   const achievements = evaluateAchievements({ ...metrics, streak: snap.streak, exploredCount });
-  const syncLabel = getSyncStatus?.() === 'account' ? 'Tersimpan di akun' : 'Tersimpan di perangkat';
+  const rawSync = getSyncStatus?.() || 'local';
+  const syncLabel = rawSync === 'account'
+    ? 'Tersinkron ke akun'
+    : rawSync === 'syncing'
+      ? 'Menyimpan ke akun…'
+      : rawSync === 'offline'
+        ? 'Offline · tersimpan lokal'
+        : rawSync === 'error'
+          ? 'Sinkron tertunda · lokal aman'
+          : 'Tersimpan di perangkat';
   const passportCardData = () => ({
     displayName: getDisplayName(), level: progression.level, levelName: progression.levelName, totalXp: progression.totalXp, exploredCount,
     completedTopics: metrics.completedTopics || 0, totalTopics: metrics.totalTopics || 36, srsReviews: metrics.srsReviews || 0,

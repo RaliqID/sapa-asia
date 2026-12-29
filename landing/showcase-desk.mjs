@@ -277,7 +277,7 @@ function attachShowcaseLifecycle({ dom, state, motion, controller, signal, updat
     if (!entry.isIntersecting) return;
     preloadObserver.disconnect();
     void ensureMounted();
-  }, { rootMargin: '480px 0px' });
+  }, { rootMargin: '240px 0px' });
   preloadObserver.observe(dom.section);
   const intersection = new IntersectionObserver(([entry]) => onVisibilityChange(entry), { rootMargin: '0px' });
   intersection.observe(dom.section);

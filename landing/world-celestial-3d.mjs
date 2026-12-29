@@ -114,22 +114,24 @@ function buildSunRig(trackGeo, trackMat, trackTex) {
   const sunGroup = new Group();
   sunGroup.name = '3D World Sun';
   const sunCoreMat = trackMat(new MeshBasicMaterial({ color: '#fffdf2', fog: false, toneMapped: false, transparent: true, opacity: 0.96 }));
-  const sunCore = new Mesh(trackGeo(new SphereGeometry(1.56, 24, 18)), sunCoreMat);
-  sunCore.renderOrder = 1;
+  const sunCore = new Mesh(trackGeo(new SphereGeometry(1.52, 24, 18)), sunCoreMat);
+  sunCore.renderOrder = 3;
   sunGroup.add(sunCore);
   const sunInnerMat = trackMat(new SpriteMaterial({
-    map: trackTex(makeSoftGlowTexture([255, 254, 242], [255, 238, 186], [255, 210, 128], 2.0)),
-    transparent: true, opacity: 0.92, depthWrite: false, fog: false, toneMapped: false,
+    map: trackTex(makeSoftGlowTexture([255, 254, 242], [255, 236, 178], [255, 206, 118], 2.1)),
+    transparent: true, opacity: 0.9, depthWrite: false, fog: false, toneMapped: false,
   }));
   const sunInnerHalo = new Sprite(sunInnerMat);
-  sunInnerHalo.scale.set(8.4, 8.4, 1);
+  sunInnerHalo.scale.set(7.4, 7.4, 1);
+  sunInnerHalo.renderOrder = 2;
   sunGroup.add(sunInnerHalo);
   const sunOuterMat = trackMat(new SpriteMaterial({
     map: trackTex(makeSoftGlowTexture([255, 244, 206], [255, 218, 146], [255, 190, 108], 2.6)),
-    transparent: true, opacity: 0.56, depthWrite: false, fog: false, toneMapped: false,
+    transparent: true, opacity: 0.5, depthWrite: false, fog: false, toneMapped: false,
   }));
   const sunOuterHalo = new Sprite(sunOuterMat);
-  sunOuterHalo.scale.set(21.5, 21.5, 1);
+  sunOuterHalo.scale.set(17.5, 17.5, 1);
+  sunOuterHalo.renderOrder = 1;
   sunGroup.add(sunOuterHalo);
   return { sunGroup, sunCoreMat, sunInnerMat, sunOuterMat, sunOuterHalo };
 }
@@ -141,15 +143,16 @@ function buildMoonAndStarsRig(centerX, centerZ, trackGeo, trackMat, trackTex) {
     map: trackTex(makeMoonSurfaceTexture()), color: '#e8f1fc', emissive: '#8db4dc',
     emissiveIntensity: 0.52, roughness: 0.92, metalness: 0.0, fog: false, transparent: true, opacity: 0,
   }));
-  const moonMesh = new Mesh(trackGeo(new SphereGeometry(1.32, 28, 22)), moonMat);
-  moonMesh.renderOrder = 1;
+  const moonMesh = new Mesh(trackGeo(new SphereGeometry(1.36, 28, 22)), moonMat);
+  moonMesh.renderOrder = 3;
   moonGroup.add(moonMesh);
   const moonGlowMat = trackMat(new SpriteMaterial({
     map: trackTex(makeSoftGlowTexture([224, 238, 255], [156, 198, 242], [90, 138, 190], 2.4)),
     transparent: true, opacity: 0, depthWrite: false, fog: false, toneMapped: false,
   }));
   const moonHalo = new Sprite(moonGlowMat);
-  moonHalo.scale.set(8.6, 8.6, 1);
+  moonHalo.scale.set(8.4, 8.4, 1);
+  moonHalo.renderOrder = 2;
   moonGroup.add(moonHalo);
 
   const count = 160;
@@ -228,10 +231,10 @@ export function createCelestialSystem3D(centerX, centerZ) {
   group.add(rig.sunGroup, rig.moonGroup, rig.stars);
 
   const anchors = {
-    sunHighPos: new Vector3(centerX + 16.4, 2.2, centerZ - 12.2),
-    sunSetPos: new Vector3(centerX + 22.8, -16.5, centerZ - 16.5),
-    moonRiseStartPos: new Vector3(centerX + 8.5, -16.5, centerZ - 16.5),
-    moonHighPos: new Vector3(centerX + 14.0, 2.3, centerZ - 12.2),
+    sunHighPos: new Vector3(centerX + 15.8, 2.8, centerZ - 12.8),
+    sunSetPos: new Vector3(centerX + 22.8, -15.5, centerZ - 16.8),
+    moonRiseStartPos: new Vector3(centerX + 9.0, -15.5, centerZ - 16.8),
+    moonHighPos: new Vector3(centerX + 14.8, 3.0, centerZ - 12.8),
   };
   const colors = {
     daySun: new Color('#fffdf2'), sunsetSun: new Color('#ffb463'),
@@ -253,7 +256,7 @@ export function createCelestialSystem3D(centerX, centerZ) {
       rig.starMat.uniforms.uPixelRatio.value = Math.min(2, window.devicePixelRatio || 1);
       rig.moonMesh.rotation.y = elapsed * 0.055;
       const breath = 1 + Math.sin(elapsed * 1.2) * 0.03;
-      rig.sunOuterHalo.scale.set(21.5 * breath, 21.5 * breath, 1);
+      rig.sunOuterHalo.scale.set(17.5 * breath, 17.5 * breath, 1);
     },
     dispose() {
       for (const t of textures) t.dispose();

@@ -233,3 +233,118 @@ export function downloadPassportCardPng(data = {}) {
   a.click();
   return dataUrl;
 }
+
+export function renderLanguageCertificateCanvas(data = {}) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 760;
+  const ctx = canvas.getContext('2d');
+
+  // Outer botanical parchment field
+  ctx.fillStyle = '#f6f0e1';
+  ctx.fillRect(0, 0, 1200, 760);
+
+  // Double hairline emerald & brass frame
+  drawRoundedRect(ctx, 28, 28, 1144, 704, 20);
+  ctx.strokeStyle = '#172e27';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  drawRoundedRect(ctx, 44, 44, 1112, 672, 14);
+  ctx.strokeStyle = '#b9893d';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  drawCompassWatermark(ctx, 1020, 165, 112);
+
+  // Top emerald ribbon header
+  drawRoundedRect(ctx, 64, 64, 1072, 104, 12);
+  ctx.fillStyle = '#172e27';
+  ctx.fill();
+
+  ctx.fillStyle = '#f3c67c';
+  ctx.font = '700 15px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText('SERTIFIKAT PENYELESAIAN KURSUS · SAPA ASIA', 98, 109);
+  ctx.fillStyle = '#dce8e2';
+  ctx.font = '500 15px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText('3/3 Topik Tuntas · Materi, Latihan Dengar, Susun Kalimat & Simulasi Dialog', 98, 138);
+
+  // Recipient name
+  ctx.fillStyle = '#536860';
+  ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText('DIBERIKAN KEPADA', 98, 232);
+
+  ctx.fillStyle = '#122922';
+  ctx.font = '400 54px Georgia, "Times New Roman", serif';
+  ctx.fillText(String(data.displayName || 'Penjelajah Asia').slice(0, 30), 98, 294);
+
+  // Divider line
+  ctx.strokeStyle = 'rgba(185, 137, 61, 0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(98, 322);
+  ctx.lineTo(740, 322);
+  ctx.stroke();
+
+  // Course achievement
+  ctx.fillStyle = '#384e46';
+  ctx.font = '500 19px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText('Atas keberhasilannya menuntaskan seluruh topik percakapan & etika lokal:', 98, 368);
+
+  ctx.fillStyle = '#824b0e';
+  ctx.font = '700 42px Georgia, "Times New Roman", serif';
+  ctx.fillText(String(data.languageName || 'Bahasa Asia'), 98, 428);
+
+  ctx.fillStyle = '#172e27';
+  ctx.font = '600 22px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(`${data.countryName || ''} · ${data.nativeName || ''}`.trim(), 98, 466);
+
+  // Embossed brass seal
+  ctx.save();
+  ctx.translate(970, 430);
+  ctx.beginPath();
+  ctx.arc(0, 0, 92, 0, Math.PI * 2);
+  ctx.strokeStyle = '#824b0e';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, 0, 78, 0, Math.PI * 2);
+  ctx.setLineDash([5, 5]);
+  ctx.strokeStyle = '#b9893d';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#172e27';
+  ctx.textAlign = 'center';
+  ctx.font = '700 26px Georgia, "Times New Roman", serif';
+  ctx.fillText(String(data.stampScript || data.countryId || 'ASIA').slice(0, 8), 0, -2);
+  ctx.fillStyle = '#824b0e';
+  ctx.font = '700 12px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText('3/3 TOPIK TUNTAS', 0, 26);
+  ctx.restore();
+
+  // Footer metadata
+  const dateText = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  ctx.fillStyle = '#4e635b';
+  ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(`Diterbitkan ${dateText}`, 98, 616);
+  ctx.fillStyle = '#172e27';
+  ctx.font = '700 18px Georgia, "Times New Roman", serif';
+  ctx.fillText('Sapa Asia · Atlas & Studio Bahasa', 98, 646);
+
+  return canvas;
+}
+
+export function downloadLanguageCertificatePng(data = {}) {
+  const canvas = renderLanguageCertificateCanvas(data);
+  const dataUrl = canvas.toDataURL('image/png');
+  const slug = String(data.countryId || data.languageName || 'bahasa')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'bahasa';
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = `sertifikat-${slug}-sapa-asia.png`;
+  a.click();
+  return dataUrl;
+}

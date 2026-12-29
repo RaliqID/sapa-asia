@@ -824,6 +824,50 @@
   color: #2d4c42;
 }
 
+.rb-audio-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.rb-speed-pill {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #c2d0c8;
+  background: #ffffff;
+  color: #172e27;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+}
+.rb-speed-pill:hover {
+  border-color: #172e27;
+  background: #eef5f1;
+}
+.rb-speed-pill.is-active {
+  border-color: #824b0e;
+  background: #faf0d7;
+  color: #6b3d08;
+}
+html[data-theme="dark"] .rb-speed-pill {
+  border-color: #365246;
+  background: #172c24;
+  color: #dceae2;
+}
+html[data-theme="dark"] .rb-speed-pill:hover {
+  border-color: #67917d;
+  background: #203b31;
+}
+html[data-theme="dark"] .rb-speed-pill.is-active {
+  border-color: #e6b45a;
+  background: #3d2c12;
+  color: #f8d896;
+}
+
 .rb-audio-btn {
   display: inline-flex;
   align-items: center;
@@ -1688,7 +1732,11 @@ html[data-theme="dark"] .rb-guide-btn:hover {
     flex-direction: column;
     align-items: stretch;
   }
+  .rb-audio-group {
+    width: 100%;
+  }
   .rb-audio-btn {
+    flex: 1;
     justify-content: center;
   }
   .rb-stepper {

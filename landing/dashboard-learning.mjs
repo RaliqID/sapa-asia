@@ -31,7 +31,6 @@ import {
   buildOfflineAiAdvice,
   escapeHtml,
   formatAdviceLabel,
-  formatTimer,
   renderChecklistHtml,
   renderPickerOptionsHtml,
   renderThreadHistoryHtml,
@@ -51,7 +50,7 @@ export { buildAdaptiveCoachPlan, buildOfflineAiAdvice };
 const SVG_SEND = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>';
 const SVG_CHEVRON = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>';
 
-function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps, pct, prefs, manualChecks, autoCats, defaultTimerSec, targetCountry, catalog, learnerSnapshot, shareContext }) {
+function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps, pct, prefs, manualChecks, autoCats, nextStep, targetCountry, catalog, learnerSnapshot, shareContext }) {
   const hint = formatExplorerCoachHint(explorerProfile) || buildGreetingText({
     streak: snap.streak || 0, srsDue: telemetry.srsDue || 0, completedSteps: doneSteps, totalSteps: steps.length,
   });
@@ -59,6 +58,15 @@ function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps,
   const ribbonText = shareContext
     ? formatContextRibbonText(learnerSnapshot)
     : 'Konteks aktivitas dimatikan · Nara hanya membaca negara dan tujuan yang kamu tulis.';
+  const remainingMin = steps
+    .filter(s => !manualChecks.has(s.id) && !autoCats.has(s.category))
+    .reduce((sum, s) => sum + (s.minutes || 0), 0);
+  const footCaption = nextStep
+    ? `Langkah berikut · ~${remainingMin || nextStep.minutes} mnt tersisa`
+    : `Target hari ini tuntas (${steps.length}/${steps.length})`;
+  const footCtaLabel = nextStep
+    ? 'Lanjut Sekarang'
+    : 'Lihat Kalender';
   return `<div class="learning-room learning-room--coach ed-page">
     <header class="ed-head">
       <div class="ed-head-copy">
@@ -94,15 +102,12 @@ function renderCoachMarkup({ telemetry, explorerProfile, snap, steps, doneSteps,
         </div>
         <span class="ed-track"><span class="ed-fill" style="width:${pct}%"></span></span>
         <ol class="na-list">${renderChecklistHtml(steps, manualChecks, autoCats)}</ol>
-        <div class="na-timer">
-          <div class="na-timer-left">
-            <span class="na-timer-clock" id="nc-timer-clock">${formatTimer(defaultTimerSec)}</span>
-            <span class="ed-status" id="nc-timer-status" role="status" aria-live="polite"></span>
+        <div class="na-session-foot">
+          <div class="na-session-foot-copy">
+            <strong>${escapeHtml(nextStep ? nextStep.title : 'Semua langkah hari ini selesai')}</strong>
+            <span>${escapeHtml(footCaption)}</span>
           </div>
-          <div class="na-timer-actions">
-            <button type="button" class="ed-primary-btn na-timer-go" id="nc-timer-toggle">Mulai</button>
-            <button type="button" class="ed-quiet-btn" id="nc-timer-reset">Reset</button>
-          </div>
+          <button type="button" class="ed-primary-btn na-next-cta" id="nc-next-step-btn" data-next-target="${escapeHtml(nextStep ? nextStep.target : 'calendar')}" data-next-region="${escapeHtml(nextStep?.region || '')}">${escapeHtml(footCtaLabel)} →</button>
         </div>
       </section>
       <aside class="ed-sheet na-chat" aria-label="Tanya Nara">
@@ -181,43 +186,14 @@ export function createLearningRooms({
   let activeView;
   let studyRequest;
   let capsPromise = null;
-  let timerId = 0;
-  let timerRemaining = 0;
-  let timerRunning = false;
   let disposePicker = null;
   let pendingImage = null;
   let lastSentImage = null;
   let pendingPromptDraft = null;
 
-  const stopTimer = () => { if (timerId) { clearInterval(timerId); timerId = 0; } timerRunning = false; };
   const clearPicker = () => { disposePicker?.(); disposePicker = null; };
   const hasStudyAi = () => (capsPromise ||= fetch('/api/capabilities').then(r => (r.ok ? r.json() : null)).then(d => Boolean(d?.naraStudyAi)).catch(() => false));
   const getTodayDoneCats = () => { const snap = getActivity(); return new Set((snap?.days?.[snap.today] || []).map(classifyActivityEntry)); };
-
-  function bindTimerUi(defaultSeconds) {
-    if (!timerRunning && timerRemaining <= 0) timerRemaining = defaultSeconds;
-    const paint = (finished = false) => {
-      const clock = coach.querySelector('#nc-timer-clock');
-      const toggleBtn = coach.querySelector('#nc-timer-toggle');
-      const stateEl = coach.querySelector('#nc-timer-status');
-      if (clock) clock.textContent = formatTimer(timerRemaining);
-      if (toggleBtn) toggleBtn.textContent = timerRunning ? 'Jeda' : (finished ? 'Ulang' : 'Mulai');
-      if (stateEl) stateEl.textContent = finished ? 'Sesi selesai. Tandai langkahmu!' : (timerRunning ? 'Berjalan...' : '');
-    };
-    paint(false);
-    coach.querySelector('#nc-timer-toggle')?.addEventListener('click', () => {
-      if (timerRunning) { stopTimer(); paint(false); return; }
-      if (timerRemaining <= 0) timerRemaining = defaultSeconds;
-      timerRunning = true;
-      timerId = window.setInterval(() => {
-        timerRemaining = Math.max(0, timerRemaining - 1);
-        if (timerRemaining <= 0) { stopTimer(); paint(true); return; }
-        paint(false);
-      }, 1000);
-      paint(false);
-    });
-    coach.querySelector('#nc-timer-reset')?.addEventListener('click', () => { stopTimer(); timerRemaining = defaultSeconds; paint(false); });
-  }
 
   function paintAdviceBubble(adviceEl, entry, { scroll = false } = {}) {
     if (!adviceEl || !entry) return;
@@ -384,14 +360,14 @@ export function createLearningRooms({
     const today = snap.today;
     const catalog = getCatalog();
     const telemetry = getCoachTelemetry?.() || {};
-    const targetCountry = resolveSelectedCountry(catalog, prefs.countryId, telemetry.countryId, getCountryName?.() || 'Asia');
+    const targetCountry = resolveSelectedCountry(catalog, telemetry.countryId, prefs.countryId, getCountryName?.() || 'Asia');
     const weakestRegion = computeRegionCoverage(catalog, getVisitedIds(), snap?.journey?.stamps || []).weakest;
     const steps = buildAdaptiveCoachPlan({ telemetry, minutes: prefs.minutes, countryName: targetCountry.name, focusMode: prefs.focus, weakestRegion });
     const manualChecks = loadSessionChecks(uid, today);
     const autoCats = getTodayDoneCats();
     const doneSteps = steps.filter(s => manualChecks.has(s.id) || autoCats.has(s.category)).length;
     const pct = steps.length ? Math.round((doneSteps / steps.length) * 100) : 0;
-    const defaultTimerSec = ((steps.find(s => !manualChecks.has(s.id) && !autoCats.has(s.category)) || steps[0])?.minutes || 5) * 60;
+    const nextStep = steps.find(s => !manualChecks.has(s.id) && !autoCats.has(s.category)) || null;
 
     const explorerProfile = loadExplorerProfile(uid);
     const shareContext = loadShareContextPref(uid);
@@ -405,7 +381,7 @@ export function createLearningRooms({
     });
 
     coach.innerHTML = renderCoachMarkup({
-      telemetry, explorerProfile, snap, steps, doneSteps, pct, prefs, manualChecks, autoCats, defaultTimerSec, targetCountry, catalog, learnerSnapshot, shareContext,
+      telemetry, explorerProfile, snap, steps, doneSteps, pct, prefs, manualChecks, autoCats, nextStep, targetCountry, catalog, learnerSnapshot, shareContext,
     });
     coach.querySelector('#nc-context-toggle')?.addEventListener('click', () => {
       saveShareContextPref(uid, !shareContext);
@@ -413,14 +389,20 @@ export function createLearningRooms({
     });
     coach.querySelector('#nc-open-calendar')?.addEventListener('click', () => openCalendar?.());
     coach.querySelector('#nc-open-srs')?.addEventListener('click', () => openSrs?.());
-    coach.querySelectorAll('[data-coach-min]').forEach(btn => btn.addEventListener('click', () => { stopTimer(); timerRemaining = 0; saveCoachPrefs(uid, { ...prefs, minutes: Number(btn.dataset.coachMin) }); renderCoach(); }));
-    coach.querySelector('#nc-focus-select')?.addEventListener('change', event => { stopTimer(); timerRemaining = 0; saveCoachPrefs(uid, { ...prefs, focus: event.target.value }); renderCoach(); });
+    coach.querySelectorAll('[data-coach-min]').forEach(btn => btn.addEventListener('click', () => { saveCoachPrefs(uid, { ...prefs, minutes: Number(btn.dataset.coachMin) }); renderCoach(); }));
+    coach.querySelector('#nc-focus-select')?.addEventListener('change', event => { saveCoachPrefs(uid, { ...prefs, focus: event.target.value }); renderCoach(); });
     coach.querySelectorAll('[data-coach-toggle]').forEach(btn => btn.addEventListener('click', () => { toggleSessionCheck(uid, today, btn.dataset.coachToggle); renderCoach(); }));
-    coach.querySelectorAll('[data-coach-target]').forEach(btn => btn.addEventListener('click', () => {
-      if (btn.dataset.coachTarget === 'srs') openSrs?.();
-      else if (btn.dataset.coachTarget === 'atlas' && btn.dataset.coachRegion && openRegion) openRegion(btn.dataset.coachRegion);
-      else openView?.(btn.dataset.coachTarget);
-    }));
+    const openStepTarget = (target, region) => {
+      if (target === 'calendar') openCalendar?.();
+      else if (target === 'srs') openSrs?.();
+      else if (target === 'atlas' && region && openRegion) openRegion(region);
+      else openView?.(target);
+    };
+    coach.querySelectorAll('[data-coach-target]').forEach(btn => btn.addEventListener('click', () => openStepTarget(btn.dataset.coachTarget, btn.dataset.coachRegion)));
+    coach.querySelector('#nc-next-step-btn')?.addEventListener('click', event => {
+      const btn = event.currentTarget;
+      openStepTarget(btn.dataset.nextTarget, btn.dataset.nextRegion);
+    });
     clearPicker();
     disposePicker = bindCountryPicker({
       coach, catalog, selectedId: targetCountry.id,
@@ -429,7 +411,6 @@ export function createLearningRooms({
     });
     coach.querySelector('[data-open-target-atlas]')?.addEventListener('click', () => openCountry?.(targetCountry.id));
     coach.querySelector('[data-open-target-basics]')?.addEventListener('click', () => openBasics?.(targetCountry.id));
-    bindTimerUi(defaultTimerSec);
     bindAiChat({ uid, today, telemetry, targetCountry, prefs, weakestRegion, learnerSnapshot, shareContext });
   }
 
@@ -438,9 +419,9 @@ export function createLearningRooms({
       const clean = String(text || '').trim().slice(0, 160);
       if (clean) pendingPromptDraft = clean;
     },
-    reset() { clearPicker(); stopTimer(); studyRequest?.abort(); studyRequest = undefined; activeView = undefined; },
+    reset() { clearPicker(); studyRequest?.abort(); studyRequest = undefined; activeView = undefined; },
     render(viewName) {
-      if (activeView === 'coach' && viewName !== activeView) { clearPicker(); stopTimer(); studyRequest?.abort(); studyRequest = undefined; }
+      if (activeView === 'coach' && viewName !== activeView) { clearPicker(); studyRequest?.abort(); studyRequest = undefined; }
       activeView = viewName;
       if (viewName === 'coach') renderCoach();
     },

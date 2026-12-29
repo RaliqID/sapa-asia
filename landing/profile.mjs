@@ -348,15 +348,19 @@ function renderPhraseDeckMarkup(primary, extraPhrases) {
     .filter(p => String(p.script || '').trim().toLowerCase() !== primaryScript)
     .slice(0, 6);
   if (!picks.length) return '';
-  const items = picks.map(p => {
+  const items = picks.map((p, idx) => {
     const speakLang = hasText(p.lang) ? p.lang : 'id';
     const reading = hasText(p.reading) && p.reading !== p.script
       ? `<span class="phrase-card-reading"${languageAttribute(p.readingLang)}>${html(p.reading)}</span>`
       : '';
     const useNote = hasText(p.useWhen) ? `<small class="phrase-card-use">${html(p.useWhen)}</small>` : '';
+    const num = String(idx + 1).padStart(2, '0');
     return `<article class="phrase-card" data-speak-scope>
       <div class="phrase-card-top">
-        <strong class="phrase-card-script"${languageAttribute(p.lang)}>${html(p.script)}</strong>
+        <div class="phrase-card-head">
+          <span class="phrase-card-num" aria-hidden="true">${num}</span>
+          <strong class="phrase-card-script"${languageAttribute(p.lang)}>${html(p.script)}</strong>
+        </div>
         <button class="phrase-card-btn" type="button" data-speak-text="${html(p.script)}" data-speak-lang="${html(speakLang)}" aria-pressed="false" aria-label="Dengar ${html(p.meaning || p.script)}">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
         </button>
@@ -367,7 +371,7 @@ function renderPhraseDeckMarkup(primary, extraPhrases) {
       <span class="sr-only" data-speak-status role="status" aria-live="polite"></span>
     </article>`;
   }).join('');
-  return `<div class="phrase-deck" aria-label="Frasa harian lain">${items}</div>`;
+  return `<div class="phrase-deck-wrap"><div class="phrase-deck-head"><p class="phrase-deck-kicker">Ungkapan harian pendamping</p><span class="phrase-deck-count">${picks.length} frasa · ketuk ikon suara</span></div><div class="phrase-deck" aria-label="Frasa harian lain">${items}</div></div>`;
 }
 
 function storySections(sections, storyPhotos, country, dossierPhrases = []) {
@@ -376,9 +380,16 @@ function storySections(sections, storyPhotos, country, dossierPhrases = []) {
     const photos = storyPhotos.filter(photo => photo.chapter === section.id);
     const isPhraseChapter = section.id === 'frasa';
     const paras = splitProseParagraphs(section.body);
+    const deckHtml = isPhraseChapter ? renderPhraseDeckMarkup(section.phrase, dossierPhrases) : '';
+    const notesFold = isPhraseChapter && paras.length > 1
+      ? `<details class="phrase-notes-fold"><summary>Baca catatan konteks &amp; etika lengkap</summary><div class="phrase-notes-body">${paras.slice(1).map(p => `<p class="story-p">${html(p)}</p>`).join('')}</div></details>`
+      : '';
     const bodyHtml = isPhraseChapter && paras.length > 1
-      ? `<div class="story-body story-body--phrase"><p class="story-p">${html(paras[0])}</p>${renderPhraseDeckMarkup(section.phrase, dossierPhrases)}<details class="phrase-notes-fold"><summary>Baca catatan konteks &amp; etika lengkap</summary><div class="phrase-notes-body">${paras.slice(1).map(p => `<p class="story-p">${html(p)}</p>`).join('')}</div></details></div>`
-      : `<div class="story-body">${renderProseParagraphs(section.body)}</div>${isPhraseChapter ? renderPhraseDeckMarkup(section.phrase, dossierPhrases) : ''}`;
+      ? `<div class="story-body story-body--phrase"><p class="story-p">${html(paras[0])}</p></div>`
+      : `<div class="story-body">${renderProseParagraphs(section.body)}</div>`;
+    const folioBand = isPhraseChapter && (deckHtml || notesFold)
+      ? `<div class="phrase-folio-band">${deckHtml}${notesFold}</div>`
+      : '';
     return `<section id="${section.id}" class="story-chapter${isPhraseChapter ? ' story-chapter--phrase' : ''}" aria-labelledby="title-${section.id}" tabindex="-1">
       <div class="chapter-copy">
         <p class="chapter-type">${chapterNames[section.id]}</p>
@@ -388,6 +399,7 @@ function storySections(sections, storyPhotos, country, dossierPhrases = []) {
         <a class="source" href="${html(section.sourceUrl)}">Sumber · ${html(section.sourceName)}</a>
       </div>
       ${photos.length ? `<div class="chapter-photos">${photos.map(photo => photoFigure(photo, 'in-story')).join('')}</div>` : ''}
+      ${folioBand}
     </section>`;
   }).join('')}
   ${hasExpedition ? `<a class="expedition-link" href="/dashboard?negara=${country.id}">Mulai ekspedisi ${html(country.name)} <span aria-hidden="true">↗</span></a>` : ''}
