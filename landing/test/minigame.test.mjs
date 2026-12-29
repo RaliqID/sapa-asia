@@ -764,3 +764,19 @@ test('HUD A: computeCompassState headings, target clamping, and synced MAIN_QUES
     assert.ok(Math.hypot(q.targetX, q.targetZ) < OCEAN_BOUNDARY_RADIUS, `${q.id} must stay inside ocean boundary`);
   }
 });
+
+test('Loading & Graphics Cloud Opening: summary helper and WebP backdrop route', async () => {
+  const { formatGraphicsSummary } = await import('../dashboard-minigame.mjs');
+  const { startPreviewServer } = await import('../preview.mjs');
+  assert.equal(formatGraphicsSummary({ preset: 'high', shadowQuality: 'high' }), 'Tinggi · Bayangan 2K');
+  assert.equal(formatGraphicsSummary({ preset: 'low', shadowQuality: 'off' }), 'Rendah (Hemat) · Tanpa Bayangan');
+
+  const srv = await startPreviewServer({ port: 0, host: '127.0.0.1' });
+  try {
+    const res = await fetch(new URL('/landing/media/minigame/world/festival-loading-bg.webp', srv.url));
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type') || '', /image\/webp/);
+  } finally {
+    await srv.close();
+  }
+});

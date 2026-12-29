@@ -50,22 +50,15 @@ html[data-theme="dark"] .mg-stage {
   cursor: grabbing;
 }
 
+/* Full-Bleed Festival Loading Screen (Concept 1) */
 .mg-loading {
   position: absolute;
   inset: 0;
   z-index: 20;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  padding: 20px clamp(20px, 5vw, 56px) clamp(24px, 5vh, 48px);
-  overflow-y: auto;
-  background: #eef4ef;
-  color: #122922;
-  transition: opacity 420ms ease;
-}
-
-html[data-theme="dark"] .mg-loading {
-  background: #122922;
+  overflow: hidden;
+  background: #0e211c;
   color: #faf4e4;
+  transition: opacity 420ms ease;
 }
 
 .mg-loading[hidden] {
@@ -75,6 +68,39 @@ html[data-theme="dark"] .mg-loading {
 .mg-loading.is-done {
   opacity: 0;
   pointer-events: none;
+}
+
+.mg-loading-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mg-loading-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(10 26 21 / 0.9) 0%,
+    rgb(10 26 21 / 0.36) 48%,
+    rgb(10 26 21 / 0.16) 100%
+  );
+  pointer-events: none;
+}
+
+.mg-loading-ui {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: clamp(16px, 3vw, 28px) clamp(18px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .mg-loading-top {
@@ -87,52 +113,35 @@ html[data-theme="dark"] .mg-loading {
 .mg-loading-folio {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #2d4c42;
-}
-
-html[data-theme="dark"] .mg-loading-folio {
-  color: #cfe2d9;
+  letter-spacing: 0.03em;
+  color: #faf4e4;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.65);
 }
 
 .mg-round-hud-btn.mg-loading-back {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
-  background: #faf4e4;
-  border: 1px solid #8a7856;
-  color: #122922;
+  border-radius: 999px;
+  background: rgb(16 36 30 / 0.76);
+  border: 1px solid rgb(250 244 228 / 0.34);
+  color: #faf4e4;
   box-shadow: none;
 }
 
 .mg-round-hud-btn.mg-loading-back:hover,
 .mg-round-hud-btn.mg-loading-back:focus-visible {
-  background: #f0e4c9;
-  border-color: #122922;
-  outline: 2px solid #824b0e;
+  background: rgb(25 56 46 / 0.94);
+  border-color: #ffd17b;
+  outline: 2px solid #ffd17b;
   outline-offset: 2px;
 }
 
-html[data-theme="dark"] .mg-round-hud-btn.mg-loading-back {
-  background: #1d362d;
-  border-color: rgb(235 173 87 / 0.42);
-  color: #faf4e4;
-}
-
-html[data-theme="dark"] .mg-round-hud-btn.mg-loading-back:hover,
-html[data-theme="dark"] .mg-round-hud-btn.mg-loading-back:focus-visible {
-  background: #27483c;
-  border-color: #ffd17b;
-  outline-color: #ffd17b;
-}
-
-.mg-loading-layout {
-  width: min(960px, 100%);
-  margin: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  align-items: center;
-  gap: clamp(28px, 5vw, 56px);
-  padding: 20px 0;
+.mg-loading-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px clamp(20px, 4vw, 48px);
+  flex-wrap: wrap;
 }
 
 .mg-loading-copy {
@@ -141,84 +150,52 @@ html[data-theme="dark"] .mg-round-hud-btn.mg-loading-back:focus-visible {
   align-items: flex-start;
   text-align: left;
   min-width: 0;
-}
-
-.mg-loading-kicker {
-  margin: 0 0 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #824b0e;
-}
-
-html[data-theme="dark"] .mg-loading-kicker {
-  color: #ffd17b;
+  max-width: 520px;
 }
 
 .mg-loading-mark {
   margin: 0;
   font-family: 'Instrument Serif', Georgia, serif;
-  font-size: clamp(2.8rem, 6.2vw, 4.6rem);
+  font-size: clamp(2.6rem, 5.8vw, 4.4rem);
   font-weight: 400;
-  line-height: 0.98;
-  color: #122922;
+  line-height: 0.96;
+  color: #faf4e4;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.42);
 }
 
 .mg-loading-mark em {
   font-style: italic;
 }
 
-html[data-theme="dark"] .mg-loading-mark {
-  color: #faf4e4;
-}
-
-.mg-loading-tagline {
-  margin: 14px 0 0;
-  max-width: 44ch;
-  font-size: 0.94rem;
-  line-height: 1.5;
-  color: #2d4c42;
-}
-
-html[data-theme="dark"] .mg-loading-tagline {
-  color: #cfe2d9;
+.mg-loading-tip {
+  margin: 10px 0 0;
+  max-width: 46ch;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #e4f0ea;
 }
 
 .mg-loading-progress {
-  width: 100%;
-  max-width: 460px;
-  margin-top: 26px;
-  padding-top: 18px;
-  border-top: 1px solid #b8cbc0;
+  width: min(340px, 100%);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-html[data-theme="dark"] .mg-loading-progress {
-  border-top-color: rgb(250 244 228 / 0.16);
+  align-items: stretch;
+  gap: 7px;
 }
 
 .mg-load-bar {
   width: 100%;
-  height: 6px;
-  border-radius: 3px;
-  background: #cfe0d6;
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(250 244 228 / 0.24);
   overflow: hidden;
-}
-
-html[data-theme="dark"] .mg-load-bar {
-  background: rgb(250 244 228 / 0.16);
 }
 
 .mg-load-fill {
   height: 100%;
-  border-radius: 3px;
-  background: #172e27;
-}
-
-html[data-theme="dark"] .mg-load-fill {
+  border-radius: 999px;
   background: #ebad57;
+  transition: width 160ms ease-out;
 }
 
 .mg-load-meta {
@@ -227,126 +204,27 @@ html[data-theme="dark"] .mg-load-fill {
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
-  color: #2d4c42;
-}
-
-html[data-theme="dark"] .mg-load-meta {
-  color: #e7f1eb;
+  color: #e4f0ea;
 }
 
 .mg-load-meta strong {
-  color: #122922;
-  font-weight: 700;
-}
-
-html[data-theme="dark"] .mg-load-meta strong {
   color: #ffd17b;
+  font-weight: 700;
 }
 
 .mg-load-meta .mg-load-stage {
   margin: 0;
   text-align: left;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
+  color: #e4f0ea;
 }
 
 .mg-load-count {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
-  color: #2d4c42;
-}
-
-html[data-theme="dark"] .mg-load-count {
   color: #cfe2d9;
-}
-
-.mg-loading-keys {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 14px;
-  margin-top: 22px;
-  font-size: 0.75rem;
-  color: #2d4c42;
-}
-
-html[data-theme="dark"] .mg-loading-keys {
-  color: #cfe2d9;
-}
-
-.mg-loading-keys span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.mg-loading-keys kbd {
-  font-family: inherit;
-  font-size: 0.66rem;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: #faf4e4;
-  border: 1px solid #8a7856;
-  color: #122922;
-}
-
-html[data-theme="dark"] .mg-loading-keys kbd {
-  background: #1d362d;
-  border-color: rgb(235 173 87 / 0.42);
-  color: #ffd17b;
-}
-
-.mg-loading-plate {
-  margin: 0;
-  width: 100%;
-  max-width: 340px;
-  justify-self: end;
-  border-radius: 14px;
-  background: #faf4e4;
-  border: 1px solid #8a7856;
-  overflow: hidden;
-}
-
-html[data-theme="dark"] .mg-loading-plate {
-  background: #1d362d;
-  border-color: rgb(235 173 87 / 0.36);
-}
-
-.mg-loading-plate img {
-  display: block;
-  width: 100%;
-  height: auto;
-  padding: 20px 20px 8px;
-  object-fit: contain;
-}
-
-.mg-loading-plate figcaption {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 16px;
-  border-top: 1px solid #d4c4a2;
-  font-size: 0.78rem;
-  color: #2d4c42;
-}
-
-.mg-loading-plate figcaption strong {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: 1.05rem;
-  font-weight: 400;
-  color: #122922;
-}
-
-html[data-theme="dark"] .mg-loading-plate figcaption {
-  border-top-color: rgb(250 244 228 / 0.14);
-  color: #cfe2d9;
-}
-
-html[data-theme="dark"] .mg-loading-plate figcaption strong {
-  color: #faf4e4;
 }
 
 .mg-loading-card {
@@ -2083,7 +1961,7 @@ html[data-theme="dark"] .mg-pause-pill--exit:focus-visible {
 }
 
 /* =========================================================================
-   CLOUD CURTAIN TRANSITION (Left & Right Closing Clouds + Loading Veil)
+   GRAPHICS CLOUD OPENING TRANSITION (Mirrors landing #cloud-opening)
    ========================================================================= */
 .mg-cloud-curtain {
   position: absolute;
@@ -2091,137 +1969,138 @@ html[data-theme="dark"] .mg-pause-pill--exit:focus-visible {
   z-index: 45;
   overflow: hidden;
   pointer-events: auto;
-  display: grid;
-  place-items: center;
 }
 
 .mg-cloud-curtain[hidden] {
   display: none;
 }
 
-.mg-cloud-wing {
+.mg-cloud-backdrop {
   position: absolute;
-  top: -4%;
-  bottom: -4%;
-  width: 54%;
-  display: flex;
-  will-change: transform;
-  transition: transform 460ms cubic-bezier(0.42, 0, 0.2, 1);
+  inset: 0;
+  background: radial-gradient(circle at 50% 47%, #ffffff 0%, #eaf4ef 34%, #cfe2d9 72%, #bcd4ca 100%);
+  opacity: 0;
 }
 
-.mg-cloud-wing--left {
-  left: 0;
-  background: linear-gradient(90deg, #173a2d 0%, #2f6b55 38%, #cfe2d9 82%, #ffffff 100%);
-  transform: translate3d(-125%, 0, 0);
+.mg-cloud-curtain.is-closed .mg-cloud-backdrop,
+.mg-cloud-curtain.is-loading .mg-cloud-backdrop {
+  opacity: 1;
 }
 
-.mg-cloud-wing--right {
-  right: 0;
-  background: linear-gradient(270deg, #173a2d 0%, #2f6b55 38%, #cfe2d9 82%, #ffffff 100%);
-  transform: translate3d(125%, 0, 0);
-}
-
-.mg-cloud-edge {
+.mg-cloud-field {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 170px;
-  height: 100%;
+  inset: 0;
+  pointer-events: none;
 }
 
-.mg-cloud-wing--left .mg-cloud-edge {
-  right: -168px;
+.mg-cloud-field--back { z-index: 2; }
+.mg-cloud-field--front { z-index: 5; }
+
+.mg-cloud-puff {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: var(--w, 300px);
+  height: auto;
+  opacity: var(--op, 1);
+  transform: translate3d(-50%, -50%, 0) scale(1);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  overflow: visible;
 }
 
-.mg-cloud-wing--right .mg-cloud-edge {
-  left: -168px;
+.mg-cloud-puff-inner {
+  animation: mgCloudDrift var(--dur, 8s) ease-in-out infinite alternate;
 }
 
-.mg-cloud-curtain.is-closed .mg-cloud-wing--left,
-.mg-cloud-curtain.is-closed .mg-cloud-wing--right {
-  transform: translate3d(0, 0, 0);
+@keyframes mgCloudDrift {
+  from { transform: translateX(calc(var(--drift, 8px) * -1)); }
+  to { transform: translateX(var(--drift, 8px)); }
 }
 
-.mg-cloud-curtain.is-opening .mg-cloud-wing--left {
-  transform: translate3d(-125%, 0, 0);
-  transition-duration: 520ms;
-}
-
-.mg-cloud-curtain.is-opening .mg-cloud-wing--right {
-  transform: translate3d(125%, 0, 0);
-  transition-duration: 520ms;
-}
-
-.mg-cloud-mark {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: 1.3rem;
-  line-height: 1.1;
-  color: #2d6a56;
-  letter-spacing: 0.01em;
-}
-
-.mg-cloud-loader {
-  position: relative;
-  z-index: 4;
-  width: min(360px, calc(100vw - 32px));
-  padding: 20px 22px;
-  border-radius: 22px;
-  background: #fcf4e3;
-  border: 1px solid #d9c8a5;
-  color: #33291b;
-  box-shadow: 0 20px 48px rgb(12 24 36 / 0.42);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+.mg-cloud-center {
+  position: absolute;
+  inset: 26% 0 auto;
+  z-index: 6;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding-inline: 20px;
   text-align: center;
   opacity: 0;
-  transform: scale(0.94);
-  transition: opacity 200ms ease, transform 220ms ease;
+  will-change: transform, opacity;
 }
 
-.mg-cloud-curtain.is-loading .mg-cloud-loader {
+.mg-cloud-curtain.is-loading .mg-cloud-center {
   opacity: 1;
-  transform: scale(1);
 }
 
-.mg-cloud-spinner {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 3px solid #e3d3b1;
-  border-top-color: #e98d28;
-  animation: mgCloudSpin 760ms linear infinite;
+.mg-cloud-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #17342b;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.4rem, 5.4vw, 3.8rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
 }
 
-@keyframes mgCloudSpin {
-  to { transform: rotate(360deg); }
+.mg-cloud-kicker {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #824b0e;
 }
 
-.mg-cloud-loader strong {
-  font-size: 1rem;
-  font-weight: 800;
+.mg-cloud-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #17342b;
 }
 
 .mg-cloud-sub {
   font-size: 0.82rem;
-  color: #63533b;
+  color: #214539;
 }
 
 .mg-cloud-bar {
-  width: 100%;
-  height: 9px;
-  margin-top: 4px;
+  width: min(260px, 78vw);
+  height: 3px;
+  margin-top: 8px;
   border-radius: 999px;
-  background: #e5d6b8;
+  background: rgb(23 52 43 / 0.16);
   overflow: hidden;
 }
 
 .mg-cloud-bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #e98d28 0%, #f8b34d 100%);
+  background: #17342b;
   transition: width 220ms ease-out;
+}
+
+.mg-cloud-nara {
+  position: absolute;
+  inset: auto auto 14% 50%;
+  z-index: 4;
+  inline-size: clamp(134px, 15vw, 178px);
+  transform: translate3d(-50%, 0, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.mg-cloud-curtain.is-loading .mg-cloud-nara {
+  opacity: 1;
+}
+
+.mg-cloud-nara img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  filter: drop-shadow(0 12px 24px rgb(18 41 34 / 0.16));
 }
 
 .mg-photo-bar {
@@ -4335,29 +4214,21 @@ html[data-theme="dark"] .mg-trophy-xp {
   }
   .mg-compass { display: none; }
   .mg-mobile-zone { display: block; }
-  .mg-loading-layout {
-    grid-template-columns: 1fr;
-    max-width: 420px;
-    gap: 20px;
-    padding: 12px 0;
-  }
-  .mg-loading-plate {
-    order: -1;
-    max-width: 196px;
-    justify-self: start;
-  }
-  .mg-loading-plate img {
-    padding: 12px 12px 4px;
-  }
-  .mg-loading-plate figcaption {
-    padding: 8px 12px;
-    font-size: 0.72rem;
+  .mg-loading-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
   }
   .mg-loading-progress {
-    margin-top: 18px;
-    padding-top: 14px;
+    width: 100%;
   }
-  .mg-loading-keys { display: none; }
+  .mg-cloud-center {
+    inset: 24% 0 auto;
+  }
+  .mg-cloud-nara {
+    inset: auto auto 14% 50%;
+    inline-size: 128px;
+  }
   .mg-objective-panel { width: min(244px, calc(100vw - 134px)); }
   .mg-objective-edge { min-height: 44px; }
   .mg-objective-edge kbd { display: none; }
@@ -4603,15 +4474,12 @@ html[data-theme="dark"] .mg-trophy-xp {
 @media (prefers-reduced-motion: reduce) {
   .mg-loading,
   .mg-objective-panel,
-  .mg-load-fill { transition: none; }
+  .mg-load-fill,
+  .mg-cloud-bar-fill { transition: none; }
   .mg-objective-edge,
-  .mg-cloud-spinner { animation: none; }
-  .mg-cloud-wing {
-    transform: none !important;
-    opacity: 0;
-    transition: opacity 120ms ease;
-  }
-  .mg-cloud-curtain.is-closed .mg-cloud-wing { opacity: 1; }
-  .mg-cloud-curtain.is-opening .mg-cloud-wing { opacity: 0; }
-  .mg-cloud-loader { transition: opacity 120ms ease; }
+  .mg-cloud-puff-inner { animation: none; }
+  .mg-cloud-backdrop { transition: opacity 120ms ease; }
+  .mg-cloud-curtain.is-opening .mg-cloud-backdrop { opacity: 0; }
+  .mg-cloud-center,
+  .mg-cloud-nara { transition: opacity 120ms ease; }
 }

@@ -47,7 +47,7 @@ const profileDataPath = /^\/landing\/profile\/(data|basics)\/([A-Z]{3})\.json$/;
 const profileDossierPath = /^\/landing\/profile\/dossier\/([A-Z]{3})\.json$/;
 const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp)$/;
 const countryPhotoPath = /^\/landing\/(media\/countries\/[A-Z]{3}\.webp)$/;
-const minigameAssetPath = /^\/landing\/(media\/minigame\/(?:[a-z0-9-]+\/)*(?:Textures\/)?[a-zA-Z0-9_-]+\.(glb|png|mp3))$/;
+const minigameAssetPath = /^\/landing\/(media\/minigame\/(?:[a-z0-9-]+\/)*(?:Textures\/)?[a-zA-Z0-9_-]+\.(glb|png|webp|mp3))$/;
 const routes = new Map([
   ['/landing/', ['world.html', 'text/html; charset=utf-8']],
   ['/landing/world.html', ['world.html', 'text/html; charset=utf-8']],
@@ -336,7 +336,9 @@ async function serveStaticPreviewRoute(pathname, request, response) {
   const countryPhoto = countryPhotoPath.exec(pathname)?.[1];
   const mgAsset = minigameAssetPath.exec(pathname);
   const mgMime = mgAsset
-    ? (mgAsset[2] === 'png' ? 'image/png' : (mgAsset[2] === 'mp3' ? 'audio/mpeg' : 'model/gltf-binary'))
+    ? (mgAsset[2] === 'png'
+      ? 'image/png'
+      : (mgAsset[2] === 'webp' ? 'image/webp' : (mgAsset[2] === 'mp3' ? 'audio/mpeg' : 'model/gltf-binary')))
     : '';
   const route = photo
     ? [photo, 'image/webp']

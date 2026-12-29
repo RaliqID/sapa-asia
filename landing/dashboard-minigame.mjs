@@ -90,6 +90,105 @@ const SVG_USER = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" st
 const SVG_AMBIENCE = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.8v1.8M10 15.4v1.8M2.8 10h1.8M15.4 10h1.8M4.9 4.9l1.3 1.3M13.8 13.8l1.3 1.3M15.1 4.9l-1.3 1.3M6.2 13.8l-1.3 1.3"/></svg>`;
 const SVG_CHEVRON = `<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 7.8 4.5 4.5 4.5-4.5"/></svg>`;
 const SVG_LOCK = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 1 1 6 0V9"/></svg>`;
+const SVG_SAPA_MARK = `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="12.2" stroke="currentColor" stroke-width="1.3"/><path d="M20.9 10.9 18.5 18.5 10.9 20.9 13.5 13.5 20.9 10.9Z" fill="currentColor"/><circle cx="16" cy="16" r="1.45" fill="#f5faf7"/></svg>`;
+const LOADING_TIPS = [
+  'Nyalakan 10 lentera festival untuk melihat kembang api malam dan membuka lentera emas.',
+  'Gunakan tombol Ganti Karakter di pojok kiri atas untuk mencoba 6 tokoh penjelajah.',
+  'Naiki 3 katapel antar pulau, lalu tahan Spasi di udara untuk meluncur jauh.',
+  'Kunjungi 6 rumah besar untuk membuka prestasi Tamu Kehormatan.',
+];
+const CLOUD_SHAPES = [
+  {
+    vb: '0 0 320 150',
+    body: 'M46 132 C22 132 10 120 10 105 C10 90 24 80 42 79 C48 56 70 40 96 42 C110 18 140 6 172 10 C202 14 226 34 234 60 C252 56 272 66 280 84 C298 86 310 98 310 112 C310 126 296 132 274 132 Z',
+    shade: 'M46 132 C30 132 18 126 14 116 C56 122 86 106 116 112 C158 120 202 104 246 114 C272 120 294 118 308 114 C306 126 294 132 274 132 Z',
+  },
+  {
+    vb: '0 0 360 145',
+    body: 'M44 128 C20 128 8 116 8 102 C8 88 22 76 42 74 C54 44 88 24 126 28 C148 12 182 8 212 24 C236 16 266 26 282 48 C306 48 326 64 330 84 C344 88 352 98 352 110 C352 122 338 128 316 128 Z',
+    shade: 'M44 128 C26 128 14 122 10 112 C62 118 118 100 176 108 C236 116 292 106 348 110 C346 122 334 128 314 128 Z',
+  },
+  {
+    vb: '0 0 300 148',
+    body: 'M42 132 C20 132 10 120 10 106 C10 92 24 80 42 80 C50 48 82 26 118 30 C138 10 174 8 198 28 C220 26 244 40 254 64 C274 68 290 84 290 104 C290 122 276 132 252 132 Z',
+    shade: 'M42 132 C26 132 14 124 12 114 C52 118 82 96 122 104 C166 114 214 108 286 112 C282 124 270 132 250 132 Z',
+  },
+];
+const CLOUD_SEA = [
+  [12, 16, 42, 1, 1, false], [52, 10, 46, 1, 0, false], [88, 18, 44, 1, 2, false],
+  [20, 56, 48, 1, 0, false], [80, 52, 46, 1, 1, false], [50, 74, 52, 1, 1, false],
+  [6, 36, 30, 2, 0, false], [30, 22, 26, 2, 2, false], [68, 24, 28, 2, 0, false],
+  [94, 38, 30, 2, 1, false], [16, 76, 32, 2, 1, false], [84, 76, 32, 2, 0, false],
+  [44, 58, 26, 2, 2, false], [62, 60, 24, 2, 0, false], [18, 10, 24, 3, 2, false],
+  [82, 12, 25, 3, 0, false], [8, 62, 28, 3, 1, false], [92, 62, 28, 3, 2, false],
+  [30, 42, 21, 3, 0, false], [72, 40, 22, 3, 1, false], [50, 92, 38, 4, 1, true],
+  [24, 90, 34, 4, 0, true], [76, 90, 34, 4, 2, true], [4, 88, 30, 4, 2, true],
+  [96, 88, 30, 4, 0, true], [10, 8, 26, 4, 1, true], [90, 8, 26, 4, 0, true],
+];
+const CLOUD_DEPTH_PALETTES = {
+  1: { body: '#d3e5dd', shade: '#c2d8cf', op: 0.92 },
+  2: { body: '#e5f1ec', shade: '#d1e3db', op: 0.96 },
+  3: { body: '#f4faf7', shade: '#dcebe4', op: 0.98 },
+  4: { body: '#ffffff', shade: '#e2efe9', op: 1.0 },
+};
+
+function populateTransitionClouds(backHost, frontHost) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const vw = window.innerWidth || 1280;
+  const vh = window.innerHeight || 800;
+  const isMobile = vw < 640;
+  backHost?.replaceChildren();
+  frontHost?.replaceChildren();
+  return CLOUD_SEA.map(([x, y, wVw, depth, shapeIdx, isFront], idx) => {
+    const shape = CLOUD_SHAPES[shapeIdx % CLOUD_SHAPES.length];
+    const pal = CLOUD_DEPTH_PALETTES[depth];
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', shape.vb);
+    svg.setAttribute('class', 'mg-cloud-puff');
+    svg.setAttribute('aria-hidden', 'true');
+    const inner = document.createElementNS(NS, 'g');
+    inner.setAttribute('class', 'mg-cloud-puff-inner');
+    const body = document.createElementNS(NS, 'path');
+    body.setAttribute('d', shape.body);
+    body.setAttribute('fill', pal.body);
+    const shade = document.createElementNS(NS, 'path');
+    shade.setAttribute('d', shape.shade);
+    shade.setAttribute('fill', pal.shade);
+    inner.append(body, shade);
+    svg.appendChild(inner);
+
+    let dx = x - 50;
+    let dy = y - 48;
+    if (Math.abs(dx) < 8) dx = idx % 2 === 0 ? -18 : 18;
+    const len = Math.hypot(dx, dy) || 1;
+    const flyPxX = Math.round((dx / len) * vw * 0.56 * (0.75 + depth * 0.16));
+    const flyPxY = Math.round((dy / len) * vh * 0.42 * (0.75 + depth * 0.16));
+    const delayMs = Math.round(Math.min(80, Math.hypot(x - 50, y - 48) * 1.2));
+    svg.style.setProperty('--x', `${x}%`);
+    svg.style.setProperty('--y', `${y}%`);
+    svg.style.setProperty('--w', isMobile ? `${Math.round(wVw * 1.9)}vw` : `${wVw}vw`);
+    svg.style.setProperty('--op', String(pal.op));
+    svg.style.setProperty('--drift', `${6 + depth * 3}px`);
+    svg.style.setProperty('--dur', `${7 + (idx % 5) * 1.5}s`);
+    (isFront ? frontHost : backHost)?.appendChild(svg);
+    return {
+      el: svg,
+      op: pal.op,
+      flyPxX,
+      flyPxY,
+      endScale: Number((1.14 + depth * 0.14).toFixed(2)),
+      delayMs,
+      durationMs: 420 + depth * 30,
+    };
+  });
+}
+
+export function formatGraphicsSummary(gfx) {
+  const presetLabel = GRAPHICS_PRESETS[gfx?.preset]?.label || 'Kustom';
+  const shadowLabels = { off: 'Tanpa Bayangan', medium: 'Bayangan 1K', high: 'Bayangan 2K', ultra: 'Bayangan 4K' };
+  const shadowText = shadowLabels[gfx?.shadowQuality] || 'Bayangan Otomatis';
+  return `${presetLabel} · ${shadowText}`;
+}
 const ACCESSORY_ICONS = {
   none: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m6.5 17.5 11-11"/></svg>`,
   caping: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 12 6l9 10H3Z"/><path d="M7 16c1.5 1.8 8.5 1.8 10 0"/></svg>`,
@@ -233,6 +332,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   let objectiveOpen = typeof window === 'undefined' ? true : window.innerWidth > 900;
   let lastCompassYaw = NaN;
   let lastCompassSig = '';
+  let loadingTipIdx = 0;
   let pointerLockManualRelease = false;
   let lockLostAt = 0;
   let lockAcquiredAt = 0;
@@ -503,42 +603,31 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       <div class="mg-stage" data-mg-stage>
         <canvas class="mg-canvas" data-mg-canvas aria-label="Dunia 3D Third-Person Pulau Festival Asia"></canvas>
         <div class="mg-loading" data-mg-loading role="status" aria-live="polite">
-          <div class="mg-loading-top">
-            <button type="button" class="mg-round-hud-btn mg-loading-back" data-mg-exit aria-label="Kembali ke dashboard" title="Kembali">
-              ${SVG_BACK}
-            </button>
-            <span class="mg-loading-folio">Sapa Asia · Jurnal Ekspedisi</span>
-          </div>
-          <div class="mg-loading-layout">
-            <div class="mg-loading-copy">
-              <p class="mg-loading-kicker">5 pulau budaya · 6 rumah besar</p>
-              <h2 class="mg-loading-mark">Menuju <em>Pulau&nbsp;Festival</em></h2>
-              <p class="mg-loading-tagline">Balai Agung Nusantara, Tanjung Sakura, Bukit Kincir, Observatorium Barat, dan Dermaga Jalur Sutra.</p>
+          <img class="mg-loading-bg" src="/landing/media/minigame/world/festival-loading-bg.webp" width="1280" height="720" alt="" fetchpriority="high">
+          <div class="mg-loading-scrim" aria-hidden="true"></div>
+          <div class="mg-loading-ui">
+            <div class="mg-loading-top">
+              <button type="button" class="mg-round-hud-btn mg-loading-back" data-mg-exit aria-label="Kembali ke dashboard" title="Kembali">
+                ${SVG_BACK}
+              </button>
+              <span class="mg-loading-folio">Sapa Asia · 5 Pulau Budaya</span>
+            </div>
+            <div class="mg-loading-bottom">
+              <div class="mg-loading-copy">
+                <h2 class="mg-loading-mark">Pulau <em>Festival</em></h2>
+                <p class="mg-loading-tip" data-mg-load-tip>Tips: ${escapeHtml(LOADING_TIPS[0])}</p>
+              </div>
               <div class="mg-loading-progress">
-                <div class="mg-load-bar" role="progressbar" aria-label="Kemajuan memuat dunia 3D" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-mg-load-bar>
-                  <div class="mg-load-fill" data-mg-load-fill style="width: 0%"></div>
-                </div>
                 <div class="mg-load-meta">
                   <span class="mg-load-stage" data-mg-load-stage>Menyiapkan pulau dan karakter 3D...</span>
                   <strong data-mg-load-pct>0%</strong>
                 </div>
+                <div class="mg-load-bar" role="progressbar" aria-label="Kemajuan memuat dunia 3D" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-mg-load-bar>
+                  <div class="mg-load-fill" data-mg-load-fill style="width: 0%"></div>
+                </div>
                 <span class="mg-load-count" data-mg-load-count>0 / ${MINIGAME_PRELOAD_LIST.length} aset 3D</span>
               </div>
-              <div class="mg-loading-keys" aria-hidden="true">
-                <span><kbd>WASD</kbd> Jalan</span>
-                <span><kbd>E</kbd> Interaksi</span>
-                <span><kbd>G</kbd> Karakter</span>
-                <span><kbd>M</kbd> Peta</span>
-                <span><kbd>Alt</kbd> Kursor</span>
-              </div>
             </div>
-            <figure class="mg-loading-plate">
-              <img src="/landing/media/nara-map.webp" width="560" height="536" alt="Nara membuka peta kepulauan Asia" fetchpriority="high">
-              <figcaption>
-                <strong>Nara</strong>
-                <span>Pemandu Pulau Festival</span>
-              </figcaption>
-            </figure>
           </div>
         </div>
         <div class="mg-ctx-lost" data-mg-ctx-lost hidden role="alert">
@@ -567,29 +656,24 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         </div>
         <div class="mg-modal-layer" data-mg-modal hidden></div>
         <div class="mg-cloud-curtain" data-mg-cloud-curtain hidden role="status" aria-live="polite">
-          <div class="mg-cloud-wing mg-cloud-wing--left" aria-hidden="true">
-            <svg class="mg-cloud-edge" viewBox="0 0 180 600" preserveAspectRatio="none">
-              <path fill="#bcd4ca" d="M0,0 L96,0 C148,34 158,84 128,126 C170,166 170,228 128,268 C170,314 164,378 122,416 C166,460 160,526 118,568 L92,600 L0,600 Z"/>
-              <path fill="#eaf4ef" d="M0,0 L70,0 C112,38 124,88 100,130 C138,170 136,230 102,270 C142,318 136,378 100,418 C140,462 134,528 96,570 L70,600 L0,600 Z"/>
-              <path fill="#ffffff" d="M0,0 L44,0 C82,42 92,92 68,134 C104,178 100,234 70,276 C108,324 102,384 68,424 C104,470 96,534 64,576 L46,600 L0,600 Z"/>
-            </svg>
-          </div>
-          <div class="mg-cloud-wing mg-cloud-wing--right" aria-hidden="true">
-            <svg class="mg-cloud-edge" viewBox="0 0 180 600" preserveAspectRatio="none">
-              <path fill="#bcd4ca" d="M180,0 L84,0 C32,34 22,84 52,126 C10,166 10,228 52,268 C10,314 16,378 58,416 C14,460 20,526 62,568 L88,600 L180,600 Z"/>
-              <path fill="#eaf4ef" d="M180,0 L110,0 C68,38 56,88 80,130 C42,170 44,230 78,270 C38,318 44,378 80,418 C40,462 46,528 84,570 L110,600 L180,600 Z"/>
-              <path fill="#ffffff" d="M180,0 L136,0 C98,42 88,92 112,134 C76,178 80,234 110,276 C72,324 78,384 112,424 C76,470 84,534 116,576 L134,600 L180,600 Z"/>
-            </svg>
-          </div>
-          <div class="mg-cloud-loader" data-mg-cloud-loader>
-            <span class="mg-cloud-mark">Sapa Asia</span>
-            <span class="mg-cloud-spinner" aria-hidden="true"></span>
-            <strong data-mg-cloud-title>Menerapkan Pengaturan Grafis…</strong>
-            <span class="mg-cloud-sub" data-mg-cloud-sub>Menyesuaikan resolusi, bayangan &amp; salju 3D</span>
+          <div class="mg-cloud-backdrop" data-mg-cloud-backdrop></div>
+          <div class="mg-cloud-field mg-cloud-field--back" data-mg-cloud-back aria-hidden="true"></div>
+          <div class="mg-cloud-center" data-mg-cloud-loader>
+            <div class="mg-cloud-wordmark">
+              ${SVG_SAPA_MARK}
+              <span>Sapa Asia</span>
+            </div>
+            <span class="mg-cloud-kicker" data-mg-cloud-kicker>Sedang · Bayangan 1K</span>
+            <strong class="mg-cloud-title" data-mg-cloud-title>Menerapkan Pengaturan Grafis...</strong>
+            <span class="mg-cloud-sub" data-mg-cloud-sub>Menyesuaikan resolusi, bayangan dan jarak pandang</span>
             <div class="mg-cloud-bar" role="progressbar" aria-label="Kemajuan menerapkan grafis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-mg-cloud-bar>
               <div class="mg-cloud-bar-fill" data-mg-cloud-fill style="width: 0%"></div>
             </div>
           </div>
+          <div class="mg-cloud-nara" data-mg-cloud-nara aria-hidden="true">
+            <img src="/landing/media/nara-wave.webp" alt="" width="560" height="536">
+          </div>
+          <div class="mg-cloud-field mg-cloud-field--front" data-mg-cloud-front aria-hidden="true"></div>
         </div>
       </div>
     `;
@@ -1215,6 +1299,12 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       applyBtn.setAttribute('aria-busy', 'true');
     }
     const curtain = root.querySelector('[data-mg-cloud-curtain]');
+    const backdrop = root.querySelector('[data-mg-cloud-backdrop]');
+    const backHost = root.querySelector('[data-mg-cloud-back]');
+    const frontHost = root.querySelector('[data-mg-cloud-front]');
+    const center = root.querySelector('[data-mg-cloud-loader]');
+    const nara = root.querySelector('[data-mg-cloud-nara]');
+    const kickerEl = root.querySelector('[data-mg-cloud-kicker]');
     const fill = root.querySelector('[data-mg-cloud-fill]');
     const bar = root.querySelector('[data-mg-cloud-bar]');
     const titleEl = root.querySelector('[data-mg-cloud-title]');
@@ -1227,22 +1317,42 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       if (subEl && sub) subEl.textContent = sub;
     };
     const previousGfx = { ...getStore().graphics };
+    let clouds = [];
     let applied = null;
 
     try {
       if (curtain) {
         curtain.hidden = false;
-        curtain.classList.remove('is-opening', 'is-loading');
-        setStep(12, 'Menerapkan Pengaturan Grafis...', 'Menutup layar dengan awan...');
-        // Force layout reflow so left & right cloud wings animate smoothly inward
-        void curtain.offsetWidth;
-        curtain.classList.add('is-closed');
+        curtain.classList.remove('is-opening', 'is-loading', 'is-closed');
+        if (kickerEl) kickerEl.textContent = formatGraphicsSummary(nextGfx);
+        setStep(12, 'Menerapkan Grafis', 'Menyiapkan awan dan perubahan kualitas...');
+        if (!reducedMotion.matches) {
+          clouds = populateTransitionClouds(backHost, frontHost);
+          backdrop?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: 'ease-out', fill: 'forwards' });
+          for (const cloud of clouds) {
+            cloud.el.animate(
+              [
+                { transform: `translate3d(calc(-50% + ${cloud.flyPxX}px), calc(-50% + ${cloud.flyPxY}px), 0) scale(${cloud.endScale})`, opacity: 0 },
+                { transform: 'translate3d(-50%, -50%, 0) scale(1)', opacity: cloud.op },
+              ],
+              { duration: cloud.durationMs, delay: cloud.delayMs, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' },
+            );
+          }
+          nara?.animate(
+            [{ opacity: 0, transform: 'translate3d(-50%, 84px, 0) scale(0.9)' }, { opacity: 1, transform: 'translate3d(-50%, 0, 0) scale(1)' }],
+            { duration: 360, delay: 140, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' },
+          );
+          center?.animate(
+            [{ opacity: 0, transform: 'translate3d(0, 18px, 0) scale(0.96)' }, { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }],
+            { duration: 320, delay: 160, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' },
+          );
+        }
+        curtain.classList.add('is-closed', 'is-loading');
       }
-      await wait(480);
+      await wait(520);
       if (!active) return;
 
-      if (curtain) curtain.classList.add('is-loading');
-      setStep(42, 'Memuat Ulang Kualitas Grafis...', 'Menyesuaikan resolusi, bayangan & jarak pandang...');
+      setStep(42, 'Menerapkan Grafis', 'Menyesuaikan resolusi, bayangan dan jarak pandang...');
       await wait(240);
       if (!active) return;
 
@@ -1251,28 +1361,48 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       applied = nextGraphics;
       const saved = persistStore({ ...getStore(), graphics: nextGraphics });
       pendingGraphics = { ...saved.graphics };
-      setStep(78, 'Menyiapkan Dunia 3D...', 'Merender ulang rumput 3D, bayangan & culling layar...');
+      if (kickerEl) kickerEl.textContent = formatGraphicsSummary(saved.graphics);
+      setStep(78, 'Menyiapkan Pulau Festival', 'Merender ulang rumput 3D, bayangan dan jarak pandang...');
       await wait(220);
       if (!active) return;
 
-      // Warm up 2 frames behind the closed clouds so shadows & shaders are ready immediately
       if (world && controller) {
         world.update(0.016, elapsed, controller.pos);
         world.renderer.render(world.scene, world.camera);
         await new Promise(resolve => requestAnimationFrame(resolve));
         world.renderer.render(world.scene, world.camera);
       }
-      setStep(100, 'Grafis Siap!', 'Membuka kembali Pulau Festival 3D...');
+      setStep(100, 'Grafis Siap', 'Membelah awan kembali ke Pulau Festival...');
       renderModalLayer();
-      await wait(240);
+      await wait(260);
       if (!active) return;
 
       if (curtain) {
         curtain.classList.remove('is-loading', 'is-closed');
         curtain.classList.add('is-opening');
+        if (!reducedMotion.matches) {
+          backdrop?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-in-out', fill: 'forwards' });
+          center?.animate(
+            [{ opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }, { opacity: 0, transform: 'translate3d(0, -36px, 0) scale(1.05)' }],
+            { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
+          );
+          nara?.animate(
+            [{ opacity: 1, transform: 'translate3d(-50%, 0, 0) scale(1)' }, { opacity: 0, transform: 'translate3d(-50%, 240px, 0) scale(1.1)' }],
+            { duration: 420, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
+          );
+          for (const cloud of clouds) {
+            cloud.el.animate(
+              [
+                { transform: 'translate3d(-50%, -50%, 0) scale(1)', opacity: cloud.op },
+                { transform: `translate3d(calc(-50% + ${cloud.flyPxX}px), calc(-50% + ${cloud.flyPxY}px), 0) scale(${cloud.endScale})`, opacity: 0 },
+              ],
+              { duration: cloud.durationMs, delay: cloud.delayMs, easing: 'cubic-bezier(0.42, 0, 0.2, 1)', fill: 'forwards' },
+            );
+          }
+        }
       }
       sfx.playChime();
-      await wait(480);
+      await wait(560);
       const presetLabel = GRAPHICS_PRESETS[saved.graphics.preset]?.label || 'Kustom';
       showToast(`Pengaturan grafis diterapkan (${presetLabel})`, 3000);
     } catch (error) {
@@ -1289,6 +1419,9 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       showToast('Pengaturan grafis gagal diterapkan. Pengaturan lama dipertahankan.', 3600);
     } finally {
       applyingGraphics = false;
+      [backdrop, center, nara].forEach(el => el?.getAnimations?.().forEach(a => a.cancel()));
+      backHost?.replaceChildren();
+      frontHost?.replaceChildren();
       if (curtain) {
         curtain.classList.remove('is-closed', 'is-loading', 'is-opening');
         curtain.hidden = true;
@@ -3294,7 +3427,14 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     preloadFailures = 0;
     if (fb) fb.hidden = true;
     if (hud) hud.hidden = true;
-    if (loading) loading.hidden = false;
+    if (loading) {
+      loading.hidden = false;
+      const tipEl = root.querySelector('[data-mg-load-tip]');
+      if (tipEl) {
+        tipEl.textContent = `Tips: ${LOADING_TIPS[loadingTipIdx % LOADING_TIPS.length]}`;
+        loadingTipIdx += 1;
+      }
+    }
     updateLoadingUi({ percent: 0, loaded: 0, total: MINIGAME_PRELOAD_LIST.length, stage: 'Menyiapkan pengunduhan aset 3D...' });
 
     try {
