@@ -11,11 +11,11 @@ export const EXTRA_ARTIFACT_COORDS = [
 export const OUTER_NPC_SPECS = [
   {
     x: 68, z: 12, file: 'char-witness-2.glb', label: 'Sensei Hana · Rumah Teh Sakura', id: 'npc-tea-master', kind: 'npc', role: 'tea', ry: -Math.PI / 2,
-    patrol: [[68, 12], [68, -12], [78, -18], [78, 18]],
+    patrol: [[68, 12], [68, -12], [74, -14], [74, 14]],
   },
   {
-    x: 14, z: 74, file: 'char-witness-1.glb', label: 'Nakhoda Bima · Pelabuhan Jalur Sutra', id: 'npc-harbor-captain', kind: 'npc', role: 'courier', ry: Math.PI,
-    patrol: [[14, 74], [14, 108], [-14, 108], [-14, 74]],
+    x: 10, z: 74, file: 'char-witness-1.glb', label: 'Nakhoda Bima · Pelabuhan Jalur Sutra', id: 'npc-harbor-captain', kind: 'npc', role: 'courier', ry: Math.PI,
+    patrol: [[10, 74], [8, 106], [-14, 106], [-14, 74]],
   },
   {
     x: -36, z: -88, file: 'char-nara.glb', label: 'Penjaga Angin Tenzin · Balai Kincir Utara', id: 'npc-north-keeper', kind: 'npc', role: 'spark-guide', ry: 0.6,
@@ -32,10 +32,10 @@ export const CATAPULT_SPOTS = [
     id: 'catapult-sakura',
     label: 'Katapel Tanjung Sakura',
     targetName: 'Bukit Balai & Kincir Utara',
-    x: 112,
-    z: -32,
-    ry: -2.25,
-    launchVel: { vx: -25, vy: 26, vz: -19 },
+    x: 124,
+    z: -14,
+    ry: -2.15,
+    launchVel: { vx: -28, vy: 26, vz: -18 },
     aimTarget: [-34, -96],
   },
   {
@@ -317,10 +317,10 @@ export function createMuseumExhibits(scene, grandHall, initialFoundIds = []) {
 }
 
 export function createSparkGlideRun(scene, sampleTerrainHeight) {
-  // 10 glowing sparks along the North bridge & path toward Balai Kincir
+  // 10 glowing sparks along the North bridge & L-path toward Balai Kincir
   const waypoints = [
-    [0, -24, 2.2], [0, -32, 2.6], [0, -40, 2.8], [0, -48, 2.4], [-8, -60, 2.4],
-    [-16, -70, 2.4], [-24, -78, 2.5], [-32, -88, 2.5], [-39, -96, 2.6], [-45, -100, 2.6],
+    [0, -24, 2.2], [0, -32, 2.6], [0, -40, 2.8], [0, -48, 2.4], [0, -56, 2.4],
+    [-14, -58, 2.4], [-28, -58, 2.5], [-44, -58, 2.5], [-46, -74, 2.6], [-46, -88, 2.6],
   ];
 
   const geo = new THREE.OctahedronGeometry(0.46, 0);
@@ -621,11 +621,11 @@ export const SEAT_SPOTS = [
   { id: 'seat-culinary-1', label: 'Kursi Rumah Jamuan Asia', x: -84.0, z: -28.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
   { id: 'seat-ramen-2', label: 'Kursi Stool Kedai Ramen', x: -53.5, z: -13.5, ry: -0.45, model: 'stall-stool.glb', height: 0.44, seatOffset: 0.44 },
   { id: 'seat-shop-1', label: 'Bangku Kios Suvenir', x: -75.5, z: 27.5, ry: 0.45, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-sakura-1', label: 'Kursi Rumah Teh Sakura', x: 82.0, z: 0.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.46, seatOffset: 0.46 },
+  { id: 'seat-sakura-1', label: 'Kursi Rumah Teh Sakura', x: 88.0, z: -6.0, ry: 0, model: 'stall-bench.glb', height: 0.46, seatOffset: 0.46 },
   { id: 'seat-sakura-2', label: 'Bangku Taman Sakura', x: 64.0, z: 14.0, ry: 2.3, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-west-1', label: 'Kursi Rumah Astronom Barat', x: -120.5, z: 4.0, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-west-1', label: 'Kursi Rumah Astronom Barat', x: -122.0, z: -5.5, ry: 0, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
   { id: 'seat-north-1', label: 'Kursi Balai Kincir Utara', x: -41.0, z: -104.0, ry: -Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
-  { id: 'seat-south-1', label: 'Kursi Rumah Nakhoda Senja', x: -5.5, z: 88.0, ry: Math.PI / 2, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
+  { id: 'seat-south-1', label: 'Kursi Rumah Nakhoda Senja', x: 22.0, z: 86.5, ry: 0, model: 'stall-bench.glb', height: 0.48, seatOffset: 0.48 },
 ];
 
 export function resolveSeatSurface(seat) {

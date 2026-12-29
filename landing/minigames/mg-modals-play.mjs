@@ -30,8 +30,8 @@ export const FAST_TRAVEL_STATIONS = [
   { id: 'sakura-house', label: 'Tanjung Sakura & Rumah Teh (Walk-In)', game: 'Timur · Upacara Teh & Katapel Timur', x: 70.0, z: 0.0, yaw: -Math.PI / 2 },
   { id: 'windmill-house', label: 'Balai Kincir & Langit Utara (Walk-In)', game: 'Utara · Spark Run & Katapel Utara', x: -46.0, z: -86.0, yaw: Math.PI },
   { id: 'observatory-house', label: 'Rumah Astronom & Teleskop (Walk-In)', game: 'Barat · Teleskop & Katapel Barat', x: -108.0, z: 0.0, yaw: Math.PI / 2 },
-  { id: 'harbor-house', label: 'Rumah Nakhoda Jalur Sutra (Walk-In)', game: 'Selatan · Misi Kurir & Kapal Phinisi', x: 0.0, z: 106.0, yaw: Math.PI },
-  { id: 'catapult-sakura', label: 'Katapel Tanjung Sakura', game: 'Lontar terbang ke Bukit Kincir Utara', x: 112.0, z: -24.0, yaw: Math.PI },
+  { id: 'harbor-house', label: 'Rumah Nakhoda Jalur Sutra (Walk-In)', game: 'Selatan · Misi Kurir & Kapal Phinisi', x: 4.0, z: 92.0, yaw: -Math.PI / 2 },
+  { id: 'catapult-sakura', label: 'Katapel Tanjung Sakura', game: 'Lontar terbang ke Bukit Kincir Utara', x: 118.0, z: -14.0, yaw: -Math.PI / 2 },
   { id: 'catapult-north', label: 'Katapel Bukit Kincir', game: 'Lontar terbang ke Pulau Tengah', x: 38.0, z: -102.0, yaw: 0 },
   { id: 'catapult-west', label: 'Katapel Distrik Barat', game: 'Lontar terbang ke Pulau Tengah', x: -120.0, z: 36.0, yaw: Math.PI / 2 },
 ];

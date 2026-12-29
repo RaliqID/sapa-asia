@@ -96,15 +96,14 @@ export const MAIN_QUESTS = [
     'npc-astro-guide',
     'Astronom Farid · Observatorium',
     'Pulau Observatorium & Kincir Utara',
-    'Amati 1 kawasan lewat Teleskop Barat, pecahkan 1 Kasus Detektif, dan kunjungi Balai Kincir Utara.',
+    'Amati 1 kawasan lewat Teleskop Barat dan kunjungi Balai Kincir Utara.',
     'Lewati Jembatan Barat ke Distrik Bazar & Observatorium atau meluncur memakai Katapel.',
     [-126, 0],
     85,
     st => {
       const n = (st.telescopeSpots?.length >= 1 ? 1 : 0)
-        + (st.solvedCases?.length >= 1 ? 1 : 0)
         + (st.visitedHouses?.includes('windmill-house') ? 1 : 0);
-      return { current: n, target: 3, complete: n >= 3 };
+      return { current: n, target: 2, complete: n >= 2 };
     },
   ),
   questRow(
@@ -116,7 +115,7 @@ export const MAIN_QUESTS = [
     'Pulau Dermaga Jalur Sutra (Tenggara)',
     'Temui Nakhoda Bima, antarkan 1 paket Kurir Antar-Pulau, dan kumpulkan minimal 5 Artefak Museum.',
     'Ikuti Jembatan Selatan ke Dermaga Jalur Sutra atau berenang melewati teluk selatan.',
-    [0, 88],
+    [22, 92],
     100,
     st => {
       const n = (st.courierDeliveries?.length >= 1 ? 1 : 0) + ((st.foundArtifacts?.length || 0) >= 5 ? 1 : 0);
@@ -190,11 +189,11 @@ export const ACHIEVEMENTS = [
     progress: st => ({ current: Math.min(3, st.teaCeremonies?.length || 0), target: 3 }),
   },
   {
-    id: 'ach-detective',
-    title: 'Detektif Alun-Alun',
-    desc: 'Pecahkan minimal 2 misteri kompas budaya bersama 4 saksi.',
+    id: 'ach-explorer',
+    title: 'Penjelajah Kepulauan',
+    desc: 'Kunjungi minimal 4 dari 6 rumah besar terbuka di Kepulauan Festival.',
     xp: 75,
-    progress: st => ({ current: Math.min(2, st.solvedCases?.length || 0), target: 2 }),
+    progress: st => ({ current: Math.min(4, st.visitedHouses?.length || 0), target: 4 }),
   },
   {
     id: 'ach-curator',

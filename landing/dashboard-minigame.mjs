@@ -34,6 +34,13 @@ import { VILLAGE_MUSIC_TRACKS, createVillageMusicEngine } from './minigames/mg-m
 import { createFestivalSfxEngine } from './minigames/mg-sfx.mjs';
 import { CHARACTER_VOICES, createNpcVoiceEngine } from './minigames/mg-voice.mjs';
 import {
+  FESTIVAL_SEAL_IDS,
+  SEAL_META,
+  checkFestivalSealUnlocks,
+  countLitSeals,
+  createCutsceneController,
+} from './minigames/mg-cutscene.mjs';
+import {
   ARTIFACT_DETAILS,
   COURIER_MISSIONS,
   KITCHEN_RECIPES,
@@ -294,6 +301,42 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   let controller = null;
   let minimap = null;
   let resizeObs = null;
+  let pendingStoryQueue = [];
+  const cutscene = createCutsceneController({
+    root,
+    getWorld: () => world,
+    getMusic: () => music,
+    getSfx: () => sfx,
+    getStore: () => getStore(),
+    reducedMotion,
+    canStart: () => active && Boolean(world) && !activeModal && !menuOpen && !pauseOpen && !photoMode,
+    onChoice: (scriptId, choiceId) => {
+      const st = getStore();
+      st.storyChoices = { ...(st.storyChoices || {}), [scriptId]: choiceId };
+      persistStore(st);
+    },
+    onFinished: (doneId) => {
+      const st = getStore();
+      if (doneId === 'prolog') st.festivalIntroSeen = true;
+      else if (doneId === 'mid-twist') st.festivalMidTwistSeen = true;
+      else if (doneId === 'finale') {
+        st.festivalFinaleSeen = true;
+        st.skyMood = 'malam';
+      }
+      persistStore(st);
+      if (pendingStoryQueue.length > 0 && active && world && !activeModal && !menuOpen && !pauseOpen) {
+        const nextId = pendingStoryQueue.shift();
+        void cutscene.play(nextId);
+        return;
+      }
+      controller?.setLocked(Boolean(activeModal || menuOpen || pauseOpen || photoMode || controller?.isShowcaseMode?.()));
+      if (!activeModal) controller?.setCameraOverride(null);
+      renderHudOverlay();
+      if (doneId === 'finale') {
+        showToast('Selamat! Malam Lima Lentera bersinar kembali. Kamu kini Duta Festival Asia!', 6200);
+      }
+    },
+  });
   let currentZone = ISLANDS[0].name;
   let nearestItem = null;
 
@@ -363,7 +406,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   }
 
   function isUiOpen() {
-    return Boolean(activeModal || menuOpen || pauseOpen || photoMode || controller?.isShowcaseMode?.());
+    return Boolean(activeModal || menuOpen || pauseOpen || photoMode || cutscene.isPlaying() || controller?.isShowcaseMode?.());
   }
 
   function isPlayState() {
@@ -589,12 +632,41 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     return detectiveCase;
   }
 
+  function checkAndQueueSealCutscenes(nextStore) {
+    const unlocked = checkFestivalSealUnlocks(nextStore);
+    const newlyLit = [];
+    let changed = false;
+    nextStore.festivalSeals = nextStore.festivalSeals || {};
+    nextStore.collectedLetters = Array.isArray(nextStore.collectedLetters) ? nextStore.collectedLetters : [];
+    for (const id of FESTIVAL_SEAL_IDS) {
+      if (unlocked[id] && !nextStore.festivalSeals[id]?.lit) {
+        nextStore.festivalSeals[id] = { lit: true, stars: nextStore.festivalSeals[id]?.stars || 1 };
+        if (!nextStore.collectedLetters.includes(id)) nextStore.collectedLetters.push(id);
+        newlyLit.push(`seal-${id}`);
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    const { litCount } = countLitSeals(nextStore);
+    if (litCount >= 3 && !nextStore.festivalMidTwistSeen) newlyLit.push('mid-twist');
+    if (litCount >= 5 && !nextStore.festivalFinaleSeen) newlyLit.push('finale');
+    persistStore(nextStore);
+    if (active && world && !cutscene.isPlaying() && !activeModal) {
+      const [first, ...rest] = newlyLit;
+      pendingStoryQueue.push(...rest);
+      if (first) void cutscene.play(first);
+    } else {
+      pendingStoryQueue.push(...newlyLit);
+    }
+  }
+
   function awardXp(gameKey, { score = 0, ratio = 1, xpGain = 20, title = 'Mini-Game', badgeItem = null }) {
     const uid = getUserId();
     const next = recordMinigameResult(uid, { gameKey, score, ratio, xpGain, badgeItem });
     storeCacheUid = uid;
     storeCache = next;
     onXpEarned?.({ gameKey, title, xp: xpGain });
+    checkAndQueueSealCutscenes(next);
     return next;
   }
 
@@ -736,20 +808,16 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
             <strong>02 · Kedai Ramen &amp; Jamuan</strong>
             <span>Racik 12 hidangan khas Asia sesuai resep dan etiket lokal.</span>
           </button>
-          <button type="button" class="mg-fb-card" data-mg-open-fallback="detective">
-            <strong>03 · Misteri Alun-Alun Asia</strong>
-            <span>Sapa saksi, kumpulkan petunjuk dossier, dan tebak negara asalnya.</span>
-          </button>
           <button type="button" class="mg-fb-card" data-mg-open-fallback="shop">
-            <strong>04 · Kios Suvenir &amp; Mata Uang</strong>
+            <strong>03 · Kios Suvenir &amp; Mata Uang</strong>
             <span>Hitung harga &amp; kembalian 24 mata uang Asia di nampan kasir lokal.</span>
           </button>
           <button type="button" class="mg-fb-card" data-mg-open-fallback="artifacts">
-            <strong>05 · Buku Koleksi 15 Artefak</strong>
+            <strong>04 · Buku Koleksi 15 Artefak</strong>
             <span>Klaim dan pelajari 15 artefak budaya dari 5 kawasan Asia.</span>
           </button>
           <button type="button" class="mg-fb-card" data-mg-open-fallback="tea">
-            <strong>06 · Upacara Seduh Teh &amp; Aksara</strong>
+            <strong>05 · Upacara Seduh Teh &amp; Aksara</strong>
             <span>Seduh 5 tradisi teh Asia dan cocokkan aksara lokalnya.</span>
           </button>
         </div>
@@ -920,6 +988,20 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const activeEl = document.activeElement;
     if (!objectiveOpen && activeEl && panel?.contains(activeEl)) edge?.focus();
     else if (objectiveOpen && activeEl === edge) collapse?.focus();
+  }
+
+  function buildLiveBadgesHtml() {
+    const parts = [];
+    if (lanternTrialActive) {
+      parts.push(`<span class="mg-chip mg-chip--trial">Mode Festival: ${lanternTrialSeconds.toFixed(1)}d</span>`);
+    }
+    if (sparkComboLive > 0) {
+      parts.push(`<span class="mg-chip mg-chip--spark">Spark Kombo: ${sparkComboLive}/10</span>`);
+    }
+    if (activeCourier) {
+      parts.push(`<span class="mg-chip mg-chip--courier">Kurir: ${escapeHtml(activeCourier.item)}</span>`);
+    }
+    return parts.join('');
   }
 
   function syncHudDynamicParts() {
@@ -1186,7 +1268,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     if (item.kind === 'courier') return item.id?.startsWith('npc-') ? 'Bicara' : 'Misi Kurir';
     if (item.kind === 'daily-board') return 'Buka Museum & Misi';
     if (item.kind === 'spark-guide') return item.id?.startsWith('npc-') ? 'Bicara' : 'Mulai Spark Run';
-    if (item.kind === 'npc') return item.role === 'guide' ? 'Bicara' : 'Sapa Saksi';
+    if (item.kind === 'npc') return 'Bicara';
     if (item.kind === 'artifact') return 'Ambil';
     if (item.kind === 'toybox') return 'Mainkan';
     return 'Interaksi';
@@ -1204,8 +1286,19 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     releasePointerLock();
     controller?.setLocked(true);
     if (cameraOverride) controller?.setCameraOverride(cameraOverride);
-    renderModalLayer();
-    renderHudOverlay();
+    try {
+      renderModalLayer();
+      renderHudOverlay();
+    } catch (err) {
+      console.error('[minigame] Gagal membuka dialog interaksi', err);
+      activeModal = null;
+      controller?.setLocked(false);
+      controller?.setCameraOverride(null);
+      if (avatar?.root) avatar.root.visible = true;
+      renderModalLayer();
+      renderHudOverlay();
+      showToast('Dialog gagal dibuka. Silakan coba lagi.', 3200);
+    }
   }
 
   function openExitConfirm(trigger = null) {
@@ -1673,6 +1766,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           <button type="button" class="mg-pause-pill" data-mg-pause-view="character">Ganti Karakter &amp; Aksesori</button>
           <button type="button" class="mg-pause-pill" data-mg-pause-view="graphics">Grafis &amp; Performa</button>
           <button type="button" class="mg-pause-pill" data-mg-enter-photo>Mode Foto Kartu Pos</button>
+          <button type="button" class="mg-pause-pill" data-mg-replay-cutscene>Putar Cutscene Pembuka</button>
           <button type="button" class="mg-pause-pill" data-mg-pause-view="controls">Kontrol</button>
         </div>
 
@@ -1844,21 +1938,28 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
 
   function renderModalLayer() {
     const layer = root.querySelector('[data-mg-modal]');
+    const stageEl = root.querySelector('[data-mg-stage]');
     const mapBox = root.querySelector('[data-mg-minimap-box]');
     if (!layer) return;
     if (!activeModal && !menuOpen && !pauseOpen) {
       layer.hidden = true;
-      layer.classList.remove('is-drawer', 'is-char-select', 'is-full-map', 'is-center');
+      layer.classList.remove('is-drawer', 'is-char-select', 'is-full-map', 'is-center', 'is-npc-dialog');
+      stageEl?.classList.remove('is-npc-dialog');
       layer.innerHTML = '';
+      if (avatar?.root) avatar.root.visible = true;
       if (mapBox && !photoMode && !webglFailed) mapBox.hidden = false;
       return;
     }
     const isCharSelect = pauseOpen && pauseView === 'character';
+    const isNpcDialog = !pauseOpen && !menuOpen && (activeModal?.type === 'npc-structured' || activeModal?.type === 'guide');
+    if (avatar?.root) avatar.root.visible = !isNpcDialog;
     layer.hidden = false;
     layer.classList.remove('is-center');
     layer.classList.toggle('is-drawer', pauseOpen && !isCharSelect);
     layer.classList.toggle('is-char-select', isCharSelect);
     layer.classList.toggle('is-full-map', menuOpen);
+    layer.classList.toggle('is-npc-dialog', isNpcDialog);
+    stageEl?.classList.toggle('is-npc-dialog', isNpcDialog);
     if (mapBox) mapBox.hidden = true;
 
     if (pauseOpen) {
@@ -1976,12 +2077,13 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const st = getStore();
     st.catapultLaunches = (st.catapultLaunches || 0) + 1;
     persistStore(st);
+    checkAndQueueSealCutscenes(st);
     showToast(`Terlontar dari ${cat.label}! Tahan SPASI di udara untuk terbang jauh!`, 4200);
     syncHudDynamicParts();
   }
 
   function triggerInteraction(item) {
-    if (!item || activeModal) return;
+    if (!item || activeModal || menuOpen || pauseOpen || cutscene.isPlaying()) return;
     if (item.kind === 'catapult') {
       launchPlayerFromCatapult(item);
       return;
@@ -2003,7 +2105,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       syncHudDynamicParts();
       return;
     }
-    if (item.id?.startsWith('npc-') && item.role !== 'witness') {
+    if (item.id?.startsWith('npc-') && item.role !== 'witness' && item.role !== 'villager') {
       sfx.playClick();
       openModal({ type: 'npc-structured', npcId: item.id, tab: 'tugas' }, item.cameraPose?.());
       return;
@@ -2059,12 +2161,8 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       if (item.role === 'guide') {
         openModal({ type: 'npc-structured', npcId: 'npc-nara', tab: 'tugas' }, item.cameraPose());
       } else {
-        openModal({ type: 'witness', npcId: item.id, askInput: '', askReply: '', askLoading: false }, item.cameraPose());
-        const existing = gatheredClues.get(item.id);
-        const wKey = item.id.replace('npc-', '');
-        const speech = existing ? existing.clue : (WITNESS_INTRO_SPEECH[item.id] || 'Halo penjelajah! Sapa aku dulu untuk mendapat petunjuk.');
-        const clipId = existing ? `${wKey}-${existing.polite ? 'polite' : 'rude'}` : `${wKey}-intro`;
-        void voice.speakCharacter(item.id, speech, { clipId });
+        sfx.playClick();
+        showToast(`${item.label}: Semoga pesta 5 Lentera Agung kembali bersinar malam ini!`, 3400);
       }
       return;
     }
@@ -2357,6 +2455,12 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       } else {
         openPause('main');
       }
+      return;
+    }
+    if (btn.matches('[data-mg-replay-cutscene]')) {
+      closeModal();
+      clearMovementInputs();
+      void cutscene.play('prolog');
       return;
     }
     if (btn.matches('[data-mg-pause-view]')) {
@@ -3105,6 +3209,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         return;
       }
       event.preventDefault();
+      if (cutscene.isPlaying()) {
+        cutscene.skip();
+        return;
+      }
       if (activeModal?.type === 'confirm-exit') {
         cancelExitConfirm();
       } else if (ambienceOpen) {
@@ -3167,7 +3275,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       toggleCharacterLocker();
       return;
     }
-    if (event.code === 'KeyT' && !photoMode) {
+    if (event.code === 'KeyT' && !photoMode && !cutscene.isPlaying()) {
       event.preventDefault();
       if (activeModal?.type === 'tasks') {
         closeModal();
@@ -3177,7 +3285,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       }
       return;
     }
-    if ((event.code === 'KeyE' || event.code === 'Enter') && !activeModal && !menuOpen && !photoMode) {
+    if ((event.code === 'KeyE' || event.code === 'Enter') && !activeModal && !menuOpen && !photoMode && !cutscene.isPlaying()) {
       if (controller?.isSeated?.()) {
         event.preventDefault();
         controller.standUp();
@@ -3343,10 +3451,21 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     if (isPlayState() && keysDown.has('KeyZ')) controller.orbitBy(-dt * 1.9);
 
     syncKeyboardInput();
+    if (cutscene.isPlaying()) {
+      clearMovementInputs();
+      world.update(dt, elapsed, world.camera.position);
+      cutscene.step(dt);
+      if (!menuOpen) world.renderer.render(world.scene, world.camera);
+      return;
+    }
     controller.step(dt, elapsed);
     world.update(dt, elapsed, controller.pos);
     avatar.setLanternIntensity(world.getNightFactor());
     if (!menuOpen) world.renderer.render(world.scene, world.camera);
+    if (!activeModal && !pauseOpen && !menuOpen && pendingStoryQueue.length > 0) {
+      void cutscene.play(pendingStoryQueue.shift());
+      return;
+    }
 
     // Track walk-in house discovery across all 6 enlarged houses
     const enteredHall = isInsideGrandHall(controller.pos.x, controller.pos.z);
@@ -3356,6 +3475,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
         st.visitedHouses = [...st.visitedHouses, enteredHall.id];
         persistStore(st);
         sfx.playChime();
+        checkAndQueueSealCutscenes(st);
         showToast(`Memasuki ${enteredHall.name}! (${st.visitedHouses.length}/${GRAND_HALLS.length} rumah dikunjungi)`, 3800);
         renderHudOverlay();
       }
@@ -3642,6 +3762,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       });
       lastTs = 0;
       rafId = requestAnimationFrame(tick);
+      if (!stInit.festivalIntroSeen && !activeModal && !pauseOpen) {
+        clearMovementInputs();
+        void cutscene.play('prolog');
+      }
     } catch (error) {
       console.warn('[minigame] Gagal memuat dunia 3D, beralih ke mode 2D', error);
       loading3D = false;
@@ -3659,6 +3783,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   function stop3D() {
     active = false;
     releasePointerLock();
+    if (cutscene.isPlaying()) cutscene.skip();
     voice.stop();
     music.setActive(false);
     clearMovementInputs();
@@ -3692,6 +3817,8 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     photoMode = false;
     nearestItem = null;
     dragCam.pointerId = null;
+    pendingStoryQueue = [];
+    cutscene.dispose();
     voice.dispose();
     music.dispose();
     sfx.dispose();

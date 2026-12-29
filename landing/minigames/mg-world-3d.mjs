@@ -79,6 +79,7 @@ export const GRAND_HALLS = [
     islandId: 'east-isle',
     x: 88,
     z: 0,
+    rotY: -Math.PI / 2,
     width: 24,
     depth: 18,
     doorWidth: 4.8,
@@ -94,6 +95,7 @@ export const GRAND_HALLS = [
     islandId: 'north-isle',
     x: -46,
     z: -104,
+    rotY: 0,
     width: 22,
     depth: 18,
     doorWidth: 4.8,
@@ -110,6 +112,7 @@ export const GRAND_HALLS = [
     islandId: 'west-isle',
     x: -126,
     z: 0,
+    rotY: Math.PI / 2,
     width: 22,
     depth: 18,
     doorWidth: 4.8,
@@ -124,8 +127,9 @@ export const GRAND_HALLS = [
     id: 'harbor-house',
     name: 'Rumah Nakhoda Jalur Sutra',
     islandId: 'south-isle',
-    x: 0,
-    z: 88,
+    x: 22,
+    z: 92,
+    rotY: -Math.PI / 2,
     width: 22,
     depth: 18,
     doorWidth: 4.8,
@@ -136,6 +140,24 @@ export const GRAND_HALLS = [
     interactLabel: 'Meja Pelayaran & Misi Kurir',
   },
 ];
+
+export function toHallLocal(hall, x, z) {
+  const dx = x - hall.x;
+  const dz = z - hall.z;
+  const ry = hall.rotY || 0;
+  if (!ry) return { lx: dx, lz: dz };
+  const c = Math.cos(ry);
+  const s = Math.sin(ry);
+  return { lx: dx * c - dz * s, lz: dx * s + dz * c };
+}
+
+export function fromHallLocal(hall, lx, lz) {
+  const ry = hall.rotY || 0;
+  if (!ry) return { x: hall.x + lx, z: hall.z + lz };
+  const c = Math.cos(ry);
+  const s = Math.sin(ry);
+  return { x: hall.x + lx * c + lz * s, z: hall.z - lx * s + lz * c };
+}
 
 const TERRAIN_HILLS = [
   // Gentle scenic corner ridges behind outer district halls (canal banks stay level & walkable)
@@ -157,15 +179,17 @@ export const BRIDGES = [
 ];
 
 export const AVENUE_SPECS = [
-  // Pure compass avenues radiating across 4 short arched canal bridges
-  { id: 'north', label: 'Balai & Kincir', x1: 0, z1: -45, x2: 0, z2: -76, halfW: 3.8, tree: 'asia-rain-tree.glb', height: 8.6, step: 11.5, offset: 8.0, skipA: 6.0, skipB: 15.0 },
-  { id: 'north-wind', label: null, x1: 0, z1: -56, x2: -46, z2: -104, halfW: 3.0, tree: 'asia-bamboo-clump.glb', height: 8.8, step: 10.5, offset: 6.2, skipA: 12.0, skipB: 14.5 },
-  { id: 'east', label: 'Tanjung Sakura', x1: 45, z1: 0, x2: 88, z2: 0, halfW: 3.6, tree: 'asia-sakura-tree.glb', height: 8.6, step: 12.5, offset: 7.6, skipA: 6.0, skipB: 14.5 },
-  { id: 'south', label: 'Candi & Dermaga', x1: 0, z1: 45, x2: 0, z2: 88, halfW: 3.6, tree: 'asia-coconut-palm.glb', height: 11.0, step: 11.5, offset: 7.2, skipA: 9.5, skipB: 14.0 },
-  { id: 'south-pier', label: null, x1: 0, z1: 99, x2: 0, z2: 142, halfW: 3.2, tree: 'asia-coconut-palm.glb', height: 10.8, step: 11.5, offset: 6.8, skipA: 6.0, skipB: 5.0 },
-  { id: 'west', label: 'Bazar & Rempah', x1: -45, z1: 0, x2: -126, z2: 0, halfW: 3.4, tree: 'asia-mango-tree.glb', height: 7.8, step: 13.5, offset: 7.8, skipA: 12.0, skipB: 14.5 },
-  { id: 'west-bazaar', label: null, x1: -94, z1: 0, x2: -94, z2: 34, halfW: 2.8, tree: 'asia-rain-tree.glb', height: 8.4, step: 12.0, offset: 7.2, skipA: 10.0, skipB: 12.5 },
-  { id: 'west-joglo', label: null, x1: -108, z1: 0, x2: -108, z2: -40, halfW: 2.8, tree: 'asia-rain-tree.glb', height: 8.4, step: 12.0, offset: 7.4, skipA: 10.0, skipB: 12.5 },
+  // Pure compass avenues radiating across 4 short arched canal bridges, ending cleanly at each porch/step
+  { id: 'north', label: 'Balai & Kincir', x1: 0, z1: -45, x2: 0, z2: -62.5, halfW: 3.8, tree: 'asia-rain-tree.glb', height: 8.6, step: 11.5, offset: 8.0, skipA: 6.0, skipB: 4.0 },
+  { id: 'north-cross', label: null, x1: 0, z1: -58, x2: -46, z2: -58, halfW: 3.0, tree: 'asia-bamboo-clump.glb', height: 8.6, step: 11.5, offset: 6.4, skipA: 10.0, skipB: 6.0 },
+  { id: 'north-wind', label: null, x1: -46, z1: -58, x2: -46, z2: -92.5, halfW: 3.0, tree: 'asia-bamboo-clump.glb', height: 8.8, step: 10.5, offset: 6.2, skipA: 8.0, skipB: 4.0 },
+  { id: 'east', label: 'Tanjung Sakura', x1: 45, z1: 0, x2: 76.5, z2: 0, halfW: 3.6, tree: 'asia-sakura-tree.glb', height: 8.6, step: 12.5, offset: 7.6, skipA: 6.0, skipB: 4.5 },
+  { id: 'south', label: 'Candi & Dermaga', x1: 0, z1: 45, x2: 0, z2: 142, halfW: 3.6, tree: 'asia-coconut-palm.glb', height: 11.0, step: 11.5, offset: 7.2, skipA: 9.5, skipB: 5.0 },
+  { id: 'south-harbor', label: null, x1: 0, z1: 92, x2: 10.5, z2: 92, halfW: 3.0, tree: 'asia-coconut-palm.glb', height: 10.8, step: 11.5, offset: 6.8, skipA: 12.0, skipB: 12.0 },
+  { id: 'west', label: 'Bazar & Rempah', x1: -45, z1: 0, x2: -114.5, z2: 0, halfW: 3.4, tree: 'asia-mango-tree.glb', height: 7.8, step: 13.5, offset: 7.8, skipA: 12.0, skipB: 4.5 },
+  { id: 'west-culinary', label: null, x1: -78, z1: 0, x2: -78, z2: -16.5, halfW: 2.8, tree: 'asia-rain-tree.glb', height: 8.2, step: 12.0, offset: 7.0, skipA: 10.0, skipB: 10.0 },
+  { id: 'west-bazaar', label: null, x1: -94, z1: 0, x2: -94, z2: 26.5, halfW: 2.8, tree: 'asia-rain-tree.glb', height: 8.4, step: 12.0, offset: 7.2, skipA: 10.0, skipB: 6.0 },
+  { id: 'west-joglo', label: null, x1: -108, z1: 0, x2: -108, z2: -33.5, halfW: 2.8, tree: 'asia-rain-tree.glb', height: 8.4, step: 12.0, offset: 7.4, skipA: 10.0, skipB: 6.0 },
 ];
 
 export const PATH_SEGMENTS = AVENUE_SPECS.map(a => [a.x1, a.z1, a.x2, a.z2, a.halfW]);
@@ -313,9 +337,10 @@ function samplePathFactor(x, z) {
 
 export function isInsideGrandHall(x, z) {
   for (const hall of GRAND_HALLS) {
+    const { lx, lz } = toHallLocal(hall, x, z);
     if (
-      Math.abs(x - hall.x) <= hall.width * 0.5 - 0.35
-      && Math.abs(z - hall.z) <= hall.depth * 0.5 - 0.35
+      Math.abs(lx) <= hall.width * 0.5 - 0.35
+      && Math.abs(lz) <= hall.depth * 0.5 - 0.35
     ) {
       return hall;
     }
@@ -396,8 +421,9 @@ export function sampleTerrainHeight(x, z) {
 
   // Smoothly level flat plateaus underneath ALL 6 enlarged walk-in houses
   for (const hall of GRAND_HALLS) {
-    const padX = Math.max(0, Math.abs(x - hall.x) - hall.width * 0.58);
-    const padZ = Math.max(0, Math.abs(z - hall.z) - hall.depth * 0.58);
+    const { lx, lz } = toHallLocal(hall, x, z);
+    const padX = Math.max(0, Math.abs(lx) - hall.width * 0.58);
+    const padZ = Math.max(0, Math.abs(lz) - hall.depth * 0.58);
     const distOutside = Math.hypot(padX, padZ);
     const flatBlend = 1 - smoothstep(0, 10.5, distOutside);
     if (flatBlend > 0.001) {
@@ -462,17 +488,18 @@ function resolveZoneName(x, z) {
 export function sampleIslandGround(x, z) {
   // Elevated polished interior floorboards inside all 6 enlarged walk-in houses
   for (const hall of GRAND_HALLS) {
+    const { lx, lz } = toHallLocal(hall, x, z);
     if (
-      Math.abs(x - hall.x) <= hall.width * 0.5 + 0.5
-      && Math.abs(z - hall.z) <= hall.depth * 0.5 + 2.4
+      Math.abs(lx) <= hall.width * 0.5 + 0.5
+      && Math.abs(lz) <= hall.depth * 0.5 + 2.4
     ) {
-      const insideRoom = Math.abs(x - hall.x) <= hall.width * 0.5 && Math.abs(z - hall.z) <= hall.depth * 0.5;
-      const onPorch = Math.abs(x - hall.x) <= hall.doorWidth * 0.78 && z >= hall.z + hall.depth * 0.5 && z <= hall.z + hall.depth * 0.5 + 2.4;
+      const insideRoom = Math.abs(lx) <= hall.width * 0.5 && Math.abs(lz) <= hall.depth * 0.5;
+      const onPorch = Math.abs(lx) <= hall.doorWidth * 0.78 && lz >= hall.depth * 0.5 && lz <= hall.depth * 0.5 + 2.4;
       if (insideRoom) {
         return { walkable: true, height: hall.floorH + 0.14, zone: { id: hall.id, name: `Di Dalam ${hall.name}` } };
       }
       if (onPorch) {
-        const t = 1 - Math.max(0, Math.min(1, (z - (hall.z + hall.depth * 0.5)) / 2.4));
+        const t = 1 - Math.max(0, Math.min(1, (lz - hall.depth * 0.5) / 2.4));
         return { walkable: true, height: hall.floorH + t * 0.14, zone: { id: hall.id, name: `Serambi ${hall.name}` } };
       }
     }
@@ -1690,14 +1717,15 @@ function createHallMaterials(hall, isMain, windowGlowMats, pbr) {
 }
 
 function addHallWallBox(ctx, box) {
-  const { grp, colliders, x, z, floorH, wallH, mats } = ctx;
+  const { grp, colliders, hall, floorH, wallH, mats } = ctx;
   const h = box.h ?? wallH;
   const geo = applyWorldBoxUvs(new THREE.BoxGeometry(box.w, h, box.d), box.w, h, box.d, 2.4);
   const mesh = new THREE.Mesh(geo, box.mat || mats.plasterMat);
   mesh.position.set(box.lx, h * 0.5 + 0.12, box.lz);
   mesh.castShadow = true; mesh.receiveShadow = true;
   (box.target || grp).add(mesh);
-  colliders.addBox(x + box.lx, z + box.lz, box.w * 0.5, box.d * 0.5, 0, floorH + h + 0.5);
+  const wp = fromHallLocal(hall, box.lx, box.lz);
+  colliders.addBox(wp.x, wp.z, box.w * 0.5, box.d * 0.5, -(hall.rotY || 0), floorH + h + 0.5);
 }
 
 function buildHallWallsAndPorch(ctx, cutoutGrp) {
@@ -1799,7 +1827,7 @@ function buildHallWallsAndPorch(ctx, cutoutGrp) {
 }
 
 function buildHallInteriorProps(ctx, isMain, hearthFlames) {
-  const { grp, colliders, x, z, floorH, wallH, hw, hd, mats, propPromises } = ctx;
+  const { grp, colliders, hall, floorH, wallH, hw, hd, mats, propPromises } = ctx;
   const hearth = new THREE.Group();
   hearth.position.set(0, 0.14, -hd + 1.55);
   const chimneyH = wallH + 2.8;
@@ -1809,8 +1837,10 @@ function buildHallInteriorProps(ctx, isMain, hearthFlames) {
   const flame = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.32, 7), new THREE.MeshStandardMaterial({ color: 0xffd26a, emissive: 0xff6e1a, emissiveIntensity: 2.3, roughness: 0.2 }));
   flame.position.set(0, 0.82, 0.68);
   hearth.add(chimney, mantel, firebox, flame); grp.add(hearth);
-  hearthFlames.push({ flame, light: null, x, y: floorH + 1.5, z: z - hd + 3.0, phase: x * 0.1 });
-  colliders.addBox(x, z - hd + 1.55, 2.05, 1.0, 0, floorH + 3.2);
+  const flameWorld = fromHallLocal(hall, 0, -hd + 3.0);
+  hearthFlames.push({ flame, light: null, x: flameWorld.x, y: floorH + 1.5, z: flameWorld.z, phase: hall.x * 0.1 });
+  const hearthCol = fromHallLocal(hall, 0, -hd + 1.55);
+  colliders.addBox(hearthCol.x, hearthCol.z, 2.05, 1.0, -(hall.rotY || 0), floorH + 3.2);
 
   const tableW = isMain ? 4.8 : 3.8; const tableD = isMain ? 2.8 : 2.4;
   const tableTop = new THREE.Mesh(applyWorldBoxUvs(new THREE.BoxGeometry(tableW, 0.24, tableD), tableW, 0.24, tableD, 1.6), mats.timberMat);
@@ -1821,7 +1851,8 @@ function buildHallInteriorProps(ctx, isMain, hearthFlames) {
       leg.position.set(lx, 0.54, 0.2 + lz); grp.add(leg);
     }
   }
-  colliders.addBox(x, z + 0.2, tableW * 0.5, tableD * 0.5, 0, floorH + 1.5);
+  const tableCol = fromHallLocal(hall, 0, 0.2);
+  colliders.addBox(tableCol.x, tableCol.z, tableW * 0.5, tableD * 0.5, -(hall.rotY || 0), floorH + 1.5);
 
   if (isMain) {
     const mapPlate = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.08, 2.0), new THREE.MeshStandardMaterial({ color: 0x1c4a3b, roughness: 0.5 }));
@@ -1962,10 +1993,13 @@ function upgradeHallGlbMaterials(root, windowGlowMats, pbr) {
 }
 
 function addHallCollidersAndLiveProps(ctx, cutoutGrp, isMain, hearthFlames, spinningWheels) {
-  const { grp, colliders, hall, x, z, floorH, wallH, hw, hd, mats, pbr, glowEffects } = ctx;
+  const { grp, colliders, hall, floorH, wallH, hw, hd, mats, pbr, glowEffects } = ctx;
   const { width: W, depth: D, doorWidth } = hall;
   const wallT = 0.6;
-  const addBoxCol = (lx, lz, w, d, h = wallH) => colliders.addBox(x + lx, z + lz, w * 0.5, d * 0.5, 0, floorH + h + 0.5);
+  const addBoxCol = (lx, lz, w, d, h = wallH) => {
+    const wp = fromHallLocal(hall, lx, lz);
+    colliders.addBox(wp.x, wp.z, w * 0.5, d * 0.5, -(hall.rotY || 0), floorH + h + 0.5);
+  };
   addBoxCol(0, -hd + wallT * 0.5, W, wallT);
   addBoxCol(-hw + wallT * 0.5, 0, wallT, D);
   addBoxCol(hw - wallT * 0.5, 0, wallT, D);
@@ -1982,7 +2016,8 @@ function addHallCollidersAndLiveProps(ctx, cutoutGrp, isMain, hearthFlames, spin
   );
   flame.position.set(0, 0.96, -hd + 2.23);
   grp.add(flame);
-  hearthFlames.push({ flame, light: null, x, y: floorH + 1.5, z: z - hd + 3.0, phase: x * 0.1 });
+  const flameWorld = fromHallLocal(hall, 0, -hd + 3.0);
+  hearthFlames.push({ flame, light: null, x: flameWorld.x, y: floorH + 1.5, z: flameWorld.z, phase: hall.x * 0.1 });
 
   if (isMain) {
     const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), mats.trimGoldMat);
@@ -2030,7 +2065,7 @@ function addHallCollidersAndLiveProps(ctx, cutoutGrp, isMain, hearthFlames, spin
 function buildEnterableGrandHall(parent, colliders, hall, { windowGlowMats, roofGroups, hearthFlames, spinningWheels, pbr, glowEffects }) {
   const { x, z, width: W, depth: D, floorH } = hall;
   const isMain = hall.id === 'grand-hall';
-  const grp = new THREE.Group(); grp.name = `Hall_${hall.id}`; grp.position.set(x, floorH, z); parent.add(grp);
+  const grp = new THREE.Group(); grp.name = `Hall_${hall.id}`; grp.position.set(x, floorH, z); grp.rotation.y = hall.rotY || 0; parent.add(grp);
   const cutoutGrp = new THREE.Group(); cutoutGrp.name = `Cutout_${hall.id}`; grp.add(cutoutGrp);
   const ctx = {
     grp, colliders, hall, x, z, floorH, wallH: isMain ? 5.6 : 4.8, hw: W * 0.5, hd: D * 0.5,
@@ -2056,9 +2091,10 @@ function buildEnterableGrandHall(parent, colliders, hall, { windowGlowMats, roof
       prepareCutoutGroup(cutoutGrp);
     });
   roofGroups.push({ hall, roofGrp: cutoutGrp, opacity: 1 });
+  const tblWorld = fromHallLocal(hall, 0, 0.2);
   return {
     id: `interior-${hall.id}`, kind: hall.interactKind || 'toybox', hallId: hall.id,
-    label: hall.interactLabel || `Meja ${hall.name}`, x, z: z + 0.2, y: floorH + 0.16, radius: 4.4,
+    label: hall.interactLabel || `Meja ${hall.name}`, x: tblWorld.x, z: tblWorld.z, y: floorH + 0.16, radius: 4.4,
     group: grp, animMesh: flame, pulse: 0, ready: Promise.allSettled([glbPromise, ...ctx.propPromises]),
   };
 }
@@ -2160,7 +2196,7 @@ const VILLAGE_BANNER_SPOTS = [
   ['banner-red.glb', -48.0, -8.5, Math.PI / 2], ['banner-green.glb', -48.0, 8.5, Math.PI / 2],
 ];
 const VILLAGE_MARKET_PROPS = [
-  ['cart-high.glb', -74, -13, -0.25, 1.9, 1.1, 0.8], ['cart.glb', -82, 24, 0.35, 1.65, 1.0, 0.75],
+  ['cart-high.glb', -70.5, -13, -0.25, 1.9, 1.1, 0.8], ['cart.glb', -82, 24, 0.35, 1.65, 1.0, 0.75],
   ['cart-high.glb', -14, 118, -0.3, 1.9, 1.1, 0.8], ['crate.glb', -78, 25, 0.3, 1.1, 0.6, 0.6],
   ['barrel.glb', -81, 21, 0, 1.05, 0.5, 0.5], ['crate.glb', 14, 118, -0.3, 1.1, 0.6, 0.6],
   ['barrel.glb', 17, 121, 0, 1.05, 0.5, 0.5],
@@ -2173,17 +2209,22 @@ function generateAvenueTreeSlots() {
     [0, 0, 21.0], [-56, -10, 4.8], [-56, 10, 4.6], [-72, 22, 4.8], [-62, 21, 3.8],
     [-94, 34, 11.4], [-108, -40, 10.6], [-103.5, -29.5, 3.0], [-112.5, -29.5, 3.0],
     [0, 52, 5.2], [52, 0, 5.2], [-146, -24, 4.8],
-    [112, -32, 5.2], [38, -110, 5.2], [-126, 36, 5.2],
+    [124, -14, 5.6], [38, -110, 5.2], [-126, 36, 5.2],
     // District secondary buildings (Pagoda, Lighthouse, Pavilions, Cottages, Warehouse)
-    [102, 30, 8.2], [76, 30, 6.8], [82, -34, 7.6],
+    [98, 26, 8.2], [112, -38, 12.2], [76, 30, 6.8], [80, -36, 7.6],
     [38, 110, 6.8], [-34, 100, 9.2], [30, 72, 7.4],
-    [36, -86, 7.2], [22, -120, 7.2], [-74, 52, 7.0],
+    [36, -86, 7.2], [24, -116, 7.2], [-74, 52, 7.0],
+    [-34, 74, 8.5], [-60, -22, 4.2], [18, 114, 4.2],
   ];
+  const insideHallZone = (x, z, padX, padBack, padFront) => GRAND_HALLS.some(hl => {
+    const { lx, lz } = toHallLocal(hl, x, z);
+    return Math.abs(lx) <= hl.width * 0.5 + padX && lz >= -hl.depth * 0.5 - padBack && lz <= hl.depth * 0.5 + padFront;
+  });
   const tryPush = (file, x, z, h, idx) => {
     const y = sampleTerrainHeight(x, z);
     if (y < 1.32) return;
-    if (AVENUE_SPECS.some(o => distToSegment(x, z, o.x1, o.z1, o.x2, o.z2) < o.halfW + 1.8)) return;
-    if (GRAND_HALLS.some(hl => Math.abs(x - hl.x) <= hl.width * 0.5 + 3.2 && Math.abs(z - hl.z) <= hl.depth * 0.5 + 3.6)) return;
+    if (AVENUE_SPECS.some(o => distToSegment(x, z, o.x1, o.z1, o.x2, o.z2) < o.halfW + 2.4)) return;
+    if (insideHallZone(x, z, 3.6, 3.6, 6.8)) return;
     if (fixedClear.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr)) return;
     if (LANTERN_COORDS.some(l => Math.hypot(x - l.x, z - l.z) < 3.4)) return;
     if (slots.some(s => Math.hypot(x - s.x, z - s.z) < 5.0)) return;
@@ -2230,7 +2271,7 @@ function generateAvenueTreeSlots() {
     const y = sampleTerrainHeight(x, z);
     if (y < 1.48) return false;
     if (AVENUE_SPECS.some(o => distToSegment(x, z, o.x1, o.z1, o.x2, o.z2) < o.halfW + 3.4)) return false;
-    if (GRAND_HALLS.some(hl => Math.abs(x - hl.x) <= hl.width * 0.5 + 4.4 && Math.abs(z - hl.z) <= hl.depth * 0.5 + 4.8)) return false;
+    if (insideHallZone(x, z, 4.6, 4.6, 7.6)) return false;
     if (fixedClear.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr + 1.2)) return false;
     if (LANTERN_COORDS.some(l => Math.hypot(x - l.x, z - l.z) < 4.2)) return false;
     if (SEAT_SPOTS.some(s => Math.hypot(x - s.x, z - s.z) < 3.6)) return false;
@@ -2351,6 +2392,14 @@ function buildAvenueCurbs(g, pbr) {
         const pz = cz + nz * (av.halfW + 0.18) * side;
         const hitsOther = AVENUE_SPECS.some(other => other !== av && distToSegment(px, pz, other.x1, other.z1, other.x2, other.z2) < other.halfW + 0.72);
         if (hitsOther) continue;
+        const hitsHall = GRAND_HALLS.some(hl => {
+          const { lx, lz } = toHallLocal(hl, px, pz);
+          return Math.abs(lx) <= hl.width * 0.5 + 1.0 && Math.abs(lz) <= hl.depth * 0.5 + 2.8;
+        });
+        if (hitsHall) continue;
+        const hitsPlateau = (Math.abs(px + 94) <= 7.8 && Math.abs(pz - 34) <= 7.8)
+          || (Math.abs(px + 108) <= 6.0 && Math.abs(pz + 40) <= 6.4);
+        if (hitsPlateau) continue;
         const py = sampleTerrainHeight(px, pz);
         if (py < 1.35) continue;
         const yNext = sampleTerrainHeight(px + ux * 1.4, pz + uz * 1.4);
@@ -2457,14 +2506,14 @@ const VILLAGE_FLORA = [
   // Stepping stones guiding West bazaar corner, East tea garden, Jing'an Temple, Octagonal Pagoda & Lighthouse
   ['pf-stepping-stone.glb', -64, 26, 0.14], ['pf-stepping-stone.glb', -68, 22, 0.14],
   ['pf-stepping-stone.glb', -72, 18.5, 0.14], ['pf-stepping-stone.glb', -75.5, 16, 0.14],
-  ['pf-stepping-stone.glb', 86, 12, 0.14], ['pf-stepping-stone.glb', 90, 17, 0.14],
-  ['pf-stepping-stone.glb', 93.5, 21.5, 0.14],
+  ['pf-stepping-stone.glb', 86, 14.5, 0.14], ['pf-stepping-stone.glb', 89.5, 18, 0.14],
+  ['pf-stepping-stone.glb', 92.5, 20.8, 0.14],
   ['pf-stepping-stone.glb', 97, -14, 0.14], ['pf-stepping-stone.glb', 100.5, -20, 0.14],
-  ['pf-stepping-stone.glb', 104, -26, 0.14], ['pf-stepping-stone.glb', 107.5, -31, 0.14],
+  ['pf-stepping-stone.glb', 103.5, -25.5, 0.14], ['pf-stepping-stone.glb', 105.5, -28.0, 0.14],
   ['pf-stepping-stone.glb', 12, -94, 0.14], ['pf-stepping-stone.glb', 16, -101, 0.14],
   ['pf-stepping-stone.glb', 20, -108, 0.14],
-  ['pf-stepping-stone.glb', 16, 98, 0.14], ['pf-stepping-stone.glb', 22.5, 102, 0.14],
-  ['pf-stepping-stone.glb', 29, 106, 0.14],
+  ['pf-stepping-stone.glb', 12, 106, 0.14], ['pf-stepping-stone.glb', 19, 107.5, 0.14],
+  ['pf-stepping-stone.glb', 26, 108.5, 0.14], ['pf-stepping-stone.glb', 31.5, 109.2, 0.14],
 ];
 
 function buildFountainWaterEffect(g, centerY, pbr) {
@@ -3510,15 +3559,15 @@ function buildDistrictDecoProps(g, colliders, propPromises) {
     ['fence.glb', -62, -116, 0.5, 1.25, 1.7, 0.4], ['fence.glb', 30, -114, -0.35, 1.25, 1.7, 0.4],
     ['banner-green.glb', 22, -96, 0.2, 2.7, 0.4, 0.4], ['banner-red.glb', -32, -88, -0.3, 2.7, 0.4, 0.4],
     // South Harbor Market: twin dockside stalls, cargo stacks, carts & railings
-    ['stall-green.glb', -22, 92, 0.3, 3.75, 1.7, 1.4], ['stall-red.glb', 22, 92, -0.3, 3.75, 1.7, 1.4],
+    ['stall-green.glb', -22, 92, 0.3, 3.75, 1.7, 1.4], ['stall-red.glb', 18, 114, -0.3, 3.75, 1.7, 1.4],
     ['crate.glb', -16, 98, 0.2, 1.1, 0.6, 0.6], ['crate.glb', -14, 96, 0.7, 0.9, 0.5, 0.5],
-    ['barrel.glb', 16, 98, 0, 1.05, 0.45, 0.45], ['barrel.glb', 18, 96, 0, 0.95, 0.45, 0.45],
+    ['barrel.glb', 12, 108, 0, 1.05, 0.45, 0.45], ['barrel.glb', 14, 110, 0, 0.95, 0.45, 0.45],
     ['cart.glb', -28, 78, 0.6, 1.65, 1.0, 0.75], ['cart-high.glb', 28, 78, -0.5, 1.85, 1.0, 0.8],
     ['fence.glb', -22, 128, 0.2, 1.25, 1.7, 0.4], ['fence.glb', 22, 128, -0.2, 1.25, 1.7, 0.4],
     ['hedge.glb', -14, 62, 0, 1.3, 1.8, 0.7], ['hedge.glb', 14, 62, 0, 1.3, 1.8, 0.7],
     ['banner-red.glb', -18, 68, 0, 2.7, 0.4, 0.4], ['banner-green.glb', 18, 68, 0, 2.7, 0.4, 0.4],
     // West Cultural, Bazaar & Observatory Quarter: formal courtyard hedges, spice booths & bluff fence
-    ['stall-red.glb', -64, -22, 0, 3.7, 1.7, 1.4], ['stall-green.glb', -74, 38, Math.PI, 3.7, 1.7, 1.4],
+    ['stall-red.glb', -60, -22, 0, 3.7, 1.7, 1.4], ['stall-green.glb', -74, 38, Math.PI, 3.7, 1.7, 1.4],
     ['hedge.glb', -84, 18, 0, 1.3, 1.8, 0.7], ['hedge.glb', -106, 22, 0, 1.3, 1.8, 0.7],
     ['hedge.glb', -84, 46, 0, 1.3, 1.8, 0.7], ['hedge.glb', -106, 46, 0, 1.3, 1.8, 0.7],
     ['cart.glb', -68, -14, 0.2, 1.65, 1.0, 0.75], ['barrel.glb', -62, -16, 0, 1.0, 0.45, 0.45],
@@ -4048,7 +4097,21 @@ function buildGlbNpc(colliders, spec) {
   const npc = {
     id, kind: customKind, role, label, x, z, y, radius: 3.8, group, marker, ready, patrolling: hasPatrol,
     update: (dt, focusPos) => stepGlbNpcMotion(npc, state, dt, focusPos),
-    cameraPose: () => ({ position: new THREE.Vector3(npc.x + 2.0, npc.y + 2.05, npc.z + 3.0), lookAt: new THREE.Vector3(npc.x, npc.y + 1.35, npc.z) }),
+    cameraPose: () => {
+      const rawFwd = Number(npc.group?.rotation?.y);
+      const fwd = Number.isFinite(rawFwd) ? rawFwd : 0;
+      const fx = Math.sin(fwd);
+      const fz = Math.cos(fwd);
+      const rx = Math.cos(fwd);
+      const rz = -Math.sin(fwd);
+      const camX = npc.x + fx * 3.15 + rx * 0.55;
+      let camZ = npc.z + fz * 3.15 + rz * 0.55;
+      if (id === 'npc-nara' && camZ > -6.1) camZ = -6.1;
+      return {
+        position: new THREE.Vector3(camX, npc.y + 1.48, camZ),
+        lookAt: new THREE.Vector3(npc.x + rx * 0.42, npc.y + 1.12, npc.z + rz * 0.42),
+      };
+    },
   };
   return npc;
 }
@@ -5154,7 +5217,8 @@ function isSnowdriftBlocked(x, z, clearZones) {
   const f = terrainFootSpread(x, z, 2.2);
   if (f.lo < 1.32 || f.spread > 0.42) return true;
   for (const h of GRAND_HALLS) {
-    if (Math.abs(x - h.x) <= h.width * 0.5 + 4.0 && Math.abs(z - h.z) <= h.depth * 0.5 + 4.8) return true;
+    const { lx, lz } = toHallLocal(h, x, z);
+    if (Math.abs(lx) <= h.width * 0.5 + 4.0 && Math.abs(lz) <= h.depth * 0.5 + 4.8) return true;
   }
   for (const [cx, cz, cr] of clearZones) {
     if (Math.hypot(x - cx, z - cz) < cr) return true;
@@ -5211,7 +5275,7 @@ function createSnowdrifts(scene) {
     ['pf-snow-spruce.glb', -126.0, -24.0, 2.2, 8.6],
     // South Harbor winter pines & firewood by spice warehouse
     ['pf-snow-logs.glb', -27.5, 96.5, -0.5, 1.15],
-    ['pf-snow-spruce.glb', 26.0, 104.0, 0.4, 7.8],
+    ['pf-snow-spruce.glb', 26.0, 118.0, 0.4, 7.8],
     ['pf-snow-spruce.glb', -42.0, 112.0, 1.9, 8.0],
   ];
 
@@ -5287,7 +5351,10 @@ function scatterMeadowSlots(paletteCount) {
   let seed = 4219;
   const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   const grassSlots = []; const flowerSlots = [];
-  const nearHallApron = (x, z) => GRAND_HALLS.some(h => Math.abs(x - h.x) <= h.width * 0.5 + 2.8 && Math.abs(z - h.z) <= h.depth * 0.5 + 3.4);
+  const nearHallApron = (x, z) => GRAND_HALLS.some(h => {
+    const { lx, lz } = toHallLocal(h, x, z);
+    return Math.abs(lx) <= h.width * 0.5 + 2.8 && Math.abs(lz) <= h.depth * 0.5 + 3.4;
+  });
   const clearPts = [
     [-34, 74, 8.2],    // Campfire clearing
     [-94, 34, 9.6],    // Gateway of India plinth
@@ -5585,10 +5652,10 @@ export function createFestivalWorld3D({
 
   const npcs = [
     buildGlbNpc(colliders, { x: 0, z: -9.5, glbFile: 'char-nara.glb', label: 'Nara · Pemandu Kota Kanal', id: 'npc-nara', role: 'guide', ry: 0 }),
-    buildGlbNpc(colliders, { x: -64.0, z: 12.0, glbFile: 'char-witness-0.glb', label: 'Saksi 1 · Pedagang Rempah Bazar', id: 'npc-witness-0', role: 'witness', ry: 0.4, patrol: [[-64, 12], [-76, 10], [-74, 28], [-60, 26]] }),
-    buildGlbNpc(colliders, { x: -12.0, z: 76.0, glbFile: 'char-witness-1.glb', label: 'Saksi 2 · Nakhoda Dermaga', id: 'npc-witness-1', role: 'witness', ry: 0.8, patrol: [[-12, 76], [12, 76], [18, 104], [-18, 104]] }),
-    buildGlbNpc(colliders, { x: 58.0, z: -14.0, glbFile: 'char-witness-2.glb', label: 'Saksi 3 · Penjaga Gerbang Timur', id: 'npc-witness-2', role: 'witness', ry: -0.9, patrol: [[58, -14], [66, -24], [74, -8], [56, 12]] }),
-    buildGlbNpc(colliders, { x: -112.0, z: -14.0, glbFile: 'char-witness-3.glb', label: 'Saksi 4 · Kurator Observatorium', id: 'npc-witness-3', role: 'witness', ry: 1.1, patrol: [[-112, -14], [-122, -18], [-118, 12], [-102, -12]] }),
+    buildGlbNpc(colliders, { x: -64.0, z: 12.0, glbFile: 'char-witness-0.glb', label: 'Pedagang Rempah Bazar', id: 'npc-witness-0', role: 'villager', ry: 0.4, patrol: [[-64, 12], [-76, 10], [-74, 28], [-60, 26]] }),
+    buildGlbNpc(colliders, { x: -12.0, z: 76.0, glbFile: 'char-witness-1.glb', label: 'Nakhoda Dermaga', id: 'npc-witness-1', role: 'villager', ry: 0.8, patrol: [[-12, 76], [8, 76], [8, 106], [-18, 104]] }),
+    buildGlbNpc(colliders, { x: 58.0, z: -14.0, glbFile: 'char-witness-2.glb', label: 'Penjaga Gerbang Timur', id: 'npc-witness-2', role: 'villager', ry: -0.9, patrol: [[58, -14], [66, -24], [74, -8], [56, 12]] }),
+    buildGlbNpc(colliders, { x: -112.0, z: -14.0, glbFile: 'char-witness-3.glb', label: 'Kurator Observatorium', id: 'npc-witness-3', role: 'villager', ry: 1.1, patrol: [[-112, -14], [-122, -18], [-118, 12], [-102, -12]] }),
     ...OUTER_NPC_SPECS.map(s => buildGlbNpc(colliders, {
       x: s.x, z: s.z, glbFile: s.file, label: s.label, id: s.id, role: s.kind, ry: s.ry, customKind: s.kind, patrol: s.patrol || null,
     })),

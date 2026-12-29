@@ -361,51 +361,91 @@ export function renderTasksAchievementsModal(store, tab = 'quests', selectedQues
   `;
 }
 
+const SVG_NPC_DIAMOND = `<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M6 1 11 6 6 11 1 6Z" fill="currentColor"/></svg>`;
+const SVG_NPC_BADGE = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 6.5 14 12l-2 5.5L10 12l2-5.5Z"/></svg>`;
+const SVG_NPC_CLOSE = `<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>`;
+
+const NPC_PORTRAIT_URLS = {
+  'npc-nara': '/landing/media/nara-wave.webp',
+};
+
 export function renderStructuredNpcModal(dialog, stepTab = 'tugas') {
   const q = dialog.activeQuest;
   const tab = ['tugas', 'arah', 'cerita'].includes(stepTab) ? stepTab : 'tugas';
+  const portrait = NPC_PORTRAIT_URLS[dialog.npcId] || '';
+  const bodyContent = tab === 'tugas'
+    ? `
+      <p class="mg-g-quote">&ldquo;${escapeHtml(dialog.greeting)}&rdquo;</p>
+      ${q ? `
+        <div class="mg-g-quest">
+          <div class="mg-g-quest-meta">
+            <span>${escapeHtml(q.chapter)} &middot; ${escapeHtml(q.island)}</span>
+            <strong>${q.current}/${q.target}</strong>
+          </div>
+          <strong class="mg-g-quest-title">${escapeHtml(q.title)}</strong>
+          <p class="mg-g-quest-desc">${escapeHtml(q.objective)}</p>
+        </div>
+      ` : `<p class="mg-g-quest-desc">Seluruh tugas utama sudah selesai. Kamu bebas menjelajahi keenam rumah dan melengkapi seluruh pencapaian.</p>`}
+    `
+    : tab === 'arah'
+      ? `
+        <div class="mg-g-subhead">Petunjuk Arah Menuju Target</div>
+        <p class="mg-g-quote">${escapeHtml(q?.where || 'Buka Peta 2D (tombol M) untuk melihat posisi 5 pulau, 6 rumah terbuka, dan 3 katapel.')}</p>
+        ${q ? `<button type="button" class="mg-g-inline-btn" data-mg-track-quest="${escapeHtml(q.id)}">${SVG_NPC_DIAMOND}<span>Tandai Target di Peta &amp; Kompas</span></button>` : ''}
+      `
+      : `
+        <div class="mg-g-subhead">Wawasan Budaya Kawasan</div>
+        <p class="mg-g-quote">${escapeHtml(dialog.lore)}</p>
+      `;
+
   return `
-    <div class="mg-sheet mg-sheet--side mg-sheet--npc" role="dialog" aria-label="Dialog terstruktur bersama ${escapeHtml(dialog.name)}">
-      <div class="mg-sheet-head">
-        <div>
-          <span class="mg-kicker">${escapeHtml(dialog.role)}</span>
-          <h2>${escapeHtml(dialog.name)}</h2>
-        </div>
-        <button type="button" class="mg-close-btn" data-mg-close aria-label="Tutup">&times;</button>
+    <div class="mg-g-dialog" role="dialog" aria-label="Dialog bersama ${escapeHtml(dialog.name)}">
+      <button type="button" class="mg-g-close" data-mg-close aria-label="Tutup dialog">
+        ${SVG_NPC_CLOSE}
+        <kbd>Esc</kbd>
+      </button>
+      <div class="mg-g-choices" role="tablist" aria-label="Topik percakapan NPC">
+        <button type="button" class="mg-g-choice ${tab === 'tugas' ? 'is-active' : ''}" data-mg-npc-tab="tugas" role="tab" aria-selected="${tab === 'tugas' ? 'true' : 'false'}">
+          <i class="mg-g-diamond">${SVG_NPC_DIAMOND}</i>
+          <span>Tugas Aktif</span>
+        </button>
+        <button type="button" class="mg-g-choice ${tab === 'arah' ? 'is-active' : ''}" data-mg-npc-tab="arah" role="tab" aria-selected="${tab === 'arah' ? 'true' : 'false'}">
+          <i class="mg-g-diamond">${SVG_NPC_DIAMOND}</i>
+          <span>Arah &amp; Lokasi</span>
+        </button>
+        <button type="button" class="mg-g-choice ${tab === 'cerita' ? 'is-active' : ''}" data-mg-npc-tab="cerita" role="tab" aria-selected="${tab === 'cerita' ? 'true' : 'false'}">
+          <i class="mg-g-diamond">${SVG_NPC_DIAMOND}</i>
+          <span>Cerita Pulau</span>
+        </button>
+        <span class="mg-g-sep" aria-hidden="true"></span>
+        <button type="button" class="mg-g-choice mg-g-choice--accent" data-mg-npc-action="${escapeHtml(dialog.actionKey)}">
+          <i class="mg-g-diamond">${SVG_NPC_DIAMOND}</i>
+          <span>${escapeHtml(dialog.actionLabel)}</span>
+        </button>
+        <button type="button" class="mg-g-choice mg-g-choice--leave" data-mg-close>
+          <i class="mg-g-diamond">${SVG_NPC_DIAMOND}</i>
+          <span>Pamit</span>
+        </button>
       </div>
-      <div class="mg-guest-box">
-        <strong>Sapaan ${escapeHtml(dialog.name)}</strong>
-        <p>"${escapeHtml(dialog.greeting)}"</p>
-      </div>
-      <div class="mg-mode-bar" role="tablist" aria-label="Topik percakapan NPC">
-        <button type="button" class="mg-mini-tab ${tab === 'tugas' ? 'is-active' : ''}" data-mg-npc-tab="tugas">1. Tugas Aktif</button>
-        <button type="button" class="mg-mini-tab ${tab === 'arah' ? 'is-active' : ''}" data-mg-npc-tab="arah">2. Arah &amp; Lokasi</button>
-        <button type="button" class="mg-mini-tab ${tab === 'cerita' ? 'is-active' : ''}" data-mg-npc-tab="cerita">3. Cerita Pulau</button>
-      </div>
-      ${tab === 'tugas' ? `
-        <div class="mg-npc-panel">
-          ${q ? `
-            <span class="mg-quest-chapter">${escapeHtml(q.chapter)} · ${escapeHtml(q.island)} (${q.current}/${q.target})</span>
-            <strong>${escapeHtml(q.title)}</strong>
-            <p class="mg-copy">${escapeHtml(q.objective)}</p>
-          ` : `<p class="mg-copy">Seluruh tugas utama telah rampung. Kamu bebas menjelajahi 6 rumah walk-in, 3 katapel, dan melengkapi semua prestasi.</p>`}
+      <div class="mg-g-box">
+        <div class="mg-g-head">
+          <span class="mg-g-rule mg-g-rule--left" aria-hidden="true"></span>
+          <i class="mg-g-orn" aria-hidden="true">${SVG_NPC_DIAMOND}</i>
+          <div class="mg-g-avatar">
+            ${portrait
+              ? `<img src="${escapeHtml(portrait)}" alt="${escapeHtml(dialog.name)}" width="44" height="44">`
+              : SVG_NPC_BADGE}
+          </div>
+          <div class="mg-g-speaker">
+            <h2>${escapeHtml(dialog.name)}</h2>
+            <span>${escapeHtml(dialog.role)}</span>
+          </div>
+          <i class="mg-g-orn" aria-hidden="true">${SVG_NPC_DIAMOND}</i>
+          <span class="mg-g-rule mg-g-rule--right" aria-hidden="true"></span>
         </div>
-      ` : tab === 'arah' ? `
-        <div class="mg-npc-panel">
-          <strong>Petunjuk Arah Menuju Target</strong>
-          <p class="mg-copy">${escapeHtml(q?.where || 'Buka Peta 2D (tombol M) untuk melihat posisi 5 pulau, 6 rumah terbuka, dan 3 katapel.')}</p>
-          ${q ? `<button type="button" class="mg-btn mg-btn--ghost" data-mg-track-quest="${escapeHtml(q.id)}">Tandai Target di Peta &amp; Kompas</button>` : ''}
+        <div class="mg-g-body">
+          ${bodyContent}
         </div>
-      ` : `
-        <div class="mg-npc-panel">
-          <strong>Wawasan Budaya Kawasan</strong>
-          <p class="mg-copy">${escapeHtml(dialog.lore)}</p>
-        </div>
-      `}
-      <div class="mg-sheet-foot">
-        <button type="button" class="mg-btn mg-btn--primary" data-mg-npc-action="${escapeHtml(dialog.actionKey)}">${escapeHtml(dialog.actionLabel)}</button>
-        ${dialog.npcId === 'npc-nara' ? `<button type="button" class="mg-btn mg-btn--ghost" data-mg-open-deduction>Kasus Detektif</button>` : ''}
-        <button type="button" class="mg-btn mg-btn--ghost" data-mg-close>Pamit</button>
       </div>
     </div>
   `;

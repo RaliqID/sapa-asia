@@ -468,7 +468,7 @@ function buildWorldOverlaysAndPins(scene) {
   };
 }
 
-function buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySanta = false) {
+function buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySanta = false, holidayAtmosphere = holidaySanta) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'default' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap;
   asiaMap.colorSpace = SRGBColorSpace; asiaMap.flipY = false;
@@ -491,7 +491,7 @@ function buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySa
   scene.add(hemiLight, sunlight, sunlight.target, fillLight);
 
   const surfaceMaterial = new MeshStandardMaterial({ map: asiaMap, roughness: 0.88, metalness: 0.0, side: DoubleSide });
-  if (holidaySanta) applyContinentSnowShader(surfaceMaterial);
+  if (holidayAtmosphere) applyContinentSnowShader(surfaceMaterial);
   const baseMaterial = new MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0.0, side: DoubleSide });
   applyPlinthDetailShader(baseMaterial);
   const surface = new Mesh(terrain.land, surfaceMaterial); surface.castShadow = true; surface.receiveShadow = true;
@@ -501,8 +501,8 @@ function buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySa
   const sampleSurface = createSurfaceSampler(terrain.land.getAttribute('position'), terrain.land.index);
   const ecosystem = createLivingEcosystem({ project, sampleSurface, modelHeight, bounds: terrain.bounds });
   const holidaySanta3D = holidaySanta ? createHolidaySanta3D(bCenterX, bCenterZ, { sampleSurface }) : null;
-  const holidaySnow3D = holidaySanta ? createHolidaySnow3D(terrain.bounds, { sampleSurface, project }) : null;
-  const celestial3D = holidaySanta ? createCelestialSystem3D(bCenterX, bCenterZ) : null;
+  const holidaySnow3D = holidayAtmosphere ? createHolidaySnow3D(terrain.bounds, { sampleSurface, project }) : null;
+  const celestial3D = holidayAtmosphere ? createCelestialSystem3D(bCenterX, bCenterZ) : null;
   scene.add(surface, base, cloudBank.group, expeditionPlane.group, ecosystem.group);
   if (holidaySanta3D) scene.add(holidaySanta3D.group);
   if (holidaySnow3D) scene.add(holidaySnow3D.object);
@@ -1087,13 +1087,14 @@ export async function mountWorld(canvas, options = {}) {
   const mutePlane = Boolean(options?.mutePlane);
   const interactiveOrbit = Boolean(options?.interactiveOrbit);
   const holidaySanta = Boolean(options?.holidaySanta);
+  const holidayAtmosphere = options?.holidayAtmosphere === undefined ? holidaySanta : Boolean(options.holidayAtmosphere);
   const onOrbitChange = typeof options?.onOrbitChange === 'function' ? options.onOrbitChange : null;
   const onZoomFrame = options?.onZoomFrame;
   const loader = new TextureLoader();
   const [shared, asiaMap] = await Promise.all([getSharedAsiaTerrainData(), loader.loadAsync(surfaceUrl.href)]);
   const { elevation, modelHeight } = shared;
   const terrain = shared.buildTerrain();
-  const objs = buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySanta);
+  const objs = buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySanta, holidayAtmosphere);
   const camera = new PerspectiveCamera(37.5, 1, 0.15, 156);
   const sideBySidePanorama = window.matchMedia('(min-width: 801px), (min-width: 641px) and (orientation: landscape)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -49,7 +49,7 @@ const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[
 const countryPhotoPath = /^\/landing\/(media\/countries\/[A-Z]{3}\.webp)$/;
 const audioClipPath = /^\/landing\/(media\/audio\/(?:phrases|dialogue)\/[a-f0-9]{12}\.mp3)$/;
 const audioManifestPath = '/landing/media/audio/manifest.json';
-const minigameAssetPath = /^\/landing\/(media\/minigame\/(?:[a-z0-9-]+\/)*(?:Textures\/)?[a-zA-Z0-9_-]+\.(glb|png|webp|mp3))$/;
+const minigameAssetPath = /^\/landing\/(media\/minigame\/(?:[a-z0-9-]+\/)*(?:Textures\/)?[a-zA-Z0-9_-]+\.(glb|png|webp|mp3|json))$/;
 const routes = new Map([
   ['/landing/', ['world.html', 'text/html; charset=utf-8']],
   ['/landing/world.html', ['world.html', 'text/html; charset=utf-8']],
@@ -127,6 +127,7 @@ const routes = new Map([
   ['/landing/minigames/mg-sfx.mjs', ['minigames/mg-sfx.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-voice.mjs', ['minigames/mg-voice.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-games-data.mjs', ['minigames/mg-games-data.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/minigames/mg-cutscene.mjs', ['minigames/mg-cutscene.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-language.mjs', ['dashboard-language.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/language-assessment.mjs', ['language-assessment.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/language-courses.mjs', ['language-courses.mjs', 'text/javascript; charset=utf-8']],
@@ -348,7 +349,11 @@ async function serveStaticPreviewRoute(pathname, request, response) {
   const mgMime = mgAsset
     ? (mgAsset[2] === 'png'
       ? 'image/png'
-      : (mgAsset[2] === 'webp' ? 'image/webp' : (mgAsset[2] === 'mp3' ? 'audio/mpeg' : 'model/gltf-binary')))
+      : (mgAsset[2] === 'webp'
+        ? 'image/webp'
+        : (mgAsset[2] === 'mp3'
+          ? 'audio/mpeg'
+          : (mgAsset[2] === 'json' ? 'application/json; charset=utf-8' : 'model/gltf-binary'))))
     : '';
   const route = photo
     ? [photo, 'image/webp']

@@ -6,7 +6,9 @@ import {
   OCEAN_BOUNDARY_RADIUS,
   PATH_SEGMENTS,
   WORLD_SPAN,
+  fromHallLocal,
   sampleIslandGround,
+  toHallLocal,
 } from './mg-world-3d.mjs';
 import { CATAPULT_SPOTS } from './mg-world-extras.mjs';
 
@@ -62,7 +64,8 @@ function getTreeClusters() {
       if (Math.hypot(wx, wz) < 25) continue;
       let blocked = false;
       for (const h of GRAND_HALLS) {
-        if (Math.abs(wx - h.x) < h.width * 0.72 && Math.abs(wz - h.z) < h.depth * 0.78) {
+        const { lx, lz } = toHallLocal(h, wx, wz);
+        if (Math.abs(lx) < h.width * 0.72 && Math.abs(lz) < h.depth * 0.78) {
           blocked = true;
           break;
         }
@@ -215,6 +218,7 @@ function drawHouseRoof(ctx, h, box, flags) {
   const { isVisited, isSelected } = flags;
   ctx.save();
   ctx.translate(hx, hy);
+  if (h.rotY) ctx.rotate(-h.rotY);
   ctx.fillStyle = 'rgba(7, 18, 16, 0.42)';
   ctx.fillRect(-rw * 0.5 + 3, -rd * 0.5 + 3.5, rw, rd);
   ctx.fillStyle = '#e7d7b4';
@@ -336,15 +340,19 @@ function drawMapStationsAndHouses(ctx, toPx, scalePx, opts, hitPois) {
     const rw = Math.max(18, scalePx(h.width)); const rd = Math.max(14, scalePx(h.depth));
     const isVisited = visitedHouses.includes(h.id); const isSel = selectedPoiId === h.id;
     const shortName = h.name.replace(' Sapa Asia', '').replace(' Agung', '');
+    const ry = h.rotY || 0;
+    const isSideways = Math.abs(Math.sin(ry)) > 0.7;
+    const visH = isSideways ? rw : rd;
+    const doorTp = fromHallLocal(h, 0, h.depth * 0.78);
     hitPois.push({
-      id: h.id, kind: 'house', x: hx, y: hy, wx: h.x, wz: h.z + h.depth * 0.72,
+      id: h.id, kind: 'house', x: hx, y: hy, wx: doorTp.x, wz: doorTp.z,
       r: Math.max(20, Math.max(rw, rd) * 0.65), label: h.name,
       sub: isVisited ? 'Rumah Walk-In · Sudah Dikunjungi' : 'Rumah Walk-In · Klik untuk Lompat Cepat',
     });
     drawHouseRoof(ctx, h, { hx, hy, rw, rd }, { isVisited, isSelected: isSel });
     ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center';
     const tw = ctx.measureText(shortName).width + 12; const lx = hx - tw * 0.5;
-    const ly = hy - rd * 0.5 - 20;
+    const ly = hy - visH * 0.5 - 20;
     ctx.fillStyle = isSel ? 'rgba(240, 165, 56, 0.96)' : 'rgba(12, 28, 24, 0.86)';
     ctx.beginPath(); ctx.roundRect(lx, ly, tw, 16, 6); ctx.fill();
     ctx.fillStyle = isSel ? '#181006' : (isVisited ? '#9bf5ca' : '#fff4d6');

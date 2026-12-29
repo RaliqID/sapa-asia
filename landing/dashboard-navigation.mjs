@@ -109,7 +109,7 @@ export function createAtlasManager({ dom, state, prefs, motion, getSelectMapCoun
     const mobile = isMobile();
     document.documentElement.dataset.mobile2d = dom.appShell.dataset.mobile2d = mobile ? 'true' : 'false';
     const label = mobile ? 'Atlas 2D' : 'Atlas 3D';
-    if (dom.navAtlasLabel) dom.navAtlasLabel.textContent = label;
+    if (dom.navAtlasLabel) dom.navAtlasLabel.textContent = 'Jelajah Asia';
     if (state.view === 'atlas' && dom.workspaceName) dom.workspaceName.textContent = label;
     if (mobile) { destroyAtlas3D(); onDestroyDesk3D?.(); dom.atlasCanvas.hidden = true; }
   };

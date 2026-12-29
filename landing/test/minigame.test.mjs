@@ -780,3 +780,41 @@ test('Loading & Graphics Cloud Opening: summary helper and WebP backdrop route',
     await srv.close();
   }
 });
+
+test('Story Cutscenes & VoiceStudio manifest: routes, scripts, and state normalization', async () => {
+  const { CUTSCENE_SCRIPTS, FESTIVAL_SEAL_IDS, checkFestivalSealUnlocks, countLitSeals } = await import('../minigames/mg-cutscene.mjs');
+  const { startPreviewServer } = await import('../preview.mjs');
+
+  for (const id of ['prolog', 'seal-center', 'seal-east', 'seal-west', 'seal-north', 'seal-south', 'mid-twist', 'finale']) {
+    assert.ok(CUTSCENE_SCRIPTS[id]?.shots?.length >= 1, `missing cutscene ${id}`);
+  }
+  const st = normalizeMinigameState({
+    litLanterns: ['l1', 'l2', 'l3'],
+    teaCeremonies: ['matcha'],
+    festivalSeals: { center: { lit: true, stars: 1 }, east: { lit: true, stars: 0 }, bog: { lit: true, stars: 9 } },
+    collectedLetters: ['center', 'east', 'invalid'],
+    storyChoices: { prolog: 'curious' },
+    festivalIntroSeen: true,
+  });
+  assert.deepEqual(st.collectedLetters, ['center', 'east']);
+  assert.equal(st.storyChoices.prolog, 'curious');
+  assert.equal(st.festivalIntroSeen, true);
+  assert.equal(countLitSeals(st).litCount, 2);
+  const unlocks = checkFestivalSealUnlocks(st);
+  assert.equal(unlocks.center, true);
+  assert.equal(unlocks.east, true);
+  assert.equal(unlocks.west, false);
+  assert.deepEqual(FESTIVAL_SEAL_IDS, ['center', 'east', 'west', 'north', 'south']);
+
+  const srv = await startPreviewServer({ port: 0, host: '127.0.0.1' });
+  try {
+    const modRes = await fetch(new URL('/landing/minigames/mg-cutscene.mjs', srv.url));
+    assert.equal(modRes.status, 200);
+    const manRes = await fetch(new URL('/landing/media/minigame/voices/cutscene-manifest.json', srv.url));
+    assert.equal(manRes.status, 200);
+    const manJson = await manRes.json();
+    assert.ok(Array.isArray(manJson.clips));
+  } finally {
+    await srv.close();
+  }
+});

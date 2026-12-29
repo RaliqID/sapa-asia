@@ -46,7 +46,7 @@ export const AVATAR_ACCESSORIES = [
   { id: 'sakura-hat', label: 'Topi Kasa Sakura', hint: 'Selesaikan 1 Upacara Teh di Rumah Teh Sakura', unlockCheck: st => (st.teaCeremonies?.length || 0) >= 1 },
   { id: 'gold-lantern', label: 'Lentera Pinggang Emas', hint: 'Nyalakan seluruh 10/10 lentera festival', unlockCheck: st => (st.litLanterns?.length || 0) >= TOTAL_LANTERNS },
   { id: 'kite-glider', label: 'Sayap Glider Layang-Layang', hint: 'Raih kombo minimal 5 Spark di Jalur Utara', unlockCheck: st => (st.sparkBestCombo || 0) >= 5 },
-  { id: 'curator-cape', label: 'Mantel Kurator Sapa Asia', hint: 'Pecahkan minimal 3 kasus detektif', unlockCheck: st => (st.solvedCases?.length || 0) >= 3 },
+  { id: 'curator-cape', label: 'Mantel Kurator Sapa Asia', hint: 'Temukan minimal 8 artefak budaya', unlockCheck: st => (st.foundArtifacts?.length || 0) >= 8 || (st.solvedCases?.length || 0) >= 3 },
 ];
 
 export function getUnlockedAccessories(state) {
@@ -149,6 +149,18 @@ export function createEmptyMinigameState() {
     musicOrder: 'order',
     sfxVolume: 1.0,
     voiceEnabled: true,
+    festivalSeals: {
+      center: { lit: false, stars: 0 },
+      east: { lit: false, stars: 0 },
+      west: { lit: false, stars: 0 },
+      north: { lit: false, stars: 0 },
+      south: { lit: false, stars: 0 },
+    },
+    collectedLetters: [],
+    storyChoices: {},
+    festivalIntroSeen: false,
+    festivalMidTwistSeen: false,
+    festivalFinaleSeen: false,
     graphics: createDefaultGraphicsSettings(),
     totalXp: 0,
     sessionsPlayed: 0,
@@ -234,6 +246,27 @@ function normalizeScoresAndMedia(raw, base) {
   if (['order', 'shuffle', 'repeat'].includes(raw.musicOrder)) base.musicOrder = raw.musicOrder;
   const sv = Number(raw.sfxVolume);
   if (Number.isFinite(sv)) base.sfxVolume = Math.max(0, Math.min(1, sv));
+  if (raw.festivalSeals && typeof raw.festivalSeals === 'object') {
+    for (const id of Object.keys(base.festivalSeals)) {
+      const entry = raw.festivalSeals[id];
+      if (!entry || typeof entry !== 'object') continue;
+      base.festivalSeals[id] = {
+        lit: Boolean(entry.lit),
+        stars: Math.max(0, Math.min(1, Math.round(Number(entry.stars) || 0))),
+      };
+    }
+  }
+  base.collectedLetters = uniqueStringList(raw.collectedLetters, 8).filter(id => Object.hasOwn(base.festivalSeals, id));
+  if (raw.storyChoices && typeof raw.storyChoices === 'object') {
+    const cleanChoices = {};
+    for (const [k, v] of Object.entries(raw.storyChoices).slice(0, 12)) {
+      if (/^[a-z0-9_-]{1,32}$/i.test(k) && typeof v === 'string' && v.trim()) cleanChoices[k] = v.trim().slice(0, 32);
+    }
+    base.storyChoices = cleanChoices;
+  }
+  if (typeof raw.festivalIntroSeen === 'boolean') base.festivalIntroSeen = raw.festivalIntroSeen;
+  if (typeof raw.festivalMidTwistSeen === 'boolean') base.festivalMidTwistSeen = raw.festivalMidTwistSeen;
+  if (typeof raw.festivalFinaleSeen === 'boolean') base.festivalFinaleSeen = raw.festivalFinaleSeen;
 }
 
 function normalizeGraphicsPrefs(raw, base) {

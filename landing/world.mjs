@@ -807,7 +807,7 @@ async function mountStoryWorldScene({ story, stage, canvas, poster, status, inte
   try {
     const { mountWorld } = await import('./world-scene.mjs');
     if (signal.aborted || state.fallback) return;
-    const mounted = await mountWorld(canvas, { onZoomFrame: interaction.syncAtlasOverlays });
+    const mounted = await mountWorld(canvas, { onZoomFrame: interaction.syncAtlasOverlays, holidaySanta: true, holidayAtmosphere: false });
     if (signal.aborted || state.fallback) { mounted.destroy(); return; }
     state.scene = mounted;
     schedule();

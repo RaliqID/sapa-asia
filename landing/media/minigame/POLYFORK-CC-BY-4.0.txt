@@ -39,3 +39,5 @@ Included assets (landing/media/minigame/props/):
 - pf-snow-spruce.glb         <- Snow-Laden Spruce by Polyfork (https://polyfork.dev/asset/snow-laden-spruce-36716e), CC BY 4.0
 - pf-snow-logs.glb           <- Snow-Capped Log Pile by Polyfork (https://polyfork.dev/asset/snow-capped-log-pile-8719e7), CC BY 4.0
 - pf-snow-fort.glb           <- Kids' Snow Fort by Polyfork (https://polyfork.dev/asset/kids-snow-fort-c31153), CC BY 4.0
+- pf-santa-sleigh-seated.glb <- Composed in Blender from Santa (https://polyfork.dev/asset/santa-base, reposed seated gripping reins) and Santa's Sleigh (https://polyfork.dev/asset/santa-s-sleigh-f1a047) by Polyfork, CC BY 4.0
+- pf-reindeer-run.glb        <- Reindeer (Run clip only) by Polyfork (https://polyfork.dev/asset/reindeer-base), CC BY 4.0
