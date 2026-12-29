@@ -33,7 +33,6 @@ export { clearExpeditionNotes };
 export function createExpeditionArchive({
   container,
   getUser,
-  getPrefs,
   getCatalog,
   getSelectedCountryId,
   getVisitedIds,

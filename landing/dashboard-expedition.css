@@ -9,7 +9,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #9e6f49;
+  background: #2c1f16;
 }
 .dash-view--expedition[hidden] {
   display: none;
@@ -149,17 +149,22 @@
   border-color: #ebad57;
 }
 
-/* --- BOTTOM QUICK DOCK (Desktop Overview) --- */
+/* --- BOTTOM QUICK DOCK (Unified Editorial Brass Ledge) --- */
 .me-bottom-dock {
   position: absolute;
   left: 50%;
   bottom: 18px;
   transform: translateX(-50%);
   z-index: 15;
-  width: min(1040px, calc(100% - 32px));
+  width: min(1020px, calc(100% - 32px));
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: 0;
+  border-radius: 14px;
+  border: 1px solid rgb(235 173 87 / .34);
+  background: rgb(16 34 27 / .94);
+  box-shadow: 0 18px 40px rgb(0 0 0 / .42);
+  overflow: hidden;
   transition: opacity .24s ease, transform .24s ease;
 }
 .me-studio[data-open="true"] .me-bottom-dock {
@@ -173,20 +178,36 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 12px 15px;
-  border-radius: 12px;
-  border: 1px solid rgb(255 255 255 / .18);
-  background: rgb(19 42 34 / .93);
+  padding: 13px 18px;
+  border: 0;
+  border-right: 1px solid rgb(235 173 87 / .18);
+  border-radius: 0;
+  background: transparent;
   color: #ffffff;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 12px 28px rgb(0 0 0 / .26);
-  transition: transform .16s ease, border-color .16s ease, background .16s ease;
+  position: relative;
+  transition: background .16s ease;
+}
+.me-dock-card:last-child {
+  border-right: 0;
+}
+.me-dock-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: transparent;
+  transition: background .16s ease;
 }
 .me-dock-card:hover {
-  transform: translateY(-2px);
-  border-color: #ebad57;
-  background: #1a3b2f;
+  background: rgb(255 255 255 / .06);
+}
+.me-dock-card:hover::before,
+.me-dock-card.is-exclusive::before {
+  background: #ebad57;
 }
 .me-dock-kicker {
   font-size: 10.5px;
@@ -244,24 +265,30 @@
 }
 .me-drawer-tabs {
   display: inline-flex;
-  gap: 4px;
-  padding: 3px;
-  border-radius: 9px;
-  background: #e5d8ba;
+  gap: 2px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .me-tab-btn {
-  padding: 6px 12px;
+  padding: 7px 11px;
   border: 0;
-  border-radius: 7px;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   background: transparent;
   color: #2d4c42;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
+  transition: color .15s ease, border-color .15s ease;
+}
+.me-tab-btn:hover {
+  color: #122922;
 }
 .me-tab-btn.is-active {
-  background: #172e27;
-  color: #ffffff;
+  background: transparent;
+  border-bottom-color: #824b0e;
+  color: #122922;
 }
 .me-drawer-close {
   width: 32px;
@@ -360,17 +387,19 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
+  border-top: 1px solid #dfd2b5;
 }
 .me-phrase-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 11px 13px;
-  border-radius: 10px;
-  border: 1px solid #dfd2b5;
-  background: #ffffff;
+  padding: 12px 4px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #dfd2b5;
+  background: transparent;
 }
 .me-phrase-copy {
   display: flex;
@@ -435,17 +464,19 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 0;
+  border-top: 1px solid #dfd2b5;
 }
 .me-note-item {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 12px;
-  border-radius: 9px;
-  border: 1px solid #dfd2b5;
-  background: #ffffff;
+  padding: 11px 4px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #dfd2b5;
+  background: transparent;
 }
 .me-note-item p {
   margin: 0;
@@ -477,20 +508,26 @@
   color: #567066;
 }
 
-/* --- MAP TRACE & REGIONS --- */
+/* --- MAP TRACE & REGIONS (Open Editorial Ledger) --- */
 .me-kpi-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 0;
+  border-top: 1px solid #d5c5a2;
+  border-bottom: 1px solid #d5c5a2;
 }
 .me-kpi-strip > div {
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid #dfd2b5;
-  background: #ffffff;
+  padding: 12px 14px 12px 2px;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+.me-kpi-strip > div + div {
+  padding-left: 16px;
+  border-left: 1px solid #d5c5a2;
 }
 .me-kpi-strip small {
   font-size: 11.5px;
@@ -498,19 +535,21 @@
 }
 .me-kpi-strip strong {
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 400;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
   color: #122922;
 }
 
 .me-region-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  padding: 13px 14px;
-  border-radius: 10px;
-  border: 1px solid #dfd2b5;
-  background: #ffffff;
+  gap: 10px;
+  padding: 4px 0 8px;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
 }
 .me-region-meta {
   display: flex;
@@ -761,22 +800,22 @@ html[data-theme="dark"] .me-drawer-head {
   border-bottom-color: #2f4f42;
 }
 html[data-theme="dark"] .me-drawer-tabs {
-  background: #0e1c16;
+  background: transparent;
 }
 html[data-theme="dark"] .me-tab-btn {
-  color: #bfd3ca;
+  color: #cfe2d9;
+}
+html[data-theme="dark"] .me-tab-btn:hover {
+  color: #ffffff;
 }
 html[data-theme="dark"] .me-tab-btn.is-active {
-  background: #ebad57;
-  color: #12261f;
+  background: transparent;
+  border-bottom-color: #f3c67c;
+  color: #f8f3e8;
 }
 html[data-theme="dark"] .me-drawer-close,
 html[data-theme="dark"] .me-filter-chip,
-html[data-theme="dark"] .me-phrase-item,
 html[data-theme="dark"] .me-note-input,
-html[data-theme="dark"] .me-note-item,
-html[data-theme="dark"] .me-kpi-strip > div,
-html[data-theme="dark"] .me-region-list,
 html[data-theme="dark"] .me-country-chip,
 html[data-theme="dark"] .me-passport-id,
 html[data-theme="dark"] .me-stamp-slot,
@@ -1175,10 +1214,9 @@ html[data-theme="dark"] .me-guide-btn:hover {
   color: #ffffff;
 }
 
-/* R6: Markas Kolektor 3D (Kartu Pos Rahasia & Ekspor Poster) */
+/* R6 + B1: Markas Kolektor 3D (Editorial Hairline Postcards & Ekspor Poster) */
 .me-dock-card.is-exclusive {
-  border-color: rgb(235 173 87 / 0.55);
-  background: rgb(24 46 37 / 0.96);
+  background: rgb(235 173 87 / 0.08);
 }
 .me-drawer-tabs {
   flex-wrap: nowrap;
@@ -1194,26 +1232,30 @@ html[data-theme="dark"] .me-guide-btn:hover {
 .me-postcard-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
+  gap: 0;
+  margin-top: 4px;
+  border-top: 1px solid #d5c5a2;
 }
 .me-postcard-card {
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid #d5c5a2;
-  background: #ffffff;
+  padding: 14px 4px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #d5c5a2;
+  background: transparent;
   color: #122922;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 .me-postcard-card.is-ready {
-  border-color: #c8912e;
-  background: #fffaf0;
+  padding-left: 12px;
+  border-left: 2px solid #b57b1b;
+  background: rgb(235 173 87 / 0.09);
 }
 .me-postcard-card.is-opened {
-  border-color: #2f755b;
-  background: #f1f8f4;
+  padding-left: 12px;
+  border-left: 2px solid #266b51;
+  background: rgb(31 107 81 / 0.07);
 }
 .me-postcard-card.is-locked {
   opacity: 0.78;
@@ -1291,18 +1333,45 @@ html[data-theme="dark"] .me-guide-btn:hover {
   justify-content: center;
 }
 
+html[data-theme="dark"] .me-postcard-list,
+html[data-theme="dark"] .me-phrase-list,
+html[data-theme="dark"] .me-note-list {
+  border-top-color: #2c4a3e;
+}
+html[data-theme="dark"] .me-kpi-strip {
+  border-top-color: #2c4a3e;
+  border-bottom-color: #2c4a3e;
+}
+html[data-theme="dark"] .me-kpi-strip > div {
+  background: transparent;
+  border: 0;
+}
+html[data-theme="dark"] .me-kpi-strip > div + div {
+  border-left: 1px solid #2c4a3e;
+}
+html[data-theme="dark"] .me-phrase-item,
+html[data-theme="dark"] .me-note-item {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #2c4a3e;
+}
+html[data-theme="dark"] .me-region-list {
+  background: transparent;
+  border: 0;
+}
 html[data-theme="dark"] .me-postcard-card {
-  background: #142821;
-  border-color: #2f4f42;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #2c4a3e;
   color: #f4eee1;
 }
 html[data-theme="dark"] .me-postcard-card.is-ready {
-  background: #232818;
-  border-color: #b78a35;
+  background: rgb(235 173 87 / 0.11);
+  border-left: 2px solid #f0bc63;
 }
 html[data-theme="dark"] .me-postcard-card.is-opened {
-  background: #133025;
-  border-color: #3e9373;
+  background: rgb(62 147 115 / 0.12);
+  border-left: 2px solid #59be99;
 }
 html[data-theme="dark"] .me-postcard-edition {
   color: #f3c67c;

@@ -2,6 +2,9 @@ import { expeditionCountries, expeditionCountriesById } from './expedition-data.
 import { getCurrentUser, loadUserExpedition, logout, saveUserExpedition } from './auth.mjs';
 import { createDynamicDeskTextures } from './desk-textures.mjs';
 import { createCollectorDeskProps } from './expedition-collector.mjs';
+import {
+  applyWalnutDeskPbr, buildExplorerStudioEnvironment, mountPolyhavenDeskProps,
+} from './expedition-pbr-props.mjs';
 
 const activityNames = ['journal', 'mission', 'passport'];
 const activityModels = new Map([
@@ -50,7 +53,9 @@ function disposeScene(scene) {
     object.shadow?.dispose();
   });
   for (const material of materials) {
-    if (material.map) textures.add(material.map);
+    for (const mapKey of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) {
+      if (material[mapKey]) textures.add(material[mapKey]);
+    }
     material.dispose();
   }
   for (const geometry of geometries) geometry.dispose();
@@ -59,8 +64,8 @@ function disposeScene(scene) {
 
 function lightStage({ Color, DirectionalLight, FogExp2, HemisphereLight, PointLight }, scene, cinema = false) {
   const cfg = cinema
-    ? { bg: '#1e1610', hemi: ['#ffe7c2', '#3a2c22', 1.35], sunColor: '#ffebd0', sunIntensity: 2.15, sunPos: [-5.4, 9.2, -2.6], shadowSpan: 8.5, rimColor: '#8cd6be', rimIntensity: 0.52, rimPos: [6.5, 4.5, 7.5] }
-    : { bg: '#9e6f49', hemi: ['#fff2da', '#8e6f4d', 2.25], sunColor: '#fff1d4', sunIntensity: 3.0, sunPos: [-5.7, 8.8, -3.2], shadowSpan: 8, rimColor: '#e6f4ec', rimIntensity: 0.45, rimPos: [6, 5, 7] };
+    ? { bg: '#1b140e', hemi: ['#ffe5bf', '#35261c', 1.1], sunColor: '#ffebd0', sunIntensity: 2.35, sunPos: [-5.4, 9.2, -2.6], shadowSpan: 8.5, rimColor: '#98dcc6', rimIntensity: 0.62, rimPos: [6.5, 4.5, 7.5] }
+    : { bg: '#2c1f16', hemi: ['#fff0d6', '#563c28', 1.45], sunColor: '#fff0d2', sunIntensity: 2.85, sunPos: [-5.7, 9.2, -3.2], shadowSpan: 8.8, rimColor: '#ccebe0', rimIntensity: 0.65, rimPos: [6.2, 5.2, 7.2] };
 
   scene.background = new Color(cfg.bg);
   if (cinema) scene.fog = new FogExp2(cfg.bg, 0.032);
@@ -69,11 +74,11 @@ function lightStage({ Color, DirectionalLight, FogExp2, HemisphereLight, PointLi
   const sun = new DirectionalLight(cfg.sunColor, cfg.sunIntensity);
   sun.position.set(...cfg.sunPos);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.camera.left = sun.shadow.camera.bottom = -cfg.shadowSpan;
   sun.shadow.camera.right = sun.shadow.camera.top = cfg.shadowSpan;
   sun.shadow.normalBias = 0.018;
-  sun.shadow.bias = -0.00013;
+  sun.shadow.bias = -0.00012;
   scene.add(sun);
 
   const rim = new DirectionalLight(cfg.rimColor, cfg.rimIntensity);
@@ -268,6 +273,7 @@ function stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec) {
     lampLight.position.z += ((anim.currentLook.z + 1.2) - lampLight.position.z) * smooth;
     if (!reducedMotion) lampLight.intensity = 21 + Math.sin(nowSec * 1.4) * 1.2;
   }
+  props.pbrProps?.update?.(nowSec, reducedMotion);
   return { needsMore, shadowDirty };
 }
 
@@ -355,7 +361,13 @@ function stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, pro
     projectDeskHotspots(host, cinema, camera, activities, anim, projected, hotspotCache, viewSize);
     anim.hotspotsDirty = false;
   }
-  renderer.render(scene, camera);
+  const activeMotion = prevCamMoved || cameraActive || propsActive || shadowDirty;
+  const dueAmbient = !reducedMotion && (nowSec - anim.lastAmbientSec >= 0.042);
+  if (activeMotion || dueAmbient || anim.firstRenderPending) {
+    anim.lastAmbientSec = nowSec;
+    anim.firstRenderPending = false;
+    renderer.render(scene, camera);
+  }
   return cameraActive || propsActive || !reducedMotion;
 }
 
@@ -374,12 +386,32 @@ export async function createExpeditionView(host, canvas, options = {}) {
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
   const scene = new Scene();
+  const studioEnv = buildExplorerStudioEnvironment(three, renderer);
+  scene.environment = studioEnv.texture;
+  scene.environmentIntensity = cinema ? 0.78 : 0.68;
+  let walnutPbr = null;
+  let pbrProps = null;
   try {
     const model = await loadDeskModel(renderer);
     const props = setupDeskModelAndProps(three, scene, model, cinema);
     const camera = new PerspectiveCamera(cinema ? 32 : 34, 16 / 9, 0.1, 75);
+    let refreshRaf = 0;
+    const triggerDeskRefresh = () => {
+      if (refreshRaf) return;
+      refreshRaf = requestAnimationFrame(() => {
+        refreshRaf = 0;
+        renderer.shadowMap.needsUpdate = true;
+        perf.shadowUpdates++;
+        if (viewSize.w > 0 && viewSize.h > 0) renderer.render(scene, camera);
+      });
+    };
     const viewSize = { w: 0, h: 0, dpr: 0 };
     const perf = { shadowUpdates: 1 };
+    walnutPbr = applyWalnutDeskPbr(three, model, renderer, { cinema, onReady: triggerDeskRefresh });
+    pbrProps = mountPolyhavenDeskProps({
+      three, scene, model, interactiveMeshes: props.interactiveMeshes, cinema, onUpdated: triggerDeskRefresh,
+    });
+    props.pbrProps = pbrProps;
     const hotspotCache = new Map();
     for (const name of activityNames) {
       const el = host.querySelector(`[data-hotspot="${name}"]`);
@@ -405,7 +437,7 @@ export async function createExpeditionView(host, canvas, options = {}) {
       currentPos, currentLook, targetPos: currentPos.clone(), targetLook: currentLook.clone(),
       missionProgress: 0, targetMission: 0, activeModel: 'journal', overviewMode: false,
       hoveredTarget: null, aimX: 0, aimY: 0, targetZoom: 1, stampAnim: -1, rippleTime: -1,
-      hotspotsDirty: true,
+      hotspotsDirty: true, lastAmbientSec: 0, firstRenderPending: true,
     };
     const projected = new Vector3(), raycaster = new Raycaster(), pointer = new Vector2();
 
@@ -413,7 +445,7 @@ export async function createExpeditionView(host, canvas, options = {}) {
       resize() {
         const w = canvas.clientWidth, h = canvas.clientHeight;
         if (w < 1 || h < 1) return;
-        const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        const dpr = Math.min(cinema ? 1.75 : 1.5, window.devicePixelRatio || 1);
         if (w === viewSize.w && h === viewSize.h && dpr === viewSize.dpr) return;
         viewSize.w = w;
         viewSize.h = h;
@@ -423,8 +455,9 @@ export async function createExpeditionView(host, canvas, options = {}) {
         renderer.setPixelRatio(dpr);
         renderer.setSize(w, h, false);
         anim.hotspotsDirty = true;
+        anim.firstRenderPending = true;
       },
-      setTargets({ activity, missionStep, overview, hover, pointerAim, customCamera }) {
+      setTargets({ activity, missionStep, overview, hover, pointerAim, customCamera, immediate = false }) {
         const prevOverview = anim.overviewMode;
         const prevActive = anim.activeModel;
         anim.activeModel = activityModels.get(activity) ?? activity ?? 'journal';
@@ -437,6 +470,13 @@ export async function createExpeditionView(host, canvas, options = {}) {
         anim.targetZoom = customCamera?.zoom ?? 1;
         anim.targetPos.set(preset.pos[0] + anim.aimX * (cinema ? 0.56 : 0.42), preset.pos[1] - anim.aimY * (cinema ? 0.28 : 0.22), preset.pos[2] + anim.aimY * 0.3);
         anim.targetLook.set(preset.look[0] + anim.aimX * 0.14, preset.look[1], preset.look[2] + anim.aimY * 0.08);
+        if (immediate) {
+          anim.currentPos.copy(anim.targetPos);
+          anim.currentLook.copy(anim.targetLook);
+          camera.position.copy(anim.currentPos);
+          camera.lookAt(anim.currentLook);
+          anim.hotspotsDirty = true;
+        }
       },
       triggerStamp() { anim.stampAnim = 0; renderer.shadowMap.needsUpdate = true; perf.shadowUpdates++; },
       setCountryTheme(theme, { render = false } = {}) {
@@ -462,9 +502,20 @@ export async function createExpeditionView(host, canvas, options = {}) {
       },
       step: (dt, reducedMotion, nowSec) => stepDeskFrame({ host, cinema, scene, renderer, camera, props, anim, projected, hotspotCache, viewSize, perf }, dt, reducedMotion, nowSec),
       get stats() { return { ...renderer.info.render, shadowUpdates: perf.shadowUpdates }; },
-      dispose() { dynamicTextures.dispose(); disposeScene(scene); renderer.dispose(); },
+      dispose() {
+        if (refreshRaf) { cancelAnimationFrame(refreshRaf); refreshRaf = 0; }
+        pbrProps?.dispose?.();
+        walnutPbr?.dispose?.();
+        dynamicTextures.dispose();
+        studioEnv.dispose();
+        disposeScene(scene);
+        renderer.dispose();
+      },
     };
   } catch (error) {
+    pbrProps?.dispose?.();
+    walnutPbr?.dispose?.();
+    studioEnv.dispose();
     disposeScene(scene);
     renderer.dispose();
     throw error;
