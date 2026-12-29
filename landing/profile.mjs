@@ -3,10 +3,15 @@ import { countrySlug } from './profile/slug.mjs';
 import { createCountryIndex } from './world-country-geometry.mjs';
 import { buildCountryBasics } from './country-basics.mjs';
 
+const { COUNTRY_NAME_EN, REGION_EN } = await import('./i18n-dict.mjs')
+  .catch(() => ({ COUNTRY_NAME_EN: {}, REGION_EN: {} }));
+
 const catalogueUrl = new URL('../assets/geo/country-catalog.json', import.meta.url);
 const geometryUrl = new URL('../assets/geo/asia-admin0.geojson', import.meta.url);
 const editorialUrl = new URL('../assets/profiles/', import.meta.url);
+const editorialEnUrl = new URL('../assets/profiles-en/', import.meta.url);
 const dossierDirUrl = new URL('../assets/dossiers/', import.meta.url);
+const dossierEnDirUrl = new URL('../assets/dossiers-en/', import.meta.url);
 const readJson = async url => JSON.parse(await readFile(url, 'utf8'));
 const readDossierIds = async () => {
   try {
@@ -22,8 +27,26 @@ const countriesBySlug = new Map(countries.map(country => [countrySlug(country.na
 const countriesById = new Map(countries.map(country => [country.id, country]));
 const geometryById = new Map(geography.features.map(feature => [feature.properties.id, feature.geometry]));
 const countryIndex = createCountryIndex(geography);
-const chapterNames = { tempat: 'Tempat', budaya: 'Budaya', frasa: 'Frasa' };
-const chapterIds = Object.keys(chapterNames);
+const chapterNamesByLocale = {
+  id: { tempat: 'Tempat', budaya: 'Budaya', frasa: 'Frasa', etika: 'Etika lokal' },
+  en: { tempat: 'Places', budaya: 'Culture', frasa: 'Phrases', etika: 'Local etiquette' },
+};
+const chapterNames = chapterNamesByLocale.id;
+const chapterIds = ['tempat', 'budaya', 'frasa'];
+const COUNTRY_TIMEZONES = Object.freeze({
+  AFG: 'Asia/Kabul', ARE: 'Asia/Dubai', ARM: 'Asia/Yerevan', AZE: 'Asia/Baku',
+  BGD: 'Asia/Dhaka', BHR: 'Asia/Bahrain', BRN: 'Asia/Brunei', BTN: 'Asia/Thimphu',
+  CHN: 'Asia/Shanghai', CYP: 'Asia/Nicosia', GEO: 'Asia/Tbilisi', IDN: 'Asia/Jakarta',
+  IND: 'Asia/Kolkata', IRN: 'Asia/Tehran', IRQ: 'Asia/Baghdad', ISR: 'Asia/Jerusalem',
+  JOR: 'Asia/Amman', JPN: 'Asia/Tokyo', KAZ: 'Asia/Almaty', KGZ: 'Asia/Bishkek',
+  KHM: 'Asia/Phnom_Penh', KOR: 'Asia/Seoul', KWT: 'Asia/Kuwait', LAO: 'Asia/Vientiane',
+  LBN: 'Asia/Beirut', LKA: 'Asia/Colombo', MDV: 'Indian/Maldives', MMR: 'Asia/Yangon',
+  MNG: 'Asia/Ulaanbaatar', MYS: 'Asia/Kuala_Lumpur', NPL: 'Asia/Kathmandu', OMN: 'Asia/Muscat',
+  PAK: 'Asia/Karachi', PHL: 'Asia/Manila', PRK: 'Asia/Pyongyang', PSE: 'Asia/Hebron',
+  QAT: 'Asia/Qatar', SAU: 'Asia/Riyadh', SGP: 'Asia/Singapore', SYR: 'Asia/Damascus',
+  THA: 'Asia/Bangkok', TJK: 'Asia/Dushanbe', TKM: 'Asia/Ashgabat', TLS: 'Asia/Dili',
+  TUR: 'Europe/Istanbul', UZB: 'Asia/Tashkent', VNM: 'Asia/Ho_Chi_Minh', YEM: 'Asia/Aden',
+});
 const escapeMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 const japan = {
@@ -123,7 +146,15 @@ function isPhoto(photo, id) {
     && [photo.width, photo.height].every(value => Number.isSafeInteger(value) && value > 0);
 }
 
-async function readEditorial(id) {
+async function readEditorial(id, locale = 'id') {
+  if (locale === 'en') {
+    try {
+      const enData = await readJson(new URL(id + '.json', editorialEnUrl));
+      if (enData?.id === id) return enData;
+    } catch (error) {
+      if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
+    }
+  }
   try {
     const data = await readJson(new URL(id + '.json', editorialUrl));
     return data?.id === id ? data : null;
@@ -133,9 +164,9 @@ async function readEditorial(id) {
   }
 }
 
-async function countryEditorial(country) {
+async function countryEditorial(country, locale = 'id') {
   const { id } = country;
-  const record = await readEditorial(id);
+  const record = await readEditorial(id, locale);
   const fallback = id === 'JPN' ? japan : {};
   const summary = hasText(record?.summary) ? record.summary : fallback.summary ?? '';
   const sourcedFacts = (Array.isArray(record?.facts) ? record.facts : []).filter(fact =>
@@ -175,10 +206,10 @@ export async function renderProfileIndex() {
   return { total: countries.length, completeCount: complete.length, completeIds: complete };
 }
 
-export async function renderCountryCard(id) {
+export async function renderCountryCard(id, { locale = 'id' } = {}) {
   const country = countriesById.get(id);
   if (!country) return undefined;
-  const editorial = await countryEditorial(country);
+  const editorial = await countryEditorial(country, locale);
   return {
     id,
     summary: editorial.summary,
@@ -188,15 +219,43 @@ export async function renderCountryCard(id) {
   };
 }
 
-export async function renderCountryBasics(id) {
+export async function renderCountryBasics(id, { locale = 'id' } = {}) {
   const country = countriesById.get(id);
   if (!country) return undefined;
-  return buildCountryBasics(country, await countryEditorial(country), catalogue.classification);
+  const localized = locale === 'en'
+    ? { ...country, displayName: COUNTRY_NAME_EN[country.name] || country.name, displayRegion: REGION_EN[country.region] || country.region }
+    : country;
+  return buildCountryBasics(localized, await countryEditorial(country, locale), catalogue.classification, locale);
 }
 
-function countryMap(country, point) {
+function simplifyRing(ring, xy) {
+  if (!ring.length) return '';
+  const projected = ring.map(xy);
+  const kept = [projected[0]];
+  let lastX = projected[0][0];
+  let lastY = projected[0][1];
+  const minDistSq = 0.92 * 0.92;
+  const fmt = p => `${Math.round(p[0] * 10) / 10},${Math.round(p[1] * 10) / 10}`;
+  for (let i = 1; i < projected.length - 1; i++) {
+    const [px, py] = projected[i];
+    const dx = px - lastX;
+    const dy = py - lastY;
+    if (dx * dx + dy * dy >= minDistSq) {
+      kept.push([px, py]);
+      lastX = px;
+      lastY = py;
+    }
+  }
+  if (projected.length > 1) kept.push(projected[projected.length - 1]);
+  if (kept.length < 4 && projected.length >= 4) return `M${projected.map(fmt).join('L')}Z`;
+  if (kept.length < 3) return '';
+  return `M${kept.map(fmt).join('L')}Z`;
+}
+
+function countryMap(country, point, locale = 'id') {
+  const isEn = locale === 'en';
   const geometry = geometryById.get(country.id);
-  if (!geometry) return '<p>Peta belum tersedia.</p>';
+  if (!geometry) return `<p>${isEn ? 'Map not yet available.' : 'Peta belum tersedia.'}</p>`;
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
   const points = polygons.flat(2);
   const xs = points.map(([longitude]) => longitude);
@@ -211,45 +270,75 @@ function countryMap(country, point) {
   const xy = ([longitude, latitude]) => [
     220 + (longitude - (west + east) / 2) * longitudeScale * scale,
     150 - (latitude - centralLatitude) * scale,
-  ].map(position => Number(position.toFixed(2)));
-  const outline = polygons.map(rings => rings.map(ring =>
-    `M${ring.map(point => xy(point).join(',')).join('L')}Z`
-  ).join('')).join('');
-  const [pointX, pointY] = xy(point.coordinates);
+  ];
+  const xyOutline = pointCoords => xy(pointCoords).map(position => Number(position.toFixed(1)));
+  const outline = polygons.map(rings => rings.map(ring => simplifyRing(ring, xyOutline)).join('')).join('');
+  const [pointX, pointY] = xy(point.coordinates).map(position => Number(position.toFixed(2)));
 
   return `<svg class="country-map" viewBox="0 0 440 300" role="img" aria-labelledby="profile-map-label">
-    <title id="profile-map-label">Siluet ${html(country.name)} dengan penanda ${html(point.name)}</title>
+    <title id="profile-map-label">${isEn ? `Silhouette of ${html(country.name)} marking ${html(point.name)}` : `Siluet ${html(country.name)} dengan penanda ${html(point.name)}`}</title>
     <defs><pattern id="profile-map-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="currentColor" stroke-opacity=".2"/></pattern></defs>
     <rect width="440" height="300" fill="url(#profile-map-grid)" aria-hidden="true"/>
     <path class="map-land" d="${outline}" fill-rule="evenodd"/>
     <g class="map-point"><circle cx="${pointX}" cy="${pointY}" r="7"/><circle cx="${pointX}" cy="${pointY}" r="2.6"/></g>
-    <g class="map-compass" aria-hidden="true"><text x="406" y="32" text-anchor="middle">U</text><path d="M406 63V39m-5 5 5-5 5 5"/></g>
+    <g class="map-compass" aria-hidden="true"><text x="406" y="32" text-anchor="middle">${isEn ? 'N' : 'U'}</text><path d="M406 63V39m-5 5 5-5 5 5"/></g>
   </svg>`;
 }
 
-function pageTemplate({ title, back, body, extraHead = '' }) {
+function pageTemplate({ title, back, body, description = '', ogImage = '/landing/media/world-poster.webp', robots = '', jsonLd = null, extraHead = '', locale = 'id' }) {
+  const isEn = locale === 'en';
+  const metaDesc = description || (isEn
+    ? 'Interactive cultural atlas, local etiquette, iconic landmarks, and native greetings across 48 Asian countries on Sapa Asia.'
+    : 'Atlas budaya, etika lokal, tempat ikonik, dan pengucapan asli 48 negara Asia di Sapa Asia.');
+  const safeJsonLd = jsonLd ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : '';
+  const robotsTag = robots ? `\n  <meta name="robots" content="${html(robots)}">` : '';
   return `<!DOCTYPE html>
-<html lang="id">
+<html lang="${isEn ? 'en' : 'id'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17342b">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2317342b'/%3E%3Ccircle cx='16' cy='16' r='11.2' fill='none' stroke='%23ebad54' stroke-width='1.4'/%3E%3Cpath d='M21.4 10.6 18.2 18.2 10.6 21.4 13.8 13.8 21.4 10.6Z' fill='%23faf4e4'/%3E%3Cpath d='M21.4 10.6 18.2 18.2 16 16 13.8 13.8 21.4 10.6Z' fill='%23ebad54'/%3E%3C/svg%3E">
+  <meta name="description" content="${html(metaDesc)}">${robotsTag}
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'id_ID'}">
+  <meta property="og:locale:alternate" content="${isEn ? 'id_ID' : 'en_US'}">
+  <meta property="og:site_name" content="Sapa Asia">
+  <meta property="og:title" content="${html(title)} · Sapa Asia">
+  <meta property="og:description" content="${html(metaDesc)}">
+  <meta property="og:image" content="${html(ogImage)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${html(title)} · Sapa Asia">
+  <meta name="twitter:description" content="${html(metaDesc)}">
+  <meta name="twitter:image" content="${html(ogImage)}">
+  <link rel="preload" href="/landing/media/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/landing/media/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/landing/icon.svg">
   <title>${html(title)} · Sapa Asia</title>
   <link rel="stylesheet" href="/landing/profile/profile.css">
-  <script type="module" src="/landing/profile/phrase-audio.mjs"></script>${extraHead}
+  <link rel="stylesheet" href="/landing/styles/i18n.css">
+  <script type="module" src="/landing/profile/phrase-audio.mjs"></script>
+  <script type="module" src="/landing/i18n-boot.mjs"></script>${safeJsonLd}${extraHead}
 </head>
 <body>
-  <a class="skip-link" href="#profil-utama">Lewati ke profil</a>
+  <a class="skip-link" href="#profil-utama">${isEn ? 'Skip to profile' : 'Lewati ke profil'}</a>
   <header class="profile-masthead"><div class="masthead-inner page">
     <a class="brand" href="/landing/">${compass} Sapa Asia</a>
-    <a class="back-link" href="${html(back)}">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6m-6-6h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Kembali ke atlas
-    </a>
-  </div></header>
+    <div class="masthead-actions">
+      <div data-locale-switch data-locale-variant="dark" data-locale-compact="true"></div>
+      <button type="button" class="profile-print-btn" data-profile-print aria-label="${isEn ? 'Print or save study sheet as PDF' : 'Cetak atau simpan lembar belajar sebagai PDF'}" title="${isEn ? 'Print / Save PDF' : 'Cetak / Simpan PDF'}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+        <span>${isEn ? 'Print / PDF' : 'Cetak / PDF'}</span>
+      </button>
+      <a class="back-link" href="${html(back)}" aria-label="${isEn ? 'Back to atlas' : 'Kembali ke atlas'}">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6m-6-6h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="back-link-full">${isEn ? 'Back to atlas' : 'Kembali ke atlas'}</span>
+        <span class="back-link-short" aria-hidden="true">Atlas</span>
+      </a>
+    </div>
+  </div><div class="profile-progress" aria-hidden="true"><span class="profile-progress-fill" id="profile-progress-fill"></span></div></header>
   <main id="profil-utama" class="page" tabindex="-1">${body}</main>
-  <footer class="footer"><div class="page"><a href="/landing/">Sapa Asia</a><span>Atlas dan ekspedisi Asia</span></div></footer>
+  <footer class="footer"><div class="page"><a href="/landing/">Sapa Asia</a><span>${isEn ? 'Interactive Asia Atlas &amp; Expedition' : 'Atlas dan ekspedisi Asia'}</span></div></footer>
 </body>
 </html>`;
 }
@@ -266,28 +355,30 @@ function photoFigure(photo, placement = 'supporting') {
   </figure>`;
 }
 
-function mapSection(country, location, inHero) {
-  const point = location ?? { name: 'titik acuan di atlas', coordinates: country.labelCoordinates };
+function mapSection(country, location, inHero, locale = 'id') {
+  const isEn = locale === 'en';
+  const point = location ?? { name: isEn ? 'atlas reference point' : 'titik acuan di atlas', coordinates: country.labelCoordinates };
   return `<section id="peta" class="map-section${inHero ? ' map-in-hero' : ''}" aria-labelledby="map-title" tabindex="-1">
-    <h2 id="map-title">Orientasi peta</h2>
+    <h2 id="map-title">${isEn ? 'Map orientation' : 'Orientasi peta'}</h2>
     <figure class="map-figure">
-      ${countryMap(country, point)}
-      <figcaption>Penanda menunjukkan ${html(point.name)}.</figcaption>
+      ${countryMap(country, point, locale)}
+      <figcaption>${isEn ? `Marker indicates ${html(point.name)}.` : `Penanda menunjukkan ${html(point.name)}.`}</figcaption>
     </figure>
     <div class="map-sources">
-      <a class="source" href="https://www.naturalearthdata.com/about/terms-of-use/">Peta · Natural Earth</a>
-      ${location ? `<a class="source" href="${html(location.sourceUrl)}">Koordinat · ${html(location.sourceName)}</a>` : ''}
+      <a class="source" href="https://www.naturalearthdata.com/about/terms-of-use/">${isEn ? 'Map · Natural Earth' : 'Peta · Natural Earth'}</a>
+      ${location ? `<a class="source" href="${html(location.sourceUrl)}">${isEn ? 'Coordinates' : 'Koordinat'} · ${html(location.sourceName)}</a>` : ''}
     </div>
   </section>`;
 }
 
-function factsSection(facts) {
+function factsSection(facts, locale = 'id') {
+  const isEn = locale === 'en';
   const rows = facts.map(fact => `<div>
     <dt>${html(fact.label)}</dt>
-    <dd>${html(fact.value)} <a class="fact-source" href="${html(fact.sourceUrl)}" aria-label="Sumber untuk ${html(fact.label)}">Sumber</a></dd>
+    <dd>${html(fact.value)} <a class="fact-source" href="${html(fact.sourceUrl)}" aria-label="${isEn ? 'Source for' : 'Sumber untuk'} ${html(fact.label)}">${isEn ? 'Source' : 'Sumber'}</a></dd>
   </div>`).join('');
   return `<section class="country-facts" id="identitas" aria-labelledby="facts-title" tabindex="-1">
-    <h2 id="facts-title">Identitas negara</h2>
+    <h2 id="facts-title">${isEn ? 'Country identity' : 'Identitas negara'}</h2>
     <dl>${rows}</dl>
   </section>`;
 }
@@ -306,22 +397,36 @@ function hasPhraseContent(phrase) {
   return hasText(phrase?.script) && hasText(phrase?.meaning);
 }
 
-function phraseMarkup(phrase) {
+function phraseMarkup(phrase, locale = 'id') {
   if (!hasPhraseContent(phrase)) return '';
+  const isEn = locale === 'en';
   const reading = hasText(phrase.reading)
     ? `<strong${languageAttribute(phrase.readingLang)}>${html(phrase.reading)}</strong> · `
     : '';
   const speakLang = hasText(phrase.lang) ? phrase.lang : 'id';
-  return `<div class="phrase" data-speak-scope><p${languageAttribute(phrase.lang)}>${html(phrase.script)}</p><p>${reading}${html(phrase.meaning)}</p><div class="phrase-audio-row"><button class="phrase-audio-btn" type="button" data-speak-text="${html(phrase.script)}" data-speak-lang="${html(speakLang)}" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span data-speak-label>Dengar pengucapan</span></button><span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span></div></div>`;
+  const copyVal = [phrase.script, phrase.reading && phrase.reading !== phrase.script ? `(${phrase.reading})` : '', phrase.meaning ? `- ${phrase.meaning}` : ''].filter(Boolean).join(' ');
+  return `<div class="phrase" data-speak-scope><p${languageAttribute(phrase.lang)}>${html(phrase.script)}</p><p>${reading}${html(phrase.meaning)}</p><div class="phrase-audio-row"><button class="phrase-audio-btn" type="button" data-speak-text="${html(phrase.script)}" data-speak-lang="${html(speakLang)}" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span data-speak-label>${isEn ? 'Play pronunciation' : 'Dengar pengucapan'}</span></button><button class="phrase-copy-btn" type="button" data-copy-phrase="${html(copyVal)}" aria-label="${isEn ? 'Copy phrase' : 'Salin frasa'}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-copy-label>${isEn ? 'Copy' : 'Salin'}</span></button><span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span></div></div>`;
 }
 
-async function loadDossierPhrases(id) {
-  if (!dossierIds.has(id)) return [];
+async function loadDossierData(id, locale = 'id') {
+  if (!dossierIds.has(id)) return { phrases: [], etiquette: [] };
+  const extract = d => ({
+    phrases: Array.isArray(d?.phrases) ? d.phrases.filter(hasPhraseContent) : [],
+    etiquette: Array.isArray(d?.etiquette)
+      ? d.etiquette.filter(e => hasText(e?.situation) && (hasText(e?.do) || hasText(e?.dont)))
+      : [],
+  });
+  if (locale === 'en') {
+    try {
+      const enD = await readJson(new URL(`${id}.json`, dossierEnDirUrl));
+      return extract(enD);
+    } catch { /* fall back to default dossier */ }
+  }
   try {
     const d = await readJson(new URL(`${id}.json`, dossierDirUrl));
-    return Array.isArray(d?.phrases) ? d.phrases.filter(hasPhraseContent) : [];
+    return extract(d);
   } catch {
-    return [];
+    return { phrases: [], etiquette: [] };
   }
 }
 
@@ -342,7 +447,8 @@ function renderProseParagraphs(text, className = 'story-p') {
   return splitProseParagraphs(text).map(p => `<p class="${className}">${html(p)}</p>`).join('');
 }
 
-function renderPhraseDeckMarkup(primary, extraPhrases) {
+function renderPhraseDeckMarkup(primary, extraPhrases, locale = 'id') {
+  const isEn = locale === 'en';
   const primaryScript = String(primary?.script || '').trim().toLowerCase();
   const picks = extraPhrases
     .filter(p => String(p.script || '').trim().toLowerCase() !== primaryScript)
@@ -355,15 +461,21 @@ function renderPhraseDeckMarkup(primary, extraPhrases) {
       : '';
     const useNote = hasText(p.useWhen) ? `<small class="phrase-card-use">${html(p.useWhen)}</small>` : '';
     const num = String(idx + 1).padStart(2, '0');
+    const copyVal = [p.script, p.reading && p.reading !== p.script ? `(${p.reading})` : '', p.meaning ? `- ${p.meaning}` : ''].filter(Boolean).join(' ');
     return `<article class="phrase-card" data-speak-scope>
       <div class="phrase-card-top">
         <div class="phrase-card-head">
           <span class="phrase-card-num" aria-hidden="true">${num}</span>
           <strong class="phrase-card-script"${languageAttribute(p.lang)}>${html(p.script)}</strong>
         </div>
-        <button class="phrase-card-btn" type="button" data-speak-text="${html(p.script)}" data-speak-lang="${html(speakLang)}" aria-pressed="false" aria-label="Dengar ${html(p.meaning || p.script)}">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
-        </button>
+        <div class="phrase-card-actions">
+          <button class="phrase-card-copy" type="button" data-copy-phrase="${html(copyVal)}" aria-label="${isEn ? `Copy ${html(p.meaning || p.script)}` : `Salin ${html(p.meaning || p.script)}`}" title="${isEn ? 'Copy phrase' : 'Salin frasa'}">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          </button>
+          <button class="phrase-card-btn" type="button" data-speak-text="${html(p.script)}" data-speak-lang="${html(speakLang)}" aria-pressed="false" aria-label="${isEn ? `Listen to ${html(p.meaning || p.script)}` : `Dengar ${html(p.meaning || p.script)}`}">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+          </button>
+        </div>
       </div>
       ${reading}
       <p class="phrase-card-meaning">${html(p.meaning)}</p>
@@ -371,39 +483,98 @@ function renderPhraseDeckMarkup(primary, extraPhrases) {
       <span class="sr-only" data-speak-status role="status" aria-live="polite"></span>
     </article>`;
   }).join('');
-  return `<div class="phrase-deck-wrap"><div class="phrase-deck-head"><p class="phrase-deck-kicker">Ungkapan harian pendamping</p><span class="phrase-deck-count">${picks.length} frasa · ketuk ikon suara</span></div><div class="phrase-deck" aria-label="Frasa harian lain">${items}</div></div>`;
+  return `<div class="phrase-deck-wrap"><div class="phrase-deck-head"><p class="phrase-deck-kicker">${isEn ? 'Everyday companion phrases' : 'Ungkapan harian pendamping'}</p><span class="phrase-deck-count">${picks.length} ${isEn ? 'phrases · tap speaker icon' : 'frasa · ketuk ikon suara'}</span></div><div class="phrase-deck" aria-label="${isEn ? 'Additional daily phrases' : 'Frasa harian lain'}">${items}</div></div>`;
 }
 
-function storySections(sections, storyPhotos, country, dossierPhrases = []) {
+function renderEtiquetteSection(etiquette, country, locale = 'id') {
+  if (!Array.isArray(etiquette) || !etiquette.length) return '';
+  const isEn = locale === 'en';
+  const picks = etiquette.slice(0, 4);
+  const rows = picks.map((item, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    return `<article class="etq-item">
+      <div class="etq-head">
+        <span class="etq-num" aria-hidden="true">${num}</span>
+        <h3>${html(item.situation)}</h3>
+      </div>
+      <div class="etq-columns">
+        ${hasText(item.do) ? `<div class="etq-col etq-col--do"><span class="etq-tag"><svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.6 3.6 7.4-7.6"/></svg>${isEn ? 'Respectful to do' : 'Santun dilakukan'}</span><p>${html(item.do)}</p></div>` : ''}
+        ${hasText(item.dont) ? `<div class="etq-col etq-col--dont"><span class="etq-tag"><svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9"/></svg>${isEn ? 'Best to avoid' : 'Sebaiknya dihindari'}</span><p>${html(item.dont)}</p></div>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+  return `<section id="etika" class="story-chapter story-chapter--etiquette" aria-labelledby="title-etika" tabindex="-1">
+    <header class="etq-section-head">
+      <div>
+        <p class="chapter-type"><span class="chapter-num" aria-hidden="true">03</span>${isEn ? 'Local etiquette' : 'Etika lokal'}</p>
+        <h2 id="title-etika">${isEn ? `Social etiquette in ${html(country.name)}` : `Tata krama di ${html(country.name)}`}</h2>
+      </div>
+      <p class="etq-section-sub">${isEn ? 'Practical local habits to welcome hosts warmly and avoid cultural missteps.' : 'Kebiasaan nyata yang dihargai warga setempat agar percakapan dan kunjunganmu tetap santun.'}</p>
+    </header>
+    <div class="etq-grid">${rows}</div>
+  </section>`;
+}
+
+function storySections(sections, storyPhotos, country, dossier = {}, locale = 'id') {
+  const isEn = locale === 'en';
+  const names = isEn ? chapterNamesByLocale.en : chapterNamesByLocale.id;
   const hasExpedition = dossierIds.has(country.id);
-  return `<div class="story-chapters">${sections.map(section => {
+  const dossierPhrases = dossier.phrases || [];
+  const dossierEtiquette = dossier.etiquette || [];
+  const hasEtiquette = dossierEtiquette.length > 0;
+  const blocks = [];
+  sections.forEach((section, index) => {
     const photos = storyPhotos.filter(photo => photo.chapter === section.id);
     const isPhraseChapter = section.id === 'frasa';
+    const isCultureChapter = section.id === 'budaya';
+    const chapterNumber = isPhraseChapter && hasEtiquette
+      ? String(index + 2).padStart(2, '0')
+      : String(index + 1).padStart(2, '0');
+    if (isPhraseChapter && hasEtiquette) {
+      blocks.push(renderEtiquetteSection(dossierEtiquette, country, locale));
+    }
     const paras = splitProseParagraphs(section.body);
-    const deckHtml = isPhraseChapter ? renderPhraseDeckMarkup(section.phrase, dossierPhrases) : '';
+    const deckHtml = isPhraseChapter ? renderPhraseDeckMarkup(section.phrase, dossierPhrases, locale) : '';
     const notesFold = isPhraseChapter && paras.length > 1
-      ? `<details class="phrase-notes-fold"><summary>Baca catatan konteks &amp; etika lengkap</summary><div class="phrase-notes-body">${paras.slice(1).map(p => `<p class="story-p">${html(p)}</p>`).join('')}</div></details>`
+      ? `<details class="phrase-notes-fold"><summary>${isEn ? 'Read full context &amp; etiquette notes' : 'Baca catatan konteks &amp; etika lengkap'}</summary><div class="phrase-notes-body">${paras.slice(1).map(p => `<p class="story-p">${html(p)}</p>`).join('')}</div></details>`
       : '';
     const bodyHtml = isPhraseChapter && paras.length > 1
       ? `<div class="story-body story-body--phrase"><p class="story-p">${html(paras[0])}</p></div>`
-      : `<div class="story-body">${renderProseParagraphs(section.body)}</div>`;
+      : `<div class="story-body${!isPhraseChapter ? ' story-body--dropcap' : ''}">${renderProseParagraphs(section.body)}</div>`;
     const folioBand = isPhraseChapter && (deckHtml || notesFold)
       ? `<div class="phrase-folio-band">${deckHtml}${notesFold}</div>`
       : '';
-    return `<section id="${section.id}" class="story-chapter${isPhraseChapter ? ' story-chapter--phrase' : ''}" aria-labelledby="title-${section.id}" tabindex="-1">
+    const chapterCls = [
+      'story-chapter',
+      isPhraseChapter ? 'story-chapter--phrase' : '',
+      isCultureChapter ? 'story-chapter--culture' : '',
+    ].filter(Boolean).join(' ');
+    blocks.push(`<section id="${section.id}" class="${chapterCls}" aria-labelledby="title-${section.id}" tabindex="-1">
       <div class="chapter-copy">
-        <p class="chapter-type">${chapterNames[section.id]}</p>
+        <p class="chapter-type"><span class="chapter-num" aria-hidden="true">${chapterNumber}</span>${names[section.id]}</p>
         <h2 id="title-${section.id}">${html(section.title)}</h2>
-        ${phraseMarkup(section.phrase)}
+        ${phraseMarkup(section.phrase, locale)}
         ${bodyHtml}
-        <a class="source" href="${html(section.sourceUrl)}">Sumber · ${html(section.sourceName)}</a>
+        <a class="source" href="${html(section.sourceUrl)}">${isEn ? 'Source' : 'Sumber'} · ${html(section.sourceName)}</a>
       </div>
       ${photos.length ? `<div class="chapter-photos">${photos.map(photo => photoFigure(photo, 'in-story')).join('')}</div>` : ''}
       ${folioBand}
-    </section>`;
-  }).join('')}
-  ${hasExpedition ? `<a class="expedition-link" href="/dashboard?negara=${country.id}">Mulai ekspedisi ${html(country.name)} <span aria-hidden="true">↗</span></a>` : ''}
-  </div>`;
+    </section>`);
+  });
+  const expeditionBanner = hasExpedition
+    ? `<aside class="expedition-banner" aria-label="${isEn ? `Continue ${html(country.name)} expedition` : `Lanjutkan ekspedisi ${html(country.name)}`}">
+        <div class="expedition-banner-copy">
+          <p class="expedition-banner-kicker">${isEn ? 'Interactive Practice · Sapa Asia Dashboard' : 'Praktik Interaktif · Dashboard Sapa Asia'}</p>
+          <h3>${isEn ? `Ready to earn your ${html(country.name)} passport stamp?` : `Siap meraih stempel paspor ${html(country.name)}?`}</h3>
+          <p>${isEn ? 'Test landmarks, local etiquette, and native audio across the 10-stop Quest or explore on the 3D Atlas.' : 'Uji pengetahuan lokasi ikonik, etika lokal, dan audio sapaan asli lewat Quest 10-Pos atau jelajahi di Atlas 3D.'}</p>
+        </div>
+        <div class="expedition-banner-actions">
+          <a class="expedition-cta-primary" href="/dashboard?tab=quest&amp;negara=${country.id}">${isEn ? `Start ${html(country.name)} Quest` : `Mulai Quest ${html(country.name)}`} <span aria-hidden="true">→</span></a>
+          <a class="expedition-cta-secondary" href="/dashboard?negara=${country.id}">${isEn ? 'Open in 3D Atlas' : 'Buka di Atlas 3D'}</a>
+        </div>
+      </aside>`
+    : '';
+  return `<div class="story-chapters">${blocks.join('')}${expeditionBanner}</div>`;
 }
 
 function photoGallery(country, photos) {
@@ -413,27 +584,39 @@ function photoGallery(country, photos) {
   </section>`;
 }
 
-function relatedCountries(country, completeIds) {
-  const related = countries.filter(other => other.region === country.region && other.id !== country.id);
+function relatedCountries(country, completeIds, locale = 'id') {
+  const isEn = locale === 'en';
+  const matchRegion = country.rawRegion || country.region;
+  const related = countries.filter(other => other.region === matchRegion && other.id !== country.id);
   const links = related.map(other => {
-    const badge = completeIds.has(other.id) ? '<em class="related-badge">Lengkap</em>' : '';
-    return `<li><a href="/profil/${countrySlug(other.name)}"><span class="related-name">${html(other.name)}${badge}</span> <span aria-hidden="true">↗</span></a></li>`;
+    const label = isEn ? (COUNTRY_NAME_EN[other.name] || other.name) : other.name;
+    const partialBadge = !completeIds.has(other.id) ? `<em class="related-badge">${isEn ? 'Draft' : 'Ringkas'}</em>` : '';
+    return `<li><a href="/profil/${countrySlug(other.name)}"><span class="related-name"><code class="related-iso">${html(other.id)}</code><span>${html(label)}</span>${partialBadge}</span> <span class="related-arrow" aria-hidden="true">↗</span></a></li>`;
   }).join('');
   return `<section class="related" aria-labelledby="related-title">
-    <h2 id="related-title" tabindex="-1">Jelajahi ${html(country.region)}</h2>
+    <h2 id="related-title" tabindex="-1">${isEn ? `Explore ${html(country.region)}` : `Jelajahi ${html(country.region)}`}</h2>
     <ul>${links}</ul>
   </section>`;
 }
 
-function sectionNav({ facts, sections, hasGallery }) {
+function sectionNav({ facts, sections, hasEtiquette, hasGallery, locale = 'id' }) {
+  const isEn = locale === 'en';
+  const names = chapterNamesByLocale[isEn ? 'en' : 'id'] || chapterNames;
+  const chapterLinks = [];
+  for (const section of sections) {
+    if (section.id === 'frasa' && hasEtiquette) {
+      chapterLinks.push(['etika', isEn ? 'Etiquette' : 'Etika']);
+    }
+    chapterLinks.push([section.id, names[section.id] || chapterNames[section.id]]);
+  }
   const links = [
-    ['peta', 'Peta'],
-    ...(facts.length ? [['identitas', 'Identitas']] : []),
-    ...sections.map(section => [section.id, chapterNames[section.id]]),
-    ...(hasGallery ? [['foto', 'Foto']] : []),
-    ['related-title', 'Satu kawasan'],
+    ['peta', isEn ? 'Map' : 'Peta'],
+    ...(facts.length ? [['identitas', isEn ? 'Identity' : 'Identitas']] : []),
+    ...chapterLinks,
+    ...(hasGallery ? [['foto', isEn ? 'Photos' : 'Foto']] : []),
+    ['related-title', isEn ? 'Same region' : 'Satu kawasan'],
   ].map(([section, title]) => `<li><a href="#${section}">${title}</a></li>`).join('');
-  return `<nav class="section-nav" aria-label="Bagian profil"><ul>${links}</ul></nav>`;
+  return `<nav class="section-nav" aria-label="${isEn ? 'Profile sections' : 'Bagian profil'}"><ul>${links}</ul></nav>`;
 }
 
 function partialGuide(country, completeIds) {
@@ -452,7 +635,16 @@ function partialGuide(country, completeIds) {
   </div>`;
 }
 
-function countryBody(country, editorial, completeIds, dossierPhrases = []) {
+function formatHeroCoords(coords, isEn) {
+  if (!Array.isArray(coords) || coords.length < 2) return '';
+  const [lon, lat] = coords;
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return '';
+  const ns = lat >= 0 ? (isEn ? 'N' : 'U') : 'S';
+  const ew = lon >= 0 ? (isEn ? 'E' : 'T') : (isEn ? 'W' : 'B');
+  return `${Math.abs(lat).toFixed(2)}° ${ns} · ${Math.abs(lon).toFixed(2)}° ${ew}`;
+}
+
+function countryBody(country, editorial, completeIds, dossier = {}, locale = 'id') {
   const { summary, facts, sections, photos, location } = editorial;
   const [leadPhoto, ...supportingPhotos] = photos;
   const sectionIds = new Set(sections.map(section => section.id));
@@ -465,18 +657,35 @@ function countryBody(country, editorial, completeIds, dossierPhrases = []) {
   const hasSidebar = Boolean(leadPhoto || facts.length);
   const hasDetails = hasSidebar || sections.length;
   const overviewOnly = !hasDetails;
-  const map = mapSection(country, location, !leadPhoto);
-  const nav = sectionNav({ facts, sections, hasGallery: gallery.length > 0 });
-  const related = relatedCountries(country, completeIds);
+  const isEn = locale === 'en';
+  const hasEtiquette = Boolean(dossier?.etiquette?.length);
+  const map = mapSection(country, location, !leadPhoto, locale);
+  const nav = sectionNav({ facts, sections, hasEtiquette, hasGallery: gallery.length > 0, locale });
+  const related = relatedCountries(country, completeIds, locale);
   const longTitle = country.name.length > 14 || /\S{12,}/u.test(country.name);
+  const tz = COUNTRY_TIMEZONES[country.id] || '';
+  const coordsLabel = formatHeroCoords(location?.coordinates ?? country.labelCoordinates, isEn);
+  const totalWords = sections.reduce((sum, s) => sum + String(s.body || '').trim().split(/\s+/).filter(Boolean).length, 0);
+  const readMins = Math.max(1, Math.round(totalWords / 185));
+  const hasExpedition = dossierIds.has(country.id);
+  const telemetryItems = [
+    tz ? `<span class="hero-meta-item" data-live-clock data-tz="${html(tz)}"><span class="live-clock-dot" aria-hidden="true"></span><span data-clock-text>${isEn ? 'Local time' : 'Waktu lokal'}</span></span>` : '',
+    coordsLabel ? `<span class="hero-meta-item hero-meta-coords">${html(coordsLabel)}</span>` : '',
+    sections.length ? `<span class="hero-meta-item">${isEn ? `~${readMins} min read` : `~${readMins} mnt baca`}</span>` : '',
+  ].filter(Boolean).join('');
 
   return `<section class="profile-hero${longTitle ? ' profile-hero-long' : ''}${overviewOnly ? ' profile-hero-overview' : ''}" data-profile-status="${complete ? 'complete' : 'partial'}" aria-labelledby="country-title">
     <div class="hero-copy">
       <p class="region">${html(country.region)}</p>
       <h1 id="country-title">${html(country.name)}</h1>
       ${summary ? `<p class="lead">${html(summary)}</p>` : ''}
+      ${telemetryItems ? `<div class="hero-meta-strip" aria-label="${isEn ? 'Country quick telemetry' : 'Info ringkas negara'}">${telemetryItems}</div>` : ''}
       ${complete ? '' : `<p class="profile-status">${partial}</p>${partialGuide(country, completeIds)}`}
-      ${sections.length ? `<a class="profile-entry" href="#${sections[0].id}">Baca cerita <span aria-hidden="true">↓</span></a>` : ''}
+      <div class="hero-actions">
+        ${sections.length ? `<a class="profile-entry" href="#${sections[0].id}">${isEn ? 'Read story' : 'Baca cerita'} <span aria-hidden="true">↓</span></a>` : ''}
+        ${hasExpedition ? `<a class="hero-expedition-btn" href="/dashboard?tab=quest&amp;negara=${country.id}">${isEn ? 'Play 10-Stop Quest' : 'Mulai Quest 10-Pos'} <span aria-hidden="true">→</span></a>` : ''}
+        <button type="button" class="hero-compare-btn" data-open-compare="${country.id}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"/></svg>${isEn ? 'Compare' : 'Bandingkan'}</button>
+      </div>
       ${overviewOnly ? nav : ''}
     </div>
     <div class="profile-portrait">${leadPhoto ? photoFigure(leadPhoto, 'lead') : map}</div>
@@ -484,8 +693,8 @@ function countryBody(country, editorial, completeIds, dossierPhrases = []) {
   </section>
   ${overviewOnly ? '' : nav}
   ${hasDetails ? `<div class="profile-body">
-    ${hasSidebar ? `<div class="profile-sidebar">${leadPhoto ? map : ''}${facts.length ? factsSection(facts) : ''}</div>` : ''}
-    ${sections.length ? storySections(sections, storyPhotos, country, dossierPhrases) : ''}
+    ${hasSidebar ? `<div class="profile-sidebar">${leadPhoto ? map : ''}${facts.length ? factsSection(facts, locale) : ''}</div>` : ''}
+    ${sections.length ? storySections(sections, storyPhotos, country, dossier, locale) : ''}
   </div>` : ''}
   ${overviewOnly ? '' : `<div class="profile-tail${gallery.length === 1 ? ' profile-tail-single' : ''}">
     ${gallery.length ? photoGallery(country, gallery) : ''}
@@ -493,23 +702,97 @@ function countryBody(country, editorial, completeIds, dossierPhrases = []) {
   </div>`}`;
 }
 
-export async function renderCountryProfile(slug) {
+const QUICK_NOT_FOUND_DESTINATIONS = [
+  ['Jepang', 'jepang', 'Asia Timur'],
+  ['Indonesia', 'indonesia', 'Asia Tenggara'],
+  ['India', 'india', 'Asia Selatan'],
+  ['Uzbekistan', 'uzbekistan', 'Asia Tengah'],
+  ['Arab Saudi', 'arab-saudi', 'Asia Barat'],
+];
+
+export function renderNotFoundPage({
+  heading,
+  message,
+  locale = 'id',
+} = {}) {
+  const isEn = locale === 'en';
+  const resolvedHeading = heading || (isEn ? 'Page not found' : 'Halaman tidak ditemukan');
+  const resolvedMessage = message || (isEn
+    ? 'The coordinates you requested are not available on this atlas. Pick one of the shortcuts below to continue your journey.'
+    : 'Koordinat yang kamu tuju tidak tersedia di atlas ini. Pilih salah satu jalan pintas di bawah untuk melanjutkan perjalanan.');
+  const quickLinks = QUICK_NOT_FOUND_DESTINATIONS
+    .map(([name, slug, region]) => {
+      const label = isEn ? (COUNTRY_NAME_EN[name] || name) : name;
+      const reg = isEn ? (REGION_EN[region] || region) : region;
+      return `<li><a href="/profil/${slug}${isEn ? '?lang=en' : ''}"><span>${html(label)}</span><small>${html(reg)}</small></a></li>`;
+    })
+    .join('');
+  return pageTemplate({
+    title: resolvedHeading,
+    back: '/landing/#tujuan',
+    robots: 'noindex',
+    description: resolvedMessage,
+    locale,
+    body: `<section class="missing" aria-label="${html(resolvedHeading)}">
+      <p class="missing-kicker">${isEn ? '404 · Empty coordinates' : '404 · Koordinat kosong'}</p>
+      <h1>${html(resolvedHeading)}</h1>
+      <p>${html(resolvedMessage)}</p>
+      <div class="missing-actions">
+        <a class="missing-cta-primary" href="/landing/#tujuan">${isEn ? 'Open 3D Atlas →' : 'Buka Atlas 3D →'}</a>
+        <a class="back-link" href="/dashboard">${isEn ? 'Go to Dashboard' : 'Masuk ke Dashboard'}</a>
+      </div>
+      <div class="missing-quick">
+        <p class="missing-quick-label">${isEn ? 'Quick stops from 5 regions' : 'Singgah cepat dari 5 kawasan'}</p>
+        <ul>${quickLinks}</ul>
+      </div>
+    </section>`,
+  });
+}
+
+export async function renderCountryProfile(slug, { locale = 'id' } = {}) {
+  const isEn = locale === 'en';
   const country = countriesBySlug.get(slug);
   if (!country) {
-    return { status: 404, html: pageTemplate({
-      title: 'Profil tidak ditemukan',
-      back: '/landing/#tujuan',
-      body: '<div class="missing"><h1>Profil tidak ditemukan</h1><p>Cari negara yang ingin kamu kunjungi dari atlas.</p><a class="back-link" href="/landing/#tujuan">Buka atlas</a></div>',
-    }) };
+    return {
+      status: 404,
+      html: renderNotFoundPage({
+        heading: isEn ? 'Profile not found' : 'Profil tidak ditemukan',
+        message: isEn
+          ? 'Find the country you want to explore from the 48-country Asia atlas.'
+          : 'Cari negara yang ingin kamu kunjungi dari atlas 48 negara Asia.',
+        locale,
+      }),
+    };
   }
-  const [editorial, completeIds, dossierPhrases] = await Promise.all([
-    countryEditorial(country),
+  const localizedCountry = isEn
+    ? { ...country, rawRegion: country.region, name: COUNTRY_NAME_EN[country.name] || country.name, region: REGION_EN[country.region] || country.region }
+    : country;
+  const [editorial, completeIds, dossier] = await Promise.all([
+    countryEditorial(country, locale),
     getCompleteIds(),
-    loadDossierPhrases(country.id),
+    loadDossierData(country.id, locale),
   ]);
+  const desc = editorial.summary || (isEn
+    ? `Discover iconic places, culture, local etiquette, and native greetings of ${localizedCountry.name} (${localizedCountry.region}) on Sapa Asia.`
+    : `Kenali tempat ikonik, budaya, etika lokal, dan sapaan khas ${country.name} (${country.region}) di Sapa Asia.`);
+  const ogImage = editorial.photos[0]?.src || '/landing/media/world-poster.webp';
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: `${localizedCountry.name} · Sapa Asia`,
+    description: desc,
+    inLanguage: isEn ? 'en' : 'id',
+    learningResourceType: 'Interactive cultural atlas profile',
+    about: { '@type': 'Country', name: localizedCountry.name },
+    image: ogImage,
+  };
   return { status: 200, html: pageTemplate({
-    title: country.name,
+    title: localizedCountry.name,
     back: `/landing/?negara=${country.id}#tujuan`,
-    body: countryBody(country, editorial, completeIds, dossierPhrases),
+    description: desc,
+    ogImage,
+    jsonLd,
+    locale,
+    body: countryBody(localizedCountry, editorial, completeIds, dossier, locale),
   }) };
 }

@@ -1,5 +1,14 @@
 import { getCurrentUser } from './auth.mjs';
 import { isMobileDevice } from './mobile-guard.mjs';
+import { playPhraseWithManifest } from './audio-player.mjs';
+
+const MOBILE_FLY_AUDIO = {
+  'asia-tenggara': ['Selamat pagi', 'id-ID'],
+  'asia-timur': ['すみません', 'ja-JP'],
+  'asia-selatan': ['नमस्ते', 'ne-NP'],
+  'asia-tengah': ['Salom!', 'uz-Latn'],
+  'asia-barat': ['Merhaba', 'tr-TR'],
+};
 
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
@@ -425,7 +434,7 @@ function mountMobileAnatomy2D() {
   const byId = id => document.getElementById(id);
   const dom = {
     step: byId('fly-step-badge'), count: byId('fly-count'), region: byId('fly-region'),
-    greeting: byId('fly-greeting-pill'), coords: byId('fly-coords'), copy: byId('fly-copy'),
+    greeting: byId('fly-greeting-pill'), greetingLabel: byId('fly-greeting-label'), coords: byId('fly-coords'), copy: byId('fly-copy'),
     link: byId('fly-profile-link'), photo: byId('fly-photo'),
     photoTitle: byId('fly-photo-title'), photoIndex: byId('fly-photo-index'),
     thumbs: [...section.querySelectorAll('.fly-thumb')],
@@ -452,7 +461,9 @@ function mountMobileAnatomy2D() {
     if (dom.step) dom.step.textContent = s.step;
     if (dom.count) dom.count.textContent = s.count;
     if (dom.region) dom.region.textContent = s.region;
-    if (dom.greeting) dom.greeting.textContent = s.greeting;
+    if (dom.greetingLabel) dom.greetingLabel.textContent = s.greeting;
+    else if (dom.greeting) dom.greeting.textContent = s.greeting;
+    dom.greeting?.setAttribute('aria-pressed', 'false');
     if (dom.coords) dom.coords.textContent = s.coords;
     if (dom.copy) dom.copy.textContent = s.copy;
     if (dom.link) { dom.link.href = s.profileHref; dom.link.textContent = s.profileLabel; }
@@ -460,6 +471,17 @@ function mountMobileAnatomy2D() {
     showPhoto(s, 0);
   };
 
+  dom.greeting?.addEventListener('click', () => {
+    const s = MOBILE_ANATOMY_STOPS[current] || MOBILE_ANATOMY_STOPS[0];
+    const [text, lang] = MOBILE_FLY_AUDIO[s.id] || ['Selamat pagi', 'id-ID'];
+    dom.greeting.setAttribute('aria-pressed', 'true');
+    playPhraseWithManifest(text, lang, {
+      button: dom.greeting,
+      rate: 0.94,
+      onFinish() { dom.greeting.setAttribute('aria-pressed', 'false'); },
+      onFallback() { dom.greeting.setAttribute('aria-pressed', 'false'); },
+    });
+  });
   dom.pills.forEach(btn => btn.addEventListener('click', () => showStop(Number(btn.dataset.flyStop) || 0)));
   dom.thumbs.forEach(btn => btn.addEventListener('click', () => showPhoto(MOBILE_ANATOMY_STOPS[current], Number(btn.dataset.photoIdx) || 0)));
   showStop(0);

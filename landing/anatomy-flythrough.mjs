@@ -7,6 +7,15 @@ import {
 } from './vendor/three.module.js';
 import { getSharedAsiaTerrainData, loadSharedAsiaSurfaceTexture, projectAsiaCoords } from './world-scene.mjs';
 import { createSurfaceSampler } from './world-country-geometry.mjs';
+import { playPhraseWithManifest } from './audio-player.mjs';
+
+const FLY_GREETING_AUDIO = {
+  'asia-tenggara': ['Selamat pagi', 'id-ID'],
+  'asia-timur': ['すみません', 'ja-JP'],
+  'asia-selatan': ['नमस्ते', 'ne-NP'],
+  'asia-tengah': ['Salom!', 'uz-Latn'],
+  'asia-barat': ['Merhaba', 'tr-TR'],
+};
 
 const makeFlyStop = ([id, step, count, region, greeting, copy, profile, photos, coords, cam, tone, pins]) => ({
   id, step, count, region, greeting, copy,
@@ -156,7 +165,7 @@ function collectFlythroughDom(section, canvas) {
   return {
     section, canvas,
     pinsHost: byId('fly-pins'), stepEl: byId('fly-step-badge'), countEl: byId('fly-count'),
-    regionEl: byId('fly-region'), greetingEl: byId('fly-greeting-pill'), coordsEl: byId('fly-coords'),
+    regionEl: byId('fly-region'), greetingEl: byId('fly-greeting-pill'), greetingLabelEl: byId('fly-greeting-label'), coordsEl: byId('fly-coords'),
     visualEl: byId('fly-visual'), heroFigureEl: section.querySelector('.fly-hero-figure'),
     thumbsWrap: byId('fly-thumbs'), plateEl: byId('fly-plate'), platePathEl: byId('fly-plate-path'),
     plateLabelEl: byId('fly-plate-label'), plateCountriesEl: byId('fly-plate-countries'),
@@ -259,6 +268,17 @@ function createFlythroughCardController(dom, state, reducedMotion) {
   }
 
   dom.thumbBtns.forEach(btn => btn.addEventListener('click', () => showPhoto(FLY_STOPS[state.activeIdx >= 0 ? state.activeIdx : 0], Number(btn.dataset.photoIdx ?? 0))));
+  dom.greetingEl?.addEventListener('click', () => {
+    const stop = FLY_STOPS[state.activeIdx >= 0 ? state.activeIdx : 0] || FLY_STOPS[0];
+    const [text, lang] = FLY_GREETING_AUDIO[stop.id] || ['Selamat pagi', 'id-ID'];
+    dom.greetingEl.setAttribute('aria-pressed', 'true');
+    playPhraseWithManifest(text, lang, {
+      button: dom.greetingEl,
+      rate: 0.94,
+      onFinish() { dom.greetingEl.setAttribute('aria-pressed', 'false'); },
+      onFallback() { dom.greetingEl.setAttribute('aria-pressed', 'false'); },
+    });
+  });
 
   return function updateCard(idx, progress) {
     const scaleStr = MathUtils.clamp(progress, 0, 1).toFixed(4);
@@ -282,7 +302,9 @@ function createFlythroughCardController(dom, state, reducedMotion) {
     if (dom.stepEl) dom.stepEl.textContent = stop.step;
     if (dom.countEl) dom.countEl.textContent = stop.count;
     if (dom.regionEl) dom.regionEl.textContent = stop.region;
-    if (dom.greetingEl) dom.greetingEl.textContent = stop.greeting;
+    if (dom.greetingLabelEl) dom.greetingLabelEl.textContent = stop.greeting;
+    else if (dom.greetingEl) dom.greetingEl.textContent = stop.greeting;
+    dom.greetingEl?.setAttribute('aria-pressed', 'false');
     if (dom.copyEl) dom.copyEl.textContent = stop.copy;
     if (dom.profileLinkEl) { dom.profileLinkEl.href = stop.profileHref; dom.profileLinkEl.textContent = stop.profileLabel; }
     const hasPhotos = Boolean(stop.photos?.length);
@@ -505,6 +527,12 @@ export function mountAnatomyFlythrough() {
     if (state.mounted) return;
     state.mounted = true;
     section.dataset.flyState = 'loading';
+    canvas.addEventListener('webglcontextlost', e => {
+      e.preventDefault();
+      state.sceneState?.dispose?.();
+      state.sceneState = null;
+      section.dataset.flyState = 'fallback';
+    }, { once: true });
     try {
       const sceneState = await createFlythroughWebGL({ canvas, pinRecords, metrics, reducedMotion, refreshCachedMetrics });
       new ResizeObserver(() => { sceneState.resize(); sceneState.renderAt(state.smoothProgress, performance.now()); }).observe(canvas);

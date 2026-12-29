@@ -42,14 +42,14 @@ const actScrollTargets = {
 };
 
 const desktopKeyframes = [
-  { p: 0.00, pos: [0, 9.2, 10.2], look: [0, 0.05, 0.25] },
-  { p: 0.14, pos: [0, 8.9, 9.8], look: [0, 0.05, 0.25] },
-  { p: 0.34, pos: [-1.45, 5.15, 5.15], look: [-2.15, 0.12, 0.18] },
-  { p: 0.44, pos: [-1.25, 5.15, 5.15], look: [-2.05, 0.12, 0.18] },
-  { p: 0.62, pos: [1.55, 4.9, 5.15], look: [1.15, 0.14, -0.05] },
-  { p: 0.72, pos: [1.65, 4.9, 5.15], look: [1.22, 0.14, -0.05] },
-  { p: 0.88, pos: [5.15, 5.1, 5.15], look: [4.75, 0.18, 0.12] },
-  { p: 1.00, pos: [5.15, 5.1, 5.15], look: [4.75, 0.18, 0.12] },
+  { p: 0.00, pos: [0, 9.4, 10.4], look: [0, 0.05, 0.22] },
+  { p: 0.14, pos: [0, 9.1, 10.0], look: [0, 0.05, 0.22] },
+  { p: 0.34, pos: [-1.55, 6.25, 6.15], look: [-1.55, 0.14, 0.22] },
+  { p: 0.44, pos: [-1.50, 6.25, 6.15], look: [-1.50, 0.14, 0.22] },
+  { p: 0.62, pos: [1.55, 6.15, 6.15], look: [1.55, 0.14, 0.12] },
+  { p: 0.72, pos: [1.60, 6.15, 6.15], look: [1.60, 0.14, 0.12] },
+  { p: 0.88, pos: [4.85, 6.25, 6.25], look: [4.85, 0.18, 0.20] },
+  { p: 1.00, pos: [4.85, 6.25, 6.25], look: [4.85, 0.18, 0.20] },
 ];
 
 const mobileKeyframes = [
@@ -126,6 +126,37 @@ const SHOWCASE_HOVER_LABELS = {
   stamp: 'Klik 3D: Tekan Stempel Kayu',
 };
 
+const DEFAULT_HOVER_HINT = 'Gulir atau klik objek 3D di meja';
+
+function bindDeskPhraseAudioButton(btn) {
+  if (!btn || btn.dataset.bound === '1') return;
+  btn.dataset.bound = '1';
+  const label = btn.querySelector('span') || btn;
+  const idleText = label.textContent || 'Dengar';
+  btn.addEventListener('click', () => {
+    btn.setAttribute('aria-pressed', 'true');
+    playPhraseWithManifest('すみません', 'ja-JP', {
+      button: btn,
+      rate: 0.94,
+      onFinish() {
+        btn.setAttribute('aria-pressed', 'false');
+        if (label) label.textContent = idleText;
+      },
+      onFallback(text, lang, _b, rate) {
+        if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = lang; u.rate = rate;
+            window.speechSynthesis.speak(u);
+          } catch { /* speech synthesis unavailable */ }
+        }
+        window.setTimeout(() => { btn.setAttribute('aria-pressed', 'false'); }, 1200);
+      },
+    });
+  });
+}
+
 function applyShowcaseUiDom(dom, state, act, p, onEnterPassport) {
   if (dom.progressFill) dom.progressFill.style.transform = `scaleX(${clamp(0.04 + p * 0.96, 0.04, 1).toFixed(4)})`;
   if (act === 'mission') {
@@ -139,6 +170,11 @@ function applyShowcaseUiDom(dom, state, act, p, onEnterPassport) {
   if (act === state.currentAct) return;
   const prevAct = state.currentAct;
   state.currentAct = act;
+  if (state.hovered3D) {
+    state.hovered3D = null;
+    dom.canvas.style.cursor = '';
+    if (dom.hoverBadge) dom.hoverBadge.textContent = DEFAULT_HOVER_HINT;
+  }
   if (dom.introBanner) dom.introBanner.dataset.visible = String(act === 'overview');
   dom.panel.dataset.act = act;
   dom.panel.inert = act === 'overview';
@@ -163,11 +199,10 @@ function bindShowcaseInteractions({ dom, state, scrollToAct, sync3D, ensureLoop,
     if (hs) scrollToAct(hs.dataset.hotspot);
   }, { signal });
   dom.restampBtn?.addEventListener('click', () => { state.view?.triggerStamp?.(); ensureLoop(); }, { signal });
+  bindDeskPhraseAudioButton(dom.section.querySelector('#desk-journal-audio'));
 
   let hoverRaf = 0;
   let pendingPointer = null;
-  let cachedCanvasRect = null;
-  const refreshCanvasRect = () => { cachedCanvasRect = dom.canvas.getBoundingClientRect(); };
   dom.canvas.addEventListener('pointermove', event => {
     if (!state.view || event.pointerType === 'touch') return;
     pendingPointer = { x: event.clientX, y: event.clientY };
@@ -177,16 +212,18 @@ function bindShowcaseInteractions({ dom, state, scrollToAct, sync3D, ensureLoop,
       const pt = pendingPointer;
       pendingPointer = null;
       if (!pt || !state.view) return;
-      const rect = cachedCanvasRect?.width ? cachedCanvasRect : dom.canvas.getBoundingClientRect();
-      cachedCanvasRect = rect;
+      const rect = dom.canvas.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        state.pointerAim = { x: ((pt.x - rect.left) / rect.width) * 2 - 1, y: ((pt.y - rect.top) / rect.height) * 2 - 1 };
+        state.pointerAim = {
+          x: clamp(((pt.x - rect.left) / rect.width) * 2 - 1, -1, 1),
+          y: clamp(((pt.y - rect.top) / rect.height) * 2 - 1, -1, 1),
+        };
       }
       const hit = state.view.pickObject(pt.x, pt.y);
       if (hit !== state.hovered3D) {
         state.hovered3D = hit;
         dom.canvas.style.cursor = hit ? 'pointer' : 'grab';
-        if (dom.hoverBadge) dom.hoverBadge.textContent = hit ? SHOWCASE_HOVER_LABELS[hit] : 'Gulir atau klik objek 3D di meja';
+        if (dom.hoverBadge) dom.hoverBadge.textContent = hit ? SHOWCASE_HOVER_LABELS[hit] : DEFAULT_HOVER_HINT;
       }
       sync3D();
     });
@@ -198,7 +235,7 @@ function bindShowcaseInteractions({ dom, state, scrollToAct, sync3D, ensureLoop,
     state.hovered3D = null;
     state.pointerAim = { x: 0, y: 0 };
     dom.canvas.style.cursor = '';
-    if (dom.hoverBadge) dom.hoverBadge.textContent = 'Gulir atau klik objek 3D di meja';
+    if (dom.hoverBadge) dom.hoverBadge.textContent = DEFAULT_HOVER_HINT;
     sync3D();
   }, { signal });
 
@@ -218,9 +255,13 @@ function bindShowcaseInteractions({ dom, state, scrollToAct, sync3D, ensureLoop,
   window.addEventListener('scroll', () => {
     if (!state.visible || scrollScheduled) return;
     scrollScheduled = true;
-    requestAnimationFrame(() => { scrollScheduled = false; updateFromScroll(); });
+    requestAnimationFrame(() => {
+      scrollScheduled = false;
+      state.pointerAim = { x: 0, y: 0 };
+      updateFromScroll();
+    });
   }, { passive: true, signal });
-  window.addEventListener('resize', () => { readHeaderH(); refreshCanvasRect(); if (state.visible) updateFromScroll(); }, { passive: true, signal });
+  window.addEventListener('resize', () => { readHeaderH(); if (state.visible) updateFromScroll(); }, { passive: true, signal });
   signal.addEventListener('abort', () => { if (hoverRaf) { cancelAnimationFrame(hoverRaf); hoverRaf = 0; } }, { once: true });
 }
 
@@ -305,32 +346,7 @@ const MOBILE_DESK_PREVIEWS = {
 };
 
 function bindMobileDeskExtras(panel, restampBtn) {
-  const journalArt = panel.querySelector('.desk-art--journal .desk-art-copy');
-  if (journalArt && !journalArt.querySelector('.desk-mobile-audio-btn')) {
-    const audioBtn = document.createElement('button');
-    audioBtn.type = 'button';
-    audioBtn.className = 'desk-mobile-audio-btn';
-    audioBtn.textContent = 'Dengar "Sumimasen"';
-    audioBtn.addEventListener('click', () => {
-      playPhraseWithManifest('すみません', 'ja-JP', {
-        button: audioBtn,
-        rate: 0.92,
-        onFallback(text, lang, _b, rate) {
-          if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
-            try {
-              window.speechSynthesis.cancel();
-              const u = new SpeechSynthesisUtterance(text);
-              u.lang = lang; u.rate = rate;
-              window.speechSynthesis.speak(u);
-            } catch { /* speech synthesis unavailable */ }
-          }
-        },
-      });
-      audioBtn.textContent = 'Memutar "Sumimasen"...';
-      window.setTimeout(() => { audioBtn.textContent = 'Dengar "Sumimasen"'; }, 1400);
-    });
-    journalArt.appendChild(audioBtn);
-  }
+  bindDeskPhraseAudioButton(panel.querySelector('#desk-journal-audio'));
   const routeSteps = [...panel.querySelectorAll('[data-route-step]')];
   routeSteps.forEach((li, idx) => {
     li.style.cursor = 'pointer';
@@ -439,6 +455,9 @@ function createShowcaseController(dom, state, motion) {
   const scrollToAct = act => {
     const targetP = actScrollTargets[act];
     if (targetP === undefined) return;
+    state.pointerAim = { x: 0, y: 0 };
+    state.hovered3D = null;
+    if (dom.hoverBadge) dom.hoverBadge.textContent = DEFAULT_HOVER_HINT;
     const travel = Math.max(1, dom.section.offsetHeight - (window.innerHeight - state.cachedHeaderH));
     const secTop = dom.section.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: Math.max(0, secTop - state.cachedHeaderH + targetP * travel), behavior: motion.matches ? 'auto' : 'smooth' });

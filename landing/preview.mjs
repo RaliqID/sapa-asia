@@ -43,8 +43,8 @@ const APP_3D_CSP = [
 
 const host = '127.0.0.1';
 const compress = promisify(gzip);
-const profileDataPath = /^\/landing\/profile\/(data|basics)\/([A-Z]{3})\.json$/;
-const profileDossierPath = /^\/landing\/profile\/dossier\/([A-Z]{3})\.json$/;
+const profileDataPath = /^\/landing\/profile\/(?:(en)\/)?(data|basics)\/([A-Z]{3})\.json$/;
+const profileDossierPath = /^\/landing\/profile\/(?:(en)\/)?dossier\/([A-Z]{3})\.json$/;
 const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp)$/;
 const countryPhotoPath = /^\/landing\/(media\/countries\/[A-Z]{3}\.webp)$/;
 const audioClipPath = /^\/landing\/(media\/audio\/(?:phrases|dialogue)\/[a-f0-9]{12}\.mp3)$/;
@@ -75,6 +75,7 @@ const routes = new Map([
   ['/landing/styles/dashboard-inspector.css', ['styles/dashboard-inspector.css', 'text/css; charset=utf-8']],
   ['/landing/styles/dashboard-dark.css', ['styles/dashboard-dark.css', 'text/css; charset=utf-8']],
   ['/landing/styles/dashboard-navbar.css', ['styles/dashboard-navbar.css', 'text/css; charset=utf-8']],
+  ['/landing/styles/i18n.css', ['styles/i18n.css', 'text/css; charset=utf-8']],
   ['/landing/holiday-theme.css', ['holiday-theme.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-tour.css', ['dashboard-tour.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-quest.css', ['dashboard-quest.css', 'text/css; charset=utf-8']],
@@ -94,6 +95,11 @@ const routes = new Map([
   ['/landing/dashboard-navigation.mjs', ['dashboard-navigation.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-prefs.mjs', ['dashboard-prefs.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/audio-player.mjs', ['audio-player.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/sound-engine.mjs', ['sound-engine.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/i18n-dict.mjs', ['i18n-dict.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/i18n-content-en.json', ['i18n-content-en.json', 'application/json; charset=utf-8']],
+  ['/landing/i18n.mjs', ['i18n.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/i18n-boot.mjs', ['i18n-boot.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-profile-drawer.mjs', ['dashboard-profile-drawer.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-profile-settings.mjs', ['dashboard-profile-settings.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/avatar-upload.mjs', ['avatar-upload.mjs', 'text/javascript; charset=utf-8']],
@@ -184,6 +190,7 @@ const routes = new Map([
   ['/landing/media/fonts/dm-sans.woff2', ['media/fonts/dm-sans.woff2', 'font/woff2']],
   ['/landing/profile/slug.mjs', ['profile/slug.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/profile/phrase-audio.mjs', ['profile/phrase-audio.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/profile/country-compare.mjs', ['profile/country-compare.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/profile/profile.css', ['profile/profile.css', 'text/css; charset=utf-8']],
   ['/landing/profile/japan-portal-stage.mjs', ['profile/japan-portal-stage.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/profile/japan-topic.css', ['profile/japan-topic.css', 'text/css; charset=utf-8']],
@@ -213,6 +220,9 @@ const routes = new Map([
   ['/landing/media/regions/registan-uzbekistan.webp', ['media/regions/registan-uzbekistan.webp', 'image/webp']],
   ['/landing/media/regions/almaty-kazakhstan.webp', ['media/regions/almaty-kazakhstan.webp', 'image/webp']],
   ['/landing/media/regions/tianshan-kyrgyzstan.webp', ['media/regions/tianshan-kyrgyzstan.webp', 'image/webp']],
+  ['/landing/icon.svg', ['icon.svg', 'image/svg+xml']],
+  ['/manifest.webmanifest', ['manifest.webmanifest', 'application/manifest+json; charset=utf-8']],
+  ['/robots.txt', ['robots.txt', 'text/plain; charset=utf-8']],
   ['/landing/favicon.ico', ['favicon.ico', 'image/x-icon']],
   ['/favicon.ico', ['favicon.ico', 'image/x-icon']],
   ['/assets/geo/country-catalog.json', ['../assets/geo/country-catalog.json', 'application/json; charset=utf-8']],
@@ -281,7 +291,22 @@ function listen(server, port, bindHost = host) {
   });
 }
 
-async function serveProfilRoute(pathname, method, response) {
+function resolveRequestLocale(request) {
+  const rawUrl = String(request?.url || '');
+  const qIdx = rawUrl.indexOf('?');
+  if (qIdx >= 0) {
+    const lang = new URLSearchParams(rawUrl.slice(qIdx + 1)).get('lang');
+    if (lang === 'en') return 'en';
+    if (lang === 'id') return 'id';
+  }
+  const cookie = String(request?.headers?.cookie || '');
+  const m = /(?:^|;\s*)sapa_locale=(en|id)(?:;|$)/i.exec(cookie);
+  return m && m[1].toLowerCase() === 'en' ? 'en' : 'id';
+}
+
+async function serveProfilRoute(pathname, request, response) {
+  const method = request.method;
+  const locale = resolveRequestLocale(request);
   const jpTopic = /^\/profil\/jepang\/(jelajah|budaya|bahasa)\/?$/.exec(pathname)?.[1];
   if (jpTopic) {
     try {
@@ -303,7 +328,7 @@ async function serveProfilRoute(pathname, method, response) {
   const slug = /^\/profil\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(pathname)?.[1] ?? '';
   try {
     const { renderCountryProfile } = await import('./profile.mjs');
-    const { status, html } = await renderCountryProfile(slug);
+    const { status, html } = await renderCountryProfile(slug, { locale });
     response.writeHead(status, {
       'Content-Type': 'text/html; charset=utf-8',
       'Content-Length': Buffer.byteLength(html),
@@ -321,7 +346,7 @@ function writeJsonResponse(response, method, status, body) {
 }
 
 async function serveProfileJsonRoute(pathname, method, response) {
-  if (pathname === '/landing/profile/index.json') {
+  if (pathname === '/landing/profile/index.json' || pathname === '/landing/profile/en/index.json') {
     try {
       const { renderProfileIndex } = await import('./profile.mjs');
       writeJsonResponse(response, method, 200, JSON.stringify(await renderProfileIndex()));
@@ -331,18 +356,29 @@ async function serveProfileJsonRoute(pathname, method, response) {
   const profileData = profileDataPath.exec(pathname);
   if (profileData) {
     try {
-      const [, kind, countryId] = profileData;
+      const [, langPrefix, kind, countryId] = profileData;
+      const locale = langPrefix === 'en' ? 'en' : 'id';
       const { renderCountryCard, renderCountryBasics } = await import('./profile.mjs');
-      const data = await (kind === 'basics' ? renderCountryBasics : renderCountryCard)(countryId);
+      const data = await (kind === 'basics' ? renderCountryBasics : renderCountryCard)(countryId, { locale });
       if (!data) response.writeHead(404).end();
       else writeJsonResponse(response, method, 200, JSON.stringify(data));
     } catch { response.writeHead(500).end(); }
     return true;
   }
-  const dossierId = profileDossierPath.exec(pathname)?.[1];
+  const dossierMatch = profileDossierPath.exec(pathname);
+  const dossierId = dossierMatch?.[2];
   if (!dossierId) return false;
+  const isEn = dossierMatch?.[1] === 'en';
   try {
-    const body = await readFile(new URL(`../assets/dossiers/${dossierId}.json`, import.meta.url));
+    let body;
+    if (isEn) {
+      try {
+        body = await readFile(new URL(`../assets/dossiers-en/${dossierId}.json`, import.meta.url));
+      } catch (err) {
+        if (err.code !== 'ENOENT') throw err;
+      }
+    }
+    if (!body) body = await readFile(new URL(`../assets/dossiers/${dossierId}.json`, import.meta.url));
     writeJsonResponse(response, method, 200, body);
   } catch (error) {
     if (error.code === 'ENOENT') writeJsonResponse(response, method, 404, JSON.stringify({ error: 'dossier tidak ditemukan', id: dossierId }));
@@ -353,6 +389,55 @@ async function serveProfileJsonRoute(pathname, method, response) {
 
 function isCompressibleContentType(contentType) {
   return /^(?:text\/(?:css|javascript)|application\/(?:json|geo\+json|javascript)|image\/svg\+xml)/i.test(contentType);
+}
+
+function isCacheableBinaryAsset(contentType) {
+  return /^(?:audio\/|image\/|font\/|model\/|application\/(?:wasm|octet-stream))/i.test(contentType);
+}
+
+function escapeXml(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+let cachedSitemapXml = null;
+async function buildSitemapXml(siteOrigin) {
+  if (cachedSitemapXml && cachedSitemapXml.origin === siteOrigin) return cachedSitemapXml.xml;
+  const { countrySlug } = await import('./profile/slug.mjs');
+  const catalog = JSON.parse(await readFile(new URL('../assets/geo/country-catalog.json', import.meta.url), 'utf8'));
+  const paths = [
+    '/landing/',
+    '/masuk',
+    '/dashboard',
+    ...catalog.countries.map(c => `/profil/${countrySlug(c.name)}`),
+    '/profil/jepang/jelajah',
+    '/profil/jepang/budaya',
+    '/profil/jepang/bahasa',
+  ];
+  const entries = paths.map(p => `  <url><loc>${escapeXml(siteOrigin + p)}</loc></url>`).join('\n');
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  cachedSitemapXml = { origin: siteOrigin, xml };
+  return xml;
+}
+
+function wantsHtmlNotFound(pathname, request) {
+  if (!pathname || pathname.startsWith('/api/') || pathname.startsWith('/assets/') || pathname.startsWith('/landing/')) return false;
+  if (/\.[a-z0-9]{1,8}$/i.test(pathname)) return false;
+  const accept = String(request.headers.accept ?? '');
+  return !accept || accept.includes('text/html') || accept.includes('*/*');
+}
+
+async function serveNotFoundHtml(method, request, response) {
+  try {
+    const { renderNotFoundPage } = await import('./profile.mjs');
+    const html = renderNotFoundPage({ locale: resolveRequestLocale(request) });
+    response.writeHead(404, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Content-Length': Buffer.byteLength(html),
+    });
+    response.end(method === 'HEAD' ? undefined : html);
+  } catch {
+    response.writeHead(404).end();
+  }
 }
 
 async function serveStaticPreviewRoute(pathname, request, response) {
@@ -395,8 +480,15 @@ async function serveStaticPreviewRoute(pathname, request, response) {
           : deskAsset
             ? [deskAsset[1], deskMime]
             : (mgAsset ? [mgAsset[1], mgMime] : (gsAsset ?? routes.get(pathname)));
-  if (!route) { response.writeHead(404).end(); return; }
+  if (!route) {
+    if (wantsHtmlNotFound(pathname, request)) { await serveNotFoundHtml(request.method, request, response); return; }
+    response.writeHead(404).end();
+    return;
+  }
   const [file, contentType] = route;
+  if (isCacheableBinaryAsset(contentType)) {
+    response.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+  }
   const isStrictAtlas = pathname === '/assets/geo/asia-admin0.geojson';
   let encoding = 'identity';
   if (isStrictAtlas) {
@@ -507,7 +599,27 @@ export async function startPreviewServer({
     if (pathname === '/api/gemini-voice') { await geminiVoice(request, response); return; }
     if (request.method !== 'GET' && request.method !== 'HEAD') { response.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
     if (pathname === '/' || pathname === '/landing' || pathname === '/landing/index.html') { response.writeHead(302, { Location: '/landing/' }).end(); return; }
-    if (pathname === '/profil' || pathname?.startsWith('/profil/')) { await serveProfilRoute(pathname, request.method, response); return; }
+    if (pathname === '/sitemap.xml') {
+      const configured = String(globalThis.process?.env?.SITE_URL ?? '').trim().replace(/\/+$/, '');
+      const siteOrigin = /^https?:\/\/[a-z0-9.-]+(?::\d{1,5})?$/i.test(configured)
+        ? configured
+        : `http://${bindHost}:${server.address().port}`;
+      const xml = await buildSitemapXml(siteOrigin);
+      response.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Content-Length': Buffer.byteLength(xml) });
+      response.end(request.method === 'HEAD' ? undefined : xml);
+      return;
+    }
+    if (pathname === '/robots.txt') {
+      const configured = String(globalThis.process?.env?.SITE_URL ?? '').trim().replace(/\/+$/, '');
+      const siteOrigin = /^https?:\/\/[a-z0-9.-]+(?::\d{1,5})?$/i.test(configured)
+        ? configured
+        : `http://${bindHost}:${server.address().port}`;
+      const robots = `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${siteOrigin}/sitemap.xml\n`;
+      response.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Content-Length': Buffer.byteLength(robots) });
+      response.end(request.method === 'HEAD' ? undefined : robots);
+      return;
+    }
+    if (pathname === '/profil' || pathname?.startsWith('/profil/')) { await serveProfilRoute(pathname, request, response); return; }
     if (await serveProfileJsonRoute(pathname, request.method, response)) return;
     await serveStaticPreviewRoute(pathname, request, response);
   });

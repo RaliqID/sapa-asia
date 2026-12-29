@@ -6,12 +6,27 @@
   <meta name="theme-color" content="#17342b">
   <meta name="description" content="Jelajahi bentang alam Asia di atlas 3D, buka profil 48 negara, dan coba perjalanan belajar bersama Nara.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Sapa Asia">
   <meta property="og:title" content="Asia di Atas Awan · Sapa Asia">
   <meta property="og:description" content="Atlas 3D interaktif 48 negara Asia, bacaan budaya, ruang bahasa, quest, dan Meja Ekspedisi 3D bersama Nara.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2317342b'/%3E%3Ccircle cx='16' cy='16' r='11.2' fill='none' stroke='%23ebad54' stroke-width='1.4'/%3E%3Cpath d='M21.4 10.6 18.2 18.2 10.6 21.4 13.8 13.8 21.4 10.6Z' fill='%23faf4e4'/%3E%3Cpath d='M21.4 10.6 18.2 18.2 16 16 13.8 13.8 21.4 10.6Z' fill='%23ebad54'/%3E%3C/svg%3E">
+  <meta property="og:image" content="/landing/media/world-poster.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Asia di Atas Awan · Sapa Asia">
+  <meta name="twitter:description" content="Atlas 3D interaktif 48 negara Asia, bacaan budaya, ruang bahasa, quest, dan Meja Ekspedisi 3D bersama Nara.">
+  <meta name="twitter:image" content="/landing/media/world-poster.webp">
+  <link rel="preload" href="/landing/media/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/landing/media/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/landing/icon.svg">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Sapa Asia","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"id","description":"Atlas 3D interaktif 48 negara Asia, 12 kursus bahasa, dek hafalan SRS SM-2, Quest 10 Pos, dan Meja Ekspedisi 3D bersama Nara."},{"@type":"LearningResource","name":"Atlas & Bahasa 48 Negara Asia","inLanguage":"id","educationalUse":"Self-paced exploration","learningResourceType":"Interactive 3D atlas and language studio"}]}
+  </script>
   <title>Asia di Atas Awan · Sapa Asia</title>
   <link rel="stylesheet" href="./world.css">
   <link rel="stylesheet" href="./holiday-theme.css">
+  <link rel="stylesheet" href="./styles/i18n.css">
   <script>
     (function () {
       var p = new URLSearchParams(location.search);
@@ -29,6 +44,7 @@
   <script type="module" src="./landing-interactive.mjs"></script>
   <script type="module" src="./profile/phrase-audio.mjs"></script>
   <script type="module" src="./holiday-theme.mjs"></script>
+  <script type="module" src="./i18n-boot.mjs"></script>
 </head>
 <body>
   <div id="cloud-opening" class="cloud-opening">
@@ -78,6 +94,7 @@
         </svg>
           <span class="search-link-text">Cari negara</span>
         </button>
+        <div class="locale-switch-slot" data-locale-switch data-locale-variant="light"></div>
         <a id="nav-auth-link" class="nav-auth-link" href="/masuk">Masuk</a>
       </nav>
     </div>
@@ -161,38 +178,47 @@
             <a class="panorama-photo-credits" href="#sumber-visual">Kredit foto</a>
           </nav>
           <div class="chapter-caption chapter-caption--relief">
-            <div class="relief-card-head">
-              <p class="chapter-label">02 / 03 · Relief</p>
-              <span class="relief-coords">27.9° LU · 86.9° BT</span>
-            </div>
-            <h2 id="surface-title">Di kaki Himalaya</h2>
-            <figure class="relief-media">
-              <img src="./media/regions/himalaya-nepal.webp" alt="Barisan puncak Everest dan Lhotse di pegunungan Himalaya, Nepal" width="960" height="640" loading="lazy" decoding="async">
-              <figcaption>
-                <strong>Everest · 8.848 m</strong>
-                <span>Atap Dunia · Asia Selatan</span>
-              </figcaption>
-            </figure>
-            <div class="relief-scale" aria-label="Legenda ketinggian peta relief">
-              <span class="relief-scale-bar" aria-hidden="true"></span>
-              <div class="relief-scale-labels">
-                <span>Lembah &lt;500 m</span>
-                <span>Dataran 3.000 m</span>
-                <span>Puncak 8.848 m</span>
+            <div class="relief-masthead">
+              <div class="relief-masthead-main">
+                <div class="relief-card-head">
+                  <p class="chapter-label">02 / 03 · Relief Topografi</p>
+                  <span class="relief-coords">27.9° LU · 86.9° BT</span>
+                </div>
+                <h2 id="surface-title">Di kaki Himalaya</h2>
               </div>
+              <p class="relief-copy">Menyusuri dinding es tertinggi di bumi dari lembah sungai Asia Selatan hingga punggung Everest di Nepal dan Bhutan.</p>
             </div>
-            <div class="relief-note">
-              <img class="relief-nara" src="./media/nara-peak.webp" alt="" width="560" height="536" loading="lazy" decoding="async">
-              <p>Ikuti punggung pegunungan dari Nepal dan Bhutan hingga dataran sungai di sisi selatannya.</p>
-            </div>
-            <div class="relief-actions">
-              <a class="chapter-link relief-primary" href="#tujuan">
-                Buka atlas 48 negara
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 4v15m-5-5 5 5 5-5"/>
+            <div class="relief-dock">
+              <div class="relief-profile" aria-label="Profil elevasi Himalaya dari lembah 500 meter hingga puncak Everest 8.848 meter">
+                <svg class="relief-ridge-svg" viewBox="0 0 144 36" width="144" height="36" fill="none" aria-hidden="true">
+                  <path d="M2 31 L26 29 L48 23 L70 25 L94 12 L111 5 L127 17 L142 26 L142 34 L2 34 Z" fill="rgba(23, 52, 43, 0.08)"/>
+                  <path d="M2 31 L26 29 L48 23 L70 25 L94 12 L111 5 L127 17 L142 26" stroke="#17342b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="111" y1="5" x2="111" y2="33" stroke="#8a5409" stroke-width="1" stroke-dasharray="2 2"/>
+                  <circle cx="111" cy="5" r="3" fill="#eab354" stroke="#17342b" stroke-width="1.3"/>
                 </svg>
-              </a>
-              <button class="relief-secondary" type="button" data-quick-country="NPL">Intip Nepal</button>
+                <div class="relief-profile-meta">
+                  <strong>Everest 8.848 m</strong>
+                  <span>Lembah 500 m</span>
+                </div>
+              </div>
+              <span class="atlas-dock-divider" aria-hidden="true"></span>
+              <div class="atlas-quick-group" role="group" aria-label="Intip negara di koridor Himalaya">
+                <span class="atlas-quick-label">Koridor puncak</span>
+                <div class="atlas-quick-chips">
+                  <button type="button" class="atlas-quick-chip" data-quick-country="NPL">Nepal</button>
+                  <button type="button" class="atlas-quick-chip" data-quick-country="BTN">Bhutan</button>
+                  <button type="button" class="atlas-quick-chip" data-quick-country="IND">India</button>
+                </div>
+              </div>
+              <span class="atlas-dock-divider" aria-hidden="true"></span>
+              <div class="relief-actions">
+                <a class="chapter-link relief-primary" href="#tujuan">
+                  Buka atlas 48 negara
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 4v15m-5-5 5 5 5-5"/>
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
           <div class="chapter-caption chapter-caption--atlas">
@@ -275,10 +301,10 @@
           <div class="field-guide-body">
             <nav class="field-route" data-guide-nav aria-label="Langkah ekspedisi Jepang" hidden>
               <ol>
-                <li><button type="button" data-guide-index="0" data-guide-label="Pilih Jepang" aria-controls="guide-step-1" aria-pressed="true"><span aria-hidden="true">01</span><strong>Pilih Jepang</strong></button></li>
-                <li><button type="button" data-guide-index="1" data-guide-label="Kenali Asakusa" aria-controls="guide-step-2" aria-pressed="false"><span aria-hidden="true">02</span><strong>Kenali Asakusa</strong></button></li>
-                <li><button type="button" data-guide-index="2" data-guide-label="Berlatih menyapa" aria-controls="guide-step-3" aria-pressed="false"><span aria-hidden="true">03</span><strong>Berlatih menyapa</strong></button></li>
-                <li><button type="button" data-guide-index="3" data-guide-label="Cap paspormu" aria-controls="guide-step-4" aria-pressed="false"><span aria-hidden="true">04</span><strong>Cap paspormu</strong></button></li>
+                <li><button type="button" data-guide-index="0" data-guide-label="Pilih Jepang" aria-controls="guide-step-1" aria-pressed="true"><span class="route-num" aria-hidden="true">01</span><span class="route-copy"><strong>Pilih Jepang</strong><small>48 negara di atlas 3D</small></span></button></li>
+                <li><button type="button" data-guide-index="1" data-guide-label="Kenali Asakusa" aria-controls="guide-step-2" aria-pressed="false"><span class="route-num" aria-hidden="true">02</span><span class="route-copy"><strong>Kenali Asakusa</strong><small>Tempat, budaya &amp; etika</small></span></button></li>
+                <li><button type="button" data-guide-index="2" data-guide-label="Berlatih menyapa" aria-controls="guide-step-3" aria-pressed="false"><span class="route-num" aria-hidden="true">03</span><span class="route-copy"><strong>Berlatih menyapa</strong><small>Audio asli &amp; simulasi</small></span></button></li>
+                <li><button type="button" data-guide-index="3" data-guide-label="Cap paspormu" aria-controls="guide-step-4" aria-pressed="false"><span class="route-num" aria-hidden="true">04</span><span class="route-copy"><strong>Cap paspormu</strong><small>Stempel 3D &amp; rekam XP</small></span></button></li>
               </ol>
             </nav>
 
@@ -289,10 +315,21 @@
                   <figcaption>Atlas 3D · Jepang dalam sorotan</figcaption>
                 </figure>
                 <div class="field-copy">
-                  <p class="field-entry-kicker">01 / 04 · Atlas</p>
-                  <h3 id="guide-title-1">Tentukan tujuanmu.</h3>
-                  <p>Pilih Jepang di peta atau cari namanya untuk membuka panel negara dan profil.</p>
-                  <a class="field-action" href="#tujuan">Buka atlas <span aria-hidden="true">↑</span></a>
+                  <div class="field-copy-top">
+                    <div class="field-copy-meta">
+                      <p class="field-entry-kicker">01 / 04 · Atlas</p>
+                      <span class="field-entry-spec">48 Negara · 5 Kawasan</span>
+                    </div>
+                    <h3 id="guide-title-1">Tentukan tujuanmu.</h3>
+                    <p>Pilih Jepang langsung di daratan 3D atau cari namanya lewat pencarian cepat untuk membuka panel negara dan profil lengkapnya.</p>
+                    <dl class="field-highlights">
+                      <div><dt>Navigasi 3D</dt><dd>Sorot batas negara secara langsung</dd></div>
+                      <div><dt>Pintasan cepat</dt><dd>Cari nama, kawasan, atau bahasa</dd></div>
+                    </dl>
+                  </div>
+                  <div class="field-copy-foot">
+                    <a class="field-action" href="#tujuan">Buka atlas <span aria-hidden="true">↑</span></a>
+                  </div>
                 </div>
               </article>
 
@@ -302,10 +339,21 @@
                   <figcaption><span>Nakamise · Asakusa, Tokyo</span> <span><a href="https://commons.wikimedia.org/wiki/File:Nakamise_by_Aranril_in_Asakusa,_Tokyo.jpg">Aranril</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · dipotong</span></figcaption>
                 </figure>
                 <div class="field-copy">
-                  <p class="field-entry-kicker">02 / 04 · Profil negara</p>
-                  <h3 id="guide-title-2">Singgah di Asakusa.</h3>
-                  <p>Susuri pertokoan Nakamise menuju kuil Sensō-ji. Temukan kebiasaan setempat di profil Jepang.</p>
-                  <a class="field-action" href="/profil/jepang">Baca profil Jepang <span aria-hidden="true">↗</span></a>
+                  <div class="field-copy-top">
+                    <div class="field-copy-meta">
+                      <p class="field-entry-kicker">02 / 04 · Profil negara</p>
+                      <span class="field-entry-spec">192 Foto · Bersumber</span>
+                    </div>
+                    <h3 id="guide-title-2">Singgah di Asakusa.</h3>
+                    <p>Susuri lorong Nakamise menuju kuil Sensō-ji, cek waktu lokal setempat, dan pelajari tata krama nyata warga lokal.</p>
+                    <dl class="field-highlights">
+                      <div><dt>Dossier utuh</dt><dd>Tempat, budaya, dan etika santun</dd></div>
+                      <div><dt>Fakta tepercaya</dt><dd>Tautan sumber UNESCO &amp; resmi</dd></div>
+                    </dl>
+                  </div>
+                  <div class="field-copy-foot">
+                    <a class="field-action" href="/profil/jepang">Baca profil Jepang <span aria-hidden="true">↗</span></a>
+                  </div>
                 </div>
               </article>
 
@@ -315,17 +363,28 @@
                   <figcaption>Rute latihan · Jepang</figcaption>
                 </figure>
                 <div class="field-copy" data-speak-scope>
-                  <p class="field-entry-kicker">03 / 04 · Peta Misi</p>
-                  <h3 id="guide-title-3">Tanya arah bersama Nara.</h3>
-                  <p>Dengar <i lang="ja-Latn">sumimasen</i> (<span lang="ja">すみません</span>). Di dashboard, pakai frasa ini untuk bertanya arah ke Stasiun Asakusa.</p>
-                  <div class="field-copy-actions">
-                    <button type="button" class="field-tool" data-speak-text="すみません" data-speak-lang="ja" aria-pressed="false" hidden>
-                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7m3-9a8 8 0 0 1 0 11"/></svg>
-                      <span data-speak-label>Dengar frasa</span>
-                    </button>
-                    <a class="field-action" href="#perjalanan">Lihat cuplikan meja <span aria-hidden="true">↓</span></a>
+                  <div class="field-copy-top">
+                    <div class="field-copy-meta">
+                      <p class="field-entry-kicker">03 / 04 · Peta Misi</p>
+                      <span class="field-entry-spec">12 Bahasa · 810 Audio</span>
+                    </div>
+                    <h3 id="guide-title-3">Tanya arah bersama Nara.</h3>
+                    <p>Dengar <i lang="ja-Latn">sumimasen</i> (<span lang="ja">すみません</span>). Di dashboard, pakai frasa ini dalam latihan dengar dan simulasi dialog nyata.</p>
+                    <dl class="field-highlights">
+                      <div><dt>Suara autentik</dt><dd>Audio asli + mode lambat 0.75×</dd></div>
+                      <div><dt>Latihan aktif</dt><dd>Susun kalimat, dialog &amp; dek SRS</dd></div>
+                    </dl>
                   </div>
-                  <span class="field-audio-status" data-speak-status role="status"></span>
+                  <div class="field-copy-foot">
+                    <div class="field-copy-actions">
+                      <button type="button" class="field-tool" data-speak-text="すみません" data-speak-lang="ja" aria-pressed="false" hidden>
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7m3-9a8 8 0 0 1 0 11"/></svg>
+                        <span data-speak-label>Dengar frasa</span>
+                      </button>
+                      <a class="field-action" href="#perjalanan">Lihat cuplikan meja <span aria-hidden="true">↓</span></a>
+                    </div>
+                    <span class="field-audio-status" data-speak-status role="status"></span>
+                  </div>
                 </div>
               </article>
 
@@ -338,14 +397,25 @@
                   <figcaption>Contoh stempel ekspedisi · Jepang</figcaption>
                 </figure>
                 <div class="field-copy">
-                  <p class="field-entry-kicker">04 / 04 · Paspor</p>
-                  <h3 id="guide-title-4">Simpan jejakmu.</h3>
-                  <p>Tuntaskan kegiatan untuk mendapat stempel Jepang di Paspor Ekspedisi. Coba cap contohnya di sini.</p>
-                  <div class="field-copy-actions">
-                    <button type="button" class="field-tool" data-guide-stamp hidden>Coba cap</button>
-                    <a class="field-action" href="/masuk">Masuk ke dashboard <span aria-hidden="true">↗</span></a>
+                  <div class="field-copy-top">
+                    <div class="field-copy-meta">
+                      <p class="field-entry-kicker">04 / 04 · Paspor</p>
+                      <span class="field-entry-spec">Quest 10-Pos · Cap 3D</span>
+                    </div>
+                    <h3 id="guide-title-4">Simpan jejakmu.</h3>
+                    <p>Tuntaskan latihan dan Quest 10-Pos untuk membuka stempel Jepang di Paspor Ekspedisi 3D serta sertifikat kelulusan bahasa.</p>
+                    <dl class="field-highlights">
+                      <div><dt>Level &amp; XP</dt><dd>Tersimpan otomatis di akunmu</dd></div>
+                      <div><dt>Meja Kolektor</dt><dd>Paspor 3D, jurnal &amp; kartu pos</dd></div>
+                    </dl>
                   </div>
-                  <span data-guide-stamp-status class="sr-only" role="status"></span>
+                  <div class="field-copy-foot">
+                    <div class="field-copy-actions">
+                      <button type="button" class="field-tool" data-guide-stamp hidden>Coba cap</button>
+                      <a class="field-action" href="/masuk">Masuk ke dashboard <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <span data-guide-stamp-status class="sr-only" role="status"></span>
+                  </div>
                 </div>
               </article>
             </div>
@@ -381,7 +451,10 @@
                   <p class="fly-card-kicker"><span id="fly-step-badge">01 / 05</span> · <span id="fly-count">11 negara</span></p>
                   <h3 id="fly-region">Asia Tenggara</h3>
                 </div>
-                <span id="fly-greeting-pill" class="fly-greeting-text">Selamat pagi</span>
+                <button id="fly-greeting-pill" class="fly-greeting-btn" type="button" aria-pressed="false" aria-label="Dengar sapaan kawasan">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7"/></svg>
+                  <span id="fly-greeting-label" data-i18n-skip>Selamat pagi</span>
+                </button>
               </div>
 
               <div id="fly-visual" class="fly-visual" data-kind="photo">
@@ -475,7 +548,13 @@
                   <img src="/landing/profile/photos/JPN/nakamise.webp" alt="Lorong Nakamise di Asakusa, Tokyo" width="240" height="160" loading="lazy" decoding="async">
                   <div class="desk-art-copy">
                     <span class="desk-art-kicker">Contoh 1 dari 48 negara · Jepang</span>
-                    <strong>すみません</strong>
+                    <div class="desk-art-phrase-row">
+                      <strong lang="ja">すみません</strong>
+                      <button id="desk-journal-audio" class="desk-phrase-play" type="button" aria-label="Putar audio pengucapan sumimasen" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7m3-9a8 8 0 0 1 0 11"/></svg>
+                        <span>Dengar</span>
+                      </button>
+                    </div>
                     <small>Sumimasen · Permisi sopan sebelum bertanya</small>
                   </div>
                 </div>
@@ -607,6 +686,8 @@
         <li><a href="https://commons.wikimedia.org/wiki/File:Registan_-_Gusjer.jpg">Registan, Samarkand · Gustavo Jeronimo, CC BY 2.0</a></li>
         <li><a href="https://commons.wikimedia.org/wiki/File:Big_Almaty_Lake_(Bolshaya_Almatinka)_in_June.jpg">Big Almaty Lake, Kazakhstan · Public Domain</a></li>
         <li><a href="https://commons.wikimedia.org/wiki/File:Issyk-Kul,_Kyrgyzstan_(6019934565).jpg">Issyk-Kul &amp; Tian Shan, Kirgizstan · Thomas Depenbusch, CC BY 2.0</a></li>
+        <li><a href="https://polyhaven.com/models">Model &amp; tekstur Meja Ekspedisi 3D · Poly Haven, CC0 1.0</a></li>
+        <li>Audio pengucapan 48 negara (810 klip statis) · disintesis dengan bobot OmniVoice (CC-BY-NC, non-komersial); tanpa menyalin kode sumber AGPL-3.0</li>
       </ul>
     </details>
     <a href="#panorama">Kembali ke panorama</a>

@@ -468,11 +468,17 @@ export async function createExpeditionView(host, canvas, options = {}) {
         anim.overviewMode = Boolean(overview);
         if (prevOverview !== anim.overviewMode || prevActive !== anim.activeModel) anim.hotspotsDirty = true;
         if (hover !== undefined) anim.hoveredTarget = hover;
-        if (pointerAim) { anim.aimX = pointerAim.x; anim.aimY = pointerAim.y; }
+        if (pointerAim) {
+          anim.aimX = Math.max(-1, Math.min(1, Number(pointerAim.x) || 0));
+          anim.aimY = Math.max(-1, Math.min(1, Number(pointerAim.y) || 0));
+        }
         const preset = customCamera ?? cameraPresets[anim.overviewMode ? 'overview' : (anim.activeModel in cameraPresets ? anim.activeModel : 'overview')];
         anim.targetZoom = customCamera?.zoom ?? 1;
-        anim.targetPos.set(preset.pos[0] + anim.aimX * (cinema ? 0.56 : 0.42), preset.pos[1] - anim.aimY * (cinema ? 0.28 : 0.22), preset.pos[2] + anim.aimY * 0.3);
-        anim.targetLook.set(preset.look[0] + anim.aimX * 0.14, preset.look[1], preset.look[2] + anim.aimY * 0.08);
+        const aimScaleX = cinema ? 0.24 : 0.42;
+        const aimScaleY = cinema ? 0.14 : 0.22;
+        const aimScaleZ = cinema ? 0.14 : 0.3;
+        anim.targetPos.set(preset.pos[0] + anim.aimX * aimScaleX, preset.pos[1] - anim.aimY * aimScaleY, preset.pos[2] + anim.aimY * aimScaleZ);
+        anim.targetLook.set(preset.look[0] + anim.aimX * (cinema ? 0.08 : 0.14), preset.look[1], preset.look[2] + anim.aimY * 0.06);
         if (immediate) {
           anim.currentPos.copy(anim.targetPos);
           anim.currentLook.copy(anim.targetLook);

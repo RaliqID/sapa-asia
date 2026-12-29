@@ -102,3 +102,68 @@ test('preview exposes /api/capabilities boolean flags without leaking secrets', 
     await on.close();
   }
 });
+
+test('preview serves PWA manifest, robots.txt, sitemap.xml, branded 404, binary caching, and compact profile SEO', async () => {
+  const { url, close } = await startPreviewServer();
+  try {
+    const manifestRes = await rawRequest(url, '/manifest.webmanifest');
+    assert.equal(manifestRes.status, 200);
+    assert.match(manifestRes.headers['content-type'], /application\/manifest\+json/);
+    const manifest = JSON.parse(manifestRes.body.toString('utf8'));
+    assert.equal(manifest.start_url, '/landing/');
+    assert.equal(manifest.display, 'standalone');
+    assert.equal((await rawRequest(url, '/landing/icon.svg')).status, 200);
+
+    const robotsRes = await rawRequest(url, '/robots.txt');
+    assert.equal(robotsRes.status, 200);
+    assert.match(robotsRes.body.toString('utf8'), /Disallow:\s*\/api\//);
+    assert.match(robotsRes.body.toString('utf8'), /Sitemap:\s*http:\/\/127\.0\.0\.1:\d+\/sitemap\.xml/);
+
+    const sitemapRes = await rawRequest(url, '/sitemap.xml');
+    assert.equal(sitemapRes.status, 200);
+    assert.match(sitemapRes.headers['content-type'], /application\/xml/);
+    const locs = sitemapRes.body.toString('utf8').match(/<loc>/g) ?? [];
+    assert.equal(locs.length, 54);
+
+    const page404 = await rawRequest(url, '/halaman-tidak-ditemukan-uji');
+    assert.equal(page404.status, 404);
+    assert.match(page404.headers['content-type'], /^text\/html/);
+    assert.match(page404.body.toString('utf8'), /Halaman tidak ditemukan/);
+    assert.match(page404.body.toString('utf8'), /name="robots" content="noindex"/);
+
+    const asset404 = await rawRequest(url, '/landing/tidak-ada.mjs');
+    assert.equal(asset404.status, 404);
+    assert.equal(asset404.body.length, 0);
+
+    const mediaRes = await rawRequest(url, '/landing/media/world-poster.webp', undefined, 'HEAD');
+    assert.equal(mediaRes.status, 200);
+    assert.equal(mediaRes.headers['cache-control'], 'public, max-age=86400, stale-while-revalidate=604800');
+
+    const idnRes = await rawRequest(url, '/profil/indonesia');
+    assert.equal(idnRes.status, 200);
+    assert.ok(idnRes.body.length < 90_000, `Expected compact /profil/indonesia < 90KB, got ${idnRes.body.length}`);
+    const idnHtml = idnRes.body.toString('utf8');
+    assert.match(idnHtml, /<meta name="description" content="[^"]+"/);
+    assert.match(idnHtml, /<meta property="og:image" content="[^"]+"/);
+    assert.match(idnHtml, /<meta name="twitter:card" content="summary_large_image">/);
+    assert.match(idnHtml, /application\/ld\+json/);
+    assert.match(idnHtml, /data-open-compare="IDN"/);
+
+    const cmpModRes = await rawRequest(url, '/landing/profile/country-compare.mjs');
+    assert.equal(cmpModRes.status, 200);
+  } finally {
+    await close();
+  }
+});
+
+test('country-compare helpers compute geodesic distance and timezone delta accurately', async () => {
+  const { haversineKm, formatTimeDiff } = await import('../profile/country-compare.mjs');
+  const kmIdnJpn = haversineKm(106.8456, -6.2088, 139.6917, 35.6895);
+  assert.ok(kmIdnJpn > 5700 && kmIdnJpn < 5900, `Expected Jakarta-Tokyo ~5780 km, got ${kmIdnJpn}`);
+  assert.equal(haversineKm(106.8, -6.2, 106.8, -6.2), 0);
+  const fixedNow = new Date('2026-06-15T06:00:00Z');
+  assert.equal(formatTimeDiff('Asia/Jakarta', 'Asia/Tokyo', false, fixedNow), 'Selisih +2 jam');
+  assert.equal(formatTimeDiff('Asia/Jakarta', 'Asia/Tokyo', true, fixedNow), '+2 hrs diff');
+  assert.equal(formatTimeDiff('Asia/Jakarta', 'Asia/Bangkok', false, fixedNow), 'Waktu lokal sama');
+  assert.equal(formatTimeDiff('Asia/Jakarta', 'Asia/Bangkok', true, fixedNow), 'Same local time');
+});

@@ -30,6 +30,11 @@ const landingFiles = [
   'dashboard-navigation.mjs',
   'dashboard-prefs.mjs',
   'audio-player.mjs',
+  'sound-engine.mjs',
+  'i18n-dict.mjs',
+  'i18n-content-en.json',
+  'i18n.mjs',
+  'i18n-boot.mjs',
   'dashboard-profile-drawer.mjs',
   'dashboard-profile-settings.mjs',
   'avatar-upload.mjs',
@@ -185,6 +190,9 @@ async function copyStaticPagesAndAssets() {
   await copyFile(join(root, 'landing', 'dashboard.html'), join(dist, 'dashboard', 'index.html'));
   await copyIfExists(join(root, 'landing', 'favicon.ico'), join(dist, 'landing', 'favicon.ico'));
   await copyIfExists(join(root, 'landing', 'favicon.ico'), join(dist, 'favicon.ico'));
+  await copyIfExists(join(root, 'landing', 'icon.svg'), join(dist, 'landing', 'icon.svg'));
+  await copyIfExists(join(root, 'landing', 'manifest.webmanifest'), join(dist, 'manifest.webmanifest'));
+  await copyIfExists(join(root, 'landing', 'robots.txt'), join(dist, 'robots.txt'));
   for (const dir of landingDirs) {
     const srcDir = join(root, 'landing', dir);
     const destDir = join(dist, 'landing', dir);
@@ -207,10 +215,12 @@ async function buildCountryArtifacts(countries) {
   let dossiersBuilt = 0;
   for (const country of countries) {
     const slug = countrySlug(country.name);
-    const [{ status, html }, card, basics] = await Promise.all([
+    const [{ status, html }, card, basics, cardEn, basicsEn] = await Promise.all([
       renderCountryProfile(slug),
       renderCountryCard(country.id),
       renderCountryBasics(country.id),
+      renderCountryCard(country.id, { locale: 'en' }),
+      renderCountryBasics(country.id, { locale: 'en' }),
     ]);
     if (status !== 200) throw new Error(`Gagal render profil ${country.id} (${slug}): HTTP ${status}`);
     const profileDir = join(dist, 'profil', slug);
@@ -218,13 +228,25 @@ async function buildCountryArtifacts(countries) {
     await writeFile(join(profileDir, 'index.html'), html, 'utf8');
     profilesBuilt++;
     await writeFile(join(dist, 'landing', 'profile', 'data', `${country.id}.json`), JSON.stringify(card), 'utf8');
+    await writeFile(join(dist, 'landing', 'profile', 'en', 'data', `${country.id}.json`), JSON.stringify(cardEn), 'utf8');
     cardsBuilt++;
     await writeFile(join(dist, 'landing', 'profile', 'basics', `${country.id}.json`), JSON.stringify(basics), 'utf8');
+    await writeFile(join(dist, 'landing', 'profile', 'en', 'basics', `${country.id}.json`), JSON.stringify(basicsEn), 'utf8');
     basicsBuilt++;
     const copied = await copyIfExists(
       join(root, 'assets', 'dossiers', `${country.id}.json`),
       join(dist, 'landing', 'profile', 'dossier', `${country.id}.json`),
     );
+    const copiedEn = await copyIfExists(
+      join(root, 'assets', 'dossiers-en', `${country.id}.json`),
+      join(dist, 'landing', 'profile', 'en', 'dossier', `${country.id}.json`),
+    );
+    if (!copiedEn) {
+      await copyIfExists(
+        join(root, 'assets', 'dossiers', `${country.id}.json`),
+        join(dist, 'landing', 'profile', 'en', 'dossier', `${country.id}.json`),
+      );
+    }
     if (copied) dossiersBuilt++;
   }
   return { profilesBuilt, cardsBuilt, basicsBuilt, dossiersBuilt };
@@ -235,13 +257,18 @@ async function main() {
   await mkdir(join(dist, 'landing', 'profile', 'data'), { recursive: true });
   await mkdir(join(dist, 'landing', 'profile', 'basics'), { recursive: true });
   await mkdir(join(dist, 'landing', 'profile', 'dossier'), { recursive: true });
+  await mkdir(join(dist, 'landing', 'profile', 'en', 'data'), { recursive: true });
+  await mkdir(join(dist, 'landing', 'profile', 'en', 'basics'), { recursive: true });
+  await mkdir(join(dist, 'landing', 'profile', 'en', 'dossier'), { recursive: true });
   await mkdir(join(dist, 'assets', 'geo'), { recursive: true });
 
   await copyStaticPagesAndAssets();
 
   const catalog = JSON.parse(await readFile(join(root, 'assets', 'geo', 'country-catalog.json'), 'utf8'));
   const profileIndex = await renderProfileIndex();
-  await writeFile(join(dist, 'landing', 'profile', 'index.json'), JSON.stringify(profileIndex, null, 2) + '\n', 'utf8');
+  const profileIndexJson = JSON.stringify(profileIndex, null, 2) + '\n';
+  await writeFile(join(dist, 'landing', 'profile', 'index.json'), profileIndexJson, 'utf8');
+  await writeFile(join(dist, 'landing', 'profile', 'en', 'index.json'), profileIndexJson, 'utf8');
 
   const counts = await buildCountryArtifacts(catalog.countries);
   for (const topic of JAPAN_TOPICS) {
@@ -253,6 +280,18 @@ async function main() {
   }
   const { html: notFoundHtml } = await renderCountryProfile('tidak-ditemukan');
   await writeFile(join(dist, '404.html'), notFoundHtml, 'utf8');
+  const sitemapBase = /^https?:\/\/[a-z0-9.-]+(?::\d{1,5})?$/i.test(String(process.env.SITE_URL ?? '').trim().replace(/\/+$/, ''))
+    ? String(process.env.SITE_URL).trim().replace(/\/+$/, '')
+    : 'https://sapa-asia.local';
+  const sitemapPaths = [
+    '/landing/',
+    '/masuk',
+    '/dashboard',
+    ...catalog.countries.map(c => `/profil/${countrySlug(c.name)}`),
+    ...JAPAN_TOPICS.map(t => `/profil/jepang/${t}`),
+  ];
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `  <url><loc>${sitemapBase}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
+  await writeFile(join(dist, 'sitemap.xml'), sitemapXml, 'utf8');
 
   process.stdout.write(`BUILD OK · ${counts.profilesBuilt} profil HTML, ${JAPAN_TOPICS.length} ruang Jepang, ${counts.cardsBuilt} kartu JSON, ${counts.basicsBuilt} paket Dasar, dossier: ${counts.dossiersBuilt}/${catalog.countries.length}, index (${profileIndex.completeCount}/${profileIndex.total} lengkap) -> dist/\n`);
 }

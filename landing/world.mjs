@@ -1,3 +1,4 @@
+import { profileDataBase } from './i18n.mjs';
 import { countrySlug } from './profile/slug.mjs';
 import { getCurrentUser, logout } from './auth.mjs';
 import { isMobileDevice } from './mobile-guard.mjs';
@@ -340,6 +341,9 @@ function setupCountrySearch(loadCountries, selectCountry, clearHover, signal) {
     selectResult(cand[Math.floor(Math.random() * cand.length)]);
   }, { signal });
   close.addEventListener('click', () => dialog.close(), { signal });
+  dialog.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); dialog.close(); } }, { signal });
+  dialog.addEventListener('pointerdown', e => { state.pressedBackdrop = e.target === dialog; }, { signal });
+  dialog.addEventListener('click', e => { if (state.pressedBackdrop && e.target === dialog) dialog.close(); state.pressedBackdrop = false; }, { signal });
   dialog.addEventListener('close', () => { if (!dialog.open) state.opener?.focus({ preventScroll: true }); }, { signal });
 }
 
@@ -449,7 +453,7 @@ function setupCountryPreview(canvas, getScene, signal, onClose) {
   async function loadEditorial(country, ctrl) {
     let editorial;
     try {
-      const r = await fetch('/landing/profile/data/' + country.id + '.json', { signal: ctrl.signal });
+      const r = await fetch(`${profileDataBase()}/data/${country.id}.json`, { signal: ctrl.signal });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       editorial = await r.json();
       if (editorial?.id !== country.id) throw new Error('Identitas pratinjau tidak cocok.');
