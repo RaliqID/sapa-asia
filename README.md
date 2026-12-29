@@ -4,22 +4,22 @@ Aplikasi web pembelajaran budaya, geografi, dan bahasa untuk 48 negara Asia. Dib
 
 ## Fitur Utama
 
-- **Landing Atlas 3D (`/landing/`)**: peta relief Asia 3D interaktif, pemilihan 48 negara, tur lima kawasan, dan pratinjau cepat.
-- **48 Profil Negara (`/profil/<slug-negara>/`)**: ringkasan, tempat ikonik, budaya, frasa dasar, peta koordinat, dan 192 foto berkredit di lima kawasan Asia (Timur 5, Tenggara 11, Selatan 9, Tengah 5, Barat 18), termasuk tiga ruang mendalam Jepang (`/profil/jepang/`).
+- **Landing Atlas 3D (`/landing/`)**: peta relief Asia 3D interaktif (pesawat merah, awan lembut, plateau scroll pemaaf, rail bab `01/02/03`), Atlas terbuka tanpa kotak kiri, pratinjau cepat 48 negara, Meja Ekspedisi 3D PBR terkompresi (`1,73 MB`), dan kartu Boarding Pass ekspedisi.
+- **48 Profil Negara (`/profil/<slug-negara>/`)**: ringkasan, tempat ikonik, budaya, **Editorial Phrasebook Folio** dengan 336 tombol pengucapan statis, peta koordinat SVG terkompresi (~80–90% lebih ringan untuk Indonesia/Tiongkok), 192 foto berkredit, metadata Open Graph / Twitter / JSON-LD `LearningResource`, serta tiga ruang mendalam Jepang (`/profil/jepang/{jelajah,budaya,bahasa}`).
 - **Autentikasi & Keamanan (`/masuk/`)**:
   - Registrasi dan masuk memakai password hashing `scrypt` di server, bot shield (honeypot, challenge bertanda tangan HMAC, batas waktu isi), dan cookie sesi `HttpOnly` + `SameSite=Lax`.
   - Verifikasi email dan **Lupa Kata Sandi** dengan OTP 6 digit via Gmail SMTP (`smtp.gmail.com:465`) atau alternatif Resend API.
-  - **Ubah Kata Sandi**, daftar **Sesi Aktif**, cabut sesi satuan (dengan proteksi IDOR), dan **Keluar dari semua perangkat** di panel profil.
+  - **Ubah Kata Sandi**, daftar **Sesi Aktif**, cabut sesi satuan (dengan proteksi IDOR), **Keluar dari semua perangkat**, dan **Hapus Akun permanen** self-serve (konfirmasi ganda `HAPUS` + kata sandi) di panel profil.
   - Dukungan **Google Sign-In** (OAuth 2.0 Web Client ID).
-  - Header keamanan OWASP (`CSP`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`) dan audit log bermasker email tanpa menyimpan kata sandi/OTP/token mentah.
+  - Header keamanan OWASP (`CSP`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`), halaman `404` editorial bermerek, `/manifest.webmanifest`, `/robots.txt`, `/sitemap.xml` (54 URL), dan caching biner (`public, max-age=86400, stale-while-revalidate=604800`) tanpa mengorbankan `no-store` pada API & HTML.
 - **Dashboard Ekspedisi (`/dashboard/`)**:
-  - **Onboarding Identitas 5 Pertanyaan** (menghasilkan profil & gelar penjelajah) serta **Panduan Nara** (`driver.js` spotlight) yang memandu tiap fitur.
-  - **01 Jelajah (Atlas 3D)**: 48 negara terbuka sejak awal, bacaan dasar 192 topik bersumber, dan pintasan langsung ke Asisten Nara.
-  - **02 Bahasa (Ruang Bahasa & SRS)**: 12 kursus bahasa Asia aktif (36 topik berurutan dengan audio, latihan, dialog; dimulai dari 3 bahasa inti Indonesia, Jepang, Inggris) serta Dek Hafalan SRS SM-2 lintas 48 negara.
-  - **03 Quest 10 Pos**: jalur 10 pos per negara, tantangan harian 3 ronde, dan stempel penaklukan.
+  - **Onboarding Identitas 5 Pertanyaan** (menghasilkan profil & gelar penjelajah), **Panduan Nara** (`driver.js` spotlight), serta **Command Palette (`Ctrl+K` / `Cmd+K`)** lintas 12 bahasa & 48 negara.
+  - **01 Jelajah (Atlas 3D)**: 48 negara terbuka sejak awal, 3 mode langit (`Pagi / Senja / Malam`), bacaan dasar 192 topik bersumber, dan pintasan langsung ke Asisten Nara.
+  - **02 Bahasa (Ruang Bahasa & SRS)**: 12 kursus bahasa Asia aktif (36 topik berurutan dengan audio neural **810 klip MP3 statis**, latihan terkunci, dialog murni bahasa target termasuk RTL Arab), **Sertifikat Lulus Bahasa PNG (1200×760)** saat 3/3 topik tuntas, serta Dek Hafalan SRS SM-2 lintas 48 negara.
+  - **03 Quest 10 Pos**: jalur 10 pos per negara, **Live Chronometer** (`MM:SS` + bonus `Kilat`/`Sigap`/`Teliti`), tantangan harian 3 ronde, 3 hati, kombo, dan stempel penaklukan.
   - **04 Pulau Festival 3D**: dunia festival interaktif 3D dengan misi, lentera, dan artefak.
-  - **05 Meja Ekspedisi 3D**: buku catatan, peta Asia/siluet negara dinamis dengan cache tekstur `themeKey` + LRU, paspor & stempel kayu 3D, serta optimalisasi render (shadow map terkelola, raycast ter-throttle 1x per `rAF`, hotspot `translate3d`).
-  - **Kalender Belajar & Asisten Nara**: kalender jejak harian, checklist sesi adaptif 5/10/15 menit dengan timer, pemilih negara cepat yang dapat dicari, salin/simpan rencana ke catatan, serta **dukungan lampiran gambar (Vision)** lewat tombol unggah, tempel `Ctrl+V`, atau drag & drop (kompresi Canvas otomatis yang menghapus EXIF, validasi magic bytes PNG/JPEG/WebP, anti-SVG/SSRF, dan lightbox `Escape`).
+  - **05 Meja Ekspedisi 3D**: buku catatan, peta Asia/siluet negara dinamis dengan tekstur PBR PolyHaven CC0, paspor & stempel kayu 3D, serta optimalisasi GPU idle sleep.
+  - **Kalender Belajar & Asisten Nara**: kalender jejak harian dengan target XP (`50/100/150`) & grafik mingguan 7 hari, rencana belajar adaptif context-aware lintas tahap (dengan handoff `Tanya Nara` 1 klik), serta **dukungan lampiran gambar (Vision)** lewat unggah, tempel `Ctrl+V`, atau drag & drop (kompresi Canvas otomatis yang menghapus EXIF, validasi magic bytes PNG/JPEG/WebP, anti-SVG/SSRF, dan lightbox `Escape`).
 
 ## Mulai Cepat
 
@@ -53,6 +53,21 @@ node landing/preview.mjs
 
 Alamat aktif akan tercetak di terminal (misalnya `http://127.0.0.1:4242/landing/`).
 
+## Panduan Singkat Juri (30 Detik)
+
+1. Buka `/landing/` untuk mencoba scroll Atlas 3D, klik negara langsung di peta terbuka, dan gulir ke Meja Ekspedisi 3D serta Boarding Pass.
+2. Buka `/profil/indonesia`, `/profil/jepang`, dan `/profil/china` untuk melihat Editorial Phrasebook Folio dan memutar audio pengucapan statis (`0` dependensi TTS browser).
+3. Buka URL sembarang (misalnya `/halaman-uji-404`) untuk memverifikasi halaman `404` editorial bermerek dengan jalan pintas 5 kawasan.
+4. Buka `/masuk` untuk masuk ke `/dashboard` (bila memakai Google Sign-In lokal, pastikan `http://127.0.0.1:4242` dan `http://localhost:4242` terdaftar di *Authorized JavaScript origins* Google Cloud Console agar tidak muncul `403` origin pada konsol).
+5. Di `/dashboard`, tekan `Ctrl+K` untuk lompat antar 12 bahasa & 48 negara, coba `Pagi / Senja / Malam` di Atlas 3D, Ruang Bahasa / Dialog RTL Arab, Quest 10-Pos ber-chronometer, serta Meja Ekspedisi 3D.
+
+## Lisensi Aset & Atribusi
+
+- **Peta & relief**: NASA Earth Observatory (Blue Marble), Natural Earth (Public Domain), Mapzen Terrain Tiles.
+- **Foto 48 negara**: Wikimedia Commons dengan tautan penulis & lisensi (`CC BY` / `CC BY-SA` / `Public Domain`) di masing-masing halaman profil.
+- **Model & tekstur Meja 3D**: Poly Haven (`CC0 1.0`).
+- **Audio pengucapan (810 klip MP3 statis, `7,49 MB`)**: disintesis offline memakai bobot default **OmniVoice** (`CC-BY-NC`, **non-komersial**). Tidak ada kode sumber `VoiceStudio` (`AGPL-3.0`) yang disalin ke repositori ini; untuk rilis komersial, bobot/klip audio wajib diganti dengan penyedia berlisensi komersial.
+
 ## Konfigurasi Opsional (`.env`)
 
 Salin [`.env.example`](.env.example) menjadi `.env`. File `.env` dan folder `.local/` sudah dikecualikan di [`.gitignore`](.gitignore) dan **tidak boleh** di-commit atau di-push.
@@ -77,7 +92,7 @@ Tanpa `TOKENHARBOR_API_KEY` atau pada build statis `dist/`, aplikasi tetap berja
 powershell -ExecutionPolicy Bypass -File scripts\verify.ps1
 ```
 
-Skrip ini memvalidasi sintaks seluruh 126 modul `.mjs`, menjalankan seluruh suite tes Node, membangun `dist/`, memeriksa kelengkapan 48 profil/kartu/paket Dasar, serta memastikan `.env` dan modul server tidak bocor ke `dist/`.
+Skrip ini memvalidasi sintaks seluruh 150 modul `.mjs`, menjalankan seluruh suite tes Node, membangun `dist/`, memeriksa kelengkapan 48 profil/kartu/paket Dasar, serta memastikan `.env` dan modul server tidak bocor ke `dist/`.
 
 ### Perintah Manual (Lintas OS)
 
