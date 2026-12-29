@@ -2,11 +2,12 @@ import {
   ACESFilmicToneMapping, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide,
   Float32BufferAttribute, Fog, Group, HemisphereLight, LineBasicMaterial, LineSegments,
   MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera,
-  Raycaster, RingGeometry, Scene, ShapeUtils, SphereGeometry, SRGBColorSpace, TextureLoader,
+  Raycaster, RingGeometry, Scene, ShapeUtils, SphereGeometry, SRGBColorSpace, Texture,
   Vector2, Vector3, WebGLRenderer,
 } from './vendor/three.module.js';
 import { coastSignature, terrainCaps } from './vendor/asia-relief-cap.mjs';
 import { createCloudBank, createExpeditionPlane, createPropellerAudio } from './world-atmosphere.mjs';
+import { createSoftCloudBank } from './world-clouds-soft.mjs';
 import { createLivingEcosystem } from './world-ecosystem.mjs';
 import { createHolidaySanta3D } from './holiday-santa-3d.mjs';
 import { createHolidaySnow3D } from './holiday-snow-3d.mjs';
@@ -412,6 +413,35 @@ export function projectAsiaCoords(longitude, latitude) {
 }
 
 let sharedTerrainPromise = null;
+let sharedSurfaceImgPromise = null;
+
+function loadSharedAsiaSurfaceImage() {
+  if (!sharedSurfaceImgPromise) {
+    sharedSurfaceImgPromise = new Promise((resolve, reject) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => resolve(img);
+      img.onerror = () => {
+        sharedSurfaceImgPromise = null;
+        reject(new Error('Peta permukaan Asia tidak dapat dimuat.'));
+      };
+      img.src = surfaceUrl.href;
+    }).then(async img => {
+      try { await img.decode(); } catch { /* Safari/older fallback */ }
+      return img;
+    });
+  }
+  return sharedSurfaceImgPromise;
+}
+
+export async function loadSharedAsiaSurfaceTexture() {
+  const img = await loadSharedAsiaSurfaceImage();
+  const texture = new Texture(img);
+  texture.colorSpace = SRGBColorSpace;
+  texture.flipY = false;
+  texture.needsUpdate = true;
+  return texture;
+}
 
 export function getSharedAsiaTerrainData() {
   if (!sharedTerrainPromise) {
@@ -468,9 +498,10 @@ function buildWorldOverlaysAndPins(scene) {
   };
 }
 
-function buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySanta = false, holidayAtmosphere = holidaySanta) {
+function buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySanta = false, holidayAtmosphere = holidaySanta, cloudStyle = 'volumetric') {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'default' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
   asiaMap.colorSpace = SRGBColorSpace; asiaMap.flipY = false;
   asiaMap.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); asiaMap.needsUpdate = true;
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95; renderer.setClearColor('#c2dad0', 0);
@@ -496,7 +527,9 @@ function buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySa
   applyPlinthDetailShader(baseMaterial);
   const surface = new Mesh(terrain.land, surfaceMaterial); surface.castShadow = true; surface.receiveShadow = true;
   const base = new Mesh(terrain.rock, baseMaterial); base.castShadow = true; base.receiveShadow = true;
-  const cloudBank = createCloudBank(bCenterX, bCenterZ);
+  const cloudBank = cloudStyle === 'soft'
+    ? createSoftCloudBank(bCenterX, bCenterZ)
+    : createCloudBank(bCenterX, bCenterZ);
   const expeditionPlane = createExpeditionPlane(bCenterX, bCenterZ);
   const sampleSurface = createSurfaceSampler(terrain.land.getAttribute('position'), terrain.land.index);
   const ecosystem = createLivingEcosystem({ project, sampleSurface, modelHeight, bounds: terrain.bounds });
@@ -949,15 +982,16 @@ function createWorldPlaneAudioRig({ objs, state, camera, interactiveOrbit, muteP
 }
 
 function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiveOrbit, mutePlane, reducedMotion, onZoomFrame, render, getSky }) {
-  let planeVisible = true, planeRaf = 0, lastPlaneNow = 0;
+  let planeVisible = true, planeRaf = 0, lastPlaneNow = 0, shadowTick = 0;
   const audio = createWorldPlaneAudioRig({ objs, state, camera, interactiveOrbit, mutePlane, reducedMotion, isVisible: () => planeVisible });
   const shouldKeepRunning = () => state.progress < panoramaPlaneEnd || state.zoomMoving || isWorldOrbitSettling(state, interactiveOrbit) || getSky()?.isSettling() || interactiveOrbit;
   const tickPlane = now => {
     planeRaf = 0;
-    if (state.disposed || !planeVisible || reducedMotion.matches) return;
+    if (state.disposed || !planeVisible || document.hidden || reducedMotion.matches) return;
     const dt = lastPlaneNow ? Math.max(0, (now - lastPlaneNow) / 1000) : 0.016;
     lastPlaneNow = now;
-    if (state.progress < panoramaPlaneEnd) objs.expeditionPlane.update(Math.min(0.06, dt));
+    const planeActive = state.progress < panoramaPlaneEnd;
+    if (planeActive) objs.expeditionPlane.update(Math.min(0.06, dt));
     objs.ecosystem.update(dt);
     objs.holidaySanta3D?.update(dt);
     objs.holidaySnow3D?.update(dt);
@@ -965,16 +999,26 @@ function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiv
     const zoomChanged = state.zoomMoving, orbitChanged = isWorldOrbitSettling(state, interactiveOrbit);
     if (zoomChanged) stepWorldZoom(state, vecs, 1 - Math.exp(-dt * 5.8));
     if (orbitChanged) stepWorldOrbit(state, interactiveOrbit, dt);
-    if (getSky()?.isSettling()) getSky().step(dt);
+    const skySettling = Boolean(getSky()?.isSettling());
+    if (skySettling) getSky().step(dt);
     animateWorldBeacon(objs, now);
+    shadowTick = (shadowTick + 1) & 1;
+    if (skySettling || (shadowTick === 0 && (planeActive || Boolean(objs.holidaySanta3D)))) {
+      objs.renderer.shadowMap.needsUpdate = true;
+    }
     render();
     if (zoomChanged || orbitChanged) onZoomFrame?.();
     audio.updateSpatial();
     if (shouldKeepRunning()) planeRaf = requestAnimationFrame(tickPlane);
   };
   const startPlaneLoop = () => {
-    if (!state.disposed && planeVisible && !reducedMotion.matches && !planeRaf && shouldKeepRunning()) { lastPlaneNow = 0; planeRaf = requestAnimationFrame(tickPlane); }
+    if (!state.disposed && planeVisible && !document.hidden && !reducedMotion.matches && !planeRaf && shouldKeepRunning()) { lastPlaneNow = 0; planeRaf = requestAnimationFrame(tickPlane); }
   };
+  const onVisibility = () => {
+    if (document.hidden) { if (planeRaf) { cancelAnimationFrame(planeRaf); planeRaf = 0; } }
+    else startPlaneLoop();
+  };
+  document.addEventListener('visibilitychange', onVisibility);
   const planeObserver = new IntersectionObserver(entries => {
     planeVisible = entries.some(e => e.isIntersecting);
     if (planeVisible) { startPlaneLoop(); audio.updateSpatial(); }
@@ -989,7 +1033,7 @@ function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiv
   });
   return {
     startPlaneLoop, updatePlaneAudioSpatial: audio.updateSpatial, setAudioPaused: audio.setPaused,
-    destroy() { if (planeRaf) cancelAnimationFrame(planeRaf); planeObserver.disconnect(); audio.dispose(); },
+    destroy() { if (planeRaf) cancelAnimationFrame(planeRaf); document.removeEventListener('visibilitychange', onVisibility); planeObserver.disconnect(); audio.dispose(); },
   };
 }
 
@@ -1089,13 +1133,13 @@ export async function mountWorld(canvas, options = {}) {
   const interactiveOrbit = Boolean(options?.interactiveOrbit);
   const holidaySanta = Boolean(options?.holidaySanta);
   const holidayAtmosphere = options?.holidayAtmosphere === undefined ? holidaySanta : Boolean(options.holidayAtmosphere);
+  const cloudStyle = options?.cloudStyle === 'soft' ? 'soft' : 'volumetric';
   const onOrbitChange = typeof options?.onOrbitChange === 'function' ? options.onOrbitChange : null;
   const onZoomFrame = options?.onZoomFrame;
-  const loader = new TextureLoader();
-  const [shared, asiaMap] = await Promise.all([getSharedAsiaTerrainData(), loader.loadAsync(surfaceUrl.href)]);
+  const [shared, asiaMap] = await Promise.all([getSharedAsiaTerrainData(), loadSharedAsiaSurfaceTexture()]);
   const { elevation, modelHeight } = shared;
   const terrain = shared.buildTerrain();
-  const objs = buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySanta, holidayAtmosphere);
+  const objs = buildWorldSceneObjects(canvas, terrain, asiaMap, modelHeight, holidaySanta, holidayAtmosphere, cloudStyle);
   const camera = new PerspectiveCamera(37.5, 1, 0.15, 156);
   const sideBySidePanorama = window.matchMedia('(min-width: 801px), (min-width: 641px) and (orientation: landscape)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

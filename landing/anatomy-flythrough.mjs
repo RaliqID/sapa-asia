@@ -3,9 +3,9 @@ import {
   Float32BufferAttribute, Fog, Group, HemisphereLight, LineBasicMaterial, LineSegments,
   MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera,
   PlaneGeometry, QuadraticBezierCurve3, RingGeometry, Scene, SphereGeometry,
-  SRGBColorSpace, TextureLoader, TubeGeometry, Vector3, WebGLRenderer,
+  SRGBColorSpace, TubeGeometry, Vector3, WebGLRenderer,
 } from './vendor/three.module.js';
-import { getSharedAsiaTerrainData, projectAsiaCoords } from './world-scene.mjs';
+import { getSharedAsiaTerrainData, loadSharedAsiaSurfaceTexture, projectAsiaCoords } from './world-scene.mjs';
 import { createSurfaceSampler } from './world-country-geometry.mjs';
 
 const makeFlyStop = ([id, step, count, region, greeting, copy, profile, photos, coords, cam, tone, pins]) => ({
@@ -190,14 +190,29 @@ function buildFlythroughPinRecords(pinsHost) {
 
 function loadFlythroughImage(cache, source, current) {
   if (!cache.has(source)) {
-    const sameSource = current.getAttribute('src') === source;
-    const failed = current.complete && !current.naturalWidth;
+    const sameSource = current && current.getAttribute('src') === source;
+    const failed = current && current.complete && !current.naturalWidth;
     const image = sameSource && !failed ? current : new Image();
     image.loading = 'eager';
+    image.decoding = 'async';
     if (image !== current) image.src = source;
     cache.set(source, image.decode().then(() => image).catch(error => { cache.delete(source); throw error; }));
   }
   return cache.get(source);
+}
+
+function scheduleAdjacentPhotoPrefetch(cache, idx) {
+  const warm = () => {
+    for (const nextIdx of [idx + 1, idx - 1]) {
+      const stop = FLY_STOPS[nextIdx];
+      const lead = stop?.photos?.[0]?.src;
+      if (lead && !cache.has(lead)) {
+        void loadFlythroughImage(cache, lead, null).catch(() => {});
+      }
+    }
+  };
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(warm, { timeout: 900 });
+  else window.setTimeout(warm, 180);
 }
 
 function createFlythroughCardController(dom, state, reducedMotion) {
@@ -246,10 +261,20 @@ function createFlythroughCardController(dom, state, reducedMotion) {
   dom.thumbBtns.forEach(btn => btn.addEventListener('click', () => showPhoto(FLY_STOPS[state.activeIdx >= 0 ? state.activeIdx : 0], Number(btn.dataset.photoIdx ?? 0))));
 
   return function updateCard(idx, progress) {
-    if (dom.progressFill) dom.progressFill.style.transform = `scaleX(${MathUtils.clamp(progress, 0, 1).toFixed(4)})`;
+    const scaleStr = MathUtils.clamp(progress, 0, 1).toFixed(4);
+    if (dom.progressFill && scaleStr !== state.lastFillScale) {
+      state.lastFillScale = scaleStr;
+      dom.progressFill.style.transform = `scaleX(${scaleStr})`;
+    }
     const maxSeg = FLY_STOPS.length - 1, scaled = MathUtils.clamp(progress, 0, 1) * maxSeg;
     const iA = Math.min(maxSeg, Math.floor(scaled)), iB = Math.min(maxSeg, iA + 1), t = smoothstep(scaled - iA);
-    if (dom.coordsEl) dom.coordsEl.textContent = formatCoords(MathUtils.lerp(FLY_STOPS[iA].lon, FLY_STOPS[iB].lon, t), MathUtils.lerp(FLY_STOPS[iA].lat, FLY_STOPS[iB].lat, t));
+    if (dom.coordsEl) {
+      const coordsText = formatCoords(MathUtils.lerp(FLY_STOPS[iA].lon, FLY_STOPS[iB].lon, t), MathUtils.lerp(FLY_STOPS[iA].lat, FLY_STOPS[iB].lat, t));
+      if (coordsText !== state.lastCoords) {
+        state.lastCoords = coordsText;
+        dom.coordsEl.textContent = coordsText;
+      }
+    }
     if (idx === state.activeIdx) return;
     state.activeIdx = idx;
     const stop = FLY_STOPS[idx] || FLY_STOPS[0];
@@ -268,6 +293,7 @@ function createFlythroughCardController(dom, state, reducedMotion) {
     if (hasPhotos) {
       dom.thumbBtns.forEach((btn, i) => { if (stop.photos[i]) showThumbnail(btn, stop.photos[i], i, idx); });
       showPhoto(stop, 0);
+      scheduleAdjacentPhotoPrefetch(galleryPhotos, idx);
     } else {
       photoRequest++;
       if (dom.platePathEl && stop.platePath) dom.platePathEl.setAttribute('d', stop.platePath);
@@ -330,12 +356,10 @@ function renderFlythroughSceneFrame({ renderer, scene, fog, oceanMat, keyLight, 
 }
 
 async function createFlythroughWebGL({ canvas, pinRecords, metrics, reducedMotion, refreshCachedMetrics }) {
-  const loader = new TextureLoader();
-  const shared = await getSharedAsiaTerrainData();
-  const asiaMap = await loader.loadAsync(shared.surfaceHref);
+  const [shared, asiaMap] = await Promise.all([getSharedAsiaTerrainData(), loadSharedAsiaSurfaceTexture()]);
   const terrain = shared.buildTerrain();
 
-  const renderer = new WebGLRenderer({ canvas, alpha: false, antialias: true, powerPreference: 'low-power' });
+  const renderer = new WebGLRenderer({ canvas, alpha: false, antialias: true, powerPreference: 'default' });
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
   const seaColors = FLY_STOPS.map(s => new Color(s.seaColor));
   const lightColors = FLY_STOPS.map(s => new Color(s.lightColor));
@@ -391,23 +415,41 @@ async function createFlythroughWebGL({ canvas, pinRecords, metrics, reducedMotio
       camera.updateProjectionMatrix();
       refreshCachedMetrics();
     },
+    dispose() {
+      scene.traverse(obj => {
+        obj.geometry?.dispose?.();
+        if (Array.isArray(obj.material)) obj.material.forEach(m => m?.dispose?.());
+        else obj.material?.dispose?.();
+      });
+      asiaMap.dispose();
+      renderer.dispose();
+    },
   };
 }
 
 function attachFlythroughObservers({ section, state, reducedMotion, computeScrollProgress, refreshCachedMetrics, updateCard, initWebGL, scheduleLoop }) {
-  const onScroll = () => {
+  let scrollRaf = 0;
+  const applyScroll = () => {
+    scrollRaf = 0;
     state.targetProgress = computeScrollProgress();
     if (!state.sceneState) updateCard(MathUtils.clamp(Math.round(state.targetProgress * (FLY_STOPS.length - 1)), 0, FLY_STOPS.length - 1), state.targetProgress);
     scheduleLoop();
   };
-  const preloadObserver = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { void initWebGL(); preloadObserver.disconnect(); } }, { rootMargin: '320px 0px' });
+  const onScroll = () => {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(applyScroll);
+  };
+  const preloadObserver = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { void initWebGL(); preloadObserver.disconnect(); } }, { rootMargin: '360px 0px' });
   preloadObserver.observe(section);
   new IntersectionObserver(entries => {
     state.visible = entries.some(e => e.isIntersecting);
-    if (state.visible) { void initWebGL(); state.targetProgress = computeScrollProgress(); scheduleLoop(); }
+    if (state.visible) { void initWebGL(); applyScroll(); }
     else if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
   }, { rootMargin: '0px' }).observe(section);
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
+    else if (!document.hidden && state.visible) scheduleLoop();
+  });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', () => { refreshCachedMetrics(); onScroll(); }, { passive: true });
   reducedMotion.addEventListener('change', onScroll);
@@ -422,7 +464,7 @@ export function mountAnatomyFlythrough() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pinRecords = buildFlythroughPinRecords(dom.pinsHost);
   const metrics = { cachedHeaderH: 76, cachedCardRight: 460, cachedCardTop: 360 };
-  const state = { activeIdx: 0, targetProgress: 0, smoothProgress: 0, mounted: false, visible: false, rafId: 0, lastNow: 0, sceneState: null };
+  const state = { activeIdx: 0, lastFillScale: '', lastCoords: '', targetProgress: 0, smoothProgress: 0, mounted: false, visible: false, rafId: 0, lastNow: 0, sceneState: null };
 
   const refreshCachedMetrics = () => {
     metrics.cachedHeaderH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64;
@@ -475,6 +517,12 @@ export function mountAnatomyFlythrough() {
   }
 
   attachFlythroughObservers({ section, state, reducedMotion, computeScrollProgress, refreshCachedMetrics, updateCard, initWebGL, scheduleLoop });
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) return;
+    if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
+    state.sceneState?.dispose?.();
+    state.sceneState = null;
+  }, { once: true });
   refreshCachedMetrics();
   state.targetProgress = state.smoothProgress = computeScrollProgress();
   updateCard(0, state.targetProgress);

@@ -164,20 +164,37 @@ function bindShowcaseInteractions({ dom, state, scrollToAct, sync3D, ensureLoop,
   }, { signal });
   dom.restampBtn?.addEventListener('click', () => { state.view?.triggerStamp?.(); ensureLoop(); }, { signal });
 
+  let hoverRaf = 0;
+  let pendingPointer = null;
+  let cachedCanvasRect = null;
+  const refreshCanvasRect = () => { cachedCanvasRect = dom.canvas.getBoundingClientRect(); };
   dom.canvas.addEventListener('pointermove', event => {
     if (!state.view || event.pointerType === 'touch') return;
-    const rect = dom.canvas.getBoundingClientRect();
-    if (rect.width > 0 && rect.height > 0) {
-      state.pointerAim = { x: ((event.clientX - rect.left) / rect.width) * 2 - 1, y: ((event.clientY - rect.top) / rect.height) * 2 - 1 };
-    }
-    const hit = state.view.pickObject(event.clientX, event.clientY);
-    state.hovered3D = hit;
-    dom.canvas.style.cursor = hit ? 'pointer' : 'grab';
-    if (dom.hoverBadge) dom.hoverBadge.textContent = hit ? SHOWCASE_HOVER_LABELS[hit] : 'Gulir atau klik objek 3D di meja';
-    sync3D();
-  }, { signal });
+    pendingPointer = { x: event.clientX, y: event.clientY };
+    if (hoverRaf) return;
+    hoverRaf = requestAnimationFrame(() => {
+      hoverRaf = 0;
+      const pt = pendingPointer;
+      pendingPointer = null;
+      if (!pt || !state.view) return;
+      const rect = cachedCanvasRect?.width ? cachedCanvasRect : dom.canvas.getBoundingClientRect();
+      cachedCanvasRect = rect;
+      if (rect.width > 0 && rect.height > 0) {
+        state.pointerAim = { x: ((pt.x - rect.left) / rect.width) * 2 - 1, y: ((pt.y - rect.top) / rect.height) * 2 - 1 };
+      }
+      const hit = state.view.pickObject(pt.x, pt.y);
+      if (hit !== state.hovered3D) {
+        state.hovered3D = hit;
+        dom.canvas.style.cursor = hit ? 'pointer' : 'grab';
+        if (dom.hoverBadge) dom.hoverBadge.textContent = hit ? SHOWCASE_HOVER_LABELS[hit] : 'Gulir atau klik objek 3D di meja';
+      }
+      sync3D();
+    });
+  }, { passive: true, signal });
 
   dom.canvas.addEventListener('pointerleave', () => {
+    if (hoverRaf) { cancelAnimationFrame(hoverRaf); hoverRaf = 0; }
+    pendingPointer = null;
     state.hovered3D = null;
     state.pointerAim = { x: 0, y: 0 };
     dom.canvas.style.cursor = '';
@@ -203,10 +220,11 @@ function bindShowcaseInteractions({ dom, state, scrollToAct, sync3D, ensureLoop,
     scrollScheduled = true;
     requestAnimationFrame(() => { scrollScheduled = false; updateFromScroll(); });
   }, { passive: true, signal });
-  window.addEventListener('resize', () => { readHeaderH(); if (state.visible) updateFromScroll(); }, { passive: true, signal });
+  window.addEventListener('resize', () => { readHeaderH(); refreshCanvasRect(); if (state.visible) updateFromScroll(); }, { passive: true, signal });
+  signal.addEventListener('abort', () => { if (hoverRaf) { cancelAnimationFrame(hoverRaf); hoverRaf = 0; } }, { once: true });
 }
 
-function attachShowcaseLifecycle({ dom, state, motion, controller, signal, updateFromScroll, sync3D }) {
+function attachShowcaseLifecycle({ dom, state, motion, controller, signal, updateFromScroll, sync3D, ensureLoop }) {
   const release = () => { cancelAnimationFrame(state.rafId); state.rafId = 0; state.view?.dispose(); state.view = undefined; };
   const showPoster = () => {
     state.fallback = true;
@@ -216,13 +234,8 @@ function attachShowcaseLifecycle({ dom, state, motion, controller, signal, updat
     if (dom.restampBtn) dom.restampBtn.hidden = true;
   };
 
-  async function reveal(entry) {
-    state.visible = entry.isIntersecting;
-    if (!state.visible) { cancelAnimationFrame(state.rafId); state.rafId = 0; return; }
-    updateFromScroll();
-    if (state.fallback) return;
-    if (state.view) { state.view.resize(); sync3D(); return; }
-    if (state.pending) return;
+  async function ensureMounted() {
+    if (state.fallback || state.view || state.pending) return;
     state.pending = true;
     try {
       const { createExpeditionView } = await import('./expedition-table.mjs');
@@ -234,8 +247,13 @@ function attachShowcaseLifecycle({ dom, state, motion, controller, signal, updat
       const passportWasOpen = state.currentAct === 'passport';
       state.view = mounted;
       state.view.resize();
-      updateFromScroll();
-      if (passportWasOpen && state.currentAct === 'passport') state.view.triggerStamp();
+      if (state.visible) {
+        updateFromScroll();
+        if (passportWasOpen && state.currentAct === 'passport') state.view.triggerStamp();
+      } else {
+        state.view.step(0.016, true, performance.now() / 1000);
+        dom.host.dataset.deskRender = 'ready';
+      }
       if (dom.restampBtn) dom.restampBtn.disabled = false;
     } catch {
       if (!signal.aborted) showPoster();
@@ -244,16 +262,36 @@ function attachShowcaseLifecycle({ dom, state, motion, controller, signal, updat
     }
   }
 
+  function onVisibilityChange(entry) {
+    state.visible = entry.isIntersecting;
+    if (!state.visible) { cancelAnimationFrame(state.rafId); state.rafId = 0; return; }
+    updateFromScroll();
+    if (state.fallback) return;
+    if (state.view) { state.view.resize(); sync3D(); return; }
+    void ensureMounted();
+  }
+
   const sizeObserver = new ResizeObserver(() => { if (state.view && state.visible) { state.view.resize(); sync3D(); } });
   sizeObserver.observe(dom.host);
-  const intersection = new IntersectionObserver(([entry]) => void reveal(entry), { rootMargin: '120px 0px' });
+  const preloadObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    preloadObserver.disconnect();
+    void ensureMounted();
+  }, { rootMargin: '480px 0px' });
+  preloadObserver.observe(dom.section);
+  const intersection = new IntersectionObserver(([entry]) => onVisibilityChange(entry), { rootMargin: '0px' });
   intersection.observe(dom.section);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
+    else if (!document.hidden && state.visible && state.view) ensureLoop();
+  }, { signal });
   motion.addEventListener('change', () => sync3D(), { signal });
   dom.canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); showPoster(); }, { signal });
   window.addEventListener('pagehide', event => {
     if (event.persisted) return;
     controller.abort();
     sizeObserver.disconnect();
+    preloadObserver.disconnect();
     intersection.disconnect();
     release();
   }, { signal });
@@ -449,7 +487,7 @@ function mountShowcaseDesk() {
 
   const { ensureLoop, sync3D, updateFromScroll, scrollToAct } = createShowcaseController(dom, state, motion);
   bindShowcaseInteractions({ dom, state, scrollToAct, sync3D, ensureLoop, updateFromScroll, readHeaderH, signal });
-  attachShowcaseLifecycle({ dom, state, motion, controller, signal, updateFromScroll, sync3D });
+  attachShowcaseLifecycle({ dom, state, motion, controller, signal, updateFromScroll, sync3D, ensureLoop });
 }
 
 if (document.readyState === 'loading') {

@@ -49,6 +49,7 @@ const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[
 const countryPhotoPath = /^\/landing\/(media\/countries\/[A-Z]{3}\.webp)$/;
 const audioClipPath = /^\/landing\/(media\/audio\/(?:phrases|dialogue)\/[a-f0-9]{12}\.mp3)$/;
 const audioManifestPath = '/landing/media/audio/manifest.json';
+const deskAssetPath = /^\/landing\/(media\/desk\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(glb|gltf|bin|jpg|jpeg|webp|png))$/;
 const minigameAssetPath = /^\/landing\/(media\/minigame\/(?:[a-z0-9-]+\/)*(?:Textures\/)?[a-zA-Z0-9_-]+\.(glb|png|webp|mp3|json))$/;
 const globeskipAssetPath = /^\/landing\/(globeskip\/[a-zA-Z0-9_./-]+\.(?:mjs|css|json|woff2|mp3|png|svg))$/;
 const globeskipMimeTypes = {
@@ -106,6 +107,7 @@ const routes = new Map([
   ['/landing/progression.mjs', ['progression.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-coach-media.mjs', ['dashboard-coach-media.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-coach-plan.mjs', ['dashboard-coach-plan.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/nara-context-tracker.mjs', ['nara-context-tracker.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-learning.mjs', ['dashboard-learning.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-basics.mjs', ['dashboard-basics.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-quest.mjs', ['dashboard-quest.mjs', 'text/javascript; charset=utf-8']],
@@ -162,12 +164,14 @@ const routes = new Map([
   ['/landing/holiday-snow-3d.mjs', ['holiday-snow-3d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-celestial-3d.mjs', ['world-celestial-3d.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-atmosphere.mjs', ['world-atmosphere.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/world-clouds-soft.mjs', ['world-clouds-soft.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-plane-flight.mjs', ['world-plane-flight.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-ecosystem.mjs', ['world-ecosystem.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-landmarks.mjs', ['world-landmarks.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-country-geometry.mjs', ['world-country-geometry.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-table.mjs', ['expedition-table.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-collector.mjs', ['expedition-collector.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/expedition-pbr-props.mjs', ['expedition-pbr-props.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/desk-textures.mjs', ['desk-textures.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/nara-companion.mjs', ['nara-companion.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-data.mjs', ['expedition-data.mjs', 'text/javascript; charset=utf-8']],
@@ -355,6 +359,17 @@ async function serveStaticPreviewRoute(pathname, request, response) {
   const photo = profilePhotoPath.exec(pathname)?.[1];
   const countryPhoto = countryPhotoPath.exec(pathname)?.[1];
   const audioClip = audioClipPath.exec(pathname)?.[1];
+  const deskAsset = deskAssetPath.exec(pathname);
+  const deskMimeMap = {
+    glb: 'model/gltf-binary',
+    gltf: 'model/gltf+json',
+    bin: 'application/octet-stream',
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    webp: 'image/webp',
+    png: 'image/png',
+  };
+  const deskMime = deskAsset ? (deskMimeMap[deskAsset[2].toLowerCase()] || 'application/octet-stream') : '';
   const mgAsset = minigameAssetPath.exec(pathname);
   const mgMime = mgAsset
     ? (mgAsset[2] === 'png'
@@ -377,7 +392,9 @@ async function serveStaticPreviewRoute(pathname, request, response) {
         ? [audioClip, 'audio/mpeg']
         : pathname === audioManifestPath
           ? ['media/audio/manifest.json', 'application/json; charset=utf-8']
-          : (mgAsset ? [mgAsset[1], mgMime] : (gsAsset ?? routes.get(pathname)));
+          : deskAsset
+            ? [deskAsset[1], deskMime]
+            : (mgAsset ? [mgAsset[1], mgMime] : (gsAsset ?? routes.get(pathname)));
   if (!route) { response.writeHead(404).end(); return; }
   const [file, contentType] = route;
   const isStrictAtlas = pathname === '/assets/geo/asia-admin0.geojson';

@@ -350,21 +350,6 @@ function mountFieldGuide() {
   select(rememberedStep());
 }
 
-function hasScrollableAncestor(node, deltaY, root) {
-  let el = node instanceof Element ? node : null;
-  while (el && el !== document.body && el !== root) {
-    if (el.tagName === 'DIALOG') return true;
-    const oy = getComputedStyle(el).overflowY;
-    if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
-      const atTop = el.scrollTop <= 0;
-      const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
-      if ((deltaY < 0 && !atTop) || (deltaY > 0 && !atBottom)) return true;
-    }
-    el = el.parentElement;
-  }
-  return false;
-}
-
 function handleSmoothAnchorClick(event, smoothScrollTo) {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
@@ -384,93 +369,18 @@ function handleSmoothAnchorClick(event, smoothScrollTo) {
   smoothScrollTo(destTop);
 }
 
-function createSmoothScrollEngine(reducedMotion) {
-  let currentY = window.scrollY;
-  let targetY = currentY;
-  let expectedY = currentY;
-  let rafId = 0;
-  let lastNow = 0;
-
-  const maxScrollY = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  const stopAnim = () => { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } lastNow = 0; };
-  const forceSync = () => { currentY = targetY = expectedY = window.scrollY; stopAnim(); };
-  const syncFromNative = () => {
-    const sy = window.scrollY;
-    if (Math.abs(sy - expectedY) <= 3) return;
-    currentY = targetY = expectedY = sy;
-    stopAnim();
-  };
-
-  function tick(now) {
-    rafId = 0;
-    const dt = lastNow ? Math.min(0.06, Math.max(0.004, (now - lastNow) / 1000)) : 0.016;
-    lastNow = now;
-    targetY = clamp(targetY, 0, maxScrollY());
-    const diff = targetY - currentY;
-    if (Math.abs(diff) < 0.5) {
-      currentY = targetY;
-      expectedY = Math.round(currentY);
-      window.scrollTo(0, expectedY);
-      lastNow = 0;
-      return;
-    }
-    currentY += diff * (1 - Math.exp(-dt * 8.6));
-    expectedY = currentY;
-    window.scrollTo(0, currentY);
-    rafId = requestAnimationFrame(tick);
-  }
-
-  const nudge = delta => {
-    if (!rafId) currentY = expectedY = window.scrollY;
-    targetY = clamp(targetY + delta, 0, maxScrollY());
-    if (!rafId) { lastNow = 0; rafId = requestAnimationFrame(tick); }
-  };
-
-  const scrollTo = y => {
-    const dest = clamp(y, 0, maxScrollY());
-    if (reducedMotion.matches) { stopAnim(); window.scrollTo(0, dest); currentY = targetY = expectedY = window.scrollY; return; }
-    if (!rafId) currentY = expectedY = window.scrollY;
-    targetY = dest;
-    if (!rafId) { lastNow = 0; rafId = requestAnimationFrame(tick); }
-  };
-
-  return { stopAnim, forceSync, syncFromNative, nudge, scrollTo };
-}
-
 function mountSmoothScroll() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const root = document.documentElement;
-  const engine = createSmoothScrollEngine(reducedMotion);
-  let active = false;
-
-  const updateMode = () => {
-    active = !reducedMotion.matches;
-    root.classList.toggle('has-smooth-scroll', active);
-    if (!active) engine.stopAnim();
+  document.documentElement.classList.remove('has-smooth-scroll');
+  const scrollTo = y => {
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo({
+      top: clamp(y, 0, maxY),
+      behavior: reducedMotion.matches ? 'auto' : 'smooth',
+    });
   };
-
-  window.__sapaSmoothScrollTo = engine.scrollTo;
-  window.addEventListener('wheel', event => {
-    if (!active || reducedMotion.matches || event.ctrlKey || event.defaultPrevented) return;
-    if (document.querySelector('dialog[open]')) return;
-    if (event.target instanceof Element && event.target.closest('#cara-kerja')) return;
-    if (document.getElementById('cloud-opening')?.dataset.state === 'open') return;
-    let dy = event.deltaY;
-    if (event.deltaMode === 1) dy *= 18;
-    else if (event.deltaMode === 2) dy *= window.innerHeight * 0.85;
-    if (Math.abs(dy) < 0.1 || hasScrollableAncestor(event.target, dy, root)) return;
-    event.preventDefault();
-    engine.nudge(clamp(dy * 1.05, -280, 280));
-  }, { passive: false });
-  window.addEventListener('scroll', engine.syncFromNative, { passive: true });
-  window.addEventListener('popstate', engine.forceSync);
-  window.addEventListener('touchstart', engine.forceSync, { passive: true });
-  window.addEventListener('keydown', e => {
-    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) engine.forceSync();
-  }, { passive: true });
-  document.addEventListener('click', event => handleSmoothAnchorClick(event, engine.scrollTo));
-  reducedMotion.addEventListener('change', updateMode);
-  updateMode();
+  window.__sapaSmoothScrollTo = scrollTo;
+  document.addEventListener('click', event => handleSmoothAnchorClick(event, scrollTo));
 }
 
 const MOBILE_ANATOMY_STOPS = [

@@ -684,22 +684,42 @@ function updateStoryHudDom(hud, chapter, progress, reduce, state) {
     if (hud.index && meta) hud.index.textContent = meta.index;
     if (hud.name && meta) hud.name.textContent = meta.name;
   }
-  if (hud.fill) hud.fill.style.transform = `scaleX(${(0.18 + progress * 0.57).toFixed(3)})`;
+  const scaleStr = (0.18 + progress * 0.57).toFixed(3);
+  if (hud.fill && scaleStr !== state.lastFillScale) {
+    state.lastFillScale = scaleStr;
+    hud.fill.style.transform = `scaleX(${scaleStr})`;
+  }
   if (!hud.coords || !meta) return;
   const lat = reduce ? meta.lat : (progress < 0.65 ? 28.0 + (27.9 - 28.0) * (progress / 0.65) : 27.9 + (34.0 - 27.9) * ((progress - 0.65) / 0.35));
   const lon = reduce ? meta.lon : (progress < 0.65 ? 94.0 + (86.9 - 94.0) * (progress / 0.65) : 86.9 + (103.0 - 86.9) * ((progress - 0.65) / 0.35));
-  hud.coords.textContent = `${lat.toFixed(1)}° LU · ${lon.toFixed(1)}° BT`;
+  const coordsText = `${lat.toFixed(1)}° LU · ${lon.toFixed(1)}° BT`;
+  if (coordsText !== state.lastCoords) {
+    state.lastCoords = coordsText;
+    hud.coords.textContent = coordsText;
+  }
 }
 
 function setupStoryPlayback({ story, stage, canvas, signal, renderFrame }) {
   const chapters = [...story.querySelectorAll('[data-world-stop]')].map(chapter => ({ chapter, progress: Number(chapter.dataset.worldStop) }));
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hud = { index: document.getElementById('hud-chapter-index'), name: document.getElementById('hud-chapter-name'), fill: document.getElementById('hud-progress-fill'), coords: document.getElementById('hud-coords') };
-  const state = { lastHudChapter: '', camera: { progress: 0, atlas: false, panorama: true }, shown: undefined, lastFrame: undefined, frame: undefined, measurePending: true, resizePending: false, stageInStory: undefined, offsetX: 0, offsetY: 0, aimX: 0, aimY: 0 };
+  const state = {
+    lastHudChapter: '', lastFillScale: '', lastCoords: '', lastProgressStr: '',
+    cachedAnchor: null, canvasRect: null,
+    camera: { progress: 0, atlas: false, panorama: true },
+    shown: undefined, lastFrame: undefined, frame: undefined,
+    measurePending: true, resizePending: false, stageInStory: undefined,
+    offsetX: 0, offsetY: 0, aimX: 0, aimY: 0,
+  };
 
+  const refreshAnchorAndRect = () => {
+    state.cachedAnchor = Number.parseFloat(window.getComputedStyle(chapters[0]?.chapter ?? stage).scrollMarginBlockStart) || 0;
+    state.canvasRect = canvas.getBoundingClientRect();
+  };
   const measure = () => {
     state.measurePending = false;
-    const anchor = Number.parseFloat(window.getComputedStyle(chapters[0]?.chapter ?? stage).scrollMarginBlockStart) || 0;
+    if (state.cachedAnchor === null || state.resizePending) refreshAnchorAndRect();
+    const anchor = state.cachedAnchor;
     if (stage.getBoundingClientRect().top < anchor - 2) { if (state.stageInStory !== false) renderFrame(null); state.stageInStory = false; state.shown = undefined; return; }
     state.stageInStory = true;
     state.camera = atlasCameraState(chapters.map(({ chapter, progress }) => ({ top: chapter.getBoundingClientRect().top, progress })), anchor, false);
@@ -718,7 +738,11 @@ function setupStoryPlayback({ story, stage, canvas, signal, renderFrame }) {
     const chapter = storyChapter(state.shown);
     if (story.dataset.worldChapter !== chapter) story.dataset.worldChapter = chapter;
     const progress = reduce ? STORY_CHAPTER_META[chapter].shot : state.shown;
-    canvas.dataset.worldProgress = progress.toFixed(4);
+    const progressStr = progress.toFixed(4);
+    if (progressStr !== state.lastProgressStr) {
+      state.lastProgressStr = progressStr;
+      canvas.dataset.worldProgress = progressStr;
+    }
     updateStoryHudDom(hud, chapter, progress, reduce, state);
     renderFrame({ progress, offsetX: state.offsetX, offsetY: state.offsetY, atlas: reduce ? chapter === 'tujuan' : state.camera.atlas && state.shown === 1, panorama: state.camera.panorama && state.shown <= 0.05 }, state.resizePending);
     state.resizePending = false;
@@ -738,7 +762,7 @@ function setupStoryPlayback({ story, stage, canvas, signal, renderFrame }) {
   motion.addEventListener('change', () => { state.aimX = state.aimY = 0; schedule(); }, { signal });
   canvas.addEventListener('pointermove', e => {
     if (motion.matches || e.pointerType !== 'mouse' || e.buttons || state.camera.progress >= 0.65) return;
-    const rect = canvas.getBoundingClientRect();
+    const rect = state.canvasRect || canvas.getBoundingClientRect();
     if (rect.width && rect.height) { state.aimX = (e.clientX - rect.left) / rect.width * 2 - 1; state.aimY = (e.clientY - rect.top) / rect.height * 2 - 1; requestDraw(); }
   }, { passive: true, signal });
   canvas.addEventListener('pointerleave', resetAim, { signal });
@@ -807,7 +831,7 @@ async function mountStoryWorldScene({ story, stage, canvas, poster, status, inte
   try {
     const { mountWorld } = await import('./world-scene.mjs');
     if (signal.aborted || state.fallback) return;
-    const mounted = await mountWorld(canvas, { onZoomFrame: interaction.syncAtlasOverlays, holidaySanta: true, holidayAtmosphere: false });
+    const mounted = await mountWorld(canvas, { onZoomFrame: interaction.syncAtlasOverlays, cloudStyle: 'soft' });
     if (signal.aborted || state.fallback) { mounted.destroy(); return; }
     state.scene = mounted;
     schedule();
