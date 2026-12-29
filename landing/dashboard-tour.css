@@ -1,5 +1,9 @@
 /* Sapa Asia — Custom Botanical Editorial Theme for Driver.js Nara Product Tour */
 
+[hidden] {
+  display: none !important;
+}
+
 .driver-popover.sapa-nara-tour {
   max-width: min(370px, calc(100vw - 24px));
   min-width: 270px;
@@ -506,3 +510,30 @@ html[data-theme="dark"] .ob-btn.is-quiet:hover { background: #1e3b30; color: #fa
   .ob-foot--summary { flex-direction: column; align-items: stretch; }
   .ob-summary-actions { display: grid; grid-template-columns: 1fr; }
 }
+
+html[data-theme="dark"] .driver-popover.sapa-nara-tour {
+  background: #142821;
+  border-color: #315446;
+  color: #eef4f0;
+  box-shadow: 0 22px 54px rgb(0 0 0 / .46);
+}
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-title { color: #faf4e4; }
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-description { color: #c4d8ce; }
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-progress-text { color: #f3c67c; }
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-footer { border-top-color: #294a3d; }
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-close-btn {
+  background: #19322a;
+  border-color: #355849;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-prev-btn {
+  background: #19322a;
+  border-color: #355849;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-next-btn {
+  background: #eab354;
+  border-color: #eab354;
+  color: #12261f;
+}
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .nara-tour-skip { color: #b7ccc2; }

@@ -539,6 +539,24 @@ export async function serverUpdateProfile(payload = {}) {
   return res;
 }
 
+export async function serverLoadProgress() {
+  try {
+    const res = await fetch('/api/auth/progress', { credentials: 'same-origin', cache: 'no-store' });
+    if (res.status === 404) return { ok: false, supported: false, progress: null };
+    const data = await res.json().catch(() => null);
+    if (!res.ok) return { ok: false, supported: true, status: res.status, progress: null };
+    return { ok: true, supported: true, progress: data?.progress || null };
+  } catch {
+    return { ok: false, supported: false, networkError: true, progress: null };
+  }
+}
+
+export async function serverSyncProgress(payload = {}) {
+  const res = await postAuthJson('/api/auth/progress', payload);
+  if (!res.ok) return res;
+  return { ...res, progress: res.data?.progress || null };
+}
+
 export function updateCurrentUserProfile({ name, avatar } = {}) {
   const current = getCurrentUser();
   if (!current) return { ok: false, error: 'Sesi akun tidak ditemukan.' };

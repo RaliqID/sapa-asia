@@ -3,6 +3,10 @@
    Zero Card-Grid Templates · Zero SaaS Boxes · Pure Spatial Cinema
    ============================================================================ */
 
+[hidden] {
+  display: none !important;
+}
+
 html, body.jps-body {
   margin: 0;
   padding: 0;

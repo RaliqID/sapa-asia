@@ -61,6 +61,21 @@ const HOLLY_SVG = `<svg class="sapa-holly-sprig" viewBox="0 0 42 24" width="32" 
   <circle cx="24.5" cy="16.5" r="2.3" fill="#a8241d"/>
 </svg>`;
 
+let holidayMounted = false;
+let snowCleanup = null;
+
+function detachHolidayTheme() {
+  document.documentElement.classList.remove('sapa-holiday-active');
+  document.querySelectorAll('.sapa-holly-sprig').forEach(el => el.remove());
+  document.getElementById('sidebar-explorer-card')?.classList.remove('has-holiday-accent');
+  snowCleanup?.();
+  snowCleanup = null;
+  document.getElementById('sapa-snow-canvas')?.remove();
+  const card = document.getElementById('sapa-holiday-card');
+  if (card) card.hidden = true;
+  holidayMounted = false;
+}
+
 function attachLogoSantaHats() {
   const explorerCard = document.getElementById('sidebar-explorer-card');
   if (explorerCard && !explorerCard.querySelector('.sapa-holly-sprig')) {
@@ -136,18 +151,27 @@ function mountSnowCanvas() {
   };
   resize();
   start();
-  window.addEventListener('resize', resize, { passive: true });
-  document.addEventListener('visibilitychange', () => {
+  const onResize = resize;
+  const onVis = () => {
     if (document.hidden && st.rafId) { cancelAnimationFrame(st.rafId); st.rafId = 0; }
     else start();
-  });
-  reduced.addEventListener('change', () => {
+  };
+  const onReduced = () => {
     if (reduced.matches) {
       if (st.rafId) cancelAnimationFrame(st.rafId);
       st.rafId = 0;
       ctx.clearRect(0, 0, st.width, st.height);
     } else start();
-  });
+  };
+  window.addEventListener('resize', onResize, { passive: true });
+  document.addEventListener('visibilitychange', onVis);
+  reduced.addEventListener('change', onReduced);
+  snowCleanup = () => {
+    if (st.rafId) cancelAnimationFrame(st.rafId);
+    window.removeEventListener('resize', onResize);
+    document.removeEventListener('visibilitychange', onVis);
+    reduced.removeEventListener('change', onReduced);
+  };
 }
 
 function mountHolidayFactCard() {
@@ -219,17 +243,17 @@ function mountHolidayFactCard() {
   }, true);
 }
 
-function initHolidayTheme() {
+export function setHolidayThemeEnabled(enabled) {
+  if (typeof document === 'undefined') return;
+  if (!enabled) { detachHolidayTheme(); return; }
+  if (holidayMounted) return;
+  holidayMounted = true;
   document.documentElement.classList.add('sapa-holiday-active');
   attachLogoSantaHats();
   mountSnowCanvas();
-  mountHolidayFactCard();
+  if (!document.getElementById('sapa-holiday-card')) mountHolidayFactCard();
 }
 
-if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHolidayTheme, { once: true });
-  } else {
-    initHolidayTheme();
-  }
+if (typeof window !== 'undefined') {
+  window.__sapaSetHolidayTheme = setHolidayThemeEnabled;
 }

@@ -164,9 +164,15 @@ export function createAtlasManager({ dom, state, prefs, motion, getSelectMapCoun
     if (isMobile()) m.atlas2D?.resize(); else if (m.world3D) { m.world3D.resize(); m.world3D.setProgress(1); }
   }).observe(dom.atlasStage);
 
+  async function reloadAtlas3D() {
+    if (isMobile()) return;
+    destroyAtlas3D();
+    if (state.view === 'atlas') await ensureAtlas3D();
+  }
+
   return {
     getWorld3D: () => m.world3D, getAtlas2D: () => m.atlas2D, isMobile, syncMobile2DChrome,
-    renderAtlasHud, ensureAtlas3D, syncRegionBarThumb,
+    renderAtlasHud, ensureAtlas3D, reloadAtlas3D, syncRegionBarThumb,
     setConqueredCountries: ids => m.world3D?.setConqueredCountries?.(ids),
   };
 }

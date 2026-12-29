@@ -2,6 +2,7 @@ import { expeditionCountries, expeditionCountriesById } from './expedition-data.
 import { ASIA_FACTS } from './asia-facts.mjs';
 import { computeExpeditionOverview, getAtlasNaraMood, getNaraPose, getNextExpeditionAction } from './nara-companion.mjs';
 import { getSrsBonusXp } from './srs-deck.mjs';
+import { computeXpBreakdown } from './progression.mjs';
 import {
   REGIONS,
   STAGES,
@@ -550,12 +551,13 @@ export function renderDashboardStatsChrome({ dom, state, extras, currentCountry,
   const snap = activity.snapshot();
   const journey = snap.journey;
   const srsXp = getSrsBonusXp(userId);
-  const combinedJourneyXp = journey.xp + questXp + langXp + minigameXp + srsXp;
-  const xpMax = Math.max(1, langSummary.maxXp);
-  const showLanguageXp = state.view === 'desk';
-  const journeyPct = journey.nextLevelXp > journey.levelStartXp
-    ? Math.round(((combinedJourneyXp - journey.levelStartXp) / (journey.nextLevelXp - journey.levelStartXp)) * 100)
-    : 100;
+  const progression = computeXpBreakdown({
+    atlasXp: journey.xp,
+    languageXp: langXp,
+    questXp,
+    srsXp,
+    minigameXp,
+  });
 
   const questSummary = questController?.getSummary?.() || { conquered: [] };
   const conqueredIds = Array.isArray(questSummary.conquered) ? questSummary.conquered : [];
@@ -570,19 +572,19 @@ export function renderDashboardStatsChrome({ dom, state, extras, currentCountry,
   });
 
   if (dom.topbarXpValue) {
-    dom.topbarXpValue.textContent = showLanguageXp ? `${langSummary.totalXp} / ${xpMax} XP` : `Lv. ${journey.level} · ${combinedJourneyXp} XP`;
+    dom.topbarXpValue.textContent = `Lv. ${progression.level} · ${progression.xpIntoLevel}/${progression.xpRequired} XP`;
+    dom.topbarXpValue.title = `${progression.totalXp} XP total · ${progression.xpToNext} XP lagi ke Lv. ${progression.level + 1}`;
     const trigger = dom.topbarXpValue.closest('[data-nav-view]');
-    if (trigger) { trigger.dataset.navView = 'calendar'; trigger.setAttribute('aria-label', 'Lihat catatan belajar di kalender'); }
+    if (trigger) { trigger.dataset.navView = 'calendar'; trigger.setAttribute('aria-label', `Level ${progression.level} ${progression.levelName}, ${progression.totalXp} XP total. Buka kalender belajar.`); }
   }
   if (dom.topbarXpFill) {
-    const pct = showLanguageXp ? Math.round((langSummary.totalXp / xpMax) * 100) : journeyPct;
-    dom.topbarXpFill.style.width = `${Math.max(8, Math.min(100, pct))}%`;
+    dom.topbarXpFill.style.width = `${Math.max(4, Math.min(100, progression.progressPct))}%`;
   }
-  if (dom.sidebarUserRank) dom.sidebarUserRank.textContent = `Lv. ${journey.level} · ${journey.levelName}`;
+  if (dom.sidebarUserRank) dom.sidebarUserRank.textContent = `Lv. ${progression.level} · ${progression.levelName}`;
   if (dom.sidebarStreakChip) dom.sidebarStreakChip.textContent = snap.streak === 1 ? '1 hari aktif' : `${snap.streak} hari beruntun`;
-  if (dom.sidebarXpLabel) dom.sidebarXpLabel.textContent = `${combinedJourneyXp} XP penjelajahan`;
+  if (dom.sidebarXpLabel) dom.sidebarXpLabel.textContent = `${progression.totalXp} XP · ${progression.xpToNext} lagi`;
   if (dom.sidebarCountriesLabel) dom.sidebarCountriesLabel.textContent = `${overview.visitedCount}/48 negara`;
-  if (dom.sidebarXpFill) dom.sidebarXpFill.style.width = `${Math.max(8, Math.min(100, journeyPct))}%`;
+  if (dom.sidebarXpFill) dom.sidebarXpFill.style.width = `${Math.max(4, Math.min(100, progression.progressPct))}%`;
 
   const nextAction = getNextExpeditionAction({
     selectedCountryId: state.selectedMapId || currentCountry()?.id,
@@ -624,4 +626,5 @@ export function renderDashboardStatsChrome({ dom, state, extras, currentCountry,
       conn.dataset.lit = meta.done ? 'true' : 'false';
     });
   }
+  return progression;
 }

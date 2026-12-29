@@ -47,6 +47,8 @@ const profileDataPath = /^\/landing\/profile\/(data|basics)\/([A-Z]{3})\.json$/;
 const profileDossierPath = /^\/landing\/profile\/dossier\/([A-Z]{3})\.json$/;
 const profilePhotoPath = /^\/landing\/(profile\/photos\/[A-Z]{3}\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp)$/;
 const countryPhotoPath = /^\/landing\/(media\/countries\/[A-Z]{3}\.webp)$/;
+const audioClipPath = /^\/landing\/(media\/audio\/(?:phrases|dialogue)\/[a-f0-9]{12}\.mp3)$/;
+const audioManifestPath = '/landing/media/audio/manifest.json';
 const minigameAssetPath = /^\/landing\/(media\/minigame\/(?:[a-z0-9-]+\/)*(?:Textures\/)?[a-zA-Z0-9_-]+\.(glb|png|webp|mp3))$/;
 const routes = new Map([
   ['/landing/', ['world.html', 'text/html; charset=utf-8']],
@@ -57,7 +59,11 @@ const routes = new Map([
   ['/dashboard/', ['dashboard.html', 'text/html; charset=utf-8']],
   ['/landing/world.css', ['world.css', 'text/css; charset=utf-8']],
   ['/landing/auth.css', ['auth.css', 'text/css; charset=utf-8']],
+  ['/landing/styles/tokens.css', ['styles/tokens.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard.css', ['dashboard.css', 'text/css; charset=utf-8']],
+  ['/landing/styles/dashboard-inspector.css', ['styles/dashboard-inspector.css', 'text/css; charset=utf-8']],
+  ['/landing/styles/dashboard-dark.css', ['styles/dashboard-dark.css', 'text/css; charset=utf-8']],
+  ['/landing/styles/dashboard-navbar.css', ['styles/dashboard-navbar.css', 'text/css; charset=utf-8']],
   ['/landing/holiday-theme.css', ['holiday-theme.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-tour.css', ['dashboard-tour.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard-quest.css', ['dashboard-quest.css', 'text/css; charset=utf-8']],
@@ -76,6 +82,7 @@ const routes = new Map([
   ['/landing/dashboard-shell-helpers.mjs', ['dashboard-shell-helpers.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-navigation.mjs', ['dashboard-navigation.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-prefs.mjs', ['dashboard-prefs.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/audio-player.mjs', ['audio-player.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-profile-drawer.mjs', ['dashboard-profile-drawer.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-profile-settings.mjs', ['dashboard-profile-settings.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/avatar-upload.mjs', ['avatar-upload.mjs', 'text/javascript; charset=utf-8']],
@@ -86,12 +93,14 @@ const routes = new Map([
   ['/landing/dashboard-journal-view.mjs', ['dashboard-journal-view.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-journal-store.mjs', ['dashboard-journal-store.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/progress-backup.mjs', ['progress-backup.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/progression.mjs', ['progression.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-coach-media.mjs', ['dashboard-coach-media.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-coach-plan.mjs', ['dashboard-coach-plan.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-learning.mjs', ['dashboard-learning.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-basics.mjs', ['dashboard-basics.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-quest.mjs', ['dashboard-quest.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/quest-data.mjs', ['quest-data.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/quest-challenge.mjs', ['quest-challenge.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/quest-stop-builder.mjs', ['quest-stop-builder.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/quest-views.mjs', ['quest-views.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/quest-play-views.mjs', ['quest-play-views.mjs', 'text/javascript; charset=utf-8']],
@@ -119,8 +128,13 @@ const routes = new Map([
   ['/landing/minigames/mg-voice.mjs', ['minigames/mg-voice.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/minigames/mg-games-data.mjs', ['minigames/mg-games-data.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-language.mjs', ['dashboard-language.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/language-assessment.mjs', ['language-assessment.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/language-courses.mjs', ['language-courses.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/language-dialogues.mjs', ['language-dialogues.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/language-dialogues-core.mjs', ['language-dialogues-core.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/language-dialogues-ext.mjs', ['language-dialogues-ext.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/srs-deck.mjs', ['srs-deck.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/srs-deck-view.mjs', ['srs-deck-view.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/passport-card.mjs', ['passport-card.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-expedition-views.mjs', ['dashboard-expedition-views.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-expedition.mjs', ['dashboard-expedition.mjs', 'text/javascript; charset=utf-8']],
@@ -142,6 +156,7 @@ const routes = new Map([
   ['/landing/world-landmarks.mjs', ['world-landmarks.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/world-country-geometry.mjs', ['world-country-geometry.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-table.mjs', ['expedition-table.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/expedition-collector.mjs', ['expedition-collector.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/desk-textures.mjs', ['desk-textures.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/nara-companion.mjs', ['nara-companion.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/expedition-data.mjs', ['expedition-data.mjs', 'text/javascript; charset=utf-8']],
@@ -155,12 +170,6 @@ const routes = new Map([
   ['/landing/profile/slug.mjs', ['profile/slug.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/profile/phrase-audio.mjs', ['profile/phrase-audio.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/profile/profile.css', ['profile/profile.css', 'text/css; charset=utf-8']],
-  ['/landing/profile/japan-world.css', ['profile/japan-world.css', 'text/css; charset=utf-8']],
-  ['/landing/profile/japan-world.mjs', ['profile/japan-world.mjs', 'text/javascript; charset=utf-8']],
-  ['/landing/profile/japan-atlas.css', ['profile/japan-atlas.css', 'text/css; charset=utf-8']],
-  ['/landing/profile/japan-atlas-app.mjs', ['profile/japan-atlas-app.mjs', 'text/javascript; charset=utf-8']],
-  ['/landing/profile/japan-atlas-3d.mjs', ['profile/japan-atlas-3d.mjs', 'text/javascript; charset=utf-8']],
-  ['/landing/profile/japan-atlas-data.mjs', ['profile/japan-atlas-data.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/profile/japan-portal-stage.mjs', ['profile/japan-portal-stage.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/profile/japan-topic.css', ['profile/japan-topic.css', 'text/css; charset=utf-8']],
   ['/landing/profile/japan-topic-app.mjs', ['profile/japan-topic-app.mjs', 'text/javascript; charset=utf-8']],
@@ -334,6 +343,7 @@ function isCompressibleContentType(contentType) {
 async function serveStaticPreviewRoute(pathname, request, response) {
   const photo = profilePhotoPath.exec(pathname)?.[1];
   const countryPhoto = countryPhotoPath.exec(pathname)?.[1];
+  const audioClip = audioClipPath.exec(pathname)?.[1];
   const mgAsset = minigameAssetPath.exec(pathname);
   const mgMime = mgAsset
     ? (mgAsset[2] === 'png'
@@ -342,9 +352,13 @@ async function serveStaticPreviewRoute(pathname, request, response) {
     : '';
   const route = photo
     ? [photo, 'image/webp']
-    : (countryPhoto
-        ? [countryPhoto, 'image/webp']
-        : (mgAsset ? [mgAsset[1], mgMime] : routes.get(pathname)));
+    : countryPhoto
+      ? [countryPhoto, 'image/webp']
+      : audioClip
+        ? [audioClip, 'audio/mpeg']
+        : pathname === audioManifestPath
+          ? ['media/audio/manifest.json', 'application/json; charset=utf-8']
+          : (mgAsset ? [mgAsset[1], mgMime] : routes.get(pathname));
   if (!route) { response.writeHead(404).end(); return; }
   const [file, contentType] = route;
   const isStrictAtlas = pathname === '/assets/geo/asia-admin0.geojson';

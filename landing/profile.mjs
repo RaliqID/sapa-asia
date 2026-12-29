@@ -315,16 +315,76 @@ function phraseMarkup(phrase) {
   return `<div class="phrase" data-speak-scope><p${languageAttribute(phrase.lang)}>${html(phrase.script)}</p><p>${reading}${html(phrase.meaning)}</p><div class="phrase-audio-row"><button class="phrase-audio-btn" type="button" data-speak-text="${html(phrase.script)}" data-speak-lang="${html(speakLang)}" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span data-speak-label>Dengar pengucapan</span></button><span class="phrase-audio-status" data-speak-status role="status" aria-live="polite"></span></div></div>`;
 }
 
-function storySections(sections, storyPhotos, country) {
+async function loadDossierPhrases(id) {
+  if (!dossierIds.has(id)) return [];
+  try {
+    const d = await readJson(new URL(`${id}.json`, dossierDirUrl));
+    return Array.isArray(d?.phrases) ? d.phrases.filter(hasPhraseContent) : [];
+  } catch {
+    return [];
+  }
+}
+
+function splitProseParagraphs(text) {
+  const clean = String(text ?? '').trim();
+  if (!clean) return [];
+  const sentences = clean.split(/(?<=[.!?])\s+(?=[A-Z“"'])/u).filter(Boolean);
+  if (sentences.length <= 3) return [clean];
+  const groups = [];
+  for (let i = 0; i < sentences.length; i += 2) {
+    const chunk = sentences.slice(i, i + 2).join(' ').trim();
+    if (chunk) groups.push(chunk);
+  }
+  return groups;
+}
+
+function renderProseParagraphs(text, className = 'story-p') {
+  return splitProseParagraphs(text).map(p => `<p class="${className}">${html(p)}</p>`).join('');
+}
+
+function renderPhraseDeckMarkup(primary, extraPhrases) {
+  const primaryScript = String(primary?.script || '').trim().toLowerCase();
+  const picks = extraPhrases
+    .filter(p => String(p.script || '').trim().toLowerCase() !== primaryScript)
+    .slice(0, 6);
+  if (!picks.length) return '';
+  const items = picks.map(p => {
+    const speakLang = hasText(p.lang) ? p.lang : 'id';
+    const reading = hasText(p.reading) && p.reading !== p.script
+      ? `<span class="phrase-card-reading"${languageAttribute(p.readingLang)}>${html(p.reading)}</span>`
+      : '';
+    const useNote = hasText(p.useWhen) ? `<small class="phrase-card-use">${html(p.useWhen)}</small>` : '';
+    return `<article class="phrase-card" data-speak-scope>
+      <div class="phrase-card-top">
+        <strong class="phrase-card-script"${languageAttribute(p.lang)}>${html(p.script)}</strong>
+        <button class="phrase-card-btn" type="button" data-speak-text="${html(p.script)}" data-speak-lang="${html(speakLang)}" aria-pressed="false" aria-label="Dengar ${html(p.meaning || p.script)}">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+        </button>
+      </div>
+      ${reading}
+      <p class="phrase-card-meaning">${html(p.meaning)}</p>
+      ${useNote}
+      <span class="sr-only" data-speak-status role="status" aria-live="polite"></span>
+    </article>`;
+  }).join('');
+  return `<div class="phrase-deck" aria-label="Frasa harian lain">${items}</div>`;
+}
+
+function storySections(sections, storyPhotos, country, dossierPhrases = []) {
   const hasExpedition = dossierIds.has(country.id);
   return `<div class="story-chapters">${sections.map(section => {
     const photos = storyPhotos.filter(photo => photo.chapter === section.id);
-    return `<section id="${section.id}" class="story-chapter" aria-labelledby="title-${section.id}" tabindex="-1">
+    const isPhraseChapter = section.id === 'frasa';
+    const paras = splitProseParagraphs(section.body);
+    const bodyHtml = isPhraseChapter && paras.length > 1
+      ? `<div class="story-body story-body--phrase"><p class="story-p">${html(paras[0])}</p>${renderPhraseDeckMarkup(section.phrase, dossierPhrases)}<details class="phrase-notes-fold"><summary>Baca catatan konteks &amp; etika lengkap</summary><div class="phrase-notes-body">${paras.slice(1).map(p => `<p class="story-p">${html(p)}</p>`).join('')}</div></details></div>`
+      : `<div class="story-body">${renderProseParagraphs(section.body)}</div>${isPhraseChapter ? renderPhraseDeckMarkup(section.phrase, dossierPhrases) : ''}`;
+    return `<section id="${section.id}" class="story-chapter${isPhraseChapter ? ' story-chapter--phrase' : ''}" aria-labelledby="title-${section.id}" tabindex="-1">
       <div class="chapter-copy">
         <p class="chapter-type">${chapterNames[section.id]}</p>
         <h2 id="title-${section.id}">${html(section.title)}</h2>
         ${phraseMarkup(section.phrase)}
-        <p class="story-body">${html(section.body)}</p>
+        ${bodyHtml}
         <a class="source" href="${html(section.sourceUrl)}">Sumber · ${html(section.sourceName)}</a>
       </div>
       ${photos.length ? `<div class="chapter-photos">${photos.map(photo => photoFigure(photo, 'in-story')).join('')}</div>` : ''}
@@ -380,7 +440,7 @@ function partialGuide(country, completeIds) {
   </div>`;
 }
 
-function countryBody(country, editorial, completeIds) {
+function countryBody(country, editorial, completeIds, dossierPhrases = []) {
   const { summary, facts, sections, photos, location } = editorial;
   const [leadPhoto, ...supportingPhotos] = photos;
   const sectionIds = new Set(sections.map(section => section.id));
@@ -413,7 +473,7 @@ function countryBody(country, editorial, completeIds) {
   ${overviewOnly ? '' : nav}
   ${hasDetails ? `<div class="profile-body">
     ${hasSidebar ? `<div class="profile-sidebar">${leadPhoto ? map : ''}${facts.length ? factsSection(facts) : ''}</div>` : ''}
-    ${sections.length ? storySections(sections, storyPhotos, country) : ''}
+    ${sections.length ? storySections(sections, storyPhotos, country, dossierPhrases) : ''}
   </div>` : ''}
   ${overviewOnly ? '' : `<div class="profile-tail${gallery.length === 1 ? ' profile-tail-single' : ''}">
     ${gallery.length ? photoGallery(country, gallery) : ''}
@@ -430,14 +490,14 @@ export async function renderCountryProfile(slug) {
       body: '<div class="missing"><h1>Profil tidak ditemukan</h1><p>Cari negara yang ingin kamu kunjungi dari atlas.</p><a class="back-link" href="/landing/#tujuan">Buka atlas</a></div>',
     }) };
   }
-  const [editorial, completeIds] = await Promise.all([countryEditorial(country), getCompleteIds()]);
-  const extraHead = country.id === 'JPN'
-    ? '\n  <link rel="stylesheet" href="/landing/profile/japan-atlas.css">\n  <script type="module" src="/landing/profile/japan-atlas-app.mjs"></script>'
-    : '';
+  const [editorial, completeIds, dossierPhrases] = await Promise.all([
+    countryEditorial(country),
+    getCompleteIds(),
+    loadDossierPhrases(country.id),
+  ]);
   return { status: 200, html: pageTemplate({
     title: country.name,
     back: `/landing/?negara=${country.id}#tujuan`,
-    body: countryBody(country, editorial, completeIds),
-    extraHead,
+    body: countryBody(country, editorial, completeIds, dossierPhrases),
   }) };
 }

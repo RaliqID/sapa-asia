@@ -1,0 +1,414 @@
+[hidden] { display: none !important; }
+
+/* =========================================================================
+   COMPLETE GLOBAL DARK THEME (html[data-theme="dark"] — R-34)
+   Verified WCAG AA contrast across Topbar, Sidebar, Inspector, Basics,
+   Calendar, Profile Drawer, and Coach.
+   ========================================================================= */
+
+
+html[data-theme="dark"] .dash-topbar {
+  background: #10221c;
+  border-bottom-color: #284237;
+  color: #eef4f0;
+}
+
+html[data-theme="dark"] .brand-link,
+
+html[data-theme="dark"] .brand-name,
+
+html[data-theme="dark"] .brand-mark,
+
+html[data-theme="dark"] .workspace-brand-mark,
+
+html[data-theme="dark"] .workspace-menu-open {
+  color: #eef4f0;
+}
+html[data-theme="dark"] .brand-mark-north { fill: #eab354; }
+html[data-theme="dark"] .brand-mark-pin { fill: #10221c; }
+
+html[data-theme="dark"] .workspace-menu-open,
+
+html[data-theme="dark"] .topbar-user-btn,
+
+html[data-theme="dark"] .search-input,
+
+html[data-theme="dark"] .region-bar {
+  background: #162c24;
+  border-color: #2e4c40;
+  color: #eef4f0;
+}
+
+html[data-theme="dark"] .search-input::placeholder {
+  color: #98b2a6;
+}
+
+html[data-theme="dark"] .search-dropdown,
+
+html[data-theme="dark"] .region-list-popover,
+
+html[data-theme="dark"] .inspector-card,
+
+html[data-theme="dark"] .workspace-plate,
+
+html[data-theme="dark"] .profile-drawer,
+
+html[data-theme="dark"] .profile-drawer-head,
+
+html[data-theme="dark"] .passport-book-card,
+
+html[data-theme="dark"] .journal-calendar .calendar-board,
+
+html[data-theme="dark"] .journal-calendar .calendar-detail {
+  background: #142821;
+  border-color: #2c493d;
+  color: #eef4f0;
+}
+
+html[data-theme="dark"] .topbar-xp,
+
+html[data-theme="dark"] .topbar-xp strong {
+  color: #f3c67c;
+}
+
+html[data-theme="dark"] .topbar-xp,
+
+html[data-theme="dark"] .workspace-explorer-card,
+
+html[data-theme="dark"] .workspace-nara-card,
+
+html[data-theme="dark"] .passport-stat,
+
+html[data-theme="dark"] .passport-action-btn,
+
+html[data-theme="dark"] .basics-reading,
+
+html[data-theme="dark"] .basics-phrase,
+
+html[data-theme="dark"] .basics-message,
+
+html[data-theme="dark"] .basics-notice {
+  background: #193129;
+  border-color: #2f4f42;
+  color: #eef4f0;
+}
+
+html[data-theme="dark"] .dash-view--journal,
+
+html[data-theme="dark"] .dash-view--learning {
+  background: #0c1b16;
+  color: #eef4f0;
+}
+
+html[data-theme="dark"] .region-pill,
+
+html[data-theme="dark"] .mode-btn,
+
+html[data-theme="dark"] .calendar-day,
+
+html[data-theme="dark"] .seg-btn {
+  color: #d8e6df;
+}
+
+html[data-theme="dark"] .cta-secondary {
+  background: #193129;
+  border-color: #365a4b;
+  color: #eef4f0;
+}
+
+html[data-theme="dark"] .cta-secondary:hover {
+  background: #224035;
+  border-color: #ebad57;
+  color: #faf4e4;
+}
+
+html[data-theme="dark"] .region-pill.is-active,
+
+html[data-theme="dark"] .cta-primary,
+
+html[data-theme="dark"] .seg-btn.is-active {
+  background: #eab354;
+  border-color: #eab354;
+  color: #12261f;
+}
+
+html[data-theme="dark"] .basics-topic-text > .basics-topic-label,
+
+html[data-theme="dark"] .basics-topic .basics-goal,
+
+html[data-theme="dark"] .basics-facts dt {
+  color: #c5d6ce;
+}
+
+html[data-theme="dark"] .mode-btn.is-active {
+  background: #1d3c31;
+  color: #f3c67c;
+  border-color: rgb(234 179 84 / .36);
+}
+
+/* =========================================================================
+   STUDIO MALAM DARK MODE — PANEL PROFIL v2 (.pf-*), BACAAN DASAR P10 & 2D HUD
+   ========================================================================= */
+.pf-conquered-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #d5ab59;
+  background: #fbf1d8;
+  color: #7c4c0a;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+html[data-theme="dark"] .atlas-inspector {
+  --pf-paper: #193129;
+  --pf-paper-line: #305245;
+  --pf-paper-ink2: #c5d6ce;
+  --pf-paper-kicker: #f3c67c;
+}
+html[data-theme="dark"] .inspector-card.pf-card,
+
+html[data-theme="dark"] .pf-rail,
+
+html[data-theme="dark"] .pf-foot,
+
+html[data-theme="dark"] .pf-sheet-head {
+  background: #142821;
+  border-color: #2c493d;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .pf-facts,
+
+html[data-theme="dark"] .pf-gloss-item,
+
+html[data-theme="dark"] .pf-inline-photo figcaption,
+
+html[data-theme="dark"] .pf-btn,
+
+html[data-theme="dark"] .pf-icon-btn,
+
+html[data-theme="dark"] .pf-opt,
+
+html[data-theme="dark"] .neighbor-chip.pf-chip,
+
+html[data-theme="dark"] .pf-phrase-nav {
+  background: #183028;
+  border-color: #2f4f42;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .pf-btn:hover:not(:disabled),
+
+html[data-theme="dark"] .pf-icon-btn:hover:not(:disabled),
+
+html[data-theme="dark"] .pf-opt:hover:not(:disabled),
+
+html[data-theme="dark"] .pf-phrase-nav:hover {
+  background: #214035;
+  border-color: #eab354;
+  color: #ffffff;
+}
+html[data-theme="dark"] .pf-btn--solid,
+
+html[data-theme="dark"] .neighbor-chip.pf-chip:hover {
+  background: #eab354;
+  border-color: #eab354;
+  color: #12261f;
+}
+html[data-theme="dark"] .pf-btn--solid:hover:not(:disabled) {
+  background: #f3c26b;
+  border-color: #f3c26b;
+  color: #12261f;
+}
+html[data-theme="dark"] .pf-phrase-script {
+  color: #ffffff;
+}
+html[data-theme="dark"] .pf-etq-card,
+
+html[data-theme="dark"] .pf-quiz,
+
+html[data-theme="dark"] .pf-step {
+  background: #193129;
+  border-color: #2f4f42;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .pf-step.is-current {
+  background: #1f3c32;
+  border-color: #eab354;
+}
+html[data-theme="dark"] .pf-conquered-badge {
+  background: rgb(234 179 84 / .2);
+  border-color: rgb(234 179 84 / .48);
+  color: #ffd67a;
+}
+
+/* Bacaan Dasar P10 in Dark Mode */
+html[data-theme="dark"] .basics-reading {
+  background: transparent;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .basics-reading a:not(.cta-secondary) {
+  color: #8ce8c6;
+}
+html[data-theme="dark"] .basics-reading .cta-secondary,
+html[data-theme="dark"] .basics-topline .cta-secondary {
+  background: #193129;
+  border-color: #345849;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .basics-reading .cta-secondary:hover,
+html[data-theme="dark"] .basics-topline .cta-secondary:hover {
+  background: #234338;
+  border-color: #eab354;
+  color: #ffffff;
+}
+html[data-theme="dark"] .basics-index,
+
+html[data-theme="dark"] .basics-rail-card,
+
+html[data-theme="dark"] .basics-rail-tip,
+
+html[data-theme="dark"] .basics-rail-peers {
+  background: #142821;
+  border-color: #2c493d;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .basics-index h2,
+
+html[data-theme="dark"] .basics-rail-kicker,
+
+html[data-theme="dark"] .basics-field-kicker,
+
+html[data-theme="dark"] .basics-topic-text > .basics-topic-label {
+  color: #f3c67c;
+}
+html[data-theme="dark"] .basics-index button {
+  background: #193129;
+  border-color: #2f4f42;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .basics-idx-copy small { color: #a7c0b5; }
+html[data-theme="dark"] .basics-idx-num { color: #f3c67c; }
+html[data-theme="dark"] .basics-index button:hover {
+  background: #214035;
+  border-color: #eab354;
+}
+html[data-theme="dark"] .basics-index button.is-active,
+
+html[data-theme="dark"] .basics-index .basics-index-desk {
+  background: #eab354;
+  border-color: #eab354;
+  color: #12261f;
+}
+html[data-theme="dark"] .basics-index button.is-active .basics-idx-copy small,
+
+html[data-theme="dark"] .basics-index button.is-active .basics-idx-num {
+  color: #12261f;
+}
+html[data-theme="dark"] .basics-rail-tip strong { color: #ffffff; }
+html[data-theme="dark"] .basics-rail-tip p { color: #c5d6ce; }
+html[data-theme="dark"] .basics-peer-chip {
+  background: #193129;
+  border-color: #325447;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .basics-peer-chip:hover {
+  background: #eab354;
+  border-color: #eab354;
+  color: #12261f;
+}
+html[data-theme="dark"] .basics-topic,
+
+html[data-theme="dark"] .basics-topic--geografi,
+
+html[data-theme="dark"] .basics-topic--tempat,
+
+html[data-theme="dark"] .basics-topic--frasa {
+  background: #142821;
+  border-color: #2c493d;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .basics-topic--budaya {
+  background: #0f211b;
+  border-color: #2a4a3e;
+}
+html[data-theme="dark"] .basics-topic::after { color: rgb(250 244 228 / .05); }
+html[data-theme="dark"] .basics-topic-num {
+  background: rgb(234 179 84 / .18);
+  color: #f3c67c;
+}
+html[data-theme="dark"] .basics-topic h2 { color: #ffffff; }
+html[data-theme="dark"] .basics-topic .basics-goal { color: #c9ddd3; }
+html[data-theme="dark"] .basics-topic .basics-source { border-block-start-color: #2c493d; color: #a7c0b5; }
+html[data-theme="dark"] .basics-fact-tile,
+
+html[data-theme="dark"] .basics-fact-tile.is-tinted,
+
+html[data-theme="dark"] .basics-note-card,
+
+html[data-theme="dark"] .basics-field-notes--quad .basics-note-card,
+
+html[data-theme="dark"] .basics-location,
+
+html[data-theme="dark"] .basics-photo {
+  background: #193129;
+  border-color: #2f4f42;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .basics-fact-tile.is-featured {
+  background: #203d33;
+  border-color: #eab354;
+}
+html[data-theme="dark"] .basics-fact-tile dt,
+
+html[data-theme="dark"] .basics-location strong { color: #f3c67c; }
+html[data-theme="dark"] .basics-fact-val,
+
+html[data-theme="dark"] .basics-note-head strong { color: #ffffff; }
+html[data-theme="dark"] .basics-note-head span { color: #7ee2be; }
+html[data-theme="dark"] .basics-note-meaning { color: #d7e5de; }
+html[data-theme="dark"] .basics-note-sub,
+
+html[data-theme="dark"] .basics-photo figcaption small { color: #a7c0b5; }
+html[data-theme="dark"] .basics-phrase {
+  background: #193129;
+  border-color: #2f4f42;
+  border-inline-start-color: #eab354;
+}
+html[data-theme="dark"] .basics-phrase .basics-script { color: #ffffff; }
+html[data-theme="dark"] .basics-phrase dt,
+
+html[data-theme="dark"] .basics-phrase-ctx,
+
+html[data-theme="dark"] .basics-phrase-bank-label { color: #b7ccc3; }
+html[data-theme="dark"] .basics-phrase-bank { border-top-color: #2c493d; }
+html[data-theme="dark"] .basics-phrase-btn,
+
+html[data-theme="dark"] .basics-phrase-chip {
+  background: #142821;
+  border-color: #345849;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .basics-phrase-btn.is-solid,
+
+html[data-theme="dark"] .basics-phrase-chip.is-selected {
+  background: #eab354;
+  border-color: #eab354;
+  color: #12261f;
+}
+html[data-theme="dark"] .basics-phrase-chip.is-selected .basics-chip-idx { color: #12261f; }
+html[data-theme="dark"] .basics-chip-idx { color: #f3c67c; }
+html[data-theme="dark"] .atlas-2d-btn,
+html[data-theme="dark"] .atlas-guide-btn {
+  background: rgb(20 40 33 / .94);
+  border-color: #345849;
+  color: #eef4f0;
+}
+html[data-theme="dark"] .atlas-2d-btn:hover,
+html[data-theme="dark"] .atlas-2d-btn:active,
+html[data-theme="dark"] .atlas-guide-btn:hover {
+  background: #214035;
+  border-color: #eab354;
+}
+

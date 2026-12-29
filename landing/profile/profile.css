@@ -379,7 +379,96 @@ figcaption {
 .story-chapter:focus-visible h2 { outline: 2px solid var(--accent); outline-offset: 3px; }
 .chapter-copy { min-width: 0; }
 .chapter-type { margin-block-end: .35rem; }
-.story-body { max-inline-size: 65ch; margin-block-start: .66rem; text-wrap: pretty; }
+.story-body {
+  display: grid;
+  gap: .82rem;
+  max-inline-size: 62ch;
+  margin-block-start: .78rem;
+  font-size: clamp(.98rem, 1.03vw, 1.05rem);
+  line-height: 1.72;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.story-p { margin: 0; }
+.story-body--phrase { max-inline-size: 100%; }
+.story-chapter--phrase .phrase { inline-size: 100%; }
+
+@media (min-width: 768px) {
+  .story-p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}
+
+.phrase-deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: .65rem;
+  margin-block: .25rem;
+}
+.phrase-card {
+  display: grid;
+  gap: .22rem;
+  padding: .75rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-soft, #f7f4eb);
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+.phrase-card:hover { border-color: #6b887c; }
+.phrase-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.phrase-card-script {
+  font-size: 1.12rem;
+  line-height: 1.28;
+  color: var(--accent);
+}
+.phrase-card-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #8ca398;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.phrase-card-btn:hover { background: var(--mount); border-color: var(--ink); }
+.phrase-card-btn[aria-pressed="true"] { background: var(--header-bg); color: var(--header-ink); border-color: var(--header-bg); }
+.phrase-card-reading { font-size: .82rem; font-weight: 600; color: var(--ink); }
+.phrase-card-meaning { margin: 0; font-size: .86rem; line-height: 1.4; color: var(--ink); }
+.phrase-card-use { font-size: .78rem; line-height: 1.38; color: var(--muted); }
+
+.phrase-notes-fold {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: .1rem .95rem;
+}
+.phrase-notes-fold summary {
+  cursor: pointer;
+  padding: .68rem 0;
+  font-size: .88rem;
+  font-weight: 650;
+  color: var(--accent);
+  list-style-position: inside;
+}
+.phrase-notes-fold[open] summary {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: .75rem;
+}
+.phrase-notes-body {
+  display: grid;
+  gap: .75rem;
+  padding-bottom: .85rem;
+}
 
 .chapter-photos {
   display: grid;
@@ -627,6 +716,15 @@ figcaption {
 
   .story-chapter:not(:has(.chapter-photos)) .chapter-copy:has(.phrase) {
     grid-template-areas: "type phrase" "title phrase" "body phrase" "source phrase";
+  }
+
+  .story-chapter.story-chapter--phrase:not(:has(.chapter-photos)) .chapter-copy:has(.phrase) {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+    grid-template-areas: "type type" "title title" "phrase body" "source body";
+  }
+
+  .story-chapter.story-chapter--phrase:not(:has(.chapter-photos)) .chapter-copy > .phrase {
+    align-self: start;
   }
 
   .story-chapter:not(:has(.chapter-photos)) .chapter-copy > .chapter-type { grid-area: type; }

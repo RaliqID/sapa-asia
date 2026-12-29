@@ -2,6 +2,7 @@ import { expeditionCountries, expeditionCountriesById } from './expedition-data.
 import { ASIA_FACTS } from './asia-facts.mjs';
 import { countrySlug } from './profile/slug.mjs';
 import { getNaraPose } from './nara-companion.mjs';
+import { clearOpenedPostcards } from './expedition-collector.mjs';
 
 const NOTES_STORAGE_PREFIX = 'sapa-asia.expedition-notes.v1.';
 const STAMPS_STORAGE_PREFIX = 'sapa-asia.expedition-stamps.v1.';
@@ -55,6 +56,7 @@ export function clearExpeditionNotes(userId) {
   try {
     localStorage.removeItem(NOTES_STORAGE_PREFIX + (userId || 'guest'));
     localStorage.removeItem(STAMPS_STORAGE_PREFIX + (userId || 'guest'));
+    clearOpenedPostcards(userId);
   } catch {
     // Ignore storage errors.
   }
@@ -97,10 +99,11 @@ export function playWoodenStampSfx() {
 }
 
 export function cameraForArchive(tab) {
-  if (!tab) return { pos: [0.22, 8.9, 8.0], look: [0.22, 0.06, 0.14] };
+  if (!tab) return { pos: [0.05, 10.2, 9.5], look: [0.05, 0.05, 0.24] };
   if (tab === 'journal') return { pos: [-1.45, 5.2, 4.1], look: [-1.7, 0.14, 0.12] };
   if (tab === 'map') return { pos: [1.55, 5.2, 4.1], look: [1.35, 0.15, 0.05] };
-  return { pos: [5.55, 5.15, 4.35], look: [5.35, 0.18, 0.1] };
+  if (tab === 'postcards') return { pos: [1.35, 5.1, 6.0], look: [1.35, 0.08, 1.85] };
+  return { pos: [5.05, 5.4, 5.1], look: [4.65, 0.15, 0.65] };
 }
 
 export function getCountryPhraseData(cid, dossier, exp) {
@@ -292,16 +295,18 @@ export function renderMapTabHtml({ catalog, visitedSet, conqueredSet, counts, fo
     </div>`;
 }
 
-export function renderPassportTabHtml({ user, snap, counts, legacy, catalogById, focusCtx, stampNotice }) {
+export function renderPassportTabHtml({ user, snap, progression, counts, legacy, catalogById, focusCtx, stampNotice }) {
   const initial = (user.name || 'P').trim().charAt(0).toUpperCase() || 'P';
-  const totalXp = (snap.journey?.xp || 0) + (counts.langSummary.totalXp || 0);
+  const totalXp = progression?.totalXp ?? ((snap.journey?.xp || 0) + (counts.langSummary.totalXp || 0));
+  const level = progression?.level ?? (snap.journey?.level || 1);
+  const levelName = progression?.levelName ?? (snap.journey?.levelName || 'Awal Ekspedisi');
   const focusName = focusCtx?.focusCountry?.name || '';
   return `
     <div class="me-panel-section">
       <div class="me-panel-head-copy"><span class="me-kicker">Arsip 03 · Paspor Sapa Asia</span><h2>Paspor &amp; Koleksi Stempel</h2><p>Setiap negara punya cap resmi sendiri. Pilih negara di bilah atas lalu tekan stempel kayu 3D!</p></div>
       <div class="me-passport-id">
         <span class="me-passport-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
-        <div class="me-passport-id-copy"><strong>${escapeHtml(user.name || 'Penjelajah')}</strong><span>Lv. ${snap.journey?.level || 1} · ${escapeHtml(snap.journey?.levelName || 'Perintis Asia')}</span><small>${totalXp} XP total · ${counts.totalStamps} cap terkumpul</small></div>
+        <div class="me-passport-id-copy"><strong>${escapeHtml(user.name || 'Penjelajah')}</strong><span>Lv. ${level} · ${escapeHtml(levelName)}</span><small>${totalXp} XP total · ${counts.totalStamps} cap terkumpul</small></div>
       </div>
       <div class="me-stamp-action-bar">
         <button type="button" class="me-btn-primary" id="me-press-3d-stamp">${STAMP_ICON}<span>${focusName ? `Cap Paspor ${escapeHtml(focusName)} 3D` : 'Tekan Stempel Kayu 3D'}</span></button>
@@ -355,9 +360,10 @@ export function buildExpeditionShellHtml(mobile) {
       </div>
       <div class="me-nara-bar" id="me-nara-bar" aria-live="polite"></div>
       ${!mobile ? `<div class="me-bottom-dock" id="me-bottom-dock" aria-label="Pilih objek 3D di atas meja">
-        <button type="button" class="me-dock-card" data-open-archive="journal"><span class="me-dock-kicker">Objek 01 · Buku di kiri</span><strong id="me-dock-journal-title">Catatan Frasa &amp; Jurnal</strong><small id="me-dock-journal-count">0 frasa · 0 catatan</small></button>
-        <button type="button" class="me-dock-card" data-open-archive="map"><span class="me-dock-kicker">Objek 02 · Peta di tengah</span><strong id="me-dock-map-title">Jejak 48 Negara</strong><small id="me-dock-map-count">0 dari 48 negara dijelajahi</small></button>
-        <button type="button" class="me-dock-card" data-open-archive="passport"><span class="me-dock-kicker">Objek 03 · Paspor di kanan</span><strong>Paspor &amp; Stempel 3D</strong><small id="me-dock-passport-count">0 stempel terkumpul</small></button>
+        <button type="button" class="me-dock-card" data-open-archive="journal"><span class="me-dock-kicker">Objek 01 · Buku</span><strong id="me-dock-journal-title">Catatan &amp; Frasa</strong><small id="me-dock-journal-count">0 frasa · 0 catatan</small></button>
+        <button type="button" class="me-dock-card" data-open-archive="map"><span class="me-dock-kicker">Objek 02 · Benang Emas</span><strong id="me-dock-map-title">Jejak 48 Negara</strong><small id="me-dock-map-count">0 dari 48 negara dijelajahi</small></button>
+        <button type="button" class="me-dock-card" data-open-archive="passport"><span class="me-dock-kicker">Objek 03 · Medali &amp; Cap</span><strong>Paspor &amp; Medali</strong><small id="me-dock-passport-count">0 stempel terkumpul</small></button>
+        <button type="button" class="me-dock-card is-exclusive" data-open-archive="postcards"><span class="me-dock-kicker">Eksklusif Meja 3D</span><strong>Kartu Pos Rahasia</strong><small id="me-dock-postcard-count">1/6 terbuka</small></button>
       </div>` : ''}
       <aside class="me-archive-drawer" id="me-archive-drawer" aria-label="Panel arsip Meja Ekspedisi">
         <header class="me-drawer-head">
@@ -365,6 +371,7 @@ export function buildExpeditionShellHtml(mobile) {
             <button type="button" class="me-tab-btn" role="tab" data-me-tab="journal" aria-selected="false">Buku</button>
             <button type="button" class="me-tab-btn" role="tab" data-me-tab="map" aria-selected="false">Peta 48</button>
             <button type="button" class="me-tab-btn" role="tab" data-me-tab="passport" aria-selected="false">Paspor</button>
+            <button type="button" class="me-tab-btn" role="tab" data-me-tab="postcards" aria-selected="false">Kartu Pos</button>
           </nav>
           ${!mobile ? `<button type="button" class="me-drawer-close" id="me-close-drawer" aria-label="Tutup panel dan lihat seluruh meja">✕</button>` : ''}
         </header>

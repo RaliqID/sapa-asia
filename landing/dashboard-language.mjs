@@ -1,14 +1,27 @@
 import { deskLanguageCatalog, expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
 import { loadDossierLanguageCourse } from './language-courses.mjs';
+import { getPureDialogue, isRtlLang, normalizeDialogueLine } from './language-dialogues.mjs';
+import {
+  PASS_ACCURACY_PCT,
+  buildRemediSession,
+  computeLessonScore,
+  createAssessmentSession,
+  firstUnansweredDestination,
+  isItemAnswered,
+  isStepUnlocked,
+} from './language-assessment.mjs';
 import {
   buildSrsDeckCards,
+  buildSrsQuizOptions,
+  computeRegionMastery,
+  computeSrsForecastBuckets,
   getSrsStats,
   loadSrsStore,
   pickSrsQueue,
   recordSrsReview,
-  renderSrsStudioHtml,
   resetSrsStore,
 } from './srs-deck.mjs';
+import { renderSrsStudioHtml } from './srs-deck-view.mjs';
 
 const TOPIC_STORAGE_PREFIX = 'sapa-asia.lang-topics.v1.';
 const TOPIC_IDS = ['greetings', 'directions', 'ordering'];
@@ -118,6 +131,8 @@ export function createLanguageRoom({
   recordLesson,
   syncLegacyProgress,
   onNavigateAtlas,
+  onOpenCountryInAtlas,
+  onOpenBasics,
   onAskNara,
   onStartTour,
   onStatsChange,
@@ -133,9 +148,15 @@ export function createLanguageRoom({
     loadingLangId: null,
     loadError: null,
     srsFilter: 'Semua',
+    srsMode: 'flip',
     srsIndex: 0,
     srsRevealed: false,
+    srsHintOpen: false,
+    srsQuizPick: null,
+    srsQuizLockedCard: null,
+    srsQuizNonce: 0,
     srsSessionCount: 0,
+    srsSessionXp: 0,
     srsFeedback: '',
     listenPick: {},
     buildTiles: {},
@@ -144,6 +165,9 @@ export function createLanguageRoom({
     dialogueLog: {},
     dialogueHintOpen: {},
     dialogueReplaying: {},
+    dialogueShowTranslation: false,
+    dialogueShowReading: true,
+    assess: {},
   };
 
   // Ambient 3D desk banner controller (desktop lobby only)
@@ -343,6 +367,9 @@ export function createLanguageRoom({
   function openSrsDeck() {
     state.phase = 'srs';
     state.srsRevealed = false;
+    state.srsHintOpen = false;
+    state.srsQuizPick = null;
+    state.srsQuizLockedCard = null;
     state.srsFeedback = '';
     destroyAmbient3D();
     render();
@@ -683,79 +710,219 @@ export function createLanguageRoom({
       <div class="rb-sheet-actions"><span class="rb-shortcut-hint">Tekan Spasi untuk memutar audio</span><button type="button" class="rb-btn-primary" id="rb-go-practice">Siap Latihan &#8594;</button></div>`;
   }
 
+  function getSession(key) {
+    if (!state.assess[key]) state.assess[key] = createAssessmentSession();
+    return state.assess[key];
+  }
+
+  function finalizeTopicAssessment(country, topic, entry, key) {
+    const sess = getSession(key);
+    const score = computeLessonScore(topic, sess);
+    if (score.isAllAnswered && !sess.awarded) {
+      sess.awarded = true;
+      let changed = false;
+      if (sess.listen?.correct && !entry.listen) { entry.listen = true; changed = true; }
+      if (sess.build?.correct && !entry.build) { entry.build = true; changed = true; }
+      const allTurnsRight = topic.dialogue.turns.every((_, idx) => Boolean(sess.dialogue?.[idx]?.correct));
+      if (allTurnsRight && !entry.dialogue) { entry.dialogue = true; changed = true; }
+      if (score.passed && !entry.completed) { entry.completed = true; changed = true; }
+      if (score.passed && (!entry.bestScore || score.pct > entry.bestScore)) {
+        entry.bestScore = score.pct;
+        entry.stars = score.stars;
+        changed = true;
+      }
+      if (changed) persistTopics();
+    }
+    return score;
+  }
+
   function renderPracticeStep(topic, entry, key) {
+    const sess = getSession(key);
     if (state.practiceSub === 'listen') {
-      const q = topic.listen, pick = state.listenPick[key], earned = entry.listen;
+      const q = topic.listen, pick = state.listenPick[key], earned = entry.listen, locked = Boolean(sess.listen);
+      const nextBtn = locked
+        ? `<button type="button" class="rb-btn-primary" id="rb-go-build">${sess.remediIds && !sess.remediIds.includes('build') ? 'Lanjut ke Soal Berikutnya &#8594;' : 'Lanjut: Susun Kalimat &#8594;'}</button>`
+        : `<span class="rb-lock-note">Wajib jawab sebelum lanjut · 1 kesempatan</span>`;
       return `
         <div class="rb-sheet-head"><div class="rb-sheet-head-row"><button type="button" class="rb-inline-back" id="rb-back-materi">&#8592; Lihat materi lagi</button><span class="rb-xp-chip${earned ? ' is-earned' : ''}">${earned ? '✓ +20 XP' : '+20 XP'}</span></div><span class="rb-kicker">Langkah 2 dari 4 · Latihan 1/2 (Dengar &amp; Tangkap)</span><h1 class="rb-sheet-title">${escapeHtml(q.prompt)}</h1></div>
         <div class="rb-option-list">${q.options.map((opt, idx) => {
           const isSelected = pick?.optionId === opt.id;
-          const isCorrectShown = (isSelected && opt.correct) || (earned && !pick && opt.correct);
+          const isCorrectShown = locked && opt.correct;
           const isWrongShown = isSelected && !opt.correct;
-          return `<div class="rb-option-row"><button type="button" class="rb-option-card${isCorrectShown ? ' is-correct' : ''}${isWrongShown ? ' is-wrong' : ''}" data-listen-opt="${escapeHtml(opt.id)}"><span class="rb-option-key">${idx + 1}</span><span class="rb-option-copy"><strong>${escapeHtml(opt.script)}</strong><small>${escapeHtml(opt.reading)}</small></span>${isCorrectShown ? '<span class="rb-option-ok">✓ Tepat</span>' : ''}</button><button type="button" class="rb-audio-mini" data-speak-text="${escapeHtml(opt.script)}" data-speak-lang="${escapeHtml(opt.lang)}" aria-label="Dengar ${escapeHtml(opt.reading)}">${SPEAKER_ICON}</button></div>`;
+          const cls = isWrongShown ? ' is-wrong' : (isCorrectShown ? (isSelected ? ' is-correct' : ' is-correct-reveal') : '');
+          const badge = isWrongShown
+            ? '<span class="rb-option-badge is-err">✕ Pilihanmu</span>'
+            : (isCorrectShown ? '<span class="rb-option-badge is-ok">✓ Jawaban tepat</span>' : '');
+          return `<div class="rb-option-row"><button type="button" class="rb-option-card${cls}" data-listen-opt="${escapeHtml(opt.id)}" ${locked ? 'disabled' : ''}><span class="rb-option-key">${idx + 1}</span><span class="rb-option-copy"><strong>${escapeHtml(opt.script)}</strong><small>${escapeHtml(opt.reading)}</small></span>${badge}</button><button type="button" class="rb-audio-mini" data-speak-text="${escapeHtml(opt.script)}" data-speak-lang="${escapeHtml(opt.lang)}" aria-label="Dengar ${escapeHtml(opt.reading)}">${SPEAKER_ICON}</button></div>`;
         }).join('')}</div>
         ${pick ? `<div class="rb-feedback ${pick.correct ? 'is-success' : 'is-wrong'}" role="status">${escapeHtml(pick.feedback)}</div>` : ''}
-        <div class="rb-sheet-actions"><span class="rb-shortcut-hint">Tombol 1–3 untuk memilih cepat</span>${earned ? `<button type="button" class="rb-btn-primary" id="rb-go-build">Lanjut: Susun Kalimat &#8594;</button>` : ''}</div>`;
+        <div class="rb-sheet-actions"><span class="rb-shortcut-hint">Tombol 1–3 untuk memilih cepat</span>${nextBtn}</div>`;
     }
     const b = topic.build, placedIds = state.buildTiles[key] || [], feedback = state.buildFeedback[key], earned = entry.build;
+    const locked = Boolean(sess.build);
     const placedTiles = placedIds.map(id => b.tiles.find(t => t.id === id)).filter(Boolean);
+    const nextAction = locked
+      ? `<button type="button" class="rb-btn-primary" id="rb-go-dialogue">${sess.remediIds && !topic.dialogue.turns.some((_, i) => sess.remediIds.includes(`dlg:${i}`)) ? 'Lihat Hasil Remedi &#8594;' : 'Lanjut: Simulasi Dialog &#8594;'}</button>`
+      : `<button type="button" class="rb-btn-primary" id="rb-build-check" ${placedTiles.length < b.answerOrder.length ? 'disabled' : ''}>Periksa Susunan</button>`;
     return `
       <div class="rb-sheet-head"><div class="rb-sheet-head-row"><button type="button" class="rb-inline-back" id="rb-back-listen">&#8592; Kembali ke Dengar &amp; Tangkap</button><span class="rb-xp-chip${earned ? ' is-earned' : ''}">${earned ? '✓ +25 XP' : '+25 XP'}</span></div><span class="rb-kicker">Langkah 2 dari 4 · Latihan 2/2 (Susun Kalimat)</span><h1 class="rb-sheet-title">${escapeHtml(b.prompt)}</h1></div>
       <div class="rb-target-box"><div><span class="rb-phrase-label">Target Arti</span><strong>${escapeHtml(b.meaning)}</strong></div><button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(b.speakText)}" data-speak-lang="${escapeHtml(b.speakLang)}">${SPEAKER_ICON}<span>Dengar target</span></button></div>
-      <div class="rb-answer-tray${feedback?.kind === 'success' ? ' is-correct' : ''}${feedback?.kind === 'wrong' ? ' is-wrong' : ''}">${placedTiles.length ? placedTiles.map(tile => `<button type="button" class="rb-word-tile is-placed" data-remove-tile="${escapeHtml(tile.id)}"><strong>${escapeHtml(tile.text)}</strong><small>${escapeHtml(tile.gloss)}</small></button>`).join('') : `<span class="rb-tray-empty">Ketuk ubin kata di bawah secara berurutan...</span>`}</div>
-      <div class="rb-tile-bank">${b.tiles.map(tile => `<button type="button" class="rb-word-tile" data-add-tile="${escapeHtml(tile.id)}" ${placedIds.includes(tile.id) ? 'disabled' : ''}><strong>${escapeHtml(tile.text)}</strong><small>${escapeHtml(tile.gloss)}</small></button>`).join('')}</div>
+      <div class="rb-answer-tray${feedback?.kind === 'success' ? ' is-correct' : ''}${feedback?.kind === 'wrong' ? ' is-wrong' : ''}">${placedTiles.length ? placedTiles.map(tile => `<button type="button" class="rb-word-tile is-placed" data-remove-tile="${escapeHtml(tile.id)}" ${locked ? 'disabled' : ''}><strong>${escapeHtml(tile.text)}</strong><small>${escapeHtml(tile.gloss)}</small></button>`).join('') : `<span class="rb-tray-empty">Ketuk ubin kata di bawah secara berurutan...</span>`}</div>
+      <div class="rb-tile-bank">${b.tiles.map(tile => `<button type="button" class="rb-word-tile" data-add-tile="${escapeHtml(tile.id)}" ${(locked || placedIds.includes(tile.id)) ? 'disabled' : ''}><strong>${escapeHtml(tile.text)}</strong><small>${escapeHtml(tile.gloss)}</small></button>`).join('')}</div>
       ${feedback ? `<div class="rb-feedback ${feedback.kind === 'success' ? 'is-success' : 'is-wrong'}" role="status">${escapeHtml(feedback.text)}</div>` : ''}
-      <div class="rb-sheet-actions"><button type="button" class="rb-btn-secondary" id="rb-build-reset">Reset Ubin</button><div class="rb-action-group"><button type="button" class="rb-btn-primary" id="rb-build-check" ${placedTiles.length < b.answerOrder.length ? 'disabled' : ''}>Periksa Susunan</button>${earned ? `<button type="button" class="rb-btn-primary" id="rb-go-dialogue">Lanjut: Simulasi Dialog &#8594;</button>` : ''}</div></div>`;
+      <div class="rb-sheet-actions"><button type="button" class="rb-btn-secondary" id="rb-build-reset" ${locked ? 'disabled' : ''}>Reset Ubin</button><div class="rb-action-group">${locked ? '' : '<span class="rb-lock-note">1 kesempatan · terkunci setelah dicek</span>'}${nextAction}</div></div>`;
   }
 
-  function renderDialogueStep(topic, entry, key) {
-    const dlg = topic.dialogue, userName = getUser()?.name || 'Penjelajah', earned = entry.dialogue;
+  function resolveTopicDialogue(country, topic) {
+    return getPureDialogue(country?.id, topic?.id) || topic?.dialogue;
+  }
+
+  function renderChatBubbleHtml(m, { showReading, showTranslation }) {
+    const lang = m.lang || 'id-ID';
+    const dir = isRtlLang(lang) ? 'rtl' : 'ltr';
+    const roleCls = m.role === 'user' ? 'is-user' : (m.warn ? 'is-warn' : 'is-npc');
+    return `<div class="rb-chat-bubble ${roleCls}">
+      <div class="rb-chat-head">
+        <span class="rb-chat-sender">${escapeHtml(m.sender)}</span>
+        <button type="button" class="rb-chat-speak" data-speak-text="${escapeHtml(m.script)}" data-speak-lang="${escapeHtml(lang)}" aria-label="Dengar ucapan ${escapeHtml(m.sender)}">${SPEAKER_ICON}</button>
+      </div>
+      <p class="rb-chat-script" lang="${escapeHtml(lang)}" dir="${dir}">${escapeHtml(m.script)}</p>
+      ${showReading && m.reading ? `<p class="rb-chat-reading">${escapeHtml(m.reading)}</p>` : ''}
+      ${showTranslation && m.meaning ? `<p class="rb-chat-meaning">${escapeHtml(m.meaning)}</p>` : ''}
+      ${m.note ? `<p class="rb-chat-note"><strong>Catatan Nara:</strong> ${escapeHtml(m.note)}</p>` : ''}
+    </div>`;
+  }
+
+  function renderDialogueStep(country, topic, entry, key) {
+    const dlg = resolveTopicDialogue(country, topic), userName = getUser()?.name || 'Penjelajah', earned = entry.dialogue;
+    const sess = getSession(key);
     const replaying = Boolean(state.dialogueReplaying[key]);
-    const turnIdx = (earned && !replaying) ? dlg.turns.length : (state.dialogueTurn[key] || 0);
+    const nextUnansweredTurn = dlg.turns.findIndex((_, idx) => !sess.dialogue[idx]);
+    const turnIdx = (earned && !replaying && !sess.remediIds) ? dlg.turns.length : (nextUnansweredTurn === -1 ? dlg.turns.length : nextUnansweredTurn);
     const activeTurn = dlg.turns[turnIdx] || null, hintOpen = Boolean(state.dialogueHintOpen[key]);
+    const fallbackLang = topic?.materi?.phraseLang || 'id-ID';
+    const hasReading = dlg.turns.some(t => {
+      const npc = normalizeDialogueLine(t.npcLine, fallbackLang);
+      return Boolean(npc.reading) || t.choices.some(c => Boolean(normalizeDialogueLine(c.label, fallbackLang).reading));
+    });
+    const hasTranslation = dlg.turns.some(t => {
+      const npc = normalizeDialogueLine(t.npcLine, fallbackLang);
+      return Boolean(npc.meaning) || t.choices.some(c => Boolean(normalizeDialogueLine(c.label, fallbackLang).meaning));
+    });
+    const showReading = hasReading && Boolean(state.dialogueShowReading);
+    const showTranslation = hasTranslation && Boolean(state.dialogueShowTranslation);
+
     if (!state.dialogueLog[key]) {
-      if (earned && !replaying) {
+      if (earned && !replaying && !sess.remediIds) {
         const seeded = [];
         for (const t of dlg.turns) {
           const good = t.choices.find(c => c.correct) || t.choices[0];
-          seeded.push({ role: 'npc', sender: dlg.npcName, text: t.npcLine }, { role: 'user', sender: userName, text: good.label }, { role: 'npc', sender: dlg.npcName, text: good.npcReply });
+          const npcLine = normalizeDialogueLine(t.npcLine, fallbackLang);
+          const goodLabel = normalizeDialogueLine(good.label, fallbackLang);
+          const goodReply = normalizeDialogueLine(good.npcReply, fallbackLang);
+          seeded.push(
+            { role: 'npc', sender: dlg.npcName, ...npcLine },
+            { role: 'user', sender: userName, ...goodLabel },
+            { role: 'npc', sender: dlg.npcName, ...goodReply },
+          );
         }
         state.dialogueLog[key] = seeded;
       } else {
-        state.dialogueLog[key] = [{ role: 'npc', sender: dlg.npcName, text: dlg.turns[0].npcLine }];
+        const firstLine = normalizeDialogueLine(dlg.turns[Math.min(turnIdx, dlg.turns.length - 1)].npcLine, fallbackLang);
+        state.dialogueLog[key] = [{ role: 'npc', sender: dlg.npcName, ...firstLine }];
       }
     }
+
+    const togglesHtml = (hasReading || hasTranslation)
+      ? `<div class="rb-dlg-toggles" role="group" aria-label="Tampilan bantuan bahasa">
+          ${hasReading ? `<button type="button" class="rb-dlg-toggle-btn${showReading ? ' is-active' : ''}" id="rb-toggle-reading" aria-pressed="${showReading ? 'true' : 'false'}">Cara baca</button>` : ''}
+          ${hasTranslation ? `<button type="button" class="rb-dlg-toggle-btn${showTranslation ? ' is-active' : ''}" id="rb-toggle-translation" aria-pressed="${showTranslation ? 'true' : 'false'}">Terjemahan ID</button>` : ''}
+        </div>`
+      : '';
+
+    const choicesHtml = activeTurn
+      ? `<div class="rb-dlg-meta-row">
+          <button type="button" class="rb-inline-back" id="rb-dialogue-hint">${hintOpen ? 'Sembunyikan petunjuk Nara' : 'Butuh petunjuk Nara?'}</button>
+          ${togglesHtml}
+        </div>
+        ${hintOpen ? `<p class="rb-hint-box">${escapeHtml(activeTurn.hint)}</p>` : ''}
+        <div class="rb-option-list">${activeTurn.choices.map((choice, idx) => {
+          const line = normalizeDialogueLine(choice.label, fallbackLang);
+          const dir = isRtlLang(line.lang) ? 'rtl' : 'ltr';
+          return `<div class="rb-option-row">
+            <button type="button" class="rb-option-card" data-dialogue-choice="${idx}" data-turn-idx="${turnIdx}">
+              <span class="rb-option-key">${idx + 1}</span>
+              <span class="rb-option-copy">
+                <strong lang="${escapeHtml(line.lang)}" dir="${dir}">${escapeHtml(line.script)}</strong>
+                ${showReading && line.reading ? `<small class="rb-choice-reading">${escapeHtml(line.reading)}</small>` : ''}
+                ${showTranslation && line.meaning ? `<small class="rb-choice-meaning">${escapeHtml(line.meaning)}</small>` : ''}
+              </span>
+            </button>
+            <button type="button" class="rb-audio-mini" data-speak-text="${escapeHtml(line.script)}" data-speak-lang="${escapeHtml(line.lang)}" aria-label="Dengar opsi ${idx + 1}">${SPEAKER_ICON}</button>
+          </div>`;
+        }).join('')}</div>`
+      : `${togglesHtml ? `<div class="rb-dlg-meta-row is-end">${togglesHtml}</div>` : ''}<div class="rb-sheet-actions"><button type="button" class="rb-btn-secondary" id="rb-dialogue-replay">Ulangi Dialog</button><button type="button" class="rb-btn-primary" id="rb-go-summary">Lihat Nilai &amp; Revisi &#8594;</button></div>`;
+
     return `
       <div class="rb-sheet-head"><div class="rb-sheet-head-row"><span class="rb-kicker">Langkah 3 dari 4 · Simulasi Dialog (${escapeHtml(dlg.npcName)})</span><span class="rb-xp-chip${earned ? ' is-earned' : ''}">${earned ? '✓ +20 XP' : '+20 XP'}</span></div><h1 class="rb-sheet-title">${escapeHtml(topic.situation)}</h1><p class="rb-sheet-lead">${escapeHtml(dlg.lead)}</p></div>
-      <div class="rb-chat-thread">${state.dialogueLog[key].map(m => `<div class="rb-chat-bubble ${m.role === 'user' ? 'is-user' : (m.warn ? 'is-warn' : 'is-npc')}"><span class="rb-chat-sender">${escapeHtml(m.sender)}</span><p>${escapeHtml(m.text)}</p></div>`).join('')}</div>
-      ${activeTurn
-        ? `<div class="rb-hint-wrap"><button type="button" class="rb-inline-back" id="rb-dialogue-hint">${hintOpen ? 'Sembunyikan petunjuk Nara' : 'Butuh petunjuk Nara?'}</button>${hintOpen ? `<p class="rb-hint-box">${escapeHtml(activeTurn.hint)}</p>` : ''}</div><div class="rb-option-list">${activeTurn.choices.map((choice, idx) => `<button type="button" class="rb-option-card" data-dialogue-choice="${idx}"><span class="rb-option-key">${idx + 1}</span><span class="rb-option-copy"><strong>${escapeHtml(choice.label)}</strong></span></button>`).join('')}</div>`
-        : `<div class="rb-sheet-actions"><button type="button" class="rb-btn-secondary" id="rb-dialogue-replay">Ulangi Dialog</button><button type="button" class="rb-btn-primary" id="rb-go-summary">Lihat Ringkasan &amp; Cap &#8594;</button></div>`}`;
+      <div class="rb-chat-thread">${state.dialogueLog[key].map(m => renderChatBubbleHtml(m, { showReading, showTranslation })).join('')}</div>
+      ${choicesHtml}`;
   }
 
-  function renderSummaryStep(country, topic) {
+  function renderSummaryStep(country, topic, entry, key) {
+    const score = finalizeTopicAssessment(country, topic, entry, key);
     const doneInLang = countCompletedTopics(country.id), mastered = isLanguageMastered(country.id);
     const nextTopic = country.topics[country.topics.findIndex(t => t.id === topic.id) + 1] || null, m = topic.materi;
+    const starText = score.stars === 3 ? '★★★' : (score.stars === 2 ? '★★☆' : '☆☆☆');
+    const reviewHtml = score.mistakes.length
+      ? `<section class="rb-review-section" aria-label="Revisi soal yang salah">
+           <h2 class="rb-review-title">Pembahasan &amp; Revisi (${score.mistakes.length} salah)</h2>
+           <ul class="rb-review-list">${score.mistakes.map(item => `
+             <li class="rb-review-item">
+               <div class="rb-review-head">
+                 <span class="rb-review-label">${escapeHtml(item.label)}</span>
+                 ${item.speakText ? `<button type="button" class="rb-audio-mini" data-speak-text="${escapeHtml(item.speakText)}" data-speak-lang="${escapeHtml(item.speakLang)}" aria-label="Dengar jawaban tepat">${SPEAKER_ICON}</button>` : ''}
+               </div>
+               <div class="rb-review-diff">
+                 <span class="rb-review-bad">Jawabanmu: ${escapeHtml(item.chosen || '-')}</span>
+                 <span class="rb-review-good">Jawaban tepat: ${escapeHtml(item.expected)}</span>
+               </div>
+               ${item.explanation ? `<p class="rb-review-explain">${escapeHtml(item.explanation)}</p>` : ''}
+             </li>`).join('')}</ul>
+         </section>`
+      : '';
+    const actionsHtml = !score.passed
+      ? `<button type="button" class="rb-btn-secondary" id="rb-back-materi">Baca Materi Lagi</button><button type="button" class="rb-btn-primary" id="rb-start-remedi">Ulangi ${score.mistakes.length} Soal Salah (Remedi) &#8594;</button>`
+      : `<button type="button" class="rb-btn-secondary" id="rb-summary-topics">Kembali ke Daftar Topik</button><div class="rb-action-group">${score.mistakes.length ? '<button type="button" class="rb-btn-secondary" id="rb-start-remedi">Perbaiki ke 100%</button>' : ''}${nextTopic ? `<button type="button" class="rb-btn-primary" id="rb-summary-next" data-next-topic="${escapeHtml(nextTopic.id)}">Lanjut: ${escapeHtml(nextTopic.title)} &#8594;</button>` : `<button type="button" class="rb-btn-primary" id="rb-summary-lobby">Pilih Bahasa Lain &#8594;</button>`}</div>`;
+    const earnedXp = (entry.listen ? TOPIC_XP.listen : 0) + (entry.build ? TOPIC_XP.build : 0) + (entry.dialogue ? TOPIC_XP.dialogue : 0);
     return `
       <div class="rb-summary-hero">
-        <div class="rb-stamp-seal${mastered ? ' is-mastered' : ''}" aria-hidden="true"><span>${escapeHtml(country.stampScript)}</span><small>${mastered ? 'TERCAP' : `0${topic.num}/0${country.topics.length}`}</small></div>
-        <span class="rb-kicker">Langkah 4 dari 4 · Topik Tuntas</span>
-        <h1 class="rb-sheet-title">${escapeHtml(topic.title)} selesai!</h1>
-        <p class="rb-sheet-lead">${mastered ? `Selamat! Semua 3 topik ${escapeHtml(country.languageName)} sudah tuntas dan Cap Bahasa ${escapeHtml(country.name)} resmi tersimpan.` : `Kamu menyelesaikan topik ${topic.num} dari ${country.topics.length} di ${escapeHtml(country.languageName)} (${doneInLang}/${country.topics.length} topik tuntas).`}</p>
+        <div class="rb-stamp-seal${mastered ? ' is-mastered' : ''}" aria-hidden="true"><span>${escapeHtml(country.stampScript)}</span><small>${score.passed ? (mastered ? 'TERCAP' : `${score.pct}%`) : 'REMEDI'}</small></div>
+        <span class="rb-kicker">Langkah 4 dari 4 · ${score.passed ? 'Hasil Evaluasi' : `Perlu Remedi (Min. ${PASS_ACCURACY_PCT}%)`}</span>
+        <h1 class="rb-sheet-title">${score.passed ? `${escapeHtml(topic.title)} lulus!` : 'Belum lulus, tinjau dulu yang salah'}</h1>
+        <p class="rb-sheet-lead">${score.passed ? `Akurasi ${score.pct}% (${score.correct}/${score.total} tepat). ${mastered ? `Semua 3 topik ${escapeHtml(country.languageName)} tuntas!` : `${doneInLang}/${country.topics.length} topik selesai.`}` : `Skor ${score.pct}% (${score.correct}/${score.total} tepat). Ulangi soal yang salah untuk mengunci topik dan membuka stempel.`}</p>
       </div>
+      <div class="rb-score-banner${score.passed ? '' : ' is-remedi'}" role="status">
+        <div class="rb-score-banner-top">
+          <strong>${score.passed ? 'Lulus Evaluasi' : 'Wajib Remedi'} · ${score.pct}%</strong>
+          <span class="rb-stars" aria-label="${score.stars} dari 3 bintang">${starText}</span>
+        </div>
+        <span>${score.correct} benar · ${score.wrong} salah · ${earnedXp} / ${topic.xp} XP topik diraih</span>
+      </div>
+      ${reviewHtml}
       <div class="rb-summary-recap">
-        <div class="rb-phrase-hero"><div><span class="rb-phrase-label">Frasa yang baru dikuasai</span><strong class="rb-phrase-script">${escapeHtml(m.phraseScript)}</strong><span class="rb-phrase-reading">${escapeHtml(m.phraseReading)} · “${escapeHtml(m.phraseMeaning)}”</span></div><button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(m.phraseScript)}" data-speak-lang="${escapeHtml(m.phraseLang)}">${SPEAKER_ICON}<span>Dengar</span></button></div>
-        <div class="rb-recap-grid"><div><small>XP Topik</small><strong>+${topic.xp} XP</strong></div><div><small>Progres ${escapeHtml(country.languageName)}</small><strong>${doneInLang} / ${country.topics.length} topik</strong></div><div><small>Status Cap</small><strong>${mastered ? 'Paspor Bahasa Tercap' : 'Dalam proses'}</strong></div></div>
+        <div class="rb-phrase-hero"><div><span class="rb-phrase-label">Frasa kunci topik ini</span><strong class="rb-phrase-script">${escapeHtml(m.phraseScript)}</strong><span class="rb-phrase-reading">${escapeHtml(m.phraseReading)} · “${escapeHtml(m.phraseMeaning)}”</span></div><button type="button" class="rb-audio-btn" id="rb-main-audio" data-speak-text="${escapeHtml(m.phraseScript)}" data-speak-lang="${escapeHtml(m.phraseLang)}">${SPEAKER_ICON}<span>Dengar</span></button></div>
+        <div class="rb-recap-grid"><div><small>Akurasi</small><strong>${score.pct}%</strong></div><div><small>Progres ${escapeHtml(country.languageName)}</small><strong>${doneInLang} / ${country.topics.length} topik</strong></div><div><small>Status Cap</small><strong>${mastered ? 'Paspor Bahasa Tercap' : 'Dalam proses'}</strong></div></div>
       </div>
-      <div class="rb-sheet-actions"><button type="button" class="rb-btn-secondary" id="rb-summary-topics">Kembali ke Daftar Topik</button>${nextTopic ? `<button type="button" class="rb-btn-primary" id="rb-summary-next" data-next-topic="${escapeHtml(nextTopic.id)}">Lanjut: ${escapeHtml(nextTopic.title)} &#8594;</button>` : `<button type="button" class="rb-btn-primary" id="rb-summary-lobby">Pilih Bahasa Lain &#8594;</button>`}</div>`;
+      <div class="rb-sheet-actions">${actionsHtml}</div>`;
   }
 
   function renderLessonStepBody(country, topic, entry) {
     const key = topicKey(country.id, topic.id);
     if (state.step === 'materi') return renderMateriStep(country, topic);
     if (state.step === 'practice') return renderPracticeStep(topic, entry, key);
-    if (state.step === 'dialogue') return renderDialogueStep(topic, entry, key);
-    return renderSummaryStep(country, topic);
+    if (state.step === 'dialogue') return renderDialogueStep(country, topic, entry, key);
+    return renderSummaryStep(country, topic, entry, key);
   }
 
   function renderLesson() {
@@ -779,15 +946,13 @@ export function createLanguageRoom({
 
           <nav class="rb-stepper" aria-label="Tahap belajar">
             ${LESSON_STEPS.map((s, idx) => {
+              const sess = getSession(topicKey(country.id, topic.id));
               const isCurrent = s.id === state.step;
               const isDone = idx < activeIdx
-                || (s.id === 'practice' && entry.listen && entry.build)
-                || (s.id === 'dialogue' && entry.dialogue)
-                || (s.id === 'summary' && entry.completed);
-              const canJump = s.id === 'materi'
-                || s.id === 'practice'
-                || s.id === 'dialogue'
-                || (s.id === 'summary' && entry.completed);
+                || (s.id === 'practice' && isItemAnswered('listen', sess) && isItemAnswered('build', sess))
+                || (s.id === 'dialogue' && topic.dialogue.turns.every((_, tIdx) => isItemAnswered(`dlg:${tIdx}`, sess)))
+                || (s.id === 'summary' && entry.completed && !sess.remediIds);
+              const canJump = isStepUnlocked(s.id, topic, sess, entry);
               return `
                 <button type="button" class="rb-step-node${isCurrent ? ' is-current' : ''}${isDone ? ' is-done' : ''}" data-jump-step="${s.id}" ${canJump ? '' : 'disabled'} aria-current="${isCurrent ? 'step' : 'false'}">
                   <span class="rb-step-dot" aria-hidden="true">${isDone && !isCurrent ? '✓' : s.num}</span>
@@ -807,16 +972,10 @@ export function createLanguageRoom({
 
   function getSrsContext() {
     const uid = getUser()?.id;
-    const allCards = buildSrsDeckCards({
-      catalog: getCatalog?.() || [],
-      savedPhraseIds: getSavedPhraseIds?.() || [],
-      regionFilter: 'Semua',
-    });
-    const filtered = buildSrsDeckCards({
-      catalog: getCatalog?.() || [],
-      savedPhraseIds: getSavedPhraseIds?.() || [],
-      regionFilter: state.srsFilter,
-    });
+    const catalog = getCatalog?.() || [];
+    const savedPhraseIds = getSavedPhraseIds?.() || [];
+    const allCards = buildSrsDeckCards({ catalog, savedPhraseIds, regionFilter: 'Semua' });
+    const filtered = buildSrsDeckCards({ catalog, savedPhraseIds, regionFilter: state.srsFilter });
     const store = loadSrsStore(uid);
     const queue = pickSrsQueue({
       cards: filtered,
@@ -824,38 +983,179 @@ export function createLanguageRoom({
       onlyDue: state.srsFilter === 'Jatuh Tempo',
     });
     const stats = getSrsStats(uid, allCards.length || 48);
-    return { allCards, queue, stats };
+    const regionMastery = computeRegionMastery(allCards, store);
+    const forecastBuckets = computeSrsForecastBuckets(uid, { catalog });
+    return { allCards, queue, stats, regionMastery, forecastBuckets };
+  }
+
+  function currentSrsQuizSeed() {
+    return `${state.srsQuizNonce}:${state.srsIndex}`;
   }
 
   function renderSrsView() {
-    const { allCards, queue, stats } = getSrsContext();
+    const { allCards, queue, stats, regionMastery, forecastBuckets } = getSrsContext();
+    const displayQueue = state.srsQuizLockedCard
+      ? [state.srsQuizLockedCard, ...queue.filter(c => c.id !== state.srsQuizLockedCard.id)]
+      : queue;
+    const displayIdx = state.srsQuizLockedCard ? 0 : state.srsIndex;
     return renderSrsStudioHtml({
       cards: allCards,
-      queue,
+      queue: displayQueue,
       stats,
+      regionMastery,
+      forecastBuckets,
       regionFilter: state.srsFilter,
-      cardIndex: state.srsIndex,
+      mode: state.srsMode,
+      cardIndex: displayIdx,
       revealed: state.srsRevealed,
+      hintOpen: state.srsHintOpen,
+      quizPick: state.srsQuizPick,
+      quizSeed: currentSrsQuizSeed(),
       sessionCount: state.srsSessionCount,
+      sessionXp: state.srsSessionXp,
       lastFeedback: state.srsFeedback,
       speakerIcon: SPEAKER_ICON,
     });
   }
 
+  function setFlipCardFace(flipped) {
+    state.srsRevealed = flipped;
+    const inner = container.querySelector('#rb-srs-flip-inner');
+    const front = container.querySelector('.rb-srs-face--front');
+    const back = container.querySelector('.rb-srs-face--back');
+    if (!inner || !front || !back) {
+      render();
+      return;
+    }
+    inner.classList.toggle('is-flipped', flipped);
+    front.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+    back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+    front.inert = flipped;
+    back.inert = !flipped;
+  }
+
   function bindSrsEvents() {
     container.querySelector('#rb-to-lobby')?.addEventListener('click', () => openLobby());
+    container.querySelectorAll('[data-srs-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.srsMode || 'flip';
+        if (nextMode === state.srsMode) return;
+        state.srsMode = nextMode;
+        state.srsRevealed = false;
+        state.srsHintOpen = false;
+        state.srsQuizPick = null;
+        state.srsQuizLockedCard = null;
+        state.srsQuizNonce += 1;
+        state.srsFeedback = '';
+        render();
+      });
+    });
     container.querySelectorAll('[data-srs-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.srsFilter = btn.dataset.srsFilter || 'Semua';
         state.srsIndex = 0;
         state.srsRevealed = false;
+        state.srsHintOpen = false;
+        state.srsQuizPick = null;
+        state.srsQuizLockedCard = null;
+        state.srsQuizNonce += 1;
         state.srsFeedback = '';
         render();
       });
     });
-    container.querySelector('#rb-srs-reveal')?.addEventListener('click', () => {
-      state.srsRevealed = true;
+    container.querySelectorAll('[data-srs-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.srsIndex = Math.max(0, Number(btn.dataset.srsJump) || 0);
+        state.srsRevealed = false;
+        state.srsHintOpen = false;
+        state.srsQuizPick = null;
+        state.srsQuizLockedCard = null;
+        state.srsQuizNonce += 1;
+        state.srsFeedback = '';
+        render();
+      });
+    });
+    container.querySelector('#rb-srs-hint-toggle')?.addEventListener('click', event => {
+      state.srsHintOpen = !state.srsHintOpen;
+      const hintEl = container.querySelector('#rb-srs-hint-read');
+      if (hintEl && state.srsMode === 'flip') {
+        hintEl.hidden = !state.srsHintOpen;
+        event.currentTarget.setAttribute('aria-expanded', state.srsHintOpen ? 'true' : 'false');
+        event.currentTarget.textContent = state.srsHintOpen ? 'Sembunyikan cara baca' : 'Petunjuk cara baca';
+      } else {
+        render();
+      }
+    });
+    container.querySelector('#rb-srs-reveal')?.addEventListener('click', () => setFlipCardFace(true));
+    container.querySelector('#rb-srs-unflip')?.addEventListener('click', () => setFlipCardFace(false));
+    container.querySelector('#rb-srs-prev')?.addEventListener('click', () => {
+      const { queue } = getSrsContext();
+      if (queue.length <= 1) return;
+      state.srsIndex = (state.srsIndex - 1 + queue.length) % queue.length;
+      state.srsRevealed = false;
+      state.srsHintOpen = false;
+      state.srsQuizPick = null;
+      state.srsQuizLockedCard = null;
+      state.srsQuizNonce += 1;
+      state.srsFeedback = '';
       render();
+    });
+    container.querySelector('#rb-srs-skip')?.addEventListener('click', () => {
+      const { queue } = getSrsContext();
+      if (queue.length <= 1) return;
+      state.srsIndex = (state.srsIndex + 1) % queue.length;
+      state.srsRevealed = false;
+      state.srsHintOpen = false;
+      state.srsQuizPick = null;
+      state.srsQuizLockedCard = null;
+      state.srsQuizNonce += 1;
+      state.srsFeedback = '';
+      render();
+    });
+    container.querySelector('#rb-srs-next-card')?.addEventListener('click', () => {
+      state.srsQuizPick = null;
+      state.srsQuizLockedCard = null;
+      state.srsHintOpen = false;
+      state.srsIndex = 0;
+      state.srsQuizNonce += 1;
+      state.srsFeedback = '';
+      render();
+    });
+    container.querySelectorAll('[data-srs-open-atlas]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cid = btn.dataset.srsOpenAtlas;
+        if (onOpenCountryInAtlas && cid) onOpenCountryInAtlas(cid);
+        else onNavigateAtlas?.();
+      });
+    });
+    container.querySelectorAll('[data-srs-open-basics]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cid = btn.dataset.srsOpenBasics;
+        if (onOpenBasics && cid) onOpenBasics(cid);
+        else onNavigateAtlas?.();
+      });
+    });
+    container.querySelectorAll('[data-srs-quiz-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.srsQuizPick) return;
+        const { allCards, queue } = getSrsContext();
+        const active = queue[Math.min(state.srsIndex, Math.max(0, queue.length - 1))];
+        if (!active) return;
+        const options = buildSrsQuizOptions(active, allCards, state.srsMode, { count: 4, seed: currentSrsQuizSeed() });
+        const picked = options.find(o => o.id === btn.dataset.srsQuizOpt);
+        if (!picked) return;
+        const quality = picked.correct ? 4 : 1;
+        const res = recordSrsReview(getUser()?.id, active.id, quality);
+        state.srsSessionCount += 1;
+        state.srsSessionXp += res.xpGain;
+        state.srsQuizLockedCard = { ...active, srs: res.card };
+        state.srsQuizPick = { optionId: picked.id, correct: picked.correct };
+        state.srsFeedback = '';
+        recordLesson?.({ countryId: active.countryId, kind: 'review', title: `Dek SRS · ${active.countryName}` });
+        if (state.srsMode === 'quiz-audio' || getPrefs?.()?.autoSpeak) speak(active.script, active.lang);
+        onStatsChange?.();
+        render();
+      });
     });
     container.querySelectorAll('[data-srs-rate]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -865,11 +1165,14 @@ export function createLanguageRoom({
         const quality = Number(btn.dataset.srsRate);
         const res = recordSrsReview(getUser()?.id, active.id, quality);
         state.srsSessionCount += 1;
+        state.srsSessionXp += res.xpGain;
         state.srsRevealed = false;
-        state.srsIndex = queue.length > 1 ? (state.srsIndex + 1) % queue.length : 0;
+        state.srsHintOpen = false;
+        state.srsIndex = 0;
+        state.srsQuizNonce += 1;
         state.srsFeedback = quality >= 3
           ? `${active.countryName} (${active.reading}) dijadwalkan ${res.card.intervalDays} hari lagi · +${res.xpGain} XP.`
-          : `${active.countryName} (${active.reading}) akan muncul kembali sebentar lagi untuk diulang.`;
+          : `${active.countryName} (${active.reading}) dijadwalkan ulang 1 menit lagi.`;
         recordLesson?.({ countryId: active.countryId, kind: 'review', title: `Dek SRS · ${active.countryName}` });
         onStatsChange?.();
         render();
@@ -897,23 +1200,31 @@ export function createLanguageRoom({
   }
 
   function bindPracticeEvents(country, topic, entry, key) {
+    const sess = getSession(key);
     container.querySelectorAll('[data-listen-opt]').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (sess.listen) return;
         const opt = topic.listen.options.find(o => o.id === btn.dataset.listenOpt);
+        const rightOpt = topic.listen.options.find(o => o.correct) || opt;
         if (!opt) return;
-        state.listenPick[key] = { optionId: opt.id, correct: opt.correct, feedback: opt.feedback };
+        sess.listen = {
+          label: 'Dengar & Tangkap',
+          correct: Boolean(opt.correct),
+          chosen: `${opt.script} (${opt.reading})`,
+          expected: `${rightOpt.script} (${rightOpt.reading})`,
+          explanation: opt.feedback,
+          speakText: rightOpt.script,
+          speakLang: rightOpt.lang,
+        };
+        state.listenPick[key] = { optionId: opt.id, correct: opt.correct, feedback: opt.correct ? opt.feedback : `Belum tepat. Jawaban benar: ${rightOpt.script} (${rightOpt.reading}). ${opt.feedback}` };
         recordLesson?.({ countryId: country.id, kind: 'journal', title: `${topic.title} · Dengar & Tangkap` });
-        if (getPrefs?.()?.autoSpeak) speak(opt.script, opt.lang);
-        if (opt.correct && !entry.listen) {
-          entry.listen = true;
-          if (entry.listen && entry.build && entry.dialogue) entry.completed = true;
-          persistTopics();
-        }
+        if (getPrefs?.()?.autoSpeak) speak(rightOpt.script, rightOpt.lang);
         render();
       });
     });
     container.querySelectorAll('[data-add-tile]').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (sess.build) return;
         const cur = state.buildTiles[key] || [];
         if (cur.includes(btn.dataset.addTile)) return;
         state.buildTiles[key] = [...cur, btn.dataset.addTile];
@@ -923,53 +1234,94 @@ export function createLanguageRoom({
     });
     container.querySelectorAll('[data-remove-tile]').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (sess.build) return;
         state.buildTiles[key] = (state.buildTiles[key] || []).filter(id => id !== btn.dataset.removeTile);
         state.buildFeedback[key] = null;
         render();
       });
     });
-    container.querySelector('#rb-build-reset')?.addEventListener('click', () => { state.buildTiles[key] = []; state.buildFeedback[key] = null; render(); });
+    container.querySelector('#rb-build-reset')?.addEventListener('click', () => {
+      if (sess.build) return;
+      state.buildTiles[key] = []; state.buildFeedback[key] = null; render();
+    });
     container.querySelector('#rb-build-check')?.addEventListener('click', () => {
+      if (sess.build) return;
       const b = topic.build;
       const assembled = (state.buildTiles[key] || []).map(id => b.tiles.find(t => t.id === id)?.text).filter(Boolean);
       const ok = assembled.length === b.answerOrder.length && assembled.every((w, i) => w === b.answerOrder[i]);
       if (assembled.length) recordLesson?.({ countryId: country.id, kind: 'training', title: `${topic.title} · Susun Kalimat` });
+      sess.build = {
+        label: 'Susun Kalimat',
+        correct: ok,
+        chosen: assembled.join(' '),
+        expected: b.answerOrder.join(' '),
+        explanation: `Arti: ${b.meaning}`,
+        speakText: b.speakText,
+        speakLang: b.speakLang,
+      };
       if (ok) {
-        if (!entry.build) { entry.build = true; if (entry.listen && entry.build && entry.dialogue) entry.completed = true; persistTopics(); }
         state.buildFeedback[key] = { kind: 'success', text: `Tepat! “${b.speakText}” artinya ${b.meaning.toLowerCase()}.` };
-        if (getPrefs?.()?.autoSpeak) speak(b.speakText, b.speakLang);
       } else {
-        state.buildFeedback[key] = { kind: 'wrong', text: `Urutan belum pas. Petunjuk: awali dengan “${b.answerOrder[0]}”.` };
+        state.buildFeedback[key] = { kind: 'wrong', text: `Susunan belum tepat (terkunci & dicatat ke revisi). Susunan benar: “${b.answerOrder.join(' ')}”.` };
       }
+      if (getPrefs?.()?.autoSpeak) speak(b.speakText, b.speakLang);
       render();
     });
   }
 
   function bindDialogueAndSummaryEvents(country, topic, entry, key) {
+    const sess = getSession(key);
+    const dlg = resolveTopicDialogue(country, topic);
+    const fallbackLang = topic?.materi?.phraseLang || 'id-ID';
+    const chatEl = container.querySelector('.rb-chat-thread');
+    if (chatEl) chatEl.scrollTop = chatEl.scrollHeight;
     container.querySelector('#rb-dialogue-hint')?.addEventListener('click', () => { state.dialogueHintOpen[key] = !state.dialogueHintOpen[key]; render(); });
+    container.querySelector('#rb-toggle-reading')?.addEventListener('click', () => { state.dialogueShowReading = !state.dialogueShowReading; render(); });
+    container.querySelector('#rb-toggle-translation')?.addEventListener('click', () => { state.dialogueShowTranslation = !state.dialogueShowTranslation; render(); });
     container.querySelectorAll('[data-dialogue-choice]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const dlg = topic.dialogue, userName = getUser()?.name || 'Penjelajah', replaying = Boolean(state.dialogueReplaying[key]);
-        const turnIdx = (entry.dialogue && !replaying) ? dlg.turns.length : (state.dialogueTurn[key] || 0);
+        const userName = getUser()?.name || 'Penjelajah';
+        const turnIdx = Number(btn.dataset.turnIdx);
+        if (sess.dialogue[turnIdx]) return;
         const activeTurn = dlg.turns[turnIdx];
         const choice = activeTurn?.choices[Number(btn.dataset.dialogueChoice)];
+        const rightChoice = activeTurn?.choices.find(c => c.correct) || choice;
         if (!choice) return;
-        const log = state.dialogueLog[key] || [{ role: 'npc', sender: dlg.npcName, text: dlg.turns[0].npcLine }];
-        const nextLog = [...log, { role: 'user', sender: userName, text: choice.label }];
-        if (choice.correct) {
-          nextLog.push({ role: 'npc', sender: dlg.npcName, text: choice.npcReply });
-          state.dialogueHintOpen[key] = false;
-          if (turnIdx + 1 < dlg.turns.length) {
-            state.dialogueTurn[key] = turnIdx + 1;
-            nextLog.push({ role: 'npc', sender: dlg.npcName, text: dlg.turns[turnIdx + 1].npcLine });
-          } else {
-            state.dialogueTurn[key] = dlg.turns.length;
-            state.dialogueReplaying[key] = false;
-            recordLesson?.({ countryId: country.id, kind: 'dialogue', title: `${topic.title} · Simulasi Dialog` });
-            entry.dialogue = true; entry.completed = true; persistTopics();
-          }
+        const choiceLine = normalizeDialogueLine(choice.label, fallbackLang);
+        const rightLine = normalizeDialogueLine(rightChoice.label, fallbackLang);
+        const replyLine = normalizeDialogueLine(choice.npcReply, fallbackLang);
+        const noteText = choice.note || '';
+        sess.dialogue[turnIdx] = {
+          label: `Dialog · Giliran ${turnIdx + 1}`,
+          correct: Boolean(choice.correct),
+          chosen: choiceLine.script,
+          expected: rightLine.script,
+          explanation: choice.correct
+            ? (noteText || replyLine.meaning || replyLine.script)
+            : `${noteText || replyLine.meaning || 'Pilih ungkapan yang lebih sopan.'}${rightLine.meaning ? ` (${rightLine.meaning})` : ''}`,
+          speakText: rightLine.script,
+          speakLang: rightLine.lang,
+        };
+        const firstLine = normalizeDialogueLine(dlg.turns[0].npcLine, fallbackLang);
+        const log = state.dialogueLog[key] || [{ role: 'npc', sender: dlg.npcName, ...firstLine }];
+        const nextLog = [...log, { role: 'user', sender: userName, ...choiceLine }];
+        nextLog.push({
+          role: 'npc',
+          sender: dlg.npcName,
+          ...replyLine,
+          warn: !choice.correct,
+          note: noteText,
+        });
+        state.dialogueHintOpen[key] = false;
+        const nextTurnIdx = dlg.turns.findIndex((_, i) => !sess.dialogue[i]);
+        if (nextTurnIdx !== -1) {
+          state.dialogueTurn[key] = nextTurnIdx;
+          const nextNpc = normalizeDialogueLine(dlg.turns[nextTurnIdx].npcLine, fallbackLang);
+          nextLog.push({ role: 'npc', sender: dlg.npcName, ...nextNpc });
         } else {
-          nextLog.push({ role: 'npc', sender: dlg.npcName, text: choice.npcReply, warn: true });
+          state.dialogueTurn[key] = dlg.turns.length;
+          state.dialogueReplaying[key] = false;
+          recordLesson?.({ countryId: country.id, kind: 'dialogue', title: `${topic.title} · Simulasi Dialog` });
         }
         state.dialogueLog[key] = nextLog;
         render();
@@ -977,7 +1329,20 @@ export function createLanguageRoom({
     });
     container.querySelector('#rb-dialogue-replay')?.addEventListener('click', () => {
       state.dialogueReplaying[key] = true; state.dialogueTurn[key] = 0; state.dialogueHintOpen[key] = false;
-      state.dialogueLog[key] = [{ role: 'npc', sender: topic.dialogue.npcName, text: topic.dialogue.turns[0].npcLine }];
+      sess.dialogue = {}; sess.awarded = false;
+      const firstLine = normalizeDialogueLine(dlg.turns[0].npcLine, fallbackLang);
+      state.dialogueLog[key] = [{ role: 'npc', sender: dlg.npcName, ...firstLine }];
+      render();
+    });
+    container.querySelector('#rb-start-remedi')?.addEventListener('click', () => {
+      const rem = buildRemediSession(topic, sess);
+      state.assess[key] = rem;
+      if (rem.remediIds.includes('listen')) delete state.listenPick[key];
+      if (rem.remediIds.includes('build')) { state.buildTiles[key] = []; state.buildFeedback[key] = null; }
+      if (rem.remediIds.some(id => id.startsWith('dlg:'))) { state.dialogueLog[key] = null; state.dialogueHintOpen[key] = false; }
+      const dest = firstUnansweredDestination(topic, rem);
+      state.step = dest.step;
+      state.practiceSub = dest.practiceSub;
       render();
     });
     container.querySelector('#rb-summary-topics')?.addEventListener('click', () => openLanguage(country.id));
@@ -1000,17 +1365,41 @@ export function createLanguageRoom({
     container.querySelector('#rb-to-topics')?.addEventListener('click', () => openLanguage(country.id));
     container.querySelectorAll('[data-jump-step]').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.disabled) return;
         state.step = btn.dataset.jumpStep;
-        if (state.step === 'practice') state.practiceSub = entry.listen && !entry.build ? 'build' : 'listen';
+        if (state.step === 'practice') state.practiceSub = isItemAnswered('listen', getSession(key)) && !isItemAnswered('build', getSession(key)) ? 'build' : 'listen';
         render();
       });
     });
-    container.querySelector('#rb-go-practice')?.addEventListener('click', () => { state.step = 'practice'; state.practiceSub = 'listen'; render(); });
+    container.querySelector('#rb-go-practice')?.addEventListener('click', () => {
+      const dest = firstUnansweredDestination(topic, getSession(key));
+      state.step = 'practice';
+      state.practiceSub = dest.step === 'practice' ? dest.practiceSub : 'listen';
+      render();
+    });
     container.querySelector('#rb-back-materi')?.addEventListener('click', () => { state.step = 'materi'; render(); });
-    container.querySelector('#rb-go-build')?.addEventListener('click', () => { state.practiceSub = 'build'; render(); });
+    container.querySelector('#rb-go-build')?.addEventListener('click', () => {
+      const sess = getSession(key);
+      if (!sess.listen) return;
+      if (sess.remediIds && !sess.remediIds.includes('build')) {
+        const dest = firstUnansweredDestination(topic, sess);
+        state.step = dest.step; state.practiceSub = dest.practiceSub; render(); return;
+      }
+      state.practiceSub = 'build'; render();
+    });
     container.querySelector('#rb-back-listen')?.addEventListener('click', () => { state.practiceSub = 'listen'; render(); });
-    container.querySelector('#rb-go-dialogue')?.addEventListener('click', () => { state.step = 'dialogue'; render(); });
-    container.querySelector('#rb-go-summary')?.addEventListener('click', () => { entry.completed = Boolean(entry.listen && entry.build && entry.dialogue) || entry.dialogue; persistTopics(); state.step = 'summary'; render(); });
+    container.querySelector('#rb-go-dialogue')?.addEventListener('click', () => {
+      const sess = getSession(key);
+      if (!isStepUnlocked('dialogue', topic, sess, entry)) return;
+      const dest = firstUnansweredDestination(topic, sess);
+      state.step = dest.step === 'summary' ? 'summary' : 'dialogue';
+      render();
+    });
+    container.querySelector('#rb-go-summary')?.addEventListener('click', () => {
+      const sess = getSession(key);
+      if (!isStepUnlocked('summary', topic, sess, entry)) return;
+      state.step = 'summary'; render();
+    });
     bindPracticeEvents(country, topic, entry, key);
     bindDialogueAndSummaryEvents(country, topic, entry, key);
   }
@@ -1040,6 +1429,31 @@ export function createLanguageRoom({
       render();
       return true;
     }
+    if (state.phase === 'srs') {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target?.tagName)) return false;
+      const onInteractive = Boolean(event.target?.closest?.('button, a, [role="button"]'));
+      if (event.key === ' ' && !onInteractive) {
+        const btn = container.querySelector('#rb-main-audio');
+        if (btn) { event.preventDefault(); btn.click(); return true; }
+      } else if (event.key === 'Enter' && !onInteractive) {
+        const nextBtn = container.querySelector('#rb-srs-next-card');
+        if (nextBtn) { event.preventDefault(); nextBtn.click(); return true; }
+        if (state.srsMode === 'flip' && !state.srsRevealed) {
+          const rev = container.querySelector('#rb-srs-reveal');
+          if (rev) { event.preventDefault(); rev.click(); return true; }
+        }
+      } else if (['1', '2', '3', '4'].includes(event.key)) {
+        const idx = Number(event.key) - 1;
+        if (state.srsMode === 'flip' && state.srsRevealed) {
+          const rateBtns = container.querySelectorAll('[data-srs-rate]');
+          if (rateBtns[idx]) { event.preventDefault(); rateBtns[idx].click(); return true; }
+        } else if (state.srsMode !== 'flip' && !state.srsQuizPick) {
+          const opts = container.querySelectorAll('[data-srs-quiz-opt]:not(:disabled)');
+          if (opts[idx]) { event.preventDefault(); opts[idx].click(); return true; }
+        }
+      }
+      return false;
+    }
     if (state.phase !== 'lesson') return false;
     if (event.key === ' ') {
       const btn = container.querySelector('#rb-main-audio');
@@ -1050,7 +1464,7 @@ export function createLanguageRoom({
       }
     } else if (event.key === '1' || event.key === '2' || event.key === '3') {
       const idx = Number(event.key) - 1;
-      const cards = container.querySelectorAll('.rb-option-card');
+      const cards = container.querySelectorAll('.rb-option-card:not(:disabled)');
       if (cards[idx]) {
         event.preventDefault();
         cards[idx].click();
@@ -1071,9 +1485,16 @@ export function createLanguageRoom({
     state.dialogueLog = {};
     state.dialogueHintOpen = {};
     state.dialogueReplaying = {};
+    state.assess = {};
+    state.srsMode = 'flip';
     state.srsIndex = 0;
     state.srsRevealed = false;
+    state.srsHintOpen = false;
+    state.srsQuizPick = null;
+    state.srsQuizLockedCard = null;
+    state.srsQuizNonce = 0;
     state.srsSessionCount = 0;
+    state.srsSessionXp = 0;
     state.srsFeedback = '';
     state.phase = 'lobby';
     syncLegacyProgress?.(getLegacySummary());

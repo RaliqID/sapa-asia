@@ -1,5 +1,6 @@
 import { getCurrentUser } from './auth.mjs';
 import { isMobileDevice } from './mobile-guard.mjs';
+import { playPhraseWithManifest } from './audio-player.mjs';
 
 const LANDING_ASIA_DESK_THEME = {
   id: 'ASIA48',
@@ -273,14 +274,20 @@ function bindMobileDeskExtras(panel, restampBtn) {
     audioBtn.className = 'desk-mobile-audio-btn';
     audioBtn.textContent = 'Dengar "Sumimasen"';
     audioBtn.addEventListener('click', () => {
-      if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance('すみません');
-          u.lang = 'ja-JP'; u.rate = 0.92;
-          window.speechSynthesis.speak(u);
-        } catch { /* speech synthesis unavailable */ }
-      }
+      playPhraseWithManifest('すみません', 'ja-JP', {
+        button: audioBtn,
+        rate: 0.92,
+        onFallback(text, lang, _b, rate) {
+          if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+            try {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(text);
+              u.lang = lang; u.rate = rate;
+              window.speechSynthesis.speak(u);
+            } catch { /* speech synthesis unavailable */ }
+          }
+        },
+      });
       audioBtn.textContent = 'Memutar "Sumimasen"...';
       window.setTimeout(() => { audioBtn.textContent = 'Dengar "Sumimasen"'; }, 1400);
     });

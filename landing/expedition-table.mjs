@@ -1,6 +1,7 @@
 import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
 import { getCurrentUser, loadUserExpedition, logout, saveUserExpedition } from './auth.mjs';
 import { createDynamicDeskTextures } from './desk-textures.mjs';
+import { createCollectorDeskProps } from './expedition-collector.mjs';
 
 const activityNames = ['journal', 'mission', 'passport'];
 const activityModels = new Map([
@@ -10,7 +11,7 @@ const activityModels = new Map([
 const xpValues = { journal: 20, training: 25, dialogue: 20, mission: 35 };
 
 const cameraPresets = {
-  overview: { pos: [0, 9.6, 8.6], look: [0, 0.05, 0.2] },
+  overview: { pos: [0.05, 10.2, 9.5], look: [0.05, 0.05, 0.24] },
   journal: { pos: [-2.8, 7.4, 6.4], look: [-3.15, 0.2, 0.15] },
   mission: { pos: [0.18, 7.2, 6.2], look: [0.18, 0.18, -0.15] },
   passport: { pos: [3.8, 7.4, 6.5], look: [3.85, 0.22, 0.12] },
@@ -41,7 +42,11 @@ function disposeScene(scene) {
   const textures = new Set();
   scene.traverse(object => {
     if (object.geometry) geometries.add(object.geometry);
-    if (object.material) materials.add(object.material);
+    if (Array.isArray(object.material)) {
+      for (const mat of object.material) if (mat) materials.add(mat);
+    } else if (object.material) {
+      materials.add(object.material);
+    }
     object.shadow?.dispose();
   });
   for (const material of materials) {
@@ -194,6 +199,8 @@ function setupDeskModelAndProps(three, scene, model, cinema) {
     item.group.traverse(child => { if (child.isMesh) interactiveMeshes.push(child); });
   }
   stampGroup?.traverse(child => { if (child.isMesh) interactiveMeshes.push(child); });
+  const collectorProps = createCollectorDeskProps(three, scene, model);
+  interactiveMeshes.push(...collectorProps.interactiveMeshes);
 
   const lampLight = lightStage(three, scene, cinema);
   const { mesh: marker, halo, anchors } = createMissionMarker(three, model, model.getObjectByName('mission'));
@@ -211,7 +218,7 @@ function setupDeskModelAndProps(three, scene, model, cinema) {
       passportGroup.add(stampRipple);
     }
   }
-  return { activities, interactiveMeshes, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, marker, halo, anchors, stampRipple };
+  return { activities, interactiveMeshes, collectorProps, stampGroup, stampRest, stampRestRot, pencilGroup, pencilRest, pencilRestRotZ, lampLight, marker, halo, anchors, stampRipple };
 }
 
 function stepDeskProps(props, anim, dt, smooth, reducedMotion, nowSec) {
@@ -387,7 +394,11 @@ export async function createExpeditionView(host, canvas, options = {}) {
     const dynamicTextures = createDynamicDeskTextures(three, renderer, model, () => {
       if (canvas.clientWidth > 0 && canvas.clientHeight > 0) renderer.render(scene, camera);
     });
-    if (options?.initialTheme) dynamicTextures.applyTheme(options.initialTheme);
+    if (options?.initialTheme) {
+      dynamicTextures.applyTheme(options.initialTheme);
+      props.collectorProps?.sync?.(options.initialTheme);
+      renderer.shadowMap.needsUpdate = true;
+    }
     const currentPos = new Vector3(...cameraPresets.overview.pos);
     const currentLook = new Vector3(...cameraPresets.overview.look);
     const anim = {
@@ -429,7 +440,13 @@ export async function createExpeditionView(host, canvas, options = {}) {
       },
       triggerStamp() { anim.stampAnim = 0; renderer.shadowMap.needsUpdate = true; perf.shadowUpdates++; },
       setCountryTheme(theme, { render = false } = {}) {
-        const changed = dynamicTextures.applyTheme(theme);
+        const texChanged = dynamicTextures.applyTheme(theme);
+        const propChanged = Boolean(props.collectorProps?.sync?.(theme));
+        if (propChanged) {
+          renderer.shadowMap.needsUpdate = true;
+          perf.shadowUpdates++;
+        }
+        const changed = texChanged || propChanged;
         if (changed && render && canvas.clientWidth > 0 && canvas.clientHeight > 0) renderer.render(scene, camera);
         return changed;
       },

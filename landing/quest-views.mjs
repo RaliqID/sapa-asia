@@ -7,6 +7,7 @@ import {
   buildRoadCruiserHtml, getCountrySceneryTheme, getMaxUnlockedStopIdx,
   getSceneryThemeLabel, getThemePanoramaPoints,
 } from './quest-scenery.mjs';
+import { RANKED_TIMER_BONUS_XP, computeQuestTierRank } from './quest-challenge.mjs';
 import {
   BESPOKE_ETIQUETTE, BOSS_STOP_IDX, COUNTRY_RANKS, DAILY_QUEST_GOAL,
   QUEST_SVG, REGION_FILTERS, TOTAL_STOPS, XP_COUNTRY_BONUS,
@@ -106,7 +107,8 @@ export function renderLobbyView({ state, pool, store, todayDone, atlasSelectedId
   const q = state.lobbyQuery.trim().toLowerCase();
   const totalStarsEarned = pool.reduce((sum, c) => sum + getCountryStars(store, c.id).length, 0);
   const stampedCount = store.conquered.length;
-  const explorerRank = stampedCount >= 12 ? 'Duta Budaya Asia' : stampedCount >= 5 ? 'Navigator Asia' : totalStarsEarned >= 5 ? 'Penjelajah Kawasan' : 'Perintis Asia';
+  const tier = computeQuestTierRank(store);
+  const isTimed = Boolean(store.rankedMode);
   const filtered = pool.filter(c => {
     if (state.lobbyRegion !== 'Semua' && c.region !== state.lobbyRegion) return false;
     if (!q) return true;
@@ -118,15 +120,24 @@ export function renderLobbyView({ state, pool, store, todayDone, atlasSelectedId
   return `<div class="qt-lobby">
     <header class="qt-hud-strip" id="qt-lobby-masthead">
       <div class="qt-hud-title-group">
-        <span class="qt-hud-kicker"><span class="qt-hud-kicker-num">${escapeHtml(explorerRank)}</span><span>Balai Ekspedisi · 48 Negara Asia</span></span>
+        <span class="qt-hud-kicker"><span class="qt-hud-kicker-num is-tier-${tier.id}">${QUEST_SVG.trophy} Tier ${escapeHtml(tier.label)}</span><span>Balai Ekspedisi · 48 Negara Asia</span></span>
         <h1>Quest Ekspedisi <em>Asia</em></h1>
         <p class="qt-hud-telemetry">
           <span><strong>${stampedCount}</strong>/48 negara ditaklukkan</span><span class="qt-sep" aria-hidden="true">·</span>
           <span><strong>${totalStarsEarned}</strong> bintang</span><span class="qt-sep" aria-hidden="true">·</span>
+          <span>Akurasi <strong>${tier.accuracyPct}%</strong></span><span class="qt-sep" aria-hidden="true">·</span>
           <span class="${todayDone >= DAILY_QUEST_GOAL ? 'qt-daily-met' : ''}">Target hari ini <strong>${todayDone}/${DAILY_QUEST_GOAL}</strong> pos</span>
         </p>
+        <div class="qt-tier-bar-wrap" aria-label="Progres menuju tier berikutnya">
+          <div class="qt-tier-bar"><i style="width:${tier.progressPct}%"></i></div>
+          <small>${escapeHtml(tier.nextHint)}${tier.bestCombo >= 2 ? ` · Kombo terbaik ${tier.bestCombo}` : ''}</small>
+        </div>
       </div>
       <div class="qt-masthead-right">
+        <div class="qt-mode-toggle" role="group" aria-label="Mode tantangan waktu Quest">
+          <button type="button" class="qt-mode-btn${!isTimed ? ' is-active' : ''}" data-qt-toggle-timed="casual" aria-pressed="${!isTimed ? 'true' : 'false'}">Santai</button>
+          <button type="button" class="qt-mode-btn${isTimed ? ' is-active' : ''}" data-qt-toggle-timed="timed" aria-pressed="${isTimed ? 'true' : 'false'}">${QUEST_SVG.timer}<span>20d (+${RANKED_TIMER_BONUS_XP} XP)</span></button>
+        </div>
         <button type="button" class="atlas-guide-btn qt-guide-btn" id="qt-nara-guide" data-qt-guide aria-label="Buka Panduan Nara untuk Quest">
           <img src="/landing/media/nara-wave.webp" alt="" width="22" height="22" aria-hidden="true"><span>Panduan Nara</span>
         </button>

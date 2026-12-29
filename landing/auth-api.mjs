@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { detectEmailDelivery, sendVerificationEmail } from './smtp-client.mjs';
+import { sanitizeProgressPayload } from './progression.mjs';
 
 const COOKIE_NAME = 'sapa_sid';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -11,6 +12,7 @@ const OTP_MAX_ATTEMPTS = 5;
 const OTP_MAX_SENDS_PER_HOUR = 5;
 const CHALLENGE_TTL_MS = 15 * 60 * 1000;
 const BODY_LIMIT = 2048;
+const PROGRESS_BODY_LIMIT = 140_000;
 const AVATAR_BODY_LIMIT = 200_000;
 const AVATAR_DATA_URL_LIMIT = 160_000;
 const AVATAR_RAW_BYTES_LIMIT = 120_000;
@@ -491,6 +493,12 @@ export function createAuthHandler({
       return respond(response, 200, { authenticated: true, user: publicUser(active.user) });
     }
 
+    if (pathname === '/api/auth/progress' && request.method === 'GET') {
+      const active = readSessionUser(request);
+      if (!active) return respond(response, 401, { error: 'Sesi tidak aktif.' });
+      return respond(response, 200, { ok: true, progress: active.user.progress || null });
+    }
+
     if (pathname === '/api/auth/sessions') {
       if (request.method !== 'GET') return respond(response, 405, { error: 'Gunakan GET.' }, { Allow: 'GET' });
       const active = readSessionUser(request);
@@ -528,8 +536,32 @@ export function createAuthHandler({
       return respond(response, 405, { error: 'Gunakan POST.' }, { Allow: 'POST' });
     }
 
-    const body = await handlePostJson(request, response, pathname === '/api/auth/profile' ? AVATAR_BODY_LIMIT : BODY_LIMIT);
+    const postLimit = pathname === '/api/auth/profile'
+      ? AVATAR_BODY_LIMIT
+      : pathname === '/api/auth/progress'
+        ? PROGRESS_BODY_LIMIT
+        : BODY_LIMIT;
+    const body = await handlePostJson(request, response, postLimit);
     if (!body) return;
+
+    if (pathname === '/api/auth/progress') {
+      const active = readSessionUser(request);
+      if (!active) return respond(response, 401, { error: 'Sesi tidak aktif.' });
+      const rate = checkRate(`progress:${active.user.id}`, 30, 60 * 1000, nowFn());
+      if (!rate.allowed) {
+        return respond(response, 429, { error: `Sinkronisasi terlalu sering. Coba lagi dalam ${rate.retrySec} detik.` }, { 'Retry-After': String(rate.retrySec) });
+      }
+      const checked = sanitizeProgressPayload(body, {
+        userId: active.user.id,
+        existing: active.user.progress || null,
+        nowIso: new Date(nowFn()).toISOString(),
+      });
+      if (!checked.ok) return respond(response, 400, { error: checked.error });
+      active.user.progress = checked.progress;
+      store.persist();
+      audit('progress_synced', { ip, email: active.user.email, detail: `lv=${checked.progress.level},xp=${checked.progress.totalXp},reset=${body.reset === true ? 1 : 0}` });
+      return respond(response, 200, { ok: true, progress: checked.progress });
+    }
 
     if (pathname === '/api/auth/profile') {
       const active = readSessionUser(request);

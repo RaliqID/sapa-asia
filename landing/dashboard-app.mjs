@@ -1,6 +1,8 @@
 import { expeditionCountries, expeditionCountriesById } from './expedition-data.mjs';
 import { ASIA_FACTS } from './asia-facts.mjs';
-import { getCurrentUser, isSafeAvatarUrl, loadUserExpedition, saveUserExpedition, serverVerifySession } from './auth.mjs';
+import { getCurrentUser, isSafeAvatarUrl, loadUserExpedition, saveUserExpedition, serverLoadProgress, serverSyncProgress, serverVerifySession } from './auth.mjs';
+import { setHolidayThemeEnabled } from './holiday-theme.mjs';
+import { checkAndStoreLevelUp, collectUserLearningSnapshot, computeXpBreakdown, hydrateLearningSnapshot } from './progression.mjs';
 import { watchMobileDevice } from './mobile-guard.mjs';
 import { createLearningRooms } from './dashboard-learning.mjs';
 import { createDashboardActivity } from './dashboard-activity.mjs';
@@ -24,6 +26,7 @@ import {
   AVATAR_TONES, ensureProgressEntry, firstUnfinishedStage,
   loadExtras, loadUserPrefs, normalizeProgress, saveExtras, saveUserPrefs, speakPhrase,
 } from './dashboard-prefs.mjs';
+import { preloadAudioManifest } from './audio-player.mjs';
 import { createProfileDrawer } from './dashboard-profile-drawer.mjs';
 import { createInspectorController } from './dashboard-inspector.mjs';
 import {
@@ -61,8 +64,14 @@ function syncIdentityChrome(dom, user, prefs) {
 function applyDashboardThemeDom(prefs, theme, persistPrefs, { persist = true } = {}) {
   const nextTheme = theme === 'dark' ? 'dark' : 'light';
   prefs.theme = nextTheme;
-  if (nextTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-  else document.documentElement.removeAttribute('data-theme');
+  const root = document.documentElement;
+  root.setAttribute('data-theme-switching', '1');
+  if (nextTheme === 'dark') root.setAttribute('data-theme', 'dark');
+  else root.removeAttribute('data-theme');
+  void root.offsetHeight;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    root.removeAttribute('data-theme-switching');
+  }));
   if (persist) persistPrefs();
 }
 
@@ -278,6 +287,8 @@ function createDashboardSubsystems(ctx) {
     getCatalog: () => state.catalog, getSavedPhraseIds,
     syncLegacyProgress(legacyMap) { for (const [cid, val] of Object.entries(legacyMap)) if (progress[cid]) Object.assign(progress[cid], val); persistProgress(); },
     onNavigateAtlas: () => setView('atlas', { focus: true }),
+    onOpenCountryInAtlas: id => { setView('atlas', { focus: false }); void selectMapCountry(id); },
+    onOpenBasics: id => setView('basics', { mapId: id, focus: true }),
     onAskNara,
     onStartTour: () => naraTour?.startDeskTour({ force: true }),
     onStatsChange: renderTopStats,
@@ -288,7 +299,7 @@ function createDashboardSubsystems(ctx) {
     getSavedPhraseIds, getDossier: id => inspector.dossierCache.get(id) || null,
     getQuestConqueredIds: () => getQuestConqueredIds(getUser().id), getQuestBonusXp: () => getQuestBonusXp(getUser().id),
     getActivitySnapshot: () => activity.snapshot(), getLanguageSummary: () => languageRoom.getSummary(),
-    getLanguageLegacyProgress: () => languageRoom.getLegacySummary(), isMobile: atlas.isMobile, speak,
+    getLanguageLegacyProgress: () => languageRoom.getLegacySummary(), getProgression: ctx.getProgression, isMobile: atlas.isMobile, speak,
     onNavigateAtlas: () => setView('atlas', { focus: true }),
     onOpenCountryInAtlas: id => { setView('atlas', { focus: false }); void selectMapCountry(id); },
     onOpenLanguage: id => setView('desk', id && expeditionCountriesById.has(id) ? { countryId: id, focus: true } : { focus: true }),
@@ -348,10 +359,13 @@ function wireDashboardGlobalControls({ dom, state, prefs, extras, motion, atlas,
   motion.addEventListener('change', () => { if (state.view === 'desk') sub.languageRoom.render(); });
 }
 
-function handleDashboardReset({ userId, state, atlas, sub, renderTopStats }) {
+function handleDashboardReset({ userId, state, atlas, sub, activity, renderTopStats }) {
   resetQuestState(userId);
   resetMinigameState(userId);
   clearExpeditionNotes(userId);
+  activity?.clear?.();
+  try { localStorage.removeItem(`sapa-asia.srs.v1.${userId}`); localStorage.removeItem(`sapa-asia.level-seen.v1.${userId}`); } catch { /* ignore */ }
+  void serverSyncProgress({ reset: true });
   sub.languageRoom.resetAll();
   sub.rooms.reset?.();
   atlas.setConqueredCountries([]);
@@ -430,9 +444,10 @@ function createExplorerIdentityLauncher({ state, atlas, sub, getUser, getDisplay
   };
 }
 
-function createDashboardProfileWiring({ dom, state, prefs, progress, extras, activity, atlas, sub, getUser, setUser, getDisplayName, setDisplayName, persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats, launchIdentityWizard }) {
+function createDashboardProfileWiring({ dom, state, prefs, progress, extras, activity, atlas, sub, getUser, setUser, getDisplayName, setDisplayName, getSyncStatus, persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats, launchIdentityWizard }) {
   return createProfileDrawer({
     getPassportMetrics: () => collectPassportMetrics({ getUser, state, extras, activity, sub }),
+    getSyncStatus,
     getExplorerProfile: () => loadExplorerProfile(getUser().id),
     editExplorerProfile: () => launchIdentityWizard({ offerTourAfter: false }),
     triggerBtn: dom.profileTriggerBtn, backdrop: dom.profileBackdrop, drawer: dom.profileDrawer,
@@ -443,7 +458,7 @@ function createDashboardProfileWiring({ dom, state, prefs, progress, extras, act
     getLanguageXp: () => getLanguageTopicXp(getUser().id),
     persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView,
     startTour: () => sub.naraTour.start({ force: true }),
-    onResetDone: () => handleDashboardReset({ userId: getUser().id, state, atlas, sub, renderTopStats }),
+    onResetDone: () => handleDashboardReset({ userId: getUser().id, state, atlas, sub, activity, renderTopStats }),
     openSrsDeck: () => { setView('desk', { focus: true }); sub.languageRoom.openSrsDeck?.(); },
   });
 }
@@ -504,15 +519,63 @@ function bootDashboard() {
   const persistPrefs = () => saveUserPrefs(currentUser.id, prefs);
   const applyTheme = (theme, opts) => applyDashboardThemeDom(prefs, theme, persistPrefs, opts);
   applyTheme(prefs.theme || 'light', { persist: false });
+  setHolidayThemeEnabled(true);
   const speak = (text, lang, btn = null) => speakPhrase(text, lang, btn, prefs.audioRate);
+  void preloadAudioManifest();
   const currentCountry = () => expeditionCountriesById.get(state.countryId) || expeditionCountries[0];
 
   let sub = null, profileDrawer = null, menuCtrl = null, selectMapCountryRef = null;
-  const renderTopStats = () => sub && renderDashboardStatsChrome({
-    dom, state, extras, currentCountry, activity,
-    languageRoom: sub.languageRoom, expeditionArchive: sub.expeditionArchive, questController: sub.questController,
-    getQuestBonusXp, getLanguageTopicXp, getMinigameBonusXp, getMinigameSummary, userId: currentUser.id,
+  let syncStatus = 'local', lastSyncedXp = -1, syncTimer = 0, toastTimer = 0;
+  const getProgression = () => computeXpBreakdown({
+    atlasXp: activity.snapshot().journey?.xp || 0,
+    languageXp: getLanguageTopicXp(currentUser.id),
+    questXp: getQuestBonusXp(currentUser.id),
+    srsXp: getSrsBonusXp(currentUser.id),
+    minigameXp: getMinigameBonusXp(currentUser.id),
   });
+  const showLevelUpToast = prog => {
+    let toast = document.getElementById('level-up-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'level-up-toast';
+      toast.className = 'level-up-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = `<span class="level-up-kicker">Naik Level</span><strong>Lv. ${prog.level} · ${prog.levelName}</strong><small>Tier ${prog.rankLabel} · ${prog.totalXp} XP total</small>`;
+    toast.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 4600);
+  };
+  const scheduleProgressSync = prog => {
+    if (!prog || prog.totalXp === lastSyncedXp) return;
+    window.clearTimeout(syncTimer);
+    syncTimer = window.setTimeout(async () => {
+      const res = await serverSyncProgress({
+        sources: prog.sources,
+        learningEntries: collectUserLearningSnapshot(currentUser.id),
+      });
+      if (res.ok) {
+        syncStatus = 'account';
+        lastSyncedXp = prog.totalXp;
+        if (state.profileOpen) profileDrawer?.render();
+      }
+    }, 900);
+  };
+  const renderTopStats = () => {
+    if (!sub) return;
+    const prog = renderDashboardStatsChrome({
+      dom, state, extras, currentCountry, activity,
+      languageRoom: sub.languageRoom, expeditionArchive: sub.expeditionArchive, questController: sub.questController,
+      getQuestBonusXp, getLanguageTopicXp, getMinigameBonusXp, getMinigameSummary, userId: currentUser.id,
+    });
+    if (prog) {
+      const lvCheck = checkAndStoreLevelUp(currentUser.id, prog.level);
+      if (lvCheck.leveledUp) showLevelUpToast(prog);
+      scheduleProgressSync(prog);
+    }
+  };
   const recordLesson = event => { const r = activity.record(event); renderTopStats(); return r; };
   const writeWorkspaceRoute = createWorkspaceRouteWriter({ state });
   const atlas = createAtlasManager({
@@ -537,7 +600,7 @@ function bootDashboard() {
   selectMapCountryRef = selectMapCountry;
   sub = createDashboardSubsystems({
     dom, state, prefs, progress, extras, motion, inlineAtlas, activity, atlas,
-    getUser: () => currentUser, getDisplayName: () => displayName, currentCountry, speak, recordLesson,
+    getUser: () => currentUser, getDisplayName: () => displayName, getProgression, currentCountry, speak, recordLesson,
     persistProgress, persistExtras, renderTopStats, getProfileDrawer: () => profileDrawer, getMenuCtrl: () => menuCtrl,
     setView, selectMapCountry, openDiscover: id => setView('discover', { mapId: id, focus: true }),
   });
@@ -549,11 +612,39 @@ function bootDashboard() {
     dom, state, prefs, progress, extras, activity, atlas, sub,
     getUser: () => currentUser, setUser: u => { currentUser = u; },
     getDisplayName: () => displayName, setDisplayName: n => { displayName = n; },
+    getSyncStatus: () => syncStatus,
     persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats,
     launchIdentityWizard,
   });
   menuCtrl = createWorkspaceMenuController({ dom, state, motion, profileDrawer, setView, currentCountry, progress });
   renderTopStats();
+  void serverLoadProgress().then(res => {
+    if (!res.supported || !res.ok) return;
+    syncStatus = 'account';
+    const localProg = getProgression();
+    const remote = res.progress;
+    if (remote && Number(remote.totalXp) > localProg.totalXp && remote.learningEntries && typeof remote.learningEntries === 'object') {
+      const marker = `sapa-asia.hydrated-once.${currentUser.id}`;
+      const stamp = `${remote.totalXp}:${remote.updatedAt || ''}`;
+      let prevMarker = '';
+      try { prevMarker = sessionStorage.getItem(marker) || ''; } catch { /* ignore */ }
+      if (prevMarker !== stamp) {
+        const restored = hydrateLearningSnapshot(remote.learningEntries, currentUser.id);
+        if (restored > 0) {
+          try { sessionStorage.setItem(marker, stamp); } catch { /* ignore */ }
+          window.location.reload();
+          return;
+        }
+      }
+    }
+    if (localProg.totalXp > Number(remote?.totalXp || 0) || (!remote && localProg.totalXp >= 0)) {
+      lastSyncedXp = -1;
+      scheduleProgressSync(localProg);
+    } else {
+      lastSyncedXp = Number(remote?.totalXp || 0);
+    }
+    if (state.profileOpen) profileDrawer?.render();
+  });
   setView(state.view, { fromHistory: true });
   const params = new URLSearchParams(window.location.search);
   const isDeepLink = Boolean(params.get('negara') || params.get('tahap') || (params.get('tab') && params.get('tab') !== 'atlas'));

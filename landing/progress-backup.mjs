@@ -1,31 +1,8 @@
+import { isAllowedLearningKey } from './progression.mjs';
+
 const BACKUP_FORMAT = 'sapa-asia-progress-backup';
 const BACKUP_VERSION = 1;
 const MAX_BACKUP_BYTES = 512 * 1024;
-const ALLOWED_KEY_PATTERNS = [
-  /^sapa-asia\.activity\.v1\.user\./,
-  /^sapa-asia\.coach-advice\.v1\./,
-  /^sapa-asia\.coach-checks\.v1\./,
-  /^sapa-asia\.coach-prefs\.v1\./,
-  /^sapa-asia\.coach-thread\.v1\./,
-  /^sapa-asia\.dashboard\.extras\.v1\./,
-  /^sapa-asia\.dashboard\.prefs\.v1\./,
-  /^sapa-asia\.expedition\.user\./,
-  /^sapa-asia\.expedition-notes\.v1\./,
-  /^sapa-asia\.expedition-stamps\.v1\./,
-  /^sapa-asia\.explorer-onboarding-skip\.v1\./,
-  /^sapa-asia\.explorer-profile\.v1\./,
-  /^sapa-asia\.journal-notes\.v1\./,
-  /^sapa-asia\.lang-topics\.v1\./,
-  /^sapa-asia\.minigame\.v1\./,
-  /^sapa-asia\.nara-lang-tour\.v1\./,
-  /^sapa-asia\.nara-tour\.v1\./,
-  /^sapa-asia\.quest\.v1\./,
-  /^sapa-asia\.srs\.v1\./,
-];
-
-function isAllowedLearningKey(key) {
-  return typeof key === 'string' && ALLOWED_KEY_PATTERNS.some(re => re.test(key));
-}
 
 function belongsToUser(key, userId) {
   const uid = String(userId || 'guest');

@@ -10,10 +10,22 @@
   display: block;
 }
 
+.profile-drawer[hidden] {
+  display: none !important;
+}
+
 .profile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  height: 100dvh;
   width: min(432px, 100vw);
+  z-index: 75;
+  isolation: isolate;
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
   --pd-paper: #faf5e8;
   --pd-surface: #f2ebda;
   --pd-line: #ddd0b3;
@@ -38,6 +50,9 @@ html[data-theme="dark"] .profile-drawer {
 }
 
 .profile-drawer-head {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
   padding: 20px 20px 14px;
   background: #132a22;
   border-bottom: 1px solid rgb(255 255 255 / 0.1);
@@ -96,6 +111,9 @@ html[data-theme="dark"] .profile-drawer {
 }
 
 .profile-drawer-body {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
   padding: 16px 20px 24px;
   display: flex;
   flex-direction: column;

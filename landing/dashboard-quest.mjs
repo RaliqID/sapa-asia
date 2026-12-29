@@ -4,6 +4,12 @@ import {
 } from './quest-daily.mjs';
 import { attachZoomPanoramaController, getMaxUnlockedStopIdx } from './quest-scenery.mjs';
 import {
+  RANKED_TIMER_BONUS_XP,
+  TIMED_ROUND_SEC,
+  computeComboBonusXp,
+  recordChallengeAttempt,
+} from './quest-challenge.mjs';
+import {
   BOSS_STOP_IDX, COUNTRY_RANKS, DAILY_QUEST_GOAL, QUEST_SVG, TOTAL_STOPS,
   XP_COUNTRY_BONUS, XP_FLAWLESS_BONUS, XP_PER_STOP, createSfxEngine, escapeHtml,
   getCountryStars, getNextStopIdx, getQuestBonusXp, getQuestConqueredIds,
@@ -50,7 +56,20 @@ function awardStopProgress({ store, stopIdx, country, play }) {
   const isNewFlawless = isFlawless && !prevFlawless.includes(stopIdx);
   if (isNewFlawless) store.flawless[country.id] = [...prevFlawless, stopIdx].sort((a, b) => a - b);
 
-  let awardedXp = (isNewStar && stopIdx < BOSS_STOP_IDX ? XP_PER_STOP : 0) + (isNewFlawless ? XP_FLAWLESS_BONUS : 0);
+  // Track cumulative accuracy, best combo, and timed clears for competitive Tier Rank.
+  store.totalCorrect = (store.totalCorrect || 0) + (Number(play?.correctCount) || 0);
+  store.totalAnswered = (store.totalAnswered || 0) + (Number(play?.answeredCount) || 0);
+  const playBestCombo = Number.isFinite(play?.bestCombo) ? play.bestCombo : 0;
+  store.bestCombo = Math.max(store.bestCombo || 0, playBestCombo);
+  const timerBonusXp = play?.timedMode && !play?.failed && stopIdx > 0 ? RANKED_TIMER_BONUS_XP : 0;
+  if (timerBonusXp > 0) store.rankedClears = (store.rankedClears || 0) + 1;
+
+  const baseStopXp = stopIdx === BOSS_STOP_IDX ? XP_COUNTRY_BONUS : XP_PER_STOP;
+  const comboBonusXp = isNewStar || isNewFlawless ? computeComboBonusXp(baseStopXp, playBestCombo) : 0;
+  let awardedXp = (isNewStar && stopIdx < BOSS_STOP_IDX ? XP_PER_STOP : 0)
+    + (isNewFlawless ? XP_FLAWLESS_BONUS : 0)
+    + comboBonusXp
+    + (isNewStar ? timerBonusXp : 0);
   let isFullStamp = false;
   if (stopIdx === BOSS_STOP_IDX && isBossUnlocked(nextStars)) {
     const isNewConquer = !store.conquered.includes(country.id);
@@ -66,7 +85,9 @@ function awardStopProgress({ store, stopIdx, country, play }) {
     nextStars, awardedXp, isFlawless, isFullStamp,
     flawlessBonusXp: isNewFlawless ? XP_FLAWLESS_BONUS : 0,
     countryFlawlessCount: (store.flawless[country.id] || []).length,
-    playBestCombo: Number.isFinite(play?.bestCombo) ? play.bestCombo : 0,
+    playBestCombo,
+    comboBonusXp,
+    timerBonusXp,
   };
 }
 
@@ -96,7 +117,7 @@ export function createDashboardQuest({
   const caches = { cardDataCache: new Map(), basicsDataCache: new Map() };
   const pending = { card: new Map(), basics: new Map() };
   let fallbackCatalog = [], catalogLoading = false, catalogError = '';
-  let activeMapCleanup = null, activeDiorama = null, speakTimer = 0, arrivalKeyHandler = null;
+  let activeMapCleanup = null, activeDiorama = null, speakTimer = 0, roundTimerId = 0, arrivalKeyHandler = null;
 
   const state = {
     screen: 'lobby', countryId: 'JPN', syncedInitial: false, arrivedCountries: new Set(),
@@ -159,6 +180,7 @@ export function createDashboardQuest({
     void ensureCountryBasicsData(id);
     return fetchCountryJson('card', id, `/landing/profile/data/${id}.json`, c => ({
       loading: false,
+      photo: (c?.photo && typeof c.photo.src === 'string' && c.photo.src.startsWith('/landing/profile/')) ? c.photo : null,
       photos: Array.isArray(c?.photos) ? c.photos.filter(p => typeof p?.src === 'string' && p.src.startsWith('/landing/profile/')) : [],
     }));
   };
@@ -168,7 +190,61 @@ export function createDashboardQuest({
     cleanupDiorama();
     if (activeMapCleanup) { try { activeMapCleanup(); } catch { /* cleaned */ } activeMapCleanup = null; }
     if (speakTimer) { clearTimeout(speakTimer); speakTimer = 0; }
+    if (roundTimerId) { clearInterval(roundTimerId); roundTimerId = 0; }
   };
+
+  function startRoundTimerIfActive() {
+    if (roundTimerId) { clearInterval(roundTimerId); roundTimerId = 0; }
+    const play = state.activePlay;
+    if (!play || !play.timedMode || play.stopIdx === 0 || play.failed || play.solved || play.verified || play.roundLocked) return;
+    if (!Number.isFinite(play.timeLeftSec) || play.timeLeftSec <= 0) play.timeLeftSec = TIMED_ROUND_SEC;
+    roundTimerId = window.setInterval(() => {
+      const cur = state.activePlay;
+      if (!cur || !cur.timedMode || cur.failed || cur.solved || cur.verified || cur.roundLocked) {
+        clearInterval(roundTimerId); roundTimerId = 0; return;
+      }
+      cur.timeLeftSec = Math.max(0, (cur.timeLeftSec ?? TIMED_ROUND_SEC) - 1);
+      const chip = root.querySelector('[data-qt-timer-chip]');
+      if (chip) {
+        chip.classList.toggle('is-low', cur.timeLeftSec <= 5);
+        const span = chip.querySelector('span');
+        if (span) span.textContent = `${cur.timeLeftSec}d`;
+      }
+      if (cur.timeLeftSec <= 0) {
+        clearInterval(roundTimerId); roundTimerId = 0;
+        cur.timedOut = true;
+        recordChallengeAttempt(cur, {
+          roundKey: `timeout:${cur.stopIdx}:${cur.answeredCount}`,
+          kicker: 'Batas Waktu Habis',
+          prompt: 'Timer ronde 20 detik berakhir sebelum jawaban dipilih',
+          chosen: 'Tidak sempat menjawab',
+          expected: 'Jawab sebelum timer mencapai 0d',
+          explain: 'Waktu habis dihitung salah dan mengurangi 1 hati.',
+          correct: false,
+        });
+        if (cur.kind === 'greeting') {
+          if (cur.phase === 'listen') cur.listenSolved = true;
+          else if (cur.phase === 'assemble') cur.assembleSolved = true;
+          else if (cur.phase === 'phrase2') cur.solved = true;
+        } else if (cur.kind === 'geography') {
+          if (cur.beatIdx + 1 >= cur.beats.length) cur.solved = true; else cur.beatPassed = true;
+        } else if (cur.kind === 'etiquette-judge') {
+          if (cur.cardIdx + 1 >= cur.cards.length) cur.solved = true; else cur.cardPassed = true;
+        } else if (cur.kind === 'two-step-action') {
+          if (cur.stepIdx + 1 >= cur.scene.steps.length) cur.solved = true; else cur.stepPassed = true;
+        } else if (cur.kind === 'boss-passport' && cur.inBowPhase) {
+          cur.bowDone = true; cur.verified = true;
+        } else if (cur.kind === 'boss-passport' && !cur.inBowPhase) {
+          cur.qPassed = true;
+        } else {
+          cur.solved = true;
+        }
+        cur.feedback = 'Waktu habis (-1 Hati)! Ronde terkunci.';
+        sfx.wrong();
+        render();
+      }
+    }, 1000);
+  }
   const cleanupArrivalKey = () => { if (arrivalKeyHandler) { window.removeEventListener('keydown', arrivalKeyHandler); arrivalKeyHandler = null; } };
 
   function selectCountry(countryId, pool, { skipArrival = false } = {}) {
@@ -204,7 +280,8 @@ export function createDashboardQuest({
     state.justCelebrated = null; state.celebrationModal = null; state.lockedNotice = ''; state.selectedStopIdx = stopIdx;
     const [, basics] = await Promise.all([ensureCountryCardData(country.id), ensureCountryBasicsData(country.id)]);
     if (state.countryId !== country.id) return;
-    state.activePlay = buildStopPlayState({ stopIdx, country, pool, basics, caches });
+    const store = readQuestStore(currentUserId());
+    state.activePlay = buildStopPlayState({ stopIdx, country, pool, basics, caches, timedMode: Boolean(store.rankedMode) });
     markAnim('stage'); sfx.tick(); render();
     window.scrollTo?.({ top: 0, behavior: 'auto' });
   }
@@ -343,6 +420,7 @@ export function createDashboardQuest({
     } else if (showTrailBar) {
       mountTrailRoute2D(country, store);
     }
+    startRoundTimerIfActive();
   }
 
   function openCountry(countryId) {

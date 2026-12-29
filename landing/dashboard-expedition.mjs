@@ -2,6 +2,13 @@ import { expeditionCountriesById } from './expedition-data.mjs';
 import { getPracticedLanguageTopics } from './dashboard-language.mjs';
 import { ASIA_FACTS } from './asia-facts.mjs';
 import {
+  evaluateCollectorPostcards,
+  exportCollectorPosterPng,
+  loadOpenedPostcards,
+  renderPostcardsTabHtml,
+  saveOpenedPostcards,
+} from './expedition-collector.mjs';
+import {
   buildCountrySelectOptions,
   buildCountryStageStatus,
   buildExpeditionShellHtml,
@@ -37,6 +44,7 @@ export function createExpeditionArchive({
   getActivitySnapshot,
   getLanguageSummary,
   getLanguageLegacyProgress,
+  getProgression,
   isMobile,
   speak,
   onNavigateAtlas,
@@ -54,6 +62,7 @@ export function createExpeditionArchive({
     phraseFilter: 'all',
     noteDraft: '',
     stampNotice: '',
+    postcardNotice: '',
     naraMood: 'map',
     lastAutoSyncedId: null,
   };
@@ -135,12 +144,30 @@ export function createExpeditionArchive({
     };
   }
 
+  function getCollectorState(counts) {
+    const uid = getUser()?.id;
+    const prog = getProgression?.();
+    const metrics = {
+      visitedCount: counts.visitedCount,
+      questStampCount: counts.questStampCount,
+      totalStamps: counts.totalStamps,
+      completedTopics: counts.langSummary.completedTopics || 0,
+      totalXp: prog?.totalXp ?? 0,
+      level: prog?.level ?? 1,
+      rankId: prog?.rankId || 'bronze',
+      rankLabel: prog?.rankLabel || 'Perunggu',
+    };
+    const postcardState = evaluateCollectorPostcards(metrics, loadOpenedPostcards(uid));
+    return { metrics, postcardState };
+  }
+
   function build3DThemePayload() {
     const user = getUser?.() || { name: 'Penjelajah' };
     const catalog = getCatalog?.() || [];
     const catalogById = new Map(catalog.map(c => [c.id, c]));
     const snap = getActivitySnapshot?.() || { journey: { stamps: [] } };
     const counts = getArchiveCounts();
+    const { metrics, postcardState } = getCollectorState(counts);
     const conqueredIds = getQuestConqueredIds?.() || [];
     const visitedIds = [...new Set([...(getVisitedIds?.() || []), ...conqueredIds, ...counts.deskStampIds, ...(snap.journey?.stamps || [])])];
     const visitedSet = new Set(visitedIds);
@@ -170,6 +197,9 @@ export function createExpeditionArchive({
         explorerName: user.name || 'Penjelajah',
         totalStamps: counts.totalStamps,
         visitedCount: counts.visitedCount,
+        rankId: metrics.rankId,
+        rankLabel: metrics.rankLabel,
+        unlockedPostcards: postcardState.unlockedCount,
       };
     }
 
@@ -182,6 +212,9 @@ export function createExpeditionArchive({
       conqueredCount: counts.questStampCount,
       totalStamps: counts.totalStamps,
       isStamped: counts.totalStamps > 0,
+      rankId: metrics.rankId,
+      rankLabel: metrics.rankLabel,
+      unlockedPostcards: postcardState.unlockedCount,
       regionRows: computeRegionRows(catalog, visitedSet),
       phrases: collectPhrases().slice(0, 4),
     };
@@ -344,7 +377,15 @@ export function createExpeditionArchive({
       const visitedSet = new Set([...(getVisitedIds?.() || []), ...(getQuestConqueredIds?.() || []), ...counts.deskStampIds, ...(snap.journey?.stamps || [])]);
       return renderMapTabHtml({ catalog, visitedSet, conqueredSet: new Set(getQuestConqueredIds?.() || []), counts, focusCtx, mobile });
     }
-    return renderPassportTabHtml({ user, snap, counts, legacy: getLanguageLegacyProgress?.() || {}, catalogById: new Map(catalog.map(c => [c.id, c])), focusCtx, stampNotice: state.stampNotice });
+    if (tab === 'postcards') {
+      const { metrics, postcardState } = getCollectorState(counts);
+      return renderPostcardsTabHtml({
+        postcardState,
+        isGoldCollector: metrics.totalStamps >= 10 || metrics.level >= 5,
+        focusNotice: state.postcardNotice,
+      });
+    }
+    return renderPassportTabHtml({ user, snap, progression: getProgression?.(), counts, legacy: getLanguageLegacyProgress?.() || {}, catalogById: new Map(catalog.map(c => [c.id, c])), focusCtx, stampNotice: state.stampNotice });
   }
 
   function setFocusCountry(cid, { openDrawer = false } = {}) {
@@ -359,7 +400,9 @@ export function createExpeditionArchive({
     const mobile = Boolean(isMobile?.());
     const counts = getArchiveCounts();
     const snap = getActivitySnapshot?.() || { journey: { level: 1, xp: 0 } };
-    const totalXp = (snap.journey?.xp || 0) + (typeof getQuestBonusXp === 'function' ? Number(getQuestBonusXp() || 0) : 0) + (counts.langSummary.totalXp || 0);
+    const prog = getProgression?.();
+    const { metrics, postcardState } = getCollectorState(counts);
+    const totalXp = prog?.totalXp ?? ((snap.journey?.xp || 0) + (typeof getQuestBonusXp === 'function' ? Number(getQuestBonusXp() || 0) : 0) + (counts.langSummary.totalXp || 0));
     const focusCtx = resolveFocusContext(counts);
     const catalog = getCatalog?.() || [];
     const rootEl = container.querySelector('.me-studio');
@@ -384,8 +427,9 @@ export function createExpeditionArchive({
     setText('#me-dock-journal-count', focusCtx ? (focusCtx.phrase.reading || focusCtx.phrase.script) : `${counts.phraseCount} frasa · ${counts.noteCount} catatan`);
     setText('#me-dock-map-title', focusCtx ? `Peta ${focusCtx.focusCountry.name}` : 'Jejak 48 Negara');
     setText('#me-dock-map-count', focusCtx ? `${focusCtx.stages.filter(s => s.done).length}/4 tahap selesai` : `${counts.visitedCount} dari 48 negara dijelajahi`);
-    setText('#me-dock-passport-count', `${counts.totalStamps} stempel terkumpul`);
-    setText('#me-top-summary', `Lv. ${snap.journey?.level || 1} · ${totalXp} XP`);
+    setText('#me-dock-passport-count', `${counts.totalStamps} stempel · ${metrics.rankLabel}`);
+    setText('#me-dock-postcard-count', `${postcardState.unlockedCount}/${postcardState.totalCount} terbuka`);
+    setText('#me-top-summary', `Markas Kolektor · ${metrics.rankLabel} · Lv. ${prog?.level ?? (snap.journey?.level || 1)} · ${totalXp} XP`);
     const naraHost = container.querySelector('#me-nara-bar');
     if (naraHost) {
       naraHost.innerHTML = renderNaraCompanionHtml(buildNaraBannerConfig({ focusCtx, naraMood: state.naraMood, stampNotice: state.stampNotice, mobile }));
@@ -441,6 +485,40 @@ export function createExpeditionArchive({
     panelBody.querySelectorAll('[data-open-lang-from-stamp]').forEach(btn => btn.addEventListener('click', () => onOpenLanguage?.(btn.dataset.openLangFromStamp)));
     panelBody.querySelectorAll('[data-open-quest-country]').forEach(btn => btn.addEventListener('click', () => onOpenQuest?.(btn.dataset.openQuestCountry)));
     panelBody.querySelectorAll('[data-open-basics-country]').forEach(btn => btn.addEventListener('click', () => onOpenBasics?.(btn.dataset.openBasicsCountry)));
+    panelBody.querySelectorAll('[data-open-postcard]').forEach(btn => btn.addEventListener('click', () => {
+      const uid = getUser()?.id;
+      const pid = btn.dataset.openPostcard;
+      if (!pid) return;
+      const opened = loadOpenedPostcards(uid);
+      if (!opened.includes(pid)) {
+        opened.push(pid);
+        saveOpenedPostcards(uid, opened);
+      }
+      state.postcardNotice = 'Segel kartu pos rahasia terbuka dan tersimpan di Markas Kolektor.';
+      playWoodenStampSfx();
+      updateUI();
+    }));
+    panelBody.querySelector('#me-export-poster-btn')?.addEventListener('click', () => {
+      const counts = getArchiveCounts();
+      const { metrics, postcardState } = getCollectorState(counts);
+      const prog = getProgression?.();
+      const user = getUser?.() || { name: 'Penjelajah' };
+      const visited = [...new Set([...(getVisitedIds?.() || []), ...(getQuestConqueredIds?.() || []), ...counts.deskStampIds])];
+      exportCollectorPosterPng({
+        explorerName: user.name || 'Penjelajah',
+        rankLabel: metrics.rankLabel,
+        level: metrics.level,
+        levelName: prog?.levelName || 'Awal Ekspedisi',
+        totalXp: metrics.totalXp,
+        visitedCount: counts.visitedCount,
+        totalStamps: counts.totalStamps,
+        unlockedPostcards: postcardState.unlockedCount,
+        totalPostcards: postcardState.totalCount,
+        countryIds: visited,
+      });
+      state.postcardNotice = 'Poster Perjalanan Kolektor PNG berhasil dibuat dan diunduh.';
+      updateUI();
+    });
   }
 
   function bindDeskCanvasEvents(canvas) {
@@ -476,6 +554,7 @@ export function createExpeditionArchive({
       if (!hit) return;
       if (hit === 'journal') openTab('journal');
       else if (hit === 'mission') openTab('map');
+      else if (hit === 'postcards') openTab('postcards');
       else if (hit === 'passport' || hit === 'stamp') { openTab('passport'); if (hit === 'stamp') stampCurrentCountry(); }
     });
   }
@@ -503,8 +582,8 @@ export function createExpeditionArchive({
   }
 
   function openTab(tab) {
-    if (!['journal', 'map', 'passport'].includes(tab)) return;
-    state.activeTab = tab; state.stampNotice = '';
+    if (!['journal', 'map', 'passport', 'postcards'].includes(tab)) return;
+    state.activeTab = tab; state.stampNotice = ''; state.postcardNotice = '';
     if (!shellMounted) mountShell();
     updateUI();
   }

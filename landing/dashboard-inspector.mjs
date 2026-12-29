@@ -81,7 +81,7 @@ function runInspectorSpeak({ atlasInspector, state, pfUi, speak, btn }) {
   const name = state.catalogById.get(state.selectedMapId)?.name || 'negara ini';
   const label = btn.querySelector('[data-pf-label]');
   const live = atlasInspector.querySelector('#pf-live');
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  if (typeof window !== 'undefined' && (('Audio' in window) || ('speechSynthesis' in window))) {
     btn.setAttribute('aria-label', `Sedang memutar frasa ${name}`);
     if (label) label.textContent = 'Memutar...';
     window.setTimeout(() => {

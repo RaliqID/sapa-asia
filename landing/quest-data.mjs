@@ -1,4 +1,11 @@
+import {
+  DISTINCT_PHRASE_DECOYS,
+  areMeaningsConfusable,
+} from './quest-challenge.mjs';
+
 const QUEST_STORAGE_PREFIX = 'sapa-asia.quest.v1.';
+import { playPhraseWithManifest } from './audio-player.mjs';
+
 export const TOTAL_STOPS = 10;
 export const BOSS_STOP_IDX = TOTAL_STOPS - 1;
 export const XP_PER_STOP = 15;
@@ -44,14 +51,7 @@ export const REALISTIC_TABOOS = [
   'Menolak jamuan sambutan pertama dengan wajah masam tanpa mengucapkan terima kasih.',
 ];
 
-const DISTINCT_MEANING_DECOYS = [
-  'Terima kasih banyak',
-  'Sampai jumpa besok',
-  'Permisi, di mana stasiun?',
-  'Selamat malam semua',
-  'Maaf, saya tersesat',
-  'Silakan duduk dulu',
-];
+const DISTINCT_MEANING_DECOYS = DISTINCT_PHRASE_DECOYS.map(item => item.label);
 
 export const QUEST_SVG = {
   play: `<svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M6.2 4.3 15.6 10l-9.4 5.7V4.3Z"/></svg>`,
@@ -77,6 +77,8 @@ export const QUEST_SVG = {
   heartFull: `<svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M10 16.8s-6.2-3.9-6.2-8.4A3.6 3.6 0 0 1 10 5.7a3.6 3.6 0 0 1 6.2 2.7c0 4.5-6.2 8.4-6.2 8.4Z"/></svg>`,
   heartEmpty: `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.8s-6.2-3.9-6.2-8.4A3.6 3.6 0 0 1 10 5.7a3.6 3.6 0 0 1 6.2 2.7c0 4.5-6.2 8.4-6.2 8.4Z"/></svg>`,
   globe: `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M2.8 10h14.4M10 2.8a11 11 0 0 1 0 14.4m0-14.4a11 11 0 0 0 0 14.4"/></svg>`,
+  timer: `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="11" r="6.2"/><path d="M10 8v3.2l2 1.2M8 2.8h4"/></svg>`,
+  trophy: `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8v4a4 4 0 0 1-8 0v-4Z"/><path d="M6 5H4a1.5 1.5 0 0 0 0 3h2m8-3h2a1.5 1.5 0 0 1 0 3h-2M10 11.5V15m-3 1.5h6"/></svg>`,
 };
 
 function twoStepEtiquette(host, photo, steps) {
@@ -206,20 +208,16 @@ export function compassBearing(lon1, lat1, lon2, lat2) {
 }
 
 export function pickDistinctDecoys(realMeaning, poolFacts, count = 2) {
-  const tokenSet = text => String(text || '').toLowerCase().split(/[^a-z]+/).filter(w => w.length >= 4);
-  const realNorm = String(realMeaning || '').toLowerCase();
-  const usedTokens = new Set(tokenSet(realMeaning));
-  const overlaps = text => {
-    const t = String(text || '').toLowerCase();
-    return !t || t === realNorm || tokenSet(t).some(tok => usedTokens.has(tok));
-  };
   const chosen = [];
   const tryAdd = m => {
-    if (!m || overlaps(m) || chosen.includes(m)) return;
-    chosen.push(m);
-    for (const tok of tokenSet(m)) usedTokens.add(tok);
+    const clean = String(m || '').trim();
+    if (!clean) return;
+    if (areMeaningsConfusable(realMeaning, clean)) return;
+    if (chosen.some(prev => areMeaningsConfusable(prev, clean))) return;
+    chosen.push(clean);
   };
   for (const f of poolFacts) { if (chosen.length >= count) break; tryAdd(f?.meaning); }
+  for (const fb of shuffle(DISTINCT_MEANING_DECOYS)) { if (chosen.length >= count) break; tryAdd(fb); }
   for (const fb of DISTINCT_MEANING_DECOYS) { if (chosen.length >= count) break; tryAdd(fb); }
   return chosen;
 }
@@ -309,6 +307,11 @@ export function readQuestStore(userId) {
     flawless: raw?.flawless && typeof raw.flawless === 'object' ? raw.flawless : {},
     totalXp: Number.isFinite(raw?.totalXp) ? raw.totalXp : 0,
     totalRuns: Number.isFinite(raw?.totalRuns) ? raw.totalRuns : 0,
+    totalCorrect: Number.isFinite(raw?.totalCorrect) ? raw.totalCorrect : 0,
+    totalAnswered: Number.isFinite(raw?.totalAnswered) ? raw.totalAnswered : 0,
+    bestCombo: Number.isFinite(raw?.bestCombo) ? raw.bestCombo : 0,
+    rankedMode: Boolean(raw?.rankedMode),
+    rankedClears: Number.isFinite(raw?.rankedClears) ? raw.rankedClears : 0,
     lastCountryId: typeof raw?.lastCountryId === 'string' && /^[A-Z]{3}$/.test(raw.lastCountryId) ? raw.lastCountryId : null,
     dailyChallenge: {
       dateKey: typeof rawDc.dateKey === 'string' ? rawDc.dateKey : '',
@@ -325,7 +328,10 @@ export function writeQuestStore(userId, store) {
     localStorage.setItem(storageKey(userId), JSON.stringify({
       daily: store.daily, dailyStops: store.dailyStops, conquered: store.conquered,
       stars: store.stars, flawless: store.flawless, totalXp: store.totalXp,
-      totalRuns: store.totalRuns, lastCountryId: store.lastCountryId || null,
+      totalRuns: store.totalRuns, totalCorrect: store.totalCorrect || 0,
+      totalAnswered: store.totalAnswered || 0, bestCombo: store.bestCombo || 0,
+      rankedMode: Boolean(store.rankedMode), rankedClears: store.rankedClears || 0,
+      lastCountryId: store.lastCountryId || null,
       dailyChallenge: store.dailyChallenge || null,
     }));
   } catch {
@@ -361,27 +367,30 @@ export function getNextStopIdx(doneStars) {
 
 export function playSpeechWithRate(text, lang, rate, fallbackSpeak) {
   if (!text) return;
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
-    try {
-      const synth = window.speechSynthesis;
-      synth.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = lang || 'en-US';
-      utter.rate = Number(rate) || 0.96;
-      const voices = synth.getVoices?.() || [];
-      const exact = utter.lang.toLowerCase();
-      const base = exact.split('-')[0];
-      const match = voices.find(v => v.lang?.toLowerCase() === exact)
-        ?? voices.find(v => v.lang?.toLowerCase().startsWith(`${base}-`))
-        ?? voices.find(v => v.lang?.toLowerCase() === base);
-      if (match) utter.voice = match;
-      synth.speak(utter);
-      return;
-    } catch {
-      // Fall through to dashboard speak helper.
+  const webFallback = (t, l, _btn, r) => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+      try {
+        const synth = window.speechSynthesis;
+        synth.cancel();
+        const utter = new SpeechSynthesisUtterance(t);
+        utter.lang = l || 'en-US';
+        utter.rate = Number(r) || 0.96;
+        const voices = synth.getVoices?.() || [];
+        const exact = utter.lang.toLowerCase();
+        const base = exact.split('-')[0];
+        const match = voices.find(v => v.lang?.toLowerCase() === exact)
+          ?? voices.find(v => v.lang?.toLowerCase().startsWith(`${base}-`))
+          ?? voices.find(v => v.lang?.toLowerCase() === base);
+        if (match) utter.voice = match;
+        synth.speak(utter);
+        return;
+      } catch {
+        // Fall through to dashboard speak helper.
+      }
     }
-  }
-  if (typeof fallbackSpeak === 'function') fallbackSpeak(text, lang);
+    if (typeof fallbackSpeak === 'function') fallbackSpeak(t, l);
+  };
+  playPhraseWithManifest(text, lang, { rate: Number(rate) || 1, onFallback: webFallback });
 }
 
 export function hasSystemVoice(langCode) {

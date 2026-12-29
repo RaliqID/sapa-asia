@@ -1,5 +1,6 @@
 import { expeditionCountries } from './expedition-data.mjs';
 import { ASIA_FACTS, getCountryPhoto } from './asia-facts.mjs';
+import { playPhraseWithManifest } from './audio-player.mjs';
 
 export const STAGES = [
   { id: 'listen', num: 1, short: 'Bahasa', label: 'Bahasa & Etika', deskObject: 'journal', deskLabel: '1 · Bahasa & Etika', xp: 20, key: 'journal' },
@@ -37,6 +38,7 @@ export const DEFAULT_PREFS = {
   guidance: null,
   theme: 'light',
   atlasSky: 'pagi',
+  seasonalEdition: true,
   startCleanView: false,
   defaultTab: 'atlas',
   audioRate: 0.94,
@@ -153,6 +155,7 @@ export function loadUserPrefs(userId) {
       dailyGoal: [1, 2, 3].includes(Number(raw.dailyGoal)) ? Number(raw.dailyGoal) : DEFAULT_PREFS.dailyGoal,
       theme: raw.theme === 'dark' ? 'dark' : 'light',
       atlasSky: ['pagi', 'senja', 'malam'].includes(raw.atlasSky) ? raw.atlasSky : 'pagi',
+      seasonalEdition: true,
       guidance: Object.hasOwn(GUIDANCE_LABELS, raw.guidance) ? raw.guidance : null,
       defaultTab: ['atlas', 'desk', 'quest', 'calendar', 'coach', 'expedition'].includes(raw.defaultTab) ? raw.defaultTab : 'atlas',
       audioRate: [0.78, 0.94, 1.08].includes(Number(raw.audioRate)) ? Number(raw.audioRate) : 0.94,
@@ -197,7 +200,7 @@ export function saveExtras(userId, extras) {
   }
 }
 
-export function speakPhrase(text, lang, button = null, rate = 0.94) {
+function speakWithWebSpeech(text, lang, button = null, rate = 0.94) {
   if (!text) return;
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
   try {
@@ -221,6 +224,11 @@ export function speakPhrase(text, lang, button = null, rate = 0.94) {
   } catch {
     button?.classList.remove('is-speaking');
   }
+}
+
+export function speakPhrase(text, lang, button = null, rate = 0.94) {
+  if (!text) return;
+  playPhraseWithManifest(text, lang, { button, rate, onFallback: speakWithWebSpeech });
 }
 
 export function buildDrillPool(catalog, dossierCache, region = 'Semua') {

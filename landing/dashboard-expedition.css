@@ -156,9 +156,9 @@
   bottom: 18px;
   transform: translateX(-50%);
   z-index: 15;
-  width: min(860px, calc(100% - 32px));
+  width: min(1040px, calc(100% - 32px));
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   transition: opacity .24s ease, transform .24s ease;
 }
@@ -1173,4 +1173,159 @@ html[data-theme="dark"] .me-guide-btn:hover {
   background: #1d3c31;
   border-color: #ebad57;
   color: #ffffff;
+}
+
+/* R6: Markas Kolektor 3D (Kartu Pos Rahasia & Ekspor Poster) */
+.me-dock-card.is-exclusive {
+  border-color: rgb(235 173 87 / 0.55);
+  background: rgb(24 46 37 / 0.96);
+}
+.me-drawer-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.me-drawer-tabs::-webkit-scrollbar {
+  display: none;
+}
+.me-tab-btn {
+  white-space: nowrap;
+}
+.me-postcard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.me-postcard-card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d5c5a2;
+  background: #ffffff;
+  color: #122922;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.me-postcard-card.is-ready {
+  border-color: #c8912e;
+  background: #fffaf0;
+}
+.me-postcard-card.is-opened {
+  border-color: #2f755b;
+  background: #f1f8f4;
+}
+.me-postcard-card.is-locked {
+  opacity: 0.78;
+}
+.me-postcard-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.me-postcard-top img {
+  width: 56px;
+  height: 56px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex: none;
+}
+.me-postcard-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.me-postcard-edition {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #7d4c0c;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.me-postcard-meta h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.18;
+  color: #122922;
+}
+.me-postcard-meta small {
+  font-size: 11.5px;
+  color: #3d5a4f;
+}
+.me-postcard-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #d9e7e0;
+}
+.me-postcard-body p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #1c352d;
+}
+.me-postcard-body em {
+  font-size: 12px;
+  color: #14543d;
+}
+.me-postcard-lock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e6dac0;
+  font-size: 12px;
+  color: #3d5a4f;
+}
+.me-postcard-lock-row small {
+  font-weight: 700;
+  color: #5b3d14;
+}
+.me-poster-export-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+html[data-theme="dark"] .me-postcard-card {
+  background: #142821;
+  border-color: #2f4f42;
+  color: #f4eee1;
+}
+html[data-theme="dark"] .me-postcard-card.is-ready {
+  background: #232818;
+  border-color: #b78a35;
+}
+html[data-theme="dark"] .me-postcard-card.is-opened {
+  background: #133025;
+  border-color: #3e9373;
+}
+html[data-theme="dark"] .me-postcard-edition {
+  color: #f3c67c;
+}
+html[data-theme="dark"] .me-postcard-meta h3 {
+  color: #f4eee1;
+}
+html[data-theme="dark"] .me-postcard-meta small,
+html[data-theme="dark"] .me-postcard-lock-row {
+  color: #c2d7cd;
+}
+html[data-theme="dark"] .me-postcard-lock-row {
+  border-top-color: #2d4c40;
+}
+html[data-theme="dark"] .me-postcard-lock-row small {
+  color: #f3c67c;
+}
+html[data-theme="dark"] .me-postcard-body {
+  border-top-color: #2b5444;
+}
+html[data-theme="dark"] .me-postcard-body p {
+  color: #e4efe9;
+}
+html[data-theme="dark"] .me-postcard-body em {
+  color: #8ee4bf;
 }

@@ -5,6 +5,7 @@ import {
   expeditionCountriesById,
 } from './expedition-data.mjs';
 import { countrySlug } from './profile/slug.mjs';
+import { getPureDialogue } from './language-dialogues.mjs';
 
 export const DOSSIER_LANGUAGE_IDS = Object.freeze(
   deskLanguageCatalog.filter(item => !item.available).map(item => item.id),
@@ -80,7 +81,11 @@ function buildSentenceBlock(buildItem, fallbackPhrase) {
   };
 }
 
-function buildDialogueBlock(dlgItem, countryName, phrase, etiquette) {
+function buildDialogueBlock({ countryId, topicId, dlgItem, countryName, phrase, etiquette }) {
+  const pure = getPureDialogue(countryId, topicId);
+  if (pure?.turns?.length) {
+    return pure;
+  }
   if (dlgItem?.turns?.length) {
     return {
       lead: dlgItem.lead || `Praktikkan percakapan sopan di ${dlgItem.setting || countryName}.`,
@@ -160,7 +165,14 @@ function buildTopicFromDossier({ slot, idx, dossier, countryName, city, langCode
     },
     listen: buildListenBlock(listenItem, phrase, phrases),
     build: buildSentenceBlock(buildItem, phrase),
-    dialogue: buildDialogueBlock(dlgItem, countryName, phrase, etiquette),
+    dialogue: buildDialogueBlock({
+      countryId: dossier.id,
+      topicId: slot.id,
+      dlgItem,
+      countryName,
+      phrase,
+      etiquette,
+    }),
   };
 }
 

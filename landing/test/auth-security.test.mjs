@@ -383,3 +383,78 @@ test('POST /api/auth/profile enforces session, PNG/JPEG/WebP magic bytes, size l
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('GET/POST /api/auth/progress persists unified XP server-side, clamps cheats, isolates users, and supports reset', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'sapa-auth-prog-'));
+  const storePath = join(dir, 'auth-store.json');
+  const auditLogPath = join(dir, 'audit.log');
+  let clock = Date.now();
+  const otps = [];
+
+  const handler = createAuthHandler({
+    storePath,
+    auditLogPath,
+    sessionSecret: 'progress-test-secret-hmac-32bytes!',
+    gmailOnly: true,
+    minFillMs: 100,
+    nowFn: () => clock,
+    async sendEmailImpl({ to, otp }) { otps.push({ to, otp }); return { delivered: true, transport: 'smtp' }; },
+  });
+  const server = createServer(async (req, res) => { await handler(req.url?.split('?', 1)[0], req, res); });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const origin = `http://127.0.0.1:${server.address().port}`;
+
+  try {
+    assert.equal((await fetch(`${origin}/api/auth/progress`)).status, 401);
+    assert.equal((await postJson(origin, '/api/auth/progress', { sources: { atlasXp: 10 } })).status, 401);
+
+    const registerAndVerify = async (name, email) => {
+      const ch = await (await fetch(`${origin}/api/auth/challenge`)).json();
+      clock += 200;
+      await postJson(origin, '/api/auth/register', { name, email, password: 'StrongPass2026', challenge: ch.challenge, website: '' });
+      const ver = await postJson(origin, '/api/auth/verify-email', { email, otp: otps[otps.length - 1].otp });
+      const data = await ver.json();
+      return { user: data.user, sid: (ver.headers.get('set-cookie') || '').split(';', 1)[0] };
+    };
+
+    const alice = await registerAndVerify('Alice', 'alice@gmail.com');
+    const bob = await registerAndVerify('Bob', 'bob@gmail.com');
+
+    // Server computes level & clamps spoofed values + strips unsafe keys/data:image/
+    const sync1 = await postJson(origin, '/api/auth/progress', {
+      level: 99,
+      sources: { atlasXp: 120, languageXp: 90, questXp: 999_999, srsXp: -50, minigameXp: 40 },
+      learningEntries: {
+        [`sapa-asia.journal-notes.v1.${alice.user.id}`]: '{"2026-12-28":"Catatan Aman"}',
+        [`sapa-asia.journal-notes.v1.${bob.user.id}`]: '{"hack":"bob"}',
+        'sapa-asia.session.v2': '{"steal":true}',
+        [`sapa-asia.coach-advice.v1.${alice.user.id}`]: 'data:image/png;base64,AAAA',
+      },
+    }, { Cookie: alice.sid });
+    assert.equal(sync1.status, 200);
+    const p1 = (await sync1.json()).progress;
+    assert.equal(p1.sources.questXp, 9600, 'questXp must be clamped to cap');
+    assert.equal(p1.sources.srsXp, 0, 'negative XP must clamp to 0');
+    assert.equal(p1.totalXp, 120 + 90 + 9600 + 0 + 40);
+    assert.notEqual(p1.level, 99, 'server must never trust client-supplied level');
+    assert.equal(Object.keys(p1.learningEntries).length, 1);
+
+    // Monotonic merge prevents accidental lower overwrite
+    const syncLower = await postJson(origin, '/api/auth/progress', { sources: { atlasXp: 10, languageXp: 0, questXp: 0 } }, { Cookie: alice.sid });
+    assert.equal(syncLower.status, 200);
+    assert.equal((await syncLower.json()).progress.sources.atlasXp, 120);
+
+    // Bob cannot see Alice's progress
+    const bobGet = await (await fetch(`${origin}/api/auth/progress`, { headers: { Cookie: bob.sid } })).json();
+    assert.equal(bobGet.progress, null);
+
+    // Explicit reset wipes progress cleanly
+    const resetRes = await postJson(origin, '/api/auth/progress', { reset: true }, { Cookie: alice.sid });
+    assert.equal(resetRes.status, 200);
+    assert.equal((await resetRes.json()).progress.totalXp, 0);
+  } finally {
+    await new Promise((resolve, reject) => server.close(err => (err ? reject(err) : resolve())));
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
