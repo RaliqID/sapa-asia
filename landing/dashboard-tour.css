@@ -537,3 +537,8 @@ html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-next-btn 
   color: #12261f;
 }
 html[data-theme="dark"] .driver-popover.sapa-nara-tour .nara-tour-skip { color: #b7ccc2; }
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .nara-tour-kicker { color: #f3c67c; }
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-arrow-side-left.driver-popover-arrow { border-left-color: #142821; }
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-arrow-side-right.driver-popover-arrow { border-right-color: #142821; }
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-arrow-side-top.driver-popover-arrow { border-top-color: #142821; }
+html[data-theme="dark"] .driver-popover.sapa-nara-tour .driver-popover-arrow-side-bottom.driver-popover-arrow { border-bottom-color: #142821; }

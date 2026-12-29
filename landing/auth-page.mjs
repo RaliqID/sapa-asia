@@ -21,11 +21,11 @@ import { isMobileDevice } from './mobile-guard.mjs';
 const loginCopy = {
   eyebrow: 'Gerbang Ekspedisi',
   heading: 'Tunjukkan paspormu',
-  copy: 'Masuk ke Meja Ekspedisi 3D untuk melanjutkan dialog bersama Nara dan menyimpan stempel Paspor Asia.',
+  copy: 'Masuk ke Dashboard Sapa Asia untuk membuka Atlas 3D, 12 bahasa, Quest 10-Pos, dan menyimpan stempel Paspor Asia.',
   cueTitle: 'Nara menunggu di meja kerja',
   cueHint: 'Klik stempel kayu 3D di atas meja atau masuk di samping.',
   cardTitle: 'Masuk',
-  cardSub: 'Masuk dengan Google atau email untuk membuka Meja 3D.',
+  cardSub: 'Masuk dengan Google atau email untuk melanjutkan ekspedisimu.',
 };
 
 const resetCopy = [
@@ -103,11 +103,11 @@ function getCameraForState(mode, regStep) {
     }
     return isMobile
       ? { pos: [3.85, 6.2, 6.1], look: [3.85, 0.18, 0.45] }
-      : { pos: [5.45, 5.35, 4.95], look: [4.85, 0.16, -0.56] };
+      : { pos: [6.85, 5.55, 5.45], look: [6.15, 0.16, -0.45] };
   }
   return isMobile
     ? { pos: [3.85, 6.2, 6.1], look: [3.85, 0.18, 0.45] }
-    : { pos: [5.45, 5.35, 4.95], look: [4.85, 0.16, -0.56] };
+    : { pos: [6.85, 5.55, 5.45], look: [6.15, 0.16, -0.45] };
 }
 
 function getActivityForState(mode, regStep) {
@@ -194,10 +194,10 @@ function mountAuthDesk(getState, onSelectMode, signal) {
     if (keepGoing && !st.disposed) st.rafId = requestAnimationFrame(tick);
   };
   const ensureLoop = () => { if (st.view && !st.disposed && !st.rafId && !document.hidden) { st.lastTick = performance.now(); st.rafId = requestAnimationFrame(tick); } };
-  const sync = () => {
+  const sync = (immediate = false) => {
     if (!st.view || st.disposed) return;
     const { mode, regStep } = getState();
-    st.view.setTargets({ activity: getActivityForState(mode, regStep), missionStep: regStep === 1 ? 1.2 : 0.4, overview: false, hover: st.hovered, pointerAim: st.pointerAim, customCamera: getCameraForState(mode, regStep) });
+    st.view.setTargets({ activity: getActivityForState(mode, regStep), missionStep: regStep === 1 ? 1.2 : 0.4, overview: false, hover: st.hovered, pointerAim: st.pointerAim, customCamera: getCameraForState(mode, regStep), immediate });
     ensureLoop();
   };
   const stamp = () => { if (st.view && !st.disposed) { st.view.triggerStamp?.(); ensureLoop(); } };
@@ -206,7 +206,7 @@ function mountAuthDesk(getState, onSelectMode, signal) {
     .then(({ createExpeditionView }) => createExpeditionView(stage, canvas, { cinema: true, initialTheme: AUTH_INITIAL_THEME }))
     .then(mounted => {
       if (signal.aborted || st.disposed) { mounted.dispose(); return; }
-      st.view = mounted; st.view.resize(); sync();
+      st.view = mounted; st.view.resize(); sync(true);
     })
     .catch(() => { stage.dataset.deskRender = 'poster'; });
 
@@ -338,18 +338,37 @@ function applyRegisterStepDom(dom, state) {
   }
 }
 
+function applyAuthPanelStates(dom, state) {
+  const isLogin = state.currentMode === 'login';
+  const isRegister = state.currentMode === 'register';
+  const isReset = state.currentMode === 'reset';
+  if (dom.authCard) dom.authCard.dataset.mode = state.currentMode;
+  const panelStates = [
+    [dom.panelLogin, isLogin ? 'active' : 'inactive-left', isLogin],
+    [dom.panelReset, isReset ? 'active' : (isLogin ? 'inactive-right' : 'inactive-left'), isReset],
+    [dom.panelRegister, isRegister ? 'active' : 'inactive-right', isRegister],
+  ];
+  for (const [el, st, active] of panelStates) {
+    if (!el) continue;
+    el.dataset.state = st;
+    el.setAttribute('aria-hidden', String(!active));
+    el.inert = !active;
+  }
+  if (dom.switchPrompt) {
+    dom.switchPrompt.textContent = isLogin ? 'Belum punya akun?' : isReset ? 'Ingat kata sandimu?' : 'Sudah punya akun?';
+  }
+  if (dom.switchBtn) dom.switchBtn.textContent = isLogin ? 'Daftar sekarang →' : 'Masuk →';
+}
+
 function createAuthStepController({ dom, state, motion, desk, showNotice }) {
   const syncHeights = () => syncAuthHeightsDom(dom, state);
   const activeCopy = () => (
     state.currentMode === 'register'
       ? (registerStepCopy[state.regStep] ?? registerStepCopy[0])
-      : state.currentMode === 'reset'
-        ? (resetCopy[state.resetStep] ?? resetCopy[0])
-        : loginCopy
+      : state.currentMode === 'reset' ? (resetCopy[state.resetStep] ?? resetCopy[0]) : loginCopy
   );
   const syncExtrasVisibility = () => {
-    const hideExtras = state.currentMode === 'reset' || (state.currentMode === 'register' && state.regStep > 0);
-    if (dom.oauthWrap) dom.oauthWrap.hidden = hideExtras;
+    if (dom.oauthWrap) dom.oauthWrap.hidden = state.currentMode === 'reset' || (state.currentMode === 'register' && state.regStep > 0);
   };
   const swapCopySmooth = (animate = true) => {
     const text = activeCopy();
@@ -366,86 +385,48 @@ function createAuthStepController({ dom, state, motion, desk, showNotice }) {
       applyAuthCopyDom(dom, text);
     }
   };
-
   function setRegisterStep(nextStep, { focusInput = true, animate = true } = {}) {
     const clamped = Math.max(0, Math.min(3, nextStep));
     const changed = clamped !== state.regStep;
     state.regStep = clamped;
-    applyRegisterStepDom(dom, state);
-    syncExtrasVisibility();
-    showNotice('');
-    syncHeights();
+    applyRegisterStepDom(dom, state); syncExtrasVisibility(); showNotice(''); syncHeights();
     if (changed) swapCopySmooth(animate);
     desk?.sync();
     if (focusInput && state.currentMode === 'register') {
-      const target = state.regStep === 0 ? dom.regNameInput
-        : state.regStep === 1 ? dom.regEmailInput
-          : state.regStep === 2 ? dom.regPassInput
-            : dom.regOtpInput;
+      const target = [dom.regNameInput, dom.regEmailInput, dom.regPassInput, dom.regOtpInput][state.regStep];
       window.setTimeout(() => target?.focus({ preventScroll: true }), animate && !motion.matches ? 200 : 0);
     }
   }
-
   function setResetStep(nextStep, { focusInput = true, animate = true } = {}) {
     state.resetStep = nextStep === 1 ? 1 : 0;
-    dom.resetStepEls.forEach(el => {
-      el.hidden = Number(el.dataset.resetStep) !== state.resetStep;
-    });
+    dom.resetStepEls.forEach(el => { el.hidden = Number(el.dataset.resetStep) !== state.resetStep; });
     dom.resetBars.forEach(bar => { bar.dataset.filled = String(Number(bar.dataset.resetBar) <= state.resetStep); });
     if (dom.resetStepLabel) dom.resetStepLabel.textContent = `Langkah ${state.resetStep + 1} dari 2`;
-    syncExtrasVisibility();
-    showNotice('');
-    syncHeights();
-    requestAnimationFrame(() => syncHeights());
-    swapCopySmooth(animate);
+    syncExtrasVisibility(); showNotice(''); syncHeights(); requestAnimationFrame(() => syncHeights()); swapCopySmooth(animate);
     if (focusInput && state.currentMode === 'reset') {
       const target = state.resetStep === 0 ? dom.resetEmailInput : dom.resetOtpInput;
-      window.setTimeout(() => {
-        syncHeights();
-        target?.focus({ preventScroll: true });
-      }, animate && !motion.matches ? 220 : 20);
+      window.setTimeout(() => { syncHeights(); target?.focus({ preventScroll: true }); }, animate && !motion.matches ? 220 : 20);
     }
   }
-
   function switchTab(mode, { focusInput = true, animate = true } = {}) {
     const nextMode = mode === 'register' ? 'register' : mode === 'reset' ? 'reset' : 'login';
     const changed = nextMode !== state.currentMode;
     state.currentMode = nextMode;
-    const isLogin = state.currentMode === 'login';
-    const isRegister = state.currentMode === 'register';
-    const isReset = state.currentMode === 'reset';
-    if (isRegister) state.regStep = 0;
-    if (isReset) state.resetStep = 0;
-    if (dom.authCard) dom.authCard.dataset.mode = state.currentMode;
-    const panelStates = [
-      [dom.panelLogin, isLogin ? 'active' : 'inactive-left', isLogin],
-      [dom.panelReset, isReset ? 'active' : (isLogin ? 'inactive-right' : 'inactive-left'), isReset],
-      [dom.panelRegister, isRegister ? 'active' : 'inactive-right', isRegister],
-    ];
-    for (const [el, st, active] of panelStates) {
-      if (!el) continue;
-      el.dataset.state = st;
-      el.setAttribute('aria-hidden', String(!active));
-      el.inert = !active;
-    }
-    if (dom.switchPrompt) {
-      dom.switchPrompt.textContent = isLogin ? 'Belum punya akun?' : isReset ? 'Ingat kata sandimu?' : 'Sudah punya akun?';
-    }
-    if (dom.switchBtn) dom.switchBtn.textContent = isLogin ? 'Daftar sekarang →' : 'Masuk →';
-    if (isRegister) setRegisterStep(0, { focusInput: false, animate: false });
-    else if (isReset) setResetStep(0, { focusInput: false, animate: false });
+    if (nextMode === 'register') state.regStep = 0;
+    if (nextMode === 'reset') state.resetStep = 0;
+    applyAuthPanelStates(dom, state);
+    if (nextMode === 'register') setRegisterStep(0, { focusInput: false, animate: false });
+    else if (nextMode === 'reset') setResetStep(0, { focusInput: false, animate: false });
     else syncExtrasVisibility();
     syncHeights();
     if (changed || !animate) swapCopySmooth(animate && changed);
-    showNotice('');
-    desk?.sync();
+    showNotice(''); desk?.sync();
     if (focusInput) {
       window.setTimeout(() => {
-        (isLogin ? document.getElementById('login-email') : isReset ? dom.resetEmailInput : dom.regNameInput)?.focus({ preventScroll: true });
+        (nextMode === 'login' ? document.getElementById('login-email') : nextMode === 'reset' ? dom.resetEmailInput : dom.regNameInput)?.focus({ preventScroll: true });
       }, animate && !motion.matches ? 200 : 0);
     }
   }
-
   return { syncHeights, setRegisterStep, setResetStep, switchTab };
 }
 
@@ -560,135 +541,13 @@ function bindResetFormEvents(dom, state, { setResetStep, switchTab, showNotice, 
   }, { signal });
 }
 
-function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, refreshChallenge, startResendCooldown, signal }) {
-  const validateStep1 = () => {
-    if ((dom.regNameInput?.value || '').trim().length >= 2) return true;
-    showNotice('Masukkan nama panggilan minimal 2 karakter.', 'error');
-    dom.regNameInput?.focus();
-    return false;
-  };
-  const validateStep2 = () => {
-    const email = (dom.regEmailInput?.value || '').trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      showNotice('Masukkan alamat email yang valid.', 'error');
-      dom.regEmailInput?.focus();
-      return false;
-    }
-    if (state.gmailOnly && !/@(gmail\.com|googlemail\.com)$/i.test(email)) {
-      showNotice('Pendaftaran wajib memakai alamat Gmail aktif (@gmail.com) untuk verifikasi OTP.', 'error');
-      dom.regEmailInput?.focus();
-      return false;
-    }
-    return true;
-  };
-
-  dom.regPassInput?.addEventListener('input', () => {
-    const res = evaluatePasswordStrength(dom.regPassInput.value);
-    if (dom.pwStrength) dom.pwStrength.dataset.score = String(res.score);
-    if (dom.pwStrengthLabel) dom.pwStrengthLabel.textContent = dom.regPassInput.value ? `Kekuatan: ${res.label}` : 'Minimal 8 karakter, kombinasi huruf & angka.';
-  }, { signal });
-
-  dom.regNext1?.addEventListener('click', () => { if (validateStep1()) setRegisterStep(1); }, { signal });
-  dom.regBack2?.addEventListener('click', () => setRegisterStep(0), { signal });
-  dom.regNext2?.addEventListener('click', () => { if (validateStep2()) setRegisterStep(2); }, { signal });
-  dom.regBack3?.addEventListener('click', () => setRegisterStep(1), { signal });
-  dom.regBack4?.addEventListener('click', () => setRegisterStep(1), { signal });
-  dom.regNameInput?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (validateStep1()) setRegisterStep(1); } }, { signal });
-  dom.regEmailInput?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (validateStep2()) setRegisterStep(2); } }, { signal });
-  dom.switchBtn?.addEventListener('click', () => switchTab(state.currentMode === 'login' ? 'register' : 'login'), { signal });
-
-  dom.regOtpResend?.addEventListener('click', async () => {
-    const email = (state.pendingEmail || dom.regEmailInput?.value || '').trim().toLowerCase();
-    if (!email) return;
-    dom.regOtpResend.disabled = true;
-    const res = await serverResendOtp({ email, website: dom.regWebsite?.value || '' });
-    if (!res.ok) {
-      dom.regOtpResend.disabled = false;
-      showNotice(res.data?.error || 'Gagal mengirim ulang kode.', 'error');
-      return;
-    }
-    showNotice(res.data?.message || 'Kode baru dikirim.', 'info');
-    startResendCooldown(res.data?.resendAfterSec || 60);
-  }, { signal });
-
-  dom.panelLogin?.addEventListener('submit', async event => {
-    event.preventDefault();
-    const formData = new FormData(dom.panelLogin);
-    const email = String(formData.get('email') || '').trim().toLowerCase();
-    const password = String(formData.get('password') || '');
-    const res = await serverLogin({ email, password, website: dom.loginWebsite?.value || '' });
-    if (res.ok) { enterDashboard(); return; }
-    if (res.data?.requiresVerification) {
-      state.pendingEmail = res.data.email || email;
-      if (dom.regEmailInput) dom.regEmailInput.value = state.pendingEmail;
-      switchTab('register', { focusInput: false, animate: false });
-      setRegisterStep(3, { focusInput: true, animate: true });
-      if (dom.regOtpHint) dom.regOtpHint.textContent = `Verifikasi Gmail: ${state.pendingEmail}`;
-      showNotice(res.data.error, 'info');
-      return;
-    }
-    showNotice(res.data?.error || 'Email atau kata sandi belum cocok.', 'error');
-  }, { signal });
-
-  dom.panelRegister?.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (state.regStep === 0) { if (validateStep1()) setRegisterStep(1); return; }
-    if (state.regStep === 1) { if (validateStep2()) setRegisterStep(2); return; }
-    if (state.regStep === 2) {
-      const email = (dom.regEmailInput?.value || '').trim().toLowerCase();
-      const pw = evaluatePasswordStrength(dom.regPassInput?.value || '');
-      if (!pw.ok) {
-        showNotice('Kata sandi minimal 8 karakter, mengandung huruf & angka, dan bukan kata sandi umum.', 'error');
-        dom.regPassInput?.focus();
-        return;
-      }
-      const res = await serverRegister({
-        name: dom.regNameInput?.value || '',
-        email,
-        password: dom.regPassInput?.value || '',
-        challenge: state.challenge || '',
-        website: dom.regWebsite?.value || '',
-      });
-      if (!res.ok) {
-        if (res.status === 403) void refreshChallenge();
-        showNotice(res.data?.error || 'Pendaftaran gagal.', 'error');
-        return;
-      }
-      state.pendingEmail = res.data?.email || email;
-      setRegisterStep(3, { focusInput: true, animate: true });
-      if (dom.regOtpHint) dom.regOtpHint.textContent = res.data?.delivery === 'local-terminal'
-        ? `Mode lokal: cek kode 6 digit di terminal server untuk ${state.pendingEmail}.`
-        : `Kode 6 digit dikirim ke ${state.pendingEmail}.`;
-      showNotice(res.data?.message || 'Masukkan kode OTP 6 digit untuk menyelesaikan pendaftaran.', 'info');
-      startResendCooldown(res.data?.resendAfterSec || 60);
-      return;
-    }
-    // Step 4: Verify OTP
-    const email = (state.pendingEmail || dom.regEmailInput?.value || '').trim().toLowerCase();
-    const otp = (dom.regOtpInput?.value || '').replace(/\D+/g, '').slice(0, 6);
-    if (otp.length !== 6) {
-      showNotice('Masukkan kode verifikasi 6 digit angka.', 'error');
-      dom.regOtpInput?.focus();
-      return;
-    }
-    const res = await serverVerifyEmail({ email, otp, website: dom.regWebsite?.value || '' });
-    if (!res.ok) {
-      showNotice(res.data?.error || 'Kode verifikasi salah.', 'error');
-      dom.regOtpInput?.focus();
-      return;
-    }
-    enterDashboard();
-  }, { signal });
-
+function bindAuthInputSanitizers(signal) {
   for (const input of document.querySelectorAll('#login-email, #reg-email')) {
     input.addEventListener('paste', event => {
       const raw = event.clipboardData?.getData('text');
       if (typeof raw !== 'string') return;
       const cleaned = raw.replace(/\s+/g, '');
-      if (cleaned !== raw) {
-        event.preventDefault();
-        input.value = cleaned;
-      }
+      if (cleaned !== raw) { event.preventDefault(); input.value = cleaned; }
     }, { signal });
     input.addEventListener('blur', () => {
       const cleaned = input.value.replace(/\s+/g, '');
@@ -700,12 +559,119 @@ function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice
       const raw = event.clipboardData?.getData('text');
       if (typeof raw !== 'string') return;
       const cleaned = raw.trim();
-      if (cleaned !== raw) {
-        event.preventDefault();
-        input.value = cleaned;
-      }
+      if (cleaned !== raw) { event.preventDefault(); input.value = cleaned; }
     }, { signal });
   }
+}
+
+async function submitRegisterStep({ dom, state, validateStep1, validateStep2, setRegisterStep, showNotice, enterDashboard, refreshChallenge, startResendCooldown }) {
+  if (state.regStep === 0) { if (validateStep1()) setRegisterStep(1); return; }
+  if (state.regStep === 1) { if (validateStep2()) setRegisterStep(2); return; }
+  if (state.regStep === 2) {
+    const email = (dom.regEmailInput?.value || '').trim().toLowerCase();
+    if (!evaluatePasswordStrength(dom.regPassInput?.value || '').ok) {
+      showNotice('Kata sandi minimal 8 karakter, mengandung huruf & angka, dan bukan kata sandi umum.', 'error');
+      dom.regPassInput?.focus(); return;
+    }
+    const res = await serverRegister({
+      name: dom.regNameInput?.value || '', email, password: dom.regPassInput?.value || '',
+      challenge: state.challenge || '', website: dom.regWebsite?.value || '',
+    });
+    if (!res.ok) { if (res.status === 403) void refreshChallenge(); showNotice(res.data?.error || 'Pendaftaran gagal.', 'error'); return; }
+    state.pendingEmail = res.data?.email || email;
+    setRegisterStep(3, { focusInput: true, animate: true });
+    if (dom.regOtpHint) {
+      dom.regOtpHint.textContent = res.data?.delivery === 'local-terminal'
+        ? `Mode lokal: cek kode 6 digit di terminal server untuk ${state.pendingEmail}.`
+        : `Kode 6 digit dikirim ke ${state.pendingEmail}.`;
+    }
+    showNotice(res.data?.message || 'Masukkan kode OTP 6 digit untuk menyelesaikan pendaftaran.', 'info');
+    startResendCooldown(res.data?.resendAfterSec || 60);
+    return;
+  }
+  const email = (state.pendingEmail || dom.regEmailInput?.value || '').trim().toLowerCase();
+  const otp = (dom.regOtpInput?.value || '').replace(/\D+/g, '').slice(0, 6);
+  if (otp.length !== 6) { showNotice('Masukkan kode verifikasi 6 digit angka.', 'error'); dom.regOtpInput?.focus(); return; }
+  const res = await serverVerifyEmail({ email, otp, website: dom.regWebsite?.value || '' });
+  if (!res.ok) { showNotice(res.data?.error || 'Kode verifikasi salah.', 'error'); dom.regOtpInput?.focus(); return; }
+  enterDashboard();
+}
+
+function bindAuthFormEvents(dom, state, { setRegisterStep, switchTab, showNotice, enterDashboard, refreshChallenge, startResendCooldown, signal }) {
+  const validateStep1 = () => {
+    if ((dom.regNameInput?.value || '').trim().length >= 2) return true;
+    showNotice('Masukkan nama panggilan minimal 2 karakter.', 'error'); dom.regNameInput?.focus(); return false;
+  };
+  const validateStep2 = () => {
+    const email = (dom.regEmailInput?.value || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showNotice('Masukkan alamat email yang valid.', 'error'); dom.regEmailInput?.focus(); return false;
+    }
+    if (state.gmailOnly && !/@(gmail\.com|googlemail\.com)$/i.test(email)) {
+      showNotice('Pendaftaran wajib memakai alamat Gmail aktif (@gmail.com) untuk verifikasi OTP.', 'error');
+      dom.regEmailInput?.focus(); return false;
+    }
+    return true;
+  };
+  dom.regPassInput?.addEventListener('input', () => {
+    const res = evaluatePasswordStrength(dom.regPassInput.value);
+    if (dom.pwStrength) dom.pwStrength.dataset.score = String(res.score);
+    if (dom.pwStrengthLabel) dom.pwStrengthLabel.textContent = dom.regPassInput.value ? `Kekuatan: ${res.label}` : 'Minimal 8 karakter, kombinasi huruf & angka.';
+  }, { signal });
+  dom.regNext1?.addEventListener('click', () => { if (validateStep1()) setRegisterStep(1); }, { signal });
+  dom.regBack2?.addEventListener('click', () => setRegisterStep(0), { signal });
+  dom.regNext2?.addEventListener('click', () => { if (validateStep2()) setRegisterStep(2); }, { signal });
+  dom.regBack3?.addEventListener('click', () => setRegisterStep(1), { signal });
+  dom.regBack4?.addEventListener('click', () => setRegisterStep(1), { signal });
+  dom.regNameInput?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (validateStep1()) setRegisterStep(1); } }, { signal });
+  dom.regEmailInput?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (validateStep2()) setRegisterStep(2); } }, { signal });
+  dom.switchBtn?.addEventListener('click', () => switchTab(state.currentMode === 'login' ? 'register' : 'login'), { signal });
+  dom.regOtpResend?.addEventListener('click', async () => {
+    const email = (state.pendingEmail || dom.regEmailInput?.value || '').trim().toLowerCase();
+    if (!email) return;
+    dom.regOtpResend.disabled = true;
+    const res = await serverResendOtp({ email, website: dom.regWebsite?.value || '' });
+    if (!res.ok) { dom.regOtpResend.disabled = false; showNotice(res.data?.error || 'Gagal mengirim ulang kode.', 'error'); return; }
+    showNotice(res.data?.message || 'Kode baru dikirim.', 'info');
+    startResendCooldown(res.data?.resendAfterSec || 60);
+  }, { signal });
+  dom.panelLogin?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const formData = new FormData(dom.panelLogin);
+    const email = String(formData.get('email') || '').trim().toLowerCase();
+    const res = await serverLogin({ email, password: String(formData.get('password') || ''), website: dom.loginWebsite?.value || '' });
+    if (res.ok) { enterDashboard(); return; }
+    if (res.data?.requiresVerification) {
+      state.pendingEmail = res.data.email || email;
+      if (dom.regEmailInput) dom.regEmailInput.value = state.pendingEmail;
+      switchTab('register', { focusInput: false, animate: false });
+      setRegisterStep(3, { focusInput: true, animate: true });
+      if (dom.regOtpHint) dom.regOtpHint.textContent = `Verifikasi Gmail: ${state.pendingEmail}`;
+      showNotice(res.data.error, 'info'); return;
+    }
+    showNotice(res.data?.error || 'Email atau kata sandi belum cocok.', 'error');
+  }, { signal });
+  dom.panelRegister?.addEventListener('submit', async event => {
+    event.preventDefault();
+    await submitRegisterStep({ dom, state, validateStep1, validateStep2, setRegisterStep, showNotice, enterDashboard, refreshChallenge, startResendCooldown });
+  }, { signal });
+  bindAuthInputSanitizers(signal);
+}
+
+function startAuthCooldown(state, btn, timerKey, sec) {
+  window.clearInterval(state[timerKey]);
+  let left = Math.max(0, Number(sec) || 60);
+  const paint = () => {
+    if (!btn) return;
+    btn.disabled = left > 0;
+    btn.textContent = left > 0 ? `Kirim ulang (${left} dtk)` : 'Kirim ulang kode';
+  };
+  paint();
+  state[timerKey] = window.setInterval(() => {
+    left -= 1;
+    paint();
+    if (left <= 0) window.clearInterval(state[timerKey]);
+  }, 1000);
 }
 
 async function mountAuthPage() {
@@ -717,26 +683,15 @@ async function mountAuthPage() {
     cleaned.searchParams.delete('logout');
     history.replaceState(history.state, '', cleaned);
   }
-  if (getCurrentUser()) {
-    const check = await serverVerifySession();
-    if (check.authenticated) { location.replace(nextUrl); return; }
-  }
+  if (getCurrentUser() && (await serverVerifySession()).authenticated) { location.replace(nextUrl); return; }
 
   const { signal } = new AbortController();
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dom = collectAuthPageDom();
   const state = {
     currentMode: params.get('mode') === 'daftar' ? 'register' : params.get('mode') === 'reset' ? 'reset' : 'login',
-    regStep: 0,
-    resetStep: 0,
-    resetEmail: '',
-    navigating: false,
-    swapTimer: 0,
-    challenge: '',
-    gmailOnly: true,
-    pendingEmail: '',
-    resendTimer: 0,
-    resetResendTimer: 0,
+    regStep: 0, resetStep: 0, resetEmail: '', navigating: false, swapTimer: 0,
+    challenge: '', gmailOnly: true, pendingEmail: '', resendTimer: 0, resetResendTimer: 0,
   };
   if (dom.googleOriginCode && location.origin && location.origin !== 'null') dom.googleOriginCode.textContent = location.origin;
 
@@ -751,28 +706,11 @@ async function mountAuthPage() {
         : 'Gunakan email aktif untuk menerima kode verifikasi 6 digit.';
     }
   };
-  const startCooldownBtn = (btn, timerKey, sec) => {
-    window.clearInterval(state[timerKey]);
-    let left = Math.max(0, Number(sec) || 60);
-    const paint = () => {
-      if (!btn) return;
-      btn.disabled = left > 0;
-      btn.textContent = left > 0 ? `Kirim ulang (${left} dtk)` : 'Kirim ulang kode';
-    };
-    paint();
-    state[timerKey] = window.setInterval(() => {
-      left -= 1;
-      paint();
-      if (left <= 0) window.clearInterval(state[timerKey]);
-    }, 1000);
-  };
+  const startCooldownBtn = (btn, timerKey, sec) => startAuthCooldown(state, btn, timerKey, sec);
   const startResendCooldown = sec => startCooldownBtn(dom.regOtpResend, 'resendTimer', sec);
-
   const showNotice = (message, tone = 'error') => {
     if (!dom.notice) return;
-    dom.notice.textContent = message;
-    dom.notice.dataset.tone = tone;
-    dom.notice.hidden = !message;
+    dom.notice.textContent = message; dom.notice.dataset.tone = tone; dom.notice.hidden = !message;
   };
   let switchTabRef = null;
   const desk = mountAuthDesk(() => ({ mode: state.currentMode, regStep: state.regStep }), mode => switchTabRef?.(mode), signal);
@@ -782,7 +720,7 @@ async function mountAuthPage() {
   const enterDashboard = () => {
     if (state.navigating) return;
     state.navigating = true;
-    showNotice('Paspor tercap · Membuka Meja Ekspedisi…', 'success');
+    showNotice('Paspor tercap · Membuka Dashboard Sapa Asia…', 'success');
     if (state.currentMode !== 'login' || state.regStep !== 3) { state.regStep = 3; desk?.sync(); }
     desk?.stamp();
     window.setTimeout(() => { location.href = nextUrl; }, motion.matches ? 40 : 560);

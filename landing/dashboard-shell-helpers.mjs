@@ -11,7 +11,7 @@ import {
   firstUnfinishedStage,
 } from './dashboard-prefs.mjs';
 
-export const JOURNEY_VIEWS = new Set(['atlas', 'calendar', 'discover', 'basics']);
+export const JOURNEY_VIEWS = new Set(['atlas', 'calendar', 'discover', 'basics', 'quest', 'expedition', 'coach']);
 
 export function collectDomRefs() {
   const byId = id => document.getElementById(id);
@@ -138,8 +138,12 @@ export function createInitialState(initialRoute, progress) {
 }
 
 export function syncSlidingThumb(container, activeEl, thumbClass, instant, reducedMotion) {
-  if (!container || !activeEl) return;
+  if (!container) return;
   let thumb = container.querySelector(`.${thumbClass}`);
+  if (!activeEl) {
+    thumb?.classList.remove('is-ready');
+    return;
+  }
   if (!thumb) {
     thumb = document.createElement('span');
     thumb.className = thumbClass;

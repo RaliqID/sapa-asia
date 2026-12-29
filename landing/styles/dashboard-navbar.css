@@ -317,6 +317,10 @@ html[data-theme="dark"] .workspace-icon--step {
     grid-template-columns: auto minmax(0, 1fr);
     padding: 0 12px;
   }
+  .dash-topbar .brand-name {
+    display: inline;
+    font-size: 20px;
+  }
   .dash-topbar .topbar-right {
     width: 100%;
     justify-content: flex-end;
@@ -523,7 +527,7 @@ html[data-theme="dark"] .search-quick-btn.is-accent { background: #ebad57; borde
   font-size: 11px;
   font-weight: 700;
 }
-.sec-note { margin: 0; font-size: 12.5px; color: var(--muted, #52675e); }
+.sec-note { margin: 0; font-size: 12.5px; color: var(--ink-muted, #596e66); }
 .sec-note.is-warn { color: #8c2d21; }
 .sec-session-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .sec-session-item {
@@ -539,7 +543,7 @@ html[data-theme="dark"] .search-quick-btn.is-accent { background: #ebad57; borde
 .sec-session-item.is-current { border-color: #2e7d5b; }
 .sec-session-meta { display: grid; gap: 2px; min-width: 0; }
 .sec-session-meta strong { font-size: 13px; color: var(--ink, #12261f); }
-.sec-session-meta small { font-size: 11.5px; color: var(--muted, #52675e); }
+.sec-session-meta small { font-size: 11.5px; color: var(--ink-muted, #596e66); }
 .sec-session-badge {
   padding: 2px 8px;
   border-radius: 999px;
@@ -577,6 +581,12 @@ html[data-theme="dark"] .search-quick-btn.is-accent { background: #ebad57; borde
   color: #7e261b;
 }
 .sec-confirm-row > div { display: flex; gap: 6px; }
+@media (max-width: 519px) {
+  .dash-topbar .brand-name {
+    display: none;
+  }
+}
+
 html[data-theme="dark"] .sec-verified-chip { background: #17382c; border-color: #366954; color: #9de2c4; }
 html[data-theme="dark"] .sec-session-item { background: #142821; border-color: #2d4d40; }
 html[data-theme="dark"] .sec-session-item.is-current { border-color: #ebad57; }
@@ -585,6 +595,7 @@ html[data-theme="dark"] .sec-revoke-btn { border-color: #9e4b3f; color: #f6b2a8;
 html[data-theme="dark"] .sec-revoke-btn:hover { background: #3b1d19; }
 html[data-theme="dark"] .sec-confirm-row { background: #361a16; border-color: #8c3d32; color: #f8cfc8; }
 html[data-theme="dark"] .sec-note.is-warn { color: #f6b2a8; }
+html[data-theme="dark"] .profile-drawer .pref-input::placeholder { color: #98b2a6; opacity: 1; }
 
 /* Profile Drawer: Explorer Identity Strip */
 .passport-identity-strip {
