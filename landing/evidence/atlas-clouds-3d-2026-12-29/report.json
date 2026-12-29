@@ -1,0 +1,41 @@
+{
+  "base": "http://127.0.0.1:63061",
+  "tested": "2026-12-29T08:18:53.343Z",
+  "checks": [
+    "Atlas 3D siap dalam 34 ms pada 1440x900",
+    "State awal: sky=pagi, mode=3d",
+    "1024x768 overflow horizontal: 0px",
+    "375x812 mode=2d, overflow horizontal: 0px",
+    "0 console error, 0 page error, 0 failed request, 0 external request"
+  ],
+  "screenshots": [
+    {
+      "name": "clouds-pagi-1440.png",
+      "ms": 6527
+    },
+    {
+      "name": "clouds-pagi-orbit-1440.png",
+      "ms": 7765
+    },
+    {
+      "name": "clouds-malam-1440.png",
+      "ms": 5976
+    },
+    {
+      "name": "clouds-malam-orbit-1440.png",
+      "ms": 6960
+    },
+    {
+      "name": "clouds-pagi-1024.png",
+      "ms": 6339
+    },
+    {
+      "name": "clouds-375.png",
+      "ms": 71
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "externalRequests": []
+}

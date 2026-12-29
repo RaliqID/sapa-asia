@@ -214,7 +214,7 @@ function mountActiveViewContent({ viewName, options, shouldAnimate, state, atlas
     sub.languageRoom.stopAmbient3D();
     sub.expeditionArchive.stop3D();
     world3D?.setAudioPaused?.(true);
-    sub.minigameController?.render();
+    sub.stage04Controller?.enter();
     return;
   }
   sub.stopDeskLoop();
@@ -272,7 +272,7 @@ export function createViewController({ dom, state, progress, motion, atlas, writ
     }
     if (prevView === 'discover' && viewName !== 'discover') sub.starter.close();
     if (prevView === 'basics' && viewName !== 'basics') sub.basics.close();
-    if (prevView === 'minigame' && viewName !== 'minigame') sub.minigameController?.destroy3D?.();
+    if (prevView === 'minigame' && viewName !== 'minigame') sub.stage04Controller?.leave?.();
     syncNavHighlight(viewName, dom.workspaceName);
     applyDeskRouteOptions(state, progress, options);
 

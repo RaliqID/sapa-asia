@@ -1,101 +1,302 @@
 import {
   BoxGeometry, CapsuleGeometry, CircleGeometry, Color, ConeGeometry,
-  CylinderGeometry, DataTexture, DoubleSide, Group, LinearFilter, MathUtils, Matrix4, Mesh,
-  MeshBasicMaterial, MeshStandardMaterial, Quaternion, SphereGeometry, Sprite, SpriteMaterial,
-  SRGBColorSpace, Vector3,
+  CylinderGeometry, Data3DTexture, DoubleSide, Group, IcosahedronGeometry,
+  InstancedBufferAttribute, InstancedMesh, LinearFilter, MathUtils, Matrix4, Mesh,
+  MeshBasicMaterial, MeshStandardMaterial, Quaternion, RGBAFormat, RepeatWrapping,
+  ShaderMaterial, SphereGeometry, UnsignedByteType, Vector3,
 } from './vendor/three.module.js';
 import { createFreeRoamFlight, createPlaneSmokeSystem, createPlaneWingtipTrails } from './world-plane-flight.mjs';
 
 const cloudForms = [
-  [[0.18, 0.37, 0.15, 0.20], [0.29, 0.48, 0.19, 0.30], [0.44, 0.56, 0.18, 0.36],
-    [0.57, 0.49, 0.18, 0.28], [0.70, 0.51, 0.15, 0.29], [0.81, 0.37, 0.16, 0.21]],
-  [[0.18, 0.50, 0.13, 0.29], [0.32, 0.39, 0.20, 0.24], [0.45, 0.54, 0.17, 0.34],
-    [0.58, 0.62, 0.17, 0.33], [0.73, 0.48, 0.17, 0.28], [0.83, 0.37, 0.14, 0.21]],
-  [[0.16, 0.42, 0.15, 0.22], [0.31, 0.53, 0.18, 0.31], [0.48, 0.60, 0.20, 0.35],
-    [0.64, 0.52, 0.17, 0.30], [0.78, 0.44, 0.16, 0.23]],
-  [[0.15, 0.35, 0.16, 0.14], [0.32, 0.43, 0.20, 0.21], [0.47, 0.49, 0.19, 0.29],
-    [0.66, 0.46, 0.20, 0.21], [0.83, 0.35, 0.14, 0.14]],
+  [[0.50, 0.30, 0.40, 0.16, 0.8], [0.25, 0.34, 0.13, 0.16, 0.85], [0.37, 0.46, 0.16, 0.22, 1],
+    [0.52, 0.55, 0.17, 0.27, 1], [0.67, 0.46, 0.15, 0.20, 0.95], [0.79, 0.34, 0.12, 0.14, 0.85]],
+  [[0.50, 0.32, 0.45, 0.14, 0.85], [0.20, 0.34, 0.13, 0.14, 0.8], [0.35, 0.42, 0.16, 0.18, 0.95],
+    [0.53, 0.50, 0.18, 0.24, 1], [0.71, 0.40, 0.15, 0.17, 0.9], [0.85, 0.32, 0.10, 0.11, 0.75]],
+  [[0.50, 0.30, 0.42, 0.15, 0.8], [0.29, 0.44, 0.17, 0.25, 1], [0.36, 0.55, 0.12, 0.18, 0.9],
+    [0.55, 0.37, 0.15, 0.17, 0.85], [0.69, 0.48, 0.16, 0.25, 1], [0.79, 0.36, 0.11, 0.14, 0.8]],
+  [[0.47, 0.28, 0.37, 0.13, 0.8], [0.37, 0.43, 0.18, 0.24, 1], [0.42, 0.60, 0.15, 0.24, 1],
+    [0.48, 0.72, 0.09, 0.13, 0.9], [0.59, 0.45, 0.15, 0.20, 0.95], [0.72, 0.33, 0.13, 0.13, 0.8]],
+  [[0.22, 0.34, 0.12, 0.14, 0.9], [0.38, 0.42, 0.15, 0.19, 1], [0.54, 0.34, 0.12, 0.13, 0.85],
+    [0.67, 0.44, 0.14, 0.18, 0.95], [0.81, 0.33, 0.09, 0.10, 0.8], [0.52, 0.27, 0.34, 0.10, 0.65]],
+  [[0.50, 0.34, 0.46, 0.12, 0.95], [0.30, 0.42, 0.18, 0.15, 0.9], [0.47, 0.47, 0.20, 0.19, 1],
+    [0.68, 0.42, 0.17, 0.14, 0.9], [0.83, 0.34, 0.09, 0.09, 0.75]],
 ];
 
-const positions = [
-  [-21, -5.2, -14, 19, 5.4, 0.70], [-4, -4.8, -16, 18, 5.0, 0.66], [14, -4.6, -14, 19, 4.9, 0.72],
-  [-17, -3.7, -6, 16, 5.0, 0.82], [-2, -3.4, -7, 17, 4.8, 0.78], [13, -3.3, -5, 16, 5.1, 0.76],
-  [-14, -2.9, 1, 15, 4.6, 0.84], [-3, -2.7, 2, 16, 4.7, 0.82], [9, -2.8, 1, 15, 4.5, 0.80],
-  [18, -3.1, 4, 13, 4.4, 0.76], [-11, -3.3, 6, 16, 4.8, 0.86], [0, -3.6, 7, 18, 4.9, 0.84],
-  [11, -4.1, 8, 16, 4.8, 0.82], [-17, -4.9, 11, 17, 5.4, 0.78], [-6, -5.4, 12, 16, 4.7, 0.76],
-  [5, -5.1, 13, 17, 4.9, 0.78], [15, -5.5, 13, 16, 5.0, 0.74], [-12, -6.4, 16, 15, 4.6, 0.68],
-  [2, -6.5, 17, 16, 4.6, 0.66], [-22, -4.0, 4, 15, 4.8, 0.74],
+const cloudPositions = [
+  [-23.5, -5.4, -15.5, 28, 6.2, 0.62, 0.03, 0, 5, 0.20],
+  [-3.5, -5.0, -17.0, 25, 5.6, 0.56, -0.04, 1, 1, 0.33],
+  [16.5, -4.8, -15.0, 26, 5.9, 0.62, 0.02, 0, 0, 0.16],
+  [27.0, -4.5, -10.0, 17, 4.2, 0.58, -0.07, 1, 2, 0.40],
+  [-20.5, -4.0, -8.5, 21, 5.2, 0.74, -0.03, 0, 2, 0.26],
+  [-8.0, -3.6, -6.5, 18, 4.6, 0.68, 0.06, 1, 4, 0.36],
+  [8.5, -3.5, -8.0, 22, 5.3, 0.72, -0.02, 0, 0, 0.24],
+  [22.5, -3.9, -3.5, 18, 4.5, 0.66, 0.05, 1, 3, 0.38],
+  [-25.0, -3.4, 1.5, 19, 4.8, 0.70, 0.02, 1, 5, 0.30],
+  [-15.0, -3.0, 2.5, 17, 4.5, 0.80, -0.05, 0, 0, 0.24],
+  [-1.5, -2.9, 3.5, 20, 5.0, 0.72, 0.03, 1, 1, 0.42],
+  [11.5, -2.9, 1.0, 17, 4.3, 0.78, -0.02, 0, 2, 0.30],
+  [21.0, -3.3, 5.5, 15, 4.0, 0.70, 0.06, 1, 4, 0.48],
+  [-9.5, -4.2, 5.5, 10, 3.2, 0.52, 0.08, 0, 4, 0.54],
+  [4.0, -4.5, 10.5, 11, 3.3, 0.54, -0.07, 1, 1, 0.44],
+  [-19.0, -3.7, 8.0, 21, 5.2, 0.80, 0.04, 0, 3, 0.22],
+  [-6.0, -3.8, 8.5, 18, 4.6, 0.82, -0.03, 1, 5, 0.34],
+  [7.0, -4.0, 9.5, 21, 5.0, 0.78, 0.02, 0, 0, 0.28],
+  [17.5, -4.3, 8.0, 17, 4.5, 0.74, -0.05, 1, 2, 0.44],
+  [-22.5, -5.0, 12.5, 19, 5.0, 0.72, 0.03, 1, 1, 0.20],
+  [-10.5, -5.4, 13.5, 17, 4.5, 0.70, -0.04, 0, 4, 0.36],
+  [2.0, -5.3, 14.5, 22, 5.2, 0.74, 0.02, 1, 0, 0.26],
+  [13.5, -5.5, 13.0, 18, 4.6, 0.70, 0.05, 0, 3, 0.32],
+  [-1.0, -6.4, 17.0, 19, 4.9, 0.62, -0.03, 1, 2, 0.28],
 ];
 
-function hash(x, y, seed) {
-  let n = Math.imul(x + seed * 131, 374761393) + Math.imul(y + seed * 79, 668265263);
+function hash3(x, y, z, seed) {
+  let n = Math.imul(x + seed * 131, 374761393) + Math.imul(y + seed * 79, 668265263)
+    + Math.imul(z + seed * 197, 1440662683);
   n = Math.imul(n ^ (n >>> 13), 1274126177);
   return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
 }
 
-function noise(x, y, seed) {
-  const ix = Math.floor(x), iy = Math.floor(y);
-  const fx = MathUtils.smoothstep(x - ix, 0, 1), fy = MathUtils.smoothstep(y - iy, 0, 1);
-  return MathUtils.lerp(
-    MathUtils.lerp(hash(ix, iy, seed), hash(ix + 1, iy, seed), fx),
-    MathUtils.lerp(hash(ix, iy + 1, seed), hash(ix + 1, iy + 1, seed), fx),
-    fy,
-  );
+function periodicNoise3(x, y, z, period, seed) {
+  const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+  const fx = MathUtils.smoothstep(x - ix, 0, 1);
+  const fy = MathUtils.smoothstep(y - iy, 0, 1);
+  const fz = MathUtils.smoothstep(z - iz, 0, 1);
+  const wrap = value => ((value % period) + period) % period;
+  const sample = (dx, dy, dz) => hash3(wrap(ix + dx), wrap(iy + dy), wrap(iz + dz), seed);
+  const x00 = MathUtils.lerp(sample(0, 0, 0), sample(1, 0, 0), fx);
+  const x10 = MathUtils.lerp(sample(0, 1, 0), sample(1, 1, 0), fx);
+  const x01 = MathUtils.lerp(sample(0, 0, 1), sample(1, 0, 1), fx);
+  const x11 = MathUtils.lerp(sample(0, 1, 1), sample(1, 1, 1), fx);
+  return MathUtils.lerp(MathUtils.lerp(x00, x10, fy), MathUtils.lerp(x01, x11, fy), fz);
 }
 
-function cloudDensity(x, y, form) {
-  let field = -1;
-  for (const [cx, cy, rx, ry] of form) {
-    field = Math.max(field, 1 - Math.hypot((x - cx) / rx, (y - cy) / ry));
+function periodicFbm3(u, v, w, baseFrequency, seed) {
+  let sum = 0, amplitude = 0.5, frequency = baseFrequency, total = 0;
+  for (let octave = 0; octave < 3; octave++) {
+    sum += periodicNoise3(u * frequency, v * frequency, w * frequency, frequency, seed + octave * 17) * amplitude;
+    total += amplitude;
+    amplitude *= 0.5;
+    frequency *= 2;
   }
-  return field;
+  return sum / total;
 }
 
-function makeCloudTexture(form, seed) {
-  const width = 256, height = 128;
-  const bytes = new Uint8Array(width * height * 4);
-  for (let row = 0; row < height; row++) {
-    for (let column = 0; column < width; column++) {
-      const x = column / (width - 1), y = row / (height - 1);
-      const low = noise(x * 12.5, y * 5.5, seed) - 0.5;
-      const high = noise(x * 32, y * 16, seed + 2) - 0.5;
-      const density = cloudDensity(x + low * 0.021, y + high * 0.07, form) + low * 0.25 + high * 0.12;
-      const frame = MathUtils.smoothstep(Math.min(x, 1 - x, y, 1 - y), 0.015, 0.10);
-      const alpha = MathUtils.smoothstep(density, -0.10, 0.40) * frame;
-      const light = MathUtils.clamp(0.14 + y * 1.08 - x * 0.12 + low * 0.28 + high * 0.19 + density * 0.31, 0, 1);
-      const offset = (row * width + column) * 4;
-      bytes[offset] = MathUtils.lerp(153, 255, light);
-      bytes[offset + 1] = MathUtils.lerp(173, 254, light);
-      bytes[offset + 2] = MathUtils.lerp(178, 251, light);
-      bytes[offset + 3] = alpha * 255;
+function periodicTurbulence3(u, v, w, baseFrequency, seed) {
+  let sum = 0, amplitude = 0.5, frequency = baseFrequency, total = 0;
+  for (let octave = 0; octave < 3; octave++) {
+    const value = periodicNoise3(u * frequency, v * frequency, w * frequency, frequency, seed + octave * 23);
+    sum += (1 - Math.abs(2 * value - 1)) * amplitude;
+    total += amplitude;
+    amplitude *= 0.5;
+    frequency *= 2;
+  }
+  return sum / total;
+}
+
+function makeCloudNoiseTexture() {
+  const size = 40;
+  const data = new Uint8Array(size * size * size * 4);
+  let offset = 0;
+  for (let z = 0; z < size; z++) {
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const u = x / size, v = y / size, w = z / size;
+        data[offset++] = Math.round(periodicFbm3(u, v, w, 3, 7) * 255);
+        data[offset++] = Math.round(periodicFbm3(u, v, w, 6, 29) * 255);
+        data[offset++] = Math.round(periodicTurbulence3(u, v, w, 4, 53) * 255);
+        data[offset++] = Math.round(periodicNoise3(u * 14, v * 14, w * 14, 14, 71) * 255);
+      }
     }
   }
-  const texture = new DataTexture(bytes, width, height);
-  texture.colorSpace = SRGBColorSpace;
-  texture.minFilter = texture.magFilter = LinearFilter;
+  const texture = new Data3DTexture(data, size, size, size);
+  texture.format = RGBAFormat;
+  texture.type = UnsignedByteType;
+  texture.minFilter = LinearFilter;
+  texture.magFilter = LinearFilter;
+  texture.wrapS = RepeatWrapping;
+  texture.wrapT = RepeatWrapping;
+  texture.wrapR = RepeatWrapping;
+  texture.unpackAlignment = 1;
   texture.needsUpdate = true;
   return texture;
+}
+
+const cloudVertexShader = `
+attribute float aOpacity;
+attribute float aPhase;
+varying vec3 vWorld;
+varying vec3 vNormalW;
+varying vec3 vLocal;
+varying float vOpacity;
+varying float vPhase;
+
+void main() {
+  vec4 worldPos = modelMatrix * instanceMatrix * vec4(position, 1.0);
+  vec3 axisX = instanceMatrix[0].xyz;
+  vec3 axisY = instanceMatrix[1].xyz;
+  vec3 axisZ = instanceMatrix[2].xyz;
+  vec3 puffScale = vec3(length(axisX), length(axisY), length(axisZ));
+  mat3 puffRot = mat3(axisX / puffScale.x, axisY / puffScale.y, axisZ / puffScale.z);
+  vec3 invScale = 1.0 / puffScale;
+  vec3 normalLocal = normalize(position * invScale * invScale);
+  vNormalW = normalize(mat3(modelMatrix) * (puffRot * normalLocal));
+  vWorld = worldPos.xyz;
+  vLocal = position;
+  vOpacity = aOpacity;
+  vPhase = aPhase;
+  gl_Position = projectionMatrix * viewMatrix * worldPos;
+}
+`;
+
+const cloudFragmentShader = `
+uniform vec3 uTint;
+uniform vec3 uSunDir;
+uniform sampler3D uNoise;
+uniform float uOpacity;
+uniform float uMood;
+varying vec3 vWorld;
+varying vec3 vNormalW;
+varying vec3 vLocal;
+varying float vOpacity;
+varying float vPhase;
+
+void main() {
+  vec3 normal = normalize(vNormalW);
+  vec3 viewDir = normalize(cameraPosition - vWorld);
+  float facing = clamp(dot(normal, viewDir), 0.0, 1.0);
+  float rho = sqrt(max(1.0 - facing * facing, 0.0));
+  vec3 offset = vec3(vPhase * 3.1, vPhase * 1.7, vPhase * 4.3);
+  vec3 coarse = texture(uNoise, vWorld * 0.11 + offset).rgb;
+  vec4 fine = texture(uNoise, vWorld * 0.33 + offset);
+  vec4 wispSample = texture(uNoise, vWorld * 0.95 + offset);
+  float wisp = wispSample.r * 0.55 + wispSample.b * 0.45;
+  float billow = coarse.r * 0.34 + coarse.g * 0.26 + coarse.b * 0.40;
+  billow = clamp(billow + (fine.r - 0.5) * 0.12 + (wisp - 0.5) * 0.08, 0.0, 1.0);
+  float erosion = rho + (1.0 - billow) * 0.40 + (0.5 - fine.r) * 0.24 + (0.5 - wisp) * 0.14;
+  if (erosion > 0.92) discard;
+  float sun = clamp(dot(normal, uSunDir) * 0.5 + 0.5, 0.0, 1.0);
+  float top = clamp(vLocal.y * 0.5 + 0.5, 0.0, 1.0);
+  float sky = top * 0.40 + 0.20;
+  float direct = pow(sun, 1.6) * 0.34;
+  float detail = coarse.b * 0.45 + fine.g * 0.33 + wisp * 0.22;
+  float light = clamp(sky + direct + (billow - 0.5) * 0.72 + (detail - 0.5) * 0.40, 0.0, 1.0);
+  float crease = smoothstep(0.74, 0.30, coarse.b + (1.0 - top) * 0.22);
+  light *= 1.0 - crease * 0.26;
+  vec3 shadowColor = uTint * vec3(0.48, 0.58, 0.78);
+  vec3 midColor = uTint * vec3(0.84, 0.89, 0.96);
+  vec3 litColor = uTint * 1.07;
+  vec3 color = mix(shadowColor, midColor, smoothstep(0.06, 0.52, light));
+  color = mix(color, litColor, smoothstep(0.52, 0.92, light));
+  float rim = pow(1.0 - facing, 2.4) * smoothstep(0.35, 0.85, sun);
+  color += uTint * rim * (0.10 + (fine.r - 0.5) * 0.06);
+  color *= 0.80 + 0.20 * vOpacity;
+  color *= 0.20 + 0.80 * pow(clamp(uMood, 0.0, 1.0), 1.5);
+  gl_FragColor = vec4(color, 1.0);
+  #include <colorspace_fragment>
+}
+`;
+
+function buildCloudPuffs(definition, form, seed) {
+  const [, , , width, height, , rotation, flip] = definition;
+  const mirror = flip ? -1 : 1;
+  const puffs = [];
+  const addPuff = (x, y, z, radius, flatten, weight, index) => {
+    const aspect = 0.84 + hash3(index, seed, 59) * 0.16;
+    puffs.push({
+      x: x * mirror, y, z,
+      rx: radius,
+      ry: radius * aspect * flatten,
+      rz: radius * (0.86 + hash3(index, seed, 47) * 0.12),
+      weight,
+      phase: hash3(index, seed, 43),
+      yaw: (hash3(index, seed, 53) - 0.5) * 1.2,
+    });
+  };
+  for (let lobe = 0; lobe < form.length; lobe++) {
+    const [cx, cy, rx, ry, weight] = form[lobe];
+    const jitterX = (hash3(lobe, seed, 23) - 0.5) * 0.05 * width;
+    const jitterY = (hash3(lobe, seed, 31) - 0.5) * 0.08 * height;
+    const spread = (hash3(lobe, seed, 11) - 0.5) * 0.34 * width;
+    const radius = rx * width * 0.68 * (0.94 + hash3(lobe, seed, 19) * 0.12);
+    addPuff(
+      (cx - 0.5) * width + jitterX,
+      (cy - 0.44) * height * 1.7 + jitterY,
+      spread,
+      radius,
+      0.86 + ry * 0.4,
+      weight * 0.98,
+      lobe,
+    );
+  }
+  addPuff(
+    (hash3(0, seed, 61) - 0.5) * 0.3 * width,
+    -0.16 * height * 1.7,
+    0.06 * width,
+    0.26 * width * 0.68,
+    0.92,
+    0.74,
+    8,
+  );
+  addPuff(
+    (hash3(1, seed, 71) - 0.5) * 0.3 * width,
+    -0.13 * height * 1.7,
+    -0.06 * width,
+    0.23 * width * 0.68,
+    0.94,
+    0.68,
+    9,
+  );
+  return { puffs, yaw: rotation * 5 + (hash3(seed, 3, 7) - 0.5) * 0.6 };
 }
 
 export function createCloudBank(centerX, centerZ) {
   const group = new Group();
   group.name = 'Clouds beneath Asia';
   const tint = new Color('#fffef9');
-  const textures = cloudForms.map((form, index) => makeCloudTexture(form, index + 4));
-  const clouds = positions.map(([x, y, z, width, height, opacity], index) => {
-    const material = new SpriteMaterial({
-      map: textures[index % textures.length],
-      color: tint,
-      opacity,
-      transparent: true,
-      depthWrite: false,
+  const shared = {
+    tint: { value: tint },
+    sunDir: { value: new Vector3(18, 34, 18).normalize() },
+    noise: { value: makeCloudNoiseTexture() },
+    mood: { value: 1 },
+  };
+  const matrix = new Matrix4(), rotation = new Quaternion(), axis = new Vector3(0, 1, 0);
+  const localPos = new Vector3(), localScale = new Vector3();
+  const clouds = cloudPositions.map((definition, index) => {
+    const [x, y, z, , , opacity, , , formIndex, drift] = definition;
+    const { puffs, yaw } = buildCloudPuffs(definition, cloudForms[formIndex % cloudForms.length], index);
+    const geometry = new IcosahedronGeometry(1, 3);
+    const opacityValues = new Float32Array(puffs.length);
+    const phaseValues = new Float32Array(puffs.length);
+    const material = new ShaderMaterial({
+      vertexShader: cloudVertexShader,
+      fragmentShader: cloudFragmentShader,
+      uniforms: {
+        uTint: shared.tint,
+        uSunDir: shared.sunDir,
+        uNoise: shared.noise,
+        uMood: shared.mood,
+        uOpacity: { value: opacity },
+      },
+      transparent: false,
+      depthWrite: true,
       toneMapped: false,
     });
-    const sprite = new Sprite(material);
-    sprite.position.set(centerX + x, y, centerZ + z);
-    sprite.scale.set(width, height, 1);
-    group.add(sprite);
-    return { sprite, initialX: sprite.position.x, y, z, opacity, drift: (index % 4 + 1) * 0.26 };
+    const mesh = new InstancedMesh(geometry, material, puffs.length);
+    puffs.forEach((puff, puffIndex) => {
+      rotation.setFromAxisAngle(axis, puff.yaw);
+      matrix.compose(localPos.set(puff.x, puff.y, puff.z), rotation, localScale.set(puff.rx, puff.ry, puff.rz));
+      mesh.setMatrixAt(puffIndex, matrix);
+      opacityValues[puffIndex] = puff.weight;
+      phaseValues[puffIndex] = puff.phase;
+    });
+    geometry.setAttribute('aOpacity', new InstancedBufferAttribute(opacityValues, 1));
+    geometry.setAttribute('aPhase', new InstancedBufferAttribute(phaseValues, 1));
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.position.set(centerX + x, y, centerZ + z);
+    mesh.rotation.y = yaw;
+    mesh.frustumCulled = false;
+    group.add(mesh);
+    return { mesh, material, geometry, initialX: centerX + x, y, z, opacity, drift };
   });
 
   let opacityScale = 1;
@@ -105,11 +306,11 @@ export function createCloudBank(centerX, centerZ) {
     lastProgress = progress;
     const dim = 1 - MathUtils.smoothstep(progress, 0.76, 1) * 0.26;
     const panorama = 1 - MathUtils.smoothstep(progress, 0.08, 0.35);
-    for (const { sprite, initialX, y, z, opacity, drift } of clouds) {
+    for (const { mesh, material, initialX, y, z, opacity, drift } of clouds) {
       const foreground = MathUtils.smoothstep(z, 0, 17);
-      sprite.position.x = initialX + progress * drift;
-      sprite.position.y = y - panorama * (0.42 + foreground * 0.9);
-      sprite.material.opacity = opacity * dim * (1 - panorama * (0.12 + foreground * 0.16)) * opacityScale;
+      mesh.position.x = initialX + progress * drift;
+      mesh.position.y = y - panorama * (0.42 + foreground * 0.9);
+      material.uniforms.uOpacity.value = opacity * dim * (1 - panorama * (0.12 + foreground * 0.16)) * opacityScale;
     }
   }
 
@@ -118,14 +319,20 @@ export function createCloudBank(centerX, centerZ) {
     setProgress(progress) {
       applyClouds(progress);
     },
-    setTint(colorHex, nextOpacityScale = 1) {
+    setTint(colorHex, nextOpacityScale = 1, sunDirection = null) {
       tint.set(colorHex);
+      if (sunDirection) shared.sunDir.value.copy(sunDirection).normalize();
       opacityScale = nextOpacityScale;
+      shared.mood.value = nextOpacityScale;
       applyClouds(lastProgress);
     },
     dispose() {
-      for (const { sprite } of clouds) sprite.material.dispose();
-      for (const texture of textures) texture.dispose();
+      for (const { mesh, material, geometry } of clouds) {
+        group.remove(mesh);
+        material.dispose();
+        geometry.dispose();
+      }
+      shared.noise.value.dispose();
     },
   };
 }

@@ -88,6 +88,9 @@ export function collectDomRefs() {
     atlasInspector: byId('atlas-inspector'),
     ruangBahasaRoot: byId('ruang-bahasa-root'),
     mejaEkspedisiRoot: byId('meja-ekspedisi-root'),
+    minigameModeBar: byId('mg-mode-bar'),
+    minigameGlobeHost: byId('gs-root'),
+    minigamePulauHost: byId('mg-pulau-host'),
     topbarNaraGuide: byId('topbar-nara-guide'),
   };
 }

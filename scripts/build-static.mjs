@@ -98,6 +98,7 @@ const landingFiles = [
 
 const landingDirs = [
   'styles',
+  'globeskip',
   'media',
   'minigames',
   'profile',

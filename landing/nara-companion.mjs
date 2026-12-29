@@ -139,7 +139,7 @@ export function getNextExpeditionAction({
     return {
       pose: 'peak',
       kicker: 'Tahap 04 · Pulau Festival 3D',
-      title: 'Jelajahi kepulauan 3D & 5 mini-game',
+      title: 'Jelajahi kepulauan 3D & 7 mini-game',
       cta: 'Masuk Pulau 3D',
       view: 'minigame',
       countryId: null,

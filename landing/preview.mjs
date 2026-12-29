@@ -50,6 +50,16 @@ const countryPhotoPath = /^\/landing\/(media\/countries\/[A-Z]{3}\.webp)$/;
 const audioClipPath = /^\/landing\/(media\/audio\/(?:phrases|dialogue)\/[a-f0-9]{12}\.mp3)$/;
 const audioManifestPath = '/landing/media/audio/manifest.json';
 const minigameAssetPath = /^\/landing\/(media\/minigame\/(?:[a-z0-9-]+\/)*(?:Textures\/)?[a-zA-Z0-9_-]+\.(glb|png|webp|mp3|json))$/;
+const globeskipAssetPath = /^\/landing\/(globeskip\/[a-zA-Z0-9_./-]+\.(?:mjs|css|json|woff2|mp3|png|svg))$/;
+const globeskipMimeTypes = {
+  mjs: 'text/javascript; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  json: 'application/json; charset=utf-8',
+  woff2: 'font/woff2',
+  mp3: 'audio/mpeg',
+  png: 'image/png',
+  svg: 'image/svg+xml',
+};
 const routes = new Map([
   ['/landing/', ['world.html', 'text/html; charset=utf-8']],
   ['/landing/world.html', ['world.html', 'text/html; charset=utf-8']],
@@ -355,6 +365,10 @@ async function serveStaticPreviewRoute(pathname, request, response) {
           ? 'audio/mpeg'
           : (mgAsset[2] === 'json' ? 'application/json; charset=utf-8' : 'model/gltf-binary'))))
     : '';
+  const gsFile = globeskipAssetPath.exec(pathname)?.[1] ?? '';
+  const gsAsset = gsFile && !gsFile.includes('..') && !gsFile.includes('//')
+    ? [gsFile, globeskipMimeTypes[gsFile.slice(gsFile.lastIndexOf('.') + 1)]]
+    : null;
   const route = photo
     ? [photo, 'image/webp']
     : countryPhoto
@@ -363,7 +377,7 @@ async function serveStaticPreviewRoute(pathname, request, response) {
         ? [audioClip, 'audio/mpeg']
         : pathname === audioManifestPath
           ? ['media/audio/manifest.json', 'application/json; charset=utf-8']
-          : (mgAsset ? [mgAsset[1], mgMime] : routes.get(pathname));
+          : (mgAsset ? [mgAsset[1], mgMime] : (gsAsset ?? routes.get(pathname)));
   if (!route) { response.writeHead(404).end(); return; }
   const [file, contentType] = route;
   const isStrictAtlas = pathname === '/assets/geo/asia-admin0.geojson';

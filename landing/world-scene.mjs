@@ -722,7 +722,7 @@ function buildSkyMoodPalettes(bCenterX, bCenterZ) {
       sunColor: new Color('#b7d7ff'), sunIntensity: 1.12, sunPos: new Vector3(bCenterX + 16, 29, bCenterZ - 14),
       hemiSky: new Color('#6a8fb3'), hemiGround: new Color('#13242b'), hemiIntensity: 0.74,
       fillColor: new Color('#7ca5c7'), fillIntensity: 0.38, fogColor: new Color('#112529'),
-      cloudTint: new Color('#4f6d7a'), cloudOpacity: 0.64, borderColor: new Color('#b9ded0'), borderScale: 0.74, exposure: 0.88,
+      cloudTint: new Color('#63879b'), cloudOpacity: 0.52, borderColor: new Color('#b9ded0'), borderScale: 0.74, exposure: 0.88,
     },
   };
 }
@@ -745,7 +745,8 @@ function applySkyMoodBlend(objs, state, moods, scratch, p) {
   fillLight.intensity = MathUtils.lerp(day.fillIntensity, night.fillIntensity, eased);
   scene.fog.color.copy(scratch.a.copy(day.fogColor).lerp(night.fogColor, eased)).lerp(dusk.fogColor, duskWeight * 0.75);
   scratch.cloud.copy(scratch.a.copy(day.cloudTint).lerp(night.cloudTint, eased)).lerp(dusk.cloudTint, duskWeight * 0.75);
-  cloudBank.setTint(scratch.cloud, MathUtils.lerp(day.cloudOpacity, night.cloudOpacity, eased));
+  scratch.sunDir.set(sunlight.position.x - objs.bCenterX, sunlight.position.y, sunlight.position.z - objs.bCenterZ);
+  cloudBank.setTint(scratch.cloud, MathUtils.lerp(day.cloudOpacity, night.cloudOpacity, eased), scratch.sunDir);
   allBordersMaterial.color.copy(day.borderColor).lerp(night.borderColor, eased);
   state.borderOpacityScale = MathUtils.lerp(day.borderScale, night.borderScale, eased);
   renderer.toneMappingExposure = MathUtils.lerp(day.exposure, night.exposure, eased);
@@ -755,7 +756,7 @@ function applySkyMoodBlend(objs, state, moods, scratch, p) {
 
 function createWorldSkyController({ objs, state, reducedMotion, render, startPlaneLoop }) {
   const moods = buildSkyMoodPalettes(objs.bCenterX, objs.bCenterZ);
-  const scratch = { cloud: new Color('#fffef9'), a: new Color(), b: new Color() };
+  const scratch = { cloud: new Color('#fffef9'), a: new Color(), b: new Color(), sunDir: new Vector3() };
   let targetSkyProgress = 0, skyProgress = 0, skySettling = false;
   return {
     isSettling: () => skySettling,

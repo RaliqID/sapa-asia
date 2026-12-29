@@ -1,28 +1,17 @@
-#app-shell[data-view="minigame"] {
-  grid-template-rows: 1fr;
-  height: 100dvh;
-  overflow: hidden;
-}
-
-#app-shell[data-view="minigame"] .dash-topbar,
-#app-shell[data-view="minigame"] .mobile-stage-dock {
-  display: none;
-}
-
 #app-shell[data-view="minigame"] .dash-main {
-  height: 100%;
-  min-height: 0;
-  padding: 0;
-  overflow: hidden;
+  background: var(--bg);
 }
 
 .dash-view--minigame {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
+  min-width: 0;
+  min-height: calc(100svh - var(--topbar-h, 58px));
   padding: 0;
+  background: var(--bg);
+  color: var(--ink);
 }
 
 .mg-stage {
@@ -4593,7 +4582,7 @@ html[data-theme="dark"] .mg-trophy-xp {
 }
 
 @media (max-width: 900px) {
-  .dash-view--minigame {
+  #app-shell[data-view="minigame"][data-mg-mode="pulau"] .dash-view--minigame {
     height: 100%;
     min-height: 0;
   }
@@ -5131,4 +5120,183 @@ html[data-theme="dark"] .mg-trophy-xp {
   .mg-cloud-curtain.is-opening .mg-cloud-backdrop { opacity: 0; }
   .mg-cloud-center,
   .mg-cloud-nara { transition: opacity 120ms ease; }
+}
+
+/* ================================================================
+   STAGE 04 MODE SWITCHER (GLOBE / PULAU FESTIVAL 3D)
+   ================================================================ */
+.dash-view--minigame {
+  --mg-tab-bg: #ffffff;
+  --mg-tab-ink: #12261f;
+  --mg-tab-border: #c4d1cb;
+  --mg-tab-active-bg: #143027;
+  --mg-tab-active-ink: #ffffff;
+  --mg-tab-active-border: #143027;
+}
+
+html[data-theme="dark"] .dash-view--minigame {
+  --mg-tab-bg: #142821;
+  --mg-tab-ink: #eef4f0;
+  --mg-tab-border: #365749;
+  --mg-tab-active-bg: #eab354;
+  --mg-tab-active-ink: #12261f;
+  --mg-tab-active-border: #eab354;
+}
+
+.mg04-mode-bar {
+  position: relative;
+  z-index: 30;
+  flex-shrink: 0;
+  width: 100%;
+  padding: 12px 0 0;
+}
+
+.mg04-mode-bar-inner {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mg04-mode-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mg04-mode-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--mg-tab-border);
+  border-radius: 10px;
+  background: var(--mg-tab-bg);
+  color: var(--mg-tab-ink);
+  font-family: var(--sans, "DM Sans", sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.mg04-mode-tab:hover {
+  background: var(--surface-raised, #f4f8f6);
+  border-color: var(--line-strong, #c4d1cb);
+}
+
+.mg04-mode-tab.is-active {
+  background: var(--mg-tab-active-bg);
+  border-color: var(--mg-tab-active-border);
+  color: var(--mg-tab-active-ink);
+}
+
+.mg04-mode-tab:focus-visible {
+  outline: 2px solid var(--brass, #eab354);
+  outline-offset: 2px;
+}
+
+.mg04-mode-caption {
+  font-family: var(--sans, "DM Sans", sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted, #596e66);
+  white-space: nowrap;
+}
+
+.mg04-mode-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.mg04-mode-panel--globe {
+  flex: 1;
+}
+
+.mg04-mode-panel--pulau {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+@media (min-width: 640px) {
+  .mg04-mode-bar-inner {
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .mg04-mode-caption {
+    display: none;
+  }
+}
+
+#app-shell[data-view="minigame"][data-mg-mode="pulau"] {
+  grid-template-rows: 1fr;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#app-shell[data-view="minigame"][data-mg-mode="pulau"] .dash-topbar,
+#app-shell[data-view="minigame"][data-mg-mode="pulau"] .mobile-stage-dock {
+  display: none;
+}
+
+#app-shell[data-view="minigame"][data-mg-mode="pulau"] .dash-main {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#app-shell[data-view="minigame"][data-mg-mode="pulau"] .dash-view--minigame {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#app-shell[data-view="minigame"][data-mg-mode="pulau"] .mg04-mode-bar {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+#app-shell[data-view="minigame"][data-mg-mode="pulau"] .mg04-mode-panel--pulau {
+  overflow: hidden;
+}
+
+.mg04-mode-panel--pulau .mg-stage {
+  height: 100%;
+}
+
+.mg04-mode-error {
+  margin: 24px auto;
+  max-width: 36rem;
+  padding: 16px 18px;
+  border: 1px solid var(--line-strong, #c4d1cb);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  color: var(--ink, #12261f);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mg04-mode-error p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
 }

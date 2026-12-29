@@ -272,11 +272,20 @@ function groundAndScale(root, { targetHeight = null, scale = null, centerXZ = tr
 async function fetchGlbBuffer(name) {
   const session = assetSessionId;
   const url = glbUrl(name);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const buffer = await res.arrayBuffer();
-  if (session !== assetSessionId) throw new Error('Asset session disposed');
-  return { buffer, url };
+  let lastError = null;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const buffer = await res.arrayBuffer();
+      if (session !== assetSessionId) throw new Error('Asset session disposed');
+      return { buffer, url };
+    } catch (error) {
+      lastError = error;
+      if (session !== assetSessionId) break;
+    }
+  }
+  throw lastError;
 }
 
 export function preloadStaticTemplate(name) {
@@ -300,15 +309,10 @@ export function preloadStaticTemplate(name) {
 async function preloadCharBuffer(name) {
   const session = assetSessionId;
   if (!charBufferCache.has(name)) {
-    const promise = fetch(glbUrl(name))
-      .then(res => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.arrayBuffer();
-      })
-      .then(buf => {
-        if (session !== assetSessionId) throw new Error('Asset session disposed');
-        return buf;
-      });
+    const promise = fetchGlbBuffer(name).then(({ buffer }) => {
+      if (session !== assetSessionId) throw new Error('Asset session disposed');
+      return buffer;
+    });
     charBufferCache.set(name, promise);
   }
   return charBufferCache.get(name);
@@ -372,14 +376,11 @@ export async function loadAnimatedGlbCharacter(name, { targetHeight = 2.05 } = {
   const session = assetSessionId;
   const url = glbUrl(name);
   const resourcePath = url.slice(0, url.lastIndexOf('/') + 1);
-  let gltf;
-  if (charBufferCache.has(name)) {
-    const buffer = await charBufferCache.get(name);
-    if (session !== assetSessionId) throw new Error('Asset session disposed');
-    gltf = await getLoader().parseAsync(buffer.slice(0), resourcePath);
-  } else {
-    gltf = await getLoader().loadAsync(url);
-  }
+  const buffer = charBufferCache.has(name)
+    ? await charBufferCache.get(name)
+    : (await fetchGlbBuffer(name)).buffer;
+  if (session !== assetSessionId) throw new Error('Asset session disposed');
+  const gltf = await getLoader().parseAsync(buffer.slice(0), resourcePath);
   if (session !== assetSessionId) {
     disposeObject3D(gltf.scene);
     throw new Error('Asset session disposed');

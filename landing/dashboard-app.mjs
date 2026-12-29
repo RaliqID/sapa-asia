@@ -227,6 +227,145 @@ function createSecondaryLearningRooms({ dom, state, prefs, extras, activity, atl
   return { journal, starter, basics, rooms };
 }
 
+function createStage04Controller({ dom, getUserId, pulau }) {
+  let mode = 'globe';
+  let globe = null;
+  let globeLoad = null;
+  let active = false;
+
+  const setModeUi = () => {
+    if (dom.appShell) dom.appShell.dataset.mgMode = mode;
+    dom.minigameModeBar?.querySelectorAll('[data-mg-mode]').forEach(btn => {
+      const selected = btn.dataset.mgMode === mode;
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+      btn.tabIndex = selected ? 0 : -1;
+    });
+    if (dom.minigameGlobeHost) dom.minigameGlobeHost.hidden = mode !== 'globe';
+    if (dom.minigamePulauHost) dom.minigamePulauHost.hidden = mode !== 'pulau';
+  };
+
+  const renderGlobeLoadError = () => {
+    const host = dom.minigameGlobeHost;
+    if (!host) return;
+    host.innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'mg04-mode-error';
+    box.setAttribute('role', 'alert');
+    const copy = document.createElement('p');
+    copy.textContent = 'Mini-Game Globe gagal dimuat. Periksa berkas lokal lalu coba lagi.';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'mg04-mode-tab';
+    retry.textContent = 'Coba lagi';
+    retry.addEventListener('click', () => {
+      globeLoad = null;
+      void ensureGlobe().then(inst => {
+        if (inst && active && mode === 'globe') inst.onActivate?.();
+      });
+    });
+    box.append(copy, retry);
+    host.appendChild(box);
+  };
+
+  const ensureGlobe = () => {
+    if (globe) return Promise.resolve(globe);
+    if (!globeLoad) {
+      globeLoad = import('./globeskip/app.mjs')
+        .then(({ mountGlobeSkipArcade }) => {
+          if (!dom.minigameGlobeHost) return null;
+          globe = mountGlobeSkipArcade(dom.minigameGlobeHost, { getUserId });
+          return globe;
+        })
+        .catch(() => {
+          globeLoad = null;
+          renderGlobeLoadError();
+          return null;
+        });
+    }
+    return globeLoad;
+  };
+
+  const activateGlobe = () => {
+    void ensureGlobe().then(inst => {
+      if (!inst || !active || mode !== 'globe') return;
+      inst.onActivate?.();
+    });
+  };
+
+  const setMode = (next) => {
+    const resolved = next === 'pulau' ? 'pulau' : 'globe';
+    if (resolved === mode) return;
+    if (mode === 'pulau') pulau.destroy3D();
+    else globe?.onDeactivate?.();
+    mode = resolved;
+    setModeUi();
+    if (!active) return;
+    if (mode === 'globe') {
+      void ensureGlobe().then(inst => {
+        if (!inst || !active || mode !== 'globe') return;
+        inst.onActivate?.();
+        requestAnimationFrame(() => { if (active && mode === 'globe') inst.onSettled?.(); });
+      });
+    } else {
+      pulau.render();
+    }
+  };
+
+  const onModeBarClick = (event) => {
+    const tab = event.target.closest?.('[data-mg-mode]');
+    if (!tab) return;
+    setMode(tab.dataset.mgMode);
+  };
+
+  const onModeBarKeyDown = (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    const tabs = [...(dom.minigameModeBar?.querySelectorAll('[data-mg-mode]') ?? [])];
+    if (!tabs.length) return;
+    const current = tabs.findIndex(tab => tab.dataset.mgMode === mode);
+    let nextIndex = current < 0 ? 0 : current;
+    if (event.key === 'ArrowRight') nextIndex = (current + 1 + tabs.length) % tabs.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = tabs.length - 1;
+    event.preventDefault();
+    const tab = tabs[nextIndex];
+    setMode(tab.dataset.mgMode);
+    tab.focus({ preventScroll: true });
+  };
+
+  dom.minigameModeBar?.addEventListener('click', onModeBarClick);
+  dom.minigameModeBar?.addEventListener('keydown', onModeBarKeyDown);
+  setModeUi();
+
+  return {
+    enter() {
+      const wasActive = active;
+      active = true;
+      setModeUi();
+      if (mode === 'pulau') {
+        pulau.render();
+        return;
+      }
+      void ensureGlobe().then(inst => {
+        if (!inst || !active || mode !== 'globe') return;
+        if (!wasActive) inst.onActivate?.();
+      });
+    },
+    leave() {
+      active = false;
+      if (mode === 'pulau') {
+        pulau.destroy3D();
+        mode = 'globe';
+        setModeUi();
+      }
+      globe?.onDeactivate?.();
+    },
+    setMode,
+    getMode: () => mode,
+  };
+}
+
 function createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, renderTopStats, getProfileDrawer, setView, selectMapCountry, openQuestCountry }) {
   let questController = null;
   questController = createDashboardQuest({
@@ -244,7 +383,7 @@ function createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, rend
     onStartTour: () => state.naraTourRef?.startQuestTour(),
   });
   const minigameController = createDashboardMinigame({
-    root: dom.viewPanels.minigame, getUserId: () => getUser().id, getCatalog: () => state.catalog, speak: state.speakRef,
+    root: dom.minigamePulauHost, getUserId: () => getUser().id, getCatalog: () => state.catalog, speak: state.speakRef,
     onExit() {
       const target = state.returnFromMinigame && state.returnFromMinigame !== 'minigame' ? state.returnFromMinigame : 'atlas';
       setView(target, { focus: true });
@@ -308,6 +447,11 @@ function createDashboardSubsystems(ctx) {
     onStatsChange: renderTopStats, onStartTour: () => naraTour?.startExpeditionTour(), recordLesson,
   });
   qm = createQuestAndMinigame({ dom, state, getUser, atlas, recordLesson, renderTopStats, getProfileDrawer, setView, selectMapCountry, openQuestCountry });
+  const stage04Controller = createStage04Controller({
+    dom,
+    getUserId: () => getUser().id,
+    pulau: qm.minigameController,
+  });
   const secondary = createSecondaryLearningRooms({ ...ctx, inspector, openQuestCountry, getSub: () => ({ languageRoom, expeditionArchive }) });
   naraTour = createNaraDashboardTour({
     getUserId: () => getUser().id,
@@ -321,7 +465,7 @@ function createDashboardSubsystems(ctx) {
   });
   state.naraTourRef = naraTour;
   const stopDeskLoop = () => { languageRoom.stopAmbient3D?.(); expeditionArchive.stop3D?.(); qm.minigameController.stop3D?.(); };
-  return { inspector, languageRoom, expeditionArchive, questController: qm.questController, minigameController: qm.minigameController, ...secondary, naraTour, stopDeskLoop };
+  return { inspector, languageRoom, expeditionArchive, questController: qm.questController, minigameController: qm.minigameController, stage04Controller, ...secondary, naraTour, stopDeskLoop };
 }
 
 function wireDashboardGlobalControls({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView }) {
@@ -342,6 +486,7 @@ function wireDashboardGlobalControls({ dom, state, prefs, extras, motion, atlas,
   window.__sapaStartExpeditionTour = () => sub.naraTour.startExpeditionTour();
   window.__sapaStartQuestTour = () => sub.naraTour.startQuestTour();
   window.__sapaMinigameState = () => sub.minigameController?.getState?.() ?? null;
+  window.__sapaStage04Mode = () => sub.stage04Controller?.getMode?.() ?? 'globe';
 
   watchMobileDevice(() => {
     atlas.syncMobile2DChrome();
