@@ -122,6 +122,12 @@ const SVG_USER = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" st
 const SVG_AMBIENCE = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.8v1.8M10 15.4v1.8M2.8 10h1.8M15.4 10h1.8M4.9 4.9l1.3 1.3M13.8 13.8l1.3 1.3M15.1 4.9l-1.3 1.3M6.2 13.8l-1.3 1.3"/></svg>`;
 const SVG_CHEVRON = `<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 7.8 4.5 4.5 4.5-4.5"/></svg>`;
 const SVG_LOCK = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 1 1 6 0V9"/></svg>`;
+const SVG_FS_ENTER = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5V4a.5.5 0 0 1 .5-.5h3.5M12.5 3.5H16a.5.5 0 0 1 .5.5v3.5M16.5 12.5V16a.5.5 0 0 1-.5.5h-3.5M7.5 16.5H4a.5.5 0 0 1-.5-.5v-3.5"/></svg>`;
+const SVG_FS_EXIT = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5V7a.5.5 0 0 1-.5.5H3.5M16.5 7.5H13a.5.5 0 0 1-.5-.5V3.5M12.5 16.5V13a.5.5 0 0 1 .5-.5h3.5M3.5 12.5H7a.5.5 0 0 1 .5.5v3.5"/></svg>`;
+const SVG_MAP_ICON = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.2 7.6 3.5l4.8 1.7L17 3.5v11.3l-4.6 1.7-4.8-1.7L3 16.5V5.2Z"/><path d="M7.6 3.5v11.3M12.4 5.2v11.3"/></svg>`;
+const SVG_TAP_ICON = `<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 3.2v1.6M10 15.2v1.6M3.2 10h1.6M15.2 10h1.6"/></svg>`;
+const SVG_WAVE_ICON = `<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5c1.8-1.4 3.4-1.4 5 0s3.2 1.4 5 0 3.2-1.4 5 0M2.5 13c1.8-1.4 3.4-1.4 5 0s3.2 1.4 5 0 3.2-1.4 5 0"/></svg>`;
+const SVG_SPRINT_ICON = `<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.8 2.5 5.2 11h4.6l-1.6 6.5L14.8 9h-4.6l1.6-6.5Z"/></svg>`;
 const SVG_SAPA_MARK = `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="12.2" stroke="currentColor" stroke-width="1.3"/><path d="M20.9 10.9 18.5 18.5 10.9 20.9 13.5 13.5 20.9 10.9Z" fill="currentColor"/><circle cx="16" cy="16" r="1.45" fill="#f5faf7"/></svg>`;
 const LOADING_TIPS = [
   'Nyalakan 10 lentera festival untuk melihat kembang api malam dan membuka lentera emas.',
@@ -417,10 +423,11 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       if (!activeModal) controller?.setCameraOverride(null);
       renderHudOverlay();
       if (doneId === 'prolog') {
+        const glideHint = isCompactTouchUi() ? 'Tahan tombol LOMPAT' : 'Tahan SPASI';
         showToast(
           meta?.skipped
-            ? 'Prolog dilewati · Payung Angin Bangasa terpasang! Tahan SPASI di udara untuk melayang, lalu pilih pulau mana saja di HUD.'
-            : 'Payung Angin Bangasa siap dipakai (tahan SPASI di udara)! Bebas pilih pulau mana dulu di HUD.',
+            ? `Prolog dilewati · Payung Angin Bangasa terpasang! ${glideHint} di udara untuk melayang, lalu pilih pulau mana saja di HUD.`
+            : `Payung Angin Bangasa siap dipakai (${glideHint} di udara)! Bebas pilih pulau mana dulu di HUD.`,
           5600,
         );
       } else if (doneId === 'finale') {
@@ -500,6 +507,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
   // Touch joystick & camera drag state
   const joyState = { pointerId: null, originX: 0, originY: 0, dx: 0, dy: 0 };
   const dragCam = { pointerId: null, lastX: 0, lastY: 0 };
+  let touchSprintOn = false;
 
   function clearMovementInputs() {
     keysDown.clear();
@@ -528,6 +536,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
 
   function isTouchDevice() {
     return typeof window.matchMedia === 'function' && window.matchMedia('(hover: none)').matches;
+  }
+
+  function isCompactTouchUi() {
+    return isTouchDevice() || (typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 900px)').matches);
   }
 
   function blurHudFocus() {
@@ -1056,13 +1068,14 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           <div class="mg-minimap-dial">
             <canvas class="mg-minimap-canvas" data-mg-minimap width="168" height="168" aria-label="Minimap kompas kepulauan: chevron terang menandai posisi kamu, pin amber menandai tujuan"></canvas>
           </div>
-          <button type="button" class="mg-minimap-mapbtn" data-mg-minimap-open aria-label="Buka peta lengkap dan pasang tujuan (M)" title="Buka peta lengkap (M)"><kbd>M</kbd></button>
+          <button type="button" class="mg-minimap-mapbtn" data-mg-minimap-open aria-label="Buka peta lengkap dan pasang tujuan" title="Buka peta lengkap"><kbd>M</kbd><span class="mg-minimap-mapico" aria-hidden="true">${SVG_MAP_ICON}</span></button>
         </div>
         <div class="mg-touch-controls" data-mg-touch hidden>
           <div class="mg-joystick" data-mg-joy aria-label="Kendali gerak karakter">
             <div class="mg-joystick-knob" data-mg-joy-knob></div>
           </div>
           <div class="mg-touch-actions">
+            <button type="button" class="mg-touch-btn mg-touch-btn--sprint" data-mg-sprint aria-pressed="false">${SVG_SPRINT_ICON}<span>Lari</span></button>
             <button type="button" class="mg-touch-btn mg-touch-btn--jump" data-mg-jump>Lompat</button>
           </div>
         </div>
@@ -1211,11 +1224,11 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
 
   function buildPromptHtml() {
     if (activeModal || menuOpen || photoMode) return '';
+    const touchHint = isCompactTouchUi();
     if (controller?.isCatapultFlight?.()) {
-      const touchHint = isTouchDevice();
       return `
         <div class="mg-interact-pill mg-interact-pill--flight">
-          <kbd>${touchHint ? 'Lompat' : 'Spasi'}</kbd>
+          ${touchHint ? `<span class="mg-interact-ico" aria-hidden="true">${SVG_TAP_ICON}</span>` : '<kbd>Spasi</kbd>'}
           <span>Terbang Katapel! <strong>${touchHint ? 'Tahan tombol LOMPAT' : 'Tahan SPASI'}</strong> untuk meluncur jauh antar pulau</span>
         </div>
       `;
@@ -1224,13 +1237,21 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       const seat = controller.getCurrentSeat?.();
       return `
         <button type="button" class="mg-interact-pill" data-mg-stand-up>
-          <kbd>E</kbd>
-          <span>Berdiri dari <strong>${escapeHtml(seat?.label || 'Kursi')}</strong> · atau tekan WASD</span>
+          ${touchHint ? `<span class="mg-interact-ico" aria-hidden="true">${SVG_TAP_ICON}</span>` : '<kbd>E</kbd>'}
+          <span>Berdiri dari <strong>${escapeHtml(seat?.label || 'Kursi')}</strong> ${touchHint ? '· atau geser joystick' : '· atau tekan WASD'}</span>
         </button>
       `;
     }
     if (!nearestItem || pauseOpen) {
       if (controller?.isSwimming?.()) {
+        if (touchHint) {
+          return `
+            <div class="mg-interact-pill mg-interact-pill--swim">
+              <span class="mg-interact-ico" aria-hidden="true">${SVG_WAVE_ICON}</span>
+              <span>Berenang · ketuk <strong>Lari</strong> renang cepat · <strong>Lompat</strong> loncat air</span>
+            </div>
+          `;
+        }
         return `
           <div class="mg-interact-pill mg-interact-pill--swim">
             <kbd>WASD</kbd>
@@ -1242,7 +1263,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     }
     return `
       <button type="button" class="mg-interact-pill" data-mg-interact>
-        <kbd>E</kbd>
+        ${touchHint ? `<span class="mg-interact-ico" aria-hidden="true">${SVG_TAP_ICON}</span>` : '<kbd>E</kbd>'}
         <span>${escapeHtml(interactVerbFor(nearestItem))} · <strong>${escapeHtml(nearestItem.label)}</strong></span>
       </button>
     `;
@@ -1585,7 +1606,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       : (activeObj?.chapter || 'Misi');
     const shortDist = computeShortDistLabel();
     const skyLbl = store.skyMood === 'senja' ? 'Senja' : (store.skyMood === 'malam' ? 'Malam' : 'Pagi');
-    const ambienceFullLbl = store.snowEnabled ? `${skyLbl} · Salju` : skyLbl;
+    const snowBlockedByGfx = (store.graphics?.snowAmount ?? 1) <= 0;
+    const snowEffective = Boolean(store.snowEnabled) && !snowBlockedByGfx;
+    const ambienceFullLbl = snowEffective ? `${skyLbl} · Salju` : skyLbl;
+    const isFullscreen = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
 
     hud.innerHTML = `
       <div class="mg-hud-scrim" aria-hidden="true"></div>
@@ -1643,9 +1667,10 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
                 </div>
                 <div class="mg-amb-row">
                   <span class="mg-amb-lbl">Salju</span>
-                  <button type="button" class="mg-amb-opt mg-amb-opt--solo ${store.snowEnabled ? 'is-active' : ''}" data-mg-snow-toggle aria-pressed="${store.snowEnabled ? 'true' : 'false'}">
-                    ${store.snowEnabled ? 'Aktif' : 'Mati'}
+                  <button type="button" class="mg-amb-opt mg-amb-opt--solo ${snowEffective ? 'is-active' : ''}" data-mg-snow-toggle aria-pressed="${snowEffective ? 'true' : 'false'}">
+                    ${snowBlockedByGfx ? 'Mati (Grafis 0%)' : (store.snowEnabled ? 'Aktif' : 'Mati')}
                   </button>
+                  ${snowBlockedByGfx ? '<p class="mg-amb-note mg-amb-note--warn" role="status">Salju nonaktif di mode Super Rendah (0%) agar ringan di Android. Naikkan Intensitas Salju di Pengaturan → Grafis jika ingin menyalakannya.</p>' : ''}
                 </div>
               </div>
             ` : ''}
@@ -1658,6 +1683,12 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
             <span>Tugas</span>
             ${readyQuestCount > 0 ? `<em class="mg-dock-badge">${readyQuestCount}</em>` : ''}
             <kbd>T</kbd>
+          </button>
+
+          <span class="mg-dock-sep" aria-hidden="true"></span>
+
+          <button type="button" class="mg-dock-btn mg-dock-btn--fs ${isFullscreen ? 'is-active' : ''}" data-mg-toggle-fullscreen aria-pressed="${isFullscreen ? 'true' : 'false'}" aria-label="${isFullscreen ? 'Keluar layar penuh' : 'Mode layar penuh'}" title="${isFullscreen ? 'Keluar layar penuh' : 'Layar penuh (sembunyikan bar browser)'}">
+            ${isFullscreen ? SVG_FS_EXIT : SVG_FS_ENTER}
           </button>
         </div>
       </div>
@@ -2036,7 +2067,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           <div class="mg-gfx-section">
             <span class="mg-gfx-label">Skala Resolusi (Ketajaman Gambar)</span>
             <div class="mg-gfx-pills">
-              ${[['auto', 'Otomatis'], [0.75, '0.75x'], [1.0, '1.0x'], [1.5, '1.5x'], [2.0, '2.0x Ultra']].map(([val, lbl]) => {
+              ${[['auto', 'Otomatis'], [0.55, '0.55x Hemat'], [0.75, '0.75x'], [1.0, '1.0x'], [1.5, '1.5x'], [2.0, '2.0x Ultra']].map(([val, lbl]) => {
                 const isAct = val === 'auto'
                   ? gfx.renderScale === 'auto'
                   : (typeof gfx.renderScale === 'number' && Math.abs(gfx.renderScale - val) < 0.06);
@@ -2074,7 +2105,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           <div class="mg-gfx-section">
             <span class="mg-gfx-label">Jarak Pandang</span>
             <div class="mg-gfx-pills">
-              ${[150, 240, 360, 520].map(val => `
+              ${[100, 150, 240, 360, 520].map(val => `
                 <button type="button" class="mg-order-pill ${Math.abs(gfx.viewDistance - val) < 20 ? 'is-active' : ''}" data-mg-gfx-dist="${val}">
                   ${val}m
                 </button>
@@ -2085,7 +2116,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           <div class="mg-pause-audio-box">
             <label class="mg-slider-row">
               <span class="mg-audio-pill">Rumput &amp; Salju 3D</span>
-              <input type="range" class="mg-range" min="25" max="100" step="5" value="${Math.round(gfx.detailDensity * 100)}" data-mg-gfx-density>
+              <input type="range" class="mg-range" min="0" max="100" step="5" value="${Math.round(gfx.detailDensity * 100)}" data-mg-gfx-density>
               <span class="mg-slider-pct" data-mg-gfx-density-pct>${Math.round(gfx.detailDensity * 100)}%</span>
             </label>
             <label class="mg-slider-row">
@@ -2093,6 +2124,9 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
               <input type="range" class="mg-range" min="0" max="100" step="5" value="${Math.round(gfx.snowAmount * 100)}" data-mg-gfx-snow>
               <span class="mg-slider-pct" data-mg-gfx-snow-pct>${Math.round(gfx.snowAmount * 100)}%</span>
             </label>
+            <p class="mg-gfx-snow-note" data-mg-gfx-snow-note ${gfx.snowAmount <= 0 ? '' : 'hidden'}>
+              Mode Super Rendah mematikan salju (0%) agar ringan di Android. Geser slider di atas jika tetap ingin menyalakan salju.
+            </p>
           </div>
 
           <div class="mg-gfx-apply-bar">
@@ -2261,18 +2295,31 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           </div>
 
           <div class="mg-controls-list">
-            <div><kbd>W A S D</kbd><span>Jalan keliling 5 pulau, masuk 6 rumah &amp; berenang</span></div>
-            <div><kbd>Shift</kbd><span>Lari cepat / Renang cepat</span></div>
-            <div><kbd>Spasi</kbd><span>Lompat / Tahan di udara untuk melayang dengan Payung Bangasa</span></div>
-            <div><kbd>E</kbd><span>Interaksi NPC, Katapel, Lentera, Kedai &amp; Duduk di Kursi</span></div>
-            <div><kbd>Mouse</kbd><span>Gerakkan mouse untuk memutar kamera; kursor terkunci saat bermain</span></div>
-            <div><kbd>Alt</kbd><span>Kunci / lepas kunci kursor mouse saat bermain</span></div>
-            <div><kbd>Klik</kbd><span>Kunci kursor setelah menutup menu</span></div>
-            <div><kbd>Tab</kbd><span>Buka / tutup panel objektif</span></div>
-            <div><kbd>T</kbd><span>Buka Menu Tugas &amp; Prestasi</span></div>
-            <div><kbd>G</kbd><span>Buka / tutup Lemari Karakter &amp; Aksesori</span></div>
-            <div><kbd>M</kbd><span>Peta 2D lengkap dan pasang tujuan</span></div>
-            <div><kbd>Esc</kbd><span>Buka / tutup Pengaturan; kursor muncul</span></div>
+            ${isCompactTouchUi()
+              ? `
+                <div><kbd>Joystick</kbd><span>Jalan keliling 5 pulau, masuk 6 rumah &amp; berenang</span></div>
+                <div><kbd>Lari</kbd><span>Aktifkan / matikan lari cepat &amp; renang cepat</span></div>
+                <div><kbd>Geser Layar</kbd><span>Geser area layar untuk memutar arah kamera</span></div>
+                <div><kbd>Lompat</kbd><span>Lompat / Tahan di udara untuk melayang dengan Payung Bangasa</span></div>
+                <div><kbd>Tombol Aksi</kbd><span>Ketuk tombol yang muncul di bawah saat dekat NPC, Katapel, Lentera, atau Kursi</span></div>
+                <div><kbd>Misi</kbd><span>Buka / tutup panel ringkasan misi di bawah pengaturan</span></div>
+                <div><kbd>Peta</kbd><span>Ketuk ikon peta di pojok kanan untuk peta 2D &amp; Lompat Cepat</span></div>
+                <div><kbd>Layar Penuh</kbd><span>Ketuk ikon layar penuh di kanan atas agar bar browser tersembunyi</span></div>
+              `
+              : `
+                <div><kbd>W A S D</kbd><span>Jalan keliling 5 pulau, masuk 6 rumah &amp; berenang</span></div>
+                <div><kbd>Shift</kbd><span>Lari cepat / Renang cepat</span></div>
+                <div><kbd>Spasi</kbd><span>Lompat / Tahan di udara untuk melayang dengan Payung Bangasa</span></div>
+                <div><kbd>E</kbd><span>Interaksi NPC, Katapel, Lentera, Kedai &amp; Duduk di Kursi</span></div>
+                <div><kbd>Mouse</kbd><span>Gerakkan mouse untuk memutar kamera; kursor terkunci saat bermain</span></div>
+                <div><kbd>Alt</kbd><span>Kunci / lepas kunci kursor mouse saat bermain</span></div>
+                <div><kbd>Klik</kbd><span>Kunci kursor setelah menutup menu</span></div>
+                <div><kbd>Tab</kbd><span>Buka / tutup panel objektif</span></div>
+                <div><kbd>T</kbd><span>Buka Menu Tugas &amp; Prestasi</span></div>
+                <div><kbd>G</kbd><span>Buka / tutup Lemari Karakter &amp; Aksesori</span></div>
+                <div><kbd>M</kbd><span>Peta 2D lengkap dan pasang tujuan</span></div>
+                <div><kbd>Esc</kbd><span>Buka / tutup Pengaturan; kursor muncul</span></div>
+              `}
           </div>
           <button type="button" class="mg-pause-pill mg-pause-pill--primary" data-mg-close>Tutup</button>
         </div>
@@ -2791,10 +2838,13 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
           st.satOnChair = true;
           persistStore(st);
         }
+        const standHint = isCompactTouchUi()
+          ? 'Ketuk tombol Berdiri atau geser joystick untuk berdiri.'
+          : 'Tekan E atau WASD untuk berdiri.';
         showToast(
           item.campfire
-            ? 'Menghangatkan diri di dekat api unggun Pulau Indonesia. Tekan E atau WASD untuk berdiri.'
-            : `Duduk santai di ${item.label}. Tekan E atau WASD untuk berdiri.`,
+            ? `Menghangatkan diri di dekat api unggun Pulau Indonesia. ${standHint}`
+            : `Duduk santai di ${item.label}. ${standHint}`,
           3000,
         );
       }
@@ -3105,6 +3155,11 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     if (btn.matches('[data-mg-open-tasks]')) {
       sfx.playClick();
       openModal({ type: 'tasks', tab: 'quests' });
+      return;
+    }
+    if (btn.matches('[data-mg-toggle-fullscreen]')) {
+      sfx.playClick();
+      void toggleStageFullscreen();
       return;
     }
     if (btn.matches('[data-mg-tasks-tab]') && activeModal?.type === 'tasks') {
@@ -3829,6 +3884,11 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     }
     if (btn.matches('[data-mg-snow-toggle]')) {
       const st = getStore();
+      if ((st.graphics?.snowAmount ?? 1) <= 0) {
+        sfx.playClick();
+        showToast('Salju nonaktif (0%) di grafis Super Rendah. Naikkan Intensitas Salju di Pengaturan → Grafis.', 3800);
+        return;
+      }
       st.weatherMode = 'berawan';
       st.snowEnabled = !st.snowEnabled;
       persistStore(st);
@@ -4352,7 +4412,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       return;
     }
     if (input.matches('[data-mg-gfx-density]')) {
-      const ratio = Math.max(0.25, Math.min(1, val / 100));
+      const ratio = Math.max(0, Math.min(1, val / 100));
       if (!pendingGraphics) pendingGraphics = { ...getStore().graphics };
       pendingGraphics.detailDensity = ratio;
       const lbl = root.querySelector('[data-mg-gfx-density-pct]');
@@ -4370,6 +4430,8 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       pendingGraphics.snowAmount = ratio;
       const lbl = root.querySelector('[data-mg-gfx-snow-pct]');
       if (lbl) lbl.textContent = `${Math.round(val)}%`;
+      const note = root.querySelector('[data-mg-gfx-snow-note]');
+      if (note) note.hidden = ratio > 0;
       const applyBtn = root.querySelector('[data-mg-gfx-apply]');
       const resetBtn = root.querySelector('[data-mg-gfx-reset]');
       const dirty = hasPendingGraphicsChanges(getStore().graphics, pendingGraphics);
@@ -4395,7 +4457,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     if (keysDown.has('KeyD') || keysDown.has('ArrowRight')) mx += 1;
     controller.moveInput.x = Math.max(-1, Math.min(1, mx));
     controller.moveInput.z = Math.max(-1, Math.min(1, mz));
-    controller.moveInput.sprint = keysDown.has('ShiftLeft') || keysDown.has('ShiftRight');
+    controller.moveInput.sprint = keysDown.has('ShiftLeft') || keysDown.has('ShiftRight') || touchSprintOn;
     controller.moveInput.jumpHeld = keysDown.has('Space');
   }
 
@@ -4631,6 +4693,7 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     const joy = root.querySelector('[data-mg-joy]');
     const knob = root.querySelector('[data-mg-joy-knob]');
     const jumpBtn = root.querySelector('[data-mg-jump]');
+    const sprintBtn = root.querySelector('[data-mg-sprint]');
     const touchBox = root.querySelector('[data-mg-touch]');
     if (touchBox) touchBox.hidden = false;
 
@@ -4699,6 +4762,15 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     });
     jumpBtn?.addEventListener('pointerup', () => keysDown.delete('Space'));
     jumpBtn?.addEventListener('pointercancel', () => keysDown.delete('Space'));
+
+    sprintBtn?.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      if (!isPlayState()) return;
+      touchSprintOn = !touchSprintOn;
+      sprintBtn.classList.toggle('is-active', touchSprintOn);
+      sprintBtn.setAttribute('aria-pressed', touchSprintOn ? 'true' : 'false');
+      sfx.playClick?.(touchSprintOn ? 'primary' : 'default');
+    });
   }
 
   let hudRefreshAccum = 0;
@@ -5167,6 +5239,49 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
     bindCanvasDrag(fresh);
   }
 
+  function syncFullscreenUi() {
+    const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    const fsBtn = root.querySelector('[data-mg-toggle-fullscreen]');
+    if (fsBtn) {
+      fsBtn.classList.toggle('is-active', isFs);
+      fsBtn.setAttribute('aria-pressed', isFs ? 'true' : 'false');
+      fsBtn.setAttribute('aria-label', isFs ? 'Keluar layar penuh' : 'Mode layar penuh');
+      fsBtn.title = isFs ? 'Keluar layar penuh' : 'Layar penuh (sembunyikan bar browser)';
+      fsBtn.innerHTML = isFs ? SVG_FS_EXIT : SVG_FS_ENTER;
+    }
+    if (world?.resize) requestAnimationFrame(() => world?.resize?.());
+  }
+
+  async function toggleStageFullscreen() {
+    const stageEl = root.querySelector('.mg-stage') || root;
+    const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    if (isFs) {
+      try {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } catch {
+        // Ignore browser exit errors
+      }
+      try { screen.orientation?.unlock?.(); } catch { /* orientation lock unsupported */ }
+      syncFullscreenUi();
+      return;
+    }
+    const req = stageEl.requestFullscreen || stageEl.webkitRequestFullscreen;
+    if (typeof req !== 'function') {
+      showToast('Di iOS Safari, pilih Bagikan → Tambah ke Layar Utama untuk layar penuh tanpa bar browser.', 5200);
+      return;
+    }
+    try {
+      await req.call(stageEl, { navigationUI: 'hide' });
+      if (window.matchMedia?.('(hover: none) and (pointer: coarse)').matches) {
+        try { await screen.orientation?.lock?.('landscape'); } catch { /* optional */ }
+      }
+    } catch {
+      showToast('Browser tidak mengizinkan layar penuh otomatis. Coba Tambah ke Layar Utama (PWA).', 4600);
+    }
+    syncFullscreenUi();
+  }
+
   function destroy3D() {
     mountEpoch += 1;
     loading3D = false;
@@ -5233,6 +5348,8 @@ export function createDashboardMinigame({ root, getUserId, getCatalog, speak, on
       });
       document.addEventListener('pointerlockchange', onPointerLockChange);
       document.addEventListener('pointerlockerror', onPointerLockError);
+      document.addEventListener('fullscreenchange', syncFullscreenUi);
+      document.addEventListener('webkitfullscreenchange', syncFullscreenUi);
       window.addEventListener('mousemove', onMouseMove);
       window.addEventListener('beforeunload', releasePointerLock);
       onLocaleChange(nextLocale => {

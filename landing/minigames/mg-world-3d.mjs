@@ -1603,7 +1603,8 @@ function createAnimatedOcean(scene, preset, enableReflection = true, reflectionS
   }
 
   function setQualityTier(presetName = 'medium') {
-    uniforms.uQuality.value = presetName === 'low' ? 0.0 : ((presetName === 'high' || presetName === 'ultra') ? 1.0 : 0.5);
+    const isLow = presetName === 'low' || presetName === 'super-low';
+    uniforms.uQuality.value = isLow ? 0.0 : ((presetName === 'high' || presetName === 'ultra') ? 1.0 : 0.5);
   }
 
   return { waterMat, waterTex: heightMapTex, ready, update, dispose, setReflectionEnabled, setQualityTier };
@@ -3041,7 +3042,8 @@ function buildInstancedAvenueTrees(g, colliders, propPromises, occUniforms = nul
   return {
     chunks: treeCullChunks,
     applyDetail(density = 1.0, castLeafShadows = false) {
-      const ratio = Math.max(0.45, Math.min(1, Number(density) || 1));
+      const rawD = Number(density);
+      const ratio = Math.max(0.28, Math.min(1, Number.isFinite(rawD) ? rawD : 1));
       for (const entry of treeInstEntries) {
         entry.inst.count = Math.max(1, Math.round(entry.total * ratio));
         entry.inst.castShadow = !entry.isTrunk && Boolean(castLeafShadows);
@@ -5824,15 +5826,23 @@ function createCloudsAndSnow(scene, preset) {
   const snowTex = createSnowflakeTexture();
   const gpuSnow = createGpuSnowPoints(scene, snowTex, 1350);
 
+  let cloudsVisible = true;
   return {
     cloudMat: fgClouds.cloudMat,
     cloudFgMat: fgClouds.cloudMat,
     cloudBgMat: bgClouds.cloudMat,
     snowTex,
     setSnowAmount: gpuSnow.setSnowAmount,
+    setCloudsVisible(visible) {
+      cloudsVisible = Boolean(visible);
+      if (fgClouds.mesh) fgClouds.mesh.visible = cloudsVisible;
+      if (bgClouds.mesh) bgClouds.mesh.visible = cloudsVisible;
+    },
     update(dt, elapsed, focusPos, pixelRatio = 1) {
-      fgClouds.update(dt, elapsed);
-      bgClouds.update(dt, elapsed);
+      if (cloudsVisible) {
+        fgClouds.update(dt, elapsed);
+        bgClouds.update(dt, elapsed);
+      }
       gpuSnow.update(elapsed, focusPos, pixelRatio);
     },
     dispose() {
@@ -6411,9 +6421,16 @@ function createLivingMeadow(scene, snowUniform = null) {
       }
     },
     setDensity(ratio = 1.0) {
-      const r = Math.max(0.15, Math.min(1, Number(ratio) || 1));
-      for (const gm of grassMeshes) gm.mesh.count = Math.round(gm.total * r);
-      for (const fm of flowerMeshes) fm.mesh.count = Math.round(fm.total * r);
+      const rawR = Number(ratio);
+      const r = Math.max(0, Math.min(1, Number.isFinite(rawR) ? rawR : 1));
+      for (const gm of grassMeshes) {
+        gm.mesh.count = Math.round(gm.total * r);
+        gm.mesh.visible = gm.mesh.count > 0;
+      }
+      for (const fm of flowerMeshes) {
+        fm.mesh.count = Math.round(fm.total * r);
+        fm.mesh.visible = fm.mesh.count > 0;
+      }
     },
   };
 }
@@ -6429,10 +6446,12 @@ export function createFestivalWorld3D({
   onContextLost = null,
   onContextRestored = null,
 }) {
+  const isLowPowerMobile = graphics?.preset === 'super-low'
+    || (typeof navigator !== 'undefined' && /android|mobile/i.test(navigator.userAgent || '') && graphics?.preset === 'low');
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
-    powerPreference: 'high-performance',
+    antialias: !isLowPowerMobile,
+    powerPreference: graphics?.preset === 'super-low' ? 'low-power' : 'high-performance',
     preserveDrawingBuffer: false,
   });
   const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy?.() || 1);
@@ -6440,7 +6459,8 @@ export function createFestivalWorld3D({
     const nativeDpr = window.devicePixelRatio || 1;
     if (scaleVal === 'auto' || scaleVal == null) return Math.min(1.0, nativeDpr);
     const num = Number(scaleVal) || 1.0;
-    return Math.min(2.5, Math.max(0.6, Math.min(nativeDpr, 2) * num));
+    if (num <= 1.0) return Math.max(0.5, Math.min(nativeDpr, num));
+    return Math.min(2.5, Math.min(nativeDpr, 2) * num);
   };
   const EXPOSURE_BY_MOOD = { pagi: 0.94, senja: 1.0, malam: 1.14 };
   const FILL_COLOR_BY_MOOD = { pagi: 0xd8e8fa, senja: 0x8ea8d4, malam: 0x5c84b8 };
@@ -6808,9 +6828,10 @@ export function createFestivalWorld3D({
   function syncWeatherSnow() {
     const isSnowWeather = currentWeather === 'berawan' && currentSnowEnabled;
     const snowRatio = isSnowWeather ? Math.max(0, Math.min(1, Number(gfxState.snowAmount ?? 0.85))) : 0;
+    const densityRatio = Number.isFinite(Number(gfxState.detailDensity)) ? Number(gfxState.detailDensity) : 1;
     snowUniform.value = snowRatio;
-    atmosphere.setSnowAmount(snowRatio * (0.55 + 0.45 * (gfxState.detailDensity || 1)));
-    snowdrifts.setCoverage(snowRatio * (gfxState.detailDensity || 1));
+    atmosphere.setSnowAmount(snowRatio * (0.55 + 0.45 * densityRatio));
+    snowdrifts.setCoverage(snowRatio * densityRatio);
   }
 
   function applyGraphicsSettings(next = {}) {
@@ -6848,20 +6869,23 @@ export function createFestivalWorld3D({
       });
     }
 
-    const vd = Math.max(120, Math.min(640, Number(gfxState.viewDistance) || 320));
+    const vd = Math.max(90, Math.min(640, Number(gfxState.viewDistance) || 320));
     camera.far = Math.max(1100, vd + 360);
     camera.updateProjectionMatrix();
-    const fogD = vd <= 180 ? 0.0038 : (vd <= 300 ? 0.0022 : (vd <= 440 ? 0.00145 : 0.0011));
+    const fogD = vd <= 115 ? 0.0052 : (vd <= 180 ? 0.0038 : (vd <= 300 ? 0.0022 : (vd <= 440 ? 0.00145 : 0.0011)));
     scene.fog.density = fogD;
     if (ocean.waterMat.uniforms?.uFogDensity) ocean.waterMat.uniforms.uFogDensity.value = fogD;
 
+    const isLowTier = gfxState.preset === 'low' || gfxState.preset === 'super-low';
+    const isSuperLow = gfxState.preset === 'super-low';
     livingMeadow.setDensity(gfxState.detailDensity);
     const highShadows = sq === 'high' || sq === 'ultra';
     village.applyTreeDetail?.(gfxState.detailDensity, highShadows);
     ocean.setReflectionEnabled(gfxState.preset === 'high' || gfxState.preset === 'ultra');
     ocean.setQualityTier(gfxState.preset);
+    atmosphere.setCloudsVisible?.(!isSuperLow);
     if (groundTex.uniforms?.uTerrainNrm) {
-      groundTex.uniforms.uTerrainNrm.value = gfxState.preset === 'low' ? 0.0 : 1.0;
+      groundTex.uniforms.uTerrainNrm.value = isLowTier ? 0.0 : 1.0;
     }
     syncWeatherSnow();
     if (mountedWorldRoot) setTextureAnisotropyByPreset(mountedWorldRoot, gfxState.preset, maxAniso);

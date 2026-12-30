@@ -846,6 +846,10 @@ test('Hardware graphics auto-tiering classifies software, iGPU, discrete GPU, an
   assert.equal(classifyHardwareGraphicsTier({ rendererName: 'Apple M2' }).preset, 'high');
   assert.equal(classifyHardwareGraphicsTier({ rendererName: 'Mali-G52', isMobile: true, memoryGb: 4 }).preset, 'low');
   assert.equal(classifyHardwareGraphicsTier({ rendererName: 'Mali-G52', isMobile: true, memoryGb: 4 }).fpsCap, 30);
+  assert.equal(classifyHardwareGraphicsTier({ rendererName: 'Mali-G52', isMobile: true, memoryGb: 3 }).preset, 'super-low');
+  assert.equal(classifyHardwareGraphicsTier({ rendererName: 'Mali-G52', isMobile: true, memoryGb: 3 }).fpsCap, 30);
+  assert.equal(normalizeMinigameState({ graphics: { version: 2, preset: 'super-low', renderScale: 0.55, detailDensity: 0, viewDistance: 100, snowAmount: 0, fpsCap: 30 } }).graphics.preset, 'super-low');
+  assert.equal(normalizeMinigameState({ graphics: { version: 2, detailDensity: 0, renderScale: 0.55, viewDistance: 100 } }).graphics.detailDensity, 0);
   assert.equal(normalizeMinigameState({ graphics: { version: 2, fpsCap: 30 } }).graphics.fpsCap, 30);
   assert.equal(normalizeMinigameState({ graphics: { version: 2, fpsCap: 999 } }).graphics.fpsCap, 60);
 
@@ -854,7 +858,12 @@ test('Hardware graphics auto-tiering classifies software, iGPU, discrete GPU, an
   assert.equal(d1?.userCustomized, false);
   const d2 = stepDownGraphicsPreset({ preset: 'medium' });
   assert.equal(d2?.preset, 'low');
-  assert.equal(stepDownGraphicsPreset({ preset: 'low' }), null);
+  const d3 = stepDownGraphicsPreset({ preset: 'low' });
+  assert.equal(d3?.preset, 'super-low');
+  assert.equal(d3?.renderScale, 0.55);
+  assert.equal(d3?.detailDensity, 0);
+  assert.equal(d3?.fpsCap, 30);
+  assert.equal(stepDownGraphicsPreset({ preset: 'super-low' }), null);
 });
 
 test('Camera sensitivity clamps bounds, persists invertY, and computes spike-safe orbit deltas', async () => {

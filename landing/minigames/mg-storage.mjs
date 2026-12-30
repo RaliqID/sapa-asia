@@ -122,6 +122,16 @@ function storageKey(userId) {
 }
 
 export const GRAPHICS_PRESETS = {
+  'super-low': {
+    label: 'Super Rendah (Android)',
+    renderScale: 0.55,
+    shadowQuality: 'off',
+    detailDensity: 0,
+    viewDistance: 100,
+    backCull: true,
+    snowAmount: 0,
+    fpsCap: 30,
+  },
   low: {
     label: 'Rendah (Hemat)',
     renderScale: 0.75,
@@ -176,6 +186,9 @@ export function classifyHardwareGraphicsTier({
   if (/swiftshader|llvmpipe|software|basic render|mesa offscreen|angle.*warp/.test(gpu)) {
     return { preset: 'low', fpsCap: 30, reason: 'Software renderer terdeteksi' };
   }
+  if (isMobile && (memoryGb <= 3 || cores <= 2)) {
+    return { preset: 'super-low', fpsCap: 30, reason: 'Perangkat mobile RAM/CPU terbatas' };
+  }
   if (isMobile && (memoryGb <= 4 || cores <= 4)) {
     return { preset: 'low', fpsCap: 30, reason: 'Perangkat mobile hemat daya' };
   }
@@ -215,7 +228,7 @@ export function detectDeviceGraphicsPreset(gl = null) {
 }
 
 export function stepDownGraphicsPreset(currentGfx) {
-  const order = ['ultra', 'high', 'medium', 'low'];
+  const order = ['ultra', 'high', 'medium', 'low', 'super-low'];
   const idx = order.indexOf(currentGfx?.preset || 'medium');
   if (idx < 0 || idx >= order.length - 1) return null;
   const nextPreset = order[idx + 1];
@@ -440,12 +453,12 @@ function normalizeGraphicsPrefs(raw, base) {
   if (!g || typeof g !== 'object' || g.version !== GRAPHICS_SCHEMA_VERSION) return;
   if (Object.hasOwn(GRAPHICS_PRESETS, g.preset)) base.graphics.preset = g.preset;
   if (g.renderScale === 'auto') base.graphics.renderScale = 'auto';
-  else { const rs = Number(g.renderScale); if (Number.isFinite(rs)) base.graphics.renderScale = Math.max(0.6, Math.min(2.0, rs)); }
+  else { const rs = Number(g.renderScale); if (Number.isFinite(rs)) base.graphics.renderScale = Math.max(0.5, Math.min(2.0, rs)); }
   if (['off', 'medium', 'high', 'ultra'].includes(g.shadowQuality)) base.graphics.shadowQuality = g.shadowQuality;
   const dd = Number(g.detailDensity);
-  if (Number.isFinite(dd)) base.graphics.detailDensity = Math.max(0.25, Math.min(1.0, dd));
+  if (Number.isFinite(dd)) base.graphics.detailDensity = Math.max(0, Math.min(1.0, dd));
   const vd = Number(g.viewDistance);
-  if (Number.isFinite(vd)) base.graphics.viewDistance = Math.max(100, Math.min(560, vd));
+  if (Number.isFinite(vd)) base.graphics.viewDistance = Math.max(90, Math.min(560, vd));
   base.graphics.backCull = true;
   const sa = Number(g.snowAmount);
   if (Number.isFinite(sa)) base.graphics.snowAmount = Math.max(0, Math.min(1.0, sa));
