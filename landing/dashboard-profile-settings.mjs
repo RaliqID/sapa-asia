@@ -15,6 +15,11 @@ export function renderAvatarInner(user, displayName) {
 
 export function buildDrawerHeadHtml({ user, displayName, tone, isPassportTab }) {
   const providerLabel = user.provider === 'google' ? 'Akun Google' : 'Email Terverifikasi';
+  const roleBadge = user?.role === 'owner'
+    ? '<span class="profile-role-badge profile-role-badge--owner">Owner</span>'
+    : user?.role === 'admin'
+      ? '<span class="profile-role-badge profile-role-badge--admin">Pengurus</span>'
+      : '';
   return `
     <div class="profile-head-row">
       <div class="profile-identity">
@@ -25,6 +30,7 @@ export function buildDrawerHeadHtml({ user, displayName, tone, isPassportTab }) 
         <div class="profile-id-copy">
           <h2 class="profile-id-title" id="profile-drawer-title">${escapeHtml(displayName)}</h2>
           <p class="profile-id-meta">
+            ${roleBadge}
             <span class="profile-provider-badge">${escapeHtml(providerLabel)}</span>
             ${user.email ? `<span>${escapeHtml(user.email)}</span>` : ''}
           </p>
@@ -94,6 +100,17 @@ function buildGeneralSectionHtml({ user, displayName, tone, prefs, state }) {
         <div class="seg-row seg-row--2">
           <button type="button" class="seg-btn${prefs.theme !== 'dark' ? ' is-active' : ''}" data-pref-theme="light">Siang Hangat</button>
           <button type="button" class="seg-btn${prefs.theme === 'dark' ? ' is-active' : ''}" data-pref-theme="dark">Studio Malam</button>
+        </div>
+      </div>
+      <div class="pref-field">
+        <div class="pd-audio-head">
+          <label>Kualitas 3D</label>
+          <span style="font-size:0.72rem;color:var(--pd-muted);">Ringan menghemat GPU</span>
+        </div>
+        <div class="seg-row">
+          <button type="button" class="seg-btn${(prefs.graphicsMode || 'auto') === 'auto' ? ' is-active' : ''}" data-pref-graphics="auto" aria-pressed="${(prefs.graphicsMode || 'auto') === 'auto' ? 'true' : 'false'}">Otomatis</button>
+          <button type="button" class="seg-btn${prefs.graphicsMode === 'hd' ? ' is-active' : ''}" data-pref-graphics="hd" aria-pressed="${prefs.graphicsMode === 'hd' ? 'true' : 'false'}">HD</button>
+          <button type="button" class="seg-btn${prefs.graphicsMode === 'lite' ? ' is-active' : ''}" data-pref-graphics="lite" aria-pressed="${prefs.graphicsMode === 'lite' ? 'true' : 'false'}">Ringan</button>
         </div>
       </div>
       <div class="pref-field">

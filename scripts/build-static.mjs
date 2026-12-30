@@ -12,6 +12,7 @@ const landingFiles = [
   'world.html',
   'world.css',
   'auth.css',
+  'admin.css',
   'dashboard.css',
   'holiday-theme.css',
   'dashboard-tour.css',
@@ -25,6 +26,9 @@ const landingFiles = [
   'auth.mjs',
   'auth-config.mjs',
   'auth-page.mjs',
+  'admin-app.mjs',
+  'admin-views.mjs',
+  'site-banner.mjs',
   'dashboard-app.mjs',
   'dashboard-shell-helpers.mjs',
   'dashboard-navigation.mjs',
@@ -193,6 +197,8 @@ async function copyStaticPagesAndAssets() {
   await writeFile(join(dist, 'masuk', 'index.html'), authHtml, 'utf8');
   await mkdir(join(dist, 'dashboard'), { recursive: true });
   await copyFile(join(root, 'landing', 'dashboard.html'), join(dist, 'dashboard', 'index.html'));
+  await mkdir(join(dist, 'admin'), { recursive: true });
+  await copyFile(join(root, 'landing', 'admin.html'), join(dist, 'admin', 'index.html'));
   await copyIfExists(join(root, 'landing', 'favicon.ico'), join(dist, 'landing', 'favicon.ico'));
   await copyIfExists(join(root, 'landing', 'favicon.ico'), join(dist, 'favicon.ico'));
   await copyIfExists(join(root, 'landing', 'icon.svg'), join(dist, 'landing', 'icon.svg'));

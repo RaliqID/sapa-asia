@@ -1,7 +1,7 @@
 import {
   BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, DataTexture, DoubleSide,
-  LinearFilter, MathUtils, Mesh, MeshBasicMaterial, Sprite, SpriteMaterial,
-  SRGBColorSpace, Vector3,
+  InstancedBufferAttribute, InstancedMesh, LinearFilter, MathUtils, Matrix4, Mesh,
+  MeshBasicMaterial, PlaneGeometry, ShaderMaterial, SRGBColorSpace, Vector3,
 } from './vendor/three.module.js';
 
 const ASIA_FLIGHT_HUBS = [
@@ -226,9 +226,21 @@ function syncWingtipRibbon(r, points) {
   r.geo.attributes.position.needsUpdate = true;
 }
 
+function syncWingtipHead(r) {
+  const h = r.history[0];
+  const halfW = 0.042;
+  r.positions[0] = h.pos.x - h.side.x * halfW;
+  r.positions[1] = h.pos.y - h.side.y * halfW;
+  r.positions[2] = h.pos.z - h.side.z * halfW;
+  r.positions[3] = h.pos.x + h.side.x * halfW;
+  r.positions[4] = h.pos.y + h.side.y * halfW;
+  r.positions[5] = h.pos.z + h.side.z * halfW;
+  r.geo.attributes.position.needsUpdate = true;
+}
+
 export function createPlaneWingtipTrails(group, trackGeo, trackMat) {
-  const POINTS = 46;
-  const SAMPLE_INTERVAL = 0.042;
+  const POINTS = 30;
+  const SAMPLE_INTERVAL = 0.062;
   const ribbonTex = makeWingtipRibbonTexture();
   const ribbonMat = trackMat(new MeshBasicMaterial({
     map: ribbonTex,
@@ -266,7 +278,7 @@ export function createPlaneWingtipTrails(group, trackGeo, trackMat) {
         localTip.set(r.sideSign * 1.22, 0.23, -0.09);
         worldTip.copy(localTip).applyMatrix4(plane.matrixWorld);
         for (let i = 0; i < POINTS; i++) {
-          r.history[i].pos.copy(worldTip).addScaledVector(backwardDir, i * 0.14);
+          r.history[i].pos.copy(worldTip).addScaledVector(backwardDir, i * 0.20);
           r.history[i].side.copy(rightVec);
         }
         syncWingtipRibbon(r, POINTS);
@@ -275,7 +287,8 @@ export function createPlaneWingtipTrails(group, trackGeo, trackMat) {
     update(dt, plane) {
       plane.updateMatrixWorld(true);
       sampleTimer += dt;
-      if (sampleTimer >= SAMPLE_INTERVAL) {
+      const stepped = sampleTimer >= SAMPLE_INTERVAL;
+      if (stepped) {
         sampleTimer %= SAMPLE_INTERVAL;
         for (const r of ribbons) {
           for (let i = POINTS - 1; i > 0; i--) {
@@ -285,7 +298,8 @@ export function createPlaneWingtipTrails(group, trackGeo, trackMat) {
         }
       }
       writeTipHead(plane);
-      for (const r of ribbons) syncWingtipRibbon(r, POINTS);
+      if (stepped) { for (const r of ribbons) syncWingtipRibbon(r, POINTS); }
+      else { for (const r of ribbons) syncWingtipHead(r); }
     },
     dispose() {
       ribbonTex.dispose();
@@ -328,6 +342,36 @@ function makeSmokePuffTexture() {
   return tex;
 }
 
+const SMOKE_BILLBOARD_VERT = `
+  attribute vec3 aCenter;
+  attribute vec2 aScale;
+  attribute float aAlpha;
+  varying vec2 vUv;
+  varying float vAlpha;
+  void main() {
+    vUv = uv;
+    vAlpha = aAlpha;
+    vec4 mvPos = modelViewMatrix * vec4(aCenter, 1.0);
+    mvPos.xy += position.xy * aScale * step(0.005, aAlpha);
+    gl_Position = projectionMatrix * mvPos;
+  }
+`;
+
+const SMOKE_BILLBOARD_FRAG = `
+  uniform sampler2D uMap;
+  uniform vec3 uTint;
+  varying vec2 vUv;
+  varying float vAlpha;
+  void main() {
+    if (vAlpha <= 0.005) discard;
+    vec4 tex = texture2D(uMap, vUv);
+    float alpha = tex.a * vAlpha;
+    if (alpha <= 0.004) discard;
+    gl_FragColor = vec4(tex.rgb * uTint, alpha);
+    #include <colorspace_fragment>
+  }
+`;
+
 export function createPlaneSmokeSystem(group, trackMat) {
   const PUFF_COUNT = 26;
   const PUFF_LIFE = 2.1;
@@ -336,25 +380,57 @@ export function createPlaneSmokeSystem(group, trackMat) {
   const puffTint = new Color('#fffdf6');
   const upVec = new Vector3(0, 1, 0);
   const emitSide = new Vector3();
-  const puffs = Array.from({ length: PUFF_COUNT }, () => {
-    const mat = trackMat(new SpriteMaterial({
-      map: puffTexture, color: puffTint, transparent: true, opacity: 0, depthWrite: false, toneMapped: false,
-    }));
-    const sprite = new Sprite(mat);
-    sprite.visible = false;
-    group.add(sprite);
-    return { sprite, mat, age: PUFF_LIFE + 1, vel: new Vector3(), baseScale: 0.22, maxScale: 0.96 };
-  });
+
+  const geo = new PlaneGeometry(1, 1);
+  const centers = new Float32Array(PUFF_COUNT * 3);
+  const scales = new Float32Array(PUFF_COUNT * 2);
+  const alphas = new Float32Array(PUFF_COUNT);
+  const centerAttr = new InstancedBufferAttribute(centers, 3);
+  const scaleAttr = new InstancedBufferAttribute(scales, 2);
+  const alphaAttr = new InstancedBufferAttribute(alphas, 1);
+  geo.setAttribute('aCenter', centerAttr);
+  geo.setAttribute('aScale', scaleAttr);
+  geo.setAttribute('aAlpha', alphaAttr);
+
+  const mat = trackMat(new ShaderMaterial({
+    uniforms: { uMap: { value: puffTexture }, uTint: { value: puffTint } },
+    vertexShader: SMOKE_BILLBOARD_VERT,
+    fragmentShader: SMOKE_BILLBOARD_FRAG,
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+  }));
+  const mesh = new InstancedMesh(geo, mat, PUFF_COUNT);
+  const idMat = new Matrix4();
+  for (let i = 0; i < PUFF_COUNT; i++) mesh.setMatrixAt(i, idMat);
+  mesh.instanceMatrix.needsUpdate = true;
+  mesh.frustumCulled = false;
+  group.add(mesh);
+
+  const puffs = Array.from({ length: PUFF_COUNT }, (_, idx) => ({
+    idx, pos: new Vector3(), age: PUFF_LIFE + 1, vel: new Vector3(), baseScale: 0.22, maxScale: 0.96,
+  }));
   let emitTimer = 0;
   let nextPuffIdx = 0;
 
   function applyPuffVisual(puff) {
-    if (puff.age >= PUFF_LIFE) { puff.sprite.visible = false; puff.mat.opacity = 0; return; }
+    const i = puff.idx;
+    if (puff.age >= PUFF_LIFE) { alphas[i] = 0; scales[i * 2] = 0; scales[i * 2 + 1] = 0; return; }
     const t = puff.age / PUFF_LIFE;
     const scale = MathUtils.lerp(puff.baseScale, puff.maxScale, 1 - Math.pow(1 - t, 2.2));
-    puff.sprite.scale.set(scale, scale * 0.88, 1);
-    puff.mat.opacity = 0.52 * MathUtils.smoothstep(t, 0, 0.09) * (1 - MathUtils.smoothstep(t, 0.18, 1));
-    puff.sprite.visible = puff.mat.opacity > 0.01;
+    const opacity = 0.52 * MathUtils.smoothstep(t, 0, 0.09) * (1 - MathUtils.smoothstep(t, 0.18, 1));
+    centers[i * 3] = puff.pos.x;
+    centers[i * 3 + 1] = puff.pos.y;
+    centers[i * 3 + 2] = puff.pos.z;
+    scales[i * 2] = opacity > 0.01 ? scale : 0;
+    scales[i * 2 + 1] = opacity > 0.01 ? scale * 0.88 : 0;
+    alphas[i] = opacity > 0.01 ? opacity : 0;
+  }
+
+  function flush() {
+    centerAttr.needsUpdate = true;
+    scaleAttr.needsUpdate = true;
+    alphaAttr.needsUpdate = true;
   }
 
   function spawnPuffAt(origin, dir, initialAge = 0) {
@@ -366,12 +442,11 @@ export function createPlaneSmokeSystem(group, trackMat) {
     puff.baseScale = 0.24 + (nextPuffIdx % 3) * 0.035;
     puff.maxScale = 0.92 + (nextPuffIdx % 4) * 0.12;
     puff.vel.set(-dir.x * 0.26 + emitSide.x * jitter * 4, 0.14 + (nextPuffIdx % 3) * 0.035, -dir.z * 0.26 + emitSide.z * jitter * 4);
-    puff.sprite.position.set(
+    puff.pos.set(
       origin.x - dir.x * 1.1 + emitSide.x * jitter + puff.vel.x * initialAge,
       origin.y - 0.03 + puff.vel.y * initialAge,
       origin.z - dir.z * 1.1 + emitSide.z * jitter + puff.vel.z * initialAge,
     );
-    puff.sprite.visible = true;
     applyPuffVisual(puff);
   }
 
@@ -381,19 +456,21 @@ export function createPlaneSmokeSystem(group, trackMat) {
       const pastPos = origin.clone().addScaledVector(dir, -i * 0.28);
       spawnPuffAt(pastPos, dir, age);
     }
+    flush();
   }
 
   function update(dt, pos, tangent) {
     for (const puff of puffs) {
       if (puff.age < PUFF_LIFE) {
         puff.age += dt;
-        puff.sprite.position.addScaledVector(puff.vel, dt);
+        puff.pos.addScaledVector(puff.vel, dt);
         applyPuffVisual(puff);
       }
     }
     emitTimer += dt;
     while (emitTimer >= PUFF_INTERVAL) { emitTimer -= PUFF_INTERVAL; spawnPuffAt(pos, tangent, 0); }
+    flush();
   }
 
-  return { seedBehind, update, dispose: () => puffTexture.dispose() };
+  return { seedBehind, update, dispose: () => { geo.dispose(); puffTexture.dispose(); } };
 }

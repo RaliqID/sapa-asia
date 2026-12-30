@@ -348,6 +348,10 @@ export const UI_TEXT_EN = Object.freeze({
   'Tahap 01: Klik negara di peta, atau tekan Kejutkan saya untuk memulai!': 'Stage 01: Click any country on the map, or tap Surprise me to begin!',
   'Tampilan & Suara': 'Appearance & Sound',
   'Tema Dashboard': 'Dashboard Theme',
+  'Kualitas 3D': '3D Quality',
+  'Ringan menghemat GPU': 'Lite saves GPU power',
+  'Otomatis': 'Auto',
+  'Ringan': 'Lite',
   'Siang Hangat': 'Warm Daylight',
   'Studio Malam': 'Night Studio',
   'Bahasa Aplikasi': 'Interface Language',
@@ -1054,6 +1058,10 @@ export const UI_ATTR_EN = Object.freeze({
   'Tutup panel negara': 'Close country panel',
   'Kembali ke beranda Sapa Asia': 'Back to Sapa Asia home',
   'Sapa Asia, kembali ke panorama': 'Sapa Asia, return to panorama',
+  'Pengurus': 'Admin',
+  'Console Owner Sapa Asia': 'Sapa Asia Owner Console',
+  'Console Pengurus Sapa Asia': 'Sapa Asia Admin Console',
+  'Kelola pengguna, keamanan, log audit & situs': 'Manage users, security, audit logs & site',
 });
 
 export const UI_REGEX_EN = Object.freeze([

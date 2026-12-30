@@ -375,6 +375,40 @@ html[data-theme="dark"] .seg-btn.is-active {
   color: var(--pd-accent-ink);
 }
 
+.profile-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.profile-role-badge--owner {
+  background: #eab354;
+  color: #12261f;
+}
+
+.profile-role-badge--admin {
+  background: rgb(82 198 155 / 0.22);
+  color: #8ce5c2;
+  border: 1px solid rgb(82 198 155 / 0.42);
+}
+
+.passport-action-btn--admin {
+  border-color: rgb(143 84 10 / 0.42);
+  background: #f9efd9;
+  color: #12261f;
+}
+
+html[data-theme="dark"] .passport-action-btn--admin {
+  border-color: rgb(234 179 84 / 0.44);
+  background: rgb(234 179 84 / 0.14);
+  color: #f6f2e8;
+}
+
 @media (max-width: 420px) {
   .pd-backup-actions {
     grid-template-columns: 1fr;

@@ -184,21 +184,26 @@ function buildAirRoutes(placeOnLand, trackGeo, trackMat, trackTex) {
     [[72.87, 19.08], [28.98, 41.01], 2.45, 0.032],
   ];
   const pipGeo = trackGeo(new SphereGeometry(0.032, 8, 6));
+  const pipInst = new InstancedMesh(pipGeo, pipMat, routePairs.length);
+  pipInst.frustumCulled = false;
+  routesGroup.add(pipInst);
+  const tubeParts = [];
   const routeTravelers = routePairs.map(([fromLL, toLL, arcHeight, speed], i) => {
     const start = placeOnLand(fromLL[0], fromLL[1], 0.08);
     const end = placeOnLand(toLL[0], toLL[1], 0.08);
     const mid = start.clone().lerp(end, 0.5);
     mid.y = Math.max(start.y, end.y) + arcHeight;
     const curve = new QuadraticBezierCurve3(start, mid, end);
-    routesGroup.add(new Mesh(trackGeo(new TubeGeometry(curve, 36, 0.011, 6, false)), routeMat));
-    const traveler = new Group();
+    const tubeGeo = new TubeGeometry(curve, 32, 0.011, 6, false);
+    tubeParts.push({ geo: tubeGeo });
     const halo = new Sprite(pipHaloMat);
     halo.scale.set(0.18, 0.18, 1);
-    traveler.add(new Mesh(pipGeo, pipMat), halo);
-    routesGroup.add(traveler);
-    return { curve, node: traveler, phase: (i * 0.23) % 1, speed };
+    routesGroup.add(halo);
+    return { index: i, curve, halo, phase: (i * 0.23) % 1, speed };
   });
-  return { routesGroup, routeTravelers, routeMat, pipMat, pipHaloMat };
+  routesGroup.add(new Mesh(mergeStaticMeshParts(tubeParts, trackGeo), routeMat));
+  for (const p of tubeParts) p.geo.dispose();
+  return { routesGroup, routeTravelers, pipInst, routeMat, pipMat, pipHaloMat };
 }
 
 function createVesselSharedAssets(vermilionMat, trackGeo, trackMat, trackTex) {
@@ -377,30 +382,38 @@ function buildSkyWildlife({ project, trackGeo, trackMat }) {
     { center: [135, 31], rx: 2.1, rz: 1.6, y: 2.1, speed: 0.19, count: 3 },
     { center: [79, 8], rx: 2.2, rz: 1.5, y: 1.9, speed: 0.15, count: 3 },
   ];
+  const totalWings = flockConfigs.reduce((s, c) => s + c.count * 2, 0);
+  const wingInst = new InstancedMesh(wingGeo, birdMat, totalWings);
+  wingInst.frustumCulled = false;
+  birdsGroup.add(wingInst);
+
+  let wingSlot = 0;
   const birdFlocks = flockConfigs.map((cfg, fIdx) => {
     const [cx, cz] = project(cfg.center);
-    const flockNode = new Group();
     const birds = Array.from({ length: cfg.count }, (_, b) => {
-      const bird = new Group();
       const side = b === 0 ? 0 : (b % 2 === 1 ? -1 : 1), rank = Math.ceil(b / 2);
-      bird.position.set(side * rank * 0.18, (b % 2) * 0.03, -rank * 0.16);
-      const leftWing = new Mesh(wingGeo, birdMat);
-      leftWing.rotation.y = Math.PI;
-      const rightWing = new Mesh(wingGeo, birdMat);
-      bird.add(leftWing, rightWing);
-      flockNode.add(bird);
-      return { leftWing, rightWing, offset: b * 0.85 + fIdx };
+      const leftSlot = wingSlot++;
+      const rightSlot = wingSlot++;
+      return {
+        lx: side * rank * 0.18, ly: (b % 2) * 0.03, lz: -rank * 0.16,
+        leftSlot, rightSlot, offset: b * 0.85 + fIdx,
+      };
     });
-    birdsGroup.add(flockNode);
-    return { node: flockNode, birds, cx, cz, rx: cfg.rx, rz: cfg.rz, y: cfg.y, speed: cfg.speed, angle: fIdx * 2.1 };
+    return { birds, cx, cz, rx: cfg.rx, rz: cfg.rz, y: cfg.y, speed: cfg.speed, angle: fIdx * 2.1 };
   });
 
-  return { birdsGroup, birdFlocks };
+  return { birdsGroup, wingInst, birdFlocks };
 }
 
-function updateEcosystemFrame({ routeTravelers, vessels, shipInstances, wakeInst, birdFlocks, bezelGroup, elapsed, scratch }) {
-  const { tmpPos, tmpTan, shipMat, shipEuler, shipQuat, shipScale, wakeLocal, wakeMat, wakePos, wakeQuat, wakeScale } = scratch;
-  for (const tr of routeTravelers) { tr.curve.getPointAt(tr.phase, tmpPos); tr.node.position.copy(tmpPos); }
+function updateEcosystemFrame({ routeTravelers, pipInst, vessels, shipInstances, wakeInst, wingInst, birdFlocks, bezelGroup, elapsed, scratch }) {
+  const { tmpPos, tmpTan, shipMat, shipEuler, shipQuat, shipScale, unitScale, wakeLocal, wakeMat, wakePos, wakeQuat, wakeScale, flockMat, wingLocal, wingMat } = scratch;
+  for (const tr of routeTravelers) {
+    tr.curve.getPointAt(tr.phase, tmpPos);
+    tr.halo.position.copy(tmpPos);
+    shipMat.makeTranslation(tmpPos.x, tmpPos.y, tmpPos.z);
+    pipInst.setMatrixAt(tr.index, shipMat);
+  }
+  pipInst.instanceMatrix.needsUpdate = true;
   for (const v of vessels) {
     v.curve.getPointAt(v.phase, tmpPos);
     v.curve.getTangentAt(v.phase, tmpTan);
@@ -423,14 +436,25 @@ function updateEcosystemFrame({ routeTravelers, vessels, shipInstances, wakeInst
   wakeInst.instanceMatrix.needsUpdate = true;
   for (const flock of birdFlocks) {
     const a = flock.angle;
-    flock.node.position.set(flock.cx + Math.cos(a) * flock.rx, flock.y + Math.sin(a * 2) * 0.14, flock.cz + Math.sin(a) * flock.rz);
-    flock.node.rotation.y = Math.atan2(-Math.sin(a) * flock.rx, Math.cos(a) * flock.rz);
+    const fyaw = Math.atan2(-Math.sin(a) * flock.rx, Math.cos(a) * flock.rz);
+    shipEuler.set(0, fyaw, 0, 'YXZ');
+    shipQuat.setFromEuler(shipEuler);
+    flockMat.compose(tmpPos.set(flock.cx + Math.cos(a) * flock.rx, flock.y + Math.sin(a * 2) * 0.14, flock.cz + Math.sin(a) * flock.rz), shipQuat, unitScale);
     for (const b of flock.birds) {
       const flap = Math.sin(elapsed * 6.8 + b.offset) * 0.44;
-      b.leftWing.rotation.z = -flap;
-      b.rightWing.rotation.z = flap;
+      shipEuler.set(0, Math.PI, -flap, 'XYZ');
+      shipQuat.setFromEuler(shipEuler);
+      wingLocal.compose(tmpPos.set(b.lx, b.ly, b.lz), shipQuat, unitScale);
+      wingMat.multiplyMatrices(flockMat, wingLocal);
+      wingInst.setMatrixAt(b.leftSlot, wingMat);
+      shipEuler.set(0, 0, flap, 'XYZ');
+      shipQuat.setFromEuler(shipEuler);
+      wingLocal.compose(tmpPos.set(b.lx, b.ly, b.lz), shipQuat, unitScale);
+      wingMat.multiplyMatrices(flockMat, wingLocal);
+      wingInst.setMatrixAt(b.rightSlot, wingMat);
     }
   }
+  wingInst.instanceMatrix.needsUpdate = true;
   bezelGroup.rotation.y = elapsed * 0.03;
 }
 
@@ -474,17 +498,21 @@ export function createLivingEcosystem({ project, sampleSurface, modelHeight, bou
     shipEuler: new Euler(0, 0, 0, 'YXZ'),
     shipQuat: new Quaternion(),
     shipScale: new Vector3(0.84, 0.84, 0.84),
+    unitScale: new Vector3(1, 1, 1),
     wakeLocal: new Matrix4(),
     wakeMat: new Matrix4(),
     wakePos: new Vector3(0, 0.012, -0.54),
     wakeQuat: new Quaternion().setFromEuler(new Euler(-Math.PI / 2, 0, Math.PI)),
     wakeScale: new Vector3(1, 1, 1),
+    flockMat: new Matrix4(),
+    wingLocal: new Matrix4(),
+    wingMat: new Matrix4(),
   };
   let elapsed = 0;
   const applyPositions = () => updateEcosystemFrame({
-    routeTravelers: routes.routeTravelers, vessels: maritime.vessels,
+    routeTravelers: routes.routeTravelers, pipInst: routes.pipInst, vessels: maritime.vessels,
     shipInstances: maritime.shipInstances, wakeInst: maritime.wakeInst,
-    birdFlocks: wildlife.birdFlocks, bezelGroup: chart.bezelGroup, elapsed, scratch,
+    wingInst: wildlife.wingInst, birdFlocks: wildlife.birdFlocks, bezelGroup: chart.bezelGroup, elapsed, scratch,
   });
   applyPositions();
 

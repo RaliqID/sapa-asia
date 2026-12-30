@@ -82,12 +82,13 @@ function startAtlas2DLoad({ dom, state, getSelectMapCountry, renderAtlasHud, onR
 
 function startAtlas3DLoad({ dom, state, prefs, motion, isMobile, getConqueredIds, renderAtlasHud, hasArrived, markArrived, onReady }) {
   return import('./world-scene.mjs')
-    .then(({ mountWorld }) => (isMobile() ? null : mountWorld(dom.atlasCanvas, { mutePlane: true, interactiveOrbit: true, holidaySanta: true, onOrbitChange: renderAtlasHud })))
+    .then(({ mountWorld }) => (isMobile() ? null : mountWorld(dom.atlasCanvas, { mutePlane: true, interactiveOrbit: true, holidaySanta: true, graphicsMode: prefs.graphicsMode || 'auto', onOrbitChange: renderAtlasHud })))
     .then(async mounted => {
       if (!mounted) return;
       if (isMobile()) { mounted.destroy(); return; }
       onReady(mounted);
       mounted.resize();
+      mounted.setGraphicsMode?.(prefs.graphicsMode || 'auto');
       mounted.setSkyMood?.(prefs.atlasSky || 'pagi', true);
       mounted.setConqueredCountries?.(getConqueredIds?.() || []);
       dom.atlasStage.dataset.atlasState = 'ready';
@@ -179,6 +180,7 @@ export function createAtlasManager({ dom, state, prefs, motion, getSelectMapCoun
   return {
     getWorld3D: () => m.world3D, getAtlas2D: () => m.atlas2D, isMobile, syncMobile2DChrome,
     renderAtlasHud, ensureAtlas3D, reloadAtlas3D, syncRegionBarThumb,
+    setGraphicsMode: mode => m.world3D?.setGraphicsMode?.(mode),
     setConqueredCountries: ids => m.world3D?.setConqueredCountries?.(ids),
   };
 }

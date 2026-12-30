@@ -45,6 +45,7 @@
   <script type="module" src="./profile/phrase-audio.mjs"></script>
   <script type="module" src="./holiday-theme.mjs"></script>
   <script type="module" src="./i18n-boot.mjs"></script>
+  <script type="module" src="./site-banner.mjs"></script>
 </head>
 <body>
   <div id="cloud-opening" class="cloud-opening">
@@ -112,26 +113,52 @@
 
         <div class="chapter-captions">
           <div class="chapter-caption chapter-caption--panorama">
-            <p class="chapter-label">Atlas interaktif</p>
-            <h1 id="world-title">Asia <span>di atas awan</span></h1>
-            <p class="hero-description">Jelajahi 48 negara di lima kawasan. Kenali tempat, budaya, dan bahasa lewat atlas 3D.</p>
-            <div class="panorama-actions">
-              <a class="chapter-link panorama-primary" href="#tujuan">
-                Buka atlas
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 12h15m-5-5 5 5-5 5"/>
-                </svg>
-              </a>
-              <a class="chapter-link panorama-secondary" href="#permukaan">
-                Susuri daratan
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 4v15m-5-5 5 5 5-5"/>
-                </svg>
-              </a>
-              <button class="chapter-link panorama-find" type="button" data-country-open aria-haspopup="dialog" aria-controls="world-country-search">
-                Cari negara
-              </button>
+            <div class="panorama-hero-main">
+              <p class="chapter-label">Atlas interaktif</p>
+              <h1 id="world-title">Asia <span>di atas awan</span></h1>
+              <p class="hero-description">Jelajahi 48 negara di lima kawasan. Kenali tempat, budaya, dan bahasa lewat atlas 3D.</p>
+              <div class="panorama-actions">
+                <a class="chapter-link panorama-primary" href="#tujuan">
+                  Buka atlas
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12h15m-5-5 5 5-5 5"/>
+                  </svg>
+                </a>
+                <a class="chapter-link panorama-secondary" href="#permukaan">
+                  Susuri daratan
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 4v15m-5-5 5 5 5-5"/>
+                  </svg>
+                </a>
+                <button class="chapter-link panorama-find" type="button" data-country-open aria-haspopup="dialog" aria-controls="world-country-search">
+                  Cari negara
+                </button>
+              </div>
             </div>
+            <nav class="panorama-destinations" aria-label="Contoh profil negara">
+              <p>Pilihan tujuan</p>
+              <ul>
+                <li>
+                  <a href="/profil/jepang">
+                    <span class="postcard-photo"><img src="./profile/asakusa.jpg" alt="" width="960" height="720" decoding="async"></span>
+                    <span class="postcard-title"><strong>Jepang</strong><small>Asakusa</small></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/profil/bhutan">
+                    <span class="postcard-photo"><img src="./media/regions/paro-bhutan.webp" alt="" width="960" height="640" decoding="async"></span>
+                    <span class="postcard-title"><strong>Bhutan</strong><small>Paro Taktsang</small></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/profil/uzbekistan">
+                    <span class="postcard-photo"><img src="./media/regions/registan-uzbekistan.webp" alt="" width="960" height="640" decoding="async"></span>
+                    <span class="postcard-title"><strong>Uzbekistan</strong><small>Registan</small></span>
+                  </a>
+                </li>
+              </ul>
+              <a class="panorama-photo-credits" href="#sumber-visual">Kredit foto</a>
+            </nav>
           </div>
           <aside id="nara-greeter" class="nara-greeter" aria-label="Sapaan Nara">
             <button id="nara-greeter-open" class="nara-greeter-card" type="button" aria-controls="nara-tour">
@@ -153,30 +180,6 @@
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
             </button>
           </aside>
-          <nav class="panorama-destinations" aria-label="Contoh profil negara">
-            <p>Pilihan tujuan</p>
-            <ul>
-              <li>
-                <a href="/profil/jepang">
-                  <span class="postcard-photo"><img src="./profile/asakusa.jpg" alt="" width="960" height="720" decoding="async"></span>
-                  <span class="postcard-title"><strong>Jepang</strong><small>Asakusa</small></span>
-                </a>
-              </li>
-              <li>
-                <a href="/profil/bhutan">
-                  <span class="postcard-photo"><img src="./media/regions/paro-bhutan.webp" alt="" width="960" height="640" decoding="async"></span>
-                  <span class="postcard-title"><strong>Bhutan</strong><small>Paro Taktsang</small></span>
-                </a>
-              </li>
-              <li>
-                <a href="/profil/uzbekistan">
-                  <span class="postcard-photo"><img src="./media/regions/registan-uzbekistan.webp" alt="" width="960" height="640" decoding="async"></span>
-                  <span class="postcard-title"><strong>Uzbekistan</strong><small>Registan</small></span>
-                </a>
-              </li>
-            </ul>
-            <a class="panorama-photo-credits" href="#sumber-visual">Kredit foto</a>
-          </nav>
           <div class="chapter-caption chapter-caption--relief">
             <div class="relief-masthead">
               <div class="relief-masthead-main">

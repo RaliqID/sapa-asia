@@ -1,6 +1,6 @@
 import {
-  BoxGeometry, CapsuleGeometry, CircleGeometry, Color, ConeGeometry,
-  CylinderGeometry, Data3DTexture, DoubleSide, Group, IcosahedronGeometry,
+  BoxGeometry, BufferGeometry, CapsuleGeometry, CircleGeometry, Color, ConeGeometry,
+  CylinderGeometry, Data3DTexture, DoubleSide, Euler, Float32BufferAttribute, Group, IcosahedronGeometry,
   InstancedBufferAttribute, InstancedMesh, LinearFilter, MathUtils, Matrix4, Mesh,
   MeshBasicMaterial, MeshStandardMaterial, Quaternion, RGBAFormat, RepeatWrapping,
   ShaderMaterial, SphereGeometry, UnsignedByteType, Vector3,
@@ -492,53 +492,81 @@ export function createPropellerAudio() {
   };
 }
 
-function buildPlaneFuselageAndProp(plane, mats, trackGeo) {
-  const { redMat, redDeepMat, creamMat, brassMat, glassMat, darkMetalMat, propBlurMat } = mats;
-  const addMesh = (geo, mat, [x, y, z], opts = {}) => {
-    const mesh = new Mesh(geo, mat);
-    mesh.position.set(x, y, z);
-    if (opts.rx) mesh.rotation.x = opts.rx;
-    if (opts.rz) mesh.rotation.z = opts.rz;
-    if (opts.scale) mesh.scale.set(...opts.scale);
-    if (opts.cast) mesh.castShadow = true;
-    plane.add(mesh);
-    return mesh;
-  };
+function mergePlaneBuckets(parent, buckets, trackGeo) {
+  const mat4 = new Matrix4(), euler = new Euler(), quat = new Quaternion();
+  const posV = new Vector3(), sclV = new Vector3();
+  for (const [mat, parts] of buckets) {
+    const positions = [], normals = [], indices = [];
+    let offset = 0;
+    for (const { geo, pos, rx = 0, ry = 0, rz = 0, scale = [1, 1, 1] } of parts) {
+      euler.set(rx, ry, rz);
+      quat.setFromEuler(euler);
+      mat4.compose(posV.set(pos[0], pos[1], pos[2]), quat, sclV.set(scale[0], scale[1], scale[2]));
+      const clone = geo.clone();
+      clone.applyMatrix4(mat4);
+      if (!clone.attributes.normal) clone.computeVertexNormals();
+      const pAttr = clone.attributes.position, nAttr = clone.attributes.normal;
+      for (let i = 0; i < pAttr.count; i++) {
+        positions.push(pAttr.getX(i), pAttr.getY(i), pAttr.getZ(i));
+        normals.push(nAttr.getX(i), nAttr.getY(i), nAttr.getZ(i));
+      }
+      if (clone.index) { for (let i = 0; i < clone.index.count; i++) indices.push(offset + clone.index.getX(i)); }
+      else { for (let i = 0; i < pAttr.count; i++) indices.push(offset + i); }
+      offset += pAttr.count;
+      clone.dispose();
+    }
+    const merged = trackGeo(new BufferGeometry());
+    merged.setAttribute('position', new Float32BufferAttribute(positions, 3));
+    merged.setAttribute('normal', new Float32BufferAttribute(normals, 3));
+    merged.setIndex(indices);
+    parent.add(new Mesh(merged, mat));
+  }
+}
 
-  addMesh(trackGeo(new BoxGeometry(0.33, 0.31, 0.74)), redMat, [0, 0.02, 0.06], { cast: true });
-  addMesh(trackGeo(new CylinderGeometry(0.165, 0.165, 0.74, 16)), redMat, [0, 0.145, 0.06], { rx: Math.PI / 2, scale: [1, 1, 0.58] });
-  addMesh(trackGeo(new CylinderGeometry(0.066, 0.162, 0.94, 14)), redMat, [0, 0.02, -0.75], { rx: -Math.PI / 2, scale: [0.95, 1, 1.06], cast: true });
-  addMesh(trackGeo(new CylinderGeometry(0.128, 0.168, 0.42, 16)), redDeepMat, [0, 0.005, 0.61], { rx: Math.PI / 2, cast: true });
-  addMesh(trackGeo(new CylinderGeometry(0.169, 0.169, 0.055, 16)), creamMat, [0, 0.005, 0.43], { rx: Math.PI / 2 });
-  addMesh(trackGeo(new CylinderGeometry(0.12, 0.128, 0.06, 16)), darkMetalMat, [0, 0.005, 0.82], { rx: Math.PI / 2 });
-  const exhaustGeo = trackGeo(new CylinderGeometry(0.019, 0.019, 0.17, 8));
-  for (const side of [-1, 1]) addMesh(exhaustGeo, darkMetalMat, [side * 0.155, -0.075, 0.57], { rx: Math.PI / 2 - 0.18, rz: side * 0.45 });
-  addMesh(trackGeo(new BoxGeometry(0.345, 0.048, 0.76)), creamMat, [0, -0.032, 0.05]);
-  addMesh(trackGeo(new CylinderGeometry(0.074, 0.168, 0.88, 12)), creamMat, [0, -0.02, -0.72], { rx: -Math.PI / 2, scale: [1.01, 1, 0.25] });
-  addMesh(trackGeo(new BoxGeometry(0.29, 0.155, 0.18)), glassMat, [0, 0.132, 0.39], { rx: -0.52 });
-  const windowGeo = trackGeo(new BoxGeometry(0.346, 0.112, 0.148));
-  for (const zPos of [0.22, 0.03, -0.15]) addMesh(windowGeo, glassMat, [0, 0.078, zPos]);
+function createPlanePartCollector() {
+  const buckets = new Map();
+  const rawGeos = new Set();
+  const add = (geo, mat, pos, opts = {}) => {
+    rawGeos.add(geo);
+    if (!buckets.has(mat)) buckets.set(mat, []);
+    buckets.get(mat).push({ geo, pos, ...opts });
+  };
+  const flush = (parent, trackGeo) => {
+    mergePlaneBuckets(parent, buckets, trackGeo);
+    for (const g of rawGeos) g.dispose();
+  };
+  return { add, flush };
+}
+
+function buildPlaneFuselageAndProp(plane, mats, trackGeo, body) {
+  const { redMat, redDeepMat, creamMat, brassMat, glassMat, darkMetalMat, propBlurMat } = mats;
+  body.add(new BoxGeometry(0.33, 0.31, 0.74), redMat, [0, 0.02, 0.06]);
+  body.add(new CylinderGeometry(0.165, 0.165, 0.74, 16), redMat, [0, 0.145, 0.06], { rx: Math.PI / 2, scale: [1, 1, 0.58] });
+  body.add(new CylinderGeometry(0.066, 0.162, 0.94, 14), redMat, [0, 0.02, -0.75], { rx: -Math.PI / 2, scale: [0.95, 1, 1.06] });
+  body.add(new CylinderGeometry(0.128, 0.168, 0.42, 16), redDeepMat, [0, 0.005, 0.61], { rx: Math.PI / 2 });
+  body.add(new CylinderGeometry(0.169, 0.169, 0.055, 16), creamMat, [0, 0.005, 0.43], { rx: Math.PI / 2 });
+  body.add(new CylinderGeometry(0.12, 0.128, 0.06, 16), darkMetalMat, [0, 0.005, 0.82], { rx: Math.PI / 2 });
+  const exhaustGeo = new CylinderGeometry(0.019, 0.019, 0.17, 8);
+  for (const side of [-1, 1]) body.add(exhaustGeo, darkMetalMat, [side * 0.155, -0.075, 0.57], { rx: Math.PI / 2 - 0.18, rz: side * 0.45 });
+  body.add(new BoxGeometry(0.345, 0.048, 0.76), creamMat, [0, -0.032, 0.05]);
+  body.add(new CylinderGeometry(0.074, 0.168, 0.88, 12), creamMat, [0, -0.02, -0.72], { rx: -Math.PI / 2, scale: [1.01, 1, 0.25] });
+  body.add(new BoxGeometry(0.29, 0.155, 0.18), glassMat, [0, 0.132, 0.39], { rx: -0.52 });
+  const windowGeo = new BoxGeometry(0.346, 0.112, 0.148);
+  for (const zPos of [0.22, 0.03, -0.15]) body.add(windowGeo, glassMat, [0, 0.078, zPos]);
 
   const propHub = new Group();
   propHub.position.set(0, 0.005, 0.87);
-  const spinner = new Mesh(trackGeo(new ConeGeometry(0.07, 0.19, 16)), brassMat);
-  spinner.rotation.x = Math.PI / 2;
-  spinner.position.z = 0.065;
-  propHub.add(spinner);
-  const bladeGeo = trackGeo(new BoxGeometry(0.056, 0.38, 0.017));
-  const bladeTipGeo = trackGeo(new BoxGeometry(0.052, 0.08, 0.019));
+  const prop = createPlanePartCollector();
+  prop.add(new ConeGeometry(0.07, 0.19, 16), brassMat, [0, 0, 0.065], { rx: Math.PI / 2 });
+  const bladeGeo = new BoxGeometry(0.056, 0.38, 0.017);
+  const bladeTipGeo = new BoxGeometry(0.052, 0.08, 0.019);
   for (let b = 0; b < 3; b++) {
-    const pivot = new Group();
-    pivot.rotation.z = (b * Math.PI * 2) / 3;
-    const blade = new Mesh(bladeGeo, darkMetalMat);
-    blade.position.y = 0.21;
-    blade.rotation.y = 0.24;
-    const tip = new Mesh(bladeTipGeo, brassMat);
-    tip.position.y = 0.39;
-    tip.rotation.y = 0.24;
-    pivot.add(blade, tip);
-    propHub.add(pivot);
+    const a = (b * Math.PI * 2) / 3;
+    const sa = -Math.sin(a), ca = Math.cos(a);
+    prop.add(bladeGeo, darkMetalMat, [sa * 0.21, ca * 0.21, 0], { ry: 0.24, rz: a });
+    prop.add(bladeTipGeo, brassMat, [sa * 0.39, ca * 0.39, 0], { ry: 0.24, rz: a });
   }
+  prop.flush(propHub, trackGeo);
   const propDisc = new Mesh(trackGeo(new CircleGeometry(0.43, 24)), propBlurMat);
   propDisc.position.z = 0.01;
   propHub.add(propDisc);
@@ -546,46 +574,36 @@ function buildPlaneFuselageAndProp(plane, mats, trackGeo) {
   return propHub;
 }
 
-function buildPlaneWingsAndGear(plane, mats, trackGeo) {
+function buildPlaneWingsAndGear(mats, body) {
   const { redMat, redDeepMat, creamMat, brassMat, darkMetalMat, tireMat, portLightMat, starboardLightMat } = mats;
-  const addMesh = (geo, mat, [x, y, z], opts = {}) => {
-    const mesh = new Mesh(geo, mat);
-    mesh.position.set(x, y, z);
-    if (opts.rx) mesh.rotation.x = opts.rx;
-    if (opts.rz) mesh.rotation.z = opts.rz;
-    if (opts.scale) mesh.scale.set(...opts.scale);
-    if (opts.cast) mesh.castShadow = true;
-    plane.add(mesh);
-  };
-
-  addMesh(trackGeo(new BoxGeometry(2.44, 0.06, 0.45)), redMat, [0, 0.23, 0.1], { cast: true });
-  addMesh(trackGeo(new BoxGeometry(2.42, 0.063, 0.085)), redDeepMat, [0, 0.231, -0.09]);
-  const wingBandGeo = trackGeo(new BoxGeometry(0.14, 0.065, 0.455));
-  const wingTipGeo = trackGeo(new CapsuleGeometry(0.038, 0.37, 6, 10));
-  const navLightGeo = trackGeo(new SphereGeometry(0.034, 10, 8));
-  const strutGeo = trackGeo(new CylinderGeometry(0.017, 0.017, 0.7, 8));
+  body.add(new BoxGeometry(2.44, 0.06, 0.45), redMat, [0, 0.23, 0.1]);
+  body.add(new BoxGeometry(2.42, 0.063, 0.085), redDeepMat, [0, 0.231, -0.09]);
+  const wingBandGeo = new BoxGeometry(0.14, 0.065, 0.455);
+  const wingTipGeo = new CapsuleGeometry(0.038, 0.37, 6, 10);
+  const navLightGeo = new SphereGeometry(0.034, 10, 8);
+  const strutGeo = new CylinderGeometry(0.017, 0.017, 0.7, 8);
   for (const side of [-1, 1]) {
-    addMesh(wingBandGeo, creamMat, [side * 0.78, 0.232, 0.1]);
-    addMesh(wingTipGeo, creamMat, [side * 1.23, 0.23, 0.1], { rx: Math.PI / 2 });
-    addMesh(navLightGeo, side < 0 ? portLightMat : starboardLightMat, [side * 1.27, 0.234, 0.2]);
-    addMesh(strutGeo, darkMetalMat, [side * 0.44, 0.052, 0.12], { rz: side * -1.04 });
-    addMesh(strutGeo, darkMetalMat, [side * 0.42, 0.052, -0.02], { rz: side * -1.04, scale: [0.78, 0.94, 0.78] });
+    body.add(wingBandGeo, creamMat, [side * 0.78, 0.232, 0.1]);
+    body.add(wingTipGeo, creamMat, [side * 1.23, 0.23, 0.1], { rx: Math.PI / 2 });
+    body.add(navLightGeo, side < 0 ? portLightMat : starboardLightMat, [side * 1.27, 0.234, 0.2]);
+    body.add(strutGeo, darkMetalMat, [side * 0.44, 0.052, 0.12], { rz: side * -1.04 });
+    body.add(strutGeo, darkMetalMat, [side * 0.42, 0.052, -0.02], { rz: side * -1.04, scale: [0.78, 0.94, 0.78] });
   }
 
-  addMesh(trackGeo(new BoxGeometry(0.046, 0.46, 0.35)), redMat, [0, 0.245, -1.05], { rx: -0.24, cast: true });
-  addMesh(trackGeo(new BoxGeometry(0.052, 0.11, 0.31)), creamMat, [0, 0.38, -1.09], { rx: -0.24 });
-  addMesh(trackGeo(new BoxGeometry(0.86, 0.038, 0.24)), redMat, [0, 0.075, -1.07], { cast: true });
-  addMesh(trackGeo(new BoxGeometry(0.84, 0.04, 0.055)), creamMat, [0, 0.075, -1.17]);
+  body.add(new BoxGeometry(0.046, 0.46, 0.35), redMat, [0, 0.245, -1.05], { rx: -0.24 });
+  body.add(new BoxGeometry(0.052, 0.11, 0.31), creamMat, [0, 0.38, -1.09], { rx: -0.24 });
+  body.add(new BoxGeometry(0.86, 0.038, 0.24), redMat, [0, 0.075, -1.07]);
+  body.add(new BoxGeometry(0.84, 0.04, 0.055), creamMat, [0, 0.075, -1.17]);
 
-  const gearLegGeo = trackGeo(new CylinderGeometry(0.019, 0.019, 0.37, 8));
-  const tireGeo = trackGeo(new CylinderGeometry(0.096, 0.096, 0.072, 16));
-  const hubGeo = trackGeo(new CylinderGeometry(0.045, 0.045, 0.078, 12));
+  const gearLegGeo = new CylinderGeometry(0.019, 0.019, 0.37, 8);
+  const tireGeo = new CylinderGeometry(0.096, 0.096, 0.072, 16);
+  const hubGeo = new CylinderGeometry(0.045, 0.045, 0.078, 12);
   for (const side of [-1, 1]) {
-    addMesh(gearLegGeo, darkMetalMat, [side * 0.2, -0.185, 0.24], { rz: side * 0.48 });
-    addMesh(tireGeo, tireMat, [side * 0.31, -0.32, 0.26], { rz: Math.PI / 2 });
-    addMesh(hubGeo, brassMat, [side * 0.31, -0.32, 0.26], { rz: Math.PI / 2 });
+    body.add(gearLegGeo, darkMetalMat, [side * 0.2, -0.185, 0.24], { rz: side * 0.48 });
+    body.add(tireGeo, tireMat, [side * 0.31, -0.32, 0.26], { rz: Math.PI / 2 });
+    body.add(hubGeo, brassMat, [side * 0.31, -0.32, 0.26], { rz: Math.PI / 2 });
   }
-  addMesh(trackGeo(new CylinderGeometry(0.04, 0.04, 0.034, 12)), tireMat, [0, -0.075, -1.16], { rz: Math.PI / 2 });
+  body.add(new CylinderGeometry(0.04, 0.04, 0.034, 12), tireMat, [0, -0.075, -1.16], { rz: Math.PI / 2 });
 }
 
 function createPlaneMaterials(trackMat) {
@@ -629,8 +647,10 @@ export function createExpeditionPlane(centerX, centerZ) {
   const mats = createPlaneMaterials(trackMat);
   const plane = new Group();
   plane.scale.setScalar(0.84);
-  const propHub = buildPlaneFuselageAndProp(plane, mats, trackGeo);
-  buildPlaneWingsAndGear(plane, mats, trackGeo);
+  const body = createPlanePartCollector();
+  const propHub = buildPlaneFuselageAndProp(plane, mats, trackGeo, body);
+  buildPlaneWingsAndGear(mats, body);
+  body.flush(plane, trackGeo);
   group.add(plane);
 
   const flight = createFreeRoamFlight(centerX, centerZ);

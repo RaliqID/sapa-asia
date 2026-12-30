@@ -1,5 +1,9 @@
 /* Luxury bilingual ID / EN SVG flag toggle (shared across Landing, Auth, Dashboard, Profile). */
 
+[hidden] {
+  display: none !important;
+}
+
 .locale-switch {
   display: inline-flex;
   align-items: center;
@@ -137,5 +141,91 @@ html.is-locale-switching main {
   .locale-btn,
   html.is-locale-switching main {
     transition: none;
+  }
+}
+
+/* Global Editorial Announcement Ribbon (controlled by Owner/Admin Console) */
+.sapa-site-banner {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 60;
+  width: min(500px, calc(100vw - 28px));
+  border-radius: 12px;
+  border: 1px solid rgb(234 179 84 / 0.42);
+  background: #12261f;
+  color: #f6f2e8;
+  box-shadow: 0 14px 34px rgb(9 21 17 / 0.28);
+}
+
+.sapa-site-banner--warning {
+  background: #4b1d14;
+  border-color: rgb(245 142 128 / 0.46);
+  color: #fff3f0;
+}
+
+.sapa-site-banner--event {
+  background: #1a3328;
+  border-color: #eab354;
+}
+
+.sapa-site-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+}
+
+.sapa-site-banner-badge {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eab354;
+  color: #12261f;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sapa-site-banner--warning .sapa-site-banner-badge {
+  background: #f58e80;
+  color: #2c0d07;
+}
+
+.sapa-site-banner-text {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 0.86rem;
+  line-height: 1.42;
+}
+
+.sapa-site-banner-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sapa-site-banner-close:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+@media (max-width: 600px) {
+  .sapa-site-banner {
+    right: 10px;
+    bottom: 12px;
+    width: calc(100vw - 20px);
+  }
+  .sapa-site-banner-inner {
+    padding: 10px 12px;
+    gap: 9px;
   }
 }

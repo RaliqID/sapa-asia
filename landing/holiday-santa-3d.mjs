@@ -1,7 +1,8 @@
 import {
   AnimationMixer, BoxGeometry, BufferAttribute, BufferGeometry, CatmullRomCurve3,
-  Color, DataTexture, DoubleSide, Group, LinearFilter, LoopRepeat, MathUtils,
-  Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Quaternion,
+  Color, DataTexture, DoubleSide, Euler, Float32BufferAttribute, Group, InstancedBufferAttribute,
+  InstancedMesh, LinearFilter, LoopRepeat, MathUtils, Matrix4, Mesh, MeshBasicMaterial,
+  MeshStandardMaterial, PlaneGeometry, Quaternion, ShaderMaterial,
   SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TubeGeometry, Vector3,
 } from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/expedition-gltf.mjs';
@@ -17,8 +18,8 @@ const REINDEER_SPECS = [
   { x: 0.50, y: -0.05, z: 3.25, phase: 0.91, isRudolph: true },
 ];
 
-const TRAIL_POINTS = 52;
-const TRAIL_STEP = 0.056;
+const TRAIL_POINTS = 32;
+const TRAIL_STEP = 0.088;
 const GIFT_POOL = 9;
 const GIFT_DROP_INTERVAL = 1.85;
 const GIFT_REST_DURATION = 2.6;
@@ -28,6 +29,7 @@ const SPARK_COUNT = 42;
 const SPARK_LIFE = 2.4;
 const SPARK_INTERVAL = 0.058;
 const FLIGHT_SPEED = 0.024;
+const MIXER_STEP = 0.032;
 
 function makeSparkleTexture() {
   const size = 64;
@@ -188,6 +190,38 @@ function buildReinsAndLanterns(rig, trackGeo, m) {
   return { lanternHalos };
 }
 
+function disposeUnusedMaterial(mat) {
+  if (!mat) return;
+  for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) {
+    mat[key]?.dispose?.();
+  }
+  mat.dispose?.();
+}
+
+function shareOrTrackDeerResources(root, sharedMats, trackGeo, trackMat) {
+  let idx = 0;
+  root.traverse(obj => {
+    if (!obj.isMesh && !obj.isSkinnedMesh) return;
+    obj.castShadow = false;
+    obj.receiveShadow = false;
+    if (obj.geometry) trackGeo(obj.geometry);
+    const key = `${obj.name || 'm'}:${idx++}`;
+    if (!Array.isArray(obj.material) && obj.material) {
+      if (sharedMats.has(key)) {
+        const dup = obj.material;
+        obj.material = sharedMats.get(key);
+        disposeUnusedMaterial(dup);
+      } else {
+        sharedMats.set(key, obj.material);
+        trackMat(obj.material);
+      }
+      return;
+    }
+    const mats = Array.isArray(obj.material) ? obj.material : [];
+    for (const mat of mats) if (mat) trackMat(mat);
+  });
+}
+
 async function loadPolyforkSantaTeam({ rig, state, m, trackGeo, trackMat }) {
   const loader = new GLTFLoader();
   const [sleighGltf, deerBuf] = await Promise.all([
@@ -206,13 +240,14 @@ async function loadPolyforkSantaTeam({ rig, state, m, trackGeo, trackMat }) {
   rig.add(sleighRoot);
 
   const noseGeo = trackGeo(new SphereGeometry(0.052, 10, 8));
+  const sharedDeerMats = new Map();
   for (const spec of REINDEER_SPECS) {
     const deerGltf = await loader.parseAsync(deerBuf.slice(0), '');
     if (state.disposed) return;
     const deerRoot = deerGltf.scene;
     deerRoot.scale.setScalar(SLEIGH_SCALE);
     deerRoot.position.set(spec.x, spec.y, spec.z);
-    trackObjectResources(deerRoot, trackGeo, trackMat);
+    shareOrTrackDeerResources(deerRoot, sharedDeerMats, trackGeo, trackMat);
     rig.add(deerRoot);
 
     const clip = deerGltf.animations?.[0];
@@ -306,9 +341,24 @@ function createTrailSystem(group, trackGeo, trackMat, ribbonTex) {
     }
   };
 
+  const syncRibbonHead = ribbon => {
+    const posAttr = ribbon.geo.getAttribute('position');
+    const arr = posAttr.array;
+    const h = ribbon.history[0];
+    const halfW = 0.14;
+    arr[0] = h.pos.x - h.side.x * halfW;
+    arr[1] = h.pos.y - h.side.y * halfW;
+    arr[2] = h.pos.z - h.side.z * halfW;
+    arr[3] = h.pos.x + h.side.x * halfW;
+    arr[4] = h.pos.y + h.side.y * halfW;
+    arr[5] = h.pos.z + h.side.z * halfW;
+    posAttr.needsUpdate = true;
+  };
+
   return {
     ribbons,
     syncAll: () => ribbons.forEach(syncRibbon),
+    syncHeadOnly: () => ribbons.forEach(syncRibbonHead),
     sampleEndpointsAt,
     pushSample(rig) {
       for (const r of ribbons) {
@@ -323,13 +373,55 @@ function createTrailSystem(group, trackGeo, trackMat, ribbonTex) {
   };
 }
 
+function mergeGiftParts(parts, trackGeo) {
+  const positions = [], normals = [], indices = [];
+  const mat4 = new Matrix4(), euler = new Euler(), quat = new Quaternion();
+  const posV = new Vector3(), unitScl = new Vector3(1, 1, 1);
+  let vertOffset = 0;
+  for (const { geo, pos = [0, 0, 0], rx = 0, rz = 0 } of parts) {
+    euler.set(rx, 0, rz);
+    quat.setFromEuler(euler);
+    mat4.compose(posV.set(pos[0], pos[1], pos[2]), quat, unitScl);
+    const clone = geo.clone();
+    clone.applyMatrix4(mat4);
+    if (!clone.attributes.normal) clone.computeVertexNormals();
+    const pAttr = clone.attributes.position, nAttr = clone.attributes.normal;
+    for (let i = 0; i < pAttr.count; i++) {
+      positions.push(pAttr.getX(i), pAttr.getY(i), pAttr.getZ(i));
+      normals.push(nAttr.getX(i), nAttr.getY(i), nAttr.getZ(i));
+    }
+    if (clone.index) { for (let i = 0; i < clone.index.count; i++) indices.push(vertOffset + clone.index.getX(i)); }
+    else { for (let i = 0; i < pAttr.count; i++) indices.push(vertOffset + i); }
+    vertOffset += pAttr.count;
+    clone.dispose();
+  }
+  const merged = trackGeo(new BufferGeometry());
+  merged.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  merged.setAttribute('normal', new Float32BufferAttribute(normals, 3));
+  merged.setIndex(indices);
+  return merged;
+}
+
 function buildGiftMeshes(group, { trackGeo, trackMat, m }) {
   const giftBoxGeo = trackGeo(new BoxGeometry(0.36, 0.30, 0.36));
-  const giftRibbonXGeo = trackGeo(new BoxGeometry(0.385, 0.32, 0.08));
-  const giftRibbonZGeo = trackGeo(new BoxGeometry(0.08, 0.32, 0.385));
-  const giftBowGeo = trackGeo(new BoxGeometry(0.09, 0.05, 0.09));
+  const rawRibX = new BoxGeometry(0.385, 0.32, 0.08);
+  const rawRibZ = new BoxGeometry(0.08, 0.32, 0.385);
+  const rawBow = new BoxGeometry(0.09, 0.05, 0.09);
+  const giftRibbonGeo = mergeGiftParts([
+    { geo: rawRibX }, { geo: rawRibZ }, { geo: rawBow, pos: [0, 0.17, 0] },
+  ], trackGeo);
+  rawRibX.dispose(); rawRibZ.dispose(); rawBow.dispose();
+
   const chuteCanopyGeo = trackGeo(new SphereGeometry(0.34, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.56));
-  const chuteCordGeo = trackGeo(new BoxGeometry(0.015, 0.46, 0.015));
+  const rawCord = new BoxGeometry(0.015, 0.46, 0.015);
+  const chuteCordsGeo = mergeGiftParts(
+    [[-0.16, -0.16], [0.16, -0.16], [-0.16, 0.16], [0.16, 0.16]].map(([cx, cz]) => ({
+      geo: rawCord, pos: [cx * 0.72, -0.21, cz * 0.72], rx: -cz * 0.88, rz: cx * 0.88,
+    })),
+    trackGeo,
+  );
+  rawCord.dispose();
+
   const giftHitGeo = trackGeo(new BoxGeometry(0.88, 1.05, 0.88));
   const chuteCreamMat = trackMat(new MeshStandardMaterial({ color: '#fffaf0', roughness: 0.68, metalness: 0.02 }));
   const cordMat = trackMat(new MeshBasicMaterial({ color: '#f3e5c5' }));
@@ -347,18 +439,10 @@ function buildGiftMeshes(group, { trackGeo, trackMat, m }) {
     const pal = palettes[i % palettes.length];
     const root = new Group(); root.visible = false;
     const boxGroup = new Group();
-    const box = new Mesh(giftBoxGeo, pal.box); box.castShadow = true;
-    const bow = new Mesh(giftBowGeo, pal.ribbon); bow.position.y = 0.17;
-    boxGroup.add(box, new Mesh(giftRibbonXGeo, pal.ribbon), new Mesh(giftRibbonZGeo, pal.ribbon), bow);
+    boxGroup.add(new Mesh(giftBoxGeo, pal.box), new Mesh(giftRibbonGeo, pal.ribbon));
 
     const chute = new Group(); chute.position.y = 0.55;
-    const canopy = new Mesh(chuteCanopyGeo, chuteCreamMat); canopy.castShadow = true;
-    chute.add(canopy);
-    for (const [cx, cz] of [[-0.16, -0.16], [0.16, -0.16], [-0.16, 0.16], [0.16, 0.16]]) {
-      const cord = new Mesh(chuteCordGeo, cordMat);
-      cord.position.set(cx * 0.72, -0.21, cz * 0.72); cord.rotation.z = cx * 0.88; cord.rotation.x = -cz * 0.88;
-      chute.add(cord);
-    }
+    chute.add(new Mesh(chuteCanopyGeo, chuteCreamMat), new Mesh(chuteCordsGeo, cordMat));
 
     const giftHit = new Mesh(giftHitGeo, m.hitMat);
     giftHit.position.y = 0.25; giftHit.name = 'SapaHolidayGiftHitbox';
@@ -425,35 +509,119 @@ function stepGiftInstance(gift, dt, { sampleSurface, onBurst, allowBurst }) {
   }
 }
 
-function makeSpritePool(group, { trackMat, tex, count, life, colorFn, baseScale }) {
-  return Array.from({ length: count }, (_, i) => {
-    const mat = trackMat(new SpriteMaterial({
-      map: tex, color: colorFn(i), transparent: true, opacity: 0, depthWrite: false, toneMapped: false,
-    }));
-    const sprite = new Sprite(mat);
-    sprite.visible = false;
-    group.add(sprite);
-    return { sprite, mat, age: life + 1, vel: new Vector3(), baseScale, twinkleOffset: i * 1.17 };
-  });
+const SPARKLE_BILLBOARD_VERT = `
+  attribute vec3 aCenter;
+  attribute float aScale;
+  attribute float aAlpha;
+  attribute vec3 aColor;
+  varying vec2 vUv;
+  varying float vAlpha;
+  varying vec3 vColor;
+  void main() {
+    vUv = uv;
+    vAlpha = aAlpha;
+    vColor = aColor;
+    vec4 mvPos = modelViewMatrix * vec4(aCenter, 1.0);
+    mvPos.xy += position.xy * aScale * step(0.005, aAlpha);
+    gl_Position = projectionMatrix * mvPos;
+  }
+`;
+
+const SPARKLE_BILLBOARD_FRAG = `
+  uniform sampler2D uMap;
+  varying vec2 vUv;
+  varying float vAlpha;
+  varying vec3 vColor;
+  void main() {
+    if (vAlpha <= 0.005) discard;
+    vec4 tex = texture2D(uMap, vUv);
+    float alpha = tex.a * vAlpha;
+    if (alpha <= 0.004) discard;
+    gl_FragColor = vec4(tex.rgb * vColor, alpha);
+    #include <colorspace_fragment>
+  }
+`;
+
+function createSparkleBillboardAtlas(group, { trackGeo, trackMat, sparkleTex, capacity }) {
+  const geo = trackGeo(new PlaneGeometry(1, 1));
+  const centers = new Float32Array(capacity * 3);
+  const scales = new Float32Array(capacity);
+  const alphas = new Float32Array(capacity);
+  const colors = new Float32Array(capacity * 3);
+  const centerAttr = new InstancedBufferAttribute(centers, 3);
+  const scaleAttr = new InstancedBufferAttribute(scales, 1);
+  const alphaAttr = new InstancedBufferAttribute(alphas, 1);
+  const colorAttr = new InstancedBufferAttribute(colors, 3);
+  geo.setAttribute('aCenter', centerAttr);
+  geo.setAttribute('aScale', scaleAttr);
+  geo.setAttribute('aAlpha', alphaAttr);
+  geo.setAttribute('aColor', colorAttr);
+
+  const mat = trackMat(new ShaderMaterial({
+    uniforms: { uMap: { value: sparkleTex } },
+    vertexShader: SPARKLE_BILLBOARD_VERT,
+    fragmentShader: SPARKLE_BILLBOARD_FRAG,
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+  }));
+  const mesh = new InstancedMesh(geo, mat, capacity);
+  const idMat = new Matrix4();
+  for (let i = 0; i < capacity; i++) mesh.setMatrixAt(i, idMat);
+  mesh.instanceMatrix.needsUpdate = true;
+  mesh.frustumCulled = false;
+  mesh.renderOrder = 5;
+  group.add(mesh);
+
+  let dirty = false;
+  return {
+    setColor(slot, color) {
+      colors[slot * 3] = color.r;
+      colors[slot * 3 + 1] = color.g;
+      colors[slot * 3 + 2] = color.b;
+      colorAttr.needsUpdate = true;
+    },
+    write(slot, x, y, z, scale, alpha) {
+      const b = slot * 3;
+      centers[b] = x; centers[b + 1] = y; centers[b + 2] = z;
+      scales[slot] = scale;
+      alphas[slot] = alpha;
+      dirty = true;
+    },
+    hide(slot) {
+      if (alphas[slot] === 0) return;
+      alphas[slot] = 0;
+      scales[slot] = 0;
+      dirty = true;
+    },
+    flush() {
+      if (!dirty) return;
+      dirty = false;
+      centerAttr.needsUpdate = true;
+      scaleAttr.needsUpdate = true;
+      alphaAttr.needsUpdate = true;
+    },
+  };
 }
 
-function createSparkSystem(group, { trackMat, sparkleTex, goldTint, frostTint }) {
-  const sparks = makeSpritePool(group, {
-    trackMat, tex: sparkleTex, count: SPARK_COUNT, life: SPARK_LIFE,
-    colorFn: i => (i % 3 === 0 ? frostTint : goldTint), baseScale: 0.36,
+function createSparkSystem(atlas, { offset, goldTint, frostTint }) {
+  const sparks = Array.from({ length: SPARK_COUNT }, (_, i) => {
+    const slot = offset + i;
+    atlas.setColor(slot, i % 3 === 0 ? frostTint : goldTint);
+    return { slot, pos: new Vector3(), vel: new Vector3(), age: SPARK_LIFE + 1, baseScale: 0.36, twinkleOffset: i * 1.17 };
   });
   const upVec = new Vector3(0, 1, 0), emitSide = new Vector3();
   let nextSparkIdx = 0;
 
   const applyVisual = (spark, elapsed, boost) => {
-    if (spark.age >= SPARK_LIFE) { spark.sprite.visible = false; spark.mat.opacity = 0; return; }
+    if (spark.age >= SPARK_LIFE) { atlas.hide(spark.slot); return; }
     const t = spark.age / SPARK_LIFE;
     const fade = MathUtils.smoothstep(t, 0, 0.08) * (1 - MathUtils.smoothstep(t, 0.16, 1));
     const twinkle = 0.78 + 0.22 * Math.sin(elapsed * 9.5 + spark.twinkleOffset);
     const scale = spark.baseScale * (1.12 - t * 0.52) * twinkle;
-    spark.sprite.scale.set(scale, scale, 1);
-    spark.mat.opacity = boost * fade * twinkle;
-    spark.sprite.visible = spark.mat.opacity > 0.015;
+    const alpha = boost * fade * twinkle;
+    if (alpha <= 0.015) { atlas.hide(spark.slot); return; }
+    atlas.write(spark.slot, spark.pos.x, spark.pos.y, spark.pos.z, scale, alpha);
   };
 
   return {
@@ -465,27 +633,27 @@ function createSparkSystem(group, { trackMat, sparkleTex, goldTint, frostTint })
       emitSide.crossVectors(dir, upVec).normalize();
       spark.age = initialAge; spark.baseScale = 0.30 + (nextSparkIdx % 4) * 0.10;
       spark.vel.set(-dir.x * 0.26 + emitSide.x * sideSign * 0.11, -0.05 + ((nextSparkIdx % 3) - 1) * 0.08, -dir.z * 0.26 + emitSide.z * sideSign * 0.11);
-      spark.sprite.position.set(
+      spark.pos.set(
         origin.x - dir.x * 2.05 + emitSide.x * sideSign * spread + spark.vel.x * initialAge,
         origin.y - 0.32 + ((nextSparkIdx % 5) - 2) * 0.06 + spark.vel.y * initialAge,
         origin.z - dir.z * 2.05 + emitSide.z * sideSign * spread + spark.vel.z * initialAge,
       );
-      spark.sprite.visible = true;
       applyVisual(spark, elapsed, boost);
     },
     step(dt, elapsed, boost) {
       for (const s of sparks) {
-        if (s.age < SPARK_LIFE) { s.age += dt; s.sprite.position.addScaledVector(s.vel, dt); applyVisual(s, elapsed, boost); }
+        if (s.age < SPARK_LIFE) { s.age += dt; s.pos.addScaledVector(s.vel, dt); applyVisual(s, elapsed, boost); }
       }
     },
   };
 }
 
-function createGiftSystem(group, { trackGeo, trackMat, m, sampleSurface, goldTint, frostTint }) {
+function createGiftSystem(group, { trackGeo, trackMat, m, sampleSurface, atlas, burstOffset, goldTint, frostTint }) {
   const fallingGifts = buildGiftMeshes(group, { trackGeo, trackMat, m });
-  const bursts = makeSpritePool(group, {
-    trackMat, tex: m.sparkleTex, count: BURST_COUNT, life: BURST_LIFE,
-    colorFn: i => (i % 2 === 0 ? goldTint : frostTint), baseScale: 0.42,
+  const bursts = Array.from({ length: BURST_COUNT }, (_, i) => {
+    const slot = burstOffset + i;
+    atlas.setColor(slot, i % 2 === 0 ? goldTint : frostTint);
+    return { slot, pos: new Vector3(), vel: new Vector3(), age: BURST_LIFE + 1, baseScale: 0.42 };
   });
   const upVec = new Vector3(0, 1, 0), emitSide = new Vector3();
   let nextBurstIdx = 0, nextGiftIdx = 0;
@@ -498,8 +666,8 @@ function createGiftSystem(group, { trackGeo, trackMat, m, sampleSurface, goldTin
       const speed = 0.65 + (k % 3) * 0.32;
       b.age = 0; b.baseScale = 0.38 + (k % 3) * 0.1;
       b.vel.set(Math.cos(angle) * speed, 0.95 + (k % 2) * 0.45, Math.sin(angle) * speed);
-      b.sprite.position.set(origin.x, origin.y + 0.18, origin.z);
-      b.sprite.scale.setScalar(b.baseScale); b.mat.opacity = 0.95; b.sprite.visible = true;
+      b.pos.set(origin.x, origin.y + 0.18, origin.z);
+      atlas.write(b.slot, b.pos.x, b.pos.y, b.pos.z, b.baseScale, 0.95);
     }
   };
 
@@ -527,11 +695,10 @@ function createGiftSystem(group, { trackGeo, trackMat, m, sampleSurface, goldTin
       for (const gift of fallingGifts) stepGiftInstance(gift, dt, { sampleSurface, onBurst: triggerBurst, allowBurst: true });
       for (const b of bursts) {
         if (b.age >= BURST_LIFE) continue;
-        b.age += dt; b.vel.y -= 1.8 * dt; b.sprite.position.addScaledVector(b.vel, dt);
+        b.age += dt; b.vel.y -= 1.8 * dt; b.pos.addScaledVector(b.vel, dt);
+        if (b.age >= BURST_LIFE) { atlas.hide(b.slot); continue; }
         const t = b.age / BURST_LIFE;
-        const sc = b.baseScale * (1 - t * 0.72);
-        b.sprite.scale.set(sc, sc, 1); b.mat.opacity = 0.92 * (1 - t);
-        if (b.age >= BURST_LIFE) b.sprite.visible = false;
+        atlas.write(b.slot, b.pos.x, b.pos.y, b.pos.z, b.baseScale * (1 - t * 0.72), 0.92 * (1 - t));
       }
     },
   };
@@ -620,11 +787,14 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
 
   const goldTint = new Color('#ffd97d'), frostTint = new Color('#fffdf6');
   const trail = createTrailSystem(group, trackGeo, trackMat, m.ribbonTex);
-  const sparks = createSparkSystem(group, { trackMat, sparkleTex: m.sparkleTex, goldTint, frostTint });
-  const gifts = createGiftSystem(group, { trackGeo, trackMat, m, sampleSurface, goldTint, frostTint });
+  const sparkleAtlas = createSparkleBillboardAtlas(group, {
+    trackGeo, trackMat, sparkleTex: m.sparkleTex, capacity: SPARK_COUNT + BURST_COUNT,
+  });
+  const sparks = createSparkSystem(sparkleAtlas, { offset: 0, goldTint, frostTint });
+  const gifts = createGiftSystem(group, { trackGeo, trackMat, m, sampleSurface, atlas: sparkleAtlas, burstOffset: SPARK_COUNT, goldTint, frostTint });
   const rigFlight = createRigTransformUpdater(flightCurve, rig);
 
-  let phase = 0.14, elapsed = 0, emitTimer = 0, trailTimer = 0, dropTimer = 0.55;
+  let phase = 0.14, elapsed = 0, emitTimer = 0, trailTimer = 0, dropTimer = 0.55, mixerAccum = 0;
   let mood = { lantern: 1.4, haloScale: 0.72, haloOpacity: 0.78, ribbonOpacity: 0.72, sparkBoost: 0.88 };
 
   const applySkyMood = nextMood => {
@@ -639,6 +809,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
 
   applySkyMood('pagi');
   seedSantaFlight({ phase, elapsed, mood, rig, flightCurve, computeRigAt: rigFlight.computeAt, trail, sparks, gifts });
+  sparkleAtlas.flush();
 
   return {
     group, hitMesh, setSkyMood: applySkyMood,
@@ -652,8 +823,12 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
 
       const lanternPulse = mood.haloScale * (0.94 + 0.09 * Math.sin(elapsed * 7.2));
       for (const halo of lanternHalos) halo.scale.set(lanternPulse, lanternPulse, 1);
+      mixerAccum += clamped;
+      const stepMixer = mixerAccum >= MIXER_STEP;
+      const mixerDt = stepMixer ? mixerAccum * 1.15 : 0;
+      if (stepMixer) mixerAccum = 0;
       for (const unit of state.reindeer) {
-        unit.mixer?.update(clamped * 1.15);
+        if (stepMixer) unit.mixer?.update(mixerDt);
         unit.root.position.y = unit.baseY + Math.sin(elapsed * 6.5 + unit.phase) * 0.08;
         if (unit.glowSprite) {
           const pulse = (mood.haloScale * 0.82) + 0.14 * Math.sin(elapsed * 6.5);
@@ -663,7 +838,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
 
       trailTimer += clamped;
       if (trailTimer >= TRAIL_STEP) { trailTimer %= TRAIL_STEP; trail.pushSample(rig); }
-      else { trail.sampleEndpointsAt(rig, 0); trail.syncAll(); }
+      else { trail.sampleEndpointsAt(rig, 0); trail.syncHeadOnly(); }
       emitTimer += clamped;
       while (emitTimer >= SPARK_INTERVAL) {
         emitTimer -= SPARK_INTERVAL;
@@ -673,6 +848,7 @@ export function createHolidaySanta3D(centerX, centerZ, options = {}) {
       if (dropTimer >= GIFT_DROP_INTERVAL) { dropTimer -= GIFT_DROP_INTERVAL; gifts.dropFrom(rig.position, rigFlight.tangent, 0); }
       sparks.step(clamped, elapsed, mood.sparkBoost);
       gifts.step(clamped);
+      sparkleAtlas.flush();
     },
     dispose() {
       state.disposed = true;

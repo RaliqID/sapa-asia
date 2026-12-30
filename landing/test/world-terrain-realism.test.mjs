@@ -113,3 +113,49 @@ test('subdivideAndSculptLandGeometry produces watertight adaptive Red-Green scul
   assert.ok(himalayaY > plainY + 0.85, `Expected sculpted Himalaya (${himalayaY}) >> Gangetic plain (${plainY})`);
   sculpted.dispose();
 });
+
+test('batched 3D billboards use 1 InstancedMesh draw call (0 Sprite explosions) and graphicsMode sanitizes cleanly', async () => {
+  const { Group } = await import('../vendor/three.module.js');
+  const { createSoftCloudBank } = await import('../world-clouds-soft.mjs');
+  const { createPlaneSmokeSystem } = await import('../world-plane-flight.mjs');
+  const { DEFAULT_PREFS, loadUserPrefs, saveUserPrefs } = await import('../dashboard-prefs.mjs');
+
+  const soft = createSoftCloudBank(0, 0);
+  let softMeshes = 0, softSprites = 0;
+  soft.group.traverse(o => { if (o.isInstancedMesh) softMeshes++; if (o.isSprite) softSprites++; });
+  assert.equal(softMeshes, 1, 'Soft clouds must batch into 1 InstancedMesh draw call');
+  assert.equal(softSprites, 0, 'Soft clouds must not emit 20 individual Sprite draw calls');
+  soft.setProgress(0.5);
+  soft.setTint('#fffef9', 0.9);
+  soft.dispose();
+
+  const smokeGroup = new Group();
+  const smokeMats = [];
+  const smoke = createPlaneSmokeSystem(smokeGroup, m => { smokeMats.push(m); return m; });
+  let smokeMeshes = 0, smokeSprites = 0;
+  smokeGroup.traverse(o => { if (o.isInstancedMesh) smokeMeshes++; if (o.isSprite) smokeSprites++; });
+  assert.equal(smokeMeshes, 1, 'Plane smoke must batch into 1 InstancedMesh draw call');
+  assert.equal(smokeSprites, 0, 'Plane smoke must not emit 26 individual Sprite draw calls');
+  assert.equal(smokeMats.length, 1, 'Plane smoke must allocate only 1 ShaderMaterial');
+  smoke.dispose();
+  for (const m of smokeMats) m.dispose();
+
+  assert.equal(DEFAULT_PREFS.graphicsMode, 'auto');
+  const prevStorage = globalThis.localStorage;
+  const mem = new Map();
+  globalThis.localStorage = {
+    getItem: k => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => { mem.set(k, String(v)); },
+    removeItem: k => { mem.delete(k); },
+  };
+  try {
+    saveUserPrefs('u-gfx', { graphicsMode: 'lite' });
+    assert.equal(loadUserPrefs('u-gfx').graphicsMode, 'lite');
+    saveUserPrefs('u-gfx', { graphicsMode: 'hd' });
+    assert.equal(loadUserPrefs('u-gfx').graphicsMode, 'hd');
+    saveUserPrefs('u-gfx', { graphicsMode: 'invalid-mode' });
+    assert.equal(loadUserPrefs('u-gfx').graphicsMode, 'auto');
+  } finally {
+    globalThis.localStorage = prevStorage;
+  }
+});

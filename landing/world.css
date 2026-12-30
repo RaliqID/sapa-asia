@@ -659,8 +659,17 @@ summary:focus-visible {
 }
 
 .chapter-caption--panorama {
-  inset-block-start: clamp(46px, 10vh, 104px);
-  max-inline-size: min(36rem, calc(100% - var(--gutter) * 2));
+  inset: clamp(24px, 5.2vh, 72px) auto clamp(18px, 2.8vh, 28px) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(16px, 2.6vh, 30px);
+  max-inline-size: min(42rem, calc(100% - var(--gutter) * 2));
+}
+
+.panorama-hero-main {
+  max-inline-size: 100%;
 }
 
 .chapter-caption--relief {
@@ -1304,8 +1313,8 @@ body:has(#nara-tour:not([hidden])) .world-story .nara-greeter {
 
 .chapter-caption--panorama h1 {
   max-inline-size: none;
-  font-size: clamp(4.5rem, 7.4vw, 7.8rem);
-  line-height: .86;
+  font-size: clamp(3.1rem, min(6.2vw, 9.4vh), 6.9rem);
+  line-height: .88;
 }
 
 .chapter-caption--panorama h1 span {
@@ -1313,13 +1322,21 @@ body:has(#nara-tour:not([hidden])) .world-story .nara-greeter {
   color: #305747;
 }
 
-.chapter-caption--panorama .hero-description { margin-block: 22px 0; }
+@media (min-width: 901px) {
+  .chapter-caption--panorama h1 span {
+    white-space: nowrap;
+  }
+}
+
+.chapter-caption--panorama .hero-description {
+  margin-block: clamp(12px, 2vh, 20px) 0;
+}
 
 .panorama-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-block-start: 22px;
+  margin-block-start: clamp(12px, 2.2vh, 22px);
 }
 
 .panorama-actions .chapter-link {
@@ -1355,13 +1372,14 @@ body:has(#nara-tour:not([hidden])) .world-story .nara-greeter {
 }
 
 .panorama-destinations {
-  position: absolute;
-  inset: auto auto 28px var(--gutter);
+  position: relative;
+  inset: auto;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 3px 12px;
-  inline-size: min(390px, calc(100% - var(--gutter) * 2));
+  inline-size: min(390px, calc(100vw - var(--gutter) * 2));
+  flex: none;
   opacity: 0;
   visibility: hidden;
   transition: opacity 160ms ease-out, visibility 0s linear 160ms;
@@ -5803,8 +5821,8 @@ body:has(#nara-tour:not([hidden])) .world-story .nara-greeter {
 
   .no-script { inset-block-end: 80px; }
   .chapter-caption { inset-block-start: clamp(25px, 4.2vh, 48px); }
-  .chapter-caption--panorama { inset-block-start: 30px; }
-  .chapter-caption--panorama h1 { font-size: clamp(3.45rem, 8.4vw, 5.9rem); }
+  .chapter-caption--panorama { inset: 24px auto 18px var(--gutter); gap: 14px; }
+  .chapter-caption--panorama h1 { font-size: clamp(2.85rem, min(7.6vw, 8.8vh), 5.2rem); }
   .world-story:is(:not([data-world-chapter]), [data-world-chapter="panorama"]) .world-status {
     inset: auto auto 177px var(--gutter);
   }
@@ -5845,20 +5863,35 @@ body:has(#nara-tour:not([hidden])) .world-story .nara-greeter {
 }
 
 @media (max-width: 900px) {
+  .site-header-inner { gap: 10px; }
+  .wordmark { font-size: 1.62rem; }
+  .site-nav { gap: clamp(8px, 1.8vw, 14px); }
+  .nav-link { font-size: .88rem; }
+  .search-link-text { display: none; }
+  .search-link { min-inline-size: 44px; padding-inline: 0; gap: 0; }
+  .nav-auth-link { padding-inline: 13px; font-size: .86rem; }
   .panorama-actions .panorama-secondary {
     background: rgb(247 244 235 / .88);
     border: 1px solid rgb(18 41 34 / .16);
   }
 }
 
+@media (max-width: 680px) {
+  .site-nav .nav-link[href="#perjalanan"] { display: none; }
+}
+
+@media (max-width: 580px) {
+  .site-nav .nav-link[href="#cara-kerja"] { display: none; }
+}
+
 @media (max-width: 640px) {
   .chapter-caption :is(h1, h2) { max-inline-size: 13ch; }
-  .chapter-caption--panorama h1 { max-inline-size: 9.5ch; font-size: clamp(2.9rem, 11.4vw, 4.5rem); }
-  .chapter-caption--panorama { inset-block-start: 22px; }
+  .chapter-caption--panorama h1 { max-inline-size: 11ch; font-size: clamp(2.65rem, min(10.6vw, 8.4vh), 4.1rem); }
+  .chapter-caption--panorama { inset: 18px var(--gutter) 16px; max-inline-size: none; gap: 12px; }
   .chapter-caption h2 { font-size: clamp(2.4rem, 8.6vw, 3.4rem); }
   .chapter-caption p:not(.chapter-label):not(.hero-scope) { max-inline-size: 32ch; margin-block-start: 10px; }
   .panorama-actions { gap: 6px; margin-block-start: 12px; }
-  .panorama-destinations { inset-block-end: 16px; inline-size: calc(100% - var(--gutter) * 2); }
+  .panorama-destinations { inline-size: 100%; }
   .postcard-photo { block-size: clamp(39px, 13vw, 59px); }
   .postcard-title { padding: 5px 2px 3px; }
   .postcard-title strong { font-size: clamp(.74rem, 3.25vw, .83rem); }
@@ -5960,10 +5993,23 @@ body:has(#nara-tour:not([hidden])) .world-story .nara-greeter {
   .search-link { justify-content: center; min-inline-size: 44px; }
 }
 
+@media (max-height: 680px) and (min-width: 901px) {
+  .chapter-caption--panorama {
+    inset-block: 18px 16px;
+    gap: 12px;
+  }
+  .chapter-caption--panorama h1 {
+    font-size: clamp(2.8rem, min(5.6vw, 8.6vh), 5.2rem);
+  }
+  .postcard-photo {
+    block-size: 54px;
+  }
+}
+
 @media (max-height: 490px) and (orientation: landscape) {
   .chapter-caption--panorama {
-    inset-block-start: 18px;
-    max-inline-size: 45%;
+    inset-block: 16px 12px;
+    max-inline-size: 46%;
   }
   .chapter-caption--panorama h1 { font-size: clamp(2.45rem, 6.5vw, 3.85rem); }
   .chapter-caption--panorama .hero-description { margin-block-start: 12px; font-size: .88rem; }

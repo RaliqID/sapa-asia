@@ -46,6 +46,10 @@ test('i18n dictionary translates UI strings, attrs, regions, countries, and rege
   assert.equal(translateString('0 / 100 XP menuju Lv. 2 (sisa 100 XP)', 'en'), '0 / 100 XP to Lv. 2 (100 XP left)');
   assert.equal(translateString('18–24 tahun · 10 menit / hari · Asia Tenggara', 'en'), '18–24 yrs · 10 min / day · Southeast Asia');
   assert.equal(translateString('Sesi ini · baru saja', 'en'), 'This session · just now');
+  assert.equal(translateString('Kualitas 3D', 'en'), '3D Quality');
+  assert.equal(translateString('Ringan menghemat GPU', 'en'), 'Lite saves GPU power');
+  assert.equal(translateString('Otomatis', 'en'), 'Auto');
+  assert.equal(translateString('Ringan', 'en'), 'Lite');
 
   for (const [k, v] of Object.entries({ ...UI_TEXT_EN, ...UI_ATTR_EN, ...REGION_EN, ...COUNTRY_NAME_EN })) {
     assert.ok(k.length > 0 && typeof v === 'string' && v.trim().length > 0, `Empty translation for ${k}`);

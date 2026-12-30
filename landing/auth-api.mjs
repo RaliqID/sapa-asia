@@ -1,10 +1,12 @@
 import crypto from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { detectEmailDelivery, sendVerificationEmail } from './smtp-client.mjs';
 import { sanitizeProgressPayload } from './progression.mjs';
 
 const COOKIE_NAME = 'sapa_sid';
+const VALID_ROLES = new Set(['user', 'admin', 'owner']);
+const VALID_STATUSES = new Set(['active', 'suspended']);
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const OTP_TTL_MS = 10 * 60 * 1000;
 const OTP_RESEND_COOLDOWN_MS = 60 * 1000;
@@ -60,13 +62,34 @@ export function validatePasswordStrength(password) {
   return { ok: true };
 }
 
-function hashPassword(password) {
+export function validateAdminPasswordStrength(password) {
+  const base = validatePasswordStrength(password);
+  if (!base.ok) return base;
+  const pass = String(password ?? '');
+  if (pass.length < 10) return { ok: false, error: 'Kata sandi Owner/Admin minimal 10 karakter.' };
+  if (!/[A-Z]/.test(pass) || !/[a-z]/.test(pass) || !/\d/.test(pass) || !/[^a-zA-Z0-9]/.test(pass)) {
+    return { ok: false, error: 'Kata sandi Owner/Admin wajib memuat huruf besar, huruf kecil, angka, dan simbol.' };
+  }
+  return { ok: true };
+}
+
+export function normalizeRole(role) {
+  const clean = String(role || 'user').trim().toLowerCase();
+  return VALID_ROLES.has(clean) ? clean : 'user';
+}
+
+export function normalizeStatus(status) {
+  const clean = String(status || 'active').trim().toLowerCase();
+  return VALID_STATUSES.has(clean) ? clean : 'active';
+}
+
+export function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
   const derived = crypto.scryptSync(String(password), salt, 64).toString('hex');
   return `${salt}:${derived}`;
 }
 
-function verifyPassword(password, storedHash) {
+export function verifyPassword(password, storedHash) {
   if (typeof storedHash !== 'string' || !storedHash.includes(':')) return false;
   const [salt, keyHex] = storedHash.split(':');
   if (!salt || !keyHex) return false;
@@ -180,33 +203,81 @@ function validateAvatarUpdate(raw, existingAvatar) {
   return { ok: true, avatar: raw };
 }
 
+function defaultSiteSettings() {
+  return {
+    registrationEnabled: true,
+    maintenanceMode: false,
+    announcement: { enabled: false, tone: 'info', textId: '', textEn: '', updatedAt: '' },
+  };
+}
+
 function createAuthStore(storePath) {
   const load = () => {
-    if (!storePath) return { users: {}, sessions: {}, otps: {}, resetOtps: {} };
+    const empty = { users: {}, sessions: {}, otps: {}, resetOtps: {}, settings: defaultSiteSettings() };
+    if (!storePath) return empty;
     try {
-      if (!existsSync(storePath)) return { users: {}, sessions: {}, otps: {}, resetOtps: {} };
+      if (!existsSync(storePath)) return empty;
       const parsed = JSON.parse(readFileSync(storePath, 'utf8'));
+      const rawSet = parsed?.settings && typeof parsed.settings === 'object' ? parsed.settings : {};
+      const rawAnn = rawSet.announcement && typeof rawSet.announcement === 'object' ? rawSet.announcement : {};
       return {
         users: parsed?.users && typeof parsed.users === 'object' ? parsed.users : {},
         sessions: parsed?.sessions && typeof parsed.sessions === 'object' ? parsed.sessions : {},
         otps: parsed?.otps && typeof parsed.otps === 'object' ? parsed.otps : {},
         resetOtps: parsed?.resetOtps && typeof parsed.resetOtps === 'object' ? parsed.resetOtps : {},
+        settings: {
+          registrationEnabled: rawSet.registrationEnabled !== false,
+          maintenanceMode: Boolean(rawSet.maintenanceMode),
+          ...(typeof rawSet.gmailOnly === 'boolean' ? { gmailOnly: rawSet.gmailOnly } : {}),
+          announcement: {
+            enabled: Boolean(rawAnn.enabled),
+            tone: ['info', 'event', 'warning'].includes(rawAnn.tone) ? rawAnn.tone : 'info',
+            textId: String(rawAnn.textId || '').slice(0, 220),
+            textEn: String(rawAnn.textEn || '').slice(0, 220),
+            updatedAt: String(rawAnn.updatedAt || ''),
+          },
+        },
       };
     } catch {
-      return { users: {}, sessions: {}, otps: {}, resetOtps: {} };
+      return empty;
     }
   };
   let data = load();
   const persist = () => {
     if (!storePath) return;
+    const tmpPath = `${storePath}.tmp.${process.pid}.${crypto.randomBytes(4).toString('hex')}`;
     try {
       mkdirSync(dirname(storePath), { recursive: true });
-      writeFileSync(storePath, JSON.stringify(data, null, 2), { encoding: 'utf8', mode: 0o600 });
+      writeFileSync(tmpPath, JSON.stringify(data, null, 2), { encoding: 'utf8', mode: 0o600 });
+      renameSync(tmpPath, storePath);
     } catch {
-      // Non-fatal in read-only environments.
+      try { if (existsSync(tmpPath)) unlinkSync(tmpPath); } catch { /* best-effort temp cleanup */ }
     }
   };
   return { data, persist };
+}
+
+function resolvePersistentSecret(storePath, explicitSecret) {
+  if (typeof explicitSecret === 'string' && explicitSecret.trim().length >= 16) return explicitSecret.trim();
+  if (!storePath) return crypto.randomBytes(32).toString('hex');
+  const secretFile = join(dirname(storePath), 'session.secret');
+  try {
+    if (existsSync(secretFile)) {
+      const saved = readFileSync(secretFile, 'utf8').trim();
+      if (saved.length >= 32) return saved;
+    }
+    const fresh = crypto.randomBytes(32).toString('hex');
+    mkdirSync(dirname(secretFile), { recursive: true });
+    writeFileSync(secretFile, `${fresh}\n`, { encoding: 'utf8', mode: 0o600 });
+    return fresh;
+  } catch {
+    return crypto.randomBytes(32).toString('hex');
+  }
+}
+
+function formatSetupKey() {
+  const hex = crypto.randomBytes(12).toString('hex').toUpperCase();
+  return `SAPA-${hex.slice(0, 6)}-${hex.slice(6, 12)}-${hex.slice(12, 18)}-${hex.slice(18, 24)}`;
 }
 
 function summarizeUserAgent(uaRaw) {
@@ -250,16 +321,22 @@ function publicUser(user) {
     avatar: user.avatar || '',
     provider: user.provider || 'local',
     emailVerified: Boolean(user.verified),
+    role: normalizeRole(user.role),
+    status: normalizeStatus(user.status),
   };
 }
 
 export function createAuthHandler({
   storePath = null,
   auditLogPath = null,
-  sessionSecret = crypto.randomBytes(32).toString('hex'),
+  sessionSecret = '',
   gmailOnly = true,
   minFillMs = 1200,
   googleClientId = '',
+  ownerEmail = '',
+  ownerPassword = '',
+  ownerName = 'Owner Sapa Asia',
+  setupKey = '',
   smtpHost = 'smtp.gmail.com',
   smtpPort = 465,
   smtpUser = '',
@@ -271,10 +348,65 @@ export function createAuthHandler({
   fetchImpl = fetch,
   nowFn = () => Date.now(),
 } = {}) {
+  const effectiveSecret = resolvePersistentSecret(storePath, sessionSecret);
   const store = createAuthStore(storePath);
   const checkRate = createRateLimiter();
   const loginFailures = new Map();
   const deliveryMode = detectEmailDelivery({ smtpUser, smtpPass, resendApiKey });
+  const effectiveGmailOnly = () => (typeof store.data.settings?.gmailOnly === 'boolean' ? store.data.settings.gmailOnly : Boolean(gmailOnly));
+  const countOwners = () => Object.values(store.data.users).filter(u => u && normalizeRole(u.role) === 'owner' && normalizeStatus(u.status) === 'active').length;
+
+  // Optional environment-seeded Owner account (never logged in plaintext).
+  if (ownerEmail && ownerPassword) {
+    const cleanEmail = String(ownerEmail).trim().toLowerCase();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) && validateAdminPasswordStrength(ownerPassword).ok) {
+      const existingOwner = store.data.users[cleanEmail];
+      if (!existingOwner) {
+        store.data.users[cleanEmail] = {
+          id: `own-${crypto.randomUUID().slice(0, 12)}`,
+          name: String(ownerName || 'Owner Sapa Asia').trim().slice(0, 60),
+          email: cleanEmail,
+          avatar: '',
+          provider: 'local',
+          role: 'owner',
+          status: 'active',
+          passHash: hashPassword(ownerPassword),
+          verified: true,
+          verifiedAt: new Date(nowFn()).toISOString(),
+          createdAt: new Date(nowFn()).toISOString(),
+        };
+        store.persist();
+      } else if (normalizeRole(existingOwner.role) !== 'owner') {
+        existingOwner.role = 'owner';
+        existingOwner.status = 'active';
+        existingOwner.verified = true;
+        store.persist();
+      }
+    }
+  }
+
+  const setupKeyFile = storePath ? join(dirname(storePath), 'owner-setup.key') : null;
+  let activeSetupKey = '';
+  const clearSetupKeyFile = () => {
+    activeSetupKey = '';
+    if (setupKeyFile && existsSync(setupKeyFile)) {
+      try { unlinkSync(setupKeyFile); } catch { /* ignore cleanup error */ }
+    }
+  };
+  if (countOwners() === 0) {
+    activeSetupKey = typeof setupKey === 'string' && setupKey.trim().length >= 12 ? setupKey.trim() : formatSetupKey();
+    if (setupKeyFile) {
+      try {
+        mkdirSync(dirname(setupKeyFile), { recursive: true });
+        writeFileSync(setupKeyFile, `${activeSetupKey}\n`, { encoding: 'utf8', mode: 0o600 });
+        logLocal(`[Sapa Asia Security] Kunci Setup Owner (sekali pakai) disimpan di .local/owner-setup.key · buka /admin untuk mengaktifkan akun Owner.`);
+      } catch {
+        // Non-fatal in read-only directories.
+      }
+    }
+  } else {
+    clearSetupKeyFile();
+  }
 
   function audit(event, { ip = '', email = '', detail = '' } = {}) {
     if (!auditLogPath) return;
@@ -296,7 +428,7 @@ export function createAuthHandler({
   function issueChallenge(now = nowFn()) {
     const nonce = crypto.randomBytes(12).toString('base64url');
     const payload = `${now}.${nonce}`;
-    const sig = hmacHex(sessionSecret, `challenge:${payload}`);
+    const sig = hmacHex(effectiveSecret, `challenge:${payload}`);
     return `${payload}.${sig}`;
   }
 
@@ -307,7 +439,7 @@ export function createAuthHandler({
     const [tsStr, nonce, sig] = parts;
     const ts = Number(tsStr);
     if (!Number.isFinite(ts) || !nonce || !sig) return { ok: false, reason: 'malformed' };
-    const expected = hmacHex(sessionSecret, `challenge:${tsStr}.${nonce}`);
+    const expected = hmacHex(effectiveSecret, `challenge:${tsStr}.${nonce}`);
     if (!safeEqualHex(sig, expected)) return { ok: false, reason: 'forged' };
     const age = now - ts;
     if (age < 0 || age > CHALLENGE_TTL_MS) return { ok: false, reason: 'expired' };
@@ -317,15 +449,17 @@ export function createAuthHandler({
 
   function createSession(userId, request) {
     const now = nowFn();
-    // Prune expired sessions lazily.
     for (const [hash, rec] of Object.entries(store.data.sessions)) {
       if (!rec || rec.expiresAt <= now) delete store.data.sessions[hash];
     }
     const rawToken = crypto.randomBytes(32).toString('base64url');
     const tokenHash = sha256Hex(rawToken);
+    const csrfToken = crypto.randomBytes(24).toString('base64url');
     store.data.sessions[tokenHash] = {
       sessionId: crypto.randomBytes(6).toString('hex'),
       userId,
+      csrfToken,
+      ip: getClientIp(request),
       device: summarizeUserAgent(request.headers['user-agent']),
       createdAt: now,
       lastSeenAt: now,
@@ -372,11 +506,17 @@ export function createAuthHandler({
       return null;
     }
     const user = Object.values(store.data.users).find(u => u.id === rec.userId);
-    if (!user || !user.verified) return null;
+    if (!user || !user.verified || normalizeStatus(user.status) === 'suspended') return null;
+    let mutated = false;
+    if (!rec.csrfToken) {
+      rec.csrfToken = crypto.randomBytes(24).toString('base64url');
+      mutated = true;
+    }
     if (!rec.lastSeenAt || now - rec.lastSeenAt > 60_000) {
       rec.lastSeenAt = now;
-      store.persist();
+      mutated = true;
     }
+    if (mutated) store.persist();
     return { user, tokenHash, rec };
   }
 
@@ -415,7 +555,7 @@ export function createAuthHandler({
     const hmacPrefix = purpose === 'reset' ? 'reset' : 'otp';
     sends.push(now);
     bucket[user.email] = {
-      hash: hmacHex(sessionSecret, `${hmacPrefix}:${user.email}:${otp}`),
+      hash: hmacHex(effectiveSecret, `${hmacPrefix}:${user.email}:${otp}`),
       expiresAt: now + OTP_TTL_MS,
       attempts: 0,
       lastSentAt: now,
@@ -473,14 +613,16 @@ export function createAuthHandler({
     }
   }
 
-  return async function handleAuth(pathname, request, response) {
+  const handleAuth = async function handleAuth(pathname, request, response) {
     const ip = getClientIp(request);
 
     if (pathname === '/api/auth/challenge') {
       if (request.method !== 'GET') return respond(response, 405, { error: 'Gunakan GET.' }, { Allow: 'GET' });
       return respond(response, 200, {
         challenge: issueChallenge(),
-        gmailOnly,
+        gmailOnly: effectiveGmailOnly(),
+        registrationEnabled: store.data.settings?.registrationEnabled !== false,
+        maintenanceMode: Boolean(store.data.settings?.maintenanceMode),
         emailDelivery: deliveryMode,
         minPasswordLength: 8,
       });
@@ -490,7 +632,11 @@ export function createAuthHandler({
       if (request.method !== 'GET') return respond(response, 405, { error: 'Gunakan GET.' }, { Allow: 'GET' });
       const active = readSessionUser(request);
       if (!active) return respond(response, 401, { authenticated: false });
-      return respond(response, 200, { authenticated: true, user: publicUser(active.user) });
+      return respond(response, 200, {
+        authenticated: true,
+        user: publicUser(active.user),
+        csrfToken: active.rec.csrfToken,
+      });
     }
 
     if (pathname === '/api/auth/progress' && request.method === 'GET') {
@@ -625,6 +771,9 @@ export function createAuthHandler({
           return respond(response, 403, { error: 'Kata sandi saat ini tidak sesuai.' });
         }
       }
+      if (normalizeRole(active.user.role) === 'owner' && countOwners() <= 1) {
+        return respond(response, 409, { error: 'Akun Owner terakhir tidak dapat dihapus sebelum menunjuk Owner pengganti.' });
+      }
       const deletedEmail = active.user.email;
       const deletedId = active.user.id;
       const removed = revokeUserSessions(deletedId);
@@ -690,6 +839,13 @@ export function createAuthHandler({
     }
 
     if (pathname === '/api/auth/register') {
+      if (store.data.settings?.maintenanceMode) {
+        return respond(response, 503, { error: 'Sapa Asia sedang dalam pemeliharaan singkat. Pendaftaran dibuka kembali sebentar lagi.' });
+      }
+      if (store.data.settings?.registrationEnabled === false) {
+        audit('register_closed_blocked', { ip });
+        return respond(response, 403, { error: 'Pendaftaran akun baru sedang ditutup sementara oleh pengurus.' });
+      }
       const ipLimit = checkRate(`reg-ip:${ip}`, 15, 15 * 60 * 1000, nowFn());
       if (!ipLimit.allowed) {
         audit('register_rate_limited', { ip });
@@ -712,7 +868,7 @@ export function createAuthHandler({
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return respond(response, 400, { error: 'Format alamat email belum valid.' });
       }
-      if (gmailOnly && !isGmailAddress(email)) {
+      if (effectiveGmailOnly() && !isGmailAddress(email)) {
         return respond(response, 400, { error: 'Pendaftaran wajib menggunakan alamat Gmail aktif (@gmail.com) untuk verifikasi.' });
       }
       const pw = validatePasswordStrength(password);
@@ -729,6 +885,8 @@ export function createAuthHandler({
         email,
         avatar: '',
         provider: 'local',
+        role: normalizeRole(existing?.role),
+        status: 'active',
         passHash: hashPassword(password),
         verified: false,
         createdAt: existing?.createdAt || new Date(nowFn()).toISOString(),
@@ -779,7 +937,7 @@ export function createAuthHandler({
         audit('otp_max_attempts', { ip, email });
         return respond(response, 429, { error: 'Batas percobaan kode terlampaui. Silakan kirim ulang kode baru.' });
       }
-      const expected = hmacHex(sessionSecret, `otp:${email}:${otp}`);
+      const expected = hmacHex(effectiveSecret, `otp:${email}:${otp}`);
       if (!safeEqualHex(expected, rec.hash)) {
         rec.attempts += 1;
         const left = Math.max(0, OTP_MAX_ATTEMPTS - rec.attempts);
@@ -843,6 +1001,15 @@ export function createAuthHandler({
         audit('login_failed', { ip, email, detail: `count=${fail.count}` });
         return respond(response, 401, { error: 'Email atau kata sandi belum cocok.' });
       }
+      if (normalizeStatus(user.status) === 'suspended') {
+        audit('login_suspended_blocked', { ip, email });
+        const reason = user.suspendedReason ? ` Alasan: ${user.suspendedReason}` : '';
+        return respond(response, 403, { error: `Akun ini sedang ditangguhkan oleh pengurus.${reason}` });
+      }
+      if (store.data.settings?.maintenanceMode && !['owner', 'admin'].includes(normalizeRole(user.role))) {
+        audit('login_maintenance_blocked', { ip, email });
+        return respond(response, 503, { error: 'Sapa Asia sedang dalam pemeliharaan singkat. Hanya pengurus yang dapat masuk saat ini.' });
+      }
       if (!user.verified) {
         audit('login_unverified', { ip, email });
         return respond(response, 403, {
@@ -852,8 +1019,10 @@ export function createAuthHandler({
         });
       }
       loginFailures.delete(lockKey);
+      user.lastLoginAt = new Date(nowFn()).toISOString();
+      store.persist();
       const cookie = createSession(user.id, request);
-      audit('login_success', { ip, email });
+      audit('login_success', { ip, email, detail: `role=${normalizeRole(user.role)}` });
       return respond(response, 200, { ok: true, user: publicUser(user) }, { 'Set-Cookie': cookie });
     }
 
@@ -927,7 +1096,7 @@ export function createAuthHandler({
         audit('reset_otp_max_attempts', { ip, email });
         return respond(response, 429, { error: 'Batas percobaan kode terlampaui. Silakan minta kode reset baru.' });
       }
-      const expected = hmacHex(sessionSecret, `reset:${email}:${otp}`);
+      const expected = hmacHex(effectiveSecret, `reset:${email}:${otp}`);
       if (!safeEqualHex(expected, rec.hash)) {
         rec.attempts += 1;
         const left = Math.max(0, OTP_MAX_ATTEMPTS - rec.attempts);
@@ -969,25 +1138,41 @@ export function createAuthHandler({
         }
         let user = store.data.users[email];
         if (!user) {
+          if (store.data.settings?.maintenanceMode) {
+            return respond(response, 503, { error: 'Sapa Asia sedang dalam pemeliharaan singkat.' });
+          }
+          if (store.data.settings?.registrationEnabled === false) {
+            return respond(response, 403, { error: 'Pendaftaran akun baru sedang ditutup sementara oleh pengurus.' });
+          }
           user = {
             id: `google-${String(info.sub || crypto.randomUUID().slice(0, 12))}`,
             name: String(info.name || email.split('@')[0]).slice(0, 60),
             email,
             avatar: typeof info.picture === 'string' ? info.picture : '',
             provider: 'google',
+            role: 'user',
+            status: 'active',
             googleSub: String(info.sub || ''),
             verified: true,
             createdAt: new Date(nowFn()).toISOString(),
           };
           store.data.users[email] = user;
         } else {
+          if (normalizeStatus(user.status) === 'suspended') {
+            audit('google_login_suspended', { ip, email });
+            return respond(response, 403, { error: 'Akun ini sedang ditangguhkan oleh pengurus.' });
+          }
+          if (store.data.settings?.maintenanceMode && !['owner', 'admin'].includes(normalizeRole(user.role))) {
+            return respond(response, 503, { error: 'Sapa Asia sedang dalam pemeliharaan singkat.' });
+          }
           user.verified = true;
           user.avatar = typeof info.picture === 'string' ? info.picture : (user.avatar || '');
           user.googleSub = String(info.sub || user.googleSub || '');
         }
+        user.lastLoginAt = new Date(nowFn()).toISOString();
         store.persist();
         const cookie = createSession(user.id, request);
-        audit('google_login_success', { ip, email });
+        audit('google_login_success', { ip, email, detail: `role=${normalizeRole(user.role)}` });
         return respond(response, 200, { ok: true, user: publicUser(user) }, { 'Set-Cookie': cookie });
       } catch {
         return respond(response, 502, { error: 'Tidak dapat memverifikasi token Google saat ini.' });
@@ -996,4 +1181,67 @@ export function createAuthHandler({
 
     return respond(response, 404, { error: 'Endpoint autentikasi tidak ditemukan.' });
   };
+
+  handleAuth.ctx = {
+    store,
+    audit,
+    checkRate,
+    hasLocalOrigin,
+    getClientIp,
+    readJsonBody,
+    readSessionUser,
+    createSession,
+    revokeUserSessions,
+    sessionPublicId,
+    publicUser,
+    countOwners,
+    effectiveGmailOnly,
+    clearLoginLockoutsForEmail,
+    getActiveLockouts: () => {
+      const now = nowFn();
+      const out = [];
+      for (const [key, rec] of loginFailures.entries()) {
+        if (!rec?.lockedUntil || rec.lockedUntil <= now) continue;
+        const [lockIp, lockEmail] = key.split('|');
+        out.push({
+          key,
+          ip: lockIp || '',
+          emailMasked: lockEmail ? maskEmail(lockEmail) : '',
+          email: lockEmail || '',
+          attempts: rec.count || 0,
+          remainingSec: Math.ceil((rec.lockedUntil - now) / 1000),
+          lockedUntil: new Date(rec.lockedUntil).toISOString(),
+        });
+      }
+      return out;
+    },
+    unlockKey: key => {
+      if (loginFailures.delete(key)) return 1;
+      let count = 0;
+      const needle = String(key || '').trim().toLowerCase();
+      for (const k of [...loginFailures.keys()]) {
+        if (k === needle || k.endsWith(`|${needle}`)) { loginFailures.delete(k); count += 1; }
+      }
+      return count;
+    },
+    verifySetupKey: candidate => {
+      if (!activeSetupKey || typeof candidate !== 'string') return false;
+      const a = Buffer.from(candidate.trim(), 'utf8');
+      const b = Buffer.from(activeSetupKey, 'utf8');
+      return a.length > 0 && a.length === b.length && crypto.timingSafeEqual(a, b);
+    },
+    getSetupStatus: () => ({
+      needsSetup: countOwners() === 0 && Boolean(activeSetupKey),
+      ownerCount: countOwners(),
+      hasSetupKeyFile: Boolean(setupKeyFile && existsSync(setupKeyFile)),
+    }),
+    getSetupKeyForTest: () => activeSetupKey,
+    sealSetup: clearSetupKeyFile,
+    getAuditLogPath: () => auditLogPath,
+    getDeliveryMode: () => deliveryMode,
+    getGoogleConfigured: () => Boolean(googleClientId),
+    nowFn,
+  };
+
+  return handleAuth;
 }

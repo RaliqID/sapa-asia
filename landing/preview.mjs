@@ -9,6 +9,20 @@ import { gzip } from 'node:zlib';
 import { createNaraStudyHandler } from './nara-study-api.mjs';
 import { createGeminiVoiceHandler } from './gemini-voice-api.mjs';
 import { createAuthHandler } from './auth-api.mjs';
+import { createAdminHandler } from './admin-api.mjs';
+
+const ADMIN_CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
 
 const AUTH_CSP = [
   "default-src 'self'",
@@ -68,8 +82,11 @@ const routes = new Map([
   ['/masuk/', ['auth.html', 'text/html; charset=utf-8']],
   ['/dashboard', ['dashboard.html', 'text/html; charset=utf-8']],
   ['/dashboard/', ['dashboard.html', 'text/html; charset=utf-8']],
+  ['/admin', ['admin.html', 'text/html; charset=utf-8']],
+  ['/admin/', ['admin.html', 'text/html; charset=utf-8']],
   ['/landing/world.css', ['world.css', 'text/css; charset=utf-8']],
   ['/landing/auth.css', ['auth.css', 'text/css; charset=utf-8']],
+  ['/landing/admin.css', ['admin.css', 'text/css; charset=utf-8']],
   ['/landing/styles/tokens.css', ['styles/tokens.css', 'text/css; charset=utf-8']],
   ['/landing/dashboard.css', ['dashboard.css', 'text/css; charset=utf-8']],
   ['/landing/styles/dashboard-inspector.css', ['styles/dashboard-inspector.css', 'text/css; charset=utf-8']],
@@ -90,6 +107,9 @@ const routes = new Map([
   ['/landing/auth.mjs', ['auth.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/auth-config.mjs', ['auth-config.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/auth-page.mjs', ['auth-page.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/admin-app.mjs', ['admin-app.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/admin-views.mjs', ['admin-views.mjs', 'text/javascript; charset=utf-8']],
+  ['/landing/site-banner.mjs', ['site-banner.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-app.mjs', ['dashboard-app.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-shell-helpers.mjs', ['dashboard-shell-helpers.mjs', 'text/javascript; charset=utf-8']],
   ['/landing/dashboard-navigation.mjs', ['dashboard-navigation.mjs', 'text/javascript; charset=utf-8']],
@@ -574,17 +594,31 @@ export async function startPreviewServer({
     model: geminiTtsModel?.trim(),
   });
   const authHandler = createAuthHandler(authOptions);
+  const adminHandler = createAdminHandler(authHandler.ctx, {
+    naraStudyAi: Boolean(resolvedAiKey),
+    geminiVoice: Boolean(geminiApiKey?.trim()),
+  });
   const server = createServer(async (request, response) => {
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
     response.setHeader('X-Frame-Options', 'DENY');
+    response.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
     response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
     response.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+    if (request.headers['x-forwarded-proto'] === 'https' || request.socket?.encrypted) {
+      response.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
     const pathname = request.url?.split('?', 1)[0];
+    const isAdminRoute = pathname === '/admin' || pathname?.startsWith('/admin/') || pathname?.startsWith('/api/admin/');
     const isAuthRoute = pathname?.startsWith('/api/auth/');
-    response.setHeader('Content-Security-Policy', isAuthRoute ? AUTH_CSP : APP_3D_CSP);
+    if (isAdminRoute || pathname?.startsWith('/api/')) {
+      response.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+      response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
+    response.setHeader('Content-Security-Policy', isAdminRoute ? ADMIN_CSP : (isAuthRoute ? AUTH_CSP : APP_3D_CSP));
     if (pathname?.startsWith('/api/auth/')) { await authHandler(pathname, request, response); return; }
+    if (pathname === '/api/site-banner' || pathname?.startsWith('/api/admin/')) { await adminHandler(pathname, request, response); return; }
     if (pathname === '/api/capabilities') {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         response.writeHead(405, { Allow: 'GET, HEAD' }).end();
@@ -620,7 +654,7 @@ export async function startPreviewServer({
       const siteOrigin = /^https?:\/\/[a-z0-9.-]+(?::\d{1,5})?$/i.test(configured)
         ? configured
         : `http://${bindHost}:${server.address().port}`;
-      const robots = `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${siteOrigin}/sitemap.xml\n`;
+      const robots = `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nSitemap: ${siteOrigin}/sitemap.xml\n`;
       response.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Content-Length': Buffer.byteLength(robots) });
       response.end(request.method === 'HEAD' ? undefined : robots);
       return;
@@ -637,7 +671,7 @@ export async function startPreviewServer({
 
   const url = 'http://' + bindHost + ':' + server.address().port + '/landing/';
   const close = () => new Promise((resolve, reject) => server.close(error => (error ? reject(error) : resolve())));
-  return { server, url, close };
+  return { server, url, close, authCtx: authHandler.ctx };
 }
 
 const cli = globalThis.process;
@@ -656,6 +690,9 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
   let resendApiKey = (cli.env.RESEND_API_KEY || '').trim();
   let authSessionSecret = (cli.env.AUTH_SESSION_SECRET || '').trim();
   let authGmailOnly = cli.env.AUTH_GMAIL_ONLY !== '0';
+  let adminEmail = (cli.env.ADMIN_EMAIL || '').trim();
+  let adminPassword = (cli.env.ADMIN_PASSWORD || '').trim();
+  let adminName = (cli.env.ADMIN_NAME || '').trim();
   let envPort = '';
   try {
     const dotEnv = await readFile(new URL('../.env', import.meta.url), 'utf8');
@@ -672,6 +709,9 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
     if (!smtpFrom) smtpFrom = parseEnvValue(dotEnv, 'SMTP_FROM');
     if (!resendApiKey) resendApiKey = parseEnvValue(dotEnv, 'RESEND_API_KEY');
     if (!authSessionSecret) authSessionSecret = parseEnvValue(dotEnv, 'AUTH_SESSION_SECRET');
+    if (!adminEmail) adminEmail = parseEnvValue(dotEnv, 'ADMIN_EMAIL');
+    if (!adminPassword) adminPassword = parseEnvValue(dotEnv, 'ADMIN_PASSWORD');
+    if (!adminName) adminName = parseEnvValue(dotEnv, 'ADMIN_NAME');
     envPort = parseEnvValue(dotEnv, 'PORT');
     if (cli.env.AUTH_GMAIL_ONLY === undefined) {
       const envGmail = parseEnvValue(dotEnv, 'AUTH_GMAIL_ONLY');
@@ -694,6 +734,7 @@ if (cli?.argv[1] && import.meta.url === pathToFileURL(cli.argv[1]).href) {
       storePath: join(repoRoot, '.local', 'auth-store.json'),
       auditLogPath: join(repoRoot, '.local', 'security-audit.log'),
       ...(authSessionSecret ? { sessionSecret: authSessionSecret } : {}),
+      ...(adminEmail && adminPassword ? { ownerEmail: adminEmail, ownerPassword: adminPassword, ownerName: adminName || 'Owner Sapa Asia' } : {}),
       gmailOnly: authGmailOnly,
       googleClientId,
       smtpHost,

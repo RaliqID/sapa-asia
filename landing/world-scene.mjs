@@ -256,10 +256,27 @@ function cloneCachedTerrain(cached) {
   return { land, pickLand, rock, bounds: cached.bounds };
 }
 
-function drapedCountryOutline(rings, sampleSurface, lift = 0.032, stepSize = 0.072) {
+function simplifyProjectedRing(points, minChord) {
+  if (!minChord || points.length <= 4) return points;
+  const kept = [points[0]];
+  let lastX = points[0][0], lastZ = points[0][1];
+  const minSq = minChord * minChord;
+  for (let i = 1; i < points.length - 1; i++) {
+    const [x, z] = points[i];
+    const dx = x - lastX, dz = z - lastZ;
+    if (dx * dx + dz * dz >= minSq) {
+      kept.push(points[i]);
+      lastX = x; lastZ = z;
+    }
+  }
+  kept.push(points[points.length - 1]);
+  return kept.length >= 3 ? kept : points;
+}
+
+function drapedCountryOutline(rings, sampleSurface, lift = 0.032, stepSize = 0.072, minChord = 0) {
   const segments = [];
   for (const ring of rings) {
-    const points = ring.map(project);
+    const points = simplifyProjectedRing(ring.map(project), minChord);
     let previous = null;
     for (let index = 1; index < points.length; index++) {
       const [x, z] = points[index - 1], [endX, endZ] = points[index];
@@ -291,7 +308,7 @@ function buildAllCountryBorders(geojson, sampleSurface) {
       if (polygon[0]?.length > 3) allRings.push(polygon[0]);
     }
   }
-  return drapedCountryOutline(allRings, sampleSurface, 0.018, 0.28);
+  return drapedCountryOutline(allRings, sampleSurface, 0.018, 0.36, 0.075);
 }
 
 async function readTerrain() {
@@ -493,7 +510,8 @@ function buildWorldSceneObjects(canvas, terrain, asiaMap, shared, holidaySanta =
   const cloudBank = cloudStyle === 'soft'
     ? createSoftCloudBank(bCenterX, bCenterZ)
     : createCloudBank(bCenterX, bCenterZ);
-  const expeditionPlane = createExpeditionPlane(bCenterX, bCenterZ);
+  // Skip building the Landing red propeller plane on Dashboard Atlas where it is never displayed.
+  const expeditionPlane = holidaySanta ? null : createExpeditionPlane(bCenterX, bCenterZ);
   const sampleSurface = shared.getSampleSurface();
   const ecosystem = createLivingEcosystem({
     project, sampleSurface, modelHeight, bounds: terrain.bounds,
@@ -502,7 +520,8 @@ function buildWorldSceneObjects(canvas, terrain, asiaMap, shared, holidaySanta =
   const holidaySanta3D = holidaySanta ? createHolidaySanta3D(bCenterX, bCenterZ, { sampleSurface }) : null;
   const holidaySnow3D = holidayAtmosphere ? createHolidaySnow3D(terrain.bounds, { sampleSurface, project }) : null;
   const celestial3D = holidayAtmosphere ? createCelestialSystem3D(bCenterX, bCenterZ) : null;
-  scene.add(surface, base, cloudBank.group, expeditionPlane.group, ecosystem.group);
+  scene.add(surface, base, cloudBank.group, ecosystem.group);
+  if (expeditionPlane) scene.add(expeditionPlane.group);
   if (holidaySanta3D) scene.add(holidaySanta3D.group);
   if (holidaySnow3D) scene.add(holidaySnow3D.object);
   if (celestial3D) scene.add(celestial3D.group);
@@ -697,7 +716,7 @@ function renderWorldCameraFrame({ objs, state, stops, overviewDist, camera, side
   objs.scene.fog.far = 102 * effectiveFit * orbitFogScale;
   camera.lookAt(focus);
   objs.cloudBank.setProgress(state.progress);
-  objs.expeditionPlane.group.visible = state.progress < panoramaPlaneEnd;
+  if (objs.expeditionPlane) objs.expeditionPlane.group.visible = state.progress < panoramaPlaneEnd;
   objs.ecosystem.setContext({ progress: state.progress, countryZoom: MathUtils.clamp(Math.max(countryZoom, interactiveOrbit ? (1 - state.orbitZoom) * 1.1 : 0), 0, 1), activeCountry: state.focusedCountry || state.activeCountry });
   if (state.allBordersGeometry) objs.allBordersMaterial.opacity = MathUtils.lerp(0.24, 0.44, MathUtils.smoothstep(state.progress, 0.72, 1)) * (state.borderOpacityScale ?? 1);
   objs.renderer.render(objs.scene, camera);
@@ -924,7 +943,7 @@ function createWorldPlaneAudioRig({ objs, state, camera, interactiveOrbit, muteP
     if (audioLabel) audioLabel.textContent = on ? 'Suara aktif' : 'Suara pesawat';
   };
   const updateSpatial = () => {
-    if (!planeAudio.isActive()) return;
+    if (!objs.expeditionPlane || !planeAudio.isActive()) return;
     objs.expeditionPlane.getPosition(planePos);
     planeNdc.copy(planePos).project(camera);
     const proximity = MathUtils.clamp(1 - (camera.position.distanceTo(planePos) - 14) / 38, 0.22, 1);
@@ -966,11 +985,12 @@ function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiv
   const tickPlane = now => {
     planeRaf = 0;
     if (state.disposed || !planeVisible || loopPaused || document.hidden || reducedMotion.matches) return;
-    const planeActive = state.progress < panoramaPlaneEnd;
+    const planeActive = Boolean(objs.expeditionPlane) && state.progress < panoramaPlaneEnd;
     const zoomChanged = state.zoomMoving, orbitChanged = isWorldOrbitSettling(state, interactiveOrbit);
     const skySettling = Boolean(getSky()?.isSettling());
-    const highMotion = planeActive || zoomChanged || orbitChanged || skySettling || Boolean(objs.holidaySanta3D);
-    // When camera & aircraft are completely stationary, pace ambient ocean/ships cleanly at ~30fps to save GPU/battery.
+    const liteMode = state.graphicsMode === 'lite';
+    const highMotion = planeActive || zoomChanged || orbitChanged || skySettling || (!liteMode && Boolean(objs.holidaySanta3D));
+    // Pace stationary ambient or Lite mode smoothly at ~30fps to save GPU/battery.
     if (!highMotion && !state.renderDirty && lastAmbientRender && (now - lastAmbientRender) < 32) {
       if (shouldKeepRunning()) planeRaf = requestAnimationFrame(tickPlane);
       return;
@@ -979,7 +999,7 @@ function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiv
     const rawDt = lastPlaneNow ? (now - lastPlaneNow) / 1000 : 0.016;
     const dt = Math.min(0.05, Math.max(0.001, rawDt));
     lastPlaneNow = now;
-    if (highMotion && downscaleStep < 2 && rawDt > 0.028 && rawDt < 0.25) {
+    if (state.graphicsMode === 'auto' && highMotion && downscaleStep < 2 && rawDt > 0.028 && rawDt < 0.25) {
       slowFrames++;
       if (slowFrames >= 18) { slowFrames = 0; downscaleStep++; onAdaptiveDownscale?.(downscaleStep); }
     } else if (slowFrames > 0) {
@@ -988,7 +1008,7 @@ function createWorldAudioAndLoop({ canvas, objs, state, vecs, camera, interactiv
     if (planeActive) objs.expeditionPlane.update(dt);
     objs.ecosystem.update(dt);
     objs.holidaySanta3D?.update(dt);
-    objs.holidaySnow3D?.update(dt);
+    if (!liteMode) objs.holidaySnow3D?.update(dt);
     objs.celestial3D?.update(dt);
     if (zoomChanged) stepWorldZoom(state, vecs, 1 - Math.exp(-dt * 5.8));
     if (orbitChanged) stepWorldOrbit(state, interactiveOrbit, dt);
@@ -1055,7 +1075,7 @@ function disposeWorldResources(objs, state, terrain, asiaMap) {
   ]) item?.dispose?.();
 }
 
-function createWorldPublicApi({ canvas, objs, state, vecs, terrain, asiaMap, elevation, modelHeight, camera, interactiveOrbit, reducedMotion, pendingCountries, countriesReady, overlays, loop, sky, orbitCleanup, isOrbitModified, resetOrbit, notifyOrbitIfChanged, render, resize }) {
+function createWorldPublicApi({ canvas, objs, state, vecs, terrain, asiaMap, elevation, modelHeight, camera, interactiveOrbit, reducedMotion, pendingCountries, countriesReady, overlays, loop, sky, orbitCleanup, isOrbitModified, resetOrbit, notifyOrbitIfChanged, render, resize, setGraphicsMode, getRenderStats }) {
   // Raycast against 7,122-tri pickSurface instead of 113,952-tri sculpted mesh (16x faster instant hover & click!).
   const raycaster = new Raycaster(), pointer = new Vector2(), pickable = [objs.pickSurface, objs.base];
   const scheduleRender = () => {
@@ -1082,6 +1102,8 @@ function createWorldPublicApi({ canvas, objs, state, vecs, terrain, asiaMap, ele
     setProgress(value, offsetX = 0, offsetY = 0) { state.progress = MathUtils.clamp(value, 0, 1); vecs.drift.set(offsetX, offsetY); scheduleRender(); loop.updatePlaneAudioSpatial(); loop.startPlaneLoop(); },
     resize, countriesReady, resetOrbit, isOrbitModified, setAudioPaused: loop.setAudioPaused, setPaused: loop.setLoopPaused,
     setSkyMood: (mood, instant = false) => sky.setSkyMood(mood, instant),
+    setGraphicsMode,
+    getRenderStats,
     setConqueredCountries(ids) { if (!state.disposed) { overlays.syncConqueredPins(Array.isArray(ids) ? ids : []); scheduleRender(); } },
     pick(clientX, clientY) {
       if (!setRayFromClient(clientX, clientY)) return null;
@@ -1135,6 +1157,7 @@ function createWorldPublicApi({ canvas, objs, state, vecs, terrain, asiaMap, ele
     destroy() {
       if (state.disposed) return;
       state.disposed = true;
+      delete canvas.__sapaWorldStats;
       pendingCountries.abort(); overlays.disposeCaches(); orbitCleanup?.(); loop.destroy();
       disposeWorldResources(objs, state, terrain, asiaMap);
     },
@@ -1163,15 +1186,17 @@ export async function mountWorld(canvas, options = {}) {
     focus: new Vector3(), next: new Vector3(), relative: new Vector3(), projected: new Vector3(), drift: new Vector2(),
     zoomTargetFocus: new Vector3(), zoomTargetEye: new Vector3(), zoomCurrentFocus: new Vector3(), zoomCurrentEye: new Vector3(),
   };
+  const initialGraphicsMode = options?.graphicsMode === 'hd' ? 'hd' : (options?.graphicsMode === 'lite' ? 'lite' : 'auto');
   const state = {
     activeCountry: null, focusedCountry: null, countries: null, allBordersGeometry: null, borderOpacityScale: 1,
     progress: 0, width: 1, height: 1, disposed: false, renderDirty: false, zoomBlend: 0, zoomHasTarget: false, zoomMoving: false,
     orbitYaw: 0, orbitYawTarget: 0, orbitPitch: 0, orbitPitchTarget: 0, orbitZoom: 1, orbitZoomTarget: 1,
     orbitPan: new Vector2(0, 0), orbitPanTarget: new Vector2(0, 0), lastOrbitModified: false,
+    graphicsMode: initialGraphicsMode,
   };
 
   let skyRef = null;
-  let dprCap = 1.5;
+  let dprCap = initialGraphicsMode === 'hd' ? 2.0 : (initialGraphicsMode === 'lite' ? 1.0 : 1.5);
   const render = () => renderWorldCameraFrame({ objs, state, stops, overviewDist, camera, sideBySidePanorama, interactiveOrbit, vecs });
   const resize = () => {
     if (state.disposed) return;
@@ -1180,10 +1205,33 @@ export async function mountWorld(canvas, options = {}) {
     objs.renderer.setPixelRatio(Math.min(maxDpr, window.devicePixelRatio || 1));
     objs.renderer.setSize(state.width, state.height, false);
   };
+  const applyGraphicsMode = mode => {
+    if (state.disposed) return;
+    const next = mode === 'hd' ? 'hd' : (mode === 'lite' ? 'lite' : 'auto');
+    const isLite = next === 'lite';
+    state.graphicsMode = next;
+    dprCap = next === 'hd' ? 2.0 : (isLite ? 1.0 : 1.5);
+    if (objs.cloudBank) objs.cloudBank.group.visible = !isLite;
+    if (objs.holidaySnow3D) objs.holidaySnow3D.object.visible = !isLite;
+    objs.sunlight.castShadow = !isLite;
+    objs.renderer.shadowMap.enabled = !isLite;
+    if (!isLite) objs.renderer.shadowMap.needsUpdate = true;
+    objs.surfaceMaterial.needsUpdate = true;
+    objs.baseMaterial.needsUpdate = true;
+    resize();
+    render();
+  };
+  const getRenderStats = () => ({
+    ...objs.renderer.info.render,
+    ...objs.renderer.info.memory,
+    pixelRatio: objs.renderer.getPixelRatio(),
+    graphicsMode: state.graphicsMode,
+  });
+  canvas.__sapaWorldStats = getRenderStats;
   const loop = createWorldAudioAndLoop({
     canvas, objs, state, vecs, camera, interactiveOrbit, mutePlane, reducedMotion, onZoomFrame, render,
     getSky: () => skyRef,
-    onAdaptiveDownscale: step => { dprCap = step >= 2 ? 1.0 : 1.25; resize(); },
+    onAdaptiveDownscale: step => { if (state.graphicsMode !== 'auto') return; dprCap = step >= 2 ? 1.0 : 1.25; resize(); },
   });
   const sky = createWorldSkyController({ objs, state, reducedMotion, render, startPlaneLoop: loop.startPlaneLoop });
   skyRef = sky;
@@ -1214,10 +1262,10 @@ export async function mountWorld(canvas, options = {}) {
       return true;
     }).catch(() => false);
 
-  resize(); render(); loop.startPlaneLoop();
+  applyGraphicsMode(initialGraphicsMode); loop.startPlaneLoop();
   return createWorldPublicApi({
     canvas, objs, state, vecs, terrain, asiaMap, elevation, modelHeight, camera, interactiveOrbit,
     reducedMotion, pendingCountries, countriesReady, overlays, loop, sky, orbitCleanup, isOrbitModified,
-    resetOrbit, notifyOrbitIfChanged, render, resize,
+    resetOrbit, notifyOrbitIfChanged, render, resize, setGraphicsMode: applyGraphicsMode, getRenderStats,
   });
 }

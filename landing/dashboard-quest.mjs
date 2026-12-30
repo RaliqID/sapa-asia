@@ -208,8 +208,8 @@ export function createDashboardQuest({
   };
 
   onLocaleChange(() => {
-    caches.basics.clear();
-    caches.card.clear();
+    caches.basicsDataCache.clear();
+    caches.cardDataCache.clear();
     if (state.countryId && !state.activePlay) {
       void ensureCountryCardData(state.countryId);
       render();

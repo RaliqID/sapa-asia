@@ -622,7 +622,9 @@ function createDashboardProfileWiring({ dom, state, prefs, progress, extras, act
     syncUserIdentityChrome: () => setDisplayName(syncIdentityChrome(dom, getUser(), prefs)),
     getActivitySnapshot: () => activity.snapshot(), getQuestSummary: () => sub.questController.getSummary(),
     getLanguageXp: () => getLanguageTopicXp(getUser().id),
-    persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView,
+    persistPrefs, persistProgress, persistExtras, applyTheme,
+    applyGraphicsMode: mode => atlas.setGraphicsMode?.(mode),
+    speak, setView,
     startTour: () => sub.naraTour.start({ force: true }),
     onResetDone: () => handleDashboardReset({ userId: getUser().id, state, atlas, sub, activity, renderTopStats }),
     openSrsDeck: () => { setView('desk', { focus: true }); sub.languageRoom.openSrsDeck?.(); },
@@ -784,12 +786,13 @@ function scheduleInitialAtlasGuidance({ dom, state, userId, sub, launchIdentityW
   }
 }
 
-function bootDashboard() {
-  const user = getCurrentUser();
+async function bootDashboard() {
+  let user = getCurrentUser();
+  if (!user) {
+    const initialCheck = await serverVerifySession();
+    if (initialCheck.authenticated && initialCheck.user) user = initialCheck.user;
+  }
   if (!user) { window.location.replace(`/masuk?reason=auth&next=${encodeURIComponent(window.location.pathname + window.location.search)}`); return; }
-  void serverVerifySession().then(check => {
-    if (check.supported && !check.authenticated) window.location.replace(`/masuk?reason=auth&next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
-  });
   const dom = collectDomRefs();
   if (!dom.appShell || !dom.atlasStage || !dom.atlasCanvas) return;
 
@@ -958,6 +961,17 @@ function bootDashboard() {
     getSyncStatus: syncBridge.getSyncStatus,
     persistPrefs, persistProgress, persistExtras, applyTheme, speak, setView, renderTopStats, launchIdentityWizard,
   });
+  void serverVerifySession().then(check => {
+    if (check.supported && !check.authenticated) {
+      window.location.replace(`/masuk?reason=auth&next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+      return;
+    }
+    if (check.authenticated && check.user) {
+      currentUser = { ...currentUser, ...check.user };
+      displayName = syncIdentityChrome(dom, currentUser, prefs);
+      profileDrawer?.render?.();
+    }
+  });
   menuCtrl = createWorkspaceMenuController({ dom, state, motion, profileDrawer, setView, currentCountry, progress });
   renderTopStats();
   syncBridge.hydrateFromServer();
@@ -969,4 +983,4 @@ function bootDashboard() {
   wireDashboardInteractions({ dom, state, prefs, extras, motion, atlas, sub, profileDrawer, menuCtrl, selectMapCountry, setView, writeWorkspaceRoute });
 }
 
-bootDashboard();
+void bootDashboard();

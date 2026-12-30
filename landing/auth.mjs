@@ -121,8 +121,15 @@ export function evaluatePasswordStrength(password) {
   return { score, label: !ok ? 'Lemah' : (score >= 3 ? 'Kuat' : 'Cukup'), ok };
 }
 
-export function syncLocalSessionFromServer(user) {
+let activeCsrfToken = '';
+
+export function getSessionCsrfToken() {
+  return activeCsrfToken;
+}
+
+export function syncLocalSessionFromServer(user, csrfToken = '') {
   if (!user || typeof user.id !== 'string' || typeof user.email !== 'string') return null;
+  if (typeof csrfToken === 'string' && csrfToken) activeCsrfToken = csrfToken;
   const session = {
     id: user.id,
     name: String(user.name || user.email.split('@')[0]),
@@ -130,6 +137,8 @@ export function syncLocalSessionFromServer(user) {
     avatar: String(user.avatar || ''),
     provider: user.provider || 'local',
     emailVerified: Boolean(user.emailVerified),
+    role: user.role || 'user',
+    status: user.status || 'active',
   };
   writeStorage(SESSION_KEY, session);
   return session;
@@ -246,8 +255,8 @@ export async function serverVerifySession() {
     }
     const data = await res.json();
     if (data?.authenticated && data?.user) {
-      const user = syncLocalSessionFromServer(data.user);
-      return { supported: true, authenticated: true, user };
+      const user = syncLocalSessionFromServer(data.user, data.csrfToken || '');
+      return { supported: true, authenticated: true, user, csrfToken: data.csrfToken || '' };
     }
     removeStorage(SESSION_KEY);
     return { supported: true, authenticated: false, user: null };
